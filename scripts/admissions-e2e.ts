@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// Admissions (القبول و��لتسجيل): officer role, separate grants, branch/org isolation, lifecycle, no student/account on accept, link, withdrawal in open session.
+// Admissions (القبول والتسجيل): officer role, separate grants, branch/org isolation, lifecycle, no student/account on accept, link, withdrawal in open session.
 // Run: NODE_PATH=node_modules bun scripts/admissions-e2e.ts
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "fs";

@@ -34,7 +34,7 @@ export const FIELDS: Record<IKind, Field[]> = {
   ],
   teachers: [
     { key: "full_name", label: "الإسم", required: true, hint: "مطلوب", syn: ["الإسم", "الاسم", "الاسم الكامل", "اسم المعلم", "اسم المعلمة"] },
-    { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعرو��", "اسم العرض", "display name"] },
+    { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
     { key: "national_id", label: "رقم الهوية أو الإقامة", hint: "10 أرقام يُكتب نصًا — يلزم للدخول بالهوية ثم رمز التحقق", syn: ["رقم الهوية أو الإقامة", "رقم الهوية", "الهوية", "السجل المدني", "رقم الإقامة"] },
     { key: "phone", label: "الجوال", required: true, hint: "مطلوب — 05XXXXXXXX، يدخل به المعلم برمز واتساب", syn: ["الجوال", "رقم الجوال", "جوال"] },
     { key: "email", label: "البريد الإلكتروني", hint: "اختياري", syn: ["البريد الإلكتروني", "البريد", "البريد الالكتروني"] },
@@ -176,7 +176,7 @@ function findHeader(g: Grid, fields: Field[]): { row: number; depth: number; map
   return best;
 }
 
-/** Sheet-level labels above the table (e.g. «الصف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
+/** Sheet-level labels above the table (e.g. «ا��صف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
 function sheetContext(g: Grid, before: number, keys: Record<string, string>): Record<string, string> {
   const out: Record<string, string> = {};
   for (let r = 0; r < before; r++) {

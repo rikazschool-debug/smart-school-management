@@ -21,7 +21,7 @@ async function user(tag: string) {
 const N = (v: unknown) => Number(v ?? 0);
 const owner = await user("owner"), parent = await user("parent");
 try {
-const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار المالية ${run}`, _school_name: "فرع الأعوام" }), "org") as string;
+const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار الما��ية ${run}`, _school_name: "فرع الأعوام" }), "org") as string;
 const S = must(await admin.from("schools").select("id,name").eq("org_id", org).single(), "school")! as any;
 const yr = async (name: string, start: string, end: string, cur: boolean) => must(await owner.c.from("academic_years").insert({ school_id: S.id, name, start_date: start, end_date: end, is_current: cur }).select("id").single(), "year " + name)!.id as string;
 const Y1 = await yr("1447/1448", "2025-08-01", "2026-07-31", false), Y2 = await yr("1448/1449", "2026-08-01", "2027-07-31", true);

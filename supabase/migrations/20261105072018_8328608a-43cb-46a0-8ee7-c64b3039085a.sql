@@ -26,7 +26,7 @@ grant execute on function public.hr_att_settings_save(uuid,boolean,boolean) to a
 
 do $$ declare d text; begin
   d := pg_get_functiondef('public.hr_att_self_punch(uuid,text)'::regprocedure);
-  d := replace(d, $q$  if _hr_at_closed(_hr_emp_school(emp),_hr_today()) then$q$, $q$  if coalesce((select require_location from hr_att_settings where org_id=_org),false) then raise exception 'مؤسستك تشترط التحقق من الموقع، والتحقق غير متوفر حاليًا؛ سجّل من جهاز البصمة'; end if;
+  d := replace(d, $q$  if _hr_at_closed(_hr_emp_school(emp),_hr_today()) then$q$, $q$  if coalesce((select require_location from hr_att_settings where org_id=_org),false) then raise exception 'مؤسستك تشترط التحقق من الموقع، والتحقق غير متوفر حاليً��؛ سجّل من جهاز البصمة'; end if;
   if _hr_at_closed(_hr_emp_school(emp),_hr_today()) then$q$);
   if d not like '%require_location%' then raise exception 'self patch failed'; end if;
   execute d;

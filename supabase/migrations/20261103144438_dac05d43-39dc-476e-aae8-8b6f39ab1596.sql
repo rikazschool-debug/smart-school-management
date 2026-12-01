@@ -43,7 +43,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
-      jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
+      jsonb_build_object('key','procurement','label','المشتريات والعهد ��لمالية','parent','finance',
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org'))),
     'actions', jsonb_build_object('view','عرض','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروعه','org','المؤسسة كاملة'),
@@ -213,7 +213,7 @@ insert into public.perm_roles(key,name,description,base_role) values
  ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، البوابة','vice_principal'),
  ('base_student_affairs','شؤون الطلاب','اعتماد الحضور (حسب سياسة المدرسة) وتشغيل البوابة','student_affairs'),
  ('base_security','أمن واستقبال','تشغيل البوابة ومسح البطاقات','security'),
- ('base_gate','البوابة والاستلام','تشغيل البوابة والاستلام والنداء دون مسح البطاقات',null),
+ ('base_gate','البوابة والاستلام','تشغيل البوابة وا��استلام والنداء دون مسح البطاقات',null),
  ('base_counselor','مرشد طلابي','متابعة المواظبة والسجلات','counselor')
 on conflict (key) where org_id is null do nothing;
 insert into public.perm_role_grants(role_id,section,action,scope)

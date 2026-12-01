@@ -888,7 +888,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 - 2026-11-09 B10 base-role tools: perm area base_tools (bt_schedule/classroom/homework/chat_direct/chat_groups/my_employment), deny-only (no grant, not in templates), gated in hw_staff/hw_teacher, homework write RPCs, start_*_conversation, conv_send_block, hr_my_*, RLS restrictive on timetable_slots/classrooms/classroom_posts; menu hides schedule/classrooms/homework. scripts/base-tools-e2e.ts 22/22; perm7 20/20; comm-e2e 95/95; perm6 19/20 (check 3 pre-existing: events/people base not in templates); homework-e2e blocked pre-existing (teachers select revoked). Browser: owner tree 1280/390, deny draft + preview OK.
 - 2026-11-09 B11 contract matching: browser test (real xlsx, 1280+390): matched, missing→يحتاج تحديث, unknown ID, duplicate (Arabic digits), missing status, wrong year blocked, empty rejected, re-upload no change; other schools hash unchanged; test effects reset.
-- 2026-11-09 B11b: empty contract cells → «��ا يوجد»; manual edit via ct_set (logged ct_manual_log); browser-tested, test effects restored.
+- 2026-11-09 B11b: empty contract cells → «لا يوجد»; manual edit via ct_set (logged ct_manual_log); browser-tested, test effects restored.
 - 2026-11-09 B13 admin assistant + central HR director + guardian-account linking + named owner manager: scripts/b13-e2e.ts 38/38; hr-login-e2e 17/17; hr-leave-e2e 54/54; perm7 20/20; attendance-e2e blocked pre-existing (direct teachers insert revoked). Browser: assistant menu/timetable (all sections and teachers)/today board + manual entry; HR director central home and HR files; test data removed.
 
 - B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
@@ -1115,7 +1115,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-16 رعاية الموهوبين م1 (الترشيحات): scripts/gifted-e2e.ts 24/24، src/test/gifted-model.test.ts 6/6. الواجهة غير مجرَّبة بالمتصفح.
 - 2026-11-16 رعاية الموهوبين م2 (ملف الطالب والخطط): scripts/gifted-e2e.ts 48/48، gifted-model 12/12. الواجهة غير مجرَّبة بالمتصفح.
 - 2026-11-16 رعاية الموهوبين م3 (البرامج والمشاركات): scripts/gifted-e2e.ts 74/74، gifted-model 16/16. الواجهة غير مجرَّبة بالمتصفح.
-- 2026-11-16 رعاية الموهوبين م4 (الأعمال والإن��از��ت والشواهد): scripts/gifted-e2e.ts 96/96، gifted-model 17/17. الواجهة والكاميرا غير مجرَّبتين.
+- 2026-11-16 رعاية الموهوبين م4 (الأعمال والإنجازات والشواهد): scripts/gifted-e2e.ts 96/96، gifted-model 17/17. الواجهة والكاميرا غير مجرَّبتين.
 - 2026-11-16 رعاية الموهوبين المرحلة 5: عرض الطالب/ولي الأمر (gt_family)، مشاركات الأسرة بمراجعة المنسق، لوحة عمل بمؤشرات جديدة، تقارير بتعريفات وتصدير PDF/Excel/طباعة مسجّل. أدلة: gifted-e2e 125/125، gifted-model 26/26، gifted-family-journey 40/40 (سطح مكتب + جوال).
 - 2026-11-16 الإشراف التربوي المرحلة 2 (الأساس المشترك): ترحيلتان جديدتان (sv_assignments، sv_delegations، sv_forms، sv_records، sv_record_versions، sv_events + 17 تعريفًا منشورًا إ1). scripts/supervision-e2e.ts 80/80، src/test/supervision-model.test.ts 11/11، scripts/supervision-journey.py 21/21 (مشرف، معلم على الجوال 390px، مدير، مالك، مدير فرع آخر). المرفقات غير ضمن هذه المرحلة. VPS لم يُلمس.
 
@@ -1133,7 +1133,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Branch suspension of the 4 leftover branches NOT done: org_school_set_active needs an owner/platform-admin session (owners deleted) and refuses suspending the last active branch of an org, so 2 of 4 cannot be suspended by the approved path; no bypass used.
 - platform_overview counts all organizations and active schools, so the 2 leftover orgs (+4 active branches) still inflate platform-owner statistics; suspension would not remove the org count.
 
-## 2026-11-17 — Test DB cleanup (Disk IO exhaustion)
+## 2026-11-17 �� Test DB cleanup (Disk IO exhaustion)
 - Test project moved to Micro compute (Pro plan). Removed 113 synthetic orgs (_purge_test_org) and 523 synthetic auth users in batches of 25 with protected-set re-check per batch; 0 failures.
 - Kept: مجموعة المالكي التعليمية (4 branches, 476 memberships), مجموعة ركاز التجريبية + 20 demo accounts, platform owner, gmail account. Before/after counts identical; 0 orphan memberships/logins.
 - Left: one ADMS test org (adms_events append-only by design).
@@ -1220,7 +1220,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
 - prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
-- prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
+- prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات الم��لمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
 - prompt-485: إزالة عمود النوع من جدول الكادر والطباعة والتصدير مع إبقاء الفلتر والإحصاءات وقاعدة التصنيف دون تغيير.
 - prompt-486: إخفاء التصنيف والوظيفة الخاصة بالتعيين في ملف الموارد البشرية وتسمية «الفرع» في الملف ونموذج التعيين والطباعة. المسمى الوظيفي العام والبيانات المحفوظة والصلاحيات لم تتغير. اجتاز 20 اختبارًا؛ التحقق بحساب مسجّل غير متاح، ولا نشر.
@@ -1449,7 +1449,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-28 — فحص إصدار VPS بعد تحديثات Lovable
 - نقطة المراجعة: `938bb2f0f140c132fd503bee104744463d00064b` مقابل إصدار الإنتاج `42a1fe3ba443b658a330086574694b1a5b427ee6` (130 commit، 536 ملفًا، 146 ملف ترحيل جديدًا قبل إصلاحات هذه المراجعة). لا تعديل لملفات الترحيلات القديمة أو سجلها.
 - سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
-- عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ ��حذ�� بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
+- عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
 - عامل ملفات الأتمتة في VPS يُهيّأ بعنوان الإنتاج الداخلي، بسر مستقل جديد عند غيابه فقط. لا نسخ لأسرار أو وجهات Lovable. إرسال الأتمتة يبقى خلف بوابتَي التفعيل؛ لا قواعد نشطة ولا تفريغ طوابير قديمة. لا نسخ للجدولة اليدوية كل دقيقة من السحابة.
 - بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.
 - أدلة محلية قبل الدمج: 90 فحص حراسة (81 ناجحًا و9 اختبارات Docker مستقلة)، والاختبارات التسعة نجحت منفصلة؛ 831 اختبار تطبيق ناجح و8 متخطاة، TypeScript ناجح، بناء VPS وتشغيله المعزول وبناء Lovable ناجحة؛ الجسر 55/55، عقد الحركات 57/57، وWordPress 14/14 معزولة.
@@ -1511,7 +1511,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-01 — تعديل وإزالة المراحل والصفوف، وربط المقررات بالتهيئة
 اختبار فقط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغى بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.
-- سبب التكرار في «مدارس الضاحية الأهلية للبنات»: تعريفان مختلفان؛ «الابتدائية» (528b3c3a…) و«المتوسطة» (9ff59038…) أُنشئا في 1 ديسمبر 07:45 بلا صفوف، بجانب «المرحلة الابتدائية» (6 صفوف) و«المرحلة المتوسطة» (3 صفوف، 10 شعب تاريخية). ربطتهما لقطة التخصيص الأولى (08:16) بكل أعوام المدرسة لأنها شملت كل المراحل المتاحة. لم يُد��ج أو يُحذف شيء تلقائيًا.
+- سبب التكرار في «مدارس الضاحية الأهلية للبنات»: تعريفان مختلفان؛ «الابتدائية» (528b3c3a…) و«المتوسطة» (9ff59038…) أُنشئا في 1 ديسمبر 07:45 بلا صفوف، بجانب «المرحلة الابتدائية» (6 صفوف) و«المرحلة المتوسطة» (3 صفوف، 10 شعب تاريخية). ربطتهما لقطة التخصيص الأولى (08:16) بكل أعوام المدرسة لأنها شملت كل المراحل المتاحة. لم يُدمج أو يُحذف شيء تلقائيًا.
 - الهيكل: 14/14 (رفض إزالة مرحلة تضم 6 صفوف، ورفض صف مرتبط بشعبة واحدة، ورفض التكرار المتشابه، وتصحيح الاسم بنفس المعرّف، وإزالة العناصر الفارغة مع بقاء التعريف، وحصر تصحيح الاسم المشترك في العام المحدد، ونافذة رياض الأطفال في «أجيال المعالي» تعرض KG1–KG3 فقط، ورفض مرحلة أو صف من مدرسة أخرى عند الإضافة والتعديل، ورفض غير مدير النظام).
 - المالية: حُفظت رسوم دراسية ورسوم نقل وخصم تجريبي في مدرستين × عامين (4/4)، وأعاد مصدر العرض المدرسي (sf_setup) القيم نفسها. بعد تغيير سعر مرتبط بـ15 مستحقًا سابقًا لم تتغير المبالغ (2400)، وبقيت 5 سندات قبض بمجموع 6400 كما هي.
 - لم يُتحقق: رحلات المتصفح بحساب مسجّل واللقطات، لأن قاعدة البيانات مدارة من المستخدم ولا تسمح بإنشاء جلسة اختبار.

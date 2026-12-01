@@ -97,7 +97,7 @@ try {
   const x1 = await owner2.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "gate", _action: "operate", _effect: "grant", _scope: "org", _reason: "خارجي" });
   const x2 = await owner.c.rpc("perm_assign", { _org: org, _user: t.id, _role: tpl("وكيل").id, _assign: true, _school_ids: [X], _limit: null, _reason: "x" });
   check("15 other org owner refused; foreign branch refused", !!x1.error && !!x2.error);
-  const bad1 = await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "��يئ", _description: null, _grants: [{ section: "gate", action: "operate", scope: "own" }], _reason: "x" });
+  const bad1 = await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "سيئ", _description: null, _grants: [{ section: "gate", action: "operate", scope: "own" }], _reason: "x" });
   const bad2 = await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "سيئ2", _description: null, _grants: [{ section: "academic", action: "edit", scope: "org" }], _reason: "x" });
   check("16 invalid scope or non-delegable section rejected", !!bad1.error && !!bad2.error);
   const pa = await t.c.rpc("_perm_allows_user", { _school: A, _uid: sec.id, _section: "gate", _action: "scan" });

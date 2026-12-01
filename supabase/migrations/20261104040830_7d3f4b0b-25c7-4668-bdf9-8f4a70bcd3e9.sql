@@ -456,7 +456,7 @@ begin
     if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أُلغي الطلب', 'cancel'); end if;
 
   elsif _action = 'cost' then
-    if not (is_exec or is_follow) then raise exception 'غير مصرح' using errcode='42501'; end if;
+    if not (is_exec or is_follow) then raise exception 'غير مص��ح' using errcode='42501'; end if;
     update mt_requests set est_cost=nullif(_data->>'est_cost','')::numeric, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'cost','internal',body,jsonb_build_object('est_cost',r.est_cost),jsonb_build_object('est_cost',n.est_cost));
   else

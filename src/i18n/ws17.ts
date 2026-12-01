@@ -64,7 +64,7 @@ const ar: Dict = {
   "hr.adm.state.unmatched": "رقم غير مطابق",
   "hr.adm.state.withdrawn": "مسحوب من الجسر",
   "hr.adm.suggest": "اقتراح: {name} ({no})",
-  "hr.adm.sync.base_url_not_https": "عنوان الجسر يجب أن يكون HTTPS.",
+  "hr.adm.sync.base_url_not_https": "عن��ان الجسر يجب أن يكون HTTPS.",
   "hr.adm.sync.forbidden": "غير مصرح.",
   "hr.adm.sync.health_org_mismatch": "الجسر أعاد مؤسسة مختلفة عن المربوطة؛ أُوقفت المزامنة.",
   "hr.adm.sync.not_configured": "لم تُجهَّز مفاتيح القراءة لهذه المؤسسة على خادم ركاز بعد.",
