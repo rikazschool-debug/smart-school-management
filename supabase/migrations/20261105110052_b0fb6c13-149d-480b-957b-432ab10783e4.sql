@@ -393,7 +393,7 @@ end $$;
 
 create or replace function public.hr_advance_list(_org uuid, _f jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _hr_mn_any(_org,'view') then raise exception 'غي�� مصرح'; end if;
+  if not _hr_mn_any(_org,'view') then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(_hr_adv_row(a,false) order by a.requested_at desc) from hr_advances a join hr_employees e on e.id=a.employee_id
     where a.org_id=_org and _hr_mn_ok(a.employee_id,'view')
       and (nullif(_f->>'status','') is null or a.status=_f->>'status')
