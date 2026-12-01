@@ -19,7 +19,7 @@ it("saves selected student, presentation mode, questions and models atomically w
   fireEvent.change(screen.getByLabelText("وقت النهاية"), { target: { value: "2027-01-01T12:00" } });
   fireEvent.click(screen.getByRole("button", { name: /الاستهداف/ }));
   await waitFor(() => expect(screen.getByLabelText("المقرر والشعبة").querySelectorAll("option")).toHaveLength(2));
-  fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
+  fireEvent.change(screen.getByLabelText("المقر�� والشعبة"), { target: { value: "course" } });
   fireEvent.click(screen.getByLabelText("طلاب محددون"));
   await screen.findByLabelText("تحديد طالب اختبار"); fireEvent.click(screen.getByLabelText("تحديد طالب اختبار"));
   fireEvent.click(screen.getByRole("button", { name: /الأسئلة والنماذج/ }));

@@ -533,7 +533,7 @@ export function CrudTable({
                     return (
                       <button key={t.id} type="button" aria-pressed={on} onClick={() => void setTag(editing["id"], t.id, !on)}
                         className={`rounded-full border-2 ${on ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}>
-                        <TagChip t={{ name: (on ? "✓ " : "+ ") + t.name, color: t.color }} />
+                        <TagChip t={{ name: (on ? "�� " : "+ ") + t.name, color: t.color }} />
                       </button>
                     );
                   })}

@@ -44,7 +44,7 @@ async function main() {
     const a = await owner.c.rpc("invite_member", { _email: u.email, _school: S, _role: r }); if (a.error) throw a.error;
     const b = await u.c.rpc("accept_my_invitations"); if (b.error) throw b.error;
   }
-  const S2r = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة أخرى" } as any);
+  const S2r = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة أ��رى" } as any);
   const S2 = (await owner.c.from("schools").select("id").eq("org_id", org).neq("id", S).maybeSingle()).data?.id;
   if (S2) { await owner.c.rpc("invite_member", { _email: other.email, _school: S2, _role: "principal" }); await other.c.rpc("accept_my_invitations"); }
   const ins = async (tb: string, v: any) => { const r = await acadClient(tb, admin, owner.c).from(tb).insert(await acadRow(owner.c, tb, { school_id: S, ...v })).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };

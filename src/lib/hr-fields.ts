@@ -104,7 +104,7 @@ export type DateRes = { ok: true; date: string; cal: Cal } | { ok: false; err: s
 export function parseDate(v: unknown, allowHijri: boolean): DateRes {
   if (v == null || String(v).trim() === "") return { ok: true, date: "", cal: null };
   if (typeof v === "number") {
-    if (v < 1 || v > 80000) return { ok: false, err: "رقم تاريخ غير صالح" };
+    if (v < 1 || v > 80000) return { ok: false, err: "رقم تاريخ غير صال��" };
     const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000);
     return { ok: true, date: d.toISOString().slice(0, 10), cal: "gregorian" };
   }

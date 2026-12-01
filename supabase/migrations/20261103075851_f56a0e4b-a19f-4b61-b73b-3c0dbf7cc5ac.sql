@@ -110,7 +110,7 @@ declare names text[] := array['الأحد','الاثنين','الثلاثاء','
   if (_org is null and not is_platform_admin()) or (_org is not null and not is_org_owner(_org)) then raise exception 'الإعدادات لمالك المؤسسة (أو المنصة)'; end if;
   if _reopen is null or _reopen < 0 or _reopen > 90 then raise exception 'مهلة إعادة الفتح بين 0 و90 يومًا'; end if;
   if _days is null or cardinality(_days)=0 or exists(select 1 from unnest(_days) d where d not between 0 and 6) then raise exception 'اختر أيام العمل'; end if;
-  if _start is null or _end is null or _start >= _end then raise exception 'وقت نهاية الدوام بعد ��دايته'; end if;
+  if _start is null or _end is null or _start >= _end then raise exception 'وقت نهاية الدوام بعد بدايته'; end if;
   foreach k in array array['urgent','high','normal','low'] loop
     if coalesce((_sla->k->>'response')::numeric, -1) <= 0 or coalesce((_sla->k->>'resolve')::numeric, -1) <= 0
       or (_sla->k->>'response')::numeric > (_sla->k->>'resolve')::numeric or (_sla->k->>'resolve')::numeric > 1000 then

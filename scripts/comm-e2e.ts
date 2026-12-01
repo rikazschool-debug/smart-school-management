@@ -321,7 +321,7 @@ const r1b = s1st.data?.find((x: any) => x.user_id === t1.id);
 check("15 ack stores version and time", ack.data === 1 && r1b?.acked_version === 1 && !!r1b?.acked_at, r1b);
 const ackG = await g1.c.rpc("ack_circular", { _id: circ.data });
 check("non-recipient cannot ack", !!ackG.error);
-// 16 new teacher joins later → not a recipient
+// 16 new teacher joins later �� not a recipient
 const t4 = await user("t4");
 await ins("teachers", { full_name: "أ. جديد", email: t4.email });
 await join(t4, "teacher");

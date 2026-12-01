@@ -200,7 +200,7 @@ BEGIN
   target := public._idl_phone(NEW.phone);
   IF previous IS NOT DISTINCT FROM target THEN RETURN NEW; END IF;
   IF target IS NULL THEN
-    RAISE EXCEPTION 'جو��ل سعودي صحيح مطلوب لتغيير رقم الدخول' USING ERRCODE='22023';
+    RAISE EXCEPTION 'جوال سعودي صحيح مطلوب لتغيير رقم الدخول' USING ERRCODE='22023';
   END IF;
   IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN
     RAISE EXCEPTION 'لا يمكن تغيير ارتباط الحساب مع تغيير الجوال' USING ERRCODE='22023';

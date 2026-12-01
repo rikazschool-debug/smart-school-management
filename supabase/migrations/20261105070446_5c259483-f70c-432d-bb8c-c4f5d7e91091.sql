@@ -545,7 +545,7 @@ create or replace function public.hr_att_emp_days(_emp uuid, _from date, _to dat
 declare e hr_employees;
 begin
   select * into e from hr_employees where id=_emp; if not found then raise exception 'غير موجود أو غير مصرح'; end if;
-  if not (_hr_at_ok(_emp,'view') or _hr_lv_self(_emp)) then raise exception 'غير موجود أو غير مص��ح'; end if;
+  if not (_hr_at_ok(_emp,'view') or _hr_lv_self(_emp)) then raise exception 'غير موجود أو غير مصرح'; end if;
   if _from is null or _to is null or _to < _from or _to - _from > 62 then raise exception 'اختر مدة لا تتجاوز شهرين'; end if;
   perform _hr_at_range(_emp, _from, _to);
   return jsonb_build_object('employee',_hr_at_emp_json(e),

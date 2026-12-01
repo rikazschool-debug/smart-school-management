@@ -1075,7 +1075,7 @@ declare a evt_applications; i evt_items; chk jsonb; b jsonb; begin
   b := chk->'bind';
   begin
     update evt_applications set answers=chk->'answers', participant_name=coalesce(b->>'name', participant_name), phone=coalesce(b->>'phone', phone), email=b->>'email',
-      birth_date=(b->>'birth_date')::date, guardian_name=b->>'guardian_name', status='review', applicant_message='استلمنا البيا��ات المستكملة وطلبك قيد المراجعة.', rev=rev+1, updated_at=now()
+      birth_date=(b->>'birth_date')::date, guardian_name=b->>'guardian_name', status='review', applicant_message='استلمنا البيانات المستكملة وطلبك قيد المراجعة.', rev=rev+1, updated_at=now()
     where id=a.id returning * into a;
   exception when unique_violation then return jsonb_build_object('error', 'duplicate'); end;
   insert into evt_log(item_id, app_id, action, details) values (i.id, a.id, 'complete_info', '{}');

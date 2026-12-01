@@ -31,7 +31,7 @@ export function statementLines(fins: R[], f: { term?: number | undefined; kind?:
       const paid = allocs.filter((a) => after(a, c["created_at"])).reduce((s, a) => s + num(a["amount"]), 0);
       if (paid) raw.push({ date: String(c["paid_at"] ?? c["created_at"] ?? ""), at: String(c["created_at"] ?? ""), student: name, text: `سداد${c["ref"] ? ` (${String(c["ref"])})` : ""}`, debit: 0, credit: paid });
       const back = c["status"] === "reversed" ? allocs.filter((a) => after(a, c["updated_at"] ?? c["created_at"])).reduce((s, a) => s + num(a["amount"]), 0) : 0;
-      if (back) raw.push({ date: String(c["updated_at"] ?? c["created_at"] ?? ""), at: String(c["updated_at"] ?? c["created_at"] ?? ""), student: name, text: "إلغاء ��داد", debit: back, credit: 0 });
+      if (back) raw.push({ date: String(c["updated_at"] ?? c["created_at"] ?? ""), at: String(c["updated_at"] ?? c["created_at"] ?? ""), student: name, text: "إلغاء سداد", debit: back, credit: 0 });
     }
   }
   // Same day: charges before discounts/payments, so a date-only payment never sorts ahead of that day's fee.
