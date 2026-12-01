@@ -86,7 +86,7 @@ revoke execute on function public.att_search_students(uuid,text) from public, an
 create or replace function public.checkin_student(_school uuid, _student uuid) returns jsonb language plpgsql security definer set search_path=public as $$
 declare tok text; res jsonb;
 begin
-  if not public.att_gate(_school) then raise exception 'غير مصرح بتسجيل الحضور'; end if;
+  if not public.att_gate(_school) then raise exception 'غ��ر مصرح بتسجيل الحضور'; end if;
   select token into tok from student_cards where student_id=_student and school_id=_school and status='active' limit 1;
   if tok is null then
     return jsonb_build_object('result','rejected','message','لا توجد بطاقة نشطة لهذا الطالب — استخدم التسجيل اليدوي الاستثنائي','student_id',_student);

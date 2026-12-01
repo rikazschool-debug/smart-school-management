@@ -24,7 +24,7 @@ async def main():
         await p.get_by_role("button", name="تغطية أقسام المنصة").click(); await p.wait_for_timeout(1200)
         txt = await p.locator("main").inner_text()
         check("2 coverage view shows partial coverage + withheld parts", "مغطى جزئيًا" in txt and "محجوب:" in txt, txt[:300])
-        await p.get_by_text("مغطى جزئيًا").first.scroll_into_view_if_needed()
+        await p.get_by_text("مغطى جز��يًا").first.scroll_into_view_if_needed()
         await p.screenshot(path=f"{D}/2_coverage.png")
         await p.goto("http://localhost:8080/app/integrations?tab=keys", wait_until="domcontentloaded"); await p.wait_for_timeout(5000)
         await p.get_by_role("button", name="مفتاح جديد").click(); await p.wait_for_timeout(1500)

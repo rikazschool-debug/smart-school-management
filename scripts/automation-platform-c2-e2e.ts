@@ -98,7 +98,7 @@ try {
   const oT = await opt(pr.c, "title");
   check("delegated to A: title options exclude branch B titles", !JSON.stringify(oT.data ?? []).includes("مسمى فرع ب"), oT.data);
   check("delegated: still cannot set responsibilities (owner only)", denied(await pr.c.rpc("school_resp_set", { _school: A, _kind: "accountant", _user: te.id })));
-  const bad1 = await pr.c.rpc("au_rule_save", { _org: org, _id: null, _name: "تجاوز", _event: "adm.task.overdue", _schools: [A], _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "notify", title: "تجاوز", groups: [{ by: "person", users: [bstaff.id] }] }] } });
+  const bad1 = await pr.c.rpc("au_rule_save", { _org: org, _id: null, _name: "��جاوز", _event: "adm.task.overdue", _schools: [A], _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "notify", title: "تجاوز", groups: [{ by: "person", users: [bstaff.id] }] }] } });
   check("delegated to A: rule naming a branch B person rejected", !!bad1.error, bad1.data);
   const dlId = (await admin.from("au_delegations").select("id").eq("user_id", pr.id).is("revoked_at", null).single()).data!.id;
   await admin.from("au_delegations").update({ ends_at: new Date(Date.now() - 60e3).toISOString(), starts_at: new Date(Date.now() - 7200e3).toISOString() }).eq("id", dlId);

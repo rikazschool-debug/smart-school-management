@@ -34,7 +34,7 @@ select jsonb_agg(case
     else c || jsonb_build_object('excluded', o.note) end order by a.ord)
 from jsonb_array_elements(public._api_coverage_v2()) with ordinality a(c, ord)
 left join (values
-  ('admin_forms', '["admin_forms"]'::jsonb, 'مسودات النما��ج والمؤرشفة والمستلم الداخلي'),
+  ('admin_forms', '["admin_forms"]'::jsonb, 'مسودات النماذج والمؤرشفة والمستلم الداخلي'),
   ('admin_requests', '["admin_requests"]', 'إجابات الطلبات والمرفقات وملاحظات المعالجة والمسودات'),
   ('duty_setup', '["duty_posts"]', 'إعدادات الاستثناء والتوزيع الآلي'),
   ('duty_rosters', '["duty_rosters","duty_assignments"]', 'المسودات وتقرير التوزيع وأسباب الإلغاء وملاحظات التنفيذ والمناوبات السريعة'),

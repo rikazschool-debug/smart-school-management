@@ -141,7 +141,7 @@ export const askSanad = createServerFn({ method: "POST" })
       pick("درجات الواجبات", sb.from("homework_grades").select("homework_id,score,status").limit(100)),
       pick("الحضور (آخر الأيام)", sb.from("attendance_days").select("date,status,late_minutes").order("date", { ascending: false }).limit(60)),
     ] : [
-      pick("المعلمون", sc(sb.from("teachers").select("display_name,full_name,specialization,status", { count: "exact" }).limit(60))),
+      pick("ال��علمون", sc(sb.from("teachers").select("display_name,full_name,specialization,status", { count: "exact" }).limit(60))),
       pick("الطلاب", sc(sb.from("students").select("id,display_name,full_name,status", { count: "exact" }).limit(60))),
       pick("أولياء الأمور", sc(sb.from("guardians").select("display_name,full_name", { count: "exact" }).limit(40))),
       pick("الشعب", sc(sb.from("sections").select("id,name,capacity", { count: "exact" }).limit(60))),

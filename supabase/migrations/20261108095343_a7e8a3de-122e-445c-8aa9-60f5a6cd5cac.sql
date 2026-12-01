@@ -907,7 +907,7 @@ create or replace function public.evt_consents(_item uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$
 declare i evt_items; begin
   select * into i from evt_items where id=_item;
-  if i.id is null or i.kind <> 'trip' or not _evt_ok(_item, 'consents') then raise exception 'ليست لديك صلاحية متابعة الموافقات' using errcode='42501'; end if;
+  if i.id is null or i.kind <> 'trip' or not _evt_ok(_item, 'consents') then raise exception 'ليست لديك ص��احية متابعة الموافقات' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('student_id', st.id, 'student', st.full_name,
       'section', (select sc.name from enrollments e join sections sc on sc.id=e.section_id where e.student_id=st.id and e.status='active' and e.school_id=i.school_id limit 1),
       'decision', c.decision, 'at', c.decided_at, 'by', case when c.guardian_user is not null then _evt_name(c.guardian_user) end,

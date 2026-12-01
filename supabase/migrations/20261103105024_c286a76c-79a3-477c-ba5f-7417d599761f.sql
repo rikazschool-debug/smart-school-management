@@ -476,7 +476,7 @@ begin
   update pc_requests set status='done', done_by=me, done_at=now(), move_id=mid, rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(r.org_id, 'request', _id, 'topup_paid', jsonb_build_object('status','approved'), jsonb_build_object('status','done','move',mid), _note);
   perform _pc_log(r.org_id, 'custody', c.id, 'topup', null, jsonb_build_object('move', mid, 'amount', r.amount, 'request', _id), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'صُرف تعزيز عهدتك ��� أكّد الاستلام', c.ref || ' — ' || r.amount || ' ريال', 'pc-t-paid:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'صُرف تعزيز عهدتك — أكّد الاستلام', c.ref || ' — ' || r.amount || ' ريال', 'pc-t-paid:' || mid);
   return mid;
 end $$;
 
@@ -543,7 +543,7 @@ begin
   if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العهدة غير موجودة'; end if;
   if not section_enabled(a.org_id, 'finance') or not _pc_ok(a.org_id, me, 'approve', a.school_id, null, null) then raise exception 'الترحيل يحتاج معتمدًا مخوّلًا' using errcode='42501'; end if;
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
-  if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;
+  if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ ��لنقل لشخص آخر استخدم طلب النقل'; end if;
   if a.status not in ('disbursed','settling') then raise exception 'العهدة المرحَّل منها ليست مفتوحة'; end if;
   if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;

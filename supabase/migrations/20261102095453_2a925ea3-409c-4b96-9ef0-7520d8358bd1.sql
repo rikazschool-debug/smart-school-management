@@ -102,7 +102,7 @@ create or replace function public._adm_dept(_school uuid, _dept uuid) returns bo
   select _dept is not null and has_school_role(_school, array['dept_head']::app_role[]) and _dept in (select my_dept_ids())
 $$;
 create or replace function public._adm_name(_user uuid) returns text language sql stable security definer set search_path=public as $$
-  select coalesce((select full_name from profiles where id=_user), '—')
+  select coalesce((select full_name from profiles where id=_user), '��')
 $$;
 create or replace function public.adm_can_read_task(_id uuid) returns boolean language sql stable security definer set search_path=public as $$
   select exists(select 1 from adm_tasks t where t.id=_id and (t.assignee=auth.uid() or t.assigner=auth.uid() or auth.uid() = any(t.participants)
