@@ -16,7 +16,7 @@ it("counts each employee once, with support staff and unmatched categories in أ
 
 it.each([
   ["department", "الإدارة", "المالية", "شؤون الطلاب"],
-  ["job_title", "منسق", "مدير", "وكيل"],
+  ["job_title", "م��سق", "مدير", "وكيل"],
   ["assignment_note", "مكتب التنسيق", "إشراف الفصول", "تنظيم الأنشطة"],
   ["account", "linked", "inactive", "none"],
 ] satisfies [StaffFilterKey, string, string, string][])("matches either selected value in %s", (key, first, second, excluded) => {

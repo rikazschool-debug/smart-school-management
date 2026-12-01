@@ -27,7 +27,7 @@ const orgs: string[] = [];
 const grp = (c: any, org: string, school: string | null, title: string) => c.rpc("create_group", { _org: org, _school: school, _title: title, _description: null, _group_type: "custom", _membership_mode: "manual", _department: null, _post_policy: "all", _allow_attachments: true, _history_policy: "from_join", _expires_at: null, _year: null, _members: [], _moderators: [] });
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), pr = await user("pr"), vp = await user("vp"), t1 = await user("t1"), t2 = await user("t2"), s1 = await user("s1"), s2 = await user("s2"), g1 = await user("g1");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ��دوار", _school_name: "فرع" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة أدوار", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع آخر" })).data; orgs.push(org2);
   const S2 = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(S2);

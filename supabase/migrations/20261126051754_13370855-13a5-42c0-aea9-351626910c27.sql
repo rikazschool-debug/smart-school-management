@@ -17,7 +17,7 @@ update public.au_sections set status='excluded', reason=r from (values
  ('people_identity','هويات الدخول حساسة؛ لا أتمتة'),('accounting_info','المحاسبة العامة في وافق؛ لا تعديل أرصدة'),('hr_payroll','الرواتب تمر بمراحل اعتماد بشرية'),
  ('hr_money','قرارات مالية للموظفين؛ لا أتمتة'),('academic_years','إعداد أكاديمي ثابت'),('academic_terms','إعداد أكاديمي ثابت'),('academic_stages','إعداد أكاديمي ثابت'),
  ('academic_grades','إعداد أكاديمي ثابت'),('academic_sections','إعداد أكاديمي ثابت'),('academic_departments','إعداد أكاديمي ثابت'),('academic_subjects','إعداد أكاديمي ثابت'),
- ('academic_scopes','نطاقات صلاحيات؛ لا أتمتة'),('schedule_day','إعداد ثابت'),('schedule_rooms','إعداد ثابت'),('schedule_requirements','إعداد ثابت'),('schedule_loads','إعداد ثابت'),
+ ('academic_scopes','نطاقات صلاحيات؛ لا أتمتة'),('schedule_day','إعداد ثابت'),('schedule_rooms','إعداد ثابت'),('schedule_requirements','إعداد ثاب��'),('schedule_loads','إعداد ثابت'),
  ('schedule_availability','إعداد ثابت'),('schedule_sub_policy','سياسة ثابتة'),('ev_forms','إعداد نماذج'),('evt_forms','إعداد نماذج'),('chat_settings','إعدادات'),
  ('personal_info','إعدادات شخصية'),('co_library_info','محتوى بلا أحداث تشغيلية'),('co_community_info','محتوى بلا أحداث تشغيلية'),('school_map','بيانات مرجعية'),
  ('people','وسوم وملاحظات شخصية حساسة'),('hr_reports','طباعة فقط'),('ev_summary','مؤشرات قراءة فقط'),('results_info','أرشيف للقراءة فقط'),('transport_info','التتبع مؤجل حسب النطاق'),
@@ -144,7 +144,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('update_record','تحديث سجل تشغيلي',false,'data change','RPCs القسم','{}','{}','high',true,null,null,'registered','حالة بحالة'),
  ('finance_write','تعديل أرصدة أو اعتماد سداد',false,'money','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: لا تعديل أرصدة أو اعتماد سداد'),
  ('delete_record','حذف سجلات',false,'delete','—','{}','{}','critical',true,null,null,'forbidden','ممنوع'),
- ('grant_permission','منح صلاحيات',false,'permissions','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: الصلاحيات ل��مالك فقط');
+ ('grant_permission','منح صلاحيات',false,'permissions','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: الصلاحيات للمالك فقط');
 create table public.au_recipients (code text primary key, label text not null, resolver text not null, available boolean not null default false);
 insert into public.au_recipients values
  ('assigner','مُسنِد التكليف','payload.assigner + _adm_staff',true),('assignee','المكلَّف بالمهمة','payload.assignee + _adm_staff',true),

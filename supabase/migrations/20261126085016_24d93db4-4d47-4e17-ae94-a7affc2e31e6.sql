@@ -61,7 +61,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.student_accounts','overdue','المتأخرات','number',null,'المتبقي مما تجاوز موعده',null,'SAR','{agg,family}'),
  ('ds.student_accounts','previous_balance','الرصيد السابق (المرحّل)','number',null,'sf_carries debit + _sf_balance',null,'SAR','{agg,family}'),
  ('ds.student_accounts','total_with_previous','الإجمالي مع الرصيد السابق','number',null,'remaining + previous',null,'SAR','{agg,family}'),
- ('ds.student_accounts','credit','الرصيد الدائن','number',null,'_sf_balance.credit',null,'SAR','{agg}'),
+ ('ds.student_accounts','credit','��لرصيد الدائن','number',null,'_sf_balance.credit',null,'SAR','{agg}'),
  ('ds.student_accounts','paid_pct','نسبة السداد','percent',null,'paid / net',null,null,'{agg}'),
  ('ds.student_accounts','next_due','تاريخ الاستحقاق القادم','date',null,'sf_obligations.due_date',null,null,'{family}'),
  ('ds.student_accounts','days_overdue','مدة التأخير (أيام)','number',null,'اليوم - أقدم استحقاق متأخر',null,'days','{agg}'),
@@ -211,7 +211,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' = 'org_documents' then 'مرتبط عبر «وثائق المجموعة والمدارس»'
   when c->>'key' = 'attendance' then 'مرتبط عبر «غياب الطلاب»'
   when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني والمركبات»'
-  when c->>'key' = 'admin_tasks' then 'مرتبط عبر «التكليفات الإدا��ية»'
+  when c->>'key' = 'admin_tasks' then 'مرتبط عبر «التكليفات الإدارية»'
   when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'
   when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'

@@ -1,4 +1,4 @@
-// ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
+// ws/17 (HR batch A): ق��موس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
 // العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
@@ -711,7 +711,7 @@ const ar: Dict = {
   "hr.home.enableBtn": "تفعيل الوصول",
   "hr.home.endDateLbl": "تاريخ انتهاء الخدمة",
   "hr.home.endNote": "إنهاء الخدمة لا يوقف حساب الدخول تلقائيًا؛ يصل تنبيه للمالك لمراجعة الحساب والعضويات.",
-  "hr.home.expTitle": "ق��ئمة الموظفين",
+  "hr.home.expTitle": "قائمة الموظفين",
   "hr.home.fileAria": "ملف {name}",
   "hr.home.filesTitle": "ملفات الموظفين",
   "hr.home.filterAllSchools": "كل المدارس المصرح بها",
@@ -909,7 +909,7 @@ const ar: Dict = {
   "hr.imp.st.new": "جاهز للإضافة",
   "hr.imp.st.ok": "أُضيف",
   "hr.imp.st.review": "يحتاج مراجعة",
-  "hr.imp.st.same": "م��تمل — يُتخطى",
+  "hr.imp.st.same": "مكتمل — يُتخطى",
   "hr.imp.summary": "أُضيف {ok} · استُكمل {filled} · تُخطي {skipped} · رُفض {rejected} · للمراجعة {review}",
   "hr.imp.summaryAria": "ملخص المعاينة",
   "hr.imp.template": "تنزيل القالب",
@@ -1142,7 +1142,7 @@ const ar: Dict = {
   "hr.lv.polCalDays": "تُحتسب الأيام التقويمية",
   "hr.lv.polMax": "حد الطلب {n} يوم",
   "hr.lv.polNegative": "يسمح بالسالب",
-  "hr.lv.polNoBalance": "لا يُخصم من ر��يد",
+  "hr.lv.polNoBalance": "لا يُخصم من رصيد",
   "hr.lv.polSaved": "حُفظت نسخة السياسة",
   "hr.lv.polWorkDays": "تُحتسب أيام العمل",
   "hr.lv.policyNote": "لا يملأ النظام أي قيمة افتراضية. كل حفظ نسخة جديدة بتاريخ سريان، والنسخة السابقة تُغلق في اليوم السابق ولا تُعدّل.",

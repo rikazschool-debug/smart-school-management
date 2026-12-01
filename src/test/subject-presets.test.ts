@@ -11,7 +11,7 @@ it.each(["رابع", "خامس", "سادس"])("upper primary %s has eleven suppl
   expect(subjectPresets("الابتدائية", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي"]);
 });
 it.each(["أول", "ثاني", "ثالث"])("middle %s adds critical thinking only for third grade", grade => {
-  expect(subjectPresets("المتوسطة", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي", ...(grade === "ثالث" ? ["التف��ير الناقد"] : [])]);
+  expect(subjectPresets("المتوسطة", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي", ...(grade === "ثالث" ? ["التفكير الناقد"] : [])]);
 });
 it("first secondary has the fifteen supplied common-year subjects", () => {
   expect(subjectPresets("الثانوية", "أول")).toEqual(["قرآن وتفسير", "الرياضيات", "اللغة الإنجليزية", "التقنية الرقمية", "الأحياء", "الكيمياء", "الكفايات اللغوية (اللغة العربية)", "التفكير الناقد", "التربية الصحية", "الحديث", "المعرفة المالية", "دراسات اجتماعية", "التربية المهنية", "الفيزياء", "علم البيئة"]);
@@ -29,7 +29,7 @@ it("returns nothing for invalid grade subjects", () => {
 import { presetKeys, subjectPresetsFor } from "@/lib/subject-presets";
 it("maps a school's own stage and grade names to the course presets", () => {
   expect(presetKeys("المرحلة الابتدائية", "اول ابتدائي ")).toEqual({ stage: "الابتدائية", grade: "أول" });
-  expect(presetKeys("المتوسطة", "الثالث المتوسط")).toEqual({ stage: "المتوسطة", grade: "ثالث" });
+  expect(presetKeys("المتو��طة", "الثالث المتوسط")).toEqual({ stage: "المتوسطة", grade: "ثالث" });
   expect(presetKeys("رياض الأطفال", "KG2")).toEqual({ stage: "رياض الأطفال", grade: "KG2" });
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).toContain("الحلقة");
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الفيزياء");

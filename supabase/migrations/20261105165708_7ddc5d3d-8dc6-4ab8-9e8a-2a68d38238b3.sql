@@ -32,7 +32,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R11","title":"حضور الجوال","sec":"hr_attendance","source":"البصمات الخام (جوال)","filters":["school","from","to"],"rule":"المسافة والدقة لمن يملك إعدادات الحضور فقط"},
  {"key":"R12","title":"حضور البصمة","sec":"hr_attendance","source":"البصمات الخام (جهاز) والنتيجة اليومية","filters":["school","from","to"],"rule":"الخام مقابل النتيجة"},
  {"key":"R13","title":"الإجازات","sec":"hr_leave","source":"طلبات الإجازة","filters":["school","from","to","status"],"rule":"الحالة والمدة"},
- {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوجد في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},
+ {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوج�� في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},
  {"key":"R15","title":"الصرف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},
  {"key":"R16","title":"تغيير الورديات","sec":"hr_attendance","source":"إسناد الورديات","filters":["school","from","to"],"rule":"السريان والوردية والمدرسة"},
  {"key":"R17","title":"الحركة الإدارية (القرارات)","sec":"hr_money","source":"القرارات المالية والإدارية","filters":["school","status"],"rule":"لمن يملك صلاحية القرارات فقط"},
@@ -196,7 +196,7 @@ begin
       into rows, tot from hr_advances a join hr_employees e on e.id=a.employee_id cross join lateral (select coalesce(sum(m.amount),0) pd from hr_advance_moves m where m.advance_id=a.id and m.kind='installment') x
       where a.org_id=_org and _hr_mn_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or a.status=st);
   when 'R29' then
-    cols := '["الموظف","النوع","التابع","الوثي��ة","الفئة","من","إلى","الحالة","هوية التابع","رقم العضوية"]';
+    cols := '["الموظف","النوع","التابع","الوثيقة","الفئة","من","إلى","الحالة","هوية التابع","رقم العضوية"]';
     select coalesce(jsonb_agg(jsonb_build_array(j->>'employee',j->>'kind',j->>'dep_name',j->>'policy_no',j->>'class',j->>'start_date',j->>'end_date',j->>'status',j->>'dep_national_id',j->>'member_no') order by j->>'employee'),'[]') into rows
       from (select _hr_in_member_json(m, _hr_in_ok(_hr_emp_school(m.employee_id),'sensitive')) j from hr_in_members m where m.org_id=_org and _hr_in_ok(_hr_emp_school(m.employee_id),'view')) z
       where st is null or j->>'status'=st;

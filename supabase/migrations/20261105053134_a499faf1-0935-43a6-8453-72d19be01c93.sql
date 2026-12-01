@@ -291,7 +291,7 @@ end $$;
 create or replace function public.hr_leave_workdays_save(_org uuid, _days int[]) returns void language plpgsql security definer set search_path=public as $$
 declare old int[]; clean int[];
 begin
-  if auth.uid() is null or not _hrs_org(_org,'hr_leave','settings') then raise exception 'غير مصرح'; end if;
+  if auth.uid() is null or not _hrs_org(_org,'hr_leave','settings') then raise exception 'غي�� مصرح'; end if;
   select array_agg(distinct d order by d) into clean from unnest(coalesce(_days,'{}')) d where d between 0 and 6;
   if clean is null or cardinality(clean)=0 then raise exception 'اختر يوم عمل واحدًا على الأقل'; end if;
   select work_days into old from hr_leave_settings where org_id=_org;

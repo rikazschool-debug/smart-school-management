@@ -239,7 +239,7 @@ declare sch uuid := coalesce((select school_id from grade_periods where id=_id),
 begin
   if not public._gb_admin(sch) then raise exception 'إعداد فترات الرصد لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_d->>'name'),'')='' or es is null or ee is null then raise exception 'الاسم وبداية الرصد ونهايته مطلوبة'; end if;
-  if ee < es then raise exception 'نهاية ال��صد قبل بدايته'; end if;
+  if ee < es then raise exception 'نهاية الرصد قبل بدايته'; end if;
   if _id is null then
     insert into grade_periods(school_id, year_id, term_id, name, entry_start, entry_end, submit_by, review_by, approve_by, publish_by, created_by)
     values (sch, (_d->>'year_id')::uuid, nullif(_d->>'term_id','')::uuid, _d->>'name', es, ee, nullif(_d->>'submit_by','')::date, nullif(_d->>'review_by','')::date,

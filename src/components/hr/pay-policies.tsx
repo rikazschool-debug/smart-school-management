@@ -92,7 +92,7 @@ export function PayPolicies({ org }: { org: string }) {
             <div><Label htmlFor="pp-er">{tr("pp.17")}</Label><Input id="pp-er" inputMode="decimal" dir="ltr" value={P("employee_rate")} onChange={(e) => setP("employee_rate", e.target.value)} /></div>
             <div><Label htmlFor="pp-yr">{tr("pp.18")}</Label><Input id="pp-yr" inputMode="decimal" dir="ltr" value={P("employer_rate")} onChange={(e) => setP("employer_rate", e.target.value)} /></div>
             <div><Label htmlFor="pp-cap">{tr("pp.19")}</Label><Input id="pp-cap" inputMode="decimal" dir="ltr" value={P("cap")} onChange={(e) => setP("cap", e.target.value)} /></div>
-            <div className="sm:col-span-2"><Label htmlFor="pp-nat">{tr("pp.20")}</Label><Input id="pp-nat" value={(P("nationalities") || []).join?.(tr("pp.49")) ?? P("nationalities")} onChange={(e) => setP("nationalities", e.target.value.split(/[،,]/).map((x) => x.trim()).filter(Boolean))} /></div>
+            <div className="sm:col-span-2"><Label htmlFor="pp-nat">{tr("pp.20")}</Label><Input id="pp-nat" value={(P("nationalities") || []).join?.(tr("pp.49")) ?? P("nationalities")} onChange={(e) => setP("nationalities", e.target.value.split(/[��,]/).map((x) => x.trim()).filter(Boolean))} /></div>
           </>}
           {edit.topic === "overtime" && <>
             <div><Label htmlFor="pp-md">{tr("pp.21")}</Label><Input id="pp-md" inputMode="numeric" dir="ltr" value={P("month_days")} onChange={(e) => setP("month_days", e.target.value)} /></div>

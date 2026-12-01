@@ -271,7 +271,7 @@ begin
       end if;
     end if;
     if p_gosi.id is null then
-      blk := blk || jsonb_build_array(jsonb_build_object('code','gosi_policy','msg','معلّق: لم تُضبط سياسة التأمينات الاجتماعية (أو تُعلن غير منطبقة)'));
+      blk := blk || jsonb_build_array(jsonb_build_object('code','gosi_policy','msg','معلّق: لم تُضبط سياسة التأمينات الاجتماعية (أو تُ��لن غير منطبقة)'));
     elsif p_gosi.status = 'set' and (jsonb_array_length(p_gosi.params->'nationalities') = 0 or e.nationality in (select jsonb_array_elements_text(p_gosi.params->'nationalities'))) then
       base := round((case when p_gosi.params->>'base' = 'basic' then basic else allm end) * fac, 2);
       if nullif(p_gosi.params->>'cap','') is not null then base := least(base, (p_gosi.params->>'cap')::numeric); end if;

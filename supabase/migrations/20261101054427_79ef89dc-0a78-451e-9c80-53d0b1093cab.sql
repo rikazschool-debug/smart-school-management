@@ -3,7 +3,7 @@ create or replace function public.set_membership_active(_id uuid, _active boolea
 as $function$
 declare m record; begin
   select * into m from memberships where id=_id for update;
-  if m is null or not is_org_owner(m.org_id) then raise exception 'إدارة العضويات لمالك المؤسسة فقط'; end if;
+  if m is null or not is_org_owner(m.org_id) then raise exception 'إدارة العضويات لمالك ا��مؤسسة فقط'; end if;
   if m.is_active = _active then return; end if;
   if m.role='org_owner' and not _active and not exists(select 1 from memberships x where x.org_id=m.org_id and x.role='org_owner' and x.is_active and x.id<>m.id) then
     raise exception 'لا يمكن إيقاف آخر مالك فعال للمؤسسة'; end if;

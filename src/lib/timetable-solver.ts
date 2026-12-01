@@ -226,7 +226,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
     for (const d of m.days) { const n = nCD.get(`${c.id}|${d}`) ?? 0; if (n > 1) softMisses.push(`${c.subject} — ${c.section}: ${n} حصص يوم ${DAYS_AR[d]} (توزيع غير متوازن)`); }
   }
   const complete = perCourse.every((p) => p.placed >= p.required && !p.reason);
-  const proven = dead.size > 0 && [...dead.values()].some((r) => r.startsWith("لا يوجد موضع") || r.startsWith("يتجاوز"));
+  const proven = dead.size > 0 && [...dead.values()].some((r) => r.startsWith("لا يوجد ��وض��") || r.startsWith("يتجاوز"));
   const status: SolveResult["status"] = complete ? "done" : proven ? (out.length ? "partial" : "infeasible") : timedOut ? "timeout" : "partial";
   const note = status === "done" ? "اكتمل التوزيع وفق كل القيود الإلزامية."
     : status === "timeout" ? "انتهى وقت البحث؛ هذا لا يعني استحالة الحل. يمكن إعادة التوليد."
