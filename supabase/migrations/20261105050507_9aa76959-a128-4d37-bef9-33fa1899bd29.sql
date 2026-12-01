@@ -132,7 +132,7 @@ begin
     'job_title', coalesce(a.job_title, v.data->>'job_title', e.job_title), 'department', a.department,
     'hire_date', e.hire_date::text, 'school_name', (select name from schools where id=coalesce(a.school_id, c.school_id)),
     'org_name', (select name from organizations where id=e.org_id),
-    'contract_kind', case v.data->>'kind' when 'fixed' then 'محدد المدة' when 'open' then 'غير محدد المدة' when 'part_time' then 'دوام جزئي' when 'temporary' then 'مؤقت' end,
+    'contract_kind', case v.data->>'kind' when 'fixed' then 'محدد المدة' when 'open' then 'غير محدد ال��دة' when 'part_time' then 'دوام جزئي' when 'temporary' then 'مؤقت' end,
     'contract_start', c.start_date::text, 'contract_end', c.end_date::text,
     'basic_salary', case when b is not null and b->>'amount' is not null then (b->>'amount') || ' ' || coalesce(b->>'currency','SAR') end,
     'addressee', nullif(btrim(coalesce(_addressee,'')),''), 'purpose', nullif(btrim(coalesce(_purpose,'')),''),
@@ -357,7 +357,7 @@ declare l hr_letters; staff boolean;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into l from hr_letters where id=_id for update;
-  if not found then raise exception 'غير موجود أو غ��ر مصرح'; end if;
+  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_l_ok(l.employee_id,'issue') and not _hr_l_self(l.employee_id);
   if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;

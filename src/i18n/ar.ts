@@ -75,7 +75,7 @@ export const ar: Dict = {
   "auth.descStaff": "برقم الهوية أو الإقامة ورمز يصل إلى جوالك المسجل",
   "auth.nationalId": "رقم الهوية أو الإقامة",
   "auth.studentNo": "رقم الطالب الداخلي — C‑Smart",
-  "auth.codeSentTo": "الرمز المرسل ��لى واتساب إلى {masked}",
+  "auth.codeSentTo": "الرمز المرسل على واتساب إلى {masked}",
   "auth.sendCode": "إرسال الرمز",
   "auth.confirmSignIn": "تأكيد الدخول",
   "auth.resend": "إعادة الإرسال",

@@ -152,7 +152,7 @@ begin
   update hr_hs_stays set next_stay=nid where id=_stay and false; -- closed rows are immutable; link kept in log
   perform _hr_log(s.org_id,'hs_stay',_stay,'move',jsonb_build_object('unit',s.unit_id),jsonb_build_object('unit',_unit,'new_stay',nid,'date',_date),btrim(_reason));
   select * into e from hr_employees where id=s.employee_id;
-  if e.user_id is not null and e.self_access then perform _notify(e.user_id,_hr_emp_school(e.id),'hr','نقل ال��كن','نُقل سكنك ابتداءً من '||_date||'.','/app/my-employment?tab=housing','hr-hs:'||nid); end if;
+  if e.user_id is not null and e.self_access then perform _notify(e.user_id,_hr_emp_school(e.id),'hr','نقل السكن','نُقل سكنك ابتداءً من '||_date||'.','/app/my-employment?tab=housing','hr-hs:'||nid); end if;
   return nid;
 end $$;
 
@@ -329,7 +329,7 @@ begin
       values(p.org_id,p.id,_class,_emp,'employee',nullif(btrim(coalesce(_p->>'member_no','')),''),s,en,auth.uid()) returning id into nid;
   else
     if length(btrim(coalesce(_p->>'dep_name',''))) < 2 or nullif(_p->>'dep_relation','') is null then raise exception 'اكتب اسم التابع وصلته'; end if;
-    if not exists(select 1 from hr_in_members m where m.policy_id=p.id and m.employee_id=_emp and m.kind='employee' and m.start_date <= s and coalesce(m.end_date,p.end_date) >= coalesce(en,p.end_date)) then raise exception 'التابع يحتاج تغطية سارية للموظف في الوثيقة نفسها وطو��ل المدة'; end if;
+    if not exists(select 1 from hr_in_members m where m.policy_id=p.id and m.employee_id=_emp and m.kind='employee' and m.start_date <= s and coalesce(m.end_date,p.end_date) >= coalesce(en,p.end_date)) then raise exception 'التابع يحتاج تغطية سارية للموظف في الوثيقة نفسها وطوال المدة'; end if;
     if nullif(_p->>'dep_national_id','') is not null and (_p->>'dep_national_id') !~ '^[0-9]{10}$' then raise exception 'رقم هوية التابع 10 أرقام'; end if;
     insert into hr_in_members(org_id,policy_id,class_id,employee_id,kind,dep_name,dep_relation,dep_national_id,dep_birth,member_no,start_date,end_date,created_by)
       values(p.org_id,p.id,_class,_emp,'dependent',btrim(_p->>'dep_name'),_p->>'dep_relation',nullif(_p->>'dep_national_id',''),nullif(_p->>'dep_birth','')::date,nullif(btrim(coalesce(_p->>'member_no','')),''),s,en,auth.uid()) returning id into nid;

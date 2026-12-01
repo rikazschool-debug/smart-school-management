@@ -16,7 +16,7 @@ BEGIN
  SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
  IF p.delivery<>'online' THEN RAISE EXCEPTION 'هذا الاختبار ورقي'; END IF;
  SELECT x->'questions' INTO qs FROM jsonb_array_elements(p.forms) x WHERE x->>'id'=_form;
- IF qs IS NULL OR jsonb_typeof(_answers)<>'array' OR jsonb_array_length(_answers)<>jsonb_array_length(qs) THEN RAISE EXCEPTION 'النموذج أو عدد الإجابات غير صحيح'; END IF;
+ IF qs IS NULL OR jsonb_typeof(_answers)<>'array' OR jsonb_array_length(_answers)<>jsonb_array_length(qs) THEN RAISE EXCEPTION 'النم��ذج أو عدد الإجابات غير صحيح'; END IF;
  sid:=_hw_ensure_submission(_hw,st);
  SELECT id INTO aid FROM homework_attempts WHERE submission_id=sid AND client_id=_client;
  IF aid IS NOT NULL THEN RETURN aid; END IF;
