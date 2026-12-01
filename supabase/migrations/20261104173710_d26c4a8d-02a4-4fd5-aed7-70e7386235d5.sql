@@ -278,7 +278,7 @@ begin
     raise exception 'سجل معلم مرتبط بهذا الموظف يخص حسابًا آخر'; end if;
   perform _hr_log(_org,'employee',e.id,case when (old->>'status') <> st then 'status:'||st else 'update' end,old - 'national_id' - 'birth_date',_hr_emp_json(e,false),_reason);
   if st='ended' and (old->>'status') <> 'ended' then
-    perform _notify(m.user_id, null, 'hr', 'انتهت خدمة موظف', 'انتهت خدمة '||e.full_name||'؛ راجع حساب دخوله وعضوياته.', '/app/permissions', 'hr-ended:'||e.id)
+    perform _notify(m.user_id, null, 'hr', 'انتهت خدمة موظف', 'انتهت خدمة '||e.full_name||'؛ ر��جع حساب دخوله وعضوياته.', '/app/permissions', 'hr-ended:'||e.id)
       from memberships m where m.org_id=_org and m.role='org_owner' and m.is_active;
   end if;
   return e.id;

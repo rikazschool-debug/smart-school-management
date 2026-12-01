@@ -112,7 +112,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.maintenance','created','تاريخ الإنشاء','date',null,'mt_requests.created_at',null,null,'{}'),
  ('ds.maintenance','expected_done','موعد التنفيذ المتوقع','date',null,'mt_requests.expected_done',null,null,'{}'),
  ('ds.maintenance','days_open','مدة الطلب (أيام)','number',null,'اليوم - تاريخ الإنشاء',null,'days','{agg}'),
- ('ds.maintenance','days_late','مدة التأخير (أيام)','number',null,'اليوم - موعد ��لتنفيذ للطلبات المفتوحة',null,'days','{agg}'),
+ ('ds.maintenance','days_late','مدة التأخير (أيام)','number',null,'اليوم - موعد التنفيذ للطلبات المفتوحة',null,'days','{agg}'),
  ('ds.maintenance','progress','نسبة الإنجاز','percent',null,'mt_requests.progress',null,null,'{agg}'),
  ('ds.maintenance','school','المدرسة أو الموقع','uuid',null,'mt_requests.school_id','schools',null,'{group}'),
  ('ds.maintenance','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),
@@ -211,10 +211,10 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' = 'org_documents' then 'مرتبط عبر «وثائق المجموعة والمدارس»'
   when c->>'key' = 'attendance' then 'مرتبط عبر «غياب الطلاب»'
   when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني والمركبات»'
-  when c->>'key' = 'admin_tasks' then 'مرتبط عبر «التكليفات الإدارية»'
+  when c->>'key' = 'admin_tasks' then 'م��تبط عبر «التكليفات الإدارية»'
   when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'
-  when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ول�� الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
+  when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
   when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'
   when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيًا'
   when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص بالمشاركين'

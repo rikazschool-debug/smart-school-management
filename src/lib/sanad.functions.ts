@@ -199,7 +199,7 @@ ${JSON.stringify(facts).slice(0, 30000)}`;
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
       console.error("sanad gemini HTTP", res.status, detail.slice(0, 300));
-      if (res.status === 429 && /quota/i.test(detail)) return { error: "انتهت حصة الاستخدام المتاحة لمفتاح Gemini حاليًا؛ حاول لاحقًا أو ارفع حد الاستخدام من حساب Google AI Studio" };
+      if (res.status === 429 && /quota/i.test(detail)) return { error: "انتهت حصة الاست��دام المتاحة لمفتاح Gemini حاليًا؛ حاول لاحقًا أو ارفع حد الاستخدام من حساب Google AI Studio" };
       return { error: [429, 503].includes(res.status) ? "خدمة الذكاء الاصطناعي مزدحمة الآن، حاول بعد دقيقة" : res.status === 403 || res.status === 401 ? "مفتاح Gemini غير صالح أو بلا صلاحية" : "تعذر الوصول إلى المساعد" };
     }
     const j = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };

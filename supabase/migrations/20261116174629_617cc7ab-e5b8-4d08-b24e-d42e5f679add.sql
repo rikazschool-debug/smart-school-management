@@ -56,7 +56,7 @@ BEGIN
  UPDATE edu_records SET status=nw, plan=r.plan, priority=coalesce(pr,priority), due_date=CASE WHEN _p ? 'due_date' THEN nullif(_p->>'due_date','')::date ELSE due_date END, rev=rev+1, updated_at=now() WHERE id=r.id RETURNING * INTO r;
  INSERT INTO edu_events(record_id,action,details) VALUES(r.id,'ref_'||_action,jsonb_build_object('rev',r.rev,'status',nw,'from',old,'to',nw));
  IF r.created_by IS NOT NULL AND r.created_by<>auth.uid() AND _action IN ('accept','needs_info','close','open_case','tips','reopen') THEN
-  PERFORM _notify(r.created_by, r.school_id, 'guidance', 'تحديث على إحالتك '||r.ref_no, CASE nw WHEN 'needs_info' THEN 'طلب الموجّه استكمال بيانات ا��إحالة' WHEN 'closed' THEN 'أُغلقت الإحالة' WHEN 'accepted' THEN 'قُبلت الإحالة للمتابعة' ELSE 'تحديث من الموجّه الطلابي' END, '/app/student-guidance?tab=referrals&id='||r.id, 'edu_ref:'||r.id||':'||r.rev);
+  PERFORM _notify(r.created_by, r.school_id, 'guidance', 'تحديث على إحالتك '||r.ref_no, CASE nw WHEN 'needs_info' THEN 'طلب الموجّه استكمال بيانات الإحالة' WHEN 'closed' THEN 'أُغلقت الإحالة' WHEN 'accepted' THEN 'قُبلت الإحالة للمتابعة' ELSE 'تحديث من الموجّه الطلابي' END, '/app/student-guidance?tab=referrals&id='||r.id, 'edu_ref:'||r.id||':'||r.rev);
  END IF;
  RETURN jsonb_build_object('id',r.id,'status',r.status,'rev',r.rev,'case_id',r.plan->>'case_id');
 END $function$;

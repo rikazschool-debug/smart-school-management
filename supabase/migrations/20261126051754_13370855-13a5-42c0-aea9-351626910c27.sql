@@ -140,7 +140,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('stop','إنهاء مسار التنفيذ',false,'none','engine','{}','{}','low',false,null,null,'registered',null),
  ('email','بريد إلكتروني',false,'external','غير مبني','{}','{}','high',true,null,null,'registered','خارجي؛ يحتاج اعتمادًا'),
  ('whatsapp','واتساب',false,'external','message-delivery.server (WATI)','{template}','{}','high',true,null,'acct/sf_outbox','registered','قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة'),
- ('webhook','Webhook',false,'external','api_deliveries','{event}','{}','high',true,null,'delivery','registered','الإرسال يدوي حتى اعتماد أول تكامل'),
+ ('webhook','Webhook',false,'external','api_deliveries','{event}','{}','high',true,null,'delivery','registered','الإرسال يدوي حت�� اعتماد أول تكامل'),
  ('update_record','تحديث سجل تشغيلي',false,'data change','RPCs القسم','{}','{}','high',true,null,null,'registered','حالة بحالة'),
  ('finance_write','تعديل أرصدة أو اعتماد سداد',false,'money','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: لا تعديل أرصدة أو اعتماد سداد'),
  ('delete_record','حذف سجلات',false,'delete','—','{}','{}','critical',true,null,null,'forbidden','ممنوع'),
@@ -148,7 +148,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
 create table public.au_recipients (code text primary key, label text not null, resolver text not null, available boolean not null default false);
 insert into public.au_recipients values
  ('assigner','مُسنِد التكليف','payload.assigner + _adm_staff',true),('assignee','المكلَّف بالمهمة','payload.assignee + _adm_staff',true),
- ('owner','مدير النظام','is_org_owner',false),('principal','مدير المدرسة','memberships role principal',false),('vice','وكيل ��لمدرسة','vice_principal',false),
+ ('owner','مدير النظام','is_org_owner',false),('principal','مدير المدرسة','memberships role principal',false),('vice','وكيل المدرسة','vice_principal',false),
  ('dept_head','مسؤول القسم','dept_head + department',false),('accountant','المحاسب','perm_allows student_finance',false),('hr_officer','مسؤول الموارد البشرية','perm_allows hr_*',false),
  ('counselor','المرشد الطلابي','counselor',false),('supervisor','المشرف التربوي','supervisor_teachers',false),('teacher','المعلم','teacher_assignments',false),
  ('staff','موظف محدد','people_pick',false),('requester','منشئ الطلب','payload.requester',false),('handler','المعالج','payload.handler',false),

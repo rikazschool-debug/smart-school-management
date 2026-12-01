@@ -86,7 +86,7 @@ begin
       ut := coalesce((select array_agg(z::uuid) from jsonb_array_elements_text(coalesce(x->'types','[]')) z), '{}');
       if cardinality(ut) = 0 then raise exception 'اختر أنواع الإجازة غير المدفوعة'; end if;
       if exists(select 1 from unnest(ut) u where not exists(select 1 from hr_leave_types t where t.id=u and t.org_id=_org)) then raise exception 'نوع إجازة غير معروف'; end if;
-      n := nullif(x->>'divisor','')::numeric; if n is null or n < 1 or n > 31 or n <> trunc(n) then raise exception 'أساس احتساب اليوم بين 1 و31'; end if;
+      n := nullif(x->>'divisor','')::numeric; if n is null or n < 1 or n > 31 or n <> trunc(n) then raise exception 'أساس احتساب اليوم بي�� 1 و31'; end if;
       pr := jsonb_build_object('types',to_jsonb(ut),'divisor',n::int);
     end if;
   end if;
@@ -190,7 +190,7 @@ begin
     else v := null; end if;
     if c.id is null or v.id is null then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded','لا يوجد عقد ساري مقبول في هذا الشهر',
-        jsonb_build_object('kind','no_contract','reason','لا يوجد عقد ساري مقبول','effect','لا يُحتسب له مستحق في هذا ال��سير حتى يُعتمد عقده'));
+        jsonb_build_object('kind','no_contract','reason','لا يوجد عقد ساري مقبول','effect','لا يُحتسب له مستحق في هذا المسير حتى يُعتمد عقده'));
       n_exc := n_exc + 1; continue;
     end if;
     cend := coalesce(c.ended_on, c.end_date);

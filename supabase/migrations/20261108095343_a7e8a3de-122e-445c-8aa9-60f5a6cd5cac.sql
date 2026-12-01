@@ -290,7 +290,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع حقل غير معروف'; end if;
     if coalesce(fid,'') !~ '^[a-z0-9_]{1,40}$' then raise exception 'معرّف حقل غير صالح'; end if;
     if fid = any(ids) then raise exception 'معرّف الحقل «%» مكرر', fid; end if;
-    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز ��بيانات النظام', fid; end if;
+    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز لبيانات النظام', fid; end if;
     ids := ids || fid;
     lbl := _evt_clean(e->>'label', 200, 'اسم الحقل');
     if lbl is null then raise exception 'كل بند يحتاج اسمًا'; end if;
@@ -355,7 +355,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
     end if;
     s := nullif(btrim(case when v is null or jsonb_typeof(v) = 'null' then '' when jsonb_typeof(v) = 'string' then v#>>'{}' when jsonb_typeof(v) = 'number' then v::text else '' end), '');
     if s is null then
-      if req then raise exception 'الحقل «%» مطلوب', lbl; end if;
+      if req then raise exception 'الحقل «%» ��طلوب', lbl; end if;
       continue;
     end if;
     if k in ('text','textarea') then

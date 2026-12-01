@@ -357,7 +357,7 @@ begin
   update attendance_corrections set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=_note where id=_id;
   if _approve then
     select * into day from attendance_days where id=c.day_id for update;
-    if day.status <> c.old_status then raise exception 'تغيّر السجل بعد تقديم الطلب؛ أعد ت��ديمه'; end if;
+    if day.status <> c.old_status then raise exception 'تغيّر السجل بعد تقديم الطلب؛ أعد تقديمه'; end if;
     update attendance_days set status=c.new_status, late_minutes=coalesce(c.new_late,0), updated_at=now() where id=c.day_id;
     perform public._att_event(c.school_id, 'day', c.day_id, 'correction', to_jsonb(day), jsonb_build_object('status', c.new_status, 'late_minutes', c.new_late), c.reason);
   end if;
@@ -453,7 +453,7 @@ begin
   if r.id is null or not (public.att_gate(r.school_id) or public.is_teacher_of_student(r.student_id)) then raise exception 'غير مصرح'; end if;
   if _to='preparing' and r.status='arrived' then update pickup_requests set status='preparing', preparing_at=now(), updated_at=now() where id=_id;
   elsif _to='ready' and r.status in ('arrived','preparing') then update pickup_requests set status='ready', ready_at=now(), ready_by=auth.uid(), updated_at=now() where id=_id;
-  else raise exception 'انتقال غير مسموح من الحالة %', r.status; end if;
+  else raise exception 'انتقال غير مسموح ��ن الحالة %', r.status; end if;
   perform public._att_event(r.school_id, 'pickup', _id, _to, null, null, null);
 end $$;
 

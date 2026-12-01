@@ -16,7 +16,7 @@ BEGIN
  BEGIN PERFORM school_year_structure_remove(sch,y51,'stage',st); r:=r||E'\nT6 FAIL removed stage with grade'; EXCEPTION WHEN others THEN r:=r||E'\nT6 stage with grade refused: '||SQLERRM; END;
  PERFORM school_year_structure_remove(sch,y51,'grade',gr); PERFORM school_year_structure_remove(sch,y51,'stage',st);
  r:=r||E'\nT7 empty items removed; still listed='||(SELECT count(*) FROM jsonb_array_elements(school_year_structure(sch,y51)->'stages') e WHERE e->>'id'=st::text)||' definition kept='||(SELECT count(*) FROM stages WHERE id=st);
- j := school_year_structure_rename(sch,y51,'stage','2beee09a-6fa5-4e42-a59b-58920a18d215','��يا�� أطفال');
+ j := school_year_structure_rename(sch,y51,'stage','2beee09a-6fa5-4e42-a59b-58920a18d215','رياض أطفال');
  r:=r||E'\nT8 shared rename mode='||(j->>'mode')||' 1451='||(SELECT e->>'name' FROM jsonb_array_elements(school_year_structure(sch,y51)->'stages') e WHERE e->>'id'='2beee09a-6fa5-4e42-a59b-58920a18d215')||' 1449='||(SELECT e->>'name' FROM jsonb_array_elements(school_year_structure(sch,y49)->'stages') e WHERE e->>'id'='2beee09a-6fa5-4e42-a59b-58920a18d215')||' definition='||(SELECT name FROM stages WHERE id='2beee09a-6fa5-4e42-a59b-58920a18d215');
  SELECT (e->>'id')::uuid INTO kg FROM jsonb_array_elements(school_year_structure(aj,aj49)->'stages') e LIMIT 1;
  SELECT (e->>'id')::uuid INTO kg1 FROM jsonb_array_elements(school_year_structure(aj,aj49)->'grades') e WHERE e->>'name'='KG1';

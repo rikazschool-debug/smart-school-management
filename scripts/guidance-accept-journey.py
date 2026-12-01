@@ -44,7 +44,7 @@ async def main():
                 if tag == "desk":
                     U = str(int(time.time()) % 100000)
                     await o.goto(f"{G}?tab=programs"); await o.get_by_role("button", name="برنامج جديد").click(timeout=20000)
-                    await o.get_by_label("عنوان البرنامج").fill(f"برنام�� دون اتصال {U}")
+                    await o.get_by_label("عنوان البرنامج").fill(f"برنامج دون اتصال {U}")
                     today = await o.evaluate("new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date())")
                     await o.get_by_label("البداية").fill(today); await o.get_by_label("النهاية").fill(today)
                     await o.get_by_label("الأهداف").fill("تدريب الطلاب على إدارة الوقت"); await o.get_by_label("مؤشر النجاح").fill("انتظام الحضور")

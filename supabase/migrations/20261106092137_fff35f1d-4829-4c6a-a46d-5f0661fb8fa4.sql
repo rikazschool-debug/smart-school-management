@@ -278,7 +278,7 @@ declare x jsonb; i int := 0; out jsonb := '[]'; errs text[]; e hr_employees; ty 
 begin
   if jsonb_typeof(_rows) <> 'array' then raise exception 'صيغة الصفوف غير صحيحة'; end if;
   if jsonb_array_length(_rows) = 0 then raise exception 'لا توجد صفوف'; end if;
-  if jsonb_array_length(_rows) > 2000 then raise exception 'الحد الأقصى 2000 صف'; end if;
+  if jsonb_array_length(_rows) > 2000 then raise exception 'الحد ��لأقصى 2000 صف'; end if;
   for x in select * from jsonb_array_elements(_rows) loop
     i := i + 1; errs := '{}'; st := 'ok'; e := null; ty := null; k := null; sn := null;
     select * into e from hr_employees where org_id=_org and lower(btrim(employee_no)) = lower(btrim(coalesce(x->>'employee_no',''))) and btrim(coalesce(x->>'employee_no','')) <> '';
