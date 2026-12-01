@@ -96,7 +96,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   meetings: { to: "/app/admin/meetings", label: "الاجتماعات", icon: UsersRound },
   communication: { to: "/app/communication", label: "المحادثات", icon: MessagesSquare },
   comm_groups: { to: "/app/communication", label: "المجموعات", icon: Users, tab: "groups" },
-  circulars: { to: "/app/circulars", label: "ا��تعاميم", icon: Megaphone },
+  circulars: { to: "/app/circulars", label: "التعاميم", icon: Megaphone },
   comm_manage: { to: "/app/communication", label: "إدارة المجموعات", icon: UserCog, tab: "manage" },
   profile: { to: "/app/profile", label: "الملف الشخصي", icon: UserCircle },
   notifications: { to: "/app/notifications", label: "الإشعارات", icon: Bell },

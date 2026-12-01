@@ -39,7 +39,7 @@ try {
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: plain.id, org_id: org, school_id: A, role: "teacher" });
   const mk = async (s: string, n: string) => (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: s, job_title: "موظف", hire_date: "2024-09-01" } })).data as string;
-  const E = await mk(A, "موظف أ"), F = await mk(A, "موظف بلا رقم مطابق"), G = await mk(B, "موظف ب");
+  const E = await mk(A, "موظف أ"), F = await mk(A, "موظ�� بلا رقم مطابق"), G = await mk(B, "موظف ب");
   const no = async (id: string) => (await admin.from("hr_employees").select("employee_no").eq("id", id).single()).data!.employee_no as string;
   const eNo = await no(E), gNo = await no(G);
 

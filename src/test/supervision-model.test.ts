@@ -28,7 +28,7 @@ describe("supervision missingFields (mirrors private._sv_missing)", () => {
   it("a goal needs indicator, baseline and target; an action needs owner, due and evidence", () => {
     const m = missingFields(spec, { goals: [{ goal: "رفع", indicator: "نسبة", baseline: "", target: "80" }], acts: [{ action: "ورشة", owner: "س", due: "2026-12-01", evidence: "" }] });
     expect(m).toContain("الأهداف 1: الهدف والمؤشر وخط الأساس والمستهدف");
-    expect(m).toContain("الإجراءات 1: الإجراء ��المسؤول والموعد والشاهد");
+    expect(m).toContain("الإجراءات 1: الإجراء والمسؤول والموعد والشاهد");
   });
   it("«لم يُلاحظ» counts as answered; «لا ينطبق» needs a reason", () => {
     const m = missingFields(spec, { obs: { o1: { state: "nl" }, o2: { state: "na" } } });

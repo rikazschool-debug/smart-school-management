@@ -34,7 +34,7 @@ it("homework selection loads active students only after choosing the course and 
   fireEvent.change(screen.getByLabelText("المستهدفون"), { target: { value: "selected" } });
   expect(state.queries.mock.calls.filter(([table]) => table === "enrollments")).toHaveLength(0);
   fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
-  await screen.findByLabelText("طا��ب اصطناعي");
+  await screen.findByLabelText("طالب اصطناعي");
   expect(state.filters.mock.calls.filter(([table]) => table === "enrollments")).toEqual([["enrollments", "section_id", "section"], ["enrollments", "year_id", "year"], ["enrollments", "status", "active"]]);
 });
 it("camera cannot open against an empty target list", async () => {

@@ -604,7 +604,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_board.8": "المجال",
   "ws25.edu.plan_board.9": "المسؤول",
   "ws25.edu.plan_board.10": "الحالة",
-  "ws25.edu.plan_board.11": "الموعد القادم",
+  "ws25.edu.plan_board.11": "المو��د القادم",
   "ws25.edu.plan_board.12": "التقدم",
   "ws25.edu.plan_board.13": "آخر متابعة",
   "ws25.edu.plan_board.14": "كل الخطط",

@@ -176,7 +176,7 @@ create function public.sv3_recommendation_act(_id uuid,_rev int,_state text,_tex
  verifier:=private._sv3_visit_work(v) and r.responsible_id<>auth.uid();
  if _state not in ('not_started','ongoing','submitted','completed','blocked') or length(trim(coalesce(_text,'')))<3 then raise exception 'حدد حالة وسببًا أو دليلًا واضحًا'; end if;
  if _state='completed' then if not verifier or r.state<>'submitted' then raise exception 'يتحقق المخوّل المستقل من التوصية المقدمة فقط'; end if;
- elsif r.state='completed' then if not verifier or _state<>'ongoing' then raise exception 'إعادة الفتح للمتحقق المس��قل وبسبب'; end if;
+ elsif r.state='completed' then if not verifier or _state<>'ongoing' then raise exception 'إعادة الفتح للمتحقق المستقل وبسبب'; end if;
  elsif r.responsible_id<>auth.uid() then raise exception 'تحديث التنفيذ للمسؤول عن التوصية فقط'; end if;
  update sv_recommendations set state=_state,update_note=case when not verifier then _text else update_note end,verification_note=case when verifier then _text else verification_note end,reason=case when _state='blocked' or r.state='completed' then _text else reason end,verified_by=case when _state='completed' then auth.uid() else null end,verified_at=case when _state='completed' then now() else null end,rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(v.org_id,v.school_id,'scheduled_visit',v.id,'recommendation_state',jsonb_build_object('id',r.id,'before',r.state,'state',_state,'text',_text)); end $$;

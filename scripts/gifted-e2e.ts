@@ -188,7 +188,7 @@ async function main() {
   check("short family note refused", !!(await g1.c.rpc("gt_family_note", { _student: st[0].id, _kind: "note", _body: "قصير", _url: "" })).error);
   check("evidence without https link refused", !!(await s1.c.rpc("gt_family_note", { _student: st[0].id, _kind: "evidence", _body: "صورة مشروعي في المعرض", _url: "http://x.test" })).error);
   const fn1 = await g1.c.rpc("gt_family_note", { _student: st[0].id, _kind: "note", _body: "سارة تقضي وقتًا طويلًا في بناء النماذج في البيت", _url: "" }); check("guardian sends note", !fn1.error, fn1.error);
-  const fn2 = await s1.c.rpc("gt_family_note", { _student: st[0].id, _kind: "evidence", _body: "رابط عرض مشروعي في المعرض", _url: "https://example.org/sara" }); check("student sends evidence link", !fn2.error, fn2.error);
+  const fn2 = await s1.c.rpc("gt_family_note", { _student: st[0].id, _kind: "evidence", _body: "رابط عرض مشروعي في ال��عرض", _url: "https://example.org/sara" }); check("student sends evidence link", !fn2.error, fn2.error);
   check("guardian cannot send for another student", !!(await g1.c.rpc("gt_family_note", { _student: st[1].id, _kind: "note", _body: "ملاحظة عن طالبة أخرى طويلة", _url: "" })).error);
   check("teacher cannot read family inbox", !!(await t1.c.rpc("gt_family_inbox", { _school: S })).error);
   check("guardian cannot review", !!(await g1.c.rpc("gt_family_review", { _id: fn1.data, _decision: "accepted", _note: "" })).error);

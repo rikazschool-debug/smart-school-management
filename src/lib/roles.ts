@@ -310,7 +310,7 @@ export function commTabs(role: Role): CommTab[] {
 }
 export function commTabLabel(role: Role, t: CommTab): string {
   if (role === "student") return tl(({ inbox: "رسائلي", archive: "الأرشيف" } as Record<string, string>)[t] ?? t);
-  const L: Record<CommTab, string> = { inbox: "الوارد", mine: "محادثاتي الخاصة", groups: "المجموعات الإدارية", classes: "مجموعات الفصول", circulars: "التعاميم", meetings: "الاجتماعات", archive: "الأرشيف", manage: "إدارة المجموعات والإعدادات" };
+  const L: Record<CommTab, string> = { inbox: "الوارد", mine: "محادثاتي الخاصة", groups: "المجموعات الإدارية", classes: "مجموعات الفصول", circulars: "التعاميم", meetings: "الاجتماعا��", archive: "الأرشيف", manage: "إدارة المجموعات والإعدادات" };
   return tl(L[t]);
 }
 export function commTitle(role: Role): { title: string; desc: string } {

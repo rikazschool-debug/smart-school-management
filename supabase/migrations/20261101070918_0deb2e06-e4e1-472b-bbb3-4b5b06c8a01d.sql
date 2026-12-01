@@ -260,7 +260,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   lp := coalesce(_d->>'late_policy','none');
   if lp not in ('none','allow','until') then raise exception 'سياسة التأخر غير صالحة'; end if;
   lu := nullif(_d->>'late_until','')::timestamptz;
-  if lp='until' and (lu is null or lu <= due) then raise exception 'الموعد النهائي الإض��في يجب أن يكون بعد موعد التسليم'; end if;
+  if lp='until' and (lu is null or lu <= due) then raise exception 'الموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
   if lp<>'until' then lu := null; end if;
   mx := nullif(_d->>'max_score','')::numeric;
   if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'الدرجة القصوى بين 0 و1000'; end if;
@@ -445,7 +445,7 @@ declare h record; c record; nid uuid; begin
   if h is null or not hw_staff(_id) or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   select * into c from courses where id=_course;
   if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على المقرر الهدف'; end if;
-  if _hw_year_archived(c.year_id) then raise exception 'العام الهدف م��رشف'; end if;
+  if _hw_year_archived(c.year_id) then raise exception 'العام الهدف مؤرشف'; end if;
   insert into homework(school_id, course_id, section_id, year_id, term_id, title, instructions, grading_notes, criteria, submission_types, available_from, due_at,
     late_policy, late_until, max_score, allow_resubmit, max_attempts, audience, file_types, file_max_bytes, remind_hours, copied_from, created_by)
   values (c.school_id, c.id, c.section_id, c.year_id, c.term_id, h.title, h.instructions, h.grading_notes, h.criteria, h.submission_types, now(), now() + interval '7 days',

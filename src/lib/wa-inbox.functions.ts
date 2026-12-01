@@ -213,7 +213,7 @@ export const waSend = createServerFn({ method: "POST" })
     // re-verify the WATI assignment right before sending (owner access does not depend on it)
     if ((pre.data as unknown as { access: string }).access !== "owner") await pullAssign(a, 10);
     const ref = await context.supabase.rpc("wa_conv_ref" as never, { _conv: data.conv } as never);
-    if (ref.error) throw new Error("لم تعد هذه المحاد��ة مسندة إليك في WATI");
+    if (ref.error) throw new Error("لم تعد هذه المحادثة مسندة إليك في WATI");
     const conv = ref.data as unknown as { wati_conv_id: string };
     const local = `wa-${data.key}`;
     const kind = data.file ? (data.file.mime.startsWith("image/") ? "image" : "document") : "text";

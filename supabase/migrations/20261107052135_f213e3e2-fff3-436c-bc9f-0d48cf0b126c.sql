@@ -313,7 +313,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
   if v.id is null then raise exception 'الزيارة غير موجودة'; end if;
   mgr := _gv_ok(v.school_id,'manage'); rec := mgr or _gv_ok(v.school_id,'reception');
   side := case when v.guardian_user=auth.uid() then 'guardian' when mgr then 'school' end;
-  if side is null and not rec and v.host_id is distinct from auth.uid() then raise exception '��ير مصرح' using errcode='42501'; end if;
+  if side is null and not rec and v.host_id is distinct from auth.uid() then raise exception 'غير مصرح' using errcode='42501'; end if;
   if _rev is not null and _rev <> v.rev then raise exception 'تغيّرت هذه الزيارة منذ فتحها، حدّث الصفحة' using errcode='40001'; end if;
   prev := v.status; tell_school := side='guardian';
   if _action = 'confirm' then

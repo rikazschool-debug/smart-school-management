@@ -17,7 +17,7 @@ type Pin = { pin: string; employee_id: string; employee: string; employee_no: st
 const REASON: Record<Unm["reason"], string> = { unknown_pin: "hr.dev.reason.unknown_pin", other_school: "hr.dev.reason.other_school", inactive: "hr.dev.reason.inactive" };
 
 /** Connected = bridge reported within the last 5 minutes. */
-/** label هو مفتاح قاموس (hr.dev.conn.*) يُترجم عند العرض. */
+/** label ��و مفتاح قاموس (hr.dev.conn.*) يُترجم عند العرض. */
 export function connState(d: Device): { label: string; cls: string } {
   if (!d.is_active) return { label: "hr.dev.conn.stopped", cls: "bg-muted text-muted-foreground" };
   if (!d.serial_no || !d.school_id) return { label: "hr.dev.conn.incomplete", cls: "bg-warning/15" };

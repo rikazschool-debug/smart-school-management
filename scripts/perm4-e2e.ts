@@ -57,7 +57,7 @@ try {
   const g1 = await owner.c.rpc("create_group", grp(org, A, "لجنة المالك"));
   const g2 = await owner.c.rpc("create_group", grp(org, null, "لجنة الفروع"));
   check("1 owner creates a group in a branch and across branches", !g1.error && !g2.error, [g1.error, g2.error]);
-  const gp = await pA.c.rpc("create_group", grp(org, A, "لجنة المدير"));
+  const gp = await pA.c.rpc("create_group", grp(org, A, "لجنة ال��دير"));
   const gpB = await pA.c.rpc("create_group", grp(org, B, "مدير في فرع آخر"));
   const gpO = await pA.c.rpc("create_group", grp(org, null, "مدير عبر الفروع"));
   check("2 principal creates in own school only", !gp.error && !!gpB.error && !!gpO.error, [gp.error, gpB.data, gpO.data]);
