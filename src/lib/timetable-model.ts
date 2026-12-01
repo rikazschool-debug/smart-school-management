@@ -47,7 +47,7 @@ export class Model {
       if (hard !== u.hard) continue;
       const hit = u.kind === "day" || (u.kind === "period" && u.period_id === period) || (u.kind === "first" && n > 0 && les[0] === period)
         || (u.kind === "last" && n > 0 && les[n - 1] === period) || (u.kind === "last2" && n > 0 && (les[n - 1] === period || (n > 1 && les[n - 2] === period)));
-      if (hit) return (u.kind === "day" ? `لا يدرّس يوم ${DAYS_AR[day]}` : UNAV_KIND[u.kind] === "حصة محددة" ? "غير متا�� في هذه الحصة" : `لا يدرّس ${UNAV_KIND[u.kind]}`) + (u.reason ? ` (${u.reason})` : "");
+      if (hit) return (u.kind === "day" ? `لا يدرّس يوم ${DAYS_AR[day]}` : UNAV_KIND[u.kind] === "حصة محددة" ? "غير متاح في هذه الحصة" : `لا يدرّس ${UNAV_KIND[u.kind]}`) + (u.reason ? ` (${u.reason})` : "");
     }
     return null;
   }

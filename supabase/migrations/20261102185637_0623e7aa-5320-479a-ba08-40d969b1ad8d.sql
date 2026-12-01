@@ -137,7 +137,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   if _room is not null then
     select * into rm from rooms where id=_room;
     if rm.school_id <> tt.school_id then return 'القاعة لا تتبع المدرسة'; end if;
-    if not rm.is_active then return '��لقاعة ' || rm.name || ' غير متاحة'; end if;
+    if not rm.is_active then return 'القاعة ' || rm.name || ' غير متاحة'; end if;
   end if;
   if co.room_kind is not null then
     if _room is null then return 'المقرر يتطلب قاعة من نوع «' || co.room_kind || '»'; end if;
@@ -211,7 +211,7 @@ begin
   -- validate against the chosen effective date
   update timetables set effective_from=_effective_from where id=_id;
   select * into pr from tt_validate(_id) limit 1;
-  if pr.code is not null then raise exception 'لا يمكن النشر: %', pr.message; end if;
+  if pr.code is not null then raise exception 'لا يمكن ال��شر: %', pr.message; end if;
   select coalesce(max(version),0)+1 into v from timetables where school_id=t.school_id and year_id=t.year_id and term_id is not distinct from t.term_id and status='published';
   perform set_config('rikaz.publishing','on',true);
   update timetables set status='published', version=v, effective_from=_effective_from, published_at=now(), published_by=auth.uid() where id=_id;

@@ -398,7 +398,7 @@ export const waTransfer = createServerFn({ method: "POST" })
         }
       } else res = await wati(`/api/ext/v3/contacts/teams`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: job["wa_id"], teams: [job["team_name"]] }) });
       if (data.kind === "operator" && res["result"] === false) {
-        await a.rpc("_wa_transfer_finish" as never, { _id: t.id, _status: "failed", _error: "رفض WATI الإس��اد", _observed: null } as never);
+        await a.rpc("_wa_transfer_finish" as never, { _id: t.id, _status: "failed", _error: "رفض WATI الإسناد", _observed: null } as never);
         return { id: t.id, status: "failed", error: "رفض WATI الإسناد (تحقّق من بريد الموظف في WATI)" };
       }
     } catch (e) {

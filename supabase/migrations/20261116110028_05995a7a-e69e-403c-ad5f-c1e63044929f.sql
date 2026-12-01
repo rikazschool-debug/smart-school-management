@@ -68,7 +68,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; ph text:=_p->>'
  IF sc='count' THEN
   IF NOT (coalesce(_p->>'score','')~'^\d+(\.\d+)?$' AND coalesce(_p->>'total','')~'^\d+(\.\d+)?$') THEN RAISE EXCEPTION 'أدخل الصحيح والإجمالي'; END IF;
   s:=(_p->>'score')::numeric; t:=(_p->>'total')::numeric;
-  IF t<=0 OR s>t THEN RAISE EXCEPTION 'الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
+  IF t<=0 OR s>t THEN RAISE EXCEPTION 'الصحيح يجب أل�� يتجاوز الإجمالي'; END IF;
  ELSIF sc='scale' THEN
   IF length(trim(coalesce(_p->>'level','')))=0 THEN RAISE EXCEPTION 'أدخل المستوى على السلم'; END IF;
  ELSE RAISE EXCEPTION 'نوع المقياس غير صالح'; END IF;

@@ -55,7 +55,7 @@ end $$;
 
 create or replace function public._ad_ingest(_source uuid, _nonce text, _p jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
 declare s ad_sources; st ad_settings; a ad_applications; sch uuid; dflt uuid; stage text; n int; owner uuid;
-  stages text[] := array['رياض الأطفال','الابتدائي','المتوسط','الثانوي'];
+  stages text[] := array['رياض الأطفال','الابتدائ��','المتوسط','الثانوي'];
 begin
   select * into s from ad_sources where id=_source and is_active;
   if s.id is null then return jsonb_build_object('ok',false,'code','unknown_source'); end if;
@@ -90,7 +90,7 @@ begin
   if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:'||a.id||':'||dflt); end if;
   if sch is null then
     for owner in select user_id from memberships where org_id=s.org_id and role='org_owner' and is_active loop
-      perform _notify(owner, null, 'admissions', 'طلب قبول بان��ظا�� تحديد الفرع', a.ref||' — '||coalesce(a.raw_school,''), '/app/admissions?r='||a.id, 'ad-pending:'||a.id||':'||owner);
+      perform _notify(owner, null, 'admissions', 'طلب قبول بانتظار تحديد الفرع', a.ref||' — '||coalesce(a.raw_school,''), '/app/admissions?r='||a.id, 'ad-pending:'||a.id||':'||owner);
     end loop;
   end if;
   update ad_sources set last_seen_at=now(), last_error=null where id=_source;

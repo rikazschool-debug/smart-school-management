@@ -16,7 +16,7 @@ const owner = await as("owner"), p1 = await as("p1"), other = await as("other");
 const rcp = async (c: string) => new Set(((await admin.from("circular_recipients").select("user_id, school_id").eq("circular_id", c)).data ?? []).map((r) => r.user_id));
 
 // 1. org-wide circular to teachers of all four schools; saved with S4 as home (last visited school must not narrow)
-const T1title = "تعميم المدارس الأربع " + Date.now();
+const T1title = "تعميم المدارس ��لأربع " + Date.now();
 const aud = { roles: ["teacher"], departments: [], groups: [], users: [] };
 const pv = await owner.rpc("preview_circular_audience", { _school: S4, _aud: aud, _scope: "org", _schools: null });
 const inc = ((pv.data ?? []) as any[]).filter((r) => r.included);

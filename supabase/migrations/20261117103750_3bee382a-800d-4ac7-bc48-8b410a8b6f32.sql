@@ -192,7 +192,7 @@ begin
       {"key":"absent","label":"المعتذرون والغائبون","type":"textarea"}]},
     {"title":"مجتمع التعلم","fields":[
       {"key":"plc_focus","label":"سؤال التعلم أو مشكلة الممارسة","type":"textarea","required":true,"when":{"field":"meeting_kind","eq":"مجتمع تعلم"}},
-      {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دون أسماء طلاب."}]},
+      {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دو�� أسماء طلاب."}]},
     {"title":"المحضر","fields":[
       {"key":"items","label":"البنود","type":"textarea","required":true},
       {"key":"decisions","label":"القرارات","type":"textarea","required":true},

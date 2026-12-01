@@ -287,7 +287,7 @@ declare ro adm_duty_rosters; po adm_duty_posts; nid uuid; why text; begin
   perform _adm_log(ro.school_id, 'duty', _roster, 'assigned', jsonb_build_object('note', _adm_name(_user) || ' — ' || po.name || ' ' || _date));
   if ro.status = 'published' then
     perform _duty_snapshot(_roster);
-    perform _notify(_user, ro.school_id, 'admin', 'أُسندت إليك مناوبة', po.name || ' �� ' || _date || ' ' || to_char(po.start_time, 'HH24:MI'), '/app/admin/duties', 'adm:duty:' || nid || ':new');
+    perform _notify(_user, ro.school_id, 'admin', 'أُسندت إليك مناوبة', po.name || ' — ' || _date || ' ' || to_char(po.start_time, 'HH24:MI'), '/app/admin/duties', 'adm:duty:' || nid || ':new');
   end if;
   return nid;
 end $$;

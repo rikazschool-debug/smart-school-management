@@ -31,7 +31,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
    if coalesce((a->>'active')::boolean,false) and coalesce((b->>'active')::boolean,false) then t:='تعديل اشتراك النقل';
    elsif coalesce((a->>'active')::boolean,false) then t:='تسجيل اشتراك النقل';
    elsif coalesce((b->>'active')::boolean,false) then t:='إلغاء اشتراك النقل'; end if;
-   if t is not null then m:=t||' للطالب '||nm||' في '||case when (a->>'term')='1' then 'الفصل الأول' else 'الفصل الثاني' end||'.'; end if;
+   if t is not null then m:=t||' للطالب '||nm||' في '||case when (a->>'term')='1' then 'الفصل الأول' else 'ا��فصل الثاني' end||'.'; end if;
   else null;
  end case;
  if t is not null then perform _sf_notify_guardians(new.student_id,new.school_id,t,m,k); end if;

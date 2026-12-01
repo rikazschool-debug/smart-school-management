@@ -37,7 +37,7 @@ async def main():
             # A. circular to all four schools
             await circular(o, f"تعميم الأربع {rnd}-{RUN}", "جميع الفروع", role="معلم")
             await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(3000)
-            txt = await o.get_by_text("سيصل إلى").first.inner_text()
+            txt = await o.get_by_text("سيصل إل��").first.inner_text()
             check(f"{rnd}.1 org circular preview: 6 recipients over 4 schools", "6" in txt and all(s in txt for s in ["الأولى", "الثانية", "الثالثة", "الرابعة"]), txt)
             await o.screenshot(path=SH + f"{rnd}_1_org_preview.png")
             await o.get_by_role("button", name="حفظ كمسودة").click(); await o.wait_for_timeout(2500)

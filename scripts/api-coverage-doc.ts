@@ -28,7 +28,7 @@ try {
   for (const r of res) {
     const ops = Object.entries(r.ops).filter(([, v]) => v).map(([k]) => (k === "create" && r.create_mode === "approval" ? "إضافة باعتماد" : opl[k] ?? k)).join("، ");
     const f = r.fields.map((x: any) => `${x.s ? "●" : ""}\`${x.k}\``).join(" ");
-    L.push(`| ${r.area === "central" ? "الإدارة ��لمركزية" : "المدارس"} | ${r.menu} | ${r.sub ?? ""} | ${r.label} (\`${r.key}\`) | \`${r.endpoint}\` | ${ops} | ${f} | ${r.psec ?? "—"} | ${[r.note, r.approval].filter(Boolean).join("؛ ")} |`);
+    L.push(`| ${r.area === "central" ? "الإدارة المركزية" : "المدارس"} | ${r.menu} | ${r.sub ?? ""} | ${r.label} (\`${r.key}\`) | \`${r.endpoint}\` | ${ops} | ${f} | ${r.psec ?? "—"} | ${[r.note, r.approval].filter(Boolean).join("؛ ")} |`);
   }
   L.push("", "## تغطية أقسام المنصة", "", "| القسم | الحالة | الموارد / سبب الاستبعاد |", "|---|---|---|");
   const lab = Object.fromEntries(res.map((r) => [r.key, r.label]));

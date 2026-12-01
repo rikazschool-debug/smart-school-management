@@ -37,7 +37,7 @@ const org = (await c.rpc("create_organization", { _org_name: "مجموعة شا�
 const school = (await c.from("schools").select("id").eq("org_id", org).single()).data!.id;
 const a = await mk("acc", "سارة المحاسبة"), b = await mk("drv", "خالد مسؤول النقل");
 for (const u of [a, b]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: school, role: "teacher" });
-await admin.from("org_docs").insert({ org_id: org, school_id: school, kind: "سجل تجاري", name: "السجل ا��تج��ري للفرع", expires_on: new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10) });
+await admin.from("org_docs").insert({ org_id: org, school_id: school, kind: "سجل تجاري", name: "السجل التجاري للفرع", expires_on: new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10) });
 await admin.from("mt_buses").insert({ org_id: org, school_id: school, code: "BUS-" + String(run).slice(-4), created_by: owner.id });
 await admin.from("account_setup").delete().in("user_id", users);
 writeFileSync(F, JSON.stringify({ org, school, users, email: owner.email, pw, acc: a.id, drv: b.id }));

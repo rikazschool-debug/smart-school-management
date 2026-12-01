@@ -22,7 +22,7 @@ describe("designer compile", () => {
     expect(compile(g.nodes, g.edges).def).toEqual(def);
   });
   it("preserves document bodies without requiring report columns", () => {
-    const step = { type: "report", title: "مستند تجديد", source: "doc", body: "يرجى تجديد الوثيقة {{name}}", share: [{ by: "role", role: "principal" }] };
+    const step = { type: "report", title: "مستند تجديد", source: "doc", body: "��رجى تجديد الوثيقة {{name}}", share: [{ by: "role", role: "principal" }] };
     const g = decompile({ steps: [step] });
     expect(compile(g.nodes, g.edges).issues).toEqual([]);
     expect(compile(g.nodes, g.edges).def.steps).toEqual([step]);
