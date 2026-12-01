@@ -33,7 +33,7 @@ async def main():
         check("desktop no page errors", not o.errs, o.errs)
         p = await login(br, "t1", {"width": 390, "height": 844}); await p.get_by_role("button", name="تحتاج متابعة").wait_for(timeout=30000); await p.locator("table tbody tr").first.wait_for(timeout=30000)
         w = await p.evaluate("document.documentElement.scrollWidth"); check("phone: page itself does not scroll sideways", w <= 392, w); await p.screenshot(path=SH + "board_phone.png")
-        t2 = await login(br, "t2", {"width": 1280, "height": 1800}); await t2.get_by_role("button", name="إنشاء أول خطة").wait_for(timeout=30000)
+        t2 = await login(br, "t2", {"width": 1280, "height": 1800}); await t2.get_by_role("button", name="إ��شاء أول خطة").wait_for(timeout=30000)
         check("teacher with no plans sees start steps", "وثّق الاحتياج" in await t2.locator("body").inner_text()); await t2.screenshot(path=SH + "board_empty.png")
         await br.close()
     print(f"\n{ok} passed, {bad} failed")

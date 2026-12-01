@@ -295,7 +295,7 @@ function Shell() {
   };
   const activeGroup = groups.find((g) => g.keys.some(navActive))?.label ?? null;
   const curKey = pickNavKey(cleanPath, navEntries, supTab ?? null);
-  const navLabel = (k: NavKey) => branchOnly && k === "org_docs" ? tl("الوثائق والمستندات") : k === "schools" && groupView ? tl("إدارة المدارس والفروع") : k === "home" && schoolAppearance ? tl("الرئيسية") : k === "schedule" ? scheduleLabel(active.role) : k === "teachers" ? teachersLabel(active.role) : k === "support" && ops.cs ? tl("خدمة العملاء") : NAV[k].label;
+  const navLabel = (k: NavKey) => branchOnly && k === "org_docs" ? tl("الوثائق والمستندات") : k === "schools" && groupView ? tl("إدارة المدارس والفروع") : k === "home" && schoolAppearance ? tl("الر��يس��ة") : k === "schedule" ? scheduleLabel(active.role) : k === "teachers" ? teachersLabel(active.role) : k === "support" && ops.cs ? tl("خدمة العملاء") : NAV[k].label;
   const curGroup = curKey ? tl(groups.find((g) => g.keys.includes(curKey))?.label ?? "") || (owner && section ? OWNER_SECTION_LABELS[section] : null) : null;
   const meta: PageMeta = { group: curGroup, label: curKey ? navLabel(curKey) : null, desc: curKey ? NAV_DESC[curKey] ?? null : null, exact: !!curKey && cleanPath === NAV[curKey].to, register, ...(schoolAppearance ? { appearance: "school" as const, visible: nav } : {}) };
   const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();

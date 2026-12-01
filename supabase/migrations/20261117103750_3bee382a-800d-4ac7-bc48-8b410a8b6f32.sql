@@ -45,7 +45,7 @@ begin
       {"key":"data_source","label":"مصدر البيانات","type":"select","required":true,"options":["زيارات صفية","نتائج اختبارات","تقويم ذاتي للمدرسة","تقويم خارجي","استبانات","أخرى"]},
       {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف البيانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
-      {"key":"period_to","label":"نهاية ا��خطة","type":"date","required":true}]},
+      {"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
     {"title":"الأهداف","fields":[
       {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقام."}]},
     {"title":"الإجراءات والموارد","fields":[

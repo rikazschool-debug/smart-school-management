@@ -910,7 +910,7 @@ const ar: Dict = {
   "hr.imp.st.ok": "أُضيف",
   "hr.imp.st.review": "يحتاج مراجعة",
   "hr.imp.st.same": "مكتمل — يُتخطى",
-  "hr.imp.summary": "أُضيف {ok} · استُكم�� {filled} · تُخطي {skipped} · رُفض {rejected} · للمراجعة {review}",
+  "hr.imp.summary": "أُضيف {ok} · استُكمل {filled} · تُخطي {skipped} · رُفض {rejected} · للمراجعة {review}",
   "hr.imp.summaryAria": "ملخص المعاينة",
   "hr.imp.template": "تنزيل القالب",
   "hr.imp.thAction": "الإجراء",

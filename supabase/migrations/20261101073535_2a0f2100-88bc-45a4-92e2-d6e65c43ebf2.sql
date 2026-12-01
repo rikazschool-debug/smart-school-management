@@ -89,7 +89,7 @@ end $$;
 
 -- archive existing general section groups (no deletion; history stays readable by members, posting stops)
 insert into comm_audit(org_id, school_id, conversation_id, action, details)
-  select org_id, school_id, id, 'section_group_archived', jsonb_build_object('reason', 'استُبدلت بمجموعات المواد حسب المقرر والشعبة؛ الرسائل م��فو��ة للقراءة')
+  select org_id, school_id, id, 'section_group_archived', jsonb_build_object('reason', 'استُبدلت بمجموعات المواد حسب المقرر والشعبة؛ الرسائل محفوظة للقراءة')
   from conversations where kind='group' and group_type='section' and status<>'archived';
 update conversations set status='archived' where kind='group' and group_type='section' and status<>'archived';
 

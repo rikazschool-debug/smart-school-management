@@ -234,7 +234,7 @@ begin
   select * into d from hr_documents where id=_id;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_d_see(d.id,'view'); self := _hr_d_self(d.employee_id);
-  if not (staff or self) then raise exception 'غير موجود أ�� غير مصرح'; end if;
+  if not (staff or self) then raise exception 'غير موجود أو غير مصرح'; end if;
   return _hr_d_row(d,true) || jsonb_build_object('self',self and not staff,
     'can',jsonb_build_object('review',staff and _hr_d_see(d.id,'review') and not self,'download',self or _hr_d_see(d.id,'download'),'upload',(staff and _hr_d_ok(d.employee_id,'upload') and not self) or (self and (select employee_upload from hr_doc_types where id=d.type_id))),
     'events',case when staff then coalesce((select jsonb_agg(jsonb_build_object('at',v.created_at,'action',v.action,'reason',v.reason,'by',coalesce(p.full_name,'—')) order by v.created_at desc)

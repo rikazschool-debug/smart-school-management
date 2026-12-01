@@ -132,7 +132,7 @@ try {
   const gL2 = (await hr.c.rpc("hr_letter_get", { _id: L2 })).data;
   const eCan = await emp.c.rpc("hr_letter_cancel", { _id: L2, _rev: gL2.rev, _reason: "لا أحتاجه" }); check("employee cannot cancel an issued letter", !!eCan.error, eCan.error);
   const can0 = await hr.c.rpc("hr_letter_cancel", { _id: L2, _rev: gL2.rev, _reason: "" }); check("cancel needs a reason", has(can0, "سبب"), can0.error);
-  const can = await hr.c.rpc("hr_letter_cancel", { _id: L2, _rev: gL2.rev, _reason: "صدر بالخطأ" });
+  const can = await hr.c.rpc("hr_letter_cancel", { _id: L2, _rev: gL2.rev, _reason: "صدر بال��طأ" });
   const gc = (await emp.c.rpc("hr_letter_get", { _id: L2 })).data;
   check("cancelled letter keeps record, reason and text", !can.error && gc.status === "cancelled" && gc.cancel_reason === "صدر بالخطأ" && gc.body.includes("8000"), can.error ?? gc);
   const ev = (await hr.c.rpc("hr_letter_get", { _id: L1 })).data.events.map((x: any) => x.action);

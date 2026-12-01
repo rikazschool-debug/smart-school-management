@@ -31,7 +31,7 @@ try {
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);
   for (const u of [hr, view, mate]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: A, role: "teacher" });
   await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: A, role: "principal" });
-  for (const a of ["view", "create", "edit", "sensitive"]) await owner.c.rpc("perm_override_set", { _org: org, _user: hr.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "branch", _reason: "تج��بة" });
+  for (const a of ["view", "create", "edit", "sensitive"]) await owner.c.rpc("perm_override_set", { _org: org, _user: hr.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" });
   await owner.c.rpc("perm_override_set", { _org: org, _user: view.id, _section: "hr_employees", _action: "view", _effect: "grant", _scope: "branch", _reason: "تجربة" });
 
   // before link

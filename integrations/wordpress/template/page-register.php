@@ -296,7 +296,7 @@ $post_school = $_POST['school'] ?? '';
             </button>
             <p class="text-muted small mt-2 mb-0">
               <i class="bi bi-shield-check ms-1"></i>
-              بياناتكم محفوظة ولن تُشارَك مع أي طرف آ��ر
+              بياناتكم محفوظة ولن تُشارَك مع أي طرف آخر
             </p>
           </div>
 
