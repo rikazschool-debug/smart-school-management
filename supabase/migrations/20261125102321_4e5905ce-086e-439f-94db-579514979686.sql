@@ -140,7 +140,7 @@ begin
   _yrs := case when central then null else k.year_ids end;
   if _q ? 'year_id' then
     vy := _api_uuid(_q->>'year_id');
-    if vy is null or (_yrs is not null and not vy = any(_yrs)) or not exists (select 1 from academic_years y where y.id = vy and y.school_id = any(_sch)) then return _api_err(403, 'out_of_scope', 'العام الدراسي خارج نطاق المفتاح'); end if;
+    if vy is null or (_yrs is not null and not vy = any(_yrs)) or not exists (select 1 from academic_years y where y.id = vy and y.school_id = any(_sch)) then return _api_err(403, 'out_of_scope', 'العام الدراسي خارج نطاق الم��تاح'); end if;
     _yrs := array[vy];
   end if;
   _terms := case when central then null else k.term_ids end;

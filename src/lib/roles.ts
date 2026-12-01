@@ -220,7 +220,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   family_visits: "الزيارات",
   events: "الفعاليات",
   hr_training: "التدريب والتطوير",
-  home: "لوحة التحكم المركزية", academic: "الإعداد الأكاديمي", teachers: "الكادر التعليمي", courses: "المقررات والتكليفات", students: "الطلاب والتسكين", guardians: "أولياء الأمور", tags: "الوسوم", chat_settings: "ضبط المحادثات",
+  home: "لوحة التحكم المركزية", academic: "الإعداد الأكاديمي", teachers: "الكادر التعليمي", courses: "المقررات والتكليفات", students: "الطلاب والتسكين", guardians: "أوليا�� الأمور", tags: "الوسوم", chat_settings: "ضبط المحادثات",
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",
   attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
@@ -315,7 +315,7 @@ export function commTabLabel(role: Role, t: CommTab): string {
 }
 export function commTitle(role: Role): { title: string; desc: string } {
   if (role === "student") return { title: tl("التواصل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.") };
-  if (role === "guardian") return { title: tl("التواصل مع المدرسة"), desc: tl("إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفص��ل داخل الفصول الافتراضية.") };
+  if (role === "guardian") return { title: tl("التواصل مع المدرسة"), desc: tl("إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.") };
   return { title: tl("التواصل"), desc: tl("لا يطّلع أحد على محادثة لست طرفًا فيها.") };
 }
 /** Roles that start family conversations from the teacher side. */

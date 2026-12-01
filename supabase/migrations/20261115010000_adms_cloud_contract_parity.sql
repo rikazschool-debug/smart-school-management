@@ -494,7 +494,7 @@ begin
   if d.id is null or not _adms_ok(o) then raise exception 'غير مصرح'; end if;
   if p = '' or length(p) > 40 then raise exception 'رقم المستخدم في الجهاز مطلوب'; end if;
   select * into e from hr_employees where id = _emp and org_id = o; if e.id is null then raise exception 'الموظف ليس من المؤسسة'; end if;
-  if e.status <> 'active' then raise exception 'ملف ا��موظف غير نشط'; end if;
+  if e.status <> 'active' then raise exception 'ملف الموظف غير نشط'; end if;
   select * into s from adms_sites where id = d.site_id;
   if s.school_id is not null and _hr_emp_school(e.id) is distinct from s.school_id then raise exception 'الموظف ليس في فرع هذا الجهاز'; end if;
   if exists (select 1 from adms_pins where device_id = _device and employee_id = _emp and pin <> p) then raise exception 'هذا الموظف مربوط برقم آخر في الجهاز نفسه'; end if;

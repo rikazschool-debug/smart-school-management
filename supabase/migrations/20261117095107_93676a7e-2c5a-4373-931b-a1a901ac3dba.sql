@@ -95,7 +95,7 @@ declare p sv5_portfolio; sch uuid; t uuid; src jsonb; per jsonb; ttl text:=btrim
   sch:=(_p->>'school_id')::uuid; if not private._sv3_enabled(sch) then raise exception 'الإشراف التربوي غير متاح في هذا الفرع'; end if;
   t:=private._sv4_school_teacher(sch); if t is null then raise exception 'اقتراح عناصر الملف المهني للمعلم نفسه فقط'; end if;
   src:=private._sv5_pf_src(_p->>'source_kind',(_p->>'source_id')::uuid,t);
-  if src is null then raise exception 'المصدر غير متاح: يُقترح فقط عمل معتمد أو موثّق يخصك'; end if;
+  if src is null then raise exception 'المصدر غير متاح: يُقترح فقط عمل مع��مد أو موثّق يخصك'; end if;
   if exists(select 1 from sv5_portfolio where teacher_id=t and source_kind=_p->>'source_kind' and source_id=(_p->>'source_id')::uuid and status<>'withdrawn') then raise exception 'هذا المصدر موجود في ملفك المهني'; end if;
   per:=private._sv5_pf_period(sch,(src->>'date')::date);
   if length(ttl)<3 then ttl:=src->>'title'; end if;

@@ -21,7 +21,7 @@ begin
    "spec":{"approve":"none","create":["supervisor","principal","teacher"],"sections":[
     {"title":"البرنامج والمقدم","fields":[
       {"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."},
-      {"key":"trainer","label":"المقدم","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."}]},
+      {"key":"trainer","label":"المقدم","type":"text","required":true,"help":"يُعبّأ ��لقائيًا من البرنامج."}]},
     {"title":"أداء المقدم","fields":[
       {"key":"q1","label":"كان عرض المحتوى واضحًا ومنظمًا","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q3","label":"أظهر المقدم تمكنًا من المحتوى","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
@@ -102,7 +102,7 @@ begin
     {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
       {"key":"source_ref","label":"مرجع المصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
-      {"key":"need_evidence","label":"الدليل على الاحتيا��","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
+      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},
       {"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},

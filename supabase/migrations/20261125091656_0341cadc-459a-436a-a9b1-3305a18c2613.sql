@@ -347,7 +347,7 @@ create trigger api_emit after update on public.ad_applications for each row exec
 create or replace function public.api_dispatch_claim(_org uuid, _limit int default 20) returns jsonb language plpgsql security definer set search_path = public as $$
 declare r jsonb;
 begin
-  update api_deliveries set status = 'failed', last_error = '��نقطع الإرسال السابق' where org_id = _org and status = 'sending' and claimed_at < now() - interval '5 minutes';
+  update api_deliveries set status = 'failed', last_error = 'انقطع الإرسال السابق' where org_id = _org and status = 'sending' and claimed_at < now() - interval '5 minutes';
   with c as (
     select d.id from api_deliveries d join api_webhooks w on w.id = d.webhook_id
     where d.org_id = _org and d.status in ('pending', 'failed') and d.next_at <= now() and w.status = 'active'

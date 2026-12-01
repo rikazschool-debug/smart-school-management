@@ -108,7 +108,7 @@ try {
     !!tP.error && !pOk.error && paL.includes(pOk.data) && !paL.includes(T) && !prL.includes(pOk.data), [tP.error?.message, pOk.error, paL.length]);
 
   // 15 files
-  const f = await gua.c.rpc("create_support_file", { _ticket: gOk.data, _name: "ص��رة.png", _mime: "image/png", _size: 1000 });
+  const f = await gua.c.rpc("create_support_file", { _ticket: gOk.data, _name: "صورة.png", _mime: "image/png", _size: 1000 });
   const fBad = await gua.c.rpc("create_support_file", { _ticket: gOk.data, _name: "x.exe", _mime: "application/x-msdownload", _size: 1000 });
   const fOut = await pr2.c.rpc("create_support_file", { _ticket: gOk.data, _name: "a.png", _mime: "image/png", _size: 10 });
   const fid = (f.data as any[])?.[0]?.id;

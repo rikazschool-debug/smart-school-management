@@ -48,7 +48,7 @@ try {
   check("8 a year of another school is refused", !!wrong.error);
   const audit = (await admin.from("access_audit").select("id").eq("org_id", org).eq("action", "school_year_approve")).data ?? [];
   check("9 approvals are logged", audit.length === 2, audit.length);
-  const k = await owner.c.rpc("org_school_set_kind", { _id: B, _kind: "branch", _activity: "خدمات مسا��دة" });
+  const k = await owner.c.rpc("org_school_set_kind", { _id: B, _kind: "branch", _activity: "خدمات مساندة" });
   const kb = (await admin.from("schools").select("kind,activity").eq("id", B).single()).data;
   check("10 owner marks a branch with its activity", !k.error && kb?.kind === "branch" && kb?.activity === "خدمات مساندة", k.error);
   const kp = await p.c.rpc("org_school_set_kind", { _id: A, _kind: "branch", _activity: null });
