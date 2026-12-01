@@ -51,7 +51,7 @@ BEGIN
  IF NEW.kind='test' AND NEW.status IN ('published','scheduled') AND OLD.status='draft' THEN
  SELECT * INTO p FROM exam_papers WHERE homework_id=NEW.id;
  IF p.homework_id IS NULL OR jsonb_array_length(p.questions)=0 OR jsonb_array_length(p.forms)=0 THEN RAISE EXCEPTION 'أكمل الأسئلة والنماذج قبل نشر الاختبار'; END IF;
- IF EXISTS(SELECT 1 FROM jsonb_array_elements(p.questions) q WHERE trim(coalesce(q->>'prompt',''))='' OR (q->>'type' IN ('single','multiple','truefalse') AND EXISTS(SELECT 1 FROM jsonb_array_elements_text(q->'options') o WHERE trim(o)='')) OR (q->>'type' NOT IN ('single','multiple','truefalse') AND trim(coalesce(q->>'answer',''))='')) THEN RAISE EXCEPTION 'أكمل نصوص الأسئلة والبدائل والإجابات النموذجية'; END IF;
+ IF EXISTS(SELECT 1 FROM jsonb_array_elements(p.questions) q WHERE trim(coalesce(q->>'prompt',''))='' OR (q->>'type' IN ('single','multiple','truefalse') AND EXISTS(SELECT 1 FROM jsonb_array_elements_text(q->'options') o WHERE trim(o)='')) OR (q->>'type' NOT IN ('single','multiple','truefalse') AND trim(coalesce(q->>'answer',''))='')) THEN RAISE EXCEPTION 'أكمل ��صوص الأسئلة والبدائل والإجابات النموذجية'; END IF;
  END IF; RETURN NEW;
 END $$;
 CREATE TRIGGER exam_guard_publish BEFORE UPDATE ON public.homework FOR EACH ROW EXECUTE FUNCTION public.exam_guard_publish();

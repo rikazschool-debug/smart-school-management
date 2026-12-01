@@ -7,7 +7,7 @@ const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shim = (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); };
 const c = createClient(env.VITE_SUPABASE_URL, PK, { auth: { persistSession: false }, global: { fetch: shim as any } });
 await c.auth.signInWithPassword({ email: f.owner, password: f.pw });
-const title = "��ذكرة متابعة " + Date.now().toString().slice(-5);
+const title = "تذكرة متابعة " + Date.now().toString().slice(-5);
 const T = (await c.rpc("support_open", { _school: f.schools[0], _title: title, _body: "الطابعة في غرفة المعلمين لا تعمل", _assignee: f.ids.t1, _client_key: crypto.randomUUID() })).data;
 await c.rpc("support_reply", { _ticket: T, _body: "رد علني من المالك" });
 await c.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "ملاحظة داخلية سرية" });

@@ -192,7 +192,7 @@ const asg4 = await ins("teacher_assignments", { course_id: course4.id, teacher_i
 await owner.c.rpc("decide_assignment", { _id: asg4.id, _approve: true });
 const { count: rooms2 } = await admin.from("classrooms").select("id", { count: "exact", head: true }).eq("school_id", S);
 const cR2 = await slot({ day: 0, period_id: p1.id, course_id: course4.id, teacher_id: t3.id, room_id: room1.id });
-check("room conflict rejected", !!cR2.error && cR2.error.message.includes("القاعة"), cR2.error);
+check("room conflict rejected", !!cR2.error && cR2.error.message.includes("القا��ة"), cR2.error);
 const cB = await slot({ day: 0, period_id: brk.id, course_id: course.id, teacher_id: teacher.id });
 check("break period rejected", !!cB.error);
 const cF = await slot({ day: 5, period_id: p2.id, course_id: course.id, teacher_id: teacher.id });

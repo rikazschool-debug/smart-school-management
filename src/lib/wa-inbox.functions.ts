@@ -82,7 +82,7 @@ export const waSync = createServerFn({ method: "POST" })
       "_wa_pull_save" as never,
       { _conv: { id: conv.wati_conv_id }, _msgs: msgs } as never,
     );
-    if (r.error) throw new Error("تعذّر الحفظ");
+    if (r.error) throw new Error("تعذّر ��لحفظ");
     return { messages: msgs.length };
   });
 

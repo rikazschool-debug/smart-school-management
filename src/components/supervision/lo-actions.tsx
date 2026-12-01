@@ -61,7 +61,7 @@ export function ActionForm({ measureId, analysis, mastery, section, a, onDone }:
 function listReport(rows: Action[], filters: string[]): [Parameters<typeof exportXlsx>[0], string[], (string | number)[][]] {
   return [{ title: tr("ws19.lo_actions.40"), filters, note: tr("ws19.lo_actions.41") },
     [tr("ws19.lo_actions.42"), tr("ws19.lo_actions.43"), tr("ws19.lo_actions.44"), tr("ws19.lo_actions.45"), tr("ws19.lo_actions.46"), tr("ws19.lo_actions.17"), tr("ws19.lo_actions.47"), tr("ws19.lo_actions.48")],
-    rows.map((a) => [a.title, a.school, a.subject, `${a.measure.title} (${a.measure.measured_on})`, a.owner ?? "—", a.due_on ?? "��", ACT_STATUS[a.status] ?? a.status, IMPACT[a.impact_status] ?? a.impact_status])];
+    rows.map((a) => [a.title, a.school, a.subject, `${a.measure.title} (${a.measure.measured_on})`, a.owner ?? "—", a.due_on ?? "—", ACT_STATUS[a.status] ?? a.status, IMPACT[a.impact_status] ?? a.impact_status])];
 }
 
 export function ActionsView({ me, list, id, open }: { org: string; me: SvMe; list: Action[]; id?: string | undefined; open: (id?: string) => void }) { const tr = useT();

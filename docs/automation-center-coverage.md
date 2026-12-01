@@ -41,7 +41,7 @@
 | comm_hub | التعاميم (البوابة) (`hub_circulars_info`) | school | مستثنى | — | يغطيه حدث نشر التعميم |
 | comm_hub | الاجتماعات (البوابة) (`hub_meetings`) | school | مستثنى | `bc.meeting.upcoming` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | comm_hub | الإشعارات (`notices`) | school | مستثنى | `bc.notice.sent` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
-| course_workspace | تكليفات المعلمين (`course_assignments`) | school | بانتظار الربط | `course.assignment.decided` | أح��اثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| course_workspace | تكليفات المعلمين (`course_assignments`) | school | بانتظار الربط | `course.assignment.decided` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | course_workspace | المقررات (`course_setup`) | school | مستثنى | — | إعداد؛ الحدث في تكليفات المعلمين |
 | evaluation | النماذج والإعدادات (`ev_forms`) | school | مستثنى | — | إعداد نماذج |
 | evaluation | تقييمات أولياء الأمور (`ev_guardian`) | school | مستثنى | — | تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم |
@@ -143,7 +143,7 @@
 | إنشاء تكليف إداري (`adm.task.created`) | admin_tasks | `adm_tasks` | trigger | فوري عند الإدراج | normal | task_id | adm_task_create يُشعر المكلَّف | مغطى بوظيفة قائمة / ممنوع — تكرار مع إشعار قائم — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تقديم طلب إداري (`adm.request.submitted`) | admin_requests | `adm_requests` | trigger | فوري | normal | request_id | إشعار للمعالج قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير مناوبة (`adm.duty.changed`) | duty_rosters | `adm_duty_changes` | trigger | فوري | normal | change_id | إشعار قائم عند الاستبدال | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تسجيل عملية سداد (`fin.payment.recorded`) | student_finance | `sf_collections` | trigger | فوري | sensitive | collection_id | إشعار ولي الأمر قائم | مغطى بوظيفة قائمة / ممنوع — إشعار داخلي فقط؛ لا مبالغ في النص — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| تسجيل عملية سداد (`fin.payment.recorded`) | student_finance | `sf_collections` | trigger | فوري | sensitive | collection_id | إشعار ولي الأمر قائم | مغطى بوظيفة قائمة / ممنوع — إ��عا�� داخلي فقط؛ لا مبالغ في النص — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب تسجيل (`ad.application.created`) | admissions | `ad_applications` | trigger | فوري | sensitive | application_id | _ad_notify قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب التسجيل (`ad.application.status`) | admissions | `ad_events` | trigger | فوري | sensitive | application_id+status | _ad_notify | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تقديم طلب إجازة (`hr.leave.requested`) | hr_leave | `hr_leave_requests` | trigger | فوري | restricted | request_id | مسار الإجازات يُشعر المدير | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -188,7 +188,7 @@
 
 ## الإجراءات
 
-| الإج��اء | الخدمة | الخطورة | موافقة بشرية | الحالة | ملاحظة |
+| الإجراء | الخدمة | الخطورة | موافقة بشرية | الحالة | ملاحظة |
 |---|---|---|---|---|---|
 | إشعار داخلي (`notify_internal`) | _notify (notifications, unique user_id+dedupe_key) | low | لا | ready |  |
 | بريد إلكتروني (`email`) | غير مبني | high | نعم | registered | خارجي؛ يحتاج اعتمادًا |

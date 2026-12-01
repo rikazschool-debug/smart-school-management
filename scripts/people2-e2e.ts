@@ -138,7 +138,7 @@ try {
   const m2 = (await admin.from("memberships").select("is_active").eq("user_id", tUser.id)).data!;
   check("organization stop pauses every branch and capacity", orgOff.results[0].status === "ok" && m2.length === 3 && m2.every((m) => !m.is_active), { orgOff, m2 });
   check("records unchanged by organization stop", (await admin.from("teachers").select("status").eq("id", TB).single()).data!.status === "active");
-  await owner.c.rpc("pp_bulk", { _key: randomUUID(), _school: A, _kind: "teacher", _ids: [T], _action: "org_login_on", _reason: "إعادة عام��" });
+  await owner.c.rpc("pp_bulk", { _key: randomUUID(), _school: A, _kind: "teacher", _ids: [T], _action: "org_login_on", _reason: "إعادة عامة" });
   const m3 = (await admin.from("memberships").select("school_id, role, is_active").eq("user_id", tUser.id)).data!;
   check("organization restore reopens only what it paused (school-only suspension stays)",
     m3.find((m) => m.school_id === A)!.is_active === false && m3.filter((m) => m.school_id === B).every((m) => m.is_active), m3);

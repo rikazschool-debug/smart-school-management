@@ -16,7 +16,7 @@
 ### Not verified
 - Analysis of a real Rikaz test (the test org has no published tests); the code path is untested.
 - PDF content of the analysis export (only print view checked).
-- Discrimination index with ≥30 participants (test data has 12 students).
+- Discrimination index with ���30 participants (test data has 12 students).
 
 ## Batch 2: إجراءات التحسين من النتائج — implemented and tested on the test DB
 - Tables sv5_actions, sv5_action_links, sv5_action_log (append-only trigger); RPC-only (sv5_act_*), RLS with no policies.

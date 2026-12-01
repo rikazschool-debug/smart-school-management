@@ -230,7 +230,7 @@ begin
       {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
       {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
       {"key":"obstacles","label":"العوائق","type":"textarea"},
-      {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
+      {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» ��دل الصفر."},
       {"key":"recommendations","label":"التوصيات","type":"textarea"},
       {"key":"support_needed","label":"الدعم المطلوب من الإدارة","type":"textarea"}]}]}},
 

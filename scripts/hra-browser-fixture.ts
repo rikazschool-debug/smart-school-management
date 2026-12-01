@@ -28,7 +28,7 @@ for (const t of Object.keys(NAMES)) {
 }
 const oc = createClient(env.VITE_SUPABASE_URL, PK, { auth: { persistSession: false }, global: { fetch: shim as any } });
 await oc.auth.signInWithPassword({ email: users.owner!.email, password: pw });
-const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة ��لإجازات", _school_name: "فرع الإجازات" })).data as string;
+const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة الإجازات", _school_name: "فرع الإجازات" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
 for (const u of ["hr", "mgr", "emp", "mate"]) await admin.from("memberships").insert({ user_id: users[u]!.id, org_id: org, school_id: A, role: "teacher" });
 await admin.from("memberships").insert({ user_id: users.vice!.id, org_id: org, school_id: A, role: "vice_principal" });
