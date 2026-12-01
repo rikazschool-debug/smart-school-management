@@ -824,7 +824,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|
 | الاستعلام عن مصدر (au_query) والقوائم (au_lookup) | مدير النظام؛ أو صاحب au_manage (designer/create/edit/simulate) مع تفويض ساري يغطي المدرسة والقسم، **و** صلاحية عرض القسم الأصلي للمصدر في كل مدرسة ضمن الطلب |
 | الاستعلام على «كل المدارس» أو الوثائق المركزية | مدير النظام، أو تفويض بلا قيد مدارس |
-| قراءة الدليل (au_sources) | عبر au_registry فقط وبالشروط نفسها؛ لا وصول مباشر للجدول |
+| قراءة الدليل (au_sources) | عبر au_registry فقط وبالشروط ��فسها؛ لا وصول مباشر للجدول |
 | الدوال الداخلية _au_ds/_au_srcp/_au_check_params/_sf_balances | لا أحد من المستخدمين (الخادم فقط) |
 | مصادر دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيانات المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
 | الدوال الداخلية _au_ds_api/_au_api_ctx/_au_api_extra/_au_ps_ok/_au_fin_guard | لا أحد من المستخدمين (الخادم فقط) |

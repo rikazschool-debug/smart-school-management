@@ -313,7 +313,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
         uid = orphan;
       } else {
         const c = await supabaseAdmin.auth.admin.createUser({ email, password: data.password!, email_confirm: true, ban_duration: "876000h", user_metadata: { full_name: data.fullName!.trim() } });
-        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المست��دم مستخدم من قبل؛ اختر اسمًا آخر" : "تعذّر إنشاء الحساب");
+        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر" : "تعذّر إنشاء الحساب");
         uid = c.data.user.id;
       }
       created = true;

@@ -23,7 +23,7 @@ async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True); p = await login(br)
         await p.goto(B + "/app/hr?add=%221%22"); await p.wait_for_timeout(4000)
-        await p.fill("#hr-full_name", "نورة بنت سعد بل�� هوية")
+        await p.fill("#hr-full_name", "نورة بنت سعد بلا هوية")
         await p.select_option("#hr-sch", index=1); await p.wait_for_timeout(800)
         lbl = await p.locator('label[for="hr-id_type"]').inner_text()
         check("ID type label is Arabic / English", "نوع الهوية / ID Type" in lbl, lbl)

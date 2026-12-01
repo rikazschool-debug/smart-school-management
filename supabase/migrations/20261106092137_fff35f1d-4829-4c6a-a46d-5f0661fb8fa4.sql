@@ -235,7 +235,7 @@ create or replace function public.hr_perm_list(_org uuid, _f jsonb default '{}')
 declare st text := nullif(_f->>'status',''); sch uuid := nullif(_f->>'school','')::uuid; team boolean := coalesce((_f->>'team')::boolean,false);
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه الم��سس��'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(_hr_pm_row(r) order by (r.status in ('pending_manager','pending_hr')) desc, r.date_from desc) from hr_perm_requests r join hr_employees e on e.id=r.employee_id
     where r.org_id=_org and e.user_id is distinct from auth.uid()
       and (case when team then (select user_id from hr_employees where id=r.manager_emp) = auth.uid() else _hr_lv_ok(r.employee_id,'view') end)
@@ -405,7 +405,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into b from hr_open_batches where id=_id for update;
   if not found or not (_hr_open_json(b)->'can'->>'cancel')::boolean then raise exception 'غير موجود أو غير مصرح'; end if;
-  if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
+  if b.rev <> _rev then raise exception 'تغ��ّرت الدفعة؛ حدّث الصفحة'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب الإلغاء'; end if;
   update hr_open_batches set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id;
   perform _hr_log(b.org_id,'open_batch',_id,'cancel',null,null,_reason);

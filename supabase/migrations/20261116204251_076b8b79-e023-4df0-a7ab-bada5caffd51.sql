@@ -513,7 +513,7 @@ begin
     update sv_records set status='needs_info', needs_reason=_text, rev=rev+1, updated_at=now() where id=_id returning * into r;
     perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'طُلب استكمال سجل إشرافي', _text, '/app/supervision?tab=records&id='||r.id, 'sv-ni-'||r.id||'-'||r.rev);
   elsif _action='approve' then
-    if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception '��ا يعتمد أحد عمله، والاعتماد للمخوّل فقط'; end if;
+    if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception 'لا يعتمد أحد عمله، والاعتماد للمخوّل فقط'; end if;
     update sv_records set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into r;
     perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'اعتُمد السجل الإشرافي', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ap-'||r.id||'-'||r.rev);
   elsif _action='reopen' then

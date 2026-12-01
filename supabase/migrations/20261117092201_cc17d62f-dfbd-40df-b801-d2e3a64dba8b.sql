@@ -158,7 +158,7 @@ declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is 
 create or replace function private.sv5_act_impact(_id uuid, _rev int, _measure uuid, _status text, _note text, _values jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare a sv5_actions; base sv5_measures; x sv5_measures; cmp jsonb; snap jsonb; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if a.status not in ('running','done') then raise exception 'يُقاس الأثر بعد بدء التنفيذ'; end if;
- if not private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) then raise exception 'لا تملك نطاق��ا ساريًا لقياس الأثر'; end if;
+ if not private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) then raise exception 'لا تملك نطاقًا ساريًا لقياس الأثر'; end if;
  if auth.uid() is not distinct from a.owner_id then raise exception 'لا يقيس المسؤول عن التنفيذ أثر إجرائه'; end if;
  if _status not in ('met','partial','not_met','not_comparable') then raise exception 'اختر نتيجة الأثر'; end if;
  if length(trim(coalesce(_note,'')))<10 then raise exception 'اكتب دليل الأثر'; end if;

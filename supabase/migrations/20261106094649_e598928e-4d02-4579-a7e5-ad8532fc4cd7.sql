@@ -76,7 +76,7 @@ begin
   md := coalesce(_t->>'mode','all');
   if coalesce((_t->>'all_schools')::boolean, false) then sc := allowed; end if;
   if exists(select 1 from unnest(sc) s where not (s = any(allowed))) then raise exception 'فرع خارج نطاق صلاحيتك'; end if;
-  if exists(select 1 from unnest(cats) c where c not in ('guardian','student','teacher','staff')) then raise exception 'فئة غير معروفة'; end if;
+  if exists(select 1 from unnest(cats) c where c not in ('guardian','student','teacher','staff')) then raise exception 'فئة ��ير معروفة'; end if;
   if md not in ('all','pick') then raise exception 'طريقة اختيار غير صحيحة'; end if;
   if coalesce(array_length(us,1),0) > 500 then raise exception 'الحد الأقصى 500 شخص محدد'; end if;
   if exists(select 1 from unnest(deps) d where not exists(select 1 from departments x where x.id=d and x.school_id = any(sc))) then raise exception 'قسم لا يتبع الفروع المختارة'; end if;

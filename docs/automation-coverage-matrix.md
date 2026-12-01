@@ -210,7 +210,7 @@
 | إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
 | تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
-| طلب شراء بانت��ار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
+| طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
 | قرب موعد الاستحقاق (`fin.due.soon`) | sf_due_tick (08:30) يذكّر الأسر |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشعر المرشد |
 | تسجيل غياب طالب (`att.student.absent`) | att_tick + إشعار الأسرة القائم |

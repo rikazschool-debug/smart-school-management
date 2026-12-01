@@ -84,7 +84,7 @@ begin
       pr := jsonb_build_object('basis',btrim(x->>'basis'),'mode','separate_settlement');
     elsif _topic = 'unpaid_leave' then
       ut := coalesce((select array_agg(z::uuid) from jsonb_array_elements_text(coalesce(x->'types','[]')) z), '{}');
-      if cardinality(ut) = 0 then raise exception 'اختر أنواع الإجازة غير المدفوع��'; end if;
+      if cardinality(ut) = 0 then raise exception 'اختر أنواع الإجازة غير المدفوعة'; end if;
       if exists(select 1 from unnest(ut) u where not exists(select 1 from hr_leave_types t where t.id=u and t.org_id=_org)) then raise exception 'نوع إجازة غير معروف'; end if;
       n := nullif(x->>'divisor','')::numeric; if n is null or n < 1 or n > 31 or n <> trunc(n) then raise exception 'أساس احتساب اليوم بين 1 و31'; end if;
       pr := jsonb_build_object('types',to_jsonb(ut),'divisor',n::int);

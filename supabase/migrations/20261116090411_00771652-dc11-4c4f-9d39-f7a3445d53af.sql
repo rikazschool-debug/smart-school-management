@@ -84,7 +84,7 @@ BEGIN
  SELECT h0.* INTO h FROM homework h0 JOIN homework_submissions s ON s.homework_id=h0.id WHERE s.id=_sub;
  IF h.kind IS DISTINCT FROM 'test' OR NOT is_course_teacher(h.course_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  SELECT * INTO g FROM homework_grades WHERE submission_id=_sub FOR UPDATE;
- IF g.id IS NULL OR g.rev IS DISTINCT FROM _rev OR g.needs_review OR g.published_at IS NOT NULL THEN RAISE EXCEPTION 'أعد تحميل النتيجة وراجع الم��او��ة الحالية'; END IF;
+ IF g.id IS NULL OR g.rev IS DISTINCT FROM _rev OR g.needs_review OR g.published_at IS NOT NULL THEN RAISE EXCEPTION 'أعد تحميل النتيجة وراجع المحاولة الحالية'; END IF;
  IF _action='review' THEN
  UPDATE homework_grades SET exam_reviewed_at=now(),exam_reviewed_by=auth.uid(),rev=rev+1 WHERE id=g.id;
  ELSIF _action='approve' AND g.exam_reviewed_at IS NOT NULL THEN

@@ -232,7 +232,7 @@ try {
   // ================= Scenario 6: operations only (no notifications), field update, failure path =================
   const orgUsers = [owner, ...U].map((u) => u.id);
   const nBefore = (await admin.from("notifications").select("id", { count: "exact", head: true }).in("user_id", orgUsers)).count;
-  const OR = await start("رفع أولوية الطلبا�� المفتوحة", "ds.maintenance", { schedule: daily, when: { var: "open", op: "eq", value: true }, steps: [
+  const OR = await start("رفع أولوية الطلبات المفتوحة", "ds.maintenance", { schedule: daily, when: { var: "open", op: "eq", value: true }, steps: [
     { type: "set", field: "priority", value: "urgent" },
     { type: "report", key: "snap", title: "لقطة طلبات الصيانة", source: "ds.maintenance", fields: ["ref", "title", "status", "days_open"], share: [{ by: "role", role: "principal" }] }] });
   const pri = must(await admin.from("mt_requests").select("priority").eq("id", req[0]?.id).single(), "pri") as any;
