@@ -22,7 +22,7 @@ declare n text := regexp_replace(btrim(coalesce(_name,'')),'\s+',' ','g'); r hr_
 begin
   if auth.uid() is null or not _hr_org_ok(_org,'edit') then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
   if n = '' or length(n) > 60 then raise exception 'اسم التصنيف مطلوب (حتى 60 حرفًا)'; end if;
-  if exists(select 1 from hr_job_categories where org_id=_org and lower(name)=lower(n) and id is distinct from _id) then raise exception 'التصنيف موجود مسبقًا'; end if;
+  if exists(select 1 from hr_job_categories where org_id=_org and lower(name)=lower(n) and id is distinct from _id) then raise exception 'التصنيف ��وجود مسبقًا'; end if;
   if _id is null then
     insert into hr_job_categories(org_id,name,is_active,created_by) values(_org,n,coalesce(_active,true),auth.uid()) returning id into rid;
     perform _hr_log(_org,'category',rid,'create',null,jsonb_build_object('name',n),null);

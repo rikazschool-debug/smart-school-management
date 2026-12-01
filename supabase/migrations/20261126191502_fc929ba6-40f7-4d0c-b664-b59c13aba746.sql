@@ -15,7 +15,7 @@ alter table public.au_settings add column if not exists consent_mode text not nu
 alter table public.au_settings drop constraint if exists au_settings_consent_mode_chk;
 alter table public.au_settings add constraint au_settings_consent_mode_chk check (consent_mode in ('registered_phone','explicit'));
 
-insert into public.au_trigger_types(code,label,available) values ('on_change','فور تغيّر السج��ات (خلال دقيقة)',true) on conflict (code) do nothing;
+insert into public.au_trigger_types(code,label,available) values ('on_change','فور تغيّر السجلات (خلال دقيقة)',true) on conflict (code) do nothing;
 
 insert into public.au_actions(code,label,enabled,side_effects,service,required,optional,risk,needs_human,retry,dedupe,readiness,note) values
  ('create_document','إنشاء مستند من قالب',true,'au_reports (مستند) + ملف PDF محفوظ','قالب نصي ضمن إصدار القاعدة المعتمد؛ الخطابات الرسمية عبر طلب خطاب الموارد البشرية فقط','{title,body,share}','{key,on_fail}','medium',false,null,'md5(job+step)','ready','لا يُصدر خطابًا رسميًا؛ الخطاب الرسمي يمر بالاعتماد البشري')

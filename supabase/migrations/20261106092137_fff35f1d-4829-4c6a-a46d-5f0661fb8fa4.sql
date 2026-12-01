@@ -105,7 +105,7 @@ begin
   if df is null then raise exception 'التاريخ مطلوب'; end if;
   if k in ('early_exit','late_arrival','out_return') then dt := df; end if;
   if k = 'early_exit' then
-    if tf is null then raise exception 'حدد سا��ة الخروج'; end if; tt := null;
+    if tf is null then raise exception 'حدد ساعة الخروج'; end if; tt := null;
   elsif k in ('late_arrival','out_return') then
     if tf is null or tt is null then raise exception 'حدد وقت البداية والنهاية'; end if;
     if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;

@@ -107,7 +107,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,
  '{"teacher":true,"create":["teacher","supervisor"],"approve":"none","sections":[
   {"title":"البنود","fields":[{"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true},{"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]}]}',
- '{"create":"المعلم أو المشرف","review":"المشرف","approve":"لا ي��جد","view":"المعلم والمدير"}',
+ '{"create":"المعلم أو المشرف","review":"المشرف","approve":"لا يوجد","view":"المعلم والمدير"}',
  'كل بند يفتح سجله الأصلي','ملخص ملف')
 )
 insert into public.sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, published_at)

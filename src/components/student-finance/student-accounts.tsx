@@ -75,7 +75,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
           <tbody>{pageRows.map((r) => <tr key={r.id} className={"border-t hover:bg-muted/30 " + (sel.has(r.id) ? "bg-primary/5" : "")}>
             <td className="p-2"><input type="checkbox" aria-label={tx("sf.t03", { p0: r.name })} checked={sel.has(r.id)} onChange={() => toggle(r.id)} /></td>
             <td className="sticky right-0 bg-card p-2"><button className="font-semibold text-primary hover:underline" onClick={() => setOpen({ id: r.id, name: r.name, pay: false })}>{r.name}</button>{r.overdue && <span className="ms-2 rounded bg-destructive/10 px-1 text-[11px] text-destructive">{tx("sf.299")}</span>}</td>
-            <td className="p-2 text-xs">{r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))}{r.feesUnset && !r.graduated && <span className="ms-1 rounded-full bg-warning/15 px-1.5 py-0.5 text-[11px]">رسوم العام غير مهيّأ��</span>}</td>
+            <td className="p-2 text-xs">{r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))}{r.feesUnset && !r.graduated && <span className="ms-1 rounded-full bg-warning/15 px-1.5 py-0.5 text-[11px]">رسوم العام غير مهيّأة</span>}</td>
             {[r.previous, r.tuition, r.transport, r.discount, r.net, r.recorded].map((v, i) => <td key={i} className={`p-2 text-end tabular-nums ${i === 0 && v > 0 ? "font-semibold text-destructive" : ""}`}>{money(v)}</td>)}
             <td className={`p-2 text-end font-semibold tabular-nums ${r.remaining > 0 ? "text-destructive" : ""}`}>{money(r.remaining)}</td>
             <td className="p-2 text-end tabular-nums">{money(r.credit + r.prevCredit)}</td>

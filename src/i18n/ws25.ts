@@ -1432,7 +1432,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.plan_editor.35": "نوع النشاط {p0}",
   "ws25.gift.plan_editor.36": "عنوان النشاط {p0}",
   "ws25.gift.plan_editor.37": "حذف النشاط",
-  "ws25.gift.plan_editor.38": "أنواع الأنشطة للتنظيم فقط وليست تصنيفًا رسميًا.",
+  "ws25.gift.plan_editor.38": "أنواع الأنشطة للتنظيم فقط ولي��ت تصنيفًا رسميًا.",
   "ws25.gift.plan_editor.39": "قبل «جاهزة للتنفيذ»:",
   "ws25.gift.plan_editor.40": "حفظ",
   "ws25.gift.plans.1": "نتيجة الخطة (ما الذي تحقق وما لم يتحقق؟)",

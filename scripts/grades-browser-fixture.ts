@@ -67,7 +67,7 @@ async function setup() {
   await admin.from("teacher_assignments").insert({ school_id: S, course_id: course.id, teacher_id: t.id, start_date: day(-30), status: "approved" });
   for (const [u, role, d] of [[te, "teacher", null], [dh, "dept_head", dep.id], [pr, "principal", null], [gu, "guardian", null], [stu, "student", null]] as const)
     must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role, department_id: d }) as any, "membership " + role);
-  const plan = must(await pr.c.rpc("gb_save_plan", { _id: null, _d: { school_id: S, year_id: year.id, name: "خطة عامة", total: 100, items: [{ name: "أعمال", max_score: 50, weight: 30 }, { name: "اختبار", max_score: 100, weight: 70 }] } }), "plan");
+  const plan = must(await pr.c.rpc("gb_save_plan", { _id: null, _d: { school_id: S, year_id: year.id, name: "��طة عامة", total: 100, items: [{ name: "أعمال", max_score: 50, weight: 30 }, { name: "اختبار", max_score: 100, weight: 70 }] } }), "plan");
   must(await pr.c.rpc("gb_approve_plan", { _id: plan }), "approve plan");
   const P = must(await pr.c.rpc("gb_save_period", { _id: null, _d: { school_id: S, year_id: year.id, term_id: term.id, name: "الفترة الأولى", entry_start: day(-3), entry_end: day(10) } }), "period");
   const G = must(await te.c.rpc("gb_open", { _course: course.id, _period: P }), "open");

@@ -6,7 +6,7 @@ begin
   if r.id is null or r.kind <> 'transfer' or r.to_holder is distinct from me then raise exception 'غير مصرح' using errcode='42501'; end if;
   if not section_enabled(r.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   if r.status = 'done' then return r.new_custody_id; end if;
-  if r.status <> 'approved' then raise exception 'النقل غير معتمد'; end if;
+  if r.status <> 'approved' then raise exception 'النقل غ��ر معتمد'; end if;
   select * into c from pc_custodies where id=r.custody_id for update;
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   select * into b from _pc_bal(c.id);

@@ -149,7 +149,7 @@ create function public.sv3_visit_act(_id uuid,_rev int,_action text,_text text d
  elsif _action='execute' then if v.state<>'scheduled' then raise exception 'تُنفّذ الزيارة المجدولة فقط'; end if;
  rid:=private._sv3_new_record(v.school_id,'support_visit',v.teacher_id,jsonb_build_object('scheduled_at',v.starts_at,'actual_at',now(),'lesson',v.purpose,'visit_kind','مجدولة'));
  update sv_scheduled_visits set state='executed',actual_at=now(),record_id=rid,rev=rev+1,updated_at=now() where id=_id;
- else raise exception 'إجراء غ��ر صالح'; end if;
+ else raise exception 'إجراء غير صالح'; end if;
  perform private._sv_ev(v.org_id,v.school_id,'scheduled_visit',v.id,_action,jsonb_build_object('reason',_text,'record_id',rid)); return rid; end $$;
 create function private._sv3_visit_json(v public.sv_scheduled_visits) returns jsonb language sql stable security definer set search_path=public as $$
  select to_jsonb(v)||jsonb_build_object('school',(select name from schools where id=v.school_id),'teacher',(select coalesce(display_name,full_name) from teachers where id=v.teacher_id),'course',(select s.name||' — '||g.name||' / '||se.name from courses c join subjects s on s.id=c.subject_id join sections se on se.id=c.section_id join grades g on g.id=se.grade_id where c.id=v.course_id),'author',private._sv_name(v.author_id),'can_work',private._sv3_visit_work(v),'documentation_status',(select status from sv_records where id=v.record_id),'teacher_ack_at',(select teacher_ack_at from sv_records where id=v.record_id),'can_document',private._sv3_visit_work(v) or private._sv_is_teacher(v.teacher_id)) $$;

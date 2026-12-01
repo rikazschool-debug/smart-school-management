@@ -334,7 +334,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
     if r is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا يمكن الرد على هذه الرسالة'; end if;
   end if;
   foreach f in array coalesce(_files,'{}') loop
-    if not exists(select 1 from files x where x.id=f and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid()) then raise exception 'مرفق غير صالح لهذه المحادثة'; end if;
+    if not exists(select 1 from files x where x.id=f and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid()) then raise exception '��رف�� غير صالح لهذه المحادثة'; end if;
     if not exists(select 1 from storage.objects o join files x on x.storage_path=o.name where x.id=f and o.bucket_id='rikaz-files') then raise exception 'المرفق لم يكتمل رفعه؛ أعد المحاولة'; end if;
   end loop;
   update conversations set last_seq=last_seq+1, last_message_at=now() where conversations.id=_conv returning * into c;
@@ -634,7 +634,7 @@ declare c record; m record; begin
   if _role not in ('moderator','member') then raise exception 'دور غير صالح'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then raise exception 'ليس عضوًا'; end if;
-  if m.role='owner' then raise exception 'لا يمكن تغيير دور المالك؛ انقل الملك��ة'; end if;
+  if m.role='owner' then raise exception 'لا يمكن تغيير دور المالك؛ انقل الملكية'; end if;
   update conversation_members set role=_role, updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'role_change', jsonb_build_object('user', _user, 'role', _role));
 end $$;

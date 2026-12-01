@@ -163,7 +163,7 @@ create or replace function public.mq_call_open_ticket(_id uuid, _title text, _bo
 declare c mq_calls; tid uuid; begin
   select * into c from mq_calls where id=_id;
   if c.id is null or not _mq_can(c,'link') then raise exception 'غير مصرح'; end if;
-  if c.school_id is null then raise exception 'حدّد فرع المكالمة أ��لًا'; end if;
+  if c.school_id is null then raise exception 'حدّد فرع المكالمة أولًا'; end if;
   tid := support_open(c.school_id, _title, _body, _priority, null, null, _client_key, null, null);
   insert into mq_call_tickets(call_id,ticket_id,linked_by) values (_id,tid,auth.uid()) on conflict do nothing;
   perform _mq_log(c.org_id,'open_ticket',_id,jsonb_build_object('ticket',tid));

@@ -27,7 +27,7 @@ begin
       if nullif(it->>'section','') is not null then
         select * into sec from sections where id=(it->>'section')::uuid;
         if sec.id is null or sec.year_id<>_to_year or sec.school_id<>_school then raise exception 'اختر شعبة من العام الجديد للطالب %', s.full_name; end if;
-        if sec.grade_id<>target then raise exception 'الشعبة لا تطابق صف الطالب %', s.full_name; end if;
+        if sec.grade_id<>target then raise exception 'الشعبة لا ت��ابق صف الطالب %', s.full_name; end if;
         insert into enrollments(school_id, student_id, section_id, year_id, start_date, status)
           values (_school, s.id, sec.id, _to_year, greatest(school_today(), ty.start_date), 'active') returning id into new_e;
       end if;
@@ -72,7 +72,7 @@ CREATE OR REPLACE FUNCTION public.school_year_approve(_school uuid, _year uuid)
 AS $function$
 declare o uuid := school_org(_school); y academic_years; prev uuid; pe date; n_end int := 0; n_grad int := 0;
 begin
-  if o is null or not is_org_owner(o) then raise exception 'اعتم��د العام من صلاحية مدير النظام فقط'; end if;
+  if o is null or not is_org_owner(o) then raise exception 'اعتماد العام من صلاحية مدير النظام فقط'; end if;
   select * into y from academic_years where id=_year and school_id=_school for update;
   if y.id is null then raise exception 'العام غير موجود في هذه المدرسة'; end if;
   if y.is_current then return jsonb_build_object('ok',true,'already',true); end if;

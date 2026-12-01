@@ -16,7 +16,7 @@ import { localeArSA } from "@/i18n/ws27-labels";
 import { arrow } from "@/i18n/ws27";
 import { lazyT } from "@/i18n/ws27";
 
-// Lesson attendance (lesson_attendance): draft = everyone present �� teacher marks → approves. All rules live in la_* RPCs.
+// Lesson attendance (lesson_attendance): draft = everyone present → teacher marks → approves. All rules live in la_* RPCs.
 type Status = "present" | "absent" | "late" | "excused";
 const ST: Record<Status, { label: string; cls: string }> = lazyT(() => ({
   present: { label: tr("w27.0384"), cls: "bg-primary/10 text-primary border-primary/30" },

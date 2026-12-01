@@ -71,7 +71,7 @@ async function provisionCore(ctx: Ctx, kind: Kind, ids: string[]): Promise<ProvO
       if (!uid) {
         if (kind === "student") {
           const nid = String(r["national_id"] ?? "").replace(/\D/g, "");
-          if (!nid) { out.push({ id, state: "missing_id", msg: "رقم هوية الطالب مطلوب لإنشاء حسابه" }); continue; }
+          if (!nid) { out.push({ id, state: "missing_id", msg: "رقم هوية الطالب مطلوب لإنشاء حساب��" }); continue; }
           email = studentLoginEmail(nid);
         } else {
           phone = normPhone(r["phone"]);

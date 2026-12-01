@@ -93,7 +93,7 @@ CREATE FUNCTION public._edu_validate(_p jsonb) RETURNS void LANGUAGE plpgsql IMM
 DECLARE k text:=_p->>'kind'; g jsonb;
 BEGIN
  IF k IS NULL OR k NOT IN ('case','referral','talent','student_plan','teacher_plan','supervision') THEN RAISE EXCEPTION 'نوع سجل غير صالح'; END IF;
- IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'description',''))>12000 THEN RAISE EXCEPTION 'أدخل عنوانًا ووصف��ا صالحين'; END IF;
+ IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'description',''))>12000 THEN RAISE EXCEPTION 'أدخل عنوانًا ووصفًا صالحين'; END IF;
  IF coalesce(_p->>'status','open') NOT IN ('open','following','completed','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
  IF coalesce((_p->>'shared')::boolean,false) AND k<>'student_plan' THEN RAISE EXCEPTION 'المشاركة لخطط الطلاب فقط'; END IF;
  IF jsonb_typeof(coalesce(_p->'goals','[]'::jsonb))<>'array' THEN RAISE EXCEPTION 'الأهداف يجب أن تكون قائمة'; END IF;
