@@ -54,7 +54,7 @@ BEGIN
   END IF;
   INSERT INTO student_guardians(school_id, student_id, guardian_id, relationship, can_follow, can_pickup, verified)
   VALUES (_school, st, g.id, rel, true, false, false) ON CONFLICT (student_id, guardian_id) DO NOTHING;
-  RETURN jsonb_build_object('action',act,'reason', CASE act WHEN 'create' THEN 'أُنشئ ولي الأمر — العلاقة بانتظار التوثيق' ELSE 'رُبط بولي أمر قائم — بانتظار التوثيق' END,'guardian_id',g.id,'student_id',st);
+  RETURN jsonb_build_object('action',act,'reason', CASE act WHEN 'create' THEN 'أُنشئ ولي الأمر — العلاقة بانتظار التوثيق' ELSE 'رُبط بولي أمر قا��م �� بانتظار التوثيق' END,'guardian_id',g.id,'student_id',st);
 END $$;
 REVOKE EXECUTE ON FUNCTION public.import_guardian_row(uuid, jsonb, boolean) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.import_guardian_row(uuid, jsonb, boolean) TO authenticated;

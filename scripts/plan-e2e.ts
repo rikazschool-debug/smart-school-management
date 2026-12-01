@@ -189,7 +189,7 @@ async function main() {
   const tplan = { source: "visit", visit_id: visit.data, strengths: "تمكن من المحتوى", opportunity: "تنويع التقويم التكويني", goal_details: [{ indicator: "ملاحظة في زيارتين", support: "ورشة + زيارة زميل", owner: "المشرف", start: "2026-11-16", review: "2026-12-01", end: "2026-12-30", evidence: "", feedback: "", impact: "" }] };
   check("ready refused without indicator", !!(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ status: "ready", goals: ["يوظف أدوات تقويم"], plan: { ...tplan, goal_details: [{ ...tplan.goal_details[0], indicator: "" }] } }) })).error);
   check("link to a visit of another teacher refused", !!(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ goals: ["يوظف"], plan: { ...tplan, visit_id: crypto.randomUUID() } }) })).error);
-  check("teacher plan becomes ready with linked visit", !(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ status: "ready", goals: ["يوظف أدوات تقويم"], description: "احتياج", plan: tplan }) })).error);
+  check("teacher plan becomes ready with linked visit", !(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ status: "ready", goals: ["يوظف أدوات تقوي��"], description: "احتياج", plan: tplan }) })).error);
   const tv = await t1.c.rpc("edu_detail", { _id: tp });
   check("teacher reads own plan", !tv.error && tv.data.guardian_view === false, tv.error);
   check("teacher adds own note", !(await t1.c.rpc("edu_self_note", { _id: tp, _goal: 0, _note: "نفذت الورشة" })).error);

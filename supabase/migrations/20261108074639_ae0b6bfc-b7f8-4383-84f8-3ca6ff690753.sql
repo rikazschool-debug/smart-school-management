@@ -65,7 +65,7 @@ returns table(id uuid, seq bigint, sender_id uuid, sender_name text, sender_labe
 language sql stable security definer set search_path=public as $$
   select x.id, x.seq,
     case when v.ok then x.sender_id end,
-    case when x.sender_id=auth.uid() then 'أنت' when v.ok then coalesce(p.full_name,'مستخ��م') else _cg_generic_label(_conv, x.sender_id) end,
+    case when x.sender_id=auth.uid() then 'أنت' when v.ok then coalesce(p.full_name,'مستخدم') else _cg_generic_label(_conv, x.sender_id) end,
     case when v.ok and x.sender_id<>auth.uid() then (select _cg_label(m.reasons) from conversation_members m where m.conversation_id=_conv and m.user_id=x.sender_id order by m.left_at nulls first limit 1) end,
     not v.ok, x.sender_id=auth.uid(), x.body, x.reply_to, x.created_at, x.edited_at, x.deleted_at, x.pinned_at,
     coalesce((select jsonb_agg(jsonb_build_object('id',f.id,'name',f.name,'size_bytes',f.size_bytes,'storage_path',f.storage_path) order by f.created_at)

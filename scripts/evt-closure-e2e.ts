@@ -97,7 +97,7 @@ try {
   await admin.from("evt_forms").delete().eq("item_id", c1.d.id); // legacy per-course form flow (section forms: evt-forms-e2e)
   const C1 = c1.d.id; let rev = (await R(p1, "evt_set_status", { _id: C1, _rev: c1.d.rev, _action: "publish" })).d.rev;
   const fields = [
-    { id: "pname", kind: "text", label: "اسم الم��ار��", required: true, role: "name" },
+    { id: "pname", kind: "text", label: "اسم المشارك", required: true, role: "name" },
     { id: "gphone", kind: "phone", label: "جوال ولي الأمر", required: true, role: "phone", audience: "external" },
     { id: "idcopy", kind: "file", label: "صورة الهوية", required: true, accept: ["pdf", "image", "exe"], max_mb: 1, max_files: 2 },
   ];

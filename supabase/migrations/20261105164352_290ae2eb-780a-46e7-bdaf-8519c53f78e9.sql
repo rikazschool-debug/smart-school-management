@@ -347,7 +347,7 @@ begin
   if not (_hr_in_ok(_hr_emp_school(m.employee_id),'manage') or _hr_in_org(m.org_id,'manage')) then raise exception 'غير مصرح'; end if;
   if m.closed_at is not null then raise exception 'التغطية منتهية'; end if;
   if _date is null or _date < m.start_date or _date > p.end_date then raise exception 'تاريخ الإنهاء خارج مدة التغطية'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر س��ب الإنهاء'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب الإنهاء'; end if;
   update hr_in_members set end_date=_date, end_reason=btrim(_reason), closed_by=auth.uid(), closed_at=now() where id=_id; n := 1;
   if m.kind='employee' then
     with x as (update hr_in_members set end_date=greatest(start_date,_date), end_reason='انتهاء تغطية الموظف: '||btrim(_reason), closed_by=auth.uid(), closed_at=now()

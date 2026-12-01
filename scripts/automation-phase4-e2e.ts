@@ -216,7 +216,7 @@ try {
     await admin.from("au_platform").update({ kill_switch: true }).eq("id", true);
     await ins("students", { school_id: S, full_name: "طالب أثناء التوقف" });
     const sk = await auTick(admin, { expectKill: true });
-    check("engine stopped: event kept in outbox, nothing sent", sk.skipped === "platform_kill" && (await notes(vp.id)).filter((n) => n.title === "بعد الانقطاع").length === 0, sk);
+    check("engine stopped: event kept in outbox, nothing sent", sk.skipped === "platform_kill" && (await notes(vp.id)).filter((n) => n.title === "بعد ا��انقطاع").length === 0, sk);
     await admin.from("au_platform").update({ kill_switch: false }).eq("id", true); await tick();
     check("after resume: event processed once (no loss)", (await notes(vp.id)).filter((n) => n.title === "بعد الانقطاع").length === 1);
     // a job that fails repeatedly is isolated, others continue, owner can retry

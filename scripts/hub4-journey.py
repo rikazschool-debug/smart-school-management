@@ -68,7 +68,7 @@ async def main():
             await o.get_by_role("alertdialog").get_by_role("button", name="إرسال").click(); await o.wait_for_timeout(3500)
             check(f"{rnd}.7 notice sent once", await o.get_by_text("المستلمون الفعليون (1)").count() == 1)
             # D. meeting for two schools: whole category + a picked person
-            await open_hub(o, "الاجت��اعات"); await o.screenshot(path=SH + f"{rnd}_3_meetings.png")
+            await open_hub(o, "الاجتماعات"); await o.screenshot(path=SH + f"{rnd}_3_meetings.png")
             nb = o.get_by_role("button", name="اجتماع جديد")
             if await nb.count(): await nb.first.click(); await o.wait_for_timeout(1500)
             await o.select_option("#m-scope", "org"); await o.wait_for_timeout(800)

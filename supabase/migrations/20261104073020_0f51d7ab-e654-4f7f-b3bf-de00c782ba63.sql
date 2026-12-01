@@ -423,7 +423,7 @@ begin
     'avg_contact_h', round(avg(extract(epoch from first_contact_at - received_at)/3600)::numeric,1),
     'avg_decide_d', round(avg(extract(epoch from decided_at - received_at)/86400)::numeric,1),
     'by_branch',(select coalesce(jsonb_agg(jsonb_build_object('name',coalesce(s.name,'بانتظار تحديد الفرع'),'n',x.n) order by x.n desc),'[]') from (select school_id, count(*) n from v group by 1) x left join schools s on s.id=x.school_id),
-    'by_stage',(select coalesce(jsonb_agg(jsonb_build_object('name',coalesce(stage,'غير محدد'),'n',n) order by n desc),'[]') from (select stage, count(*) n from v group by 1) x),
+    'by_stage',(select coalesce(jsonb_agg(jsonb_build_object('name',coalesce(stage,'غ��ر محدد'),'n',n) order by n desc),'[]') from (select stage, count(*) n from v group by 1) x),
     'by_source',(select coalesce(jsonb_agg(jsonb_build_object('name',source,'n',n)),'[]') from (select source, count(*) n from v group by 1) x),
     'by_month',(select coalesce(jsonb_agg(jsonb_build_object('name',m,'n',n) order by m),'[]') from (select to_char(submitted_at at time zone 'Asia/Riyadh','YYYY-MM') m, count(*) n from v group by 1) x))
     into r from v;

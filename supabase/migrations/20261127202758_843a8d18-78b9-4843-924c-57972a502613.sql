@@ -71,7 +71,7 @@ update public.au_templates set def = jsonb_set(def, '{steps,1,then,0}', '{"type"
 update public.au_templates set def = jsonb_set(def, '{steps,0}', '{"type": "escalate", "title": "طلب إداري ينتظر منذ {{days_waiting}} يوم: {{form_name}}", "to": "principal"}'::jsonb), version=version+1, updated_at=now() where org_id is null and code='requests.stale';
 update public.au_templates set def = jsonb_set(def, '{steps,0,groups}', '[{"by": "record", "code": "bus_owner", "fallback": {"by": "role", "role": "principal"}}]'::jsonb), version=version+1, updated_at=now() where org_id is null and code='bus.docs';
 update public.au_templates set def = jsonb_set(def, '{steps,1,max_minutes}', '43200'::jsonb),
-  params='[{"key": "days", "label": "التنبيه قبل ال��نتهاء", "type": "days_n", "default": 30, "min": 7, "max": 37, "unit": "يوم"}]'::jsonb, version=version+1, updated_at=now() where org_id is null and code='docs.org_expiry';
+  params='[{"key": "days", "label": "التنبيه قبل الانتهاء", "type": "days_n", "default": 30, "min": 7, "max": 37, "unit": "يوم"}]'::jsonb, version=version+1, updated_at=now() where org_id is null and code='docs.org_expiry';
 update public.au_templates set def = jsonb_set(def, '{steps,0}', '{"type": "hr_letter", "key": "letter", "template": "$p:letter", "purpose": "تجديد عقد {{employee_name}} المنتهي في {{expires_on}}"}'::jsonb),
   params='[{"key": "days", "label": "قبل انتهاء العقد", "type": "days_n", "default": 45, "min": 1, "max": 180, "unit": "يوم"}, {"key": "letter", "label": "قالب الخطاب", "type": "letter_template"}]'::jsonb, version=version+1, updated_at=now() where org_id is null and code='hr.contract_letter';
 insert into public.au_template_versions(template_id,version,def,params,note)

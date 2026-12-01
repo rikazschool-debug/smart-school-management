@@ -103,7 +103,7 @@ begin
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='admin') then
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','admin',1,'التقييم الشهري — الكادر الإداري', jsonb_build_array(
       jsonb_build_object('code','a1','text','الالتزام والإنتاجية','desc','الالتزام والإنتاجية ودقة إنجاز المعاملات','na',true),
-      jsonb_build_object('code','a2','text','جودة خدمة المستفيدين','desc','جودة خدمة المستفيدين','na',true),
+      jsonb_build_object('code','a2','text','جود�� خدمة المستفيدين','desc','جودة خدمة المستفيدين','na',true),
       jsonb_build_object('code','a3','text','إتقان الأنظمة الإلكترونية','desc','إتقان الأنظمة الإلكترونية المطلوبة لوظيفته','na',true),
       jsonb_build_object('code','a4','text','المحافظة على العهد والسرية','desc','المحافظة على العهد وسرية البيانات والملفات','na',true),
       jsonb_build_object('code','a5','text','المرونة والتعاون','desc','المرونة والتعاون ودعم الفريق','na',true)),'published',now());

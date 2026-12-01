@@ -177,7 +177,7 @@ declare sch uuid; em text; nm text; rid uuid; uid uuid; begin
   else raise exception 'نوع غير صالح'; end if;
   if sch is null then raise exception 'السجل غير موجود'; end if;
   if not (case when _kind='teacher' then can_manage_school(sch) else can_manage_students(sch) end) then raise exception 'غير مصرح'; end if;
-  if uid is not null then raise exception 'السجل مرتبط بحساب مسبقًا'; end if;
+  if uid is not null then raise exception 'السجل مرتبط بحس��ب مسبقًا'; end if;
   if em is null or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'أضف بريدًا صحيحًا للسجل أولًا'; end if;
   select id into rid from account_requests where kind=_kind and record_id=_record and status='pending';
   if rid is not null then return rid; end if;

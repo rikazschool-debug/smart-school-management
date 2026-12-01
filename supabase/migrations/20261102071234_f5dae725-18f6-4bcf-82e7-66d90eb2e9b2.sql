@@ -97,7 +97,7 @@ begin
     elsif st not in ('missing','score','absent','exempt') then code := 'status'; err := 'حالة غير صالحة';
     elsif st='score' and (sc is null or sc < 0 or sc > it.max_score) then code := 'range'; err := format('الدرجة في بند «%s» يجب أن تكون بين 0 و%s', it.name, it.max_score);
     elsif st='exempt' and pl.exempt_policy='not_allowed' then code := 'exempt'; err := 'سياسة الخطة لا تسمح بالإعفاء';
-    elsif not public._gb_window(_gb, sid) then code := 'window'; err := 'خارج موعد الرصد لهذا الطالب';
+    elsif not public._gb_window(_gb, sid) then code := 'window'; err := 'خارج موع�� الرصد لهذا الطالب';
     end if;
     if st <> 'score' then sc := null; end if;
     if err is null then

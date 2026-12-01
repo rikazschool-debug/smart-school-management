@@ -24,7 +24,7 @@ type Grant = { section: string; action: string; scope: string };
 type RoleRow = { role_id: string; all: boolean; school_ids: string[]; limit: string };
 const BASES: Role[] = ["teacher", "principal", "vice_principal", "dept_head", "supervisor", "student_affairs", "counselor", "nurse", "security"];
 const BASE_HINT: Partial<Record<Role, string>> = { get teacher() { return tt("w28.1597"); } };
-const STEPS = ["بيانات الموظف والفروع", "الدور الأساسي والأدوار", "الأقسام والصلاحيات", "المعاينة والحفظ"];
+const STEPS = ["بيانات الموظف والفروع", "الدور الأسا��ي والأدوار", "الأقسام والصلاحيات", "المعاينة والحفظ"];
 const USERNAME = /^[a-z0-9][a-z0-9._-]{2,29}$/;
 
 /**
