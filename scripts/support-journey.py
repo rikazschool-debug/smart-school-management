@@ -66,7 +66,7 @@ async def main():
         await o.get_by_label("ما تريد مشاركته مع المنصة").fill("مقتطف مختار للمنصة فقط"); await o.get_by_role("button", name="إرسال للمنصة").click(); await o.wait_for_timeout(3500)
         pa = P["pa"]; await go(pa, "?tab=manage"); pab = await body(pa)
         await pa.get_by_text(TITLE).first.click(); await pa.wait_for_timeout(3500); pd = await body(pa)
-        chk("J9 platform admin sees the escalated ticket with only the chosen excerpt", TITLE in pab and "مقتطف مختار" in pd and BODY not in pd and "سري-ج" not in pd, pd[:300])
+        chk("J9 platform admin sees the escalated ticket with only the chosen excerpt", TITLE in pab and "مق��طف مختار" in pd and BODY not in pd and "سري-ج" not in pd, pd[:300])
         await go(pa, f"?t={T}"); pin = await body(pa)
         await go(P["owner2"], f"?t={T}"); xo = await body(P["owner2"])
         chk("J10 direct link to the school ticket refused for platform admin and another org's owner", BODY not in pin and TITLE not in xo, (pin[:150], xo[:150]))

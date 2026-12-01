@@ -140,7 +140,7 @@ BEGIN
  ELSE
   IF NOT r.needs_consent OR p.nom_status<>'approved' THEN RAISE EXCEPTION 'لا تحتاج هذه المشاركة موافقة'; END IF;
   IF _decision NOT IN ('granted','refused') THEN RAISE EXCEPTION 'قرار غير صالح'; END IF;
-  IF p.reg_status='registered' AND _decision='refused' THEN RAISE EXCEPTION 'ال��ال�� مسجّل؛ تواصل مع المدرسة لسحب المشاركة'; END IF;
+  IF p.reg_status='registered' AND _decision='refused' THEN RAISE EXCEPTION 'الطالب مسجّل؛ تواصل مع المدرسة لسحب المشاركة'; END IF;
   UPDATE gt_participants SET consent=_decision,consent_by=auth.uid(),consent_at=now(),rev=rev+1,updated_at=now() WHERE program_id=_program AND student_id=_student;
  END IF;
  PERFORM private._gt_ev(r.school_id,'participant',_program,'consent:'||_decision,jsonb_build_object('student',_student));

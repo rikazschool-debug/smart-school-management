@@ -49,7 +49,7 @@ try {
   const unk = await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "خطأ", body: "إلى {{addressee}} — {{salary_total}} نص" } }); check("unknown variable refused", has(unk, "متغيرات غير معروفة"), unk.error);
   const html = await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "وسوم", body: "<script>alert(1)</script> {{employee_name}}" } }); check("HTML tags refused", has(html, "HTML"), html.error);
   const T1 = (await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "تعريف بالعمل", kind: "employment", body: "إلى {{addressee}}\nتشهد {{org_name}} بأن {{employee_name}} ({{employee_no}}) تعمل لدينا بوظيفة {{job_title}} في {{school_name}} منذ {{hire_date}}.\nالغرض: {{purpose}}\nالرقم: {{ref_no}} — التاريخ: {{today}}", needs_review: true, employee_request: true } })).data;
-  const T2 = (await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "تعريف بالراتب", kind: "salary", body: "تشهد {{org_name}} بأن {{employee_name}} يتقاضى راتبًا أساسيًا قدره {{basic_salary}}. الرقم {{ref_no}}", needs_review: true, employee_request: true } })).data;
+  const T2 = (await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "تعريف بالراتب", kind: "salary", body: "تشهد {{org_name}} بأن {{employee_name}} يتقاضى راتبًا أساسيًا قدره {{basic_salary}}. ا��رقم {{ref_no}}", needs_review: true, employee_request: true } })).data;
   const T3 = (await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "خطاب عقد", body: "عقد {{employee_name}} يبدأ {{contract_start}} — {{ref_no}}", needs_review: false, employee_request: false } })).data;
   check("owner creates templates (incl. pay)", !!T1 && !!T2 && !!T3, null);
   const tl = (await hr.c.rpc("hr_letter_templates", { _org: org })).data as any[];
@@ -88,7 +88,7 @@ try {
 
   // frozen text
   const t1 = (await owner.c.rpc("hr_letter_templates", { _org: org })).data.find((t: any) => t.id === T1);
-  await owner.c.rpc("hr_letter_template_save", { _org: org, _id: T1, _p: { name: "تعريف بالع��ل", kind: "employment", body: "نص جديد تمامًا {{employee_name}} {{ref_no}}", needs_review: true, employee_request: true, rev: t1.version } });
+  await owner.c.rpc("hr_letter_template_save", { _org: org, _id: T1, _p: { name: "تعريف بالعمل", kind: "employment", body: "نص جديد تمامًا {{employee_name}} {{ref_no}}", needs_review: true, employee_request: true, rev: t1.version } });
   const me2 = (await emp.c.rpc("hr_letter_get", { _id: L1 })).data;
   const tv = (await admin.from("hr_letter_template_versions").select("version").eq("template_id", T1)).data!;
   check("template edit creates a version and leaves issued text unchanged", me2.body === me1.body && tv.length === 2, { tv: tv.length });

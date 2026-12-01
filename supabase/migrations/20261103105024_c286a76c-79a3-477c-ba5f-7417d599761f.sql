@@ -290,7 +290,7 @@ begin
       or (category='custody' and exists(select 1 from pc_custodies c where c.id=files.source_id and c.status in ('approved','disbursed','settling')))
       or (category='refund' and exists(select 1 from pc_refunds r where r.id=files.source_id and r.status='pending'))
       or (category='request' and exists(select 1 from pc_requests q where q.id=files.source_id and q.status in ('draft','approved'))));
-  if not found then raise exception 'لا يمكن إزالة هذا المرفق'; end if;
+  if not found then raise exception 'لا يمكن ��زالة هذا المرفق'; end if;
 end $$;
 
 -- ===== requests =====

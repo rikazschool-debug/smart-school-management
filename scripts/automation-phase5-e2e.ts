@@ -70,7 +70,7 @@ try {
   // ---------- 2. message template guards ----------
   const tpl = async (title: string, ev = "adm.task.overdue", rc = ["assigner"]) => (await call(owner, "au_validate", { _org: org, _event: ev, _def: { schedule: { type: ev === "adm.task.overdue" ? "condition" : "condition" }, steps: [{ type: "notify", recipients: rc, title }] } })).data;
   check("registered variable allowed in a message", (await tpl("متأخر {{days_overdue}} يوم")).ok === true);
-  check("identifier variable rejected in a message", (await tpl("ف��ع {{school}}")).ok === false);
+  check("identifier variable rejected in a message", (await tpl("فرع {{school}}")).ok === false);
   check("unknown variable rejected", (await tpl("{{password}} x")).ok === false);
   check("markup / code rejected in a message", (await tpl("<script>x</script>")).ok === false && (await tpl("x {select 1}")).ok === false);
   check("variables rejected in family messages", (await tpl("غياب {{days}}", "att.student.repeated", ["guardian"])).ok === false);

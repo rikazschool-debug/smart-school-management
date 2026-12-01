@@ -234,7 +234,7 @@ begin
       if pr.status <> 'in_progress' or pr.assigned_to is distinct from e.created_by then raise exception 'طلب الاحتياج ليس مسندًا إليك أو ليس قيد التنفيذ'; end if;
       if e.corrects_id is not null then raise exception 'لا يُربط التصحيح بطلب احتياج'; end if;
       if pr.school_id is distinct from e.benefit_school_id and pr.school_id is distinct from e.school_id then raise exception 'الفاتورة لفرع غير فرع طلب الاحتياج'; end if;
-    else raise exception 'ال��لب المرتبط غير صالح'; end if;
+    else raise exception 'الطلب المرتبط غير صالح'; end if;
   end if;
   update pc_expense_lines set need_line_id=null, qty=null, category_id=null where expense_id=_eid;
   if jsonb_typeof(_d->'lines') = 'array' then

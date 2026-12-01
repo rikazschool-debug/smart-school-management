@@ -58,7 +58,7 @@ export function PropertiesPage() {
         <select aria-label="الحالة" className={selectCls("w-36")} value={st} onChange={(e) => setSt(e.target.value)}><option value="">كل الحالات</option>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showArch} onChange={(e) => setShowArch(e.target.checked)} />المؤرشفة</label>
       </div>
-      {!rows.length ? <EmptyState title={all.length || showArch ? "لا توجد عقارات مطابقة" : "��ا توجد عقارات مسجلة بعد"} hint={can && !all.length ? "ابدأ بإضافة أول عقار." : undefined} /> :
+      {!rows.length ? <EmptyState title={all.length || showArch ? "لا توجد عقارات مطابقة" : "لا توجد عقارات مسجلة بعد"} hint={can && !all.length ? "ابدأ بإضافة أول عقار." : undefined} /> :
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rows.map((r) => (
           <li key={r.id} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">

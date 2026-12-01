@@ -57,7 +57,7 @@ try {
   check("8 a maintenance officer cannot grant himself follow-up", !!esc.error);
   check("9 other organization's branch is never allowed", !(await can(m.c, X, "maint_school", "execute")) && !(await can(f.c, X, "maint_bus", "follow")));
   const up = await admin.from("org_sections").upsert({ org_id: org, section: "operations", enabled: false, reason: "اختبار", changed_by: owner.id }); if (up.error) console.log("upsert", up.error.message);
-  check("10 suspending «النقل المدرسي وال��يانة» removes all maintenance access, principal too", !(await can(m.c, A, "maint_school", "execute")) && !(await can(prin.c, A, "maint_school", "request")) && !(await can(tro.c, A, "maint_bus", "fleet")));
+  check("10 suspending «النقل المدرسي والصيانة» removes all maintenance access, principal too", !(await can(m.c, A, "maint_school", "execute")) && !(await can(prin.c, A, "maint_school", "request")) && !(await can(tro.c, A, "maint_bus", "fleet")));
   await admin.from("org_sections").delete().eq("org_id", org).eq("section", "operations");
   await owner.c.rpc("perm_assign", { _org: org, _user: m.id, _role: tpl("مسؤول صيانة مدارس").id, _assign: false, _school_ids: null, _limit: null, _reason: "سحب" });
   check("11 revoking the role removes access on the next request", !(await can(m.c, A, "maint_school", "execute")));

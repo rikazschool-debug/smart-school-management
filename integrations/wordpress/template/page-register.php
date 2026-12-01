@@ -333,7 +333,7 @@ $post_school = $_POST['school'] ?? '';
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-secondary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>
-              أن يكون الطفل في العمر المناسب لمرحلة رياض الأطفال.
+              أن يكون الطفل في العمر المناسب لمرحلة رياض الأطفا��.
             </li>
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-secondary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>
@@ -411,7 +411,7 @@ $post_school = $_POST['school'] ?? '';
           ['bi-book-fill',            'سجل العائلة / جواز السفر',    'سجل العائلة للسعوديين، أو جواز السفر لغير السعوديين.'],
           ['bi-file-earmark-person',  'شهادة الميلاد',               'شهادة ميلاد الطالب/الطالبة.'],
           ['bi-clipboard2-pulse-fill','سجل التطعيمات',               'سجل التطعيمات الطبية مكتمل.'],
-          ['bi-award-fill',           'الش��ادة الدراسية',            'شهادة العام السابق مع كشف الدرجات (الابتدائي فما فوق).'],
+          ['bi-award-fill',           'الشهادة الدراسية',            'شهادة العام السابق مع كشف الدرجات (الابتدائي فما فوق).'],
           ['bi-heart-pulse-fill',     'تقرير طبي',                   'تقرير يفيد باللياقة الصحية عند الحاجة.'],
           ['bi-camera-fill',          'صور شخصية',                   'أربع صور شخصية حديثة للطالب/الطالبة.'],
           ['bi-bank2',                'مخالصة مالية',                'شهادة انتقال أو مخالصة من المدرسة السابقة عند النقل.'],

@@ -67,7 +67,7 @@ language sql immutable set search_path=public as $$
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'activate','تفعيل القواعد (مدير المدرسة أو الوكيل فقط)',4),
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'pause','إيقاف القواعد',5),
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'rerun','إعادة تشغيل القواعد',6),
- ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'retry','إعادة محاولة العمليات الف��شل��',7)
+ ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'retry','إعادة محاولة العمليات الفاشلة',7)
 $$;
 
 alter function public.perm_catalog() rename to _perm_catalog_v21;
@@ -481,7 +481,7 @@ declare d au_delegations; n int := 0; blocked int := 0; begin
  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'reason required'; end if;
  update au_delegations set revoked_at=now(), revoked_by=auth.uid(), revoke_reason=btrim(_reason) where id=_id;
  if not exists(select 1 from au_delegations x where x.org_id=d.org_id and x.user_id=d.user_id and _au_dlive(x)) then
-   update au_rules set stage='needs_changes', review_note='أُعيدت تلقائيًا: انتهى تفويض من أرسلها'
+   update au_rules set stage='needs_changes', review_note='أُعيدت تلقائيًا: ��نتهى تفويض من أرسلها'
      where org_id=d.org_id and submitted_by=d.user_id and stage in ('pending_review','pending_approval');
    get diagnostics n = row_count;
    select count(*) into blocked from au_rules r where r.org_id=d.org_id and r.active and not _au_version_ok(r, r.approved_version);

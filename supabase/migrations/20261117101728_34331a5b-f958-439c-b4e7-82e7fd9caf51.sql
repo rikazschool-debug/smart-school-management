@@ -161,7 +161,7 @@ begin
   spec := $j${"approve":"none","create":["supervisor","principal","teacher"],
   "sections":[
    {"title":"البرنامج","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."}]},
-   {"title":"م��اءمة البرنامج","fields":[
+   {"title":"ملاءمة البرنامج","fields":[
      {"key":"q1","label":"ارتبط المحتوى باحتياجي المهني","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q4","label":"كانت أهداف البرنامج واضحة","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q3","label":"كان الوقت كافيًا لما قُدّم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
