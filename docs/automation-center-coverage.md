@@ -102,7 +102,7 @@
 | school_admin | النتائج (`results_info`) | school | مستثنى | ��� | أرشيف للقراءة فقط |
 | school_admin | الخريطة المدرسية (`school_map`) | school | مستثنى | — | بيانات مرجعية |
 | school_admin | التوجيه الطلابي (`student_guidance`) | school | بانتظار الربط | `beh.violation.recorded` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | الإشراف التربوي (`supervision_info`) | school | مستثنى | — | الإشراف بلا درجات رقمية؛ لا أتمتة تقييم |
+| school_admin | الإشراف التربوي (`supervision_info`) | school | مستثنى | — | الإشراف بلا درجات رقمية�� لا أتمتة تقييم |
 | support | التواصل — خدمة العملاء (`cs_comm`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء |
 | support | تذاكر الدعم الداخلية (`support`) | school | بانتظار الربط | `sup.ticket.late_reply` `sup.ticket.late_resolve` `sup.ticket.created` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | support | واتساب — المحادثات (`wa_inbox`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء؛ لا واتساب في هذه المرحلة |
@@ -155,14 +155,14 @@
 | تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحال�� لمنع التكرار |
+| إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر تعميم (`comm.circular.published`) | circulars | `circulars` | trigger | فوري | normal | circular_id+version | إشعار المستلمين قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء تذكرة دعم (`sup.ticket.created`) | support | `support_tickets` | trigger | فوري | normal | ticket_id | support_* يُشعر المعالج | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | guardian_visits | `gv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | زي��رة صفية مجدولة (`ev.visit.scheduled`) | ev_visits | `cv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| نشر الجدول المدرسي (`tt.timetable.published`) | schedule_drafts | `timetables` | trigger | فوري | normal | timetable+version | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| نشر الجدول المدرسي (`tt.timetable.published`) | schedule_drafts | `timetables` | trigger | فوري | normal | timetable+version | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إش��ار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | course_assignments | `teacher_assignments` | trigger | فوري | normal | assignment_id | decide_assignment | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تكرار فشل طلبات API (`api.requests.failing`) | _owner_integrations | `api_requests` | scan | كل 15 دقيقة | sensitive | key+hour | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تجاوز حدود الاستخدام (`api.limit.exceeded`) | _owner_integrations | `api_requests` | trigger | فوري | sensitive | key+window | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

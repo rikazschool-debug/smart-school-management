@@ -331,7 +331,7 @@ end $$;
 create or replace function public.hr_open_preview(_org uuid, _kind text, _rows jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
+  if _kind not in ('leave','advance') then raise exception 'نوع غير معر��ف'; end if;
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   return _hr_open_check(_org,_kind,_rows,'prepare');
 end $$;

@@ -372,7 +372,7 @@ language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); r pc_requests; c pc_custodies; holder uuid; lim numeric; b record; nxt text; mid uuid; label text;
 begin
   select * into r from pc_requests where id=_id for update;
-  if r.id is null or not _pc_req_ok(_id, 'view') then raise exception 'الطلب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
+  if r.id is null or not _pc_req_ok(_id, 'view') then raise exception 'ال��لب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   if not section_enabled(r.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if r.custody_id is not null then select * into c from pc_custodies where id=r.custody_id for update; end if;

@@ -366,7 +366,7 @@ begin
   if l.status not in ('requested','approved','returned','issued') then raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;
   update hr_letters set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id;
   perform _hr_log(l.org_id,'letter',_id,'cancel',jsonb_build_object('status',l.status),null,_reason);
-  if l.status='issued' then perform _hr_l_notify(l,'employee','أُلغي خطاب صادر','hr-l-can:' || l.id); end if;
+  if l.status='issued' then perform _hr_l_notify(l,'employee','أُلغي خطاب صا��ر','hr-l-can:' || l.id); end if;
 end $$;
 
 create or replace function public.hr_letter_reissue(_id uuid, _reason text) returns uuid

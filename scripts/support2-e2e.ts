@@ -79,7 +79,7 @@ try {
 
   // 8 info request from a student — partial view only
   const iq = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: stu.id, _question: "هل كنت حاضرًا في الحصة الثالثة يوم الأحد؟", _client_key: "q1" });
-  const iq2 = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: stu.id, _question: "هل كنت حاضرًا في الحصة الثالثة يوم الأحد؟", _client_key: "q1" });
+  const iq2 = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: stu.id, _question: "هل كنت حاضرًا في الحصة الثالثة يوم ال��حد؟", _client_key: "q1" });
   const inbox = await stu.c.rpc("support_info_inbox");
   const row = ((inbox.data ?? []) as any[])[0] ?? {};
   const stuGet = await get(stu, T), stuNotes = await stu.c.from("support_notes").select("id"), stuInfo = await stu.c.from("support_info_requests").select("id");

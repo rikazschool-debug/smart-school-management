@@ -75,7 +75,7 @@ async function handleMobileLoginPost(
   if (
     request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json"
   ) {
-    return reply({ error: "نوع ا��طلب غير مسموح." }, 415);
+    return reply({ error: "نوع الطلب غير مسموح." }, 415);
   }
   if (Number(request.headers.get("content-length")) > 2048) return invalid();
   const reader = request.body?.getReader();

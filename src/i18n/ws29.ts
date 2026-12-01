@@ -369,7 +369,7 @@ const en: Dict = {
   "المحتوى (نص)": "Content (text)",
   "المحتوى": "Content",
   "أؤكد أن المورد ومرفقاته لا تحتوي بيانات طلاب أو شواهد أو أسماء أشخاص دون إذن.": "I confirm the resource and its attachments contain no student data, evidence, or names of people without permission.",
-  "لا يوصف ��لمحتوى الداخلي بأنه معتمد رسميًا؛ سيرفض الحفظ.": "Internal content cannot be described as officially approved; saving will be refused.",
+  "لا يوصف المحتوى الداخلي بأنه معتمد رسميًا؛ سيرفض الحفظ.": "Internal content cannot be described as officially approved; saving will be refused.",
   "يمكن حفظ المسودة؛ قبل الإرسال أكمل:": "The draft can be saved; before submitting, complete:",
   "حفظ المسودة": "Save draft",
   "الإصدار {n}": "Version {n}",

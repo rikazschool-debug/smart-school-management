@@ -62,7 +62,7 @@ async def main():
             except Exception: pass
             if await box.count() == 0 or not await box.is_enabled():
                 body = await p.locator("body").inner_text(); await ctx.close(); return ("blocked", body)
-            await box.fill(text); await p.get_by_role("button", name="إرسال").click(); await p.wait_for_timeout(5000)
+            await box.fill(text); await p.get_by_role("button", name="إرسا��").click(); await p.wait_for_timeout(5000)
             body = await p.locator("body").inner_text(); await p.screenshot(path=f"{OUT}/2_{who}.png"); await ctx.close()
             return ("sent" if text in body and "تعذر" not in body else "error", body)
         r, body = await try_send("teacher", "إعلان المعلم")

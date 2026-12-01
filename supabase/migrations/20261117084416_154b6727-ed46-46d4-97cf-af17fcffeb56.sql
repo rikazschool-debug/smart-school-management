@@ -146,7 +146,7 @@ declare m sv5_measures; it jsonb; i int:=0; begin m:=private._sv5_get(_measure,t
  if jsonb_array_length(coalesce(_items,'[]'))>200 then raise exception 'الحد 200 سؤال'; end if;
  delete from sv5_items where measure_id=m.id;
  for it in select * from jsonb_array_elements(coalesce(_items,'[]')) loop i:=i+1;
-  if length(trim(coalesce(it->>'code','')))<1 or length(trim(coalesce(it->>'skill','')))<2 or coalesce((it->>'max_score')::numeric,0)<=0 then raise exception 'السؤال %: أكمل الرمز والمهارة والدرجة', i; end if;
+  if length(trim(coalesce(it->>'code','')))<1 or length(trim(coalesce(it->>'skill','')))<2 or coalesce((it->>'max_score')::numeric,0)<=0 then raise exception 'السؤال %: أكمل الرمز والمهارة ��الدرجة', i; end if;
   insert into sv5_items(measure_id,code,label,skill,outcome_code,max_score,mcq,options,answer_key,sort) values(m.id,trim(it->>'code'),coalesce(nullif(trim(it->>'label'),''),trim(it->>'code')),trim(it->>'skill'),nullif(trim(it->>'outcome_code'),''),(it->>'max_score')::numeric,
    coalesce((it->>'mcq')::boolean,false),coalesce((select array_agg(trim(x)) from jsonb_array_elements_text(coalesce(it->'options','[]')) x),'{}'),nullif(trim(it->>'answer_key'),''),i);
  end loop;

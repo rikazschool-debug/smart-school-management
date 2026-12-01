@@ -450,7 +450,7 @@ begin
   st := _pc_settings(e.org_id);
   select count(*) into nfiles from files where source_type='pc' and category='expense' and source_id=_id;
   if _action = 'submit' then
-    if e.status not in ('draft','returned') then raise exception 'المصروف ليس مسودة'; end if;
+    if e.status not in ('draft','returned') then raise exception 'المصروف ليس م��ودة'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if c.id is not null and c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة للمصروفات'; end if;
     if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;

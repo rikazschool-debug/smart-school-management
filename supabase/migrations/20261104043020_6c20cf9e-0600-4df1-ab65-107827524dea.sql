@@ -12,7 +12,7 @@ begin
   for l in select * from jsonb_array_elements(_lines) loop
     i := i + 1;
     if length(btrim(coalesce(l->>'description',''))) < 2 or length(l->>'description') > 200 then raise exception 'وصف البند % مطلوب', i; end if;
-    if nullif(l->>'qty','')::numeric is null or (l->>'qty')::numeric <= 0 then raise exception 'كمية البن�� % غير صالحة', i; end if;
+    if nullif(l->>'qty','')::numeric is null or (l->>'qty')::numeric <= 0 then raise exception 'كمية البند % غير صالحة', i; end if;
     clean := clean || jsonb_build_array(jsonb_build_object('description', btrim(l->>'description'), 'qty', round((l->>'qty')::numeric,2)));
   end loop;
   update mt_requests set parts=clean, rev=rev+1, updated_at=now() where id=_id;
