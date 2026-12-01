@@ -589,7 +589,7 @@ begin
   if r.status <> 'approved' then raise exception 'التعديل لإجازة معتمدة فقط'; end if;
   if r.actual_end is not null then raise exception 'سُجلت العودة لهذه الإجازة'; end if;
   if r.end_date < _hr_today() then raise exception 'انتهت الإجازة'; end if;
-  if _to is null or _to = r.end_date then raise exception 'حدد تاريخ نهاية مختلفًا'; end if;
+  if _to is null or _to = r.end_date then raise exception 'حدد تاري�� نهاية مختلفًا'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب التعديل'; end if;
   if exists(select 1 from hr_leave_requests x where x.parent_id=_id and x.status in ('pending_manager','pending_hr','returned')) then raise exception 'يوجد طلب تعديل مفتوح لهذه الإجازة'; end if;
   c := _hr_lv_check(r.employee_id,r.type_id,r.start_date,_to,null,r.id,false);

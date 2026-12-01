@@ -176,7 +176,7 @@ function findHeader(g: Grid, fields: Field[]): { row: number; depth: number; map
   return best;
 }
 
-/** Sheet-level labels above the table (e.g. «ا��صف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
+/** Sheet-level labels above the table (e.g. «الصف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
 function sheetContext(g: Grid, before: number, keys: Record<string, string>): Record<string, string> {
   const out: Record<string, string> = {};
   for (let r = 0; r < before; r++) {
@@ -378,7 +378,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       if (ph) { if (seenPhone.has(ph)) e.push("الجوال مكرر في الملف"); seenPhone.add(ph); }
       const byId = nid ? lk.existingIds.get(nid) : undefined, byPhone = ph ? lk.existingPhones.get(ph) : undefined;
       if (!byId && byPhone && nid && lk.rowNid?.get(byPhone) && lk.rowNid.get(byPhone) !== nid) e.push("تعارض: الجوال مسجل لمعلم برقم هوية مختلف — راجع يدويًا");
-      if (byId && byPhone && byId !== byPhone) e.push("تعارض: رقم الهوية لمعلم والجوال لمعلم آخر — ��اجع السجلين يدويًا");
+      if (byId && byPhone && byId !== byPhone) e.push("تعارض: رقم الهوية لمعلم والجوال لمعلم آخر — راجع السجلين يدويًا");
       const conflict = (byId && byPhone && byId !== byPhone) || (!byId && byPhone && nid && lk.rowNid?.get(byPhone) && lk.rowNid.get(byPhone) !== nid);
       const ex = conflict ? undefined : byId ?? byPhone;
       if (ex) { out.existingId = ex; notes.push("المعلم موجود مسبقًا — لن يُكرر، يُستكمل الحساب"); }

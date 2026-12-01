@@ -203,7 +203,7 @@ begin
     if partial and p_pro.status = 'set' then
       den := case when p_pro.params->>'method' = 'calendar' then mdays else (p_pro.params->>'divisor')::int end;
       fac := least(days, den)::numeric / den;
-      notes := notes || jsonb_build_array('احتساب جزئي وفق سياسة معتمدة (الإصدار '||p_pro.version||'): '||least(days,den)||' من '||den||' يوم');
+      notes := notes || jsonb_build_array('احتساب جزئي وفق سيا��ة معتمدة (الإصدار '||p_pro.version||'): '||least(days,den)||' من '||den||' يوم');
     elsif partial and p_pro.status = 'not_applicable' then
       notes := notes || jsonb_build_array('شهر جزئي ('||days||' يوم): السياسة المعتمدة لا تطبق احتسابًا جزئيًا (الإصدار '||p_pro.version||')');
     end if;

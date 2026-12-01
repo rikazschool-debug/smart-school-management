@@ -441,7 +441,7 @@ const ar: Dict = {
   "hr.cal.hintGreg": "يمكنك أيضًا كتابة التاريخ في الخانة مباشرة.",
   "hr.cal.hintHijri": "مرّر على اليوم لرؤية ما يقابله بالميلادي.",
   "hr.cal.month": "الشهر",
-  "hr.cal.nextMonth": "الشهر التالي",
+  "hr.cal.nextMonth": "ال��هر التالي",
   "hr.cal.pick": "اختيار من التقويم",
   "hr.cal.pickAria": "اختيار {label} من التقويم",
   "hr.cal.prevMonth": "الشهر السابق",

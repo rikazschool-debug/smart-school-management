@@ -180,7 +180,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
           <DialogHeader><DialogTitle>استيراد {s.title} من Excel</DialogTitle></DialogHeader>
           <ol className="list-decimal space-y-1 ps-5 text-sm text-muted-foreground">
             <li>نزّل القالب واملأه دون تغيير عناوين الأعمدة.</li>
-            <li>ارفع الملف لمراجعة الصفوف قبل الحفظ؛ الصفوف ذات الأخطاء لا تُستور��.</li>
+            <li>ارفع الملف لمراجعة الصفوف قبل الحفظ؛ الصفوف ذات الأخطاء لا تُستورد.</li>
             <li>{kind === "teachers" ? "إضافة ملف المعلم لا تنشئ حسابًا أو دورًا؛ الدعوة للدخول يرسلها مالك المؤسسة." : "التسكين يخضع لسعة الشعبة؛ تُرفض الزيادة ويُضاف الطالب دون تسكين."}</li>
           </ol>
           <div className="flex flex-wrap gap-2">

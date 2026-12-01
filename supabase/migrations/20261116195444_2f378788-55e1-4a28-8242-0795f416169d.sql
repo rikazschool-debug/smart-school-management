@@ -121,7 +121,7 @@ BEGIN
   UPDATE gt_participants SET att_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='done' THEN
   IF _value NOT IN ('none','completed','incomplete') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
-  IF _value='completed' AND p.att_status<>'attending' THEN RAISE EXCEPTION 'الإتمام يحتاج توثيق الحضور أولًا'; END IF;
+  IF _value='completed' AND p.att_status<>'attending' THEN RAISE EXCEPTION 'الإتمام يحتاج توثيق ال��ضور أولًا'; END IF;
   IF _value<>'none' AND p.reg_status<>'registered' THEN RAISE EXCEPTION 'للمسجلين فقط'; END IF;
   UPDATE gt_participants SET done_status=_value WHERE program_id=_program AND student_id=_student;
  ELSE RAISE EXCEPTION 'حقل غير صالح'; END IF;

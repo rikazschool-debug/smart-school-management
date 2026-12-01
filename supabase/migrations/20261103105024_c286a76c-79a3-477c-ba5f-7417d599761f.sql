@@ -56,7 +56,7 @@ create or replace function public._pc_check_core(_c jsonb) returns jsonb languag
 declare x jsonb; d jsonb := _pc_core_default(); out jsonb := '[]'; seen text[] := '{}'; k text; prot text[] := array['description','supplier','purchase_date','lines','tax','benefit_school'];
   lab text; hlp text; req boolean;
 begin
-  if jsonb_typeof(coalesce(_c,'[]')) <> 'array' then raise exception 'بنية الحقول الأساسية غي�� صالحة'; end if;
+  if jsonb_typeof(coalesce(_c,'[]')) <> 'array' then raise exception 'بنية الحقول الأساسية غير صالحة'; end if;
   for x in select * from jsonb_array_elements(coalesce(_c,'[]')) loop
     k := x->>'key';
     if not exists(select 1 from jsonb_array_elements(d) y where y->>'key'=k) then raise exception 'حقل أساسي غير معروف: %', k; end if;

@@ -94,7 +94,7 @@ create or replace function public._hr_login_roles(_org uuid, _school uuid) retur
 language sql stable security definer set search_path to 'public' as $$
   select case
     when is_org_owner(_org) and _school is null then array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security',
-      'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصا��','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
+      'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
       'tpl:مساعد إداري','tpl:مدير إدارة الموارد البشرية']
     when is_org_owner(_org) then array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security',
       'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
@@ -240,7 +240,7 @@ select public._b13_patch('public.hr_employee_profile_save(uuid,uuid,jsonb,text,t
 select public._b13_patch('public.hr_employee_profile_save(uuid,uuid,jsonb,text,text)'::regprocedure,
   $o$else mgr := nullif(_p->>'manager_id','')::uuid; end if;$o$,
   $n$elsif nullif(_p->>'manager_owner','') is not null then
-      if (_p->>'manager_owner')::uuid = e.user_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
+      if (_p->>'manager_owner')::uuid = e.user_id then raise exception 'لا يكون ا��شخص مسؤولًا مباشرًا لنفسه'; end if;
       mgr := _hr_owner_emp(_org, (_p->>'manager_owner')::uuid);
     else mgr := nullif(_p->>'manager_id','')::uuid; end if;
     if mgr is not null and mgr = e.id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;$n$);

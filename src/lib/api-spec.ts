@@ -10,7 +10,7 @@ const ERR = { description: "خطأ", content: { "application/json": { schema: { 
 const listParams = (r: SpecRes) => [
   { name: "page", in: "query", schema: { type: "integer", minimum: 1 } },
   { name: "per_page", in: "query", schema: { type: "integer", minimum: 1, maximum: 100 } },
-  { name: "fields", in: "query", description: "حقول مفصولة بفوا��ل ضمن الحقول الممنوحة للمفتاح", schema: { type: "string" } },
+  { name: "fields", in: "query", description: "حقول مفصولة بفواصل ضمن الحقول الممنوحة للمفتاح", schema: { type: "string" } },
   { name: "school_id", in: "query", schema: { type: "string", format: "uuid" } },
   ...(r.sortable?.length ? [{ name: "sort", in: "query", schema: { type: "string", enum: r.sortable } }, { name: "order", in: "query", schema: { type: "string", enum: ["asc", "desc"] } }] : []),
   ...(r.search ? [{ name: "q", in: "query", description: `بحث في ${r.search}`, schema: { type: "string", maxLength: 100 } }] : []),
