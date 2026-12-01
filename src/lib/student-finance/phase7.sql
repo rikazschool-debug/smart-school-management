@@ -63,7 +63,7 @@ create or replace function public.sf_override(_student uuid,_action text,_id uui
  elsif _action='exception_clear' then update sf_applied set manual_override=false,active=false where id=a.id; perform _sf_apply(b.id,a.discount_id);
  elsif _action='transport_edit' then
   select coalesce(sum(amount),0) into used from sf_applied where obligation_id=b.id and active;
-  if _amount is null or _amount<used or _amount='NaN'::numeric then raise exception 'المبلغ أقل من الخصوما��'; end if;
+  if _amount is null or _amount<used or _amount='NaN'::numeric then raise exception 'المبلغ أقل من الخصومات'; end if;
   update sf_obligations set amount=_amount,manual_override=true where id=b.id;
   -- automatic (percent) discounts follow the edited amount at once; manually edited discounts keep their value
   perform _sf_refresh(_student);

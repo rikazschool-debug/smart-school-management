@@ -19,7 +19,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الخطة","الموعد"],"sections":[
   {"title":"الإجراء","fields":[{"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},{"key":"action","label":"الإجراء المتابَع","type":"text","required":true},{"key":"done","label":"ما نُفّذ","type":"textarea","required":true},{"key":"exec_state","label":"حالة الإنجاز","type":"select","required":true,"options":["مُنجز","جارٍ","متأخر"]},{"key":"delay_reason","label":"سبب التأخر","type":"textarea","required":true,"when":{"field":"exec_state","eq":"متأخر"}}]},
   {"title":"الشاهد","fields":[{"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء"},{"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
-  {"title":"الأثر","fields":[{"key":"impact","label":"تح��ق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_note","label":"ملاحظة الأثر","type":"textarea"}]}]}',
+  {"title":"الأثر","fields":[{"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_note","label":"ملاحظة الأثر","type":"textarea"}]}]}',
  '{"create":"المسؤول عن الإجراء (المشرف أو المدير)","review":"المشرف","approve":"المدير","view":"كاتب الخطة","export":"المدير"}',
  'يُعرض الإنجاز والأثر منفصلين، ويُطلب سبب التأخر عند التأخر','سجل متابعة'),
 ('support_visit','زيارة الدعم الصفي','ملاحظة وصفية لممارسات التدريس وتقديم تغذية راجعة وتوصيات قابلة للمتابعة','observation',false,
@@ -34,7 +34,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('teacher_ack','اطلاع المعلم وتعقيبه','تسجيل اطلاع المعلم على السجل وتعقيبه دون أن يعني ذلك موافقة','ack',false,
  '{"embedded":true,"create":[],"approve":"none","sections":[{"title":"الاطلاع","fields":[{"key":"ack","label":"اطلعت","type":"text"},{"key":"comment","label":"التعقيب","type":"textarea"}]}]}',
  '{"create":"المعلم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
- 'الاطلاع لا يغيّر حالة الاعتماد','اطلاع وتعقيب داخل السجل'),
+ 'الاطلاع لا ي��يّر حالة الاعتماد','اطلاع وتعقيب داخل السجل'),
 ('work_review','مراجعة عمل المعلم','ملاحظة المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
  '{"teacher":true,"create":["supervisor"],"approve":"none","sections":[
   {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ"}]},

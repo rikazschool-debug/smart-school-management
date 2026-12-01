@@ -6,7 +6,7 @@ const ar: Dict = {
   "hr.adm.addAdm": "إضافة موقع إداري",
   "hr.adm.admNameAria": "اسم موقع إداري",
   "hr.adm.admNamePh": "موقع إداري جديد (بلا مدرسة)",
-  "hr.adm.adminSites": "مواقع ��دارية",
+  "hr.adm.adminSites": "مواقع إدارية",
   "hr.adm.branches": "الفروع",
   "hr.adm.bridgeOrg": "مؤسسة الجسر: ",
   "hr.adm.devicesTitle": "أجهزة الجسر",

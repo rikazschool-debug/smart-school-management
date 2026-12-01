@@ -118,7 +118,7 @@
 
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
-- مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
+- مساعد «سن��»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
 - مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 
 ---

@@ -760,7 +760,7 @@ begin
   s := _pc_settings(_org);
   if s.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _vat_rate is null or _vat_rate < 0 or _vat_rate > 100 then raise exception 'نسبة الضريبة غير صالحة'; end if;
-  if _low_balance is null or _low_balance < 0 then raise exception 'حد انخفاض الرصي�� غير صالح'; end if;
+  if _low_balance is null or _low_balance < 0 then raise exception 'حد انخفاض الرصيد غير صالح'; end if;
   if _purchase_above is not null and _purchase_above <= 0 then raise exception 'حد طلب الشراء المسبق غير صالح'; end if;
   if _due_soon is null or _due_soon < 0 or _due_soon > 60 then raise exception 'أيام التنبيه قبل التسوية بين 0 و60'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;

@@ -73,7 +73,7 @@ end $$;
 create or replace function public.fm_save_building(_org uuid, _p jsonb) returns uuid
 language plpgsql security definer set search_path = public as $$
 declare b fm_buildings; sch uuid := nullif(_p->>'school_id','')::uuid; fid uuid := nullif(_p->>'image_file_id','')::uuid; fl int; begin
-  if length(trim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم المبن��'; end if;
+  if length(trim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم المبنى'; end if;
   fl := coalesce(nullif(_p->>'floors','')::int, 1);
   if fl < 1 or fl > 30 then raise exception 'عدد الأدوار بين 1 و30'; end if;
   if nullif(_p->>'id','') is null then

@@ -38,7 +38,7 @@ BEGIN
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(_p->'members') x WHERE NOT EXISTS(SELECT 1 FROM students s WHERE s.id=(x->>'student_id')::uuid AND s.school_id=_school)) THEN RAISE EXCEPTION 'طالب خارج المدرسة'; END IF;
  IF k IN ('participation','achievement') AND (coalesce(trim(_p->>'event_name'),'')='' OR coalesce(trim(_p->>'organizer'),'')='' OR ed IS NULL) THEN RAISE EXCEPTION 'أكمل اسم الفعالية والجهة والتاريخ'; END IF;
  IF ed IS NOT NULL AND ed>school_today() AND k='achievement' THEN RAISE EXCEPTION 'تاريخ الإنجاز بعد اليوم'; END IF;
- IF k='achievement' AND (coalesce(_p->>'level','') NOT IN ('school','district','region','national','international') OR coalesce(trim(_p->>'result'),'')='') THEN RAISE EXCEPTION 'حدّد مستوى الإنجاز ونتيجته'; END IF;
+ IF k='achievement' AND (coalesce(_p->>'level','') NOT IN ('school','district','region','national','international') OR coalesce(trim(_p->>'result'),'')='') THEN RAISE EXCEPTION 'حدّد مستوى الإنجاز ونتيج��ه'; END IF;
  IF pid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM gt_programs WHERE id=pid AND school_id=_school) THEN RAISE EXCEPTION 'برنامج غير صالح'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(coalesce(_p->'links','[]')) l WHERE l->>'url' !~ '^https?://') THEN RAISE EXCEPTION 'رابط غير صالح'; END IF;
  IF _id IS NULL THEN
