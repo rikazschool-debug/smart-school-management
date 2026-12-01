@@ -41,7 +41,7 @@ await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id:
 await admin.from("account_setup").delete().in("user_id", users);
 const cat = (await admin.from("mt_categories").select("id").eq("kind", "school").is("parent_id", null).eq("active", true).is("org_id", null).eq("is_other", false).limit(1).single()).data!.id;
 const def = { schedule: { type: "daily", at: "07:00", quiet: false }, when: { var: "days_left", op: "lte", value: 30 }, steps: [
-  { type: "mt_request", key: "req", title: "ف��ص طفايات الحريق قبل تجديد {{name}}", description: "فحص وتعبئة الطفايات", category: cat, place: "المبنى الرئيسي", priority: "high" },
+  { type: "mt_request", key: "req", title: "فحص طفايات الحريق قبل تجديد {{name}}", description: "فحص وتعبئة الطفايات", category: cat, place: "المبنى الرئيسي", priority: "high" },
   { type: "wait_until", key: "w", when: { var: "out_req_status", op: "in", value: ["completed", "closed"] }, every_minutes: 60, max_minutes: 2880, timeout: [{ type: "escalate", title: "طلب الصيانة {{out_req_ref}} متأخر", groups: [{ by: "role", role: "principal" }] }] },
   { type: "report", key: "rep", title: "تقرير الحضور الأسبوعي", source: "rep.attendance_week", share: [{ by: "role", role: "principal" }], notify: true }] };
 const rule = await c.rpc("au_rule_save", { _org: org, _id: null, _name: "صيانة قبل تجديد الشهادات", _event: "ds.org_docs", _schools: null, _def: def });

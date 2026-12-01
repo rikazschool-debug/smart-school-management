@@ -738,7 +738,7 @@ create or replace function public.pc_summary(_org uuid, _school uuid, _from date
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); res jsonb;
 begin
-  if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مص��ح' using errcode='42501'; end if;
+  if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   with v as (select c.id, c.status, c.settle_due, c.holder_id, c.school_id, b.disbursed, b.topups, b.spent, b.pending, b.book, b.available
         from pc_custodies c cross join lateral _pc_bal(c.id) b where c.org_id=_org
         and _pc_ok(_org, me, 'view', c.school_id, c.holder_id, c.created_by) and (_school is null or c.school_id=_school)

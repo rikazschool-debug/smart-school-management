@@ -147,7 +147,7 @@ const en: Dict = {
   "إجمالي المدة": "Total duration",
   "متابعات مفتوحة / منجزة": "Open / completed follow-ups",
   "الاتصال ناجح ({n} موظف في الحساب)": "Connection successful ({n} agents in the account)",
-  " — لم يُحفظ بع��": " — not saved yet",
+  " — لم يُحفظ بعد": " — not saved yet",
   "فشل الاتصال": "Connection failed",
   "تم حفظ الربط بعد نجاح الاختبار": "Link saved after a successful test",
   "تم حفظ الربط": "Link saved",

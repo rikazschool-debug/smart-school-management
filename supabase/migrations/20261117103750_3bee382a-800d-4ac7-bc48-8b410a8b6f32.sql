@@ -130,7 +130,7 @@ begin
     {"title":"الاحتياج والأهداف","fields":[
       {"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},
       {"key":"need_link","label":"الاحتياج المرتبط","type":"text","required":true,"help":"مرجع احتياج موثّق."},
-      {"key":"goals","label":"ما الذي سيتعلمه المشاركون؟","type":"textarea","required":true,"example":"تصميم بطاقة خروج من ثلاثة أسئلة تكشف الفهم الخا��ئ."}]},
+      {"key":"goals","label":"ما الذي سيتعلمه المشاركون؟","type":"textarea","required":true,"example":"تصميم بطاقة خروج من ثلاثة أسئلة تكشف الفهم الخاطئ."}]},
     {"title":"المتابعة","fields":[
       {"key":"followup_plan","label":"كيف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
 

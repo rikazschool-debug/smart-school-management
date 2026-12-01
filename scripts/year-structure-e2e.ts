@@ -69,7 +69,7 @@ try {
   check("13 anonymous mutation denied", !!(await add("stage", "الثانوية", null, y, client())).error);
   check("14 anonymous structure denied", !!(await client().rpc("school_year_structure" as never, { _school: A, _year: y } as never)).error);
   const term = must(await admin.from("terms").select("id").eq("year_id", y).limit(1).single(), "term").id;
-  must(await owner.c.from("sections").insert({ school_id: A, year_id: y, term_id: term, grade_id: grade, name: "شعبة التحقق", capacity: 30 }), "create configured section");
+  must(await owner.c.from("sections").insert({ school_id: A, year_id: y, term_id: term, grade_id: grade, name: "شعبة ال��حقق", capacity: 30 }), "create configured section");
   check("15 configured grade can create a section", true);
   const otherTerm = must(await admin.from("terms").select("id").eq("year_id", other).limit(1).single(), "other term").id;
   check("16 unconfigured year refuses section grade", !!(await owner.c.from("sections").insert({ school_id: A, year_id: other, term_id: otherTerm, grade_id: grade, name: "مرفوضة", capacity: 30 })).error);
