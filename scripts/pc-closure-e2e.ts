@@ -82,7 +82,7 @@ try {
 
   // ===== A. correction / refund effect on a custody-based purchase need =====
   const C = await openCustody(1000);
-  const n = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "أحبار للطابعات", lines: [{ description: "حبر أسو��", qty: 4, unit_price: 50 }] }, _rev: 0, _key: k() });
+  const n = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "أحبار للطابعات", lines: [{ description: "حبر أسود", qty: 4, unit_price: 50 }] }, _rev: 0, _key: k() });
   if (n.error) throw n.error; const N = n.data as string;
   await pri.c.rpc("pc_need_action", { _id: N, _action: "approve", _rev: (await nget(N)).rev, _reason: null, _user: null });
   let g = await nget(N); const L1 = g.lines[0].id;

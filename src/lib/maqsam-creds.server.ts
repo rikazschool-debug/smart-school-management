@@ -52,6 +52,6 @@ export async function probe(base: string, auth: string) {
   const text = await res.text();
   if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "بيانات الربط غير صحيحة" : `Maqsam ${res.status}`);
   const j = JSON.parse(text) as { result?: string; message?: unknown[] };
-  if (j.result !== "success") throw new Error("Maqsam: استجابة غير متوقعة");
+  if (j.result !== "success") throw new Error("Maqsam: استج��بة غير متوقعة");
   return (j.message ?? []).length;
 }

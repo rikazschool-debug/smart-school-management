@@ -47,7 +47,7 @@ const en: Dict = {
   "للمراجعة فقط": "Needs review only",
   "لا توجد مكالمات": "No calls",
   "لا توجد مكالمات ضمن نطاقك والفلاتر المحددة.": "No calls within your scope and the selected filters.",
-  "ال��قت": "Time",
+  "الوقت": "Time",
   "الرقم": "Number",
   "المتصل": "Caller",
   "المدة": "Duration",

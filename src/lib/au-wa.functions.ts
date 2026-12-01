@@ -20,7 +20,7 @@ export const auWaSync = createServerFn({ method: "POST" })
       if (!r.ok) { const detail = await r.text(); console.error(`WATI templates [${r.status}]: ${detail}`); throw new Error(`تعذر جلب القوالب من WATI (${r.status})`); }
       const list = (((await r.json()) as { templates?: Record<string, unknown>[] }).templates) ?? [];
       raw.push(...list); if (list.length < 100) break;
-      if (pn === 100) throw new Error("تعذر إكمال جلب جميع القوالب؛ لم تُحفظ قائمة جزئية");
+      if (pn === 100) throw new Error("تعذر إكمال جلب جميع القوالب؛ لم تُحف�� قائمة جزئية");
     }
     const rows = raw.map(auTplRow).filter((x) => x !== null);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

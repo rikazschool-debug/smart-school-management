@@ -76,7 +76,7 @@ async def main():
             await o.get_by_label("جميع المطابقين").check(); await o.wait_for_timeout(800)
             fr = o.get_by_label("فروع الدعوة")
             if await fr.get_by_label("جميع الفروع").is_checked(): await fr.get_by_label("جميع الفروع").uncheck()
-            for sn in ["مدرسة الأولى", "مدرسة الثانية"]: await fr.get_by_label(sn, exact=True).check()
+            for sn in ["مدرسة الأولى", "مدرسة الثان��ة"]: await fr.get_by_label(sn, exact=True).check()
             await o.get_by_label("فئات الدعوة").get_by_label("المعلمون").check(); await o.wait_for_timeout(3000)
             cnt = await o.get_by_text("عدد المدعوين الفريدين").first.inner_text()
             check(f"{rnd}.8 meeting category: 4 unique teachers over two schools", "4" in cnt and "الأولى" in cnt and "الثانية" in cnt, cnt)

@@ -598,7 +598,7 @@ update au_events set recipients = recipients || '{manager}'::text[] where code i
 update au_sections set status='wired' where key in ('bt_homework','evt_trips','evt_courses','gifted_care','hr_assets','hr_performance') and status='pending';
 
 update au_recipients set available=true, resolver='المعلمون المسندون فعليًا لشعبة الطالب أو منشئ الواجب (teacher_assignments حية) — لا بث جماعي' where code='teacher';
-update au_recipients set available=true, resolver='المشرف المسند لمعلمي السياق عبر supervisor_teachers في نفس المدرسة' where code='supervisor';
+update au_recipients set available=true, resolver='المشرف المسند لمعلمي السياق عبر supervisor_teachers في نف�� المدرسة' where code='supervisor';
 update au_recipients set available=true, resolver='المدير المباشر من hr_assignments.manager_id النشط — مسارات الاعتماد القائمة لا تتغير' where code='manager';
 update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: رابط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس المدرسة؛ إشعار داخلي فقط' where code='guardian';
 

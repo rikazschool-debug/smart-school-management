@@ -13,7 +13,7 @@ create or replace function public.sf_transfer_attach(_collection uuid,_name text
 declare c sf_collections; fid uuid:=gen_random_uuid(); maxb bigint; p text;
 begin
  select * into c from sf_collections where id=_collection for update;
- if not found then raise exception 'عملية السداد غير موجودة'; end if;
+ if not found then raise exception 'عملية الس��اد غير موجودة'; end if;
  perform _sf_guard(c.school_id,'collect');
  if c.method<>'bank' then raise exception 'إرفاق صورة الحوالة متاح للتحويل البنكي فقط'; end if;
  if c.status='reversed' then raise exception 'عملية السداد ملغاة'; end if;

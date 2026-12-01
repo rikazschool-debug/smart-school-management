@@ -289,7 +289,7 @@ language plpgsql security definer set search_path=public as $$
 declare e hr_employees; a hr_assignments; sch uuid := nullif(_p->>'school_id','')::uuid; sd date := nullif(_p->>'start_date','')::date; ed date := nullif(_p->>'end_date','')::date;
   mgr uuid := nullif(_p->>'manager_id','')::uuid; tch uuid := nullif(_p->>'teacher_id','')::uuid; rid uuid; old jsonb;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخو��'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_employee;
   if not found or not _hr_emp_ok(e.id,'edit') and not _hr_org_ok(e.org_id,'edit') then raise exception 'غير موجود أو غير مصرح'; end if;
   if e.user_id = auth.uid() and not is_org_owner(e.org_id) then raise exception 'لا يعدّل الموظف تعييناته بنفسه'; end if;

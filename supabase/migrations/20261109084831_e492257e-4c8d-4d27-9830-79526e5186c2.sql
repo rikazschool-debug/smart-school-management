@@ -21,7 +21,7 @@ begin
     raise exception 'تاريخ انتهاء الجواز يسبق تاريخ إصداره'; end if;
   if nullif(_p->>'has_licence','') is not null and _p->>'has_licence' <> 'yes' then raise exception 'قيمة رخصة القيادة غير صحيحة'; end if;
   if _p ? 'has_licence' and nullif(_p->>'has_licence','') is null and (nullif(_p->>'licence_type','') is not null or nullif(_p->>'licence_expiry','') is not null) then
-    raise exception 'حدد «لديه رخصة قيادة» قبل إدخال بيانات الرخصة'; end if;
+    raise exception 'حدد «لديه رخصة قيادة» قبل إدخال بي��نات الرخصة'; end if;
   select * into p from hr_employee_profile where employee_id=e.id for update;$n$);
   if d not like '%nationality_type_guard%' then null; end if;
   if position('id_version' in d) = 0 or position('passport_issue' in d) = 0 then raise exception 'patch failed'; end if;

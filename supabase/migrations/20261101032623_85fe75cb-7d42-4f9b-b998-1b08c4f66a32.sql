@@ -331,7 +331,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
   if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلًا'; end if;
   if _reply_to is not null then
     select * into r from messages m where m.id=_reply_to;
-    if r is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا يمكن الرد على هذه الرسالة'; end if;
+    if r is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا ��مك�� الرد على هذه الرسالة'; end if;
   end if;
   foreach f in array coalesce(_files,'{}') loop
     if not exists(select 1 from files x where x.id=f and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid()) then raise exception 'مرفق غير صالح لهذه المحادثة'; end if;

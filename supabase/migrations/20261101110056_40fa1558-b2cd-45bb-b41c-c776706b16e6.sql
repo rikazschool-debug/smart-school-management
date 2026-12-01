@@ -368,7 +368,7 @@ create or replace function public.add_authorized_pickup(_student uuid, _name tex
 declare s students; nid uuid;
 begin
   select * into s from students where id=_student;
-  if s.id is null or not public.can_manage_students(s.school_id) then raise exception 'يسجّل المستلمين شؤون الطلاب أو الإدا��ة بعد التوثيق'; end if;
+  if s.id is null or not public.can_manage_students(s.school_id) then raise exception 'يسجّل المستلمين شؤون الطلاب أو الإدارة بعد التوثيق'; end if;
   if coalesce(trim(_name),'')='' then raise exception 'الاسم مطلوب'; end if;
   insert into authorized_pickups(school_id, student_id, full_name, national_id, relationship, phone, added_by) values (s.school_id, _student, trim(_name), _national_id, _relationship, _phone, auth.uid()) returning id into nid;
   perform public._att_event(s.school_id, 'pickup_person', nid, 'add', null, jsonb_build_object('name', _name), null);

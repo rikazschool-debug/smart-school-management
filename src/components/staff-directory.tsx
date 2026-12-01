@@ -130,7 +130,7 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) { const tt = 
                   <td className="px-3 py-2"><input type="checkbox" aria-label={tt("w28.1581", { full_name: r.full_name })} checked={selected.has(r.employee_id)} onChange={(e) => setSelected((old) => { const next = new Set(old); if (e.target.checked) next.add(r.employee_id); else next.delete(r.employee_id); return next; })} /></td>
                   <td className="px-3 py-2"><bdi dir="ltr">{r.employee_no || "—"}</bdi></td>
                   <td className="px-3 py-2 font-medium"><bdi>{r.full_name}</bdi></td>
-                  {idView && <td className="px-3 py-2"><bdi dir="ltr">{identity.data?.get(r.employee_id) || "���"}</bdi></td>}
+                  {idView && <td className="px-3 py-2"><bdi dir="ltr">{identity.data?.get(r.employee_id) || "—"}</bdi></td>}
                   <td className="px-3 py-2"><bdi dir="ltr">{r.phone || "—"}</bdi></td>
                   <td className="px-3 py-2"><bdi>{r.department || "—"}</bdi></td>
                   <td className="px-3 py-2"><bdi>{r.job_title || "—"}</bdi></td>

@@ -265,7 +265,7 @@ begin
   if op = 'read' and k.direction = 'in' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لاستقبال البيانات في ركاز فقط'); end if;
   if op <> 'read' and k.direction = 'out' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لإرسال البيانات من ركاز فقط'); end if;
   sc := coalesce(k.scopes->res, '{}'::jsonb);
-  if not coalesce((sc->>op)::boolean, false) then return _api_err(403, 'forbidden_operation', 'لا يملك المفتاح صلاحية ��ذه العملية على هذا المورد'); end if;
+  if not coalesce((sc->>op)::boolean, false) then return _api_err(403, 'forbidden_operation', 'لا يملك المفتاح صلاحية هذه العملية على هذا المورد'); end if;
   cat_f := array(select x->>'k' from jsonb_array_elements(r->'fields') x);
   f := array(select distinct x from jsonb_array_elements_text(coalesce(sc->'fields', '[]'::jsonb)) x where x = any(cat_f));
   if not 'id' = any(f) then f := array['id'] || f; end if;

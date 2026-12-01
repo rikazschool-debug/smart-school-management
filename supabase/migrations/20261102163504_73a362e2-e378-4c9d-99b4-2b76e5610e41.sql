@@ -425,7 +425,7 @@ declare a adm_duty_assignments; cid uuid; pub uuid; begin
   insert into adm_duty_changes(school_id, assignment_id, kind, reason) values (a.school_id, _id, _kind, btrim(_reason)) returning id into cid;
   perform _adm_log(a.school_id, 'duty', a.id, case when _kind='excuse' then 'excuse_requested' else 'change_requested' end, jsonb_build_object('reason', btrim(_reason)));
   select published_by into pub from adm_duty_rosters where id=a.roster_id;
-  perform _notify(pub, a.school_id, 'admin', case when _kind='excuse' then 'اعتذار عن مناوبة' else 'طلب تغيير مناوبة' end, _adm_name(a.user_id) || ' — ' || a.date, '/app/admin/duties', 'adm:duty:chg:' || cid);
+  perform _notify(pub, a.school_id, 'admin', case when _kind='excuse' then 'اعتذار عن منا��بة' else 'طلب تغيير مناوبة' end, _adm_name(a.user_id) || ' — ' || a.date, '/app/admin/duties', 'adm:duty:chg:' || cid);
   return cid;
 end $$;
 

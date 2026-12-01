@@ -149,7 +149,7 @@ declare e hr_employees; sch uuid; u uuid;
 begin
   select * into e from hr_employees where id=r.employee_id; sch := _hr_emp_school(e.id);
   if r.status='pending_manager' then
-    perform _notify((select user_id from hr_employees where id=r.manager_emp), sch, 'hr', 'طلب استئذان من فريقك بانتظار قرارك', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/team-leave', _key);
+    perform _notify((select user_id from hr_employees where id=r.manager_emp), sch, 'hr', 'طلب استئذان م�� فريقك بانتظار قرارك', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/team-leave', _key);
   elsif r.status='pending_hr' then
     for u in select distinct m.user_id from memberships m where m.org_id=r.org_id and m.is_active and m.role not in ('student','guardian')
         and (m.role='org_owner' or _perm_allows_user(sch, m.user_id, 'hr_leave', 'approve')) and m.user_id is distinct from e.user_id loop

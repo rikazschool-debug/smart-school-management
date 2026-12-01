@@ -30,7 +30,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (
       select jsonb_agg(case when s->>'key'='attendance' then
           jsonb_set(jsonb_set(s,'{actions}',(s->'actions') || '["view","record"]'::jsonb),'{labels}',
-            coalesce(s->'labels','{}'::jsonb) || jsonb_build_object('view','عرض لوحة اليوم وسجلات الحضور','record','تسجيل الحضور اليدوي'))
+            coalesce(s->'labels','{}'::jsonb) || jsonb_build_object('view','عرض لوحة اليوم وسجلات ا��حض��ر','record','تسجيل الحضور اليدوي'))
         else s end order by o) from jsonb_array_elements(b->'sections') with ordinality t(s,o))
     || jsonb_build_array(
     jsonb_build_object('key','contracts','label','مطابقة العقود — الطلاب','parent','school_admin',

@@ -313,7 +313,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   if not _adm_staff(ex, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي فرع التنفيذ'; end if;
   due := (_d->>'due_date')::date;
   if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
-  if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;
+  if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception '��ولوية غير صالحة'; end if;
   select id into mid from adm_minutes where meeting_id=_meeting order by version desc limit 1;
   did := gen_random_uuid();
   insert into adm_tasks(school_id, department_id, title, description, assignee, assigner, due_date, priority, decision_id)
@@ -404,7 +404,7 @@ declare m adm_meetings; r text; x adm_meeting_members; begin
   select * into m from adm_meetings where id=_id for update;
   r := _adm_live_role(_id);
   if m.id is null or r is null then raise exception 'لست مشاركًا في هذا الاجتماع'; end if;
-  if m.live_status <> 'live' then raise exception '��لاجتماع غير مباشر الآن'; end if;
+  if m.live_status <> 'live' then raise exception 'الاجتماع غير مباشر الآن'; end if;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid();
   if _action = 'hand' then update adm_meeting_members set hand_at=now() where meeting_id=_id and user_id=auth.uid();
   elsif _action = 'lower' then update adm_meeting_members set hand_at=null where meeting_id=_id and user_id=auth.uid();

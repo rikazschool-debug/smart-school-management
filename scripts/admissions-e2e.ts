@@ -45,7 +45,7 @@ try {
   check("3 manual create idempotent by key; sibling with same phone is a separate application", !c1.error && c1b.data === id && !sib.error && sib.data !== id, [c1.error?.message, sib.error?.message]);
   const g = (await off.c.rpc("ad_get", { _id: id })).data as any;
   check("4 phone normalized, grade/year left undefined (not invented)", g?.app?.guardian_phone === "966551234567" && g.app.grade === null && g.app.year_label === null, g?.app);
-  const xB = await off.c.rpc("ad_create", { _org: org, _school: B, _d: { student_name: "فرع آخ��", guardian_phone: "0550000000" }, _key: crypto.randomUUID() });
+  const xB = await off.c.rpc("ad_create", { _org: org, _school: B, _d: { student_name: "فرع آخر", guardian_phone: "0550000000" }, _key: crypto.randomUUID() });
   const xo = await owner2.c.rpc("ad_get", { _id: id }); const xl = await owner2.c.rpc("ad_list", { _org: org, _f: {} });
   const xt = await t.c.rpc("ad_get", { _id: id });
   check("5 officer cannot create in branch B; other org owner and plain teacher cannot read", !!xB.error && !!xo.error && !!xl.error === true || (!!xB.error && !!xo.error && !(xl.data as any)?.rows?.length && !!xt.error), [xB.error, xo.error, xl.error, xt.error]);
