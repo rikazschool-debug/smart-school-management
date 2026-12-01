@@ -139,7 +139,7 @@ try {
   check("student/staff lists never list everyone without a search", ((must(await owner.c.rpc("au_lookup", { _org: org, _event: "ds.api.gate_movements", _key: "student_id", _q: null, _schools: null }), "stu")) as any[]).length === 0);
 
   // ---------- 4. action-aware permissions + delegation ----------
-  const grant = async (u: any, sec: string, act: string, effect: string | null) => must(await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: sec, _action: act, _effect: effect, _scope: "org", _reason: "اختبار المرحلة B2" }), sec + "." + act);
+  const grant = async (u: any, sec: string, act: string, effect: string | null) => must(await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: sec, _action: act, _effect: effect, _scope: "org", _reason: "اختبار ��لمرحلة B2" }), sec + "." + act);
   for (const [s, a] of [["au_view", "center"], ["au_manage", "designer"], ["au_manage", "simulate"], ["au_manage", "create"], ["au_manage", "edit"]]) await grant(vice, s!, a!, "grant");
   must(await owner.c.rpc("au_deleg_save", { _org: org, _user: vice.id, _schools: [S1], _central: false, _sections: ["maint_bus", "meetings"], _events: null, _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "تفويض تجريبي" }), "deleg");
   await grant(vice, "maint_bus", "view", "deny"); await grant(vice, "meetings", "organize", "deny");

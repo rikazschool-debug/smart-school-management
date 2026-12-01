@@ -298,7 +298,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - خلل أُصلح: grade_submission كان يعامل تصحيحًا موجودًا كجديد (record IS NOT NULL مع حقول فارغة) فيفشل كل حفظ ثانٍ برسالة تكرار.
 - لم يُختبر في المتصفح بعد: إعادة التسليم بعد الإعادة، التسليم المتأخر، الواجب المغلق/المؤرشف، التمديد بأثره، فشل الحفظ ثم إعادة المحاولة.
 - إغلاق P12.1 (المتصفح + تحقق خادمي على بيانات معزولة، g4 18/21 + g5 9/9 بعد تصحيح أداة الاختبار):
-  - إعادة التسليم: السبب ظاهر للطالب، الضغط المزدوج أنشأ محاولة واح��ة (1،2)، الدرجة السابقة لم تنتقل وعُلّمت «محاولة جديدة تحتاج مراجعة».
+  - إعادة التسليم: السبب ظاهر للطالب، الضغط المزدوج أنشأ محاولة واحدة (1،2)، الدرجة السابقة لم تنتقل وعُلّمت «محاولة جديدة تحتاج مراجعة».
   - فشل الحفظ (قطع الطلب): الإدخال باقٍ، زر «إعادة المحاولة»، الحفظ تم مرة واحدة (rev 1→2).
   - التمديد لطالب واحد: الآخر لم يتأثر، السبب محفوظ، المحاولة السابقة لم يتغير وسمها، لا إشعار مكرر عند التكرار.
   - التأخر: سياسة «لا يُقبل» ترفض بـ«انتهى وقت التسليم»؛ «يُقبل» يحفظ موسومًا متأخرًا دون خصم؛ الطالب الممدد له غير متأخر.
@@ -936,7 +936,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Nov 10 2026 10:38 UTC: رسالة تجربة واحدة بقالب rikaz_guardian_account_ready إلى الرقم الذي وافق عليه المستخدم ببيانات وهمية (ولي أمر تجريبي / مدرسة ركاز التجريبية)؛ WATI قبلها (accepted)، والسحب الثاني لم يُعد الإرسال؛ حُذف سجل التجربة.
 
 ## Nov 10 2026 — مجموعة الفصل داخل الفصل الافتراضي + تواصل الأسرة والطالب
-- مجموعة الفصل تبويب داخل الفصل الافتراضي لكل الحسابات المصرّح لها؛ إنشاء الفصل يجهّز المجموعة أو يعيد استخدام الموجودة؛ الروابط والإشعارات القديمة تُوجَّه للتبويب؛ صفحة «المجموعات» إدارية فقط.
+- مجموعة الفصل تبويب داخل الفصل الافتراضي لك�� الحسابات المصرّح لها؛ إنشاء الفصل يجهّز المجموعة أو يعيد استخدام الموجودة؛ الروابط والإشعارات القديمة تُوجَّه للتبويب؛ صفحة «المجموعات» إدارية فقط.
 - ولي الأمر والطالب: مراسلة إدارة المدرسة والمرشد الطلابي في مدرسة الابن/الطالب فقط؛ الخادم يرفض بدء أو إرسال أو إرفاق في محادثات المعلم (للقراءة فقط).
 - الأدلة: class-room-group-e2e 43/43، comm-e2e 97/97، comm-roles-e2e 36/36، classroom-room-e2e 42/42، class-groups-e2e 32/32، cg-privacy-e2e 32/32، rls-e2e 94/94؛ متصفح: ولي أمر/طالب/معلم يفتحون المجموعة داخل الفصل، ولي أمر آخر مرفوض، نافذتا «محادثة جديدة».
 
@@ -1167,7 +1167,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الأدلة: /tmp/browser/fm (fm_api 13 فحصًا، fm_ui رحلة المالك: الخريطة، رفع الصورة، تفاصيل المختبر، إضافة غرفة، تحويل الرابط القديم؛ المعلم ممنوع). اختبارات: src/test/school-map-model.test.ts (4)، navigation-groups (+1).
 
 ## 2026-11-17 — المتعهدون: شراكات مجتمعية
-- org_contractors.community_partner (od_save_contractor/od_list)؛ شارة «موثوق» في البطاقة؛ نموذج إدخال بأقسام وتبويبات ع��وية جديدة. الدليل: /tmp/browser/fm/od.py (رفض الحفظ الفارغ، إضافة متعهد بالعلام�� وظهور الشارة).
+- org_contractors.community_partner (od_save_contractor/od_list)؛ شارة «موثوق» في البطاقة؛ نموذج إدخال بأقسام وتبويبات علوية جديدة. الدليل: /tmp/browser/fm/od.py (رفض الحفظ الفارغ، إضافة متعهد بالعلام�� وظهور الشارة).
 
 ## 2026-11-17 — prompt-465: حذف قسم صورة المبنى
 - أزيل عرض صورة المبنى ورفعها من الخريطة المدرسية، دون حذف الملفات المحفوظة أو تغيير بيانات المباني والغرف والصلاحيات.
@@ -1341,7 +1341,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Checks: 11/11 finance label/wording tests; targeted ESLint (excluding pre-existing formatting rule) passed; preview build OK; hook imports explicit React hooks and contains no quoted request identifier. Signed-in visual and real-device verification not performed (session unavailable). No production, account, database or publish changes.
 
 ## 2026-11-25 — Phase 6: closing remaining security risks (test DB only)
-- Visitor table privileges 411 �� 0 (three steps, public pages and registration re-verified in the browser); signup form guarded server-side (token, minimum time, hidden field, per-connection/phone/email/global caps); task picker excludes self; timetable activation notifies once; all demo/synthetic test accounts rotated to random passwords and their sessions ended; no passwords left in scripts.
+- Visitor table privileges 411 → 0 (three steps, public pages and registration re-verified in the browser); signup form guarded server-side (token, minimum time, hidden field, per-connection/phone/email/global caps); task picker excludes self; timetable activation notifies once; all demo/synthetic test accounts rotated to random passwords and their sessions ended; no passwords left in scripts.
 - Evidence and full test list: docs/security-review-phase5.md (Phase 6). No production change, no deploy.
 - Role templates (principal, vice, student affairs, security, counselor, supervisor) now equal what the real role has in its branch (owner decision); snapshot via scripts/perm-template-probe.ts; contracts.match became delegable as the catalog already showed. perm6 20/20, perm7 20/20. Found, not changed: 34 other catalog entries the server still refuses to save.
 - Permission tree: every offered option now saves and takes effect (calls, WhatsApp inbox, chat settings group-wide, customer service, school schedule view, contracts) — owner decision; tags management offers group-wide only. Test: perm-catalog-e2e 9/9.
@@ -1495,8 +1495,8 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Nov 30: offered-grades-e2e 8/8; students list gains «العام الدراسي» filter; promotion hides «بقاء» when the grade is not offered.
 - Nov 30: year-transition-e2e 19/19; promo-e2e 12/12 (checks 7/9 updated to the deferred-close rule, guardian-link fixture fixed); school-years 12/12; withdraw 13/13; offered-grades 8/8. Branch gating switched to schools.kind. UI not browser-tested.
 - Nov 30: year-transition 23/23 (server past-year + branch checks), sf-years 14/14 (carry-over re-run), rls 96/96, homework 37/37, promo 12/12, school-years 12/12, withdraw 13/13, offered-grades 8/8; schools-e2e #7 pre-existing.
-## 2026-11-30 — مرا��عة تحديث VPS بعد اللغة والأعوام
-- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو صلاحيات أو تغييرات خادم ضمن التصحيح.
+## 2026-11-30 — مراجعة تحديث VPS بعد اللغة والأعوام
+- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو ص��اح��ات أو تغييرات خادم ضمن التصحيح.
 - فشل فحص main بعد نجاح PR بسبب توقيت غير ثابت في اختبار جسر البصمة: عند المللي ثانية 950، قطع توقيت ADMS إلى الثانية وضع الحركة قبل حد التفعيل بـ50ms، فرفضها الحارس كما ينبغي. أُعيد إنتاج الفشل محليًا؛ صُحح الاختبار فقط ليغطي 0/899/900/950/999ms بحركة تقع فعلًا بعد التفعيل. بقي اختبار رفض الحركة السابقة للحد ومنطق الجسر دون تعديل. لا أثر على إعدادات الأجهزة أو السجلات أو الخدمات.
 - اكتُشف فرق بيئة موجود قبل النشر: خدمة push_worker وجداول push_* وتعديلات واجهتَي المحادثات والدليل وسياسة صور المحادثات، خارج سجل تطبيق الويب. حُفظت بصمات 61 كائنًا إضافيًا وثلاثة تغييرات و101 امتياز قائم في وصف إنتاج مقيد؛ لا DDL أو أسرار في الوصف. المقارنة ترفض أي تغيير جديد أو تعارض مع مصدر التطبيق، ولا تتجاهل فروقًا ��ير مسجلة. دور الاستعادة المؤقت NOLOGIN بلا كلمة مرور أو صلاحيات إدارية أو عضويات؛ لا تعديل للدور أو الخدمة الحقيقيين. أضيفت 11 حالة حراسة لهذا الحد.
 - فحص الق��اءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.

@@ -557,7 +557,7 @@ begin perform _au_owner(_org);
 end $function$;
 
 insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason) values
- ('rikaz-file-cleanup','الملفات','حذف الملفات غير المرتبطة من التخزين بعد مهلة','لا أحد (سجل file_cleanup_runs)','file_cleanup_config','keep','يحذف ملفات فعلية — الحذف ممنوع على المحرك'),
+ ('rikaz-file-cleanup','الملفات','حذف الملفات غير المرتبطة من التخزين بعد مهلة','لا أحد (سجل file_cleanup_runs)','file_cleanup_config','keep','يحذف ملفات فعلية — الح��ف ممنوع على المحرك'),
  ('rikaz-cleanup-monitor','الملفات','مراقبة صحة التنظيف وتنبيه المسؤول','مالك المنصة (cleanup_alerts)','file_cleanup_config','keep','يراقب وظيفة الحذف نفسها ويجب أن يبقى مستقلًا عنها'),
  ('rikaz-attendance-tick','الحضور والغياب','حصر الغياب التلقائي وإشعار أولياء الأمور','أولياء الأمور والإدارة','attendance_policies, att_daily_settings','keep','يكتب سجلات حضور ر��مية — تحديث السجلات ليس من صلاحيات المحرك'),
  ('rikaz-admin-reminders','الإدارة المدرسية','تذكير يومي بالمهام والمناوبات والاجتماعات','المكلَّفون والمنظمون','مدمجة في الدالة','candidate','إشعارات فقط ويمكن نقلها لقواعد adm.task.* بعد اعتمادك'),

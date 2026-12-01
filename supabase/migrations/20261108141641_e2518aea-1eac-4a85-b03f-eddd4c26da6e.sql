@@ -285,7 +285,7 @@ create or replace function public.conv_files(_conv uuid, _tab text, _before time
  returns table(id uuid, name text, mime text, size_bytes bigint, duration int, storage_path text, created_at timestamptz, message_id uuid, seq bigint, sender_name text)
  language sql stable security definer set search_path to 'public' as $$
   select f.id, case when v.ok then f.name else 'مرفق' || coalesce(substring(f.name from '\.[A-Za-z0-9]{1,6}$'),'') end, f.mime_type, f.size_bytes, f.duration_sec, f.storage_path, f.created_at, x.id, x.seq,
-    case when x.sender_id=auth.uid() then 'أنت' when v.ok then coalesce(p.full_name,'مستخد��') else _cg_generic_label2(_conv, x.sender_id) end
+    case when x.sender_id=auth.uid() then 'أنت' when v.ok then coalesce(p.full_name,'مستخدم') else _cg_generic_label2(_conv, x.sender_id) end
   from files f join messages x on x.id=f.source_id and f.source_type='message'
   cross join lateral (select _cg_msg_visible(_conv, x.sender_id, x.sent_as) ok) v
   left join profiles p on p.id=x.sender_id and v.ok

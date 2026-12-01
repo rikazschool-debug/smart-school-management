@@ -135,7 +135,7 @@ begin
   spec := $j${"teacher":true,"approve":"principal","create":["supervisor","principal"],"autofill":["الفرع","المعلم"],"steps":true,
   "sections":[
    {"title":"الاحتياج والدليل","fields":[
-     {"key":"need_ref","label":"الاحتياج المر��بط","type":"text","required":true,"example":"توظيف التقويم أثناء التعلم في حصص الرياضيات"},
+     {"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true,"example":"توظيف التقويم أثناء التعلم في حصص الرياضيات"},
      {"key":"need_source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة صفية","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي يدل على الاحتياج؟ مثل ملاحظة متكررة في زيارتين، أو نتيجة مهارة في اختبار. غياب الشاهد ليس ضعفًا."}]},
    {"title":"الأهداف","fields":[
@@ -168,7 +168,7 @@ begin
    {"title":"الممارسة والتطبيق","fields":[
      {"key":"q5","label":"أتاح البرنامج ممارسة أو تطبيقًا أثناء الجلسات","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q2","label":"أستطيع تطبيق ما تعلمته في صفي","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-     {"key":"q6","label":"وُضّح كيف سأُتابَع بعد البرنامج","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
+     {"key":"q6","label":"وُ��ّح كيف سأُتابَع بعد البرنامج","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
    {"title":"تعليقات اختيارية","fields":[
      {"key":"apply_first","label":"ما الذي ستطبقه أولًا؟","type":"textarea"},
      {"key":"comments","label":"ملاحظات أخرى","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}$j$::jsonb;

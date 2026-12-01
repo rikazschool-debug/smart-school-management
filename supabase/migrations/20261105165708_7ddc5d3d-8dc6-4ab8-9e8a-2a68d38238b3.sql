@@ -83,7 +83,7 @@ begin
       from hr_employees e where e.org_id=_org and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) group by 1,2,3) z;
     select jsonb_build_object('count',count(*)) into tot from hr_employees e where e.org_id=_org and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch);
   when 'R03','R05' then
-    cols := '["الموظف","الرقم","المستند","رقم المستند","جهة الإصدار","تاريخ الإصدار","تاريخ الانتهاء","الأيام المتبقية"]';
+    cols := '["الموظف","الرقم","المستند","رقم ال��ستند","جهة الإصدار","تاريخ الإصدار","تاريخ الانتهاء","الأيام المتبقية"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,e.employee_no,ty.name,
         case when _hr_d_ok(e.id,'sensitive') then v.doc_no when v.doc_no is null then null else '••••'||right(v.doc_no,2) end, v.issuer, v.issued_on, v.expires_on, v.expires_on - _hr_today()) order by v.expires_on nulls last, e.full_name),'[]')
       into rows from hr_documents d join hr_doc_types ty on ty.id=d.type_id join hr_employees e on e.id=d.employee_id

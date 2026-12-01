@@ -139,7 +139,7 @@ begin
   if not exists(select 1 from teacher_assignments a where a.course_id=new.course_id and a.teacher_id=new.teacher_id and a.status='approved' and a.start_date<=d and (a.end_date is null or a.end_date>=d)) then
     raise exception 'المعلم غير مكلف بهذا المقرر في تاريخ %', d; end if;
   if exists(select 1 from teacher_unavailability u where u.teacher_id=new.teacher_id and u.day=new.day and u.period_id=new.period_id) then
-    raise exception 'المعلم غير متاح يوم % في %', dn[new.day+1], per.name; end if;
+    raise exception 'المعل�� غير متاح يوم % في %', dn[new.day+1], per.name; end if;
   select s.*, te.full_name tn, sec.name secn, sub.name subn into c from timetable_slots s join teachers te on te.id=s.teacher_id join sections sec on sec.id=s.section_id join courses cc on cc.id=s.course_id join subjects sub on sub.id=cc.subject_id
     where s.timetable_id=new.timetable_id and s.day=new.day and s.period_id=new.period_id and s.id<>new.id
       and (s.teacher_id=new.teacher_id or s.section_id=new.section_id or (new.room_id is not null and s.room_id=new.room_id)) limit 1;
@@ -217,7 +217,7 @@ declare t record; latest uuid; v int; bad record; u uuid;
 begin
   select * into t from timetables where id=_id for update;
   if t is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
-  if t.status <> 'draft' then raise exception 'هذ�� الجدول ليس مسودة (ربما نُشر مسبقًا)'; end if;
+  if t.status <> 'draft' then raise exception 'هذا الجدول ليس مسودة (ربما نُشر مسبقًا)'; end if;
   if _effective_from is null then raise exception 'حدد تاريخ السريان'; end if;
   perform pg_advisory_xact_lock(hashtext('tt:' || t.school_id || t.year_id || coalesce(t.term_id::text,'')));
   select id into latest from timetables where school_id=t.school_id and year_id=t.year_id and term_id is not distinct from t.term_id and status='published' order by version desc limit 1;

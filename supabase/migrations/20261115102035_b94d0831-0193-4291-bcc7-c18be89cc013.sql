@@ -12,7 +12,7 @@ insert into public.health_calendar(title,starts_on,ends_on,source_year,source_ur
 ('اليوم العالمي للسرطان','2026-02-04','2026-02-04',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','مناسبة توعوية للوقاية من السرطان والكشف المبكر.'),
 ('اليوم العالمي للسمع','2026-03-03','2026-03-03',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بصحة السمع والوقاية من فقدانه.'),
 ('اليوم العالمي للسمنة','2026-03-04','2026-03-04',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بالوقاية من السمنة والعادات الصحية.'),
-('اليوم العالمي لمتلازمة داون','2026-03-21','2026-03-21',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الوعي والدعم والدمج.'),
+('اليوم العالمي لمتلازمة داون','2026-03-21','2026-03-21',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الوعي والدع�� والدمج.'),
 ('اليوم العالمي للتوعية بالتوحد','2026-04-02','2026-04-02',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بالتوحد والدمج والدعم.'),
 ('يوم الصحة العالمي','2026-04-07','2026-04-07',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الصحة والوقاية.'),
 ('الأسبوع العالمي للتحصين','2026-04-26','2026-04-30',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بأهمية التحصين.'),

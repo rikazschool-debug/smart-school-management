@@ -244,7 +244,7 @@ create or replace function private.sv4_attend(_session uuid, _user uuid, _status
 declare s sv4_sessions; g sv4_programs; begin select * into s from sv4_sessions where id=_session; select * into g from sv4_programs where id=s.program_id;
  if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'تسجيل الحضور لإدارة البرنامج'; end if;
  if s.status<>'scheduled' or s.starts_at>now() then raise exception 'يُسجل الحضور لجلسة بدأت ولم تُلغَ'; end if;
- if _status not in ('present','absent','excused') then raise exception 'حالة حضور غير ��ال��ة'; end if;
+ if _status not in ('present','absent','excused') then raise exception 'حالة حضور غير صالحة'; end if;
  if not exists(select 1 from sv4_enrollments where program_id=g.id and user_id=_user and status in ('registered','excused')) then raise exception 'الحضور للمسجلين فقط؛ الترشيح وحده لا يكفي'; end if;
  insert into sv4_attendance(session_id,user_id,status) values(_session,_user,_status) on conflict(session_id,user_id) do update set status=excluded.status,actor=auth.uid(),at=now();
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'attendance',jsonb_build_object('session',_session,'user',_user,'status',_status)); end $$;

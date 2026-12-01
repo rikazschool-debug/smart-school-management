@@ -324,7 +324,7 @@ declare a record; dept uuid;
 begin
   select * into a from teacher_assignments where id=_id for update;
   if a is null then raise exception 'التكليف غير موجود'; end if;
-  if a.status <> 'pending' then raise exception 'تم البت في هذا التكليف مسبقًا'; end if;
+  if a.status <> 'pending' then raise exception 'تم البت في هذا ��لتكليف مسبقًا'; end if;
   select s.department_id into dept from courses c join subjects s on s.id=c.subject_id where c.id=a.course_id;
   if not (can_manage_school(a.school_id) or exists(select 1 from memberships m where m.user_id=auth.uid() and m.school_id=a.school_id and m.role='dept_head' and m.is_active and m.department_id is not distinct from dept and dept is not null)) then
     raise exception 'الاعتماد لرئيس قسم المادة أو إدارة المدرسة'; end if;

@@ -350,7 +350,7 @@ begin
   if g.status <> 'approved' then raise exception 'لا يُنشر إلا سجل معتمد'; end if;
   if g.approved_revision is not null and g.approved_revision <> g.revision then raise exception 'تغيّر السجل بعد الاعتماد؛ أعد اعتماده قبل النشر'; end if;
   select count(*) into inc from public._gb_roster(_gb) x where public._gb_total(_gb, x.student_id) is null;
-  if inc > 0 and not coalesce(_allow_incomplete,false) then raise exception 'توجد % نتيجة غير مكتملة؛ أكّد النشر مع إظهارها ��غي�� مكتملة» صراحة', inc; end if;
+  if inc > 0 and not coalesce(_allow_incomplete,false) then raise exception 'توجد % نتيجة غير مكتملة؛ أكّد النشر مع إظهارها «غير مكتملة» صراحة', inc; end if;
   n := public._gb_snapshot(_gb, null, case when g.result_version > 0 then 'إعادة نشر بعد فتح السجل' end);
   update gradebooks set status='published', published_at=now(), result_version=result_version+1, updated_at=now() where id=_gb;
   perform public._gb_log(_gb, 'published', jsonb_build_object('students', n, 'incomplete', inc, 'revision', g.revision));

@@ -149,7 +149,7 @@ async function main() {
   const gcn = await admin.from("notifications").select("user_id").like("dedupe_key", `gt_consent:${G}:${st[0].id}%`); check("guardian got in-app consent request", (gcn.data ?? []).some((r: any) => r.user_id === g1.id), gcn);
   for (const [n, u] of [["teacher", t1], ["guardian", g1], ["other org", x]] as const) check(`${n} cannot list programs`, !!(await u.c.rpc("gt_prog_list", { _school: S })).error);
   // ---- stage 4: works, evidence files, verification
-  const ach = { kind: "achievement", title: "تحدي الابتكار", domain: "creative", event_name: "تحدي الابتكار المدرسي", organizer: "إدارة المدرسة", event_date: today, level: "school", result: "المركز الأول", members: [{ student_id: st[0].id, role: "قائدة الفريق" }, { student_id: st[1].id, role: "مصممة" }] };
+  const ach = { kind: "achievement", title: "تحدي الابتكار", domain: "creative", event_name: "تحدي الابتكار المدرسي", organizer: "إدارة المدرسة", event_date: today, level: "school", result: "المركز الأول", members: [{ student_id: st[0].id, role: "قائدة الفريق" }, { student_id: st[1].id, role: "مصم��ة" }] };
   check("teacher cannot document work", !!(await t1.c.rpc("gt_work_save", { _school: S, _id: null, _rev: null, _p: ach })).error);
   check("achievement without result refused", !!(await co.c.rpc("gt_work_save", { _school: S, _id: null, _rev: null, _p: { ...ach, result: "" } })).error);
   check("future achievement refused", !!(await co.c.rpc("gt_work_save", { _school: S, _id: null, _rev: null, _p: { ...ach, event_date: "2099-01-01" } })).error);

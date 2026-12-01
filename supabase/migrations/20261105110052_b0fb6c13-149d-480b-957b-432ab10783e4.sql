@@ -254,7 +254,7 @@ begin
   ut := coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'unpaid_leave_types','[]')) x), '{}');
   if exists(select 1 from unnest(ut) u where not exists(select 1 from hr_leave_types t where t.id=u and t.org_id=_org)) then raise exception 'نوع إجازة غير معروف'; end if;
   dv := nullif(_p->>'day_divisor','')::int;
-  if dv is not null and (dv < 1 or dv > 31) then raise exception 'أساس احتساب اليوم بين 1 و31'; end if;
+  if dv is not null and (dv < 1 or dv > 31) then raise exception 'أساس احتس��ب اليوم بين 1 و31'; end if;
   lk := nullif(btrim(coalesce(_p->>'finance_link','')),'');
   insert into hr_pay_settings(org_id,unpaid_leave_types,day_divisor,finance_link,link_by,link_at,updated_by,updated_at)
   values(_org,ut,dv,lk,case when lk is not null then auth.uid() end,case when lk is not null then now() end,auth.uid(),now())
@@ -428,7 +428,7 @@ begin
     update hr_advances set status='cancelled', decision_reason=btrim(_reason), rev=rev+1 where id=_id;
     perform _hr_log(a.org_id,'advance',_id,'cancel',null,null,_reason);
   elsif _action='pay' then
-    if a.status <> 'approved' or a.payment_status <> 'pending_link' then raise exception 'السلفة ليست بانتظار تأكيد الصرف'; end if;
+    if a.status <> 'approved' or a.payment_status <> 'pending_link' then raise exception 'السلفة ليست بانتظار تأكيد الصر��'; end if;
     if not _hr_py_ok(a.org_id,'pay') then raise exception 'غير مصرح بتأكيد الصرف'; end if;
     select finance_link into lk from hr_pay_settings where org_id=a.org_id;
     if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد الصرف قبل أن يسجل المالك الربط المعتمد'; end if;

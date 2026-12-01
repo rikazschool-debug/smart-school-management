@@ -24,7 +24,7 @@ BEGIN
  PERFORM set_config('role','service_role',true);
  UPDATE academic_years SET status='closed',is_current=false WHERE id=current_year;
  BEGIN UPDATE sf_prices SET term1=1 WHERE school_id=sch AND year_id=closed; RAISE EXCEPTION 'FAIL bulk closed update';
- EXCEPTION WHEN insufficient_privilege THEN IF SQLERRM NOT LIKE '%العام مغ��ق%' THEN RAISE; END IF; r:=r||E'\n7 PASS bulk closed update refused'; END;
+ EXCEPTION WHEN insufficient_privilege THEN IF SQLERRM NOT LIKE '%العام مغلق%' THEN RAISE; END IF; r:=r||E'\n7 PASS bulk closed update refused'; END;
  BEGIN UPDATE sf_discounts SET school_ids='{}',active=false WHERE id=d; RAISE EXCEPTION 'FAIL closed discount scope bypass';
  EXCEPTION WHEN insufficient_privilege THEN IF SQLERRM NOT LIKE '%العام مغلق%' THEN RAISE; END IF; r:=r||E'\n8 PASS old discount scope frozen'; END;
  -- One school closing the shared year cannot be bypassed via another open school.

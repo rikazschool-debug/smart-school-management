@@ -199,7 +199,7 @@
 | `au_jobs` | طابور التنفيذ (status: pending/running/done/failed/dead/cancelled، run_at، attempts، next_at، lock، `idem_key` فريد) |
 | `au_runs`, `au_run_steps` | سجل كل تشغيل وخطوة (مدة، نتيجة، خطأ مختصر، simulated) |
 | `au_settings` | لكل منظمة: `kill_switch`، حدود، نافذة هادئة |
-| `au_log` | تدقيق التغييرات (إنشاء، تعديل مسودة، اعت��اد، تفعيل، إيقاف، إيقاف طارئ، إعادة محاولة) |
+| `au_log` | تدقيق التغييرات (إنشاء، تعديل مسودة، اعتماد، تفعيل، إيقاف، إيقاف طارئ، إعادة محاولة) |
 
 كل جدول: GRANT صريح ← RLS ← سياسات قراءة عبر `au_can(_org,_action)`؛ **لا كتابة مب��شر��** للمستخدمين — RPCs فقط (نفس نمط api_* وpc_*).
 
