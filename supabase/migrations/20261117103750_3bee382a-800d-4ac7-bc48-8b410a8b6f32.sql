@@ -7,7 +7,7 @@ begin
   srcs := jsonb_build_object(
     'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
-    'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
+    'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','��عا��ير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
     'lf', jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','الإصدار المعدّل — أبريل 2022',
       'url','https://standards.learningforward.org/standards-for-professional-learning/','checked_on','2026-11-17'));
@@ -250,7 +250,7 @@ begin
        "items":[
         {"code":"w1","label":"اتساق العمل مع أهداف التعلم","look_for":"المهام تخدم الهدف المعلن مباشرة."},
         {"code":"w2","label":"وضوح التعليمات للطلاب","look_for":"يفهم الطالب المطلوب دون شرح إضافي."},
-        {"code":"w3","label":"ملاءمة المستوى والتنوع","look_for":"مهام بمستويات مختلفة أو د��م لمن يحتاج."},
+        {"code":"w3","label":"ملاءمة المستوى والتنوع","look_for":"مهام بمستويات مختلفة أو دعم لمن يحتاج."},
         {"code":"w4","label":"التغذية الراجعة للطلاب","look_for":"تعليقات تبين للطالب ما الصحيح وما الخطوة التالية."}]}]},
     {"title":"الملاحظة","fields":[
       {"key":"observation","label":"الملاحظة","type":"textarea","required":true},

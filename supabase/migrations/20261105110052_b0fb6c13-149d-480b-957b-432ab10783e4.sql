@@ -296,7 +296,7 @@ begin
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
   am := round(nullif(_p->>'amount','')::numeric, 2);
-  if am is null or am <= 0 then raise exception 'المبلغ يجب أن يكون أكبر من صفر'; end if;
+  if am is null or am <= 0 then raise exception 'المبلغ يجب أن يكون أكبر من ��فر'; end if;
   if md not in ('once','monthly') then raise exception 'حدد التكرار'; end if;
   fm := _hr_month(_p->>'from_month');
   tm := case when md='monthly' and nullif(_p->>'to_month','') is not null then _hr_month(_p->>'to_month') end;

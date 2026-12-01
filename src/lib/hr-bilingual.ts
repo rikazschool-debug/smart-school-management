@@ -15,7 +15,7 @@ export const EN_LABEL: Record<string, string> = {
   sponsor_name: "Sponsor Name", sponsor_no: "Sponsor No.", category: "Job Category", hire_date: "Start Date",
   status: "Status", end_date: "End of Service Date", login_role: "Login Role", asg_from: "From", asg_to: "To (optional)", account: "Existing Account", id_type: "ID Type", id_version: "ID Version Number", passport_issue: "Passport Issue Date", passport_place: "Passport Place of Issue", has_licence: "Has a Driving Licence", licence_type: "Licence Type", licence_expiry: "Licence Expiry Date", teacher: "Linked Teacher Record",
 };
-/** «عربي / English» label; Arabic only when no English label is known. */
+/** «ع��بي / English» label; Arabic only when no English label is known. */
 export const bi = (key: string, ar: string) => (EN_LABEL[key] ? `${ar} / ${EN_LABEL[key]}` : ar);
 
 /** Fields whose values are never translated (names of people, contact, IDs, dates, numbers). */

@@ -118,7 +118,7 @@ create function public.sv3_visit_save(_id uuid,_rev int,_p jsonb) returns uuid l
  if not private._sv3_enabled(sch) or not (is_org_owner(org) or private._sv_principal(sch) or a is not null) then raise exception 'خارج نطاق الإسناد الساري'; end if;
  if is_org_owner(org) or private._sv_principal(sch) then a:=null; end if;
  else select * into v from sv_scheduled_visits where id=_id for update; sch:=v.school_id;org:=v.org_id;a:=v.assignment_id;
- if not private._sv3_visit_work(v) then raise exception 'لا تملك إعادة جدولة الزيا��ة'; end if;
+ if not private._sv3_visit_work(v) then raise exception 'لا تملك إعادة جدولة الزيارة'; end if;
  if v.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  if v.state<>'scheduled' then raise exception 'لا يعاد جدولة زيارة منفذة أو ملغاة'; end if;
  if length(trim(coalesce(_p->>'reason','')))<3 then raise exception 'اكتب سبب إعادة الجدولة'; end if;
@@ -175,7 +175,7 @@ create function public.sv3_recommendation_act(_id uuid,_rev int,_state text,_tex
  if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  verifier:=private._sv3_visit_work(v) and r.responsible_id<>auth.uid();
  if _state not in ('not_started','ongoing','submitted','completed','blocked') or length(trim(coalesce(_text,'')))<3 then raise exception 'حدد حالة وسببًا أو دليلًا واضحًا'; end if;
- if _state='completed' then if not verifier or r.state<>'submitted' then raise exception 'يتحقق المخوّل المستقل من التوصية المقدمة فقط'; end if;
+ if _state='completed' then if not verifier or r.state<>'submitted' then raise exception 'يتحقق المخوّل المستقل من التوصية ال��قدمة فقط'; end if;
  elsif r.state='completed' then if not verifier or _state<>'ongoing' then raise exception 'إعادة الفتح للمتحقق المستقل وبسبب'; end if;
  elsif r.responsible_id<>auth.uid() then raise exception 'تحديث التنفيذ للمسؤول عن التوصية فقط'; end if;
  update sv_recommendations set state=_state,update_note=case when not verifier then _text else update_note end,verification_note=case when verifier then _text else verification_note end,reason=case when _state='blocked' or r.state='completed' then _text else reason end,verified_by=case when _state='completed' then auth.uid() else null end,verified_at=case when _state='completed' then now() else null end,rev=rev+1,updated_at=now() where id=_id;

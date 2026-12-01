@@ -407,7 +407,7 @@ begin
 
   elsif _action = 'submit_completion' then
     if not is_exec or r.status not in ('in_progress','scheduled','returned','waiting_parts') then raise exception 'طلب اعتماد الإنجاز للمسؤول المسند بعد البدء'; end if;
-    if body is null or length(body) < 5 then raise exception 'صف الأعمال ال��نفذة'; end if;
+    if body is null or length(body) < 5 then raise exception 'صف الأعمال المنفذة'; end if;
     update mt_requests set status='awaiting_approval', progress=100, completed_by=me, completion_note=body, submitted_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'submit_completion','public',body,null,jsonb_build_object('test_notes',_data->>'test_notes'));
     if _mt_notify_follow(n,'طلب اعتماد إنجاز','done:'||n.rev) = 0 then null; end if;

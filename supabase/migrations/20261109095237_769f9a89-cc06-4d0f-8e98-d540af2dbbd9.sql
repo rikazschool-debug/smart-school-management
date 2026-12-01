@@ -2,7 +2,7 @@ create or replace function public.mq_followup_tick() returns int language plpgsq
 declare r record; n int := 0; begin
   for r in select fu.id, fu.assignee, fu.school_id, fu.outcome, c.other_number from mq_followups fu join mq_calls c on c.id=fu.call_id
      where fu.done_at is null and fu.alerted_at is null and fu.assignee is not null and fu.due_at <= now() limit 500 loop
-    perform _notify(r.assignee, r.school_id, 'support', 'موعد متابعة مكالمة', 'حان موعد متابعة المكالمة مع '||coalesce(r.other_number,'متصل')||' — '||r.outcome, '/app/support?mq=followups', 'mqf:'||r.id);
+    perform _notify(r.assignee, r.school_id, 'support', 'موعد ��تابعة مكالمة', 'حان موعد متابعة المكالمة مع '||coalesce(r.other_number,'متصل')||' — '||r.outcome, '/app/support?mq=followups', 'mqf:'||r.id);
     update mq_followups set alerted_at=now() where id=r.id; n := n+1;
   end loop; return n;
 end $$;

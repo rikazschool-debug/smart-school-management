@@ -786,7 +786,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_detail.138": "السلم",
   "ws25.edu.plan_detail.139": "حجم العينة (عدد البنود)",
   "ws25.edu.plan_detail.140": "ملاحظة",
-  "ws25.edu.plan_detail.141": "تسجيل القياس",
+  "ws25.edu.plan_detail.141": "ت��جيل القياس",
   "ws25.edu.plan_detail.142": "ربط اختبار أو واجب قائم لا يغيّر درجته. يُحسب التغير فقط عند تطابق المقياس والإجمالي والأداة.",
   "ws25.edu.plan_detail.143": "أصبحت الخطة: {p0}",
   "ws25.edu.plan_detail.144": "حالة الخطة:",

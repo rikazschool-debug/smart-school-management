@@ -380,7 +380,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
     if csum <> mx then raise exception 'مجموع بنود المعايير لا يساوي الدرجة القصوى'; end if;
   end if;
   nd := coalesce(nullif(_d->>'due_at','')::timestamptz, h.due_at);
-  if nd <> h.due_at and nd <= now() then raise exception 'لا يمكن تقديم الموعد إلى وقت مضى؛ ال��سل��مات السابقة تبقى محكومة بموعدها الأصلي'; end if;
+  if nd <> h.due_at and nd <= now() then raise exception 'لا يمكن تقديم الموعد إلى وقت مضى؛ التسليمات السابقة تبقى محكومة بموعدها الأصلي'; end if;
   lp := coalesce(_d->>'late_policy', h.late_policy);
   lu := case when _d ? 'late_until' then nullif(_d->>'late_until','')::timestamptz else h.late_until end;
   if lp='until' and (lu is null or lu <= nd) then raise exception 'الموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
@@ -500,7 +500,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
     when h.status='closed' and not t.reopened then 'أُغلق التسليم'
     when h.status in ('archived','cancelled') then 'الواجب ' || case h.status when 'archived' then 'مؤرشف' else 'ملغى' end
     when _hw_year_archived(h.year_id) then 'العام الدراسي مؤرشف'
-    when cutoff is not null and now() > cutoff then 'انتهى وقت التسليم'
+    when cutoff is not null and now() > cutoff then 'انتهى وقت التسلي��'
     when s.status='returned' then null
     when coalesce(s.attempt_count,0) >= 1 and not h.allow_resubmit then 'تم التسليم ولا تسمح هذه المهمة بإعادة التسليم'
     when coalesce(s.attempt_count,0) >= h.max_attempts then 'نفدت المحاولات المتاحة'

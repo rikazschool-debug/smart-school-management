@@ -6,7 +6,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare h record;
 begin
   select id, created_by, course_id, school_id into h from homework where id=_hw;
-  if h.id is null or not can_read_homework(_hw) then raise exception 'غير مصرح'; end if;
+  if h.id is null or not can_read_homework(_hw) then raise exception 'غي�� مصرح'; end if;
   return query
   select
     coalesce(
