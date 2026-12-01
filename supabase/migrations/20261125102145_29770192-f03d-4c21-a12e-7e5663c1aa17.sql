@@ -27,7 +27,7 @@ begin
     if coalesce(r->>'status', 'active') <> 'active' then raise exception '% قيد المراجعة الأمنية ولا يمكن منحه بعد', r->>'label'; end if;
     if exists (select 1 from api_resource_settings s where s.org_id = _org and s.resource = e.key and not s.enabled) then raise exception '% موقوف للتكامل في مجموعتك', r->>'label'; end if;
     if r->>'area' = 'central' then n_central := n_central + 1; else n_school := n_school + 1; end if;
-    if coalesce((r->>'all_schools_only')::boolean, false) and not alls then raise exception '% متاح فقط ل��فاتيح «جميع المدارس»', r->>'label'; end if;
+    if coalesce((r->>'all_schools_only')::boolean, false) and not alls then raise exception '% متاح فقط لمفاتيح «جميع المدارس»', r->>'label'; end if;
     cat := array(select f->>'k' from jsonb_array_elements(r->'fields') f);
     fl := array(select distinct x2 from jsonb_array_elements_text(coalesce(e.value->'fields', '[]')) x2);
     if exists (select 1 from unnest(fl) y where not y = any(cat)) then raise exception 'حقل غير معروف في %', r->>'label'; end if;

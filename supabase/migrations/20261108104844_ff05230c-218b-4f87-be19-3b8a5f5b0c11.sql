@@ -72,7 +72,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
   select jsonb_build_array(
     jsonb_build_object('id','title','label','الاسم','why','يُستخدم في القوائم والإشعارات والتقارير'),
     jsonb_build_object('id','description','label','الوصف','why','يظهر للمستهدفين وفي صفحة التسجيل'),
-    jsonb_build_object('id','location','label','المكان أو ا��را��ط','why','يُرسل في الإشعارات'),
+    jsonb_build_object('id','location','label','المكان أو الرابط','why','يُرسل في الإشعارات'),
     jsonb_build_object('id','sessions','label','المواعيد','why','يعتمد عليها الحضور والتقويم والتنبيهات'))
   || case _kind
     when 'course' then jsonb_build_array(

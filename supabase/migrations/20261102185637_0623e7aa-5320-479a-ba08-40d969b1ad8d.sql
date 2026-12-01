@@ -72,7 +72,7 @@ declare u record; les uuid[]; n int; dn text[] := array['الأحد','الإثن
   for u in select * from teacher_unavailability x where x.teacher_id=_teacher and (x.day is null or x.day=_day) and (not _hard or x.hard)
            and (x.valid_to is null or x.valid_to >= _ref) loop
     if les is null then les := _tt_day_lessons((select school_id from teachers where id=_teacher), _day); n := coalesce(array_length(les,1),0); end if;
-    lbl := case u.kind when 'day' then 'لا يدرّس يوم ' || dn[_day+1] when 'period' then 'غير متاح في هذه الحصة' when 'first' then 'لا يدرّس أول حصة' when 'last' then 'لا يدرّس آخر حصة' else 'لا يدرّس آخر حصتين' end;
+    lbl := case u.kind when 'day' then 'لا يدرّس يوم ' || dn[_day+1] when 'period' then 'غير متاح في هذه الحصة' when 'first' then 'لا يدرّس أول حصة' when 'last' then 'لا يدرّس آخر حص��' else 'لا يدرّس آخر حصتين' end;
     if u.kind='day' or (u.kind='period' and u.period_id=_period) or (u.kind='first' and n>0 and les[1]=_period)
        or (u.kind='last' and n>0 and les[n]=_period) or (u.kind='last2' and n>0 and (les[n]=_period or (n>1 and les[n-1]=_period))) then
       return lbl || coalesce(' (' || nullif(btrim(u.reason),'') || ')', '');
@@ -270,7 +270,7 @@ create or replace function public.tt_gen_start(_tt uuid, _mode text) returns jso
 declare t record; inp jsonb; rid uuid; begin
   select * into t from timetables where id=_tt for update;
   if t.id is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
-  if t.status <> 'draft' then raise exception 'التوليد يكون على مسود�� فقط'; end if;
+  if t.status <> 'draft' then raise exception 'التوليد يكون على مسودة فقط'; end if;
   if _mode not in ('fill','redistribute') then raise exception 'نوع التوليد غير صالح'; end if;
   update tt_gen_runs set status='expired', finished_at=now() where timetable_id=_tt and status='running' and started_at < now() - interval '10 minutes';
   if exists(select 1 from tt_gen_runs where timetable_id=_tt and status='running') then raise exception 'يوجد توليد قيد التشغيل ل��ذه المسودة'; end if;

@@ -96,7 +96,7 @@ async def main():
         check("B2 reception list hides the visit reason", "متابعة المستوى الدراسي" not in rt)
         row = r1.locator("li", has_text=F["slotTime"]).filter(has=r1.get_by_role("button", name="تسجيل الوصول")).first
         await row.get_by_role("button", name="تسجيل الوصول").click(); await r1.wait_for_timeout(3000)
-        check("B3 arrival recorded (departure now offered)", await r1.get_by_role("button", name="تسجيل ��لمغادرة").count() > 0)
+        check("B3 arrival recorded (departure now offered)", await r1.get_by_role("button", name="تسجيل المغادرة").count() > 0)
         await r1.screenshot(path=SH + "b2_arrived.png")
         await r1.get_by_role("button", name="تسجيل المغادرة").first.click(); await r1.wait_for_timeout(1500)
         dlg = r1.get_by_role("alertdialog").or_(r1.get_by_role("dialog"))

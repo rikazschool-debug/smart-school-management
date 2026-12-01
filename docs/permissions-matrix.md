@@ -164,7 +164,7 @@ Vice principals and supervisors are scoped individually: same role ≠ same acce
 
 | Capability | Org owner | Principal | Vice principal | Supervisor | Student affairs | Security (gate) | Others |
 |---|---|---|---|---|---|---|---|
-| Set vice scope (departments/teachers) and supervisor teachers (`set_staff_scope`, audited) | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ |
+| Set vice scope (departments/teachers) and supervisor teachers (`set_staff_scope`, audited) | ✔ | ✔ own school | ✘ | ✘ | ✘ | �� | ✘ |
 | Academic setup writes (years, terms, stages, grades, sections, departments, subjects, courses, teachers, assignments, periods, rooms, loads, availability) | ✔ | ✔ | ✘ read only | ✘ | ✘ | ✘ | ✘ |
 | Timetable setup/generate/edit/publish/revise | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Published timetable view | school | school | scope teachers only | assigned teachers | school | ✘ | own (unchanged) |
@@ -328,7 +328,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | عرض الملفات والتعيينات | الفرع، المؤسسة | المدير لفرعه؛ المالك للمؤسسة |
 | البيانات الحساسة (الهوية، الجنسية، الميلاد) | الفرع، المؤسسة | المالك فقط |
 | إضافة موظف وربطه بحساب أو سجل معلم | الفرع، المؤسسة | المالك فقط |
-| تعديل الملف والتعيينات | الفرع، المؤسسة | المالك فقط |
+| تعديل الملف والتعيينات | ال��رع، المؤسسة | المالك فقط |
 | التصدير | الفرع، المؤسسة | المالك فقط |
 
 الموظف يرى ملفه كاملًا ولا يعدّله. المدير المباشر يرى الاسم والرقم والوظيفة والحالة لفريقه فقط. الطالب وولي الأمر: لا وصول. إنهاء الخدمة لا يغيّر الحساب؛ يُبلَّغ المالك.
@@ -409,7 +409,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 
 | hub_meetings.create / start / attend | org owner; principal (organize via meetings.organize); others only if granted (branch or org scope) | server: _adm_can_organize, _adm_live_role, adm_meeting_attendance |
 
-## school_map (الخريطة المدرسية)
+## school_map (الخريطة ال��درسية)
 - عرض/إضافة/تعديل المباني والغرف بصلاحيات org_docs نفسها لكل فرع (view/create/edit)؛ المالك دائمًا. المسؤول المخوَّل يُختار من منسوبي الفرع النشطين فقط.
 
 ## org_docs (الوثائق والعقود)
@@ -543,7 +543,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
-- لا يعدّل أحد بيانات الطلاب أو أولياء الأ��ور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
+- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
 - إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.

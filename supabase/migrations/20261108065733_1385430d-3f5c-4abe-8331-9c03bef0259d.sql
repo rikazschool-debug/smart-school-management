@@ -64,7 +64,7 @@ returns table(uid uuid, r text, reasons text[]) language sql stable security def
 $$;
 
 create or replace function public._cg_label(_reasons text[]) returns text language sql immutable as $$
-  select case when 'principal'=any(_reasons) then '��دير المدرسة' when 'teacher'=any(_reasons) then 'معلم'
+  select case when 'principal'=any(_reasons) then 'مدير المدرسة' when 'teacher'=any(_reasons) then 'معلم'
     when 'guardian'=any(_reasons) then 'ولي أمر' when 'student'=any(_reasons) then 'طالب' when 'manual'=any(_reasons) then 'موظف مخول' else null end $$;
 
 create or replace function public._cg_title(_section uuid, _year uuid) returns text language sql stable security definer set search_path to 'public' as $$

@@ -83,7 +83,7 @@ export function ContactCard({ conv }: { conv: string }) {
       </Sec>
       <Sec t={tr("ws24.whatsappextr.1326")} extra={<RikazOnly />}>
         {!c.notes?.length ? <p className="text-xs text-muted-foreground">{tr("ws24.whatsappextr.1353")}</p> :
-          <ul className="space-y-2">{c.notes.map((n: Row) => <li key={n.id} className="rounded-md border border-warning/40 bg-warning/10 p-2 text-sm"><p className="whitespace-pre-wrap">{n.body}</p><p className="mt-1 text-[11px] text-muted-foreground">{n.by} �� {when(n.at)}</p></li>)}</ul>}
+          <ul className="space-y-2">{c.notes.map((n: Row) => <li key={n.id} className="rounded-md border border-warning/40 bg-warning/10 p-2 text-sm"><p className="whitespace-pre-wrap">{n.body}</p><p className="mt-1 text-[11px] text-muted-foreground">{n.by} · {when(n.at)}</p></li>)}</ul>}
       </Sec>
     </aside>
   );

@@ -17,7 +17,7 @@ it("first secondary has the fifteen supplied common-year subjects", () => {
   expect(subjectPresets("الثانوية", "أول")).toEqual(["قرآن وتفسير", "الرياضيات", "اللغة الإنجليزية", "التقنية الرقمية", "الأحياء", "الكيمياء", "الكفايات اللغوية (اللغة العربية)", "التفكير الناقد", "التربية الصحية", "الحديث", "المعرفة المالية", "دراسات اجتماعية", "التربية المهنية", "الفيزياء", "علم البيئة"]);
 });
 it("second secondary has the twelve supplied subjects", () => {
-  expect(subjectPresets("الثانوية", "ثاني")).toEqual(["تاريخ", "اللغة الإنجليزية", "نشاط", "احياء", "فيزياء", "كفايات لغوية", "كيمياء", "رياضيات", "تقنية رقمية", "التربية الصحية والبدنية", "فنون", "توحيد"]);
+  expect(subjectPresets("الثانوية", "ثاني")).toEqual(["تاريخ", "اللغة الإنجليزية", "نشاط", "ا��ياء", "فيزياء", "كفايات لغوية", "كيمياء", "رياضيات", "تقنية رقمية", "التربية الصحية والبدنية", "فنون", "توحيد"]);
 });
 it("third secondary has the sixteen supplied subjects", () => {
   expect(subjectPresets("الثانوية", "ثالث")).toEqual(["رياضيات", "اللغة الإنجليزية", "فيزياء", "كيمياء", "مجال اختياري (مهارات إدارية)", "نشاط", "بحث ومصادر معلومات", "علوم ارض وفضاء", "تقنية رقمية", "تربية صحية وبدنية", "جغرافيا", "دراسات نفسية واجتماعية", "مواطنة رقمية", "مهارات حياتية", "فقه", "دراسات أدبية"]);
@@ -32,7 +32,7 @@ it("maps a school's own stage and grade names to the course presets", () => {
   expect(presetKeys("المتوسطة", "الثالث المتوسط")).toEqual({ stage: "المتوسطة", grade: "ثالث" });
   expect(presetKeys("رياض الأطفال", "KG2")).toEqual({ stage: "رياض الأطفال", grade: "KG2" });
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).toContain("الحلقة");
-  expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الف��زياء");
+  expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الفيزياء");
 });
 it("offers no presets for names it cannot place", () => {
   expect(presetKeys("مرحلة خاصة", "أول")).toBeNull();

@@ -88,7 +88,7 @@ create or replace function public.hr_hs_unit_save(_property uuid, _id uuid, _p j
 declare pr hr_hs_properties; u hr_hs_units; cap int := nullif(_p->>'capacity','')::int; occ int; nid uuid;
 begin
   select * into pr from hr_hs_properties where id=_property; if not found or not _hr_hs_ok(pr.school_id,'manage') then raise exception 'غير مصرح'; end if;
-  if length(btrim(coalesce(_p->>'label',''))) < 1 then raise exception 'ا��تب اسم الوحدة'; end if;
+  if length(btrim(coalesce(_p->>'label',''))) < 1 then raise exception 'اكتب اسم الوحدة'; end if;
   if cap is null or cap < 1 or cap > 50 then raise exception 'السعة بين 1 و50'; end if;
   if _id is null then
     insert into hr_hs_units(org_id,property_id,label,capacity) values(pr.org_id,_property,btrim(_p->>'label'),cap) returning id into nid;

@@ -235,7 +235,7 @@ begin
       end if;
     end if;
     if ending then
-      if p_eos.id is null then blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','انتهاء خدمة داخل الشهر: التسوية معلقة حتى تُضبط سياسة نهاية الخدمة'));
+      if p_eos.id is null then blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','انتهاء خدمة داخل الشهر: التسوية معلقة حتى تُضبط سياسة نه��ية الخدمة'));
       elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: التسوية بقرار مستقل وفق السياسة (الإصدار '||p_eos.version||')');
       end if;
     end if;

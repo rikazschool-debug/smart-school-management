@@ -363,7 +363,7 @@ function DutyList({ ctx }: { ctx: Ctx }) { const tt = useT(); const t = useT();
           <table className="w-full min-w-[720px] text-sm">
             <thead className="bg-muted/50 text-start"><tr>{[t("w28.21"), t("w28.343"), t("w28.77"), t("w28.1765"), t("w28.63"), t("w28.1766"), t("w28.1767")].map((h) => <th key={h} className="p-2 font-semibold">{h}</th>)}</tr></thead>
             <tbody>{list.data.map((d) => (
-              <tr key={d.id} className="border-t"><td className="p-2">{dayName(d.date)} {d.date}</td><td className="p-2">{d.post}</td><td className="p-2">{hm(d.start_time)}–{hm(d.end_time)}</td>
+              <tr key={d.id} className="border-t"><td className="p-2">{dayName(d.date)} {d.date}</td><td className="p-2">{d.post}</td><td className="p-2">{hm(d.start_time)}���{hm(d.end_time)}</td>
                 <td className="p-2">{d.user_name}{d.substitute ? t("w28.1769") : ""}{d.conflict ? <span className="block text-xs text-destructive">{d.conflict}</span> : null}</td>
                 <td className="p-2">{DUTY_STATUS[d.status]}{d.roster_status === "draft" ? t("w28.1771") : ""}</td><td className="p-2">{d.ack_at ? t("w28.344") : t("w28.345")}</td><td className="p-2">{EXEC_STATUS[d.exec_status]}</td></tr>
             ))}</tbody>

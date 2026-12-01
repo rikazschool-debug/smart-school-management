@@ -31,7 +31,7 @@ end $$;
 create or replace function public.hr_settings_save(_org uuid, _days int[], _notify_employee boolean) returns void language plpgsql security definer set search_path=public as $$
 declare old hr_settings; clean int[];
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل ال��خول'; end if;
   if not _hrs_org(_org,'hr_contracts','approve') then raise exception 'غير مصرح'; end if;
   select array_agg(distinct x order by x desc) into clean from unnest(coalesce(_days,'{}')) x;
   if clean is null or array_length(clean,1) > 6 then raise exception 'حدد من موعد واحد إلى ستة مواعيد'; end if;

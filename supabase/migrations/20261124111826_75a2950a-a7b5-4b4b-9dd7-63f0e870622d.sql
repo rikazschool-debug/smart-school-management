@@ -100,7 +100,7 @@ create or replace function public.sf_transport_save(_student uuid,_year uuid,_te
   if cardinality(_sf_dirs(_p->>'transport_type'))=0 then raise exception 'نوع نقل غ��ر صالح'; end if;
   foreach d in array _sf_dirs(_p->>'transport_type') loop
    select count(*) into n from sf_transport tr join academic_years y on y.id=tr.year_id where tr.bus_id=b.id and tr.term=_term and tr.active and tr.student_id<>st.id and y.name=(select name from academic_years where id=_year) and d=any(_sf_dirs(tr.transport_type));
-   if n>=b.capacity then raise exception 'سعة الباص مكتملة في %', case d when 'out' then 'الذهاب' else 'ا��عودة' end; end if;
+   if n>=b.capacity then raise exception 'سعة الباص مكتملة في %', case d when 'out' then 'الذهاب' else 'العودة' end; end if;
   end loop;
   select * into price from sf_prices where school_id=st.school_id and year_id=_year and kind='transport' and transport_type=_p->>'transport_type' and status='approved';
   if price.id is null then raise exception 'رسوم النقل غير مهيأة أو غير معتمدة'; end if;

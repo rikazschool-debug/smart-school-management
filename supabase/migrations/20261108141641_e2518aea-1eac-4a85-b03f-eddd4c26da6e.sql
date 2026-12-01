@@ -91,7 +91,7 @@ create or replace function public.cs_settings_save(_org uuid, _voice boolean, _m
 language plpgsql security definer set search_path to 'public' as $$
 declare b cs_settings; a cs_settings; begin
   if not _cs_ok(_org,'media') then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
-  if _max_sec < 5 or _max_sec > 600 then raise exception 'مدة ال��سجيل بين 5 ثوانٍ و10 دقائق'; end if;
+  if _max_sec < 5 or _max_sec > 600 then raise exception 'مدة التسجيل بين 5 ثوانٍ و10 دقائق'; end if;
   if _max_mb <= 0 or _max_mb > 20 then raise exception 'حجم التسجيل بين 0.1 و20 ميغابايت'; end if;
   b := _cs_get(_org);
   insert into cs_settings(org_id, voice_enabled, voice_max_sec, voice_max_bytes, attachments_enabled, updated_by, updated_at)

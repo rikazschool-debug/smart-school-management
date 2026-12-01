@@ -185,7 +185,7 @@ try {
     await admin.from("gt_nominations").update({ updated_at: ago(72) }).eq("id", n.id);
     const r = await rule("ترشيح متأخر", "gifted.nomination", cond(["owner", "counselor"], "ترشيح بانتظار القرار", { when: { var: "days_pending", op: "gte", value: 2 } })); await go(r);
     await tick(); await tick();
-    const on = await notes(owner.id, "ت��شي�� بانتظار القرار");
+    const on = await notes(owner.id, "ترشيح بانتظار القرار");
     const gOk = check("gifted pending: owner notified once", once(on))
       & +check("gifted notification shows only the nomination number — no name, domains or indicators", !!on[0] && /^ترشيح رقم \d+$/.test(on[0].body) && !/طالب|math|سري/.test(JSON.stringify(on[0])), on[0])
       & +check("gifted: nothing reaches any family", (await notes(g1.id)).filter((x) => x.title.includes("ترشيح")).length === 0);
