@@ -105,7 +105,7 @@ BEGIN
  SELECT * INTO ps FROM gt_plan_students WHERE plan_id=_plan AND student_id=_student FOR UPDATE;
  IF NOT FOUND THEN RAISE EXCEPTION 'الطالب ليس ضمن الخطة'; END IF;
  IF length(trim(coalesce(_p->>'feedback','')))<10 THEN RAISE EXCEPTION 'اكتب التغذية الراجعة (10 أحرف على الأقل)'; END IF;
- IF (_p->>'on_date') IS NULL OR (_p->>'on_date')::date>school_today() THEN RAISE EXCEPTION 'تاريخ المتابعة غير صالح'; END IF;
+ IF (_p->>'on_date') IS NULL OR (_p->>'on_date')::date>school_today() THEN RAISE EXCEPTION '��ار��خ المتابعة غير صالح'; END IF;
  gs:=ps.goal_status; ng:=jsonb_array_length(r.goals);
  FOR c IN SELECT * FROM jsonb_array_elements(coalesce(_p->'changes','[]')) LOOP
   IF (c->>'goal')::int<0 OR (c->>'goal')::int>=ng THEN RAISE EXCEPTION 'هدف غير موجود'; END IF;

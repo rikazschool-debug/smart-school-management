@@ -654,7 +654,7 @@ declare c record; m record; begin
   select * into c from conversations where id=_conv for update;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if c is null or c.kind<>'group' or m is null then raise exception 'لست عضوًا في هذه المجموعة'; end if;
-  if m.role='owner' then raise exception 'انقل الملكية قبل المغادرة'; end if;
+  if m.role='owner' then raise exception 'انقل ال��لكية قبل المغادرة'; end if;
   if m.source='derived' then raise exception 'عضويتك مشتقة من القسم؛ يمكنك كتم المجموعة بدل مغادرتها'; end if;
   update conversation_members set left_at=now(), left_reason='غادر', updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'member_leave', '{}');
@@ -664,7 +664,7 @@ create or replace function public.set_group_status(_conv uuid, _status text) ret
 declare c record; begin
   select * into c from conversations where id=_conv for update;
   if c is null or c.kind<>'group' or not (_scope_manager(c.org_id, c.school_id) or exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=auth.uid() and x.left_at is null and x.role='owner')) then raise exception 'الأرشفة وإعادة الفتح للمالك أو الإدارة'; end if;
-  if _status not in ('active','archived') then raise exception 'حال�� غير صالحة'; end if;
+  if _status not in ('active','archived') then raise exception 'حالة غير صالحة'; end if;
   update conversations set status=_status where id=_conv;
   perform _audit(c.org_id, c.school_id, _conv, null, case when _status='archived' then 'group_archive' else 'group_reopen' end, '{}');
 end $$;

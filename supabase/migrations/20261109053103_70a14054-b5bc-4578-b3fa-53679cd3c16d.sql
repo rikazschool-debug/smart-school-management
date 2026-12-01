@@ -88,7 +88,7 @@ begin
         'newer', contract_year_start is not null and contract_year_start > y.start_date) order by full_name) from m), '[]'),
     'missing', coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',full_name,'nid',national_id,
         'old', jsonb_build_object('year',contract_year,'status',contract_status,'type',contract_type),
-        'changed', contract_year is distinct from 'يحتاج تحديث' or contract_status is distinct from 'لا يوجد' or contract_type is distinct from '��ا يوجد',
+        'changed', contract_year is distinct from 'يحتاج تحديث' or contract_status is distinct from 'لا يوجد' or contract_type is distinct from 'لا يوجد',
         'newer', contract_year_start is not null and contract_year_start > y.start_date) order by full_name) from miss), '[]'),
     'active_without_id', (select c from noid)) into res;
   return res;

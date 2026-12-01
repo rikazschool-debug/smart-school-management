@@ -39,7 +39,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"teacher":true,"create":["supervisor"],"approve":"none","sections":[
   {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ"}]},
   {"title":"الملاحظة","fields":[{"key":"observation","label":"الملاحظة","type":"textarea","required":true},{"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},{"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},{"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}}]}]}',
- '{"create":"المشرف","review":"المشرف","approve":"لا يوجد اعتماد","view":"المعلم والمدير","export":"المشرف"}',
+ '{"create":"المشرف","review":"المشرف","approve":"لا يوجد اعتماد","view":"المعلم ��المدير","export":"المشرف"}',
  'يبقى العمل الأصلي دون تغيير','ملاحظة مراجعة'),
 ('pd_need','الاحتياج التدريبي','توثيق احتياج مهني من مصدر موثّق','need',false,
  '{"teacher":true,"create":["supervisor","principal","teacher"],"approve":"principal","sections":[
@@ -87,7 +87,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"التحليل","fields":[{"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},{"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير","view":"المعلمون المعنيون","export":"المدير"}',
  'الداخلي منفصل عن الرسمي ولا تتغير أي درجة','تقرير تحليل'),
-('minutes','��حض�� الاجتماع أو مجتمع التعلم','توثيق اجتماع وقراراته؛ المحرّر لا يعتمد محضره','minutes',true,
+('minutes','محضر الاجتماع أو مجتمع التعلم','توثيق اجتماع وقراراته؛ المحرّر لا يعتمد محضره','minutes',true,
  '{"create":["supervisor","principal","dept_head"],"approve":"principal","sections":[
   {"title":"الاجتماع","fields":[{"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه"},{"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},{"key":"attendees","label":"الحضور","type":"textarea","required":true}]},
   {"title":"المحضر","fields":[{"key":"items","label":"البنود","type":"textarea","required":true},{"key":"decisions","label":"القرارات","type":"textarea","required":true}]}]}',

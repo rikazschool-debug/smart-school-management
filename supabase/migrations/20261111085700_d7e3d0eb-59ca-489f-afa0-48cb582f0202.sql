@@ -6,7 +6,7 @@ AS $function$
     jsonb_build_object('key','wa_inbox','label','واتساب — المحادثات','parent','support',
       'actions',jsonb_build_array('mine','branch','transfer_branch','transfer_org'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('mine','محادثاتي (المسندة إليّ في WATI)','branch','محادثات الفرع (فرق WATI المربوطة بالفرع)',
-        'transfer_branch','تحويل المحادثة داخل الف��ع','transfer_org','تحويل المحادثة بين الفروع'))))
+        'transfer_branch','تحويل المحادثة داخل الفرع','transfer_org','تحويل المحادثة بين الفروع'))))
   from (select _perm_catalog_v17() b offset 0) x $function$;
 
 -- 2) WATI identity needed to transfer

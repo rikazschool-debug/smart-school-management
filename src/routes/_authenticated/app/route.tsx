@@ -102,7 +102,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   notifications: { to: "/app/notifications", label: "الإشعارات", icon: Bell },
   support: { to: "/app/support", label: "الدعم والمساعدة", icon: LifeBuoy },
   calls: { to: "/app/calls", label: "المكالمات الهاتفية", icon: Phone },
-  procurement: { to: "/app/procurement", label: "العهد والمشتريات", icon: ReceiptText },
+  procurement: { to: "/app/procurement", label: "العهد وا��مشتريات", icon: ReceiptText },
   school_home: { to: "/app/school-home", label: "لوحة المدرسة", icon: LayoutDashboard },
   finance: { to: "/app/finance", label: "حسابات الطلاب", icon: Wallet },
   hr: { to: "/app/hr", label: "الموارد البشرية", icon: IdCard },

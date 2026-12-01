@@ -59,7 +59,7 @@ async def main():
         await p.locator("select[aria-label='الحالة']").select_option("rejected"); await p.wait_for_timeout(2000)
         n = len([r for r in rows(await dl(p, "Excel", D + "req-f.xlsx")) if r and r[0] == "نموذج تصدير"])
         chk("Q7 status filter applied (7 rejected)", n == 7, n)
-        await p.locator("select[aria-label='الحال��']").select_option(""); await p.locator("select[aria-label='النطاق']").select_option("mine"); await p.wait_for_timeout(2000)
+        await p.locator("select[aria-label='الحالة']").select_option(""); await p.locator("select[aria-label='النطاق']").select_option("mine"); await p.wait_for_timeout(2000)
         try: await dl(p, "Excel", D + "req-m.xlsx"); n = len(rows(D + "req-m.xlsx"))
         except Exception: n = 0
         chk("Q8 scope 'mine' exports none for principal", n == 0, n)

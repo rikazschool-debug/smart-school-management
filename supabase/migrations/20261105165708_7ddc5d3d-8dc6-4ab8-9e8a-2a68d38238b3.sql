@@ -30,7 +30,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R09","title":"الوحدات والسعة والإشغال","sec":"hr_housing","ext":"housing","source":"الوحدات","filters":["school"],"rule":"هيكل وسعة وإشغال"},
  {"key":"R10","title":"الأداء الوظيفي","sec":"hr_performance","ext":"performance","source":"تقييمات الأداء","filters":["school","status"],"rule":"بلا أدلة؛ يظهر النشر والاعتراض"},
  {"key":"R11","title":"حضور الجوال","sec":"hr_attendance","source":"البصمات الخام (جوال)","filters":["school","from","to"],"rule":"المسافة والدقة لمن يملك إعدادات الحضور فقط"},
- {"key":"R12","title":"حضور البصمة","sec":"hr_attendance","source":"البصمات الخام (جهاز) والنتيجة اليومية","filters":["school","from","to"],"rule":"الخام مقابل النتيجة"},
+ {"key":"R12","title":"حضور البصمة","sec":"hr_attendance","source":"البصمات ال��ام (جهاز) والنتيجة اليومية","filters":["school","from","to"],"rule":"الخام مقابل النتيجة"},
  {"key":"R13","title":"الإجازات","sec":"hr_leave","source":"طلبات الإجازة","filters":["school","from","to","status"],"rule":"الحالة والمدة"},
  {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوجد في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},
  {"key":"R15","title":"الصرف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},
@@ -164,7 +164,7 @@ begin
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id where r.org_id=_org and r.status='approved' and l.status='included'
         and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t) group by 1,2) z;
   when 'R24' then
-    cols := '["الموظف","الرقم","الحالة","الإجمالي","الاستقطاعات","الصافي","استثناء/سب��"]';
+    cols := '["الموظف","الرقم","الحالة","الإجمالي","الاستقطاعات","الصافي","استثناء/سبب"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,e.employee_no,l.status,l.gross,l.deductions,l.net,coalesce(l.exclude_reason,l.exception::text)) order by e.full_name),'[]'),
       jsonb_build_object('gross',coalesce(sum(l.gross) filter (where l.status='included'),0),'deductions',coalesce(sum(l.deductions) filter (where l.status='included'),0),'net',coalesce(sum(l.net) filter (where l.status='included'),0),
         'run_status',max(r.status),'version',max(r.version),'payment',max(coalesce(r.payment_status,'pending_link')),'excluded',count(*) filter (where l.status<>'included'))

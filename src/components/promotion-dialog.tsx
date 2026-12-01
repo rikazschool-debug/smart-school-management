@@ -75,7 +75,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
         return <tr key={r["student"]} className="border-t align-top">
           <td className="p-2"><div className="font-semibold">{r["name"]}</div><div className="text-xs text-muted-foreground" dir="ltr">{r["national_id"] ?? ""}</div></td>
           <td className="p-2">{r["grade"]} / {r["section"]}</td>
-          <td className="p-2">{dest?.["grade_name"] ?? r["next_grade"] ?? <span className="text-destructive">الصف التالي غير متاح في ا��مدرسة</span>}
+          <td className="p-2">{dest?.["grade_name"] ?? r["next_grade"] ?? <span className="text-destructive">الصف التالي غير متاح في المدرسة</span>}
             {!done && !r["next_grade_id"] && options.length > 0 && <select aria-label={`المدرسة المستقبلة ${r["name"]}`} className={selectCls("mt-2 w-full")} value={p.receiving ?? ""} onChange={(e) => setPicks({ ...picks, [r["student"]]: { action: e.target.value ? "promote" : "graduate", section: "", ...(e.target.value ? { receiving: e.target.value } : {}) } })}><option value="">اختيار المدرسة المستقبلة…</option>{options.map((o) => <option key={o["school"]} value={o["school"]}>{o["school_name"]} — {o["grade_name"]}</option>)}</select>}
             {receiving.error && !r["next_grade_id"] && <p className="text-xs text-destructive">{arabicError(receiving.error)}</p>}</td>
           <td className="p-2">{done ? <span className="rounded-full bg-muted px-2 py-0.5 text-xs">معتمد: {ACT[done]}</span> :

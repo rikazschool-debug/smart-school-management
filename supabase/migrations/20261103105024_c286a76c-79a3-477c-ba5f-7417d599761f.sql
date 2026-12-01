@@ -87,7 +87,7 @@ begin
     if x->>'type'='choice' then
       if jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2 then raise exception 'القائمة «%» تحتاج خيارين على الأقل', x->>'label'; end if;
       for o in select * from jsonb_array_elements(x->'options') loop
-        if jsonb_typeof(o) <> 'string' or btrim(o #>> '{}') = '' or not _pc_safe(o #>> '{}') then raise exception 'خيار غير صالح في «%»', x->>'label'; end if;
+        if jsonb_typeof(o) <> 'string' or btrim(o #>> '{}') = '' or not _pc_safe(o #>> '{}') then raise exception 'خ��ار غير صالح في «%»', x->>'label'; end if;
       end loop;
     end if;
     k := coalesce(nullif(x->>'key',''), 'c' || i);
@@ -442,7 +442,7 @@ begin
    where id=_id;
   perform _pc_log(r.org_id, 'request', _id, _action, jsonb_build_object('status', r.status), jsonb_build_object('status', nxt, 'move', mid), _reason);
   if nxt = 'submitted' then
-    perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], 'طلب ' || label || ' بانتظار الاعت��اد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
+    perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], 'طلب ' || label || ' بانتظار الاعتماد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
   elsif nxt in ('approved','done','rejected','draft') and _action <> 'decline' then
     perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طلب ' || label || ' للاستكمال' else 'اعتُمد طلب ' || label end,
       r.ref || coalesce(' — ' || btrim(_reason), ''), 'pc-q-' || nxt || ':' || _id || ':' || r.rev);

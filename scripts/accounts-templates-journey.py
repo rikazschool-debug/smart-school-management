@@ -64,7 +64,7 @@ async def main():
         check("4 only valid rows saved and placed; guardian added", res.count("سُكّن") >= 1 and "أُضيف ولي الأمر" in res, res[:700])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
         # re-upload same file: nothing duplicated
-        await page.get_by_role("button", name="استيرا�� Excel").click()
+        await page.get_by_role("button", name="استيراد Excel").click()
         await run_import(page, D / "tpl-students-filled.xlsx")
         await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
