@@ -252,7 +252,7 @@ create or replace function public.ad_get(_id uuid) returns jsonb language plpgsq
 declare me uuid := auth.uid(); a ad_applications; caps jsonb := '{}'; k text; cand jsonb := '[]';
 begin
   select * into a from ad_applications where id=_id;
-  if a.id is null or not _ad_read(a, me) then raise exception 'الطلب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
+  if a.id is null or not _ad_read(a, me) then raise exception 'الطل�� غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   foreach k in array array['edit','contact','assign','transfer','decide','link','export'] loop
     caps := caps || jsonb_build_object(k, case when a.school_id is null then _ad_org_level(me,a.org_id) and k in ('edit','contact') else _ad_ok(me,a.school_id,k) end);
   end loop;

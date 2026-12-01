@@ -314,7 +314,7 @@ declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'im
 create or replace function private.sv4_outcome_verify(_id uuid, _rev int, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare o sv4_outcomes; g sv4_programs; begin select * into o from sv4_outcomes where id=_id for update; select * into g from sv4_programs where id=o.program_id;
  if o.id is null or not private._sv4_prog_manage(g.school_id) or o.user_id=auth.uid() then raise exception 'التحقق لإدارة البرنامج ولغير صاحب المتابعة'; end if;
- if o.rev is distinct from _rev or o.state<>'submitted' then raise exception 'يُتحقق م�� متابعة مقدمة وبنسخة سارية'; end if;
+ if o.rev is distinct from _rev or o.state<>'submitted' then raise exception 'يُتحقق من متابعة مقدمة وبنسخة سارية'; end if;
  update sv4_outcomes set state='verified',verified_by=auth.uid(),verified_at=now(),note=coalesce(nullif(trim(_note),''),note),rev=rev+1 where id=_id;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'outcome_verify',jsonb_build_object('outcome',_id)); end $$;
 
@@ -377,7 +377,7 @@ declare dp sv4_dev_plans; idx int:=(_p->>'activity_idx')::int; fid uuid:=gen_ran
  select * into dp from sv4_dev_plans where id=(_p->>'dev_plan_id')::uuid;
  if dp.id is null or dp.status<>'approved' or idx is null or dp.data->'activities'->idx is null then raise exception 'الشاهد لنشاط في خطة معتمدة'; end if;
  if not (private._sv4_plan_work(dp) or private._sv_is_teacher(dp.teacher_id) or dp.data->'activities'->idx->>'owner'=auth.uid()::text) or not private._sv3_enabled(dp.school_id) then raise exception 'رفع الشاهد للمعلم أو مسؤول النشاط أو المخوّل'; end if;
- if mime not in ('image/jpeg','image/png','image/webp','application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document') or size is null or size<=0 or size>10485760 or length(trim(coalesce(_p->>'name','')))=0 then raise exception 'الملف: JPEG وPNG وWebP وPDF وDOCX فقط، بحد أقصى 10 ميغابايت'; end if;
+ if mime not in ('image/jpeg','image/png','image/webp','application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document') or size is null or size<=0 or size>10485760 or length(trim(coalesce(_p->>'name','')))=0 then raise exception 'الملف: JPEG وPNG وWebP وPDF ��DOCX فقط، بحد أقصى 10 ميغابايت'; end if;
  path:=dp.school_id::text||'/sv/'||fid::text;
  insert into files(id,school_id,storage_path,name,mime_type,size_bytes,source_type,source_id,category,uploaded_by) values(fid,dp.school_id,path,left(_p->>'name',200),mime,size,'sv_evidence',eid,'supervision',auth.uid());
  insert into sv_evidence(id,file_id,dev_plan_id,activity_idx,teacher_visible) values(eid,fid,dp.id,idx,true);

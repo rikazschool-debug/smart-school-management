@@ -272,7 +272,7 @@ revoke execute on function public.ensure_classroom(uuid) from public, anon, auth
 create or replace function public.create_organization(_org_name text, _school_name text) returns uuid language plpgsql security definer set search_path=public as $$
 declare oid uuid; sid uuid;
 begin
-  if auth.uid() is null then raise exception 'يجب ��سجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يجب تسجيل الدخول'; end if;
   if coalesce(trim(_org_name),'')='' or coalesce(trim(_school_name),'')='' then raise exception 'اسم المؤسسة والمدرسة مطلوبان'; end if;
   insert into organizations(name, created_by) values (trim(_org_name), auth.uid()) returning id into oid;
   insert into memberships(user_id, org_id, role) values (auth.uid(), oid, 'org_owner');

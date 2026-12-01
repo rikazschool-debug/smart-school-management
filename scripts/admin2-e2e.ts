@@ -205,7 +205,7 @@ try {
   check("M6 actual attendance recorded separately from RSVP", !att.error && mem.find((x) => x.user_id === t[3]!.id)?.rsvp === "declined" && mem.find((x) => x.user_id === t[3]!.id)?.attended === false && mem.find((x) => x.user_id === t[0]!.id)?.attended === true, [att.error, mem]);
   // minutes
   const outW = await t[3]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "x" }] }, _rev: null });
-  const mn = (await t[0]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "الحالة", discussion: "نوقش��" }], present: [t[0]!.id, mpr.id], absent: [t[3]!.id] }, _rev: null })).data as any;
+  const mn = (await t[0]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "الحالة", discussion: "نوقشت" }], present: [t[0]!.id, mpr.id], absent: [t[3]!.id] }, _rev: null })).data as any;
   check("M7a only organizer or assigned writer drafts minutes; draft hidden from invitees", !!outW.error && !!mn?.id && !(await t[3]!.c.from("adm_minutes").select("id").eq("id", mn.id)).data?.length, outW.error);
   const wc = await t[0]!.c.rpc("adm_minutes_confirm", { _id: mn.id, _rev: mn.rev });
   const cf = await mpr.c.rpc("adm_minutes_confirm", { _id: mn.id, _rev: mn.rev });

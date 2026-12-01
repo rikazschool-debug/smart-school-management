@@ -639,7 +639,7 @@ declare i evt_items; c text[]; begin
     perform _evt_log(_item, null, 'staff_remove', jsonb_build_object('user', _evt_name(_user)));
     return;
   end if;
-  if not _gv_host_ok(i.school_id, _user) then raise exception 'الموظف ليس من كادر هذه المدرسة'; end if;
+  if not _gv_host_ok(i.school_id, _user) then raise exception 'الموظف ليس ��ن كادر هذه المدرسة'; end if;
   insert into evt_staff(item_id, user_id, caps, granted_by) values (_item, _user, c, auth.uid())
     on conflict (item_id, user_id) do update set caps=excluded.caps, granted_by=excluded.granted_by;
   perform _evt_log(_item, null, 'staff_set', jsonb_build_object('user', _evt_name(_user), 'caps', c));
@@ -815,7 +815,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   end if;
   if _action = 'review' and a.status <> 'new' then raise exception 'المراجعة للطلبات الجديدة'; end if;
   if _action = 'info' then
-    if a.status not in ('new','review') then raise exception 'طلب الاستكمال للطلبات الجديدة أو قيد المراجعة'; end if;
+    if a.status not in ('new','review') then raise exception 'طلب الاستكما�� للطلبات الجديدة أو قيد المراجعة'; end if;
     if msg is null then raise exception 'اكتب للمتقدم ما المطلوب استكماله'; end if;
   end if;
   if _action in ('accept','reject') and a.status not in ('new','review','info_needed') then raise exception 'القرار متخذ مسبقًا؛ استخدم «إعادة النظر»'; end if;

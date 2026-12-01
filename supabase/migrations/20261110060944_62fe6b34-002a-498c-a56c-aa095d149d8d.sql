@@ -49,7 +49,7 @@ begin
   if not public.is_platform_admin() then raise exception 'غير مسموح'; end if;
   if _status not in ('new','contacted','accepted','rejected') then raise exception 'حالة غير صحيحة'; end if;
   update signup_requests set status=_status, admin_note=left(nullif(btrim(coalesce(_note,'')),''),1000), handled_by=auth.uid(), handled_at=now() where id=_id;
-  if not found then raise exception 'الطلب غير موجود'; end if;
+  if not found then raise exception 'الطلب غير مو��ود'; end if;
 end $$;
 revoke all on function public.platform_signup_set(uuid,text,text) from public, anon;
 grant execute on function public.platform_signup_set(uuid,text,text) to authenticated;

@@ -357,7 +357,7 @@ begin
   if srows is null or stot is null then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end if;
   c := _hr_open_check(_org,_kind,_p->'rows','prepare');
   if (c->>'errors')::int > 0 then raise exception 'صحّح الصفوف الخاطئة قبل الحفظ (%)', c->>'errors'; end if;
-  if (c->>'ok')::int = 0 then raise exception 'لا صف��ف جديدة؛ كل الصفوف مسجلة سابقًا'; end if;
+  if (c->>'ok')::int = 0 then raise exception 'لا صفوف جديدة؛ كل الصفوف مسجلة سابقًا'; end if;
   insert into hr_open_batches(org_id,kind,title,source_ref,source_rows,source_total,rows,row_count,skipped,total,by_school,prepared_by)
   values(_org,_kind,ttl,ref,srows,stot,(select jsonb_agg(r) from jsonb_array_elements(c->'rows') r where r->>'status'='ok'),(c->>'ok')::int,(c->>'duplicates')::int,(c->>'total')::numeric,c->'by_school',auth.uid())
   returning hr_open_batches.id into nid;
@@ -485,7 +485,7 @@ end $$;
 create or replace function public.hr_leave_balances(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare y int := coalesce(nullif(_f->>'year','')::int, extract(year from _hr_today())::int); q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجي�� الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(z order by z->>'employee', z->>'type') from (
     select jsonb_build_object('employee_id',e.id,'employee',e.full_name,'employee_no',e.employee_no,'school',(select name from schools where id=_hr_emp_school(e.id)),

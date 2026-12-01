@@ -227,7 +227,7 @@ declare c record; s cs_settings; blk text; fid uuid := gen_random_uuid(); path t
   s := _cs_get(c.org_id);
   if not s.voice_enabled or not c.allow_attachments then raise exception 'الرسائل الصوتية غير مفعّلة في هذه المحادثة'; end if;
   if m not in ('audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','audio/wav') then raise exception 'نوع التسجيل غير مدعوم'; end if;
-  if _size <= 0 or _size > s.voice_max_bytes then raise exception 'حجم التسجيل يتجاوز الحد (% ميغابايت)', round(s.voice_max_bytes/1048576.0,1); end if;
+  if _size <= 0 or _size > s.voice_max_bytes then raise exception 'حجم التسجيل ي��جاوز الحد (% ميغابايت)', round(s.voice_max_bytes/1048576.0,1); end if;
   if _duration <= 0 or _duration > s.voice_max_sec then raise exception 'مدة التسجيل تتجاوز الحد (% ثانية)', s.voice_max_sec; end if;
   if (select count(*) from files f where f.uploaded_by=auth.uid() and f.source_type='message_pending' and f.created_at > now()-interval '1 hour') >= 30 then raise exception 'تجاوزت حد المرفقات المؤقتة، حاول لاحقًا'; end if;
   sch := coalesce(c.school_id, (select mm.school_id from memberships mm where mm.user_id=auth.uid() and mm.is_active and mm.org_id=c.org_id and mm.school_id is not null order by mm.created_at limit 1));
