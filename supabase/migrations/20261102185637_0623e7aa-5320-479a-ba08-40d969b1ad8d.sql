@@ -283,7 +283,7 @@ create or replace function public.tt_gen_finish(_run uuid, _status text, _summar
 declare r record; begin
   select * into r from tt_gen_runs where id=_run for update;
   if r.id is null or not can_manage_school(r.school_id) then raise exception 'غير مصرح'; end if;
-  if _status not in ('done','partial','infeasible','timeout','cancelled','failed') then raise exception 'حالة غ��ر صالحة'; end if;
+  if _status not in ('done','partial','infeasible','timeout','cancelled','failed') then raise exception 'حالة غير صالحة'; end if;
   if r.status <> 'running' then return; end if;
   update tt_gen_runs set status=_status, summary=_summary, finished_at=now() where id=_run;
 end $$;

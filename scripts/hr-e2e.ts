@@ -33,7 +33,7 @@ try {
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);
   for (const [u, r, s] of [[prA, "principal", A], [prB, "principal", B], [t1, "teacher", A], [t2, "teacher", B], [hr, "student_affairs", A], [st, "student", A]] as const)
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: r });
-  const te1 = (await admin.from("teachers").insert({ school_id: A, full_name: "��علم أ", user_id: t1.id }).select().single()).data!;
+  const te1 = (await admin.from("teachers").insert({ school_id: A, full_name: "معلم أ", user_id: t1.id }).select().single()).data!;
   const te2 = (await admin.from("teachers").insert({ school_id: B, full_name: "معلم ب", user_id: t2.id }).select().single()).data!;
   const teNo = (await admin.from("teachers").insert({ school_id: A, full_name: "معلم بلا حساب" }).select().single()).data!;
   const grant = (u: string, a: string, scope = "branch") => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: "hr_employees", _action: a, _effect: "grant", _scope: scope, _reason: "اختبار" });

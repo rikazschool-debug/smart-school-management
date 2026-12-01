@@ -223,7 +223,7 @@ $$;
 create or replace function public.adm_duty_suggest(_roster uuid, _rev int) returns jsonb language plpgsql security definer set search_path=public as $$
 declare ro adm_duty_rosters; cap int; lw int; sdays int[]; d date; po adm_duty_posts; need int; i int; pick uuid; gaps jsonb := '[]'; reasons jsonb; elig int; made int := 0; rep jsonb; begin
   ro := _duty_roster_for(_roster, _rev);
-  if ro.status <> 'draft' then raise exception 'الاقتراح متاح للمسودة فقط؛ عدّل الجدول المنشور يدويًا'; end if;
+  if ro.status <> 'draft' then raise exception 'الاقتراح متاح للمسودة فقط؛ ��دّل الجدول المنشور يدويًا'; end if;
   select max_per_week, load_weeks into cap, lw from adm_duty_settings where school_id=ro.school_id;
   cap := coalesce(cap, 3); lw := coalesce(lw, 4);
   sdays := _duty_study_days(ro.school_id);

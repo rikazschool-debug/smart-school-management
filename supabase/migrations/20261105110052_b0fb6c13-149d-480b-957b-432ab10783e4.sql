@@ -624,7 +624,7 @@ begin
     if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإرسال المسير'; end if;
     perform _hr_pay_build(_id);
     if not exists(select 1 from hr_pay_lines where run_id=_id and status='included') then raise exception 'لا يوجد موظف مشمول في المسير'; end if;
-    if exists(select 1 from hr_pay_lines where run_id=_id and status='included' and jsonb_array_length(blockers)>0) then raise exception 'يوجد موظفون بموانع يجب حلها قبل الإرسال'; end if;
+    if exists(select 1 from hr_pay_lines where run_id=_id and status='included' and jsonb_array_length(blockers)>0) then raise exception 'يوجد موظفون بموانع يج�� حلها قبل الإرسال'; end if;
     select jsonb_agg(to_jsonb(x) - 'run_id' order by x.employee_id) into snap from hr_pay_lines x where x.run_id=_id;
     update hr_pay_runs set status='finance_review', version=version+1, submitted_by=auth.uid(), submitted_at=now(), reviewed_version=null, reviewed_by=null, reviewed_at=null, return_reason=null, rev=rev+1 where id=_id returning * into r;
     insert into hr_pay_snapshots(run_id,version,lines,totals,by_user) values(_id,r.version,snap,r.totals,auth.uid());

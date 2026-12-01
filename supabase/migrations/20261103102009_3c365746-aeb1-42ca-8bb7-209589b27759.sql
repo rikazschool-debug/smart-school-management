@@ -478,7 +478,7 @@ begin
     if lim is not null and abs(e.total) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
     if nfiles = 0 and st.require_attachment and length(btrim(coalesce(_reason,''))) < 5 then raise exception 'المصروف بلا مرفق: اكتب سبب موافقتك على الاستثناء'; end if;
     if e.invoice_no is not null and e.corrects_id is null and exists(select 1 from pc_expenses x where x.org_id=e.org_id and x.status='approved' and x.corrects_id is null and x.id<>e.id
-         and lower(btrim(x.supplier))=lower(btrim(e.supplier)) and lower(btrim(x.invoice_no))=lower(btrim(e.invoice_no))) then raise exception 'فاتورة مكررة: الرقم نفسه لهذا المو��د معتمد مسبقًا'; end if;
+         and lower(btrim(x.supplier))=lower(btrim(e.supplier)) and lower(btrim(x.invoice_no))=lower(btrim(e.invoice_no))) then raise exception 'فاتورة مكررة: الرقم نفسه لهذا المورد معتمد مسبقًا'; end if;
     if c.id is not null then
       if c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة'; end if;
       select * into b from _pc_bal(c.id, _id);

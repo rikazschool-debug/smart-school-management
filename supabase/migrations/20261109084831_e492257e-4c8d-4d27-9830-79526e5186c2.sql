@@ -13,7 +13,7 @@ begin
   d := replace(d, $o$'id_expiry','id_expiry_cal'];$o$, $n$'id_expiry','id_expiry_cal','id_type','id_version','passport_issue','passport_issue_cal','passport_place'];$n$);
   d := replace(d, $o$unnest(array['id_expiry','passport_expiry'])$o$, $n$unnest(array['id_expiry','passport_expiry','passport_issue','licence_expiry'])$n$);
   d := replace(d, $o$  select * into p from hr_employee_profile where employee_id=e.id for update;$o$, $n$  -- identity type / version (text keeps leading zeros), passport dates, driving licence
-  if nullif(_p->>'id_type','') is not null and _p->>'id_type' not in ('national','resident','gcc','border','none') then raise exception 'نوع الهوية غير صحيح'; end if;
+  if nullif(_p->>'id_type','') is not null and _p->>'id_type' not in ('national','resident','gcc','border','none') then raise exception 'نوع ا��هوية غير صحيح'; end if;
   if _p->>'id_type'='none' and nullif(btrim(coalesce(_p->>'id_version','')),'') is not null then raise exception 'لا يُدخل رقم النسخة عند اختيار «لا يوجد»'; end if;
   if nullif(btrim(coalesce(_p->>'id_version','')),'') is not null and btrim(_p->>'id_version') !~ '^[0-9A-Za-z]{1,20}$' then raise exception 'رقم النسخة: أرقام أو حروف لاتينية فقط (حتى 20)'; end if;
   if nullif(_p->>'passport_issue','') is not null and nullif(_p->>'passport_expiry','') is not null

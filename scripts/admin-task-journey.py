@@ -21,7 +21,7 @@ async def main():
         await vp.fill("#t-due", "2026-11-20"); await vp.fill("#t-proof", "ملف التقرير")
         await vp.get_by_label("موظف مشارك").check(); await vp.get_by_label("يتطلب تأكيد الإنجاز مني").check()
         await vp.get_by_role("button", name="إرسال التكليف").click()
-        await vp.get_by_text("ت��رير رحلة المتصفح").first.click(); await vp.wait_for_url("**/admin/tasks/**"); url = vp.url
+        await vp.get_by_text("تقرير رحلة المتصفح").first.click(); await vp.wait_for_url("**/admin/tasks/**"); url = vp.url
         chk("B1 vice principal creates task from UI", "/admin/tasks/" in url)
         t1 = await login(br, "t1"); await t1.goto(url)
         async def names_ok(pg):

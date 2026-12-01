@@ -4,7 +4,7 @@ do $$ declare d text; begin
   d := replace(d, $q$'actions',jsonb_build_array('view','draft','approve','comp_view','comp_edit','export'),$q$, $q$'actions',jsonb_build_array('view','draft','approve','comp_view','comp_edit','export','settings'),$q$);
   d := replace(d, $q$'export','تصدير العقود'),'sensitive',true),$q$, $q$'export','تصدير العقود','settings','إعدادات تنبيه العقود'),'sensitive',true),
       jsonb_build_object('key','hr_documents','label','مستندات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','upload','review','download','export','settings'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض قائمة المستندات','sensitive','المستندات السرية','upload','رفع المستندات','review','مراجعة المستندات وقبولها أو رفضها','download','فتح الملفات وتنزيلها','export','تصدير التقارير','settings','إدارة أنواع المستندات ومتطلبا��ها'),'sensitive',true),$q$);
+        'labels',jsonb_build_object('view','عرض قائمة المستندات','sensitive','المستندات السرية','upload','رفع المستندات','review','مراجعة المستندات وقبولها أو رفضها','download','فتح الملفات وتنزيلها','export','تصدير التقارير','settings','إدارة أنواع المستندات ومتطلباتها'),'sensitive',true),$q$);
   if d not like '%hr_documents%' or d not like '%إعدادات تنبيه العقود%' then raise exception 'catalog patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);
@@ -315,7 +315,7 @@ begin
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into d from hr_documents where id=v.document_id for update;
   select * into e from hr_employees where id=d.employee_id;
-  if not _hr_d_see(d.id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not _hr_d_see(d.id,'review') then raise exception 'غير ��وجود أو غير مصرح'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يراجع الموظف مستنده'; end if;
   if v.uploaded_by = auth.uid() then raise exception 'لا يراجع رافع النسخة نسخته؛ يلزم مراجع آخر'; end if;
   if v.status <> 'under_review' then raise exception 'تم البت في هذه النسخة سابقًا أو تغيّرت؛ حدّث الصفحة'; end if;

@@ -12,7 +12,7 @@ begin
   if auth.uid() is null or _school is null or not (can_manage_school(_school) or _hr_at_school_ok(_school, 'view')) then
     raise exception 'غير مصرح';
   end if;
-  if d > _hr_today() then raise exception 'التاريخ غير صالح'; end if;
+  if d > _hr_today() then raise exception 'ا��تاريخ غير صالح'; end if;
   for e in
     select x.id, x.full_name, x.user_id, x.national_id, x.job_title
     from hr_employees x join schools sc on sc.id = _school
