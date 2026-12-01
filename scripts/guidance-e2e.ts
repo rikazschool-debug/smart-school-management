@@ -167,7 +167,7 @@ async function main() {
   check("recorded appointment cannot change again", !!(await co.c.rpc("edu_case_session_record", { _sid: apId, _p: { status: "missed", reason: "تغيير" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k5") as any;
   check("sessions do not mark any goal achieved", !(k.followups ?? []).some((f: any) => f.completed === true), k.followups);
-  check("achieved without written evidence refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "حضر" } })).error);
+  check("achieved without written evidence refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "حض��" } })).error);
   check("goal follow-up needs a progress level", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, note: "متابعة" } })).error);
   check("stale revision refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev - 1, _p: { goal_index: 0, progress: "partial", note: "تحسن بسيط" } })).error);
   check("partial progress recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "partial", note: "تأخر مرة واحدة هذا الأسبوع" } })).error);

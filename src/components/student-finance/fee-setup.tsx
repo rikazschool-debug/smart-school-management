@@ -46,7 +46,7 @@ export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear =
         {year && !ro && <CopyYear key={year} schoolId={schoolId} schoolName={schoolName} toName={yearName} years={years} to={year} />}
         {year && manageHref?.(year, tab)}
         <p className="basis-full text-xs text-muted-foreground">{readOnly ? "عرض للقراءة فقط وفق المدرسة والعام المفتوحين؛ التعديل من «إدارة الأعوام الدراسية ← الرسوم والخصومات»." : tx("sf.149")}</p>
-        {selectedYear?.["status"] === "closed" && <p role="status" className="basis-full text-sm font-semibold text-muted-foreground">العام مغلق — التهيئة المالية للقراءة فقط، بما فيها رسوم الدراسة والنقل والخصومات.</p>}
+        {selectedYear?.["status"] === "closed" && <p role="status" className="basis-full text-sm font-semibold text-muted-foreground">ا��عا�� مغلق — التهيئة المالية للقراءة فقط، بما فيها رسوم الدراسة والنقل والخصومات.</p>}
       </div>
       {!years.length ? <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{tx("sf.150")}</p> : (
         <Tabs key={`${year}-${ro}`} value={tab} onValueChange={setTab} dir="rtl">

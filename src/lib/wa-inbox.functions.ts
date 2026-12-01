@@ -182,7 +182,7 @@ async function pullAssign(a: Adm, maxAgeSec: number) {
   } catch (e) {
     const m = e instanceof Error ? e.message : "sync";
     await a.rpc("_wa_assign_fail" as never, { _err: m } as never);
-    throw new Error(`تعذّرت مزامنة الإسناد من WATI: ${m.slice(0, 120)}`);
+    throw new Error(`تعذّرت مزامنة الإسنا�� من WATI: ${m.slice(0, 120)}`);
   }
 }
 

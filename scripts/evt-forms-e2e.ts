@@ -51,7 +51,7 @@ try {
   const ap0 = await R(ownerA, "evt_tpl_get", { _org: OA, _school: null, _kind: "apply" });
   check("registration form starts with default name/phone fields", !ap0.e && ap0.d.draft.fields.some((f: any) => f.role === "name") && ap0.d.draft.fields.some((f: any) => f.role === "phone" && f.required), ap0);
 
-  // 2. trip: add «وسيلة النقل», rename a core label → draft only
+  // 2. trip: add «وسيلة ال��قل», rename a core label → draft only
   const trip0 = await R(ownerA, "evt_tpl_get", { _org: OA, _school: null, _kind: "trip" });
   const tripBody = { fields: [{ id: "transport", kind: "select", label: "وسيلة النقل", required: true, options: ["حافلة المدرسة", "سيارة خاصة"] }], core: { title: { label: "اسم الرحلة" } } };
   const sv = await R(ownerA, "evt_tpl_save", { _org: OA, _school: null, _kind: "trip", _rev: trip0.d.draft_rev, _body: tripBody });
