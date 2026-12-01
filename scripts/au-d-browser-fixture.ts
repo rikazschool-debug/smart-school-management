@@ -54,7 +54,7 @@ const rep = await admin.from("au_reports").insert({ org_id: org, school_id: scho
 if (rep.error) throw rep.error;
 await admin.from("au_report_access").insert({ report_id: rep.data.id, user_id: pr.id });
 // a second, unrelated group (isolation checks): its own system manager must not reach the first group's rules or reports
-const out = await mk("out", "مدير م��موعة أخرى");
+const out = await mk("out", "مدير مجموعة أخرى");
 const c2 = createClient(URL, PK, { auth: { persistSession: false }, global: { fetch: shim(PK) as any } });
 await c2.auth.signInWithPassword({ email: out.email, password: pw });
 const org2 = (await c2.rpc("create_organization", { _org_name: "مجموعة معزولة D", _school_name: "فرع معزول D" })).data;

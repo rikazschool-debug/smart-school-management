@@ -50,7 +50,7 @@ create or replace function public.hr_contract_approver_check(_id uuid) returns j
 declare c hr_contracts; v hr_contract_versions; emp uuid; ok boolean;
 begin
   select * into c from hr_contracts where id=_id;
-  if not found or not _hr_c_ok(c.id,'view') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not _hr_c_ok(c.id,'view') then raise exception 'غير موجود أو غير م��رح'; end if;
   select * into v from hr_contract_versions where contract_id=c.id and status='draft' order by version desc limit 1;
   if not found then return jsonb_build_object('draft',false); end if;
   select user_id into emp from hr_employees where id=c.employee_id;

@@ -70,7 +70,7 @@
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
 | الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | محتوى الفصول الرقمية خاص بالمشاركين |
 | الشؤون التعليمية | الواجبات والاختبارات المنشورة | `homework` | منفّذ ومختَبَر | ds.api.homework | _api_rows_all:homework |
-| شؤون الطلاب | الحضور والغياب | `attendance` | مغطى بمصدر قائم | ds.student_absence | مرتبط عبر «غياب الطلاب» |
+| شؤون الطلاب | الحضور والغياب | `attendance` | مغطى بمصدر قائم | ds.student_absence | مرتبط عبر «غياب الطلا��» |
 | شؤون الطلاب | حركة البوابة والاستئذان | `gate_movements` | منفّذ ومختَبَر | ds.api.gate_movements | _api_rows_all:gate_movements |
 | شؤون الطلاب | برامج التوجيه الطلابي | `guidance_programs` | منفّذ ومختَبَر | ds.api.guidance_programs | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
 | شؤون الطلاب | برامج رعاية الموهوبين | `gifted_programs` | منفّذ ومختَبَر | ds.api.gifted_programs | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |

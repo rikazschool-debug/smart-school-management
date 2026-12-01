@@ -264,7 +264,7 @@ create or replace function private.sv4_program_list(_org uuid) returns jsonb lan
  select coalesce(jsonb_agg(private._sv4_prog_json(g) order by g.updated_at desc),'[]') from sv4_programs g where g.org_id=_org and (private._sv4_prog_manage(g.school_id)
   or (private._sv3_enabled(g.school_id) and private._sv4_school_teacher(g.school_id) is not null and (g.status in ('open','closed') or exists(select 1 from sv4_enrollments e where e.program_id=g.id and e.user_id=auth.uid())))) $$;
 create or replace function private.sv4_hr_hours(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$ begin
- if not public._hr_school_ok(_school,'view') then raise exception 'عرض ساعات التطوير لمن يملك صلاحية الموارد البشرية ��ي الفرع'; end if;
+ if not public._hr_school_ok(_school,'view') then raise exception 'عرض ساعات التطوير لمن يملك صلاحية الموارد البشرية في الفرع'; end if;
  return coalesce((select jsonb_agg(jsonb_build_object('user_id',a.user_id,'name',private._sv_name(a.user_id),'program',g.title,'session_start',s.starts_at,'hours',round((extract(epoch from s.ends_at-s.starts_at)/3600)::numeric,2)) order by s.starts_at)
   from sv4_attendance a join sv4_sessions s on s.id=a.session_id join sv4_programs g on g.id=s.program_id where g.school_id=_school and a.status='present' and s.status='scheduled'),'[]'); end $$;
 

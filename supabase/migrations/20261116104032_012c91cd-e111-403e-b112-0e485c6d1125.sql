@@ -58,7 +58,7 @@ BEGIN
  PERFORM _edu_validate(_p);
  PERFORM private.edu_plan_check(_p);
  IF coalesce(_p->>'category','') <> ALL(private.edu_options(k,'category')) THEN RAISE EXCEPTION 'اختر التصنيف'; END IF;
- IF ar<>'' AND ar <> ALL(private.edu_options(k,'area')) THEN RAISE EXCEPTION 'ت��نيف فرعي غير صالح'; END IF;
+ IF ar<>'' AND ar <> ALL(private.edu_options(k,'area')) THEN RAISE EXCEPTION 'تصنيف فرعي غير صالح'; END IF;
  IF pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;
  IF lv<>'' AND (k<>'talent' OR lv NOT IN ('school','district','national','international')) THEN RAISE EXCEPTION 'مستوى غير صالح'; END IF;
  IF rt IS NOT NULL AND (k<>'supervision' OR rt NOT BETWEEN 1 AND 5) THEN RAISE EXCEPTION 'التقدير من 1 إلى 5 للزيارات فقط'; END IF;

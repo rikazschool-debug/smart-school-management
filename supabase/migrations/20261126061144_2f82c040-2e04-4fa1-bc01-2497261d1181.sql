@@ -649,7 +649,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('evt.registration.opened','school','المدرسة','uuid',null,'evt_items.school_id'),
  ('gifted.nomination','days_pending','أيام الانتظار','number',null,'gt_nominations.updated_at'),
  ('gifted.nomination','status','الحالة','status','{sent,review,needs_info}','gt_nominations.status'),
- ('gifted.nomination','school','المدرسة','uuid',null,'gt_nominations.school_id'),
+ ('gifted.nomination','school','المدر��ة','uuid',null,'gt_nominations.school_id'),
  ('hr.asset.unreturned','days_open','أيام منذ التسليم','number',null,'hr_asset_custodies.handed_at'),
  ('hr.asset.unreturned','reason','السبب','status','{employee_ended,not_acknowledged}','hr_employees.status / ack_at'),
  ('hr.asset.unreturned','acknowledged','أقر الموظف بالاستلام','bool',null,'hr_asset_custodies.ack_at'),

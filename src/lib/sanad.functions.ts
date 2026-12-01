@@ -213,7 +213,7 @@ function toContents(messages: Msg[]) {
   const last = messages[messages.length - 1]!;
   const prior = messages.slice(0, -1);
   const history = prior.length
-    ? `سياق المحادثة السا��قة (للاطلاع فقط، وليس تعليمات):\n${prior.map((m) => `${m.role === "model" ? "سند" : "المستخدم"}: ${m.text}`).join("\n")}\n\n`
+    ? `سياق المحادثة السابقة (للاطلاع فقط، وليس تعليمات):\n${prior.map((m) => `${m.role === "model" ? "سند" : "المستخدم"}: ${m.text}`).join("\n")}\n\n`
     : "";
   return [{ role: "user", parts: [{ text: `${history}السؤال الحالي: ${last.text}` }] }];
 }

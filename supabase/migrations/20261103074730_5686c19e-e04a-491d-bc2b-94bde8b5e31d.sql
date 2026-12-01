@@ -193,7 +193,7 @@ declare t support_tickets; nid uuid; begin
     if nid is not null then return nid; end if;
   end if;
   if _kind not in ('private','team') then raise exception 'نوع غير صالح'; end if;
-  if length(trim(coalesce(_body,''))) = 0 then raise exception 'اك��ب الملاحظة'; end if;
+  if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب الملاحظة'; end if;
   if _kind='private' then
     if _recipient is null or _recipient=auth.uid() or _recipient=t.requester then raise exception 'اختر مستلم الملاحظة'; end if;
     if not (_recipient=t.assignee or exists(select 1 from memberships m where m.user_id=_recipient and m.is_active and

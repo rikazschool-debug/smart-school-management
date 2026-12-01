@@ -342,7 +342,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
   insert into messages(id, conversation_id, school_id, seq, sender_id, body, reply_to, client_id) values (mid, _conv, c.school_id, nseq, auth.uid(), b, _reply_to, _client_id);
   update files set source_type='message', source_id=mid where files.id = any(coalesce(_files,'{}'));
   update conversation_members set last_read_seq=nseq where conversation_id=_conv and user_id=auth.uid() and left_at is null;
-  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة من ' || coalesce((select full_name from profiles where profiles.id=auth.uid()),'مستخدم') end;
+  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة من ' || coalesce((select full_name from profiles where profiles.id=auth.uid()),'مستخد��') end;
   begin
     for mem in select user_id from conversation_members where conversation_id=_conv and left_at is null and not muted and user_id<>auth.uid() loop
       perform _notify(mem.user_id, c.school_id, 'message', title, null, _conv_link(_conv), 'msg:' || mid);
@@ -484,7 +484,7 @@ declare g record; kind text; st record; cid uuid; key text; begin
   if g is null or st is null then raise exception 'بيانات غير صالحة'; end if;
   if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
   kind := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
-  if kind is null then raise exception 'لا توجد علاقة تعليمية أو ��سرية سارية تسمح بهذه المحادثة'; end if;
+  if kind is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تسمح بهذه المحادثة'; end if;
   key := 'family:' || _student || ':' || _guardian || ':' || _staff_user;
   insert into conversations(org_id, school_id, kind, student_id, guardian_id, staff_user_id, staff_kind, dedupe_key, created_by)
     values (school_org(st.school_id), st.school_id, 'family', _student, _guardian, _staff_user, kind, key, auth.uid())

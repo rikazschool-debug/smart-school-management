@@ -77,7 +77,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
   || case _kind
     when 'course' then jsonb_build_array(
       jsonb_build_object('id','trainer','label','المدرب (اختياري)','why','يظهر في صفحة التسجيل'),
-      jsonb_build_object('id','capacity','label','السعة (المقاعد)','why','يعتمد عليها حجز المقاعد عند القبول'),
+      jsonb_build_object('id','capacity','label','السعة (المقاعد)','why','يعتمد عليها حجز المقاعد عند الق��ول'),
       jsonb_build_object('id','reg_window','label','فترة التسجيل','why','تتحكم في فتح رابط التسجيل وإغلاقه'),
       jsonb_build_object('id','conditions','label','الشروط','why','تظهر للمتقدم قبل الإرسال'))
     when 'trip' then jsonb_build_array(
@@ -170,7 +170,7 @@ end $$;
 
 create or replace function public.evt_tpl_get(_org uuid, _school uuid, _kind text) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare t evt_tpls; pub jsonb; grp jsonb; begin
-  if _kind not in ('trip','general','course','apply') then raise exception 'نم��ذج غير معروف'; end if;
+  if _kind not in ('trip','general','course','apply') then raise exception 'نموذج غير معروف'; end if;
   if not _evt_tpl_can(_org, _school, 'view') then raise exception 'ليست لديك صلاحية عرض هذا النموذج' using errcode='42501'; end if;
   t := _evt_tpl_row(_org, _school, _kind);
   select body into pub from evt_tpl_versions where tpl_id=t.id and version=t.version;

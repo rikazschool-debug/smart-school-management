@@ -87,7 +87,7 @@ begin
         values (_channel, k, jsonb_build_object('last_success', last_ok), _now, _now) returning * into a;
       opened := opened + 1;
       foreach u in array recips loop
-        perform _notify(u, null, 'system', titles->>k, 'آ��ر نجاح: ' || coalesce(to_char(last_ok, 'YYYY-MM-DD HH24:MI'), 'لا يوجد'), '/app/platform', 'cleanup-alert:' || a.id);
+        perform _notify(u, null, 'system', titles->>k, 'آخر نجاح: ' || coalesce(to_char(last_ok, 'YYYY-MM-DD HH24:MI'), 'لا يوجد'), '/app/platform', 'cleanup-alert:' || a.id);
       end loop;
     elsif on_ then
       update cleanup_alerts set last_checked_at=_now where id=a.id;

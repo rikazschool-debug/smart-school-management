@@ -7,7 +7,7 @@ $q$  if _id is null and nullif(_p->>'import_key','') is not null then
     perform pg_advisory_xact_lock(hashtext('hr_imp:'||_org||(_p->>'import_key')));
     select id into new_id from hr_employees where org_id=_org and import_key=_p->>'import_key';
     if new_id is not null then
-      if not (_hr_org_ok(_org,'create') or _hr_school_ok(sch,'create')) then raise exception 'غير مصرح بإضافة موظف في هذه المدرسة'; end if;
+      if not (_hr_org_ok(_org,'create') or _hr_school_ok(sch,'create')) then raise exception 'غير مصرح بإضاف�� موظف في هذه المدرسة'; end if;
       raise exception 'IMPORTED:%', new_id; end if;
   end if;
   if no is not null and nid is not null and exists(select 1 from hr_employees a, hr_employees b where a.org_id=_org and b.org_id=_org and a.employee_no=no and b.national_id=nid and a.id<>b.id) then

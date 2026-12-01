@@ -38,7 +38,7 @@ try {
   await admin.from("platform_admins").insert({ user_id: padm.id });
 
   const aud = { roles: ["teacher"] };
-  const base = { _id: null, _title: "تعميم المؤسسة", _body: "نص 1", _publisher: null, _priority: "normal", _requires_ack: true, _ack_due: "2026-12-01", _aud: aud };
+  const base = { _id: null, _title: "تعميم المؤسسة", _body: "��ص 1", _publisher: null, _priority: "normal", _requires_ack: true, _ack_due: "2026-12-01", _aud: aud };
   const r1 = await pA.c.rpc("save_circular", { ...base, _school: A, _scope: "org" });
   check("O1 school principal cannot publish org-wide", !!r1.error, r1);
   const r1b = await pA.c.rpc("save_circular", { ...base, _school: A, _scope: "branches", _schools: [A, B] });

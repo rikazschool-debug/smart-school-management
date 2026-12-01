@@ -700,7 +700,7 @@ declare f evt_forms; clean jsonb; aud text; begin
   if f.id is null then raise exception 'احفظ النموذج أولًا'; end if;
   if f.draft_rev <> _rev then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
   clean := _evt_check_fields(f.draft);
-  if not exists(select 1 from jsonb_array_elements(clean) x where x->>'kind' <> 'section') then raise exception 'أضف حقلًا واحدًا على ��لأقل'; end if;
+  if not exists(select 1 from jsonb_array_elements(clean) x where x->>'kind' <> 'section') then raise exception 'أضف حقلًا واحدًا على الأقل'; end if;
   if not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'name' and x->>'audience' in ('all','external')) and aud <> 'internal' then
     raise exception 'اربط حقلًا بـ«اسم المشارك» يظهر للخارجيين قبل النشر'; end if;
   if aud <> 'internal' and not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'phone' and x->>'required' = 'true' and x->>'audience' in ('all','external')) then
