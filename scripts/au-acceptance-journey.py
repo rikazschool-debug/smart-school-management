@@ -72,7 +72,7 @@ async def main():
             await box.get_by_label("وصف الأتمتة المطلوبة").fill("أريد كل يوم متابعة طلبات الصيانة المفتوحة المتأخرة أكثر من 3 أيام وتذكير المعالج بها.")
             await box.get_by_role("button", name="إعداد المسودة").click()
             await expect(box.get_by_text("اجتازت فحص المحرك")).to_be_visible(timeout=120_000)
-            await box.get_by_role("button", name="حفظ كمسودة وفتحها في المصمم").click()
+            await box.get_by_role("button", name="ح��ظ كمسودة وفتحها في المصمم").click()
             rid, ok, r = await designer_cycle(p, "8-سند")
             await p.screenshot(path=str(D / "8-سند.png"))
             good = ok and r["active"] is False; results.append(("8-سند", "نجح" if good else "فشل", r)); print("OK" if good else "FAIL", "8-سند", r)

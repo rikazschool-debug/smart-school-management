@@ -178,7 +178,7 @@ END $$;
 -- export + access logging
 CREATE OR REPLACE FUNCTION private.edu_guidance_export_log(_school uuid, _report text, _rows integer, _filters jsonb) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE me jsonb:=private.edu_guidance_me(_school); lid uuid; BEGIN
-  IF _report NOT IN ('operational','statistical','programs') THEN RAISE EXCEPTION '��قر��ر غير صالح'; END IF;
+  IF _report NOT IN ('operational','statistical','programs') THEN RAISE EXCEPTION 'تقرير غير صالح'; END IF;
   IF (_report='operational' AND NOT (me->>'can_export')::boolean) OR (_report IN ('statistical','programs') AND NOT (me->>'stats_export')::boolean) THEN RAISE EXCEPTION 'لا تملك صلاحية التصدير' USING ERRCODE='42501'; END IF;
   IF _rows IS NULL OR _rows<0 OR _rows>5000 THEN RAISE EXCEPTION 'عدد السجلات غير صالح'; END IF;
   INSERT INTO edu_access_log(school_id,action,details) VALUES(_school,'export',jsonb_build_object('report',_report,'rows',_rows,'from',_filters->>'from','to',_filters->>'to','format',_filters->>'format')) RETURNING id INTO lid;

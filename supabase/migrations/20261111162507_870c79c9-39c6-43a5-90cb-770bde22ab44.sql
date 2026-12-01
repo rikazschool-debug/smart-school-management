@@ -5,7 +5,7 @@ create or replace function public._ws_sections() returns jsonb language sql immu
  ('academic_terms','الفصول الدراسية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الفصول الدراسية","edit":"إضافة الفصول وتعديلها وحذفها"}'::jsonb),
  ('academic_stages','المراحل','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المراحل","edit":"إضافة المراحل وتعديلها وحذفها"}'::jsonb),
  ('academic_grades','الصفوف','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الصفوف","edit":"إضافة الصفوف وتعديلها وحذفها"}'::jsonb),
- ('academic_sections','الشعب','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الشعب","edit":"إضافة ال��عب وتعديلها وحذفها"}'::jsonb),
+ ('academic_sections','الشعب','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الشعب","edit":"إضافة الشعب وتعديلها وحذفها"}'::jsonb),
  ('academic_departments','الأقسام التعليمية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الأقسام التعليمية","edit":"إضافة الأقسام وتعديلها وحذفها"}'::jsonb),
  ('academic_subjects','المواد','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المواد","edit":"إضافة المواد وتعديلها وحذفها"}'::jsonb),
  ('academic_scopes','نطاق الوكلاء والمشرفين','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض نطاق الوكلاء والمشرفين","edit":"تعديل نطاق الوكلاء والمشرفين دون تغيير أدوارهم"}'::jsonb),

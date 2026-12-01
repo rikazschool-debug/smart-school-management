@@ -66,7 +66,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "mid_iban", label: "آيبان الحساب الوسيط", group: "pay", kind: "iban", where: "prof", sensitive: true, template: true, syn: ["ايبان الوسيط"] },
   { key: "mid_bank", label: "اسم البنك الوسيط", group: "pay", kind: "text", where: "prof", sensitive: true, template: true, syn: ["بنك الوسيط"] },
   { key: "mid_name", label: "اسم الوسيط", group: "pay", kind: "text", where: "prof", sensitive: true, template: true, syn: ["الوسيط"] },
-  { key: "mid_id", label: "رقم هوية الوسيط", group: "pay", kind: "digits", where: "prof", sensitive: true, template: true, syn: ["هوية الوسيط"] },
+  { key: "mid_id", label: "رقم هوية الوسيط", group: "pay", kind: "digits", where: "prof", sensitive: true, template: true, syn: ["هوية ��لوسيط"] },
   { key: "sponsor_name", label: "اسم الكفيل", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["الكفيل"] },
   { key: "sponsor_no", label: "رقم الكفيل", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الكفيل"] },
   // Rikaz-only (old templates / form)

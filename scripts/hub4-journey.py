@@ -75,7 +75,7 @@ async def main():
             hv = await o.locator("#m-host option", has_text="مدرسة الأولى").get_attribute("value"); await o.select_option("#m-host", hv)
             await o.get_by_label("جميع المطابقين").check(); await o.wait_for_timeout(800)
             fr = o.get_by_label("فروع الدعوة")
-            if await fr.get_by_label("جميع الفروع").is_checked(): await fr.get_by_label("جميع ا��فروع").uncheck()
+            if await fr.get_by_label("جميع الفروع").is_checked(): await fr.get_by_label("جميع الفروع").uncheck()
             for sn in ["مدرسة الأولى", "مدرسة الثانية"]: await fr.get_by_label(sn, exact=True).check()
             await o.get_by_label("فئات الدعوة").get_by_label("المعلمون").check(); await o.wait_for_timeout(3000)
             cnt = await o.get_by_text("عدد المدعوين الفريدين").first.inner_text()

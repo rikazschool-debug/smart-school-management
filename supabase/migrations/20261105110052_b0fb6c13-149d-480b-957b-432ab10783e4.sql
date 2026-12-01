@@ -410,7 +410,7 @@ begin
   if _action in ('approve','reject') then
     if a.status <> 'requested' then raise exception 'الطلب ليس بانتظار القرار'; end if;
     if not _hr_mn_ok(a.employee_id,'approve') then raise exception 'غير مصرح بالاعتماد'; end if;
-    if a.requested_by = auth.uid() or e.user_id = auth.uid() then raise exception 'لا يعتمد السلفة من طلبها أو صاح��ها'; end if;
+    if a.requested_by = auth.uid() or e.user_id = auth.uid() then raise exception 'لا يعتمد السلفة من طلبها أو صاحبها'; end if;
     if _action='reject' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الرفض'; end if;
     update hr_advances set status=case when _action='approve' then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),''), rev=rev+1 where id=_id;
     if _action='approve' then

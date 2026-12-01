@@ -69,7 +69,7 @@ try {
   const sus = await eff(owner.c, org, t.id, "create");
   const sO = await eff(owner.c, org, owner.id, "view");
   check("16 platform suspension removes access (even owner) next request", !pd.error && !sus.scope && !sO.scope, pd.error ?? sus);
-  const ownTry = await owner.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: true, _reason: "محاولة" });
+  const ownTry = await owner.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: true, _reason: "مح��ول��" });
   check("17 org owner cannot re-enable a section", !!ownTry.error);
   await padm.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: true, _reason: "إعادة" });
   check("18 re-enable restores grants unchanged", (await eff(owner.c, org, t.id, "create")).scope === "own");

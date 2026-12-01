@@ -349,7 +349,7 @@ begin
     if v_custody is not null and c.status not in ('approved','disbursed','settling') then raise exception 'العهدة غير مفتوحة'; end if;
   elsif k = 'adjust' then
     if c.status not in ('disbursed','settling') then raise exception 'المعالجة لعهدة مصروفة فقط'; end if;
-    if v_amount is null or v_amount = 0 or v_amount <> round(v_amount,2) then raise exception 'مبلغ الفرق غير صالح (سالب للعجز، موجب للزيادة)'; end if;
+    if v_amount is null or v_amount = 0 or v_amount <> round(v_amount,2) then raise exception 'مبلغ الفرق غير صالح (سالب للعجز، ��وجب للزيادة)'; end if;
     if length(v_purpose) < 5 then raise exception 'اشرح سبب العجز أو الزيادة'; end if;
   elsif k = 'transfer' then
     if c.status <> 'disbursed' then raise exception 'النقل لعهدة مصروفة مفتوحة فقط'; end if;
