@@ -116,7 +116,7 @@ try {
   check("5 anonymous visitor cannot call the slot function directly", !!(await anon.rpc("_evt_public_file", { ...base(K1), _name: "a.pdf", _mime: "application/pdf", _size: 100 })).error);
   const s1 = await slot("_evt_public_file", { ...base(K1), _name: "هوية.pdf", _mime: "application/pdf", _size: 2000 });
   check("6 upload without an account through the signed slot", !s1.error && !(await put(s1)), s1);
-  const sub = (k: string, files: string[], name = "مشارك بمرفق") => admin.rpc("_evt_public_submit", { _token: TOK, _ip: "ip-c", _version: 1, _client_key: k, _answers: { pname: name, gphone: "0551234567", idcopy: files } }).then((r) => r.data as any);
+  const sub = (k: string, files: string[], name = "��شارك بمرفق") => admin.rpc("_evt_public_submit", { _token: TOK, _ip: "ip-c", _version: 1, _client_key: k, _answers: { pname: name, gphone: "0551234567", idcopy: files } }).then((r) => r.data as any);
   check("7 required attachment enforced", (await sub(crypto.randomUUID(), [])).error === "invalid");
   const sUn = await slot("_evt_public_file", { ...base(K1), _name: "لم يكتمل.pdf", _mime: "application/pdf", _size: 2000 });
   check("8 unfinished upload refused at submit", /لم يكتمل/.test((await sub(K1, [s1.id, sUn.id])).message ?? ""));

@@ -179,7 +179,7 @@ const en: Dict = {
   "تُحفظ المكالمات الجديدة منذ بدء الربط فقط؛ لا يُستورد تاريخ الحساب تلقائيًا. تكرار السجل لا يضيف مكالمة.": "Only new calls since the link started are saved; account history is not imported automatically. Repeating a record does not add a call.",
   "تتم المزامنة تلقائيًا عند فتح شاشة المكالمات (مرة كل دقيقة على الأكثر) مع تداخل زمني لاستدراك أي انقطاع؛ تكرار السجل لا يضيف مكالمة.": "Sync runs automatically when the calls screen opens (at most once a minute) with a time overlap to cover any gap; repeating a record does not add a call.",
   "موظفو Maqsam ↔ مستخدمو ركاز": "Maqsam agents ↔ Rikaz users",
-  "لا يوجد موظفون ب��د — شغّل المزامنة.": "No agents yet. Run a sync.",
+  "لا يوجد موظفون بعد — شغّل المزامنة.": "No agents yet. Run a sync.",
   "غير نشط": "Inactive",
   "ربط {n}": "Link {n}",
   "— غير مربوط —": "— Not linked —",

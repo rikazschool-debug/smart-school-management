@@ -71,7 +71,7 @@ begin
   w := public._la_writer(a);
   if w is null then
     if public._la_mine(a.slot_id, a.date) then raise exception 'انتهت مدة تعديل المعلم لهذا الكشف'; end if;
-    raise exception 'لست معلم الحصة الأولى لهذه الشعبة';
+    raise exception 'لست معلم الحصة الأول�� لهذه الشعبة';
   end if;
   if a.rev <> _rev then raise exception 'تغيّر الكشف من جلسة أخرى، أعد التحميل'; end if;
   if a.status='approved' and coalesce(length(trim(_reason)),0) < 3 then raise exception 'سبب التعديل مطلوب بعد الاعتماد'; end if;

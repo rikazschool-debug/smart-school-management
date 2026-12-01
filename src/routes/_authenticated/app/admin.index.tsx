@@ -21,7 +21,7 @@ import { FIELD_TYPES, FORM_STATUS, PRIORITY, REQ_STATUS, STAFF_ROLES, TASK_STATU
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/")({
-  head: () => ({ meta: [{ title: "الإدارة المدرسية | ركاز" }, { name: "description", content: "التكليفات والنماذج ��ال��ناوبات والاجتماعات في المدرسة" }, { property: "og:title", content: "الإدارة المدرسية | ركاز" }, { property: "og:description", content: "التكليفات والنماذج والمناوبات والاجتماعات في المدرسة" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الإدارة المدرسية | ركاز" }, { name: "description", content: "التكليفات والنماذج والمناوبات والاجتماعات في المدرسة" }, { property: "og:title", content: "الإدارة المدرسية | ركاز" }, { property: "og:description", content: "التكليفات والنماذج والمناوبات والاجتماعات في المدرسة" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

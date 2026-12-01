@@ -109,7 +109,7 @@ declare b cs_replies; a cs_replies; sc text := lower(regexp_replace(_cs_clean(_s
   if sc !~ '^[[:alnum:]_\-\u0600-\u06FF]{1,30}$' then raise exception 'الاختصار حروف أو أرقام بلا مسافات (حتى 30)'; end if;
   if _cs_clean(_body,2000) = '' then raise exception 'نص الرد مطلوب'; end if;
   if coalesce(array_length(_roles,1),0)=0 then raise exception 'اختر الفئات التي تستخدم الرد'; end if;
-  if exists(select 1 from cs_replies r where r.org_id=_org and lower(r.shortcut)=sc and r.id is distinct from _id) then raise exception 'الاختصار مستخدم لرد آخر'; end if;
+  if exists(select 1 from cs_replies r where r.org_id=_org and lower(r.shortcut)=sc and r.id is distinct from _id) then raise exception 'الاختصار م��تخدم لرد آخر'; end if;
   if _id is null then
     insert into cs_replies(org_id,title,shortcut,body,roles,active,created_by,updated_by) values (_org,_cs_clean(_title,80),sc,_cs_clean(_body,2000),_roles,coalesce(_active,true),auth.uid(),auth.uid()) returning * into a;
     perform _cs_log(_org,'reply',a.id,'create',null,jsonb_build_object('title',a.title,'shortcut',a.shortcut,'roles',a.roles,'active',a.active));

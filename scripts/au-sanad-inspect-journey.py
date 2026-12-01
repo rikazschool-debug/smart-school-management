@@ -29,7 +29,7 @@ async def main():
             print("check 3 ok: simulation analysed:", (await box.locator("[aria-live=polite]").last.inner_text())[:200].replace("\n", " | "))
             await box.screenshot(path=str(D / "2_simulate.png"))
             await box.get_by_role("button", name="تلخيص التنفيذ").click()
-            await expect(box.get_by_text("عملية من مجموع")).to_be_visible()
+            await expect(box.get_by_text("عملي�� من مجموع")).to_be_visible()
             print("check 4 ok: runs summarised:", (await box.locator("[aria-live=polite]").last.inner_text())[:200].replace("\n", " | "))
             await box.screenshot(path=str(D / "3_runs.png"))
             await p.goto(B + "/app/automation?tab=rules")

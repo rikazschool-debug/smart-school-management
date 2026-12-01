@@ -816,7 +816,7 @@ const ar: Dict = {
   "hr.imp.addN": "إضافة {n} موظفًا",
   "hr.imp.addedBefore": "أُضيف سابقًا من الملف نفسه — لم يُكرر",
   "hr.imp.auto": "تلقائي",
-  "hr.imp.central": "الإدارة المركزية",
+  "hr.imp.central": "الإدار�� المركزية",
   "hr.imp.centralNoSchool": "الإدارة المركزية (بلا مدرسة)",
   "hr.imp.centralRoleOnly": "دور «مدير إدارة الموارد البشرية» فقط",
   "hr.imp.changedStop": "توقف: الهوية أو الجوال تغيّر وضعهما — أعد المعاينة",
@@ -2765,7 +2765,7 @@ registerDict("en", en);
 
 type Tf = (key: string, params?: Params) => string;
 
-/** ترجمة مفتاح مع اح��يا�� لنص عربي من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
+/** ترجمة مفتاح مع احتياط لنص عربي من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
 export const lab = (t: Tf, key: string, fallback?: string | null): string => {
   const v = t(key);
   return v === key ? (fallback ?? key) : v;

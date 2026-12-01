@@ -377,7 +377,7 @@ create or replace function public.hr_advance_save(_org uuid, _p jsonb) returns u
 declare e hr_employees;
 begin
   select * into e from hr_employees where id=nullif(_p->>'employee_id','')::uuid and org_id=_org;
-  if e.id is null then raise exception 'الموظف غير موجو��'; end if;
+  if e.id is null then raise exception 'الموظف غير موجود'; end if;
   if not _hr_mn_ok(e.id,'draft') then raise exception 'غير مصرح بإعداد السلف لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'اطلب سلفتك من «خدماتي الوظيفية»'; end if;
   if e.status <> 'active' then raise exception 'الموظف غير نشط'; end if;
@@ -621,7 +621,7 @@ begin
     perform _hr_pay_build(_id);
     update hr_pay_runs set rev=rev+1 where id=_id;
   elsif _action='submit' then
-    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإرسال المسير'; end if;
+    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإرسال ال��سير'; end if;
     perform _hr_pay_build(_id);
     if not exists(select 1 from hr_pay_lines where run_id=_id and status='included') then raise exception 'لا يوجد موظف مشمول في المسير'; end if;
     if exists(select 1 from hr_pay_lines where run_id=_id and status='included' and jsonb_array_length(blockers)>0) then raise exception 'يوجد موظفون بموانع يجب حلها قبل الإرسال'; end if;
