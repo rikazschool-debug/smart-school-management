@@ -68,7 +68,7 @@ begin
       {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتان من ثلاث؛ حضر 9 من 11 معلمًا."},
       {"key":"exec_state","label":"حالة الإنجاز","type":"select","required":true,"options":["مُنجز","جارٍ","متأخر","تعذّر التنفيذ"]},
       {"key":"delay_reason","label":"سبب التأخر أو التعذر","type":"textarea","required":true,"when":{"field":"exec_state","in":["متأخر","تعذّر التنفيذ"]}},
-      {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","ت��ذّر التنفيذ"]}}]},
+      {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","تعذّر التنفيذ"]}}]},
     {"title":"الشاهد","fields":[
       {"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء."},
       {"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},

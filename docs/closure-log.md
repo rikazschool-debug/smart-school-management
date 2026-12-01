@@ -311,7 +311,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
   لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
 - الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة ��لتاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
 - التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF عربي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) عبر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
-- ��ختبار المتصفح (بيانات معزولة): 19/20 للطلاب (36 صفًا: 32 ناجح/4 مرفوض بأسباب، إعادة الاستيراد = 0 صالح، ترقيم، بحث، فلتر الشعبة، مسح، XLSX مفلتر ومفتوح، تقرير PDF، الهاتف)، والمعلمون (تكرار البريد بلا حساسية حالة، قسم غير موجود، تقرير PDF مقروء). البند الفاشل كان صيغة Excel حقيقية في ملف الاختبار (تُقرأ قيمتها)؛ حماية النص المكتوب مختبرة بوحدة.
+- اختبار المتصفح (بيانات معزولة): 19/20 للطلاب (36 صفًا: 32 ناجح/4 مرفوض بأسباب، إعادة الاستيراد = 0 صالح، ترقيم، بحث، فلتر الشعبة، مسح، XLSX مفلتر ومفتوح، تقرير PDF، الهاتف)، والمعلمون (تكرار البريد بلا حساسية حالة، قسم غير موجود، تقرير PDF مقروء). البند الفاشل كان صيغة Excel حقيقية في ملف الاختبار (تُقرأ قيمتها)؛ حماية النص المكتوب مختبرة بوحدة.
 - اختبارات وحدة: 19/19 (import-export.test.ts).
 - حد: PDF يعتمد طباعة المتصفح (يحتاج السماح بالنوافذ المنبثقة)؛ أرقام الصفحات تظهر في Chrome/Edge الحديثة.
 
@@ -393,7 +393,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Not tested: vice principal browser view; two real browser windows (server stale-rev check covers it).
 
 ## جولة إغلاق الواجبات والاختبارات بعد التبسيط (2026-11-02)
-- خادم: scripts/hw-closure-e2e.ts — 29/29 (وكيل، تعارض ن��خ، عدم تكرار السجل/الإشعار، انتهاء التكليف، إظهار التصحيحات القديمة، أرشيف الدرجات، مراجعة set_homework_kind وhomework_list).
+- خادم: scripts/hw-closure-e2e.ts — 29/29 (وكيل، تعارض نسخ، عدم تكرار السجل/الإشعار، انتهاء التكليف، إظهار التصحيحات القديمة، أرشيف الدرجات، مراجعة set_homework_kind وhomework_list).
 - متصفح: /tmp/browser/hw/closure.py — 22/22 (وكيل، نافذتان فعليتان، إظهار فردي/جماعي بمعاينة، Excel/PDF للمراقب والأسرة).
 - تغييرات: revealed_by/revealed_at في homework_grades؛ حدث legacy_revealed؛ إزالة اطلاع الطالب/ولي الأمر المباشر على grade_results؛ تصدير Excel/PDF للواجبات؛ إبقاء إدخال المعلم عند التعارض؛ عبارات «ظاهرة» بدل «منشورة».
 - مراجعة التنبيهين: set_homework_kind — معلم المقرر الساري فقط؛ رُفض لمعلم آخر ومؤسسة أخرى وطالب ووكيل وقيمة غير صالحة. homework_list — مقيدة بـhw_staff؛ لا صفوف لطالب أو معلم غير مكلف أو مؤسسة أخرى؛ لا تعيد درجات فردية. الحكم خاص بهاتين؛ التنبيهات الأقدم «لم تُراجع».
@@ -632,7 +632,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-04 (d) — Closure list continued (prompt-124)
 - Live-session withdrawal (browser, pc-revoke-journey 8/8): owner withdraws the approver role while the approver's page is open → stale «اعتماد» refused, invoice stays pending; the same session token loses attachment records and approve capability; direct link shows no data/action. Invoice with no file approved with confirmation only.
-- Duties/substitutes: admin2-e2e 45/45; browser duty+meeting journey 24/24 (journey updated: meetings organized by the principal per scope-e2e 6a, «حفظ مسودة» label, people picker for decision executor); timetable-e2e 30/30 (substitutes included).
+- Duties/substitutes: admin2-e2e 45/45; browser duty+meeting journey 24/24 (journey updated: meetings organized by the principal per scope-e2e 6a, «حفظ م��ودة» label, people picker for decision executor); timetable-e2e 30/30 (substitutes included).
 - Class visits / teacher evaluation: gap analysis in docs/gap-class-visits.md — module not built; needs owner go-ahead (new scope).
 - Imports & grades: accounts-e2e 23/23, browser import templates 10/10, homework2-e2e 25/25, hw-closure-e2e 29/29.
 - Screens/phone: all 19 demo dashboards at 390px and 1280px — 38/38 (content, no sideways scroll, menu, no page errors).
@@ -865,7 +865,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
 - الربط: الاسم المعروض يتوحد فقط بالحساب الموثق نفسه؛ تطابق رقم الهوية دون ربط يوقف الحفظ للمراجعة. people1-e2e 28/28.
 - البطاقة والأحداث والملاحظات والوسوم والإجراءات الجماعية وصلاحيات `people`: people2-e2e 48/48.
-- إصلاح: قائمة المعلمين كانت لا تقرأ عمود الاسم المعروض (منع وصول) فلا تُحمَّل؛ مُنحت القراءة لهذا العمود فق��.
+- إصلاح: قائمة المعلمين كانت لا تقرأ عمود الاسم المعروض (منع وصول) فلا تُحمَّل؛ مُنحت القراءة لهذا العمود فقط.
 - المتصفح (people-journey.py): مالك سطح مكتب، مدير فرع ب جوال، مدير فرع أ، عرض فقط، معلم/ولي أمر/طالب جوال — 22/23 ثم فُحص ملف التصدير يدويًا: 30 صفًا، بلا ملاحظات أو وسوم (الفحص الآلي صُحّح).
 - الاستيراد: عمود الاسم المعروض (معلمون/طلاب/أولياء أمور) والتصنيف + الاسم المعروض (الموارد البشرية) في القوالب والمعاينة وتقرير النتائج؛ اختبارات الوحدة 28/28؛ لم يُجرَّب رفع ملف في المتصفح.
 
@@ -925,7 +925,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
-- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
+- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تح��ق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
@@ -1481,7 +1481,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-30 — Schools & academic years (stage 1–2, partial, test DB only)
 - schools.kind/activity + org_school_set_kind; academic_years.status/approved_at/approved_by + school_year_approve; existing years backfilled by date (no data removed).
-- UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة أو فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
+- UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة ��و فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
 - Evidence: school-years-e2e 12/12 (منفّذ ومختَبَر); typecheck clean. Browser journey not run (no signed-in session available) — منفّذ دون اختبار للواجهة.
 - schools-e2e 12/13: check 7 (staff_total 0 vs role counts) fails in org_schools_overview, untouched by this change.
 

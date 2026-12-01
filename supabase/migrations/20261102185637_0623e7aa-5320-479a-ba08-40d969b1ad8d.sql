@@ -110,7 +110,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
     where s.timetable_id=_tt and s.day=_day and s.id is distinct from _id and p2.start_time < per.end_time and per.start_time < p2.end_time
       and (s.teacher_id=_teacher or s.section_id=co.section_id or (_room is not null and s.room_id=_room)) limit 1;
   if c.id is not null then
-    return 'تعارض (' || case when c.teacher_id=_teacher then 'المعلم' when c.section_id=co.section_id then 'الشعبة' else 'القاعة' end || ') ' || w || ': ' || c.tn || ' — ' || c.subn || ' — شعبة ' || c.secn;
+    return '��عارض (' || case when c.teacher_id=_teacher then 'المعلم' when c.section_id=co.section_id then 'الشعبة' else 'القاعة' end || ') ' || w || ': ' || c.tn || ' — ' || c.subn || ' — شعبة ' || c.secn;
   end if;
   -- same person in another branch (current published timetable there); no details disclosed
   if te.user_id is not null and exists(

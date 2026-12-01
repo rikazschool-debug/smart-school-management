@@ -39,7 +39,7 @@ export const shellEn: Dict = {
   // comm
   "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
   "التواصل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
-  "التواصل مع المدرسة": "Contact the school", "إدارة مد��سة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
+  "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
@@ -65,7 +65,7 @@ export const shellEn: Dict = {
   "مسح بطاقات الطلاب عند البوابة ونداء الانصراف.": "Scan student cards at the gate and call dismissal.",
   "طلبات خروج الطلاب واستئذانهم وتسليمهم.": "Student exit requests, permissions and handover.",
   "مواقع المناوبة والإشراف اليومي وجدول توزيعها.": "Duty locations, daily supervision and the roster.",
-  "كل التنبيهات الواردة إليك في مكان واحد.": "All your alerts in one place.",
+  "كل ال��نبيهات الواردة إليك في مكان واحد.": "All your alerts in one place.",
   "تذاكر الدعم الفني ومتابعة طلبات المساعدة.": "Support tickets and help requests.",
   "سجل المكالمات الهاتفية وقوائم الانتظار.": "Phone call log and waiting queues.",
   "فروع المجموعة وتفاصيل كل مدرسة.": "The group's branches and each school's details.",

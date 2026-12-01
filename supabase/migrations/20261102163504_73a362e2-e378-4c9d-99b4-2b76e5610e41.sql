@@ -129,7 +129,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare r text; tt uuid; dw int := extract(dow from _date)::int; begin
   select 'معفى من المناوبة: ' || x.reason into r from adm_duty_exempt x where x.school_id=_school and x.user_id=_user and (x.until is null or x.until >= _date);
   if r is not null then return r; end if;
-  if exists(select 1 from teacher_absences a join teachers t on t.id=a.teacher_id where t.user_id=_user and a.school_id=_school and a.date=_date) then return 'غياب مس��ل: هذا التاريخ'; end if;
+  if exists(select 1 from teacher_absences a join teachers t on t.id=a.teacher_id where t.user_id=_user and a.school_id=_school and a.date=_date) then return 'غياب مسجل: هذا التاريخ'; end if;
   select 'غير متاح: ' || p.name into r from teacher_unavailability u join teachers t on t.id=u.teacher_id join periods p on p.id=u.period_id
     where t.user_id=_user and u.school_id=_school and u.day=dw and p.start_time < _e and p.end_time > _s limit 1;
   if r is not null then return r; end if;
@@ -370,7 +370,7 @@ declare ro adm_duty_rosters; n int; u record; begin
   if ro.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
   if ro.status <> 'draft' then raise exception 'الجدول منشور مسبقًا'; end if;
   select count(*) into n from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned' and a.date >= school_today() and _duty_busy(a.school_id, a.user_id, a.date, a.start_time, a.end_time, a.id) is not null;
-  if n > 0 then raise exception 'يوجد تعارض في % مناوبة؛ راجع المعاينة قبل النشر', n; end if;
+  if n > 0 then raise exception 'يوجد تعارض في % مناوبة؛ راجع المعاينة ��بل النشر', n; end if;
   if not exists(select 1 from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned') then raise exception 'لا توجد مناوبات للنشر'; end if;
   update adm_duty_rosters set status='published', published_at=now(), published_by=auth.uid(), effective_from=greatest(week_start, school_today()), rev=rev + 1, updated_at=now() where id=_roster;
   perform _duty_snapshot(_roster);

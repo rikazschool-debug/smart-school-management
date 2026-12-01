@@ -200,7 +200,7 @@ begin
       notes = case when 'notes' = any(changed) then nts else notes end,
       rev = rev + 1, updated_at = now()
     where id = a.id returning * into a;
-    insert into ad_events(app_id, actor, action, body) values (a.id, null, 'edit', 'تحديث عبر التكامل (' || k.system_name || '): ' || array_to_string(changed, '، '));
+    insert into ad_events(app_id, actor, action, body) values (a.id, null, 'edit', 'تحديث عبر الت��امل (' || k.system_name || '): ' || array_to_string(changed, '، '));
     select x2 into one from _api_rows('admissions', k.org_id, _sch, _all, null, null, null, null, null, null, a.id, k.id) x2;
     return jsonb_build_object('status', 200, 'body', jsonb_build_object('data', _api_pick(one, _f)), 'rid', a.id, 'sid', a.school_id, 'changes', jsonb_build_object('updated', a.id, 'fields', to_jsonb(changed)));
   end if;

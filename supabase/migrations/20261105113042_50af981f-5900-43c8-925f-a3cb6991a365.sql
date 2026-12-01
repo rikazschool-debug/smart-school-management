@@ -138,7 +138,7 @@ begin
   if cat not in ('general','bonus','penalty','promotion','comp_change','overtime','settlement') then raise exception 'نوع القرار غير معروف'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
-  if cat = 'penalty' and it.kind <> 'deduction' then raise exception 'الجز��ء يُسجل على بند استقطاع'; end if;
+  if cat = 'penalty' and it.kind <> 'deduction' then raise exception 'الجزاء يُسجل على بند استقطاع'; end if;
   if cat in ('bonus','overtime','promotion') and it.kind <> 'earning' then raise exception 'هذا النوع يُسجل على بند استحقاق'; end if;
   if cat = 'overtime' then
     hrs := round(nullif(_p->>'hours','')::numeric, 2);

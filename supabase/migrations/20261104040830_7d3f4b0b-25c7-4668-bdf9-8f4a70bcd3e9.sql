@@ -337,7 +337,7 @@ begin
     if r.assignee_id is not null then perform _mt_note(n, r.assignee_id, 'أُعيد إسناد الطلب لغيرك', 'unassign:'||r.assignee_id||':'||n.rev); end if;
 
   elsif _action = 'claim' then
-    if r.status <> 'awaiting_assign' or not _mt_ok(me, r.school_id, r.kind, 'execute') then raise exception 'لا ي��كن استلام هذا الطلب'; end if;
+    if r.status <> 'awaiting_assign' or not _mt_ok(me, r.school_id, r.kind, 'execute') then raise exception 'لا يمكن استلام هذا الطلب'; end if;
     update mt_requests set assignee_id=me, status='in_progress', accepted_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'claim','public',null,null,jsonb_build_object('assignee',me));
     perform _mt_note(n, n.requested_by, 'استُلم طلبك', 'accept:'||n.rev);

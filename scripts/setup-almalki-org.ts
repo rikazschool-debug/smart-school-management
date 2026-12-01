@@ -44,7 +44,7 @@ for (const b of BRANCHES) {
 }
 
 // 5) admissions on + form-value mapping
-chk(await a.from("org_sections").upsert({ org_id: org, section: "admissions", enabled: true, reason: "تفعي�� عند الإعداد", changed_by: uid }));
+chk(await a.from("org_sections").upsert({ org_id: org, section: "admissions", enabled: true, reason: "تفعيل عند الإعداد", changed_by: uid }));
 const st = chk(await a.from("ad_settings").select("school_map").eq("org_id", org).maybeSingle());
 if (st) chk(await a.from("ad_settings").update({ school_map: { ...st.school_map, ...map }, updated_by: uid }).eq("org_id", org));
 else chk(await a.from("ad_settings").insert({ org_id: org, school_map: map, updated_by: uid }));

@@ -378,7 +378,7 @@ function EmpFields({ f, set, sensitive, withStatus, loginPhone, px, setPx, only,
       </>}
       {on("contact") && <>
         {F("phone", loginPhone ? "رقم الجوال المعتمد للدخول" : "الجوال", "tel", { dir: "ltr", inputMode: "tel", placeholder: "05xxxxxxxx" })}
-        {F("email", "البريد الإلكتر��ني", "email", { dir: "ltr" })}
+        {F("email", "البريد الإلكتروني", "email", { dir: "ltr" })}
       </>}
       {withStatus && <>
         <div><Label htmlFor="hr-status">{bi("status", "الحالة")}</Label><select id="hr-status" className={selectCls("mt-1 w-full")} value={f["status"] ?? "active"} onChange={(e) => s("status", e.target.value)}>{Object.entries(STATUS).filter(([k]) => k !== "archived").map(([k, v]) => <option key={k} value={k}>{lab(t, "hr.sh.st." + k, v)}</option>)}</select></div>

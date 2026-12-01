@@ -50,7 +50,7 @@ export const ar: Dict = {
   "profile.specialization": "التخصص",
   "profile.department": "القسم",
   "profile.stage": "المرحلة الدراسية",
-  "profile.section": "المرحلة / الصف / ��لش��بة",
+  "profile.section": "المرحلة / الصف / الشعبة",
   "profile.children": "الأبناء",
   "profile.notRecorded": "غير مسجل",
 

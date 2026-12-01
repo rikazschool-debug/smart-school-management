@@ -129,7 +129,7 @@ async function main() {
   const mStaff = await send(g2, "بصفة معلم " + run);
   ok("23b message sent in staff capacity shows real name", by(await view(st2), mStaff)?.sender_id === g2.id);
   await g2.c.rpc("set_active_context", { _role: "guardian", _school: S });
-  const mFam = await send(g2, "بصفة ولي أمر " + run);
+  const mFam = await send(g2, "ب��فة ولي أمر " + run);
   ok("23c message sent in guardian capacity is masked", by(await view(st2), mFam)?.sender_name === "ولي أمر");
   const sig = ((await st2.c.from("live_signals").select("*").eq("topic", "msg").eq("user_id", st2.id)).data ?? []) as any[];
   ok("23d live signal reaches student with topic only (no sender/message ids)", sig.length > 0 && !JSON.stringify(sig).includes(g2.id) && !JSON.stringify(sig).includes(mFam));

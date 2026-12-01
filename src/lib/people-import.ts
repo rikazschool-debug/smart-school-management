@@ -37,7 +37,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
     { key: "national_id", label: "رقم الهوية أو الإقامة", hint: "10 أرقام يُكتب نصًا — يلزم للدخول بالهوية ثم رمز التحقق", syn: ["رقم الهوية أو الإقامة", "رقم الهوية", "الهوية", "السجل المدني", "رقم الإقامة"] },
     { key: "phone", label: "الجوال", required: true, hint: "مطلوب — 05XXXXXXXX، يدخل به المعلم برمز واتساب", syn: ["الجوال", "رقم الجوال", "جوال"] },
-    { key: "email", label: "البريد الإلكتروني", hint: "اختياري", syn: ["البريد الإلكتروني", "البريد", "البري�� الالكتروني"] },
+    { key: "email", label: "البريد الإلكتروني", hint: "اختياري", syn: ["البريد الإلكتروني", "البريد", "البريد الالكتروني"] },
     { key: "specialization", label: "التخصص", hint: "اختياري", syn: ["التخصص"] },
     { key: "department", label: "القسم", hint: "اسم قسم موجود (اختياري)", syn: ["القسم"] },
   ],
@@ -226,7 +226,7 @@ export function parseWorkbook(buf: ArrayBuffer, kind: IKind, override?: Record<s
       rows.push({ sheet: name, line: r + 1, values, formulas });
     }
   }
-  if (!sheets) problems.push("لم يُعثر على صف عناوين معروف (يلزم عمود الاسم وعمود آخر على الأقل)");
+  if (!sheets) problems.push("لم يُعثر على صف عناوين معروف (يلزم عمود ال��سم وعمود آخر على الأقل)");
   return { rows, mapping, headers, sheets, problems };
 }
 

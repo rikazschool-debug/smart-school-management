@@ -176,7 +176,7 @@ begin
   update cv_visits set status=case when _approve then 'approved' else 'returned' end, return_reason=case when _approve then null else _reason end,
     decided_by=auth.uid(), decided_at=now(), updated_at=now() where id=_id;
   insert into cv_events(visit_id,actor,action,details) values(_id,auth.uid(), case when _approve then 'approve' else 'return' end, jsonb_build_object('reason',_reason));
-  perform _notify(v.evaluator_id, v.school_id, 'visit', case when _approve then 'اعتُمدت الزيارة الصفية' else 'أعيدت الزيارة الصفية للتعديل' end, _reason, '/app/visits?id='||_id, 'cv-dec-'||_id||'-'||extract(epoch from now())::bigint);
+  perform _notify(v.evaluator_id, v.school_id, 'visit', case when _approve then 'اعتُمدت الزيارة الصفية' else 'أعيدت الزيارة الصف��ة للتعديل' end, _reason, '/app/visits?id='||_id, 'cv-dec-'||_id||'-'||extract(epoch from now())::bigint);
 end $$;
 
 create or replace function public.cv_correct(_id uuid, _scores jsonb, _notes jsonb, _summary text, _reason text) returns void language plpgsql security definer set search_path=public as $$
@@ -274,7 +274,7 @@ create or replace function public.ev_m_form(_school uuid, _role text) returns js
 create or replace function public.ev_m_save(_school uuid, _user uuid, _role text, _month date, _answers jsonb, _na jsonb, _notes text, _approve boolean, _reason text) returns uuid language plpgsql security definer set search_path=public as $$
 declare f ev_forms; m ev_monthly; _mo date := date_trunc('month',_month)::date; k text;
 begin
-  if auth.uid() is null or not _ev_ok(_school,'ev_monthly','execute') then raise exception 'لا ��ملك صلاحية إجراء التقييم الشهري'; end if;
+  if auth.uid() is null or not _ev_ok(_school,'ev_monthly','execute') then raise exception 'لا تملك صلاحية إجراء التقييم الشهري'; end if;
   if _user = auth.uid() then raise exception 'لا يمكنك تقييم نفسك'; end if;
   if not (_role = any(_ev_staff_roles(_school,_user))) then raise exception 'الموظف لا يؤدي هذا الدور في الفرع'; end if;
   if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم شهر لم يبدأ'; end if;
