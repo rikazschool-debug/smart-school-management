@@ -10,7 +10,7 @@
 | مستقبل الحركات `POST /api/integrations/adms/v1/events` | `src/routes/api/integrations/adms/v1/events.ts` + `src/lib/adms/receiver.ts` | منشور في المعاينة **ومغلق**: يرد 503 `intake_disabled` ما لم يُضبط `ADMS_EVENTS_INTAKE=enabled` |
 | مزامنة المواقع والأجهزة (health ثم sync بصفحات) | `src/lib/adms/sync.ts` + `src/lib/adms.functions.ts` (`admsSyncNow`) | زر «مزامنة الآن»؛ لا مزامنة دورية مفعّلة |
 | الجداول والدوال | `supabase/pending/adms_v1.sql` | **غير مطبّق** — يُطبّق لاحقًا عبر أداة الترحيل بعد موافقة |
-| الشاشة | `src/components/hr/adms-bridge.tsx` داخل الحضور ← الورديات والإعداد ← مصادر التسجيل | تعرض «غير مفعّل» حتى تطبيق ا��ترحيل |
+| الشاشة | `src/components/hr/adms-bridge.tsx` داخل الحضور ← الورديات والإعداد ← مصادر التسجيل | تعرض «غير مفعّل» حتى تطبيق الترحيل |
 
 ### السلوك
 - **المصادقة:** HMAC-SHA256 على `METHOD\nPATH?QUERY\nKEY_ID\nTIMESTAMP\nNONCE\nsha256(raw body)`، نافذة ±300 ث، مقارنة ثابتة الوقت، مفاتيح مستقلة لكل مؤسسة واتجاه. مفتاح الاستقبال مربوط بالزوج (bridge org, Rikaz org) ونطاق `events:ingest`؛ أي اختلاف 403.

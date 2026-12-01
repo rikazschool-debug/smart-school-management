@@ -84,7 +84,7 @@ declare org uuid := school_org(_school); tg uuid[]; begin
   select i.user_id, coalesce(p.full_name,'—'),
     (select string_agg(distinct m.role::text, ',') from memberships m where m.user_id=i.user_id and m.school_id=i.school_id and m.is_active),
     i.school_id, s.name, true,
-    case when (select count(*) from memberships m where m.user_id=i.user_id and m.school_id = any(tg) and m.is_active) > 1 then 'أكثر من عضوية — ��ُحسب مرة واحدة' else null end
+    case when (select count(*) from memberships m where m.user_id=i.user_id and m.school_id = any(tg) and m.is_active) > 1 then 'أكثر من عضوية — يُحسب مرة واحدة' else null end
   from inc i left join profiles p on p.id=i.user_id left join schools s on s.id=i.school_id
   union all
   select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'—'), m.role::text, m.school_id, s.name, false, 'عضوية غير مفعّلة'

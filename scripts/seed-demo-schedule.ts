@@ -27,7 +27,7 @@ if (!count) {
 }
 const sci = (await a.from("teachers").select("id").eq("school_id", S).eq("full_name", "أ. فهد القحطاني").maybeSingle()).data;
 if (!sci) {
-  const t = must(await a.from("teachers").insert({ school_id: S, full_name: "أ. فهد القحط��ني", specialization: "علوم" }).select().single()) as { id: string };
+  const t = must(await a.from("teachers").insert({ school_id: S, full_name: "أ. فهد القحطاني", specialization: "علوم" }).select().single()) as { id: string };
   const c = must(await a.from("courses").select("id, subjects!inner(name)").eq("school_id", S).eq("subjects.name", "العلوم").limit(1).single()) as { id: string };
   must(await a.from("teacher_assignments").insert({ school_id: S, course_id: c.id, teacher_id: t.id, status: "approved", start_date: "2026-08-23", decided_at: new Date().toISOString() }));
   const cr = (await a.from("classrooms").select("id").eq("course_id", c.id).maybeSingle()).data;

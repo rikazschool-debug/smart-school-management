@@ -926,7 +926,7 @@ const ar: Record<string, string> = {
   "ws22.pc.workspace.49": "لا شيء",
   "ws22.pc.workspace.50": "حد الاعتماد {limit}",
   "ws22.rt.procurement.1": "الملخص",
-  "ws22.rt.procurement.2": "تسجيل المشت��يات",
+  "ws22.rt.procurement.2": "تسجيل المشتريات",
   "ws22.rt.procurement.3": "الفواتير المسجلة",
   "ws22.rt.procurement.4": "الإعدادات",
   "ws22.rt.procurement.5": "مهامك المنتظرة، ومتابعة الفروع، والأرصدة، والتقارير في مكان واحد.",

@@ -33,7 +33,7 @@ async def main():
             check("audit log records the stop and its reason", True); await p.screenshot(path=f"{D}/3-audit.png")
             await p.goto(f"{B}/app/automation?tab=settings")
             await p.get_by_role("button", name="استئناف الأتمتة").click()
-            await p.get_by_role("alertdialog").get_by_role("button", name="استئناف", exact=True).click()
+            await p.get_by_role("alertdialog").get_by_role("button", name="ا��تئناف", exact=True).click()
             await expect(p.get_by_text("غير مفعّل. التفعيل يوقف كل القواعد فورًا", exact=False)).to_be_visible()
             check("resume from the settings screen", True)
             await p.goto(f"{B}/app/automation?tab=overview")

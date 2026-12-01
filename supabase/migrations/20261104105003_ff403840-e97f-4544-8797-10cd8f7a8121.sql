@@ -57,7 +57,7 @@ begin
     if r.reopen_pending is not null then raise exception 'يوجد طلب إعادة فتح بانتظار القرار'; end if;
     update mt_requests set reopen_pending=jsonb_build_object('by',me,'at',now(),'reason',body), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'reopen_request','public',body,null,null);
-    perform _mt_notify_follow(n,'ط��ب إعادة فتح بانتظار قرارك','reopen-req:'||n.rev);
+    perform _mt_notify_follow(n,'طلب إعادة فتح بانتظار قرارك','reopen-req:'||n.rev);
   else
     if not is_follow then raise exception 'قرار إعادة الفتح لمسؤول المتابعة' using errcode='42501'; end if;
     if r.status <> 'closed' or r.reopen_pending is null then raise exception 'لا يوجد طلب إعادة فتح'; end if;

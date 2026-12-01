@@ -59,7 +59,7 @@ RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE n text := nullif(_idl_nid(_nid), ''); ph text := nullif(_idl_phone(_phone), ''); old jsonb;
 BEGIN
   IF NOT public.is_platform_admin() THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE = '42501'; END IF;
-  IF length(trim(coalesce(_name,''))) < 2 OR length(_name) > 150 THEN RAISE EXCEPTION 'اسم المؤسسة مطلوب'; END IF;
+  IF length(trim(coalesce(_name,''))) < 2 OR length(_name) > 150 THEN RAISE EXCEPTION 'ا��م المؤسسة مطلوب'; END IF;
   UPDATE organizations SET name = trim(_name), updated_at = now() WHERE id = _org;
   IF NOT FOUND THEN RAISE EXCEPTION 'المؤسسة غير موجودة'; END IF;
   IF _owner IS NULL THEN RETURN; END IF;

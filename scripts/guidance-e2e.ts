@@ -128,7 +128,7 @@ async function main() {
   const C = (k: any, extra: any = {}) => ({ kind: "case", status: "open", student_id: st[0].id, teacher_id: null, course_id: null, category: "behavioral", title: k.title, description: k.description, priority: k.priority, due_date: null, record_date: k.record_date, goals: [], area: k.area, plan: k.plan, ...extra });
   let k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k") as any;
   check("opening without need/assessment/goals refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k) })).error);
-  const goal = { actions: "جلسة ��رد��ة أسبوعية", owner: "الموجّه", due: "2026-12-15", indicator: "حضور منتظم 4 أسابيع" };
+  const goal = { actions: "جلسة فردية أسبوعية", owner: "الموجّه", due: "2026-12-15", indicator: "حضور منتظم 4 أسابيع" };
   check("goal missing indicator refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, assessment: "تقدير: ظرف نقل مؤقت", goal_details: [{ ...goal, indicator: "" }] } }) })).error);
   check("report without source/date refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { status: "draft", plan: { ...k.plan, reports: [{ source: "", date: "" }] } }) })).error);
   const full = { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, facts: "تأخر 4 مرات", statements: "الطالب: النقل يتأخر", assessment: "تقدير: ظرف نقل مؤقت", track: "school", reports: [{ source: "مستشفى (اصطناعي)", date: "2026-11-01", recommendations: "متابعة" }], goal_details: [goal] } };

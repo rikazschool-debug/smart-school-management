@@ -164,7 +164,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
         <DialogContent dir="rtl" className="max-w-xl">
           <DialogHeader><DialogTitle>{t("w28.607")} {placing?.["full_name"]}</DialogTitle></DialogHeader>
           {placing && <PlacementHistory studentId={placing["id"]} />}
-          {placing && !yearSections.isLoading && !yearSections.data?.length && <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">لا توجد شُعب مهيّأة للعام المحدد</p>}
+          {placing && !yearSections.isLoading && !yearSections.data?.length && <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">لا توجد شُعب مهيّأة ل��عام المحدد</p>}
           {placing && !!yearSections.data?.length && (
             <RecordForm key={openYear ?? ""} schoolId={ctx.schoolId} initial={{}} submitting={place.isPending} onSubmit={(v) => place.mutate(v)}
               fields={[{ key: "section_id", label: t("w28.445"), type: "select", required: true, options: yearSections.data }]} />

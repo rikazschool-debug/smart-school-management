@@ -86,7 +86,7 @@ export const shellEn: Dict = {
   "بدّل الدور أو المدرسة من الشريط العلوي.": "Switch role or school from the top bar.", "مطلوب توضيح": "Details required", "تأكيد الإجراء": "Confirm action", "ثلاثة أحرف على الأقل.": "At least three characters.",
   "إلغاء": "Cancel", "تأكيد": "Confirm", "طي": "Collapse", "فتح": "Expand", "اضغط لفتح القسم": "Tap to open the section", "إشعار جديد": "new notification", "في": "in",
   "بحث": "Search", "لا توجد سجلات للتصدير": "No records to export", "تعذر التصدير، حاول مرة أخرى": "Export failed, try again", "الكل": "All", "مسح الفلاتر": "Clear filters", "نتيجة": "results",
-  "تنزيل PDF": "Download PDF", "تعذر جلب ا��سجلات للتصدير": "Could not fetch records to export", "غير مقروء": "unread", "دعوة": "Invite", "طلب حساب من المالك": "Request account from owner",
+  "تنزيل PDF": "Download PDF", "تعذر جلب السجلات للتصدير": "Could not fetch records to export", "غير مقروء": "unread", "دعوة": "Invite", "طلب حساب من المالك": "Request account from owner",
   "أُنشئت الدعوة: يدخل صاحب الحساب ببريده ليرتبط حسابه": "Invitation created: the account holder signs in with their email to link the account", "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة": "The account request was sent to the organization owner for review",
   "حساب الدخول": "Login account", "يدخل الطالب برقم هويته أو إقامته ورقمه الداخلي في C‑Smart.": "The student signs in with national ID or iqama and their internal C‑Smart number.",
   "الدخول بالهوية أو الإقامة ثم رمز تحقق يصل إلى الجوال المعتمد.": "Sign in with national ID or iqama, then a verification code sent to the registered mobile.",

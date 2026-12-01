@@ -526,7 +526,7 @@ export function CrudTable({
           {editing && person && editing["id"] && caps?.tags_assign && (
             <div className="space-y-1.5 rounded-lg border p-3">
               <Label>{tl("الوسوم")} <span className="text-xs font-normal text-muted-foreground">({tl("تُحفظ فور الضغط")})</span></Label>
-              {kindTags.filter((t) => t.active).length === 0 ? <p className="text-xs text-muted-foreground">{tl("لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في القائمة الجانبية.")}</p> : (
+              {kindTags.filter((t) => t.active).length === 0 ? <p className="text-xs text-muted-foreground">{tl("لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في ا��قا��مة الجانبية.")}</p> : (
                 <div className="flex flex-wrap gap-2">
                   {kindTags.filter((t) => t.active || rowTags.data?.get(editing["id"])?.some((x) => x.id === t.id)).map((t) => {
                     const on = !!rowTags.data?.get(editing["id"])?.some((x) => x.id === t.id);

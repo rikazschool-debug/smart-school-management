@@ -131,7 +131,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   dur := coalesce((_d->>'duration_min')::int, 60);
   if _d ? 'ends_at' and nullif(_d->>'ends_at','') is not null then
     dur := (extract(epoch from ((_d->>'ends_at')::timestamptz - ts)) / 60)::int;
-    if dur < 5 then raise exception 'وقت النه��ية يجب أن يكون بعد البداية بخمس دقائق على الأقل'; end if;
+    if dur < 5 then raise exception 'وقت النهاية يجب أن يكون بعد البداية بخمس دقائق على الأقل'; end if;
   end if;
   if md = 'in_person' and _d ? 'mode' and coalesce(btrim(_d->>'location'),'') = '' then raise exception 'حدد القاعة أو المكان للاجتماع الحضوري'; end if;
   if coalesce(_d->>'privacy','normal') not in ('normal','restricted') then raise exception 'مستوى خصوصية غير صالح'; end if;
@@ -413,7 +413,7 @@ declare m adm_meetings; r text; x adm_meeting_members; begin
     if r = 'host' or x.can_share then return; end if;
     update adm_meeting_members set share_req_at=now() where meeting_id=_id and user_id=auth.uid();
   elsif _action = 'share_start' then
-    if r <> 'host' and not coalesce(x.can_share, false) then raise exception 'اطلب إذن المضيف لمشاركة الشاشة'; end if;
+    if r <> 'host' and not coalesce(x.can_share, false) then raise exception 'اطلب إذن المضيف ل��شاركة الشاشة'; end if;
     if m.screen_sharer is not null and m.screen_sharer <> auth.uid() then raise exception 'يشارك % شاشته الآن؛ انتظر حتى يتوقف', _adm_name(m.screen_sharer); end if;
     update adm_meetings set screen_sharer=auth.uid(), screen_since=now() where id=_id;
   elsif _action = 'share_stop' then

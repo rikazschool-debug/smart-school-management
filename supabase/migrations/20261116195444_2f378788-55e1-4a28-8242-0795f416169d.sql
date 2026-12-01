@@ -116,7 +116,7 @@ BEGIN
   UPDATE gt_participants SET reg_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='att' THEN
   IF _value NOT IN ('none','attending','absent') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
-  IF p.reg_status<>'registered' THEN RAISE EXCEPTION 'يُوثَّق ا��حضور للمسجلين فقط'; END IF;
+  IF p.reg_status<>'registered' THEN RAISE EXCEPTION 'يُوثَّق الحضور للمسجلين فقط'; END IF;
   IF r.starts_on>school_today() AND _value<>'none' THEN RAISE EXCEPTION 'لم يبدأ البرنامج بعد'; END IF;
   UPDATE gt_participants SET att_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='done' THEN
