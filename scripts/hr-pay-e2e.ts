@@ -124,7 +124,7 @@ try {
   check("partial month without policy: held for review with service days", gl(r, MT).blockers.some((b: any) => b.code === "partial" && b.msg.includes("15 يوم")), gl(r, MT).blockers);
   const cf0 = await hr.c.rpc("hr_pay_line_resolve", { _run: R, _rev: r.rev, _emp: MT, _mode: "confirm", _reason: "صرف كامل" }); check("documented exception refused when the organisation does not allow it", has(cf0, "لا تسمح"), cf0.error);
   const exN = await hr.c.rpc("hr_pay_exception_set", { _org: org, _on: true, _reason: "x y z" }); check("only the owner allows partial-month exceptions", !!exN.error, exN.error);
-  const exO = await owner.c.rpc("hr_pay_exception_set", { _org: org, _on: true, _reason: "قرار المالك للاختبا��" }); check("owner allows documented exceptions", !exO.error, exO.error);
+  const exO = await owner.c.rpc("hr_pay_exception_set", { _org: org, _on: true, _reason: "قرار المالك للاختبار" }); check("owner allows documented exceptions", !exO.error, exO.error);
   r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
   const cf1 = await hr.c.rpc("hr_pay_line_resolve", { _run: R, _rev: r.rev, _emp: MT, _mode: "confirm", _reason: "استثناء موثق بمذكرة 12" }); r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
   const xm = gl(r, MT);

@@ -44,7 +44,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org')),
       jsonb_build_object('key','maint_school','label','صيانة المدارس','parent','operations','actions',jsonb_build_array('request','execute','follow','view'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('request','تقديم طلبات صيانة للفرع','execute','تنفيذ طلبات الصيانة المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات الفرع')),
-      jsonb_build_object('key','maint_bus','label','صيانة البا��ات','parent','operations','actions',jsonb_build_array('request','execute','follow','view','fleet'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','maint_bus','label','صيانة الباصات','parent','operations','actions',jsonb_build_array('request','execute','follow','view','fleet'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
     'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروعه','org','المؤسسة كاملة'),
@@ -407,7 +407,7 @@ create or replace function public.ad_summary(_org uuid, _school uuid default nul
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); today date := (now() at time zone 'Asia/Riyadh')::date; r jsonb; st jsonb := null;
 begin
-  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق ��مؤسستك' using errcode='42501'; end if;
+  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسستك' using errcode='42501'; end if;
   with v as (select a.* from ad_applications a where a.org_id=_org and (_school is null or a.school_id=_school) and _ad_read(a, me))
   select jsonb_build_object(
     'total',count(*),'new',count(*) filter (where status='new'),'unassigned',count(*) filter (where assignee is null and status not in ('accepted','rejected','withdrawn','closed')),

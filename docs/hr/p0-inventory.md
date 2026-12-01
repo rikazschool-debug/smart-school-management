@@ -1,6 +1,6 @@
 # HR — P0 inventory (real state, 2026-11-04)
 
-Reference: user-uploaded «مخطط الموارد البشرية لمنصة ركاز» v1.0. This file records what EXISTS in Rikaz today, checked against the code and the live database, and the reuse decision per area. Nothing below is built yet unless marked.
+Reference: user-uploaded «مخ��ط الموارد البشرية لمنصة ركاز» v1.0. This file records what EXISTS in Rikaz today, checked against the code and the live database, and the reuse decision per area. Nothing below is built yet unless marked.
 
 ## 1. HRMS / ERPNext reality
 - Code search (hrms|erpnext|frappe): no matches outside the uploaded document.

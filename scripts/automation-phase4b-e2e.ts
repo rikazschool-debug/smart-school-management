@@ -176,7 +176,7 @@ try {
     if (check("event upcoming (≤3 days): organizer once; far event skipped by condition", once(await notes(pr.id, "قرب فعالية")), [await notes(pr.id, "قرب فعالية"), await skips(ids[0]!)])) passedEvents.push("evt.item.upcoming");
     if (check("trip upcoming: organizer once", once(await notes(vp.id, "قرب رحلة")), [await notes(vp.id, "قرب رحلة"), await skips(ids[1]!)])) passedEvents.push("evt.trip.upcoming");
     if (check("course upcoming: organizer once", once(await notes(sa.id, "قرب دورة")))) passedEvents.push("evt.course.upcoming");
-    if (check("registration opened: organizer once", once(await notes(sa.id, "فُتح التسجيل")))) passedEvents.push("evt.registration.opened");
+    if (check("registration opened: organizer once", once(await notes(sa.id, "ف��تح التسجيل")))) passedEvents.push("evt.registration.opened");
     check("no event notifications to families", (await notes(g1.id)).filter((n) => /فعالية|رحلة|دورة|التسجيل/.test(n.title)).length === 0);
     for (const id of ids) await off(id); }
 

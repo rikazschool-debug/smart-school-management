@@ -7,7 +7,7 @@
 | الإعداد | Lovable / قاعدة الاختبار | VPS |
 | --- | --- | --- |
 | البناء | vite.config.ts وbuild الحاليان دون تعديل | نفس الإعداد؛ Docker يحدد NITRO_PRESET=node-server |
-| المتصفح | متغي��ات مشروع المعاينة الحالية | VITE_SUPABASE_URL=https://api.kalmalki.com، ومفتاح anon الخاص بنفس VPS وقت البناء |
+| المتصفح | متغيرات مشروع المعاينة الحالية | VITE_SUPABASE_URL=https://api.kalmalki.com، ومفتاح anon الخاص بنفس VPS وقت البناء |
 | الخادم | إعداد الخادم الخاص بالمعاينة | SUPABASE_URL=http://api-gw:8000 على شبكة Docker القائمة، ونفس مفتاح anon مع المفتاح الخدمي وقت التشغيل فقط |
 | CSRF | أصل الطلب عند غياب RIKAZ_PUBLIC_ORIGIN | أصل HTTPS ثابت مضبوط خادميًا، دون الوثوق بترويسات عميل |
 | الإرسال | لا يتغير أي متغير بمشروع المعاينة | RIKAZ_OUTBOUND_ENABLED=false قبل المطالبة بطوابير الإرسال أثناء القبول |
@@ -26,7 +26,7 @@
 - app-location.nginx.conf.example: مرجع لجزء app الحالي دون HTTP Basic. تبقى لوحتا الإدارة مستقلتين ومحميتين.
 - isolated-smoke.mjs: اختبار تغليف بحاوية بلا شبكة أو مفاتيح حقيقية؛ لا يغني عن قبول Auth/RLS/Storage المعزول.
 - integrations.env.example وsupabase-wati-hook.override.yml.example: إعدادات مستقلة لخدمات VPS وAuth SMS الخاص؛ لا تُطبّق آليًا ولا تحتوي مفاتيح.
-- message-worker.py ووحدتا systemd: عامل localhost بمستخدم مؤقت وLoadCredential وقائمة مؤسسات خادمية. لا يشغل مجرد إضافتها أي مهمة. cloud-message-worker.sql.example مرجع جدولة مستقل للاختبار السحابي، دون تغيير المهام الحالية.
+- message-worker.py ووحدتا systemd: عامل localhost بمستخدم مؤقت وLoadCredential وقائمة مؤسسات خادمية. لا يشغل مجرد إضافتها أي مهمة. cloud-message-worker.sql.example مر��ع جدولة مستقل للاختبار السحابي، دون تغيير المهام الحالية.
 
 لا تطبع ملفات الاعتماد أو docker compose config الموسع، ولا تضع بيانات دخول في التوثيق. SITE_URL والتحويلات وVault والتخزين إعدادات بيئة تُراجع مستقلًا؛ لا تستبدل ملف Supabase الكامل أو تغير مفاتيحه القائمة.
 

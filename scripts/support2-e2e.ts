@@ -88,7 +88,7 @@ try {
     !!stuGet.error && ((stuNotes.data ?? []) as any[]).length === 0 && ((stuInfo.data ?? []) as any[]).length === 0, [iq.error, row, stuGet.error?.message]);
   const st1 = (await get(pr1, T)).data.ticket.status;
   const ansOther = await gua.c.rpc("support_info_answer", { _req: iq.data, _answer: "x" });
-  const ans = await stu.c.rpc("support_info_answer", { _req: iq.data, _answer: "نعم كنت حاضرًا" });
+  const ans = await stu.c.rpc("support_info_answer", { _req: iq.data, _answer: "ن��م كنت حاضرًا" });
   const ans2 = await stu.c.rpc("support_info_answer", { _req: iq.data, _answer: "مرة أخرى" });
   const h = await get(tchA2, T);
   check("9 only the asked person answers, once; the ticket waits internally and returns to in-progress; the handler sees the answer",

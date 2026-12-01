@@ -24,7 +24,7 @@ declare s record; h record; g record; sc numeric; nr int; begin
   sc := _hw_check_score(h, _score, _criteria);
   select * into g from homework_grades where submission_id=_sub for update;
   if g.id is not null then
-    if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أع�� تحميل الصفحة'; end if;
+    if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
     if g.published_at is not null then
       if not _final then raise exception 'الدرجة ظاهرة للطالب؛ لا يمكن إرجاعها لمسودة'; end if;
       insert into homework_grade_history(grade_id, old_score, new_score, old_feedback, new_feedback, reason, actor)

@@ -138,7 +138,7 @@ begin
   if old.id is null then raise exception 'المفتاح غير موجود'; end if;
   perform _api_owner(old.org_id);
   if old.status = 'revoked' then raise exception 'المفتاح ملغى'; end if;
-  if coalesce(_grace_min, -1) not between 0 and 1440 then raise exception 'فترة السماح من 0 إلى 1440 دقيقة'; end if;
+  if coalesce(_grace_min, -1) not between 0 and 1440 then raise exception 'فترة السماح من 0 إلى 1440 دق��قة'; end if;
   if length(btrim(coalesce(_reason, ''))) < 3 then raise exception 'السبب مطلوب'; end if;
   secret := _api_secret('rk_' || old.env || '_');
   update api_keys set prev_hash = case when _grace_min > 0 then old.key_hash end, prev_until = case when _grace_min > 0 then now() + make_interval(mins => _grace_min) end,

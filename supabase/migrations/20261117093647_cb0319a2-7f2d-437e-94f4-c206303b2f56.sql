@@ -118,7 +118,7 @@ declare r sv5_resources; begin r:=private._sv5_res_get(_id); if r.rev is distinc
 
 create or replace function private.sv5_res_new_version(_id uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare r sv5_resources; nid uuid:=gen_random_uuid(); begin r:=private._sv5_res_get(_id);
- if r.status<>'published' or not private._sv5_res_writer(r.org_id,r.school_id) then raise exception 'يُنشأ إصدار جديد من نسخة منشورة فقط ولمن يملك الكتابة في نطاقها'; end if;
+ if r.status<>'published' or not private._sv5_res_writer(r.org_id,r.school_id) then raise exception 'يُنشأ إصدار جديد من نسخة منشو��ة فقط ولمن يملك الكتابة في نطاقها'; end if;
  if exists(select 1 from sv5_resources where series_id=r.series_id and status in ('draft','review')) then raise exception 'يوجد إصدار مفتوح لهذا المورد'; end if;
  insert into sv5_resources(id,org_id,school_id,series_id,version,version_of,kind,title,summary,body,domain,subjects,stages,keywords,source,usage_rights,no_personal_data,created_by,updated_by)
  values(nid,r.org_id,r.school_id,r.series_id,(select max(version)+1 from sv5_resources where series_id=r.series_id),r.id,r.kind,r.title,r.summary,r.body,r.domain,r.subjects,r.stages,r.keywords,r.source,r.usage_rights,false,auth.uid(),auth.uid());

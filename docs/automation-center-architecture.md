@@ -109,7 +109,7 @@
 
 ### 1.9 الصلاحيات والنطاقات
 
-- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفحص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
+- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفح�� `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
 - تفعيل الأقسام لكل منظمة: `org_sections` + `section_enabled(_org,_section)` (الافتراضي مفعّل)، سجل `org_section_log`.
 - المالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
 - الواجهة: `src/components/perm-tree.tsx` (شجرة واحدة لكل محرر).
@@ -333,7 +333,7 @@
 - إبطاء الشاشات عبر triggers → فحص exists مفهرس وإدراج واحد فقط، والمعالجة خارج المعاملة.
 - تجاوز مسارات الاعتماد → قائمة إجراءات مغلقة، والإجراءات الحساسة «اقتراح» فقط.
 - `mt_alerts_tick` يستغرق ~1.1 ثانية — لا يُلحَق المحرك بها.
-- قاعدة الاختبار تحوي ��نظمات اصطناعية كثيرة؛ أرقام الأداء على الإنتاج قد تختلف.
+- قاعدة الاختبار تحوي منظمات اصطناعية كثيرة؛ أرقام الأداء على الإنتاج قد تختلف.
 
 **الاعتماديات**
 - اعتماد هذه الخطة.

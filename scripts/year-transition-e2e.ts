@@ -52,7 +52,7 @@ try {
   const sees = ((await su.c.from("courses").select("id").eq("id", crs)).data ?? []).length === 1;
   check("4 promoted student still sees the current-year course", sees);
   const ne = (await admin.from("enrollments").select("id").eq("student_id", b).eq("year_id", Y2)).data ?? [];
-  check("5 no-section student has no new-year placement yet (غير م��كّن)", ne.length === 0, ne);
+  check("5 no-section student has no new-year placement yet (غير مسكّن)", ne.length === 0, ne);
   const item = (await admin.from("promo_items").select("id").eq("student_id", b).eq("to_year_id", Y2).single()).data!.id;
   const wrong = (await owner.c.from("sections").insert({ school_id: A, year_id: Y2, term_id: await term(Y2), grade_id: g1, name: "ب", capacity: 30 }).select("id").single()).data!.id;
   const pw1 = await owner.c.rpc("promo_place" as never, { _item: item, _section: wrong } as never);
