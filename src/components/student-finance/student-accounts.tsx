@@ -17,7 +17,7 @@ import { StudentFinance } from "./student-finance";
 import { StatementButton } from "./statement";
 import { t as tx, useT } from "@/i18n";
 
-type Acc = { id: string; name: string; nid: string; grade: string; placed: boolean; previous: number; prevCredit: number; tuition: number; transport: number; discount: number; net: number; recorded: number; remaining: number; credit: number; overdue: boolean; exempt: boolean; transportActive: boolean; hasObs: boolean };
+type Acc = { id: string; name: string; nid: string; grade: string; placed: boolean; previous: number; prevCredit: number; tuition: number; transport: number; discount: number; net: number; recorded: number; remaining: number; credit: number; overdue: boolean; exempt: boolean; transportActive: boolean; hasObs: boolean; feesUnset: boolean; graduated: boolean };
 const STATE: Record<string, string> = lazyMap(() => ({ full: tx("sf.338"), partial: tx("sf.296"), unpaid: tx("sf.297"), none: tx("sf.546") }));
 const state = (a: Acc) => (!a.hasObs || a.net === 0 ? "none" : a.remaining === 0 ? "full" : a.recorded > 0 ? "partial" : "unpaid");
 const PAGE = 50;
@@ -32,7 +32,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
   const rows = useMemo<Acc[]>(() => (q.data?.students ?? []).map((s) => {
     const obs = ((s["obligations"] ?? []) as { kind: string; status: string; balance: Balance }[]).filter((o) => o.status !== "void");
     const sum = (k: keyof Balance, kind?: string) => obs.filter((o) => !kind || o.kind === kind).reduce((a, o) => a + num(o.balance[k]), 0);
-    return { id: String(s["id"]), name: String(s["name"]), nid: String(s["national_id"] ?? ""), grade: String(s["grade"] ?? ""), placed: !!s["placed"], previous: num(s["previous"]), prevCredit: num(s["previous_credit"]), tuition: sum("gross", "tuition"), transport: sum("gross", "transport"), discount: sum("discount"), net: sum("net"), recorded: sum("recorded"), remaining: sum("remaining"), credit: sum("credit"), overdue: !!s["overdue"], exempt: !!s["exempt_transport"] || obs.some((o) => o.status === "exempt"), transportActive: !!s["transport_active"], hasObs: obs.length > 0 };
+    return { id: String(s["id"]), name: String(s["name"]), nid: String(s["national_id"] ?? ""), grade: String(s["grade"] ?? ""), placed: !!s["placed"], previous: num(s["previous"]), prevCredit: num(s["previous_credit"]), tuition: sum("gross", "tuition"), transport: sum("gross", "transport"), discount: sum("discount"), net: sum("net"), recorded: sum("recorded"), remaining: sum("remaining"), credit: sum("credit"), overdue: !!s["overdue"], exempt: !!s["exempt_transport"] || obs.some((o) => o.status === "exempt"), transportActive: !!s["transport_active"], hasObs: obs.length > 0, feesUnset: !!s["fees_unset"], graduated: s["student_status"] === "graduated" };
   }), [q.data]);
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -43,7 +43,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
   const H = [tx("sf.000"), tx("sf.124"), tx("sf.547"), tx("sf.052"), tx("sf.071"), tx("sf.116"), tx("sf.056"), tx("sf.004"), tx("sf.080"), tx("sf.006"), tx("sf.084")];
   const picked = sel.size ? shown.filter((r) => sel.has(r.id)) : shown;
   const toggle = (id: string) => setSel((x) => { const n = new Set(x); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const data = picked.map((r) => [r.name, r.grade || (r.placed ? "—" : tx("sf.454")), money(r.previous), money(r.tuition), money(r.transport), money(r.discount), money(r.net), money(r.recorded), money(r.remaining), money(r.credit + r.prevCredit), STATE[state(r)] ?? ""]);
+  const data = picked.map((r) => [r.name, (r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))) + (r.feesUnset && !r.graduated ? " · رسوم العام غير مهيّأة" : ""), money(r.previous), money(r.tuition), money(r.transport), money(r.discount), money(r.net), money(r.recorded), money(r.remaining), money(r.credit + r.prevCredit), STATE[state(r)] ?? ""]);
   const meta = { totals: true, title: mode === "collect" ? tx("sf.217") : tx("sf.214"), filters: [search, st === "due" ? tx("sf.548") : STATE[st] ?? "", flag, sel.size ? tx("sf.t42", { p0: picked.length }) : ""].filter(Boolean) };
   const pageRows = shown.slice(page * PAGE, page * PAGE + PAGE);
   const loadFin = (id: string) => async () => { const { data: d, error } = await db.rpc("sf_get", { _student: id, _year: yearId }); if (error) throw error; return [d as Row]; };
@@ -75,7 +75,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
           <tbody>{pageRows.map((r) => <tr key={r.id} className={"border-t hover:bg-muted/30 " + (sel.has(r.id) ? "bg-primary/5" : "")}>
             <td className="p-2"><input type="checkbox" aria-label={tx("sf.t03", { p0: r.name })} checked={sel.has(r.id)} onChange={() => toggle(r.id)} /></td>
             <td className="sticky right-0 bg-card p-2"><button className="font-semibold text-primary hover:underline" onClick={() => setOpen({ id: r.id, name: r.name, pay: false })}>{r.name}</button>{r.overdue && <span className="ms-2 rounded bg-destructive/10 px-1 text-[11px] text-destructive">{tx("sf.299")}</span>}</td>
-            <td className="p-2 text-xs">{r.grade || (r.placed ? "—" : tx("sf.454"))}</td>
+            <td className="p-2 text-xs">{r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))}{r.feesUnset && !r.graduated && <span className="ms-1 rounded-full bg-warning/15 px-1.5 py-0.5 text-[11px]">رسوم العام غير مهيّأة</span>}</td>
             {[r.previous, r.tuition, r.transport, r.discount, r.net, r.recorded].map((v, i) => <td key={i} className={`p-2 text-end tabular-nums ${i === 0 && v > 0 ? "font-semibold text-destructive" : ""}`}>{money(v)}</td>)}
             <td className={`p-2 text-end font-semibold tabular-nums ${r.remaining > 0 ? "text-destructive" : ""}`}>{money(r.remaining)}</td>
             <td className="p-2 text-end tabular-nums">{money(r.credit + r.prevCredit)}</td>

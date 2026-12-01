@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PeoplePicker, PERSON_ROLE, usePeopleByIds } from "@/components/people-picker";
+import { PeoplePicker, usePeopleByIds } from "@/components/people-picker";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CalendarCheck } from "lucide-react";
@@ -128,51 +128,50 @@ export function OfferedGrades({ org }: { org: string }) { const t = useT();
   </section>;
 }
 
-/** Owner: «صلاحيات الوصول للأعوام السابقة» — grant or block closed years for a person or a role in one school. */
+/** Owner: «صلاحيات الوصول للأعوام السابقة» — per named user, school and closed year: مغلق / عرض فقط / عرض وتعديل (year_access_level, audited). */
+const LEVELS: [string, string][] = [["closed", "مغلق"], ["view", "عرض فقط"], ["edit", "عرض وتعديل"]];
 export function YearAccess({ org }: { org: string }) { const t = useT();
   const qc = useQueryClient();
   const [school, setSchool] = useState("");
   const [years, setYears] = useState<string[]>([]);
-  const [mode, setMode] = useState<"user" | "role">("user");
   const [users, setUsers] = useState<string[]>([]);
-  const [role, setRole] = useState("teacher");
+  const [level, setLevel] = useState("view");
   const schools = useQuery({ queryKey: ["ya-schools", org], queryFn: async () => { const { data, error } = await db.from("schools").select("id,name,kind").eq("org_id", org).order("name"); if (error) throw error; return (data as Row[]).filter((s) => s["kind"] !== "branch"); } });
   const ys = useSchoolYears(school || null);
   const closed = (ys.data ?? []).filter((y) => y["status"] === "closed");
-  const list = useQuery({ queryKey: ["ya-list", school], enabled: !!school, queryFn: async () => { const { data, error } = await db.from("year_access" as never).select("id,year_id,user_id,role,allow,updated_at,academic_years(name)").eq("school_id", school).order("updated_at", { ascending: false }); if (error) throw error; return data as unknown as Row[]; } });
+  const list = useQuery({ queryKey: ["ya-list", school], enabled: !!school, queryFn: async () => { const { data, error } = await db.from("year_access" as never).select("id,year_id,user_id,allow,can_edit,updated_at,academic_years(name)").eq("school_id", school).not("user_id", "is", null).order("updated_at", { ascending: false }); if (error) throw error; return data as unknown as Row[]; } });
   const people = usePeopleByIds({ purpose: "perm", school: school || null, org }, (list.data ?? []).map((r) => r["user_id"]).filter(Boolean) as string[]);
   const nameOf = (id: string) => (people.data as { user_id: string; full_name: string }[] | undefined)?.find((x) => x.user_id === id)?.full_name ?? t("ws25.co.school_years.27");
-  const run = async (yearsArg: string[], user: string | null, r: string | null, allow: boolean | null) => {
-    const { error } = await db.rpc("year_access_set" as never, { _school: school, _years: yearsArg, _user: user, _role: r, _allow: allow } as never);
+  const run = async (yearsArg: string[], user: string, lv: string) => {
+    const { error } = await db.rpc("year_access_level" as never, { _school: school, _years: yearsArg, _user: user, _level: lv } as never);
     if (error) { toast.error(arabicError(error)); return false; }
     void qc.invalidateQueries({ queryKey: ["ya-list", school] }); void qc.invalidateQueries({ queryKey: ["school-years"] }); return true;
   };
-  const submit = async (allow: boolean) => {
+  const submit = async () => {
     if (!years.length) return void toast.error(t("ws25.co.school_years.28"));
-    if (mode === "user" && !users.length) return void toast.error(t("ws25.co.school_years.29"));
+    if (!users.length) return void toast.error(t("ws25.co.school_years.29"));
     let okAll = true;
-    if (mode === "user") { for (const u of users) okAll = (await run(years, u, null, allow)) && okAll; } else okAll = await run(years, null, role, allow);
-    if (okAll) toast.success(allow ? t("ws25.co.school_years.30") : t("ws25.co.school_years.31"));
+    for (const u of users) okAll = (await run(years, u, level)) && okAll;
+    if (okAll) toast.success("حُفظ مستوى الوصول");
   };
+  const lvOf = (r: Row) => (!r["allow"] ? "closed" : r["can_edit"] ? "edit" : "view");
   return <section className="space-y-3 rounded-2xl border bg-card p-4">
-    <div><h2 className="font-bold">{t("ws25.co.school_years.32")}</h2><p className="text-sm text-muted-foreground">{t("ws25.co.school_years.33")}</p></div>
+    <div><h2 className="font-bold">{t("ws25.co.school_years.32")}</h2><p className="text-sm text-muted-foreground">كل عام سابق مغلق افتراضيًا على الجميع عدا مدير النظام. امنح الوصول لمستخدم بعينه في مدرسة وعام محددين.</p></div>
     <select aria-label={t("ws25.co.school_years.34")} className={selectCls("min-w-[12rem]")} value={school} onChange={(e) => { setSchool(e.target.value); setYears([]); }}>
       <option value="">{t("ws25.co.school_years.22")}</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
     {school && <>
       {!closed.length ? <p className="text-sm text-muted-foreground">{t("ws25.co.school_years.35")}</p> :
         <div className="flex flex-wrap gap-2">{closed.map((y) => { const on = years.includes(y["id"]); return <label key={y["id"]} className={"flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm " + (on ? "border-primary bg-primary/5" : "")}><input type="checkbox" checked={on} onChange={() => setYears(on ? years.filter((x) => x !== y["id"]) : [...years, y["id"]])} />{displayAcademicYear(y["name"])}</label>; })}</div>}
-      <div className="flex flex-wrap gap-3 text-sm"><label className="flex items-center gap-1.5"><input type="radio" checked={mode === "user"} onChange={() => setMode("user")} />{t("ws25.co.school_years.27")}</label><label className="flex items-center gap-1.5"><input type="radio" checked={mode === "role"} onChange={() => setMode("role")} />{t("ws25.co.school_years.36")}</label></div>
-      {mode === "user" ? <PeoplePicker purpose="perm" school={school} org={org} value={users} onChange={setUsers} label={t("ws25.co.school_years.37")} /> :
-        <select aria-label={t("ws25.co.school_years.38")} className={selectCls("min-w-[12rem]")} value={role} onChange={(e) => setRole(e.target.value)}>{Object.entries(PERSON_ROLE).filter(([k]) => k !== "org_owner").map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}
-      <div className="flex flex-wrap gap-2"><Button onClick={() => void submit(true)}>{t("ws25.co.school_years.39")}</Button><Button variant="outline" onClick={() => void submit(false)}>{t("ws25.co.school_years.40")}</Button></div>
-      <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-muted-foreground"><th className="p-2 text-start">{t("ws25.co.school_years.23")}</th><th className="p-2 text-start">{t("ws25.co.school_years.41")}</th><th className="p-2 text-start">{t("ws25.co.school_years.42")}</th><th className="p-2 text-start">{t("ws25.co.school_years.43")}</th><th /></tr></thead>
+      <PeoplePicker purpose="perm" school={school} org={org} value={users} onChange={setUsers} label={t("ws25.co.school_years.37")} />
+      <div role="radiogroup" aria-label="مستوى الوصول" className="flex flex-wrap gap-3 text-sm">{LEVELS.map(([k, l]) => <label key={k} className="flex items-center gap-1.5"><input type="radio" name="ya-level" checked={level === k} onChange={() => setLevel(k)} />{l}</label>)}</div>
+      <Button onClick={() => void submit()}>حفظ مستوى الوصول</Button>
+      <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-muted-foreground"><th className="p-2 text-start">{t("ws25.co.school_years.23")}</th><th className="p-2 text-start">{t("ws25.co.school_years.41")}</th><th className="p-2 text-start">{t("ws25.co.school_years.42")}</th><th className="p-2 text-start">{t("ws25.co.school_years.43")}</th></tr></thead>
         <tbody>{(list.data ?? []).map((r) => <tr key={r["id"]} className="border-b">
           <td className="p-2">{displayAcademicYear(r["academic_years"]?.name ?? "")}</td>
-          <td className="p-2">{r["user_id"] ? nameOf(r["user_id"]) : t("ws25.co.school_years.44", { p0: PERSON_ROLE[r["role"]] ?? r["role"] })}</td>
-          <td className="p-2">{r["allow"] ? <span className="text-success">{t("ws25.co.school_years.45")}</span> : <span className="text-destructive">{t("ws25.co.school_years.46")}</span>}</td>
-          <td className="p-2 text-xs text-muted-foreground">{String(r["updated_at"]).slice(0, 10)}</td>
-          <td className="p-2"><Button size="sm" variant="ghost" onClick={() => void run([r["year_id"]], r["user_id"] ?? null, r["role"] ?? null, null)}>{t("ws25.co.school_years.47")}</Button></td></tr>)}
-          {!list.data?.length && <tr><td colSpan={5} className="p-3 text-center text-muted-foreground">{t("ws25.co.school_years.48")}</td></tr>}</tbody></table></div>
+          <td className="p-2">{nameOf(r["user_id"])}</td>
+          <td className="p-2"><select aria-label="مستوى الوصول" className={selectCls()} value={lvOf(r)} onChange={(e) => void run([r["year_id"]], r["user_id"], e.target.value)}>{LEVELS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></td>
+          <td className="p-2 text-xs text-muted-foreground">{String(r["updated_at"]).slice(0, 10)}</td></tr>)}
+          {!list.data?.length && <tr><td colSpan={4} className="p-3 text-center text-muted-foreground">{t("ws25.co.school_years.48")}</td></tr>}</tbody></table></div>
     </>}
   </section>;
 }

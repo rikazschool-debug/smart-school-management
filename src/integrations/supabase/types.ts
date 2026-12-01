@@ -26964,6 +26964,7 @@ export type Database = {
       year_access: {
         Row: {
           allow: boolean
+          can_edit: boolean
           created_at: string
           id: string
           role: Database["public"]["Enums"]["app_role"] | null
@@ -26975,6 +26976,7 @@ export type Database = {
         }
         Insert: {
           allow: boolean
+          can_edit?: boolean
           created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"] | null
@@ -26986,6 +26988,7 @@ export type Database = {
         }
         Update: {
           allow?: boolean
+          can_edit?: boolean
           created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"] | null
@@ -37253,6 +37256,15 @@ export type Database = {
           user_id: string
         }[]
       }
+      year_access_level: {
+        Args: {
+          _level: string
+          _school: string
+          _user: string
+          _years: string[]
+        }
+        Returns: number
+      }
       year_access_set: {
         Args: {
           _allow: boolean
@@ -37264,6 +37276,7 @@ export type Database = {
         Returns: number
       }
       year_allowed: { Args: { _year: string }; Returns: boolean }
+      year_writable: { Args: { _year: string }; Returns: boolean }
     }
     Enums: {
       app_role:

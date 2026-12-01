@@ -72,23 +72,38 @@ try {
   check("12 owner always reaches closed years", await allowed(owner, Y1));
   const bad1 = await t1.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: t1.id, _role: null, _allow: true } as never);
   check("13 teacher cannot grant access", !!(bad1 as any).error);
-  await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: null, _role: "teacher", _allow: true } as never);
-  await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: t2.id, _role: null, _allow: false } as never);
-  check("14 role grant opens the year", await allowed(t1, Y1));
-  check("15 personal block beats the role grant", !(await allowed(t2, Y1)));
+  const lvl = (u: string, y: string, l: string) => owner.c.rpc("year_access_level" as never, { _school: A, _years: [y], _user: u, _level: l } as never);
+  const roleTry = await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: null, _role: "teacher", _allow: true } as never);
+  check("14 role-based grant refused (per-user only)", !!(roleTry as any).error && !(await allowed(t1, Y1)));
+  await lvl(t1.id, Y1, "view");
+  check("15 view grant opens the year for that user only", (await allowed(t1, Y1)) && !(await allowed(t2, Y1)));
   check("16 grant is per year (other year stays hidden)", !(await allowed(t1, Y0)));
-  await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: null, _role: "teacher", _allow: null } as never);
-  check("17 revoking the role grant hides it again on the next request", !(await allowed(t1, Y1)));
   const ya = (await t1.c.from("year_access" as never).select("id")).data ?? [];
   check("18 non-owners cannot read access settings", (ya as any[]).length === 0);
+  await lvl(t1.id, Y1, "closed");
+  check("17 closing hides it again on the next request", !(await allowed(t1, Y1)));
   // server-side: closed-year lists follow the grant (direct table reads, as reports/exports use)
   const secRead = async (u: typeof t1) => ((await u.c.from("sections").select("id").eq("year_id", Y1)).data ?? []).length;
   await admin.from("memberships").update({ role: "principal" }).eq("user_id", t1.id).eq("org_id", org);
   const hidden = await secRead(t1);
-  await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: t1.id, _role: null, _allow: true } as never);
+  await lvl(t1.id, Y1, "view");
   const shown = await secRead(t1);
   check("19a closed-year sections hidden from a principal without grant, shown after grant", hidden === 0 && shown >= 1, { hidden, shown });
-  await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: t1.id, _role: null, _allow: null } as never);
+  const w1 = await t1.c.from("sections").update({ capacity: 31 }).eq("id", s1).select("id");
+  const cap1 = (await admin.from("sections").select("capacity").eq("id", s1).single()).data?.capacity;
+  check("19e view-only refuses saving in the closed year", (!!w1.error || !(w1.data ?? []).length) && cap1 === 30, { e: w1.error, cap1 });
+  await admin.from("memberships").update({ role: "vice_principal" }).eq("user_id", t1.id).eq("org_id", org);
+  await lvl(t1.id, Y1, "edit");
+  const w2 = await t1.c.from("sections").update({ capacity: 32 }).eq("id", s1).select("id");
+  const cap2 = (await admin.from("sections").select("capacity").eq("id", s1).single()).data?.capacity;
+  check("19f view+edit allows saving within own permissions", !w2.error && cap2 === 32, { e: w2.error, cap2 });
+  const w3 = await t2.c.from("sections").update({ capacity: 33 }).eq("id", s1).select("id");
+  check("19g edit grant does not reopen the year for others", (!!w3.error || !(w3.data ?? []).length));
+  await lvl(t1.id, Y1, "view");
+  const w4 = await t1.c.from("sections").update({ capacity: 34 }).eq("id", s1).select("id");
+  const cap4 = (await admin.from("sections").select("capacity").eq("id", s1).single()).data?.capacity;
+  check("19h downgrade to view-only refuses the next save from an open page", cap4 === 32, { e: w4.error, cap4 });
+  await lvl(t1.id, Y1, "closed");
   check("19b revoking hides them again on the next request", (await secRead(t1)) === 0);
   check("19c owner still reads closed-year sections", (await secRead(owner)) >= 1);
   // non-educational branch refuses school data on the server
@@ -96,8 +111,8 @@ try {
   await owner.c.rpc("org_school_set_kind" as never, { _id: Bid, _kind: "branch", _activity: "مستودع" } as never);
   const bs = await owner.c.from("stages").insert({ school_id: Bid, name: "مرحلة" });
   check("19d branch refuses academic structure on the server", !!bs.error, bs.error);
-  const audit = (await admin.from("access_audit").select("id").eq("org_id", org).eq("action", "year_access_set")).data ?? [];
-  check("19 access changes logged", audit.length === 5, audit.length);
+  const audit = (await admin.from("access_audit").select("id").eq("org_id", org).eq("action", "year_access_level")).data ?? [];
+  check("19 access changes logged with the actor", audit.length === 6, audit.length);
 } catch (e) { bad++; console.error(e); }
 finally {
   console.log(`\n${ok} passed, ${bad} failed`);
