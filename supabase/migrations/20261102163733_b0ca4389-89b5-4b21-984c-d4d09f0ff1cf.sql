@@ -336,7 +336,7 @@ declare m adm_meetings; x adm_minutes; c adm_minutes; allowed uuid[]; pr uuid[];
   select * into x from adm_minutes where meeting_id=_meeting and status='draft' for update;
   if x.id is null then
     select * into c from adm_minutes where meeting_id=_meeting and status='confirmed' order by version desc limit 1;
-    if c.id is not null and coalesce(btrim(_d->>'change_note'),'') = '' then raise exception 'المحضر مثبت؛ اكتب سبب الإصدار الجديد أو الملحق'; end if;
+    if c.id is not null and coalesce(btrim(_d->>'change_note'),'') = '' then raise exception 'المحضر مثبت؛ اكت�� سبب الإصدار الجديد أو الملحق'; end if;
     insert into adm_minutes(school_id, meeting_id, version, topics, present, absent, notes, change_note, based_on)
       values (m.school_id, _meeting, coalesce(c.version, 0) + 1, coalesce(_d->'topics','[]'), pr, ab, nullif(btrim(_d->>'notes'),''), nullif(btrim(_d->>'change_note'),''), c.id) returning * into x;
     perform _adm_log(m.school_id, 'meeting', _meeting, case when c.id is null then 'minutes_started' else 'minutes_new_version' end, jsonb_build_object('note', 'إصدار ' || x.version || coalesce(' — ' || nullif(btrim(_d->>'change_note'),''), '')));

@@ -108,7 +108,7 @@ begin
   end if;
   if tg_table_name='hr_leave_moves' then
     if new.request_id is distinct from old.request_id and new.request_id is null and new.days=old.days and new.key=old.key then return new; end if;
-    raise exception 'حرك��ت الرصيد لا تُعدل؛ أضف حركة تسوية';
+    raise exception 'حركات الرصيد لا تُعدل؛ أضف حركة تسوية';
   end if;
   if tg_table_name='hr_leave_policies' then
     if old.effective_to is null and new.effective_to is not null and (new.id, new.type_id, new.school_id, new.version, new.effective_from, new.uses_balance, new.annual_days, new.count_mode, new.max_days, new.allow_negative)

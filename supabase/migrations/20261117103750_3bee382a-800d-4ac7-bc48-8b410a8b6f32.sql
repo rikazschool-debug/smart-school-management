@@ -187,7 +187,7 @@ begin
       {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه."},
       {"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},
       {"key":"place","label":"المكان أو الرابط","type":"text"},
-      {"key":"agenda","label":"جدول الأ��مال","type":"list","required":true},
+      {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
       {"key":"attendees","label":"الحضور","type":"textarea","required":true},
       {"key":"absent","label":"المعتذرون والغائبون","type":"textarea"}]},
     {"title":"مجتمع التعلم","fields":[

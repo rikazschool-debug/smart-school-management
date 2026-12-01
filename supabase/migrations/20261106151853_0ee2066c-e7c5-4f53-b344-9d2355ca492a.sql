@@ -119,7 +119,7 @@ declare t support_tickets; begin
   select * into t from support_tickets where id=_ticket for update;
   if t.id is null or t.scope<>'school' or not support_manager(t) or t.status in ('closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
   if _rev is distinct from t.rev then raise exception 'حُدّثت التذكرة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
-  if _dept is not null and not exists(select 1 from departments d where d.id=_dept and d.school_id=t.school_id) then raise exception 'القسم لا يتبع فرع ��لت��كرة'; end if;
+  if _dept is not null and not exists(select 1 from departments d where d.id=_dept and d.school_id=t.school_id) then raise exception 'القسم لا يتبع فرع التذكرة'; end if;
   if _dept is not distinct from t.department_id then raise exception 'القسم نفسه'; end if;
   update support_tickets set department_id=_dept where id=_ticket;
   perform _support_event(_ticket, 'department', null, null, jsonb_build_object('from', (select name from departments where id=t.department_id), 'to', (select name from departments where id=_dept)));

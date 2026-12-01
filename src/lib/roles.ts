@@ -230,7 +230,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
 
 /** Shared menu label; it does not grant directory access. Teachers keep the teaching-only label. */
 export function teachersLabel(role: Role | "platform_admin"): string {
-  return tl(role === "teacher" ? "الكادر التعليمي" : "��لكادر التعليمي والإداري");
+  return tl(role === "teacher" ? "الكادر التعليمي" : "الكادر التعليمي والإداري");
 }
 /** Principal-level roles see the read-only HR staff directory (mirrors school_staff_directory → is_school_principal). */
 export function seesStaffDirectory(role: Role | "platform_admin"): boolean {

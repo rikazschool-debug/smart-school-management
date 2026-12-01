@@ -15,7 +15,7 @@ begin
     if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'بلا مدرسة'); end if;
     if _kind='leave' then
       select id into ty from hr_leave_types where org_id=_org and is_active and btrim(name)=btrim(coalesce(x->>'type',''));
-      if ty is null then errs := errs || 'نوع الإجازة غير معروف'::text; end if;
+      if ty is null then errs := errs || 'نوع الإجازة غير م��روف'::text; end if;
       begin yr := nullif(x->>'year','')::int; exception when others then yr := null; end;
       if yr is null or yr < 2000 or yr > extract(year from _hr_today())::int + 1 then errs := errs || 'السنة غير صحيحة'::text; end if;
       begin dy := round(nullif(x->>'days','')::numeric,2); exception when others then dy := null; end;

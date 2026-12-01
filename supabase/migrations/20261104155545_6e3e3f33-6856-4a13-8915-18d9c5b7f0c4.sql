@@ -315,7 +315,7 @@ end $$;
 create or replace function public.ev_form_save(_org uuid, _kind text, _role text, _title text, _desc text, _items jsonb, _publish boolean) returns uuid language plpgsql security definer set search_path=public as $$
 declare _id uuid; _v int; i jsonb; codes text[] := '{}';
 begin
-  if not _ev_forms_can(_org,'edit') then raise exception 'تحرير النماذج للمالك أو من مُنح «تحرير النماذج»'; end if;
+  if not _ev_forms_can(_org,'edit') then raise exception 'تحرير النماذج للمالك أو من مُنح ��تح��ير النماذج»'; end if;
   if _publish and not _ev_forms_can(_org,'publish') then raise exception 'نشر النموذج يحتاج صلاحية «نشر إصدار جديد»'; end if;
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;
   if _kind not in ('guardian','monthly') then raise exception 'نوع غير صالح'; end if;

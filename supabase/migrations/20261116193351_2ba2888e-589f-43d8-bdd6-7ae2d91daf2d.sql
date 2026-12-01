@@ -93,7 +93,7 @@ CREATE OR REPLACE FUNCTION public.gt_nom_act(_id uuid,_rev int,_action text,_rea
 DECLARE r gt_nominations; ns text; rs text:=nullif(trim(coalesce(_reason,'')),'');
 BEGIN
  SELECT * INTO r FROM gt_nominations WHERE id=_id FOR UPDATE;
- IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غي�� مصرح' USING ERRCODE='42501'; END IF;
  IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا الترشيح، حدّث الصفحة ثم أعد المحاولة'; END IF;
  ns:=CASE WHEN _action='review' AND r.status='sent' THEN 'review'
   WHEN _action='needs_info' AND r.status IN ('sent','review') THEN 'needs_info'

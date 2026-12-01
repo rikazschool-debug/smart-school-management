@@ -77,7 +77,7 @@ end $$;
 create or replace function public._pc_check_custom(_f jsonb) returns jsonb language plpgsql immutable set search_path=public as $$
 declare x jsonb; o jsonb; out jsonb := '[]'; i int := 0; k text; keys text[] := '{}';
 begin
-  if jsonb_typeof(coalesce(_f,'[]')) <> 'array' then raise exception 'بنية الحقول الإضافية غير صالحة'; end if;
+  if jsonb_typeof(coalesce(_f,'[]')) <> 'array' then raise exception 'بنية الحقول الإضافية غير ��الحة'; end if;
   if jsonb_array_length(coalesce(_f,'[]')) > 20 then raise exception 'الحد الأقصى 20 حقلًا إضافيًا'; end if;
   for x in select * from jsonb_array_elements(coalesce(_f,'[]')) loop
     i := i + 1;
@@ -545,7 +545,7 @@ begin
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
   if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;
   if a.status not in ('disbursed','settling') then raise exception 'العهدة المرحَّل منها ليست مفتوحة'; end if;
-  if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون ��عتمدة أو مفتوحة'; end if;
+  if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(a.id);
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;

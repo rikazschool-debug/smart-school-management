@@ -92,7 +92,7 @@ declare g record; _k text; st record; cid uuid; key text; begin
   if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
   if auth.uid() = g.user_id and auth.uid() <> _staff_user then
     if not _family_ok(_student, _guardian, _staff_user, 'admin') then
-      raise exception 'مراسلة المعلم مباشرة غير متا��ة لولي الأمر؛ تواصل مع إدارة مدرسة الابن أو المرشد الطلابي'; end if;
+      raise exception 'مراسلة المعلم مباشرة غير متاحة لولي الأمر؛ تواصل مع إدارة مدرسة الابن أو المرشد الطلابي'; end if;
     _k := 'admin';
   else
     _k := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
@@ -125,7 +125,7 @@ declare c record; m record; begin
   if c.kind='family' and auth.uid() <> c.staff_user_id and coalesce(c.staff_kind,'teacher') <> 'admin'
      and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, 'admin') then
     return 'مراسلة المعلم مباشرة متوقفة؛ المحادثة للقراءة فقط. تواصل مع إدارة المدرسة أو المرشد الطلابي'; end if;
-  if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
+  if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاق�� التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='student' and coalesce(c.staff_kind,'teacher')='admin' then
     if not _student_admin_ok(c.student_id, c.staff_user_id) then return 'هذه الجهة لم تعد ضمن إدارة مدرسة الطالب الحالية؛ المحادثة للقراءة فقط'; end if;
   elsif c.kind='student' then

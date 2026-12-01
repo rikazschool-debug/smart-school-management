@@ -375,7 +375,7 @@ export const createHrEmployeeLogin = createServerFn({ method: "POST" })
     const { data: allowed } = data.p["school_id"]
       ? await context.supabase.rpc("hr_login_roles" as never, { _org: data.orgId, _school: data.p["school_id"] } as never)
       : await context.supabase.rpc("hr_login_central_roles" as never, { _org: data.orgId } as never);
-    if (!((allowed as string[] | null) ?? []).includes(data.base)) throw new Error("لا يمكنك منح هذا الدور");
+    if (!((allowed as string[] | null) ?? []).includes(data.base)) throw new Error("لا يمكنك منح هذ�� الدور");
     const { data: pre, error: preErr } = await context.supabase.rpc("hr_login_precheck" as never, { _org: data.orgId, _nid: nid, _phone: data.p["phone"] ?? "" } as never);
     if (preErr) throw new Error(preErr.message);
     if (((pre as unknown[]) ?? []).length) return { conflicts: pre as { kind: string; employee_id?: string }[] };

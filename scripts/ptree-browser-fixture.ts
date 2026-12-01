@@ -27,7 +27,7 @@ for (const [k, name] of [["owner", "مالك تجربة الشجرة"], ["teache
 }
 const oc = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false }, global: { fetch: shim(env.VITE_SUPABASE_PUBLISHABLE_KEY) as any } });
 await oc.auth.signInWithPassword({ email: accounts.owner!, password: pw });
-const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة الشجرة", _school_name: "فرع ��لشجرة" })).data;
+const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة الشجرة", _school_name: "فرع الشجرة" })).data;
 const school = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 await admin.from("memberships").insert({ user_id: users[1], org_id: org, school_id: school, role: "teacher" });
 writeFileSync(F, JSON.stringify({ org, school, users, accounts, pw, teacher: users[1] }));
