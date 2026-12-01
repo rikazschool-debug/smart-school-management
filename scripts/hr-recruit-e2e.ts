@@ -41,7 +41,7 @@ try {
   const on = await owner.c.rpc("hr_ext_set", { _org: org, _ext: "recruit", _on: true, _reason: "قرار المالك" }); check("owner switches recruitment on with reason", !on.error, on.error);
 
   // vacancy
-  const V = (await rc.c.rpc("hr_rc_vacancy_save", { _org: org, _p: { school_id: A, job_title: "معلمة رياضيات", subject: "ر��اضيات", stage: "متوسط", seats: 1, reason: "نقص نصاب" } })).data;
+  const V = (await rc.c.rpc("hr_rc_vacancy_save", { _org: org, _p: { school_id: A, job_title: "معلمة رياضيات", subject: "رياضيات", stage: "متوسط", seats: 1, reason: "نقص نصاب" } })).data;
   const vw = await viewer.c.rpc("hr_rc_vacancy_save", { _org: org, _p: { school_id: A, job_title: "x", reason: "xyz" } }); check("view-only cannot create a need", has(vw, "غير مصرح"), vw.error);
   let vs = (await rc.c.rpc("hr_rc_vacancies", { _org: org, _f: {} })).data as any[];
   check("need created with reference, status requested", vs.length === 1 && /^V-\d{4}-0001$/.test(vs[0].ref) && vs[0].status === "requested", vs);

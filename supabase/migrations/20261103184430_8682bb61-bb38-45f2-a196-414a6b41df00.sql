@@ -5,7 +5,7 @@ begin
   select * into e from pc_expenses where id=_id for update;
   if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود' using errcode='42501'; end if;
   if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
-  if e.status not in ('submitted','in_review') then raise exception 'يُعدّل المراجع الفاتورة المرسلة ل��مراجعة فقط'; end if;
+  if e.status not in ('submitted','in_review') then raise exception 'يُعدّل المراجع الفاتورة المرسلة للمراجعة فقط'; end if;
   if e.custody_id is not null then select * into c from pc_custodies where id=e.custody_id for update; end if;
   holder := coalesce(c.holder_id, e.created_by);
   if me in (e.created_by, holder) then raise exception 'لا تعدّل مصروفك بصفة مراجع'; end if;

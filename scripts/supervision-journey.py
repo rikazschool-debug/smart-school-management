@@ -51,7 +51,7 @@ async def main():
         check("principal sees assignment cards", await p.get_by_text("أ. سلمى المشرفة").count() > 0)
         check("delegated principal can add assignment", await p.get_by_role("button", name="إسناد جديد").count() > 0)
         await p.screenshot(path=OUT + "3_principal_assign.png")
-        await p.get_by_role("button", name="مكتبة النماذ��").click(); await p.wait_for_timeout(1500)
+        await p.get_by_role("button", name="مكتبة النماذج").click(); await p.wait_for_timeout(1500)
         await p.get_by_role("button", name="خطة التحسين الإشرافية").first.click(); await p.wait_for_timeout(1000)
         check("form preview shows source and required marks", await p.get_by_text("حدود التحقق").count() > 0 and await p.get_by_label("إلزامي").count() > 0)
         await p.screenshot(path=OUT + "4_form_preview.png"); check("no page errors (principal)", not errs); await c.close()

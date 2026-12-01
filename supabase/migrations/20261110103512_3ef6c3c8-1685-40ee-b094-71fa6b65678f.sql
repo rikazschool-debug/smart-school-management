@@ -11,7 +11,7 @@ begin
   select * into st from students where id=_student;
   if st is null then raise exception 'الطالب غير موجود'; end if;
   if not can_edit_students(st.school_id) then raise exception 'لا تملك صلاحية إدارة الطلاب'; end if;
-  if ph is null and nid is null then raise exception 'أدخل رقم هوية ولي الأمر أو جواله'; end if;
+  if ph is null and nid is null then raise exception 'أدخل رقم هوية ولي الأمر أو جوال��'; end if;
   if coalesce(trim(_name),'')='' then raise exception 'أدخل اسم ولي الأمر'; end if;
   org := school_org(st.school_id);
   if ph is null and nid is not null then

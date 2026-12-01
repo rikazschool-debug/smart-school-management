@@ -221,7 +221,7 @@ begin
   foreach x in array ev loop
     res := _api_event_res(x);
     if res is null then raise exception 'حدث غير معروف: %', x; end if;
-    if k.direction = 'in' or not coalesce((k.scopes->res->>'read')::boolean, false) then raise exception 'المفتاح لا يملك قراءة المورد المرتبط بالحدث %', x; end if;
+    if k.direction = 'in' or not coalesce((k.scopes->res->>'read')::boolean, false) then raise exception 'المفتاح لا يم��ك قراءة المورد المرتبط بالحدث %', x; end if;
   end loop;
   sch := _api_ids(_p->'school_ids');
   if sch is not null and exists (select 1 from unnest(sch) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org and (k.school_ids is null or s.id = any(k.school_ids)))) then raise exception 'مدرسة خارج نطاق المفتاح'; end if;

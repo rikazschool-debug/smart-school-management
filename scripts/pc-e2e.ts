@@ -65,7 +65,7 @@ try {
   const bApr = await aprB.c.rpc("pc_custody_action", { _id: C1, _action: "approve", _rev: g.rev, _reason: null });
   check("3 requester cannot approve; approver of another branch refused (scope)", !!selfApr.error && !!bApr.error, [selfApr.error, bApr.error]);
   // owner as holder cannot approve own
-  const oc = await owner.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: owner.id, _purpose: "عهدة ��لم��لك", _amount: 100, _due: later, _rev: 0, _key: k() });
+  const oc = await owner.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: owner.id, _purpose: "عهدة المالك", _amount: 100, _due: later, _rev: 0, _key: k() });
   let og = await get(owner.c, oc.data); await owner.c.rpc("pc_custody_action", { _id: oc.data, _action: "submit", _rev: og.rev, _reason: null }); og = await get(owner.c, oc.data);
   const oSelf = await owner.c.rpc("pc_custody_action", { _id: oc.data, _action: "approve", _rev: og.rev, _reason: null });
   check("4 owner cannot approve own custody — stays pending", !!oSelf.error && (await get(owner.c, oc.data)).status === "submitted", oSelf.error);

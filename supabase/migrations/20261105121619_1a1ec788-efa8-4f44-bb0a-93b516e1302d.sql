@@ -163,7 +163,7 @@ begin
   select * into a from hr_assets where id=_asset for update; if not found or not _hr_as_ok(a.school_id,'manage') then raise exception 'غير مصرح'; end if;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>a.org_id then raise exception 'الموظف غير موجود'; end if;
   if e.status<>'active' then raise exception 'الموظف غير نشط'; end if;
-  if a.status<>'available' or exists(select 1 from hr_asset_custodies where asset_id=_asset and closed_at is null) then raise exception 'الصنف في عهدة أخرى أو غير ��تاح'; end if;
+  if a.status<>'available' or exists(select 1 from hr_asset_custodies where asset_id=_asset and closed_at is null) then raise exception 'الصنف في عهدة أخرى أو غير متاح'; end if;
   if nullif(btrim(coalesce(_condition,'')),'') is null then raise exception 'حالة الصنف عند التسليم مطلوبة'; end if;
   insert into hr_asset_custodies(org_id,asset_id,employee_id,handed_by,condition_out) values(a.org_id,_asset,_emp,auth.uid(),btrim(_condition)) returning id into nid;
   update hr_assets set status='assigned',updated_at=now() where id=_asset;

@@ -32,7 +32,7 @@ grant execute on function public._ws_sections() to authenticated,service_role;
 
 create function public.perm_catalog() returns jsonb language sql stable security definer set search_path=public as $$
  with b as (select _perm_catalog_pre334() c offset 0)
- select jsonb_set(jsonb_set(c,'{areas}',(c->'areas') || '[{"key":"academic_setup","label":"الإعداد الأكاديمي"},{"key":"course_workspace","label":"المقررات والتكليفات"},{"key":"admin_workspace","label":"التكليفات والطلبات"},{"key":"schedule_workspace","label":"الجدول المدرسي"}]'::jsonb),'{sections}',
+ select jsonb_set(jsonb_set(c,'{areas}',(c->'areas') || '[{"key":"academic_setup","label":"الإعداد الأكاديمي"},{"key":"course_workspace","label":"المقررات والتكليفات"},{"key":"admin_workspace","label":"التكليفات والطلبات"},{"key":"schedule_workspace","label":"الجدول ال��درسي"}]'::jsonb),'{sections}',
  (select jsonb_agg(case when s->>'key' like 'bt\_%' then (s-'base_only'-'locked_reason') || jsonb_build_object('scopes',jsonb_build_array('branch','org'))
  when s->>'key'='school_schedule' then (s-'children') || jsonb_build_object('parent','schedule_workspace') else s end)
  from jsonb_array_elements(c->'sections') s where s->>'key' not in ('academic_setup_info','course_assignments_info','admin_work_info')) || _ws_sections()) from b

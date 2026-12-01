@@ -159,7 +159,7 @@ try {
   await admin.from("au_rules").update({ archived_at: new Date().toISOString() }).eq("id", rk.data);
 
   // ---------- mandatory fee-claim scenario ----------
-  const FR = await start("مطالبة المتأخرات > 2000", "ds.student_accounts", feeDef());
+  const FR = await start("مطالبة الم��أخرات > 2000", "ds.student_accounts", feeDef());
   let mm = await msgs(FR);
   M["msgs1"] = mm.map((m) => [m.recipient_code, m.status, m.template, m.params]);
   const of = (u: string) => mm.filter((m) => m.user_id === u);

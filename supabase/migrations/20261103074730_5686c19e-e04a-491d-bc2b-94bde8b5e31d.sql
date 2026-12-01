@@ -195,7 +195,7 @@ declare t support_tickets; nid uuid; begin
   if _kind not in ('private','team') then raise exception 'نوع غير صالح'; end if;
   if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب الملاحظة'; end if;
   if _kind='private' then
-    if _recipient is null or _recipient=auth.uid() or _recipient=t.requester then raise exception 'اختر مستلم الملا��ظة'; end if;
+    if _recipient is null or _recipient=auth.uid() or _recipient=t.requester then raise exception 'اختر مستلم الملاحظة'; end if;
     if not (_recipient=t.assignee or exists(select 1 from memberships m where m.user_id=_recipient and m.is_active and
       ((t.scope='school' and ((m.org_id=t.org_id and m.role='org_owner') or (m.school_id=t.school_id and m.role='principal')))))
       or (t.scope='platform' and exists(select 1 from platform_admins pa where pa.user_id=_recipient))) then
