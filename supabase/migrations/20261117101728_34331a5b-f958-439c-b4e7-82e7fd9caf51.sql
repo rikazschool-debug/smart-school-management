@@ -29,7 +29,7 @@ begin
     if f ? 'private' and jsonb_typeof(f->'private')<>'boolean' then raise exception 'إعداد الخصوصية غير صالح'; end if;
     w := f->'when';
     if w is not null then
-      if jsonb_typeof(w)<>'object' or not ((w->>'field') = any(keys)) then raise exception 'شرط ظهور «%» يجب أن يعتمد على حقل سابق', f->>'label'; end if;
+      if jsonb_typeof(w)<>'object' or not ((w->>'field') = any(keys)) then raise exception 'ش��ط ظهور «%» يجب أن يعتمد على حقل سابق', f->>'label'; end if;
       if not (w ? 'eq' or (w ? 'in' and jsonb_typeof(w->'in')='array' and jsonb_array_length(w->'in')>0)) then raise exception 'شرط ظهور «%» يحتاج قيمة', f->>'label'; end if;
     end if;
     keys := keys || (f->>'key');

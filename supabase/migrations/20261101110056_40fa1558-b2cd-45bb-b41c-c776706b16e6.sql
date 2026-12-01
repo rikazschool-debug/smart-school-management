@@ -18,7 +18,7 @@ create table public.attendance_policies (
   approver_roles public.app_role[] not null default '{vice_principal,student_affairs}',
   guardian_cancel_until text not null default 'arrived' check (guardian_cancel_until in ('approved','arrived','preparing')),
   notify_arrival boolean not null default true,
-  call_point text not null default 'البوابة الرئيسية',
+  call_point text not null default 'البوابة ال��ئيسية',
   principal_editable text[] not null default '{holidays,extra_days,arrival_open,day_start,day_end,grace_minutes,absence_review_at,notify_arrival,call_point}',
   created_by uuid,
   created_at timestamptz not null default now(),

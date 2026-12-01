@@ -75,7 +75,7 @@ export function studentReadiness(r: { national_id?: string | null; csmart_no?: s
 /** A guardian receives a sign-in code only with an ID and an approved mobile. */
 export function guardianReadiness(r: { national_id?: string | null; phone?: string | null }): string[] {
   const m: string[] = [];
-  if (!r.national_id) m.push("رقم الهوية");
+  if (!r.national_id) m.push("رقم الهو��ة");
   if (!r.phone) m.push("الجوال المعتمد");
   return m;
 }

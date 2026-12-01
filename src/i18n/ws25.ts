@@ -1538,7 +1538,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.programs.56": "تسجيل {name}",
   "ws25.gift.programs.57": "حضور {name}",
   "ws25.gift.programs.58": "إتمام {name}",
-  "ws25.gift.programs.59": "لا طلبة في البرنامج بعد — استخدم «إضافة طلبة».",
+  "ws25.gift.programs.59": "لا طلبة في البرنامج بعد �� استخدم «إضافة طلبة».",
   "ws25.gift.programs.60": "طلبة سجل الرعاية",
   "ws25.gift.programs.61": "صف كامل",
   "ws25.gift.programs.62": "شعبة",
