@@ -65,7 +65,7 @@ export function useT() {
 
 /** t بلا hook للاستعمال خارج المكوّنات (ثوابت داخل دوال، رسائل). لا يعيد الرسم وحده. */
 export const t = (key: string, params?: Params) => translate(key, params);
-/** اسم بديل مطابق لتطبيق الجوال. */
+/** اسم بديل مطابق لتط��يق الجوال. */
 export const tr = t;
 
 /** Literal-key translate: pass the Arabic source string; English comes from the dictionary, Arabic stays as is. Safe where `t` is shadowed. */

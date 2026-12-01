@@ -693,7 +693,7 @@ const ar: Record<string, string> = {
   "ws22.pc.reports.5": "الشهر",
   "ws22.pc.reports.6": "عدد الفواتير",
   "ws22.pc.reports.7": "منها ضريبية",
-  "ws22.pc.reports.8": "��لشخص",
+  "ws22.pc.reports.8": "الشخص",
   "ws22.pc.reports.9": "مفتوحة",
   "ws22.pc.reports.10": "المصروف لها",
   "ws22.pc.reports.11": "المرحّل",

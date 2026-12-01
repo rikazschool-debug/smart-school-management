@@ -143,7 +143,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.hr_docs','renewed','مجدد بعقد مقبول','bool',null,'_hrc_renewed_ok',null,null,'{group}'),
  ('ds.hr_docs','under_review','نسخة جديدة قيد المراجعة','bool',null,'hr_document_versions.status',null,null,'{group}'),
 
- ('ds.admin_tasks','school','المدرس��','uuid',null,'adm_tasks.school_id','schools',null,'{group}'),
+ ('ds.admin_tasks','school','المدرسة','uuid',null,'adm_tasks.school_id','schools',null,'{group}'),
  ('ds.admin_tasks','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),
  ('ds.admin_tasks','department','القسم','uuid',null,'adm_tasks.department_id','departments',null,'{group}'),
  ('ds.admin_tasks','department_name','اسم القسم','text',null,'departments.name',null,null,'{}'),
@@ -162,7 +162,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.admin_tasks','days_left','الأيام المتبقية','number',null,'الاستحقاق - اليوم',null,'days','{agg}'),
  ('ds.admin_tasks','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress',null,null,'{agg}'),
  ('ds.admin_tasks','blocked','متعثر','bool',null,'blocked_at',null,null,'{group}'),
- ('ds.admin_tasks','needs_confirmation','يتطلب تأكيدًا','bool',null,'needs_confirmation',null,null,'{group}'),
+ ('ds.admin_tasks','needs_confirmation','يتطلب تأك��دً��','bool',null,'needs_confirmation',null,null,'{group}'),
  ('ds.admin_tasks','automated','أنشأته الأتمتة','bool',null,'auto_rule_id',null,null,'{group}')
 on conflict (event_code,key) do nothing;
 

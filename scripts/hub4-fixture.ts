@@ -50,7 +50,7 @@ async function mkOrg(who: string, name: string, first: string) {
   const o = (await c.rpc("create_organization", { _org_name: name, _school_name: first })).data as string;
   orgs.push(o); return o;
 }
-const org = await mkOrg("owner", "مجموعة تجربة الفروع ا��أر��عة", "مدرسة الأولى");
+const org = await mkOrg("owner", "مجموعة تجربة الفروع الأربعة", "مدرسة الأولى");
 S.push((await admin.from("schools").select("id").eq("org_id", org).single()).data!.id);
 for (const n of ["مدرسة الثانية", "مدرسة الثالثة", "مدرسة الرابعة"]) S.push((await admin.from("schools").insert({ org_id: org, name: n }).select("id").single()).data!.id);
 S.forEach((s) => tr.addSchool(s)); save();
