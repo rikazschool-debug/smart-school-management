@@ -70,7 +70,7 @@ try {
     { user_id: guardian.id, org_id: org, school_id: A, role: "guardian", is_active: true },
     { user_id: accountant.id, org_id: org, school_id: A, role: "teacher", is_active: true },
   ]).select("id"), "memberships");
-  must(await owner.c.rpc("perm_apply", { _org: org, _user: accountant.id, _changes: { overrides: ["view", "collect", "export"].map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "ا��تبار الأعوام" }), "accountant permission");
+  must(await owner.c.rpc("perm_apply", { _org: org, _user: accountant.id, _changes: { overrides: ["view", "collect", "export"].map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار الأعوام" }), "accountant permission");
   const teacherId = must(await admin.from("teachers").insert({ school_id: A, user_id: teacher.id, full_name: "معلم القبول", status: "active" }).select("id").single(), "teacher").id;
   for (const [who, name, teacherRow] of [[principal, "إداري القبول", null], [teacher, "معلم القبول", teacherId], [accountant, "محاسب القبول", null]] as const) {
     must(await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: name, user_id: who.id, school_id: A, teacher_id: teacherRow, job_title: teacherRow ? "معلم" : "إداري" } }), "HR employee");

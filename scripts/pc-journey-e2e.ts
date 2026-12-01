@@ -52,7 +52,7 @@ try {
   check("1 principal's approved need goes straight to the officer", ng2?.status === "in_progress" && ng2.assigned_to === off.id && (await notes(off.id, "%need%")) >= 1, ng2?.status);
 
   // custody 5000 for the officer, disbursed
-  const cs = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة الفصل", _amount: 5000, _due: later, _rev: 0, _key: k() });
+  const cs = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة ��لفصل", _amount: 5000, _due: later, _rev: 0, _key: k() });
   const C = cs.data as string;
   await off.c.rpc("pc_custody_action", { _id: C, _action: "submit", _rev: (await cget(off.c, C)).rev, _reason: null });
   await apr.c.rpc("pc_custody_action", { _id: C, _action: "approve", _rev: (await cget(apr.c, C)).rev, _reason: null });

@@ -122,7 +122,7 @@ try {
     !s1.error && !!dupT.error && !!dupS.error && !!brk.error && !!noAsg.error && !!noLab.error && !!wrongRoom.error && !!thu7.error,
     [s1.error?.message, dupT.error?.message, dupS.error?.message, brk.error?.message, noAsg.error?.message, noLab.error?.message, wrongRoom.error?.message, thu7.error?.message]);
   // real-time overlap even with a different period row
-  const odd = await ins("periods", { sort_order: 30, name: "حصة متداخلة", start_time: "07:30", end_time: "08:10", kind: "lesson", days: [0] });
+  const odd = await ins("periods", { sort_order: 30, name: "حصة متداخل��", start_time: "07:30", end_time: "08:10", kind: "lesson", days: [0] });
   const ov = await slot(c1, 0, odd); // t1 already 07:00-07:45 Sunday
   check("11b real clock overlap (different period, overlapping time) refused", !!ov.error && /تعارض/.test(ov.error.message), ov.error?.message);
   await admin.from("periods").delete().eq("id", odd.id);

@@ -147,7 +147,7 @@ try {
   check("retry allowed only for isolated jobs", !!(await call(owner, "au_job_retry", { _id: jobs.find((j) => j.status === "done" && j.id !== dj)!.id })).error && !(await call(owner, "au_job_retry", { _id: dj })).error);
   await tick();
   check("retried job re-checked by the engine, no duplicate delivery", ((await admin.from("notifications").select("id").eq("user_id", pr.id).like("dedupe_key", "au:%").neq("title", "تكليف جديد")).data ?? []).length === 2);
-  await call(owner, "au_set_kill", { _org: org, _on: true, _reason: "اختبار" });
+  await call(owner, "au_set_kill", { _org: org, _on: true, _reason: "اختب��ر" });
   const dk = (await call(owner, "au_dashboard", { _org: org })).data;
   check("dashboard shows the emergency stop", dk.engine.kill === true);
   await call(owner, "au_set_kill", { _org: org, _on: false, _reason: null });

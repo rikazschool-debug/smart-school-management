@@ -54,7 +54,7 @@ try {
   const hist = php({ settings, meta: {}, insert: { ID: 900, post_type: "almalki_registration", post_status: "publish", post_date_gmt: "2025-01-01 00:00:00" } });
   check("2 historical post is not sent automatically", hist.hooked === "", hist);
   // new post through the real hook → shutdown send → success with Rikaz ref
-  const r1 = php({ settings, meta: meta(101, { s: "طالب الموقع الأول", p: "0551112223", sc: "قناديل الشرق" }), insert: { ID: 101, post_type: "almalki_registration", post_status: "publish", post_date_gmt: new Date().toISOString().slice(0, 19).replace("T", " ") } });
+  const r1 = php({ settings, meta: meta(101, { s: "طالب الموقع الأول", p: "0551112223", sc: "قن��ديل الشرق" }), insert: { ID: 101, post_type: "almalki_registration", post_status: "publish", post_date_gmt: new Date().toISOString().slice(0, 19).replace("T", " ") } });
   const app1 = (await admin.from("ad_applications").select("*").eq("source_key", `wp:${src.id}:101`).single()).data;
   check("3 saved post → queued → sent: success with ref, mapped branch, default assignee, stage kept, grade/IP not invented", r1.meta?.[101]?._rikaz_status === "success" && r1.meta[101]._rikaz_ref === app1?.ref && app1?.school_id === A && app1?.assignee === off.id && app1?.stage === "الابتدائي" && app1?.grade === null && app1?.year_label === "1448" && !JSON.stringify(app1).includes("1.2.3.4"), [r1.meta?.[101], app1]);
   // staff works the request; resend must not reset it
