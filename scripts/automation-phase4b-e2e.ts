@@ -132,7 +132,7 @@ try {
     await tick(); await tick();
     const a1 = check("payment cancelled: accountant (finance permission) notified once", once(await notes(acc.id, "أُلغيت دفعة")));
     const a2 = check("payment cancelled: principal without finance permission not notified and the skip is logged",
-      (await notes(pr.id, "أُلغيت دفعة-مدير")).length === 0 && (await skips(rp)).some((s) => s.reason === "not_allowed:principal"), await skips(rp));
+      (await notes(pr.id, "أُلغيت دف��ة-مدير")).length === 0 && (await skips(rp)).some((s) => s.reason === "not_allowed:principal"), await skips(rp));
     if (a1 && a2) passedEvents.push("fin.payment.cancelled");
     if (check("adjustment: condition on operation type → only the manual edit", once(await notes(acc.id, "تعديل خصم يدوي")))) passedEvents.push("fin.discount.applied");
     const own = ((await admin.from("notifications").select("dedupe_key").eq("user_id", owner.id).like("dedupe_key", "sf_adm:%")).data ?? []).length;

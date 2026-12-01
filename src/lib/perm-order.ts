@@ -20,7 +20,7 @@ export const PERM_GROUPS: { key: string; label: string; sections: string[] }[] =
 ];
 const OTHER = { key: "g_other", label: "أقسام أخرى" };
 
-/** Regroup a server catalog in menu order; unknown new sections are never dropped (they go to «أق��ام أخرى»). */
+/** Regroup a server catalog in menu order; unknown new sections are never dropped (they go to «أقسام أخرى»). */
 export function menuOrderedCatalog(c: PermCatalog): PermCatalog {
   const pos = new Map<string, [string, number]>();
   PERM_GROUPS.forEach((g) => g.sections.forEach((k, i) => pos.set(k, [g.key, i])));

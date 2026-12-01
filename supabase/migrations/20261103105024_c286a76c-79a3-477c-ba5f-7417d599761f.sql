@@ -460,7 +460,7 @@ declare me uuid := auth.uid(); r pc_requests; c pc_custodies; mid uuid;
 begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
   select * into r from pc_requests where id=_id for update;
-  if r.id is null or r.kind <> 'topup' then raise exception 'ا��طلب غير موجود'; end if;
+  if r.id is null or r.kind <> 'topup' then raise exception 'الطلب غير موجود'; end if;
   select * into c from pc_custodies where id=r.custody_id for update;
   if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف تعزيز لنفسك'; end if;
@@ -590,7 +590,7 @@ begin
   select * into c from pc_custodies where id=_id for update;
   if c.id is null or not section_enabled(c.org_id, 'finance') or not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'الإغلاق لمعتمد مخوّل' using errcode='42501'; end if;
   if me in (c.holder_id, c.created_by) then raise exception 'لا تغلق عهدتك أو عهدة طلبتها؛ تبقى بانتظار معتمد آخر'; end if;
-  if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
+  if c.rev <> _rev then raise exception 'تغيّر ال��جل؛ حدّث الصفحة'; end if;
   if c.status <> 'settling' then raise exception 'الإغلاق لعهدة تحت التسوية فقط'; end if;
   chk := _pc_settle_check(_id);
   if not (chk->>'ok')::boolean then
@@ -756,7 +756,7 @@ create or replace function public.pc_settings_save(_org uuid, _vat_rate numeric,
 returns void language plpgsql security definer set search_path=public as $$
 declare s pc_settings;
 begin
-  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is distinct from 'org' then raise exception 'إعدادات القسم لمن يملك صلاحية الإعدادات على المؤسسة' using errcode='42501'; end if;
+  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is distinct from 'org' then raise exception 'إعدادات القسم لمن يملك صلاحية الإعدادات ع��ى المؤسسة' using errcode='42501'; end if;
   s := _pc_settings(_org);
   if s.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _vat_rate is null or _vat_rate < 0 or _vat_rate > 100 then raise exception 'نسبة الضريبة غير صالحة'; end if;

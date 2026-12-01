@@ -37,7 +37,7 @@ export function ConfirmHost() {
             {req.input.long
               ? <textarea autoFocus aria-label={req.input.label} className="min-h-24 w-full rounded-md border bg-background p-2 text-sm" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
               : <Input autoFocus aria-label={req.input.label} value={text} onChange={(e) => setText(e.target.value)} maxLength={500} />}
-            {req.input.required && <p className="text-xs text-muted-foreground">{tl("ثلاثة أحرف على الأقل.")}</p>}
+            {req.input.required && <p className="text-xs text-muted-foreground">{tl("ثلاثة أحرف ��لى الأقل.")}</p>}
           </div>
         )}
         <AlertDialogFooter className="gap-2 sm:gap-2">

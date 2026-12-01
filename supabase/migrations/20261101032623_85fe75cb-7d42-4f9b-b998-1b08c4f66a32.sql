@@ -653,7 +653,7 @@ create or replace function public.leave_group(_conv uuid) returns void language 
 declare c record; m record; begin
   select * into c from conversations where id=_conv for update;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
-  if c is null or c.kind<>'group' or m is null then raise exception 'لست ��ضوًا في هذه المجموعة'; end if;
+  if c is null or c.kind<>'group' or m is null then raise exception 'لست عضوًا في هذه المجموعة'; end if;
   if m.role='owner' then raise exception 'انقل الملكية قبل المغادرة'; end if;
   if m.source='derived' then raise exception 'عضويتك مشتقة من القسم؛ يمكنك كتم المجموعة بدل مغادرتها'; end if;
   update conversation_members set left_at=now(), left_reason='غادر', updated_at=now() where id=m.id;

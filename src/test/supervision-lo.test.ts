@@ -14,7 +14,7 @@ describe("learning outcomes import mapping", () => {
     expect(mapProblems(["national_id", "score"])).toEqual([]);
   });
   it("keeps spreadsheet row numbers, drops blank rows and leaves empty scores empty (not zero)", () => {
-    const rows = buildRows([["رقم الهوية", "��لدرجة", "q1"], ["1001", "12", "ب"], ["", "", ""], ["1002", "", ""]], 0, ["national_id", "score", "item:q1"]);
+    const rows = buildRows([["رقم الهوية", "الدرجة", "q1"], ["1001", "12", "ب"], ["", "", ""], ["1002", "", ""]], 0, ["national_id", "score", "item:q1"]);
     expect(rows).toEqual([{ row: 2, national_id: "1001", score: "12", items: { q1: "ب" } }, { row: 4, national_id: "1002" }]);
   });
 });

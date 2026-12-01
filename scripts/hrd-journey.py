@@ -51,7 +51,7 @@ async def main():
         url = r.url
         c = await login(br, "t2", 390, 1500)
         await c.goto(url); await c.wait_for_timeout(3500); await c.screenshot(path=SH + "5_colleague.png")
-        check("10 colleague opening the direct link sees no document", await c.get_by_text("الصورة غير واضحة").count() == 0 and await c.get_by_role("region", name="تفاصيل المستند").count() == 0)
+        check("10 colleague opening the direct link sees no document", await c.get_by_text("��لصورة غير واضحة").count() == 0 and await c.get_by_role("region", name="تفاصيل المستند").count() == 0)
         await br.close()
     print(f"\n{ok} passed, {bad} failed")
 asyncio.run(main())

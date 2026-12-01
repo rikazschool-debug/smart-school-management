@@ -194,7 +194,7 @@ end $$;
 
 create or replace function public.evt_tpl_save(_org uuid, _school uuid, _kind text, _rev integer, _body jsonb) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare t evt_tpls; clean jsonb; prev jsonb; begin
-  if _kind not in ('trip','general','course','apply') then raise exception 'نموذج غير معروف'; end if;
+  if _kind not in ('trip','general','course','apply') then raise exception 'نموذج غ��ر معروف'; end if;
   if _school is not null and school_org(_school) is distinct from _org then raise exception 'مدرسة خارج المؤسسة'; end if;
   if not _evt_tpl_can(_org, _school, 'edit') then raise exception 'ليست لديك صلاحية تعديل هذا النموذج' using errcode='42501'; end if;
   clean := _evt_tpl_clean(_kind, _body);
