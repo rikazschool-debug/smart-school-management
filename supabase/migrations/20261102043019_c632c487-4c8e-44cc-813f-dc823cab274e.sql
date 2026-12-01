@@ -73,7 +73,7 @@ revoke execute on function public.att_tick_status(uuid) from public, anon;
 create or replace function public.att_search_students(_school uuid, _q text) returns table(id uuid, full_name text, code text, section text) language plpgsql stable security definer set search_path=public as $$
 declare q text := trim(coalesce(_q,''));
 begin
-  if not public.att_gate(_school) then raise exception 'غير مصرح'; end if;
+  if not public.att_gate(_school) then raise exception 'غير م��رح'; end if;
   if length(q) < 2 then return; end if;
   return query select st.id, st.full_name, left(st.id::text, 8), public._att_section(st.id)
     from students st where st.school_id=_school and st.status='active'

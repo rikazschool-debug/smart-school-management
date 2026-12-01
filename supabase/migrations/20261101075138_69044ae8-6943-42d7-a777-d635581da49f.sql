@@ -55,7 +55,7 @@ declare h record; c record; nid uuid; begin
   select * into h from homework where id=_id;
   if h is null or not hw_staff(_id) or not is_course_teacher(h.course_id) then raise exception 'نسخ القالب لمعلم المقرر المصدر فقط'; end if;
   select * into c from courses where id=_course;
-  if c is null or not is_course_teacher(c.id) then raise exception 'ل�� تملك تكليفًا ساريًا على المقرر الهدف'; end if;
+  if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على المقرر الهدف'; end if;
   if _hw_year_archived(c.year_id) then raise exception 'العام الهدف مؤرشف'; end if;
   if _due_at is null or _available_from is null then raise exception 'حدد موعد الإتاحة والتسليم الجديدين'; end if;
   if _due_at <= _available_from then raise exception 'موعد التسليم يجب أن يكون بعد الإتاحة'; end if;

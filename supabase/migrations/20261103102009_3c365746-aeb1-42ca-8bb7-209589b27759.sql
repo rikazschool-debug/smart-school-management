@@ -480,7 +480,7 @@ begin
     if e.invoice_no is not null and e.corrects_id is null and exists(select 1 from pc_expenses x where x.org_id=e.org_id and x.status='approved' and x.corrects_id is null and x.id<>e.id
          and lower(btrim(x.supplier))=lower(btrim(e.supplier)) and lower(btrim(x.invoice_no))=lower(btrim(e.invoice_no))) then raise exception 'فاتورة مكررة: الرقم نفسه لهذا المورد معتمد مسبقًا'; end if;
     if c.id is not null then
-      if c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفت��حة'; end if;
+      if c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة'; end if;
       select * into b from _pc_bal(c.id, _id);
       if e.total > b.book - b.pending then raise exception 'المبلغ يتجاوز الرصيد المتاح (% ريال)', b.book - b.pending; end if;
       insert into pc_moves(org_id, custody_id, kind, amount, ref, expense_id, doc_date, note, actor)

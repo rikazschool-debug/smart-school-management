@@ -163,7 +163,7 @@ const D = iso(SUNDAY); // Sunday, never before today
 const D2 = iso(plus(SUNDAY, 7));
 await ins("school_day_settings", { study_days: [0, 1, 2, 3, 4] });
 const p1 = await ins("periods", { sort_order: 1, name: "الحصة الأولى", start_time: "07:00", end_time: "07:45" });
-const p2 = await ins("periods", { sort_order: 2, name: "الحصة الثانية", start_time: "07:50", end_time: "08:35" });
+const p2 = await ins("periods", { sort_order: 2, name: "الح��ة الثانية", start_time: "07:50", end_time: "08:35" });
 const brk = await ins("periods", { sort_order: 3, name: "الفسحة", start_time: "08:35", end_time: "09:00", kind: "break" });
 const room1 = await ins("rooms", { name: "قاعة 1" });
 const tch2 = await ins("teachers", { full_name: "أ. سالم" });

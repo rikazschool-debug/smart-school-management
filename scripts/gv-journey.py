@@ -1,5 +1,5 @@
 # Guardian visits journey (needs: bun scripts/gv-fixture.ts setup and gv-e2e.ts for settings). Guardian on phone requests a visit,
-# principal confirms with a host on desktop, guardian sees it in «تقويمي», reception records arrival when the visit is today.
+# principal confirms with a host on desktop, guardian sees it in «تقوي��ي», reception records arrival when the visit is today.
 # Usage: python3 scripts/gv-journey.py [base_url]
 import asyncio, json, sys
 from playwright.async_api import async_playwright

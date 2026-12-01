@@ -1,4 +1,4 @@
-with b as (select id, org_id from schools where name='مدارس الضاحية الأهلية لل��نات' limit 1),
+with b as (select id, org_id from schools where name='مدارس الضاحية الأهلية للبنات' limit 1),
 mv as (
   select distinct m.id, m.school_id old_school from memberships m
   join hr_employees e on e.user_id=m.user_id

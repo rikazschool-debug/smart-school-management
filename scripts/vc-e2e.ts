@@ -95,7 +95,7 @@ try {
   // 9 cancel rules + end
   const cLive = await pr.c.rpc("vc_cancel", { _id: V, _reason: "إلغاء" });
   const cSt = await s1.c.rpc("vc_cancel", { _id: V2, _reason: "إلغاء" });
-  const cPr = await pr.c.rpc("vc_cancel", { _id: V2, _reason: "��رف طارئ" });
+  const cPr = await pr.c.rpc("vc_cancel", { _id: V2, _reason: "ظرف طارئ" });
   const nx = (await admin.from("notifications").select("id").eq("user_id", s1.id).eq("dedupe_key", `vc-x:${V2}`)).data!.length;
   const end = await t1.c.rpc("adm_live_host", { _id: V, _action: "end", _user: null });
   const after = await s1.c.rpc("adm_live_join", { _id: V, _kind: "join" });
