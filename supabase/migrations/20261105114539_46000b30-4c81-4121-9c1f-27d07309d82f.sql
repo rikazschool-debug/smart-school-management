@@ -1,6 +1,6 @@
 create or replace function public.hr_ext_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not (is_org_owner(_org) or exists(select 1 from memberships m where m.org_id=_org and m.user_id=auth.uid())) then raise exception 'غير مصرح'; end if;
+  if not (is_org_owner(_org) or exists(select 1 from memberships m where m.org_id=_org and m.user_id=auth.uid())) then raise exception 'غ��ر مصرح'; end if;
   return jsonb_build_object('owner', is_org_owner(_org), 'hr', section_enabled(_org,'hr'),
     'items', (select jsonb_agg(jsonb_build_object('ext',x,'enabled',coalesce(s.enabled,false),'reason',s.reason,'by',_hr_name(s.by_user),'at',s.at) order by x)
       from unnest(array['recruit','performance','insurance','housing']) x left join hr_ext_settings s on s.org_id=_org and s.ext=x),

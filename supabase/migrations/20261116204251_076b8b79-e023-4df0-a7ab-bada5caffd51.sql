@@ -266,7 +266,7 @@ begin
   if _id is not null then
     select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد غير موجود'; end if;
     _school := a.school_id; _sup := a.supervisor_id;
-    if a.rev<>_rev then raise exception 'تغيّر هذا الإسناد من مستخدم آخر؛ أعد ت��ميله'; end if;
+    if a.rev<>_rev then raise exception 'تغيّر هذا الإسناد من مستخدم آخر؛ أعد تحميله'; end if;
     if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد المنتهي لا يُعدَّل'; end if;
     if a.starts_at<=now() and _st is distinct from a.starts_at then raise exception 'لا تتغير بداية إسناد بدأ'; end if;
   end if;
@@ -328,7 +328,7 @@ end $$;
 create or replace function public.sv_asg_events(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare a sv_assignments;
 begin
-  select * into a from sv_assignments where id=_id; if not found then raise exception 'الإسناد غير موجود'; end if;
+  select * into a from sv_assignments where id=_id; if not found then raise exception 'الإسن��د غير موجود'; end if;
   if not (is_org_owner(a.org_id) or private._sv_principal(a.school_id) or a.supervisor_id=auth.uid()) then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('action', e.action, 'actor', private._sv_name(e.actor), 'at', e.at, 'details', e.details) order by e.at desc) from sv_events e where e.entity='assignment' and e.entity_id=_id),'[]');
 end $$;

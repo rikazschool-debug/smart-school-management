@@ -37,7 +37,7 @@ export function usePeopleByIds(scope: Scope, ids: string[]) {
 /**
  * One people picker for groups, tasks, duties and meetings. Search matches the first letters of any word in the name over
  * the whole authorized pool (server-side), with filters by category (role), department and branch. Choosing a category
- * only narrows the list — nobody is selected until the user ticks them. Each person appears once even with several roles.
+ * only narrows the list �� nobody is selected until the user ticks them. Each person appears once even with several roles.
  */
 export function PeoplePicker({ purpose, school, org, post, value, onChange, single, exclude = [], label = tl("الأشخاص"), showBranch, compact }: Scope & {
   value: string[]; onChange: (v: string[]) => void; single?: boolean; exclude?: string[]; label?: string; showBranch?: boolean; compact?: boolean;

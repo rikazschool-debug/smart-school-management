@@ -118,7 +118,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                                . "عزيزي/عزيزتي {$parent_name}،\n\n"
                                . "تم استلام طلب تسجيل {$student_name} في {$school} بنجاح.\n"
                                . "سيتواصل معك فريقنا في أقرب وقت.\n\n"
-                               . "مجموعة المالكي التعليمية\n" . home_url();
+                               . "مجموعة الم��لكي التعليمية\n" . home_url();
                     wp_mail( $email, $c_subject, $c_message, array( 'Content-Type: text/plain; charset=UTF-8' ) );
                 }
 
@@ -135,7 +135,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 if ( ! empty( $notes ) ) {
                     $wa_text .= "\u{1F4DD} *ملاحظات:* {$notes}\n";
                 }
-                $wa_text .= "\n_تم الإرسال تلق��ئياً عبر موقع مجموعة المالكي التعليمية_";
+                $wa_text .= "\n_تم الإرسال تلقائياً عبر موقع مجموعة المالكي التعليمية_";
                 $wa_url   = 'https://wa.me/' . ALMALKI_WA_NUMBER . '?text=' . rawurlencode( $wa_text );
 
                 $success = true;
@@ -376,7 +376,7 @@ $post_school = $_POST['school'] ?? '';
           </div>
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <?php foreach([
-              'اجتياز الطالب لاختبارات القبول والمقابلة الشخصية.',
+              'اجتياز الطالب لاختبارات القبول و��لمقابلة الشخصية.',
               'توفر مقاعد شاغرة في المرحلة أو الصف المطلوب.',
               'الالتزام بسداد الرسوم الدراسية وفق الجداول المحددة.',
               'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح.',

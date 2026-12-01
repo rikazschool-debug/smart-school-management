@@ -17,7 +17,7 @@
 | المدارس | إدارة المدرسة | المناوبات | مواقع المناوبة (`duty_posts`) | `/api/public/v1/duty_posts` | قراءة | `id` `school_id` `name` `kind` `days` `start_time` `end_time` `required` `active` `updated_at` | school_admin |  |
 | المدارس | إدارة المدرسة | المناوبات | جداول المناوبة المنشورة (`duty_rosters`) | `/api/public/v1/duty_rosters` | قراءة | `id` `school_id` `week_start` `version` `effective_from` `status` `published_at` `updated_at` | school_admin | الجداول المنشورة والمؤرشفة فقط؛ المسودات وتقرير التوزيع لا تظهر |
 | المدارس | إدارة المدرسة | المناوبات | تكليفات المناوبة (`duty_assignments`) | `/api/public/v1/duty_assignments` | قراءة | `id` `school_id` `roster_id` `post_id` `date` `start_time` `end_time` ●`user_id` `status` `source` `exec_status` `updated_at` | school_admin | تكليفات الجداول المنشورة فقط؛ أسباب الإلغاء وملاحظات التنفيذ لا تظهر |
-| المدارس | إدارة المدرسة | الاجتماعات | الاجتماعات المدرسية (`admin_meetings`) | `/api/public/v1/admin_meetings` | قراءة | `id` `school_id` `title` `purpose` `starts_at` `duration_min` `location` `mode` `status` `agenda` ●`link` `updated_at` | school_admin | الاجتماعات المقيدة واجتماعات الفصول الافتراضية لا تظهر |
+| المدارس | إدارة المدر��ة | الاجتماعات | الاجتماعات المدرسية (`admin_meetings`) | `/api/public/v1/admin_meetings` | قراءة | `id` `school_id` `title` `purpose` `starts_at` `duration_min` `location` `mode` `status` `agenda` ●`link` `updated_at` | school_admin | الاجتماعات المقيدة واجتماعات الفصول الافتراضية لا تظهر |
 | المدارس | إدارة المدرسة | الاجتماعات | قرارات الاجتماعات (`admin_decisions`) | `/api/public/v1/admin_decisions` | قراءة | `id` `school_id` `meeting_id` `body` `priority` `due_date` `task_id` `created_at` | school_admin |  |
 | المدارس | إدارة المدرسة | الخريطة المدرسية | المباني (`school_buildings`) | `/api/public/v1/school_buildings` | قراءة | `id` `school_id` `name` `floors` `has_basement` `notes` `updated_at` | — |  |
 | المدارس | إدارة المدرسة | الخريطة المدرسية | المرافق والقاعات (`school_rooms`) | `/api/public/v1/school_rooms` | قراءة | `id` `school_id` `building_id` `category` `name` `code` `floor` `capacity` `area` `status` `equipment` `resp_title` ●`resp_phone` `updated_at` | — |  |
@@ -131,7 +131,7 @@
 | رعاية الموهوبين (`gifted_care`) | مغطى جزئيًا | برامج رعاية الموهوبين — محجوب: الترشيحات والمشاركون والخطط والأعمال والملاحظات |
 | المشتريات والعهد المالية (`procurement`) | مغطى | طلبات المشتريات والعهد، فواتير المصروفات، العهد المالية |
 | المستخدمون والصلاحيات (`_owner_users`) | مستبعد | المستخدمون والصلاحيات لا تُتاح؛ لا إنشاء حسابات أو رفع صلاحيات عبر API |
-| الفصول الرقمية (`bt_classroom`) | مغطى جزئيًا | الفصول الرقمية — محج��ب: المنشورات والمواد والمحادثات والتفاعلات |
+| الفصول الرقمية (`bt_classroom`) | مغطى جزئيًا | الفصول الرقمية — محجوب: المنشورات والمواد والمحادثات والتفاعلات |
 | المقررات (`course_setup`) | مغطى | المقررات |
 | جداول المناوبة (`duty_rosters`) | مغطى جزئيًا | جداول المناوبة المنشورة، تكليفات المناوبة — محجوب: المسودات وتقرير التوزيع وأسباب الإلغاء وملاحظات التنفيذ والمناوبات السريعة |
 | العقود والتعويض (`hr_contracts`) | مستبعد | عقود ورواتب فردية سرية |
@@ -146,7 +146,7 @@
 | اليوم الدراسي والحصص والفسح (`schedule_day`) | مغطى | حصص الانتظار |
 | الفروع ولوحة المدرسة (`branches_info`) | مغطى | المدارس والفروع |
 | ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | مستبعد | إعدادات داخلية |
-| الحضور والانصراف (`hr_attendance`) | مغطى | حضور الموظفين، الإجازات الرسمية |
+| الحضور و��لانصراف (`hr_attendance`) | مغطى | حضور الموظفين، الإجازات الرسمية |
 | أولياء الأمور والطلاب (`people_family`) | مغطى | بيانات الطلاب، بيانات أولياء الأمور، التسكين في الشعب |
 | الملف الشخصي والإشعارات (`personal_info`) | مستبعد | بيانات شخصية لصاحب الحساب |
 | الفصول الدراسية (`academic_terms`) | مغطى | الفصول الدراسية |

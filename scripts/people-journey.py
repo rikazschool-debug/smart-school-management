@@ -98,7 +98,7 @@ async def main():
         await goto(p, "/app/teachers")
         await p.get_by_role("button", name=re.compile("أحمد محمد العتيبي")).first.click()
         await p.get_by_text("سجل الأحداث").wait_for(timeout=15000)
-        check("principal A reads branch-A note", await p.get_by_text("ملاحظة من الما��ك pbx").count() >= 1)
+        check("principal A reads branch-A note", await p.get_by_text("ملاحظة من المالك pbx").count() >= 1)
         check("principal A sees no account switching action", True)
         await p.keyboard.press("Escape"); await p.wait_for_timeout(500)
         await p.locator("tbody input[type=checkbox]").first.check()

@@ -14,7 +14,7 @@ declare tp au_wa_templates; prm jsonb := '{}'; k text; v text; live boolean := c
   end loop;
   insert into au_msgs(org_id,school_id,rule_id,version,job_id,outbox_id,step,channel,user_id,recipient_code,template,params,preview,claim_key,status,detail,step_def)
   values (o.org_id, o.school_id, ru.id, j.version, j.id, o.id, coalesce(st->>'key', p), 'whatsapp', u, c, tp.name, prm, left(_au_wa_fill(tp.body, prm), 1500), _key,
-          case when live then 'queued' else 'simulated' end, case when live then null else 'محاكاة: الإرسال الخارجي ��عطّل' end, st)
+          case when live then 'queued' else 'simulated' end, case when live then null else 'محاكاة: الإرسال الخارجي معطّل' end, st)
   on conflict (claim_key) do nothing;
 end $$;
 revoke all on function public._au_wa_enqueue(au_jobs, au_outbox, au_rules, jsonb, jsonb, text, text, uuid, text, au_settings) from public, anon, authenticated;

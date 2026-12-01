@@ -25,7 +25,7 @@ async def main(kind,path):
         for t in ["الباصات وحالة التشغيل"]:
             tb=mm.get_by_text(t,exact=True)
             if await tb.count(): await tb.first.click(); await mm.wait_for_timeout(1000); break
-        await mm.get_by_role("button",name="إضافة باص").click(); await mm.get_by_label("ر��م الباص").fill(BUS); await mm.get_by_label("اللوحة").fill("ا ب ج 1234")
+        await mm.get_by_role("button",name="إضافة باص").click(); await mm.get_by_label("رقم الباص").fill(BUS); await mm.get_by_label("اللوحة").fill("ا ب ج 1234")
         await mm.get_by_role("button",name="حفظ",exact=True).click(); await mm.wait_for_timeout(2000)
         await mm.screenshot(path="tr2.png")
         ok("bus: manager added bus", BUS in await mm.locator("main").inner_text()); await cm.close()
