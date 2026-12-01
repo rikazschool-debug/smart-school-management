@@ -294,7 +294,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - Homework detail redesign: hero with subject/section, status, «معلم المادة», «أعدّه», due, late policy, attempts, scoring; instructions section; student panel with distinct «حفظ مسودة (لا تُعد تسليمًا)» vs «تسليم الواجب», blocked reason box. Browser: student phone sees draft+submit, guardian and teacher see none, other-section homework hidden, no horizontal overflow.
 
 ## P12.1 شاشة التصحيح — 2026-11-01
-- نُفذ واختُبر في المتصفح: البحث/مسح الفلاتر/التمييز بين لا بيانات ولا نتائج، تحذير التعديل غير المحفوظ (بقاء/مغادرة دون نقل بيانات)، فصل سبب الإعادة عن التمديد، معاينة نشر الكل بالأسماء والدرجات، بطاقات الهاتف دون تجاوز عرض، تعارض نافذتين (رفض القديم، بقاء إدخال المستخدم، حفظ الأحدث)، إخفاء النتيجة ومرفق الملاحظات قبل النشر وظهورهما للطالب وولي الأمر بعده فقط، الإعادة للاستكمال بسبب يراه الطالب. (g1 14/14، g2 3/3، g3 9/9 بعد تصحيح نص الاختبار)
+- نُفذ واختُبر في المتصفح: البحث/مسح الفلاتر/التمييز بين لا بيانات ولا نتائج، تحذير التعديل غير المحفوظ (بقاء/مغادرة دون نقل بيانات)، فصل سبب الإعادة عن التمديد، معاينة نشر الكل بالأسماء والدرجات، بطاقات الهاتف دون تجاوز عرض، تعارض نافذتين (رفض القديم، بقاء إدخال المستخدم، حفظ الأحدث)، إخفاء النتيجة ومرفق الملاحظات قبل النشر وظهورهما للطالب وو��ي الأمر بعده فقط، الإعادة للاستكمال بسبب يراه الطالب. (g1 14/14، g2 3/3، g3 9/9 بعد تصحيح نص الاختبار)
 - خلل أُصلح: grade_submission كان يعامل تصحيحًا موجودًا كجديد (record IS NOT NULL مع حقول فارغة) فيفشل كل حفظ ثانٍ برسالة تكرار.
 - لم يُختبر في المتصفح بعد: إعادة التسليم بعد الإعادة، التسليم المتأخر، الواجب المغلق/المؤرشف، التمديد بأثره، فشل الحفظ ثم إعادة المحاولة.
 - إغلاق P12.1 (المتصفح + تحقق خادمي على بيانات معزولة، g4 18/21 + g5 9/9 بعد تصحيح أداة الاختبار):
@@ -1013,7 +1013,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-12 — إعادة تنسيق الموارد البشرية (prompt-339)
 - استعادة بطاقات الموظفين السابقة بدل الجدول مع الاسم والرقم الوظيفي والوظيفة والفروع وشارات الحالة والحساب وسجل المعلم؛ التحديد مستقل عن فتح الملف.
 - الأقسام العلوية أصبحت 14 بطاقة تنقل منفصلة بأيقونات وحالة نشطة؛ لا تعديل للبيانات أو صلاحيات الوصول.
-- اختبارات فتح الملف والتحديد وحقول الموظف والطباعة: 13/13. التحقق داخل الحساب الفعلي محجوب لعدم توفر جلسة Supabase الخارجية.
+- اختبارات فتح الملف والتحديد ��حقول الموظف والطباعة: 13/13. التحقق داخل الحساب الفعلي محجوب لعدم توفر جلسة Supabase الخارجية.
 - فحص متصفح معزول: 14 بطاقة قسم، فتح الملف والتحديد المستقل ناجحان، ولا تجاوز أفقي عند 1677px و390px؛ لا أخطاء تشغيل، وآخر فحص للمعاينة ناجح. ليس تحققًا من الدخول الفعلي.
 
 ## 2026-11-12 — ADMS Bridge contract v1, Rikaz side (prompt-341)
@@ -1182,7 +1182,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-17 — Permissions tree completed (prompt-467)
 - Tree groups and order now mirror the side menu (11 groups); unknown future sections go to «أقسام أخرى», never hidden.
-- Fixed: «التوجيه الطلابي» / «رعاية الموهوبي��» / «الخطط ا��علاجية» were listed but every grant was rejected («صلاحية غير مدعومة»); actions now have Arabic names and branch/org scopes.
+- Fixed: «التوجيه الطلابي» / «رعاية الموهوبين» / «الخطط ا��علاجية» were listed but every grant was rejected («صلاحية غير مدعومة»); actions now have Arabic names and branch/org scopes.
 - «الخريطة المدرسية» is its own section (عرض / إضافة / تعديل وحذف); role defaults unchanged from the documents section; menu item follows school_map.view.
 - «الإشراف التربوي» shows as an explained, locked card: its delegations stay inside the section (owner-only, branch/form/time scoped).
 - Evidence: scripts/perm8-e2e.ts 20/20, perm7-e2e 20/20, perm5-e2e 19/20 (check 20 expects platform admins blocked from perm_effective — contradicts the platform-admin-acts-as-owner rule; untouched by this change), vitest perm-order 5/5 + perm-tree 4/4, browser check as an isolated owner (test org removed).
@@ -1244,7 +1244,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-19: منع إعادة تجهيز حساب ولي أمر أو معلم له حساب معلّق لنفس السجل والفرع، دون تغيير صلاحيات الإنشاء. لا تغيير لقاعدة البيانات أو إرسال رسائل أو نشر؛ تفعيل الدخول وتغيير جوال الحساب بانتظار الملفات الأصلية ونسخة احتياطية للاختبار.
 
-## 2026-11-19 — أول دخول بالهوية وتغيير الجوال (مطابقة لإصلاح الخادم)
+## 2026-11-19 — أول دخول بالهوية وتغيير الجوال (مطابقة ��إصلاح الخادم)
 - قاعدة الاختبار: _idl_resolve_staged_guardian/_teacher، _idl_issue/_idl_verify (تفعيل بعد صحة الرمز فقط)، مشغّل preserve_login_phone على guardians/teachers/hr_employees/org_owner_identity. منفّذ ومختَبَر جزئيًا: الدوال والمشغلات موجودة والصلاحيات مغلقة؛ 12 اختبار SQL معزول نجحت؛ 23 اختبار دخول نجحت.
 - الكود: guardian-activation.server.ts + verifyIdCode. حماية الحساب المجهّز في accounts.functions.ts موجودة مسبقًا (أشد من الرقعة).
 - غير متحقق: دخول حقيقي برمز واتساب على قاعدة الاختبار، وتغيير جوال فعلي من الشاشة.
@@ -1260,7 +1260,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - School workspace light-mode `--sidebar` set to #F7F4ED (same as page background). Dark mode and owner/platform interfaces unchanged. Status: منفّذ ومختَبَر (computed color checked in browser).
 
 ## prompt-509 — لوحة المدرسة والتنقل والقبول
-- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تق��يم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع ��لطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
+- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع ��لطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
 - منفّذ دون اختبار: dash_staff_absence على بيانات بصمة حقيقية (قاعدة الاختبار بلا ورديات).
 - صلاحية جديدة: مدير المدرسة ومن يدير المدرسة يرى أسماء الكادر الغائب/غير المبصم اليوم فقط (دون ملفات الموارد البشرية).
 

@@ -23,7 +23,7 @@ try {
     ["documents", "نبهني قبل انتهاء تراخيص ووثائق المدارس بثلاثين يومًا وأرسل الإشعار لمسؤول الوثيقة", "", (d) => /org_docs|adm\.doc/.test(d.event)],
     ["hr", "تابع عقود الموظفين التي تنتهي خلال 45 يومًا وأشعر مسؤول الموارد البشرية في المدرسة", "", (d) => /hr_docs/.test(d.event)],
     ["maintenance", "إذا تأخر طلب صيانة أكثر من 3 أيام صعّده إلى مدير المدرسة", "", (d) => /maintenance/.test(d.event)],
-    ["report", "أريد تقريرًا أسبوعيًا مجمعًا بطلبات الصيانة المفتوحة لكل مدرسة يُشارك مع مدير المدرسة دون إرسال رسائل", "", (d) => d.def?.mode === "batch" && JSON.stringify(d.def).includes("report")],
+    ["report", "أريد تقر��رً�� أسبوعيًا مجمعًا بطلبات الصيانة المفتوحة لكل مدرسة يُشارك مع مدير المدرسة دون إرسال رسائل", "", (d) => d.def?.mode === "batch" && JSON.stringify(d.def).includes("report")],
   ];
   for (const [n, text, ev, extra] of cases) {
     if (only && only !== n) continue;

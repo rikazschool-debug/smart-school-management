@@ -257,7 +257,7 @@ begin
         insert into adm_tasks(school_id,title,description,assignee,assigner,start_date,due_date,priority,status,needs_confirmation,client_id,auto_rule_id)
           values (o.school_id,
                   case when t='review' then 'طلب مراجعة: ' else '' end || (st->>'title'),
-                  case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
+                  case when t='review' then 'أنشأه النظام آليًا بموجب قاعد�� الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
                        ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
                        else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
                   u, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
@@ -564,7 +564,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-pc-alerts','المشتريات والعهد','تنبيهات العهد والفواتير المتأخرة','حامل العهدة والمسؤولون','حدود pc_*','later','مرتبطة بأموال العهد — تُنقل فقط بعد اعتماد مالي'),
  ('rikaz-mt-alerts','الصيانة','تنبيهات بلاغات الصيانة المتأخرة والفحوص','مسؤولو الصيانة','صلاحيات maint_*','candidate','إشعارات فقط'),
  ('rikaz-ad-alerts','القبول والتسجيل','تنبيهات طلبات القبول المتأخرة','مسؤولو القبول','صلاحية admissions','candidate','إشعارات فقط'),
- ('rikaz-hr-contract-alerts','الموارد البشرية','قرب انتهاء العقود','الموارد البشرية والموظف','hr_settings','candidate','إشعارات فقط لكنها بيانات مقيد��'),
+ ('rikaz-hr-contract-alerts','الموارد البشرية','قرب انتهاء العقود','الموارد البشرية والموظف','hr_settings','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-doc-alerts','الموارد البشرية','قرب انتهاء وثائق الموظفين','الموارد البشرية والموظف','hr_doc_types','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعارات فقط'),
  ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),

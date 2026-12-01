@@ -141,7 +141,7 @@ create or replace function public.mq_contact_save(_id uuid, _name text, _note te
 declare c mq_calls; k uuid; begin
   select * into c from mq_calls where id=_id for update;
   if c.id is null or not _mq_can(c,'link') or c.phone_norm is null then raise exception 'غير مصرح'; end if;
-  if length(trim(coalesce(_name,'')))<2 then raise exception 'أدخل اسم المتصل'; end if;
+  if length(trim(coalesce(_name,'')))<2 then raise exception 'أدخل ��سم المتصل'; end if;
   insert into mq_contacts(org_id,phone_norm,name,note,school_id,created_by) values (c.org_id,c.phone_norm,trim(_name),nullif(trim(_note),''),c.school_id,auth.uid())
     on conflict (org_id,phone_norm) do update set name=excluded.name, note=excluded.note returning id into k;
   update mq_calls set match_count=jsonb_array_length(_mq_matches(org_id,phone_norm)) where org_id=c.org_id and phone_norm=c.phone_norm;

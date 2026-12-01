@@ -355,7 +355,7 @@ declare cid uuid := _id; c record; org uuid := school_org(_school); sc text := c
   if org is null or not _can_circ_scope(org, sc, _school) then raise exception 'لا تملك صلاحية النشر بهذا النطاق'; end if;
   if sc='branches' and exists(select 1 from unnest(coalesce(_schools,'{}')) s where school_org(s) is distinct from org) then raise exception 'فرع خارج المؤسسة'; end if;
   tg := _circ_targets(org, sc, _school, _schools);
-  if coalesce(array_length(tg,1),0)=0 then raise exception 'اختر فرعًا واحدًا ��لى الأقل'; end if;
+  if coalesce(array_length(tg,1),0)=0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   if length(btrim(coalesce(_title,''))) < 3 then raise exception 'عنوان التعميم مطلوب'; end if;
   if length(coalesce(_body,'')) > 20000 then raise exception 'المحتوى طويل جدًا'; end if;
   if cid is null then

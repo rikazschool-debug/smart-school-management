@@ -59,7 +59,7 @@ async function main() {
   for (const [u, role] of [[co, "counselor"], [t1, "teacher"], [t2, "teacher"], [s1, "student"], [g1, "guardian"], [pr, "principal"]] as const)
     must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role }) as any, "member " + role);
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" }).format(new Date());
-  const R = (extra: any = {}) => ({ kind: "referral", title: "إحالة — سلوك", category: "behavioral", area: "teacher", status: "draft", student_id: st[0].id, description: "", goals: [], plan: {}, ...extra });
+  const R = (extra: any = {}) => ({ kind: "referral", title: "إح��لة — سلوك", category: "behavioral", area: "teacher", status: "draft", student_id: st[0].id, description: "", goals: [], plan: {}, ...extra });
   const meT = must(await t1.c.rpc("edu_guidance_me", { _school: S }), "me t1") as any, meC = must(await co.c.rpc("edu_guidance_me", { _school: S }), "me co") as any;
   check("teacher may refer but is not a counselor; counselor is", meT.can_refer && !meT.counselor && meC.counselor, { meT, meC });
   const pool = must(await t1.c.rpc("edu_pool", { _school: S, _kind: "referral", _q: "" }), "pool") as any[];

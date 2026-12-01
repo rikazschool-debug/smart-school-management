@@ -11,7 +11,7 @@ describe("supervision dashboard model", () => {
   });
   it("ratio shows numerator, denominator and percent; hours show unit", () => {
     expect(indValue({ state: "value", unit: "ratio", num: 10, den: 11 })).toBe("10 من 11 (91٪)");
-    expect(indValue({ state: "value", unit: "hours", num: 2.5, den: null })).toBe("2.50 ساعة");
+    expect(indValue({ state: "value", unit: "hours", num: 2.5, den: null })).toBe("2.50 ��اعة");
   });
   it("summary export carries the same value, numerator and denominator", () => {
     const d: Dash = { scope: "", from: "", to: "", generated_at: "", schools: [], indicators: [{ key: "records", label: "س", definition: "ت", denominator_def: "م", unit: "ratio", num: 3, den: 4, count: 4, state: "value", last_update: null, rows: [], truncated: false }] };

@@ -387,7 +387,7 @@ end $$;
 create or replace function public.ev_export_log(_org uuid, _what text) returns void language plpgsql security definer set search_path=public as $$
 declare sec text := case when _what like 'monthly%' then 'ev_monthly' when _what like 'summary%' then 'ev_summary' else 'ev_guardian' end;
 begin
-  if not (is_org_owner(_org) or _ev_org_read(_org) or exists(select 1 from schools s where s.org_id=_org and _ev_ok(s.id,sec,'export'))) then raise exception 'لا تملك ص��احية التصدير'; end if;
+  if not (is_org_owner(_org) or _ev_org_read(_org) or exists(select 1 from schools s where s.org_id=_org and _ev_ok(s.id,sec,'export'))) then raise exception 'لا تملك صلاحية التصدير'; end if;
   insert into ev_log(org_id,action,details) values(_org,'export',jsonb_build_object('what',_what));
 end $$;
 

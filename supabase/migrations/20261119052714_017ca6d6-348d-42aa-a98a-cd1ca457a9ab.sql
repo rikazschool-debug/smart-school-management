@@ -24,7 +24,7 @@ begin
         and not _perm_denied(school_org(_school), auth.uid(), 'academic_departments', 'view')
     ), people as materialized (
       select p.user_id, coalesce(pr.full_name, '—') full_name, p.roles, s.id school_id, s.name school_name,
-        h.employee_no, coalesce(h.job_title, (select case r when 'principal' then 'المدير' when 'vice_principal' then 'الوكيل' when 'nurse' then 'التوجيه الصحي' when 'counselor' then 'الموجه الطلابي' when 'teacher' then 'المعلم' when 'student_affairs' then 'شؤون الطلاب' when 'supervisor' then 'المشرف التربوي' when 'dept_head' then 'رئيس القسم' when 'security' then 'الأمن' end
+        h.employee_no, coalesce(h.job_title, (select case r when 'principal' then 'المدير' when 'vice_principal' then 'الوكيل' when 'nurse' then 'التوجيه الصحي' when 'counselor' then 'الموجه الطلابي' when 'teacher' then 'المعلم' when 'student_affairs' then 'شؤون الطلاب' when 'supervisor' then 'المشرف التربوي' when 'dept_head' then 'رئيس ��لقسم' when 'security' then 'الأمن' end
           from unnest(p.roles) r order by array_position(array['principal','vice_principal','nurse','counselor','student_affairs','supervisor','dept_head','teacher','security'], r) nulls last limit 1)) job_title,
         array(select d.id from branch_departments d where exists (
           select 1 from memberships m where m.user_id=p.user_id and m.school_id=_school and m.is_active and not coalesce(m.branch_suspended,false) and m.department_id=d.id

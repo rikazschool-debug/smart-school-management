@@ -178,7 +178,7 @@ begin
   unk := _hr_l_unknown(body);
   if array_length(unk,1) > 0 then raise exception 'متغيرات غير معروفة: %', array_to_string(unk, '، '); end if;
   comp := body ~ '\{\{\s*basic_salary\s*\}\}';
-  if comp and not _hrs_org(_org,'hr_letters','comp') then raise exception 'القالب يتضمن الراتب ويحتاج صلاحية «الخطابات التي تتضمن الراتب»'; end if;
+  if comp and not _hrs_org(_org,'hr_letters','comp') then raise exception 'القالب يتضمن الراتب ويحتاج صلاحية «الخ��ابات التي تتضمن الراتب»'; end if;
   if _id is null then
     insert into hr_letter_templates(org_id,name,kind,body,needs_review,employee_request,has_comp,is_active,updated_by)
     values(_org,nm,coalesce(nullif(_p->>'kind',''),'other'),body,coalesce((_p->>'needs_review')::boolean,true),coalesce((_p->>'employee_request')::boolean,true),comp,coalesce((_p->>'is_active')::boolean,true),auth.uid())
@@ -363,7 +363,7 @@ begin
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإلغاء'; end if;
   if l.status = 'issued' and not staff then raise exception 'إلغاء خطاب صادر يتم من الموارد البشرية'; end if;
-  if l.status not in ('requested','approved','returned','issued') then raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;
+  if l.status not in ('requested','approved','returned','issued') then raise exception 'لا يمكن ال��لغاء في الحالة الحالية'; end if;
   update hr_letters set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id;
   perform _hr_log(l.org_id,'letter',_id,'cancel',jsonb_build_object('status',l.status),null,_reason);
   if l.status='issued' then perform _hr_l_notify(l,'employee','أُلغي خطاب صادر','hr-l-can:' || l.id); end if;

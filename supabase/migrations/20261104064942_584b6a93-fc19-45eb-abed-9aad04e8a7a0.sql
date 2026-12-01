@@ -8,7 +8,7 @@ begin
   if r.status = 'done' then return r.new_custody_id; end if;
   if r.status <> 'approved' then raise exception 'النقل غير معتمد'; end if;
   select * into c from pc_custodies where id=r.custody_id for update;
-  if c.status <> 'disbursed' then raise exception 'العهدة ليس�� مفتوحة'; end if;
+  if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   select * into b from _pc_bal(c.id);
   if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراجعة'; end if;
   if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;

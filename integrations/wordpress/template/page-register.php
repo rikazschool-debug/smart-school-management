@@ -274,7 +274,7 @@ $post_school = $_POST['school'] ?? '';
             <div id="school-error" class="invalid-feedback">يرجى اختيار المدرسة.</div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-bold">البريد ��لإلكتروني</label>
+            <label class="form-label fw-bold">البريد الإلكتروني</label>
             <input type="email" name="email" class="form-control form-control-lg rounded-3"
                    value="<?php echo esc_attr( $_POST['email'] ?? '' ); ?>"
                    placeholder="example@email.com">

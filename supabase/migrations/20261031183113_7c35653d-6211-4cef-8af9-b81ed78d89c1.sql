@@ -144,7 +144,7 @@ begin
     where s.timetable_id=new.timetable_id and s.day=new.day and s.period_id=new.period_id and s.id<>new.id
       and (s.teacher_id=new.teacher_id or s.section_id=new.section_id or (new.room_id is not null and s.room_id=new.room_id)) limit 1;
   if c.id is not null then
-    raise exception 'تعارض (%) يوم % في %: % — % — شعبة %',
+    raise exception '��عارض (%) يوم % في %: % — % — شعبة %',
       case when c.teacher_id=new.teacher_id then 'المعلم' when c.section_id=new.section_id then 'الشعبة' else 'القاعة' end,
       dn[new.day+1], per.name, c.tn, c.subn, c.secn;
   end if;
@@ -301,7 +301,7 @@ end $$;
 create or replace function public.cancel_substitution(_id uuid, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare x record; s record; u uuid; yr uuid; begin
   select * into x from substitutions where id=_id for update;
-  if x is null or not can_manage_school(x.school_id) then raise exception 'غير مص��ح'; end if;
+  if x is null or not can_manage_school(x.school_id) then raise exception 'غير مصرح'; end if;
   if x.status='cancelled' then return; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب الإلغاء مطلوب'; end if;
   update substitutions set status='cancelled', cancel_reason=_reason, cancelled_at=now() where id=_id;

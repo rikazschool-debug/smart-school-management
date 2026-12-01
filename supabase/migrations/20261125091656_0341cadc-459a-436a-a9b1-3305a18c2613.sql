@@ -100,7 +100,7 @@ begin
     return jsonb_build_object('key', _api_key_view(k), 'secret', secret);
   end if;
   select * into old from api_keys where id = _id and org_id = _org for update;
-  if old.id is null then raise exception 'المفت��ح غير موجود'; end if;
+  if old.id is null then raise exception 'المفتاح غير موجود'; end if;
   if old.status = 'revoked' then raise exception 'لا يمكن تعديل مفتاح ملغى'; end if;
   if _p ? 'rev' and (_p->>'rev')::int <> old.rev then raise exception 'عُدّل المفتاح من جلسة أخرى؛ أعد التحميل' using errcode = '40001'; end if;
   if length(btrim(coalesce(_reason, ''))) < 3 then raise exception 'سبب التعديل مطلوب'; end if;

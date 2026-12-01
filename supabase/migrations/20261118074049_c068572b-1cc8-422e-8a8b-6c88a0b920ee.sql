@@ -44,7 +44,7 @@ begin
   if auth.uid() is null or not public.perm_allows(_school,'people_identity','view')
     or not (public.is_platform_admin() or public.is_org_owner(public.school_org(_school))
       or public.perm_allows(_school,'people_staff','view') or public.can_edit_staff(_school)) then
-    raise exception 'غي�� مصرح' using errcode='42501';
+    raise exception 'غير مصرح' using errcode='42501';
   end if;
   return query select e.id,e.national_id from hr_employees e
   where e.org_id=public.school_org(_school) and e.status='active' and exists(
