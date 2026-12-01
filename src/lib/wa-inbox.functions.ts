@@ -496,7 +496,7 @@ export const waSendTemplate = createServerFn({ method: "POST" })
       const errs = (rec?.["errors"] as string[] | undefined) ?? [];
       if (res["success"] === false) { status = "failed"; err = `WATI: ${String(res["error"] ?? "رفض الإرسال").slice(0, 200)}`; }
       else if (!rec) { status = "unknown"; err = "لم يُرجع WATI نتيجة لهذا الرقم"; }
-      else if (errs.length) { status = "failed"; err = `WATI: ${errs.join("�� ").slice(0, 200)}`; }
+      else if (errs.length) { status = "failed"; err = `WATI: ${errs.join("، ").slice(0, 200)}`; }
       else status = "accepted";
     } catch (e) {
       const m = e instanceof Error ? e.message : "network";

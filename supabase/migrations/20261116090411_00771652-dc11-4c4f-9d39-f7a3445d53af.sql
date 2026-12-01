@@ -123,7 +123,7 @@ BEGIN
  FOR i IN 0..jsonb_array_length(qs)-1 LOOP
  q:=qs->i; a:=_answers->i;
  IF q->>'type' IN ('single','truefalse','multiple') THEN
- IF jsonb_typeof(a)<>'array' OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(a) x WHERE x::integer<0 OR x::integer>=jsonb_array_length(q->'options')) OR (q->>'type'<>'multiple' AND jsonb_array_length(a)>1) THEN RAISE EXCEPTION 'إجابة غير صالحة'; END IF;
+ IF jsonb_typeof(a)<>'array' OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(a) x WHERE x::integer<0 OR x::integer>=jsonb_array_length(q->'options')) OR (q->>'type'<>'multiple' AND jsonb_array_length(a)>1) THEN RAISE EXCEPTION 'إجابة غير صا��حة'; END IF;
  IF a @> (q->'correct') AND (q->'correct') @> a AND jsonb_array_length(a)=jsonb_array_length(q->'correct') THEN sc:=sc+(q->>'points')::numeric; END IF;
  ELSE complete:=false; IF jsonb_typeof(a)<>'string' THEN RAISE EXCEPTION 'الإجابة النصية غير صالحة'; END IF; END IF;
  END LOOP;

@@ -44,7 +44,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('pd_need','الاحتياج التدريبي','توثيق احتياج مهني من مصدر موثّق','need',false,
  '{"teacher":true,"create":["supervisor","principal","teacher"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مر��جعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},{"key":"source_ref","label":"مرجع المصدر","type":"text","required":true}]},
-  {"title":"الاحتياج","fields":[{"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},{"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]}]}]}',
+  {"title":"الاحتياج","fields":[{"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},{"key":"domain","label":"المجال","type":"select","options":["ا��تدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]}]}]}',
  '{"create":"المشرف أو المدير أو المعلم بطلبه","review":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'المصدر إلزامي ولا يُشترط وجود زيارة','احتياج معتمد'),
 ('pd_plan','خطة التطوير الفردية','خطة لمعالجة احتياج مهني موثّق','pd_plan',false,
@@ -56,7 +56,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'مرتبطة باحتياج واحد على الأقل','خطة تطوير'),
 ('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضور والساعات يُشغَّل في المرحلة الرابعة','program',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
-  {"title":"البرنامج","fields":[{"key":"title","label":"عنوان البرنامج","type":"text","required":true},{"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم"]},{"key":"starts","label":"التاريخ","type":"date","required":true},{"key":"hours","label":"الساعات ��لم��ططة","type":"number","required":true},{"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},{"key":"trainer","label":"المدرب أو المقدم","type":"text"}]}]}',
+  {"title":"البرنامج","fields":[{"key":"title","label":"عنوان البرنامج","type":"text","required":true},{"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم"]},{"key":"starts","label":"التاريخ","type":"date","required":true},{"key":"hours","label":"الساعات المخططة","type":"number","required":true},{"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},{"key":"trainer","label":"المدرب أو المقدم","type":"text"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير، أو المالك أو مفوّض مستقل إن كان الكاتب هو المدير","view":"الحضور والموارد البشرية (المرحلة 4)","export":"المدير"}',
  'لا يعتمد المدير برنامجًا أنشأه؛ الحضور يُسجَّل مرة واحدة في المصدر المشترك','برنامج معتمد'),
 ('program_eval','تقييم البرنامج التدريبي','رأي المشارك في البرنامج دون درجة إجمالية','program_eval',false,

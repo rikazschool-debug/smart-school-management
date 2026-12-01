@@ -54,7 +54,7 @@ insert into public.perm_roles(org_id, key, name, description)
 select null, 'admin_assistant', 'مساعد إداري', 'عرض الجدول المدرسي وحضور الطلاب وتسجيل الحضور اليدوي في مدرسته فقط'
 where not exists (select 1 from public.perm_roles where org_id is null and key='admin_assistant');
 insert into public.perm_roles(org_id, key, name, description)
-select null, 'hr_director', 'مدير إدارة الموارد البشرية', 'ملفات الموظفين (عرض/إضافة/تعديل/بيانات حساسة) واعتماد الإجازات والاستئذان وإعداد المسير على مستوى المجموعة'
+select null, 'hr_director', 'مدير إدارة الموا��د البشرية', 'ملفات الموظفين (عرض/إضافة/تعديل/بيانات حساسة) واعتماد الإجازات والاستئذان وإعداد المسير على مستوى المجموعة'
 where not exists (select 1 from public.perm_roles where org_id is null and key='hr_director');
 insert into public.perm_role_grants(role_id, section, action, scope)
 select r.id, g.s, g.a, g.sc from public.perm_roles r
@@ -192,7 +192,7 @@ begin
   end if;
   rid := hr_employee_save(_org, null, (_p - 'teacher_id' - 'user_id') || jsonb_build_object('user_id', _uid, 'phone', '+'||ph, 'national_id', n)
           || case when tid is not null then jsonb_build_object('teacher_id', tid) else '{}'::jsonb end, _reason);
-  if tpl is not null then perform perm_assign(_org, _uid, tpl, true, array[sch], null, coalesce(_reason,'إضافة صفة وظيفية لحساب ولي أم��')); end if;
+  if tpl is not null then perform perm_assign(_org, _uid, tpl, true, array[sch], null, coalesce(_reason,'إضافة صفة وظيفية لحساب ولي أمر')); end if;
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
     values (_org, sch, me, 'hr_linked_guardian', _uid, mid, jsonb_build_object('employee', rid, 'base', _base, 'teacher', tid), coalesce(_reason,'ربط ملف موظف بحساب ولي أمر وإضافة الصفة الوظيفية'));
   return rid;

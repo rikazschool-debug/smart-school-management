@@ -240,7 +240,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.184": "إضافة باص",
   "ws22.mt.requests.185": "لا توجد باصات مسجلة",
   "ws22.mt.requests.186": "يضيف باصات الفرع من مُنح صلاحية إدارة بيانات الباصات.",
-  "ws22.mt.requests.187": "با��",
+  "ws22.mt.requests.187": "باص",
   "ws22.mt.requests.188": "الرقم",
   "ws22.mt.requests.189": "اللوحة",
   "ws22.mt.requests.190": "العداد",

@@ -43,7 +43,7 @@ async function user(tag: string, name: string) {
 if (process.argv[2] === "teardown") { await teardown(); process.exit(0); }
 await teardown();
 const owner = await user("owner", "مالك فروع"), a = await user("a", "عبدالله الفرع أ"), b = await user("b", "بدر الفرع ب");
-const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مجموعة تجريبية للفروع", _school_name: "فرع الشمال" });
+const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مجموع�� تجريبية للفروع", _school_name: "فرع الشمال" });
 const SA = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 const SB = (await admin.from("schools").insert({ org_id: org, name: "فرع الجنوب" }).select("id").single()).data!.id;
 for (const [u, s, r] of [[a, SA, "teacher"], [b, SB, "teacher"]] as const) { await owner.c.rpc("invite_member", { _email: u.email, _school: s, _role: r }); await u.c.rpc("accept_my_invitations"); }

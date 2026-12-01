@@ -361,7 +361,7 @@ create or replace function public._hr_adv_new(_org uuid, _emp uuid, _p jsonb, _s
 declare am numeric := round(nullif(_p->>'amount','')::numeric,2); n int := nullif(_p->>'installments','')::int; sm date; ia numeric; nid uuid;
 begin
   if am is null or am <= 0 then raise exception 'مبلغ السلفة يجب أن يكون أكبر من صفر'; end if;
-  if n is null or n < 1 or n > 240 then raise exception 'عدد الأقساط غير صح��ح'; end if;
+  if n is null or n < 1 or n > 240 then raise exception 'عدد الأقساط غير صحيح'; end if;
   sm := _hr_month(_p->>'start_month');
   if sm < date_trunc('month', _hr_today())::date then raise exception 'شهر بداية الاستقطاع مضى'; end if;
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب السلفة'; end if;

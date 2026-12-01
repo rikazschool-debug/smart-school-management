@@ -76,7 +76,7 @@ try {
   check("new version does not silently replace accepted", g.accepted_version === 2 && g.status === "under_review" && g.versions.length === 3, g);
   check("pending version's number/expiry do not replace accepted data", g.current?.version === 2 && g.current?.doc_no === "0012345" && g.latest?.doc_no === "0099999", { c: g.current, l: g.latest });
   // per-type requirements: a type without number/expiry accepts uploads without them; changing requirements keeps history
-  const T3 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "شه��دة خبرة", employee_upload: true } })).data;
+  const T3 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "شهادة خبرة", employee_upload: true } })).data;
   const plain = await up(emp, { type_id: T3, employee_id: E });
   check("type without number/expiry: upload allowed without them", !plain.error, plain.error);
   await owner.c.rpc("hr_doc_type_save", { _org: org, _id: T3, _p: { name: "شهادة خبرة", employee_upload: true, needs_number: true } });

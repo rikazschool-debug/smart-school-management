@@ -75,7 +75,7 @@ try {
   const my1 = (await e1.c.rpc("hr_hs_my", { _org: org })).data as any; check("employee sees own housing only", my1.stays.length === 2 && JSON.stringify(my1).indexOf("موظفة ثانية") < 0, my1);
   check("employee cannot list housing", has(await e1.c.rpc("hr_hs_list", { _org: org }), "غير مصرح"));
   check("other org cannot list", has(await stranger.c.rpc("hr_hs_list", { _org: org }), "غير مصرح"));
-  await owner.c.rpc("hr_self_access_set", { _emp: E2, _active: false, _reason: "تجربة إيقا��" });
+  await owner.c.rpc("hr_self_access_set", { _emp: E2, _active: false, _reason: "تجربة إيقاف" });
   check("suspended self access hides housing", ((await e2.c.rpc("hr_hs_my", { _org: org })).data as any).stays.length === 0);
   await owner.c.rpc("hr_self_access_set", { _emp: E2, _active: true });
 

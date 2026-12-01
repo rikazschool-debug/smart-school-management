@@ -227,7 +227,7 @@ try {
   check("another reviewer approves through the existing HR letter path", !dec.error, dec.error);
   await resume(HRR);
   const L2 = must(await admin.from("hr_letters").select("status,issued_at").eq("id", L[0]?.id).single(), "l2") as any;
-  check("after approval the flow continues (notice) and the letter is still not issued by automation", (await notes(owner.id, "تمت مراجعة طلب خطاب%")).length === 1 && !L2.issued_at, L2);
+  check("after approval the flow continues (notice) and the letter is still not issued by automation", (await notes(owner.id, "تمت مراجعة طلب خ��اب%")).length === 1 && !L2.issued_at, L2);
 
   // ================= Scenario 6: operations only (no notifications), field update, failure path =================
   const orgUsers = [owner, ...U].map((u) => u.id);

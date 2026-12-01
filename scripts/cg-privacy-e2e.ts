@@ -75,7 +75,7 @@ async function main() {
   const by = (l: any[], id: string) => l.find((x) => x.id === id);
   const g1v = await view(g1), st2v = await view(st2), g2v = await view(g2), t1v = await view(t1), prv = await view(pr), stv = await view(st);
   ok("1 student sees guardian msg as «ولي أمر» without account id", by(st2v, mG)?.sender_name === "ولي أمر" && by(st2v, mG)?.sender_id === null && !JSON.stringify(by(st2v, mG)).includes(g2.id));
-  ok("2 guardian sees other student's msg as «طالب��", by(g2v, mS)?.sender_name === "طالب" && by(g2v, mS)?.sender_id === null);
+  ok("2 guardian sees other student's msg as «طالب»", by(g2v, mS)?.sender_name === "طالب" && by(g2v, mS)?.sender_id === null);
   ok("3 own message shows «أنت»", by(g2v, mG)?.sender_name === "أنت" && by(stv, mS)?.sender_name === "أنت");
   ok("4 guardian sees own linked child's message by real name", by(g1v, mS)?.masked === false && by(g1v, mS)?.sender_id === st.id);
   ok("5 guardian does not see another guardian's identity", by(g1v, mG)?.sender_name === "ولي أمر");
