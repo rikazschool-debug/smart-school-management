@@ -430,7 +430,7 @@ create or replace function public.sv_form_act(_id uuid, _rev int, _action text, 
 declare f sv_forms;
 begin
   select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
-  if f.rev<>_rev then raise exception 'تغيّر النموذج من مس��خدم آخر؛ أعد تحميله'; end if;
+  if f.rev<>_rev then raise exception 'تغيّر النموذج من مستخدم آخر؛ أعد تحميله'; end if;
   if _action='review' then
     if f.status<>'draft' then raise exception 'تُرسل المسودة فقط للمراجعة'; end if;
     if not (case when f.school_id is null then private._sv_forms_admin(f.org_id) else private._sv_principal(f.school_id) or private._sv_forms_admin(f.org_id) end) then raise exception 'غير مصرح'; end if;
@@ -543,7 +543,7 @@ begin
   if length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب التسليم مطلوب'; end if;
   if not (exists(select 1 from memberships where user_id=_to and school_id=r.school_id and role='principal' and is_active)
        or exists(select 1 from sv_assignments a where a.supervisor_id=_to and a.school_id=r.school_id and a.cancelled_at is null and a.starts_at<=now() and a.ends_at>now()
-                 and (r.teacher_id is null or r.teacher_id = any(a.teacher_ids)))) then raise exception 'المستلم ليس مديرًا ولا مشرفًا مسندًا إليه هذا المعلم الآن'; end if;
+                 and (r.teacher_id is null or r.teacher_id = any(a.teacher_ids)))) then raise exception 'المستلم ليس مديرًا ولا مشرفًا مسندًا إليه هذا المعل�� الآن'; end if;
   update sv_records set handled_by=_to, rev=rev+1, updated_at=now() where id=_id;
   perform private._sv_ev(r.org_id, r.school_id, 'record', r.id, 'handover', jsonb_build_object('to', _to, 'reason', _reason));
   perform _notify(_to, r.school_id, 'supervision', 'سُلّم إليك سجل إشرافي للمتابعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ho-'||r.id||'-'||_to);

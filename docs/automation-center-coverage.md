@@ -60,12 +60,12 @@
 | hr | التأمين الطبي (`hr_insurance`) | school | مستثنى | `hr.insurance.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | الإجازات (`hr_leave`) | school | مرتبط | `hr.leave.requested` `hr.leave.decided` `hr.leave.pending_long` |  |
 | hr | الخطابات (`hr_letters`) | school | مستثنى | — | خطابات تصدر بطلب بشري |
-| hr | ��لقرارات والمستحقات والسلف (`hr_money`) | school | مستثنى | — | قرارات مالية للموظفين؛ لا أتمتة |
+| hr | القرارات والمستحقات والسلف (`hr_money`) | school | مستثنى | — | قرارات مالية للموظفين؛ لا أتمتة |
 | hr | مسير الرواتب (`hr_payroll`) | school | مستثنى | — | الرواتب تمر بمراحل اعتماد بشرية |
 | hr | الأداء الوظيفي (`hr_performance`) | school | مرتبط | `hr.performance.due` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | hr | التوظيف (`hr_recruit`) | school | مستثنى | — | مسار توظيف بشري |
 | hr | طباعة تقارير الموارد البشرية (`hr_reports`) | school | مستثنى | — | طباعة فقط |
-| hr | التدريب والتطوير (`hr_training_info`) | school | مستثنى | — | ��ير مبني بعد |
+| hr | التدريب والتطوير (`hr_training_info`) | school | مستثنى | — | غير مبني بعد |
 | operations | صيانة الباصات (`maint_bus`) | school | بانتظار الربط | `mt.bus.docs_expiring` `mt.bus.request` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | operations | صيانة المدارس (`maint_school`) | school | بانتظار الربط | `mt.request.late` `mt.request.created` `mt.request.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | operations | النقل المدرسي (المسارات والتوزيع والتتبع) (`transport_info`) | school | مستثنى | — | التتبع مؤجل حسب النطاق |
@@ -124,7 +124,7 @@
 | قرب انتهاء وثيقة مدرسية (`adm.doc.expiring`) | org_docs | `org_docs` | scan | حسب جدولة القاعدة | normal | doc+expires_on | — | مرتبط ومختبَر |
 | قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بوظيفة قائمة / ممنوع — مغطى بالكامل بوظيفة قائمة |
 | اجتماع قادم (`adm.meeting.upcoming`) | meetings | `adm_meetings` | scan | يومي | normal | meeting_id+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
-| قرب موعد الاستحقاق (`fin.due.soon`) | student_finance | `sf_obligations` | existing_job | يومي 08:30 | sensitive | obligation_id+due | sf_due_tick (08:30) يذكّر الأسر | مغطى بوظيفة قائمة / ممنوع — لا تكرار تذكير الأسر |
+| قرب موعد الاستحق��ق (`fin.due.soon`) | student_finance | `sf_obligations` | existing_job | يومي 08:30 | sensitive | obligation_id+due | sf_due_tick (08:30) يذكّر الأسر | مغطى بوظيفة قائمة / ممنوع — لا تكرار تذكير الأسر |
 | طلب ��راء بانتظار الاعتماد (`pc.request.pending`) | procurement | `pc_requests` | scan | كل 15 دقيقة | sensitive | request_id+day | pc_alerts_tick (ساعيًا) | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | admissions | `ad_applications` | existing_job | يومي | sensitive | application_id+day | ad_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contracts | `hr_contracts` | existing_job | يومي | restricted | contract_id+expiry | hr_contract_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
@@ -183,7 +183,7 @@
 | غياب أو تأخر موظف (`hr.attendance.absent`) | hr_attendance | `hr_att_days` | scan | حسب جدولة القاعدة (اليوم السابق) | restricted | employee+date | — | مرتبط ومختبَر |
 | طلب إجازة متأخر الاعتماد (`hr.leave.pending_long`) | hr_leave | `hr_leave_requests` | scan | حسب جدولة القاعدة | restricted | request+requested_at | — | مرتبط ومختبَر — لا يكرر إشعار تقديم الطلب القائم |
 | ترشيح موهوب بانتظار القرار (`gifted.nomination`) | gifted_care | `gt_nominations (الحالة فقط)` | scan | يومي | restricted | nomination+status+week | — | مرتبط ومختبَر — متابعة الحالة فقط: رقم الترشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة |
-| عهدة عينية لم تُسترد (`hr.asset.unreturned`) | hr_assets | `hr_asset_custodies` | scan | أسبوعي | restricted | custody+week | — | مرتبط ومختبَر — عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خلال 7 أيام |
+| ��هدة عينية لم تُسترد (`hr.asset.unreturned`) | hr_assets | `hr_asset_custodies` | scan | أسبوعي | restricted | custody+week | — | مرتبط ومختبَر — عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خلال 7 أيام |
 | موعد تقييم الأداء (`hr.performance.due`) | hr_performance | `hr_pf_reviews + hr_pf_cycles` | scan | شهري | restricted | review+cycle+week | — | مرتبط ومختبَر — تقييمات مسندة لم تُرفع وقرب نهاية الدورة — الحالة والموعد فقط، بلا درجات |
 
 ## الإجراءات

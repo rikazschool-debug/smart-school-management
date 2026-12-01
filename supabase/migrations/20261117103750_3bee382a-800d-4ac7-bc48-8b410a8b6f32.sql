@@ -244,7 +244,7 @@ begin
       {"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","خطة علاجية","أخرى"]},
       {"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ."}]},
     {"title":"البنود الوصفية","fields":[
-      {"key":"review","label":"جوان�� العمل","type":"indicators","evidence":"optional",
+      {"key":"review","label":"جوانب العمل","type":"indicators","evidence":"optional",
        "levels":["يحتاج استكمالًا","مكتمل جزئيًا","مكتمل"],
        "level_desc":{"يحتاج استكمالًا":"الجانب غير موجود أو غير واضح.","مكتمل جزئيًا":"موجود لكن يحتاج توضيحًا أو اتساقًا.","مكتمل":"موجود وواضح ومتسق مع الهدف."},
        "items":[

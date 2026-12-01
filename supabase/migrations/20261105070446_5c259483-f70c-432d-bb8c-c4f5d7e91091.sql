@@ -483,7 +483,7 @@ begin
   if e.user_id = auth.uid() or c.requested_by = auth.uid() then raise exception 'لا تبت في طلب تصحيح يخصك'; end if;
   if c.status <> 'pending' then raise exception 'تم البت في الطلب مسبقًا'; end if;
   if _hr_at_closed(_hr_emp_school(c.employee_id),c.date) then raise exception 'يوم الحضور مغلق؛ أعد فتحه أولًا'; end if;
-  if not _approve and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'سبب الرفض مطلوب'; end if;
+  if not _approve and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception '��بب الرفض مطلوب'; end if;
   update hr_att_corrections set status=case when _approve then 'applied' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),'') where id=_id;
   if _approve and c.kind='punch' then
     insert into hr_att_punches(org_id,employee_id,at,source,key,reason,created_by) values(c.org_id,c.employee_id,c.at,'correction','corr:' || c.id,c.reason,auth.uid()) on conflict (org_id,key) do nothing;

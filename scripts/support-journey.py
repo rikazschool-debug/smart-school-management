@@ -33,7 +33,7 @@ async def main():
         chk("J1 teacher creates a ticket and attaches a file", "evidence.png" in await body(t), "")
         await t.screenshot(path=D + "j1.png")
         p1 = P["pr1"]; await go(p1, f"?t={T}")
-        await pick(p1, "مسؤول المعا��جة", "معلم فرع ب"); await p1.get_by_role("button", name="إسناد", exact=True).click(); await p1.wait_for_timeout(3000)
+        await pick(p1, "مسؤول المعالجة", "معلم فرع ب"); await p1.get_by_role("button", name="إسناد", exact=True).click(); await p1.wait_for_timeout(3000)
         await go(p1, f"?t={T}"); await p1.screenshot(path=D + "j2.png")
         await p1.get_by_label("نوع الملاحظة").select_option("private"); await p1.wait_for_timeout(500)
         await p1.get_by_label("مستلم الملاحظة").select_option(F["users"]["tchB"]["id"]); await p1.get_by_label("نص الملاحظة").fill("سري-ج للمعلم فقط")

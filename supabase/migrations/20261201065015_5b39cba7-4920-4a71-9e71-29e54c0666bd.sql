@@ -57,7 +57,7 @@ BEGIN
   IF opt IS NULL OR NOT EXISTS(SELECT 1 FROM jsonb_array_elements(opt->'sections') x WHERE x->>'id'=it->>'section') THEN RAISE EXCEPTION 'اختر مدرسة وشعبة استقبال متاحتين'; END IF;
   INSERT INTO promo_items(school_id,student_id,from_year_id,to_year_id,from_enrollment_id,action,to_grade_id,to_section_id,decided_by,receiving_school_id,receiving_year_id) VALUES(_school,st.id,_from_year,_to_year,en.id,'promote',(opt->>'grade')::uuid,(it->>'section')::uuid,auth.uid(),(opt->>'school')::uuid,(opt->>'year')::uuid);
   n:=n+1;
-  PERFORM _access_audit(school_org(_school),_school,'promo_transfer_prepare',st.user_id,null,null,null,jsonb_build_object('student',st.id,'school',opt->>'school','year',opt->>'year'),'تجهيز انتقال العام');
+  PERFORM _access_audit(school_org(_school),_school,'promo_transfer_prepare',st.user_id,null,null,null,jsonb_build_object('student',st.id,'school',opt->>'school','year',opt->>'year'),'تجهيز ا��تقال العام');
  END LOOP;
  IF EXISTS(SELECT 1 FROM academic_years WHERE id=_to_year AND is_current) THEN PERFORM _promo_receiving_finalize(_to_year); END IF;
  RETURN jsonb_build_object('done',coalesce((result->>'done')::integer,0)+n,'skipped',coalesce(result->'skipped','[]')||skipped);

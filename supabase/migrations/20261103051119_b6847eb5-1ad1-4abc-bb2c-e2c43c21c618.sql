@@ -39,7 +39,7 @@ begin
   if st is null then raise exception 'الطالب غير موجود'; end if;
   if not can_manage_students(st.school_id) then raise exception 'لا تملك صلاحية إدارة الطلاب'; end if;
   if ph is null and nid is null then raise exception 'أدخل رقم هوية ولي الأمر أو جواله'; end if;
-  if coalesce(trim(_name),'')='' then raise exception 'أ��خل اسم ولي الأمر'; end if;
+  if coalesce(trim(_name),'')='' then raise exception 'أدخل اسم ولي الأمر'; end if;
   if nid is not null then select * into a from guardians x where x.school_id=st.school_id and _nid(x.national_id)=nid order by x.created_at limit 1; end if;
   if ph is not null then select * into b from guardians x where x.school_id=st.school_id and (regexp_replace(coalesce(x.phone,''),'\D','','g')=ph or norm_phone(x.phone)=ph) order by x.created_at limit 1; end if;
   -- never merge on a partial match: ID and mobile must point to the same person (or one side unknown)

@@ -25,7 +25,7 @@ async def main():
         b, pg, errs = await page_as(p, "pr1", {"width":390,"height":1800})
         await pg.goto("http://localhost:8080/app/support?tab=manage"); await pg.wait_for_timeout(5000)
         await pg.get_by_text("تذكرة فرع أ 1", exact=True).first.click(); await pg.wait_for_timeout(3000)
-        if await pg.get_by_role("button", name="استلام التذكرة").count(): await pg.get_by_role("button", name="استلام التذك��ة").click(); await pg.wait_for_timeout(2500)
+        if await pg.get_by_role("button", name="استلام التذكرة").count(): await pg.get_by_role("button", name="استلام التذكرة").click(); await pg.wait_for_timeout(2500)
         await pg.get_by_role("button", name="طلب معلومات").click(); await pg.wait_for_timeout(800)
         await pg.get_by_role("textbox").last.fill("نحتاج صورة لرسالة الخطأ"); await pg.get_by_role("button", name="موافق").or_(pg.get_by_role("button", name="تأكيد")).last.click(); await pg.wait_for_timeout(3000)
         print("pause reason shown:", await pg.get_by_test_id("pause-reason").count(), (await pg.get_by_test_id("pause-reason").inner_text()) if await pg.get_by_test_id("pause-reason").count() else "")
