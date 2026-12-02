@@ -19,7 +19,7 @@ export const dispatchWebhooks = createServerFn({ method: "POST" })
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const c = await supabaseAdmin.rpc("api_dispatch_claim" as never, { _org: data.orgId, _limit: 20 } as never);
-    if (c.error) throw new Error("تعذر تجهيز الإرس��ل");
+    if (c.error) throw new Error("تعذر تجهيز الإرسال");
     const rows = (c.data ?? []) as unknown as Claimed[];
     let delivered = 0, failed = 0;
     await Promise.all(rows.map(async (d) => {

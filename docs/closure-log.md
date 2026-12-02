@@ -922,7 +922,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
-- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى ال��رض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
+- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
 - إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
@@ -1002,7 +1002,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-11 — المناوبات قابلة للتخصيص وتسريع فحص الصلاحيات (prompt-336)
 - قسمان جديدان في الشجرة: «جداول المناوبة» (عرض/إدارة) و«إعداد المناوبات» (عرض/تعديل)، الافتراضي كما كان (المدير والوكيل / المدير)؛ أزيل سطرا «المناوبات» و«التواصل والمحادثات» المقفلان (التواصل يُمنح من أقسامه الفعلية).
 - كل دوال المناوبات وقوائمها ومنتقي الموظفين تتحقق من الصلاحية المسماة؛ المالك يبقى على ملخص الأعداد.
-- سياسات الجدول والمقررات والإعداد الأكاديمي تحسب نطاق المستخدم مرة لكل طلب (_ws_*_schools)؛ عولج انتهاء ��هلة قراءة حصص الجدول.
+- سياسات الجدول والمقررات والإعداد الأكاديمي تحسب نطاق المستخدم مرة لكل طلب (_ws_*_schools)؛ عولج انتهاء مهلة قراءة حصص الجدول.
 - الأدلة: workspace-perm-e2e 47/47، rls-e2e 94/94، admin2-e2e 45/45، timetable-e2e 31/31، scope-e2e 37/37، admin-e2e 51/51، base-tools 23/23، placement 21/21، perm7 20/20؛ فحص متصفح لموظف بعرض المناوبات فقط + تعديل الإعداد.
 
 ## 2026-11-11 — تنظيم شجرة الصلاحيات (prompt-337)
@@ -1087,7 +1087,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-15 — Report builder: more report types (prompt-390)
 - Report types are grouped by section (الطلاب، الحضور والغياب، المعلمون والجدول، الشؤون التعليمية، التواصل، إدارة المدرسة، الموارد والخدمات).
-- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، ��سليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
+- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
 - Protected sections are read only through their own list RPCs, so each person sees only what that section already allows; a refusal shows «لا تملك صلاحية عرض بيانات هذا القسم». No new SQL.
 - Evidence: typecheck clean; report-builder tests 3/3; all direct selects validated against the test DB. Not covered yet: health, HR.
 
@@ -1354,7 +1354,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-25 Integrations closure (test DB only): 73 resources (51 school, 22 central); 15 new read-only resources incl. school-admin forms/requests and duty rosters; 12 previously excluded sections now partially covered with withheld parts documented; all 52 eligible sections covered. Evidence: api3-e2e 23/23, api2-e2e 29/29, api-e2e 26/26, api-spec 3/3, browser api3-journey 6/6.
 
 - 2026-11-25 (test DB): guardian_rating_stats API resource (per-school/year average of guardian ratings, ≥5 ratings, no teacher/guardian/student/comment). ev_guardian coverage now partial. 74 resources. api3-e2e 27/27, api2-e2e 29/29, api-e2e 26/26, api-spec 3/3.
-- 2026-11-26 Automation center phase 1 (analysis only, no code/DB change): docs/automation-center-architecture.md — inventory of 13 cron jobs, notification writers, event logs, outboxes, approvals; Postgres-only engine design; first slice proposal (overdue admin task → internal notice to assigner). Awaiting owner approval.
+- 2026-11-26 Automation center phase 1 (analysis only, no code/DB change): docs/automation-center-architecture.md ��� inventory of 13 cron jobs, notification writers, event logs, outboxes, approvals; Postgres-only engine design; first slice proposal (overdue admin task → internal notice to assigner). Awaiting owner approval.
 
 ## 2026-11-26 — مركز الأتمتة: المرحلة الثانية (المحرك) — اختبار فقط
 - جداول au_* ودوال au_rule_save/approve/set_active، au_simulate، au_set_kill، au_platform_kill، au_status، automation_tick؛ ربط بمهمة rikaz-homework-tick القائمة.
@@ -1477,7 +1477,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
-- غير متحقق: supervision3-e2e (حساباته الاصطناعية الس�� محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.
+- غير متحقق: supervision3-e2e (حساباته الاصطناعية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.
 
 ## 2026-11-30 — Schools & academic years (stage 1–2, partial, test DB only)
 - schools.kind/activity + org_school_set_kind; academic_years.status/approved_at/approved_by + school_year_approve; existing years backfilled by date (no data removed).
@@ -1502,7 +1502,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - فحص القراءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.
 - عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
-- تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
+- تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتب��ة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
 - فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
 
 ## 2026-12-01 — موجز 579

@@ -135,7 +135,7 @@ function FormBody({ org, init, onClose }: { org: string; init: Prop | null; onCl
     </fieldset>
     {rented && <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="mb-2 font-semibold">بيانات الإيجار</legend>
       <Field label="اسم المستأجر"><Input value={f["tenant_name"]} onChange={set("tenant_name")} /></Field>
-      <Field label="جوال ال��ستأجر"><Input dir="ltr" inputMode="tel" value={f["tenant_phone"]} onChange={set("tenant_phone")} /></Field>
+      <Field label="جوال المستأجر"><Input dir="ltr" inputMode="tel" value={f["tenant_phone"]} onChange={set("tenant_phone")} /></Field>
       <Field label="قيمة الإيجار (ر.س)"><Input type="number" min="0" step="0.01" value={f["rent_amount"]} onChange={set("rent_amount")} /></Field>
       <Field label="دورة السداد"><select className={selectCls()} value={f["rent_period"]} onChange={set("rent_period")}>{Object.entries(PERIOD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
     </fieldset>}

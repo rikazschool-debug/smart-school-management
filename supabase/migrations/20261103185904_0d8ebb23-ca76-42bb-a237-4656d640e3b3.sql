@@ -47,7 +47,7 @@ declare me uuid := auth.uid(); c courses; m adm_meetings; mid uuid; t text := bt
 begin
   select * into c from courses where id=_course;
   if c.id is null then raise exception 'المقرر غير موجود'; end if;
-  if not section_enabled(school_org(c.school_id), 'classrooms') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
+  if not section_enabled(school_org(c.school_id), 'classrooms') then raise exception '��لق��م غير مفعّل' using errcode='42501'; end if;
   if not (_vc_manage(c.school_id) or (_teacher = me and _vc_teacher(_course, me))) then raise exception 'الجدولة لمدير المدرسة أو معلم المقرر' using errcode='42501'; end if;
   if _teacher is null or not _vc_teacher(_course, _teacher) then raise exception 'المعلم المختار غير مسند لهذا المقرر'; end if;
   if length(t) < 2 then t := 'حصة افتراضية — ' || coalesce(_course_title(_course), ''); end if;

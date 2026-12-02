@@ -17,7 +17,7 @@ const source=must(await admin.from('sections').select('grade_id').eq('id',fx.sec
 must(await owner.rpc('school_year_grades_set',{_school:A,_year:Y.next,_grades:[source]}),'offered grades');
 const next=must(await admin.from('grades').select('id').eq('school_id',B).eq('name','ثاني').single(),'destination grade').id;
 const term=must(await admin.from('terms').select('id').eq('year_id',BY.next).limit(1).single(),'destination term').id;
-const found=must(await admin.from('sections').select('id').eq('year_id',BY.next).eq('name','شعبة استقبال 579'),'existing section');
+const found=must(await admin.from('sections').select('id').eq('year_id',BY.next).eq('name','شع��ة استقبال 579'),'existing section');
 const section=found[0]?.id??must(await owner.from('sections').insert({school_id:B,year_id:BY.next,term_id:term,grade_id:next,name:'شعبة استقبال 579',capacity:30}).select('id').single(),'destination section').id;
 const opts=must(await owner.rpc('promo_receiving_options',{_school:A,_from_year:Y.current,_to_year:Y.next}),'receiving options');
 check('owner receives only matching next grade in other school',opts.some((r:any)=>r.school===B&&r.grade===next&&r.source_grade_id===source));

@@ -58,7 +58,7 @@ try {
   // academic fixtures
   const yr = await insO("academic_years", { school_id: S, name: "2026", start_date: day(-80), end_date: day(200) });
   const term = await insO("terms", { school_id: S, year_id: yr.id, name: "الأول", start_date: day(-80), end_date: day(100) });
-  const stg = await insO("stages", { school_id: S, name: "الثانوية" }); const grd = await insO("grades", { school_id: S, stage_id: stg.id, name: "أول" });
+  const stg = await insO("stages", { school_id: S, name: "الثانوية" }); const grd = await insO("grades", { school_id: S, stage_id: stg.id, name: "��ول" });
   const secA = await insO("sections", { school_id: S, grade_id: grd.id, year_id: yr.id, term_id: term.id, name: "أ" }); const secB = await insO("sections", { school_id: S, grade_id: grd.id, year_id: yr.id, term_id: term.id, name: "ب" });
   const subj = await insO("subjects", { school_id: S, name: "رياضيات" });
   const crsB = await insO("courses", { school_id: S, year_id: yr.id, term_id: term.id, subject_id: subj.id, section_id: secB.id });

@@ -213,7 +213,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
     if m.id is null or m.organizer <> auth.uid() then raise exception 'تعديل الاجتماع لمنظمه فقط'; end if;
     if m.status in ('cancelled','held') then raise exception 'لا يُعدّل اجتماع ملغى أو منعقد'; end if;
     if m.live_status = 'live' then raise exception 'لا يُعدّل الاجتماع أثناء البث'; end if;
-    if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
+    if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتم��ع من نافذة أخرى؛ أعد التحميل'; end if;
     if m.scope = 'org' and _school is not null and _school <> m.school_id and is_org_owner(m.org_id) and school_org(_school) = m.org_id then null; else _school := m.school_id; end if;
     sc := coalesce(_d->>'scope', m.scope);
   end if;
@@ -228,7 +228,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   dur := coalesce((_d->>'duration_min')::int, 60);
   if _d ? 'ends_at' and nullif(_d->>'ends_at','') is not null then
     dur := (extract(epoch from ((_d->>'ends_at')::timestamptz - ts)) / 60)::int;
-    if dur < 5 then raise exception 'وقت النهاية يجب أن ��كون بعد البداية بخمس دقائق على الأقل'; end if;
+    if dur < 5 then raise exception 'وقت النهاية يجب أن يكون بعد البداية بخمس دقائق على الأقل'; end if;
   end if;
   if md = 'in_person' and _d ? 'mode' and coalesce(btrim(_d->>'location'),'') = '' then raise exception 'حدد القاعة أو المكان للاجتماع الحضوري'; end if;
   if coalesce(_d->>'privacy','normal') not in ('normal','restricted') then raise exception 'مستوى خصوصية غير صالح'; end if;

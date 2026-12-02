@@ -254,7 +254,7 @@ begin
   ut := coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'unpaid_leave_types','[]')) x), '{}');
   if exists(select 1 from unnest(ut) u where not exists(select 1 from hr_leave_types t where t.id=u and t.org_id=_org)) then raise exception 'نوع إجازة غير معروف'; end if;
   dv := nullif(_p->>'day_divisor','')::int;
-  if dv is not null and (dv < 1 or dv > 31) then raise exception 'أساس احتساب اليوم بين 1 و31'; end if;
+  if dv is not null and (dv < 1 or dv > 31) then raise exception 'أساس احتساب ال��وم بين 1 و31'; end if;
   lk := nullif(btrim(coalesce(_p->>'finance_link','')),'');
   insert into hr_pay_settings(org_id,unpaid_leave_types,day_divisor,finance_link,link_by,link_at,updated_by,updated_at)
   values(_org,ut,dv,lk,case when lk is not null then auth.uid() end,case when lk is not null then now() end,auth.uid(),now())
@@ -536,7 +536,7 @@ begin
   update hr_pay_runs set totals=jsonb_build_object('employees',n_inc,'gross',tg,'deductions',td,'net',tn,'currencies',to_jsonb(curs),
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded')),
-    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُح��سب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
+    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 

@@ -105,7 +105,7 @@ declare r fm_rooms; b fm_buildings; fl int := coalesce(nullif(_p->>'floor','')::
   if coalesce(_p->>'status','ready') not in ('ready','maintenance','closed') then raise exception 'حالة غير معروفة'; end if;
   if fl >= b.floors or (fl < 0 and not b.has_basement) or fl < -1 then raise exception 'الدور غير موجود في هذا المبنى'; end if;
   if cap is not null and (cap < 0 or cap > 5000) then raise exception 'السعة غير صحيحة'; end if;
-  if ar is not null and (ar <= 0 or ar > 100000) then raise exception '��لمساحة غير صحيحة'; end if;
+  if ar is not null and (ar <= 0 or ar > 100000) then raise exception 'المساحة غير صحيحة'; end if;
   if ru is not null and not exists(select 1 from memberships m where m.user_id=ru and m.school_id=b.school_id and m.is_active
        and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian')) then raise exception 'المسؤول ليس من منسوبي هذا الفرع'; end if;
   if nullif(_p->>'id','') is null then

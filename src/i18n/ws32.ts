@@ -12,7 +12,7 @@ const en: Record<string, string> = {
   "اعتمد أو احذف كل البنود أولًا": "Approve or delete every line first", "اعتمده": "Approved by", "اعتُمد الاستيراد": "Import confirmed", "اعتُمد البند": "Line approved",
   "اعتُمد الطلب نهائيًا": "Request finally approved", "الإجمالي (بدون المحذوف)": "Total (excluding deleted)", "الإجمالي الحالي": "Current total", "الإجمالي النهائي": "Final total",
   "الاعتماد النهائي": "Final approval", "الاعتماد النهائي للطلب": "Final approval of request", "البنك": "Bank", "البنود": "Lines", "التاريخ": "Date", "التاريخ والوقت": "Date and time",
-  "الحر��ة": "Movement", "الدفع": "Payment", "الرصيد الحالي": "Current balance", "الرصيد بعد": "Balance after", "الرصيد بعد التعزيز": "Balance after top-up",
+  "الحركة": "Movement", "الدفع": "Payment", "الرصيد الحالي": "Current balance", "الرصيد بعد": "Balance after", "الرصيد بعد التعزيز": "Balance after top-up",
   "الرصيد قبل": "Balance before", "الرصيد قبل التعزيز": "Balance before top-up", "الرقم الضريبي": "VAT number", "الغرض": "Purpose", "الفروع": "Branches", "المالك": "Owner",
   "المبلغ": "Amount", "المبلغ المطلوب": "Requested amount", "المبلغ المعتمد": "Approved amount", "المعتمد": "Approved", "الملاحظات": "Notes",
   "الملف لا يحتوي صفوفًا": "The file has no rows", "المنفّذ": "Done by", "المورد": "Supplier",
