@@ -93,11 +93,9 @@ function Page() {
   else if (tab === "suppliers") body = <SuppliersTab orgId={orgId} me={me} />;
   else if (tab === "needs" && !search.n && search.new !== "need") body = <div className="space-y-6">
     <DisbList orgId={orgId} mine title={tl("طلباتي")} open={openD} onNew={() => go({ tab: "needs", disb: "1" })} />
-    {(!needsOnly || active.role === "principal") && <NeedList orgId={orgId} open={openN} onNew={() => go({ tab: "needs", new: "need" })} />}
   </div>;
   else if (tab === "requests" && !search.r && search.new !== "request") body = <div className="space-y-6">
-    <DisbList orgId={orgId} mine={false} title={tl("طلبات الصرف")} open={openD} />
-    <RequestList orgId={orgId} me={me} orgName={active.orgName} open={openR} onNew={canCreate ? () => newReq() : undefined} />
+    <DisbList orgId={orgId} mine={false} title={tl("طلبات الصرف")} open={openD} onNew={() => go({ tab: "needs", disb: "1" })} />
   </div>;
   else if (search.new === "need") body = <NeedForm orgId={orgId} me={me} onDone={openN} onCancel={() => go({ tab: "needs" })} />;
   else if (search.n) body = editing ? <NeedForm orgId={orgId} me={me} initial={editing} onDone={() => setEditing(null)} onCancel={() => setEditing(null)} />

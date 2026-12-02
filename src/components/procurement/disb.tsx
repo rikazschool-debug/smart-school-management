@@ -1,14 +1,15 @@
 import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Check, Pencil, Plus, Printer, Trash2, X } from "lucide-react";
+import { ExportButtons } from "@/components/procurement/export-buttons";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ask, askText } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
-import { BackLink, DetailHeader, Field, FormCard, Panel, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
+import { BackLink, DateRange, DetailHeader, Field, FormCard, Panel, SearchBox, Toolbar, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
 import { fmt, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { tl } from "@/i18n";
@@ -78,20 +79,47 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
 
 export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; mine: boolean; open: (id: string) => void; onNew?: (() => void) | undefined; title: string }) {
   const [status, setStatus] = useState("");
+  const [kind, setKind] = useState("");
+  const [term, setTerm] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
   const q = useQuery({ queryKey: ["pc-disb", orgId, mine, status], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_list", { _org: orgId, _mine: mine, _status: status || null }); if (error) throw error; return data as Row[]; } });
+  const k = term.trim().toLowerCase();
+  const rows = (q.data ?? []).filter((r) => (!kind || r.kind === kind)
+    && (!k || [r.ref, r.creator, r.school].some((x) => String(x ?? "").toLowerCase().includes(k)))
+    && (!from || String(r.created_at).slice(0, 10) >= from) && (!to || String(r.created_at).slice(0, 10) <= to));
+  const heads = [tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("التاريخ"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
+  const cells = () => rows.map((r) => [r.ref, D_KIND()[r.kind] ?? r.kind, r.target === "owner" ? tl("المالك") : r.school ?? "", r.creator ?? "", fmt(r.created_at), Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), D_STATUS()[r.status] ?? r.status]);
+  const filters = [status && D_STATUS()[status], kind && D_KIND()[kind], term && term, from && `${tl("من")} ${from}`, to && `${tl("إلى")} ${to}`].filter(Boolean) as string[];
+  const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  function print() {
+    if (!rows.length) { toast.error(tl("لا توجد طلبات")); return; }
+    const html = `${brandHeaderHtml()}<h2>${esc(title)}</h2>${filters.length ? `<p>${filters.map(esc).join(" · ")}</p>` : ""}<table><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${cells().map((c) => `<tr>${c.map((x) => `<td>${esc(typeof x === "number" ? sar(x) : x ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    printPage(title, html);
+  }
   return (
-    <Panel title={title} count={q.data?.length} flush actions={<div className="flex gap-2">
-      <select aria-label={tl("الحالة")} className="h-9 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-      {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب احتياج جديد")}</Button>}</div>}>
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب احتياج جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
-        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{[tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("التاريخ")].map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{tl("المبلغ المطلوب")}</th><th className={THN}>{tl("المعتمد")}</th><th className={TH}>{tl("الحالة")}</th></tr></thead>
-          <tbody>{q.data.map((r) => (
+    <div className="space-y-3">
+      <Toolbar actions={<>
+        <ExportButtons meta={{ title, filters }} headers={heads} rows={cells} />
+        <Button size="sm" variant="outline" onClick={print}><Printer className="size-4" />{tl("طباعة")}</Button>
+        {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب احتياج جديد")}</Button>}
+      </>}>
+        <SearchBox placeholder={tl("رقم الطلب أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
+        <Field label={tl("الحالة")}><select aria-label={tl("الحالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
+        <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
+        <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
+      </Toolbar>
+    <Panel title={title} count={rows.length} flush>
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !rows.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب احتياج جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{heads.slice(0, 5).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{heads[5]}</th><th className={THN}>{heads[6]}</th><th className={TH}>{heads[7]}</th></tr></thead>
+          <tbody>{rows.map((r) => (
             <tr key={r.id} className={TRC} onClick={() => open(r.id)}>
               <td className={`${TD} font-mono text-xs`}>{r.ref}</td><td className={TD}>{D_KIND()[r.kind]}</td><td className={TD}>{r.target === "owner" ? tl("المالك") : r.school}</td><td className={TD}>{r.creator}</td><td className={TD}>{fmt(r.created_at)}</td>
               <td className={TDN}>{sar(r.requested_total)}</td><td className={TDN}>{r.approved_total == null ? "—" : sar(r.approved_total)}</td>
               <td className={TD}><Pill tone={TONE[r.status] ?? "muted"}>{D_STATUS()[r.status]}</Pill>{r.paid_at ? <Pill tone="ok">{tl("مدفوع")}</Pill> : null}</td>
             </tr>))}</tbody></table></div>)}
     </Panel>
+    </div>
   );
 }
 

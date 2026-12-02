@@ -1,6 +1,5 @@
 import { tl } from "@/i18n";
 import { CustodyExtra, CustodyTypeSelect, saveCustodyMeta } from "@/components/procurement/custody-extra";
-import { SupplierPick } from "@/components/procurement/suppliers";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -155,8 +154,17 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   const [busy, setBusy] = useState(false);
   const [key] = useState(() => crypto.randomUUID());
   const [ctype, setCtype] = useState("");
-  const [supplier, setSupplier] = useState("");
-  const meta = () => ({ ...(ctype ? { custody_type: ctype } : {}), ...(supplier ? { supplier_id: supplier } : {}) });
+  const [dueMode, setDueMode] = useState<"date" | "week" | "month" | "other">("date");
+  const [days, setDays] = useState("");
+  const meta = () => (ctype ? { custody_type: ctype } : {});
+  /** Periodic settlement sets the first settlement date one period from today (Riyadh). */
+  const setPeriod = (m: typeof dueMode, n = days) => {
+    setDueMode(m); if (m === "date") return;
+    const d = new Date(`${todayRiyadh()}T00:00:00Z`);
+    if (m === "week") d.setUTCDate(d.getUTCDate() + 7); else if (m === "month") d.setUTCMonth(d.getUTCMonth() + 1);
+    else { const k = Math.floor(Number(n)); if (!(k > 0)) { setDue(""); return; } d.setUTCDate(d.getUTCDate() + k); }
+    setDue(d.toISOString().slice(0, 10));
+  };
   const inv = useInvalidate();
   // The org owner creates and approves in one step for a chosen branch + procurement officer (pc_custody_save_approve).
   const ownerDirect = me.is_owner && !initial;
@@ -197,10 +205,18 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
         </select></div>
         {unit !== "branch" && <div><Label>{t("ws22.pc.custody.49")}</Label><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>}
         {!initial && <CustodyTypeSelect value={ctype} onChange={setCtype} />}
-        {!initial && <div className="sm:col-span-2"><SupplierPick orgId={orgId} value={supplier} onChange={(x) => setSupplier(x?.id ?? "")} /></div>}
         <div><Label>{t("ws22.pc.custody.50")}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></div>
         <div className="sm:col-span-2"><Label>{t("ws22.pc.archive.8")}</Label><Textarea value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={2} /></div>
-        <div><Label>{t("ws22.pc.custody.19")}</Label><Input type="date" min={todayRiyadh()} value={due} onChange={(e) => setDue(e.target.value)} /></div>
+        <div><Label>{t("ws22.pc.custody.19")}</Label>
+          <div className="flex flex-wrap gap-2">
+            <select aria-label={tl("طريقة التسوية")} className={selectCls("w-40")} value={dueMode} onChange={(e) => setPeriod(e.target.value as typeof dueMode)}>
+              <option value="date">{tl("تاريخ محدد")}</option><option value="week">{tl("دوري: أسبوعي")}</option><option value="month">{tl("دوري: شهري")}</option><option value="other">{tl("دوري: مدة أخرى")}</option>
+            </select>
+            {dueMode === "date" ? <Input className="w-44" type="date" min={todayRiyadh()} value={due} onChange={(e) => setDue(e.target.value)} />
+              : dueMode === "other" ? <Input className="w-28" aria-label={tl("عدد الأيام")} inputMode="numeric" placeholder={tl("عدد الأيام")} value={days} onChange={(e) => { setDays(e.target.value); setPeriod("other", e.target.value); }} /> : null}
+          </div>
+          {dueMode !== "date" && due && <p className="mt-1 text-xs text-muted-foreground">{tl("أول تسوية")}: {due}</p>}
+        </div>
         {me.schools.length > 1 && (
           <div><Label>{t("ws22.pc.custody.51")}</Label>
             <div className="flex flex-wrap gap-2 pt-1 text-sm">{me.schools.filter((s) => s.id !== school).map((s) => (
