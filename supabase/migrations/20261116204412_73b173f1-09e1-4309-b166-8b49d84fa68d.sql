@@ -12,7 +12,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"sections":[
   {"title":"المجال والأولوية","fields":[{"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true},{"key":"period_from","label":"بداية الخطة","type":"date","required":true},{"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر وخط أساس ومستهدف"}]},
-  {"title":"الإجراءات","fields":[{"key":"actions","label":"الإجر��ءا��","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع"},{"key":"resources","label":"الموارد اللازمة","type":"textarea"}]}]}',
+  {"title":"الإجراءات","fields":[{"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع"},{"key":"resources","label":"الموارد اللازمة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","review":"المدير","approve":"المدير، أو المالك إن كان الكاتب هو المدير","view":"المعنيون في الفرع والمالك","export":"المدير والمالك"}',
  'لا تُرسل خطة فيها هدف بلا مؤشر وخط أساس ومستهدف، أو إجراء بلا مسؤول وموعد وشاهد','خطة معتمدة قابلة للتصدير'),
 ('plan_followup','متابعة تنفيذ الخطة','متابعة إنجاز إجراءات الخطة مع فصل الإنجاز عن تحقق الأثر','followup',true,
@@ -61,7 +61,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يعتمد المدير برنامجًا أنشأه؛ الحضور يُسجَّل مرة واحدة في المصدر المشترك','برنامج معتمد'),
 ('program_eval','تقييم البرنامج التدريبي','رأي المشارك في البرنامج دون درجة إجمالية','program_eval',false,
  '{"create":["supervisor","principal","teacher"],"approve":"none","sections":[
-  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"q1","label":"ارتباط المحتوى باحتياجي","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"قابلية التطبيق في الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q3","label":"كفاية الوقت","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
+  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنام��","type":"text","required":true},{"key":"q1","label":"ارتباط المحتوى باحتياجي","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"قابلية التطبيق في الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q3","label":"كفاية الوقت","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
  '{"create":"المشاركون","approve":"لا يوجد","view":"المشرف والمدير"}',
  'لا ينتج رقمًا إجماليًا','آراء المشاركين'),
 ('trainer_eval','تقييم المدرب','رأي في أداء مقدم البرنامج منفصل عن تقييم البرنامج','trainer_eval',false,

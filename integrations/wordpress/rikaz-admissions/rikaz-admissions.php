@@ -126,7 +126,7 @@ function rikaz_adm_send( $post_id ) {
 		'section_paused' => 'قسم القبول معلّق في ركاز', 'rate_limited' => 'طلبات كثيرة — ستُعاد لاحقًا', 'invalid' => 'بيانات الطلب غير مقبولة', 'unavailable' => 'ركاز غير متاح مؤقتًا' );
 	// Wrong key/source/data will not fix itself, but stays retryable from the settings page.
 	$retry = ! in_array( $c, array( 'bad_signature', 'unknown_source', 'invalid' ), true );
-	rikaz_adm_fail( $post_id, isset( $msg[ $c ] ) ? $msg[ $c ] : 'رد غير م��وقع (' . $code . ')', $retry );
+	rikaz_adm_fail( $post_id, isset( $msg[ $c ] ) ? $msg[ $c ] : 'رد غير متوقع (' . $code . ')', $retry );
 }
 
 function rikaz_adm_fail( $post_id, $why, $retry ) {

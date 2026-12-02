@@ -72,7 +72,7 @@ async def main():
         chk("J10 direct link to the school ticket refused for platform admin and another org's owner", BODY not in pin and TITLE not in xo, (pin[:150], xo[:150]))
         await go(p2, f"?t={T}")
         await p2.locator("#sp-reply").fill("تم إصلاح رفع الدرجات"); await p2.get_by_role("button", name="إرسال الرد").click(); await p2.wait_for_timeout(2500)
-        await p2.get_by_role("button", name="حل التذكرة").click(); await dialog(p2, "تحديث ��لاحية الرفع")
+        await p2.get_by_role("button", name="حل التذكرة").click(); await dialog(p2, "تحديث صلاحية الرفع")
         await go(t, f"?t={T}"); await t.get_by_role("button", name="تأكيد الحل").click(); await dialog(t, "5")
         await go(t, f"?t={T}"); tb = await body(t)
         chk("J11 resolved by branch B principal; requester sees the reply, rates and closes", "تم إصلاح رفع الدرجات" in tb and "مغلقة" in tb, tb[:400])

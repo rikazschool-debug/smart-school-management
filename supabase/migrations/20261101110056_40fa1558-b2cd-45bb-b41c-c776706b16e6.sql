@@ -312,7 +312,7 @@ begin
   if _date > public.school_today() then raise exception 'لا يمكن إعداد مراجعة ليوم قادم'; end if;
   p := public.attendance_policy(_school, _date);
   if p.id is null or not public.att_is_school_day(p, _date) then raise exception 'ليس يوم دراسة'; end if;
-  if _date = public.school_today() and (now() at time zone 'Asia/Riyadh')::time < p.absence_review_at then raise exception 'تُعد قائمة المراجعة بعد الساعة %', to_char(p.absence_review_at,'HH24:MI'); end if;
+  if _date = public.school_today() and (now() at time zone 'Asia/Riyadh')::time < p.absence_review_at then raise exception 'تُعد قائمة المراجعة بعد ال��اعة %', to_char(p.absence_review_at,'HH24:MI'); end if;
   insert into attendance_days(school_id, student_id, date, status, source, policy_id, recorded_by)
   select _school, st.id, _date, 'pending_review', 'review', p.id, auth.uid() from students st
   where st.school_id=_school and st.status='active'
@@ -368,7 +368,7 @@ create or replace function public.add_authorized_pickup(_student uuid, _name tex
 declare s students; nid uuid;
 begin
   select * into s from students where id=_student;
-  if s.id is null or not public.can_manage_students(s.school_id) then raise exception 'يسجّل ال��ستلمين شؤون الطلاب أو الإدارة بعد التوثيق'; end if;
+  if s.id is null or not public.can_manage_students(s.school_id) then raise exception 'يسجّل المستلمين شؤون الطلاب أو الإدارة بعد التوثيق'; end if;
   if coalesce(trim(_name),'')='' then raise exception 'الاسم مطلوب'; end if;
   insert into authorized_pickups(school_id, student_id, full_name, national_id, relationship, phone, added_by) values (s.school_id, _student, trim(_name), _national_id, _relationship, _phone, auth.uid()) returning id into nid;
   perform public._att_event(s.school_id, 'pickup_person', nid, 'add', null, jsonb_build_object('name', _name), null);

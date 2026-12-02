@@ -324,7 +324,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
     if (kind === "students") {
       if (!nid) e.push("رقم الهوية مطلوب (يدخل به الطالب)");
       const cs = normCsmart(v["csmart_no"]);
-      if (cs === "") e.push("ر��م C‑Smart: أرقام أو حروف لاتينية أو شرطة فقط");
+      if (cs === "") e.push("رقم C‑Smart: أرقام أو حروف لاتينية أو شرطة فقط");
       data["csmart_no"] = cs || null;
       if (cs) {
         const prev = seenCs.get(csmartKey(cs));

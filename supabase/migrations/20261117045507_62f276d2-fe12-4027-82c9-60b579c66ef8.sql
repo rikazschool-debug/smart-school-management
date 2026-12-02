@@ -118,7 +118,7 @@ create function public.sv3_visit_save(_id uuid,_rev int,_p jsonb) returns uuid l
  if not private._sv3_enabled(sch) or not (is_org_owner(org) or private._sv_principal(sch) or a is not null) then raise exception 'خارج نطاق الإسناد الساري'; end if;
  if is_org_owner(org) or private._sv_principal(sch) then a:=null; end if;
  else select * into v from sv_scheduled_visits where id=_id for update; sch:=v.school_id;org:=v.org_id;a:=v.assignment_id;
- if not private._sv3_visit_work(v) then raise exception '��ا تملك إعادة جدولة الزيارة'; end if;
+ if not private._sv3_visit_work(v) then raise exception 'لا تملك إعادة جدولة الزيارة'; end if;
  if v.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  if v.state<>'scheduled' then raise exception 'لا يعاد جدولة زيارة منفذة أو ملغاة'; end if;
  if length(trim(coalesce(_p->>'reason','')))<3 then raise exception 'اكتب سبب إعادة الجدولة'; end if;
@@ -182,7 +182,7 @@ create function public.sv3_recommendation_act(_id uuid,_rev int,_state text,_tex
  perform private._sv_ev(v.org_id,v.school_id,'scheduled_visit',v.id,'recommendation_state',jsonb_build_object('id',r.id,'before',r.state,'state',_state,'text',_text)); end $$;
 create function public.sv3_reflection_save(_visit uuid,_text text) returns void language plpgsql security definer set search_path=public as $$
  declare v sv_scheduled_visits; t uuid; begin select * into v from sv_scheduled_visits where id=_visit;
- if v.kind<>'peer' or v.state<>'executed' or not private._sv3_visit_read(v) then raise exception 'التأمل لزيارة تبادلية منفذة فقط'; end if;
+ if v.kind<>'peer' or v.state<>'executed' or not private._sv3_visit_read(v) then raise exception 'التأمل ��زيارة تبادلية منفذة فقط'; end if;
  select id into t from teachers where user_id=auth.uid() and id=any(v.participant_ids) and school_id=v.school_id;
  if t is null or length(trim(coalesce(_text,''))) not between 3 and 4000 then raise exception 'يمكن للمعلم المشارك كتابة تأمله فقط'; end if;
  insert into sv_visit_reflections(visit_id,teacher_id,reflection) values(_visit,t,_text) on conflict(visit_id,teacher_id) do update set reflection=_text,updated_at=now();

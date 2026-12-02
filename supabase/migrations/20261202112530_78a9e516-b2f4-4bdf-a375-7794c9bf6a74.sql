@@ -10,7 +10,7 @@ begin
     return jsonb_build_object('move', m.id, 'before', bal - m.amount, 'after', bal, 'repeat', true);
   end if;
   select * into c from pc_custodies where id=_id for update;
-  if c.id is null then raise exception 'العهدة غير موجود��'; end if;
+  if c.id is null then raise exception 'العهدة غير موجودة'; end if;
   if not section_enabled(c.org_id, 'finance') or not (is_org_owner(c.org_id) or (perm_scope(c.org_id, me, 'procurement', 'disburse') is not null and _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null))) then
     raise exception 'لا تملك صلاحية تعزيز العهدة' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك تعزيز عهدتك'; end if;

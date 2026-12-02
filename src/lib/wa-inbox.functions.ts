@@ -494,7 +494,7 @@ export const waSendTemplate = createServerFn({ method: "POST" })
       ref = (res["broadcast_id"] as string | undefined) ?? null;
       const rec = ((res["recipients"] as Record<string, unknown>[] | undefined) ?? []).find((r) => r["local_message_id"] === job.key || r["target"] === job.wa_id || r["phone_number"] === job.wa_id);
       const errs = (rec?.["errors"] as string[] | undefined) ?? [];
-      if (res["success"] === false) { status = "failed"; err = `WATI: ${String(res["error"] ?? "رفض الإر��ال").slice(0, 200)}`; }
+      if (res["success"] === false) { status = "failed"; err = `WATI: ${String(res["error"] ?? "رفض الإرسال").slice(0, 200)}`; }
       else if (!rec) { status = "unknown"; err = "لم يُرجع WATI نتيجة لهذا الرقم"; }
       else if (errs.length) { status = "failed"; err = `WATI: ${errs.join("، ").slice(0, 200)}`; }
       else status = "accepted";

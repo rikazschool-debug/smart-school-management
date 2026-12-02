@@ -164,7 +164,7 @@ async function main() {
   check("future appointment cannot be recorded done early", !!(await co.c.rpc("edu_case_session_record", { _sid: apId, _p: { status: "done" } })).error);
   check("missed without reason refused", !!(await co.c.rpc("edu_case_session_record", { _sid: apId, _p: { status: "missed" } })).error);
   check("appointment cancelled with reason", !(await co.c.rpc("edu_case_session_record", { _sid: apId, _p: { status: "cancelled", reason: "اختبار مفاجئ للصف" } })).error);
-  check("recorded appointment cannot change again", !!(await co.c.rpc("edu_case_session_record", { _sid: apId, _p: { status: "missed", reason: "تغيير" } })).error);
+  check("recorded appointment cannot change again", !!(await co.c.rpc("edu_case_session_record", { _sid: apId, _p: { status: "missed", reason: "��غيير" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k5") as any;
   check("sessions do not mark any goal achieved", !(k.followups ?? []).some((f: any) => f.completed === true), k.followups);
   check("achieved without written evidence refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "حضر" } })).error);

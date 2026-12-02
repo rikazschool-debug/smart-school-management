@@ -78,7 +78,7 @@ export const ar: Dict = {
   "auth.codeSentTo": "الرمز المرسل على واتساب إلى {masked}",
   "auth.sendCode": "إرسال الرمز",
   "auth.confirmSignIn": "تأكيد الدخول",
-  "auth.resend": "إعادة الإ��سال",
+  "auth.resend": "إعادة الإرسال",
   "auth.change": "تغيير",
   "auth.signIn": "دخول",
   "auth.orUsernamePassword": "أو باسم المستخدم وكلمة المرور",
