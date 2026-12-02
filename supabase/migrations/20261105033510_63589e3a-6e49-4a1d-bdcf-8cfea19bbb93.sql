@@ -112,7 +112,7 @@ declare t hr_contract_templates; e hr_employees; b text; sname text;
 begin
   if nullif(_d->>'template_id','') is null then return _d - 'body' - 'template_version'; end if;
   select * into t from hr_contract_templates where id=(_d->>'template_id')::uuid and org_id=_c.org_id and is_active;
-  if not found then raise exception 'القالب غير مت��ح'; end if;
+  if not found then raise exception 'القالب غير متاح'; end if;
   select * into e from hr_employees where id=_c.employee_id;
   select name into sname from schools where id=_c.school_id;
   b := t.body;

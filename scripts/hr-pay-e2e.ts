@@ -57,7 +57,7 @@ try {
   check("pay items saved", !!IB && !!ID);
   const dSelf = await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: IB, amount: 0, mode: "once", from_month: M0, reason: "تميز" } }); check("decision amount must be > 0", has(dSelf, "أكبر من صفر"), dSelf.error);
   const D1 = (await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: IB, amount: 500, mode: "once", from_month: M0, reason: "تميز في الأداء" } })).data;
-  const D2 = (await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: ID, amount: 100, mode: "monthly", from_month: M0, reason: "تأخر مت��رر" } })).data;
+  const D2 = (await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: ID, amount: 100, mode: "monthly", from_month: M0, reason: "تأخر متكرر" } })).data;
   const d1 = (await mn.c.rpc("hr_decision_list", { _org: org, _f: {} })).data as any[];
   const own = await mn.c.rpc("hr_decision_act", { _id: D1, _rev: 1, _action: "approve", _reason: null }); check("drafter cannot approve own decision", !!own.error, own.error);
   const a1 = await mapr.c.rpc("hr_decision_act", { _id: D1, _rev: 1, _action: "approve", _reason: null }), a2 = await mapr.c.rpc("hr_decision_act", { _id: D2, _rev: 1, _action: "approve", _reason: null });

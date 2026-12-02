@@ -181,7 +181,7 @@ function KeyForm({ orgId, draft, onClose, onSaved }: { orgId: string; draft: Dra
   const central = d.scope_type === "central";
   const inSch = (o: Opt) => d.all_schools || (o.school_id ? d.school_ids.includes(o.school_id) : true);
   const pick = (sel: string[], id?: string) => !sel.length || (!!id && sel.includes(id));
-  /** Changing a parent list drops children that no longer belong to it (school → year → term, school → stage �� grade → section). */
+  /** Changing a parent list drops children that no longer belong to it (school → year → term, school → stage → grade → section). */
   const setScope = (patch: Partial<Draft>) => setD((x) => {
     const n = { ...x, ...patch };
     const o = opts.data; if (!o) return n;

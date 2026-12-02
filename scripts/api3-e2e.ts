@@ -86,7 +86,7 @@ try {
   const doc = await ins("org_docs", { org_id: org, school_id: A, kind: "license", name: "ترخيص التشغيل", doc_no: "LIC-77", issuer: "الوزارة", expires_on: "2027-01-01" });
   const docA = await ins("org_docs", { org_id: org, kind: "lease", name: "عقد مؤرشف", archived_at: new Date().toISOString() });
   const vo = await ins("hr_rc_vacancies", { org_id: org, school_id: A, ref: `V-${run % 10000}`, job_title: "معلم رياضيات", seats: 2, reason: "توسع", status: "open", created_by: owner.id });
-  const vr = await ins("hr_rc_vacancies", { org_id: org, school_id: A, ref: `W-${run % 10000}`, job_title: "طلب غير معتمد", seats: 1, reason: "سري", status: "requested", created_by: owner.id });
+  const vr = await ins("hr_rc_vacancies", { org_id: org, school_id: A, ref: `W-${run % 10000}`, job_title: "��لب غير معتمد", seats: 1, reason: "سري", status: "requested", created_by: owner.id });
 
   const save = (p: any) => owner.c.rpc("api_key_save", { _org: org, _id: null, _p: { name: "مفتاح", system_name: "نظام", env: "test", direction: "out", ...p }, _reason: null });
   const D = (await owner.c.rpc("api_resource_directory", { _org: org })).data as any;

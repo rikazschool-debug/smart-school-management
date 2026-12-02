@@ -7,7 +7,7 @@ def summary(manifest):
     risks=manifest['risks']
     return ('# إصدار ركاز المرشح\n\n'
             '- commit: `'+manifest['commit']+'`\n'
-            '- معرّف الاعتماد: `'+manifest['manifest_id']+'`\n'
+            '- معرّف الاعت��اد: `'+manifest['manifest_id']+'`\n'
             '- ملفات الترحيلات: '+str(len(manifest['migrations']))+'\n'
             '- منها خاصة بـVPS ولا تُطلب على السحابة: '+str(sum(m.get('scope')=='vps'for m in manifest['migrations']))+'\n'
             '- الملفات الجديدة منذ baseline: '+str(len(manifest['additions']))+'\n'

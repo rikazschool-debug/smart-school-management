@@ -118,7 +118,7 @@ try {
     { i: 2, employee_no: "E-101", type: "سنوية", year: yr, days: 21 },
     { i: 3, employee_no: "E-201", type: "سنوية", year: yr, days: 12.5 },
     { i: 4, employee_no: "E-202", type: "سنوية", year: yr, days: 30 },
-    { i: 5, employee_no: "E-999", type: "سن��ية", year: yr, days: 5 },
+    { i: 5, employee_no: "E-999", type: "سنوية", year: yr, days: 5 },
     { i: 6, employee_no: "E-101", type: "سنوية", year: yr, days: 3 },
     { i: 7, employee_no: "E-100", type: "مرضية", year: yr, days: 5 },
   ];

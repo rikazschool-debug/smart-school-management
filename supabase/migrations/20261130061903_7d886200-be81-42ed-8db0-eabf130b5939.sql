@@ -72,7 +72,7 @@ CREATE OR REPLACE FUNCTION public.school_year_approve(_school uuid, _year uuid)
 AS $function$
 declare o uuid := school_org(_school); y academic_years; prev uuid; pe date; n_end int := 0; n_grad int := 0;
 begin
-  if o is null or not is_org_owner(o) then raise exception 'اعتماد العام من صلاحية مدير النظام فقط'; end if;
+  if o is null or not is_org_owner(o) then raise exception 'اعتماد العام من صلاحي�� مدير النظام فقط'; end if;
   select * into y from academic_years where id=_year and school_id=_school for update;
   if y.id is null then raise exception 'العام غير موجود في هذه المدرسة'; end if;
   if y.is_current then return jsonb_build_object('ok',true,'already',true); end if;

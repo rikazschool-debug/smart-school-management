@@ -150,7 +150,7 @@ declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is 
   if not (a.owner_id=auth.uid() or a.created_by=auth.uid()) then raise exception 'يتابع التنفيذ المسؤول عنه أو كاتب الإجراء'; end if;
   if _kind='start' then if a.status<>'approved' then raise exception 'يبدأ التنفيذ بعد الاعتماد'; end if; ns:='running';
   elsif _kind='followup' then if a.status<>'running' then raise exception 'المتابعة أثناء التنفيذ'; end if; if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب ملاحظة المتابعة'; end if; ns:='running';
-  elsif _kind='done' then if a.status<>'running' then raise exception 'يُنهى ��لتنفيذ بعد بدئه'; end if; if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب ما نُفّذ'; end if; ns:='done';
+  elsif _kind='done' then if a.status<>'running' then raise exception 'يُنهى التنفيذ بعد بدئه'; end if; if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب ما نُفّذ'; end if; ns:='done';
   else raise exception 'إجراء غير معروف'; end if; end if;
  update sv5_actions set status=ns,rev=rev+1,updated_at=now() where id=a.id;
  perform private._sv5_act_log(a.id,_kind,nullif(trim(coalesce(_note,'')),''),jsonb_build_object('status',a.status),jsonb_build_object('status',ns)); end $$;
