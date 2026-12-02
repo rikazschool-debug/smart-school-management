@@ -207,7 +207,7 @@ async function main() {
   check("teacher gets nothing from the family view", tch.length === 0, tch);
   const { data: gn } = await admin.from("notifications").select("title,body,link").eq("user_id", g1.id).like("dedupe_key", "edu-share:%");
   check("guardian notification opens the child's follow-up tab", (gn ?? []).length === 1 && gn![0]!.link === `/app/child/${st[0].id}?tab=guidance`, gn);
-  check("guardian notified without category or case number", (gn ?? []).length === 1 && (gn ?? []).every((n: any) => !/CASE-|سلوك|انضباط/.test(`${n.title}${n.body}`)), gn);
+  check("guardian notified without category or case number", (gn ?? []).length === 1 && (gn ?? []).every((n: any) => !/CASE-|سل��ك|انضباط/.test(`${n.title}${n.body}`)), gn);
   check("guardian marks it read", !(await g1.c.rpc("edu_family_guidance_read", { _share: shId })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k8") as any;
   check("counselor sees who read the summary", k.shares?.[0]?.reads?.length === 1, k.shares);

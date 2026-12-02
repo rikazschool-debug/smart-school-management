@@ -11,13 +11,13 @@
 
 | القسم الرئيسي | القسم | النطاق | الحالة | الأحداث | السبب / ملاحظة |
 |---|---|---|---|---|---|
-| _owner | مركز الأتمتة (`_owner_automation`) | central | مستثنى | — | منع ا��حلقات: الأتمتة لا تُطلق أتمتة من سجلاتها |
+| _owner | مركز الأتمتة (`_owner_automation`) | central | مستثنى | — | منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها |
 | _owner | التكاملات وواجهات API (`_owner_integrations`) | central | مرتبط | `api.requests.failing` `api.limit.exceeded` `api.key.expiring` `api.webhook.failed` |  |
 | _owner | المدارس والفروع (`_owner_schools`) | central | مستثنى | — | تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط |
 | _owner | الاشتراكات وأقسام المنصة (`_owner_subscriptions`) | central | مستثنى | — | تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت |
 | academic_setup | الأقسام التعليمية (`academic_departments`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | الصفوف (`academic_grades`) | school | مستثنى | — | إعداد أكاديمي ثابت |
-| academic_setup | نطاق الوكلاء والمشرفين (`academic_scopes`) | school | مستثنى | — | نطاقات صلاحيات؛ لا أتمتة |
+| academic_setup | نطاق الوكلاء والمشرفين (`academic_scopes`) | school | مستثنى | — | نطاقات صلاحيات؛ لا أتمت�� |
 | academic_setup | الشعب (`academic_sections`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | المراحل (`academic_stages`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | المواد (`academic_subjects`) | school | مستثنى | — | إعداد أكاديمي ثابت |
@@ -108,7 +108,7 @@
 | support | واتساب — المحادثات (`wa_inbox`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء؛ لا واتساب في هذه المرحلة |
 | users_admin | الفروع ولوحة المدرسة (`branches_info`) | school | مستثنى | — | قرار بشري |
 | users_admin | المستخدمون والدعوات (`members_info`) | school | مستثنى | — | الدعوات والعضويات للمالك فقط عبر RPCs مدققة |
-| users_admin | الصلاحيات والأدوار (`permissions_info`) | school | مست��نى | — | منح الصلاحيات ممنوع على الأتمتة |
+| users_admin | الصلاحيات والأدوار (`permissions_info`) | school | مستثنى | — | منح الصلاحيات ممنوع على الأتمتة |
 
 ## الأحداث
 
@@ -165,7 +165,7 @@
 | نشر الجدول المدرسي (`tt.timetable.published`) | schedule_drafts | `timetables` | trigger | فوري | normal | timetable+version | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | course_assignments | `teacher_assignments` | trigger | فوري | normal | assignment_id | decide_assignment | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تكرار فشل طلبات API (`api.requests.failing`) | _owner_integrations | `api_requests` | scan | كل 15 دقيقة | sensitive | key+hour | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تجاوز حدود الاستخدام (`api.limit.exceeded`) | _owner_integrations | `api_requests` | trigger | فوري | sensitive | key+window | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسا�� الحالي لمنع التكرار |
+| تجاوز حدود الاستخدام (`api.limit.exceeded`) | _owner_integrations | `api_requests` | trigger | فوري | sensitive | key+window | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تأخر السداد (`fin.due.overdue`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | sf_due_tick | مرتبط ومختبَر — تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick) |
 | انخفاض نسبة التحصيل (`fin.collection.low`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | — | مرتبط ومختبَر — تجميعي للإدارة فقط |
 | اشتراك طالب في النقل (`fin.transport.subscribed`) | student_finance | `sf_transport` | trigger | فوري بعد حفظ المعاملة | normal | transport row | — | مرتبط ومختبَر |

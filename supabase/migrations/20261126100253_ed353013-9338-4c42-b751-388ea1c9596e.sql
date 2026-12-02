@@ -63,7 +63,7 @@ begin
     union all (select c.id::text, c.name, case c.kind when 'bus' then 'المركبات' else 'المباني' end from mt_categories c where lk='mt_categories' and c.org_id=_org and c.active)
     union all (select b.id::text, coalesce(b.code||' — ','')||coalesce(b.plate,''), sch.name from mt_buses b left join schools sch on sch.id=b.school_id
                where lk='buses' and b.org_id=_org and (b.school_id is null or b.school_id = any(sc)))
-    union all (select i.id::text, i.title, coalesce(sch.name,'الإدارة ا��مر��زية') from evt_items i left join schools sch on sch.id=i.school_id
+    union all (select i.id::text, i.title, coalesce(sch.name,'الإدارة المركزية') from evt_items i left join schools sch on sch.id=i.school_id
                where lk='evt_items' and i.org_id=_org and i.status <> 'archived' and (i.school_id = any(sc) or (i.school_id is null and _schools is null)))
     union all (select f.id::text, f.name, sch.name from adm_forms f join schools sch on sch.id=f.school_id where lk='adm_forms' and f.school_id = any(sc))
     union all (select p.id::text, p.name, sch.name from adm_duty_posts p join schools sch on sch.id=p.school_id where lk='duty_posts' and p.school_id = any(sc) and p.active)

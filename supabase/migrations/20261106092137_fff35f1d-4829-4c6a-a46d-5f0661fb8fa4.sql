@@ -33,7 +33,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_emp;
   if not found or not section_enabled(e.org_id,'hr') then raise exception 'غير مصرح'; end if;
-  if not (_hr_emp_ok(_emp,'edit') and _hr_emp_ok(_emp,'sensitive')) then raise exception 'غير مصرح: العنوان بيانات حساسة يلزمها صلاحية التعديل والبيانات الحساسة'; end if;
+  if not (_hr_emp_ok(_emp,'edit') and _hr_emp_ok(_emp,'sensitive')) then raise exception 'غ��ر مصرح: العنوان بيانات حساسة يلزمها صلاحية التعديل والبيانات الحساسة'; end if;
   if e.user_id = auth.uid() and not exists(select 1 from memberships m where m.org_id=e.org_id and m.user_id=auth.uid() and m.role='org_owner' and m.is_active) then raise exception 'لا يعدّل الموظف عنوانه من هنا'; end if;
   foreach k in array array['city','district','street','building','postal_code','details'] loop
     v := nullif(btrim(coalesce(_p->>k,'')),'');

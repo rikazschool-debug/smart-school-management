@@ -52,7 +52,7 @@ async def main():
         _,o=await login(b,"officer")
         await go(o,"/app/procurement?tab=expenses")
         g=await o.inner_text("main")
-        chk("5 officer's invoice grid shows the new column (required) and form version 1","رقم أم�� العمل *" in g and "الإصدار 1" in g)
+        chk("5 officer's invoice grid shows the new column (required) and form version 1","رقم أمر العمل *" in g and "الإصدار 1" in g)
         await o.locator("select").filter(has=o.locator(f"option[value='{cid}']")).first.select_option(cid)
         await o.get_by_label(re.compile(r"^المورد 1$")).fill("مورد النموذج")
         await o.get_by_label(re.compile(r"^رقم.* 1$")).first.fill("INV-77")

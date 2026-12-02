@@ -118,7 +118,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب احتياج جديد")}</Button>}
       </>}>
         <SearchBox placeholder={tl("رقم الطلب أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
-        <Field label={tl("الحالة")}><select aria-label={tl("الحالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
+        <Field label={tl("الحالة")}><select aria-label={tl("ا��حالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>

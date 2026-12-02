@@ -215,7 +215,7 @@ try {
   check("25 field grants are per key: one key sees the name only, the other the ID number only", ra && "full_name" in ra && !("national_id" in ra) && rb && "national_id" in rb && !("full_name" in rb), [ra, rb]);
 
   // platform section switch stops every key on that section's resources
-  await admin.from("org_sections").upsert({ org_id: org, section: "hr", enabled: false, reason: "اخ��بار" });
+  await admin.from("org_sections").upsert({ org_id: org, section: "hr", enabled: false, reason: "اختبار" });
   const sOff = await call(k4.secret, "GET", ["hr_employees"]);
   await admin.from("org_sections").delete().eq("org_id", org).eq("section", "hr");
   const sOn = await call(k4.secret, "GET", ["hr_employees"]);
