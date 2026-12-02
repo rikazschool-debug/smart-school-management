@@ -41,7 +41,7 @@ BEGIN
  IF coalesce(trim(p.need),'')='' THEN RETURN 'اكتب الاحتياج'; END IF;
  IF coalesce(trim(p.owner_name),'')='' THEN RETURN 'حدّد المسؤول عن الخطة'; END IF;
  IF p.start_date IS NULL OR p.end_date IS NULL OR p.end_date<p.start_date THEN RETURN 'حدّد مدة صحيحة للخطة'; END IF;
- IF jsonb_array_length(p.goals)=0 THEN RETURN 'أضف هدفًا واحدًا على الأقل'; END IF;
+ IF jsonb_array_length(p.goals)=0 THEN RETURN 'أ��ف هدفًا واحدًا على الأقل'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(p.goals) g WHERE length(trim(coalesce(g->>'text','')))<5 OR coalesce(trim(g->>'criteria'),'')='' OR coalesce(trim(g->>'owner'),'')='' OR (g->>'due') IS NULL) THEN RETURN 'لكل هدف نص ومعيار تحقق ومسؤول وموعد'; END IF;
  IF jsonb_array_length(p.activities)=0 THEN RETURN 'أضف نشاطًا إثرائيًا واحدًا على الأقل'; END IF;
  RETURN NULL;

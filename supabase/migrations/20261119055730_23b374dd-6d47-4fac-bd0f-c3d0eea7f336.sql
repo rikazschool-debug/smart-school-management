@@ -39,7 +39,7 @@ begin
     raise exception 'تاريخ انتهاء الجواز يسبق تاريخ إصداره'; end if;
   if nullif(_p->>'has_licence','') is not null and _p->>'has_licence' <> 'yes' then raise exception 'قيمة رخصة القيادة غير صحيحة'; end if;
   if _p ? 'has_licence' and nullif(_p->>'has_licence','') is null and (nullif(_p->>'licence_type','') is not null or nullif(_p->>'licence_expiry','') is not null) then
-    raise exception 'حدد «لديه رخصة قيا��ة» قبل إدخال بيانات الرخصة'; end if;
+    raise exception 'حدد «لديه رخصة قيادة» قبل إدخال بيانات الرخصة'; end if;
   select * into p from hr_employee_profile where employee_id=e.id for update;
   if not found then insert into hr_employee_profile(employee_id,org_id) values(e.id,_org) returning * into p; end if;
   if _p ? 'iqama_profession' then

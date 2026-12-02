@@ -154,7 +154,7 @@ CREATE FUNCTION public.edu_follow(_id uuid,_rev integer,_goal integer,_completed
 DECLARE r edu_records; fid uuid; BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
  IF r.id IS NULL OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل ال��جل؛ أعد فتحه'; END IF;
+ IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
  IF length(trim(coalesce(_note,''))) NOT BETWEEN 1 AND 4000 THEN RAISE EXCEPTION 'أضف ملاحظة المتابعة'; END IF;
  IF _goal IS NOT NULL AND (_goal<0 OR _goal>=jsonb_array_length(r.goals) OR _completed IS NULL) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
  INSERT INTO edu_followups(record_id,goal_index,completed,note) VALUES(_id,_goal,_completed,trim(_note)) RETURNING id INTO fid;

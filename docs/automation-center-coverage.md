@@ -31,7 +31,7 @@
 | admissions | طلبات القبول (`admissions`) | school | بانتظار الربط | `ad.application.stale` `ad.application.created` `ad.application.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | base_tools | المحادثات الخاصة (`bt_chat_direct`) | school | مستثنى | `comm.conversation.new` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | base_tools | مجموعات الشعب والفصول (`bt_chat_groups`) | school | مستثنى | — | محادثات جماعية خاصة |
-| base_tools | الفصول الرقمية (`bt_classroom`) | school | مس��ثنى | — | منشورات الفصل لها إشعارها القائم notify_post |
+| base_tools | الفصول الرقمية (`bt_classroom`) | school | مستثنى | — | منشورات الفصل لها إشعارها القائم notify_post |
 | base_tools | الواجبات والاختبارات (`bt_homework`) | school | مرتبط | `edu.results.published` `edu.homework.published` `edu.homework.missed` `edu.achievement.low` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | base_tools | خدمات الموظف الذاتية (`bt_my_employment`) | school | مستثنى | — | خدمات ذاتية |
 | base_tools | الجدول المدرسي (`bt_schedule`) | school | مستثنى | — | عرض فقط |
@@ -97,7 +97,7 @@
 | school_admin | الوسوم وبطاقات الأشخاص والملاحظات (`people`) | school | مستثنى | — | وسوم وملاحظات شخصية حساسة |
 | school_admin | أولياء الأمور والطلاب (`people_family`) | school | مرتبط | `people.student.created` `people.student.placed` `people.student.transferred` |  |
 | school_admin | هويات الدخول (المعلمون والموظفون) (`people_identity`) | school | مستثنى | — | هويات الدخول حساسة؛ لا أتمتة |
-| school_admin | الكادر التعليمي والإداري (`people_staff`) | school | مستثنى | — | يغطيه حدث الموظفين في الموارد البشرية |
+| school_admin | الكادر التعليمي والإداري (`people_staff`) | school | مس��ثنى | — | يغطيه حدث الموظفين في الموارد البشرية |
 | school_admin | الخطط العلاجية (`remedial_plans`) | school | مرتبط | `edu.remedial.late` |  |
 | school_admin | النتائج (`results_info`) | school | مستثنى | — | أرشيف للقراءة فقط |
 | school_admin | الخريطة المدرسية (`school_map`) | school | مستثنى | — | بيانات مرجعية |
@@ -123,7 +123,7 @@
 | قرب موعد دورة (`evt.course.upcoming`) | evt_courses | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب انتهاء وثيقة مدرسية (`adm.doc.expiring`) | org_docs | `org_docs` | scan | حسب جدولة القاعدة | normal | doc+expires_on | — | مرتبط ومختبَر |
 | قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بوظيفة قائمة / ممنوع — مغطى بالكامل بوظيفة قائمة |
-| اجتماع قادم (`adm.meeting.upcoming`) | meetings | `adm_meetings` | scan | يو��ي | normal | meeting_id+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
+| اجتماع قادم (`adm.meeting.upcoming`) | meetings | `adm_meetings` | scan | يومي | normal | meeting_id+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب موعد الاستحقاق (`fin.due.soon`) | student_finance | `sf_obligations` | existing_job | يومي 08:30 | sensitive | obligation_id+due | sf_due_tick (08:30) يذكّر الأسر | مغطى بوظيفة قائمة / ممنوع — لا تكرار تذكير الأسر |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | procurement | `pc_requests` | scan | كل 15 دقيقة | sensitive | request_id+day | pc_alerts_tick (ساعيًا) | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | admissions | `ad_applications` | existing_job | يومي | sensitive | application_id+day | ad_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |

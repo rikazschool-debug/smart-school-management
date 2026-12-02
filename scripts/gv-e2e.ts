@@ -63,7 +63,7 @@ const [a, b] = await Promise.all([
 ]);
 check("20 simultaneous booking: exactly one wins", [a, b].filter((x) => !x.error).length === 1, [a.error?.message, b.error?.message]);
 const V2 = (a.data ?? b.data) as string;
-const d2 = await act(p1, V2, await rev(V2), "decline", { reason: "الموعد يتعارض مع الاختبارات" });
+const d2 = await act(p1, V2, await rev(V2), "decline", { reason: "��لموعد يتعارض مع الاختبارات" });
 check("21 school rejects a request with a reason", !d2.error && d2.data.status === "rejected", d2.error ?? d2.data);
 const g2v = a.data ? g1 : g2;
 const seen = (await get(g2v, V2)).data;

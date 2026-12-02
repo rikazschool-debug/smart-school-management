@@ -211,7 +211,7 @@ begin
     meth := _body->>'method';
     if meth not in ('cash', 'bank', 'mada', 'credit_card', 'electronic', 'other') then return _api_err(422, 'invalid_field', 'method: cash|bank|mada|credit_card|electronic|other'); end if;
     paid := _api_date(_body->>'paid_at');
-    if paid is null or paid > school_today() or paid < school_today() - 365 then return _api_err(422, 'invalid_field', 'paid_at: تاريخ صحيح خلال السنة الماضية وليس في ال��ست��بل'); end if;
+    if paid is null or paid > school_today() or paid < school_today() - 365 then return _api_err(422, 'invalid_field', 'paid_at: تاريخ صحيح خلال السنة الماضية وليس في المستقبل'); end if;
     if length(coalesce(_body->>'ref', '')) > 60 or length(coalesce(_body->>'payer', '')) > 120 or length(coalesce(_body->>'notes', '')) > 500 then return _api_err(422, 'invalid_field', 'أحد الحقول أطول من المسموح'); end if;
     allocs := _body->'allocations';
     if jsonb_typeof(allocs) <> 'array' or jsonb_array_length(allocs) not between 1 and 4 then return _api_err(422, 'invalid_field', 'allocations: من 1 إلى 4 مستحقات'); end if;
@@ -386,7 +386,7 @@ begin
     insert into api_requests(env, ip, method, resource, op, status, outcome, code, ms) values (_env, _ip, _method, left(res, 40), op, 401, 'denied', 'invalid_key', 0);
     return _api_err(401, 'invalid_key', 'مفتاح API غير صالح');
   end if;
-  if k.status = 'revoked' then out := _api_err(401, 'key_revoked', 'المفتاح ��لغى');
+  if k.status = 'revoked' then out := _api_err(401, 'key_revoked', 'المفتاح ملغى');
   elsif k.status = 'paused' then out := _api_err(401, 'key_paused', 'المفتاح موقوف مؤقتًا');
   elsif k.starts_at > now() then out := _api_err(401, 'key_not_active', 'لم يبدأ سريان المفتاح بعد');
   elsif k.expires_at is not null and k.expires_at <= now() then out := _api_err(401, 'key_expired', 'انتهت صلاحية المفتاح');

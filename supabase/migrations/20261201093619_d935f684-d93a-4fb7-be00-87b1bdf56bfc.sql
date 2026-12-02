@@ -83,7 +83,7 @@ BEGIN
   END IF;
  ELSE
   SELECT coalesce(x.label,g.name),g.name,g.stage_id,s.name INTO old_name,base,st,sn FROM school_year_grades x JOIN grades g ON g.id=x.grade_id JOIN stages s ON s.id=g.stage_id JOIN school_year_stages ys ON ys.stage_id=s.id AND ys.year_id=x.year_id WHERE x.school_id=_school AND x.year_id=_year AND x.grade_id=_id AND g.school_id=_school;
-  IF base IS NULL THEN RAISE EXCEPTION 'الصف غير م��يأ في المدرسة والعام المحددين'; END IF;
+  IF base IS NULL THEN RAISE EXCEPTION 'الصف غير مهيأ في المدرسة والعام المحددين'; END IF;
   IF n=old_name THEN RETURN jsonb_build_object('mode','unchanged'); END IF;
   IF EXISTS(SELECT 1 FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.year_id=_year AND x.school_id=_school AND g.stage_id=st AND x.grade_id<>_id AND _academic_name_key(coalesce(x.label,g.name))=_academic_name_key(n)) THEN RAISE EXCEPTION 'يوجد صف بهذا الاسم في هذه المرحلة وهذا العام' USING errcode='23505'; END IF;
   shared:=EXISTS(SELECT 1 FROM school_year_grades WHERE grade_id=_id AND year_id<>_year)

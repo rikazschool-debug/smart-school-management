@@ -66,7 +66,7 @@ try {
 
   // 5 overdue filter
   await admin.from("support_tickets").update({ response_due: past(2), resolve_due: past(1) }).eq("id", T);
-  const TB = await mk(tchB, B, "normal", "فرع ب");
+  const TB = await mk(tchB, B, "normal", "ف��ع ب");
   const [od1, odMine, od2] = await Promise.all([list(pr1, "manage", { _status: "overdue" }), list(tch, "mine"), list(pr2, "manage", { _status: "overdue" })]);
   check("5 overdue filter lists the late ticket for its managers only; requester's own list never flags it",
     ids(od1).includes(T) && (od1.data as any[]).find((r) => r.id === T)?.overdue === true && (odMine.data as any[]).find((r) => r.id === T)?.overdue === false && !ids(od2).includes(T), [ids(od1), ids(od2)]);

@@ -72,7 +72,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
       jsonb_build_object('key','guardian_visits','label','زيارات أولياء الأمور','parent','school_admin',
         'actions',jsonb_build_array('view','manage','settings','reception'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول'))))
+        'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','ا��استقبال وتسجيل الوصول'))))
   from (select _perm_catalog_v4() b) x $$;
 revoke all on function public.perm_catalog() from public, anon;
 grant execute on function public.perm_catalog() to authenticated;
@@ -200,7 +200,7 @@ declare d int[]; st time; en time; sm int; begin
   if st is null or en is null or en <= st then raise exception 'وقت النهاية يجب أن يكون بعد البداية'; end if;
   if en > '13:00'::time then raise exception 'مواعيد الزيارة صباحية فقط (حتى 1:00 ظهرًا)'; end if;
   if sm is null or sm < 10 or sm > 120 then raise exception 'مدة الخانة بين 10 و120 دقيقة'; end if;
-  if st + make_interval(mins => sm) > en then raise exception 'ا��فترة أقصر من خانة واحدة'; end if;
+  if st + make_interval(mins => sm) > en then raise exception 'الفترة أقصر من خانة واحدة'; end if;
   insert into gv_settings(school_id, enabled, days, start_time, end_time, slot_minutes, updated_by, updated_at)
     values (_school, coalesce((_p->>'enabled')::boolean, true), d, st, en, sm, auth.uid(), now())
     on conflict (school_id) do update set enabled=excluded.enabled, days=excluded.days, start_time=excluded.start_time, end_time=excluded.end_time,

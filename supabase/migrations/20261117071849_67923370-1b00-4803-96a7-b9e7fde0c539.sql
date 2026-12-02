@@ -320,7 +320,7 @@ declare o sv4_outcomes; g sv4_programs; begin select * into o from sv4_outcomes 
 
 create or replace function private.sv4_meeting_link(_meeting uuid, _kind text, _ref uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare m adm_meetings; ok boolean; nid uuid; begin select * into m from adm_meetings where id=_meeting;
- if m.id is null or m.school_id is null or not public._adm_can_read('meeting',_meeting) or not private._sv4_work(m.school_id,null) then raise exception '��بط الاجتماع لمن يقرؤه ويعمل في الفرع'; end if;
+ if m.id is null or m.school_id is null or not public._adm_can_read('meeting',_meeting) or not private._sv4_work(m.school_id,null) then raise exception 'ربط الاجتماع لمن يقرؤه ويعمل في الفرع'; end if;
  ok:=case _kind when 'plan' then exists(select 1 from sv4_dev_plans p where p.id=_ref and p.school_id=m.school_id and private._sv4_plan_read(p))
   when 'need' then exists(select 1 from sv4_needs n where n.id=_ref and n.school_id=m.school_id and private._sv4_work(n.school_id,n.teacher_id))
   when 'visit' then exists(select 1 from sv_scheduled_visits v where v.id=_ref and v.school_id=m.school_id and private._sv3_visit_work(v))

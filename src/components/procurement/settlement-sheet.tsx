@@ -17,7 +17,7 @@ import { useT } from "@/i18n";
 
 /** Spreadsheet view of every invoice on one custody, for settlement review and the archive.
  *  Row decisions go through pc_expense_action (server re-checks separation of duties, limits, balance).
- *  Content changes are never written by the reviewer: "إعادة للتعديل" sends the invoice back to its author. */
+ *  Content changes are never written by the reviewer: "إعادة لل��عديل" sends the invoice back to its author. */
 
 /** Spreadsheet view of every invoice on one custody, for settlement review and the archive.
  *  Row decisions go through pc_expense_action (server re-checks separation of duties, limits, balance).

@@ -50,7 +50,7 @@ export function inspectSimulation(value: Json) {
 }
 
 export function failureAdvice(reason: string) {
-  if (/no_recipient|no_authorized/.test(reason)) return "راجع المسؤولية أو المستلمين المخوّلين أو البديل المحدد؛ لا يُختار شخص عشوائي.";
+  if (/no_recipient|no_authorized/.test(reason)) return "راجع المسؤولية أو المستلمين الم��وّ��ين أو البديل المحدد؛ لا يُختار شخص عشوائي.";
   if (/not_allowed|authority|forbidden|scope/.test(reason)) return "راجع النطاق والتفويض والصلاحية الحالية قبل أي إعادة محاولة.";
   if (/condition.*false|condition no longer true/.test(reason)) return "زوال الشرط يوقف المسار؛ لا تعِد تشغيله لإجبار التنفيذ.";
   if (/conflict/.test(reason)) return "راجع أولوية القواعد والجمهور لمنع الإرسال المتكرر.";

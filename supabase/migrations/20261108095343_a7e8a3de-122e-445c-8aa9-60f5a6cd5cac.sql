@@ -197,7 +197,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
       jsonb_build_object('key','evt_trips','label','الفعاليات — الرحلات المدرسية','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','consents','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
-      jsonb_build_object('key','evt_general','label','الفعاليات — الفعاليات العامة','parent','school_admin',
+      jsonb_build_object('key','evt_general','label','الفعاليا�� — الفعاليات العامة','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_courses','label','الفعاليات — الدورات','parent','school_admin',
@@ -574,7 +574,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; begin
   select * into i from evt_items where id=_id for update;
   if i.id is null or not _evt_ok(_id, 'publish') then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
-  if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
+  if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخ�� آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   if _action = 'publish' then
     if i.status <> 'draft' then raise exception 'النشر للمسودات فقط'; end if;
     if not exists(select 1 from evt_sessions where item_id=i.id) then raise exception 'أضف موعدًا واحدًا على الأقل قبل النشر'; end if;

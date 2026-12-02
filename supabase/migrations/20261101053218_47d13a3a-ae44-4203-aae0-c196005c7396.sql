@@ -174,7 +174,7 @@ declare sch uuid; em text; nm text; rid uuid; uid uuid; begin
   if _kind='teacher' then select school_id, lower(email), full_name, user_id into sch, em, nm, uid from teachers where id=_record;
   elsif _kind='guardian' then select school_id, lower(email), full_name, user_id into sch, em, nm, uid from guardians where id=_record;
   elsif _kind='student' then select school_id, lower(email), full_name, user_id into sch, em, nm, uid from students where id=_record;
-  else raise exception 'نوع غير صالح'; end if;
+  else raise exception 'نوع ��ير صالح'; end if;
   if sch is null then raise exception 'السجل غير موجود'; end if;
   if not (case when _kind='teacher' then can_manage_school(sch) else can_manage_students(sch) end) then raise exception 'غير مصرح'; end if;
   if uid is not null then raise exception 'السجل مرتبط بحساب مسبقًا'; end if;
