@@ -167,7 +167,7 @@ begin
       {"key":"source_name","label":"اسم المصدر","type":"text","required":true},
       {"key":"period","label":"الفترة","type":"text","required":true},
       {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
-    {"title":"��لعينة والحدود","fields":[
+    {"title":"العينة والحدود","fields":[
       {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
       {"key":"skills","label":"المهارات وفق الربط الموثّق","type":"textarea","required":true,"when":{"field":"skills_map","eq":"يوجد ربط موثّق"}},

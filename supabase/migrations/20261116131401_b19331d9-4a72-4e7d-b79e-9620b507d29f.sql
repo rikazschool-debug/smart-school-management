@@ -63,7 +63,7 @@ DECLARE s date:=nullif(_p->>'start_date','')::date; e date:=nullif(_p->>'end_dat
   IF length(trim(coalesce(_p->>'indicator',''))) NOT BETWEEN 3 AND 1000 THEN RAISE EXCEPTION 'حدد مؤشر نجاح البرنامج'; END IF;
   IF length(coalesce(_p->>'target',''))>500 OR length(coalesce(_p->>'activities',''))>3000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
   IF s IS NULL OR e IS NULL OR e<s THEN RAISE EXCEPTION 'حدد بداية البرنامج ونهايته (النهاية بعد البداية)'; END IF;
-  IF e-s>366 THEN RAISE EXCEPTION '��دة البرنامج لا تتجاوز سنة'; END IF;
+  IF e-s>366 THEN RAISE EXCEPTION 'مدة البرنامج لا تتجاوز سنة'; END IF;
 END $$;
 
 CREATE OR REPLACE FUNCTION private.edu_prog_save(_school uuid, _id uuid, _rev integer, _p jsonb) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$

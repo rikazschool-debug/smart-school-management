@@ -80,7 +80,7 @@ try {
   const tPrR = await pick(pr, { _purpose: "task", _school: S }), tPr = uids(tPrR);
   check("2a principal task candidates = all school staff except self", [v1, v2, sup, a1, a2, s3].every((u) => tPr.includes(u.id)) && !tPr.includes(pr.id) && !tPr.includes(tB.id), [tPrR.error?.message, names(tPrR)]);
   check("2b vice 1 (dept العلوم) sees only that department's teacher", JSON.stringify(names(await pick(v1, { _purpose: "task", _school: S }))) === JSON.stringify(["أحمد سالم"]));
-  check("2c vice 2 (same role, other scope) sees only her named teacher", JSON.stringify(names(await pick(v2, { _purpose: "task", _school: S }))) === JSON.stringify(["سارة علي"]));
+  check("2c vice 2 (same role, other scope) sees only her named teacher", JSON.stringify(names(await pick(v2, { _purpose: "task", _school: S }))) === JSON.stringify(["سارة عل��"]));
   check("2d supervisor sees only the assigned teacher", JSON.stringify(names(await pick(sup, { _purpose: "task", _school: S }))) === JSON.stringify(["أحمد خالد"]));
   check("2e vice cannot resolve out-of-scope ids", (((await pick(v1, { _purpose: "task", _school: S, _ids: [a2.id, s3.id] })).data) ?? []).length === 0);
   const tTeacher = await pick(a1, { _purpose: "task", _school: S });

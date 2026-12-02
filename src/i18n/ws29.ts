@@ -341,7 +341,7 @@ const en: Dict = {
   "لا موارد تطابق البحث": "No resources match the search",
   "لا موارد منشورة بعد": "No published resources yet",
   "بلا مجال": "No domain",
-  "إصدار {n}": "Version {n}",
+  "إ��دا�� {n}": "Version {n}",
   "{n} ملف": "{n} files",
   "نموذج داخلي": "Internal template",
   "أُعيد:": "Returned:",

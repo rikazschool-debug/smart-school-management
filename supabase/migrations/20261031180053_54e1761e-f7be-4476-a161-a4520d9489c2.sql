@@ -221,7 +221,7 @@ begin
   select * into sec from sections where id=new.section_id;
   select * into stu from students where id=new.student_id;
   if sec.school_id <> new.school_id or stu.school_id <> new.school_id then raise exception 'الطالب والشعبة يجب أن يكونا في نفس المدرسة'; end if;
-  if sec.year_id <> new.year_id then raise exception 'الشعبة لا تتبع السنة الدراسية ��لمحددة'; end if;
+  if sec.year_id <> new.year_id then raise exception 'الشعبة لا تتبع السنة الدراسية المحددة'; end if;
   perform 1 from sections where id=new.section_id for update;
   select count(*) into cnt from enrollments where section_id=new.section_id and status='active' and id<>new.id;
   if cnt >= sec.capacity then raise exception 'تجاوز سعة الشعبة (%)', sec.capacity; end if;

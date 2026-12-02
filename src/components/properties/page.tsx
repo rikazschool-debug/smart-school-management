@@ -127,7 +127,7 @@ function FormBody({ org, init, onClose }: { org: string; init: Prop | null; onCl
       <Field label="اسم العقار *" wide><Input value={f["name"]} onChange={set("name")} maxLength={160} required /></Field>
       <Field label="المدينة"><Input value={f["city"]} onChange={set("city")} /></Field>
       <Field label="الحي"><Input value={f["district"]} onChange={set("district")} /></Field>
-      <Field label="الع��وان التفصيلي" wide><Input value={f["address"]} onChange={set("address")} /></Field>
+      <Field label="العنوان التفصيلي" wide><Input value={f["address"]} onChange={set("address")} /></Field>
       <Field label="المساحة (م²)"><Input type="number" min="0" step="0.01" inputMode="decimal" value={f["area_m2"]} onChange={set("area_m2")} /></Field>
       {f["category"] === "residential" && <Field label="عدد الغرف"><Input type="number" min="0" max="500" value={f["rooms"]} onChange={set("rooms")} /></Field>}
       <Field label="رقم الصك"><Input value={f["deed_no"]} onChange={set("deed_no")} /></Field>

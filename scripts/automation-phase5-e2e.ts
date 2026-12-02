@@ -62,7 +62,7 @@ try {
   check("saved as a draft from the designer", !!save.data && !save.error, save.error);
   const rid = save.data as string;
   let g = (await call(owner, "au_rule_get", { _id: rid })).data;
-  check("draft restored with layout, description and steps", g.layout?.nodes?.length === nodes.length && g.description === "مسار من المصمم ال��رئي" && stable(g.draft.steps) === stable(cmp.def.steps), g);
+  check("draft restored with layout, description and steps", g.layout?.nodes?.length === nodes.length && g.description === "مسار من المصمم المرئي" && stable(g.draft.steps) === stable(cmp.def.steps), g);
   check("new rule is a draft, inactive, unapproved", g.status === "draft" && g.active === false && g.approved_version == null, g.status);
   const round = decompile({ when: g.draft.when, steps: g.draft.steps });
   check("saved draft redraws to the same definition", stable(compile(round.nodes, round.edges).def) === stable(cmp.def));

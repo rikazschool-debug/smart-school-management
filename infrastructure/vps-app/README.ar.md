@@ -24,7 +24,7 @@
 - supabase-auth.env.example: مرجع VPS فقط، وليس ملف Supabase كاملًا أو إعدادًا يطبَّق آليًا. يبقى التسجيل العام مغلقًا؛ المالك مستخدم Auth مؤكد وصف platform_admins يضاف إداريًا، لا من الواجهة.
 - storage-buckets.json: مواصفات حاويات خاصة وحدودها؛ ليس seed أو ترحيلًا، ولا يكتب في قاعدة عند قراءته. تبقى السياسات الموجودة مصدر الصلاحية.
 - app-location.nginx.conf.example: مرجع لجزء app الحالي دون HTTP Basic. تبقى لوحتا الإدارة مستقلتين ومحميتين.
-- isolated-smoke.mjs: اختبار تغليف بحاوية بلا شبكة أو مفاتيح حقيقية؛ لا يغني عن قبول Auth/RLS/Storage المعزول.
+- isolated-smoke.mjs: اختبار تغليف بحاوية بلا شبكة أو م��اتيح حقيقية؛ لا يغني عن قبول Auth/RLS/Storage المعزول.
 - integrations.env.example وsupabase-wati-hook.override.yml.example: إعدادات مستقلة لخدمات VPS وAuth SMS الخاص؛ لا تُطبّق آليًا ولا تحتوي مفاتيح.
 - message-worker.py ووحدتا systemd: عامل localhost بمستخدم مؤقت وLoadCredential وقائمة مؤسسات خادمية. لا يشغل مجرد إضافتها أي مهمة. cloud-message-worker.sql.example مرجع جدولة مستقل للاختبار السحابي، دون تغيير المهام الحالية.
 

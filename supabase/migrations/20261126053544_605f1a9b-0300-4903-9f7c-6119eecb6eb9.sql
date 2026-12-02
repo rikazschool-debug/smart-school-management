@@ -468,7 +468,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('adm.doc.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'shared',null,'doc+expires_on',null),
  ('evt.registration.closed','scan',array['organizer'],'حسب جدولة القاعدة',null,null,null,'item',null),
  ('evt.capacity.full','trigger',array['organizer'],'فوري بعد حفظ المعاملة',null,null,null,'item',null),
- ('fin.transport.subscribed','trigger',array['accountant','transport_officer'],'فوري بعد حفظ المعام��ة',null,null,null,'transport row',null),
+ ('fin.transport.subscribed','trigger',array['accountant','transport_officer'],'فوري بعد حفظ المعاملة',null,null,null,'transport row',null),
  ('people.student.created','trigger',array['student_affairs','vice'],'فوري بعد حفظ المعاملة',null,null,null,'student',null),
  ('api.key.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'key+expires_at',null),
  ('api.webhook.failed','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'org+day','الإرسال يبقى يدويًا')) v(code,kind,rc,tm,sec,area,src,dd,nt) where e.code=v.code;
@@ -493,7 +493,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('att.student.repeated','absences_30d','أيام الغياب (30 يومًا)','number',null,'attendance_days'),('att.student.repeated','lates_30d','مرات التأخر (30 يومًا)','number',null,'attendance_days'),
  ('att.student.repeated','absences_7d','أيام الغياب (7 أيام)','number',null,'attendance_days'),('att.student.repeated','excused_30d','غياب بعذر (30 يومًا)','number',null,'attendance_days'),
  ('att.student.repeated','school','المدرسة','uuid',null,'attendance_days.school_id'),
- ('fin.due.overdue','overdue_count','عدد المستحقات المتأخرة','number',null,'sf_obligations'),('fin.due.overdue','overdue_amount','المبلغ المتبقي المتأخر','number',null,'amount - allocations'),
+ ('fin.due.overdue','overdue_count','عدد المستحقات ا��متأخرة','number',null,'sf_obligations'),('fin.due.overdue','overdue_amount','المبلغ المتبقي المتأخر','number',null,'amount - allocations'),
  ('fin.due.overdue','max_days_overdue','أطول مدة تأخير (أيام)','number',null,'school_today() - due_date'),('fin.due.overdue','school','المدرسة','uuid',null,'schools.id'),
  ('fin.collection.low','collection_rate','نسبة التحصيل','percent',null,'paid / due'),('fin.collection.low','due_amount','المستحق حتى اليوم','number',null,'sf_obligations.amount'),
  ('fin.collection.low','paid_amount','المسدد','number',null,'sf_allocations.amount'),('fin.collection.low','school','المدرسة','uuid',null,'schools.id'),

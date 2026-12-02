@@ -146,7 +146,7 @@
 | الفعاليات | `evt_log`, `evt_applications` | — | إشعار المنظم | الموافقة على المشارك | إرسال واتساب | `evt_outbox` |
 | التعاميم والإشعارات المركزية | `bc_notices`, `circular_*` | عدم الإقرار | تذكير إقرار داخلي | النشر | النشر التلقائي | `remind_circular_ack` |
 | خدمة العملاء والمحادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
-| زيا��ات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
+| زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
 | الجداول والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
 | الملفات | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
 | الصلاحيات والحسابات | `perm_log`, `access_audit` | تغيير صلاحية حساسة | إشعار مدير النظام | — | **منح/سحب صلاحية أو إنشاء حساب** | — |
@@ -182,7 +182,7 @@
         ▼
  au_jobs (طابور تنفيذ: فوري/مؤجل run_at، أولوية، idempotency_key)
         ▼
- Action Registry (قائمة مغلقة) → RPC داخلية قائمة (_notify, adm_task_create ...)
+ Action Registry (قائمة مغلقة) → RPC داخلية قائ��ة (_notify, adm_task_create ...)
         ▼
  au_runs / au_run_steps (سجل تنفيذ) — فشل نهائي → dead (DLQ)
 ```
@@ -342,7 +342,7 @@
 
 **المتطلبات التقنية**
 - pg_cron (متاح)، pgcrypto (متاح). لا pg_net للأتمتة الداخلية.
-- لا أسرار جديدة في المراحل 2–7.
+- لا أسرار جديدة في ا��مراحل 2–7.
 - migrations إضافية فقط على قاعدة الاختبار، ثم نسخة احتياطية موثقة وموافقة قبل الإنتاج.
 
 **نقاط عدم يقين**

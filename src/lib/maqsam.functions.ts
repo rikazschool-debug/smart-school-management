@@ -135,6 +135,6 @@ export const mqSaveCreds = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const r = await supabaseAdmin.rpc("_mq_creds_put" as never, { _org: data.orgId, _base: base, _kenc: await c.encrypt(data.keyId), _senc: await c.encrypt(data.secret),
       _hint: "…" + data.keyId.slice(-4), _user: context.userId } as never);
-    if (r.error) return { ok: false, error: "تعذّر حفظ الربط" };
+    if (r.error) return { ok: false, error: "تع��ّر حفظ الربط" };
     return { ok: true };
   });
