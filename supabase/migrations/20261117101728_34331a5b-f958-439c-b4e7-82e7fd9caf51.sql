@@ -101,7 +101,7 @@ begin
      {"key":"visit_kind","label":"نوع الزيارة","type":"select","required":true,"options":["مجدولة","بطلب المعلم","متابعة"]},
      {"key":"teacher_request","label":"ما طلبه المعلم","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"بطلب المعلم"},"help":"الجانب الذي طلب المعلم الدعم فيه بكلماته."},
      {"key":"followup_of","label":"التوصية السابقة التي تتابعها الزيارة","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"متابعة"}},
-     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر ال��علم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
+     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
      {"key":"pre_meeting","label":"اللقاء القبلي مع المعلم","type":"select","options":["عُقد","لم يُعقد"]}]},
    {"title":"الممارسات الملاحظة","fields":[
      {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",
@@ -147,7 +147,7 @@ begin
      {"key":"application_evidence","label":"كيف سيظهر التطبيق في الصف؟","type":"textarea","required":true,"example":"يستخدم المعلم بطاقات الخروج في ثلاث حصص أسبوعيًا ويعدّل خطة الحصة التالية بناءً عليها."},
      {"key":"impact_measure","label":"كيف سيُقاس الأثر في تعلم الطلاب؟","type":"textarea","required":true,"help":"قياس يناسب الهدف. لا يُستنتج الأثر من الحضور أو الرضا."},
      {"key":"review_date","label":"موعد المراجعة","type":"date","required":true},
-     {"key":"sup_notes","label":"ملاحظات داخلية","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
+     {"key":"sup_notes","label":"ملاحظات داخلية","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ول�� في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
     'refs', jsonb_build_array(
       src_etec || jsonb_build_object('use','ربط التطوير المهني بالاحتياجات ونتائج التقويم (معيار التطوير المؤسسي)','limits','النص منشور في منصة استطلاع؛ لم يُتحقق من مطابقته للإصدار النافذ.'),

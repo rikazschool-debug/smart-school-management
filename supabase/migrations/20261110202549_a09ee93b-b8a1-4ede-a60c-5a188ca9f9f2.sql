@@ -3,7 +3,7 @@ returns jsonb language plpgsql security definer set search_path to 'public' as $
 declare e hr_employees; res jsonb := '[]'; sch uuid := nullif(_p->>'school_id','')::uuid; d date := coalesce(nullif(_p->>'date','')::date, _hr_today());
   a hr_assignments; nid uuid; ok boolean; msg text;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسج��ل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if _action not in ('transfer','suspend','activate','archive','restore') then raise exception 'إجراء غير معروف'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اكتب سبب الإجراء'; end if;

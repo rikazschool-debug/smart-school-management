@@ -101,7 +101,7 @@ const trc = await teacher.c.rpc("sf_student_receipts", { _student: P });
 check("teacher cannot read receipts", !!trc.error, trc.data);
 const pv: any = must(await owner.c.rpc("sf_reprice_preview", { _price: price, _mode: "unpaid" }), "reprice preview");
 const p1 = pv.rows.find((r: any) => r.student_id === P && r.term === 1), p2r = pv.rows.find((r: any) => r.student_id === P && r.term === 2);
-check("unpaid mode excludes the paid term", p1 && !p1.eligible && p1.reason === "لدي�� سداد", p1);
+check("unpaid mode excludes the paid term", p1 && !p1.eligible && p1.reason === "لديه سداد", p1);
 check("unpaid term 2 already at 4000 is unchanged", p2r && !p2r.eligible, p2r);
 const noReason = await owner.c.rpc("sf_reprice_apply", { _price: price, _mode: "selected", _students: [P], _reason: "" });
 check("reprice needs a reason", !!noReason.error, noReason.data);

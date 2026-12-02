@@ -140,7 +140,7 @@ begin
   if not _hr_hs_ok(spr,'manage') then raise exception 'غير مصرح'; end if;
   if s.end_date is not null then raise exception 'التسكين مغلق'; end if;
   if _unit = s.unit_id then raise exception 'اختر وحدة مختلفة'; end if;
-  if _date is null or _date < s.start_date then raise exception 'تاريخ النقل يسبق تاريخ التسكين'; end if;
+  if _date is null or _date < s.start_date then raise exception '��اريخ النقل يسبق تاريخ التسكين'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب النقل'; end if;
   update hr_hs_stays set end_date=_date, end_kind='moved', end_reason=btrim(_reason), closed_by=auth.uid(), closed_at=now() where id=_stay;
   begin
@@ -329,7 +329,7 @@ begin
       values(p.org_id,p.id,_class,_emp,'employee',nullif(btrim(coalesce(_p->>'member_no','')),''),s,en,auth.uid()) returning id into nid;
   else
     if length(btrim(coalesce(_p->>'dep_name',''))) < 2 or nullif(_p->>'dep_relation','') is null then raise exception 'اكتب اسم التابع وصلته'; end if;
-    if not exists(select 1 from hr_in_members m where m.policy_id=p.id and m.employee_id=_emp and m.kind='employee' and m.start_date <= s and coalesce(m.end_date,p.end_date) >= coalesce(en,p.end_date)) then raise exception 'التابع يحتاج تغطية سارية للموظف في الوثيقة نفسها وطوال المدة'; end if;
+    if not exists(select 1 from hr_in_members m where m.policy_id=p.id and m.employee_id=_emp and m.kind='employee' and m.start_date <= s and coalesce(m.end_date,p.end_date) >= coalesce(en,p.end_date)) then raise exception 'التابع يحتاج تغطية سار��ة للموظف في الوثيقة نفسها وطوال المدة'; end if;
     if nullif(_p->>'dep_national_id','') is not null and (_p->>'dep_national_id') !~ '^[0-9]{10}$' then raise exception 'رقم هوية التابع 10 أرقام'; end if;
     insert into hr_in_members(org_id,policy_id,class_id,employee_id,kind,dep_name,dep_relation,dep_national_id,dep_birth,member_no,start_date,end_date,created_by)
       values(p.org_id,p.id,_class,_emp,'dependent',btrim(_p->>'dep_name'),_p->>'dep_relation',nullif(_p->>'dep_national_id',''),nullif(_p->>'dep_birth','')::date,nullif(btrim(coalesce(_p->>'member_no','')),''),s,en,auth.uid()) returning id into nid;

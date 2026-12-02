@@ -1,4 +1,4 @@
--- ===== Purchase needs (principal need ��� linked procurement officer → invoices with lines) =====
+-- ===== Purchase needs (principal need → linked procurement officer → invoices with lines) =====
 alter table public.pc_requests drop constraint pc_requests_kind_check;
 alter table public.pc_requests add constraint pc_requests_kind_check check (kind in ('topup','settlement','purchase','adjust','transfer','need'));
 alter table public.pc_requests drop constraint pc_requests_status_check;

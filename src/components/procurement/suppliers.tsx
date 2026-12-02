@@ -126,7 +126,7 @@ export function SuppliersTab({ orgId, me }: { orgId: string; me: PcMe }) {
       <Toolbar actions={<>
         <ExportButtons meta={{ title: tl("الموردون"), filters: [] }} headers={[...head(), tl("الحالة")]} rows={() => rows.map((s) => [s.code, s.name, s.vat_no ?? "", s.activity ?? "", s.phone1 ?? "", s.phone2 ?? "", s.phone3 ?? "", s.notes ?? "", s.active ? tl("نشط") : tl("موقوف")])} />
         {manage && <>
-          <Button size="sm" variant="outline" onClick={() => exportXlsx({ title: tl("نموذج استيراد الموردين"), filters: [], count: false }, head(), [])}><Download className="size-4" />{tl("نموذج الأعمدة")}</Button>
+          <Button size="sm" variant="outline" onClick={() => exportXlsx({ title: tl("نموذج استيراد الموردين"), filters: [], count: false }, head(), [])}><Download className="size-4" />{tl("��موذج الأعمدة")}</Button>
           <Button size="sm" variant="outline" onClick={() => file.current?.click()}><Upload className="size-4" />{tl("استيراد Excel")}</Button>
           <input ref={file} type="file" accept=".xlsx,.xls" className="hidden" aria-label={tl("استيراد Excel")} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void pick(f); }} />
           <Button size="sm" onClick={() => setForm({ ...EMPTY })}><Plus className="size-4" />{tl("إضافة مورد")}</Button>

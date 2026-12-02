@@ -92,7 +92,7 @@ try {
     const enA = await ins("enrollments", { school_id: S, student_id: st1.id, section_id: secA.id, year_id: yr.id, start_date: day(0) });
     await tick(); await tick();
     const pOk = check("placed: linked guardian notified once", once(await notes(g1.id, "تم تسكين الطالب")))
-      & +check("placed: student affairs notified once", once(await notes(sa.id, "تم تسكين ال��الب")))
+      & +check("placed: student affairs notified once", once(await notes(sa.id, "تم تسكين الطالب")))
       & +check("placed: other family / non-following relative / other org get nothing", (await notes(g2.id)).length + (await notes(g3.id)).length + (await notes(gB.id)).length === 0);
     const gn = (await notes(g1.id, "تم تسكين الطالب"))[0];
     check("guardian link points to the family home, not a staff page", gn?.link === "/app", gn);

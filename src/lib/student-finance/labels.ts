@@ -21,7 +21,7 @@ export const COLLECTION_STATUS: Record<string, string> = { pending_accounting: "
 export const TERM_LABEL = (t: number) => (t === 1 ? "الفصل الأول" : "الفصل الثاني");
 
 export const num = (v: unknown) => { const n = Number(v ?? 0); return Number.isFinite(n) ? n : 0; };
-export const money = (v: unknown) => `${num(v).toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ��.س`;
+export const money = (v: unknown) => `${num(v).toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
 
 /** One status per obligation; exempt is distinct from fully paid. */
 export function paymentState(o: Pick<Obligation, "status" | "balance"> | null | undefined): string {

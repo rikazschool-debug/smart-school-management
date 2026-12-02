@@ -85,7 +85,7 @@ async function setup() {
   must(await t1.c.rpc("set_homework_join_policy", { _hw: hw, _policy: "review", _days: 3 }), "join policy");
   const subs: string[] = [];
   for (const [i, s] of [s1, s2].entries()) {
-    must(await s.c.rpc("save_submission_draft", { _hw: hw, _body: i ? "إجابة ريم: القانون الثاني F=ma" : "إجابة خالد: القانون الأول القصور ا��ذاتي", _link: null }), "draft");
+    must(await s.c.rpc("save_submission_draft", { _hw: hw, _body: i ? "إجابة ريم: القانون الثاني F=ma" : "إجابة خالد: القانون الأول القصور الذاتي", _link: null }), "draft");
     must(await s.c.rpc("submit_homework", { _hw: hw, _client: crypto.randomUUID() }), "submit");
     subs.push(must(await t1.c.from("homework_submissions").select("id").eq("homework_id", hw).eq("student_id", st[i].id).single(), "sub")!.id);
   }

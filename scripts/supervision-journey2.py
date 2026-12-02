@@ -48,7 +48,7 @@ async def main():
         check("owner sees template marked view-only", await p.get_by_text("قالب عام للاطلاع والمعاينة فقط").count() > 0)
         await p.get_by_role("button", name="اعتماد للمؤسسة").click(); await confirm(p)
         check("adopted copy shows adopter and date", await p.get_by_text("اعتمده للمؤسسة").count() > 0)
-        check("adopted copy is a fixed published version", await p.get_by_text("— م��شو��").count() > 0)
+        check("adopted copy is a fixed published version", await p.get_by_text("— منشور").count() > 0)
         check("adopted copy has no adopt button (no duplicate)", await p.get_by_role("button", name="اعتماد للمؤسسة").count() == 0)
         await p.screenshot(path=OUT + "j2_owner_adopted.png")
         await p.goto(BASE + "/app/supervision?tab=forms"); await p.wait_for_timeout(2000)

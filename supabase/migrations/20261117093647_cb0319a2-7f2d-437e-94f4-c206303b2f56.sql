@@ -137,7 +137,7 @@ declare r sv5_resources; sch uuid; p record; f files; fid uuid:=gen_random_uuid(
  if _mime not in ('text/plain','application/pdf','image/png','image/jpeg','image/webp') then raise exception 'المسموح: نص أو صورة أو PDF'; end if;
  sch:=coalesce(r.school_id,(select id from schools where org_id=r.org_id and is_active order by created_at limit 1));
  select * into p from _file_policy(sch); if _size<=0 or _size>p.max_bytes then raise exception 'حجم الملف غير مسموح'; end if;
- if (select count(*) from sv5_resource_files where resource_id=r.id)>=10 then raise exception 'عشرة ملفات ع��ى الأكثر'; end if;
+ if (select count(*) from sv5_resource_files where resource_id=r.id)>=10 then raise exception 'عشرة ملفات على الأكثر'; end if;
  insert into files(id,school_id,storage_path,name,mime_type,size_bytes,source_type,source_id) values(fid,sch,sch||'/sv5res/'||r.series_id||'/'||fid,left(_name,200),_mime,_size,'sv5_resource',r.id) returning * into f;
  insert into sv5_resource_files(resource_id,file_id,added_by) values(r.id,fid,auth.uid());
  update sv5_resources set rev=rev+1,updated_at=now() where id=r.id; perform private._sv5_res_log(r.id,'file_add',left(_name,200)); return to_jsonb(f); end $$;

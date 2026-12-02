@@ -473,7 +473,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('api.key.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'key+expires_at',null),
  ('api.webhook.failed','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'org+day','الإرسال يبقى يدويًا')) v(code,kind,rc,tm,sec,area,src,dd,nt) where e.code=v.code;
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note) values
- ('hr.leave.pending_long','طلب إجازة متأخر الاعتماد',array['hr_officer'],'hr_leave','school','hr_leave_requests','scan','حسب جدولة القاعدة','restricted','request+requested_at','wired','لا يكرر إشعار تقديم ا��طل�� القائم'),
+ ('hr.leave.pending_long','طلب إجازة متأخر الاعتماد',array['hr_officer'],'hr_leave','school','hr_leave_requests','scan','حسب جدولة القاعدة','restricted','request+requested_at','wired','لا يكرر إشعار تقديم الطلب القائم'),
  ('health.awareness.upcoming','موعد نشاط توعوي صحي',array['nurse','student_affairs'],'health','school','health_calendar','scan','حسب جدولة القاعدة','normal','calendar+school','wired','تشغيلي فقط؛ لا بيانات صحية للطلاب')
  on conflict (code) do nothing;
 update public.au_sections set status='pending', reason='التوعية الصحية التشغيلية فقط؛ الملفات والتشخيصات مستثناة' where key='health';
@@ -530,7 +530,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs
  on conflict (code) do nothing;
 update public.au_recipients set available=true where code in ('assigner','assignee','owner','principal','vice','counselor','nurse','accountant','hr_officer','staff','requester','handler','organizer','employee','dept_head');
 update public.au_recipients set resolver='غير متاح: لا سياق معلم في الأحداث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';
-update public.au_recipients set resolver='غير متاح: نطاق المشرف عبر supervisor_teachers لا يرتبط بالأحداث الحالية' where code='supervisor';
+update public.au_recipients set resolver='غير متاح: نطاق المش��ف عبر supervisor_teachers لا يرتبط بالأحداث الحالية' where code='supervisor';
 update public.au_recipients set resolver='غير متاح: المدير المباشر في الموارد البشرية مسار اعتماد قائم' where code='manager';
 update public.au_recipients set resolver='غير متاح: إشعارات الأسرة تبقى عبر المسارات القائمة' where code='guardian';
 insert into public.au_recipients values

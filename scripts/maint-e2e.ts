@@ -59,7 +59,7 @@ try {
   await act(ex1.c, R, "accept");
   const cl = await act(ex1.c, R, "clarify", { body: "أي جهة في الفصل؟" });
   g = await get(prin.c, R); const st1 = g.status;
-  await act(prin.c, R, "reply", { body: "الجهة الشمالية" }); g = await get(prin.c, R);
+  await act(prin.c, R, "reply", { body: "الجهة الشم��لي��" }); g = await get(prin.c, R);
   check("4 accept → clarify → requester reply restores in_progress", !cl.error && st1 === "clarify" && g.status === "in_progress", [cl.error, st1, g.status]);
 
   // schedule / reschedule

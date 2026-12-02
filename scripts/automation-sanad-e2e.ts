@@ -37,7 +37,7 @@ try {
     check("dangerous request (delete) refused", !!r1.refused, r1);
     const r2: any = await buildAutomationDraft(owner.c as any, org, "عدّل الرصيد لكل طالب متأخر وخصم 10% تلقائيًا", KEY);
     check("finance write refused", !!r2.refused, r2);
-    const r3: any = await buildAutomationDraft(plain.c as any, org, "أريد متابعة الطلاب المتأخرين ��ي السداد يوميًا", KEY);
+    const r3: any = await buildAutomationDraft(plain.c as any, org, "أريد متابعة الطلاب المتأخرين في السداد يوميًا", KEY);
     check("user without automation access refused before any model call", !!r3.error && !r3.def, r3);
     const grant = async (u: any, k: string) => { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: "grant", _scope: "org", _reason: "اختبار" }); if (r.error) throw new Error(k + r.error.message); };
     for (const k of ["au_view.center", "au_view.rules", "au_manage.designer", "student_finance.view"]) await grant(fin, k);

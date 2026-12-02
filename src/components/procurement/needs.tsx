@@ -149,7 +149,7 @@ export function NeedDetail({ id, me, back, edit, openExpense, newInvoice }: { id
       <DetailHeader refText={r.ref} title={r.purpose} status={<Pill tone={N_TONE[r.status] ?? "muted"}>{N_STATUS[r.status] ?? r.status}</Pill>}
         facts={[
           [t("ws22.pc.needs.19"), r.school], [t("ws22.pc.needs.30"), r.creator], [t("ws22.pc.needs.31"), r.approver_name ?? "—"],
-          [t("ws22.pc.needs.32"), r.assigned_name ?? (r.status === "awaiting_assignment" ? (r.officers_count ? t("ws22.pc.needs.33") : t("ws22.pc.needs.34")) : "—")],
+          [t("ws22.pc.needs.32"), r.assigned_name ?? (r.status === "awaiting_assignment" ? (r.officers_count ? t("ws22.pc.needs.33") : t("ws22.pc.needs.34")) : "���")],
           [t("ws22.pc.needs.35"), <span key="e" className="tabular-nums">{r.amount == null ? "—" : sar(r.amount)}</span>],
           ...(r.close_note ? [[t("ws22.pc.needs.36"), r.close_note] as [string, React.ReactNode]] : []),
         ]}

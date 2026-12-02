@@ -1223,7 +1223,7 @@ const ar: Dict = {
   "ws26.homework_question_fields.1205": "حذف السؤال {p0}",
   "ws26.homework_question_fields.1206": "نص السؤال {p0}",
   "ws26.homework_question_fields.1207": "نص السؤال",
-  "ws26.homework_question_fields.1208": "البدائل والإجابة الصحيحة — اضغط «صحيحة» بجانب البديل الصحيح؛ هذا هو مفتاح التصحيح",
+  "ws26.homework_question_fields.1208": "البدائل والإجابة الصحيحة — اضغط «صحيحة» بجانب البديل الصحيح�� هذا هو مفتاح التصحيح",
   "ws26.homework_question_fields.1209": " (يمكن اختيار أكثر من بديل صحيح)",
   "ws26.homework_question_fields.1210": "لم تحدد الإجابة الصحيحة لهذا السؤال بعد",
   "ws26.homework_question_fields.1211": "الإجابة الصحيحة للسؤال {p0} البديل {p1}",

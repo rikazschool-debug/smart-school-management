@@ -189,7 +189,7 @@ declare x jsonb; v text; out jsonb := '{}'; begin
     end if;
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;
     if x->>'type'='date' and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'الحقل «%» يقبل تاريخًا', x->>'label'; end if;
-    if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير م��موحة في «%»', x->>'label'; end if;
+    if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير مسموحة في «%»', x->>'label'; end if;
     out := out || jsonb_build_object(x->>'key', left(v, case when x->>'type'='longtext' then 4000 else 300 end));
   end loop;
   return out;
@@ -239,7 +239,7 @@ declare r adm_requests; ns text; label text; begin
   if _action='start' and r.status='submitted' then ns := 'in_progress'; label := 'بدأت معالجة طلبك';
   elsif _action in ('complete','reject','return') and r.status in ('submitted','in_progress') then
     ns := case _action when 'complete' then 'completed' when 'reject' then 'rejected' else 'returned' end;
-    label := case _action when 'complete' then 'اكتمل طلبك' when 'reject' then 'رُفض طلبك' else 'أُعيد طلبك للاستكمال' end;
+    label := case _action when 'complete' then 'اكتمل طلبك' when 'reject' then 'رُفض طلبك' else 'أُعيد طلبك للا��تكمال' end;
     if _action <> 'complete' and coalesce(btrim(_note),'')='' then raise exception 'اكتب السبب'; end if;
   else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
   update adm_requests set status=ns, handler_note=coalesce(nullif(btrim(_note),''), handler_note), rev=rev+1, updated_at=now(),

@@ -132,7 +132,7 @@ declare h homework; c courses; s sections; tid uuid; nid uuid; begin
  if coalesce(h.max_score,0)<=0 then raise exception 'الاختبار بلا درجة عظمى؛ لا يمكن تحليله'; end if;
  if exists(select 1 from sv5_measures where homework_id=h.id) then raise exception 'الاختبار مضاف مقياسًا من قبل'; end if;
  insert into sv5_measures(org_id,school_id,origin,kind,homework_id,title,source_note,measured_on,year_id,term_id,period_label,stage_id,grade_id,section_ids,subject_id,course_id,teacher_id,scale_max,created_by)
- values(school_org(h.school_id),h.school_id,'system',_kind,h.id,h.title,'اختبا�� في ركاز (الدرجات المنشورة فقط)',coalesce((h.due_at at time zone 'Asia/Riyadh')::date,(h.created_at at time zone 'Asia/Riyadh')::date),h.year_id,h.term_id,coalesce(nullif(trim(_period),''),'—'),
+ values(school_org(h.school_id),h.school_id,'system',_kind,h.id,h.title,'اختبار في ركاز (الدرجات المنشورة فقط)',coalesce((h.due_at at time zone 'Asia/Riyadh')::date,(h.created_at at time zone 'Asia/Riyadh')::date),h.year_id,h.term_id,coalesce(nullif(trim(_period),''),'—'),
   (select stage_id from grades where id=s.grade_id),s.grade_id,array[h.section_id],c.subject_id,c.id,tid,h.max_score,auth.uid()) returning id into nid;
  perform private._sv_ev(school_org(h.school_id),h.school_id,'sv5_measure',nid,'from_test',jsonb_build_object('homework',h.id)); return nid; end $$;
 

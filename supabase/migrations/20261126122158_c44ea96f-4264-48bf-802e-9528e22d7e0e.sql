@@ -579,7 +579,7 @@ begin
           on conflict (assigner, client_id) where client_id is not null do nothing returning id into tid;
         if tid is not null then
           perform _adm_log(o.school_id, 'task', tid, 'create', jsonb_build_object('source','automation','kind',t,'rule',ru.id,'version',j.version));
-          perform _notify(u, o.school_id, 'admin', case when t='review' then 'طلب مراجعة من ال��ظام' else 'تكليف جديد' end, _au_render(st->>'title', ctx, o.event_code), '/app/admin/tasks/'||tid, 'au:'||t||':'||tid);
+          perform _notify(u, o.school_id, 'admin', case when t='review' then 'طلب مراجعة من النظام' else 'تكليف جديد' end, _au_render(st->>'title', ctx, o.event_code), '/app/admin/tasks/'||tid, 'au:'||t||':'||tid);
         end if;
         if st ? 'key' then perform _au_out_put(o.id, ru.id, st->>'key', 'task', null, jsonb_build_object('clients', jsonb_build_array(md5(j.idem_key||p)))); end if;
         perform _au_tr(j, p, t, 'done');

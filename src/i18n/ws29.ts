@@ -398,7 +398,7 @@ const en: Dict = {
   "سبب الإيقاف": "Reason for withdrawing",
   "أُوقف المورد": "Resource withdrawn",
   "إيقاف النشر": "Withdraw from publication",
-  "قبل الإرسال أكمل:": "Before submitting, complete:",
+  "قبل الإرسال أ��مل:": "Before submitting, complete:",
   "المرفقات": "Attachments",
   "المرفقات ({n})": "Attachments ({n})",
   "حُذف الملف من هذا الإصدار": "File removed from this version",
