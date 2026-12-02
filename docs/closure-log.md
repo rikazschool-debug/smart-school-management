@@ -260,7 +260,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 
 ## 2026-11-01 — Role-scoped communication
 - Server: scripts/comm-roles-e2e.ts 36/36; comm-e2e 95/95 (updated to subject groups and owner-only member removal); rls-e2e 94/94.
-- Browser: student sees «فصولي ورسائل معلميّ» with tabs مجموعات موادي/رسائل معلميّ/الأرشيف, no new-chat button, ?tab=circulars falls back; guardian sees الوارد/ال��عاميم/الأرشيف; teacher sees مجموعات موادي/الوارد/محادثاتي الخاصة/مجموعاتي الإدارية/التعاميم/الأرشيف.
+- Browser: student sees «فصولي ورسائل معلميّ» with tabs مجموعات موادي/رسائل معلميّ/الأرشيف, no new-chat button, ?tab=circulars falls back; guardian sees الوارد/التعاميم/الأرشيف; teacher sees مجموعات موادي/الوارد/محادثاتي الخاصة/مجموعاتي الإدارية/التعاميم/الأرشيف.
 - Legacy: all general section groups archived (comm_audit section_group_archived); past student circular recipients lose read access (comm_audit circular_student_access_revoked); no content deleted.
 
 ## 2026-11-01 — Package 7 (part 1: homework completion)
@@ -333,7 +333,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - اختبار خادمي: scripts/attendance-e2e.ts 78/78. لم يُختبر تشغيل المهمة المجدولة فعليًا في موعدها (مسجّلة ونشطة).
 
 ## A2–A7 (2026-11-02)
-- A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإلا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حا��ة الاتصال.
+- A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإلا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حالة الاتصال.
 - A3/A4 تفويض لمرة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
 - A7 مرفق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
 - خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
@@ -1098,7 +1098,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Database privileges: exam_papers has no authenticated direct privileges; exam_get uses can_read_homework and removes correct/answer for non-teachers. edu/exam public endpoints are invoker wrappers over scoped private implementations. New linter warnings closed; 1167 prior findings untouched.
 - Automated checks cover navigation/roles, goal progress, scoring, roster binding and synthetic image marks. Browser access check returned /auth without runtime errors; authenticated save/readback and real phone camera accuracy remain unverified (external unmanaged Supabase session unavailable). No real accounts/messages, production/VPS, secret edits or publishing.
 
-- 2026-11-16 prompt-392: edu_* and exam_papers direct writes and anon reads revoked (all writes via edu_*/exam RPCs); subject labels renamed to «المقررات» across screens (library «مادة» = learning material kept); vitest 365 passed. Not verified with a signed-in account: plan/ack journeys, role permissions in browser, phone-camera grading.
+- 2026-11-16 prompt-392: edu_* and exam_papers direct writes and anon reads revoked (all writes via edu_*/exam RPCs); subject labels renamed to «المقررات» across screens (library «ما��ة» = learning material kept); vitest 365 passed. Not verified with a signed-in account: plan/ack journeys, role permissions in browser, phone-camera grading.
 
 - 2026-11-16 prompt-393: owner full bt_homework (homework+tests) via _perm_base owner shortcut; edu_records gained priority/due_date/area/actions/level/rating with server option lists (private.edu_options), filtered edu_find + edu_stats (RLS-scoped via _edu_read); education desks now have dashboard/filters/records table/export/print; attendance renamed «الحضور والمواظبة»; owner menu: central dashboard, school dashboard, schools first; visits tabs redesigned. vitest passed; signed-in browser journeys not verified.
 
@@ -1384,7 +1384,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 
 ## Nov 26 2026 — مركز الأتمتة: المرحلة السادسة (اختبار فقط)
-- صل��حي��ت au_view/au_manage/au_control في الشجرة دون منح تلقائي؛ تفويضات au_delegations محددة النطاق والمدة؛ دورة تحقق ← محاكاة ← إرسال ← مراجعة ← اعتماد ← تفعيل؛ خطورة على الخادم؛ إعادة تحقق عند كل تنفيذ.
+- صلاحيات au_view/au_manage/au_control في الشجرة دون منح تلقائي؛ تفويضات au_delegations محددة النطاق والمدة؛ دورة تحقق ← محاكاة ← إرسال ← مراجعة ← اعتماد ← تفعيل؛ خطورة على الخادم؛ إعادة تحقق عند كل تنفيذ.
 - الأدلة: automation-phase6-e2e 82/82؛ automation 30/30، registry 40/40، phase4 105/105، phase4b 67/67، phase5 50/50، admin 51/51، perm-catalog 9/9، perm6 20/20، perm7 20/20؛ اختبارات الواجهة 25/25؛ جولة متصفح بثلاثة أدوار. التقرير: docs/automation-center-phase6.md.
 
 ## 2026-11-26 — مركز الأتمتة: توسعة المنصة التشغيلية — المرحلة A (مراجعة وخطة)

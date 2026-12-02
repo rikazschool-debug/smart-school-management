@@ -74,7 +74,7 @@ export function verify(input: TTInput, slots: TTSlot[]): string[] {
     const push = () => { const l = byDay.get(s.day); l ? l.push(s) : byDay.set(s.day, [s]); };
     const c = m.course.get(s.course_id), t = m.teacher.get(s.teacher_id), p = m.period.get(s.period_id);
     const w = p ? m.label(s.day, s.period_id) : "?";
-    if (!c) return void out.push(`مقرر غير معر��ف (${w})`);
+    if (!c) return void out.push(`مقرر غير معروف (${w})`);
     if (!p || p.kind !== "lesson") return void out.push(`ليست حصة تعليمية (${w})`);
     if (!m.days.includes(s.day) || !(m.dayLessons.get(s.day) ?? []).includes(s.period_id)) out.push(`${p.name} لا تُعقد يوم ${DAYS_AR[s.day]}`);
     if (!t || t.status !== "active") out.push(`معلم غير نشط (${w})`);

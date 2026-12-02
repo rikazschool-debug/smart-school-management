@@ -97,7 +97,7 @@ try {
   let c2 = (await rc.c.rpc("hr_rc_candidate_get", { _id: C2 })).data;
   const ivApplied = await rc.c.rpc("hr_rc_interview_add", { _cand: C2, _p: { panel: "لجنة", result: "pass", criteria: [] } }); check("no interview before screening", has(ivApplied, "الفرز"), ivApplied.error);
   await rc.c.rpc("hr_rc_candidate_stage", { _id: C2, _rev: c2.rev, _stage: "screening", _reason: null });
-  await rc.c.rpc("hr_rc_interview_add", { _cand: C2, _p: { panel: "لجنة", result: "pass", criteria: [] } });
+  await rc.c.rpc("hr_rc_interview_add", { _cand: C2, _p: { panel: "��جنة", result: "pass", criteria: [] } });
   c2 = (await rc.c.rpc("hr_rc_candidate_get", { _id: C2 })).data;
   const O3 = (await rc.c.rpc("hr_rc_offer_save", { _cand: C2, _rev: c2.rev, _p: { start_date: "2027-02-01", basic: 9000 } })).data;
   await apr.c.rpc("hr_rc_offer_act", { _offer: O3, _action: "approve", _ref: null, _reason: null });

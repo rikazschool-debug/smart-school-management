@@ -39,7 +39,7 @@ create function public._sf_enroll_trg() returns trigger language plpgsql securit
   if r is null then
    select full_name into sname from students where id=new.student_id;
    for u in select user_id from memberships where org_id=o and role='org_owner' and is_active loop
-    perform _notify(u,new.school_id,'finance','رسوم غير مهيأة','لم تُنشأ رسوم الطالب '||coalesce(sname,'')||' لأن رسوم صفه غير معتمدة.','/app/finance','sf_noprice:'||new.student_id||':'||new.year_id);
+    perform _notify(u,new.school_id,'finance','رسوم غير مه��أة','لم تُنشأ رسوم الطالب '||coalesce(sname,'')||' لأن رسوم صفه غير معتمدة.','/app/finance','sf_noprice:'||new.student_id||':'||new.year_id);
    end loop;
   end if;
  exception when others then

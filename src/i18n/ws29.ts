@@ -374,7 +374,7 @@ const en: Dict = {
   "حفظ المسودة": "Save draft",
   "الإصدار {n}": "Version {n}",
   "نُشر {d}": "Published {d}",
-  "المجال: {d} · المواد: {s} · المراحل: {g}": "Domain: {d} · Subjects: {s} · Stages: {g}",
+  "المجال: {d} · المواد: {s} · ال��راحل: {g}": "Domain: {d} · Subjects: {s} · Stages: {g}",
   "المصدر: {s} · حقوق الاستخدام: {u}": "Source: {s} · Usage rights: {u}",
   "البند": "Item",
   "النص": "Text",

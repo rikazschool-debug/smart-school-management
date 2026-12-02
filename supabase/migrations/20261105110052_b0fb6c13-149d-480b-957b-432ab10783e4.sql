@@ -249,7 +249,7 @@ end $$;
 create or replace function public.hr_pay_settings_save(_org uuid, _p jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare old hr_pay_settings; ut uuid[]; dv int; lk text;
 begin
-  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'السياسات المالية للرواتب يحددها المالك'; end if;
+  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'السياسات المالية للرواتب يحد��ها المالك'; end if;
   select * into old from hr_pay_settings where org_id=_org;
   ut := coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'unpaid_leave_types','[]')) x), '{}');
   if exists(select 1 from unnest(ut) u where not exists(select 1 from hr_leave_types t where t.id=u and t.org_id=_org)) then raise exception 'نوع إجازة غير معروف'; end if;

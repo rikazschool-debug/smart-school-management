@@ -23,7 +23,7 @@ const L_STATUS = () => ({ pending: tl("بانتظار المراجعة"), approv
 const TONE: Record<string, "warn" | "ok" | "muted" | "bad"> = { running: "warn", approved: "ok", cancelled: "muted", pending: "warn", deleted: "bad" };
 /** Field names follow the payment route: dues are paid to a bank account, the rest to a biller/invoice. */
 export const fieldNames = (kind: string) => kind === "dues" ? [tl("البنك"), tl("رقم الآيبان")] : kind === "gov" ? [tl("رقم المفوتر"), tl("رقم الفاتورة / السداد")] : [tl("رقم المفوتر"), tl("رقم الفاتورة")];
-const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("الاعتماد النهائي"), paid: tl("تسجيل الدفع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
+const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("الاعتماد النهائي"), paid: tl("تسجيل ال��فع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
 
 type Line = { payee: string; ref_no: string; amount: string; description: string; due_date: string };
 const blank = (): Line => ({ payee: "", ref_no: "", amount: "", description: "", due_date: "" });
@@ -106,7 +106,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const filters = [status && D_STATUS()[status], kind && D_KIND()[kind], term && term, from && `${tl("من")} ${from}`, to && `${tl("إلى")} ${to}`].filter(Boolean) as string[];
   const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   function print() {
-    if (!rows.length) { toast.error(tl("لا تو��د طلبات")); return; }
+    if (!rows.length) { toast.error(tl("لا توجد طلبات")); return; }
     const html = `${brandHeaderHtml()}<h2>${esc(title)}</h2>${filters.length ? `<p>${filters.map(esc).join(" · ")}</p>` : ""}<table><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${cells().map((c) => `<tr>${c.map((x) => `<td>${esc(typeof x === "number" ? sar(x) : x ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     printPage(title, html);
   }

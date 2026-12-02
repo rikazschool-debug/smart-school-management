@@ -68,7 +68,7 @@ try {
   check("caller without HR edit permission refused", !!noPerm.error, noPerm.error);
 
   // same batch: manager added first, then the employee is linked to the new file (import second pass, mode fill)
-  const B1 = await mk("مدير ضمن الدفعة"), B2 = await mk("مو��ف تابع ضمن الدفعة");
+  const B1 = await mk("مدير ضمن الدفعة"), B2 = await mk("موظف تابع ضمن الدفعة");
   const bf = await owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: B2, _p: { manager_id: B1 }, _mode: "fill", _reason: "استيراد Excel — المسؤول المباشر للصف 3" });
   check("batch manager linked after it was added", !bf.error && (await mgrOf(B2)) === B1, bf.error);
   const bad1 = await owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: B2, _p: { manager_no: "NO-SUCH-" + run }, _mode: "set", _reason: "x" });

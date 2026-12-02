@@ -571,7 +571,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
           <div className="flex gap-2">
             <Button disabled={busy}>{busy ? tl("جارٍ…") : tl("تسجيل المؤسسة")}</Button>
             <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
-            <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خ��وج")}</Button>
+            <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>
           </div>
         </form>
       </div>
