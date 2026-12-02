@@ -298,7 +298,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - خلل أُصلح: grade_submission كان يعامل تصحيحًا موجودًا كجديد (record IS NOT NULL مع حقول فارغة) فيفشل كل حفظ ثانٍ برسالة تكرار.
 - لم يُختبر في المتصفح بعد: إعادة التسليم بعد الإعادة، التسليم المتأخر، الواجب المغلق/المؤرشف، التمديد بأثره، فشل الحفظ ثم إعادة المحاولة.
 - إغلاق P12.1 (المتصفح + تحقق خادمي على بيانات معزولة، g4 18/21 + g5 9/9 بعد تصحيح أداة الاختبار):
-  - إعادة التسليم: السبب ظاهر للطالب، الضغط المزدوج أنشأ محاولة واحدة (1،2)، الدرجة السابقة لم تنتقل وعُلّمت «محاولة جديدة تحتاج مراجعة».
+  - إعادة التسليم: السبب ظاهر للطالب، الضغط المزدوج أنشأ محاولة واحدة (1،2)، الدرجة الساب��ة لم تنتقل وعُلّمت «محاولة جديدة تحتاج مراجعة».
   - فشل الحفظ (قطع الطلب): الإدخال باقٍ، زر «إعادة المحاولة»، الحفظ تم مرة واحدة (rev 1→2).
   - التمديد لطالب واحد: الآخر لم يتأثر، السبب محفوظ، المحاولة السابقة لم يتغير وسمها، لا إشعار مكرر عند التكرار.
   - التأخر: سياسة «لا يُقبل» ترفض بـ«انتهى وقت التسليم»؛ «يُقبل» يحفظ موسومًا متأخرًا دون خصم؛ الطالب الممدد له غير متأخر.
@@ -987,7 +987,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Report: «شُغّل بوت على هذه المحادثة قبل أقل من 5 دقائق» when trying Welcome. Cause (wa_actions): «شرح الخدمة» was accepted on the test chat at 13:37 Riyadh; the 5-minute bot guard worked as designed.
 - wa_act_caps now returns recent_bot (label, at, until, by); BotDialog shows it and disables confirm until the window passes; wa_act_begin error names the bot, its time and the allowed time. Sync timeout note shown in Arabic.
 
-## 2026-11-11 �� Workspace permission tree and student placement (prompt-332)
+## 2026-11-11 — Workspace permission tree and student placement (prompt-332)
 - Catalog exposes academic setup and its five subsections, courses/assignments, administrative tasks/requests/forms/duties, and results as clearly locked role-bound entries; no unsupported delegation is implied. Published school timetable view stays separately grantable. Base-role tools remain visible in templates but cannot be granted there; existing holders can still receive personal denies.
 - people_family.place is independently grantable to a custom role or person. can_place_students enforces active branch, placement denial precedence and compatibility with existing record-edit grants. student_place locks the student and sections and transfers atomically; capacity failure retains the prior active enrollment. UI uses this RPC, separate from student/guardian edit and account creation.
 - Found an existing people permission validation gap: catalog exposed people actions but _perm_valid rejected them. Restored validation for card/notes/tags/bulk/export; tags_manage accepts only org scope. No actual staff grants changed.
@@ -1221,7 +1221,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
 - prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
-- prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي�� وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
+- prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
 - prompt-485: إزالة عمود النوع من جدول الكادر والطباعة والتصدير مع إبقاء الفلتر والإحصاءات وقاعدة التصنيف دون تغيير.
 - prompt-486: إخفاء التصنيف والوظيفة الخاصة بالتعيين في ملف الموارد البشرية وتسمية «الفرع» في الملف ونموذج التعيين والطباعة. المسمى الوظيفي العام والبيانات المحفوظة والصلاحيات لم تتغير. اجتاز 20 اختبارًا؛ التحقق بحساب مسجّل غير متاح، ولا نشر.
 - prompt-487: يظهر حقل «المهنة في الإقامة» فقط لهوية مقيم، ضمن صلاحيات الهوية الحساسة. أُزيل قالب التعيينات من ملف الموظف دون حذف التعيينات أو تغيير الإسناد. التحقق بحساب مسجّل غير متاح، ولا نشر.
@@ -1313,7 +1313,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-24 — صورة الحوالة البنكية الاختيارية في سداد الرسوم (sf_transfer_attach/sf_transfer_files): منفّذ ومختَبَر على قاعدة الاختبار (scripts/sf-transfer-e2e.ts 9/9). الواجهة بحساب موقّع غير متحقق.
 
-- 2026-11-24 — تصميم سند القبض الجديد (أقسام بيانات الطالب/السداد، جدول البنود، الإجماليات، التوقيع) وتثبيت «الموظف المسدِّد» من الخادم؛ السندات الجديدة تحفظ المرحلة/الصف/الشعبة/ولي الأمر. منفّذ ومختَبَر (sf-transfer-e2e 11/11 + معاينة الشكل). الطباعة الفعلية من الشاشة بحساب موقّع غير متحقق.
+- 2026-11-24 — تص��يم سند القبض الجديد (أقسام بيانات الطالب/السداد، جدول البنود، الإجماليات، التوقيع) وتثبيت «الموظف المسدِّد» من الخادم؛ السندات الجديدة تحفظ المرحلة/الصف/الشعبة/ولي الأمر. منفّذ ومختَبَر (sf-transfer-e2e 11/11 + معاينة الشكل). الطباعة الفعلية من الشاشة بحساب موقّع غير متحقق.
 
 - 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
 
@@ -1393,7 +1393,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - أهم فجوة: السيناريو المالي لكل طالب غير ممكن اليوم (fin.due.overdue مجمّع لكل مدرسة أسبوعيًا). القرارات السبعة بانتظار اعتماد المستخدم قبل المرحلة B.
 
 ## 2026-11-26 — مركز الأتمتة: المرحلة B (مصادر البيانات والاستعلامات العامة، اختبار فقط)
-- الحالة: منفّذ ومخت��بَر — au_sources (74 موردًا مصنّفًا + 6 مصادر ds.* مختبرة)، _au_ds/_au_srcp، au_query، au_lookup، إعدادات المصدر، دفعات بالمؤشر، إعادة قراءة حيّة، not_in، _sf_balances (توأم جماعي لـ _sf_balance الذي بقي كما هو). لا قواعد مفعّلة ولا إرسال ولا Cron جديد ولا إنتاج.
+- الحالة: منفّذ ومختَبَر — au_sources (74 موردًا مصنّفًا + 6 مصادر ds.* مختبرة)، _au_ds/_au_srcp، au_query، au_lookup، إعدادات المصدر، دفعات بالمؤشر، إعادة قراءة حيّة، not_in، _sf_balances (توأم جماعي لـ _sf_balance الذي بقي كما هو). لا قواعد مفعّلة ولا إرسال ولا Cron جديد ولا إنتاج.
 - الأدلة: automation-platform-b-e2e 67/67؛ automation 30/30، registry 40/40، phase4 105/105، phase4b 67/67، phase5 50/50، phase6 82/82، admin 51/51؛ student-finance 32/32، sf-carry 19/19، sf-years 14/14، sf-notify 14/14، sf-security 25/25، sf-transfer 11/11. حمل: 5000 طالب رسوم ≥2000 = 1.0s، غياب 100 ألف يوم = 2.7s. التقرير: docs/automation-platform-phase-b.md.
 
 ## 2026-11-26 — مركز الأتمتة: استكمال المرحلة B (33 مصدرًا من دليل التكاملات، اختبار فقط)
@@ -1459,7 +1459,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
 - نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
-- الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل ��رتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
+- الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
 - بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
 - لم تُحذف حسابات دخول ولا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.
 

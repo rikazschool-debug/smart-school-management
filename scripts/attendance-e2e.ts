@@ -206,7 +206,7 @@ try {
   const ap3 = (await owner.c.rpc("add_authorized_pickup", { _student: s3.id, _name: "عم الطالب الثالث", _national_id: "1", _relationship: "عم", _phone: null })).data;
   const wrongPerson = await gu.c.rpc("create_pickup_request", { _student: s1.id, _kind: "permission", _reason: "موعد", _planned_at: null, _person: ap3 });
   check("pickup person of another student refused", !!wrongPerson.error);
-  const gAdd = await gu.c.rpc("add_authorized_pickup", { _student: s1.id, _name: "شخص جديد", _national_id: null, _relationship: null, _phone: null });
+  const gAdd = await gu.c.rpc("add_authorized_pickup", { _student: s1.id, _name: "شخص ج��يد", _national_id: null, _relationship: null, _phone: null });
   check("guardian cannot add an unverified pickup person", !!gAdd.error);
   const ap1 = (await owner.c.rpc("add_authorized_pickup", { _student: s1.id, _name: "عم خالد", _national_id: "1099", _relationship: "عم", _phone: null })).data;
   const [ra, rb] = await Promise.all([

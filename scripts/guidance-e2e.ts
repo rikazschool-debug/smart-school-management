@@ -186,7 +186,7 @@ async function main() {
   check("counselor gets a signed link", !(await co.c.storage.from("rikaz-files").createSignedUrl(path, 60)).error);
   for (const [n, u] of [["teacher", t1], ["guardian", g1], ["principal", pr]] as const)
     check(`${n} cannot open the case attachment`, !!(await u.c.storage.from("rikaz-files").createSignedUrl(path, 60)).error);
-  const rf = must(await t1.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: { kind: "referral", status: "sent", student_id: st[1].id, teacher_id: null, course_id: null, category: "academic", title: "إحالة", description: "تراجع ملحوظ في المشاركة الصفية خلال أسبوعين", priority: "normal", due_date: null, record_date: today, goals: [], area: "", plan: { observed_on: today, prior_support: "تواصل مع الطالب" } } }), "ref2") as string;
+  const rf = must(await t1.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: { kind: "referral", status: "sent", student_id: st[1].id, teacher_id: null, course_id: null, category: "academic", title: "إحالة", description: "تراجع ملحوظ في المش��ركة الصفية خلال أسبوعين", priority: "normal", due_date: null, record_date: today, goals: [], area: "", plan: { observed_on: today, prior_support: "تواصل مع الطالب" } } }), "ref2") as string;
   check("referring teacher attaches a work sample", !(await t1.c.rpc("edu_case_attach", { _id: rf, _p: { title: "عينة عمل", doc_type: "work_sample", files: [{ name: "w.jpg", mime: "image/jpeg", size: 900 }] } })).error);
   check("other teacher cannot attach to that referral", !!(await t2.c.rpc("edu_case_attach", { _id: rf, _p: { title: "عينة", doc_type: "work_sample", files: [{ name: "w.jpg", mime: "image/jpeg", size: 900 }] } })).error);
   const tr = must(await t1.c.rpc("edu_detail", { _id: rf }), "rf") as any;

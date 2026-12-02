@@ -49,7 +49,7 @@ BEGIN
   SELECT * INTO st FROM students WHERE id=(it->>'student')::uuid AND school_id=_school FOR UPDATE;
   IF st.id IS NULL THEN RAISE EXCEPTION 'طالب خارج المدرسة'; END IF;
   SELECT * INTO en FROM enrollments WHERE student_id=st.id AND year_id=_from_year ORDER BY (status='active') DESC,created_at DESC LIMIT 1 FOR UPDATE;
-  IF en.id IS NULL THEN RAISE EXCEPTION 'لا يوجد قيد مصدر'; END IF;
+  IF en.id IS NULL THEN RAISE EXCEPTION 'لا يوجد قي�� مصدر'; END IF;
   IF st.status IN ('withdrawn','graduated','transferred') OR EXISTS(SELECT 1 FROM student_withdrawals WHERE enrollment_id=en.id) OR EXISTS(SELECT 1 FROM promo_items WHERE student_id=st.id AND to_year_id=_to_year) THEN skipped:=skipped||jsonb_build_object('student',st.id,'reason','unavailable'); CONTINUE; END IF;
   IF it->>'action'<>'promote' THEN RAISE EXCEPTION 'النقل للصف التالي فقط'; END IF;
   IF EXISTS(SELECT 1 FROM sections se WHERE se.id=en.section_id AND _grade_offered(_to_year,_promo_next_grade(_school,se.grade_id))) THEN RAISE EXCEPTION 'الصف التالي متاح في المدرسة الحالية'; END IF;

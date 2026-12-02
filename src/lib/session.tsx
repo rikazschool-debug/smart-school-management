@@ -139,7 +139,7 @@ export function arabicError(e: unknown): string {
   if (msg.includes("duplicate key") || msg.includes("unique")) return tl("السجل موجود مسبقًا (تكرار غير مسموح).");
   if (msg.includes("row-level security") || msg.includes("permission denied")) return tl("ليست لديك صلاحية لهذا الإجراء.");
   if (/^\s*(forbidden|access denied)\s*$/i.test(msg)) return tl("ليست لديك صلاحية لهذا الإجراء.");
-  if (msg.includes("Invalid login credentials")) return tl("بيانات الدخول غير صحيحة.");
+  if (msg.includes("Invalid login credentials")) return tl("بيانات الدخول غير صح��حة.");
   if (/rate limit|too many/i.test(msg)) return tl("محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.");
   if (msg.includes("Email not confirmed")) return tl("لم يتم تأكيد البريد الإلكتروني بعد.");
   if (/Failed to fetch|NetworkError|Load failed|network request failed/i.test(msg)) return tl("تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.");

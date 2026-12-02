@@ -26,7 +26,7 @@ const later = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
 const k = () => crypto.randomUUID();
 try {
   const owner = await user("owner"), off = await user("officer"), apr = await user("approver"), dis = await user("disburser"), acc = await user("accountant"), emp = await user("employee");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة ��وردين", _school_name: "فرع أ" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة موردين", _school_name: "فرع أ" }); orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   await admin.from("memberships").insert([off, apr, dis, acc, emp].map((u) => ({ user_id: u.id, org_id: org, school_id: A, role: "teacher" })));
   const nm = async (id: string) => (await admin.rpc("_pc_name", { _uid: id } as any)).data ?? (await admin.from("profiles").select("full_name").eq("id", id).single()).data?.full_name;

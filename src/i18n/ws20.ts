@@ -995,7 +995,7 @@ const ar: Dict = {
   "au.dashboard.8": "مؤرشفة {p1}",
   "au.dashboard.9": "معتمدة أو متوقفة",
   "au.dashboard.10": "مسودات",
-  "au.dashboard.11": "بانتظار المراجعة أو الاعتماد",
+  "au.dashboard.11": "بانتظا�� المراجعة أو الاعتماد",
   "au.dashboard.12": "أُعيدت أو رُفضت: {p1}",
   "au.dashboard.13": "نسبة النجاح",
   "au.dashboard.14": "منفّذة ÷ (منفّذة + فاشلة)",

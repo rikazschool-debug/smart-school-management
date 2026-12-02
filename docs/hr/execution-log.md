@@ -141,7 +141,7 @@ P4 leave done (see above). Next: P5 attendance link / P7 payroll per the bluepri
 - Bug fixed: _hr_settings default row (column count) — hr_settings_get failed for orgs with no settings row.
 - Evidence: hr-att-e2e 53/53, hr-contracts-e2e 31/31 (flaky timestamp match fixed), hr-docs-e2e 38/38.
 - Device acceptance: intake tested only; real device pending.
-- Resume point: letters PDF → import journey → P6 → P7.
+- Resume point: letters PDF ��� import journey → P6 → P7.
 
 
 ## 2026-11-05 — Letters PDF per issued letter

@@ -135,7 +135,7 @@ begin
   select * into a from lesson_attendance where id=_id for update;
   if a.id is null or not public._la_mine(a.slot_id, a.date) then raise exception 'لست معلم الحصة الأولى لهذه الشعبة'; end if;
   if a.kind <> 'daily' then raise exception 'سجلات حضور الحصص السابقة للعرض فقط'; end if;
-  if a.status <> 'draft' then raise exception 'الكشف معتمد مسبقًا'; end if;
+  if a.status <> 'draft' then raise exception 'الكشف معتمد ��سبقًا'; end if;
   if a.rev <> _rev then raise exception 'تغيّر الكشف من جلسة أخرى، أعد التحميل'; end if;
   if a.date <> school_today() then raise exception 'انتهى يوم الرصد'; end if;
   update lesson_attendance set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1, updated_at=now() where id=_id;

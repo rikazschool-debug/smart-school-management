@@ -33,7 +33,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R12","title":"حضور البصمة","sec":"hr_attendance","source":"البصمات الخام (جهاز) والنتيجة اليومية","filters":["school","from","to"],"rule":"الخام مقابل النتيجة"},
  {"key":"R13","title":"الإجازات","sec":"hr_leave","source":"طلبات الإجازة","filters":["school","from","to","status"],"rule":"الحالة والمدة"},
  {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوجد في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},
- {"key":"R15","title":"ال��رف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},
+ {"key":"R15","title":"الصرف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},
  {"key":"R16","title":"تغيير الورديات","sec":"hr_attendance","source":"إسناد الورديات","filters":["school","from","to"],"rule":"السريان والوردية والمدرسة"},
  {"key":"R17","title":"الحركة الإدارية (القرارات)","sec":"hr_money","source":"القرارات المالية والإدارية","filters":["school","status"],"rule":"لمن يملك صلاحية القرارات فقط"},
  {"key":"R18","title":"العمل الإضافي","sec":"hr_money","source":"قرارات العمل الإضافي","filters":["school","status"],"rule":"الساعات المعتمدة ومبلغها"},
@@ -190,7 +190,7 @@ begin
       into rows from (select * from hr_events x where x.org_id=_org and (fr is null or (x.created_at at time zone 'Asia/Riyadh')::date >= fr) and (t is null or (x.created_at at time zone 'Asia/Riyadh')::date <= t) order by x.created_at desc limit 2000) v;
     note := 'آخر 2000 حدث كحد أقصى؛ دون القيم الحساسة.';
   when 'R28' then
-    cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
+    cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الح��لة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),pd,greatest(a.amount-pd,0)) order by a.requested_at desc),'[]'),
       jsonb_build_object('amount',coalesce(sum(a.amount) filter (where a.status='approved'),0),'paid',coalesce(sum(pd) filter (where a.status='approved'),0),'remaining',coalesce(sum(greatest(a.amount-pd,0)) filter (where a.status='approved'),0))
       into rows, tot from hr_advances a join hr_employees e on e.id=a.employee_id cross join lateral (select coalesce(sum(m.amount),0) pd from hr_advance_moves m where m.advance_id=a.id and m.kind='installment') x
