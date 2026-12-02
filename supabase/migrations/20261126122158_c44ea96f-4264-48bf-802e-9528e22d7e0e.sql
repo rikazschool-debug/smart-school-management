@@ -154,7 +154,7 @@ begin
  insert into hr_letters(org_id,employee_id,template_id,template_version,purpose,addressee,requested_by,has_comp)
  values (o.org_id, emp, t.id, t.version, left(nullif(btrim(_au_render(st->>'purpose', ctx, o.event_code)),''),500), left(nullif(btrim(coalesce(st->>'addressee','')),''),300), boss, t.has_comp) returning * into l;
  perform _hr_log(o.org_id,'letter',l.id,'request',null,jsonb_build_object('template',t.name,'version',t.version,'source','automation','rule',ru.id,'rule_version',j.version),null);
- perform _hr_l_notify(l, case when t.needs_review then 'review' else 'issue' end, 'طلب خطاب جديد (آلي)', 'hr-l-new:'||l.id);
+ perform _hr_l_notify(l, case when t.needs_review then 'review' else 'issue' end, 'طلب ��طاب جديد (آلي)', 'hr-l-new:'||l.id);
  perform _au_out_put(o.id, ru.id, k, 'hr_letter', l.id, '{}');
  return null;
 end $function$;

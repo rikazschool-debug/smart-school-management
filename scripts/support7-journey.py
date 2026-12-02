@@ -20,7 +20,7 @@ async def main():
         panel = o.get_by_label("المتابعون")
         check("1 owner sees a followers field separate from the assignee", await panel.count() == 1 and "لا يوجد متابعون" in await panel.inner_text())
         await o.fill("#sf-q", "إداري"); await o.wait_for_timeout(2500)
-        c = o.get_by_label("المؤ��لو�� للمتابعة")
+        c = o.get_by_label("المؤهلون للمتابعة")
         txt = await c.inner_text() if await c.count() else ""
         check("2 candidates show branch staff only with role and branch", "إداري الأولى" in txt and "إداري الثانية" not in txt and "مدرسة الأولى" in txt, txt)
         await c.get_by_role("button").first.click(); await o.wait_for_timeout(2500)

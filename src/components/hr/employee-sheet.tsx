@@ -45,7 +45,7 @@ function sheetValue(t: Tf, v: string): string {
   if (!v) return v;
   if (VAL_KEY[v]) return t(VAL_KEY[v]);
   return v
-    .replace(/\(��يلادي\)/g, `(${t("hr.sh.cal.gregorian")})`)
+    .replace(/\(ميلادي\)/g, `(${t("hr.sh.cal.gregorian")})`)
     .replace(/\(هجري\)/g, `(${t("hr.sh.cal.hijri")})`)
     .replace(/ \(موقوف\)/g, t("hr.sheet.suspSuffix"));
 }

@@ -106,7 +106,7 @@ create or replace function public._sf_credit_move(_student uuid,_request_key uui
  select * into old from sf_credit_moves where org_id=o and request_key=_request_key;
  if old.id is not null then if old.student_id<>_student or old.kind<>_kind or old.source_obligation_id<>_source or old.target_obligation_id is distinct from _target or old.amount<>_amount then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if; return old.id; end if;
  if _request_key is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب العملية مطلوب'; end if;
- if _amount is null or _amount<=0 or _amount='NaN'::numeric or _amount<>round(_amount,2) then raise exception 'مبلغ غير صال��'; end if;
+ if _amount is null or _amount<=0 or _amount='NaN'::numeric or _amount<>round(_amount,2) then raise exception 'مبلغ غير صالح'; end if;
  select * into src from sf_obligations where id=_source and student_id=_student for update; if src.id is null then raise exception 'غير مصرح' using errcode='42501'; end if;
  perform _sf_guard(src.school_id,'setup');
  if _amount>(_sf_balance(src.id)->>'credit')::numeric then raise exception 'المبلغ يتجاوز الرصيد الدائن المتاح'; end if;
@@ -254,7 +254,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'discount_apply' then t:=case when a->>'discount' like '%الإخوة%' then 'تطبيق خصم الإخوة' else 'تطبيق خصم' end;
    m:='طُبّق '||coalesce(a->>'discount','خصم')||' بمبلغ '||_sf_money((a->>'amount')::numeric)||' على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'sibling_ineligible' then t:='إيقاف خصم الإخوة'; m:='توقف خصم الإخوة على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' لعدم استيفاء شروطه.';
-  when 'discount_edit' then t:='تعديل خصم'; m:='عُدّل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
+  when 'discount_edit' then t:='تعديل خص��'; m:='عُدّل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'discount_remove' then t:='إلغاء خصم'; m:='أُلغي خصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'reprice' then t:='تعديل الرسوم الدراسية'; m:='عُدّلت '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' من '||_sf_money((b->>'amount')::numeric)||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'due_apply' then t:='تعديل تاريخ الاستحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';

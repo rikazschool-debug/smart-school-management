@@ -41,7 +41,7 @@ BEGIN
  IF coalesce(trim(p.need),'')='' THEN RETURN 'اكتب الاحتياج'; END IF;
  IF coalesce(trim(p.owner_name),'')='' THEN RETURN 'حدّد المسؤول عن الخطة'; END IF;
  IF p.start_date IS NULL OR p.end_date IS NULL OR p.end_date<p.start_date THEN RETURN 'حدّد مدة صحيحة للخطة'; END IF;
- IF jsonb_array_length(p.goals)=0 THEN RETURN 'أ��ف هدفًا واحدًا على الأقل'; END IF;
+ IF jsonb_array_length(p.goals)=0 THEN RETURN 'أضف هدفًا واحدًا على الأقل'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(p.goals) g WHERE length(trim(coalesce(g->>'text','')))<5 OR coalesce(trim(g->>'criteria'),'')='' OR coalesce(trim(g->>'owner'),'')='' OR (g->>'due') IS NULL) THEN RETURN 'لكل هدف نص ومعيار تحقق ومسؤول وموعد'; END IF;
  IF jsonb_array_length(p.activities)=0 THEN RETURN 'أضف نشاطًا إثرائيًا واحدًا على الأقل'; END IF;
  RETURN NULL;
@@ -68,7 +68,7 @@ BEGIN
   IF r.status='closed' THEN RAISE EXCEPTION 'الخطة مغلقة'; END IF;
   IF r.status<>'draft' AND jsonb_array_length(coalesce(_p->'goals','[]'))<jsonb_array_length(r.goals) THEN RAISE EXCEPTION 'لا تُحذف أهداف خطة بدأ تنفيذها؛ عدّلها أو أضف أهدافًا'; END IF;
   IF r.status<>'draft' AND jsonb_array_length(coalesce(_p->'activities','[]'))<jsonb_array_length(r.activities) THEN RAISE EXCEPTION 'لا تُحذف أنشطة خطة بدأ تنفيذها'; END IF;
-  IF r.status<>'draft' AND EXISTS(SELECT 1 FROM gt_plan_students ps WHERE ps.plan_id=_id AND ps.student_id<>ALL(stu)) THEN RAISE EXCEPTION 'لا يُزال طالب من خطة بدأ تنفيذها'; END IF;
+  IF r.status<>'draft' AND EXISTS(SELECT 1 FROM gt_plan_students ps WHERE ps.plan_id=_id AND ps.student_id<>ALL(stu)) THEN RAISE EXCEPTION 'لا يُزال طالب من خطة بدأ تنفيذ��ا'; END IF;
   UPDATE gt_plans SET kind=coalesce(_p->>'kind',kind),title=trim(_p->>'title'),domain=coalesce(nullif(_p->>'domain',''),domain),strengths=_p->>'strengths',need=_p->>'need',resources=_p->>'resources',outputs=_p->>'outputs',owner_name=_p->>'owner_name',
    start_date=nullif(_p->>'start_date','')::date,end_date=nullif(_p->>'end_date','')::date,goals=coalesce(_p->'goals','[]'),activities=coalesce(_p->'activities','[]'),rev=rev+1,updated_at=now() WHERE id=_id;
   DELETE FROM gt_plan_students WHERE plan_id=_id AND student_id<>ALL(stu);

@@ -155,7 +155,7 @@ begin
       'by_category', coalesce((select jsonb_object_agg(_bc_cat_label(category), k) from (select category, count(*) k from _bc_audience(t) group by category) z),'{}'),
       'people', case when t->>'mode'='pick' or c <= 300 then coalesce((select jsonb_agg(jsonb_build_object('user_id',a.user_id,'name',coalesce(pr.full_name,'—'),'category_label',_bc_cat_label(a.category),'school',s.name) order by pr.full_name)
           from _bc_audience(t) a left join profiles pr on pr.id=a.user_id join schools s on s.id=a.school_id),'[]') else null end,
-      'dropped', case when t->>'mode'='pick' then coalesce((select jsonb_agg(jsonb_build_object('user_id',u::uuid,'name',coalesce((select full_name from profiles where id=u::uuid),'��')))
+      'dropped', case when t->>'mode'='pick' then coalesce((select jsonb_agg(jsonb_build_object('user_id',u::uuid,'name',coalesce((select full_name from profiles where id=u::uuid),'—')))
           from jsonb_array_elements_text(t->'users') u where not exists(select 1 from _bc_audience(t) a where a.user_id=u::uuid)),'[]') else '[]'::jsonb end);
 end $$;
 

@@ -72,7 +72,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
       jsonb_build_object('key','guardian_visits','label','زيارات أولياء الأمور','parent','school_admin',
         'actions',jsonb_build_array('view','manage','settings','reception'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','ا��استقبال وتسجيل الوصول'))))
+        'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول'))))
   from (select _perm_catalog_v4() b) x $$;
 revoke all on function public.perm_catalog() from public, anon;
 grant execute on function public.perm_catalog() to authenticated;
@@ -193,7 +193,7 @@ end $$;
 create or replace function public.gv_settings_save(_school uuid, _p jsonb) returns void
 language plpgsql security definer set search_path to 'public' as $$
 declare d int[]; st time; en time; sm int; begin
-  if not _gv_ok(_school,'settings') then raise exception 'ضبط المواعيد لمن يملك صلاحية الإعدادات' using errcode='42501'; end if;
+  if not _gv_ok(_school,'settings') then raise exception 'ضبط المواعيد لمن ي��لك صلاحية الإعدادات' using errcode='42501'; end if;
   d := coalesce((select array_agg(distinct x::int order by x::int) from jsonb_array_elements_text(coalesce(_p->'days','[]')) x), '{}');
   if array_length(d,1) is null or exists(select 1 from unnest(d) x where x < 0 or x > 6) then raise exception 'اختر يومًا واحدًا على الأقل'; end if;
   st := (_p->>'start_time')::time; en := (_p->>'end_time')::time; sm := (_p->>'slot_minutes')::int;

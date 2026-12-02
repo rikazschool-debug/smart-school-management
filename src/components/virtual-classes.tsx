@@ -20,7 +20,7 @@ import { fmtDT as fmt } from "@/i18n/ws29";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 const rpc = async (fn: string, args: Record<string, unknown>) => { const { data, error } = await db.rpc(fn as never, args as never); if (error) throw error; return data as Row; };
-const STATUS = (s: Row) => s.status === "cancelled" ? [tl("ملغاة"), "muted"] : s.live_status === "live" ? [tl("��ارية الآن"), "ok"] : s.live_status === "ended" ? [tl("انتهت"), "muted"] : [tl("مجدولة"), "warn"];
+const STATUS = (s: Row) => s.status === "cancelled" ? [tl("ملغاة"), "muted"] : s.live_status === "live" ? [tl("جارية الآن"), "ok"] : s.live_status === "ended" ? [tl("انتهت"), "muted"] : [tl("مجدولة"), "warn"];
 const localNow = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); };
 const mins = (m: Row) => (m == null ? "—" : tr("{n} د", { n: m }));
 

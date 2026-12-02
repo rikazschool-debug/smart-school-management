@@ -63,7 +63,7 @@ describe("shared web/mobile existing-account login service", () => {
 
   it("uses the delivery namespace and registers before the single mocked send", async () => {
     const r = await requestIdCode({ nid: "1012345678", portal: "guardian" });
-    expect(r).toEqual({ challenge, masked: "••••••001" });
+    expect(r).toEqual({ challenge, masked: "••••���•001" });
     expect(m.rpc).toHaveBeenCalledWith("_idl_portal_ok", { _uid: uid, _portal: "guardian" });
     expect(m.rpc).toHaveBeenCalledWith("_rk_register_id_otp", { _challenge: challenge, _ref: ref });
     expect(m.send).toHaveBeenCalledTimes(1);

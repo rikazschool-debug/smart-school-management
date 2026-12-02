@@ -259,7 +259,7 @@ begin
                   case when t='review' then 'طلب مراجعة: ' else '' end || (st->>'title'),
                   case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
                        ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
-                       else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
+                       else coalesce(ctx->>'label','')||E'\n'||'أ��شئت آليًا بموجب قاعدة «'||ru.name||'».' end,
                   u, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
                   case when t='review' then 'high' else 'normal' end, 'new', t='review', md5(j.idem_key||p)::uuid, ru.id)
           on conflict (assigner, client_id) where client_id is not null do nothing returning id into tid;
@@ -579,7 +579,7 @@ update au_events set status='wired', recipients='{accountant,principal,owner}', 
  where code in ('fin.payment.cancelled','fin.discount.applied');
 update au_events set status='wired', note=null, recipients='{student_affairs,vice,principal,counselor,teacher,guardian}', source='enrollments (student_place)', source_kind='trigger', delivery='captured_instant'
  where code in ('people.student.placed','people.student.transferred');
-update au_events set status='wired', note='الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا', recipients='{teacher,principal,vice,supervisor,dept_head}', source='homework_grades (published_at)', source_kind='trigger', delivery='captured_instant'
+update au_events set status='wired', note='الأسرة تُشعَر أصلًا عبر _hw_notify — غ��ر متاحة هنا', recipients='{teacher,principal,vice,supervisor,dept_head}', source='homework_grades (published_at)', source_kind='trigger', delivery='captured_instant'
  where code='edu.results.published';
 update au_events set status='wired', note=null, recipients='{teacher,counselor,supervisor,principal,vice,guardian}', source='homework_grades (المرئية فقط)', source_kind='scan', delivery='scheduled_scan'
  where code='edu.achievement.low';

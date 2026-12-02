@@ -11,7 +11,7 @@ def check(n, c, e=""):
     ok += bool(c); bad += (not c); print("PASS" if c else "FAIL", n, "" if c else str(e)[:300])
 async def open_hub(o, tab=None):
     await o.goto(B + "/app"); await o.wait_for_timeout(3500)
-    await o.get_by_role("link", name="فتح ��لب��ابة").first.click(); await o.wait_for_timeout(3000)
+    await o.get_by_role("link", name="فتح البوابة").first.click(); await o.wait_for_timeout(3000)
     if tab:
         await o.get_by_role("navigation", name="القائمة الرئيسية").get_by_role("link", name=tab).click(); await o.wait_for_timeout(3500)
 async def circular(o, title, scope, branches=(), role=None, groups=False):
