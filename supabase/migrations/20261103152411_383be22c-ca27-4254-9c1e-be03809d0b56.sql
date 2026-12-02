@@ -280,7 +280,7 @@ begin
   if pr.kind = 'need' then
     if pr.status <> 'in_progress' or pr.assigned_to is distinct from e.created_by then raise exception 'طلب الاحتياج ليس مسندًا إليك أو ليس قيد التنفيذ'; end if;
     for nl in select n.* from pc_need_lines n where n.request_id=pr.id loop
-      if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية ل��ند «%» تتجاوز المتبقي', nl.description; end if;
+      if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية لبند «%» تتجاوز المتبقي', nl.description; end if;
     end loop;
   end if;
   st := _pc_settings(e.org_id);

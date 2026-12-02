@@ -34,7 +34,7 @@ try {
   const kid = must(await admin.from("students").insert({ school_id: S, full_name: "طالب الرقم", national_id: "11" + sfx + "01", csmart_no: "00-12a" + sfx, user_id: users.st, status: "active" }).select("id, csmart_no").single())!;
   check("1 C-Smart kept as written (leading zeros + dash)", kid.csmart_no === "00-12a" + sfx, kid);
   const dupCase = await admin.from("students").insert({ school_id: S, full_name: "مكرر", national_id: "11" + sfx + "02", csmart_no: "00-12A" + sfx, status: "active" });
-  check("2 number differing only in letter case refused with an explanation", !!dupCase.error && /حالة الحروف/.test(dupCase.error.message), dupCase.error?.message);
+  check("2 number differing only in letter case refused with an explanation", !!dupCase.error && /حالة الحر��ف/.test(dupCase.error.message), dupCase.error?.message);
   const dupExact = await admin.from("students").insert({ school_id: S, full_name: "مكرر", national_id: "11" + sfx + "03", csmart_no: "00-12a" + sfx, status: "active" });
   check("2b exact duplicate refused with a clear message", !!dupExact.error && /مسجل لطالب آخر/.test(dupExact.error.message), dupExact.error?.message);
   check("3 sign-in matches the exact number (Arabic digits/spaces normalised)", (await admin.rpc("_idl_student", { _nid: "11" + sfx + "01", _csmart: "٠٠-12a " + sfx })).data?.user_id === users.st);

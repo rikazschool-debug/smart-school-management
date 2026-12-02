@@ -217,5 +217,5 @@ VALUES
  ('int:counseling_records', null, null, 'الإرشاد', 'السجلات', 'سجلات الإرشاد', 'edu_records', '{student_guidance}', 'school', '{}', '{}', '[]', '[]', 'excluded', 'سرية — مستبعدة', 1000, 20000),
  ('int:health_records', null, null, 'الصحة المدرسية', 'الملفات', 'الملفات الصحية', 'health_profiles/health_events', '{health}', 'school', '{}', '{}', '[]', '[]', 'excluded', 'بيانات صحية مقيدة — مستبعدة', 1000, 20000),
  ('int:payroll', null, null, 'الموارد البشرية', 'الرواتب', 'مسيرات الرواتب', 'hr_payroll', '{hr_payroll}', 'central', '{}', '{}', '[]', '[]', 'excluded', 'رواتب — مستبعدة', 1000, 20000),
- ('int:conversations', null, null, 'التواصل', 'المحادثات', 'المحادثات والرسائل', 'conversations', '{}', 'school', '{}', '{}', '[]', '[]', 'excluded', 'محتوى خاص �� مستبعد', 1000, 20000)
+ ('int:conversations', null, null, 'التواصل', 'المحادثات', 'المحادثات والرسائل', 'conversations', '{}', 'school', '{}', '{}', '[]', '[]', 'excluded', 'محتوى خاص — مستبعد', 1000, 20000)
 ON CONFLICT (key) DO NOTHING;

@@ -227,7 +227,7 @@ declare r adm_requests; x jsonb; begin
   end loop;
   update adm_requests set status='submitted', submitted_at=now(), rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(r.school_id, 'request', r.id, case when r.status='returned' then 'resubmitted' else 'submitted' end, '{}');
-  perform _notify(r.handler_user, r.school_id, 'admin', 'طلب جديد: ' || r.form_name, '��ن ' || _adm_name(r.submitted_by), '/app/admin/requests/' || r.id, 'adm:req:' || r.id || ':s' || (r.rev+1));
+  perform _notify(r.handler_user, r.school_id, 'admin', 'طلب جديد: ' || r.form_name, 'من ' || _adm_name(r.submitted_by), '/app/admin/requests/' || r.id, 'adm:req:' || r.id || ':s' || (r.rev+1));
   return r.rev+1;
 end $$;
 

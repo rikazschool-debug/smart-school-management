@@ -420,7 +420,7 @@ end $$;
 create or replace function public.hr_in_my(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org);
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الد��ول'; end if;
   if emp is null or not _hr_self_live(emp) or not _hr_ext_on(_org,'insurance') then return jsonb_build_object('enabled',_hr_ext_on(_org,'insurance'),'items','[]'::jsonb); end if;
   return jsonb_build_object('enabled',true,'items',coalesce((select jsonb_agg(_hr_in_member_json(m,false) - 'employee_no' - 'school' order by m.kind, m.start_date desc) from hr_in_members m where m.employee_id=emp),'[]'));
 end $$;

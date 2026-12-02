@@ -48,7 +48,7 @@ try {
   await owner.rpc("perm_override_set", { _org: org, _user: id.p1, _section: "org_docs", _action: "download", _effect: "grant", _scope: "branch", _reason: "اختبار الوثائق" });
   const sig2 = await p1.storage.from("rikaz-files").createSignedUrl(fd.path, 60);
   check("12 download right opens the file", !sig2.error && !!sig2.data?.signedUrl, sig2.error);
-  check("13 view+download still cannot edit", !!(await p1.rpc("od_save_doc", { _org: org, _p: { id: D1.data, kind: "ترخيص تعليمي", name: "��غيير", school_id: S1 } })).error);
+  check("13 view+download still cannot edit", !!(await p1.rpc("od_save_doc", { _org: org, _p: { id: D1.data, kind: "ترخيص تعليمي", name: "تغيير", school_id: S1 } })).error);
   check("14 principal cannot draft a file without create/edit", !!(await draft(p1, S1)).error);
   const C1 = await owner.rpc("od_save_contractor", { _org: org, _p: { name: "مقصف النور", service: "المقصف", phone: "0500000000", school_ids: [S1, S2], starts_on: "2026-01-01", ends_on: "2027-01-01" } });
   check("15 owner saves contractor linked to two schools", !C1.error, C1.error); cons.push(C1.data);

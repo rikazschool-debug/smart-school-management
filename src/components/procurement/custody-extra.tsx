@@ -97,7 +97,7 @@ export function CustodyExtra({ id, orgId, purpose, due }: { id: string; orgId: s
       )}
       <Panel title={tl("سجل حركات العهدة")} count={h.moves.length + edits.length} flush>
         <div className="overflow-x-auto"><table className="w-full text-sm" data-testid="custody-history">
-          <thead className={THEAD}><tr><th className={TH}>{tl("التاريخ والوقت")}</th><th className={TH}>{tl("الحركة")}</th><th className={TH}>{tl("المنفّذ")}</th><th className={THN}>{tl("المبلغ")}</th><th className={THN}>{tl("الرصيد قبل")}</th><th className={THN}>{tl("الرصيد بعد")}</th><th className={TH}>{tl("التفاصيل")}</th></tr></thead>
+          <thead className={THEAD}><tr><th className={TH}>{tl("التاريخ والوقت")}</th><th className={TH}>{tl("الحركة")}</th><th className={TH}>{tl("المنفّذ")}</th><th className={THN}>{tl("المبلغ")}</th><th className={THN}>{tl("الرصيد قبل")}</th><th className={THN}>{tl("الرصيد بعد")}</th><th className={TH}>{tl("التفا��يل")}</th></tr></thead>
           <tbody>
             {[...(h.moves as Row[]).map((m) => ({ at: m.at, m })), ...edits.map((e) => ({ at: e.at, e }))].sort((a, b) => String(a.at).localeCompare(String(b.at))).map((x, i) => "m" in x ? (
               <tr key={i} className={TR}><td className={`${TD} whitespace-nowrap`}>{fmt(x.m.at)}</td><td className={TD}>{x.m.kind === "topup" ? tl("تعزيز العهدة") : MOVE[x.m.kind] ?? x.m.kind}</td><td className={TD}>{x.m.actor}</td>

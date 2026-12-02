@@ -147,7 +147,7 @@ try {
   const pub2 = await pr.c.rpc("publish_timetable", { _id: rev, _effective_from: today });
   const lst = (await vp.c.rpc("adm_duty_list", { _school: S, _scope: "all", _q: null, _from: today, _to: today, _status: null, _post: null, _limit: 50, _offset: 0 })).data as any[];
   const c6 = lst.find((x) => x.id === s1.data);
-  check("D7 timetable change after publish alerts leads and flags conflict without changing the duty", !sl2.error && !pub2.error && (await notes(vp.id, "تعارض")) === nvp + 1 && !!c6 && c6.status === "assigned" && /حصة/.test(c6.conflict ?? ""), [sl2.error, pub2.error, c6]);
+  check("D7 timetable change after publish alerts leads and flags conflict without changing the duty", !sl2.error && !pub2.error && (await notes(vp.id, "ت��ارض")) === nvp + 1 && !!c6 && c6.status === "assigned" && /حصة/.test(c6.conflict ?? ""), [sl2.error, pub2.error, c6]);
   // ---- concurrency / duplicates ----
   const cid = crypto.randomUUID();
   const fut = addDays(today, 0);

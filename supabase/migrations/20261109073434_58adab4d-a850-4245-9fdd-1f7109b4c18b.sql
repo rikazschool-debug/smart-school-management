@@ -249,7 +249,7 @@ select public._b13_patch('public.hr_employee_profile_save(uuid,uuid,jsonb,text,t
 
 create or replace function public._hr_mgr_self_trg() returns trigger language plpgsql set search_path to 'public' as $$
 begin
-  if new.manager_id is not null and new.manager_id = new.employee_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
+  if new.manager_id is not null and new.manager_id = new.employee_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفس��'; end if;
   return new;
 end $$;
 drop trigger if exists hr_mgr_self on public.hr_assignments;

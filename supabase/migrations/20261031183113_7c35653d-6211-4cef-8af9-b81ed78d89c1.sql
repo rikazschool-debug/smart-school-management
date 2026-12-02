@@ -308,7 +308,7 @@ declare x record; s record; u uuid; yr uuid; begin
   select * into s from timetable_slots where id=x.slot_id;
   select year_id into yr from timetables where id=s.timetable_id;
   for u in select user_id from teachers where id in (x.substitute_teacher_id, s.teacher_id) union select _section_users(s.section_id, yr, true) loop
-    perform _notify(u, x.school_id, 'substitution', 'أُلغي تبديل حصة ' || x.date, _reason, '/app/schedule', 'sub:' || _id || ':off');
+    perform _notify(u, x.school_id, 'substitution', 'أُلغي ت��ديل حصة ' || x.date, _reason, '/app/schedule', 'sub:' || _id || ':off');
   end loop;
 end $$;
 

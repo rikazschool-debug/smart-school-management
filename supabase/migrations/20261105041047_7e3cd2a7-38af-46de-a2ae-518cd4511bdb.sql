@@ -245,7 +245,7 @@ end $$;
 create or replace function public.hr_doc_upload_start(_org uuid, _p jsonb, _name text, _mime text, _size bigint) returns jsonb language plpgsql security definer set search_path=public as $$
 declare e hr_employees; t hr_doc_types; d hr_documents; staff boolean; self boolean; pol record; fid uuid := gen_random_uuid(); vid uuid := gen_random_uuid(); path text; ver int; sch uuid; cid uuid;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخو��'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if nullif(_p->>'document_id','') is not null then
     select * into d from hr_documents where id=(_p->>'document_id')::uuid and org_id=_org for update;
@@ -367,7 +367,7 @@ begin
         '/app/hr/documents?d='||r.id, 'hr-d-exp:'||r.id||':'||r.expires_on||':'||stage);
     end loop;
     if r.user_id is not null then
-      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مس��ندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخة محدثة من خدماتي الوظيفية.',
+      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مستندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخة محدثة من خدماتي الوظيفية.',
         '/app/my-employment?tab=docs', 'hr-d-exp-me:'||r.id||':'||r.expires_on||':'||stage);
     end if;
     n := n + 1;

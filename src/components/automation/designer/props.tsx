@@ -37,7 +37,7 @@ export function RuleSettings({ r, meta, set, schools, org }: { r: Any; org: stri
   const evs = ((r?.events ?? []) as Any[]).filter((e) => ["wired", "tested"].includes(e.status));
   const ev = evs.find((e) => e.code === meta.event);
   const secs = ((r?.sections ?? []) as Any[]).filter((s) => evs.some((e) => e.section === s.key));
-  const parents = [...new Set(secs.map((s) => s.parent ?? "—"))];
+  const parents = [...new Set(secs.map((s) => s.parent ?? "��"))];
   const sec = ev?.section ?? "";
   const vars = ev ? condVars(r, ev.code) : [];
   const wired = useQuery({ queryKey: ["au-source-tables"], staleTime: 300_000, queryFn: async () => new Set(((await supabase.from("au_source_tables").select("event_code")).data ?? []).map((x) => x.event_code as string)) });

@@ -811,7 +811,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   select * into a from evt_applications where id=_id for update;
   if a.rev <> _rev then
     if a.status = target then return jsonb_build_object('ok', true, 'already', true, 'rev', a.rev); end if;
-    raise exception 'تغيّر الطلب من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة';
+    raise exception 'تغيّر الطلب من شخص آخر؛ حدّث ا��صفحة ثم أعد المحاولة';
   end if;
   if _action = 'review' and a.status <> 'new' then raise exception 'المراجعة للطلبات الجديدة'; end if;
   if _action = 'info' then
@@ -927,7 +927,7 @@ declare i evt_items; en text; ep text; ma boolean; mn text; begin
   en := _evt_clean(_p->>'emergency_name', 120, 'اسم جهة الطوارئ'); ep := _evt_phone(_p->>'emergency_phone');
   ma := coalesce(_p->>'medical_ack','false') = 'true'; mn := _evt_clean(_p->>'medical_note', 1000, 'الملاحظات الصحية');
   if _decision = 'approved' then
-    if i.need_emergency and (en is null or ep is null) then raise exception 'أدخل اسم ور��م جوال للطوارئ'; end if;
+    if i.need_emergency and (en is null or ep is null) then raise exception 'أدخل اسم ورقم جوال للطوارئ'; end if;
     if i.need_medical and not ma then raise exception 'يلزم الإقرار الطبي للموافقة'; end if;
   end if;
   insert into evt_consents(item_id, student_id, guardian_user, decision, emergency_name, emergency_phone, medical_ack, medical_note, decided_at)

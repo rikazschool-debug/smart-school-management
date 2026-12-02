@@ -199,7 +199,7 @@ declare r record; iid uuid; rl app_role; begin
   end if;
   update account_requests set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), note=_note, invitation_id=iid where id=_id;
   perform _access_audit(r.org_id, r.school_id, case when _approve then 'account_request_approve' else 'account_request_reject' end, null, null, iid, jsonb_build_object('kind', r.kind, 'email', r.email, 'requested_by', r.requested_by), null, _note);
-  perform _notify(r.requested_by, r.school_id, 'account', case when _approve then 'اعتُمد طلب الحساب: ' else 'رُفض طلب الحساب: ' end || coalesce(r.full_name, r.email), _note, null, 'acct-dec:' || _id);
+  perform _notify(r.requested_by, r.school_id, 'account', case when _approve then 'اعتُم�� طلب الحساب: ' else 'رُفض طلب الحساب: ' end || coalesce(r.full_name, r.email), _note, null, 'acct-dec:' || _id);
   return iid;
 end $$;
 

@@ -383,7 +383,7 @@ const manT = await t1.c.rpc("add_group_members", { _conv: GA, _users: [t3.id] })
 check("C manual membership edits on class group rejected", !!manT.error, [man.error, manT.error]);
 const setP = await owner.c.rpc("set_class_group_settings", { _conv: GA, _post_policy: "moderators", _allow_replies: true, _allow_attachments: true });
 const sp1 = await stud2.c.rpc("send_message", { _conv: GA, _body: "سؤال", _client_id: uuid() });
-const sp2 = await t1.c.rpc("send_message", { _conv: GA, _body: "إعلان", _client_id: uuid() });
+const sp2 = await t1.c.rpc("send_message", { _conv: GA, _body: "إعلا��", _client_id: uuid() });
 check("C9 teachers-only posting (set by principal/owner) enforced on server", !setP.error && !!sp1.error && !sp2.error, [setP.error, sp1.error, sp2.error]);
 const setX = await stud2.c.rpc("set_class_group_settings", { _conv: GA, _post_policy: "all", _allow_replies: true, _allow_attachments: true });
 check("student cannot change class group settings", !!setX.error);

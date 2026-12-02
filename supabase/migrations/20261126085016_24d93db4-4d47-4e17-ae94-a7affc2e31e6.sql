@@ -27,7 +27,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','تعريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
  ('ds.maintenance','مصدر بيانات: الصيانة (المباني والمركبات)','{handler,requester,principal,maint_officer,transport_officer,owner,staff}','maint_school','school','mt_requests','scan','حسب جدولة القاعدة','normal','rule+request+expected_done (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.hr_docs','مصدر بيانات: وثائق وعقود الموظفين','{hr_officer,employee,manager,owner,staff}','hr_documents','school','hr_documents + hr_document_versions + hr_contracts','scan','حسب جدولة القاعدة','sensitive','rule+record+expiry (+تكرار)','wired','الأنواع السرية والرواتب والهوية مستثناة','scheduled_scan'),
- ('ds.admin_tasks','مصدر بيانات: التكليفات الإدارية','{assigner,assignee,principal,dept_head,owner,staff}','admin_tasks','school','adm_tasks','scan','حسب جدولة القاعدة','normal','rule+task+due (+تكرار)','wired',null,'scheduled_scan')
+ ('ds.admin_tasks','مصدر بيانات: التكليفات الإ��ارية','{assigner,assignee,principal,dept_head,owner,staff}','admin_tasks','school','adm_tasks','scan','حسب جدولة القاعدة','normal','rule+task+due (+تكرار)','wired',null,'scheduled_scan')
 on conflict (code) do nothing;
 update public.au_sections set status='wired', reason=null where key in ('maint_school','hr_documents') and status <> 'wired';
 
