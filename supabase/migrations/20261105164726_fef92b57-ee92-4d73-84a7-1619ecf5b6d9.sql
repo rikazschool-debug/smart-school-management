@@ -187,7 +187,7 @@ end $$;
 create or replace function public.hr_pf_publish(_id uuid) returns void language plpgsql security definer set search_path=public as $$
 declare r hr_pf_reviews; e hr_employees;
 begin
-  select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'publish') then raise exception 'غير موجود أو غير مصرح'; end if;
+  select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'publish') then raise exception 'غير موجو�� أو غير مصرح'; end if;
   select * into e from hr_employees where id=r.employee_id;
   if e.user_id=auth.uid() then raise exception 'لا ينشر الموظف تقييمه'; end if;
   if r.status<>'reviewed' then raise exception 'النشر بعد المراجعة فقط'; end if;

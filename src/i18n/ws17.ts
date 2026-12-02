@@ -465,7 +465,7 @@ const ar: Dict = {
   "hr.dev.dismissReason": "سبب تجاهل سجلات هذا الرقم",
   "hr.dev.dismissed": "أُغلقت السجلات",
   "hr.dev.empOfPin": "موظف الرقم {pin}",
-  "hr.dev.keyNote": "انسخها الآن إلى برنامج الربط؛ لن يظهر المفتاح مرة أخرى، والمفتاح السابق توقف.",
+  "hr.dev.keyNote": "انسخها الآن إلى برن��مج الربط؛ لن يظهر المفتاح مرة أخرى، والمفتاح السابق توقف.",
   "hr.dev.keyRotated": "آخر تغيير للمفتاح: {date}",
   "hr.dev.lastOf": "آخرها {date}",
   "hr.dev.lastPunch": "آخر سجل وصل: ",

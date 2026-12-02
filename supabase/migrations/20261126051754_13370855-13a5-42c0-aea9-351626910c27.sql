@@ -133,7 +133,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('create_followup_task','إنشاء مهمة متابعة',false,'adm_tasks row','adm_task_create','{assignee,title,due_in_days}','{priority}','medium',false,'محاولة واحدة','rule:entity','registered','المرحلة الرابعة'),
  ('reminder','إرسال تذكير',false,'notifications','_notify','{recipients,title}','{}','low',false,'كما الإشعار','rule:entity:day','registered','يُبنى على notify_internal مع نافذة تكرار'),
  ('escalate','تصعيد للمسؤول الأعلى',false,'notifications','_notify + هيكل الأدوار','{level}','{}','medium',false,'كما الإشعار','rule:entity:level','registered',null),
- ('request_review','إنشاء طلب مراجعة أو اعتماد',false,'adm_requests row','adm_request_submit','{form,handler}','{}','medium',true,'محاولة واحدة','rule:entity','registered',null),
+ ('request_review','إنشاء طلب مراجعة أو اع��ماد',false,'adm_requests row','adm_request_submit','{form,handler}','{}','medium',true,'محاولة واحدة','rule:entity','registered',null),
  ('report','إنشاء تقرير من مصدر معتمد',false,'none','RPCs تقارير قائمة','{report}','{}','low',false,null,'rule:period','registered',null),
  ('wait','الانتظار لمدة محددة',false,'none','au_jobs.next_at','{minutes}','{}','low',false,null,null,'registered',null),
  ('recheck','إعادة التحقق من شرط',false,'none','_au_eval','{when}','{}','low',false,null,null,'registered',null),

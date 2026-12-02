@@ -18,7 +18,7 @@ BEGIN
   IF ph IS NULL THEN RETURN jsonb_build_object('action','error','reason','الجوال المعتمد غير صالح (05XXXXXXXX)'); END IF;
   IF em IS NOT NULL AND em !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' THEN RETURN jsonb_build_object('action','error','reason','بريد غير صالح'); END IF;
   IF rel NOT IN ('father','mother','brother','sister','other') THEN RETURN jsonb_build_object('action','error','reason','صلة القرابة: أب / أم / أخ / أخت / أخرى'); END IF;
-  IF snid IS NULL AND scs IS NULL THEN RETURN jsonb_build_object('action','error','reason','أ��خل هوية الابن أو رقمه في C‑Smart'); END IF;
+  IF snid IS NULL AND scs IS NULL THEN RETURN jsonb_build_object('action','error','reason','أدخل هوية الابن أو رقمه في C‑Smart'); END IF;
   IF snid IS NOT NULL THEN SELECT id INTO sa FROM students WHERE school_id=_school AND national_id=snid; END IF;
   IF scs IS NOT NULL THEN SELECT id INTO sb FROM students WHERE school_id=_school AND csmart_no=scs; END IF;
   IF sa IS NOT NULL AND sb IS NOT NULL AND sa <> sb THEN RETURN jsonb_build_object('action','conflict','reason','هوية الابن ورقمه في C‑Smart لطالبين مختلفين'); END IF;

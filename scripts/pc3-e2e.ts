@@ -104,7 +104,7 @@ try {
   const dk = k();
   const dd = { kind: "invoice", target: "branch", school_id: A, lines: [
     { payee: "300123456700003", ref_no: "F-1", amount: 100, description: "بند أول", due_date: later },
-    { payee: "SA0380000000608010167519", ref_no: "SA4420000001234567891234", amount: 200, description: "بند ث��نٍ" },
+    { payee: "SA0380000000608010167519", ref_no: "SA4420000001234567891234", amount: 200, description: "بند ثانٍ" },
     { payee: "مورد", ref_no: "F-3", amount: 300, description: "بند ثالث" }] };
   const r1 = await emp.c.rpc("pc_disb_save", { _org: org, _d: dd, _key: dk });
   const r1b = await emp.c.rpc("pc_disb_save", { _org: org, _d: dd, _key: dk });
