@@ -170,7 +170,7 @@ begin
     insert into ad_applications(org_id, school_id, ref, source, source_key, student_name, guardian_name, guardian_phone, phone_raw, email, stage, grade, year_label, notes, assignee, submitted_at)
     values (k.org_id, sch, _ad_new_ref(k.org_id), 'api', skey, sname, gname, _ad_phone(phone), left(phone, 40), em, stg, grd, st.year_label, nts, dflt, now())
     returning * into a;
-    insert into ad_events(app_id, actor, action, body) values (a.id, null, 'create', 'ورد عبر ��لتكامل (' || k.system_name || ' — ' || k.name || ')' || case when sch is null then ' — بانتظار تحديد الفرع' else '' end);
+    insert into ad_events(app_id, actor, action, body) values (a.id, null, 'create', 'ورد عبر التكامل (' || k.system_name || ' — ' || k.name || ')' || case when sch is null then ' — بانتظار تحديد الفرع' else '' end);
     if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:' || a.id || ':' || dflt); end if;
     if sch is null then
       for owner in select user_id from memberships where org_id = k.org_id and role = 'org_owner' and is_active loop

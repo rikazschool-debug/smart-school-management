@@ -83,7 +83,7 @@ async def main(kind,path):
         ok("bus: repair closed but bus not returned to service automatically", await btn.count()>0)
         await btn.first.click(); await reason(m,"فحص سليم قبل التشغيل"); await m.wait_for_timeout(1500)
         await m.reload(); await m.wait_for_timeout(2500); await m.get_by_text("الباصات وحالة التشغيل",exact=True).click(); await m.wait_for_timeout(2000)
-        await m.screenshot(path="bus4.png"); ok("bus: separate authorised action returned it", "متاح للخدمة" in await m.locator("tbody tr").filter(has_text=BUS).inner_text())
+        await m.screenshot(path="bus4.png"); ok("bus: separate authorised action returned it", "متا�� للخدمة" in await m.locator("tbody tr").filter(has_text=BUS).inner_text())
         await m.screenshot(path="/tmp/browser/bus3.png")
     # reopen request cycle: requester asks, executor cannot decide, follow-up rejects then approves
     await p.goto(B+path); await p.wait_for_timeout(2000); await p.get_by_text("الطلبات السابقة",exact=True).click(); await p.wait_for_timeout(800); await p.get_by_placeholder("رقم، عنوان أو مكان").fill(T); await p.wait_for_timeout(1500); await p.get_by_text(T).first.click(); await p.wait_for_timeout(1500); await p.get_by_role("button",name="طلب إعادة فتح").click(); await reason(p,"عاد العطل")

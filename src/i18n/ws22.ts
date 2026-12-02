@@ -211,7 +211,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.155": "{name} — {open} مفتوح",
   "ws22.mt.requests.156": "إسناد",
   "ws22.mt.requests.157": "سبب إعادة الإسناد",
-  "ws22.mt.requests.158": "أُسند ا��طلب",
+  "ws22.mt.requests.158": "أُسند الطلب",
   "ws22.mt.requests.159": "السجل والمحادثة",
   "ws22.mt.requests.160": "داخلية للفريق",
   "ws22.mt.requests.161": "الموعد السابق: {visit_at} {arrow} الجديد: {visit_at2}",

@@ -215,7 +215,7 @@ const en: Dict = {
   "بعد مزامنة المكالمة، اربطها من سجل المكالمات.": "After the call syncs, link it from the call log.",
   "فتح التذكرة": "Open ticket",
   "إغلاق": "Close",
-  "تذكرة من المكالمة": "Ticket from the call",
+  "تذكرة من المكالم��": "Ticket from the call",
   "الفرع (حسب موضوع المكالمة)": "Branch (by call topic)",
   "أُزيل الموظف المختار؛ اختره من الفرع الجديد": "The selected agent was removed; choose one from the new branch",
   "اختر": "Choose",

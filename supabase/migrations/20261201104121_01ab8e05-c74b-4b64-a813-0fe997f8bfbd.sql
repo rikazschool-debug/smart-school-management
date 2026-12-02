@@ -9,7 +9,7 @@ BEGIN
  AND (cardinality(d.grade_ids)=0 OR EXISTS(SELECT 1 FROM grades g WHERE g.school_id=y.school_id AND g.id=ANY(d.grade_ids)))
  ORDER BY y.id FOR SHARE OF y
  LOOP
-  IF yr.status='closed' THEN RAISE EXCEPTION 'العام مغلق في مدرسة ضمن نطاق الخصم — ��لتهيئة المالية للقراءة فقط' USING ERRCODE='42501'; END IF;
+  IF yr.status='closed' THEN RAISE EXCEPTION 'العام مغلق في مدرسة ضمن نطاق الخصم — التهيئة المالية للقراءة فقط' USING ERRCODE='42501'; END IF;
  END LOOP;
 END $$;
 REVOKE ALL ON FUNCTION public._sf_discount_setup_guard(public.sf_discounts) FROM PUBLIC,anon,authenticated;

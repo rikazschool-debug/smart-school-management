@@ -3,7 +3,7 @@ RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'publi
 declare me uuid := auth.uid(); q text := nullif(trim(coalesce(_f->>'q','')),''); tot int; rows jsonb;
 begin
   if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسستك' using errcode='42501'; end if;
-  if not exists(select 1 from schools where org_id=_org and _ad_ok(me,id,'students')) then raise exception 'ل�� تملك عرض الطلاب الحاليين' using errcode='42501'; end if;
+  if not exists(select 1 from schools where org_id=_org and _ad_ok(me,id,'students')) then raise exception 'لا تملك عرض الطلاب الحاليين' using errcode='42501'; end if;
   _limit := least(greatest(_limit,1), case when coalesce((_f->>'export')::boolean,false) then 5000 else 200 end);
   _offset := greatest(coalesce(_offset,0),0);
   with v as (

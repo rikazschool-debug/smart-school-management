@@ -9,7 +9,7 @@ const en: Record<string, string> = {
   "اكتب الغرض من العهدة": "Enter the purpose of the custody", "حدّد موعد التسوية": "Set the settlement date", "موعد التسوية يجب ألا يسبق اليوم": "The settlement date cannot be before today",
   "المسؤول عن العهدة": "Custody holder", "التسوية والفروع المستفيدة": "Settlement and benefiting branches", "أول تسوية": "First settlement", "طريقة التسوية": "Settlement method",
   "عدد الأيام": "Number of days", "قيمة العهدة": "Custody amount", "اختر نوع الطلب": "Choose the request type", "اختر الجهة": "Choose the party", "أدخل مبلغ البند": "Enter the line amount",
-  "بيانات الطلب": "Request details", "بنود الطلب": "Request lines", "بند": "line(s)", "بند بمبلغ": "line(s) with an amount", "من": "of", "مصدر الصرف": "Paid from",
+  "بيا��ات الطلب": "Request details", "بنود الطلب": "Request lines", "بند": "line(s)", "بند بمبلغ": "line(s) with an amount", "من": "of", "مصدر الصرف": "Paid from",
   "المورد والفاتورة": "Supplier and invoice", "الرقم الضريبي يظهر تلقائيًا بجوار المورد المختار": "The VAT number appears automatically beside the chosen supplier", "المبالغ": "Amounts",
   "معاينة — يحسب الخادم القيمة النهائية عند الحفظ": "Preview — the server computes the final value on save", "المبلغ قبل الضريبة": "Amount before VAT", "ضريبة القيمة المضافة": "VAT",
   "اختر العهدة التي يُخصم منها": "Choose the custody to deduct from", "أدخل مبلغ بند واحد على الأقل": "Enter the amount of at least one line", "المورد المسجّل سابقًا": "Previously recorded supplier",

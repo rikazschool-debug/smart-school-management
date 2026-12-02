@@ -179,7 +179,7 @@ try {
   check("principal: opening batches refused", has(await pr.c.rpc("hr_open_list", { _org: org, _kind: "leave" }), "غير مصرح"));
   check("principal: own file still works", ((await pr.c.rpc("hr_my_employment", { _org: org })).data as any)?.employee?.id === PR);
   check("principal keeps school administration (schools row readable)", ((await pr.c.from("schools").select("id").eq("id", A)).data ?? []).length === 1);
-  check("outsider: R04 refused", has(await stranger.c.rpc("hr_report", { _org: org, _key: "R04", _f: {}, _mode: "view" }), "غير مصرح"));
+  check("outsider: R04 refused", has(await stranger.c.rpc("hr_report", { _org: org, _key: "R04", _f: {}, _mode: "view" }), "غير مص��ح"));
   check("outsider: approve batch refused", has(await stranger.c.rpc("hr_open_approve", { _id: LB2, _rev: 2 }), "غير مصرح"));
   check("outsider: decide permission refused", has(await stranger.c.rpc("hr_perm_decide", { _id: P6, _rev: 2, _decision: "approve" }), ""));
   const anon = createClient(URL, PK, { auth: { persistSession: false }, global: { fetch: shim(PK) as any } });

@@ -51,7 +51,7 @@ async function main() {
   const ins = async (S: string, t: string, v: any) => must(await acadClient(t, (["teachers"].includes(t) ? admin : owner.c), owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: S })).select().single(), t) as any;
   const mk = async (S: string) => {
     const year = await ins(S, "academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
-    const term = await ins(S, "terms", { year_id: year.id, name: "الأول", start_date: "2026-08-20", end_date: "2027-01-10" });
+    const term = await ins(S, "terms", { year_id: year.id, name: "الأ��ل", start_date: "2026-08-20", end_date: "2027-01-10" });
     const stage = await ins(S, "stages", { name: "المتوسطة" }); const grade = await ins(S, "grades", { name: "ثاني", stage_id: stage.id });
     const sec = await ins(S, "sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
     const dep = await ins(S, "departments", { name: "العلوم" }); const subj = await ins(S, "subjects", { name: "علوم", department_id: dep.id });
