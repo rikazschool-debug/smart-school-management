@@ -54,7 +54,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('ad.application.stale','تأخر استكمال طلب التسجيل',array['handler','principal'],'admissions','school','ad_applications','existing_job','يومي','sensitive','application_id+day','ad_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('people.student.created','تسجيل طالب جديد',array['principal'],'people_family','school','students','trigger','فوري','sensitive','student_id',null,'registered',null),
  ('people.student.placed','تسكين الطالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),
- ('people.student.transferred','انتقال ا��طالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),
+ ('people.student.transferred','انتقال الطالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),
  ('hr.contract.expiring','قرب انتهاء عقد موظف',array['hr_officer'],'hr_contracts','school','hr_contracts','existing_job','يومي','restricted','contract_id+expiry','hr_contract_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.document.expiring','قرب انتهاء وثيقة موظف',array['hr_officer'],'hr_documents','school','hr_documents','existing_job','يومي','restricted','document_id+expiry','hr_doc_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.insurance.expiring','قرب انتهاء التأمين',array['hr_officer'],'hr_insurance','school','hr_*','existing_job','يومي','restricted','policy+expiry','hr_in_alerts_tick','blocked','مغطى بوظيفة قائمة'),
@@ -149,7 +149,7 @@ create table public.au_recipients (code text primary key, label text not null, r
 insert into public.au_recipients values
  ('assigner','مُسنِد التكليف','payload.assigner + _adm_staff',true),('assignee','المكلَّف بالمهمة','payload.assignee + _adm_staff',true),
  ('owner','مدير النظام','is_org_owner',false),('principal','مدير المدرسة','memberships role principal',false),('vice','وكيل المدرسة','vice_principal',false),
- ('dept_head','مسؤول القسم','dept_head + department',false),('accountant','المح��سب','perm_allows student_finance',false),('hr_officer','مسؤول الموارد البشرية','perm_allows hr_*',false),
+ ('dept_head','مسؤول القسم','dept_head + department',false),('accountant','المحاسب','perm_allows student_finance',false),('hr_officer','مسؤول الموارد البشرية','perm_allows hr_*',false),
  ('counselor','المرشد الطلابي','counselor',false),('supervisor','المشرف التربوي','supervisor_teachers',false),('teacher','المعلم','teacher_assignments',false),
  ('staff','موظف محدد','people_pick',false),('requester','منشئ الطلب','payload.requester',false),('handler','المعالج','payload.handler',false),
  ('organizer','المنظم','payload.organizer',false),('manager','المدير المباشر','hr_assignments',false),('employee','الموظف','payload.employee',false),('nurse','التوجيه الصحي','nurse',false),

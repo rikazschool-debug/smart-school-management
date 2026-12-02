@@ -37,7 +37,7 @@ begin
     rs := _api_ids(e.value->'school_ids');
     if rs is not null then
       if exists (select 1 from unnest(rs) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مدرسة خارج المجموعة في %', r->>'label'; end if;
-      if r->>'area' = 'school' and not alls and exists (select 1 from unnest(rs) i where not i = any(coalesce(sch, '{}'))) then raise exception 'مد��رس % يجب أن تكون ضمن مدارس المفتاح', r->>'label'; end if;
+      if r->>'area' = 'school' and not alls and exists (select 1 from unnest(rs) i where not i = any(coalesce(sch, '{}'))) then raise exception 'مدارس % يجب أن تكون ضمن مدارس المفتاح', r->>'label'; end if;
     end if;
     if not 'id' = any(fl) then fl := array['id'] || fl; end if;
     sc := sc || jsonb_build_object(e.key, jsonb_build_object('read', coalesce((one->>'read')::boolean, false), 'create', coalesce((one->>'create')::boolean, false),

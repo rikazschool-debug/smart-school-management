@@ -346,7 +346,7 @@ begin
     if not is_exec or r.status <> 'assigned' then raise exception 'لا يمكن استلام هذا الطلب'; end if;
     update mt_requests set status='in_progress', accepted_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'accept','public',null,null,null);
-    perform _mt_note(n, n.requested_by, 'استُلم طلب��', 'accept:'||n.rev);
+    perform _mt_note(n, n.requested_by, 'استُلم طلبك', 'accept:'||n.rev);
 
   elsif _action = 'decline' then
     if not is_exec or r.status not in ('assigned','in_progress','scheduled','clarify','returned') then raise exception 'لا يمكن الاعتذار في هذه الحالة'; end if;

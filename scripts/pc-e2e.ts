@@ -111,7 +111,7 @@ try {
   const fOk = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "فاتورة.pdf", _mime: "application/pdf", _size: 2000 });
   const efid = (fOk.data as any)?.[0]?.id;
   const s1 = await off.c.rpc("pc_expense_action", { _id: E1, _action: "submit", _rev: (await off.c.rpc("pc_expense_get", { _id: E1 })).data.rev, _reason: null });
-  const fLate = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "م��أخر.pdf", _mime: "application/pdf", _size: 2000 });
+  const fLate = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "متأخر.pdf", _mime: "application/pdf", _size: 2000 });
   const efApr = await apr.c.from("files").select("id").eq("id", efid);
   const efX = await owner2.c.from("files").select("id").eq("id", efid);
   g = await get(off.c, C1);

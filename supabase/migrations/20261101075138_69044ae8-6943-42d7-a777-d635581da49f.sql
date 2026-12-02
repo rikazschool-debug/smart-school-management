@@ -73,7 +73,7 @@ end $$;
 create or replace function public.prepare_template_files(_new uuid, _files uuid[]) returns table(file_id uuid, src_path text, dst_path text) language plpgsql security definer set search_path=public as $$
 declare n record; f record; fid uuid; p text; begin
   select * into n from homework where id=_new;
-  if n is null or n.copied_from is null or n.status<>'draft' or not is_course_teacher(n.course_id) then raise exception 'غير مصرح'; end if;
+  if n is null or n.copied_from is null or n.status<>'draft' or not is_course_teacher(n.course_id) then raise exception 'غير مص��ح'; end if;
   for f in select * from files x where x.id = any(coalesce(_files,'{}')) and x.source_type='homework' and x.source_id=n.copied_from loop
     fid := gen_random_uuid(); p := n.school_id || '/' || fid;
     insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category) values (fid, n.school_id, p, f.name, f.mime_type, f.size_bytes, 'homework', _new, 'instructions');

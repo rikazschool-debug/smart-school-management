@@ -26,7 +26,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('ds.org_docs','مصدر بيانات: وثائق المجموعة والمدارس','{owner,principal,staff}','org_docs','shared','org_docs','scan','حسب جدولة القاعدة','normal','rule+doc+expires_on (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','تعريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
  ('ds.maintenance','مصدر بيانات: الصيانة (المباني والمركبات)','{handler,requester,principal,maint_officer,transport_officer,owner,staff}','maint_school','school','mt_requests','scan','حسب جدولة القاعدة','normal','rule+request+expected_done (+تكرار)','wired',null,'scheduled_scan'),
- ('ds.hr_docs','مصدر بيانات: وثائق وعقود الموظفين','{hr_officer,employee,manager,owner,staff}','hr_documents','school','hr_documents + hr_document_versions + hr_contracts','scan','حسب جدولة القاعدة','sensitive','rule+record+expiry (+تكرار)','wired','الأنواع السرية والرواتب والهو��ة مستثناة','scheduled_scan'),
+ ('ds.hr_docs','مصدر بيانات: وثائق وعقود الموظفين','{hr_officer,employee,manager,owner,staff}','hr_documents','school','hr_documents + hr_document_versions + hr_contracts','scan','حسب جدولة القاعدة','sensitive','rule+record+expiry (+تكرار)','wired','الأنواع السرية والرواتب والهوية مستثناة','scheduled_scan'),
  ('ds.admin_tasks','مصدر بيانات: التكليفات الإدارية','{assigner,assignee,principal,dept_head,owner,staff}','admin_tasks','school','adm_tasks','scan','حسب جدولة القاعدة','normal','rule+task+due (+تكرار)','wired',null,'scheduled_scan')
 on conflict (code) do nothing;
 update public.au_sections set status='wired', reason=null where key in ('maint_school','hr_documents') and status <> 'wired';
@@ -158,7 +158,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.admin_tasks','created','تاريخ الإنشاء','date',null,'adm_tasks.created_at',null,null,'{}'),
  ('ds.admin_tasks','start_date','تاريخ البدء','date',null,'adm_tasks.start_date',null,null,'{}'),
  ('ds.admin_tasks','due','تاريخ الاستحقاق','date',null,'adm_tasks.due_date',null,null,'{}'),
- ('ds.admin_tasks','days_overdue','مدة التأخير (أيام)','number',null,'اليوم - الاستحقاق للمفتوح',null,'days','{agg}'),
+ ('ds.admin_tasks','days_overdue','مدة التأخير (أيام)','number',null,'اليوم - ��لاستحقاق للمفتوح',null,'days','{agg}'),
  ('ds.admin_tasks','days_left','الأيام المتبقية','number',null,'الاستحقاق - اليوم',null,'days','{agg}'),
  ('ds.admin_tasks','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress',null,null,'{agg}'),
  ('ds.admin_tasks','blocked','متعثر','bool',null,'blocked_at',null,null,'{group}'),
