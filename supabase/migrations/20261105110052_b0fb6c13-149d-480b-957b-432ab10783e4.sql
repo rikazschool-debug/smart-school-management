@@ -147,7 +147,7 @@ begin
     if tg_table_name in ('hr_advance_moves','hr_decisions','hr_advances') and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
     if tg_table_name='hr_pay_runs' and not exists(select 1 from organizations o where o.id=old.org_id) then return old; end if;
     if tg_table_name='hr_pay_snapshots' and not exists(select 1 from hr_pay_runs r where r.id=old.run_id) then return old; end if;
-    raise exception 'السجلات المالية للموارد البشرية لا تُحذف';
+    raise exception 'السجلات المالي�� للموارد البشرية لا تُحذف';
   end if;
   raise exception 'هذه السجلات لا تُعدل؛ أضف حركة تسوية';
 end $$;

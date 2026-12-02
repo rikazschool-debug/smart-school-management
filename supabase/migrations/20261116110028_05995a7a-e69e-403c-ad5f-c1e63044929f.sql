@@ -66,7 +66,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; ph text:=_p->>'
  IF length(trim(coalesce(_p->>'tool',''))) NOT BETWEEN 2 AND 300 THEN RAISE EXCEPTION 'حدد أداة القياس'; END IF;
  IF smp IS NOT NULL AND smp<1 THEN RAISE EXCEPTION 'حجم العينة غير صالح'; END IF;
  IF sc='count' THEN
-  IF NOT (coalesce(_p->>'score','')~'^\d+(\.\d+)?$' AND coalesce(_p->>'total','')~'^\d+(\.\d+)?$') THEN RAISE EXCEPTION 'أد��ل الصحيح والإجمالي'; END IF;
+  IF NOT (coalesce(_p->>'score','')~'^\d+(\.\d+)?$' AND coalesce(_p->>'total','')~'^\d+(\.\d+)?$') THEN RAISE EXCEPTION 'أدخل الصحيح والإجمالي'; END IF;
   s:=(_p->>'score')::numeric; t:=(_p->>'total')::numeric;
   IF t<=0 OR s>t THEN RAISE EXCEPTION 'الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
  ELSIF sc='scale' THEN
@@ -86,7 +86,7 @@ DECLARE r edu_records; fid uuid; cur boolean; BEGIN
  SELECT completed INTO cur FROM edu_followups WHERE record_id=_id AND goal_index=_goal AND mark=_mark ORDER BY created_at DESC LIMIT 1;
  IF coalesce(cur,false)=_done THEN RAISE EXCEPTION 'العلامة مسجلة بالفعل'; END IF;
  IF NOT _done AND length(trim(coalesce(_note,'')))<3 THEN RAISE EXCEPTION 'اكتب سبب التراجع عن العلامة'; END IF;
- IF _mark='mastery' AND _done AND NOT EXISTS(SELECT 1 FROM edu_measures m WHERE m.record_id=_id AND m.goal_index=_goal) THEN RAISE EXCEPTION 'سجّل قياسًا لهذا الهدف قبل تأكيد الإتقان'; END IF;
+ IF _mark='mastery' AND _done AND NOT EXISTS(SELECT 1 FROM edu_measures m WHERE m.record_id=_id AND m.goal_index=_goal) THEN RAISE EXCEPTION 'سجّل قياسًا لهذا الهدف قبل تأكيد الإتقا��'; END IF;
  INSERT INTO edu_followups(record_id,goal_index,completed,note,mark) VALUES(_id,_goal,_done,
   coalesce(nullif(trim(_note),''), CASE WHEN _mark='activity' THEN 'تأكيد تنفيذ أنشطة الهدف' ELSE 'تأكيد تحقق الإتقان' END),_mark) RETURNING id INTO fid;
  INSERT INTO edu_events(record_id,action,details) VALUES(_id,CASE WHEN _done THEN 'mark' ELSE 'unmark' END,jsonb_build_object('goal',_goal,'mark',_mark,'followup_id',fid));

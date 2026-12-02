@@ -21,11 +21,11 @@ begin
       codes := '{}';
       for it in select * from jsonb_array_elements(f->'items') loop
         if coalesce(it->>'code','')='' or coalesce(btrim(it->>'label'),'')='' then raise exception 'كل بند مؤشر يحتاج رمزًا ونصًا'; end if;
-        if it->>'code' = any(codes) then raise exception 'رمز بند مكرر: %', it->>'code'; end if; codes := codes || (it->>'code');
+        if it->>'code' = any(codes) then raise exception 'رمز ��ند مكرر: %', it->>'code'; end if; codes := codes || (it->>'code');
       end loop;
       if f ? 'level_desc' and (jsonb_typeof(f->'level_desc')<>'object' or exists(select 1 from jsonb_object_keys(f->'level_desc') k where not ((f->'levels') ? k))) then raise exception 'وصف مستوى غير موجود في سلّم «%»', f->>'label'; end if;
     end if;
-    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ر��ط الشاهد بالبند متاح لحقول المؤشرات فقط'; end if;
+    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط الشاهد بالبند متاح لحقول المؤشرات فقط'; end if;
     if f ? 'private' and jsonb_typeof(f->'private')<>'boolean' then raise exception 'إعداد الخصوصية غير صالح'; end if;
     w := f->'when';
     if w is not null then

@@ -143,7 +143,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   if r is null then raise exception 'لست عضوًا في هذه المدرسة'; end if;
   if _scope not in ('school','platform') then raise exception 'نوع غير صالح'; end if;
   if _scope='platform' and r not in ('org_owner','principal') then raise exception 'دعم المنصة متاح لملاك المؤسسات ومديري المدارس فقط'; end if;
-  if _scope='school' and r='org_owner' then raise exception 'مالك المؤسسة يرفع تذاكر الدعم إلى ��لمنصة'; end if;
+  if _scope='school' and r='org_owner' then raise exception 'مالك المؤسسة يرفع تذاكر الدعم إلى المنصة'; end if;
   if coalesce(_priority,'') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
   if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عنوانًا واضحًا'; end if;
   if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;

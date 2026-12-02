@@ -136,7 +136,7 @@ try {
   // adjustments & immutability
   const aNo = await bal.c.rpc("hr_leave_adjust", { _emp: E, _type: TY, _year: 2026, _days: 2, _reason: "", _key: "k1" }); check("adjust needs a reason", has(aNo, "سبب"), aNo.error);
   const k = "adj-" + run;
-  await bal.c.rpc("hr_leave_adjust", { _emp: E, _type: TY, _year: 2026, _days: 2, _reason: "رصيد مرحّل مع��مد", _key: k });
+  await bal.c.rpc("hr_leave_adjust", { _emp: E, _type: TY, _year: 2026, _days: 2, _reason: "رصيد مرحّل معتمد", _key: k });
   await bal.c.rpc("hr_leave_adjust", { _emp: E, _type: TY, _year: 2026, _days: 2, _reason: "رصيد مرحّل معتمد", _key: k });
   const my5 = (await emp.c.rpc("hr_leave_my", { _org: org })).data; check("adjustment applied once per key", my5.types[0].balance === 29, my5.types[0].balance);
   const neg = await bal.c.rpc("hr_leave_adjust", { _emp: E, _type: TY, _year: 2026, _days: -100, _reason: "x", _key: "neg" }); check("adjustment cannot make balance negative", has(neg, "سالب"), neg.error);

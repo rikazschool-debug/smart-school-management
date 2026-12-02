@@ -50,7 +50,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
   "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (اختياري),
   "steps": [ خطوات ] }
 الخطوات المسموحة:
-- {"type":"notify","key":"n1","title":"...","body":"...","recipients":["<رمز مستلم>"],"channels":["internal"]}
+- {"type":"notify","key":"n1","title":"...","body":"...","recipients":["<رمز مست��م>"],"channels":["internal"]}
 - {"type":"reminder", نفس حقول notify}
 - {"type":"escalate","title":"...","to":"principal"|"owner"}
 - {"type":"wait","minutes":<عدد الدقائق؛ اليوم 1440>}

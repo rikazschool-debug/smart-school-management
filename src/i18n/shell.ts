@@ -12,7 +12,7 @@ export const shellEn: Dict = {
   "المستخدمون والأدوار": "Users & roles", "الهيكل الأكاديمي": "Academic structure", "الكادر التعليمي": "Teaching staff", "المقررات الدراسية وإسنادها": "Courses & assignments",
   "الطلاب": "Students", "أولياء الأمور": "Guardians", "الوسوم": "Tags", "ضبط المحادثات": "Chat settings", "الفصول الرقمية": "Digital classrooms", "الحصص الافتراضية": "Virtual classes",
   "مذكرة الواجبات": "Homework", "الاختبارات": "Tests", "التوجيه الطلابي": "Student guidance", "رعاية الموهوبين": "Gifted care", "الخطط العلاجية": "Remedial plans",
-  "الإشراف التربوي": "Educational supervision", "أرشيف الدرجات الفصلية": "Term grades archive", "النتائج": "Results", "الجدو�� المدرسي": "School timetable", "المواظبة والاستئذان": "Attendance & permissions",
+  "الإشراف التربوي": "Educational supervision", "أرشيف الدرجات الفصلية": "Term grades archive", "النتائج": "Results", "الجدول المدرسي": "School timetable", "المواظبة والاستئذان": "Attendance & permissions",
   "المسح والبوابة والنداء": "Scan, gate & dismissal call", "الخروج والاستئذان": "Exit & permissions", "التكليفات": "Assignments", "المناوبات": "Duty rosters", "الاجتماعات": "Meetings",
   "المحادثات": "Chats", "المجموعات": "Groups", "التعاميم": "Circulars", "إدارة المجموعات": "Manage groups", "الملف الشخصي": "Profile", "الإشعارات": "Notifications",
   "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات الطلاب": "Student accounts",
@@ -30,7 +30,7 @@ export const shellEn: Dict = {
   "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "المواصلات وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
   "إدارة الإشعارات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
   // support tabs
-  "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
+  "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "��لإعدادات والتصنيفات": "Settings & categories",
   // sub menus
   "طلبات الاحتياج": "Needs requests", "العهد": "Custodies", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "الطلبات": "Requests", "الأرشيف": "Archive",
   "طلبات القبول": "Applications", "الإعدادات والربط (WordPress)": "Settings & WordPress link", "تقويم الأنشطة": "Activities calendar", "الفعاليات العامة": "Public events", "الرحلات المدرسية": "School trips",
@@ -93,7 +93,7 @@ export const shellEn: Dict = {
   "تعذّر": "Failed", "إنشاء حساب الدخول": "Create login account", "إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟": "Issuing a new initial password blocks the student's current login until they change it. Continue?",
   "إصدار": "Issue", "استعادة الحساب (كلمة مرور أولية جديدة)": "Recover account (new initial password)", "إصدار كلمة مرور أولية": "Issue initial password",
   "سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:": "Hand it to the student now. It will not be shown again or stored:", "اسم الدخول (رقم الهوية): ": "Login name (ID number): ", "كلمة المرور الأولية: ": "Initial password: ",
-  "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة م�� شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
+  "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
   // errors
   "الاسم المعروض غير متاح": "Display name is not available",
   "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",

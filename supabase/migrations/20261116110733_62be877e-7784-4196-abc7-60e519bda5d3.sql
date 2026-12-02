@@ -55,7 +55,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; sid uuid:=nulli
    ids:=ids||fid; out:=out||jsonb_build_object('id',fid,'path',r.school_id||'/edu/'||fid);
   END LOOP;
   lt:=NULL; lid:=NULL;
- ELSE RAISE EXCEPTION 'نوع دليل غير صا��ح'; END IF;
+ ELSE RAISE EXCEPTION 'نوع دليل غير صالح'; END IF;
  INSERT INTO edu_evidence(id,record_id,goal_index,session_id,title,note,kind,link_type,link_id,file_ids) VALUES(ev,_id,g,sid,trim(_p->>'title'),trim(coalesce(_p->>'note','')),k,lt,lid,ids);
  INSERT INTO edu_events(record_id,action,details) VALUES(_id,'evidence',jsonb_build_object('evidence_id',ev,'goal',g,'kind',k,'pages',cardinality(ids)));
  RETURN jsonb_build_object('id',ev,'files',out);

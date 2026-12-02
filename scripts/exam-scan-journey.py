@@ -12,7 +12,7 @@ async def main():
     o=await ctx.new_page(); errs=[]; o.on("pageerror",lambda e:errs.append(str(e)))
     await sign_in(o,B,F["users"]["t1"],F["pw"]); await o.wait_for_function("location.pathname.startsWith('/app')",timeout=30000)
     await o.goto(B+f"/app/homework/{F['hw_bubble']}"); await o.get_by_text("مفتاح الإجابة").first.wait_for(timeout=40000)
-    print("key panel:", " ".join((await o.locator("div.rounded-xl", has_text="مفتاح الإجا��ة").first.inner_text()).split())[:300])
+    print("key panel:", " ".join((await o.locator("div.rounded-xl", has_text="مفتاح الإجابة").first.inner_text()).split())[:300])
     await o.wait_for_function("(document.querySelector(\"select[aria-label='الطالب للطباعة']\")?.options.length||0)>1",timeout=30000)
     await o.locator("select[aria-label='الطالب للطباعة']").select_option(index=1)
     async with ctx.expect_page() as pi: await o.get_by_role("button",name="طباعة الاختبار وورقة التظليل").click()

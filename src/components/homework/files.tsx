@@ -60,7 +60,7 @@ export function Uploader({ create, onDone, release, label = tl("إرفاق مل�
         <Paperclip className="h-4 w-4" /> {label}
         <input type="file" className="hidden" disabled={!!busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void go(f); }} />
       </label>
-      {busy && (<><span className="text-xs text-muted-foreground">{tl("جارٍ رفع")} {busy}… ({tl("الرفع وحده لا يعني التسليم")})</span><Button size="sm" variant="ghost" onClick={() => ac.current?.abort()}>{tl("إلغاء الرفع")}</Button></>)}
+      {busy && (<><span className="text-xs text-muted-foreground">{tl("جارٍ رفع")} {busy}�� ({tl("الرفع وحده لا يعني التسليم")})</span><Button size="sm" variant="ghost" onClick={() => ac.current?.abort()}>{tl("إلغاء الرفع")}</Button></>)}
     </div>
   );
 }

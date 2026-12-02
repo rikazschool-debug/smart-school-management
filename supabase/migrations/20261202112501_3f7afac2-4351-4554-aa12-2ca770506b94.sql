@@ -478,7 +478,7 @@ declare me uuid := auth.uid(); d pc_disb;
 begin
   select * into d from pc_disb where id=_id for update;
   if d.id is null or d.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if d.status <> 'running' or exists(select 1 from pc_disb_lines where disb_id=_id and status='approved') then raise exception 'لا يُلغى الطلب بعد بدء اعتماده'; end if;
+  if d.status <> 'running' or exists(select 1 from pc_disb_lines where disb_id=_id and status='approved') then raise exception 'لا يُلغى ا��طلب بعد بدء اعتماده'; end if;
   update pc_disb set status='cancelled', rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(d.org_id, 'disb', _id, 'cancel', null, null, _reason);
 end $$;

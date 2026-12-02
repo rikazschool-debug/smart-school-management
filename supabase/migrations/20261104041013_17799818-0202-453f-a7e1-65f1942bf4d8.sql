@@ -12,7 +12,7 @@ begin
   if cat.id is null then raise exception 'اختر التصنيف الرئيسي'; end if;
   if nullif(_data->>'subcategory_id','') is not null then
     select * into sub from mt_categories c where c.id=(_data->>'subcategory_id')::uuid and c.parent_id=cat.id and c.active;
-    if sub.id is null then raise exception 'الت��نيف الفرعي لا يتبع التصنيف الرئيسي'; end if;
+    if sub.id is null then raise exception 'التصنيف الفرعي لا يتبع التصنيف الرئيسي'; end if;
   end if;
   if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل عند اختيار «أخرى»'; end if;
   if _kind='bus' then
