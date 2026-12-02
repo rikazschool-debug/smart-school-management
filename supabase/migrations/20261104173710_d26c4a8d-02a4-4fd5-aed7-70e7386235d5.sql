@@ -297,7 +297,7 @@ begin
   if school_org(sch) is distinct from e.org_id then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
   if not (_hr_org_ok(e.org_id,'edit') or _hr_school_ok(sch,'edit')) then raise exception 'غير مصرح بالتعيين في هذه المدرسة'; end if;
   if ed is not null and ed < sd then raise exception 'تاريخ النهاية قبل البداية'; end if;
-  if mgr is not null and (mgr = e.id or not exists(select 1 from hr_employees where id=mgr and org_id=e.org_id)) then raise exception 'المدير ��لمباشر غير صحيح'; end if;
+  if mgr is not null and (mgr = e.id or not exists(select 1 from hr_employees where id=mgr and org_id=e.org_id)) then raise exception 'المدير المباشر غير صحيح'; end if;
   if exists(select 1 from hr_assignments x where x.employee_id=e.id and x.school_id=sch and x.id is distinct from _id
             and daterange(x.start_date, coalesce(x.end_date,'infinity'::date),'[]') && daterange(sd, coalesce(ed,'infinity'::date),'[]')) then
     raise exception 'يوجد تعيين متداخل للموظف في المدرسة نفسها'; end if;

@@ -202,7 +202,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_courses','label','الفعاليات — الدورات','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','link','forms','apps','review','decide','files','attend','export','settings'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض ا��طل��ات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
+        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض الطلبات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
   from (select _perm_catalog_v4() b) x $$;
 revoke all on function public.perm_catalog() from public, anon;
 grant execute on function public.perm_catalog() to authenticated;
@@ -290,7 +290,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع حقل غير معروف'; end if;
     if coalesce(fid,'') !~ '^[a-z0-9_]{1,40}$' then raise exception 'معرّف حقل غير صالح'; end if;
     if fid = any(ids) then raise exception 'معرّف الحقل «%» مكرر', fid; end if;
-    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز لبيانات النظام', fid; end if;
+    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف ��%» محجوز لبيانات النظام', fid; end if;
     ids := ids || fid;
     lbl := _evt_clean(e->>'label', 200, 'اسم الحقل');
     if lbl is null then raise exception 'كل بند يحتاج اسمًا'; end if;

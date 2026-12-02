@@ -118,7 +118,7 @@ begin
     if dt < df then raise exception 'تاريخ النهاية قبل البداية'; end if;
     if dt - df > 30 then raise exception 'الغياب أطول من 31 يومًا'; end if;
   end if;
-  if df < td - 30 or df > td + 180 then raise exception 'التاريخ خارج المدى المسموح (30 يومًا ماضية حتى 180 يومًا قادمة)'; end if;
+  if df < td - 30 or df > td + 180 then raise exception 'التاريخ خارج المدى المسموح (30 ��ومًا ماضية حتى 180 يومًا قادمة)'; end if;
   if length(rs) < 3 then raise exception 'اكتب السبب'; end if;
   if length(rs) > 500 then raise exception 'السبب أطول من المسموح'; end if;
   rg := _hr_pm_range(k, df, dt, tf, tt);

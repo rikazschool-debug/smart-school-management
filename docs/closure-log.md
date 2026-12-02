@@ -353,7 +353,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
 - AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفويض وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
 - AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
-- AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، م��اجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
+- AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
 - AC7: من دوال الحضور القابلة للاستدعاء، attendance_policy كانت بلا فحص → أُغلقت (اختبار). create/submit_pickup_request تتحقق من صلة ولي الأمر الموثقة. بقية الدوال تفحص الدور داخليًا.
 - الانحدار: attendance-e2e 104/104، rls-e2e 94/94، vitest 27/27.
 
@@ -620,7 +620,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Resume point: live-session revocation in browser → duties/substitutes → class visits/teacher evaluation → imports/grade visibility → timetable regression → screens/phone/reports → security review.
 
 ## 2026-11-04 (b) — Bus workflow per owner + custody recipient by unit
-- Bus maintenance officer template now org-scope (sees all branches' buses/requests); follow-up stays branch. Bus requests assigned only by group owner or bus maintenance staff (forward), not follow-up. New steps: استلام الباص → صيانة بملاحظات → تسليم الباص للمدرسة ��� follow-up approve/return/notes. Evidence: maint-e2e 32/32 (19b, 21a), browser bus 16/16.
+- Bus maintenance officer template now org-scope (sees all branches' buses/requests); follow-up stays branch. Bus requests assigned only by group owner or bus maintenance staff (forward), not follow-up. New steps: استلام الباص → صيانة بملاحظات → تسليم الباص للمدرسة → follow-up approve/return/notes. Evidence: maint-e2e 32/32 (19b, 21a), browser bus 16/16.
 - Custody form: «الجهة المستفيدة» = branches + صيانة الباصات + صيانة المدارس; branch lists only that branch's custody-eligible people (no maintenance staff); units list only their maintenance staff with procurement rights. Browser checked as owner.
 - Demo platform-owner removed (it reached real orgs).
 - pc-e2e 30/32: checks 11/17 expect attachment-required rules that migration 20261103191546 removed deliberately; awaiting owner decision. pc2-e2e 20/20.
@@ -784,7 +784,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## B3.12 — القبول الشامل (prompt-186، 7 نوفمبر 2026، النسخة التجريبية فقط)
 - تشغيل متتابع على قاعدة الاختبار: rls 94/94، idl 23/23، identity 23/23، teacher-id 9/9، accounts 23/23، family 24/24، family-access 16/16، guardian-import 17/17، classroom-room 29/29، lesson-att 26/26، live-signals 11/11، support9 19/19، support2 18/18، support3 14/14، support4 10/10، gv 45/45، gv-live 8/8، gv-viewonly 14/14، perm6 20/20، perm7 20/20، people 30/30، staff 23/23. Vitest 113/113.
-- رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وجوال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خطوة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليوم)، all-dashboards 38/38 (19 لوحة × مقاسان).
+- رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وجوال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خطوة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليو��)، all-dashboards 38/38 (19 لوحة × مقاسان).
 - الرحلات القديمة كانت تدخل عبر نموذج البريد/كلمة المرور الذي أزيل في B3.8؛ صارت تدخل باستعادة جلسة حقيقية عبر scripts/lib/session_login.py. أُضيفت انتظارات تحميل في ثلاث رحلات (التوقيت فقط، لا تغيير في التطبيق).
 - بيانات الاختبار أزيلت (teardown لكل fixture).
 - ما زال منفصلًا: اختبار واتساب الحقيقي (ينتظر رقمًا بموافقة صاحبه)، والنشر — لم يُنشر.
@@ -891,7 +891,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - 2026-11-09 B11b: empty contract cells → «لا يوجد»; manual edit via ct_set (logged ct_manual_log); browser-tested, test effects restored.
 - 2026-11-09 B13 admin assistant + central HR director + guardian-account linking + named owner manager: scripts/b13-e2e.ts 38/38; hr-login-e2e 17/17; hr-leave-e2e 54/54; perm7 20/20; attendance-e2e blocked pre-existing (direct teachers insert revoked). Browser: assistant menu/timetable (all sections and teachers)/today board + manual entry; HR director central home and HR files; test data removed.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل ف�� الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 - 2026-11-09 Fix: «إعداد المستخدمين والصلاحيات» blank screen (UsersBySection read undefined after perm_section_people hit the statement timeout). Cause: perm_catalog layers re-evaluated their parent per reference (exponential, ~3.5s per call); patched with `offset 0` (now ~0.1s, same 49 sections/9 areas). Page now loads section counts per section (perm_section_people(_org,_sections[]), owner-only, ≤12 keys, 3 in parallel) and the user list never waits on them. Browser: demo owner, 49/49 requests 200, counts in 6.4s, no page errors.
 - 2026-11-09 ZKTeco ADMS link: bridge (bridge/adms-bridge.mjs) + _hr_att_ingest2, serial binding, PIN mapping, unmatched review, device status (last contact / device contact / last record), key rotation. scripts/adms-e2e.ts 21/21 (real bridge process + simulated device pushes); hr-att-e2e 52/52. Physical device not tested yet.
 - 2026-11-09 Maqsam calls in support (B17): calls/follow-ups/reports/settings tabs; keys bound to مجموعة المالكي only (DB mq_link + server constant); real read-only sync pulled 1196 calls (30 days), 5 agents, 1 service number — none mapped yet. maqsam-e2e 39/39, maqsam-journey 10/10 (owner desktop + viewer 390px), support-platform-e2e 10/10. Dialer probe: iframe opens Maqsam sign-in page; employee sign-in inside the frame and microphone inside the frame not tested; voice item open until a real inbound + outbound call from inside Rikaz.
@@ -919,13 +919,13 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
-- لا يعدّل أحد بيانات ��لطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
+- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
-- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه و��ُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
+- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
@@ -1049,7 +1049,7 @@ Added a dedicated owner-portal card and sidebar subsection links with persisted 
 
 Added «أخرى» to the shared creation/filter/detail/export kind catalog. New test-only migration `20261115110158_9ae245e2-25c2-4c4e-a467-2e977e239516.sql` extends the existing guard without changing prior migrations, records, permissions or downstream actions. Isolated PostgreSQL tests cover free-text preservation, school scope, admissions visibility, unrelated-child rejection and invalid details/types alongside the original request regression suite. Actual authenticated UI acceptance remains unavailable for the external Supabase session. The React hook already imports React and was not changed; no observed TS2686 failure. The migration introduced no linter findings; 1167 findings predate it. No production/VPS changes, accounts, messages or publishing.
 
-- 15 Nov 2026 — إصلاح «التعاون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة تسمح لعضوية المالك على مستوى المجموعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
+- 15 Nov 2026 — إصلاح «التعاون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة تسمح ��عضوية المالك على مستوى المجموعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
 
 ## 15 Nov 2026 — Grade presets: single stage field
 - Removed the duplicate «مرحلة الصف الجاهز» selector; ready grades are one list grouped by stage and fill the form's own stage field. Test: academic-preset-picker (2 passed).
@@ -1117,7 +1117,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-16 رعاية الموهوبين م3 (البرامج والمشاركات): scripts/gifted-e2e.ts 74/74، gifted-model 16/16. الواجهة غير مجرَّبة بالمتصفح.
 - 2026-11-16 رعاية الموهوبين م4 (الأعمال والإنجازات والشواهد): scripts/gifted-e2e.ts 96/96، gifted-model 17/17. الواجهة والكاميرا غير مجرَّبتين.
 - 2026-11-16 رعاية الموهوبين المرحلة 5: عرض الطالب/ولي الأمر (gt_family)، مشاركات الأسرة بمراجعة المنسق، لوحة عمل بمؤشرات جديدة، تقارير بتعريفات وتصدير PDF/Excel/طباعة مسجّل. أدلة: gifted-e2e 125/125، gifted-model 26/26، gifted-family-journey 40/40 (سطح مكتب + جوال).
-- 2026-11-16 الإشراف التربوي المرحلة 2 (الأساس المشترك): ترحيلتان جديدتان (sv_assignments، sv_delegations، sv_forms، sv_records، sv_record_versions، sv_events + 17 تعريفًا منشورًا إ1). scripts/supervision-e2e.ts 80/80، src/test/supervision-model.test.ts 11/11، scripts/supervision-journey.py 21/21 (مشرف، معلم على الجوال 390px، مدير، مالك، مدير فرع آخر). المرفقات غير ضمن هذه المرحلة. VPS لم يُلمس.
+- 2026-11-16 الإشراف التربوي المرحلة 2 (الأساس المشترك): ترحيلتان جديدتان (sv_assignments، sv_delegations، sv_forms، sv_records، sv_record_versions، sv_events + 17 تعريفًا منشورًا ��1). scripts/supervision-e2e.ts 80/80، src/test/supervision-model.test.ts 11/11، scripts/supervision-journey.py 21/21 (مشرف، معلم على الجوال 390px، مدير، مالك، مدير فرع آخر). المرفقات غير ضمن هذه المرحلة. VPS لم يُلمس.
 
 ## Supervision stage 2 closure (2026-11-16)
 - Final commit with all stage-2 files: f662b373 (migrations 20261116204251, 20261116204412 landed in 55e40a19, included). Branch main = origin/main (Lovable storage remote).
@@ -1376,7 +1376,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## مركز الأتمتة — المرحلة الخامسة (2026-11-26، قاعدة الاختبار فقط)
 - مصمم مرئي (React Flow) يحوّل الرسم إلى تعريف المحرك نفسه ويعيد رسم المسودات المحفوظة؛ الخادم يبقى المتحقق الوحيد. حفظ مسودة + المخطط، محاكاة بلا كتابة، إصدارات واستعادة، الاعتماد مستقل عن التفعيل، نسخ وأرشفة (السجلات محفوظة).
-- مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمليات بترقيم على الخادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
+- مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمليات بترقيم على ال��ادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
 - أمن: الأوامر الجديدة للمالك فقط (_au_owner) ومرفوضة للمدير ولمالك مجموعة أخرى وللزائر؛ سُحبت أي صلاحية مباشرة على au_trace وtest_pool_claims؛ لا تنبيهات أمنية جديدة من الترحيل.
 - اختبارات: automation-phase5-e2e 50/50؛ ومعها بالتوازي automation-phase4 105/105، phase4b 67/67، registry 40/40، automation-e2e 30/30، admin-e2e 51/51. القياسات: رسم 200 عنصر 2ms، قائمة 121 قاعدة 39ms، لوحة 1000 عملية 51ms.
 - واجهة (Playwright بحساب مالك اصطناعي): بناء قاعدة «تكليف متأخر → إشعار لمسند التكليف» بالمتغير، حفظ المسودة، المحاكاة، ظهورها في القائمة — دون أخطاء صفحة.
@@ -1410,7 +1410,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - تغطية التكاملات: أقسام au_* مسجلة «مستبعدة» مع السبب؛ api/api2/api3 ناجحة. انحدار الأتمتة كله ناجح (phase6 82/82 بعد تحديث عدد البنود).
 
 ## الأتمتة — المرحلة C (المستلمون والمسؤوليات) — اختبار فقط
-- مجموعات مستلمين بثماني طرق + بديل + حذف تكرار + إعادة تحقق؛ تسجيل no_recipient بدل الاختي��ر العشوائي؛ مسؤوليات دائمة للمدرسة/الوثيقة/المركبة بدوال مدير النظام.
+- مجموعات مستلمين بثماني طرق + بديل + حذف تكرار + إعادة تحقق؛ تسجيل no_recipient بدل الاختيار العشوائي؛ مسؤوليات دائمة للمدرسة/الوثيقة/المركبة بدوال مدير النظام.
 - automation-platform-c-e2e 43/43؛ تفاصيل في docs/automation-platform-phase-c.md. لا تفعيل ولا إرسال خارجي ولا تغيير للمهام المجدولة.
 
 ## الأتمتة — المرحلة D (العمليات التشغيلية والتقارير) — اختبار فقط
@@ -1451,7 +1451,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
 - عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
 - عامل ملفات الأتمتة في VPS يُهيّأ بعنوان الإنتاج الداخلي، بسر مستقل جديد عند غيابه فقط. لا نسخ لأسرار أو وجهات Lovable. إرسال الأتمتة يبقى خلف بوابتَي التفعيل؛ لا قواعد نشطة ولا تفريغ طوابير قديمة. لا نسخ للجدولة اليدوية كل دقيقة من السحابة.
-- بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.
+- بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد ا��تبار cleanup-policy المحدد فقط إلى صورة التحقق.
 - أدلة محلية قبل الدمج: 90 فحص حراسة (81 ناجحًا و9 اختبارات Docker مستقلة)، والاختبارات التسعة نجحت منفصلة؛ 831 اختبار تطبيق ناجح و8 متخطاة، TypeScript ناجح، بناء VPS وتشغيله المعزول وبناء Lovable ناجحة؛ الجسر 55/55، عقد الحركات 57/57، وWordPress 14/14 معزولة.
 - مقارنة قراءة فقط: بنية السحابة وامتيازاتها تطابق إعادة بنائها (11,701 كائن و17,884 امتيازًا). نسخة VPS المحدثة تطابق إعادة بنائه المستقلة (11,703 كائنات و16,098 امتيازًا) مع إبقاء تضييق صلاحيات الإنتاج وفروق MCP المعتمدة. إصلاحا السجل المكافئان لا يفرضان ترحيلة جديدة على السحابة؛ أي فرق غير مثبت يُوقف الفحص.
 - نسخة حديثة استُعيدت في حاوية معزولة قبل تجربة الترحيلات: حُفظت بيانات 445 جدولًا أصليًا من public/auth/storage؛ التغيير الوحيد في السجلات الموجودة كان تحديث قوالب منح الأدوار العامة المقصود، دون بيانات المستخدمين. حُفظ سجل الترحيلات السابق والمهام الاثنتا عشرة، وأضيفت جدولة الرسوم المعلنة فقط. جُرّبت استعادة بيانات القاعدة وبيانات Storage الوصفية، وليست ملفات Storage الثنائية.
@@ -1481,7 +1481,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-30 — Schools & academic years (stage 1–2, partial, test DB only)
 - schools.kind/activity + org_school_set_kind; academic_years.status/approved_at/approved_by + school_year_approve; existing years backfilled by date (no data removed).
-- UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «��ضافة مدرسة أو فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
+- UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة أو فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
 - Evidence: school-years-e2e 12/12 (منفّذ ومختَبَر); typecheck clean. Browser journey not run (no signed-in session available) — منفّذ دون اختبار للواجهة.
 - schools-e2e 12/13: check 7 (staff_total 0 vs role counts) fails in org_schools_overview, untouched by this change.
 
@@ -1541,7 +1541,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-02 — مراجعة تحديث الإنتاج المتراكم
 - جُمّدت المراجعة عند main 9bcfce889db04a18dbd68fad3eed121012215daa مقابل إنتاج c8d700505f4a999d9618b9e3beb75e8b2ee5349e؛ لا إدخال تلقائي لتعديلات لاحقة.
 - ثبت فشل بوابة المصدر applied_migration_modified_or_removed: استُعيدت 81 نسخة SQL تاريخية إلى بايتاتها المنشورة، دون إعادة تطبيقها أو تغيير سجلها. استُعيدت النصوص التالفة من مصدر الإنتاج مع حفظ التعديلات الوظيفية الجديدة؛ صُحح موضعان متبقيان يدويًا. استُعيد خطا Cairo الفارغان بعد التحقق من checksums الجداول في النسخ السليمة.
-- أُعيد عميل Supabase الموافق للإنتاج لاختيار VITE/SUPABASE حسب البيئة بدل عنوان سحابي ثابت؛ بقي تخزين جلسة معاينة Lovable عبر broker كما ه��، وبقي مسار SSR المقيد بمطابقة المفتاح وإزالة bearer للمفاتيح العامة غير JWT. أضيفت اختبارات عزل البيئتين والترميز. ثُبّت SDK على 2.120.0 المطابق للقفل الحالي.
+- أُعيد عميل Supabase الموافق للإنتاج لاختيار VITE/SUPABASE حسب البيئة بدل عنوان سحابي ثابت؛ بقي تخزين جلسة معاينة Lovable عبر broker كما هو، وبقي مسار SSR المقيد بمطابقة المفتاح وإزالة bearer للمفاتيح العامة غير JWT. أضيفت اختبارات عزل البيئتين والترميز. ثُبّت SDK على 2.120.0 المطابق للقفل الحالي.
 - الترحيلات الجديدة الـ19 تخضع لإعادة بناء معزولة ومقارنة السحابة ونسخة إنتاج حديثة مستعادة قبل التطبيق. إلغاء منح الأعوام القائمة على الدور يستهدف صفر صف حاليًا ويعاد فحصه قبل التنفيذ؛ تخصيص الهيكل يضيف روابط مشتقة مع حفظ السجلات والمعرفات القديمة. لا تشغيل مزود رسائل أو مهام أو أجهزة في الاختبارات. نتائج النشر النهائية تحفظ في سجل الإصدار المحمي وتقرير التسليم؛ هذا السطر لا يدعي إتمام النشر.
 
 - الفحص الكامل كشف ثلاثة إخفاقات في تقويم مستندات HR: أسماء الأشهر والأيام والتلميحات أعادت مفاتيح القاموس بدل ترجمتها. صُححت مواضع العرض فقط، وأضيف تحقق الإنجليزية مع إبقاء فحوص العربية؛ لا تغيير لتحويل التاريخ أو التحقق أو الحفظ.

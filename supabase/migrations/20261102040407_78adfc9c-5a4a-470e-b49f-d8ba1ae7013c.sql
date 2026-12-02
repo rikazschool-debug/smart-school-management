@@ -79,7 +79,7 @@ declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_approver(r.school_id) then raise exception 'اعتماد التفويض للمخولين فقط'; end if;
-  if r.delegate_mode <> 'one_time' or r.delegate_status <> 'pending' then raise exception 'لا يوجد تفويض بانتظار القرار'; end if;
+  if r.delegate_mode <> 'one_time' or r.delegate_status <> 'pending' then raise exception 'لا يوجد تفويض بانتظ��ر القرار'; end if;
   if r.status in ('handed_over','cancelled','rejected') then raise exception 'الطلب مغلق'; end if;
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب رفض التفويض مطلوب'; end if;
   update pickup_requests set delegate_status=case when _approve then 'approved' else 'rejected' end, delegate_decided_by=auth.uid(), delegate_decided_at=now(), delegate_note=_note, updated_at=now() where id=_id;

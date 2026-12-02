@@ -79,7 +79,7 @@ export const shellEn: Dict = {
   "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
   "تحديث": "Refresh", "خروج": "Sign out", "حسابك بانتظار استكمال الربط": "Your account is waiting to be linked", "دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».": "You signed in, but your account is not yet linked to your school record. Contact the school administration to finish linking, then press “Refresh”.",
   "مرحبًا بك في ركاز": "Welcome to Rikaz", "لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.": "You have no membership yet. If your school invited you, ask them to check your email, then refresh the page. Or register your organization now to become its owner.",
-  "تم إنشاء المؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أول مدرسة أو فرع": "Name of the first school or branch",
+  "تم إنشاء المؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أو�� مدرسة أو فرع": "Name of the first school or branch",
   "جارٍ…": "Working…", "تسجيل المؤسسة": "Register organization",
   // shared components
   "جارٍ التحميل…": "Loading…", "إعادة المحاولة": "Try again", "ليست لديك صلاحية لهذه الصفحة في السياق الحالي.": "You do not have permission for this page in the current context.",

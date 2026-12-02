@@ -123,7 +123,7 @@ begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if length(trim(coalesce(_name,''))) < 2 then raise exception 'اسم الدور مطلوب'; end if;
   for g in select * from jsonb_array_elements(coalesce(_grants,'[]')) loop
-    if not _perm_valid(g->>'section', g->>'action', g->>'scope') or g->>'scope' is null then raise exception 'صلاحية غير مدع��مة: %', g; end if;
+    if not _perm_valid(g->>'section', g->>'action', g->>'scope') or g->>'scope' is null then raise exception 'صلاحية غير مدعومة: %', g; end if;
   end loop;
   if rid is null then
     insert into perm_roles(org_id,name,description,created_by) values (_org,trim(_name),_description,auth.uid()) returning id into rid;

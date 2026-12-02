@@ -184,7 +184,7 @@ begin
       into rows, tot from hr_decisions d join hr_employees e on e.id=d.employee_id
       where d.org_id=_org and _hr_mn_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or d.status=st) and (_key<>'R18' or d.category='overtime');
   when 'R27' then
-    if not _hr_org_ok(_org,'view') then raise exception 'غير مصرح'; end if;
+    if not _hr_org_ok(_org,'view') then raise exception 'غير مصر��'; end if;
     cols := '["الوقت","الكيان","الإجراء","الفاعل","السبب"]';
     select coalesce(jsonb_agg(jsonb_build_array(v.created_at,v.entity,v.action,_hr_name(v.actor),v.reason) order by v.created_at desc),'[]')
       into rows from (select * from hr_events x where x.org_id=_org and (fr is null or (x.created_at at time zone 'Asia/Riyadh')::date >= fr) and (t is null or (x.created_at at time zone 'Asia/Riyadh')::date <= t) order by x.created_at desc limit 2000) v;

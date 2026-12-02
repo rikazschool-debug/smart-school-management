@@ -35,7 +35,7 @@ export function pcTitle(caps: Record<string, string | null> | null | undefined):
 export function opsTitles(me: MtMe | undefined, pc: boolean | string, ad = false): string[] {
   const c = me?.caps; const out: string[] = [];
   if (c?.school.execute.length) out.push("مدير صيانة المباني");
-  if (c?.bus.execute.length) out.push("مدير صيانة المركبات");
+  if (c?.bus.execute.length) out.push("مدير صي��نة المركبات");
   if (c?.school.follow.length && !c.school.execute.length) out.push("مسؤول متابعة صيانة المباني");
   if (c?.bus.follow.length && !c.bus.execute.length) out.push("مسؤول متابعة صيانة المركبات");
   if (c?.bus.fleet.length && !c.bus.execute.length) out.push("مسؤول حركة النقل");

@@ -101,7 +101,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   if te.status <> 'active' then return 'المعلم ' || te.full_name || ' غير نشط'; end if;
   ref := _tt_ref_date(_tt);
   if not exists(select 1 from teacher_assignments a where a.course_id=_course and a.teacher_id=_teacher and a.status='approved' and (a.start_date is null or a.start_date<=ref) and (a.end_date is null or a.end_date>=ref)) then
-    return 'المعلم ' || te.full_name || ' ��ير مكلف بهذا المقرر في تاريخ ' || ref; end if;
+    return 'المعلم ' || te.full_name || ' غير مكلف بهذا المقرر في تاريخ ' || ref; end if;
   hit := _tt_unav_hit(_teacher, _day, _period, ref, true);
   if hit is not null then return te.full_name || ': ' || hit || ' (' || w || ')'; end if;
   -- real-time overlap inside this timetable

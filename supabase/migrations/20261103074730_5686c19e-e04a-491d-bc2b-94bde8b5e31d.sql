@@ -192,7 +192,7 @@ declare t support_tickets; nid uuid; begin
     select id into nid from support_notes where ticket_id=_ticket and author=auth.uid() and client_key=_client_key;
     if nid is not null then return nid; end if;
   end if;
-  if _kind not in ('private','team') then raise exception 'نوع غير صالح'; end if;
+  if _kind not in ('private','team') then raise exception 'نو�� غير صالح'; end if;
   if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب الملاحظة'; end if;
   if _kind='private' then
     if _recipient is null or _recipient=auth.uid() or _recipient=t.requester then raise exception 'اختر مستلم الملاحظة'; end if;

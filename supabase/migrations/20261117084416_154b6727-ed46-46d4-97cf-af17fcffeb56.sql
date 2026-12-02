@@ -166,7 +166,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
  select coalesce(array_agg(u),'{}') into dup from (select u from unnest(ids) u where u is not null group by u having count(*)>1) d;
  i:=0;
  for r in select * from jsonb_array_elements(_rows) loop i:=i+1; err:=null; warn:=null; sid:=null; sid2:=null; st:=null; sc:=null; nm:=null; itm:='{}';
-  if nullif(trim(r->>'national_id'),'') is null and nullif(trim(r->>'csmart_no'),'') is null then err:='لا رقم هوية ولا رقم سي سمارت؛ لا يُطابق الطالب بالاسم وحده'; end if;
+  if nullif(trim(r->>'national_id'),'') is null and nullif(trim(r->>'csmart_no'),'') is null then err:='لا رقم هوية ولا رقم سي سمارت؛ لا يُطاب�� الطالب بالاسم وحده'; end if;
   if err is null and nullif(trim(r->>'national_id'),'') is not null then select id into sid from students where school_id=m.school_id and national_id=trim(r->>'national_id'); end if;
   if err is null and nullif(trim(r->>'csmart_no'),'') is not null then select id into sid2 from students where school_id=m.school_id and csmart_no=trim(r->>'csmart_no'); end if;
   if err is null and sid is not null and sid2 is not null and sid<>sid2 then err:='رقم الهوية ورقم سي سمارت لطالبين مختلفين'; end if;

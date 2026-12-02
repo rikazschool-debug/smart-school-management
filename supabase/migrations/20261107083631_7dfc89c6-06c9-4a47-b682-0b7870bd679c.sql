@@ -24,7 +24,7 @@ BEGIN
   IF sa IS NOT NULL AND sb IS NOT NULL AND sa <> sb THEN RETURN jsonb_build_object('action','conflict','reason','هوية الابن ورقمه في C‑Smart لطالبين مختلفين'); END IF;
   IF snid IS NOT NULL AND scs IS NOT NULL AND (sa IS NULL) <> (sb IS NULL) THEN RETURN jsonb_build_object('action','conflict','reason','هوية الابن ورقم C‑Smart لا يطابقان السجل نفسه'); END IF;
   st := coalesce(sa, sb);
-  IF st IS NULL THEN RETURN jsonb_build_object('action','error','reason','الابن غير موجود في هذه المد��سة — استورده في قالب الطلاب أولًا'); END IF;
+  IF st IS NULL THEN RETURN jsonb_build_object('action','error','reason','الابن غير موجود في هذه المدرسة — استورده في قالب الطلاب أولًا'); END IF;
 
   SELECT * INTO g FROM guardians WHERE school_id=_school AND national_id=nid ORDER BY created_at LIMIT 1;
   SELECT * INTO b FROM guardians WHERE school_id=_school AND phone=ph ORDER BY created_at LIMIT 1;

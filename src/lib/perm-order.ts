@@ -16,7 +16,7 @@ export const PERM_GROUPS: { key: string; label: string; sections: string[] }[] =
   { key: "g_settings", label: "الإعدادات", sections: ["people", "chat_settings", "branches_info", "members_info", "permissions_info", "au_view", "au_manage", "au_control", "au_data", "au_settings_info"] },
   { key: "g_services", label: "الموارد والخدمات", sections: ["hr_employees", "hr_contracts", "hr_documents", "hr_letters", "hr_recruit", "hr_housing", "hr_insurance", "hr_performance", "hr_money", "hr_payroll", "hr_attendance", "hr_assets", "hr_leave", "hr_reports", "hr_training_info", "procurement", "accounting_info", "maint_school", "maint_bus", "transport_info"] },
   { key: "g_account", label: "الحساب", sections: ["bt_my_employment", "personal_info"] },
-  { key: "g_support", label: "التنبي��ات والدعم", sections: ["support", "customer_service", "cs_comm", "wa_inbox", "calls"] },
+  { key: "g_support", label: "التنبيهات والدعم", sections: ["support", "customer_service", "cs_comm", "wa_inbox", "calls"] },
 ];
 const OTHER = { key: "g_other", label: "أقسام أخرى" };
 

@@ -44,7 +44,7 @@ try {
   counts["gifted_programs"] = (await ins("gt_programs", [0, 1, 2, 3].map((i) => ({ school_id: S, title: `برنامج موهبة اصطناعي ${i}`, created_by: U, status: i < 3 ? "open" : "draft" })))).slice(0, 3).map((r) => r.id);
   counts["guidance_programs"] = (await ins("edu_programs", [0, 1, 2].map((i) => ({ school_id: S, kind: "preventive", domain: "academic", title: `برنامج إرشادي اصطناعي ${i}`, start_date: today, end_date: today, status: "planned", created_by: U })))).map((r) => r.id);
   counts["hr_leaves"] = (await ins("hr_leave_requests", emps.map((e) => ({ org_id: org, employee_id: e.id, type_id: lt.id, start_date: today, end_date: today, days: 1, status: "pending_manager", requested_by: U })))).map((r) => r.id);
-  counts["hr_vacancies"] = (await ins("hr_rc_vacancies", [0, 1, 2, 3].map((i) => ({ org_id: org, school_id: S, ref: `V-${run}-${i}`, job_title: "معلم اصطناعي", reason: "اختبار", created_by: U, status: i < 3 ? "open" : "requested", seats: 1 })))).slice(0, 3).map((r) => r.id);
+  counts["hr_vacancies"] = (await ins("hr_rc_vacancies", [0, 1, 2, 3].map((i) => ({ org_id: org, school_id: S, ref: `V-${run}-${i}`, job_title: "م��لم اصطناعي", reason: "اختبار", created_by: U, status: i < 3 ? "open" : "requested", seats: 1 })))).slice(0, 3).map((r) => r.id);
   await ins("hr_att_days", emps.map((e) => ({ org_id: org, school_id: S, employee_id: e.id, date: today, status: "present" })));
   counts["hr_attendance"] = emps.map((e) => `${e.id}_${today}`);
   counts["hr_assets"] = (await ins("hr_assets", [0, 1, 2].map((i) => ({ org_id: org, school_id: S, name: `عهدة اصطناعية ${i}`, status: "available" })))).map((r) => r.id);

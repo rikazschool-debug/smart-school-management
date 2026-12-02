@@ -36,7 +36,7 @@ export function reportXlsx(r: AuRep): Uint8Array {
   const ws: XLSX.WorkSheet = {};
   aoa.forEach((row, ri) => row.forEach((v, ci) => {
     if (v === null || v === undefined || v === "") return;
-    ws[XLSX.utils.encode_cell({ r: ri, c: ci })] = typeof v === "number" ? { t: "n", v } : { t: "s", v: typeof v === "boolean" ? (v ? "نعم" : "لا") : String(v) };
+    ws[XLSX.utils.encode_cell({ r: ri, c: ci })] = typeof v === "number" ? { t: "n", v } : { t: "s", v: typeof v === "boolean" ? (v ? "نع��" : "لا") : String(v) };
   }));
   ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: aoa.length - 1, c: Math.max(0, cols.length - 1) } });
   ws["!cols"] = cols.map((c) => ({ wch: Math.min(40, Math.max(c.label.length, 10) + 2) }));

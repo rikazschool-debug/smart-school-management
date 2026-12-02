@@ -21,7 +21,7 @@ create or replace function public._sf_reverse_notify_trg() returns trigger langu
 declare rn text; begin
  if new.status='reversed' and old.status is distinct from 'reversed' then
   select number into rn from sf_receipts where collection_id=new.id;
-  perform _sf_notify_guardians(new.student_id,new.school_id,'إلغاء دفعة',
+  perform _sf_notify_guardians(new.student_id,new.school_id,'إلغاء دفع��',
    'أُلغيت دفعة بمبلغ '||_sf_money(new.amount)||' للطالب '||coalesce((select full_name from students where id=new.student_id),'')||
    coalesce(' (سند رقم '||rn||')','')||'.','sf_rev:'||new.id);
  end if; return null; end$$;

@@ -15,7 +15,7 @@ const hook = (b: unknown, key = process.env.WATI_WEBHOOK_SECRET!) => fetch(`http
 const now = Math.floor(Date.now() / 1000);
 try {
   check("1 wrong key rejected", (await hook({ eventType: "message" }, "x".repeat(30))).status === 401);
-  const msg = { eventType: "message", id: IN, conversationId: CONV, waId: "966500000000", senderName: "اختبار", text: "مرح��ا", type: "text", timestamp: String(now), owner: false };
+  const msg = { eventType: "message", id: IN, conversationId: CONV, waId: "966500000000", senderName: "اختبار", text: "مرحبا", type: "text", timestamp: String(now), owner: false };
   check("2 incoming message accepted", (await hook(msg)).status === 200);
   check("3 duplicate delivery accepted", (await hook(msg)).status === 200);
   const conv = (await admin.from("wa_conversations").select("id, unread, last_inbound_at").eq("wati_conv_id", CONV).single()).data as any;
