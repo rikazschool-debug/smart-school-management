@@ -425,7 +425,7 @@ begin
   if not public._gb_admin(g.school_id) then raise exception 'إعادة الفتح لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب إعادة الفتح مطلوب'; end if;
   if coalesce(_hours,0) < 1 or _hours > 168 then raise exception 'مدة إعادة الفتح من ساعة إلى 7 أيام'; end if;
-  if g.status not in ('approved','published','submitted','reviewed') then raise exception 'السجل م��توح بالفعل'; end if;
+  if g.status not in ('approved','published','submitted','reviewed') then raise exception 'السجل مفتوح بالفعل'; end if;
   update gradebooks set status='returned', reopen_until=now() + make_interval(hours => _hours), reopen_reason=trim(_reason), return_reason=trim(_reason), updated_at=now() where id=_gb;
   perform public._gb_log(_gb, 'reopened', jsonb_build_object('reason', trim(_reason), 'hours', _hours, 'previous', g.status));
   perform public._gb_notify_teacher(_gb, 'أُعيد فتح سجل الدرجات', trim(_reason));

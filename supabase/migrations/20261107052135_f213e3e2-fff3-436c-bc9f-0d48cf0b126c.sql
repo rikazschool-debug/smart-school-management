@@ -116,7 +116,7 @@ declare s gv_settings; nowl timestamp := now() at time zone 'Asia/Riyadh'; begin
   if s.school_id is null then return 'لم تُضبط مواعيد الزيارات لهذه المدرسة بعد'; end if;
   if not s.enabled then return 'الزيارات متوقفة في هذه المدرسة'; end if;
   if _d is null or _t is null then return 'اختر الموعد'; end if;
-  if not (extract(dow from _d)::int = any(s.days)) then return 'هذا اليوم ليس من أيام الزيارة'; end if;
+  if not (extract(dow from _d)::int = any(s.days)) then return 'هذا اليوم ليس من ��يا�� الزيارة'; end if;
   if exists(select 1 from gv_closures c where c.school_id=_school and c.on_date=_d) then return 'المدرسة مغلقة في هذا اليوم'; end if;
   if _t < s.start_time or _t + make_interval(mins => s.slot_minutes) > s.end_time
      or (extract(epoch from (_t - s.start_time))/60)::int % s.slot_minutes <> 0 then return 'الوقت خارج خانات الزيارة'; end if;

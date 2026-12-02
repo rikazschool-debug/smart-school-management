@@ -55,7 +55,7 @@ try {
   const x2 = await owner2.c.rpc("mt_list", { _org: org, _f: {} });
   const x3 = await owner2.c.rpc("pc_custody_save_approve", { _org: org, _school: A, _school_ids: [A], _holder: off.id, _purpose: "من خارج المؤسسة", _amount: 50, _due: DUE, _key: crypto.randomUUID() });
   check("3 another org's owner cannot read or write this org (isolation)", (!!x1.error || !(x1.data as any)?.rows?.length) && (!!x2.error || !(x2.data as any)?.rows?.length) && !!x3.error, [x1.error, x2.error, x3.error]);
-  await admin.from("org_sections").upsert([{ org_id: org, section: "finance", enabled: false, reason: "اختبار" }, { org_id: org, section: "operations", enabled: false, reason: "اختب��ر" }]);
+  await admin.from("org_sections").upsert([{ org_id: org, section: "finance", enabled: false, reason: "اختبار" }, { org_id: org, section: "operations", enabled: false, reason: "اختبار" }]);
   const s1 = await owner.c.rpc("pc_custody_save_approve", { _org: org, _school: A, _school_ids: [A], _holder: off.id, _purpose: "أثناء التعليق", _amount: 50, _due: DUE, _key: crypto.randomUUID() });
   const s2 = await owner.c.rpc("mt_create", { _school: A, _kind: "school", _data: { title: "عطل", description: "وصف العطل", category_id: null, place: "فصل" }, _key: null });
   check("4 platform suspension binds the owner too (finance + operations)", !!s1.error && !!s2.error, [s1.error?.message, s2.error?.message]);

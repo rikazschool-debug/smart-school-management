@@ -205,7 +205,7 @@ begin
       fac := least(days, den)::numeric / den;
       notes := notes || jsonb_build_array('احتساب جزئي وفق سياسة معتمدة (الإصدار '||p_pro.version||'): '||least(days,den)||' من '||den||' يوم');
     elsif partial and p_pro.status = 'not_applicable' then
-      notes := notes || jsonb_build_array('شهر جزئي ('||days||' يوم): السياسة المعتمدة لا تطبق اح��سابًا جزئيًا (الإصدار '||p_pro.version||')');
+      notes := notes || jsonb_build_array('شهر جزئي ('||days||' يوم): السياسة المعتمدة لا تطبق احتسابًا جزئيًا (الإصدار '||p_pro.version||')');
     end if;
     for l in select * from jsonb_array_elements(coalesce(v.data->'comp','[]')) loop
       if l->>'period' = 'monthly' then

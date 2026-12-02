@@ -59,7 +59,7 @@ Status: implemented + server-tested + browser-tested (contracts page). Not publi
 
 ## Resume point (next in order)
 1. Track A: Excel import browser journey (desktop/phone, roles) — not started.
-2. P3 documents & letters center (hr_documents/versions/requirements, letter templates + immutable issued letters, request���review→issue) — not started.
+2. P3 documents & letters center (hr_documents/versions/requirements, letter templates + immutable issued letters, request→review→issue) — not started.
 3. «خدماتي الوظيفية» self-service hub (rename/extend my-employment) — not started.
 4. P4 work/leave policies, balance ledger, leave requests (employee→manager→HR), teacher absence link to substitutions, vice view — not started.
 
@@ -110,7 +110,7 @@ Status: implemented · server-tested · not browser-tested · NOT published.
 ## Track A closure: Excel import browser journey — 2026-11-05
 Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT published.
 - Browser (separate from server): scripts/hr-import-journey.py 17/17 with hr-browser-fixture (synthetic XLSX): template download; upload + Arabic header auto-mapping; Arabic names; missing name / unknown school / in-file duplicate / impossible date flagged in preview; first save request dropped by the network + double click → each valid row saved exactly once (DB-checked); leading zeros kept in ID and phone; dd/mm/yyyy parsed; results report downloads; re-import marks rows existing; employee-no/ID conflict flagged; branch-A officer on phone: branch-B row refused, ID column visible with sensitive perm, no page overflow; principal: no button, direct ?imp=1 shows nothing. Fixture torn down.
-- Defect found & fixed: impossible calendar dates (e.g. 2026-13-45, 31 Feb) were accepted by the preview; now rejected as «تاريخ … غير صحيح».
+- Defect found & fixed: impossible calendar dates (e.g. 2026-13-45, 31 Feb) were accepted by the preview; now rejected as «تاريخ … غير ��حيح».
 - Server: hr-import-e2e 11/11 rerun.
 - Not covered in browser: a user with create but without sensitive (covered by server test only).
 

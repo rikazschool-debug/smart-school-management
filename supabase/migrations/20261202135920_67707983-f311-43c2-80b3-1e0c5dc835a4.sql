@@ -92,7 +92,7 @@ begin
   if t.id is null then raise exception 'الحوالة غير موجودة'; end if;
   perform _sf_guard(t.school_id,'approve');
   if t.status='approved' and _approve then return t.collection_id; end if;
-  if t.status<>'pending' then raise exception 'تم البت في الحوالة مسبقًا'; end if;
+  if t.status<>'pending' then raise exception 'تم البت في الحو��لة مسبقًا'; end if;
   cid := t.collection_id;
   if _approve then
     if cid is null then

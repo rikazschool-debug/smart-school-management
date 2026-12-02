@@ -6,7 +6,7 @@ declare
   knd text; ttl text; dsc text; pri text; mc mt_categories; ms mt_categories; bb mt_buses; odo int; pl jsonb;
 begin
   if _op = 'cancel' then
-    if _res not in ('payment_requests', 'inbox_requests') then return _api_err(405, 'operation_not_supported', 'الإل��اء غير مدعوم لهذا المورد'); end if;
+    if _res not in ('payment_requests', 'inbox_requests') then return _api_err(405, 'operation_not_supported', 'الإلغاء غير مدعوم لهذا المورد'); end if;
     update api_inbox set status = 'cancelled', reason = 'ألغاه النظام المرسل', decided_at = now()
     where id = _id and key_id = k.id and status = 'pending'
       and ((_res = 'payment_requests' and resource = 'payments') or (_res = 'inbox_requests' and resource in ('building_maintenance', 'bus_maintenance', 'support_tickets')))
