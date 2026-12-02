@@ -50,7 +50,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; begin
     if not exists(select 1 from support_new_assignees(_school, null) c where c.user_id=_assignee)
       or (_dept is not null and not exists(select 1 from memberships m left join teachers tt on tt.user_id=m.user_id and tt.school_id=m.school_id
             where m.user_id=_assignee and m.school_id=_school and m.is_active and coalesce(m.department_id, tt.department_id)=_dept)) then
-      raise exception 'لا يمكن الإسناد لهذا الموظف (خارج الفرع المختار أو غير نشط)'; end if;
+      raise exception 'لا يمكن الإسناد لهذا الموظف (خارج الفرع المختار أو غي�� نشط)'; end if;
   end if;
   for f in select x.* from files x where x.id = any(coalesce(_files,'{}')) loop
     if f.uploaded_by is distinct from auth.uid() or f.source_type<>'support_pending' or f.school_id<>_school then raise exception 'مرفق غير صالح'; end if;

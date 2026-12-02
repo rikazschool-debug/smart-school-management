@@ -36,7 +36,7 @@ async function signed(src: string, secret: string, body: unknown, o: { ts?: numb
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), off = await user("off");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة موقع", _school_name: "��ناديل الشرق" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة موقع", _school_name: "قناديل الشرق" }); orgs.push(org);
   const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة ثانية", _school_name: "فرع س" }); orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);

@@ -19,7 +19,7 @@ export function validateSupervisionFile(bytes: Uint8Array, mime: string, name: s
     for (let i = 0; i + 46 <= bytes.length; i++) if (matches(i, [80,75,1,2])) {
       const view = new DataView(bytes.buffer, bytes.byteOffset + i, 46);
       expanded += view.getUint32(24, true);
-      if (expanded > 30 * 1024 * 1024 || (view.getUint16(8, true) & 1)) throw Error("مستند مضغوط كبير أو مشفر غير مدعوم");
+      if (expanded > 30 * 1024 * 1024 || (view.getUint16(8, true) & 1)) throw Error("��ستند مضغوط كبير أو مشفر غير مدعوم");
     }
     if (!expanded) throw Error("بنية المستند غير صالحة");
     const entries = unzipSync(bytes);

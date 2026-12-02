@@ -280,7 +280,7 @@ begin
     nxt := 'submitted';
   elsif _action in ('approve','reject','return') then
     if c.status <> 'submitted' then raise exception 'العهدة ليست بانتظار القرار'; end if;
-    if me in (c.holder_id, c.created_by) then raise exception 'لا يمكنك البت في عهدة أنت مستلمها أو مقدّمها؛ تبقى بانتظار معتمد آخر'; end if;
+    if me in (c.holder_id, c.created_by) then raise exception 'لا يمكنك البت في عهدة أنت مستلمها أو مقدّمها؛ تبقى بانتظار م��تمد آخر'; end if;
     if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action = 'approve' then
       lim := _pc_limit(c.org_id, me);

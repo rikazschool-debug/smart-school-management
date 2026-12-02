@@ -28,7 +28,7 @@ async def main():
         # ---------- owner, desktop
         ctx, p, errs = await login(br, "owner")
         await goto(p, "/app/teachers")
-        await p.get_by_role("button", name=re.compile("أحمد محمد العتي��ي")).first.wait_for(timeout=20000)
+        await p.get_by_role("button", name=re.compile("أحمد محمد العتيبي")).first.wait_for(timeout=20000)
         rows = await p.locator("tbody tr").count()
         check("owner: first page shows 25 of 30", rows == 25, rows)
         # open card, add note, assign tag

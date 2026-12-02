@@ -1,5 +1,5 @@
 // ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
-// ال��ربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
+// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
@@ -513,7 +513,7 @@ const ar: Dict = {
   "hr.doc.docType": "نوع المستند",
   "hr.doc.empUpload": "يرفعه الموظف",
   "hr.doc.employeeLbl": "الموظف",
-  "hr.doc.emptyTitle": "لا توجد مستندات مطابقة",
+  "hr.doc.emptyTitle": "لا توجد مستندات مطابق��",
   "hr.doc.ev.download": "فتح الملف",
   "hr.doc.ev.review:accept": "قبول",
   "hr.doc.ev.review:reject": "رفض",
@@ -740,7 +740,7 @@ const ar: Dict = {
   "hr.home.nidUsed": "رقم الهوية مسجل لموظف آخر في المؤسسة — ",
   "hr.home.noAcc": "بلا حساب دخول",
   "hr.home.noAccNoId": "بلا حساب (لا توجد هوية)",
-  "hr.home.noIdWarn": "نوع الهوية «لا يوجد»: لا يمكن إنشاء حساب دخول الآن، ويُحفظ ملف الموظف بل�� حساب.",
+  "hr.home.noIdWarn": "نوع الهوية «لا يوجد»: لا يمكن إنشاء حساب دخول الآن، ويُحفظ ملف الموظف بلا حساب.",
   "hr.home.noOk": "الرقم الوظيفي غير مكرر.",
   "hr.home.noPerm": "غير مصرح",
   "hr.home.noUsed": "الرقم الوظيفي مستخدم لموظف آخر — ",
@@ -953,7 +953,7 @@ const ar: Dict = {
   "hr.lt.downloaded": "نُزّل الخطاب ({n} صفحة)",
   "hr.lt.empRequests": "يطلبه الموظف",
   "hr.lt.employeeLbl": "الموظف",
-  "hr.lt.emptyHint": "تظهر هنا طلبات الموظفين والخطابات الصادرة ضمن نطاقك.",
+  "hr.lt.emptyHint": "تظهر هنا طلبات الموظفين والخطابات الصادرة ضمن ن��اقك.",
   "hr.lt.emptyTitle": "لا توجد خطابات",
   "hr.lt.ev.cancel": "إلغاء",
   "hr.lt.ev.issue": "إصدار",
