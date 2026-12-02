@@ -4,7 +4,7 @@
 
 ## فصل البيئتين
 
-| الإعداد | Lovable / قا��دة الاختبار | VPS |
+| الإعداد | Lovable / قاعدة الاختبار | VPS |
 | --- | --- | --- |
 | البناء | vite.config.ts وbuild الحاليان دون تعديل | نفس الإعداد؛ Docker يحدد NITRO_PRESET=node-server |
 | المتصفح | متغيرات مشروع المعاينة الحالية | VITE_SUPABASE_URL=https://api.kalmalki.com، ومفتاح anon الخاص بنفس VPS وقت البناء |

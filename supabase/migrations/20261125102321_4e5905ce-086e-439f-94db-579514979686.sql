@@ -131,7 +131,7 @@ begin
   if rsch is not null then
     _sch := array(select x from unnest(_sch) x where x = any(rsch)); _all := false;
   end if;
-  if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد متاح فقط لمفاتيح جميع المدارس'); end if;
+  if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد متاح فق�� لمفاتيح جميع المدارس'); end if;
   if _q ? 'school_id' then
     vs := _api_uuid(_q->>'school_id');
     if vs is null or not vs = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;

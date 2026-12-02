@@ -50,7 +50,7 @@ const id = (n: number) => `1${sfx}0${n}`.slice(0, 10);
 const ph = (n: number) => `05${sfx}${n}`.slice(0, 10);
 // ministry-like report: titles, labels, two-line header, English duplicate lines, one sheet per section
 function sheet(grade: string, fasl: string, people: [string, string, string][]) {
-  const aoa: any[][] = []; aoa[1] = [null, null, "المملكة العربية السعودية"]; aoa[6] = [null, null, null, grade, null, ":", null, "الصف"];
+  const aoa: any[][] = []; aoa[1] = [null, null, "المملكة العربية ال��عودية"]; aoa[6] = [null, null, null, grade, null, ":", null, "الصف"];
   aoa[14] = [null, null, fasl, null, null, ":", null, "الفصل"]; aoa[21] = [null, null, null, "كشف بيانات الطلاب"];
   aoa[24] = ["ملاحظات", "بيانات القيد", "تاريخ الميلاد", "بيانات الهوية", null, "اسم الطالب", "م"];
   aoa[25] = [null, "حالة القيد", "Date of birth", "رقمها", "نوعها", "Student's Name", null];
