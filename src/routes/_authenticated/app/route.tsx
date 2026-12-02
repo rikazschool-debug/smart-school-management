@@ -133,7 +133,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
 for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty(e, "label", { get: () => tl(raw), enumerable: true }); }
 
 /** Procurement sub-sections shown under its menu entry (the page re-checks each tab). */
-const PC_SUB = [["summary", "ملخص العهد والمشتريات"], ["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["needs", "طلبات الاحتياج"], ["requests", "طلبات الصرف"], ["suppliers", "الموردون"], ["reports", "التقارير"], ["archive", "الأرشيف"], ["settings", "الإعدادات"]] as const;
+const PC_SUB = [["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["needs", "طلبات الاحتياج"], ["requests", "طلبات الصرف"], ["suppliers", "الموردون"], ["reports", "التقارير"], ["archive", "الأرشيف"], ["settings", "الإعدادات"]] as const;
 
 /** Admissions sub-sections; "settings" (website connection) only for org-level/settings holders — the page and RPCs re-check. */
 const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلبات ولي الأمر"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
@@ -481,7 +481,7 @@ function Shell() {
             </DropdownMenu>
           </div>
         </header>
-        <main className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 md:py-8 ${schoolAppearance ? "min-w-0 max-w-7xl lg:px-8" : "max-w-6xl"}`}>
+        <main className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 md:py-8 ${schoolAppearance ? "min-w-0 max-w-[min(96vw,1680px)] lg:px-8" : "max-w-[min(96vw,1560px)]"}`}>
           <PageMetaProvider value={meta}>
             {!branchOnly && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) && <WorkspaceYearSelect />}
             {headers === 0 && meta.exact && curKey !== "home" && curKey !== "school_home" && meta.label && <AutoHeader />}

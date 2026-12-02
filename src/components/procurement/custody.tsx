@@ -198,7 +198,7 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   if (!createSchools.length) return <EmptyState title={t("ws22.pc.custody.40")} hint={t("ws22.pc.custody.41")} />;
   return (
     <FormCard title={initial ? t("ws22.pc.custody.42", { ref: initial.ref }) : canOthers ? t("ws22.pc.custody.20") : t("ws22.pc.custody.43")} subtitle={ownerDirect ? t("ws22.pc.custody.44") : t("ws22.pc.custody.45")}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div><Label>{t("ws22.pc.custody.46")}</Label><select className={selectCls()} value={unit === "branch" ? school : unit} onChange={(e) => { const v = e.target.value; setHolder([]); if (v === "mt_bus" || v === "mt_school") setUnit(v); else { setUnit("branch"); setSchool(v); } }}>
           <optgroup label={t("ws22.pc.custody.47")}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>
           {canOthers && <optgroup label={t("ws22.pc.custody.48")}><option value="mt_bus">{t("ws22.mt.shared.2")}</option><option value="mt_school">{t("ws22.mt.shared.1")}</option></optgroup>}
@@ -206,7 +206,7 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
         {unit !== "branch" && <div><Label>{t("ws22.pc.custody.49")}</Label><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>}
         {!initial && <CustodyTypeSelect value={ctype} onChange={setCtype} />}
         <div><Label>{t("ws22.pc.custody.50")}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></div>
-        <div className="sm:col-span-2"><Label>{t("ws22.pc.archive.8")}</Label><Textarea value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={2} /></div>
+        <div className="sm:col-span-2 lg:col-span-3"><Label>{t("ws22.pc.archive.8")}</Label><Textarea value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={2} /></div>
         <div><Label>{t("ws22.pc.custody.19")}</Label>
           <div className="flex flex-wrap gap-2">
             <select aria-label={tl("طريقة التسوية")} className={selectCls("w-40")} value={dueMode} onChange={(e) => setPeriod(e.target.value as typeof dueMode)}>
