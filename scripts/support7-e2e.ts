@@ -63,7 +63,7 @@ check("19 principal default restored after removing the deny", (((await p1.rpc("
 // reassign back to t1
 await owner.rpc("support_action", { _ticket: T, _action: "assign", _rev: await rev(T), _value: id.t1 });
 await owner.rpc("support_reply", { _ticket: T, _body: "رد علني: نعمل على الإصلاح" });
-await owner.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "ملاحظة دا��لية سرية" });
+await owner.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "ملاحظة داخلية سرية" });
 
 // followers
 await admin.from("perm_overrides").delete().eq("org_id", org).eq("user_id", id.a1).eq("section", "support");

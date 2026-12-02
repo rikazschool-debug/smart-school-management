@@ -319,7 +319,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; why text; nid uuid; pname t
   select * into a from adm_duty_assignments where id=_id for update;
   if a.id is null then raise exception 'غير موجود'; end if;
   ro := _duty_roster_for(a.roster_id, null);
-  if ro.status <> 'published' then raise exception 'البديل للجدول المنشور؛ عدّل المسودة مباشرة'; end if;
+  if ro.status <> 'published' then raise exception 'البديل للجدول المنشور؛ عدّ�� المسودة مباشرة'; end if;
   if a.status <> 'assigned' then raise exception 'المناوبة لم تعد قائمة؛ أعد التحميل'; end if;
   if a.date < school_today() then raise exception 'لا يُعيّن بديل لتاريخ مضى'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب البديل'; end if;

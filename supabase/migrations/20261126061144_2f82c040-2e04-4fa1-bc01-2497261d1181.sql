@@ -559,7 +559,7 @@ end $function$;
 insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason) values
  ('rikaz-file-cleanup','الملفات','حذف الملفات غير المرتبطة من التخزين بعد مهلة','لا أحد (سجل file_cleanup_runs)','file_cleanup_config','keep','يحذف ملفات فعلية — الحذف ممنوع على المحرك'),
  ('rikaz-cleanup-monitor','الملفات','مراقبة صحة التنظيف وتنبيه المسؤول','مالك المنصة (cleanup_alerts)','file_cleanup_config','keep','يراقب وظيفة الحذف نفسها ويجب أن يبقى مستقلًا عنها'),
- ('rikaz-attendance-tick','الحضور والغياب','حصر الغياب التلقائي وإشعار أولياء الأمور','أولياء الأمور والإدارة','attendance_policies, att_daily_settings','keep','يكتب سجلات حضور رسمية — تحديث السجلات ليس من صلاحيات المحرك'),
+ ('rikaz-attendance-tick','الحضور والغياب','حصر الغياب التلقائي وإشعار أولياء الأمور','أولياء الأمور والإدارة','attendance_policies, att_daily_settings','keep','يكتب ��جلات حضور رسمية — تحديث السجلات ليس من صلاحيات المحرك'),
  ('rikaz-admin-reminders','الإدارة المدرسية','تذكير يومي بالمهام والمناوبات والاجتماعات','المكلَّفون والمنظمون','مدمجة في الدالة','candidate','إشعارات فقط ويمكن نقلها لقواعد adm.task.* بعد اعتمادك'),
  ('rikaz-pc-alerts','المشتريات والعهد','تنبيهات العهد والفواتير المتأخرة','حامل العهدة والمسؤولون','حدود pc_*','later','مرتبطة بأموال العهد — تُنقل فقط بعد اعتماد مالي'),
  ('rikaz-mt-alerts','الصيانة','تنبيهات بلاغات الصيانة المتأخرة والفحوص','مسؤولو الصيانة','صلاحيات maint_*','candidate','إشعارات فقط'),
@@ -569,7 +569,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعارات فقط'),
  ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
  ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسائل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
- ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حال��ت الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
+ ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
  ('rikaz-automation','مركز الأتمتة','العامل المركزي للمحرك','حسب القواعد المعتمدة','au_settings','engine','قفل تشغيل واحد يمنع ازدواج التنفيذ مع المهمة كل 15 دقيقة')
 on conflict (job) do update set section=excluded.section, purpose=excluded.purpose, recipients=excluded.recipients, settings=excluded.settings, manage=excluded.manage, reason=excluded.reason;
 

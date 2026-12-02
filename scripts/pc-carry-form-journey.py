@@ -66,7 +66,7 @@ async def main():
         chk("6 saved invoice keeps the value under form version 1","نموذج الإصدار 1" in te and "رقم أمر العمل: WO-55" in te, te[:200])
         # owner changes the field → v2
         await go(ow,"/app/procurement?tab=settings")
-        await ow.get_by_label("اسم الحقل").last.fill("رقم أمر الصيانة")
+        await ow.get_by_label("اسم الحقل").last.fill("��قم أمر الصيانة")
         await ow.get_by_role("button",name="نشر",exact=True).click(); await dialog_ok(ow,"تغيير اسم الحقل")
         await go(o,f"/app/procurement?tab=invoices&e={eid.group(1)}"); te2=await o.inner_text("main"); await o.screenshot(path=str(S/"9_invoice_after_v2.png"))
         chk("7 after v2 the earlier invoice still shows version 1 and its original label","نموذج الإصدار 1" in te2 and "رقم أمر العمل: WO-55" in te2 and "رقم أمر الصيانة" not in te2)

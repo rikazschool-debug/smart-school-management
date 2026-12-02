@@ -123,7 +123,7 @@ async def main():
         u = await login(br, "add")
         await u.goto(B + "/app/hr?emp=" + json.dumps(E["01013"]["id"])); await u.wait_for_timeout(4000)
         fp = await u.locator("body").inner_text()
-        check("21 no-sensitive user: IBAN/passport masked, intermediary/sponsor hidden", "SA0380000000608010167512" not in fp and "••••7512" in fp and "مؤسسة كفيل" not in fp and "وسي�� تجريبي" not in fp, fp[:1500])
+        check("21 no-sensitive user: IBAN/passport masked, intermediary/sponsor hidden", "SA0380000000608010167512" not in fp and "••••7512" in fp and "مؤسسة كفيل" not in fp and "وسيط تجريبي" not in fp, fp[:1500])
         await open_import(u, "employees-row4.xlsx")
         await u.locator("details summary", has_text="ربط الأعمدة").click(); await u.wait_for_timeout(500)
         t = await u.locator("body").inner_text()

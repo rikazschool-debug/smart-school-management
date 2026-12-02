@@ -128,7 +128,7 @@ export function parseDate(s: string): { v: string | null; err?: string; hijri?: 
   const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   const dt = new Date(iso + "T00:00:00Z");
   if (Number.isNaN(dt.getTime()) || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return { v: null, err: "تاريخ غير صالح" };
-  if (y < 1940 || dt.getTime() > Date.now()) return { v: null, err: "تاريخ خارج النطاق" };
+  if (y < 1940 || dt.getTime() > Date.now()) return { v: null, err: "تاريخ خارج الن��اق" };
   return { v: iso };
 }
 

@@ -22,7 +22,7 @@ describe("supervision missingFields (mirrors private._sv_missing)", () => {
   });
   it("conditional field becomes required only when its condition holds", () => {
     expect(missingFields(spec, { kind: "ب" })).toContain("السبب");
-    expect(missingFields(spec, { kind: "ب" })).not.toContain("الدليل");
+    expect(missingFields(spec, { kind: "ب" })).not.toContain("الدل��ل");
     expect(missingFields(spec, { kind: "أ" })).toContain("الدليل");
   });
   it("a goal needs indicator, baseline and target; an action needs owner, due and evidence", () => {

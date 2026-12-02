@@ -207,7 +207,7 @@ export const issueStudentPassword = createServerFn({ method: "POST" })
     if (!s) throw new Error("الطالب غير موجود");
     const { data: sc } = await context.supabase.from("schools").select("org_id").eq("id", s.school_id).maybeSingle();
     const { data: ok } = sc ? await context.supabase.rpc("is_org_owner" as never, { _org: (sc as { org_id: string }).org_id } as never) : { data: false };
-    if (!ok) throw new Error("إصدار كلمات المرور لمدير النظام فق��");
+    if (!ok) throw new Error("إصدار كلمات المرور لمدير النظام فقط");
     const nid = String(s.national_id ?? "").replace(/\D/g, "");
     if (!nid) throw new Error("رقم هوية الطالب مطلوب");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -303,7 +303,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
         const u = await supabaseAdmin.auth.admin.getUserById((login as { user_id: string }).user_id);
         const banned = u.data.user?.banned_until && new Date(u.data.user.banned_until) > new Date();
         const { data: st } = await supabaseAdmin.from("account_setup" as never).select("created_by").eq("user_id", (login as { user_id: string }).user_id).is("completed_at", null).maybeSingle();
-        if (!banned || (st as { created_by: string } | null)?.created_by !== context.userId) throw new Error("اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر");
+        if (!banned || (st as { created_by: string } | null)?.created_by !== context.userId) throw new Error("اسم ال��ستخدم مستخدم من قبل؛ اختر اسمًا آخر");
         const ub = await supabaseAdmin.auth.admin.updateUserById((login as { user_id: string }).user_id, { password: data.password!, ban_duration: "none" });
         if (ub.error) throw new Error("تعذّر إكمال الحساب؛ أعد المحاولة");
         return { userId: (login as { user_id: string }).user_id, created: true, resumed: true };
