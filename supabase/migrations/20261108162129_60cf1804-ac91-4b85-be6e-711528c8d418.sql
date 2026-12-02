@@ -62,7 +62,7 @@ begin
   perform pg_advisory_xact_lock(hashtext('hr_nid:'||n));
   c := hr_login_precheck(_org, n, ph);
   if jsonb_array_length(c) > 0 then raise exception 'CONFLICT:%', c::text; end if;
-  if exists(select 1 from memberships where user_id=_uid) then raise exception 'حساب الدخول مستخدم من قبل'; end if;
+  if exists(select 1 from memberships where user_id=_uid) then raise exception 'حساب الدخول مستخدم من قب��'; end if;
   insert into profiles(id, full_name) values (_uid, nm) on conflict (id) do update set full_name=excluded.full_name;
   insert into memberships(user_id, org_id, school_id, role, is_active) values (_uid, _org, sch, _base::app_role, true) returning id into mid;
   if _base = 'teacher' then

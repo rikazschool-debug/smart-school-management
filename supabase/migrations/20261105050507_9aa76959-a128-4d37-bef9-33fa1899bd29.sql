@@ -109,7 +109,7 @@ select jsonb_build_array(
   jsonb_build_object('key','contract_end','label','نهاية العقد'),
   jsonb_build_object('key','basic_salary','label','الراتب الأساسي','comp',true),
   jsonb_build_object('key','addressee','label','الجهة الموجه إليها'),
-  jsonb_build_object('key','purpose','label','الغرض'),
+  jsonb_build_object('key','purpose','label','��لغ��ض'),
   jsonb_build_object('key','today','label','تاريخ الإصدار'),
   jsonb_build_object('key','ref_no','label','الرقم المرجعي')) $$;
 grant execute on function public.hr_letter_vars() to authenticated;

@@ -337,7 +337,7 @@ create or replace function public.class_roster(_section uuid) returns table(stud
 language plpgsql stable security definer set search_path=public as $$
 declare s record; begin
   select * into s from sections where id=_section;
-  if s is null or not (_teaches_section(_section, auth.uid()) or can_manage_school(s.school_id)) then raise exception 'قائمة الفصل للمعلم المكلف أو الإدارة فقط'; end if;
+  if s is null or not (_teaches_section(_section, auth.uid()) or can_manage_school(s.school_id)) then raise exception 'قائ��ة الفصل للمعلم المكلف أو الإدارة فقط'; end if;
   return query
     select st.id, st.full_name, st.user_id is not null, _student_ok(st.id, auth.uid()), c.id,
       coalesce((select count(*) from messages x join conversation_members m on m.conversation_id=c.id and m.user_id=auth.uid() and m.left_at is null

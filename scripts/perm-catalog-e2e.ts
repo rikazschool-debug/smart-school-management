@@ -25,7 +25,7 @@ const KNOWN_GAP = new Set(["people.tags_manage/branch"]);
 let org = "";
 try {
   const owner = await user("owner"), t = await user("teacher");
-  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة فحص الشجرة", _school_name: "فرع أ" })).data;
+  org = (await owner.c.rpc("create_organization", { _org_name: "م��سسة فحص الشجرة", _school_name: "فرع أ" })).data;
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   await admin.from("memberships").insert({ user_id: t.id, org_id: org, school_id: A, role: "teacher" });
 

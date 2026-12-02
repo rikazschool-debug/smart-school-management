@@ -569,7 +569,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعارات فقط'),
  ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
  ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسائل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
- ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وت��غيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
+ ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
  ('rikaz-automation','مركز الأتمتة','العامل المركزي للمحرك','حسب القواعد المعتمدة','au_settings','engine','قفل تشغيل واحد يمنع ازدواج التنفيذ مع المهمة كل 15 دقيقة')
 on conflict (job) do update set section=excluded.section, purpose=excluded.purpose, recipients=excluded.recipients, settings=excluded.settings, manage=excluded.manage, reason=excluded.reason;
 
@@ -652,7 +652,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('gifted.nomination','school','المدرسة','uuid',null,'gt_nominations.school_id'),
  ('hr.asset.unreturned','days_open','أيام منذ التسليم','number',null,'hr_asset_custodies.handed_at'),
  ('hr.asset.unreturned','reason','السبب','status','{employee_ended,not_acknowledged}','hr_employees.status / ack_at'),
- ('hr.asset.unreturned','acknowledged','أقر الموظف بالاستلام','bool',null,'hr_asset_custodies.ack_at'),
+ ('hr.asset.unreturned','acknowledged','أقر الموظف بال��ستلام','bool',null,'hr_asset_custodies.ack_at'),
  ('hr.asset.unreturned','school','المدرسة','uuid',null,'hr_assets.school_id'),
  ('hr.performance.due','days_left','الأيام المتبقية لنهاية الدورة','number',null,'hr_pf_cycles.period_end'),
  ('hr.performance.due','status','حالة التقييم','status','{assigned,returned}','hr_pf_reviews.status'),

@@ -75,7 +75,7 @@ try {
   check("active: hr_me reports self_active and no HR caps", (await pr.c.rpc("hr_me", { _org: org })).data?.self_active === true && (await pr.c.rpc("hr_me", { _org: org })).data?.caps?.view === false);
   check("principal cannot edit own file", has(await pr.c.rpc("hr_employee_save", { _org: org, _id: PR, _p: { full_name: "تعديل" } }), "") && !!(await pr.c.rpc("hr_employee_save", { _org: org, _id: PR, _p: { full_name: "تعديل" } })).error);
   const nt = (await admin.from("notifications").select("title").eq("user_id", pr.id)).data!.map((x: any) => x.title);
-  check("principal notified of activation", nt.includes("فُعّل ملفك الوظيفي"), nt);
+  check("principal notified of activation", nt.includes("فُعّل ملفك ا��وظيفي"), nt);
 
   // suspend
   check("suspend needs reason", has(await hr.c.rpc("hr_self_access_set", { _emp: PR, _active: false }), "سبب"));

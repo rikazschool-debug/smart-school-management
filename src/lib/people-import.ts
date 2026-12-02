@@ -293,7 +293,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if (!(v["full_name"] ?? "").trim()) e.push("اسم ولي الأمر مطلوب");
     if (!isNationalId(nid)) e.push("هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2");
     if (!ph) e.push("الجوال المعتمد غير صالح (05XXXXXXXX)");
-    if (!rel) e.push("صلة القرابة: أب / أم / أخ / أخت / أخر��");
+    if (!rel) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");
     if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرقام");
     if (scs === "") e.push("رقم C‑Smart غير صالح");
     if (!snid && !scs) e.push("أدخل هوية الابن أو رقمه في C‑Smart");

@@ -28,7 +28,7 @@ def inspect(path):
     return wb, ws, heads, data, ws.cell(2, 2).number_format
 async def run_import(page, path):
     await page.set_input_files("input[aria-label='ملف الاستيراد']", str(path))
-    await page.get_by_text("المعاينة:").wait_for(timeout=20000)
+    await page.get_by_text("المعاين��:").wait_for(timeout=20000)
     t = await page.locator("[role=dialog]").inner_text(); i = t.find("المعاينة:"); return t[i:] if i >= 0 else t
 async def main():
     async with async_playwright() as p:

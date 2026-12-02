@@ -38,7 +38,7 @@ begin
   if _level not in ('closed','view','edit') then raise exception 'مستوى غير صالح'; end if;
   if not exists(select 1 from memberships where user_id=_user and org_id=o) then raise exception 'المستخدم ليس من هذه المجموعة'; end if;
   foreach yid in array coalesce(_years,'{}') loop
-    if not exists(select 1 from academic_years where id=yid and school_id=_school) then raise exception 'الع��م لا يتبع هذه المدرسة'; end if;
+    if not exists(select 1 from academic_years where id=yid and school_id=_school) then raise exception 'العام لا يتبع هذه المدرسة'; end if;
     select case when not allow then 'closed' when can_edit then 'edit' else 'view' end into prev from year_access where year_id=yid and user_id=_user;
     if _level = 'closed' then
       delete from year_access where year_id=yid and user_id=_user;
