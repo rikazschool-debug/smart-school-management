@@ -87,7 +87,7 @@ DECLARE ids uuid[]; m text:=coalesce(_p->>'mode','individual'); st text:=coalesc
   d date:=nullif(_p->>'session_date','')::date; tm time:=nullif(_p->>'start_time','')::time; g int:=nullif(_p->>'goal_index','')::int;
   gid uuid; r edu_records; sch uuid; cid uuid; per jsonb; sid uuid; out uuid[]:='{}'; rs text; BEGIN
   SELECT array_agg(DISTINCT x::uuid) INTO ids FROM jsonb_array_elements_text(coalesce(_p->'case_ids','[]')) x;
-  IF m NOT IN ('individual','group') OR st NOT IN ('planned','done') THEN RAISE EXCEPTION 'نوع الجلسة غير صالح'; END IF;
+  IF m NOT IN ('individual','group') OR st NOT IN ('planned','done') THEN RAISE EXCEPTION 'نوع الجلسة غ��ر صالح'; END IF;
   IF ids IS NULL THEN RAISE EXCEPTION 'اختر الحالة'; END IF;
   IF m='individual' AND cardinality(ids)<>1 THEN RAISE EXCEPTION 'الجلسة الفردية لحالة واحدة'; END IF;
   IF m='group' AND cardinality(ids) NOT BETWEEN 2 AND 30 THEN RAISE EXCEPTION 'الجلسة الجماعية تحتاج حالتين إلى 30 حالة'; END IF;

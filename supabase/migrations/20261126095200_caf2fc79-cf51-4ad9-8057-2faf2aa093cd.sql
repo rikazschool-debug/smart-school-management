@@ -206,7 +206,7 @@ UPDATE public.au_sources SET covered_by = CASE key
   WHEN 'api:org_summary' THEN 'au_query (aggregates)'
   ELSE 'au_lookup (قائمة اختيار)' END
  WHERE status='covered';
-UPDATE public.au_sources SET status='deferred', reason='مؤجل لمرحلة التقارير (D)' WHERE key='api:reports';
+UPDATE public.au_sources SET status='deferred', reason='مؤجل ل��رحلة التقارير (D)' WHERE key='api:reports';
 
 INSERT INTO public.au_sources(key, api_key, event_code, menu, sub, label, service, perm_sections, area, relations, aggs, params, excluded, status, reason, batch, max_rows)
 VALUES

@@ -25,7 +25,7 @@ const L = ["# مصفوفة تغطية الأتمتة — الحالة الفعل
   "هذا الملف يصف الحالة الفعلية المسجلة، وليس اقتراح المرحلة A. «مختَبَر» تخص مصدر البيانات؛ لا تعني جاهزية كل إجراء أو قناة، ولا اكتمال المرحلة E. راجع تقرير المرحلة E للفجوات والأدلة.", "",
   `- دليل التكاملات: ${catalog.length} موردًا، في ${groups.size} قسمًا؛ لكل مورد تصنيف واحد.`,
   `- مصادر الأتمتة: ${sources.length}؛ المختبرة ${count(sources, "tested")}، المغطاة ${count(sources, "covered")}، المستبعدة ${count(sources, "excluded")}، تحتاج خدمة ${count(sources, "needs_service")}، المؤجلة ${count(sources, "deferred")}.`,
-  `- الأحداث: ${events.length}؛ المربوطة/المختبرة ${events.filter((e) => ["wired", "tested"].includes(e.status)).length}، المغلقة ${count(events, "blocked")}.`,
+  `- الأحداث: ${events.length}؛ المربوطة/المختبرة ${events.filter((e) => ["wired", "tested"].includes(e.status)).length}، المغلق�� ${count(events, "blocked")}.`,
   `- الإجراءات ${actions.length}؛ الجاهزة في السجل ${actions.filter((x) => x.readiness === "ready").length}؛ واتساب رغم جاهزية محوّله يظل محاكاة فقط.`,
   `- المستلمون ${recipients.length}، المتاحون ${recipients.filter((r) => r.available).length}. الوظائف المسجلة ${jobs.length} (13 قائمة + العامل المركزي السابق؛ لم تتغير مواعيدها في E).`, "",
   "## تصنيف موارد دليل التكاملات حسب القسم", "", "| القسم | الموارد | مربوط ومختبر | مغطى | مستبعد | غير مكتمل |", "|---|---|---|---|---|---|"];
@@ -33,7 +33,7 @@ for (const [menu, rows] of groups) {
   const ss = rows.map((c) => byApi.get(c.key));
   L.push(`| ${menu} | ${rows.length} | ${count(ss, "tested")} | ${count(ss, "covered")} | ${count(ss, "excluded")} | ${ss.filter((s) => !["tested", "covered", "excluded"].includes(s.status)).length} |`);
 }
-L.push("", "## التفصيل لكل مورد — بلا تداخل", "", "| القسم | المو��د | المفتاح | الحالة الفعلية | مصدر الأتمتة / المغطّي | الخدمة / السبب |", "|---|---|---|---|---|---|");
+L.push("", "## التفصيل لكل مورد — بلا تداخل", "", "| القسم | المورد | المفتاح | الحالة الفعلية | مصدر الأتمتة / المغطّي | الخدمة / السبب |", "|---|---|---|---|---|---|");
 for (const c of catalog) { const s = byApi.get(c.key); L.push(`| ${c.menu} | ${txt(c.label)} | \`${c.key}\` | ${state[s.status] ?? txt(s.status)} | ${txt(s.covered_by ?? s.event_code)} | ${txt(s.reason ?? s.service)} |`); }
 L.push("", "## المصادر الداخلية غير المصنفة كمورد API مستقل", "", "| المصدر | الحدث | الحالة | السبب / الخدمة |", "|---|---|---|---|");
 for (const s of sources.filter((s) => !String(s.key).startsWith("api:"))) L.push(`| ${txt(s.label)} | ${txt(s.event_code ?? s.key)} | ${state[s.status] ?? txt(s.status)} | ${txt(s.reason ?? s.service)} |`);

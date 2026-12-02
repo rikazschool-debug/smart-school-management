@@ -80,7 +80,7 @@ begin
   if tg_op='UPDATE' then raise exception 'نسخ القوالب لا تُعدل'; end if;
   if current_setting('rikaz.hr_purge', true) is not null and current_setting('rikaz.hr_purge', true) <> '' then return old; end if;
   if not exists(select 1 from hr_letter_templates t where t.id=old.template_id) then return old; end if;
-  raise exception 'نسخ القوالب لا تُحذف';
+  raise exception '��سخ القوالب لا تُحذف';
 end $$;
 create trigger hr_ltv_guard before update or delete on public.hr_letter_template_versions for each row execute function public._hr_ltv_guard();
 
@@ -327,7 +327,7 @@ begin
   select * into e from hr_employees where id=l.employee_id; select * into t from hr_letter_templates where id=l.template_id;
   if e.user_id = auth.uid() then raise exception 'لا يصدر الموظف خطابًا لنفسه'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-  if l.status = 'issued' then raise exception 'صدر هذا الخطاب ساب��ًا'; end if;
+  if l.status = 'issued' then raise exception 'صدر هذا الخطاب سابقًا'; end if;
   if t.needs_review and l.status <> 'approved' then raise exception 'يحتاج هذا النوع مراجعة واعتمادًا قبل الإصدار'; end if;
   if not t.needs_review and l.status not in ('requested','approved') then raise exception 'لا يمكن إصدار الطلب في حالته الحالية'; end if;
   if l.has_comp and not _hr_l_ok(l.employee_id,'comp') then raise exception 'الخطاب يتضمن الراتب ويحتاج صلاحيته'; end if;

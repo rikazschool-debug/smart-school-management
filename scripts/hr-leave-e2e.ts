@@ -49,7 +49,7 @@ try {
   await owner.c.rpc("hr_leave_workdays_save", { _org: org, _days: [0, 1, 2, 3, 4] });
   const P1 = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: pol }); check("owner saves dated policy", !P1.error, P1.error);
 
-  const noBal = await emp.c.rpc("hr_leave_request", { _org: org, _type: TY, _from: "2026-11-15", _to: "2026-11-19", _note: null }); check("no balance granted yet → refused", has(noBal, "الرصيد غير ��افٍ"), noBal.error);
+  const noBal = await emp.c.rpc("hr_leave_request", { _org: org, _type: TY, _from: "2026-11-15", _to: "2026-11-19", _note: null }); check("no balance granted yet → refused", has(noBal, "الرصيد غير كافٍ"), noBal.error);
   const gNo = await hr.c.rpc("hr_leave_grant", { _org: org, _type: TY, _year: 2026, _school: null }); check("grant needs balances permission", has(gNo, "غير مصرح"), gNo.error);
   const g1 = await bal.c.rpc("hr_leave_grant", { _org: org, _type: TY, _year: 2026, _school: null });
   const g2 = await bal.c.rpc("hr_leave_grant", { _org: org, _type: TY, _year: 2026, _school: null });

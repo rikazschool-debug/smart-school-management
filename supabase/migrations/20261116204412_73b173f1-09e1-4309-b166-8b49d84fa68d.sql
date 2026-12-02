@@ -75,7 +75,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
   {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
- 'التعلم وال��طبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
+ 'التعلم والتطبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
 ('action_close','متابعة الإجراء وإغلاقه','متابعة إجراء حتى إغلاقه بشاهد','action',false,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الإجراء","fields":[{"key":"action","label":"الإجراء","type":"text","required":true},{"key":"owner","label":"المسؤول","type":"text","required":true},{"key":"due","label":"الموعد","type":"date","required":true},{"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز"]},{"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}}]}]}',
@@ -83,7 +83,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموعد','إجراء مغلق'),
 ('outcomes_analysis','تحليل نواتج التعلم','تحليل نتائج من مصدر محدد دون دمج الداخلي بالرسمي','analysis',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
-  {"title":"المصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
+  {"title":"��لمصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
   {"title":"التحليل","fields":[{"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},{"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير","view":"المعلمون المعنيون","export":"المدير"}',
  'الداخلي منفصل عن الرسمي ولا تتغير أي درجة','تقرير تحليل'),

@@ -166,7 +166,7 @@ const COLS = {
   advance: [["employee_no", "الرقم الوظيفي"], ["amount", "مبلغ السلفة الأصلي"], ["remaining", "المتبقي"], ["installment_amount", "قيمة القسط"], ["start_month", "شهر بداية الاستقطاع (YYYY-MM)"]],
 } as const;
 const B_STATUS: Record<string, string> = lz({ draft: "p10.100", approved: "p10.101", cancelled: "p10.102" });
-const num = (v: unknown) => typeof v === "number" ? v : String(v ?? "").replace(/[٠-٩]/g, (d) => String("٠��٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[,\s]/g, "");
+const num = (v: unknown) => typeof v === "number" ? v : String(v ?? "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[,\s]/g, "");
 
 export function OpeningBalances({ org, kind }: { org: string; kind: "leave" | "advance" }) {
   const tr = useTr();

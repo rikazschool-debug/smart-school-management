@@ -163,7 +163,7 @@ begin
            {"s":"etec","use":"مجال نواتج التعلم في معايير التقويم المدرسي","limits":"استرشادي؛ لا يمثل نتائج رسمية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المصدر","fields":[
-      {"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"],"help":"لا تُدمج نتائج داخلية مع رسمية في تحليل واحد."},
+      {"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"],"help":"لا تُدمج نتائج د��خلية مع رسمية في تحليل واحد."},
       {"key":"source_name","label":"اسم المصدر","type":"text","required":true},
       {"key":"period","label":"الفترة","type":"text","required":true},
       {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},

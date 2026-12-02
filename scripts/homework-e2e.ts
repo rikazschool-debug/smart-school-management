@@ -110,7 +110,7 @@ try {
   check("5a criterion above its limit rejected", !!over.error);
   const supG = await pr.c.rpc("grade_submission", { _sub: sub1, _score: null, _criteria: [5, 3], _feedback: "", _final: true, _rev: null });
   check("5b principal cannot grade", !!supG.error);
-  const g1r = await t1.c.rpc("grade_submission", { _sub: sub1, _score: null, _criteria: [5, 3], _feedback: "جيد", _final: true, _rev: null });
+  const g1r = await t1.c.rpc("grade_submission", { _sub: sub1, _score: null, _criteria: [5, 3], _feedback: "جي��", _final: true, _rev: null });
   const stale = await t1.c.rpc("grade_submission", { _sub: sub1, _score: null, _criteria: [6, 3], _feedback: "x", _final: true, _rev: 0 });
   check("5c grade saved = 8; stale second session rejected", !g1r.error && !!stale.error && (await admin.from("homework_grades").select("score").eq("submission_id", sub1).single()).data!.score == 8, [g1r.error, stale.data]);
   const pubR = await t1.c.rpc("publish_results", { _hw: hw, _subs: null });

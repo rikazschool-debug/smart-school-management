@@ -59,7 +59,7 @@ begin
   else
     update pc_requests set status='awaiting_assignment', assigned_to=null, assigned_at=null, rev=rev+1, updated_at=now() where id=_id;
     perform _pc_need_notify_owners(r.org_id, r.school_id,
-      case when coalesce(array_length(offs,1),0) = 0 then 'طلب احتياج بانتظار الإسناد: لا يوجد مسؤول مشتريات مخوّل للفرع' else 'طلب احتياج بانتظار الإسناد' end,
+      case when coalesce(array_length(offs,1),0) = 0 then 'طلب احتياج بانتظار ا��إسناد: لا يوجد مسؤول مشتريات مخوّل للفرع' else 'طلب احتياج بانتظار الإسناد' end,
       r.ref || ' — ' || (select name from schools where id=r.school_id), 'pc-need-wait:' || _id || ':' || r.rev);
     foreach u in array offs loop
       perform _pc_notify(u, r.school_id, 'طلب احتياج متاح للاستلام', r.ref || ' — ' || r.purpose, 'pc-need-av:' || _id || ':' || u);

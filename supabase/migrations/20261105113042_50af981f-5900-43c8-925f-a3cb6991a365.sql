@@ -138,7 +138,7 @@ begin
   if cat not in ('general','bonus','penalty','promotion','comp_change','overtime','settlement') then raise exception 'نوع القرار غير معروف'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
-  if cat = 'penalty' and it.kind <> 'deduction' then raise exception 'الجزاء يُسجل على بند استقطاع'; end if;
+  if cat = 'penalty' and it.kind <> 'deduction' then raise exception 'الجز��ء يُسجل على بند استقطاع'; end if;
   if cat in ('bonus','overtime','promotion') and it.kind <> 'earning' then raise exception 'هذا النوع يُسجل على بند استحقاق'; end if;
   if cat = 'overtime' then
     hrs := round(nullif(_p->>'hours','')::numeric, 2);
@@ -190,7 +190,7 @@ begin
     else v := null; end if;
     if c.id is null or v.id is null then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded','لا يوجد عقد ساري مقبول في هذا الشهر',
-        jsonb_build_object('kind','no_contract','reason','لا يوجد عقد ساري مقب��ل','effect','لا يُحتسب له مستحق في هذا المسير حتى يُعتمد عقده'));
+        jsonb_build_object('kind','no_contract','reason','لا يوجد عقد ساري مقبول','effect','لا يُحتسب له مستحق في هذا المسير حتى يُعتمد عقده'));
       n_exc := n_exc + 1; continue;
     end if;
     cend := coalesce(c.ended_on, c.end_date);

@@ -56,7 +56,7 @@ export const ar: Dict = {
 
   "auth.heroTitle1": "مدرسة واحدة أو مجموعة كاملة —",
   "auth.heroTitle2": "كل دور يرى ما يخصه فقط.",
-  "auth.heroPoint1": "الطالب برقم الهوية ورقم الطالب",
+  "auth.heroPoint1": "الطا��ب برقم الهوية ورقم الطالب",
   "auth.heroPoint2": "ولي الأمر برمز يصل إلى جواله",
   "auth.heroPoint3": "الإدارة والموظفون برمز تحقق",
   "auth.tagline": "منصة إدارة المدارس",

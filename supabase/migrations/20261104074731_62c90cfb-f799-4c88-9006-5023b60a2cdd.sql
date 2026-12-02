@@ -55,7 +55,7 @@ end $$;
 
 create or replace function public._ad_ingest(_source uuid, _nonce text, _p jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
 declare s ad_sources; st ad_settings; a ad_applications; sch uuid; dflt uuid; stage text; n int; owner uuid;
-  stages text[] := array['رياض الأطفال','الابتدائي','المت��سط','الثانوي'];
+  stages text[] := array['رياض الأطفال','الابتدائي','المتوسط','الثانوي'];
 begin
   select * into s from ad_sources where id=_source and is_active;
   if s.id is null then return jsonb_build_object('ok',false,'code','unknown_source'); end if;
