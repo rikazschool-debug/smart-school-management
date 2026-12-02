@@ -260,7 +260,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 
 ## 2026-11-01 — Role-scoped communication
 - Server: scripts/comm-roles-e2e.ts 36/36; comm-e2e 95/95 (updated to subject groups and owner-only member removal); rls-e2e 94/94.
-- Browser: student sees «فصولي ورسائل معلميّ» with tabs مجموعات موادي/رسائل معلميّ/الأرشيف, no new-chat button, ?tab=circulars falls back; guardian sees الوارد/التعاميم/الأرشيف; teacher sees مجموعات موادي/الوارد/محادثاتي الخاصة/مجموعاتي ال��دارية/التعاميم/الأرشيف.
+- Browser: student sees «فصولي ورسائل معلميّ» with tabs مجموعات موادي/رسائل معلميّ/الأرشيف, no new-chat button, ?tab=circulars falls back; guardian sees الوارد/التعاميم/الأرشيف; teacher sees مجموعات موادي/الوارد/محادثاتي الخاصة/مجموعاتي الإدارية/التعاميم/الأرشيف.
 - Legacy: all general section groups archived (comm_audit section_group_archived); past student circular recipients lose read access (comm_audit circular_student_access_revoked); no content deleted.
 
 ## 2026-11-01 — Package 7 (part 1: homework completion)
@@ -310,7 +310,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
   طُبق تلقائيًا على: الطلاب (حالة/جنس/شعبة)، المعلمون (قسم/حالة)، أولياء الأمور، الإعداد الأكاديمي، المقررات.
   لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
 - الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة التاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
-- التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF عربي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) عبر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
+- التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF عربي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) ع��ر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
 - اختبار المتصفح (بيانات معزولة): 19/20 للطلاب (36 صفًا: 32 ناجح/4 مرفوض بأسباب، إعادة الاستيراد = 0 صالح، ترقيم، بحث، فلتر الشعبة، مسح، XLSX مفلتر ومفتوح، تقرير PDF، الهاتف)، والمعلمون (تكرار البريد بلا حساسية حالة، قسم غير موجود، تقرير PDF مقروء). البند الفاشل كان صيغة Excel حقيقية في ملف الاختبار (تُقرأ قيمتها)؛ حماية النص المكتوب مختبرة بوحدة.
 - اختبارات وحدة: 19/19 (import-export.test.ts).
 - حد: PDF يعتمد طباعة المتصفح (يحتاج السماح بالنوافذ المنبثقة)؛ أرقام الصفحات تظهر في Chrome/Edge الحديثة.
@@ -601,7 +601,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Open: live trial from the real site (needs publish + install); real cron run of rikaz-ad-alerts (first scheduled run 05:10 UTC tomorrow).
 
 ## 2026-11-04 — Al-Malki branch categories (owner-stated)
-- الضاحية للبنين = بنين؛ الضاحية للبنات�� أجيال المعالي، قناديل الشرق = بنين وبنات.
+- الضاحية للبنين = بنين؛ الضاحية للبنات، أجيال المعالي، قناديل الشرق = بنين وبنات.
 - Correction: الضاحية للبنات was briefly set to «بنات» by inference from its name; restored to «بنين وبنات» per the owner's explicit data. Rule: never infer category from a name.
 - Automated re-runs accepted: maint 26/26, maint-roles 12/12, maint-need 8/8, maint-alerts 6/6, perm6 20/20 (principal template now includes admissions view/view_branch/decide), perm7 20/20, staff 23/23, scope 37/37, bounds 8/8, schools 13/13. Browser journeys remain separate items.
 - Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit → follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
@@ -864,7 +864,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
 - الربط: الاسم المعروض يتوحد فقط بالحساب الموثق نفسه؛ تطابق رقم الهوية دون ربط يوقف الحفظ للمراجعة. people1-e2e 28/28.
-- البطاقة والأحداث والملاحظات والوسوم والإجراءات الجماعية وصلاحيات `people`: people2-e2e 48/48.
+- البطاقة والأحدا�� والملاحظات والوسوم والإجراءات الجماعية وصلاحيات `people`: people2-e2e 48/48.
 - إصلاح: قائمة المعلمين كانت لا تقرأ عمود الاسم المعروض (منع وصول) فلا تُحمَّل؛ مُنحت القراءة لهذا العمود فقط.
 - المتصفح (people-journey.py): مالك سطح مكتب، مدير فرع ب جوال، مدير فرع أ، عرض فقط، معلم/ولي أمر/طالب جوال — 22/23 ثم فُحص ملف التصدير يدويًا: 30 صفًا، بلا ملاحظات أو وسوم (الفحص الآلي صُحّح).
 - الاستيراد: عمود الاسم المعروض (معلمون/طلاب/أولياء أمور) والتصنيف + الاسم المعروض (الموارد البشرية) في القوالب والمعاينة وتقرير النتائج؛ اختبارات الوحدة 28/28؛ لم يُجرَّب رفع ملف في المتصفح.
@@ -945,7 +945,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-10 — Final acceptance round (demo group, test data removed after)
 - J1 empty section from «الإعداد الأكاديمي» → room + class group visible to principal and owner at once; student added from the new form into it; student signed in with ID + C-Smart, set first password, saw room + group. Guardian joined the group server-side; guardian UI not opened (WhatsApp code to a placeholder number; preview session for this backend cannot be minted).
-- J2 «إضافة مقرر» with teacher + two sections + direct approval → both visible to the teacher; legacy teacher–student chat read-only for both sides.
+- J2 «إضافة مقرر» with teacher + two sections + direct approval ��� both visible to the teacher; legacy teacher–student chat read-only for both sides.
 - J3 owner calendar shows events of both branches; clicking opens the right item in its branch; branch filter works.
 - J4 print one / two employees → PDF; each employee starts a new page; owner sees national ID, view+print-only user sees masked fields (34 masked, ID shown ••••).
 - J5 vice «عرض لوحة اليوم وسجلات الحضور» via the tree (preview → save) → menu + page appear, manual_attendance refused; withdraw → menu and page gone.
@@ -1262,7 +1262,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## prompt-509 — لوحة المدرسة والتنقل والقبول
 - منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع الطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
 - منفّذ دون اختبار: dash_staff_absence على بيانات بصمة حقيقية (قاعدة الاختبار بلا ورديات).
-- صلاحية جديدة: مدير المدرسة ومن يدير المدرسة يرى أسماء الكادر الغائب/غير المبصم اليوم فقط (دون ملفات الموارد البشرية).
+- صلاحية جديدة: مدير المدرسة ومن يدير ال��در��ة يرى أسماء الكادر الغائب/غير المبصم اليوم فقط (دون ملفات الموارد البشرية).
 
 - 2026-11-24: قالب Excel للموظفين بأقسام «إضافة موظف» — hr-fields.test.ts (12 ناجحة) + تجربة إنشاء/قراءة القالب (42/42 عمودًا، صف العناوين 2).
 
@@ -1499,10 +1499,10 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو صلاحيات أو تغييرات خادم ضمن التصحيح.
 - فشل فحص main بعد نجاح PR بسبب توقيت غير ثابت في اختبار جسر البصمة: عند المللي ثانية 950، قطع توقيت ADMS إلى الثانية وضع الحركة قبل حد التفعيل بـ50ms، فرفضها الحارس كما ينبغي. أُعيد إنتاج الفشل محليًا؛ صُحح الاختبار فقط ليغطي 0/899/900/950/999ms بحركة تقع فعلًا بعد التفعيل. بقي اختبار رفض الحركة السابقة للحد ومنطق الجسر دون تعديل. لا أثر على إعدادات الأجهزة أو السجلات أو الخدمات.
 - اكتُشف فرق بيئة موجود قبل النشر: خدمة push_worker وجداول push_* وتعديلات واجهتَي المحادثات والدليل وسياسة صور المحادثات، خارج سجل تطبيق الويب. حُفظت بصمات 61 كائنًا إضافيًا وثلاثة تغييرات و101 امتياز قائم في وصف إنتاج مقيد؛ لا DDL أو أسرار في الوصف. المقارنة ترفض أي تغيير جديد أو تعارض مع مصدر التطبيق، ولا تتجاهل فروقًا غير مسجلة. دور الاستعادة المؤقت NOLOGIN بلا كلمة مرور أو صلاحيات إدارية أو عضويات؛ لا تعديل للدور أو الخدمة الحقيقيين. أضيفت 11 حالة حراسة لهذا الحد.
-- فحص القراءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.
+- فحص القراءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة�� بقي الإنتاج دون تغيير أثناء التجهيز.
 - عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
-- تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، و��غيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
+- تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
 - فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
 
 ## 2026-12-01 — موجز 579
@@ -1556,4 +1556,4 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2 ديسمبر 2026 — مستلم العهدة وصلاحيات مالك المنصة (بيئة الاختبار)
 - التغيير: حذف شرط صلاحية المستلم (pc_holder_check)؛ مالك المنصة بلا حد اعتماد وبلا منع الاعتماد الذاتي في العهد والمشتريات، ومعاملته كمالك في _perm_base و_hr_pf_user_can و_report_reviewer.
 - الدليل: scripts/pc-open-e2e.ts 10/10 (عهدة لموظف بلا صلاحية، الطالب مرفوض، المستلم لا يكتسب وصولًا، مالك المنصة يعتمد ويدفع طلبه ويعتمد عهدة قدّمها، مدير النظام ما زال ممنوعًا من اعتماد طلبه).
-- غير مُراجَع: بقية الأقسام خارج العهد والمشتريات لم تُفحص قسمًا قسمًا لقيود مشابهة على مالك المنصة.
+- غير مُراجَع: بقية الأقسام خارج العهد والمشتريات لم تُفحص قس��ًا قسمًا لقيود مشابهة على مالك المنصة.

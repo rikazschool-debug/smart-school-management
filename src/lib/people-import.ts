@@ -46,7 +46,7 @@ export const FIELDS: Record<IKind, Field[]> = {
 const DIAC = /[\u064B-\u0652\u0640]/g;
 /** Arabic-insensitive comparison key: no diacritics/tatweel, unified alef/yaa/taa marbuta, single spaces, lower case. */
 export function norm(s: unknown): string {
-  return String(s ?? "").replace(DIAC, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "��").replace(/ة/g, "ه").replace(/[:：]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  return String(s ?? "").replace(DIAC, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[:：]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
 /** Arabic-Indic / Persian digits → Latin, so «٠١٢» and «012» are the same value. */
@@ -378,7 +378,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       if (ph) { if (seenPhone.has(ph)) e.push("الجوال مكرر في الملف"); seenPhone.add(ph); }
       const byId = nid ? lk.existingIds.get(nid) : undefined, byPhone = ph ? lk.existingPhones.get(ph) : undefined;
       if (!byId && byPhone && nid && lk.rowNid?.get(byPhone) && lk.rowNid.get(byPhone) !== nid) e.push("تعارض: الجوال مسجل لمعلم برقم هوية مختلف — راجع يدويًا");
-      if (byId && byPhone && byId !== byPhone) e.push("تعارض: رقم الهوية لمعلم والجوال لمعلم آخر — راجع السجلين يدويًا");
+      if (byId && byPhone && byId !== byPhone) e.push("تعارض: رق�� الهوية لمعلم والجوال لمعلم آخر — راجع السجلين يدويًا");
       const conflict = (byId && byPhone && byId !== byPhone) || (!byId && byPhone && nid && lk.rowNid?.get(byPhone) && lk.rowNid.get(byPhone) !== nid);
       const ex = conflict ? undefined : byId ?? byPhone;
       if (ex) { out.existingId = ex; notes.push("المعلم موجود مسبقًا — لن يُكرر، يُستكمل الحساب"); }

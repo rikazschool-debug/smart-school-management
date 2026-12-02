@@ -18,7 +18,7 @@ returns table(id uuid, name text) language plpgsql stable security definer set s
 begin
   if auth.uid() is null or not (_wa_can(_org) or _wa_perm_any(_org, auth.uid(), 'mine')
      or exists(select 1 from schools s where s.org_id=_org and s.is_active and _perm_allows_user(s.id, auth.uid(), 'wa_inbox', 'branch')))
-  then raise exception 'غير مصرح' using errcode='42501'; end if;
+  then raise exception 'غير مص��ح' using errcode='42501'; end if;
   return query select d.id, d.name from wa_tag_defs d where d.org_id=_org order by d.name;
 end $$;
 

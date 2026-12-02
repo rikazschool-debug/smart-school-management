@@ -25,7 +25,7 @@
   const host=document.createElement('div');host.className='export-host';host.setAttribute('aria-hidden','true');document.body.append(host);const pages=[];
   function mount(section,rows,page,total){const node=document.createElement('div');node.className='export-page';node.innerHTML=pageHTML(report,section,rows,page,total);host.replaceChildren(node);return node;}
   try{for(const section of report.sections){const node=mount(section,section.rows,1,1),table=node.querySelector('table'),top=table.offsetTop+node.querySelector('thead').offsetHeight,available=794-66-top,heights=[...node.querySelectorAll('tbody tr')].map(r=>r.offsetHeight);let rows=[],used=0;
-    if(!section.rows.length){pages.push({section,rows:[]});continue;}for(let i=0;i<section.rows.length;i++){if(heights[i]>available)throw Error('يوجد سجل طويل لا يتسع لصفحة التقرير. استخدم Excel لحفظه كاملًا.');if(rows.length&&used+heights[i]>available){pages.push({section,rows});rows=[];used=0;}rows.push(section.rows[i]);used+=heights[i];}if(rows.length)pages.push({section,rows});}
+    if(!section.rows.length){pages.push({section,rows:[]});continue;}for(let i=0;i<section.rows.length;i++){if(heights[i]>available)throw Error('يو��د سجل طويل لا يتسع لصفحة التقرير. استخدم Excel لحفظه كاملًا.');if(rows.length&&used+heights[i]>available){pages.push({section,rows});rows=[];used=0;}rows.push(section.rows[i]);used+=heights[i];}if(rows.length)pages.push({section,rows});}
    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'px',format:[1123,794],hotfixes:['px_scaling'],compress:true});doc.setProperties({title:report.title,author:'ركاز — '+report.brand,subject:report.filters.join('، ')});
    // Explicit local fonts avoid stylesheet scanners adding a <base> element;
    // the administration site's strict base-uri 'none' remains in place.
@@ -34,6 +34,6 @@
    download(doc.output('arraybuffer'),filename(report,'pdf'),'application/pdf');return {pages:pages.length};
   }finally{host.remove();}
  }
- async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا يو��د قسم متاح للتصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
+ async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا يوجد قسم متاح للتصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
  window.BridgeExport={run,workbook};
 })();

@@ -18,7 +18,7 @@ begin
   if n.id is null or n.status <> 'draft' or not (n.created_by=auth.uid() or _bc_can_all(n.target,'draft')) then raise exception 'غير مصرح' using errcode='42501'; end if;
   sch := (select s::uuid from jsonb_array_elements_text(n.target->'schools') s where _bc_ok(s::uuid,'draft') limit 1);
   if sch is null then raise exception 'اختر فرعًا قبل إرفاق الملفات'; end if;
-  if (select count(*) from files f where f.source_type='notice' and f.source_id=_id) >= 5 then raise exception 'الحد الأقصى 5 مرفقات'; end if;
+  if (select count(*) from files f where f.source_type='notice' and f.source_id=_id) >= 5 then raise exception 'الحد ��لأقصى 5 مرفقات'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;

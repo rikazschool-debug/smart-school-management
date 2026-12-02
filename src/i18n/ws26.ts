@@ -738,7 +738,7 @@ const ar: Dict = {
   "ws26.guidance_board.720": "تنتظر استكمال المعلم",
   "ws26.guidance_board.721": "طُلب من المعلم استكمال بياناتها",
   "ws26.guidance_board.722": "حالات مفتوحة",
-  "ws26.guidance_board.723": "حالات مسودة أو مفتوحة أو ق��د المتابعة",
+  "ws26.guidance_board.723": "حالات مسودة أو مفتوحة أو قيد المتابعة",
   "ws26.guidance_board.724": "مواعيد اليوم",
   "ws26.guidance_board.725": "إحالات أو حالات موعد مراجعتها اليوم",
   "ws26.guidance_board.726": "مواعيد متأخرة",
@@ -750,7 +750,7 @@ const ar: Dict = {
   "ws26.guidance_board.732": "عرض الإحالات",
   "ws26.guidance_board.733": "تحتاج إجراءً",
   "ws26.guidance_board.734": "إحالات جديدة أو قيد الفرز، وحالات موعدها اليوم أو متأخر أو أولويتها مرتفعة. لا تُعرض التصنيفات هنا.",
-  "ws26.guidance_board.735": "لا يوجد ما يحتاج إجراءً الآن.",
+  "ws26.guidance_board.735": "لا يوجد ما يحت��ج إجراءً الآن.",
   "ws26.guidance_board.736": " · الموعد {p0}",
   "ws26.guidance_board.737": "الأعداد من سجلات التوجيه ضمن صلاحيتك فقط.",
   "ws26.guidance_hub.738": "اليوم والمواعيد",
@@ -1333,7 +1333,7 @@ const ar: Dict = {
   "ws26.homework_submissions.1316": "إرفاق ملف ملاحظات",
   "ws26.homework_list.1317": " · {p0} تصحيح سابق غير ظاهر",
   "ws26.homework_list.1318": " · متأخر {l}",
-  "ws26.homework_submissions.1319": "نشر نتائج الاختبار��ت المعتمدة",
+  "ws26.homework_submissions.1319": "نشر نتائج الاختبارات المعتمدة",
   "ws26.extra.late": " · متأخر",
 };
 

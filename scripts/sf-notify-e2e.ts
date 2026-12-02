@@ -69,7 +69,7 @@ check("guardian has exactly one reminder with remaining 4,500", rem.length === 1
 
 const tk: any = must(await admin.rpc("sf_due_tick"), "tick"); must(await admin.rpc("sf_due_tick"), "tick again");
 n = await mine();
-check("daily check: one «due soon» and one «late» notice, no repeats", n.filter((x) => x.title === "اقتراب موعد الاستحقاق").length === 1 && n.filter((x) => x.title === "تأخر السداد").length === 1, { tk, t: n.map((x) => x.title) });
+check("daily check: one «due soon�� and one «late» notice, no repeats", n.filter((x) => x.title === "اقتراب موعد الاستحقاق").length === 1 && n.filter((x) => x.title === "تأخر السداد").length === 1, { tk, t: n.map((x) => x.title) });
 const on = must(await owner.c.from("notifications").select("title").eq("school_id", S).like("dedupe_key", "sf_late_sum:%"), "owner") as any[];
 check("owner gets one daily overdue summary", on.length === 1, on);
 const col = must(await admin.from("sf_collections").select("id").eq("student_id", P).single(), "col")!.id;

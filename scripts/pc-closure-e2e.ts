@@ -92,7 +92,7 @@ try {
   g = await nget(N); let cb = await cget(off.c, C);
   check("A1 custody invoice linked to the need: need done, net spent 200, custody balance 800", !a1.error && g.status === "done" && Number(g.net_spent) === 200 && Number(cb.bal.book) === 800, [a1.error, g.status, g.net_spent, cb.bal]);
   const cxBad = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C, corrects_id: E1, purchase_date: today, description: "تصحيح", supplier: "مورد الأحبار", notes: "خصم", lines: [{ description: "خصم", amount: -20, taxable: false, need_line_id: L1, qty: -1 }] }, _rev: 0, _key: k() });
-  const cx = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C, corrects_id: E1, purchase_date: today, description: "تصحيح", supplier: "مورد الأحبار", notes: "خصم لاحق من المورد", lines: [{ description: "خصم", amount: -20, taxable: false }] }, _rev: 0, _key: k() });
+  const cx = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C, corrects_id: E1, purchase_date: today, description: "تصحيح", supplier: "مورد الأحبار", notes: "��صم لاحق من المورد", lines: [{ description: "خصم", amount: -20, taxable: false }] }, _rev: 0, _key: k() });
   if (cx.error) throw cx.error;
   await file(off.c, "expense", cx.data); await eact(off.c, cx.data, "submit"); const ca = await eact(apr.c, cx.data, "approve");
   g = await nget(N); cb = await cget(off.c, C);

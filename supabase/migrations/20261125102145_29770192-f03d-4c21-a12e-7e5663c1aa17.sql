@@ -52,7 +52,7 @@ begin
   if n_school > 0 and not alls and sch is null then raise exception 'اختر مدرسة واحدة على الأقل أو «جميع المدارس» صراحة'; end if;
   ips := array(select btrim(x2) from jsonb_array_elements_text(coalesce(_p->'ip_allow', '[]')) x2 where btrim(x2) <> '');
   foreach x in array ips loop
-    begin perform x::cidr; exception when others then raise exception 'عنوان IP غير صالح: %', x; end;
+    begin perform x::cidr; exception when others then raise exception 'ع��وان IP غير صالح: %', x; end;
   end loop;
   st := coalesce(_api_tstz(_p->>'starts_at'), now()); ex := _api_tstz(nullif(_p->>'expires_at', ''));
   if ex is not null and ex <= st then raise exception 'تاريخ الانتهاء يجب أن يكون بعد البداية'; end if;

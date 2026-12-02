@@ -26,7 +26,7 @@ async function user(tag: string) {
   users.push(s.data.user!.id); return { c, email, id: s.data.user!.id };
 }
 const owner = await user("owner"), vp = await user("vp"), sec = await user("security"), gu = await user("guardian"), te = await user("teacher"), co = await user("counselor");
-const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة تجربة الحضور", _school_name: "مدرسة تجربة الحضور" })).data;
+const org = (await owner.c.rpc("create_organization", { _org_name: "مؤ��سة تجربة الحضور", _school_name: "مدرسة تجربة الحضور" })).data;
 const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
 writeFileSync(STATE, JSON.stringify({ org, schools: [A], users, pw, emails: {} }));
 const ins = async (tb: string, v: any) => { const r = await acadClient(tb, tb === "teachers" ? admin : owner.c, owner.c).from(tb).insert(await acadRow(owner.c, tb, { ...v, school_id: A })).select().single(); if (r.error) throw new Error(tb + " " + r.error.message); return r.data; };

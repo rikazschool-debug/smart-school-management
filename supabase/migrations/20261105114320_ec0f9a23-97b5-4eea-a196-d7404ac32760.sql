@@ -297,7 +297,7 @@ begin
   if (select count(*) from hr_rc_candidates where vacancy_id=v.id and stage='converted') >= v.seats then raise exception 'اكتمل عدد شواغر هذا الاحتياج'; end if;
   if c.national_id is not null then select * into e from hr_employees where org_id=c.org_id and national_id=c.national_id; end if;
   if e.id is not null then
-    if coalesce((_p->>'link_existing')::boolean,false) is not true then raise exception 'EXISTS:يوجد ملف موظف بنفس الهوية (%). أكّد الربط ب�� بدل إنشاء ملف مكرر', e.employee_no; end if;
+    if coalesce((_p->>'link_existing')::boolean,false) is not true then raise exception 'EXISTS:يوجد ملف موظف بنفس الهوية (%). أكّد الربط به بدل إنشاء ملف مكرر', e.employee_no; end if;
     nid := e.id;
   else
     select 'E'||lpad((coalesce(max(nullif(regexp_replace(employee_no,'\D','','g'),'')::int),0)+1)::text,4,'0') into no from hr_employees where org_id=c.org_id and employee_no ~ '^E[0-9]+$';

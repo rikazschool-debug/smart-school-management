@@ -112,7 +112,7 @@ declare t hr_contract_templates; e hr_employees; b text; sname text;
 begin
   if nullif(_d->>'template_id','') is null then return _d - 'body' - 'template_version'; end if;
   select * into t from hr_contract_templates where id=(_d->>'template_id')::uuid and org_id=_c.org_id and is_active;
-  if not found then raise exception 'القالب غير متاح'; end if;
+  if not found then raise exception 'القالب غير مت��ح'; end if;
   select * into e from hr_employees where id=_c.employee_id;
   select name into sname from schools where id=_c.school_id;
   b := t.body;
@@ -329,7 +329,7 @@ begin
   select * into e from hr_employees where id=c.employee_id;
   if _paper then
     if not _hr_c_ok(c.id,'approve') or e.user_id is not distinct from auth.uid() then raise exception 'غير مصرح'; end if;
-    if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر مرجع الإقرا�� الورقي'; end if;
+    if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر مرجع الإقرار الورقي'; end if;
   elsif e.user_id is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح';
   end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;

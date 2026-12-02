@@ -73,7 +73,7 @@ try {
   check("early exit needs time", has(await req({ kind: "early_exit", date_from: day(1) }), "ساعة"));
   check("mission end before start refused", has(await req({ kind: "mission", date_from: day(3), time_from: "10:00", date_to: day(3), time_to: "09:00" }), "بعد بدايتها"));
   check("absence end before start refused", has(await req({ kind: "absence", date_from: day(5), date_to: day(4) }), "قبل البداية"));
-  check("unknown kind refused", has(await req({ kind: "x", date_from: day(1) }), "ن��ع"));
+  check("unknown kind refused", has(await req({ kind: "x", date_from: day(1) }), "نوع"));
   check("too old date refused", has(await req({ kind: "absence", date_from: day(-40) }), "خارج المدى"));
   const P1 = (await req({ kind: "late_arrival", date_from: day(1), time_from: "07:00", time_to: "08:30" })).data as string;
   const P2 = (await req({ kind: "out_return", date_from: day(2), time_from: "10:00", time_to: "11:15" })).data as string;
@@ -118,7 +118,7 @@ try {
     { i: 2, employee_no: "E-101", type: "سنوية", year: yr, days: 21 },
     { i: 3, employee_no: "E-201", type: "سنوية", year: yr, days: 12.5 },
     { i: 4, employee_no: "E-202", type: "سنوية", year: yr, days: 30 },
-    { i: 5, employee_no: "E-999", type: "سنوية", year: yr, days: 5 },
+    { i: 5, employee_no: "E-999", type: "سن��ية", year: yr, days: 5 },
     { i: 6, employee_no: "E-101", type: "سنوية", year: yr, days: 3 },
     { i: 7, employee_no: "E-100", type: "مرضية", year: yr, days: 5 },
   ];
