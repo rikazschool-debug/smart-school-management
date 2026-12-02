@@ -60,7 +60,7 @@ describe("designer compile", () => {
     expect(r.issues.filter((x) => x.node === "a").length).toBe(2);
   });
   it("round-trips an engine definition through the graph", () => {
-    const def = { when: overdue, steps: [{ type: "notify", ...notify }, { type: "parallel", branches: [[{ type: "reminder", title: "تذكير", recipients: ["assignee"] }], [{ type: "escalate", to: "principal", title: "تصعيد" }]] }, { type: "stop" }] };
+    const def = { when: overdue, steps: [{ type: "notify", ...notify }, { type: "parallel", branches: [[{ type: "reminder", title: "ت��كير", recipients: ["assignee"] }], [{ type: "escalate", to: "principal", title: "تصعيد" }]] }, { type: "stop" }] };
     const g = decompile(def);
     expect(compile(g.nodes, g.edges).def).toEqual(def);
     expect(g.nodes.map((x) => x.id)).toContain("0.1b1.0");

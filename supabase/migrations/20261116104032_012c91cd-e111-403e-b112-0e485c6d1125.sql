@@ -27,7 +27,7 @@ DECLARE pl jsonb:=coalesce(_p->'plan','{}'); st text:=coalesce(_p->>'status','dr
 BEGIN
  IF _p->>'kind'<>'student_plan' THEN RETURN; END IF;
  IF jsonb_typeof(coalesce(pl->'evidence','[]'))<>'array' OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(coalesce(pl->'evidence','[]')) e WHERE e NOT IN ('diagnostic','prior_test','homework','observation','work_sample')) THEN RAISE EXCEPTION 'مصدر استدلال غير صالح'; END IF;
- IF jsonb_typeof(coalesce(pl->'skills','[]'))<>'array' THEN RAISE EXCEPTION 'المهارات ��جب أن تكون قائمة'; END IF;
+ IF jsonb_typeof(coalesce(pl->'skills','[]'))<>'array' THEN RAISE EXCEPTION 'المهارات يجب أن تكون قائمة'; END IF;
  b:=pl->'baseline';
  IF b IS NOT NULL AND jsonb_typeof(b)='object' AND coalesce(b->>'type','') <> '' THEN
   IF b->>'type' NOT IN ('count','scale') THEN RAISE EXCEPTION 'نوع مقياس البداية غير صالح'; END IF;

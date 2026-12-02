@@ -119,7 +119,7 @@ begin
       into rows from hr_pf_reviews r join hr_employees e on e.id=r.employee_id join hr_pf_cycles c on c.id=r.cycle_id
       where r.org_id=_org and _hr_pf_ok(r.school_id,'view') and e.user_id is distinct from auth.uid() and (sch is null or r.school_id=sch) and (st is null or r.status=st);
   when 'R11' then
-    cols := '["الموظف","الوقت","المدرسة","المسافة (م)","الدقة (م)"]';
+    cols := '["ا��مو��ف","الوقت","المدرسة","المسافة (م)","الدقة (م)"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,p.at,(select name from schools where id=p.school_id),
         case when _hr_at_ok(e.id,'settings') then p.distance_m end, case when _hr_at_ok(e.id,'settings') then p.accuracy_m end) order by p.at desc),'[]')
       into rows from hr_att_punches p join hr_employees e on e.id=p.employee_id

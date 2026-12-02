@@ -88,7 +88,7 @@ const en: Dict = {
   "تسجيل المتصل كجهة اتصال": "Save caller as a contact",
   "اسم المتصل": "Caller name",
   "ملاحظة (اختياري)": "Note (optional)",
-  "تم حفظ جهة الاتصال (دون إنشاء حساب دخول)": "Contact saved (no login account created)",
+  "تم حفظ جهة الاتصال (دون إنشاء حساب د��ول)": "Contact saved (no login account created)",
   "حفظ": "Save",
   "التذاكر المرتبطة": "Linked tickets",
   "لا توجد تذكرة مرتبطة.": "No linked ticket.",

@@ -220,7 +220,7 @@ begin
     end loop;
     if basic is null then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,notes,exception) values(_run,r.org_id,e.id,'excluded','لا يوجد أجر أساسي شهري في العقد الساري',notes,
-        jsonb_build_object('kind','no_basic','reason','لا يوجد أجر أساسي شهري في العقد الساري','effect','لا يُحتسب له مستحق حتى يُصحح العقد'));
+        jsonb_build_object('kind','no_basic','reason','لا يوجد أجر أساسي شهري في العقد الساري','effect','لا يُحتسب له مستحق حت�� يُصحح العقد'));
       n_exc := n_exc + 1; continue;
     end if;
     if partial and p_pro.id is null then

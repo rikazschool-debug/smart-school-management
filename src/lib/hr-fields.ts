@@ -14,7 +14,7 @@ export const HR_GROUPS: { key: HrGroup; label: string }[] = [
 ];
 /** fixed choices shown as a list in the form (older free-text values stay selectable) */
 export const HR_OPTIONS: Record<string, string[]> = {
-  nationality: ["سعودي", "مصري", "سوداني", "يمني", "هندي", "بنقلادي��ي", "باكستاني", "بدون"],
+  nationality: ["سعودي", "مصري", "سوداني", "يمني", "هندي", "بنقلاديشي", "باكستاني", "بدون"],
   marital_status: ["متزوج", "غير متزوج"],
   religion: ["مسلم", "غير مسلم"],
   pay_method: ["تحويل بنكي", "نقداً", "وسيط"],

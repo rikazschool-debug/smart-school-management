@@ -81,7 +81,7 @@ create or replace function public.adm_duty_quick_cancel(_id uuid, _reason text)
 as $$
 declare q adm_duty_quick; begin
   select * into q from adm_duty_quick where id=_id for update;
-  if q.id is null or not _adm_duty_manage(q.school_id) then raise exception 'ل�� تملك صلاحية إدارة جداول المناوبة' using errcode='42501'; end if;
+  if q.id is null or not _adm_duty_manage(q.school_id) then raise exception 'لا تملك صلاحية إدارة جداول المناوبة' using errcode='42501'; end if;
   if q.status <> 'active' then raise exception 'الإسناد ملغى مسبقًا'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب الإلغاء'; end if;
   update adm_duty_quick set status='cancelled', cancel_reason=btrim(_reason), updated_at=now() where id=_id;

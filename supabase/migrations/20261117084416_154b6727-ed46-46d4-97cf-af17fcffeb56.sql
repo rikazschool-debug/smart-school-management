@@ -199,7 +199,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
  end loop; return out; end $$;
 
 create or replace function private.sv5_import_preview(_measure uuid, _rows jsonb, _replace boolean) returns jsonb language plpgsql stable security definer set search_path=public as $$
-declare m sv5_measures; c jsonb; begin m:=private._sv5_get(_measure,true); if m.origin='system' then raise exception 'نتائج الاختبار تُقرأ من النظام ولا تُستورد'; end if;
+declare m sv5_measures; c jsonb; begin m:=private._sv5_get(_measure,true); if m.origin='system' then raise exception 'نتائج ��لا��تبار تُقرأ من النظام ولا تُستورد'; end if;
  c:=private._sv5_check(m,_rows,coalesce(_replace,false));
  return jsonb_build_object('fp',md5(_rows::text||coalesce(_replace,false)::text||m.rev::text),'rows',c,
   'summary',jsonb_build_object('total',jsonb_array_length(c),'insert',(select count(*) from jsonb_array_elements(c) x where x->>'action'='insert'),'replace',(select count(*) from jsonb_array_elements(c) x where x->>'action'='replace'),

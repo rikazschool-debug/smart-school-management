@@ -121,7 +121,7 @@ create or replace function public._bc_audience(_t jsonb) returns table(user_id u
   where _t->>'mode' = 'all' or p.user_id::text in (select jsonb_array_elements_text(_t->'users')) $$;
 
 create or replace function public._bc_cat_label(_c text) returns text language sql immutable set search_path=public as $$
-  select case _c when 'guardian' then 'ولي أمر' when 'student' then 'طالب' when 'teacher' then 'معلم' when 'staff' then '��داري' else _c end $$;
+  select case _c when 'guardian' then 'ولي أمر' when 'student' then 'طالب' when 'teacher' then 'معلم' when 'staff' then 'إداري' else _c end $$;
 
 create or replace function public.bc_scope(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare v uuid[] := _bc_schools(_org,'view'); d uuid[] := _bc_schools(_org,'draft'); s uuid[] := _bc_schools(_org,'send');
