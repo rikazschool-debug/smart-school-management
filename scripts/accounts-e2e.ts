@@ -94,7 +94,7 @@ try {
   const exEmail = `acc-exist-${run}@rikaz.test`;
   const ex = await admin.auth.admin.createUser({ email: exEmail, password: pw, email_confirm: true, phone: phone(3), phone_confirm: true }); tr.addUser(ex.data.user!.id);
   await admin.from("memberships").insert({ user_id: ex.data.user!.id, org_id: org, school_id: S, role: "counselor" });
-  const t2 = await ins("teachers", { full_name: "مع��م بحساب سابق", phone: phone(3), status: "active" }, pr.c);
+  const t2 = await ins("teachers", { full_name: "معلم بحساب سابق", phone: phone(3), status: "active" }, pr.c);
   const found = ((await admin.rpc("_auth_user_lookup", { _email: null, _phone: phone(3) })).data ?? [])[0];
   const lk = await admin.rpc("_provision_link", { _kind: "teacher", _subject: t2.id, _uid: found?.user_id, _actor: pr.id, _pending: !found?.phone_confirmed });
   const exC = client(); const exLogin = await exC.auth.signInWithPassword({ email: exEmail, password: pw });

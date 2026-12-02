@@ -97,7 +97,7 @@ export const PUBLIC_ERR: Record<string, string> = {
   bot: "تعذر التحقق من الإرسال. انتظر ثوانيَ ثم أرسل مرة أخرى.",
   invalid: "البيانات غير صحيحة.",
   changed: "تغيّر الطلب؛ حدّث الصفحة.",
-  server: "ت��ذر الاتصال بالخادم؛ أعد المحاولة.",
+  server: "تعذر الاتصال بالخادم؛ أعد المحاولة.",
 };
 
 type In<F> = F extends (o: { data: infer D }) => unknown ? D : never;

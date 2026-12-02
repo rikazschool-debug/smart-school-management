@@ -47,7 +47,7 @@ async def main():
         await p.screenshot(path=SH + "tabs1.png")
         # 2 docs
         await tab(p, 1)
-        check("ID type list", (await opts(p, "#hr-id_type"))[1:] == ["هوية وطنية", "هوية مقيم", "هوية خليجي��", "رقم حدود", "لا يوجد"])
+        check("ID type list", (await opts(p, "#hr-id_type"))[1:] == ["هوية وطنية", "هوية مقيم", "هوية خليجية", "رقم حدود", "لا يوجد"])
         check("licence fields frozen until ticked", await p.locator("#hp-licence_type").is_disabled() and await p.locator("#hp-licence_expiry").is_disabled())
         await p.check("#hp-has_licence"); await p.wait_for_timeout(200)
         check("licence fields open when ticked", await p.locator("#hp-licence_type").is_enabled())
@@ -99,7 +99,7 @@ async def main():
         await tab(p, 2); await p.select_option("#hr-sch", index=1); await p.fill("#hr-employee_no", eno)
         await tab(p, 5); await p.select_option("#hp-pay_method", "تحويل بنكي")
         check("intermediary frozen for bank transfer", await p.locator("#hp-mid_name").is_disabled())
-        await tab(p, 6); await p.get_by_role("radio", name="ربط بحساب موجود").click()
+        await tab(p, 6); await p.get_by_role("radio", name="ربط بحساب م��جود").click()
         await tab(p, 7); await p.wait_for_timeout(2000)
         rv = await p.get_by_role("tabpanel").inner_text()
         check("duplicate employee no. + ID flagged", "الرقم الوظيفي مستخدم لموظف آخر" in rv and "رقم الهوية مسجل لموظف آخر" in rv, rv[-400:])

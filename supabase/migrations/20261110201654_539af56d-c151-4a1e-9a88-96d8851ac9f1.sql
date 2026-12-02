@@ -194,7 +194,7 @@ create or replace function public.health_med_save(_student uuid, _id uuid, _p js
 declare ed text := _health_editor(_student); s uuid := _health_school(_student); i uuid := _id; tm text[];
 begin
   if ed is null then raise exception 'غير مصرح لك بتعديل الملف الصحي'; end if;
-  if coalesce(trim(_p->>'name'),'')='' then raise exception 'اكتب ��سم الدواء'; end if;
+  if coalesce(trim(_p->>'name'),'')='' then raise exception 'اكتب اسم الدواء'; end if;
   select coalesce(array_agg(x order by x),'{}') into tm from (select distinct trim(x) x from jsonb_array_elements_text(coalesce(_p->'times','[]')) x where trim(x) ~ '^[0-2][0-9]:[0-5][0-9]$') q;
   if i is null then
     insert into health_meds(student_id, school_id, name, dose, times, at_school, start_date, end_date, instructions, source, created_by)

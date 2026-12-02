@@ -106,7 +106,7 @@ async def main():
             for i, (amt, d) in enumerate([("100", "بند أول"), ("200", "بند ثانٍ"), ("300", "بند ثالث")], start=1):
                 if i > 1: await e.get_by_role("button", name="إضافة بند آخر").click()
                 await e.get_by_label(f"رقم المفوتر {i}").fill(f"30012345670000{i}"); await e.get_by_label(f"رقم الفاتورة {i}").fill(f"F-{i}")
-                await e.get_by_label(f"المبل�� {i}").fill(amt); await e.get_by_label(f"الوصف {i}").fill(d)
+                await e.get_by_label(f"المبلغ {i}").fill(amt); await e.get_by_label(f"الوصف {i}").fill(d)
             await expect(e.get_by_test_id("disb-total")).to_contain_text("600")
             await e.screenshot(path=str(S / "5_need_form.png"))
             await e.get_by_role("button", name="تقديم الطلب").click()

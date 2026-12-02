@@ -316,7 +316,7 @@ begin
       'state', case when a.cancelled_at is not null and a.starts_at>=a.cancelled_at then 'cancelled' when a.ends_at<=now() or a.cancelled_at is not null then 'ended' when a.starts_at>now() then 'future' else 'current' end,
       'supervisor', private._sv_name(a.supervisor_id), 'school', (select name from schools where id=a.school_id),
       'teachers', (select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'name', coalesce(t.display_name, t.full_name))),'[]') from teachers t where t.id = any(a.teacher_ids)),
-      'courses', (select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'name', coalesce(sb.name,'مق��ر')||' — '||coalesce(se.name,''))),'[]') from courses c left join subjects sb on sb.id=c.subject_id left join sections se on se.id=c.section_id where c.id = any(a.course_ids)),
+      'courses', (select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'name', coalesce(sb.name,'مقرر')||' — '||coalesce(se.name,''))),'[]') from courses c left join subjects sb on sb.id=c.subject_id left join sections se on se.id=c.section_id where c.id = any(a.course_ids)),
       'subjects', (select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name)),'[]') from subjects s where s.id = any(a.subject_ids)),
       'created_by_name', private._sv_name(a.created_by), 'updated_by_name', private._sv_name(a.updated_by),
       'can_manage', private._sv_can_assign(a.school_id),

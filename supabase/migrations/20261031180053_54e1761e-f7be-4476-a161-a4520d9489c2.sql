@@ -241,7 +241,7 @@ create trigger course_check before insert or update on public.courses for each r
 create or replace function public.check_assignment() returns trigger language plpgsql set search_path=public as $$
 begin
   if (select school_id from courses where id=new.course_id) <> new.school_id or (select school_id from teachers where id=new.teacher_id) <> new.school_id then
-    raise exception 'المعلم والمقرر يجب أن يتبعا نفس المدرسة'; end if;
+    raise exception 'المعلم و��لمقرر يجب أن يتبعا نفس المدرسة'; end if;
   if new.end_date is not null and new.end_date < new.start_date then raise exception 'تاريخ النهاية قبل البداية'; end if;
   return new; end $$;
 create trigger assignment_check before insert or update on public.teacher_assignments for each row execute function public.check_assignment();

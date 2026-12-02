@@ -136,7 +136,7 @@ try {
     const et = await ins("hr_employees", { org_id: org, employee_no: "C-TE-" + run, full_name: "معلم", user_id: te.id, status: "active" });
     await ins("hr_assignments", { org_id: org, employee_id: e1.id, school_id: S, manager_id: e2.id, start_date: day(-100), is_primary: true, job_title: "منسق إداري" });
     await ins("hr_assignments", { org_id: org, employee_id: et.id, school_id: S, manager_id: e1.id, start_date: day(-100), is_primary: true, job_title: "معلم رياضيات" });
-    const T = "سلسلة المديرين";
+    const T = "سلسلة المد��ري��";
     await scenario(T, [{ type: "notify", title: T, groups: [{ by: "manager", of_user: te.id, level: 1 }, { by: "manager", of_user: te.id, level: 2 }] }]);
     check("direct manager (level 1) and next level (level 2) resolved from HR", (await notes(m1.id, T)) === 1 && (await notes(m2.id, T)) === 1 && (await notes(te.id, T)) === 0);
     const T3 = "مستوى ثالث";

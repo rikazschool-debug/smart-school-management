@@ -106,7 +106,7 @@ declare c record; n int; r record; tg uuid[]; begin
       (select string_agg(distinct m.role::text, ',') from memberships m where m.user_id=a.user_id and m.school_id=a.school_id and m.is_active), 'publish', auth.uid()
     from _circ_audience_multi(tg, c.audience) a on conflict do nothing;
   get diagnostics n = row_count;
-  if n = 0 then raise exception 'لا يوجد مستلمون مطابقون للجمهور المحدد'; end if;
+  if n = 0 then raise exception 'لا يوجد مستلمون مطاب��ون للجمهور المحدد'; end if;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by, scope, target_schools) values (_id, 1, c.title, c.body, c.requires_ack, c.ack_due, c.audience, auth.uid(), c.scope, tg);
   update circulars set status='published', version=1, published_at=now(), target_schools=tg where id=_id;
   for r in select user_id, school_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop
