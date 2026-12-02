@@ -214,7 +214,7 @@ export const NAV_BY_ROLE = Object.fromEntries(Object.entries(NAV_BY_ROLE_RAW).ma
 /** Menu labels (same as the side menu) for previewing a base role's dashboard. */
 export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   automation: "مركز الأتمتة الذكية",
-  student_guidance: "التوجيه الطلابي", gifted_care: "رعاية الموهوبين", remedial_plans: "الخطط العلاجية", supervision: "الإشراف التربوي", tests: "الاختبارات",
+  student_guidance: "التوجيه الطلابي", gifted_care: "رعاية الموهوبين", remedial_plans: "��لخطط العلاجية", supervision: "الإشراف التربوي", tests: "الاختبارات",
   collaboration: "التعاون",
   reports: "منشئ التقارير",
   family_requests: "طلبات ولي الأمر",

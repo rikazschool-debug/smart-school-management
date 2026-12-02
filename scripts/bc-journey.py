@@ -58,7 +58,7 @@ async def main():
         await o.get_by_label("العنوان").fill("تنبيه للمعلمين المحددين"); await o.get_by_label("النص").fill("نرجو مراجعة الجدول")
         await o.get_by_label("جميع الفروع المتاحة").check(); await o.get_by_label("المعلمون").check(); await o.get_by_label("أشخاص محددون").check()
         await o.get_by_label("بحث بالاسم").fill("هند"); await o.wait_for_timeout(2500)
-        await o.get_by_role("button").filter(has_text="هند مع��مة").first.click()
+        await o.get_by_role("button").filter(has_text="هند معلمة").first.click()
         await o.get_by_label("بحث بالاسم").fill("خالد"); await o.wait_for_timeout(2500)
         await o.get_by_role("button").filter(has_text="خالد معلم").first.click()
         await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(2500)

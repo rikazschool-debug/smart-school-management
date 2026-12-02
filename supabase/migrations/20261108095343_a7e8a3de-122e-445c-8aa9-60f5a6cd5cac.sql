@@ -755,7 +755,7 @@ declare i evt_items; f evt_forms; fv jsonb; chk jsonb; b jsonb; a evt_applicatio
   end;
   insert into evt_log(item_id, app_id, action, actor, details) values (_item, a.id, 'submit', _user, jsonb_build_object('category', _cat, 'source', _source, 'version', f.version));
   perform _evt_tell_staff(_item, a.id, 'طلب تسجيل جديد', i.title || ' — ' || nm, 'evt-app:' || a.id);
-  if _user is not null then perform _notify(_user, i.school_id, 'event', 'استلمنا طلب التسجيل ' || a.ref, i.title, '/app/events?tab=family', 'evt-rcv:' || a.id); end if;
+  if _user is not null then perform _notify(_user, i.school_id, 'event', 'استلمنا ط��ب التسجيل ' || a.ref, i.title, '/app/events?tab=family', 'evt-rcv:' || a.id); end if;
   insert into evt_log(item_id, app_id, action, details) values (_item, a.id, 'notify', jsonb_build_object('kind', 'receipt', 'channel', case when _user is not null then 'in_app' else 'none' end,
     'status', case when _user is not null then 'sent' else 'no_channel' end));
   return jsonb_build_object('ok', true, 'ref', a.ref, 'track', case when _source = 'link' then code end);
