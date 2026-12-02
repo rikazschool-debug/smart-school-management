@@ -121,7 +121,7 @@ try {
   const cc = await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-01", _kind: "excuse", _at: null, _reason: "x" }); check("closed day refuses correction request", has(cc, "مغلق"), cc.error);
 
   // device intake
-  const dev = (await owner.c.rpc("hr_att_device_save", { _org: org, _school: A, _name: "جهاز البوابة" })).data;
+  const dev = (await owner.c.rpc("hr_att_device_save", { _org: org, _school: A, _name: "جهاز ا��بو��بة" })).data;
   const rows = [{ employee_no: empNo, at: T("2026-11-01", "11:00"), ref: "r1" }, { employee_no: empNo, at: T("2026-11-04", "07:00"), ref: "r2" }, { employee_no: "NOPE", at: T("2026-11-04", "07:00"), ref: "r3" }];
   const i1 = (await admin.rpc("_hr_att_ingest", { _dev: dev.id, _rows: rows })).data;
   const i2 = (await admin.rpc("_hr_att_ingest", { _dev: dev.id, _rows: rows })).data;

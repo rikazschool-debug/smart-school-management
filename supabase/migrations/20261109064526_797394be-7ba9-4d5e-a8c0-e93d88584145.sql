@@ -77,7 +77,7 @@ create or replace function public.hr_login_plan(_org uuid, _rows jsonb) returns 
 language plpgsql stable security definer set search_path to 'public' as $$
 declare r jsonb; out jsonb := '{}'::jsonb;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلز�� تسجيل الدخول'; end if;
   if not (_hr_org_ok(_org,'create') or exists(select 1 from schools s where s.org_id=_org and _hr_school_ok(s.id,'create'))) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if not (_hr_org_ok(_org,'sensitive') or exists(select 1 from schools s where s.org_id=_org and _hr_school_ok(s.id,'sensitive'))) then raise exception 'يلزم صلاحية البيانات الحساسة' using errcode='42501'; end if;
   if jsonb_array_length(_rows) > 1000 then raise exception 'الحد 1000 صف'; end if;

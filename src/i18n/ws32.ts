@@ -4,7 +4,7 @@ import { registerDict } from "./core";
 
 const en: Record<string, string> = {
   "أدخل مبلغ التعزيز": "Enter the top-up amount", "أرصدة العهد المفتوحة": "Open custody balances", "أضف موردًا أو استورد ملف Excel.": "Add a supplier or import an Excel file.",
-  "أُعيد تفعيل ال��ورد": "Supplier reactivated", "أُلغي الطلب": "Request cancelled", "أُوقف المورد عن الاختيار": "Supplier can no longer be selected",
+  "أُعيد تفعيل المورد": "Supplier reactivated", "أُلغي الطلب": "Request cancelled", "أُوقف المورد عن الاختيار": "Supplier can no longer be selected",
   "إجمالي الطلب": "Request total", "إجمالي المشتريات المعتمدة": "Approved purchases total", "إدارة المدارس والفروع": "Schools and branches",
   "إزالة البند": "Remove line", "إضافة بند آخر": "Add another line", "إضافة مورد": "Add supplier", "إعادة تفعيل": "Reactivate", "إلغاء الطلب": "Cancel request",
   "ابحث بالاسم أو الرقم أو الرقم الضريبي": "Search by name, number or VAT number", "استثنائية": "Exceptional", "استيراد Excel": "Import Excel",

@@ -82,7 +82,7 @@ async def main():
         # vice cannot open
         v = await login(br, "vice")
         await v.goto(B + "/app/evaluation"); await v.wait_for_timeout(2500)
-        check("14 vice: no access", await v.get_by_text("و��يل التجربة").filter(has_text="معتمد").count() == 0 and await v.get_by_role("tab").count() == 0 and await v.get_by_text("الملخص والمؤشرات").count() == 0)
+        check("14 vice: no access", await v.get_by_text("وكيل التجربة").filter(has_text="معتمد").count() == 0 and await v.get_by_role("tab").count() == 0 and await v.get_by_text("الملخص والمؤشرات").count() == 0)
         # owner forms
         o = await login(br, "owner")
         await o.goto(B + "/app"); await o.wait_for_timeout(2500)

@@ -114,7 +114,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.58": "المبنى",
   "ws22.mt.requests.59": "الطابق",
   "ws22.mt.requests.60": "نوع المكان",
-  "ws22.mt.requests.61": "المكان المحدد",
+  "ws22.mt.requests.61": "ا��مكان المحدد",
   "ws22.mt.requests.62": "مثال: فصل 3/2",
   "ws22.mt.requests.63": "الجهاز أو الأصل المتأثر (اختياري)",
   "ws22.mt.requests.64": "لا توجد مركبات مسجلة للفرع",

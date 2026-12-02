@@ -69,6 +69,6 @@ check("20 other-org owner cannot open tickets here", !!(await other.rpc("support
 check("21 other-org owner cannot list candidates", !!(await other.rpc("support_new_candidates", { _school: S1, _q: null })).error);
 const os = (await other.rpc("support_summary", { _school: S1 })).data as any;
 check("22 other-org summary is empty", os?.open === 0);
-const tf = await t1.rpc("support_open", { _school: S1, _title: "معلم", _body: "معلم يحاول الإنشاء الموجّه" });
+const tf = await t1.rpc("support_open", { _school: S1, _title: "معلم", _body: "معلم يحاول الإنشاء ��لموجّه" });
 check("23 teacher cannot open directed tickets", !!tf.error);
 console.log(`\n${pass}/${pass + fail}`); process.exit(fail ? 1 : 0);

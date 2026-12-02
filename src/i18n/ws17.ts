@@ -38,7 +38,7 @@ const ar: Dict = {
   "hr.adm.pickEmp": "اختر الموظف…",
   "hr.adm.pinEmpAria": "موظف الرقم {pin}",
   "hr.adm.pinInfo": "{count} حركة · آخرها {last}",
-  "hr.adm.pinLinked": "رُبط الرقم وأُعيدت {n} ��ركة للمعالجة",
+  "hr.adm.pinLinked": "رُبط الرقم وأُعيدت {n} حركة للمعالجة",
   "hr.adm.prev": "السابق",
   "hr.adm.procOff": "متوقفة",
   "hr.adm.procOn": "مفعّلة",

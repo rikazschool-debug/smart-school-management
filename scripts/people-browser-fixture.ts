@@ -28,7 +28,7 @@ const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\
 const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY!;
 const oc = createClient(env.VITE_SUPABASE_URL!, PK, { auth: { persistSession: false }, global: { fetch: ((input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); }) as any } });
 await oc.auth.signInWithPassword({ email: owner.email, password: pw });
-const org = (await oc.rpc("create_organization", { _org_name: "مؤس��ة pbx", _school_name: "pbx فرع أ" })).data as string;
+const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة pbx", _school_name: "pbx فرع أ" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 const B = (await admin.from("schools").insert({ org_id: org, name: "pbx فرع ب" }).select("id").single()).data!.id;
 tr.addSchool(A); tr.addSchool(B);

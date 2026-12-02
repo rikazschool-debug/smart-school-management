@@ -262,7 +262,7 @@ function Stats({ id, title }: { id: string; title: string }) {
         </table>
       </div>
       {gone.length > 0 && <details><summary className="cursor-pointer text-muted-foreground">{t("ws23.circs.102")}{gone.length}{t("ws23.circs.103")}</summary>
-        <ul className="mt-1 list-disc ps-5 text-xs">{gone.map((r) => <li key={r["user_id"]}>{r["full_name"]} — {r["school_name"]} — {ackText(r)}</li>)}</ul></details>}
+        <ul className="mt-1 list-disc ps-5 text-xs">{gone.map((r) => <li key={r["user_id"]}>{r["full_name"]} — {r["school_name"]} �� {ackText(r)}</li>)}</ul></details>}
     </section>
   );
 }
