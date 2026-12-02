@@ -65,16 +65,16 @@ begin
       {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
       {"key":"followup_date","label":"تاريخ المتابعة","type":"date","required":true},
-      {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت و��شتان من ثلاث؛ حضر 9 من 11 معلمًا."},
+      {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتان من ثلاث؛ حضر 9 من 11 معلمًا."},
       {"key":"exec_state","label":"حالة الإنجاز","type":"select","required":true,"options":["مُنجز","جارٍ","متأخر","تعذّر التنفيذ"]},
       {"key":"delay_reason","label":"سبب التأخر أو التعذر","type":"textarea","required":true,"when":{"field":"exec_state","in":["متأخر","تعذّر التنفيذ"]}},
       {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","تعذّر التنفيذ"]}}]},
     {"title":"الشاهد","fields":[
-      {"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء."},
+      {"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["ي��جد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء."},
       {"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"],"help":"الإنجاز لا يعني تحقق الأثر؛ يُحكم على الأثر بقياس."},
-      {"key":"impact_note","label":"ملاحظة الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["لم يتحقق","تحقق جزئيًا","تحقق"]},"help":"ما القياس الذي استند إليه الحكم؟"}]}]}},
+      {"key":"impact_note","label":"ملاحظة الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["لم ي��حقق","تحقق جزئيًا","تحقق"]},"help":"ما القياس الذي استند إليه الحكم؟"}]}]}},
 
   {"key":"action_close","title":"متابعة الإجراء وإغلاقه",
    "purpose":"متابعة إجراء محدد حتى إغلاقه بشاهد، أو توثيق تعذر إغلاقه وسببه.",
@@ -178,7 +178,7 @@ begin
       {"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}},
 
   {"key":"minutes","title":"محضر الاجتماع أو مجتمع التعلم",
-   "purpose":"توثيق اجتماع: جدول الأعمال ��الحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر لا يعتمد محضره.",
+   "purpose":"توثيق اجتماع: جدول الأعمال والحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر لا يعتمد محضره.",
    "acceptance":"نوع ووقت وجدول أعمال وحضور وبنود وقرارات؛ لمجتمع التعلم سؤال التعلم والبيانات المناقشة؛ لا يعتمد المحرّر محضره.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"lf","use":"مجتمعات التعلم المهني تتمحور حول سؤال تعلم وبيانات من أعمال الطلاب","limits":"ممارسة دولية استرشادية."}],

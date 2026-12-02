@@ -53,7 +53,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
 create or replace function public.hr_report_catalog(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare m jsonb; out jsonb := '[]'; st text; v boolean;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلز�� تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then return '[]'; end if;
   for m in select * from jsonb_array_elements(_hr_rep_meta()) loop
     v := _hr_rep_sec(_org, m->>'sec', 'view');

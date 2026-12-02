@@ -176,7 +176,7 @@ create or replace function public.health_condition_save(_student uuid, _id uuid,
 declare ed text := _health_editor(_student); s uuid := _health_school(_student); i uuid := _id;
 begin
   if ed is null then raise exception 'غير مصرح لك بتعديل الملف الصحي'; end if;
-  if coalesce(trim(_p->>'name'),'')='' then raise exception 'اكتب اسم الحالة الصحية'; end if;
+  if coalesce(trim(_p->>'name'),'')='' then raise exception 'اكتب اسم الحا��ة الصحية'; end if;
   if i is null then
     insert into health_conditions(student_id, school_id, name, category, severity, instructions, source, created_by)
     values (_student, s, left(trim(_p->>'name'),200), coalesce(nullif(_p->>'category',''),'chronic'), coalesce(nullif(_p->>'severity',''),'moderate'), nullif(left(_p->>'instructions',1000),''), ed, auth.uid()) returning id into i;

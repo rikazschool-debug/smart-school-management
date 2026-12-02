@@ -16,7 +16,7 @@ vi.mock("@/lib/export-brand", () => ({ brandHeaderHtml: () => "" }));
 vi.mock("@/components/crud-page", () => ({ db: {
   from: (table: string) => {
     state.queries(table);
-    const result = { data: table === "courses" ? [{ id: "course", section_id: "section", year_id: "year", subjects: { name: "حساب" }, sections: { name: "أ" } }] : table === "enrollments" ? [{ student_id: "student", students: { full_name: "طالب اصطناعي" } }] : [], error: state.rosterError && table === "homework_targets" ? new Error("تعذر تحميل القائمة") : null };
+    const result = { data: table === "courses" ? [{ id: "course", section_id: "section", year_id: "year", subjects: { name: "حساب" }, sections: { name: "أ" } }] : table === "enrollments" ? [{ student_id: "student", students: { full_name: "طالب اصطناعي" } }] : [], error: state.rosterError && table === "homework_targets" ? new Error("تعذر تح��يل القائمة") : null };
     const query = { select: () => query, eq: (key: string, value: unknown) => { state.filters(table, key, value); return query; }, then: (resolve: (r: object) => void) => Promise.resolve(result).then(resolve) };
     return query;
   },

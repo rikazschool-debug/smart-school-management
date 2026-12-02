@@ -415,7 +415,7 @@ begin
 create or replace function public.sv_form_save(_id uuid, _rev int, _p jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare f sv_forms;
 begin
-  select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
+  select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النم��ذج غير موجود'; end if;
   if f.status<>'draft' then raise exception 'تُعدَّل المسودة فقط'; end if;
   if not (case when f.school_id is null then private._sv_forms_admin(f.org_id) else private._sv_principal(f.school_id) or private._sv_forms_admin(f.org_id) end) then raise exception 'غير مصرح'; end if;
   if f.rev<>_rev then raise exception 'تغيّرت المسودة من مستخدم آخر؛ أعد تحميلها'; end if;

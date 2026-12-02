@@ -173,7 +173,7 @@ create or replace function public.pc_supplier_import(_org uuid, _rows jsonb, _dr
 language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); r jsonb; i int := 0; err text; out jsonb := '[]'; names text[] := '{}'; codes text[] := '{}'; ok int := 0; n text; c text;
 begin
-  if not _pc_sup_manage(_org, me) then raise exception 'لا تملك صلاحية إدارة الموردين' using errcode='42501'; end if;
+  if not _pc_sup_manage(_org, me) then raise exception 'لا تملك صلا��ية إدارة الموردين' using errcode='42501'; end if;
   if jsonb_typeof(_rows) <> 'array' or jsonb_array_length(_rows) > 2000 then raise exception 'ملف غير صالح (حتى 2000 صف)'; end if;
   for r in select * from jsonb_array_elements(_rows) loop
     i := i + 1; n := lower(btrim(coalesce(r->>'name',''))); c := nullif(btrim(coalesce(r->>'code','')),'');

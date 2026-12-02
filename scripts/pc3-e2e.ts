@@ -154,7 +154,7 @@ try {
       && m.status === "approved" && Number(m.approved_total) === 100 && !!m.approved_at && m.lines.map((l: any) => l.status).join(",") === "approved,rejected,pending" && m.log.some((x: any) => x.action === "line_reject"),
     [m1.error, none.error, rj.error, rj2.error, marks, tog.error, tog2.error, mfin.error, m.status, m.approved_total]);
   // second request: owner alone
-  const r2 = await emp.c.rpc("pc_disb_save", { _org: org, _d: { kind: "gov", target: "owner", lines: [{ payee: "البلدية", ref_no: "SADAD-1", amount: 75, description: "رسوم" }] }, _key: k() });
+  const r2 = await emp.c.rpc("pc_disb_save", { _org: org, _d: { kind: "gov", target: "owner", lines: [{ payee: "البلدية", ref_no: "SADAD-1", amount: 75, description: "ر��وم" }] }, _key: k() });
   let d2 = (await owner.c.rpc("pc_disb_get", { _id: r2.data })).data as any;
   await owner.c.rpc("pc_disb_line_action", { _line: d2.lines[0].id, _action: "approve", _d: {}, _rev: d2.rev });
   d2 = (await owner.c.rpc("pc_disb_get", { _id: r2.data })).data as any;

@@ -20,7 +20,7 @@ function ministrySheet(grade: string, fasl: string, people: [string, string][]) 
     aoa.push(["", "", "2015-03-0" + (i + 1), "", "", "TEST STUDENT", ""]);
   });
   aoa.push([null, null, null, null, null, null, null]);
-  aoa.push(["طُبع بواسطة النظام", null, null, null, null, null, null]);
+  aoa.push(["طُبع بواسطة ��لنظام", null, null, null, null, null, null]);
   const ws = XLSX.utils.aoa_to_sheet(aoa.map((r) => r ?? []));
   ws["!merges"] = [{ s: { r: 24, c: 3 }, e: { r: 24, c: 4 } }];
   return ws;

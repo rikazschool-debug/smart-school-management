@@ -449,7 +449,7 @@ begin
         and (fr is null or r.date_to >= fr) and (t is null or r.date_from <= t);
     note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
   when 'R28' then
-    cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
+    cols := '["ال��وظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),x.paid,x.left_) order by a.requested_at desc),'[]'),
       jsonb_build_object('amount',coalesce(sum(a.amount) filter (where a.status='approved'),0),'paid',coalesce(sum(x.paid) filter (where a.status='approved'),0),'remaining',coalesce(sum(x.left_) filter (where a.status='approved'),0))
       into rows, tot from hr_advances a join hr_employees e on e.id=a.employee_id

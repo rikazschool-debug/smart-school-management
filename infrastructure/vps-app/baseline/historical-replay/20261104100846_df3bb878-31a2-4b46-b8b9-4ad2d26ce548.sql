@@ -94,7 +94,7 @@ begin
         if dv < today then
           perform _notify(u, b.school_id, 'maintenance', 'انتهى ' || lbl || ' للباص ' || b.code, 'انتهى في ' || dv || ' — يلزم التجديد', '/app/bus-maintenance?tab=buses', 'mt-bus-' || tag || '-x:' || b.id || ':' || dv);
         else
-          perform _notify(u, b.school_id, 'maintenance', 'تجديد ' || lbl || ' للباص ' || b.code, 'ينتهي في ' || dv || ' (خلال ' || (dv - today) || ' يومًا)', '/app/bus-maintenance?tab=buses', 'mt-bus-' || tag || '-s:' || b.id || ':' || dv);
+          perform _notify(u, b.school_id, 'maintenance', 'تجديد ' || lbl || ' للباص ' || b.code, '��نتهي في ' || dv || ' (خلال ' || (dv - today) || ' يومًا)', '/app/bus-maintenance?tab=buses', 'mt-bus-' || tag || '-s:' || b.id || ':' || dv);
         end if;
       end loop;
     end loop;

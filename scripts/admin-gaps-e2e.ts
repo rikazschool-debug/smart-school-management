@@ -37,7 +37,7 @@ try {
   const at = new Date(Date.parse(tomorrow + "T10:00:00+03:00")).toISOString();
   const mOk = (await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "لقاء الصباح", starts_at: at, mode: "in_person", location: "قاعة", members: [t1.id] }, _rev: null, _client: null })).data as any;
   const mCan = (await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "اجتماع ملغى", starts_at: at, mode: "in_person", location: "قاعة", members: [t2.id] }, _rev: null, _client: null })).data as any;
-  const mRes = (await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "سري للغاية", privacy: "restricted", starts_at: at, mode: "virtual", members: [t3.id] }, _rev: null, _client: null })).data as any;
+  const mRes = (await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "سري لل��اية", privacy: "restricted", starts_at: at, mode: "virtual", members: [t3.id] }, _rev: null, _client: null })).data as any;
   for (const m of [mOk, mCan, mRes]) await pr.c.rpc("adm_meeting_send", { _id: m.id, _rev: 1 });
   await pr.c.rpc("adm_meeting_cancel", { _id: mCan.id, _reason: "تأجيل", _rev: 2 });
   const dow = new Date(Date.parse(riyadhToday + "T00:00:00Z")).getUTCDay();

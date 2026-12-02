@@ -31,7 +31,7 @@ async def main():
         print("log has reason:", await pg.get_by_text("السبب: عذر طبي").count(), "errors:", errs)
         await b.close()
         b, pg, errs = await as_user(p, "pr", {"width": 1280, "height": 1800}, "pr")
-        await pg.get_by_role("tab", name="رصد حضور اليوم").click(); await pg.wait_for_timeout(2000)
+        await pg.get_by_role("tab", name="ر��د حضور اليوم").click(); await pg.wait_for_timeout(2000)
         await pg.screenshot(path="/tmp/browser/la/4_principal.png")
         print("principal row approved:", await pg.get_by_text("معتمد").count(), "errors:", errs)
         await b.close()
