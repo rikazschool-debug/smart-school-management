@@ -643,7 +643,7 @@ create or replace function public.transfer_group_owner(_conv uuid, _user uuid) r
 declare c record; begin
   select * into c from conversations where id=_conv for update;
   if c is null or not (_scope_manager(c.org_id, c.school_id) or exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=auth.uid() and x.left_at is null and x.role='owner')) then raise exception 'نقل الملكية للمالك أو الإدارة فقط'; end if;
-  if not exists(select 1 from conversation_members where conversation_id=_conv and user_id=_user and left_at is null) or not _eligible_staff(c.org_id, c.school_id, _user) then raise exception 'المالك الجديد يجب أن يكون عضوًا ساريًا ضمن النطاق'; end if;
+  if not exists(select 1 from conversation_members where conversation_id=_conv and user_id=_user and left_at is null) or not _eligible_staff(c.org_id, c.school_id, _user) then raise exception 'المالك الجديد يجب أن يكون عض��ًا ساريًا ضمن النطاق'; end if;
   update conversation_members set role='moderator', updated_at=now() where conversation_id=_conv and left_at is null and role='owner';
   update conversation_members set role='owner', updated_at=now() where conversation_id=_conv and user_id=_user and left_at is null;
   perform _audit(c.org_id, c.school_id, _conv, null, 'owner_transfer', jsonb_build_object('user', _user));

@@ -208,7 +208,7 @@ end $$;
 create or replace function public.gb_new_plan_version(_id uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare p grade_plans; nid uuid;
 begin
-  select * into p from grade_plans where id=_id; if not found then raise exception 'الخطة غير موجودة'; end if;
+  select * into p from grade_plans where id=_id; if not found then raise exception 'الخطة غير موج��دة'; end if;
   if not public._gb_admin(p.school_id) then raise exception 'غير مسموح'; end if;
   if exists(select 1 from grade_plans where root_id=p.root_id and status='draft') then raise exception 'يوجد إصدار مسودة لهذه الخطة بالفعل'; end if;
   insert into grade_plans(school_id, year_id, term_id, scope, grade_id, subject_id, name, description, total, decimals, rounding, absent_policy, exempt_policy, version, root_id, effective_from, created_by)

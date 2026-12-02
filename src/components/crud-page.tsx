@@ -448,7 +448,7 @@ export function CrudTable({
       )}
       {!person && selecting && (sel.size > 0 || selAll) && (
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-2 text-sm" role="region" aria-label={tl("التحديد")}>
-          <strong>{selAll ? `${tl("جميع النتائج")} (${count})` : `${sel.size} ${tl("محدد")}`}</strong>
+          <strong>{selAll ? `${tl("جميع ا��نت��ئج")} (${count})` : `${sel.size} ${tl("محدد")}`}</strong>
           <Button size="sm" variant="ghost" onClick={() => { setSelAll(false); setSel((x) => new Set([...x, ...rows.map((r) => r["id"])])); }}>{tl("تحديد هذه الصفحة")} ({rows.length})</Button>
           {!selAll && count > rows.length && <Button size="sm" variant="ghost" onClick={() => setSelAll(true)}>{tl("تحديد جميع النتائج")} ({count})</Button>}
           <Button size="sm" variant="ghost" onClick={() => { setSel(new Set()); setSelAll(false); }}>{tl("إلغاء التحديد")}</Button>

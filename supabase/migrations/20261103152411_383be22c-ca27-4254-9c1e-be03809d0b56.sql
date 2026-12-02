@@ -231,7 +231,7 @@ begin
     if pr.kind = 'purchase' then
       if pr.status <> 'approved' or (pr.custody_id is not null and pr.custody_id is distinct from e.custody_id) then raise exception 'طلب الشراء المسبق غير صالح أو غير معتمد'; end if;
     elsif pr.kind = 'need' then
-      if pr.status <> 'in_progress' or pr.assigned_to is distinct from e.created_by then raise exception 'طلب الاحتياج ليس مسندًا إليك أو ليس قيد التنفيذ'; end if;
+      if pr.status <> 'in_progress' or pr.assigned_to is distinct from e.created_by then raise exception 'طلب الاحتياج ليس مسندًا إليك أو ليس قيد ا��تنفيذ'; end if;
       if e.corrects_id is not null then raise exception 'لا يُربط التصحيح بطلب احتياج'; end if;
       if pr.school_id is distinct from e.benefit_school_id and pr.school_id is distinct from e.school_id then raise exception 'الفاتورة لفرع غير فرع طلب الاحتياج'; end if;
     else raise exception 'الطلب المرتبط غير صالح'; end if;

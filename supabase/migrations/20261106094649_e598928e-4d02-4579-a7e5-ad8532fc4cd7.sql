@@ -126,7 +126,7 @@ create or replace function public._bc_cat_label(_c text) returns text language s
 create or replace function public.bc_scope(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare v uuid[] := _bc_schools(_org,'view'); d uuid[] := _bc_schools(_org,'draft'); s uuid[] := _bc_schools(_org,'send');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'ي��زم تسجيل الدخول'; end if;
   return jsonb_build_object('view', to_jsonb(v), 'draft', to_jsonb(d), 'send', to_jsonb(s), 'any', coalesce(array_length(v||d||s,1),0) > 0,
     'schools', coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'name',x.name) order by x.name) from schools x where x.id = any(v||d||s)),'[]'),
     'departments', coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'name',x.name,'school_id',x.school_id) order by x.name) from departments x where x.school_id = any(d||s)),'[]'));

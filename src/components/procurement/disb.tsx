@@ -151,7 +151,7 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
     if (locked) return; setBusy(true);
     const { error } = await db.rpc("pc_disb_line_action", { _line: line.id, _action: action, _d: payload, _rev: d.rev });
     setBusy(false);
-    if (error) toast.error(arabicError(error)); else { toast.success(action === "approve" ? tl("اعتُمد البند") : action === "edit" ? tl("عُدّ�� البند وأُعيد للمراجعة") : tl("حُذف البند")); setEdit(null); inv(); }
+    if (error) toast.error(arabicError(error)); else { toast.success(action === "approve" ? tl("اعتُمد البند") : action === "edit" ? tl("عُدّل البند وأُعيد للمراجعة") : tl("حُذف البند")); setEdit(null); inv(); }
   }
   async function finalize() {
     const ok = d.lines.filter((l: Row) => l.status === "approved");

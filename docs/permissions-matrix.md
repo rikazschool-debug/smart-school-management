@@ -61,7 +61,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Publish circular | school / branches / org | own school | own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Receive administrative circulars | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ (targeted) | ✘ student never | ✔ |
 | Subject group (course+section) | monitor | monitor | — | — | — | moderator if assigned | member if enrolled | ✘ | — | — |
-| Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | �� | �� |
 | Publisher label | derived from scope: «إدارة المدرسة — <school>» / «إدارة المؤسسة — <org>»; free text ignored; stored on each version with `published_by` | | | | | | | | | |
 | Cleanup health & alerts | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ read |
 
@@ -809,7 +809,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | اعتماد إصدار / تفعيل (خطوتان منفصلتان) | نعم | لا | لا |
 | لوحة المؤشرات، قائمة العمليات وتفاصيلها، سجل التدقيق | نعم | لا | لا |
 | إعادة محاولة عملية معزولة | نعم | لا | لا |
-| قراءة جدول مسار الخطوات au_trace مباشرة | ��ا (عبر au_job_detail فقط) | لا | لا |
+| قراءة جدول مسار الخطوات au_trace مباشرة | لا (عبر au_job_detail فقط) | لا | لا |
 
 
 ## مركز الأتمتة — المرحلة السادسة (Nov 26 2026)

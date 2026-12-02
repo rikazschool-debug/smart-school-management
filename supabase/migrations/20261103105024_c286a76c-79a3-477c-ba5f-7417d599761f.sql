@@ -335,7 +335,7 @@ begin
     if school_org(v_school) is distinct from _org then raise exception 'الفرع خارج المؤسسة'; end if;
     if not _pc_ok(_org, me, 'create', v_school, me, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
   else raise exception 'اختر العهدة المرتبطة'; end if;
-  if length(v_purpose) < 3 or not _pc_safe(v_purpose) then raise exception 'الغرض أو السبب مطلوب'; end if;
+  if length(v_purpose) < 3 or not _pc_safe(v_purpose) then raise exception '��لغرض أو السبب مطلوب'; end if;
   if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;
   if k = 'topup' then
     if c.status <> 'disbursed' then raise exception 'التعزيز لعهدة مصروفة مفتوحة فقط'; end if;
@@ -398,7 +398,7 @@ begin
     if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if _action = 'approve' then
       lim := _pc_limit(r.org_id, me);
-      if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ري��ل)', lim; end if;
+      if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
       if r.kind = 'adjust' then
         if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
         select * into b from _pc_bal(c.id);
