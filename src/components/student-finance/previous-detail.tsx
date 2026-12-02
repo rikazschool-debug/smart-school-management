@@ -85,7 +85,7 @@ export function PreviousDetail({ source, target, onClose }: { source: PrevSource
                       <div className="flex flex-wrap items-center gap-2"><span className="font-semibold">{KIND(i.kind)} — {TERM_LABEL(Number(i.term))}</span>
                         <span className={"rounded-full px-2 py-0.5 text-[11px] font-semibold " + (credit ? "bg-emerald-600/10 text-emerald-700" : paid ? "bg-muted text-muted-foreground" : "bg-destructive/10 text-destructive")}>{credit ? tl("رصيد دائن") : paid ? tl("مسدد") : tl("رصيد مدين")}</span></div>
                       <div className="truncate text-xs">{i.student} · {tl("ولي الأمر")}: <span className={i.guardian ? "font-medium" : "text-muted-foreground"}>{i.guardian ?? tl("غير مرتبط")}</span></div>
-                      <div className="truncate text-xs text-muted-foreground">{i.school} · {tl("العا�� الأصلي")}: {fy(i.year)}</div>
+                      <div className="truncate text-xs text-muted-foreground">{i.school} · {tl("العام الأصلي")}: {fy(i.year)}</div>
                     </div>
                     <span className={"shrink-0 font-bold tabular-nums " + (credit ? "text-emerald-700" : paid ? "text-muted-foreground" : "text-destructive")}>{money(credit ? b.credit : b.remaining)}</span>
                   </div>

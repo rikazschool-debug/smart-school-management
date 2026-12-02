@@ -6,7 +6,7 @@ create or replace function public.set_homework_kind(_id uuid, _kind text) return
 declare h homework; begin
   select * into h from homework where id=_id;
   if h.id is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
-  if _kind not in ('homework','test') then raise exception 'نو�� غير صالح'; end if;
+  if _kind not in ('homework','test') then raise exception 'نوع غير صالح'; end if;
   update homework set kind=_kind where id=_id;
 end $$;
 revoke all on function public.set_homework_kind(uuid,text) from public, anon;

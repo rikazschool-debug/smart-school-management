@@ -8,7 +8,7 @@ describe("ws22 batch", () => {
     setLangMemory("ar");
     expect(localeOf("ar", true)).toBe("ar-SA-u-ca-gregory-nu-latn");
     expect((1234.5).toLocaleString("ar-SA")).toBe((1234.5).toLocaleString("ar-SA"));
-    expect(arrow()).toBe("���");
+    expect(arrow()).toBe("←");
     expect(translate("ws22.mt.requests.51", { kind: "x" })).toBe("طلب x جديد");
   });
   it("English flips arrow and text", () => {

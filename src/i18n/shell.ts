@@ -27,7 +27,7 @@ export const shellEn: Dict = {
   "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
   "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
   // owner sections
-  "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "المواصلات وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
+  "إدارة المدار��": "School management", "العهد والمشتريات ": "Custody & procurement", "المواصلات وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
   "إدارة الإشعارات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
   // support tabs
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
@@ -111,7 +111,7 @@ export const shellEn: Dict = {
   "سند يراجع سجلاتك…": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
   "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
-  "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",
+  "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا ا��أسبوع؟": "What homework is due this week?",
   "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
   // people picker / owner portal / files
   "مالك المؤسسة": "Organization owner", "وكيل": "Vice principal", "رئيس قسم": "Department head", "مشرف تربوي": "Supervisor", "معلم": "Teacher", "طالب": "Student", "ولي أمر": "Guardian", "مرشد": "Counselor", "التوجيه الصحي ": "School nurse", "الأمن": "Security",
@@ -131,7 +131,7 @@ export const shellEn: Dict = {
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",
   "تحديد جميع النتائج": "Select all results", "إلغاء التحديد": "Clear selection", "صيغة التصدير": "Export format", "تصدير المحددين": "Export selected", "لا نتائج مطابقة": "No matching results",
-  "غيّر البحث أو امسح الفلاتر.": "Change the search or clear the filters.", "لا توجد سجلات": "No records", "ابدأ بإضافة أول سجل.": "Start by adding the first record.", "إجراءات": "Actions", "تح��يد": "Select",
+  "غيّر البحث أو امسح الفلاتر.": "Change the search or clear the filters.", "لا توجد سجلات": "No records", "ابدأ بإضافة أول سجل.": "Start by adding the first record.", "إجراءات": "Actions", "تحديد": "Select",
   "السابق": "Previous", "التالي": "Next", "صفحة": "Page", "من": "of", "تعديل": "Edit", "أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة": "Enter the data then press “Save”. Fields marked with",
   "تُحفظ فور الضغط": "saved as soon as you tap", "لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في القائمة الجانبية.": "No tags for this type yet. Add them from “Tags” in the side menu.",
   "تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.": "Confirm delete? The record will not be deleted if it is linked to other records.", "مسح التحديد": "Clear selection", "لا توجد خيارات": "No options",

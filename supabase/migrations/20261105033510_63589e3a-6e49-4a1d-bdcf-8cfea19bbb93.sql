@@ -84,7 +84,7 @@ begin
   if nullif(_p->>'kind','') is null or _p->>'kind' not in ('fixed','open','part_time','temporary') then raise exception 'نوع العقد غير صحيح'; end if;
   if nullif(_p->>'start_date','') is null then raise exception 'تاريخ البداية مطلوب'; end if;
   if _p->>'kind' in ('fixed','temporary') and nullif(_p->>'end_date','') is null then raise exception 'العقد محدد المدة يحتاج تاريخ نهاية'; end if;
-  if nullif(_p->>'end_date','') is not null and (_p->>'end_date')::date < (_p->>'start_date')::date then raise exception 'تاريخ النهاية ق��ل البداية'; end if;
+  if nullif(_p->>'end_date','') is not null and (_p->>'end_date')::date < (_p->>'start_date')::date then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if nullif(_p->>'probation_days','') is not null and ((_p->>'probation_days')::int < 0 or (_p->>'probation_days')::int > 365) then raise exception 'فترة التجربة غير صحيحة'; end if;
   if _comp_edit then
     comp := coalesce(_p->'comp','[]'::jsonb);

@@ -128,7 +128,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if t.status='new' and nu is not null then to_s := 'in_progress'; end if;
   elsif _action='transfer' then
     if not is_org_owner(t.org_id) or t.scope<>'school' or t.status in ('closed','cancelled') then raise exception 'التحويل بين الفروع لمالك المؤسسة فقط'; end if;
-    if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب التح��يل'; end if;
+    if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب التحويل'; end if;
     ns := nullif(_value,'')::uuid;
     if ns is null or ns=t.school_id or not exists(select 1 from schools s where s.id=ns and s.org_id=t.org_id and s.is_active) then raise exception 'اختر فرعًا آخر تابعًا للمؤسسة'; end if;
     d := d || jsonb_build_object('from_school', (select name from schools where id=t.school_id), 'to_school', (select name from schools where id=ns));

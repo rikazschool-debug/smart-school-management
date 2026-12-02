@@ -120,7 +120,7 @@ BEGIN
  IF length(note)>2000 OR length(tips)>2000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
  CASE _action
   WHEN 'triage' THEN IF old<>'sent' THEN RAISE EXCEPTION 'الفرز للإحالات المرسلة فقط'; END IF; nw:='triage';
-  WHEN 'accept' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن قبول الإحال�� في مرحلتها الحالية'; END IF; nw:='accepted';
+  WHEN 'accept' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن قبول الإحالة في مرحلتها الحالية'; END IF; nw:='accepted';
   WHEN 'needs_info' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن طلب الاستكمال في هذه المرحلة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب ما يحتاج المعلم استكماله'; END IF; nw:='needs_info';
    r.plan := r.plan||jsonb_build_object('request_note',note);
   WHEN 'close' THEN IF old IN ('closed','draft') THEN RAISE EXCEPTION 'الإحالة مغلقة أو مسودة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب سبب الإغلاق'; END IF; nw:='closed';

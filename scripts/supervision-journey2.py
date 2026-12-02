@@ -101,7 +101,7 @@ async def main():
         # 10. self-approval: principal's own submitted minutes
         if F2.get("own"):
             await open_rec(p, F2["own"])
-            check("principal cannot approve her own minutes", await p.get_by_role("button", name="اعتماد", exact=True).count() == 0 and await status_is(p, "مُرسل للمرا��عة"))
+            check("principal cannot approve her own minutes", await p.get_by_role("button", name="اعتماد", exact=True).count() == 0 and await status_is(p, "مُرسل للمراجعة"))
         else: check("principal own record prepared", False)
         check("no page errors (principal)", not errs); await c.close()
         # 11. branch isolation on phone: other-branch principal refused

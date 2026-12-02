@@ -236,7 +236,7 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
               <option value="date">{tl("تاريخ محدد")}</option><option value="week">{tl("دوري: أسبوعي")}</option><option value="month">{tl("دوري: شهري")}</option><option value="other">{tl("دوري: مدة أخرى")}</option>
             </select>
             {dueMode === "date" ? <Input type="date" aria-label={t("ws22.pc.custody.19")} min={todayRiyadh()} value={due} onChange={(e) => { setDue(e.target.value); clr("due"); }} />
-              : dueMode === "other" ? <Input aria-label={tl("عدد الأيام")} inputMode="numeric" placeholder={tl("عدد الأيام")} value={days} onChange={(e) => { setDays(e.target.value); setPeriod("other", e.target.value); }} /> : null}
+              : dueMode === "other" ? <Input aria-label={tl("عدد ال��يا��")} inputMode="numeric" placeholder={tl("عدد الأيام")} value={days} onChange={(e) => { setDays(e.target.value); setPeriod("other", e.target.value); }} /> : null}
           </div>
         </FField>
         {me.schools.length > 1 && (

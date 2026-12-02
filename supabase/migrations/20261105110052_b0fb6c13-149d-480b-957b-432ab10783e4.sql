@@ -416,7 +416,7 @@ begin
     if _action='approve' then
       insert into hr_advance_moves(org_id,advance_id,employee_id,kind,amount,key,reason,created_by) values(a.org_id,a.id,a.employee_id,'grant',a.amount,'grant:'||a.id,'اعتماد السلفة',auth.uid()) on conflict (org_id,key) do nothing;
     end if;
-    if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _action='approve' then 'اعتُمدت سلفتك' else 'رُفض طلب السلفة' end, a.amount::text, '/app/my-employment?tab=money', 'hr-adv:'||a.id||':'||_action); end if;
+    if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _action='approve' then 'اعتُمدت سلف��ك' else 'رُفض طلب السلفة' end, a.amount::text, '/app/my-employment?tab=money', 'hr-adv:'||a.id||':'||_action); end if;
     perform _hr_log(a.org_id,'advance',_id,_action,null,null,_reason);
   elsif _action='cancel' then
     if not ((a.status='requested' and (a.requested_by=auth.uid() or _hr_mn_ok(a.employee_id,'approve'))) or (a.status='approved' and a.payment_status='pending_link' and _hr_mn_ok(a.employee_id,'approve'))) then

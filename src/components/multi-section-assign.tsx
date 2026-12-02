@@ -119,7 +119,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
             <div className="space-y-1"><Label htmlFor="ma-p">الحصص الأسبوعية{isCourse ? "" : " (للمقررات الجديدة)"}</Label><Input id="ma-p" type="number" min={0} value={periods} onChange={(e) => setPeriods(e.target.value)} /></div>
             {teacher && <><div className="space-y-1"><Label htmlFor="ma-st">بداية السريان *</Label><Input id="ma-st" type="date" value={start} onChange={(e) => setStart(e.target.value)} /></div>
             <div className="space-y-1"><Label htmlFor="ma-en">نهاية السريان</Label><Input id="ma-en" type="date" value={end} onChange={(e) => setEnd(e.target.value)} /></div>
-            {canApprove && <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={approveNow} onChange={(e) => setApproveNow(e.target.checked)} />اعتماد التكليف مباشرة (يظهر المعلم في الفصل الرقمي فورًا)</label>}</>}
+            {canApprove && <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={approveNow} onChange={(e) => setApproveNow(e.target.checked)} />اعتماد التكليف مباشرة (يظهر المعلم في ا��فصل الرقمي فورًا)</label>}</>}
           </div>
           <div className="space-y-3">
             <div className="flex items-center justify-between"><Label>الشعب *</Label><span className="text-xs text-muted-foreground">المختار: {picked.size}</span></div>

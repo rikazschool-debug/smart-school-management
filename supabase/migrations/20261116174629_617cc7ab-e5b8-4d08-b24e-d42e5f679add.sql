@@ -13,7 +13,7 @@ DECLARE r edu_records; sid uuid; u uuid; sm text:=trim(coalesce(_p->>'summary','
   INSERT INTO edu_events(record_id,action,details) VALUES(r.id,'share_summary',jsonb_build_object('share_id',sid));
   FOR u IN SELECT DISTINCT g.user_id FROM student_guardians sg JOIN guardians g ON g.id=sg.guardian_id JOIN memberships m ON m.user_id=g.user_id AND m.school_id=r.school_id AND m.role='guardian' AND m.is_active AND NOT coalesce(m.branch_suspended,false)
     WHERE sg.student_id=r.student_id AND sg.verified AND sg.can_follow AND g.user_id IS NOT NULL LOOP
-    PERFORM _notify(u, r.school_id, 'edu', 'رسالة متابعة من المدرسة', 'شاركت المدرسة ملخص متابعة؛ افتحه من صفحة الابن.', '/app/child/'||r.student_id||'?tab=guidance', 'edu-share:'||sid);
+    PERFORM _notify(u, r.school_id, 'edu', 'رسالة متابعة من المدرسة', 'شاركت المدرسة ملخص متابعة؛ ا��تحه من صفحة الابن.', '/app/child/'||r.student_id||'?tab=guidance', 'edu-share:'||sid);
   END LOOP;
   RETURN sid;
 END $function$;
