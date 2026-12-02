@@ -56,7 +56,7 @@ try {
   check("6 receive + contact: status following, contact is not acceptance, overdue follow-up", !r1.error && !r2.error && st.app.status === "following" && st.app.overdue === true && !st.app.decision, [r1.error?.message, r2.error?.message, st?.app?.status]);
   const stale = await off.c.rpc("ad_act", { _id: id, _rev: 1, _action: "note", _p: { note: "قديم" }, _key: crypto.randomUUID() });
   const key = crypto.randomUUID(); const cur = st.app.rev;
-  const n1 = await off.c.rpc("ad_act", { _id: id, _rev: cur, _action: "note", _p: { note: "ملاحظة" }, _key: key });
+  const n1 = await off.c.rpc("ad_act", { _id: id, _rev: cur, _action: "note", _p: { note: "ملاح��ة" }, _key: key });
   const n2 = await off.c.rpc("ad_act", { _id: id, _rev: cur, _action: "note", _p: { note: "ملاحظة" }, _key: key });
   const notes = (await admin.from("ad_events").select("id").eq("app_id", id).eq("action", "note")).data?.length;
   check("7 stale revision refused; retry with same key does not duplicate", !!stale.error && !n1.error && !n2.error && notes === 1, [stale.error?.message, notes]);

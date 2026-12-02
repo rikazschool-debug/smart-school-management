@@ -299,7 +299,7 @@ begin
   if _key is not null and exists(select 1 from ad_events where app_id=_id and client_key=_key) then return ad_get(_id); end if;
   select * into a from ad_applications where id=_id for update;
   if a.id is null or not _ad_read(a, me) then raise exception 'الطلب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
-  if _rev is distinct from a.rev then raise exception 'تغيّر الطلب من شخص آخر — حدّث الصفحة ثم أعد المحاولة' using errcode='40001'; end if;
+  if _rev is distinct from a.rev then raise exception '��غي��ر الطلب من شخص آخر — حدّث الصفحة ثم أعد المحاولة' using errcode='40001'; end if;
   b := _ad_row(a);
   need := case _action when 'receive' then 'contact' when 'contact' then 'contact' when 'note' then 'contact' when 'follow' then 'contact'
     when 'status' then 'edit' when 'edit' then 'edit' when 'decide' then 'decide' when 'assign' then 'assign' when 'claim' then 'contact'

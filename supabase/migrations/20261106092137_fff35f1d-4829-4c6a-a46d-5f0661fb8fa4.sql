@@ -182,7 +182,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_perm_requests where id=_id for update;
   if not found or (select user_id from hr_employees where id=r.employee_id) is distinct from auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
-  if r.rev <> _rev then raise exception '��غيّر الطلب؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if r.status not in ('pending_manager','pending_hr') then raise exception 'لا يُلغى طلب بُتّ فيه'; end if;
   update hr_perm_requests set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now() where id=_id;
   perform _hr_log(r.org_id,'perm',_id,'cancel',null,null,null);
@@ -356,7 +356,7 @@ begin
   begin srows := (_p->>'source_rows')::int; stot := round((_p->>'source_total')::numeric,2); exception when others then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end;
   if srows is null or stot is null then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end if;
   c := _hr_open_check(_org,_kind,_p->'rows','prepare');
-  if (c->>'errors')::int > 0 then raise exception 'صحّح الصفوف الخاطئة قبل ا��حفظ (%)', c->>'errors'; end if;
+  if (c->>'errors')::int > 0 then raise exception 'صحّح الصفوف الخاطئة قبل الحفظ (%)', c->>'errors'; end if;
   if (c->>'ok')::int = 0 then raise exception 'لا صفوف جديدة؛ كل الصفوف مسجلة سابقًا'; end if;
   insert into hr_open_batches(org_id,kind,title,source_ref,source_rows,source_total,rows,row_count,skipped,total,by_school,prepared_by)
   values(_org,_kind,ttl,ref,srows,stot,(select jsonb_agg(r) from jsonb_array_elements(c->'rows') r where r->>'status'='ok'),(c->>'ok')::int,(c->>'duplicates')::int,(c->>'total')::numeric,c->'by_school',auth.uid())

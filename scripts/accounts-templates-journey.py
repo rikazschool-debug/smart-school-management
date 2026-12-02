@@ -42,7 +42,7 @@ async def main():
         sp = await download(page, D / "tpl-students.xlsx")
         wb, ws, heads, data, fmt = inspect(sp)
         col = lambda name: heads.index(name) + 1
-        fmt = ws.cell(2, col("رقم الهوية")).number_format
+        fmt = ws.cell(2, col("��قم الهوية")).number_format
         check("1 blank student template: Rikaz columns incl. display name, no rows, ID column kept as text, instructions sheet", heads[:3] == ["اسم الطالب", "الاسم المعروض", "رقم الهوية"] and not data and fmt == "@" and "تعليمات" in wb.sheetnames, [heads, len(data), fmt])
         K = ["اسم الطالب", "رقم الهوية", "تاريخ الميلاد", "الجنس", "الصف", "الفصل", "اسم ولي الأمر", "هوية ولي الأمر", "جوال ولي الأمر", "صلة القرابة"]
         rows = [["طالب قالب أول", nid(8), "2015-03-01", "ذكر", "الأول الابتدائي", "أ", "ولي قالب", "", ph(8), "أب"],

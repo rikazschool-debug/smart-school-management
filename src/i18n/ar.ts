@@ -98,7 +98,7 @@ export const ar: Dict = {
   "auth.ownerEmail": "البريد الإلكتروني لمالك المنصة",
   "auth.ownerPassword": "كلمة مرور مالك المنصة",
   "auth.ownerSignIn": "دخول مالك المنصة",
-  "auth.errSignInId": "أدخل اسم المستخدم أو البريد أو رقم الهوي��/الجوال",
+  "auth.errSignInId": "أدخل اسم المستخدم أو البريد أو رقم الهوية/الجوال",
   "auth.errEmail": "أدخل بريدًا إلكترونيًا صحيحًا",
   "auth.errPassword": "كلمة المرور 8 أحرف على الأقل",
   "auth.errName": "الاسم الكامل مطلوب",

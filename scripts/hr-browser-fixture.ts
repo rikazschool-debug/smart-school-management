@@ -38,7 +38,7 @@ for (const a of ["view", "sensitive", "create", "edit", "export"]) {
 }
 // data-entry: may view + add employees in branch A, but has no sensitive-data permission
 for (const a of ["view", "create"]) {
-  const r = await oc.rpc("perm_override_set", { _org: org, _user: users.add!.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة إدخال بلا بيا��ات حساسة" });
+  const r = await oc.rpc("perm_override_set", { _org: org, _user: users.add!.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة إدخال بلا بيانات حساسة" });
   if (r.error) console.log(r.error);
 }
 mkdirSync("/tmp/browser/hr", { recursive: true });

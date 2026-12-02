@@ -88,7 +88,7 @@ begin
   select * into f from hr_pf_forms where id=_form and org_id=cy.org_id and active; if not found then raise exception 'النموذج غير متاح'; end if;
   select * into v from hr_pf_form_versions where form_id=f.id and version=f.current_version;
   if _evaluator is null or _evaluator = e.user_id then raise exception 'لا يقيّم الموظف نفسه'; end if;
-  if not _hr_pf_user_can(sch,_evaluator,'evaluate') then raise exception 'المقيّم لا يملك صلاحية التقييم في مدرسة ا��مو��ف'; end if;
+  if not _hr_pf_user_can(sch,_evaluator,'evaluate') then raise exception 'المقيّم لا يملك صلاحية التقييم في مدرسة الموظف'; end if;
   insert into hr_pf_reviews(org_id,cycle_id,employee_id,school_id,form_version_id,criteria,evaluator,created_by)
     values(cy.org_id,_cycle,_emp,sch,v.id,v.criteria,_evaluator,auth.uid()) returning id into nid;
   perform _hr_log(cy.org_id,'pf_review',nid,'assign',null,jsonb_build_object('employee',_emp,'form',f.id,'version',v.version,'evaluator',_evaluator),null);
@@ -176,7 +176,7 @@ create or replace function public.hr_pf_review(_id uuid, _approve boolean, _note
 declare r hr_pf_reviews;
 begin
   select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
-  if r.evaluator=auth.uid() or (select user_id from hr_employees where id=r.employee_id)=auth.uid() then raise exception 'المراجع غير المقيّم وغير الموظف'; end if;
+  if r.evaluator=auth.uid() or (select user_id from hr_employees where id=r.employee_id)=auth.uid() then raise exception 'المراجع غير ��لمقيّم وغير الموظف'; end if;
   if r.status<>'submitted' then raise exception 'التقييم ليس بانتظار المراجعة'; end if;
   if not _approve and length(btrim(coalesce(_note,''))) < 3 then raise exception 'اذكر سبب الإعادة'; end if;
   update hr_pf_reviews set status=case when _approve then 'reviewed' else 'returned' end, reviewer=auth.uid(), reviewed_at=now(), review_note=nullif(btrim(coalesce(_note,'')),'') where id=_id;

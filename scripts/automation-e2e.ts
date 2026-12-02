@@ -32,7 +32,7 @@ try {
   const owner = await user("owner"), pr = await user("pr"), t1 = await user("t1"), ownerB = await user("ownerb");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الأتمتة", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
-  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "فرع" })).data; orgs.push(orgB);
+  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخ��ى", _school_name: "فرع" })).data; orgs.push(orgB);
   const SB = (await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id; tr.addSchool(SB);
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
   const task = async (due: string, status = "new") => { const r = await admin.from("adm_tasks").insert({ school_id: S, title: "تكليف " + due, assignee: t1.id, assigner: pr.id, due_date: due, status }).select("id").single(); if (r.error) throw r.error; return r.data.id as string; };

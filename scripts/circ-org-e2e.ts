@@ -73,7 +73,7 @@ try {
   const ackOpen = (await admin.from("circular_acks").select("id").eq("circular_id", C)).data?.length;
   check("O12 opening is not acknowledgment", ackOpen === 0);
   await tB.c.rpc("ack_circular", { _id: C });
-  const rv = await owner.c.rpc("revise_circular", { _id: C, _title: "تعميم ا��مؤسسة", _body: "نص 2", _requires_new_ack: true });
+  const rv = await owner.c.rpc("revise_circular", { _id: C, _title: "تعميم المؤسسة", _body: "نص 2", _requires_new_ack: true });
   const acks = (await admin.from("circular_acks").select("version").eq("user_id", tB.id).eq("circular_id", C)).data ?? [];
   const req = (await admin.from("circular_recipients").select("ack_required_version").eq("user_id", tB.id).eq("circular_id", C).single()).data;
   check("O13 revision v2: v1 ack kept, new ack required", rv.data === 2 && acks.length === 1 && acks[0].version === 1 && req?.ack_required_version === 2, [rv, acks, req]);

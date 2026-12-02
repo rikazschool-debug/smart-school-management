@@ -106,7 +106,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const filters = [status && D_STATUS()[status], kind && D_KIND()[kind], term && term, from && `${tl("من")} ${from}`, to && `${tl("إلى")} ${to}`].filter(Boolean) as string[];
   const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   function print() {
-    if (!rows.length) { toast.error(tl("لا توجد طلبات")); return; }
+    if (!rows.length) { toast.error(tl("لا تو��د طلبات")); return; }
     const html = `${brandHeaderHtml()}<h2>${esc(title)}</h2>${filters.length ? `<p>${filters.map(esc).join(" · ")}</p>` : ""}<table><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${cells().map((c) => `<tr>${c.map((x) => `<td>${esc(typeof x === "number" ? sar(x) : x ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     printPage(title, html);
   }

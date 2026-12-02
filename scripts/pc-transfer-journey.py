@@ -40,7 +40,7 @@ async def main():
         c3,r=await login(b,"officer2")
         await r.goto(f"{B}/app/procurement?tab=summary",wait_until="networkidle"); await r.wait_for_timeout(3000)
         home=await r.inner_text("main"); await r.screenshot(path=str(S/"4_recipient_tasks.png"))
-        chk("3 recipient sees it under «عهد منقولة إليك»","عهد منقولة إليك" in home)
+        chk("3 recipient sees it under «عهد من��ولة إليك»","عهد منقولة إليك" in home)
         await r.goto(f"{B}/app/procurement?tab=requests&r={rid}",wait_until="networkidle"); await r.wait_for_timeout(2500)
         await r.get_by_role("button",name="تسلّم العهدة").click(); await confirm(r)
         await r.wait_for_timeout(1500); await r.screenshot(path=str(S/"5_accepted.png")); t3=await r.inner_text("main")
