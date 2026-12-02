@@ -13,7 +13,7 @@ async def login(br, who, w=1280, h=1800):
 async def upload(p):
     await p.get_by_role("button", name="رفع").first.click(); await p.wait_for_timeout(500)
     await p.get_by_label("رقم المستند *").fill("0012345"); await p.get_by_label("تاريخ الانتهاء *").fill("2028-01-01")
-    await p.set_input_files("#df", SH + "id.pdf"); await p.get_by_role("button", name="ر��ع وإرسال للمراجعة").click(); await p.wait_for_timeout(4000)
+    await p.set_input_files("#df", SH + "id.pdf"); await p.get_by_role("button", name="رفع وإرسال للمراجعة").click(); await p.wait_for_timeout(4000)
 async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)

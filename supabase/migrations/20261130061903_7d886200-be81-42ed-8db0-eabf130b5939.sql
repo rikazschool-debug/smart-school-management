@@ -53,7 +53,7 @@ begin
   if pi.action not in ('promote','repeat') then raise exception 'هذا الطالب ليس ضمن المرقّين'; end if;
   if pi.to_enrollment_id is not null then raise exception 'الطالب مسكّن مسبقًا في العام الجديد'; end if;
   select * into s from students where id=pi.student_id;
-  if s.status in ('withdrawn','transferred') then raise exception 'الطالب منس��ب أو منقول'; end if;
+  if s.status in ('withdrawn','transferred') then raise exception 'الطالب منسحب أو منقول'; end if;
   select * into ty from academic_years where id=pi.to_year_id;
   select * into sec from sections where id=_section;
   if sec.id is null or sec.year_id<>pi.to_year_id or sec.school_id<>pi.school_id then raise exception 'اختر شعبة من العام الجديد'; end if;

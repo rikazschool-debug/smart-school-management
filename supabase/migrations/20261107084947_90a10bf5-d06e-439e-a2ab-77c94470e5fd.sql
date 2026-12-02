@@ -31,7 +31,7 @@ BEGIN
       WHEN c.nid IS NULL OR c.user_id IS NULL OR c.ph IS NULL THEN 'missing'
       ELSE 'ready' END,
     CASE
-      WHEN c.nid IS NOT NULL AND c.hnid IS NOT NULL AND c.nid <> c.hnid THEN 'الهوية تختلف عن ملف الموارد البشرية'
+      WHEN c.nid IS NOT NULL AND c.hnid IS NOT NULL AND c.nid <> c.hnid THEN 'الهوية تختلف عن ملف الموارد الب��رية'
       WHEN coalesce(c.nid, c.hnid) IS NOT NULL AND c.other_owner THEN 'الهوية مسجلة لحساب شخص آخر'
       WHEN c.ph IS NOT NULL AND c.hph IS NOT NULL AND c.ph <> c.hph THEN 'الجوال يختلف عن ملف الموارد البشرية'
       ELSE concat_ws('، ',

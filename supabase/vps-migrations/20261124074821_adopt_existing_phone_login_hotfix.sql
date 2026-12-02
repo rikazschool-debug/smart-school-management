@@ -244,7 +244,7 @@ BEGIN
   END IF;
   -- Global auth uniqueness remains enforced by auth.users / auth.identities.
   IF EXISTS (SELECT 1 FROM auth.users WHERE id<>uid AND public._idl_phone(phone)=target) THEN
-    RAISE EXCEPTION 'الجوال مرت��ط بحساب آخر' USING ERRCODE='23505';
+    RAISE EXCEPTION 'الجوال مرتبط بحساب آخر' USING ERRCODE='23505';
   END IF;
   UPDATE auth.users SET phone=target, phone_confirmed_at=NULL,
     phone_change='', phone_change_token='', phone_change_sent_at=NULL,

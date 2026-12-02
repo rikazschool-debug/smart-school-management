@@ -36,7 +36,7 @@ try {
   check("leading zeros kept", e1.employee_no === "0071" && e1.national_id === "0123456789", e1);
   await save(owner, { full_name: "نورة", school_id: A, employee_no: "0072", national_id: "5555555555", import_key: "k2-" + run });
   const c3 = await save(owner, { full_name: "خلط", school_id: A, employee_no: "0071", national_id: "5555555555", import_key: "k3-" + run });
-  check("number/ID of different employees = conflict", String(c3.error?.message).includes("تع��رض"), c3.error);
+  check("number/ID of different employees = conflict", String(c3.error?.message).includes("تعارض"), c3.error);
   const o = await save(pr, { full_name: "خارج النطاق", school_id: B, import_key: "k4-" + run });
   check("branch principal blocked on other branch (direct call)", String(o.error?.message).includes("غير مصرح"), o.error);
   const o2 = await save(pr, { ...row, school_id: B });

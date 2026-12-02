@@ -370,7 +370,7 @@ begin
   elsif _action='set_branch' then
     t := nullif(_p->>'school','')::uuid;
     if a.school_id is not null then raise exception 'الفرع محدد مسبقًا'; end if;
-    if t is null or school_org(t) is distinct from a.org_id then raise exception 'اختر فرع��ا من المؤسسة'; end if;
+    if t is null or school_org(t) is distinct from a.org_id then raise exception 'اختر فرعًا من المؤسسة'; end if;
     dflt := nullif((select defaults->>t::text from ad_settings where org_id=a.org_id),'')::uuid;
     if dflt is not null and not (_ad_ok(dflt,t,'view') or _ad_ok(dflt,t,'view_branch')) then dflt := null; end if;
     update ad_applications set school_id=t, assignee=coalesce(assignee,dflt) where id=_id;

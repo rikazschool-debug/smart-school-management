@@ -105,7 +105,7 @@ declare s record; cid uuid; c record; u record; cur boolean; begin
       insert into comm_audit(org_id, school_id, conversation_id, action, details) values (c.org_id, s.school_id, cid, 'derived_add', jsonb_build_object('user', u.uid));
     end if;
   end loop;
-  for u in update conversation_members x set left_at=now(), left_reason='انتهى التسكين أو التكليف', updated_at=now()
+  for u in update conversation_members x set left_at=now(), left_reason='انتهى التسكين أو التكل��ف', updated_at=now()
       where x.conversation_id=cid and x.left_at is null and x.source='derived'
         and x.user_id not in (
           select st.user_id from enrollments e join students st on st.id=e.student_id

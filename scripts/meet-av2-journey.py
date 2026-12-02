@@ -47,7 +47,7 @@ async def main():
         print("host audio", a1, a2, "participant audio", b1, b2, flush=True)
         check("2 host hears participant (remote audio bytes growing, non-zero level)", a2 and a2["rxBytes"] > a1["rxBytes"] > 0 and a2["level"] > 0, [a1, a2])
         check("3 participant hears host (remote audio bytes growing, non-zero level)", b2 and b2["rxBytes"] > b1["rxBytes"] > 0 and b2["level"] > 0, [b1, b2])
-        await host.get_by_role("button", name=re.compile("مشاركة الشاشة")).first.click(timeout=20000)
+        await host.get_by_role("button", name=re.compile("مشا��كة الشاشة")).first.click(timeout=20000)
         await t.get_by_test_id("screen-view").wait_for(timeout=40000); await t.wait_for_timeout(6000)
         v1 = await video(t, "screen-view"); await t.wait_for_timeout(3000); v2 = await video(t, "screen-view")
         print("participant screen", v1, v2, flush=True)

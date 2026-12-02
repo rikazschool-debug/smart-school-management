@@ -240,7 +240,7 @@ const ar24: Dict = {
   "ws24.followers.870": "أُزيل المتابع",
   "ws24.followers.871": "المتابعون",
   "ws24.followers.872": "إزالة {name}",
-  "ws24.followers.873": "��بحث بالاسم أو جزء منه (حرفان على الأقل)",
+  "ws24.followers.873": "ابحث بالاسم أو جزء منه (حرفان على الأقل)",
   "ws24.followers.874": "المؤهلون للمتابعة",
   "ws24.followers.875": "بلا قسم",
   "ws24.followers.876": "— يطّلعون على التذكرة وردودها العلنية ومرفقاتها وتصلهم التنبيهات، دون رد أو معالجة",
@@ -890,7 +890,7 @@ const ar24: Dict = {
   "ws24.permperson.461": "من دوره الأساسي",
   "ws24.permperson.462": "تعذّر قراءة صلاحيات هذا الموظف. أعد المحاولة.",
   "ws24.permperson.463": "لا تخصيصات شخصية؛ الموظف يتبع أدواره بالفعل",
-  "ws24.permperson.464": "ستُزال {length} ��ن التخصيصات الشخصية (منح ومنع) ويعود الموظف لصلاحيات أدواره فقط. تبقى مسودة حتى تحفظها.",
+  "ws24.permperson.464": "ستُزال {length} من التخصيصات الشخصية (منح ومنع) ويعود الموظف لصلاحيات أدواره فقط. تبقى مسودة حتى تحفظها.",
   "ws24.permperson.465": "استعادة افتراضي الدور",
   "ws24.permperson.466": "سبب التعديل (يُسجَّل)",
   "ws24.permperson.467": "حفظ التغييرات",
@@ -915,7 +915,7 @@ const ar24: Dict = {
   "ws24.permperson.486": "الأدوار",
   "ws24.permperson.487": "(جديد)",
   "ws24.permperson.488": "إزالة",
-  "ws24.permperson.489": "لا أدوار إضافية.",
+  "ws24.permperson.489": "لا أدوار إض��فية.",
   "ws24.permperson.490": "إضافة دور آخر…",
   "ws24.permperson.491": "نطاق الدور:",
   "ws24.permperson.492": "(بلا تحديد = فروعه كلها)",
@@ -1584,7 +1584,7 @@ const ar24: Dict = {
   "ws24.whatsapp.1439": "لم يصل أي اختيار من قائمة البوت بعد",
   "ws24.whatsapp.1440": "يُعرض الوارد الجديد منذ",
   "ws24.whatsapp.1441": "فقط. السجلات السابقة محفوظة ولا تُستورد أو تُعاد معالجتها تلقائيًا.",
-  "ws24.whatsapp.1442": "آخر مزامنة للإسنا�� من WATI:",
+  "ws24.whatsapp.1442": "آخر مزامنة للإسناد من WATI:",
   "ws24.whatsapp.1443": "ربط موظفي وفرق واتساب",
   "ws24.whatsapp.1444": "مسندة إليّ",
   "ws24.whatsapp.1445": "اختار:",
@@ -3616,5 +3616,5 @@ export function trv(value: string): string {
 /** Date/number locale: the exact original Arabic locale string in Arabic (output unchanged), en-GB in English. */
 export const loc = (arabicLocale: string): string => (getLang() === "ar" ? arabicLocale : "en-GB");
 
-/** "from ��� to" arrow that follows the reading direction (← in Arabic/RTL, → in English/LTR). */
+/** "from ← to" arrow that follows the reading direction (← in Arabic/RTL, → in English/LTR). */
 export const arw = (): string => (getLang() === "ar" ? "←" : "→");

@@ -13,7 +13,7 @@ const MAX_UP = 5 * 1024 * 1024;
 const MAX_DOWN = 16 * 1024 * 1024;
 
 function cfg() {
-  if (!inboxPolicy(process.env).enabled) throw new Error("محادثات WATI غير مفعلة في هذه البيئة");
+  if (!inboxPolicy(process.env).enabled) throw new Error("محادثات WATI غير مفعلة ف�� هذه البيئة");
   const base = process.env["WATI_API_BASE_URL"],
     token = process.env["WATI_API_TOKEN"];
   if (!base || !token) throw new Error("ربط WATI غير مُعدّ");

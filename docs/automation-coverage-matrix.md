@@ -42,7 +42,7 @@
 | إدارة المدرسة | جداول المناوبة المنشورة | `duty_rosters` | منفّذ ومختَبَر | ds.api.duty_rosters | _api_rows_all:duty_rosters |
 | إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
 | إدارة المدرسة | الاجتماعات المدرسية | `admin_meetings` | منفّذ ومختَبَر | ds.api.admin_meetings | _api_rows_all:admin_meetings |
-| إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
+| إدارة المدر��ة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
 | إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | المرافق والقاعات | `school_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الطلاب والقبول | طلبات التسجيل | `admissions` | منفّذ ومختَبَر | ds.api.admissions | _api_rows_all:admissions |
@@ -122,7 +122,7 @@
 | الخطط العلاجية | int:remedial_plans | غير مكتمل — يحتاج خدمة | لا يوجد قارئ معتمد مغلق بعد؛ يحتاج خدمة تراعي سرية الإرشاد قبل الربط |
 | إقرارات استلام التعاميم | int:circular_acks | غير مكتمل — يحتاج خدمة | يحتاج قارئًا لنسبة الإقرار لكل تعميم؛ الحدث القائم adm.circular.unacked يغطي التذكير |
 | الزيارات الصفية | int:class_visits | غير مكتمل — يحتاج خدمة | التقييم سري؛ تجميع فقط عبر خدمة إحصاءات بحد أدنى |
-| تر��يح��ت الموهوبين | int:gifted_nominations | مستبعد | مخفية عن الأسرة؛ لا تُتاح للأتمتة في هذه المرحلة |
+| ترشيحات الموهوبين | int:gifted_nominations | مستبعد | مخفية عن الأسرة؛ لا تُتاح للأتمتة في هذه المرحلة |
 | سجلات الإرشاد | int:counseling_records | مستبعد | سرية — مستبعدة |
 | الملفات الصحية | int:health_records | مستبعد | بيانات صحية مقيدة — مستبعدة |
 | مسيرات الرواتب | int:payroll | مستبعد | رواتب — مستبعدة |

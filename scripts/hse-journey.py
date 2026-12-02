@@ -29,7 +29,7 @@ async def main():
         await pr.goto(B + "/app/hr"); await pr.wait_for_timeout(3500); t = await pr.locator("main").inner_text()
         check("2 HR page by direct link shows no employee files", "مديرة المدرسة" not in t and "معلمة زميلة" not in t, t[:300])
         await pr.goto(B + "/app/my-employment"); await pr.wait_for_timeout(3000)
-        check("3 before link: no file message", "لا يوجد مل�� وظيفي" in await pr.locator("main").inner_text())
+        check("3 before link: no file message", "لا يوجد ملف وظيفي" in await pr.locator("main").inner_text())
         # HR links
         _, h = await login(br, "hr", "/app/hr")
         await open_emp(h, "مديرة المدرسة")

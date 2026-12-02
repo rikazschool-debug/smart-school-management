@@ -208,7 +208,7 @@ declare r adm_requests; f adm_forms; nid uuid; begin
   end if;
   select * into r from adm_requests where id=_id for update;
   if r.id is null or r.submitted_by<>auth.uid() then raise exception 'غير مصرح'; end if;
-  if r.status not in ('draft','returned') then raise exception 'لا يمكن تعديل طلب مقدم؛ يُعدّل فقط إذا أُعيد للاستكمال'; end if;
+  if r.status not in ('draft','returned') then raise exception 'لا يمكن تعديل طلب مقدم�� يُعدّل فقط إذا أُعيد للاستكمال'; end if;
   if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد التحميل'; end if;
   update adm_requests set answers=_adm_check_answers(r.fields, _answers, false), rev=rev+1, updated_at=now() where id=_id;
   return jsonb_build_object('id', _id, 'rev', r.rev+1);
