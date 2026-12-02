@@ -102,7 +102,7 @@ try {
   check("4 VAT applied to the approved purchase (450 + 67.50)", Number(g.bal.book) === 982.5, g.bal);
 
   // 5 adjust (shortage) needs approval with reason, creates explicit move
-  const adj = await req(off.c, { kind: "adjust", custody_id: C, amount: -2.5, purpose: "عجز نقدي بسي�� في الصندوق" });
+  const adj = await req(off.c, { kind: "adjust", custody_id: C, amount: -2.5, purpose: "عجز نقدي بسيط في الصندوق" });
   await act(off.c, adj.data, "submit"); const adjA = await act(apr.c, adj.data, "approve");
   g = await get(off.c, C);
   check("5 shortage handled by an approved adjustment move (no fake expense)", !adjA.error && Number(g.bal.book) === 980 && g.moves.some((m: any) => m.kind === "adjust" && Number(m.amount) === -2.5), [adjA.error, g.bal]);

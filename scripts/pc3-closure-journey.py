@@ -43,7 +43,7 @@ async def main():
             if await f.get_by_label("اسم المورد").count() == 0:
                 await f.get_by_role("button", name=re.compile("عهدة جديدة|طلب عهدة")).first.click()
             sel = f.get_by_label("اسم المورد"); await expect(sel).to_be_visible()
-            await expect(sel.locator("option").filter(has_text="مؤسسة النور")).to_have_count(1)
+            await expect(sel.locator("option").filter(has_text="مؤسسة ا��نور")).to_have_count(1)
             target = [x for x in await sel.locator("option").all_inner_texts() if "مؤسسة النور" in x][0]
             await sel.select_option(label=target)
             await expect(f.get_by_label("الرقم الضريبي")).to_have_value("300123456700003")

@@ -764,7 +764,7 @@ begin
   if s.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _vat_rate is null or _vat_rate < 0 or _vat_rate > 100 then raise exception 'نسبة الضريبة غير صالحة'; end if;
   if _low_balance is null or _low_balance < 0 then raise exception 'حد انخفاض الرصيد غير صالح'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلو��'; end if;
   update pc_settings set vat_rate=_vat_rate, vat_inclusive=_vat_inclusive, require_attachment=_require_attachment, block_overdue=_block_overdue, low_balance=_low_balance, rev=rev+1, updated_by=auth.uid(), updated_at=now() where org_id=_org;
   perform _pc_log(_org, 'settings', null, 'update', to_jsonb(s) - 'org_id', (select to_jsonb(x) - 'org_id' from pc_settings x where org_id=_org), _reason);
 end $$;

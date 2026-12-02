@@ -70,7 +70,7 @@
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | فواتير المصروفات (`procurement_expenses`) | `/api/public/v1/procurement_expenses` | قراءة | `id` `school_id` `ref` `description` `supplier` `invoice_no` `invoice_date` ●`net` ●`vat` ●`total` `status` `decided_at` `updated_at` | finance | المسودات لا تظهر |
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | العهد المالية (`custodies`) | `/api/public/v1/custodies` | قراءة | `id` `school_id` `ref` `holder_id` `purpose` ●`amount` `settle_due` `status` `updated_at` | finance | المسودات لا تظهر |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | الأسطول | الباصات (`buses`) | `/api/public/v1/buses` | قراءة | `id` `school_id` `code` `plate` `model` `capacity` `odometer` `op_status` `next_service_date` `next_service_km` `inspection_date` `license_expiry` `active` `updated_at` | operations |  |
-| الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | طلبات صيانة الباصات (`bus_maintenance`) | `/api/public/v1/bus_maintenance` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` `description` `priority` `category_id` `subcategory_id` `status` `bus_id` `odometer` `bus_location` `progress` `expected_done` ●`est_cost` ●`actual_cost` `submitted_at` `closed_at` `updated_at` | operations | الطلب الوارد ينتظر اعتماد مدير النظام ثم يُنشأ عبر مسار تقديم طلبات الصيانة |
+| الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | طلبات صيانة الباصات (`bus_maintenance`) | `/api/public/v1/bus_maintenance` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` `description` `priority` `category_id` `subcategory_id` `status` `bus_id` `odometer` `bus_location` `progress` `expected_done` ●`est_cost` ●`actual_cost` `submitted_at` `closed_at` `updated_at` | operations | الطلب الوارد ينتظر اعتماد مد��ر النظام ثم يُنشأ عبر مسار تقديم طلبات الصيانة |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | تصنيفات الصيانة (`maint_categories`) | `/api/public/v1/maint_categories` | قراءة | `id` `kind` `parent_id` `name` `is_other` `active` | operations | مشترك بين صيانة المباني والباصات |
 | الإدارة المركزية | إدارة صيانة المباني | طلبات الصيانة | طلبات صيانة المباني (`building_maintenance`) | `/api/public/v1/building_maintenance` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` `description` `priority` `category_id` `subcategory_id` `status` `building` `floor` `place` `progress` `expected_done` ●`est_cost` ●`actual_cost` `submitted_at` `closed_at` `updated_at` | operations | الطلب الوارد ينتظر اعتماد مدير النظام ثم يُنشأ عبر مسار تقديم طلبات الصيانة |
 | الإدارة المركزية | الموارد البشرية | الموظفون | ملفات الموظفين (`hr_employees`) | `/api/public/v1/hr_employees` | قراءة | `id` `school_id` `employee_no` `full_name` `display_name` `job_title` `gender` `status` `hire_date` `end_date` ●`nationality` ●`birth_date` ●`phone` ●`email` ●`national_id` `updated_at` | hr | الرواتب والعقود والوثائق لا تُتاح |
@@ -127,7 +127,7 @@
 | الجدول المدرسي (`bt_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |
 | تقييمات أولياء الأمور (`ev_guardian`) | مغطى جزئيًا | متوسط تقييمات أولياء الأمور لكل مدرسة — محجوب: اسم المعلم ومعرّفه وأولياء الأمور والطلاب والتعليقات والإجابات لكل سؤال، وأي مدرسة لديها أقل من 5 تقييمات |
 | الفعاليات — الدورات (`evt_courses`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
-| الفعاليات — الفعاليات العامة (`evt_general`) | مغطى | الأنشطة والفعاليات، طلبات المشا��كة�� مواعيد جلسات الفعاليات |
+| الفعاليات — الفعاليات العامة (`evt_general`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | رعاية الموهوبين (`gifted_care`) | مغطى جزئيًا | برامج رعاية الموهوبين — محجوب: الترشيحات والمشاركون والخطط والأعمال والملاحظات |
 | المشتريات والعهد المالية (`procurement`) | مغطى | طلبات المشتريات والعهد، فواتير المصروفات، العهد المالية |
 | المستخدمون والصلاحيات (`_owner_users`) | مستبعد | المستخدمون والصلاحيات لا تُتاح؛ لا إنشاء حسابات أو رفع صلاحيات عبر API |
@@ -161,7 +161,7 @@
 | النقل المدرسي (المسارات والتوزيع والتتبع) (`transport_info`) | مغطى | النقل المدرسي، الباصات |
 | لوحة المجموعة (المالك) (`_owner_overview`) | مغطى | مؤشرات المجموعة |
 | الصفوف (`academic_grades`) | مغطى | الصفوف |
-| نطاق الوكلاء والمشرفين (`academic_scopes`) | مستبعد | نطاقات الوكلاء والمشرفين صلاحيات داخلية |
+| نطاق الوكلاء والمشرفين (`academic_scopes`) | م��تبعد | نطاقات الوكلاء والمشرفين صلاحيات داخلية |
 | المراحل (`academic_stages`) | مغطى | المراحل |
 | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | مستبعد | المحاسبة العامة في وافق وليست في ركاز |
 | admin_work_info (`admin_work_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |

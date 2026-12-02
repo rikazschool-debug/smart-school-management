@@ -7,7 +7,7 @@ BEGIN
  SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
  IF p.delivery NOT IN ('paper','bubble') THEN RAISE EXCEPTION 'هذا الاختبار إلكتروني'; END IF;
  SELECT * INTO t FROM homework_targets WHERE homework_id=_hw AND student_id=_student;
- IF t.homework_id IS NULL THEN RAISE EXCEPTION 'الطالب ليس ضمن المستهدفين'; END IF;
+ IF t.homework_id IS NULL THEN RAISE EXCEPTION 'الطالب ليس ضمن المس��هدفين'; END IF;
  SELECT x->'questions' INTO qs FROM jsonb_array_elements(p.forms) x WHERE x->>'id'=_form;
  IF qs IS NULL OR jsonb_typeof(_answers)<>'array' OR jsonb_array_length(_answers)<>jsonb_array_length(qs) THEN RAISE EXCEPTION 'النموذج أو عدد الإجابات غير صحيح'; END IF;
  sid:=_hw_ensure_submission(_hw,_student);

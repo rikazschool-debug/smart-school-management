@@ -242,7 +242,7 @@ begin
     raise exception 'لا تملك صلاحية تعزيز العهدة' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك تعزيز عهدتك'; end if;
   if c.status not in ('disbursed','settling') then raise exception 'التعزيز لعهدة مصروفة مفتوحة فقط'; end if;
-  if _amount is null or _amount <= 0 or _amount <> round(_amount, 2) then raise exception 'مبلغ التعزيز غير صالح'; end if;
+  if _amount is null or _amount <= 0 or _amount <> round(_amount, 2) then raise exception '��بلغ التعزيز غير صالح'; end if;
   bal := _pc_bal(_id);
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, doc_date, note, actor, idem_key)
     values (c.org_id, _id, 'topup', _amount, c.ref, 'other', _pc_today(), coalesce(nullif(btrim(coalesce(_note,'')),''), 'تعزيز العهدة'), me, _key) returning * into m;

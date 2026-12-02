@@ -505,7 +505,7 @@ $post_school = $_POST['school'] ?? '';
            style="display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;font-size:1rem;font-weight:700;padding:14px 24px;border-radius:50px;text-decoration:none;transition:background .2s;"
            onmouseover="this.style.background='#1da851'" onmouseout="this.style.background='#25d366'">
           <i class="bi bi-whatsapp" style="font-size:1.2rem;"></i>
-          فتح المحادث�� على واتساب
+          فتح المحادثة على واتساب
         </a>
         <a id="modal-new-btn" href="#"
            style="display:flex;align-items:center;justify-content:center;gap:8px;background:#f0f4ff;color:var(--almalki-primary);font-size:.92rem;font-weight:600;padding:12px 24px;border-radius:50px;text-decoration:none;border:1.5px solid #d0daf5;transition:background .2s;"

@@ -368,7 +368,7 @@ declare m record; ph text; begin
   for m in select x.* from au_msgs x where x.status='queued' and x.channel='whatsapp' order by x.id limit least(greatest(coalesce(_limit,20),1),50) for update skip locked loop
     ph := _au_phone(m.org_id, m.user_id);
     if ph is null or not _au_consent_ok(m.org_id, m.user_id, 'whatsapp', (select consent_mode from au_settings where org_id=m.org_id)) then
-      update au_msgs set status='cancelled', detail='لا رقم مسجل أو لا موافقة لحظة الإرسال', updated_at=now() where au_msgs.id=m.id; continue; end if;
+      update au_msgs set status='cancelled', detail='لا ر��م مسجل أو لا موافقة لحظة الإرسال', updated_at=now() where au_msgs.id=m.id; continue; end if;
     update au_msgs set status='sending', attempts=attempts+1, updated_at=now() where au_msgs.id=m.id;
     id := m.id; phone := ph; template := m.template; params := m.params; client_ref := m.client_ref; return next;
   end loop;

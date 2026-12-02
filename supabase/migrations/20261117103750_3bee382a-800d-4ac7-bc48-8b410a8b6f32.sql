@@ -109,7 +109,7 @@ begin
       {"key":"scope","label":"يشمل","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","الفرع"]},
       {"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]},
       {"key":"proposed_support","label":"الدعم المقترح","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","مجتمع تعلم مهني","إرشاد فردي"]},
-      {"key":"teacher_view","label":"رأي المعلم","type":"textarea","help":"اختياري؛ لا يغيّر حالة الاحتياج."}]}]}},
+      {"key":"teacher_view","label":"رأي المعلم","type":"textarea","help":"ا��تياري؛ لا يغيّر حالة الاحتياج."}]}]}},
 
   {"key":"program","title":"البرنامج والحضور",
    "purpose":"تعريف برنامج تطوير مهني: الاحتياج والأهداف والتصميم وطريقة المتابعة. الحضور والساعات تُسجَّل في جلسات البرنامج فقط.",
@@ -270,7 +270,7 @@ begin
       {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
       {"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]},
     {"title":"التأمل","fields":[
-      {"key":"reflection","label":"ما الذي تعلمته وط��قته؟","type":"textarea"},
+      {"key":"reflection","label":"ما الذي تعلمته وطبقته؟","type":"textarea"},
       {"key":"next_goals","label":"أهدافي القادمة","type":"textarea"}]}]}}
   ]$j$::jsonb;
 

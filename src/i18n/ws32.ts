@@ -51,7 +51,7 @@ const en: Record<string, string> = {
   "اسم المورد مسجّل مسبقًا": "Supplier name already registered", "رقم المورد مسجّل مسبقًا": "Supplier number already registered",
   // server messages
   "أضف بندًا واحدًا على الأقل (حتى 50 بندًا)": "Add at least one line (up to 50)", "إجراء غير معروف": "Unknown action", "اختر الفرع": "Choose a branch",
-  "اعتمد أو احذف كل البنود قبل الاعتماد النهائي": "Approve or delete every line before final approval", "البند غير موجود": "Line not found", "البند محذوف": "Line is deleted",
+  "اعتمد أو احذف كل البنود قبل الاعتماد النهائي": "Approve or delete every line before final approval", "البند ��ير موجود": "Line not found", "البند محذوف": "Line is deleted",
   "البند معتمد مسبقًا": "Line already approved", "التعزيز لعهدة مصروفة مفتوحة فقط": "Top-ups are only for open, disbursed custody", "الجهة مطلوبة": "Recipient is required",
   "الطلب غير موجود": "Request not found", "الطلب غير موجود أو خارج نطاقك": "Request not found or outside your scope", "الطلب ليس جاريًا": "The request is not running",
   "المورد غير متاح": "Supplier unavailable", "المورد غير موجود": "Supplier not found", "المورد مرتبط بعهدة أو فاتورة؛ أوقفه بدل حذفه": "Supplier is linked to a custody or invoice; stop it instead of deleting",

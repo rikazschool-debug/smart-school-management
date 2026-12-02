@@ -142,7 +142,7 @@ begin
   if cat in ('bonus','overtime','promotion') and it.kind <> 'earning' then raise exception 'هذا النوع يُسجل على بند استحقاق'; end if;
   if cat = 'overtime' then
     hrs := round(nullif(_p->>'hours','')::numeric, 2);
-    if hrs is null or hrs <= 0 then raise exception 'اكتب ساعات العمل ال��ضافي المعتمدة'; end if;
+    if hrs is null or hrs <= 0 then raise exception 'اكتب ساعات العمل الإضافي المعتمدة'; end if;
     am := null;
   else
     am := round(nullif(_p->>'amount','')::numeric, 2);
@@ -310,7 +310,7 @@ begin
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded'),
       'exceptions',n_exc,'pending_policies',to_jsonb(pend)),
-    notes=jsonb_build_array('السياسات تُقرأ بإصداراتها المؤرخة السارية في شهر المسير؛ غير المضبوط منها يعلّق الموظفين المتأثرين','بنود العقد السنوية ولمرة واح��ة تُضاف بقرار','نتائج الحضور مدخل مراجعة فقط','التقريب لأقرب هللة (منزلتان عشريتان)'),
+    notes=jsonb_build_array('السياسات تُقرأ بإصداراتها المؤرخة السارية في شهر المسير؛ غير المضبوط منها يعلّق الموظفين المتأثرين','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','نتائج الحضور مدخل مراجعة فقط','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 

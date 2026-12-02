@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_leave',$q$, $q$jsonb_build_object('key','hr_attendance','label','الحضور والانصراف','parent','hr','actions',jsonb_build_array('view','record','correct','settings','close','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض حضور الموظفين','record','تسجيل بصمة يدوية واستيراد','correct','اعتماد طلبات التصحيح والأعذار','settings','إعداد ا��ورديات والعطلات والأجهزة','close','إغلاق يوم الحضور وإعادة فتحه','export','تصدير التقارير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض حضور الموظفين','record','تسجيل بصمة يدوية واستيراد','correct','اعتماد طلبات التصحيح والأعذار','settings','إعداد الورديات والعطلات والأجهزة','close','إغلاق يوم الحضور وإعادة فتحه','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_leave',$q$);
   if d not like '%hr_attendance%' then raise exception 'catalog patch failed'; end if;
   execute d;
