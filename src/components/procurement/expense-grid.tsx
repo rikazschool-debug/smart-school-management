@@ -1,3 +1,4 @@
+import { CustomFieldInput } from "@/components/procurement/custom-field";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -114,7 +115,7 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
         <table className="w-full min-w-[900px] border-collapse text-sm">
           <thead className="bg-muted/50"><tr>
             <th className={th}>#</th>
-            <th className={th}>{label("purchase_date", t("ws22.mt.requests.29"))}</th>
+            {shown("purchase_date") && <th className={th}>{label("purchase_date", t("ws22.mt.requests.29"))}</th>}
             <th className={th}>{label("supplier", t("ws22.pc.expensegrid.16"))}</th>
             {shown("invoice_no") && <th className={th}>{label("invoice_no", t("ws22.pc.expensegrid.17"))}</th>}
             <th className={th}>{label("description", t("ws22.pc.custody.81"))}</th>
@@ -129,7 +130,7 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
             {rows.map((r, i) => (
               <tr key={r.k} className={r.err ? "bg-destructive/10" : r.id ? "bg-primary/5" : ""} title={r.err}>
                 <td className={`${td} px-2 text-xs text-muted-foreground`}>{i + 1}</td>
-                <td className={td}><Input type="date" max={todayRiyadh()} className={cell} value={r.date} onChange={(e) => upd(i, { date: e.target.value })} aria-label={t("ws22.pc.expensegrid.20", { p: i + 1 })} /></td>
+                {shown("purchase_date") && <td className={td}><Input type="date" max={todayRiyadh()} className={cell} value={r.date} onChange={(e) => upd(i, { date: e.target.value })} aria-label={t("ws22.pc.expensegrid.20", { p: i + 1 })} /></td>}
                 <td className={td}><select className="h-9 w-full min-w-40 bg-transparent px-2 text-sm" value={r.supplier_id} onChange={(e) => { const s = sups.data?.find((x) => x.id === e.target.value); upd(i, { supplier_id: s?.id ?? "", supplier: s?.name ?? "" }); }} aria-label={t("ws22.pc.expensegrid.21", { p: i + 1 })}>
                   <option value="">{tl("— اختر المورد —")}</option>{(sups.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
                   {r.supplier_id && <span className="block px-2 pb-1 text-[11px] text-muted-foreground" dir="ltr">{tl("الرقم الضريبي")}: {sups.data?.find((x) => x.id === r.supplier_id)?.vat_no ?? "—"}</span>}</td>
@@ -138,9 +139,7 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
                 {shown("category") && me.categories.length > 0 && <td className={td}><select className="h-9 w-full bg-transparent px-2 text-sm" value={r.category_id} onChange={(e) => upd(i, { category_id: e.target.value })} aria-label={t("ws22.pc.expensegrid.24", { p: i + 1 })}><option value="">—</option>{me.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></td>}
                 <td className={td}><Input className={`${cell} w-28 tabular-nums`} inputMode="decimal" value={r.amount} onChange={(e) => upd(i, { amount: e.target.value })} aria-label={t("ws22.pc.expensegrid.25", { p: i + 1 })} /></td>
                 <td className={`${td} text-center`}><input type="checkbox" checked={r.tax} onChange={(e) => upd(i, { tax: e.target.checked })} aria-label={t("ws22.pc.expensegrid.26", { p: i + 1 })} /></td>
-                {custom.map((f) => <td key={f.key} className={td}>{f.type === "choice"
-                  ? <select className="h-9 w-full bg-transparent px-2 text-sm" value={r.custom[f.key] ?? ""} onChange={(e) => upd(i, { custom: { ...r.custom, [f.key]: e.target.value } })}><option value="">—</option>{(f.options ?? []).map((o: string) => <option key={o}>{o}</option>)}</select>
-                  : <Input className={cell} type={f.type === "number" ? "text" : f.type === "date" ? "date" : "text"} value={r.custom[f.key] ?? ""} onChange={(e) => upd(i, { custom: { ...r.custom, [f.key]: e.target.value } })} aria-label={`${f.label} ${i + 1}`} />}</td>)}
+                {custom.map((f) => <td key={f.key} className={td}><CustomFieldInput compact f={f} label={`${f.label} ${i + 1}`} value={r.custom[f.key] ?? ""} onChange={(v) => upd(i, { custom: { ...r.custom, [f.key]: v } })} /></td>)}
                 {shown("notes") && <td className={td}><Input className={cell} value={r.notes} onChange={(e) => upd(i, { notes: e.target.value })} aria-label={t("ws22.pc.expensegrid.27", { p: i + 1 })} /></td>}
                 <td className={`${td} px-2 tabular-nums text-muted-foreground`}>{sar(calc[i]!.vat)}</td>
                 <td className={`${td} px-2 tabular-nums`}>{sar(calc[i]!.total)}</td>

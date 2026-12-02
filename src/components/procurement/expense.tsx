@@ -1,3 +1,4 @@
+import { CustomFieldInput } from "@/components/procurement/custom-field";
 import { tl } from "@/i18n";
 import { SupplierPick } from "@/components/procurement/suppliers";
 import { useMemo, useState } from "react";
@@ -211,13 +212,11 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
         )}
         {core.filter((c) => !c.hidden).map((c) => blocks[c.key] ?? null)}
         {custom.map((f) => (
-          <div key={f.key} className={f.type === "longtext" ? "sm:col-span-2" : ""}>
+          <div key={f.key} className={f.type === "longtext" || f.type === "multichoice" ? "sm:col-span-2" : ""}>
             <Label>{f.label}{f.required ? " *" : ""}</Label>
-            {f.type === "longtext" ? <Textarea rows={2} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })} />
-              : f.type === "choice" ? <select className={selectCls()} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}><option value="">{t("ws22.pc.expensegrid.13")}</option>{(f.options as string[]).map((o) => <option key={o} value={o}>{o}</option>)}</select>
-              : f.type === "file" ? (initial?.files?.length ? <select className={selectCls()} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}><option value="">{t("ws22.pc.expense.47")}</option>{(initial.files as Row[]).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+            {f.type === "file" ? (initial?.files?.length ? <select className={selectCls()} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}><option value="">{t("ws22.pc.expense.47")}</option>{(initial.files as Row[]).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
                 : <p className="text-xs text-muted-foreground">{t("ws22.pc.expense.48")}</p>)
-              : <Input type={f.type === "date" ? "date" : "text"} inputMode={f.type === "number" ? "decimal" : undefined} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })} />}
+              : <CustomFieldInput f={f} value={answers[f.key] ?? ""} onChange={(v) => setAnswers({ ...answers, [f.key]: v })} />}
             {f.help && <p className="mt-0.5 text-xs text-muted-foreground">{f.help}</p>}
           </div>
         ))}
