@@ -170,7 +170,7 @@ begin
         if jsonb_typeof(v) is distinct from 'array' or jsonb_array_length(v)=0 then out := out || lab; else
           i := 0; for it in select * from jsonb_array_elements(v) loop i := i+1;
             if coalesce(btrim(it->>'goal'),'')='' or coalesce(btrim(it->>'indicator'),'')='' or coalesce(btrim(it->>'baseline'),'')='' or coalesce(btrim(it->>'target'),'')='' then
-              out := out || (lab||' '||i||': الهدف والمؤشر وخط الأساس والم��تهدف'); end if; end loop; end if;
+              out := out || (lab||' '||i||': الهدف والمؤشر وخط الأساس والمستهدف'); end if; end loop; end if;
       when 'actions' then
         if jsonb_typeof(v) is distinct from 'array' or jsonb_array_length(v)=0 then out := out || lab; else
           i := 0; for it in select * from jsonb_array_elements(v) loop i := i+1;
@@ -522,7 +522,7 @@ begin
     update sv_records set status='needs_info', needs_reason=_text, approved_by=null, approved_at=null, rev=rev+1, updated_at=now() where id=_id returning * into r;
   elsif _action='ack' then
     if not private._sv_is_teacher(r.teacher_id) or r.status='draft' then raise exception 'الاطلاع للمعلم صاحب السجل بعد إرساله'; end if;
-    if r.teacher_ack_at is not null then raise exception 'سُجّل اطلاعك من قبل'; end if;
+    if r.teacher_ack_at is not null then raise exception 'س��جّل اطلاعك من قبل'; end if;
     update sv_records set teacher_ack_at=now(), rev=rev+1 where id=_id returning * into r;
   elsif _action='comment' then
     if not private._sv_is_teacher(r.teacher_id) or r.status='draft' then raise exception 'التعقيب للمعلم صاحب السجل بعد إرساله'; end if;

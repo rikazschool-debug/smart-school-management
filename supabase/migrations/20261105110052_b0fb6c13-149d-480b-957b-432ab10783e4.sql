@@ -147,7 +147,7 @@ begin
     if tg_table_name in ('hr_advance_moves','hr_decisions','hr_advances') and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
     if tg_table_name='hr_pay_runs' and not exists(select 1 from organizations o where o.id=old.org_id) then return old; end if;
     if tg_table_name='hr_pay_snapshots' and not exists(select 1 from hr_pay_runs r where r.id=old.run_id) then return old; end if;
-    raise exception 'السجلات المالية للموارد البش��ية لا تُحذف';
+    raise exception 'السجلات المالية للموارد البشرية لا تُحذف';
   end if;
   raise exception 'هذه السجلات لا تُعدل؛ أضف حركة تسوية';
 end $$;
@@ -508,7 +508,7 @@ begin
         if s.day_divisor is null then
           blk := blk || jsonb_build_array(jsonb_build_object('code','unpaid_policy','msg','إجازة غير مدفوعة ('||ud||' يوم) ولم يحدد المالك أساس احتساب اليوم'));
         else
-          items := items || jsonb_build_array(jsonb_build_object('label','إجازة غير مدفوع�� ('||ud||' يوم)','kind','deduction','amount',round(basic / s.day_divisor * ud, 2),'source','leave'));
+          items := items || jsonb_build_array(jsonb_build_object('label','إجازة غير مدفوعة ('||ud||' يوم)','kind','deduction','amount',round(basic / s.day_divisor * ud, 2),'source','leave'));
         end if;
       end if;
     end if;

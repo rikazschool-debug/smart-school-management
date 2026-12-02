@@ -55,7 +55,7 @@ export const ar: Dict = {
   "profile.notRecorded": "غير مسجل",
 
   "auth.heroTitle1": "مدرسة واحدة أو مجموعة كاملة —",
-  "auth.heroTitle2": "كل دور يرى ما يخصه فقط.",
+  "auth.heroTitle2": "كل دور ي��ى ما يخصه فقط.",
   "auth.heroPoint1": "الطالب برقم الهوية ورقم الطالب",
   "auth.heroPoint2": "ولي الأمر برمز يصل إلى جواله",
   "auth.heroPoint3": "الإدارة والموظفون برمز تحقق",
@@ -75,7 +75,7 @@ export const ar: Dict = {
   "auth.descStaff": "برقم الهوية أو الإقامة ورمز يصل إلى جوالك المسجل",
   "auth.nationalId": "رقم الهوية أو الإقامة",
   "auth.studentNo": "رقم الطالب الداخلي — C‑Smart",
-  "auth.codeSentTo": "الرمز ا��مر��ل على واتساب إلى {masked}",
+  "auth.codeSentTo": "الرمز المرسل على واتساب إلى {masked}",
   "auth.sendCode": "إرسال الرمز",
   "auth.confirmSignIn": "تأكيد الدخول",
   "auth.resend": "إعادة الإرسال",

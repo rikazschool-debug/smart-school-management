@@ -21,7 +21,7 @@ if (process.argv[2] === "teardown") {
 }
 const run = Date.now(), pw = "Pc3b-" + crypto.randomUUID();
 const users: Record<string, { email: string; id: string; c: any }> = {};
-const NAMES: Record<string, string> = { owner: "مدير النظام ال��جريبي", officer: "سعد المشتريات", approver: "نورة المعتمدة", disburser: "خالد الصرف", accountant: "منى المحاسبة", employee: "ريم الموظفة" };
+const NAMES: Record<string, string> = { owner: "مدير النظام التجريبي", officer: "سعد المشتريات", approver: "نورة المعتمدة", disburser: "خالد الصرف", accountant: "منى المحاسبة", employee: "ريم الموظفة" };
 for (const tag of Object.keys(NAMES)) {
   const email = `pc3b-${tag}-${run}@rikaz.test`;
   await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: NAMES[tag] } });

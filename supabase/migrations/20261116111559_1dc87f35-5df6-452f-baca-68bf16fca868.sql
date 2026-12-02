@@ -15,7 +15,7 @@ CREATE OR REPLACE FUNCTION private.edu_tplan_check(_p jsonb) RETURNS void LANGUA
 DECLARE pl jsonb:=coalesce(_p->'plan','{}'); st text:=coalesce(_p->>'status','draft'); d jsonb; i int:=0; n int:=jsonb_array_length(coalesce(_p->'goals','[]')); BEGIN
  IF coalesce(pl->>'source','')<>'' AND pl->>'source' NOT IN ('visit','observation','results','self','other') THEN RAISE EXCEPTION 'مصدر الاحتياج غير صالح'; END IF;
  IF st='draft' THEN RETURN; END IF;
- IF coalesce(pl->>'source','')='' THEN RAISE EXCEPTION 'حدد مصدر ا��احتياج'; END IF;
+ IF coalesce(pl->>'source','')='' THEN RAISE EXCEPTION 'حدد مصدر الاحتياج'; END IF;
  IF length(trim(coalesce(pl->>'opportunity','')))=0 THEN RAISE EXCEPTION 'اكتب فرصة التحسين'; END IF;
  IF jsonb_typeof(coalesce(pl->'goal_details','[]'))<>'array' OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أكمل تفاصيل كل هدف'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP

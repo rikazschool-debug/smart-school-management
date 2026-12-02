@@ -128,7 +128,7 @@ begin
       src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','استرشادي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
-  values (null, null, 'support_visit', 2, 'زيارة الدعم الصفي', 'توثيق زيارة دعم مهني لمحور متفق عليه: سياقها، والممارسات الملاحظة بشواهدها، ونقاط القوة وفرص التحسين، والتوصيات ومتابعتها. ليست تقييمً�� وظيفيًا.',
+  values (null, null, 'support_visit', 2, 'زيارة الدعم الصفي', 'توثيق زيارة دعم مهني لمحور متفق عليه: سياقها، والممارسات الملاحظة بشواهدها، ونقاط القوة وفرص التحسين، والتوصيات ومتابعتها. ليست تقييمًا وظيفيًا.',
     v1.kind, src, spec, v1.roles, 'لكل ممارسة مستوى وصفي مع شاهد، أو «لم يُلاحظ»، أو «لا ينطبق» بسبب؛ ونقاط قوة وفرص تحسين وتغذية راجعة موقوتة وتوصية واحدة على الأقل بموعد متابعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- pd_plan

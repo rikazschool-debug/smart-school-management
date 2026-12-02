@@ -47,7 +47,7 @@ async def main():
                     await o.get_by_label("عنوان البرنامج").fill(f"برنامج دون اتصال {U}")
                     today = await o.evaluate("new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date())")
                     await o.get_by_label("البداية").fill(today); await o.get_by_label("النهاية").fill(today)
-                    await o.get_by_label("الأهداف").fill("تدريب الطلاب على إدارة الوقت"); await o.get_by_label("مؤشر النجاح").fill("انتظام الحضور")
+                    await o.get_by_label("الأهداف").fill("تدريب الطلاب على إدارة الوقت"); await o.get_by_label("مؤشر النج��ح").fill("انتظام الحضور")
                     await o.context.set_offline(True); await expect(o.get_by_text("لا يوجد اتصال بالإنترنت")).to_be_visible(timeout=10000); check("offline: warning shown", True)
                     await o.get_by_role("button", name="حفظ البرنامج").click()
                     await expect(o.get_by_text("تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء").first).to_be_visible(timeout=20000); check("offline: save refused with a clear message", True)

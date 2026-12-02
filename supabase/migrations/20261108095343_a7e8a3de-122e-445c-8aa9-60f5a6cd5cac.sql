@@ -340,7 +340,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
     continue when coalesce(f->>'audience','all') not in ('all', _cat);
     v := _a->fid;
     if k = 'checkbox' then
-      if req and coalesce(v::text,'false') <> 'true' then raise exception 'يلزم الموافقة على «%»', lbl; end if;
+      if req and coalesce(v::text,'false') <> 'true' then raise exception 'يلزم المواف��ة على «%»', lbl; end if;
       outp := outp || jsonb_build_object(fid, coalesce(v::text,'false') = 'true');
       continue;
     end if;

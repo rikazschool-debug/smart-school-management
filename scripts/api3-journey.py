@@ -44,7 +44,7 @@ async def main():
         print("toasts:", await p.locator("[data-sonner-toast]").all_inner_texts())
         sec = await p.locator("[role=dialog] .font-mono").first.inner_text()
         check("4 key created", sec.startswith("rk_test_"), sec[:10])
-        await p.get_by_role("button", name="حفظته في مكان آمن").click(); await p.wait_for_timeout(1500)
+        await p.get_by_role("button", name="حف��ته في مكان آمن").click(); await p.wait_for_timeout(1500)
         await p.goto("http://localhost:8080/app/integrations?tab=docs", wait_until="domcontentloaded"); await p.wait_for_timeout(3500)
         dtx = await p.locator("main").inner_text()
         check("5 docs list the new endpoints", "admin_forms" in dtx and "hr_vacancies" in dtx, dtx[:300])
