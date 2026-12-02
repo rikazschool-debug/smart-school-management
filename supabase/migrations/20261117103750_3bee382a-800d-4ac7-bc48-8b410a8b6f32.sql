@@ -175,7 +175,7 @@ begin
     {"title":"التحليل","fields":[
       {"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},
       {"key":"conclusions","label":"الاستنتاجات","type":"textarea","required":true,"help":"ما تسمح به البيانات فقط، دون ترتيب للمعلمين أو الفروع."},
-      {"key":"actions","label":"الإجراءات المق��رحة","type":"textarea"}]}]}},
+      {"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}},
 
   {"key":"minutes","title":"محضر الاجتماع أو مجتمع التعلم",
    "purpose":"توثيق اجتماع: جدول الأعمال والحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر لا يعتمد محضره.",

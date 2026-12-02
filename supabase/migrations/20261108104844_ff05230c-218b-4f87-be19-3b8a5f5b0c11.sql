@@ -94,7 +94,7 @@ create or replace function public._evt_tpl_default(_kind text) returns jsonb lan
       jsonb_build_object('id','full_name','kind','text','label','اسم المشارك','required',true,'role','name','audience','all'),
       jsonb_build_object('id','phone','kind','phone','label','جوال التواصل','required',true,'role','phone','audience','all'),
       jsonb_build_object('id','email','kind','email','label','البريد الإلكتروني','required',false,'role','email','audience','all'),
-      jsonb_build_object('id','notes','kind','textarea','label','مل��حظات','required',false,'audience','all')))
+      jsonb_build_object('id','notes','kind','textarea','label','ملاحظات','required',false,'audience','all')))
     else '{"fields":[],"core":{}}'::jsonb end $$;
 
 create or replace function public._evt_tpl_clean(_kind text, _body jsonb) returns jsonb language plpgsql stable set search_path to 'public' as $$

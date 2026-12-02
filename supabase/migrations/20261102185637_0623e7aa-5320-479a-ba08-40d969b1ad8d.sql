@@ -206,7 +206,7 @@ begin
     if t.based_on is null then raise exception 'يوجد جدول منشور لهذه الفترة؛ عدّل عليه عبر «نسخة تعديل»';
     else raise exception 'نُشر إصدار أحدث بعد إنشاء هذه النسخة؛ أنشئ نسخة تعديل من الإصدار الأخير'; end if;
   end if;
-  if latest is not null and _effective_from < (select effective_from from timetables where id=latest) then raise exception 'تاريخ السريان قب�� سريان الإصدار السابق'; end if;
+  if latest is not null and _effective_from < (select effective_from from timetables where id=latest) then raise exception 'تاريخ السريان قبل سريان الإصدار السابق'; end if;
   if not exists(select 1 from timetable_slots where timetable_id=_id) then raise exception 'الجدول فارغ'; end if;
   -- validate against the chosen effective date
   update timetables set effective_from=_effective_from where id=_id;

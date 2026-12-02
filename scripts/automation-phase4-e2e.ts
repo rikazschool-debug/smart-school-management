@@ -165,7 +165,7 @@ try {
     check("nothing after wait ran yet", prN.filter((n) => n.title.includes("تصعيد")).length === 0);
     await admin.from("au_jobs").update({ next_at: new Date(Date.now() - 1000).toISOString() }).eq("id", cont[0]?.id); await tick();
     const prN2 = await notes(pr.id);
-    check("recheck true → escalation delivered", prN2.filter((n) => n.title === "��صعيد: تصعيد التكليف").length === 1, prN2.map((n) => n.title));
+    check("recheck true → escalation delivered", prN2.filter((n) => n.title === "تصعيد: تصعيد التكليف").length === 1, prN2.map((n) => n.title));
     check("stop ends the flow", prN2.filter((n) => n.title === "لا-يصل").length === 0);
     await tick(); await tick();
     check("no duplicate tasks or notifications on re-run", ((await admin.from("adm_tasks").select("id").eq("school_id", S).eq("title", "متابعة آلية للتكليف")).data ?? []).length === 1 && (await notes(pr.id)).filter((n) => n.title === "خطوة1").length === 1);
@@ -256,7 +256,7 @@ try {
   // ---------- performance: trigger overhead and graded stress ----------
   { const base0 = performance.now(); await admin.from("students").insert(Array.from({ length: 200 }, (_, i) => ({ school_id: S, full_name: "دفعة أ " + i }))); const noRule = performance.now() - base0;
     const id = await rule("حمل فوري", "people.student.created", { when: { var: "gender", op: "eq", value: "x" }, steps: [{ type: "notify", recipients: ["vice"], title: "حمل" }], schedule: { type: "event" } }); await go(id);
-    const b1 = performance.now(); await admin.from("students").insert(Array.from({ length: 200 }, (_, i) => ({ school_id: S, full_name: "دفعة ب " + i }))); const withRule = performance.now() - b1;
+    const b1 = performance.now(); await admin.from("students").insert(Array.from({ length: 200 }, (_, i) => ({ school_id: S, full_name: "��فعة ب " + i }))); const withRule = performance.now() - b1;
     M["insert200_students_ms"] = { noRule: Math.round(noRule), withActiveRule: Math.round(withRule) };
     console.log("trigger overhead", JSON.stringify(M["insert200_students_ms"]));
     check("instant trigger overhead on 200-row insert stays small (<1.5s extra)", withRule - noRule < 1500, M["insert200_students_ms"]);

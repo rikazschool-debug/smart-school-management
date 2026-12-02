@@ -69,7 +69,7 @@ try {
   const gr = (await oaC.from("grades").insert(await acadRow(oaC, "grades", { school_id: S1, stage_id: stg, name: "الرابع" })).select("id").single()).data!.id;
   const sec = (await oaC.from("sections").insert(await acadRow(oaC, "sections", { school_id: S1, grade_id: gr, year_id: yr, name: "4/أ" })).select("id").single()).data!.id;
   const gid: Record<string, string> = {};
-  for (const [k, name, g] of [["k1", "عمر التجريبي", "g1"], ["k2", "علي ا��تجريبي", "g1"], ["k3", "سعد الآخر", "g2"]] as const) {
+  for (const [k, name, g] of [["k1", "عمر التجريبي", "g1"], ["k2", "علي التجريبي", "g1"], ["k3", "سعد الآخر", "g2"]] as const) {
     const st = await admin.from("students").insert({ school_id: S1, full_name: name }).select("id").single(); if (st.error) throw st.error; kids[k] = st.data.id;
     if (!gid[g]) gid[g] = (await admin.from("guardians").insert({ school_id: S1, user_id: users[g]!.id, full_name: NAMES[g], phone: "0551112233" }).select("id").single()).data!.id;
     await admin.from("student_guardians").insert({ school_id: S1, student_id: st.data.id, guardian_id: gid[g], relationship: "أب", can_follow: true, can_pickup: true, verified: true });

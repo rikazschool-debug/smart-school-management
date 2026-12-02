@@ -134,7 +134,7 @@ export const shellEn: Dict = {
   "غيّر البحث أو امسح الفلاتر.": "Change the search or clear the filters.", "لا توجد سجلات": "No records", "ابدأ بإضافة أول سجل.": "Start by adding the first record.", "إجراءات": "Actions", "تحديد": "Select",
   "السابق": "Previous", "التالي": "Next", "صفحة": "Page", "من": "of", "تعديل": "Edit", "أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة": "Enter the data then press “Save”. Fields marked with",
   "تُحفظ فور الضغط": "saved as soon as you tap", "لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في القائمة الجانبية.": "No tags for this type yet. Add them from “Tags” in the side menu.",
-  "تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.": "Confirm delete? The record will not be deleted if it is linked to other records.", "مسح التحديد": "Clear selection", "لا توجد خيارات": "No options",
+  "تأكيد الحذف؟ لن يُح��ف السجل إن كان مرتبطًا بسجلات أخرى.": "Confirm delete? The record will not be deleted if it is linked to other records.", "مسح التحديد": "Clear selection", "لا توجد خيارات": "No options",
   "لا بيانات للتصدير": "No data to export", "بحث بالاسم": "Search by name", "تصفية بالدور": "Filter by role", "كل الأدوار": "All roles", "تصفية بالقسم": "Filter by department",
   "تحديد الظاهرين": "Select visible", "لا يوجد مستخدمون مطابقون ضمن النطاق": "No matching users in scope", "المحدد": "Selected",
   "لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا": "You do not have permission to open this file or it is no longer available", "تعذر رفع الملف؛ لم يُحفظ. أعد المحاولة.": "Could not upload the file; it was not saved. Try again.",

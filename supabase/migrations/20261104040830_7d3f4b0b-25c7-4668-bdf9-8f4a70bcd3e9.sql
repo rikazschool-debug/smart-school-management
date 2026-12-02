@@ -390,7 +390,7 @@ begin
       status='scheduled', accepted_at=coalesce(accepted_at,now()), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id, case when r.visit_at is null then 'schedule' else 'reschedule' end,'public',body,
       jsonb_build_object('visit_at',r.visit_at,'expected_done',r.expected_done), jsonb_build_object('visit_at',n.visit_at,'expected_done',n.expected_done));
-    perform _mt_note(n, n.requested_by, case when r.visit_at is null then 'حُدد موعد الزي��رة' else 'أُعيدت جدولة الزيارة' end, 'visit:'||n.rev);
+    perform _mt_note(n, n.requested_by, case when r.visit_at is null then 'حُدد موعد الزيارة' else 'أُعيدت جدولة الزيارة' end, 'visit:'||n.rev);
     perform _mt_notify_follow(n, 'موعد زيارة', 'visit:'||n.rev);
 
   elsif _action = 'progress' then

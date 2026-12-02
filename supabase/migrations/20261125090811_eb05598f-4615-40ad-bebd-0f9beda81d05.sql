@@ -144,7 +144,7 @@ begin
     ext := btrim(_body->>'external_id'); sname := btrim(_body->>'student_name'); phone := btrim(_body->>'guardian_phone');
     gname := nullif(btrim(coalesce(_body->>'guardian_name', '')), ''); em := nullif(btrim(coalesce(_body->>'email', '')), '');
     stg := nullif(btrim(coalesce(_body->>'stage', '')), ''); grd := nullif(btrim(coalesce(_body->>'grade', '')), ''); nts := nullif(btrim(coalesce(_body->>'notes', '')), '');
-    if ext !~ '^[A-Za-z0-9_.:-]{1,80}$' then return _api_err(422, 'invalid_field', 'external_id: حروف إن��ليزية وأرقام و _ . : - حتى 80 خانة'); end if;
+    if ext !~ '^[A-Za-z0-9_.:-]{1,80}$' then return _api_err(422, 'invalid_field', 'external_id: حروف إنجليزية وأرقام و _ . : - حتى 80 خانة'); end if;
     if length(sname) not between 2 and 120 then return _api_err(422, 'invalid_field', 'student_name: من 2 إلى 120 حرفًا'); end if;
     if length(phone) not between 5 and 40 then return _api_err(422, 'invalid_field', 'guardian_phone: من 5 إلى 40 خانة'); end if;
     if length(coalesce(gname, '')) > 120 or length(coalesce(stg, '')) > 60 or length(coalesce(grd, '')) > 60 or length(coalesce(nts, '')) > 2000 then return _api_err(422, 'invalid_field', 'أحد الحقول أطول من المسموح'); end if;

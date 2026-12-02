@@ -124,7 +124,7 @@ try {
   eg = (await off.c.rpc("pc_expense_get", { _id: E1 })).data as any;
   check("12 reviewer reviews and returns for completion; reviewer cannot approve", eg.status === "returned" && !!revApr.error && !ret.error, [revApr.error, ret.error, eg.status]);
   await off.c.rpc("pc_expense_save", { _org: org, _id: E1, _d: { custody_id: C1, purchase_date: today, description: "أدوات", supplier: "مكتبة النور", invoice_no: "INV-100", invoice_date: today, tax_invoice: true, vat_inclusive: false,
-    lines: [{ description: "أقلام", amount: 100, taxable: true }, { description: "كتب معفاة", amount: 50, taxable: false }], notes: "أُرفقت" }, _rev: eg.rev, _key: null });
+    lines: [{ description: "أقلام", amount: 100, taxable: true }, { description: "كتب معفاة", amount: 50, taxable: false }], notes: "أُر��قت" }, _rev: eg.rev, _key: null });
   eg = (await off.c.rpc("pc_expense_get", { _id: E1 })).data as any;
   await off.c.rpc("pc_expense_action", { _id: E1, _action: "submit", _rev: eg.rev, _reason: null });
   eg = (await apr.c.rpc("pc_expense_get", { _id: E1 })).data as any;
@@ -156,7 +156,7 @@ try {
   nag = (await off.c.rpc("pc_expense_get", { _id: na.data })).data as any;
   check("17 invoice without attachment: submit and approve need no reason; no exception recorded", !na.error && !naS.error && !naA.error && nag.status === "approved" && !nag.no_attachment_ok_by && !nag.files?.length, [na.error, naS.error, naA.error, nag?.status, nag?.no_attachment_ok_by]);
   // correction linked to the original (−15)
-  const cx = await ex({ corrects_id: E1, description: "تصحيح خصم", supplier: "مكتبة النور", notes: "خص�� لاحق من المورد", lines: [{ description: "خصم", amount: -15, taxable: false }] });
+  const cx = await ex({ corrects_id: E1, description: "تصحيح خصم", supplier: "مكتبة النور", notes: "خصم لاحق من المورد", lines: [{ description: "خصم", amount: -15, taxable: false }] });
   let cg = (await off.c.rpc("pc_expense_get", { _id: cx.data })).data as any;
   await off.c.rpc("create_pc_file", { _entity: "expense", _id: cx.data, _name: "خصم.pdf", _mime: "application/pdf", _size: 10 });
   await off.c.rpc("pc_expense_action", { _id: cx.data, _action: "submit", _rev: cg.rev, _reason: null });
