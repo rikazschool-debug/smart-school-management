@@ -239,7 +239,7 @@ create function public.sf_transport_save(_student uuid,_year uuid,_term integer,
   select * into b from mt_buses where id=(_p->>'bus_id')::uuid and school_id=st.school_id and active and op_status='available' for update;
   if b.id is null then raise exception 'الباص غير متاح لهذا الفرع'; end if;
   select count(*) into n from sf_transport tr join academic_years y on y.id=tr.year_id where tr.bus_id=b.id and tr.term=_term and tr.active and tr.student_id<>st.id and y.name=(select name from academic_years where id=_year);
-  if n>=b.capacity then raise exception 'سعة الباص ��كتملة'; end if;
+  if n>=b.capacity then raise exception 'سعة الباص مكتملة'; end if;
   select * into price from sf_prices where school_id=st.school_id and year_id=_year and kind='transport' and transport_type=_p->>'transport_type' and status='approved';
   if price.id is null then raise exception 'رسوم النقل غير مهيأة أو غير معتمدة'; end if;
  end if;

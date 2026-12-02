@@ -172,7 +172,7 @@ begin
        'employee_user',y.eu,'manager_user',_au_manager(y.emp),'school',y.sid,'school_name',s.name,'department',y.dep,'category',y.cat,'category_name',jc.name,
        'job_title',y.jt,'employee_status',y.es,'expires_on',y.exp,'days_left',y.exp - td,'expired',y.exp is not null and y.exp < td,
        'contract_status',y.cst,'renewed',y.ren,'under_review',y.urv,
-       'label',y.en||' — '||coalesce(y.dtn,'عقد '||y.cno),'link',case when y.rk='contract' then '/app/hr/contracts?c='||y.eid else '/app/hr/documents' end)
+       'label',y.en||' ��� '||coalesce(y.dtn,'عقد '||y.cno),'link',case when y.rk='contract' then '/app/hr/contracts?c='||y.eid else '/app/hr/documents' end)
    from y join schools s on s.id=y.sid and s.org_id=_org and s.is_active left join hr_job_categories jc on jc.id=y.cat
    where (_schools is null or y.sid = any(_schools))
    order by y.eid limit lim;

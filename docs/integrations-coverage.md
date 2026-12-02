@@ -22,7 +22,7 @@
 | المدارس | إدارة المدرسة | الخريطة المدرسية | المباني (`school_buildings`) | `/api/public/v1/school_buildings` | قراءة | `id` `school_id` `name` `floors` `has_basement` `notes` `updated_at` | — |  |
 | المدارس | إدارة المدرسة | الخريطة المدرسية | المرافق والقاعات (`school_rooms`) | `/api/public/v1/school_rooms` | قراءة | `id` `school_id` `building_id` `category` `name` `code` `floor` `capacity` `area` `status` `equipment` `resp_title` ●`resp_phone` `updated_at` | — |  |
 | المدارس | الطلاب والقبول | القبول والتسجيل | طلبات التسجيل (`admissions`) | `/api/public/v1/admissions` | قراءة، إضافة، تعديل | `id` `ref` `school_id` `external_id` `student_name` `guardian_name` ●`guardian_phone` ●`email` `stage` `grade` `notes` `status` `decision` `rev` `submitted_at` `updated_at` | admissions | الطلب الوارد يبدأ بحالة «جديد»؛ القرار يتخذ داخل ركاز فقط |
-| المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | بيانات الطلاب (`students`) | `/api/public/v1/students` | قراءة | `id` `school_id` `full_name` `display_name` `gender` `status` `stage_id` `grade_id` `section_id` `year_id` ●`birth_date` ●`national_id` ●`email` ●`csmart_no` `updated_at` | — |  |
+| المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | بيانات الطلاب (`students`) | `/api/public/v1/students` | قراءة | `id` `school_id` `full_name` `display_name` `gender` `status` `stage_id` `grade_id` `section_id` `year_id` ��`birth_date` ●`national_id` ●`email` ●`csmart_no` `updated_at` | — |  |
 | المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | بيانات أولياء الأمور (`guardians`) | `/api/public/v1/guardians` | قراءة | `id` `school_id` `full_name` `display_name` `student_ids` ●`phone` ●`email` ●`national_id` `updated_at` | — |  |
 | المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | التسكين في الشعب (`enrollments`) | `/api/public/v1/enrollments` | قراءة | `id` `school_id` `student_id` `section_id` `year_id` `status` `start_date` `end_date` `updated_at` | — |  |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | الحسابات المالية (المستحقات) (`fin_obligations`) | `/api/public/v1/fin_obligations` | قراءة | `id` `school_id` `student_id` `year_id` `term` `kind` ●`amount` ●`remaining` `status` `due_date` `updated_at` | finance |  |
@@ -53,7 +53,7 @@
 | المدارس | شؤون الطلاب | الصحة المدرسية | التقويم الصحي التوعوي (`health_calendar`) | `/api/public/v1/health_calendar` | قراءة | `id` `title` `starts_on` `ends_on` `description` `source_url` `updated_at` | — | تقويم مرجعي موحد لا يحتوي بيانات طلاب |
 | المدارس | شؤون الطلاب | الصحة المدرسية | مؤشرات العيادة المدرسية (مجمعة) (`health_stats`) | `/api/public/v1/health_stats` | قراءة | `id` `school_id` `month` `kind` `visits` `suppressed` | — | أعداد شهرية لكل مدرسة فقط؛ لا أسماء ولا تفاصيل صحية، والأعداد الأقل من 5 تحجب |
 | المدارس | شؤون الطلاب | زيارات أولياء الأمور | مؤشرات زيارات أولياء الأمور (مجمعة) (`guardian_visit_stats`) | `/api/public/v1/guardian_visit_stats` | قراءة | `id` `school_id` `month` `reason_cat` `status` `visits` `suppressed` | — | أعداد شهرية فقط؛ لا أسماء ولا مواعيد فردية، والأعداد الأقل من 5 تحجب |
-| المدارس | شؤون الطلا�� | البوابة والاستئذان | المفوضون بالاستلام (`authorized_pickups`) | `/api/public/v1/authorized_pickups` | قراءة | `id` `school_id` `student_id` ●`full_name` `relationship` ●`phone` ●`national_id` `active` `created_at` | — |  |
+| المدارس | شؤون الطلاب | البوابة والاستئذان | المفوضون بالاستلام (`authorized_pickups`) | `/api/public/v1/authorized_pickups` | قراءة | `id` `school_id` `student_id` ●`full_name` `relationship` ●`phone` ●`national_id` `active` `created_at` | — |  |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | الأنشطة والفعاليات (`events`) | `/api/public/v1/events` | قراءة | `id` `school_id` `kind` `title` `description` `category` `location` `mode` `audience` `reg_opens` `reg_closes` `capacity` `status` `published_at` `updated_at` | — |  |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | مواعيد جلسات الفعاليات (`event_sessions`) | `/api/public/v1/event_sessions` | قراءة | `id` `school_id` `item_id` `seq` `title` `starts_at` `ends_at` `location` | — | جلسات الفعاليات المنشورة أو المكتملة فقط |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | طلبات المشاركة (`event_applications`) | `/api/public/v1/event_applications` | قراءة | `id` `school_id` `item_id` `ref` `category` `student_id` ●`participant_name` ●`phone` ●`email` `status` `created_at` `updated_at` | — | إجابات النماذج والبيانات الصحية لا تُتاح |
@@ -160,7 +160,7 @@
 | القاعات (`schedule_rooms`) | مغطى | قاعات الجدول المدرسي |
 | النقل المدرسي (المسارات والتوزيع والتتبع) (`transport_info`) | مغطى | النقل المدرسي، الباصات |
 | لوحة المجموعة (المالك) (`_owner_overview`) | مغطى | مؤشرات المجموعة |
-| الصفوف (`academic_grades`) | مغطى | الصفوف |
+| الص��وف (`academic_grades`) | مغطى | الصفوف |
 | نطاق الوكلاء والمشرفين (`academic_scopes`) | مستبعد | نطاقات الوكلاء والمشرفين صلاحيات داخلية |
 | المراحل (`academic_stages`) | مغطى | المراحل |
 | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | مستبعد | المحاسبة العامة في وافق وليست في ركاز |

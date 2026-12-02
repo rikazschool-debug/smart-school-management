@@ -29,7 +29,7 @@ const oc = createClient(env.VITE_SUPABASE_URL, PK, { auth: { persistSession: fal
 await oc.auth.signInWithPassword({ email: users.owner!.email, password: pw });
 const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة الموارد", _school_name: "فرع الموارد أ" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-const B = (await admin.from("schools").insert({ org_id: org, name: "فرع الم��ارد ب" }).select().single()).data!.id; tr.addSchool(B);
+const B = (await admin.from("schools").insert({ org_id: org, name: "فرع الموارد ب" }).select().single()).data!.id; tr.addSchool(B);
 for (const [u, r] of [["pr", "principal"], ["t1", "teacher"], ["hr", "student_affairs"], ["add", "student_affairs"], ["st", "student"]]) await admin.from("memberships").insert({ user_id: users[u]!.id, org_id: org, school_id: A, role: r });
 await admin.from("teachers").insert({ school_id: A, full_name: NAMES.t1, user_id: users.t1!.id, specialization: "رياضيات" });
 for (const a of ["view", "sensitive", "create", "edit", "export"]) {

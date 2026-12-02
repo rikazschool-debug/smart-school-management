@@ -38,7 +38,7 @@ export const dispatchWebhooks = createServerFn({ method: "POST" })
           if (!ok) error = `HTTP ${res.status}`;
           await res.body?.cancel();
         } catch (e) {
-          error = e instanceof Error && e.name === "TimeoutError" ? "انتهت مهلة الاتصال (10 ثوانٍ)" : "تعذر ا��ات��ال بالعنوان";
+          error = e instanceof Error && e.name === "TimeoutError" ? "انتهت مهلة الاتصال (10 ثوانٍ)" : "تعذر الاتصال بالعنوان";
         }
       }
       if (ok) delivered++; else failed++;

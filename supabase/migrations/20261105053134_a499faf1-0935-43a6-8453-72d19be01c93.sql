@@ -413,7 +413,7 @@ end $$;
 
 create or replace function public.hr_leave_ledger(_emp uuid, _year int) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الد��ول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not (_hr_lv_ok(_emp,'view') or _hr_lv_self(_emp)) then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('at',m.created_at,'type',t.name,'kind',m.kind,'days',m.days,'reason',m.reason,'request_id',m.request_id,'by',(select full_name from profiles where id=m.created_by)) order by m.created_at)
     from hr_leave_moves m join hr_leave_types t on t.id=m.type_id where m.employee_id=_emp and m.year=_year),'[]');

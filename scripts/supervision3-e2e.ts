@@ -35,7 +35,7 @@ for (const [who, role] of [["pr", "principal"], ["sup2", "supervisor"], ["t1", "
 const ins = async (table: string, data: object) => must(await acadClient(table, owner, owner).from(table).insert(await acadRow(owner, table, { ...data, school_id: school })).select().single(), table);
 const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
 const term = await ins("terms", { name: "الأول", year_id: year.id, start_date: "2026-08-20", end_date: "2027-01-10" });
-const stage = await ins("stages", { name: "المتوسطة" }); const grade = await ins("grades", { name: "ثاني", stage_id: stage.id });
+const stage = await ins("stages", { name: "المتوسطة" }); const grade = await ins("grades", { name: "ث��ني", stage_id: stage.id });
 const section = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
 const dep = await ins("departments", { name: "العلوم" }); const subject = await ins("subjects", { name: "علوم", department_id: dep.id });
 const course = await ins("courses", { year_id: year.id, subject_id: subject.id, section_id: section.id });

@@ -35,7 +35,7 @@ const en: Record<string, string> = {
   "غير محدد": "Not set", "غير مسجّل": "Not recorded", "فاتورة": "Invoice", "قدّم طلب احتياج متعدد البنود وتابع حالته والمبلغ المعتمد.": "Submit a multi-line need request and follow its status and approved amount.",
   "قدّم طلبك من زر «طلب احتياج جديد».": "Submit a request with “New need request”.", "قُدّم الطلب وحالته «جارية»": "Request submitted — status “Running”", "لا توجد طلبات": "No requests",
   "لا يوجد موردون": "No suppliers", "لم يُسجَّل بعد": "Not recorded yet", "مبلغ التعزيز": "Top-up amount", "محذوف": "Deleted", "مدفوع": "Paid", "مدفوعات حكومية": "Government payments",
-  "مستحقات": "Dues", "مستدامة": "Sustainable", "معاينة الاستيراد": "Import preview", "معتمد": "Approved", "مقدّم الطلب": "Requested by", "ملاحظة": "Note",
+  "مستحقات": "Dues", "مستدامة": "Sustainable", "معاينة الاستيراد": "Import preview", "معتمد": "Approved", "مقدّ�� الطلب": "Requested by", "ملاحظة": "Note",
   "ملاحظة الدفع (مرجع التحويل مثلًا)": "Payment note (e.g. transfer reference)", "ملخص العهد والمشتريات": "Custody & purchases summary", "ملغى": "Cancelled",
   "موعد التسوية": "Settlement date", "موقوف": "Stopped", "نشط": "Active", "نموذج استيراد الموردين": "Supplier import template", "نموذج الأعمدة": "Column template",
   "نوع الطلب": "Request type", "نوع العهدة": "Custody type", "يضيف الموردين من يملك صلاحية إدارتهم.": "Suppliers are added by those allowed to manage them.",

@@ -60,7 +60,7 @@ const en: Dict = {
   "فتح": "Open",
   "{n} مكالمة": "{n} calls",
   "السابق": "Previous",
-  "ال��الي": "Next",
+  "التالي": "Next",
   "رجوع إلى المكالمات": "Back to calls",
   "الوقت والمدة": "Time and duration",
   "غير مربوط بمستخدم في ركاز": "Not linked to a Rikaz user",

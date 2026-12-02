@@ -152,7 +152,7 @@ begin
 end $$;
 create trigger slot_check before insert or update on public.timetable_slots for each row execute function public.check_slot();
 create or replace function public.guard_slot_delete() returns trigger language plpgsql security definer set search_path=public as $$
-begin if (select status from timetables where id=old.timetable_id) <> 'draft' then raise exception '��ا يمكن حذف حصة من جدول منشور'; end if; return old; end $$;
+begin if (select status from timetables where id=old.timetable_id) <> 'draft' then raise exception 'لا يمكن حذف حصة من جدول منشور'; end if; return old; end $$;
 create trigger slot_delete_guard before delete on public.timetable_slots for each row execute function public.guard_slot_delete();
 
 create or replace function public.check_timetable() returns trigger language plpgsql security definer set search_path=public as $$
