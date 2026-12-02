@@ -890,7 +890,7 @@ const ar24: Dict = {
   "ws24.permperson.461": "من دوره الأساسي",
   "ws24.permperson.462": "تعذّر قراءة صلاحيات هذا الموظف. أعد المحاولة.",
   "ws24.permperson.463": "لا تخصيصات شخصية؛ الموظف يتبع أدواره بالفعل",
-  "ws24.permperson.464": "ستُزال {length} من التخصيصات ��لشخصية (منح ومنع) ويعود الموظف لصلاحيات أدواره فقط. تبقى مسودة حتى تحفظها.",
+  "ws24.permperson.464": "ستُزال {length} من التخصيصات الشخصية (منح ومنع) ويعود الموظف لصلاحيات أدواره فقط. تبقى مسودة حتى تحفظها.",
   "ws24.permperson.465": "استعادة افتراضي الدور",
   "ws24.permperson.466": "سبب التعديل (يُسجَّل)",
   "ws24.permperson.467": "حفظ التغييرات",
@@ -1032,7 +1032,7 @@ const ar24: Dict = {
   "ws24.platform.1676": "اسم المالك",
   "ws24.platform.1677": "رقم الهوية أو الإقامة",
   "ws24.platform.1678": "رقم الجوال (يصل إليه رمز الدخول)",
-  "ws24.platform.1679": "بعد الحفظ يدخل المالك من «الإدارة والموظفين» برقم الهوية ثم الرمز المرسل إلى جواله.",
+  "ws24.platform.1679": "بعد الحفظ يدخل المالك من «ا��إدارة والموظفين» برقم الهوية ثم الرمز المرسل إلى جواله.",
   "ws24.platform.1680": "لا يوجد مالك لهذه المؤسسة.",
   "ws24.platformhome.546": "جديد",
   "ws24.platformhome.547": "تم التواصل",
@@ -1714,7 +1714,7 @@ const ar24: Dict = {
   "ws24.whatsappextr.1342": "الاسم الجديد للوسم",
   "ws24.whatsappextr.1343": "حذف الوسم «{name}»؟ سيُزال من كل المحادثات.",
   "ws24.whatsappextr.1344": "وسم جديد…",
-  "ws24.whatsappextr.1345": "في ركاز فقط",
+  "ws24.whatsappextr.1345": "في ركا�� فقط",
   "ws24.whatsappextr.1346": "من WATI",
   "ws24.whatsappextr.1347": "لا توجد",
   "ws24.whatsappextr.1348": "من WATI (قراءة فقط)",
@@ -1777,7 +1777,7 @@ const ar24: Dict = {
   "ws24v.الشكاوى والملاحظات": "الشكاوى والملاحظات",
   "ws24v.الصحة والسلامة": "الصحة والسلامة",
   "ws24v.المالية": "المالية",
-  "ws24v.ال��قل والمواصلات": "النقل والمواصلات",
+  "ws24v.النقل والمواصلات": "النقل والمواصلات",
   "ws24v.تحديث بيانات ولي الأمر أو الطالب": "تحديث بيانات ولي الأمر أو الطالب",
   "ws24v.تحويل إلى قسم آخر": "تحويل إلى قسم آخر",
   "ws24v.تم الحل في المكالمة": "تم الحل في المكالمة",
@@ -3616,5 +3616,5 @@ export function trv(value: string): string {
 /** Date/number locale: the exact original Arabic locale string in Arabic (output unchanged), en-GB in English. */
 export const loc = (arabicLocale: string): string => (getLang() === "ar" ? arabicLocale : "en-GB");
 
-/** "from �� to" arrow that follows the reading direction (← in Arabic/RTL, → in English/LTR). */
+/** "from ← to" arrow that follows the reading direction (← in Arabic/RTL, → in English/LTR). */
 export const arw = (): string => (getLang() === "ar" ? "←" : "→");

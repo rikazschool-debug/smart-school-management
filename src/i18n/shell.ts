@@ -22,7 +22,7 @@ export const shellEn: Dict = {
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
   "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
   "المجموعات الإدارية": "Admin groups", "الفعاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
-  "جدولي": "My timetable", "خد��ة العملاء": "Customer service", "الرئيسية": "Home",
+  "جدولي": "My timetable", "خدمة العملاء": "Customer service", "الرئيسية": "Home",
   // groups
   "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
   "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
@@ -43,7 +43,7 @@ export const shellEn: Dict = {
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
-  "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
+  "طلبات أولياء ��لأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
   "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",

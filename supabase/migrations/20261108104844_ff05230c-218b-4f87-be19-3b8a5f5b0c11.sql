@@ -86,7 +86,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
       jsonb_build_object('id','conditions','label','التعليمات والشروط','why','تظهر لأولياء الأمور'))
     when 'general' then jsonb_build_array(
       jsonb_build_object('id','target','label','الجمهور','why','يحدد من يُشعَر'),
-      jsonb_build_object('id','conditions','label','التعل��مات والشروط','why','تظهر للمستهدفين'))
+      jsonb_build_object('id','conditions','label','التعليمات والشروط','why','تظهر للمستهدفين'))
     else '[]'::jsonb end $$;
 
 create or replace function public._evt_tpl_default(_kind text) returns jsonb language sql immutable set search_path to 'public' as $$

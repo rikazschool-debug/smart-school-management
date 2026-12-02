@@ -120,7 +120,7 @@ declare m adm_meetings; x record; picks uuid[]; begin
     select coalesce(array_agg(user_id),'{}') into picks from adm_meeting_members where meeting_id=_id and via='pick';
     if _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp then raise exception 'تغيّرت قائمة المدعوين منذ المعاينة؛ أعد المعاينة ثم أرسل'; end if;
   end if;
-  if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
+  if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركً�� واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', sent_at=now(), rev=rev + 1, updated_at=now() where id=_id;
   for x in select user_id, school_id from adm_meeting_members where meeting_id=_id loop
     perform _notify(x.user_id, coalesce(x.school_id, m.school_id), 'admin', 'دعوة لاجتماع' || case when m.mode='virtual' then ' افتراضي' else '' end || ': ' || m.title,

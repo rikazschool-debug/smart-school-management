@@ -17,7 +17,7 @@ if (process.argv[2] === "teardown") {
   for (const t of ["owner", "viewer"]) {
     const email = `mqb-${t}-${run}@rikaz.test`;
     const u = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true });
-    users[t] = { email, id: u.data.user!.id }; await admin.from("profiles").upsert({ id: u.data.user!.id, full_name: t === "owner" ? "مالك الاختبار" : "موظف فرع أ" });
+    users[t] = { email, id: u.data.user!.id }; await admin.from("profiles").upsert({ id: u.data.user!.id, full_name: t === "owner" ? "ما��ك الاختبار" : "موظف فرع أ" });
   }
   const c = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
   await c.auth.signInWithPassword({ email: users.owner!.email, password: pw });

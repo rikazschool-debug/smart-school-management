@@ -18,7 +18,7 @@ describe("program hours", () => {
   it("program report sums verified hours once", () => { expect(programRows([prog()])[0]?.[6]).toBe(1); });
 });
 describe("outcomes stay separate and honest", () => {
-  it("learning without a pre-measure makes no comparison", () => { expect(learningLine(out({ post: "4 من 5" }))).toContain("لا مقارنة"); });
+  it("learning without a pre-measure makes no comparison", () => { expect(learningLine(out({ post: "4 من 5" }))).toContain("لا مق��رنة"); });
   it("impact not yet recorded is «لم يُقس»", () => { expect(outcomeLine(out({ kind: "impact", state: "pending" }))).toBe("لم يُقس الأثر بعد"); });
 });
 describe("meeting link", () => {

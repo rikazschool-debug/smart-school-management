@@ -54,7 +54,7 @@ begin
   select * into g from gradebooks where id=_gb; if g.id is null then raise exception 'السجل غير موجود'; end if;
   if not public._gb_admin(g.school_id) then raise exception 'منح استثناء موعد الرصد لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستثناء مطلوب'; end if;
-  if _until is null or _until <= now() then raise exception 'تاريخ انتهاء الاستثناء يجب أن يكون في المستقبل'; end if;
+  if _until is null or _until <= now() then raise exception 'تاريخ انتهاء الاستثناء يجب أن ي��ون في المستقبل'; end if;
   if _until > now() + interval '30 days' then raise exception 'مدة الاستثناء لا تتجاوز 30 يومًا'; end if;
   if (select status from grade_periods where id=g.period_id)='locked' then raise exception 'الفترة مقفلة؛ لا تُمنح استثناءات عليها'; end if;
   if _student is not null and not exists(select 1 from public._gb_roster(_gb) r where r.student_id=_student and r.active) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;

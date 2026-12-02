@@ -97,7 +97,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   communication: { to: "/app/communication", label: "المحادثات", icon: MessagesSquare },
   comm_groups: { to: "/app/communication", label: "المجموعات", icon: Users, tab: "groups" },
   circulars: { to: "/app/circulars", label: "التعاميم", icon: Megaphone },
-  comm_manage: { to: "/app/communication", label: "إدارة المجموعات", icon: UserCog, tab: "manage" },
+  comm_manage: { to: "/app/communication", label: "إ��ارة المجموعات", icon: UserCog, tab: "manage" },
   profile: { to: "/app/profile", label: "الملف الشخصي", icon: UserCircle },
   notifications: { to: "/app/notifications", label: "الإشعارات", icon: Bell },
   support: { to: "/app/support", label: "الدعم والمساعدة", icon: LifeBuoy },
@@ -141,7 +141,7 @@ const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلب
 /** Evaluation sub-sections (owner/principal/granted platform); class visits is its own page. "forms" needs owner or evaluation.forms — the page and RPCs re-check. */
 /** Events sub-sections (the page shows only tabs the server allows). */
 const EVT_SUB = [["summary", "تقويم الأنشطة"], ["general", "الفعاليات العامة"], ["trip", "الرحلات المدرسية"], ["course", "الدورات"], ["apps", "طلبات المشاركة"], ["forms", "إعدادات النماذج"], ["reports", "التقارير"]] as const;
-const EV_SUB = [["summary", "الملخص والمؤشرات"], ["guardians", "تقييمات أو��ياء الأمور"], ["visits", "الزيارات الصفية"], ["monthly", "التقييم الشهري"], ["forms", "النماذج والإعدادات"]] as const;
+const EV_SUB = [["summary", "الملخص والمؤشرات"], ["guardians", "تقييمات أولياء الأمور"], ["visits", "الزيارات الصفية"], ["monthly", "التقييم الشهري"], ["forms", "النماذج والإعدادات"]] as const;
 const SUB_CLS = "flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary";
 
 function AppLayout() {

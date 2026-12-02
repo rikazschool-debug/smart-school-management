@@ -11,7 +11,7 @@ declare s record; h record; g record; sc numeric; begin
   select * into g from homework_grades where submission_id=_sub for update;
   -- record IS NOT NULL is false when any column is null; test the key instead
   if g.id is not null then
-    if g.rev <> coalesce(_rev, -1) then raise exception 'عُ��ّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
+    if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
     if g.published_at is not null then raise exception 'النتيجة منشورة؛ استخدم «تعديل نتيجة منشورة» مع ذكر السبب'; end if;
     update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), status=case when _final then 'graded' else 'in_progress' end,
       attempt_no=s.attempt_count, rubric_version=h.version, needs_review=false, graded_by=auth.uid(), graded_at=now(), rev=rev+1 where id=g.id returning rev into g.rev;

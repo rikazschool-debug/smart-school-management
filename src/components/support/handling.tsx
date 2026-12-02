@@ -179,7 +179,7 @@ export function InternalPanel({ d, userId, onChange }: { d: Row; userId: string;
         {d.info.map((r: Row) => (
           <div key={r.id} className="rounded-lg border p-2.5 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span>{tr("ws24.calls.716")} {r.by_name ?? "—"} {tr("ws24.platformnoti.585")} <span className="font-medium text-foreground">{r.to_name ?? "—"}</span> · {fmt(r.created_at)}</span>
+              <span>{tr("ws24.calls.716")} {r.by_name ?? "��"} {tr("ws24.platformnoti.585")} <span className="font-medium text-foreground">{r.to_name ?? "—"}</span> · {fmt(r.created_at)}</span>
               <Pill tone={r.status === "answered" ? "ok" : r.status === "open" ? "warn" : "muted"}>{INFO_STATUS[r.status]}</Pill>
             </div>
             <p className="mt-1 whitespace-pre-wrap"><span className="text-muted-foreground">{tr("ws24.handling.935")} </span>{r.question}</p>

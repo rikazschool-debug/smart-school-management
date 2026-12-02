@@ -521,7 +521,7 @@ begin
   elsif _action='failed' then update call_queue set status='failed', last_error=_error where id=_id;
   elsif _action='repeat' then update call_queue set status='queued', created_at=now() where id=_id;
   elsif _action='skip' then update call_queue set status='skipped' where id=_id;
-  else raise exception 'إجراء غير صحيح'; end if;
+  else raise exception 'إجراء غير ص��يح'; end if;
   perform public._att_event(c.school_id, 'call', _id, _action, null, null, _error);
 end $$;
 

@@ -78,7 +78,7 @@ async def main():
         # student (phone) in teacher chat: no saved replies for the student
         s, sp, serr = await login(br, "stud", True)
         await open_conv(sp, F["student_chat"])
-        check("student: no saved replies button", await sp.get_by_role("button", name="��لردود المحفوظة").count() == 0)
+        check("student: no saved replies button", await sp.get_by_role("button", name="الردود المحفوظة").count() == 0)
         check("no page errors (guardian, teacher, student)", not (gerr or terr or serr), gerr + terr + serr)
         await br.close()
     print(f"\n{ok} passed, {bad} failed")

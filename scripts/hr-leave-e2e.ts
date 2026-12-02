@@ -70,7 +70,7 @@ try {
   check("routed to direct manager first", g.status === "pending_manager" && g.days === 5 && g.manager === "المديرة المباشرة", g);
   const hrEarly = await hr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "approve" }); check("HR cannot act before the manager", has(hrEarly, "غير مصرح"), hrEarly.error);
   const selfD = await emp.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "approve" }); check("employee cannot decide own request", !!selfD.error, selfD.error);
-  const mgNo = await mgr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "return" }); check("return needs a reason", has(mgNo, "السبب"), mgNo.error);
+  const mgNo = await mgr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "return" }); check("return needs a reason", has(mgNo, "ا��سبب"), mgNo.error);
   const mgRet = await mgr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "return", _reason: "قدّمها يومًا" }); check("manager returns with reason", !mgRet.error, mgRet.error);
   const stale = await mgr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "approve" }); check("stale revision refused", !!stale.error, stale.error);
   const team = (await mgr.c.rpc("hr_leave_team", { _org: org })).data as any[]; check("manager sees team request", team.length === 1 && team[0].id === R1, team);
