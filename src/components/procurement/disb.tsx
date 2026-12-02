@@ -23,7 +23,7 @@ const L_STATUS = () => ({ pending: tl("بانتظار المراجعة"), approv
 const TONE: Record<string, "warn" | "ok" | "muted" | "bad"> = { running: "warn", approved: "ok", cancelled: "muted", pending: "warn", deleted: "bad" };
 /** Field names follow the payment route: dues are paid to a bank account, the rest to a biller/invoice. */
 export const fieldNames = (kind: string) => kind === "dues" ? [tl("البنك"), tl("رقم الآيبان")] : kind === "gov" ? [tl("رقم المفوتر"), tl("رقم الفاتورة / السداد")] : [tl("رقم المفوتر"), tl("رقم الفاتورة")];
-const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("الاعتماد النهائي"), paid: tl("تسجيل ال��فع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
+const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("الاعتماد النهائي"), paid: tl("تسجيل الدفع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
 
 type Line = { payee: string; ref_no: string; amount: string; description: string; due_date: string };
 const blank = (): Line => ({ payee: "", ref_no: "", amount: "", description: "", due_date: "" });
@@ -183,7 +183,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
   const docTitle = () => `${tl("طلب صرف")} ${d.ref}`;
   async function pay() {
     if (locked) return;
-    const note = await askText(tl("ملاحظة الدفع (مرجع التحويل مثلًا)"), { required: false, ok: tl("تسجيل الدفع") });
+    const note = await askText(tl("ملاحظة الدفع (مرجع ا��تحويل مثلًا)"), { required: false, ok: tl("تسجيل الدفع") });
     if (note === null) return;
     setBusy(true);
     const { error } = await db.rpc("pc_disb_pay", { _id: id, _note: note });

@@ -208,7 +208,7 @@ begin
   select * into t from teachers where id=_teacher;
   if not found or t.school_id <> _school then raise exception 'سجل المعلم لا يتبع مدرسة هذا التعيين'; end if;
   if exists(select 1 from hr_assignments where teacher_id=_teacher and id is distinct from _assign) then raise exception 'سجل المعلم مرتبط بموظف آخر'; end if;
-  if t.user_id is not null and _emp.user_id is null then raise exception 'سجل المعلم مرتبط بحساب دخول؛ اربط الموظف بالحساب نفسه أولًا'; end if;
+  if t.user_id is not null and _emp.user_id is null then raise exception 'سجل ال��علم مرتبط بحساب دخول؛ اربط الموظف بالحساب نفسه أولًا'; end if;
   if t.user_id is not null and t.user_id <> _emp.user_id then raise exception 'سجل المعلم يخص حسابًا آخر'; end if;
 end $$;
 

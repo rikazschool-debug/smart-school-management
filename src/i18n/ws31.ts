@@ -20,7 +20,7 @@ const ar: Record<string, string> = {
   "w31.fail": "فشل",
   "w31.lastError": "آخر خطأ:",
   "w31.none": "لا يوجد",
-  "w31.lastSync": "آخر مزامنة للمكالمات:",
+  "w31.lastSync": "آخر مزامنة للمك��لمات:",
   "w31.calls": "المكالمات المحفوظة:",
   "w31.lastEvent": "آخر حدث مستلم من واتي:",
   "w31.messages": "الرسائل المحفوظة:",

@@ -95,7 +95,7 @@ begin
     if it.id is null then code := 'item'; err := 'بند غير تابع لخطة السجل';
     elsif not exists(select 1 from public._gb_roster(_gb) x where x.student_id=sid and x.active) then code := 'student'; err := 'الطالب ليس ضمن طلاب المقرر الحاليين';
     elsif st not in ('missing','score','absent','exempt') then code := 'status'; err := 'حالة غير صالحة';
-    elsif st='score' and (sc is null or sc < 0 or sc > it.max_score) then code := 'range'; err := format('الدرجة في بند «%s» يجب أن تكون بين 0 و%s', it.name, it.max_score);
+    elsif st='score' and (sc is null or sc < 0 or sc > it.max_score) then code := 'range'; err := format('الدرجة في بند «%s» يجب أن ت��ون بين 0 و%s', it.name, it.max_score);
     elsif st='exempt' and pl.exempt_policy='not_allowed' then code := 'exempt'; err := 'سياسة الخطة لا تسمح بالإعفاء';
     elsif not public._gb_window(_gb, sid) then code := 'window'; err := 'خارج موعد الرصد لهذا الطالب';
     end if;

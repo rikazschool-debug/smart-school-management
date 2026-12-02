@@ -1,6 +1,6 @@
 create or replace function public._api_catalog_ext4() returns jsonb language sql immutable set search_path = public as $c$
 select $j$[
-{"key":"guardian_rating_stats","label":"متوسط تقييمات أولياء الأمور لكل مدرسة","area":"school","menu":"التقارير","sub":"إحصائيات المدارس","sens":"مجمّع","psec":"evaluation","ops":{"read":true},"fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"year_id","l":"العام الدراسي"},{"k":"ratings","l":"ع��د التقييمات"},{"k":"avg_score","l":"المتوسط (من 1 إلى 5)"},{"k":"suppressed","l":"محجوب لقلة العدد"}],"sortable":["ratings"],"filters":["school_id","year_id"],"note":"متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5","ord":35.6}
+{"key":"guardian_rating_stats","label":"متوسط تقييمات أولياء الأمور لكل مدرسة","area":"school","menu":"التقارير","sub":"إحصائيات المدارس","sens":"مجمّع","psec":"evaluation","ops":{"read":true},"fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"year_id","l":"العام الدراسي"},{"k":"ratings","l":"عدد التقييمات"},{"k":"avg_score","l":"المتوسط (من 1 إلى 5)"},{"k":"suppressed","l":"محجوب لقلة العدد"}],"sortable":["ratings"],"filters":["school_id","year_id"],"note":"متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5","ord":35.6}
 ]$j$::jsonb
 $c$;
 

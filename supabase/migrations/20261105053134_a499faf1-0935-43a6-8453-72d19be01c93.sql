@@ -565,7 +565,7 @@ begin
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإلغاء'; end if;
   if r.status in ('pending_manager','pending_hr','returned') then
-    if not self then raise exception 'يلغي الموظف طلبه المعلق أو يرفضه المعتمد'; end if;
+    if not self then raise exception 'يلغي الموظف طلبه المعلق أو يرفضه المع��مد'; end if;
   elsif r.status = 'approved' then
     if self and r.start_date <= _hr_today() then raise exception 'بدأت الإجازة؛ اطلب تعديلها أو تواصل مع الموارد البشرية لتسجيل العودة'; end if;
   else raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;

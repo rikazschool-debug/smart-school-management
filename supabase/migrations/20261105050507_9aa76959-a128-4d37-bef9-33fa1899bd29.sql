@@ -313,7 +313,7 @@ begin
   st := case _decision when 'approve' then 'approved' when 'return' then 'returned' else 'rejected' end;
   update hr_letters set status=st, rev=rev+1, reviewed_by=auth.uid(), reviewed_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),'') where id=_id;
   perform _hr_log(l.org_id,'letter',_id,'review:'||_decision,null,jsonb_build_object('status',st),_reason);
-  if st='approved' then perform _hr_l_notify(l,'issue','خطاب معتمد بانتظار الإصدار','hr-l-ok:' || l.id);
+  if st='approved' then perform _hr_l_notify(l,'issue','خطاب معتمد ��انتظار الإصدار','hr-l-ok:' || l.id);
   else perform _hr_l_notify(l,'employee', case when st='returned' then 'أُعيد طلب الخطاب للتعديل' else 'رُفض طلب الخطاب' end, 'hr-l-dec:' || l.id || ':' || l.rev); end if;
 end $$;
 

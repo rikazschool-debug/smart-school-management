@@ -37,7 +37,7 @@ try {
   const dept = (await admin.from("departments").insert({ school_id: A, name: "تقنية المعلومات" }).select().single()).data!.id;
   for (const [u, r, s] of [[pr, "principal", A], [tch, "teacher", A]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: r });
   // general hours Sun–Thu 07:00–15:00
-  const s0 = await owner.c.rpc("support_save_settings", { _org: org, _note: "نرد خلال يوم", _reopen: 7, _days: [0, 1, 2, 3, 4], _start: "07:00", _end: "15:00", _sla: sla, _escalate: null });
+  const s0 = await owner.c.rpc("support_save_settings", { _org: org, _note: "نرد خ��ال يوم", _reopen: 7, _days: [0, 1, 2, 3, 4], _start: "07:00", _end: "15:00", _sla: sla, _escalate: null });
   check("0 general settings saved", !s0.error, s0.error);
 
   // 1-3 rights and validation

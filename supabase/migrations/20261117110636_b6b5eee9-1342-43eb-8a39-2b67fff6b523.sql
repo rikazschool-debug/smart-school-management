@@ -200,5 +200,5 @@ end $function$;
 create or replace function public.perm_catalog() returns jsonb
  language sql stable security definer set search_path = public as $function$
  WITH b AS (SELECT private.edu_catalog_base() c)
- SELECT jsonb_set(c,'{sections}',(c->'sections') || '[{"key":"student_guidance","label":"ال��وجيه الطلابي","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["school","org"]},{"key":"gifted_care","label":"رعاية الموهوبين","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["school","org"]},{"key":"remedial_plans","label":"الخطط العلاجية","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["school","org"]}]'::jsonb) FROM b
+ SELECT jsonb_set(c,'{sections}',(c->'sections') || '[{"key":"student_guidance","label":"التوجيه الطلابي","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["school","org"]},{"key":"gifted_care","label":"رعاية الموهوبين","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["school","org"]},{"key":"remedial_plans","label":"الخطط العلاجية","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["school","org"]}]'::jsonb) FROM b
 $function$;

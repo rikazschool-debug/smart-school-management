@@ -389,7 +389,7 @@ export const createHrEmployeeLogin = createServerFn({ method: "POST" })
       if (c.error || !c.data.user) throw new Error("تعذّر إنشاء حساب الدخول");
       uid = c.data.user.id;
       const ins = await supabaseAdmin.from("hr_login_pending" as never).insert({ user_id: uid, org_id: data.orgId, actor: context.userId, national_id: nid } as never);
-      if (ins.error) { await supabaseAdmin.auth.admin.deleteUser(uid).catch(() => undefined); throw new Error("تعذّر حجز حساب الدخول؛ أعد المحاولة"); }
+      if (ins.error) { await supabaseAdmin.auth.admin.deleteUser(uid).catch(() => undefined); throw new Error("تعذّر حجز ح��اب الدخول؛ أعد المحاولة"); }
     }
     const { data: empId, error } = await context.supabase.rpc("hr_employee_create_login" as never, { _org: data.orgId, _uid: uid, _base: data.base, _p: data.p, _reason: data.reason ?? null } as never);
     if (error) {

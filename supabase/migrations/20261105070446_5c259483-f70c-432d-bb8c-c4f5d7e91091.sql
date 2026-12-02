@@ -589,7 +589,7 @@ begin
   perform pg_advisory_xact_lock(hashtext('hr_att_close:' || _school || ':' || _date));
   if _hr_at_closed(_school,_date) then raise exception 'اليوم مغلق مسبقًا'; end if;
   select count(*) into pend from hr_att_corrections c where c.date=_date and c.status='pending' and _hr_emp_school(c.employee_id)=_school;
-  if pend > 0 then raise exception 'تو��د % طلبات تصحيح معلقة لهذا اليوم؛ بتّ فيها أولًا', pend; end if;
+  if pend > 0 then raise exception 'توجد % طلبات تصحيح معلقة لهذا اليوم؛ بتّ فيها أولًا', pend; end if;
   for e in select x.id from hr_employees x where x.org_id=school_org(_school) and x.status='active' and _hr_emp_school(x.id)=_school loop perform _hr_at_compute(e,_date); n := n + 1; end loop;
   insert into hr_att_close_log(org_id,school_id,date,action,by) values(school_org(_school),_school,_date,'close',auth.uid());
   perform _hr_log(school_org(_school),'att_day',_school,'close',null,jsonb_build_object('date',_date,'employees',n),null);

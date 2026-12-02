@@ -24,7 +24,7 @@ async function user(tag: string) {
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), rc = await user("rc"), apr = await user("apr"), viewer = await user("view"), stranger = await user("x");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة توظيف", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة توظيف", _school_name: "فر�� أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const org2 = (await stranger.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "س" })).data; orgs.push(org2);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);
@@ -97,7 +97,7 @@ try {
   let c2 = (await rc.c.rpc("hr_rc_candidate_get", { _id: C2 })).data;
   const ivApplied = await rc.c.rpc("hr_rc_interview_add", { _cand: C2, _p: { panel: "لجنة", result: "pass", criteria: [] } }); check("no interview before screening", has(ivApplied, "الفرز"), ivApplied.error);
   await rc.c.rpc("hr_rc_candidate_stage", { _id: C2, _rev: c2.rev, _stage: "screening", _reason: null });
-  await rc.c.rpc("hr_rc_interview_add", { _cand: C2, _p: { panel: "��جنة", result: "pass", criteria: [] } });
+  await rc.c.rpc("hr_rc_interview_add", { _cand: C2, _p: { panel: "لجنة", result: "pass", criteria: [] } });
   c2 = (await rc.c.rpc("hr_rc_candidate_get", { _id: C2 })).data;
   const O3 = (await rc.c.rpc("hr_rc_offer_save", { _cand: C2, _rev: c2.rev, _p: { start_date: "2027-02-01", basic: 9000 } })).data;
   await apr.c.rpc("hr_rc_offer_act", { _offer: O3, _action: "approve", _ref: null, _reason: null });

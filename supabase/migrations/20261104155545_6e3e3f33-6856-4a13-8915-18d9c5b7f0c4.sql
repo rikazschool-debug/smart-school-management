@@ -285,7 +285,7 @@ begin
   if _approve and coalesce(m.status,'draft')<>'approved' and not _ev_ok(_school,'ev_monthly','approve') then raise exception 'الاعتماد يحتاج صلاحية «اعتماد التقييم الشهري»'; end if;
   if m.id is null then
     f := _ev_form(school_org(_school),'monthly',_role);
-    if f.id is null then raise exception 'لا يوجد ن��وذج منشور لهذا الدور'; end if;
+    if f.id is null then raise exception 'لا يوجد نموذج منشور لهذا الدور'; end if;
     perform _ev_check(f.items,_answers,_approve);
     insert into ev_monthly(school_id,staff_user,role_key,month,form_id,form_snapshot,answers,na_reasons,notes,status,approved_at)
       values(_school,_user,_role,_mo,f.id,jsonb_build_object('version',f.version,'title',f.title,'items',f.items),coalesce(_answers,'{}'),coalesce(_na,'{}'),_notes,

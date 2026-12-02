@@ -70,7 +70,7 @@ const guardian = async (u: string, name: string, k: string, kids: string[]) => {
   must(await admin.from("memberships").insert({ user_id: u, org_id: org, school_id: A, role: "guardian" }), "m-gu");
   for (const s of kids) must(await admin.from("student_guardians").insert({ school_id: A, student_id: s, guardian_id: g, relationship: "father", verified: true, can_follow: true }), "link");
 };
-await guardian(parent.id, "ناصر العتيبي", "8", [K1, K2]); await guardian(other.id, "سعيد القحطاني", "9", [OUT]);
+await guardian(parent.id, "ناصر العتيبي", "8", [K1, K2]); await guardian(other.id, "سعيد القحطان��", "9", [OUT]);
 const enroll = async (st: string, se: { y: string; t1: string; t2: string }) => { must(await admin.from("enrollments").insert({ school_id: A, student_id: st, section_id: se.t1, year_id: se.y, status: "ended" }), "enroll t1"); return must(await admin.from("enrollments").insert({ school_id: A, student_id: st, section_id: se.t2, year_id: se.y, status: "active" }).select("id").single(), "enroll")!.id as string; };
 const obs = async (st: string, y: string) => must(await admin.from("sf_obligations").select("id,term,kind").eq("student_id", st).eq("year_id", y).order("term"), "obs") as any[];
 const pay = async (st: string, allocations: any[]) => must(await owner.c.rpc("sf_collect", { _student: st, _request_key: crypto.randomUUID(), _p: { method: "cash", paid_at: "2026-03-01", allocations } }), "pay") as string;

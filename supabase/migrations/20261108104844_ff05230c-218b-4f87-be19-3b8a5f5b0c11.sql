@@ -50,7 +50,7 @@ create function public.perm_catalog() returns jsonb language sql stable security
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','evt_forms','label','الفعاليات — إعدادات النماذج','parent','school_admin',
       'actions',jsonb_build_array('view','edit','publish','customize'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('view','عرض إعدادات ال��ماذج','edit','تعديل نماذج المجموعة (مسودة)','publish','نشر تعديلات نماذج المجموعة','customize','تخصيص نموذج خاص بالمدرسة'))))
+      'labels',jsonb_build_object('view','عرض إعدادات النماذج','edit','تعديل نماذج المجموعة (مسودة)','publish','نشر تعديلات نماذج المجموعة','customize','تخصيص نموذج خاص بالمدرسة'))))
   from (select _perm_catalog_v6() b) x $$;
 revoke all on function public.perm_catalog() from public, anon;
 revoke all on function public._perm_catalog_v6() from public, anon, authenticated;
