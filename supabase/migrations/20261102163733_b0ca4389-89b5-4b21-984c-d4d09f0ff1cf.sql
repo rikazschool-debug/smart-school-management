@@ -354,7 +354,7 @@ declare x adm_minutes; m adm_meetings; p uuid; begin
   select * into m from adm_meetings where id=x.meeting_id;
   if x.id is null or m.organizer <> auth.uid() then raise exception 'تثبيت المحضر لمنظم الاجتماع فقط'; end if;
   if x.status = 'confirmed' then return; end if;
-  if x.rev <> coalesce(_rev,-1) then raise exception 'عُدّل المحضر من نافذة أخرى؛ أعد التحم��ل'; end if;
+  if x.rev <> coalesce(_rev,-1) then raise exception 'عُدّل المحضر من نافذة أخرى؛ أعد التحميل'; end if;
   if jsonb_array_length(x.topics) = 0 and coalesce(x.notes,'') = '' then raise exception 'المحضر فارغ'; end if;
   update adm_minutes set status='confirmed', confirmed_by=auth.uid(), confirmed_at=now() where id=_id;
   update adm_meetings set status='held', updated_at=now() where id=m.id and status='scheduled';

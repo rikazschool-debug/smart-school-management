@@ -222,7 +222,7 @@ begin
   else
     select * into v from cv_visits where id=_id for update;
     if v.id is null or v.evaluator_id <> auth.uid() then raise exception 'غير مصرح'; end if;
-    if v.status not in ('draft','returned') then raise exception 'لا يمكن تعديل زيارة مرسلة أو معتمدة'; end if;
+    if v.status not in ('draft','returned') then raise exception 'لا يمكن ت��ديل زيارة مرسلة أو معتمدة'; end if;
     update cv_visits set teacher_id=_teacher, school_id=_school, visit_date=_date, lesson=_lesson, scores=coalesce(_scores,'{}'), notes=coalesce(_notes,'{}'),
       summary=_summary, status=case when _submit then 'submitted' else status end, updated_at=now() where id=_id returning * into v;
   end if;

@@ -33,7 +33,7 @@ try {
   const g = (u: any, sec: string, a: string, eff: string | null = "grant") => owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: sec, _action: a, _effect: eff, _scope: eff ? "branch" : null, _reason: "تجربة" });
   for (const r of [await g(br, "hr_employees", "view"), await g(br, "hr_leave", "view"), await g(pr, "hr_employees", "view"), await g(pr, "hr_reports", "print")]) if (r.error) throw r.error;
   const mk = async (name: string, school: string, nid: string) => {
-    const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: name, school_id: school, job_title: "معلم", hire_date: "2024-09-01", national_id: nid, nationality: "سعودي", gender: "male" } }));
+    const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: name, school_id: school, job_title: "��علم", hire_date: "2024-09-01", national_id: nid, nationality: "سعودي", gender: "male" } }));
     if (id.error) throw id.error; return id.data as string;
   };
   await mk("موظف أ", A, "1234567890"); await mk("موظف ب", B, "1987654321");

@@ -58,7 +58,7 @@ async def main():
                 await dlg.get_by_role("tab", name="سجل الإجراءات").click(); lg = await dlg.inner_text(); check("[desktop] action log lists session, measure and undo", "تسجيل جلسة متابعة" in lg and "تسجيل قياس" in lg and "تراجع موثّق" in lg, lg[-600:])
                 await dlg.get_by_role("tab", name="الأدلة").click(); await o.locator("#ev-title").fill("ورقة الاختبار القصير")
                 await o.get_by_label("اختيار صور أو PDF").set_input_files(["/tmp/browser/plan/page-a.png", "/tmp/browser/plan/page-b.png"])
-                await dlg.get_by_role("button", name="تدوير الصفحة 1").click(); await dlg.get_by_role("button", name="تأخير الصفحة 1").click()
+                await dlg.get_by_role("button", name="تدوير الصفحة 1").click(); await dlg.get_by_role("button", name="��أخير الصفحة 1").click()
                 order = await dlg.get_by_role("list", name="صفحات الدليل").inner_text(); check("[desktop] pages reorder before upload", order.index("page-b") < order.index("page-a"), order)
                 await o.screenshot(path=SH + "evidence_pages.png"); await dlg.get_by_role("button", name="حفظ الدليل").click()
                 await dlg.get_by_role("button", name="صفحة 2", exact=True).wait_for(timeout=30000); check("[desktop] evidence saved with 2 pages", True)

@@ -56,7 +56,7 @@ async def main():
         await p.goto("http://localhost:8080/app/permissions", wait_until="domcontentloaded"); await p.wait_for_timeout(3000)
         await p.get_by_text("سجل التغييرات", exact=True).first.click(); await p.wait_for_timeout(3000)
         t = await p.locator("body").inner_text()
-        check("5 both changes appear in the change log with their reasons", "تجربة منح من المتصفح" in t and "تجربة إلغاء من المتصفح" in t)
+        check("5 both changes appear in the change log with their reasons", "تجربة منح من المتصفح" in t and "تجرب�� إلغاء من المتصفح" in t)
         await p.screenshot(path="/tmp/browser/ptree/d_log.png")
         check("6 no page errors", not errs, errs)
         print(f"\n{ok} passed, {bad} failed")

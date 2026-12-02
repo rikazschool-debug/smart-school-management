@@ -87,7 +87,7 @@ async def main():
         check("review: personal + job summaries", "ملخص البيانات الشخصية" in rv and "خالد بن سعد الحربي" in rv and "محاسب" in rv and eno in rv, rv[:500])
         check("review: required complete + no duplicates", "الحقول الإلزامية مكتملة" in rv and "الرقم الوظيفي غير مكرر" in rv and "رقم الهوية غير مكرر" in rv, rv[-500:])
         await p.screenshot(path=SH + "tabs8.png")
-        await p.get_by_role("button", name="حفظ بيانات الموظف وإنشاء ال��ساب").click(); await p.wait_for_timeout(7000)
+        await p.get_by_role("button", name="حفظ بيانات الموظف وإنشاء الحساب").click(); await p.wait_for_timeout(7000)
         r = db(f"const e=(await a.from('hr_employees').select('id,employee_no,user_id,national_id,display_name').eq('org_id',org).eq('national_id','{nid}')).data; const pr=e?.[0]?(await a.from('hr_employee_profile').select('name_en,marital_status,religion,pay_method,mid_name,licence_type,education').eq('employee_id',e[0].id)).data:null; const mm=e?.[0]?.user_id?(await a.from('memberships').select('role').eq('org_id',org).eq('user_id',e[0].user_id)).data:null; console.log(JSON.stringify({{e,pr,mm}}));") or {}
         e = (r.get("e") or [{}])[0]; pr = (r.get("pr") or [{}])[0]
         check("employee + login created with chosen employee no.", e.get("employee_no") == eno and e.get("user_id") and r.get("mm"), r)

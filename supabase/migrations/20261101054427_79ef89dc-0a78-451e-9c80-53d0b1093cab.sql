@@ -23,7 +23,7 @@ declare m record; begin
   if _role='dept_head' and _department is null then raise exception 'حدد القسم لرئيس القسم'; end if;
   if _department is not null and not exists(select 1 from departments d where d.id=_department and d.school_id=m.school_id) then raise exception 'القسم لا يتبع المدرسة'; end if;
   if exists(select 1 from memberships x where x.user_id=m.user_id and x.school_id=m.school_id and x.role=_role and x.id<>m.id and x.is_active
-            and x.department_id is not distinct from case when _role='dept_head' then _department else null end) then raise exception '��دى المستخدم هذا الدور مسبقًا'; end if;
+            and x.department_id is not distinct from case when _role='dept_head' then _department else null end) then raise exception 'لدى المستخدم هذا الدور مسبقًا'; end if;
   update memberships set role=_role, department_id=case when _role='dept_head' then _department else null end, updated_at=now() where id=_id;
   perform _access_audit(m.org_id, m.school_id, 'membership_role_change', m.user_id, _id, null,
     jsonb_build_object('role', m.role, 'department', m.department_id), jsonb_build_object('role', _role, 'department', case when _role='dept_head' then _department end), _reason);

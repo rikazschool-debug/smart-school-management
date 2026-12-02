@@ -713,7 +713,7 @@ const ar: Dict = {
   "hr.home.endNote": "إنهاء الخدمة لا يوقف حساب الدخول تلقائيًا؛ يصل تنبيه للمالك لمراجعة الحساب والعضويات.",
   "hr.home.expTitle": "قائمة الموظفين",
   "hr.home.fileAria": "ملف {name}",
-  "hr.home.filesTitle": "مل��ات الموظفين",
+  "hr.home.filesTitle": "ملفات الموظفين",
   "hr.home.filterAllSchools": "كل المدارس المصرح بها",
   "hr.home.filterSearch": "بحث: {q}",
   "hr.home.hasAcc": " (له حساب)",

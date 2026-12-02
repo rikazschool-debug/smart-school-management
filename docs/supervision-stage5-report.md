@@ -61,7 +61,7 @@
 - Tables sv5_portfolio (reference to the source + frozen summary title/date/description only; year/term derived from academic_years/terms; domain; teacher reflection; proposed/returned/verified/withdrawn) and sv5_portfolio_log (append-only). RPC-only sv5_pf_*.
 - Sources: approved supervision records, present attendance in scheduled PD sessions, approved development plans, done improvement actions owned by the teacher. No files or internal notes are copied; «فتح المصدر» shows only when the caller passes the source's own read rule.
 - Only the teacher proposes, edits or withdraws; verification/return (with reason) by owner, branch principal or a supervisor whose live assignment covers the teacher — never the teacher. Verified items are immutable; withdrawing frees the source again. Stale revisions refused.
-- UI: «ا��موارد والتقارير ← الملف المهني», grouped by year → term → domain, filters, queue «بانتظار تحققك», per-item log, Excel/PDF/print with the note that item counts do not indicate quality.
+- UI: «الموارد والتقارير ← الملف المهني», grouped by year → term → domain, filters, queue «بانتظار تحققك», per-item log, Excel/PDF/print with the note that item counts do not indicate quality.
 
 ### Evidence
 - /tmp/browser/sv449/pf.py (28 PASS): candidates without notes, other teacher/principal cannot propose, domain required, duplicate refused, year/term derived, other teacher / other-branch principal / unassigned supervisor cannot read or verify, return needs reason, stale rev, re-propose, verify, verified immutable, withdraw + hidden + source free again, log order.

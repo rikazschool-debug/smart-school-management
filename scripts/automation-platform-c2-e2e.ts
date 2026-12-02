@@ -82,7 +82,7 @@ try {
   check("owner titles for foreign ids return nothing", emptyOrDenied(await owner.c.rpc("au_people_titles", { _org: org, _ids: [outsider.id] })));
 
   // ---------- 4. grant without delegation, delegation outside its schools ----------
-  const grant = async (u: any, keys: string[]) => { for (const k of keys) { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: "grant", _scope: "org", _reason: "ت��ربة C2" }); if (r.error) throw new Error(k + " " + r.error.message); } };
+  const grant = async (u: any, keys: string[]) => { for (const k of keys) { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: "grant", _scope: "org", _reason: "تجربة C2" }); if (r.error) throw new Error(k + " " + r.error.message); } };
   await grant(pr, ["au_view.center", "au_view.rules", "au_manage.create", "au_manage.edit", "au_manage.designer", "au_manage.simulate"]);
   check("grant alone (no delegation): option lists still denied", denied(await opt(pr.c)));
   check("grant alone: automation people pool empty", emptyOrDenied(await pick(pr.c, A)));
