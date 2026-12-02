@@ -47,5 +47,5 @@ it("camera cannot open when target retrieval fails", async () => {
   state.rosterError = true;
   mount(<ExamPaper h={{ id: "exam", isTeacher: true, status: "published" }} />);
   await screen.findByText("تعذر تحميل القائمة");
-  expect(screen.getByRole("button", { name: "تصحي�� بالتصوير" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "تصحيح بالتصوير" })).toBeDisabled();
 });

@@ -131,7 +131,7 @@ try {
   d = await empDays("2026-11-01", "2026-11-01");
   check("closed day result unchanged by late device punch", day(d, "2026-11-01")?.status === "present" && day(d, "2026-11-01")?.closed === true, day(d, "2026-11-01"));
   const rNo = await cor.c.rpc("hr_att_reopen", { _school: A, _date: "2026-11-01", _reason: "" }); check("reopen needs reason", has(rNo, "سبب"), rNo.error);
-  const ro = await cor.c.rpc("hr_att_reopen", { _school: A, _date: "2026-11-01", _reason: "بصمة جها�� متأخرة" }); check("reopen with reason", !ro.error, ro.error);
+  const ro = await cor.c.rpc("hr_att_reopen", { _school: A, _date: "2026-11-01", _reason: "بصمة جهاز متأخرة" }); check("reopen with reason", !ro.error, ro.error);
   const log = (await admin.from("hr_att_close_log").select("action").eq("school_id", A).eq("date", "2026-11-01").order("at")).data!.map((x: any) => x.action);
   check("close log keeps both entries", log.join(",") === "close,reopen", log);
 

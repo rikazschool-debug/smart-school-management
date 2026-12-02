@@ -375,7 +375,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   end if;
   if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'الدرجة القصوى بين 0 و1000'; end if;
   if jsonb_array_length(crit) > 0 then
-    if mx is null then raise exception 'معايير التصحيح تتطل�� درجة قصوى'; end if;
+    if mx is null then raise exception 'معايير التصحيح تتطلب درجة قصوى'; end if;
     select sum((e->>'max')::numeric) into csum from jsonb_array_elements(crit) e;
     if csum <> mx then raise exception 'مجموع بنود المعايير لا يساوي الدرجة القصوى'; end if;
   end if;

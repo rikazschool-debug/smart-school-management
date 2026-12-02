@@ -254,7 +254,7 @@ begin
   else
     select * into e from hr_employees where id=(_p->>'employee_id')::uuid and org_id=_org;
     select * into t from hr_doc_types where id=(_p->>'type_id')::uuid and org_id=_org and is_active;
-    if e.id is null or t.id is null then raise exception 'غير موجود أو غير مصرح'; end if;
+    if e.id is null or t.id is null then raise exception 'غير موجود أو غير مصر��'; end if;
   end if;
   self := e.user_id = auth.uid() and e.status <> 'ended';
   staff := _hr_d_ok(e.id,'upload') and (not t.confidential or _hr_d_ok(e.id,'sensitive')) and not self;
