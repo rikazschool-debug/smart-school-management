@@ -50,7 +50,7 @@ export function PropertiesPage() {
   const kpis: [string, number][] = [["إجمالي العقارات", all.length], ["سكنية", all.filter((r) => r.category === "residential").length], ["تجارية", all.filter((r) => r.category === "commercial").length], ["مؤجَّرة", all.filter((r) => r.status === "rented").length], ["شاغرة", all.filter((r) => r.status === "vacant").length]];
   return (
     <div className="space-y-5">
-      <PageHeader eyebrow="إدارة العقارات وصيانة المباني" title="��لعقارات" desc="سجل العقارات السكنية والتجارية وحالتها وبيانات الإيجار." action={can ? <Button onClick={() => setEdit("new")}><Plus className="size-4" />إضافة عقار</Button> : undefined} />
+      <PageHeader eyebrow="إدارة العقارات وصيانة المباني" title="العقارات" desc="سجل العقارات السكنية والتجارية وحالتها وبيانات الإيجار." action={can ? <Button onClick={() => setEdit("new")}><Plus className="size-4" />إضافة عقار</Button> : undefined} />
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">{kpis.map(([l, v]) => <div key={l} className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 text-xl font-bold">{v}</div></div>)}</div>
       <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3">
         <div className="relative min-w-48 flex-1"><Search className="absolute start-2.5 top-2.5 size-4 text-muted-foreground" /><Input aria-label="بحث" className="ps-8" placeholder="بحث بالاسم أو الرقم أو المدينة أو المستأجر" value={text} onChange={(e) => setText(e.target.value)} /></div>
@@ -127,7 +127,7 @@ function FormBody({ org, init, onClose }: { org: string; init: Prop | null; onCl
       <Field label="اسم العقار *" wide><Input value={f["name"]} onChange={set("name")} maxLength={160} required /></Field>
       <Field label="المدينة"><Input value={f["city"]} onChange={set("city")} /></Field>
       <Field label="الحي"><Input value={f["district"]} onChange={set("district")} /></Field>
-      <Field label="العنوان التفصيلي" wide><Input value={f["address"]} onChange={set("address")} /></Field>
+      <Field label="الع��وان التفصيلي" wide><Input value={f["address"]} onChange={set("address")} /></Field>
       <Field label="المساحة (م²)"><Input type="number" min="0" step="0.01" inputMode="decimal" value={f["area_m2"]} onChange={set("area_m2")} /></Field>
       {f["category"] === "residential" && <Field label="عدد الغرف"><Input type="number" min="0" max="500" value={f["rooms"]} onChange={set("rooms")} /></Field>}
       <Field label="رقم الصك"><Input value={f["deed_no"]} onChange={set("deed_no")} /></Field>

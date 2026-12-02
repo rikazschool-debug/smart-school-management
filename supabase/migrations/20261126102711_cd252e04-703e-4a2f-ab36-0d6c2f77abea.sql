@@ -98,7 +98,7 @@ AS $function$
  ('au_view','مركز الأتمتة — العرض',1,'events','دليل الأحداث',4),
  ('au_view','مركز الأتمتة — العرض',1,'conditions','دليل الشروط والمتغيرات',5),
  ('au_view','مركز الأتمتة — العرض',1,'actions','دليل الإجراءات',6),
- ('au_view','مركز الأتمتة — العر��',1,'schedule','الجدولة',7),
+ ('au_view','مركز الأتمتة — العرض',1,'schedule','الجدولة',7),
  ('au_view','مركز الأتمتة — العرض',1,'runs','مراقبة التنفيذ',8),
  ('au_view','مركز الأتمتة — العرض',1,'failed','العمليات الفاشلة',9),
  ('au_view','مركز الأتمتة — العرض',1,'jobs','الوظائف التلقائية القائمة',10),
@@ -133,7 +133,7 @@ AS $function$
 $function$;
 
 INSERT INTO public.au_sections(key,label,parent,area,status,reason)
-VALUES ('au_data','مركز الأتمتة — قراءة بيانات الأقسام التشغيلية','users_admin','central','excluded','صلاحيات قراءة لمركز الأتمتة نفسه؛ لا تُبنى عليها قواعد أتمتة')
+VALUES ('au_data','مركز الأتمتة — قراءة بيانات الأقسام التشغيلية','users_admin','central','excluded','صلاحيا�� قراءة لمركز الأتمتة نفسه؛ لا تُبنى عليها قواعد أتمتة')
 ON CONFLICT (key) DO NOTHING;
 
 -- 'section:action' entries: view = section view; operational actions (organize/publish/operate) are satisfied either by

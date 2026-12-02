@@ -51,7 +51,7 @@ async def main():
         rt = await r.locator("main").inner_text()
         check("6 reception list hides reason details", "أرغب بمناقشة" not in rt and "ملاحظات سلوكية" not in rt, rt[:400])
         await r.screenshot(path=SH + "4a_reception_list.png")
-        row = r.locator("li", has_text=picked).filter(has_text="ولي أمر له ابنان").filter(has=r.get_by_role("button", name="تسجيل الوصول")).first
+        row = r.locator("li", has_text=picked).filter(has_text="ولي أمر له ابنان").filter(has=r.get_by_role("button", name="تسجيل ا��وصول")).first
         if await row.count():
             await row.get_by_role("button", name="تسجيل الوصول").click(); await r.wait_for_timeout(3000)
             await r.screenshot(path=SH + "4_reception_arrived.png")

@@ -39,7 +39,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
   const [busy, setBusy] = useState(false), [res, setRes] = useState<Row[] | null>(null);
   const schools = m.schools.filter((s) => s.create || m.caps.create);
   const sens = m.caps.sensitive;
-  // same order as the «��ضافة موظف» sections (template columns first, then fields read only from older files)
+  // same order as the «إضافة موظف» sections (template columns first, then fields read only from older files)
   const fields = [...TEMPLATE_SECTIONS.flatMap((s) => s.fields), ...HR_FIELDS.filter((f) => !TEMPLATE_SECTIONS.some((s) => s.fields.includes(f)))].filter((f) => f.key !== "iqama_profession" && (!f.sensitive || sens));
   const cats = (useHrCats(org).data ?? []).filter((c) => c.is_active);
   const qc = useQueryClient();
