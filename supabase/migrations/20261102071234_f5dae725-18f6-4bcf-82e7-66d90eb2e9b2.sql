@@ -280,7 +280,7 @@ begin
   update gradebooks set status=case when _accept then 'reviewed' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,
     reviewed_by=auth.uid(), reviewed_at=now(), reviewed_revision=case when _accept then revision end, updated_at=now() where id=_gb;
   perform public._gb_log(_gb, case when _accept then 'reviewed' else 'returned' end, jsonb_build_object('reason', nullif(trim(_reason),''), 'revision', g.revision));
-  if not _accept then perform public._gb_notify_teacher(_gb, 'أُعيد سجل الدرجات للتعديل', trim(_reason)); end if;
+  if not _accept then perform public._gb_notify_teacher(_gb, 'أُعيد سجل الدرجات لل��عديل', trim(_reason)); end if;
 end $$;
 drop function if exists public.gb_approve(uuid, boolean, text);
 create or replace function public.gb_approve(_gb uuid, _accept boolean, _reason text, _revision int default null) returns void language plpgsql security definer set search_path=public as $$

@@ -48,7 +48,7 @@
 | evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | evaluation | الملخص والمؤشرات (`ev_summary`) | school | مستثنى | — | مؤشرات قراءة فقط |
 | evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وا��ق؛ لا تعديل أرصدة |
+| finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وافق؛ لا تعديل أرصدة |
 | finance | المشتريات والعهد المالية (`procurement`) | school | مستثنى | `pc.request.pending` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | finance | رسوم الطلاب والنقل (`student_finance`) | school | مرتبط | `fin.payment.cancelled` `fin.discount.applied` `fin.due.soon` `fin.payment.recorded` `fin.due.overdue` `fin.collection.low` `fin.transport.subscribed` |  |
 | hr | العهد العينية (`hr_assets`) | school | مرتبط | `hr.asset.unreturned` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
@@ -154,7 +154,7 @@
 | عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه للأسرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| إنشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| إنشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة ��ائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -202,7 +202,7 @@
 | تصعيد للمسؤول الأعلى (`escalate`) | _notify لمدير المدرسة أو مدير النظام | medium | لا | ready | بادئة «تصعيد» |
 | إنشاء مهمة متابعة (`create_followup_task`) | adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف | medium | لا | ready | مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار |
 | الانتظار لمدة محددة (`wait`) | au_jobs.next_at (طابور دائم) | low | لا | ready | 5 دقائق حتى 30 يومًا |
-| إعادة التحقق من شرط (`recheck`) | _au_eval على ب��انات محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
+| إعادة التحقق من شرط (`recheck`) | _au_eval على بيانات محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
 | إنهاء مسار التنفيذ (`stop`) | المحرك | low | لا | ready | ينهي المسار |
 | تنفيذ متوازٍ (`parallel`) | المحرك | low | لا | ready | 2–3 فروع |
 | تنفيذ متسلسل (`sequence`) | المحرك | low | لا | ready | ترتيب الخطوات |

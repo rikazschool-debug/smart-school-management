@@ -85,7 +85,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
               <option value="">{dest ? "اختيار شعبة الاستقبال…" : "بدون شعبة (غير مسكّن)"}</option>{sections.map((s) => { const n = Number(s["count"] ?? s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select> : "—"}
             {g && !sections.length && !done && <div className="text-xs text-destructive">لا توجد شعبة لهذا الصف في العام الجديد</div>}</td>
         </tr>; })}</tbody></table></div>}
-    <p className="text-xs text-muted-foreground">يستمر قيد العام الحالي حتى اعتماد العام الجديد. النقل إلى المدرسة المستقبلة يحفظ ملف الطالب وروابط الأسرة وحساب الدخول والسجلات السابقة، ويتطلب شعبة استقبال متاحة.</p>
+    <p className="text-xs text-muted-foreground">يستمر قيد العام الحالي حتى اعتماد العام الجديد. النقل إلى المدرسة المستقبلة يحفظ ملف الطالب وروابط الأسرة وحساب الدخول والسجلا�� السابقة، ويتطلب شعبة استقبال متاحة.</p>
     <Button disabled={busy || !pending.length || missing > 0} onClick={() => void apply()}>{busy ? "جارٍ الاعتماد…" : missing ? `الصف غير متاح لـ ${missing} طالب` : `اعتماد الدفعة (${pending.length})`}</Button>
   </div>;
 }

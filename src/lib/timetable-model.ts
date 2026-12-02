@@ -121,7 +121,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
   if (!lessons.length) out.push({ level: "block", text: "لا توجد حصص تعليمية في اليوم الدراسي" });
   const kept = input.slots.filter((s) => mode === "fill" || s.pinned);
   const keptBad = verify(input, kept);
-  for (const k of keptBad) out.push({ level: "block", text: `حصة ${mode === "fill" ? "موجودة" : "مثبتة"} مخالفة: ${k}` });
+  for (const k of keptBad) out.push({ level: "block", text: `حصة ${mode === "fill" ? "موجودة" : "مثبتة"} م��الفة: ${k}` });
   const weekSlots = m.days.reduce((a, d) => a + (m.dayLessons.get(d)?.length ?? 0), 0);
   const need = new Map<string, number>();
   for (const c of input.courses) {
@@ -144,7 +144,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
       const ok = (m.dayLessons.get(d) ?? []).filter((p) => !m.unavHit(tid, d, p, true) && !m.busyHit(tid, d, p)).length;
       free += Math.min(ok, t.daily_max);
     }
-    if (n > free) out.push({ level: "block", text: `${t.name}: يحتاج ${n} حصة والمتاح له حسب التوافر و��لحد اليومي ${free} فقط` });
+    if (n > free) out.push({ level: "block", text: `${t.name}: يحتاج ${n} حصة والمتاح له حسب التوافر والحد اليومي ${free} فقط` });
   }
   const bySec = new Map<string, { name: string; n: number }>();
   for (const c of input.courses) if (c.teacher_id) { const x = bySec.get(c.section_id) ?? { name: c.section, n: 0 }; x.n += c.weekly; bySec.set(c.section_id, x); }

@@ -97,7 +97,7 @@ function SelectField({ f, schoolId, value, values, onChange }: { f: Field; schoo
       onChange={(e) => onChange(e.target.value)}
       required={f.required}
     >
-      <option value="">{tl("— اختر —")}</option>
+      <option value="">{tl("— ��ختر —")}</option>
       {opts.map((x) => (
         <option key={x.value} value={x.value}>
           {x.label}

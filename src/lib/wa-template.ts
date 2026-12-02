@@ -68,7 +68,7 @@ export function waTplCheck(t: WaTpl, vals: Record<string, string>) {
     const x = (vals[v.name] ?? "").trim();
     if (!x) return `أكمل قيمة «${v.name}»`;
     if (x.length > 1000) return `قيمة «${v.name}» طويلة`;
-    if (v.where === "header" && t.header && t.header.type !== "text" && !/^https:\/\/\S+$/i.test(x)) return `«${v.name}» يجب أن يكون رابط https للمرفق`;
+    if (v.where === "header" && t.header && t.header.type !== "text" && !/^https:\/\/\S+$/i.test(x)) return `«${v.name}» يجب أن يكون رابط https للمرف��`;
   }
   return null;
 }

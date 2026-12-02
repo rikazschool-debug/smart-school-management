@@ -78,7 +78,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('comm.conversation.new','محادثة جديدة',array['staff'],'bt_chat_direct','school','conversations','trigger','فوري','restricted','conversation_id','إشعار الرسائل القائم','blocked','محتوى المحادثات خاص؛ لا أتمتة'),
  ('comm.circular.published','نشر تعميم',array['staff'],'circulars','school','circulars','trigger','فوري','normal','circular_id+version','إشعار المستلمين قائم','registered',null),
  ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
- ('evt.item.upcoming','قرب موعد ف��الية',array['organizer'],'evt_general','school','evt_items','scan','يومي','normal','item+day',null,'registered',null),
+ ('evt.item.upcoming','قرب موعد فعالية',array['organizer'],'evt_general','school','evt_items','scan','يومي','normal','item+day',null,'registered',null),
  ('evt.registration.opened','بداية التسجيل في فعالية',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
  ('evt.registration.closed','انتهاء التسجيل',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
  ('evt.capacity.full','اكتمال العدد المسموح',array['organizer'],'evt_general','school','evt_applications','trigger','فوري','normal','item',null,'registered',null),

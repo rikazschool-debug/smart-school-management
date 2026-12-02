@@ -121,7 +121,7 @@ try {
   const other = (await t[4]!.c.rpc("adm_duty_list", { _school: S, _scope: "mine", _q: null, _from: today, _to: today, _status: null, _post: null, _limit: 25, _offset: 0 })).data as any[];
   const t5d = other.find((x) => x.post === "الفسحة")!;
   const ch1 = await t[4]!.c.rpc("adm_duty_request_change", { _id: t5d.id, _kind: "excuse", _reason: "موعد طبي" });
-  const ch2 = await t[4]!.c.rpc("adm_duty_request_change", { _id: t5d.id, _kind: "excuse", _reason: "موعد ��بي" });
+  const ch2 = await t[4]!.c.rpc("adm_duty_request_change", { _id: t5d.id, _kind: "excuse", _reason: "موعد طبي" });
   const still = (await admin.from("adm_duty_assignments").select("status").eq("id", t5d.id).single()).data!;
   check("D5b excuse request is single, does not cancel the duty", !ch1.error && ch1.data === ch2.data && still.status === "assigned", [ch1.error, still]);
   // ---- substitute + cancel ----

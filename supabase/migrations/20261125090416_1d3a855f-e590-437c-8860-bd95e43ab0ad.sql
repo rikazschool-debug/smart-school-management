@@ -146,7 +146,7 @@ select $j$[
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"name","l":"اسم العام"},{"k":"start_date","l":"البداية"},{"k":"end_date","l":"النهاية"},{"k":"is_current","l":"العام الحالي"},{"k":"updated_at","l":"آخر تحديث"}]},
  {"key":"stages","label":"المراحل","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","sort_order"],"filters":["school_id"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"name","l":"المرحلة"},{"k":"sort_order","l":"الترتيب"},{"k":"updated_at","l":"آخر تحديث"}]},
- {"key":"grades","label":"��لصفوف","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","sort_order"],"filters":["school_id","stage_id"],
+ {"key":"grades","label":"الصفوف","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","sort_order"],"filters":["school_id","stage_id"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"stage_id","l":"المرحلة"},{"k":"name","l":"الصف"},{"k":"sort_order","l":"الترتيب"},{"k":"updated_at","l":"آخر تحديث"}]},
  {"key":"sections","label":"الشعب","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","updated_at"],"filters":["school_id","grade_id","stage_id","year_id","term_id"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"stage_id","l":"المرحلة"},{"k":"grade_id","l":"الصف"},{"k":"year_id","l":"العام"},{"k":"term_id","l":"الفصل الدراسي"},{"k":"name","l":"الشعبة"},{"k":"capacity","l":"السعة"},{"k":"updated_at","l":"آخر تحديث"}]},

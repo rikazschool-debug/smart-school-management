@@ -1,4 +1,4 @@
-// Attendance card scanning (barcode reader or phone camera). The barcode is for morning attendance only �� never an exit pass.
+// Attendance card scanning (barcode reader or phone camera). The barcode is for morning attendance only — never an exit pass.
 // Server decides every result (scan_attendance); the client only de-duplicates repeated frames and never shows the full token.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Camera, Flashlight, Keyboard, ScanLine, Wifi, WifiOff, XCircle } from "lucide-react";

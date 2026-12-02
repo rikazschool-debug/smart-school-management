@@ -420,7 +420,7 @@ declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_approver(r.school_id) then raise exception 'الاعتماد للمخولين فقط'; end if;
-  if r.kind <> 'permission' or r.status not in ('submitted','under_review') then raise exception 'لا يمكن البت في الطلب بحالته الحالية'; end if;
+  if r.kind <> 'permission' or r.status not in ('submitted','under_review') then raise exception 'لا يمكن البت في الطلب بحالته ال��ال��ة'; end if;
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب الرفض مطلوب'; end if;
   update pickup_requests set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=_note, updated_at=now() where id=_id;
   perform public._att_event(r.school_id, 'pickup', _id, case when _approve then 'approve' else 'reject' end, null, null, _note);

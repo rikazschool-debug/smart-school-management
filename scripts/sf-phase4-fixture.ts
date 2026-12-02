@@ -67,7 +67,7 @@ const stu = async (sid: string, n: string, nid: string) => must(await admin.from
 const tail = String(run).slice(-7);
 const K1 = await stu(A, "يزن منصور الحربي", "11" + tail + "1"), K2 = await stu(A, "لين منصور الحربي", "11" + tail + "2"), K3 = await stu(A, "جود منصور الحربي", "11" + tail + "3");
 const OUT = await stu(A, "مها سعيد القحطاني", "11" + tail + "4"), R = await stu(B, "طالب الفرع الآخر السري", "11" + tail + "5");
-const GU = must(await admin.from("guardians").insert({ school_id: A, full_name: "منصور ولي أم�� تجريبي", user_id: parent.id, national_id: "10" + tail + "9" }).select("id").single(), "guardian")!.id;
+const GU = must(await admin.from("guardians").insert({ school_id: A, full_name: "منصور ولي أمر تجريبي", user_id: parent.id, national_id: "10" + tail + "9" }).select("id").single(), "guardian")!.id;
 must(await admin.from("memberships").insert({ user_id: parent.id, org_id: org, school_id: A, role: "guardian" }), "m-gu");
 for (const k of [K1, K2, K3]) must(await admin.from("student_guardians").insert({ school_id: A, student_id: k, guardian_id: GU, relationship: "father", verified: true, can_follow: true }), "link");
 const enroll = async (sid: string, st: string, se: { y: string; t1: string; t2: string }) => { must(await admin.from("enrollments").insert({ school_id: sid, student_id: st, section_id: se.t1, year_id: se.y, status: "ended" }), "enroll t1"); return must(await admin.from("enrollments").insert({ school_id: sid, student_id: st, section_id: se.t2, year_id: se.y, status: "active" }).select("id").single(), "enroll")!.id as string; };

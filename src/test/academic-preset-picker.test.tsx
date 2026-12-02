@@ -10,7 +10,7 @@ vi.mock("@/components/crud-page", () => ({
 function mount(kind: "stage" | "grade", onSelect: (values: Record<string, unknown>) => void) {
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
   client.setQueryData(["academic-catalog", "org-test"], [
-    { id: "kg", kind: "stage", name: "رياض الأطفال", sort_order: 1 },
+    { id: "kg", kind: "stage", name: "رياض الأط��ال", sort_order: 1 },
     { id: "primary", kind: "stage", name: "الابتدائية", sort_order: 2 },
     { id: "kg1", kind: "grade", name: "KG1", stage: "رياض الأطفال", sort_order: 1 },
     { id: "six", kind: "grade", name: "سادس", stage: "الابتدائية", sort_order: 6 },
