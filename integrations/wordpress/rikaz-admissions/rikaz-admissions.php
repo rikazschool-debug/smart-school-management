@@ -236,7 +236,7 @@ function rikaz_adm_page() {
 			echo '<tr><td><input type="checkbox" name="ids[]" value="' . (int) $p->ID . '"></td><td>#' . (int) $p->ID . '</td><td>' . esc_html( get_post_meta( $p->ID, 'reg_student_name', true ) ) . '</td><td>' . esc_html( get_post_meta( $p->ID, 'reg_school', true ) ) . '</td><td>' . esc_html( get_post_meta( $p->ID, 'reg_date', true ) ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
-		echo '<p><label><input type="checkbox" name="confirm_history" value="1" required> راجعت الطلبات القديمة المحددة وأوافق على إرسالها صراحة؛ لا يوجد إرسال جماعي تلقائي.</label></p>';
+		echo '<p><label><input type="checkbox" name="confirm_history" value="1" required> راجعت الطلب��ت القديمة المحددة وأوافق على إرسالها صراحة؛ لا يوجد إرسال جماعي تلقائي.</label></p>';
 		submit_button( 'إرسال المحدد إلى ركاز', 'secondary' );
 		echo '</form>';
 	}

@@ -884,7 +884,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ### موجز 579 — اختبار فقط
 - النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
-- كتابة الحضور وأص�� المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
+- كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 
 2026-12-01 (stages/grades rename/remove, course save): school_year_structure_rename/_remove are SECURITY DEFINER with live is_org_owner plus open-year checks (anon/PUBLIC revoked; non-owner refused in test). subject_save is SECURITY INVOKER, so subjects RLS (_ws_ok_schools academic_subjects edit) still decides writers; it only adds the school/year stage-grade check.

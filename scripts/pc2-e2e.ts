@@ -173,7 +173,7 @@ try {
   const C3 = await openCustody(off, 900); await disburse(C3);
   const eOld = await expense(off.c, C3, 10);
   const bad1 = await owner.c.rpc("pc_form_save", { _org: org, _core: [], _fields: [{ label: "=HYPERLINK(1)", type: "text" }], _note: null });
-  const bad2 = await owner.c.rpc("pc_form_save", { _org: org, _core: [{ key: "lines", label: "الب��ود", required: false }, { key: "total_override", label: "x" }], _fields: [], _note: null });
+  const bad2 = await owner.c.rpc("pc_form_save", { _org: org, _core: [{ key: "lines", label: "البنود", required: false }, { key: "total_override", label: "x" }], _fields: [], _note: null });
   const offForm = await off.c.rpc("pc_form_save", { _org: org, _core: [], _fields: [], _note: null });
   const sv = await owner.c.rpc("pc_form_save", { _org: org, _core: [{ key: "supplier", label: "اسم المورد", help: "كما في الفاتورة" }, { key: "lines", label: "الأصناف", required: false }, { key: "invoice_date", label: "تاريخ الفاتورة", required: true }],
     _fields: [{ label: "رقم أمر العمل", type: "text", required: true }, { label: "نوع الشراء", type: "choice", options: ["عاجل", "عادي"], required: true }, { label: "صورة المنتج", type: "file", required: true }], _note: "تجربة" });

@@ -118,7 +118,7 @@ create or replace function public.la_get(_id uuid) returns jsonb language plpgsq
 declare a lesson_attendance; r jsonb;
 begin
   select * into a from lesson_attendance where id=_id;
-  if a.id is null or not public._la_read(_id) then raise exception 'غ��ر مصرح'; end if;
+  if a.id is null or not public._la_read(_id) then raise exception 'غير مصرح'; end if;
   select jsonb_build_object('id', a.id, 'date', a.date, 'status', a.status, 'rev', a.rev, 'kind', a.kind, 'approved_at', a.approved_at,
     'approved_by', (select full_name from profiles where id=a.approved_by),
     'can_edit', a.kind='daily' and public._la_writer(a) is not null, 'writer', public._la_writer(a),

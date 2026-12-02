@@ -31,7 +31,7 @@ DECLARE r gt_programs; nid uuid; k text:=coalesce(_p->>'kind','school'); st date
 BEGIN
  IF NOT private._gt_coord(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب اسم البرنامج'; END IF;
- IF k NOT IN ('school','external') THEN RAISE EXCEPTION 'نوع ��ير صالح'; END IF;
+ IF k NOT IN ('school','external') THEN RAISE EXCEPTION 'نوع غير صالح'; END IF;
  IF st IS NULL THEN RAISE EXCEPTION 'حدّد تاريخ البدء'; END IF;
  IF en IS NOT NULL AND en<st THEN RAISE EXCEPTION 'تاريخ الانتهاء قبل البدء'; END IF;
  IF ab IS NOT NULL AND ab>st THEN RAISE EXCEPTION 'آخر موعد للتسجيل بعد بدء البرنامج'; END IF;

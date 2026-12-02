@@ -137,7 +137,7 @@ begin
   if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مالي لنفسك'; end if;
   if cat not in ('general','bonus','penalty','promotion','comp_change','overtime','settlement') then raise exception 'نوع القرار غير معروف'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
-  if it.id is null then raise exception 'اختر بندًا فعالًا من بنود ال��ستحقاق والاستقطاع'; end if;
+  if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
   if cat = 'penalty' and it.kind <> 'deduction' then raise exception 'الجزاء يُسجل على بند استقطاع'; end if;
   if cat in ('bonus','overtime','promotion') and it.kind <> 'earning' then raise exception 'هذا النوع يُسجل على بند استحقاق'; end if;
   if cat = 'overtime' then
@@ -236,7 +236,7 @@ begin
     end if;
     if ending then
       if p_eos.id is null then blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','انتهاء خدمة داخل الشهر: التسوية معلقة حتى تُضبط سياسة نهاية الخدمة'));
-      elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: التسوية بقرار مستقل وفق السياسة (الإصدار '||p_eos.version||')');
+      elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: ال��سوية بقرار مستقل وفق السياسة (الإصدار '||p_eos.version||')');
       end if;
     end if;
     for d in select x.*, i.name item from hr_decisions x join hr_pay_items i on i.id=x.item_id where x.employee_id=e.id and x.status='approved'

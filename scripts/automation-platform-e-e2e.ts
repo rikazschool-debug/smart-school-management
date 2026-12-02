@@ -250,7 +250,7 @@ try {
   await ins("org_docs", { org_id: org, school_id: S, kind: "رخصة", name: "رخصة الدفاع المدني E", expires_on: day(15) });
   const DR = await start("مستند وتقرير", "ds.org_docs", { schedule: daily, when: { var: "name", op: "contains", value: "E" }, steps: [
     { type: "report", key: "letter", source: "doc", title: "إشعار داخلي: {{name}}", body: "نفيدكم بأن {{name}} تنتهي بتاريخ {{expires_on}}.\nيرجى البدء بإجراءات التجديد.", share: [{ by: "role", role: "principal" }] },
-    { type: "report", key: "rep", title: "أرصدة الطلاب المتأخ��ة", source: "ds.student_accounts", fields: ["student_name", "overdue", "remaining"], filter: { var: "overdue", op: "gt", value: 0 }, share: [{ by: "person", users: [acc.id] }] }] });
+    { type: "report", key: "rep", title: "أرصدة الطلاب المتأخرة", source: "ds.student_accounts", fields: ["student_name", "overdue", "remaining"], filter: { var: "overdue", op: "gt", value: 0 }, share: [{ by: "person", users: [acc.id] }] }] });
   const reps = ((await admin.from("au_reports").select("id,title,summary").eq("rule_id", DR)).data ?? []) as any[];
   const docRep = reps.find((r) => r.summary?.doc), dataRep = reps.find((r) => !r.summary?.doc);
   check("document created from the rule template with real values (not an official letter)", !!docRep && docRep.summary.body.includes("رخصة الدفاع المدني E") && docRep.summary.body.includes(day(15)), reps);

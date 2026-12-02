@@ -303,7 +303,7 @@ function Attempts({ d, h }: { d: NonNullable<ReturnType<typeof useStudentData>["
           <h4 className="text-sm font-semibold">{t("ws26.homework_id.176")}</h4>
           {d.attempts.map((a) => (
             <div key={a["id"]} className="rounded-lg border p-3 text-sm">
-              <p className="text-xs text-muted-foreground">{t("ws26.homework_id.177")}{" "}{a["attempt_no"]} �� {a["kind"] === "paper" ? t("ws26.homework_id.178") : t("ws26.homework_id.179")} · {schoolTime(a["submitted_at"])} {a["is_late"] && <span className="text-destructive">{t("ws26.homework_id.180")}</span>}</p>
+              <p className="text-xs text-muted-foreground">{t("ws26.homework_id.177")}{" "}{a["attempt_no"]} · {a["kind"] === "paper" ? t("ws26.homework_id.178") : t("ws26.homework_id.179")} · {schoolTime(a["submitted_at"])} {a["is_late"] && <span className="text-destructive">{t("ws26.homework_id.180")}</span>}</p>
               {a["body"] && <p className="mt-1 whitespace-pre-wrap">{examAnswersText(a["body"])}</p>}
               {safeHref(a["link_url"]) && <a href={safeHref(a["link_url"])!} target="_blank" rel="noopener noreferrer nofollow" className="text-primary underline">{a["link_url"]}</a>}
               {a["note"] && <p className="text-xs">{t("ws26.homework_id.181")}{" "}{a["note"]}</p>}

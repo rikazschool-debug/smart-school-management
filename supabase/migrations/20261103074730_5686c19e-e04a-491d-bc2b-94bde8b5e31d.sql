@@ -78,7 +78,7 @@ declare org uuid := coalesce(_org, school_org(_school)); er text[]; t support_ti
   if _purpose = 'group' then
     if not _can_create_group(org, _school) then raise exception 'اختيار أعضاء المجموعات للمالك ومدير المدرسة فقط'; end if;
   elsif _purpose = 'direct' then
-    if not _eligible_staff(org, _school, auth.uid()) then raise exception 'دليل الموظفين لموظفي المدرسة فقط'; end if;
+    if not _eligible_staff(org, _school, auth.uid()) then raise exception 'دليل الموظفي�� لموظفي المدرسة فقط'; end if;
   elsif _purpose = 'task' then
     if _school is null or not has_school_role(_school, array['principal','vice_principal','supervisor']::app_role[]) then raise exception 'إنشاء التكليفات للمدير والوكيل والمشرف'; end if;
   elsif _purpose = 'duty' then

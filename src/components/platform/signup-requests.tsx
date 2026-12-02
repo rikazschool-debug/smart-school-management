@@ -37,7 +37,7 @@ export function SignupRequests() {
               <div><p className="font-display text-lg text-primary" dir="ltr">{r["ref"]}</p><p className="text-xs text-muted-foreground">{new Date(r["created_at"]).toLocaleDateString(loc("ar-SA"))}</p></div>
               <div className="space-y-1">
                 <p className="font-semibold">{r["org_name"]}{r["city"] ? ` — ${r["city"]}` : ""}</p>
-                <p>{r["contact_name"]}{r["job_title"] ? ` (${r["job_title"]})` : ""} �� <span dir="ltr">{r["phone"]}</span>{r["email"] ? <> • <span dir="ltr">{r["email"]}</span></> : null}</p>
+                <p>{r["contact_name"]}{r["job_title"] ? ` (${r["job_title"]})` : ""} • <span dir="ltr">{r["phone"]}</span>{r["email"] ? <> • <span dir="ltr">{r["email"]}</span></> : null}</p>
                 <p className="text-xs text-muted-foreground">{tr("ws24.signupreques.625")} {r["schools_count"] ?? "—"} {tr("ws24.signupreques.626")} {r["students_count"] ?? "—"} {tr("ws24.signupreques.627")} {(r["stages"] as string[]).map((s) => STG[s]).join(tr("ws24.panels.201")) || "—"}</p>
                 {r["notes"] && <p className="rounded bg-muted p-2 text-xs">{r["notes"]}</p>}
                 {r["admin_note"] && <p className="text-xs">{tr("ws24.signupreques.628")} {r["admin_note"]}</p>}

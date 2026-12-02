@@ -110,7 +110,7 @@ try {
     pa.c.rpc("support_stats", { _school: null, _from: null, _to: null }), pr1.c.rpc("support_stats", { _school: B, _from: null, _to: null })]);
   const br = (s: any) => ((s.data?.by_branch ?? []) as any[]).map((b) => b.name).sort().join(",");
   check("11 principal's figures cover only own branch; owner sees both branches; other org / teacher / platform see none of it",
-    sP1.data.created === 3 && br(sP1) === "فرع أ" && sO.data.created === 4 && br(sO) === "فرع أ,فرع ب" && sO2.data.created === 0 && sT.data.created === 0 && sPa.data.created === 0 && sP1B.data.created === 0,
+    sP1.data.created === 3 && br(sP1) === "فرع أ" && sO.data.created === 4 && br(sO) === "ف��ع أ,فرع ب" && sO2.data.created === 0 && sT.data.created === 0 && sPa.data.created === 0 && sP1B.data.created === 0,
     [sP1.data?.created, br(sP1), sO.data?.created, br(sO), sO2.data?.created, sT.data?.created, sPa.data?.created, sP1B.data?.created]);
   check("12 KPIs: resolved count, first-response and resolution times, on-time %, rating, load per assignee",
     sO.data.resolved === 1 && sO.data.avg_first_response_h != null && sO.data.avg_resolution_h != null && sO.data.resolve_on_time_pct === 0 && Number(sO.data.avg_rating) === 4 && sO.data.ratings === 1 &&

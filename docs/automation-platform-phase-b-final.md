@@ -96,7 +96,7 @@
 | 20 | `api:discounts` الخصومات المعتمدة | المالية والمحاسبة / حسابات الطلاب | مربوط ومختَبَر | ds.api.discounts | student_finance | 12 | description |  |
 | 21 | `api:duty_assignments` تكليفات المناوبة | إدارة المدرسة / المناوبات | مربوط ومختَبَر | ds.api.duty_assignments | duty_rosters | 12 | user_id |  |
 | 22 | `api:duty_posts` مواقع المناوبة | إدارة المدرسة / المناوبات | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
-| 23 | `api:duty_rosters` جداول الم��او��ة المنشورة | إدارة المدرسة / المناوبات | مربوط ومختَبَر | ds.api.duty_rosters | duty_rosters | 11 | — |  |
+| 23 | `api:duty_rosters` جداول المناوبة المنشورة | إدارة المدرسة / المناوبات | مربوط ومختَبَر | ds.api.duty_rosters | duty_rosters | 11 | — |  |
 | 24 | `api:enrollments` التسكين في الشعب | الطلاب والقبول / الطلاب وأولياء الأمور | مغطى | ds.api.students | — | — | — | علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون) |
 | 25 | `api:event_applications` طلبات المشاركة | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.event_applications | evt_general | 10 | participant_name، phone، email |  |
 | 26 | `api:event_sessions` مواعيد جلسات الفعاليات | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.event_sessions | evt_general | 10 | — |  |

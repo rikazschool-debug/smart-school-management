@@ -792,7 +792,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.72": "سُجّل الاستلام",
   "ws22.pc.requests.73": "ترحيل إلى عهدة أخرى للمستلم نفسه (حركتان متقابلتان)",
   "ws22.pc.requests.74": "لا توجد عهدة معتمدة أو مفتوحة أخرى لـ {holder}. اطلب له عهدة جديدة أولًا.",
-  "ws22.pc.requests.75": "ال��هدة الجديدة",
+  "ws22.pc.requests.75": "العهدة الجديدة",
   "ws22.pc.requests.76": "المبلغ (حتى {available})",
   "ws22.pc.requests.77": "اعتماد الترحيل",
   "ws22.pc.requests.78": "ترحيل {amount}؟",
