@@ -53,7 +53,7 @@ create function private._sv3_visit_read(v public.sv_scheduled_visits) returns bo
 create function private._sv3_new_record(_school uuid,_key text,_teacher uuid,_data jsonb) returns uuid language plpgsql security definer set search_path=public as $$
  declare f sv_forms; a uuid; id uuid;
  begin
- if not private._sv3_enabled(_school) then raise exception 'القسم ��و الفرع غير متاح'; end if;
+ if not private._sv3_enabled(_school) then raise exception 'القسم أو الفرع غير متاح'; end if;
  f:=private._sv_form_for(school_org(_school),_school,_key);
  if f.id is null then raise exception 'اعتمد نموذج المؤسسة أولًا من مكتبة النماذج'; end if;
  select x.id into a from private._sv_live(_school) x where _teacher is null or _teacher=any(x.teacher_ids) order by x.ends_at desc limit 1;

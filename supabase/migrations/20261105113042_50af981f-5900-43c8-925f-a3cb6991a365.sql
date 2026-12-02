@@ -60,7 +60,7 @@ begin
   if st is null or st not in ('set','not_applicable') then raise exception 'حدد حالة السياسة'; end if;
   ef := _hr_month(_p->>'effective_from');
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب ضبط السياسة أو مرجعها'; end if;
-  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعده؛ لا يُغيّر المعتمد ب��مت — اختر شهرًا لاحقًا'; end if;
+  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعده؛ لا يُغيّر المعتمد بصمت — اختر شهرًا لاحقًا'; end if;
   if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='finance_review') then raise exception 'يوجد مسير تحت المراجعة المالية متأثر؛ يُعاد للتعديل أولًا'; end if;
   if st = 'set' then
     if _topic = 'proration' then

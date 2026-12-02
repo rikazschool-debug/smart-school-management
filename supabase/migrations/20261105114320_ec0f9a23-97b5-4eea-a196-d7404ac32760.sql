@@ -198,7 +198,7 @@ create or replace function public.hr_rc_candidate_save(_vac uuid, _p jsonb) retu
 declare v hr_rc_vacancies; nid uuid; nidv text := nullif(regexp_replace(coalesce(_p->>'national_id',''),'\s','','g'),'');
 begin
   select * into v from hr_rc_vacancies where id=_vac;
-  if v.id is null or not _hr_rc_ok(v.school_id,'manage') then raise exception 'غ��ر مصرح'; end if;
+  if v.id is null or not _hr_rc_ok(v.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if v.status <> 'open' then raise exception 'الشاغر غير مفتوح؛ يُعتمد أولًا'; end if;
   if length(btrim(coalesce(_p->>'full_name',''))) < 3 then raise exception 'اكتب اسم المرشح'; end if;
   if nidv is not null and not _hr_rc_ok(v.school_id,'sensitive') then raise exception 'إدخال الهوية يحتاج صلاحية البيانات الحساسة للمرشحين'; end if;

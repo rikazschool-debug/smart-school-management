@@ -232,7 +232,7 @@ begin
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
       {"key":"recommendations","label":"التوصيات","type":"textarea"},
-      {"key":"support_needed","label":"الدعم المطلوب من الإدارة","type":"textarea"}]}]}},
+      {"key":"support_needed","label":"الدعم المطلوب ��ن الإدارة","type":"textarea"}]}]}},
 
   {"key":"work_review","title":"مراجعة عمل المعلم",
    "purpose":"ملاحظة وصفية على عمل من أعمال المعلم مع طلب استكمال عند الحاجة؛ العمل الأصلي يبقى دون تغيير.",

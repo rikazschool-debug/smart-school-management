@@ -7,7 +7,7 @@
 - HTML وحزمة JavaScript الفعلية للمعاينة أعادا 200؛ `callPlatform` يستعمل POST مع `Content-Type: application/json` و`Accept: application/json` دون credentials أو Authorization. `Accept` ترويسة آمنة لا تحتاج إضافة إلى Allow-Headers؛ المطلوب Content-Type وحده.
 - الإنتاج عند الفحص هو صورة `c3b14b15f3e991146e7169c6d5202cca49d59723`، سليمة. فرع المراجعة بدأ من main عند `080d95659ed557a93004638f4278305bee3669b2`؛ ملفات دخول الجوال وتوجيه Nginx متطابقة بينهما. توجد تعديلات أخرى في main؛ هذا التغيير لا يعتمد نشرها تلقائيًا.
 
-## التغيي�� المحدد
+## التغيير المحدد
 
 في طبقة HTTP الخاصة بـ`request-code` و`verify-code` و`student-login` فقط:
 

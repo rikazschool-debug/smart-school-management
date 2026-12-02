@@ -409,7 +409,7 @@ export const waTransfer = createServerFn({ method: "POST" })
         await a.rpc("_wa_transfer_finish" as never, { _id: t.id, _status: "failed", _error: msg.slice(0, 300), _observed: null } as never);
         return { id: t.id, status: "failed", error: msg.slice(0, 300) };
       }
-      // no answer: outcome unknown — verify, never resend
+      // no answer: outcome unknown ��� verify, never resend
     }
     try { return { id: t.id, reopened, ...(await verifyJob(a, t.id)) }; }
     catch { await a.rpc("_wa_transfer_finish" as never, { _id: t.id, _status: "unknown", _error: "تعذّر التحقق من WATI", _observed: null } as never); return { id: t.id, status: "unknown", error: "تعذّر التحقق من WATI" }; }

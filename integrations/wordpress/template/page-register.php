@@ -495,7 +495,7 @@ $post_school = $_POST['school'] ?? '';
         <i class="bi bi-whatsapp" style="font-size:1.8rem;color:#25d366;flex-shrink:0;"></i>
         <div>
           <div style="font-size:.88rem;font-weight:700;color:#1a7a4a;">جاري فتح واتساب تلقائياً…</div>
-          <div style="font-size:.78rem;color:#6b7280;">إذا لم يفتح، اضغط على الزر أدناه</div>
+          <div style="font-size:.78rem;color:#6b7280;">إذا لم يفتح، اض��ط على الزر أدناه</div>
         </div>
       </div>
 

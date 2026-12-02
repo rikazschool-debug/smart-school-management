@@ -233,7 +233,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
   if length(b) > 4000 then raise exception 'الرسالة أطول من 4000 حرف'; end if;
   if b = '' and coalesce(array_length(_files,1),0)=0 then raise exception 'الرسالة فارغة'; end if;
   if coalesce(array_length(_files,1),0) > 5 then raise exception 'الحد 5 مرفقات للرسالة'; end if;
-  if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلًا'; end if;
+  if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثير�� في وقت قصير، انتظر قليلًا'; end if;
   if _reply_to is not null then
     select cm.role into myrole from conversation_members cm where cm.conversation_id=_conv and cm.user_id=auth.uid() and cm.left_at is null;
     if not (select allow_replies from conversations where conversations.id=_conv) and myrole not in ('owner','moderator') then raise exception 'الردود مغلقة في هذه المجموعة'; end if;

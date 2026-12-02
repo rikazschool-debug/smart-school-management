@@ -75,7 +75,7 @@ export function PropertiesPage() {
             <div className="mt-auto flex flex-wrap gap-2 border-t pt-3">
               {can && !r.archived && <Button size="sm" variant="outline" onClick={() => setEdit(r)}>تعديل</Button>}
               <Button size="sm" variant="ghost" onClick={() => setHist(r)}><History className="size-4" />السجل</Button>
-              {can && <Button size="sm" variant="ghost" disabled={archive.isPending} onClick={async () => { if (await ask(r.archived ? "استعادة هذا العقار؟" : "أرشفة هذا العقار؟ يبقى في السجلات ويمكن استعادته.", { destructive: !r.archived })) archive.mutate(r); }}>{r.archived ? "استعادة" : "أرشفة"}</Button>}
+              {can && <Button size="sm" variant="ghost" disabled={archive.isPending} onClick={async () => { if (await ask(r.archived ? "استعادة هذا العقار؟" : "أرشفة هذا العق��ر؟ يبقى في السجلات ويمكن استعادته.", { destructive: !r.archived })) archive.mutate(r); }}>{r.archived ? "استعادة" : "أرشفة"}</Button>}
             </div>
           </li>))}</ul>}
       <PropertyForm org={org} value={edit} onClose={() => setEdit(null)} />

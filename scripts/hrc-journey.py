@@ -36,7 +36,7 @@ async def main():
         p = await login(br, "pr")
         await p.goto(url); await p.wait_for_timeout(3500)
         await p.screenshot(path=SH + "2_principal.png")
-        check("5 view-only principal sees contract without amounts or actions", await p.get_by_text("7,500").count() == 0 and await p.get_by_text("مخفية").count() >= 1 and await p.get_by_role("button", name="سحب الإصدار 1").count() == 0)
+        check("5 view-only principal sees contract without amounts or actions", await p.get_by_text("7,500").count() == 0 and await p.get_by_text("مخفية").count() >= 1 and await p.get_by_role("button", name="سحب ال��صدار 1").count() == 0)
         await p.goto(B + "/app/hr/contracts"); await p.wait_for_timeout(3000)
         check("6 list hides pay column for principal", await p.get_by_text("الأساسي").count() == 0 and await p.get_by_text("معلمة العقد").count() >= 1)
         t = await login(br, "t1", 390, 844)

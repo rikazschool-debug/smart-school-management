@@ -31,7 +31,7 @@ const en: Record<string, string> = {
   "سجل حركات العهدة": "Custody movement log", "سُجّل الدفع": "Payment recorded", "صالح": "Valid", "صحّح الصفوف المعلّمة في الملف ثم أعد رفعه": "Fix the flagged rows in the file and upload it again",
   "طلب احتياج جديد": "New need request", "طلب صرف": "Payment request", "طلبات الصرف": "Payment requests", "طلبات الصرف الجارية": "Running payment requests",
   "طلبات الصرف المقدّمة من الموظفين: اعتماد كل بند أو تعديله أو حذفه، ثم الاعتماد النهائي. طلبات العهد (التعزيز والتحويل) تحتها.": "Payment requests from staff: approve, edit or delete each line, then give final approval. Custody requests (top-up and transfer) are below.",
-  "طلباتي": "My requests", "عرض سعر": "Quotation", "عهدة مفتوحة": "Open custody", "عُدّل البند وأُعيد للمراجعة": "Line edited and returned for review", "عُزّزت العهدة": "Custody topped up",
+  "طلباتي": "My requests", "ع��ض سعر": "Quotation", "عهدة مفتوحة": "Open custody", "عُدّل البند وأُعيد للمراجعة": "Line edited and returned for review", "عُزّزت العهدة": "Custody topped up",
   "غير محدد": "Not set", "غير مسجّل": "Not recorded", "فاتورة": "Invoice", "قدّم طلب احتياج متعدد البنود وتابع حالته والمبلغ المعتمد.": "Submit a multi-line need request and follow its status and approved amount.",
   "قدّم طلبك من زر «طلب احتياج جديد».": "Submit a request with “New need request”.", "قُدّم الطلب وحالته «جارية»": "Request submitted — status “Running”", "لا توجد طلبات": "No requests",
   "لا يوجد موردون": "No suppliers", "لم يُسجَّل بعد": "Not recorded yet", "مبلغ التعزيز": "Top-up amount", "محذوف": "Deleted", "مدفوع": "Paid", "مدفوعات حكومية": "Government payments",

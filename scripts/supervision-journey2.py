@@ -79,7 +79,7 @@ async def main():
         # 7. supervisor sees the request and resubmits
         c, p, errs = await ctx(b, "sup"); await open_rec(p, F2["r2"])
         check("supervisor sees completion request", await p.get_by_text("أضيفي شاهدًا على التوصية الأولى").count() > 0)
-        await p.get_by_role("button", name="إرسال ��لمراجعة").click(); await p.wait_for_timeout(800)
+        await p.get_by_role("button", name="إرسال للمراجعة").click(); await p.wait_for_timeout(800)
         if await p.get_by_role("alertdialog").count(): await confirm(p)
         await p.wait_for_timeout(1500)
         check("supervisor resubmits", await status_is(p, "مُرسل للمراجعة")); await c.close()

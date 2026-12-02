@@ -317,7 +317,7 @@ begin
   if _q ? 'fields' then
     req_f := array(select distinct btrim(x) from unnest(string_to_array(_q->>'fields', ',')) x where btrim(x) <> '');
     bad := array(select x from unnest(req_f) x where not x = any(f));
-    if cardinality(bad) > 0 then return _api_err(403, 'forbidden_fields', 'حقول غير مصرح بها: ' || array_to_string(bad, '�� ')); end if;
+    if cardinality(bad) > 0 then return _api_err(403, 'forbidden_fields', 'حقول غير مصرح بها: ' || array_to_string(bad, '، ')); end if;
     f := array['id'] || array(select x from unnest(req_f) x where x <> 'id');
   end if;
   page := case when _q ? 'page' then _api_int(_q->>'page') else 1 end;
