@@ -55,7 +55,7 @@ describe("ministry report parsing", () => {
   const p = parseWorkbook(buf(wb), "students");
   it("reads every sheet, skips titles, English duplicate lines and footer", () => {
     expect(p.sheets).toBe(2);
-    expect(p.rows.map((r) => r.values["full_name"])).toEqual(["طالب أول تجري��ي", "طالب ثان تجريبي", "طالب ثالث تجريبي"]);
+    expect(p.rows.map((r) => r.values["full_name"])).toEqual(["طالب أول تجريبي", "طالب ثان تجريبي", "طالب ثالث تجريبي"]);
   });
   it("keeps a row that has an ID but no name so it is reported, and skips an English line repeating the previous ID", () => {
     const w = XLSX.utils.book_new();

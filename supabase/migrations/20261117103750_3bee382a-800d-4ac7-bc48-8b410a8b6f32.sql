@@ -134,7 +134,7 @@ begin
     {"title":"المتابعة","fields":[
       {"key":"followup_plan","label":"كيف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
 
-  {"key":"learning_impact","title":"قياس التعلم والتطبيق والأثر",
+  {"key":"learning_impact","title":"��ياس التعلم والتطبيق والأثر",
    "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف، وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
    "acceptance":"أداة قياس للتعلم، والمقارنة قبل/بعد بالأداة نفسها فقط، وحالة تطبيق بدليل، وحالة أثر بدليل؛ لا يُستنتج الأثر من الحضور أو الرضا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
@@ -255,7 +255,7 @@ begin
     {"title":"الملاحظة","fields":[
       {"key":"observation","label":"الملاحظة","type":"textarea","required":true},
       {"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},
-      {"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},
+      {"key":"needed","label":"المط��وب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},
       {"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},
       {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}},
 

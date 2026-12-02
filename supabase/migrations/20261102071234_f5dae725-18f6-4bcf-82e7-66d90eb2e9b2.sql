@@ -53,7 +53,7 @@ declare g gradebooks; xid uuid;
 begin
   select * into g from gradebooks where id=_gb; if g.id is null then raise exception 'السجل غير موجود'; end if;
   if not public._gb_admin(g.school_id) then raise exception 'منح استثناء موعد الرصد لمدير المدرسة أو الوكيل فقط'; end if;
-  if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستثناء مطلوب'; end if;
+  if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستث��اء مطلوب'; end if;
   if _until is null or _until <= now() then raise exception 'تاريخ انتهاء الاستثناء يجب أن يكون في المستقبل'; end if;
   if _until > now() + interval '30 days' then raise exception 'مدة الاستثناء لا تتجاوز 30 يومًا'; end if;
   if (select status from grade_periods where id=g.period_id)='locked' then raise exception 'الفترة مقفلة؛ لا تُمنح استثناءات عليها'; end if;
@@ -330,7 +330,7 @@ create or replace function public.gb_publish_preview(_gb uuid) returns jsonb lan
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if g.id is null or not public._gb_admin(g.school_id) then raise exception 'معاينة النشر لمدير المدرسة أو ��لوكيل فقط'; end if;
+  if g.id is null or not public._gb_admin(g.school_id) then raise exception 'معاينة النشر لمدير المدرسة أو الوكيل فقط'; end if;
   return jsonb_build_object('scope', public._gb_course_label(g.course_id), 'period', (select name from grade_periods where id=g.period_id), 'status', g.status,
     'revision', g.revision, 'approved_revision', g.approved_revision, 'result_version', g.result_version,
     'students', (select count(*) from public._gb_roster(_gb)), 'transferred', (select count(*) from public._gb_roster(_gb) x where not x.active),

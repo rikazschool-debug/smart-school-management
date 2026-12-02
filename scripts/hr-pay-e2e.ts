@@ -188,7 +188,7 @@ try {
   const r24 = (await owner.c.rpc("hr_report", { _org: org, _key: "R24", _f: { month: runMonth }, _mode: "view" })).data;
   check("R24 register totals = sum of included rows; excluded rows listed but not summed", r24 && Number(r24.totals.net) === sum(r24.rows, 5, (x) => x[2] === "included") && Number(r24.totals.gross) === sum(r24.rows, 3, (x) => x[2] === "included") && r24.totals.run_status === "approved", r24?.totals);
   const r22 = (await owner.c.rpc("hr_report", { _org: org, _key: "R22", _f: {}, _mode: "view" })).data;
-  check("R22 statistics: aggregate only (no names) and equal to the register", r22 && !r22.columns.includes("الموظ��") && Number(r22.totals.net) === Number(r24.totals.net), [r22?.columns, r22?.totals]);
+  check("R22 statistics: aggregate only (no names) and equal to the register", r22 && !r22.columns.includes("الموظف") && Number(r22.totals.net) === Number(r24.totals.net), [r22?.columns, r22?.totals]);
   const r21 = (await owner.c.rpc("hr_report", { _org: org, _key: "R21", _f: { month: runMonth }, _mode: "view" })).data;
   check("R21 items: earnings − deductions = register net", r21 && Math.round((Number(r21.totals.earning) - Number(r21.totals.deduction)) * 100) / 100 === Number(r24.totals.net), [r21?.totals, r24?.totals]);
   const r15 = (await owner.c.rpc("hr_report", { _org: org, _key: "R15", _f: {}, _mode: "view" })).data;

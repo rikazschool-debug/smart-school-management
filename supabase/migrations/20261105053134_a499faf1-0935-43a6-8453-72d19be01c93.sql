@@ -504,7 +504,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('approve','return','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found then raise exception 'غ��ر موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   select * into e from hr_employees where id=r.employee_id;

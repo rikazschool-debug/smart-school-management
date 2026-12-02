@@ -24,7 +24,7 @@ end $$;
 create or replace function public.mq_set_dialer(_org uuid, _url text) returns void language plpgsql security definer set search_path=public as $$
 begin
   if not mq_owner_check(_org) then raise exception 'not allowed'; end if;
-  if _url !~ '^https://([a-z0-9-]+\.)*maqsam\.com(/[^\s]*)?$' then raise exception 'رابط لوحة المكالمات يجب أن يكون على نطاق maqsam.com'; end if;
+  if _url !~ '^https://([a-z0-9-]+\.)*maqsam\.com(/[^\s]*)?$' then raise exception 'رابط لوحة المكالمات يجب أن يكون على ن��اق maqsam.com'; end if;
   update mq_link set dialer_url=_url where org_id=_org;
   if not found then raise exception 'احفظ الربط أولًا'; end if;
   perform _mq_log(_org,'dialer_set',null,jsonb_build_object('url',_url));

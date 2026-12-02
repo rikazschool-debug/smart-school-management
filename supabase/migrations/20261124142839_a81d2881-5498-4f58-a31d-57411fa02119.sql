@@ -112,7 +112,7 @@ create or replace function public._sf_credit_move(_student uuid,_request_key uui
  if _amount>(_sf_balance(src.id)->>'credit')::numeric then raise exception 'المبلغ يتجاوز الرصيد الدائن المتاح'; end if;
  if _kind='apply' then
   select * into tg from sf_obligations where id=_target and student_id=_student for update;
-  if tg.id is null or tg.id=src.id or tg.status<>'pending' then raise exception 'اختر م��تحقًا قائمًا للطالب'; end if;
+  if tg.id is null or tg.id=src.id or tg.status<>'pending' then raise exception 'اختر مستحقًا قائمًا للطالب'; end if;
   if _amount>(_sf_balance(tg.id)->>'remaining')::numeric then raise exception 'المبلغ يتجاوز المتبقي على المستحق'; end if;
  end if;
  insert into sf_credit_moves(org_id,request_key,student_id,source_obligation_id,target_obligation_id,kind,amount,method,reason) values(o,_request_key,_student,_source,case when _kind='apply' then _target end,_kind,_amount,_method,_reason) returning id into v;
@@ -260,7 +260,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'due_apply' then t:='تعديل تاريخ الاستحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';
   when 'transport_edit' then t:='تعديل اشتراك النقل'; m:='عُدّلت '||_sf_lbl('transport',ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'transport_exempt' then t:='إعفاء من رسوم النقل'; m:='أُعفي الطالب '||nm||' من '||_sf_lbl('transport',ob.term)||'.';
-  when 'transport_cancel' then t:='إلغاء اشتراك النقل'; m:='أُلغي اشتراك النقل للطالب '||nm||' في '||case when ob.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||'.';
+  when 'transport_cancel' then t:='إلغاء اشتراك النقل'; m:='أُل��ي اشتراك النقل للطالب '||nm||' في '||case when ob.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||'.';
   when 'transport_save' then
    if coalesce((a->>'active')::boolean,false) and coalesce((b->>'active')::boolean,false) then t:='تعديل اشتراك النقل';
    elsif coalesce((a->>'active')::boolean,false) then t:='تسجيل اشتراك النقل';

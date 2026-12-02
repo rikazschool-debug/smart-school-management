@@ -108,7 +108,7 @@ end $$;
 -- templates
 insert into perm_roles(key, name, description) values
  ('admissions_officer','مسؤول القبول والتسجيل','يستلم طلبات القبول في فروعه ويسجل التواصل والمتابعة ويحدّث الحالة'),
- ('admissions_follow','موظف متابعة القبول','يتابع الطلبات المسندة إليه ويسجل التواصل')
+ ('admissions_follow','موظف متابعة الق��ول','يتابع الطلبات المسندة إليه ويسجل التواصل')
 on conflict do nothing;
 insert into perm_role_grants(role_id, section, action, scope)
 select r.id, 'admissions', a, 'branch' from perm_roles r, unnest(array['view','view_branch','create','edit','contact']) a where r.key='admissions_officer' and r.org_id is null
@@ -332,7 +332,7 @@ begin
     update ad_applications set next_follow=nullif(_p->>'next_follow','')::date where id=_id;
     perform _ad_ev(_id,'follow',null,jsonb_build_object('next_follow',a.next_follow),jsonb_build_object('next_follow',_p->>'next_follow'),_key);
   elsif _action='status' then
-    if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولً��'; end if;
+    if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولًا'; end if;
     if s not in ('following','incomplete','evaluating','waitlist','withdrawn','closed') then raise exception 'حالة غير مسموحة'; end if;
     if s='incomplete' and length(trim(coalesce(_p->>'missing',''))) < 3 then raise exception 'وضّح البيانات أو المستندات الناقصة'; end if;
     if s in ('withdrawn','closed') and reason is null then raise exception 'السبب مطلوب'; end if;

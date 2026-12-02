@@ -98,7 +98,7 @@ async function main() {
   const early = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "متابعة قبل البدء الفعلي" } }); check("follow-up refused before running", !!early.error);
   check("plan running", !(await co.c.rpc("gt_plan_act", { _id: P, _rev: 3, _action: "start" })).error);
   const noEv = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "جلسة أولى لمراجعة الفكرة", changes: [{ goal: 0, status: "achieved", evidence: "" }] } }); check("achieved without evidence refused", !!noEv.error);
-  const f1 = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "جلسة أولى لمر��جع�� الفكرة", student_note: "متحمسة", acts_done: [0, 1], changes: [{ goal: 0, status: "progress" }] } }); check("follow-up with all activities done", !f1.error, f1.error);
+  const f1 = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "جلسة أولى لمراجعة الفكرة", student_note: "متحمسة", acts_done: [0, 1], changes: [{ goal: 0, status: "progress" }] } }); check("follow-up with all activities done", !f1.error, f1.error);
   const lst = (await co.c.rpc("gt_plan_list", { _school: S })).data as any[]; const pr0 = lst.find((p) => p.id === P);
   const sA = pr0.students.find((x: any) => x.id === st[0].id), sB = pr0.students.find((x: any) => x.id === st[1].id);
   check("activities done but no goal achieved", sA.acts_done.length === 2 && !Object.values(sA.goal_status).some((g: any) => g.status === "achieved"), sA);

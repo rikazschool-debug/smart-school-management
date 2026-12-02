@@ -46,7 +46,7 @@ GRANT EXECUTE ON FUNCTION public.teacher_id_status(uuid) TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.teacher_nid_save(_teacher uuid, _nid text)
 RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE t record; n text := _idl_nid(translate(coalesce(_nid,''), '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'));
+DECLARE t record; n text := _idl_nid(translate(coalesce(_nid,''), '٠١٢٣٤٥٦٧٨٩۰۱۲۳��۵۶۷۸۹', '01234567890123456789'));
 BEGIN
   SELECT * INTO t FROM teachers WHERE id = _teacher;
   IF t.id IS NULL OR NOT is_school_principal(t.school_id) THEN RAISE EXCEPTION 'غير مصرح'; END IF;

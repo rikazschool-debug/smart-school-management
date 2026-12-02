@@ -56,7 +56,7 @@ async def main():
         await o.locator("select").filter(has=o.locator(f"option[value='{cid}']")).first.select_option(cid)
         await o.get_by_label(re.compile(r"^المورد 1$")).fill("مورد النموذج")
         await o.get_by_label(re.compile(r"^رقم.* 1$")).first.fill("INV-77")
-        await o.get_by_label(re.compile(r"^البيان 1$")).fill("أ��بار طابعة")
+        await o.get_by_label(re.compile(r"^البيان 1$")).fill("أحبار طابعة")
         await o.get_by_label(re.compile(r"^المبلغ 1$")).fill("50")
         await o.get_by_label(re.compile(r"^رقم أمر العمل 1$")).fill("WO-55")
         await o.screenshot(path=str(S/"7_grid.png"))

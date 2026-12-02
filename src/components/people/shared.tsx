@@ -19,7 +19,7 @@ export function TagChip({ t, onRemove }: { t: Pick<Tag, "name" | "color">; onRem
     <span className={`tag-chip tag-${t.color} inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs`}>
       <span className="tag-dot size-2 rounded-full" aria-hidden />
       {t.name}
-      {onRemove && <button type="button" className="ms-0.5 opacity-70 hover:opacity-100" aria-label={tt("w28.1240", { name: t.name })} onClick={onRemove}>×</button>}
+      {onRemove && <button type="button" className="ms-0.5 opacity-70 hover:opacity-100" aria-label={tt("w28.1240", { name: t.name })} onClick={onRemove}>��</button>}
     </span>
   );
 }
