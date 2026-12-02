@@ -277,7 +277,7 @@ try {
     await ins("enrollments", { school_id: S, student_id: st2.id, section_id: secA.id, year_id: yr.id, start_date: day(0) });
     await admin.from("au_rate").upsert({ user_id: g2.id, day: day(0), n: 1 });
     await tick(); await tick();
-    check("family cap: guardian over limit is deferred, not dropped", (await notes(g2.id, "فوق حد الأسرة")).length === 0 && (await skips(rg)).some((s) => s.reason === "cap:deferred_next_day" && s.user_id === g2.id), await skips(rg));
+    check("family cap: guardian over limit is deferred, not dropped", (await notes(g2.id, "فوق ح�� الأسرة")).length === 0 && (await skips(rg)).some((s) => s.reason === "cap:deferred_next_day" && s.user_id === g2.id), await skips(rg));
     await off(rg);
     await owner.c.rpc("au_settings_save", { _org: org, _quiet_start: null, _quiet_end: null, _workdays: [0, 1, 2, 3, 4, 5, 6], _max: 200, _family_max: 3, _cap_defer_days: 3 }); }
 

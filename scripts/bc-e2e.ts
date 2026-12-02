@@ -144,7 +144,7 @@ try {
   check("other org: no direct file", !!(await x.c.storage.from("rikaz-files").download(fpath)).error);
   check("other org: signed URL refused", !!(await x.c.storage.from("rikaz-files").createSignedUrl(fpath, 60)).error);
   check("scoped coordinator of A can open it", !(await staffA.c.storage.from("rikaz-files").download(fpath)).error);
-  check("files of a sent notice cannot be removed", has(await owner.c.rpc("bc_remove_file", { _file: fr[0].id }), "��ير مصرح"));
+  check("files of a sent notice cannot be removed", has(await owner.c.rpc("bc_remove_file", { _file: fr[0].id }), "غير مصرح"));
   await admin.storage.from("rikaz-files").remove([fpath]);
 } catch (e) { bad++; console.log("FAIL crash", e); }
 finally { await tr.deleteNotifications().catch(() => {}); for (const o of orgs) { await admin.from("perm_overrides").delete().eq("org_id", o); await tr.purgeOrg(o).catch((e: unknown) => console.log("cleanup", e)); } for (const u of tr.users) await admin.auth.admin.deleteUser(u); }

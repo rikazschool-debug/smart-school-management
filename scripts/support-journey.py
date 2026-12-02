@@ -3,7 +3,7 @@
 import asyncio, json, re, time
 from playwright.async_api import async_playwright
 F = json.load(open("/tmp/browser/sup/fixture.json")); B = "http://localhost:8080"; D = "/tmp/browser/sup/"
-res = []; TITLE = f"تعذر رفع الدرجات {int(time.time())}"; BODY = "الوصف الأصلي السري للمشكلة"
+res = []; TITLE = f"تعذر رفع الدرجات {int(time.time())}"; BODY = "الوصف الأصلي السري لل��شكلة"
 def chk(n, c, info=""): res.append(bool(c)); print("PASS" if c else "FAIL", n, "" if c else info, flush=True)
 async def login(br, who):
     ctx = await br.new_context(viewport={"width": 1280, "height": 1800}); p = await ctx.new_page()

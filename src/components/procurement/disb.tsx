@@ -110,7 +110,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>
     <Panel title={title} count={rows.length} flush>
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !rows.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب احتياج جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !rows.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك ��ن زر «طلب احتياج جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
         <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{heads.slice(0, 5).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{heads[5]}</th><th className={THN}>{heads[6]}</th><th className={TH}>{heads[7]}</th></tr></thead>
           <tbody>{rows.map((r) => (
             <tr key={r.id} className={TRC} onClick={() => open(r.id)}>

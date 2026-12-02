@@ -38,7 +38,7 @@ async def main():
         body = await gp.locator("body").inner_text(); await gp.screenshot(path=S + "1-guardian-phone-auto.png")
         check("guardian (phone): welcome auto reply arrives once, labelled", body.count("استلمنا رسالتكم") == 1 and "رد آلي" in body, body[-400:])
         await send(gp, "رسالة ثانية"); await gp.wait_for_timeout(3000); await gp.reload(); await gp.get_by_label("نص الرسالة").wait_for(timeout=20000); await gp.wait_for_timeout(2000)
-        check("guardian: second message gets no second welcome", (await gp.locator("body").inner_text()).count("استلمنا رس��لتكم") == 1)
+        check("guardian: second message gets no second welcome", (await gp.locator("body").inner_text()).count("استلمنا رسالتكم") == 1)
         over = await gp.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
         check("guardian phone: no sideways scroll", not over)
         # teacher (desktop): «/» menu inserts the reply for editing, nothing sent

@@ -320,7 +320,7 @@ begin
       if q is not null and (q <= 0 or q <> round(q,2)) then raise exception 'كمية البند % غير صالحة', i; end if;
       if nullif(l->>'need_line_id','') is not null then
         select * into nl from pc_need_lines where id=(l->>'need_line_id')::uuid;
-        if nl.id is null or v is null or nl.request_id <> v or pr.kind <> 'need' then raise exception 'البند % مرتبط ببند خارج ط��ب الاحتياج', i; end if;
+        if nl.id is null or v is null or nl.request_id <> v or pr.kind <> 'need' then raise exception 'البند % مرتبط ببند خارج طلب الاحتياج', i; end if;
         if q is null then raise exception 'كمية البند % مطلوبة لربطه بالاحتياج', i; end if;
         cat := coalesce(cat, nl.category_id);
       end if;

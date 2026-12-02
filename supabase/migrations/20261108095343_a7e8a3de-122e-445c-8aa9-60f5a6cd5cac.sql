@@ -296,7 +296,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     if lbl is null then raise exception 'كل بند يحتاج اسمًا'; end if;
     r := nullif(e->>'role','');
     if r is not null then
-      if k = 'section' or r not in ('name','phone','email','birth_date','guardian_name') then raise exception 'ربط غير معروف في «%»', lbl; end if;
+      if k = 'section' or r not in ('name','phone','email','birth_date','guardian_name') then raise exception 'ربط غير م��روف في «%»', lbl; end if;
       if r = any(roles) then raise exception 'الربط نفسه مستخدم في حقلين («%»)', lbl; end if;
       if (r='phone' and k<>'phone') or (r='email' and k<>'email') or (r='birth_date' and k<>'date') or (r in ('name','guardian_name') and k<>'text') then
         raise exception 'نوع الحقل «%» لا يناسب الربط المختار', lbl; end if;

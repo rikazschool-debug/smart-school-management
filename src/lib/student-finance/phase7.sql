@@ -11,7 +11,7 @@ create or replace function public.sf_reprice_apply(_price uuid,_mode text,_stude
  if not is_org_owner((select org_id from schools where id=p.school_id)) then raise exception 'تعديل رسوم الطلاب لمدير النظام فقط' using errcode='42501'; end if;
  if p.status<>'approved' then raise exception 'اعتمد السعر الجديد أولًا'; end if;
  if length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب التعديل مطلوب'; end if;
- if _mode not in('unpaid','selected') then raise exception 'خيار غير صالح'; end if;
+ if _mode not in('unpaid','selected') then raise exception 'خيار غير صا��ح'; end if;
  perform 1 from students where id in(select student_id from sf_obligations where price_id=_price) order by id for update;
  for r in select * from _sf_reprice_rows(_price,_mode,_students) where eligible loop
   update sf_obligations set original=r.new_amount,amount=r.new_amount,price_snapshot=to_jsonb(p),updated_at=now() where id=r.obligation_id;

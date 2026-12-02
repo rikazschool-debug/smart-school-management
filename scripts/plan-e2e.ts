@@ -48,7 +48,7 @@ async function main() {
   const secA = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 }), secB = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" }); const subj = await ins("subjects", { name: "علوم", department_id: dep.id });
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: secA.id });
-  const te1 = await ins("teachers", { full_name: "أ. نورة المعلم��", email: t1.email, department_id: dep.id }), te2 = await ins("teachers", { full_name: "أ. هند", email: t2.email, department_id: dep.id });
+  const te1 = await ins("teachers", { full_name: "أ. نورة المعلمة", email: t1.email, department_id: dep.id }), te2 = await ins("teachers", { full_name: "أ. هند", email: t2.email, department_id: dep.id });
   const st = [await ins("students", { full_name: "سارة المستهدفة", csmart_no: `CS${run}1` }), await ins("students", { full_name: "ليان غير المستهدفة", csmart_no: `CS${run}2` }), await ins("students", { full_name: "جود الشعبة ب" })];
   const gu1 = await ins("guardians", { full_name: "ولي أمر سارة" }), gu2 = await ins("guardians", { full_name: "ولي أمر ليان" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id); await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);
@@ -155,7 +155,7 @@ async function main() {
   check("teacher sets what the guardian sees", !upd5.error, upd5.error);
   let gv5 = must(await g1.c.rpc("edu_detail", { _id: p2 }), "gv5") as any; const gj = JSON.stringify(gv5);
   check("guardian view hides internal notes, sessions, measures and log", !gj.includes(secret) && !gj.includes("تحسن") && gv5.sessions.length === 0 && gv5.events.length === 0 && gv5.guardian_view === true, gj.slice(0, 300));
-  check("guardian sees goals, home activities and progress as chosen", gv5.goals.length === 1 && gv5.plan.home_activities === "حل 3 مس��ئل يوميًا" && gv5.progress[0]?.mastery === true && gv5.progress[0]?.latest === "1 من 5", gv5.progress);
+  check("guardian sees goals, home activities and progress as chosen", gv5.goals.length === 1 && gv5.plan.home_activities === "حل 3 مسائل يوميًا" && gv5.progress[0]?.mastery === true && gv5.progress[0]?.latest === "1 من 5", gv5.progress);
   check("dates hidden when not shared", gv5.due_date == null && gv5.record_date == null && gv5.plan.goal_details[0].start == null);
   const gl = must(await g1.c.rpc("edu_find", { _school: S, _kind: "student_plan", _f: {}, _offset: 0, _limit: 50 }), "gl") as any;
   check("guardian list rows carry no internal notes", !JSON.stringify(gl.rows).includes(secret) && gl.rows.every((x: any) => x.guardian_view), gl.rows.length);

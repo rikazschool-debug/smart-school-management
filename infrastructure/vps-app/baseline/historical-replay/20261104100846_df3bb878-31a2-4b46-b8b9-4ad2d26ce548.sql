@@ -89,7 +89,7 @@ begin
     foreach tag in array array['insp','lic'] loop
       dv := case when tag='insp' then b.inspection_date else b.license_expiry end;
       continue when dv is null or dv > today + 15;
-      lbl := case when tag='insp' then 'الفحص الدوري' else 'الترخيص' end;
+      lbl := case when tag='insp' then 'الفح�� الدوري' else 'الترخيص' end;
       for u in select distinct v from (select _mt_users(b.school_id, 'bus', 'follow') v union select _mt_users(b.school_id, 'bus', 'fleet')) s where v is not null loop
         if dv < today then
           perform _notify(u, b.school_id, 'maintenance', 'انتهى ' || lbl || ' للباص ' || b.code, 'انتهى في ' || dv || ' — يلزم التجديد', '/app/bus-maintenance?tab=buses', 'mt-bus-' || tag || '-x:' || b.id || ':' || dv);
