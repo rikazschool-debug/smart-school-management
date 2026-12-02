@@ -64,7 +64,7 @@ declare org uuid := coalesce(_org, school_org(_school)); er text[]; t support_ti
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _purpose in ('support_assign','support_info') then
     select * into t from support_tickets where id=_post;
-    if t.id is null or t.scope<>'school' then raise exception 'تذكرة غير صالحة'; end if;
+    if t.id is null or t.scope<>'school' then raise exception '��ذكرة غير صالحة'; end if;
     if _purpose='support_assign' and not support_manager(t) then raise exception 'الإسناد لمدير المدرسة ومالك المؤسسة'; end if;
     if _purpose='support_info' and not support_handler(t) then raise exception 'طلب الإفادة لمعالج التذكرة'; end if;
     return query

@@ -5,7 +5,7 @@ alter function private._sv_spec_ok(jsonb) set search_path = public;
 
 with src as (select
   '{"type":"official","issuer":"وزارة التعليم","title":"النموذج الإشرافي في ضوء تمكين المدرسة","version":"الإصدار الثاني 1446هـ","url":"https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf","checked_on":"2026-11-16","limits":"استُخدم اسم الاستمارة ومجالاتها من الوثيقة؛ حقولها التفصيلية داخلية مقترحة. لم يُتحقق من وجود إصدار أحدث."}'::jsonb off,
-  '{"type":"internal","note":"نموذج داخلي مقترح — لا يستند إلى وثيقة رسمية متحقق منها"}'::jsonb intl),
+  '{"type":"internal","note":"نموذج داخ��ي مقترح — لا يستند إلى وثيقة رسمية متحقق منها"}'::jsonb intl),
 lv as (select '["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"]'::jsonb l),
 d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (values
 ('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات الممارسات الإشرافية في الفرع','plan',true,
@@ -80,7 +80,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الإجراء","fields":[{"key":"action","label":"الإجراء","type":"text","required":true},{"key":"owner","label":"المسؤول","type":"text","required":true},{"key":"due","label":"الموعد","type":"date","required":true},{"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز"]},{"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}}]}]}',
  '{"create":"مسؤول الإجراء","review":"المشرف","approve":"المدير يغلق","view":"المعنيون"}',
- 'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموع��','إجراء مغلق'),
+ 'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموعد','إجراء مغلق'),
 ('outcomes_analysis','تحليل نواتج التعلم','تحليل نتائج من مصدر محدد دون دمج الداخلي بالرسمي','analysis',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},

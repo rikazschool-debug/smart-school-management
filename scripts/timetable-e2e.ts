@@ -194,7 +194,7 @@ try {
 
   // ---------- 7. soft preferences never override hard ones; misses listed ----------
   const firsts = db1.filter((s) => s.teacher_id === T[1].id && s.period_id === P[0].id).length;
-  check("7 soft 'no first period' for معلم 2 is listed when not met; no hard rule broken", r1.softMisses.filter((x) => x.startsWith("م��لم 2")).length === firsts && v1.length === 0, { firsts, misses: r1.softMisses.slice(0, 5) });
+  check("7 soft 'no first period' for معلم 2 is listed when not met; no hard rule broken", r1.softMisses.filter((x) => x.startsWith("معلم 2")).length === firsts && v1.length === 0, { firsts, misses: r1.softMisses.slice(0, 5) });
 
   // ---------- 8. pinned kept on redistribute; fill keeps everything ----------
   const pinIds = db1.slice(0, 12).map((s) => s.id);
@@ -338,7 +338,7 @@ try {
   const baseAfter = JSON.stringify((await admin.from("timetable_slots").select("id, day, period_id, teacher_id").eq("timetable_id", tt.id).order("id")).data);
   const lastMon = aff.find((x) => x.period_id === P[6].id || x.period_id === P[5].id);
   const cand6 = lastMon ? ((await pr.c.rpc("available_substitutes", { _slot: lastMon.slot_id, _date: absDay })).data ?? []) as any[] : [];
-  // daily cap policy: cap معل�� 8 at his current Monday count → not offered
+  // daily cap policy: cap معلم 8 at his current Monday count → not offered
   const t8mon = (await admin.from("timetable_slots").select("id", { count: "exact", head: true }).eq("timetable_id", tt.id).eq("teacher_id", T[7].id).eq("day", 1)).count ?? 0;
   await pr.c.from("teacher_loads").update({ daily_max: Math.max(t8mon, 1), weekly_max: 24 }).eq("teacher_id", T[7].id);
   const freeSlot = aff.find((x) => !busyT.includes(T[7].id) || true);

@@ -198,7 +198,7 @@ function Schedule({ r }: { r: Any }) { useLang();
 }
 
 function rpc<T>(fn: string, args: Record<string, unknown>) { return supabase.rpc(fn as never, args as never) as unknown as Promise<{ data: T; error: { message: string } | null }>; }
-const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "��");
+const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
 const JOB_ST = lazy<Record<string, string>>(() => ({ queued: tr("au.channels_tab.2"), done: tr("au.page.94"), cancelled: tr("au.page.95"), dead: tr("au.page.96") }));
 function EngineHealth({ orgId }: { orgId: string }) { useLang();
   const m = useQuery({ queryKey: ["au-monitor", orgId], refetchInterval: 30000, queryFn: async () => { const r = await rpc<Any>("au_monitor", { _org: orgId }); if (r.error) throw r.error; return r.data; } });

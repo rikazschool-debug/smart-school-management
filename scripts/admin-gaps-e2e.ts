@@ -32,7 +32,7 @@ try {
 
   // ---- reminders ----
   const mk = async (title: string, who: string) => (await pr.c.rpc("adm_create_task", { _school: S, _d: { title, assignee: who, due_date: tomorrow }, _client: null })).data as string;
-  const tOpen = await mk("تكليف مفتوح", t1.id); const tDone = await mk("تكليف منجز", t2.id);
+  const tOpen = await mk("تكليف مفتوح", t1.id); const tDone = await mk("تكليف من��ز", t2.id);
   await admin.from("adm_tasks").update({ status: "done", done_at: new Date().toISOString() }).eq("id", tDone);
   const at = new Date(Date.parse(tomorrow + "T10:00:00+03:00")).toISOString();
   const mOk = (await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "لقاء الصباح", starts_at: at, mode: "in_person", location: "قاعة", members: [t1.id] }, _rev: null, _client: null })).data as any;

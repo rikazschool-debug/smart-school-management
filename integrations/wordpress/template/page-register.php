@@ -238,7 +238,7 @@ $post_school = $_POST['school'] ?? '';
 
           <!-- Row 2: student name + grade -->
           <div class="col-md-6">
-            <label class="form-label fw-bold">اسم الطالب/الط��لب�� <span class="text-danger">*</span></label>
+            <label class="form-label fw-bold">اسم الطالب/الطالبة <span class="text-danger">*</span></label>
             <input type="text" name="student_name" class="form-control form-control-lg rounded-3"
                    value="<?php echo esc_attr( $_POST['student_name'] ?? '' ); ?>"
                    placeholder="اسم الطالب كاملاً" required>
@@ -458,7 +458,7 @@ $post_school = $_POST['school'] ?? '';
         <i class="bi bi-check-lg" style="font-size:2.4rem;color:#fff;"></i>
       </div>
       <h2 id="modal-title" style="color:#fff;font-size:1.5rem;font-weight:800;margin:0 0 6px;position:relative;">🎉 تم التسجيل بنجاح!</h2>
-      <p style="color:rgba(255,255,255,.88);font-size:.92rem;margin:0;position:relative;">تم ح��ظ طلبكم في النظام وسيتواصل معكم فريقنا قريباً</p>
+      <p style="color:rgba(255,255,255,.88);font-size:.92rem;margin:0;position:relative;">تم حفظ طلبكم في النظام وسيتواصل معكم فريقنا قريباً</p>
     </div>
 
     <!-- Body -->

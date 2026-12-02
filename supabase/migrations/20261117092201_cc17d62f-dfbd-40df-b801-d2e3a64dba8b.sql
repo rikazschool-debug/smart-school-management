@@ -79,7 +79,7 @@ create or replace function private.sv5_act_list(_org uuid) returns jsonb languag
 
 create or replace function private.sv5_act_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare a sv5_actions; m sv5_measures; begin select * into a from sv5_actions where id=_id;
- if a.id is null or not private._sv5_act_read(a) then raise exception 'الإجراء غير متاح لصلاحيتك'; end if; select * into m from sv5_measures where id=a.measure_id;
+ if a.id is null or not private._sv5_act_read(a) then raise exception '��لإجراء غير متاح لصلاحيتك'; end if; select * into m from sv5_measures where id=a.measure_id;
  return private._sv5_act_json(a) || jsonb_build_object(
   'students',(select coalesce(jsonb_agg(jsonb_build_object('id',st.id,'name',st.full_name,'section',(select name from sections where id=sc.section_id)) order by st.full_name),'[]')
     from students st join private._sv5_scores(a.measure_id) sc on sc.student_id=st.id where st.id=any(a.student_ids)),

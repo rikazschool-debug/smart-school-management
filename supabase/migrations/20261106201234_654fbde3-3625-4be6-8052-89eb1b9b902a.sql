@@ -14,7 +14,7 @@ begin
   if exists(select 1 from unnest(cats) c where c not in ('guardian','student','teacher','staff','maint_school','maint_bus')) then raise exception 'فئة غير معروفة'; end if;
   if md not in ('all','pick') then raise exception 'طريقة اختيار غير صحيحة'; end if;
   if coalesce(array_length(us,1),0) > 500 then raise exception 'الحد الأقصى 500 شخص محدد'; end if;
-  if exists(select 1 from unnest(deps) d where not exists(select 1 from departments x where x.id=d and x.school_id = any(sc))) then raise exception 'قسم لا يتبع الفروع المختارة'; end if;
+  if exists(select 1 from unnest(deps) d where not exists(select 1 from departments x where x.id=d and x.school_id = any(sc))) then raise exception 'قسم لا يتبع الفروع ا��مختارة'; end if;
   return jsonb_build_object('schools', to_jsonb(sc), 'all_schools', coalesce((_t->>'all_schools')::boolean, false), 'categories', to_jsonb(cats),
     'departments', to_jsonb(deps), 'mode', md, 'users', to_jsonb(case when md='pick' then us else '{}'::uuid[] end));
 end $$;
