@@ -453,7 +453,7 @@ begin
     if e.status not in ('draft','returned') then raise exception 'المصروف ليس مسودة'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if c.id is not null and c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة للمصروفات'; end if;
-    if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب ل��تقديم، أو اكتب سبب الاستثناء'; end if;
+    if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;
     if c.id is not null then
       select * into b from _pc_bal(c.id, _id);
       if e.total > b.available then raise exception 'المبلغ يتجاوز المتاح التقديري (% ريال)؛ استخدم مسار «من مال الموظف» أو اطلب تعزيزًا', b.available; end if;

@@ -35,7 +35,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"embedded":true,"create":[],"approve":"none","sections":[{"title":"الاطلاع","fields":[{"key":"ack","label":"اطلعت","type":"text"},{"key":"comment","label":"التعقيب","type":"textarea"}]}]}',
  '{"create":"المعلم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
  'الاطلاع لا يغيّر حالة الاعتماد','اطلاع وتعقيب داخل السجل'),
-('work_review','مراجعة عمل المعلم','ملاحظة المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
+('work_review','مراجعة عمل ��لمعلم','ملاحظة المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
  '{"teacher":true,"create":["supervisor"],"approve":"none","sections":[
   {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ"}]},
   {"title":"الملاحظة","fields":[{"key":"observation","label":"الملاحظة","type":"textarea","required":true},{"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},{"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},{"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}}]}]}',
@@ -76,7 +76,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'التعلم والتطبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
-('action_close','متابعة الإجراء وإغلاقه','متابعة إجراء حتى إغلاقه بشاه��','action',false,
+('action_close','متابعة الإجراء وإغلاقه','متابعة إجراء حتى إغلاقه بشاهد','action',false,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الإجراء","fields":[{"key":"action","label":"الإجراء","type":"text","required":true},{"key":"owner","label":"المسؤول","type":"text","required":true},{"key":"due","label":"الموعد","type":"date","required":true},{"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز"]},{"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}}]}]}',
  '{"create":"مسؤول الإجراء","review":"المشرف","approve":"المدير يغلق","view":"المعنيون"}',

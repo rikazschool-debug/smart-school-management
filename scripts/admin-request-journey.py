@@ -90,7 +90,7 @@ async def main():
         m = await login(br, "t2", (390, 844)); await m.goto(u1); await m.wait_for_timeout(2500); await m.screenshot(path=SH + "req-mobile.png")
         bb = await m.get_by_text("مكتمل", exact=True).first.bounding_box()
         chk("R13 mobile status pill fits content", bb and bb["width"] < 120, bb)
-        chk("R11 mobile request page renders", await m.get_by_text("سجل الطلب").count() > 0 and await m.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+        chk("R11 mobile request page renders", await m.get_by_text("سجل ا��طلب").count() > 0 and await m.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
         await br.close()
     print(f"{sum(res)}/{len(res)}")
 asyncio.run(main())

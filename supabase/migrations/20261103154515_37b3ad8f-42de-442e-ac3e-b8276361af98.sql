@@ -48,7 +48,7 @@ do $$ declare d text; begin
   -- partial close keeps a distinct status
   d := pg_get_functiondef('public.pc_need_action(uuid,text,integer,text,uuid)'::regprocedure);
   d := replace(d, $x$update pc_requests set status='done', done_by=me,$x$, $x$update pc_requests set status=case when coalesce(full_done,false) then 'done' else 'closed_partial' end, done_by=me,$x$);
-  d := replace(d, $x$else 'اكتمل طلب الاحتياج' end$x$, $x$when 'close' then case when coalesce(full_done,false) then '��كتمل طلب الاحتياج' else 'أُغلق طلب الاحتياج بتنفيذ جزئي' end else 'تحديث طلب الاحتياج' end$x$);
+  d := replace(d, $x$else 'اكتمل طلب الاحتياج' end$x$, $x$when 'close' then case when coalesce(full_done,false) then 'اكتمل طلب الاحتياج' else 'أُغلق طلب الاحتياج بتنفيذ جزئي' end else 'تحديث طلب الاحتياج' end$x$);
   if d not like '%closed_partial%' then raise exception 'action patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public.pc_need_get(uuid)'::regprocedure);

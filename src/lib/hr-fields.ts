@@ -10,7 +10,7 @@ export const HR_GROUPS: { key: HrGroup; label: string }[] = [
   { key: "job", label: "البيانات الوظيفية" },
   { key: "qual", label: "المؤهلات" },
   { key: "contact", label: "بيانات التواصل" },
-  { key: "pay", label: "البيانات البنكية والدفع" },
+  { key: "pay", label: "البيانات البنكية و��لدفع" },
 ];
 /** fixed choices shown as a list in the form (older free-text values stay selectable) */
 export const HR_OPTIONS: Record<string, string[]> = {

@@ -256,7 +256,7 @@ try {
   // ---------- performance: trigger overhead and graded stress ----------
   { const base0 = performance.now(); await admin.from("students").insert(Array.from({ length: 200 }, (_, i) => ({ school_id: S, full_name: "دفعة أ " + i }))); const noRule = performance.now() - base0;
     const id = await rule("حمل فوري", "people.student.created", { when: { var: "gender", op: "eq", value: "x" }, steps: [{ type: "notify", recipients: ["vice"], title: "حمل" }], schedule: { type: "event" } }); await go(id);
-    const b1 = performance.now(); await admin.from("students").insert(Array.from({ length: 200 }, (_, i) => ({ school_id: S, full_name: "��فعة ب " + i }))); const withRule = performance.now() - b1;
+    const b1 = performance.now(); await admin.from("students").insert(Array.from({ length: 200 }, (_, i) => ({ school_id: S, full_name: "دفعة ب " + i }))); const withRule = performance.now() - b1;
     M["insert200_students_ms"] = { noRule: Math.round(noRule), withActiveRule: Math.round(withRule) };
     console.log("trigger overhead", JSON.stringify(M["insert200_students_ms"]));
     check("instant trigger overhead on 200-row insert stays small (<1.5s extra)", withRule - noRule < 1500, M["insert200_students_ms"]);

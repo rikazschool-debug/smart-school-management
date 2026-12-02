@@ -529,7 +529,7 @@ create or replace function public.hr_att_report(_org uuid, _from date, _to date,
 declare q text := nullif(btrim(coalesce(_f->>'q','')),''); sc uuid := nullif(_f->>'school','')::uuid;
 begin
   if not _hr_at_any(_org,'view') then raise exception 'غير مصرح'; end if;
-  if _from is null or _to is null or _to < _from or _to - _from > 92 then raise exception 'اختر مدة لا تت��اوز 93 يومًا'; end if;
+  if _from is null or _to is null or _to < _from or _to - _from > 92 then raise exception 'اختر مدة لا تتجاوز 93 يومًا'; end if;
   return coalesce((select jsonb_agg(z order by z->>'employee') from (
     select _hr_at_emp_json(x) || jsonb_build_object(
       'present',count(*) filter (where d.status='present'),'late',count(*) filter (where d.status='late'),'absent',count(*) filter (where d.status='absent'),
