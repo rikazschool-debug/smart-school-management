@@ -336,7 +336,7 @@ export function ExpenseDetail({ id, me, back, openCustody, openExpense }: { id: 
         {e.can.edit && <Uploader label={t("ws22.pc.expense.89")} create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "expense", _id: e.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }} release={(fid) => db.rpc("pc_file_remove", { _file: fid })} onDone={inv} />}
         </div>
       </Panel>
-      {e.corrections.length > 0 && <Panel title={t("ws22.pc.expense.90")} count={e.corrections.length}><div className="space-y-1">{(e.corrections as Row[]).map((x) => <button key={x.id} className="block text-sm text-primary" onClick={() => openExpense(x.id)}>{x.ref} · {sar(x.total)} · {E_STATUS[x.status]}</button>)}</div></Panel>}
+      {e.corrections.length > 0 && <Panel title={t("ws22.pc.expense.90")} count={e.corrections.length}><div className="space-y-1">{(e.corrections as Row[]).map((x) => <button key={x.id} className="block text-sm text-primary" onClick={() => openExpense(x.id)}>{x.ref} · {sar(x.total)} �� {E_STATUS[x.status]}</button>)}</div></Panel>}
       {e.refunds.length > 0 && (
         <Panel title={t("ws22.pc.custody.4")} count={e.refunds.length}><div className="space-y-2">
           {(e.refunds as Row[]).map((r) => (

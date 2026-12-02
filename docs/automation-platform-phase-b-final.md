@@ -79,7 +79,7 @@
 | 3 | `api:admin_decisions` قرارات الاجتماعات | إدارة المدرسة / الاجتماعات | مربوط ومختَبَر | ds.api.admin_decisions | meetings:organize | 9 | body |  |
 | 4 | `api:admin_forms` نماذج الطلبات المفعّلة | إدارة المدرسة / الطلبات والنماذج | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | 5 | `api:admin_meetings` الاجتماعات المدرسية | إدارة المدرسة / الاجتماعات | مربوط ومختَبَر | ds.api.admin_meetings | meetings:organize | 10 | purpose، agenda، link |  |
-| 6 | `api:admin_requests` الطلبات الإدارية | إدارة المدرسة / الطلبات والنماذج | مربوط ومختَبَر (بيانات اصطناعية) | ds.api.admin_requests | admin_requests | 14 | submitted_by | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
+| 6 | `api:admin_requests` الطل��ات الإدارية | إدارة المدرسة / الطلبات والنماذج | مربوط ومختَبَر (بيانات اصطناعية) | ds.api.admin_requests | admin_requests | 14 | submitted_by | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
 | 7 | `api:admin_tasks` المهام الإدارية | إدارة المدرسة / المهام | مغطى | ds.admin_tasks | — | — | — | مرتبط عبر «التكليفات الإدارية» |
 | 8 | `api:admissions` طلبات التسجيل | الطلاب والقبول / القبول والتسجيل | مربوط ومختَبَر | ds.api.admissions | admissions | 16 | guardian_phone، email، notes |  |
 | 9 | `api:attendance` الحضور والغياب | شؤون الطلاب / الحضور والمواظبة | مغطى | ds.student_absence | — | — | — | مرتبط عبر «غياب الطلاب» |

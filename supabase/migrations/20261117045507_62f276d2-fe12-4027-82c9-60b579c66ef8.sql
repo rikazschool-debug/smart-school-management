@@ -78,7 +78,7 @@ create function public.sv3_pool(_school uuid) returns jsonb language plpgsql sta
 create function public.sv3_plan_save(_id uuid,_rev int,_p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
  declare r sv_records; id uuid:=_id; sch uuid; par sv_records; k text:=coalesce(_p->>'kind','annual'); y uuid:=nullif(_p->>'year_id','')::uuid; t uuid:=nullif(_p->>'term_id','')::uuid; parent uuid:=nullif(_p->>'parent_id','')::uuid; d jsonb:=coalesce(_p->'data','{}');
  begin
- if k not in ('annual','term','weekly') then raise exception 'نوع الخطة غير صالح'; end if;
+ if k not in ('annual','term','weekly') then raise exception 'نو�� الخطة غير صالح'; end if;
  if jsonb_typeof(d) is distinct from 'object' or length(d::text)>200000 then raise exception 'بيانات الخطة غير صالحة'; end if;
  if id is null then sch:=(_p->>'school_id')::uuid;
  else select * into r from sv_records where sv_records.id=id for update; sch:=r.school_id;

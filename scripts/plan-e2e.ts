@@ -104,7 +104,7 @@ async function main() {
   // ---- stage 2: sessions, measures, activity vs mastery marks
   const p2 = must(await t1.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: P({ title: "خطة المرحلة 2", status: "ready", shared: true, description: "يخطئ في المقامات", goals: ["يجمع كسرين"], plan }) }), "p2") as string;
   check("session refused while plan only ready", !!(await t1.c.rpc("edu_session_add", { _id: p2, _p: { activity: "تدريب" } })).error);
-  check("pre measure allowed when ready", !(await t1.c.rpc("edu_measure_add", { _id: p2, _p: { phase: "pre", goal_index: 0, scale: "count", score: "1", total: "5", tool: "��ختبار قصير", sample: 5 } })).error);
+  check("pre measure allowed when ready", !(await t1.c.rpc("edu_measure_add", { _id: p2, _p: { phase: "pre", goal_index: 0, scale: "count", score: "1", total: "5", tool: "اختبار قصير", sample: 5 } })).error);
   check("formative measure refused when ready", !!(await t1.c.rpc("edu_measure_add", { _id: p2, _p: { phase: "formative", goal_index: 0, scale: "count", score: "2", total: "5", tool: "اختبار قصير" } })).error);
   let c2 = must(await t1.c.rpc("edu_detail", { _id: p2 }), "c2") as any;
   must(await t1.c.rpc("edu_save", { _school: S, _id: p2, _rev: c2.rev, _p: { ...c2, kind: "student_plan", status: "active" } }), "activate");

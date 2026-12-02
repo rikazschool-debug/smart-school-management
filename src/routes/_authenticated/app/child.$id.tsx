@@ -5,7 +5,7 @@ import { useSession } from "@/lib/session";
 import { validateChildSearch } from "@/components/family/search";
 
 export const Route = createFileRoute("/_authenticated/app/child/$id")({
-  head: () => ({ meta: [{ title: "متابعة الابن — ركاز" }, { name: "description", content: "جدول الابن وفصله الرقمي وواجباته وزياراته وبياناته المالية." }] }),
+  head: () => ({ meta: [{ title: "متابعة الابن — ركاز" }, { name: "description", content: "جدول الابن وفصله ا��رقمي وواجباته وزياراته وبياناته المالية." }] }),
   validateSearch: validateChildSearch,
   component: Page,
 });

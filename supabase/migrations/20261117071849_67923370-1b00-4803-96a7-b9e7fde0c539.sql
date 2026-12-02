@@ -204,7 +204,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  perform private._sv_ev(school_org(sch),sch,'sv4_program',nid,case when _id is null then 'create' else 'save' end,null); return nid; end $$;
 create or replace function private.sv4_program_act(_id uuid, _rev int, _action text, _text text) returns void language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; begin select * into g from sv4_programs where id=_id for update;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير م��رح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير مصرح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if _action='open' and g.status='draft' then if not exists(select 1 from sv4_sessions where program_id=_id and status='scheduled') then raise exception 'أضف جلسة واحدة على الأقل قبل فتح التسجيل'; end if; update sv4_programs set status='open',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='close' and g.status='open' then update sv4_programs set status='closed',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='cancel' and g.status in ('draft','open') then if length(trim(coalesce(_text,'')))<5 then raise exception 'سبب الإلغاء مطلوب'; end if; update sv4_programs set status='cancelled',cancel_reason=_text,rev=rev+1,updated_at=now() where id=_id;
@@ -242,7 +242,7 @@ declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self bo
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'enroll_'||_action,jsonb_build_object('user',u,'reason',_reason)); end $$;
 create or replace function private.sv4_attend(_session uuid, _user uuid, _status text) returns void language plpgsql security definer set search_path=public as $$
 declare s sv4_sessions; g sv4_programs; begin select * into s from sv4_sessions where id=_session; select * into g from sv4_programs where id=s.program_id;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'تسجيل الحضور لإدارة البرنامج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'تسجيل الحضور لإدارة ال��رنامج'; end if;
  if s.status<>'scheduled' or s.starts_at>now() then raise exception 'يُسجل الحضور لجلسة بدأت ولم تُلغَ'; end if;
  if _status not in ('present','absent','excused') then raise exception 'حالة حضور غير صالحة'; end if;
  if not exists(select 1 from sv4_enrollments where program_id=g.id and user_id=_user and status in ('registered','excused')) then raise exception 'الحضور للمسجلين فقط؛ الترشيح وحده لا يكفي'; end if;

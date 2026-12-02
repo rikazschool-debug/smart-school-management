@@ -127,7 +127,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   md := coalesce(_d->>'mode', m.mode, 'in_person');
   if md not in ('in_person','virtual') then raise exception 'نوع اجتماع غير صالح'; end if;
   if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'اكتب عنوان الاجتماع'; end if;
-  ts := (_d->>'starts_at')::timestamptz; if ts is null then raise exception 'حدد موعد الاجتماع'; end if;
+  ts := (_d->>'starts_at')::timestamptz; if ts is null then raise exception 'حدد موعد الاجتما��'; end if;
   dur := coalesce((_d->>'duration_min')::int, 60);
   if _d ? 'ends_at' and nullif(_d->>'ends_at','') is not null then
     dur := (extract(epoch from ((_d->>'ends_at')::timestamptz - ts)) / 60)::int;

@@ -129,7 +129,7 @@ declare h homework; c courses; s sections; tid uuid; nid uuid; begin
  if not private._sv5_scope(h.school_id,c.subject_id,c.id,tid) then raise exception 'لا تملك نطاقًا ساريًا لهذا الاختبار'; end if;
  if h.status not in ('published','closed') then raise exception 'يُحلَّل الاختبار بعد نشره'; end if;
  if coalesce(_kind,'') not in ('school','diagnostic','formative','final') then raise exception 'نوع الاختبار المدرسي: مدرسي أو تشخيصي أو تكويني أو ختامي'; end if;
- if coalesce(h.max_score,0)<=0 then raise exception 'الاخ��بار بلا درجة عظمى؛ لا يمكن تحليله'; end if;
+ if coalesce(h.max_score,0)<=0 then raise exception 'الاختبار بلا درجة عظمى؛ لا يمكن تحليله'; end if;
  if exists(select 1 from sv5_measures where homework_id=h.id) then raise exception 'الاختبار مضاف مقياسًا من قبل'; end if;
  insert into sv5_measures(org_id,school_id,origin,kind,homework_id,title,source_note,measured_on,year_id,term_id,period_label,stage_id,grade_id,section_ids,subject_id,course_id,teacher_id,scale_max,created_by)
  values(school_org(h.school_id),h.school_id,'system',_kind,h.id,h.title,'اختبار في ركاز (الدرجات المنشورة فقط)',coalesce((h.due_at at time zone 'Asia/Riyadh')::date,(h.created_at at time zone 'Asia/Riyadh')::date),h.year_id,h.term_id,coalesce(nullif(trim(_period),''),'—'),
@@ -175,7 +175,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
   if err is null and not exists(select 1 from private._sv5_scores(m.id) s where s.student_id=sid and s.section_id is not null) then err:='الطالب خارج صف/فصول المقياس في العام المحدد'; end if;
   if err is null and sid = any(dup) then err:='الطالب مكرر في الملف؛ لم يُستورد أي من صفوفه'; end if;
   if sid is not null then select coalesce(display_name,full_name) into nm from students where id=sid; end if;
-  if err is null and nullif(trim(r->>'name'),'') is not null and position(split_part(trim(r->>'name'),' ',1) in nm)=0 then warn:='الاسم في الملف لا يطابق اسم الطالب المسجل؛ راجِعه'; end if;
+  if err is null and nullif(trim(r->>'name'),'') is not null and position(split_part(trim(r->>'name'),' ',1) in nm)=0 then warn:='ا��اسم في الملف لا يطابق اسم الطالب المسجل؛ راجِعه'; end if;
   if err is null then
    st:=case lower(trim(coalesce(r->>'status',''))) when '' then null when 'present' then 'present' when 'حاضر' then 'present' when 'absent' then 'absent' when 'غائب' then 'absent' when 'exempt' then 'exempt' when 'معفى' then 'exempt' when 'معفي' then 'exempt' else 'bad' end;
    if st='bad' then err:='حالة غير معروفة (حاضر/غائب/معفى)'; end if; end if;

@@ -48,7 +48,7 @@ async def main():
         await p.screenshot(path=OUT + "2_teacher_phone.png"); check("no page errors (teacher)", not errs); await c.close()
         # principal: assignments + library preview
         c, p, errs = await ctx(b, "pr", path="/app/supervision?tab=assign")
-        check("principal sees assignment cards", await p.get_by_text("أ. سلمى المشرف��").count() > 0)
+        check("principal sees assignment cards", await p.get_by_text("أ. سلمى المشرفة").count() > 0)
         check("delegated principal can add assignment", await p.get_by_role("button", name="إسناد جديد").count() > 0)
         await p.screenshot(path=OUT + "3_principal_assign.png")
         await p.get_by_role("button", name="مكتبة النماذج").click(); await p.wait_for_timeout(1500)

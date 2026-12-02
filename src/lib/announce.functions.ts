@@ -20,7 +20,7 @@ export const speakArabic = createServerFn({ method: "POST" })
         !/^[0-9a-f-]{36}$/i.test(data.school ?? "") ||
         !/^[0-9a-f-]{36}$/i.test(data.pickup ?? "")
       )
-        throw new Error("يلزم طلب استلام حالي");
+        throw new Error("��لزم طلب استلام حالي");
       const permission = await context.supabase.rpc("att_gate", { _school: data.school! });
       if (permission.error || permission.data !== true)
         throw new Error("غير مصرح بالنداء في هذا الفرع");

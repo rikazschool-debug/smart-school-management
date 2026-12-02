@@ -174,7 +174,7 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
     return `<div dir="${dir}" style="direction:${dir};text-align:${al}">${brandHeaderHtml()}
 <h2 style="margin:12px 0 4px">${e(tl("طلب صرف"))} ${e(d.ref)} — ${e(D_STATUS()[d.status])}</h2>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0">${fact(tl("نوع الطلب"), D_KIND()[d.kind] ?? d.kind)}${fact(tl("الجهة"), d.target === "owner" ? tl("المالك") : d.school)}${fact(tl("مقدّم الطلب"), d.creator)}
-${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total))}${fact(tl("اعتمده"), d.approved_by ? `${d.approved_by} · ${fmt(d.approved_at)}` : "—")}
+${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("المبلغ المعت��د"), d.approved_total == null ? "—" : sar(d.approved_total))}${fact(tl("اعتمده"), d.approved_by ? `${d.approved_by} · ${fmt(d.approved_at)}` : "—")}
 ${fact(tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد"))}</div>
 <table style="width:100%;border-collapse:collapse;font-size:13px">${head}${live.map(row).join("")}<tr style="font-weight:700"><td style="${cell}" colspan="5">${e(tl("الإجمالي (بدون المحذوف)"))}</td><td style="${cell}" dir="ltr">${e(sar(d.current_total))}</td></tr></table>
 ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (مستبعدة من الإجمالي)"))}</h3><table style="width:100%;border-collapse:collapse;font-size:12px;color:#777">${gone.map(row).join("")}</table>` : ""}
