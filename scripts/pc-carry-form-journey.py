@@ -35,7 +35,7 @@ async def main():
         await go(a,f"/app/procurement?tab=custodies&c={cid}"); t1=await a.inner_text("main"); await a.screenshot(path=str(S/"2_old_after.png"))
         chk("1 carry: old custody book balance 770 → 470 with a «ترحيل خارج» move","470.00" in t1 and "ترحيل خارج" in t1)
         await go(a,f"/app/procurement?tab=custodies&c={tid}"); t2=await a.inner_text("main"); await a.screenshot(path=str(S/"3_new_after.png"))
-        chk("2 carry: new custody becomes open with 300 via «ترحيل ��اخل» and no fake disbursement","300.00" in t2 and "ترحيل داخل" in t2 and "صرف العهدة" not in t2 and "مصروفة" in t2)
+        chk("2 carry: new custody becomes open with 300 via «ترحيل داخل» and no fake disbursement","300.00" in t2 and "ترحيل داخل" in t2 and "صرف العهدة" not in t2 and "مصروفة" in t2)
         await go(ow,"/app/procurement?tab=summary"); after=await ow.inner_text("main"); await ow.screenshot(path=str(S/"4_owner_summary_after.png"))
         chk("3 totals not doubled: disbursed stays 1,000 and open balance 770 (470 + 300) across 2 custodies","إجمالي المصروف للعهد\n\n1,000.00" in after and "الرصيد الدفتري المفتوح\n\n770.00" in after and "1,300" not in after)
         # custom invoice field: owner adds + publishes v1

@@ -59,7 +59,7 @@ check("19 guardian notified of confirmation", gn.some((x: any) => x.title.includ
 // concurrent booking on the same slot
 const [a, b] = await Promise.all([
   g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k1, reason_cat: "behavior", details: "حجز متزامن", slot_date: tmr, slot_time: "08:20" } }),
-  g2.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "behavior", details: "حجز متزامن", slot_date: tmr, slot_time: "08:20" } }),
+  g2.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "behavior", details: "ح��ز متزامن", slot_date: tmr, slot_time: "08:20" } }),
 ]);
 check("20 simultaneous booking: exactly one wins", [a, b].filter((x) => !x.error).length === 1, [a.error?.message, b.error?.message]);
 const V2 = (a.data ?? b.data) as string;

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { ask } from "@/components/confirm";
 import { Pill } from "@/components/admin/shared";
 import { LoadingState } from "@/components/states";
-import { Field, Panel, TD, TDN, TH, THEAD, THN, TR } from "@/components/procurement/ui";
+import { BalanceFlow, FField, Field, FormSection, Panel, TD, TDN, TH, THEAD, THN, TR } from "@/components/procurement/ui";
 import { MOVE, fmt, sar, type Row } from "@/components/procurement/shared";
 import { SupplierPick } from "@/components/procurement/suppliers";
 import { arabicError } from "@/lib/session";
@@ -39,6 +39,7 @@ export function CustodyExtra({ id, orgId, purpose, due }: { id: string; orgId: s
   const [edit, setEdit] = useState<Row | null>(null);
   const [top, setTop] = useState<{ amount: string; note: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [topErr, setTopErr] = useState("");
   const key = useRef(crypto.randomUUID());
   const inv = () => void qc.invalidateQueries({ predicate: (x) => String(x.queryKey[0]).startsWith("pc-") });
   if (q.isLoading) return <LoadingState />;
@@ -53,7 +54,7 @@ export function CustodyExtra({ id, orgId, purpose, due }: { id: string; orgId: s
   async function topup() {
     if (!top || busy) return;
     const amt = Number(top.amount);
-    if (!(amt > 0)) { toast.error(tl("أدخل مبلغ التعزيز")); return; }
+    if (!(amt > 0)) { setTopErr(tl("أدخل مبلغ التعزيز بقيمة أكبر من صفر")); return; }
     if (!(await ask(`${tl("تعزيز العهدة بمبلغ")} ${sar(amt)}؟ ${tl("الرصيد بعد التعزيز")}: ${sar(Number(h.balance) + amt)}`))) return;
     setBusy(true);
     const { data, error } = await db.rpc("pc_custody_topup", { _id: id, _amount: amt, _note: top.note, _key: key.current });
@@ -76,23 +77,29 @@ export function CustodyExtra({ id, orgId, purpose, due }: { id: string; orgId: s
       </div>
       {edit && (
         <Panel title={tl("تعديل العهدة")}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <CustodyTypeSelect value={edit.custody_type} onChange={(v) => setEdit({ ...edit, custody_type: v })} />
-            <Field label={tl("موعد التسوية")}><Input type="date" value={edit.settle_due ?? ""} onChange={(e) => setEdit({ ...edit, settle_due: e.target.value })} /></Field>
-            <Field label={tl("الغرض")} className="sm:col-span-2"><Input value={edit.purpose} onChange={(e) => setEdit({ ...edit, purpose: e.target.value })} /></Field>
-            <div className="sm:col-span-2"><SupplierPick orgId={orgId} value={edit.supplier_id} keep={h.supplier_id ? { id: h.supplier_id, name: h.supplier_name, vat_no: h.supplier_vat } : null} onChange={(s) => setEdit({ ...edit, supplier_id: s?.id ?? "" })} /></div>
+          <div className="space-y-4">
+            <FormSection title={tl("بيانات العهدة")}>
+              <CustodyTypeSelect value={edit.custody_type} onChange={(v) => setEdit({ ...edit, custody_type: v })} />
+              <FField label={tl("موعد التسوية")}><Input type="date" value={edit.settle_due ?? ""} onChange={(e) => setEdit({ ...edit, settle_due: e.target.value })} /></FField>
+              <FField label={tl("الغرض")} className="sm:col-span-2"><Input value={edit.purpose} onChange={(e) => setEdit({ ...edit, purpose: e.target.value })} /></FField>
+            </FormSection>
+            <FormSection title={tl("المورد")} cols={1}>
+              <SupplierPick orgId={orgId} value={edit.supplier_id} keep={h.supplier_id ? { id: h.supplier_id, name: h.supplier_name, vat_no: h.supplier_vat } : null} onChange={(s) => setEdit({ ...edit, supplier_id: s?.id ?? "" })} />
+            </FormSection>
           </div>
-          <div className="mt-3 flex gap-2"><Button disabled={busy} onClick={() => void saveEdit()}>{tl("حفظ")}</Button><Button variant="outline" onClick={() => setEdit(null)}>{tl("إلغاء")}</Button></div>
+          <div className="mt-4 flex flex-wrap gap-2 border-t pt-4"><Button disabled={busy} onClick={() => void saveEdit()}>{tl("حفظ")}</Button><Button variant="outline" onClick={() => setEdit(null)}>{tl("إلغاء")}</Button></div>
         </Panel>
       )}
       {top && (
         <Panel title={tl("تعزيز العهدة")}>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Field label={tl("مبلغ التعزيز")}><Input aria-label={tl("مبلغ التعزيز")} inputMode="decimal" dir="ltr" value={top.amount} onChange={(e) => setTop({ ...top, amount: e.target.value })} /></Field>
-            <Field label={tl("ملاحظة")} className="sm:col-span-2"><Input aria-label={tl("ملاحظة")} value={top.note} onChange={(e) => setTop({ ...top, note: e.target.value })} /></Field>
+          <div className="space-y-4">
+            <FormSection title={tl("مبلغ التعزيز")}>
+              <FField label={tl("مبلغ التعزيز")} required error={topErr || undefined}><Input aria-label={tl("مبلغ التعزيز")} inputMode="decimal" dir="ltr" className="text-end" placeholder="0.00" value={top.amount} onChange={(e) => { setTop({ ...top, amount: e.target.value }); setTopErr(""); }} /></FField>
+              <FField label={tl("ملاحظة")}><Input aria-label={tl("ملاحظة")} value={top.note} onChange={(e) => setTop({ ...top, note: e.target.value })} /></FField>
+            </FormSection>
+            <BalanceFlow before={Number(h.balance)} amount={Number(top.amount) > 0 ? Number(top.amount) : 0} labels={[tl("الرصيد قبل التعزيز"), tl("مبلغ التعزيز"), tl("الرصيد بعد التعزيز")]} format={sar} />
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">{tl("الرصيد قبل التعزيز")}: {sar(h.balance)} · {tl("بعده")}: {sar(Number(h.balance) + (Number(top.amount) || 0))}</p>
-          <div className="mt-3 flex gap-2"><Button disabled={busy} onClick={() => void topup()}>{tl("تنفيذ التعزيز")}</Button><Button variant="outline" onClick={() => setTop(null)}>{tl("إلغاء")}</Button></div>
+          <div className="mt-4 flex flex-wrap gap-2 border-t pt-4"><Button disabled={busy} onClick={() => void topup()}>{tl("تنفيذ التعزيز")}</Button><Button variant="outline" onClick={() => { setTop(null); setTopErr(""); }}>{tl("إلغاء")}</Button></div>
         </Panel>
       )}
       <Panel title={tl("سجل حركات العهدة")} count={h.moves.length + edits.length} flush>

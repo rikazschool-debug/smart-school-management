@@ -10,7 +10,7 @@ import { ask } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
 import { ExportButtons } from "@/components/procurement/export-buttons";
-import { Field, FormCard, Panel, SearchBox, TableCard, TD, TH, THEAD, TR, Toolbar } from "@/components/procurement/ui";
+import { FField, Field, FormActions, FormCard, FormSection, Panel, SearchBox, TableCard, TD, TH, THEAD, TR, Toolbar } from "@/components/procurement/ui";
 import type { PcMe, Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { exportXlsx } from "@/lib/export";
@@ -38,7 +38,7 @@ export function SupplierPick({ orgId, value, onChange, keep }: { orgId: string; 
           {list.map((s) => <option key={s.id} value={s.id}>{s.name}{s.code ? ` (${s.code})` : ""}</option>)}
         </select>
       </Field>
-      <Field label={tl("الرقم الضريبي")}><Input aria-label={tl("الرقم الضريبي")} readOnly dir="ltr" value={cur?.vat_no ?? ""} placeholder={cur ? tl("غير مسجّل") : ""} className="bg-muted/40" /></Field>
+      <Field label={tl("الرقم الضريبي")}><Input aria-label={tl("الرقم الضريبي")} readOnly tabIndex={-1} dir="ltr" value={cur?.vat_no ?? ""} placeholder={cur ? tl("غير مسجّل") : tl("يُعبَّأ تلقائيًا عند اختيار المورد")} className="bg-muted/40 text-end font-mono placeholder:font-sans placeholder:text-xs" /></Field>
     </div>
   );
 }
@@ -53,13 +53,20 @@ export function SuppliersTab({ orgId, me }: { orgId: string; me: PcMe }) {
   const [form, setForm] = useState<(typeof EMPTY & { id?: string; rev?: number }) | null>(null);
   const [preview, setPreview] = useState<{ rows: SupplierRow[]; res: Row } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<Record<string, string>>({});
   const file = useRef<HTMLInputElement>(null);
   const list = useSuppliers(orgId, true);
   const inv = () => void qc.invalidateQueries({ queryKey: ["pc-suppliers", orgId] });
   const rows = (list.data ?? []).filter((s) => !q.trim() || [s.name, s.code, s.vat_no ?? "", s.activity ?? ""].some((v) => v.includes(q.trim())));
 
   async function save() {
-    if (!form || busy) return; setBusy(true);
+    if (!form || busy) return;
+    // shown beside the field; the typed values stay in place while correcting
+    const e: Record<string, string> = {};
+    if (!form.name.trim()) e["name"] = tl("اكتب اسم المورد");
+    if (form.vat_no.trim() && !/^\d{15}$/.test(form.vat_no.trim())) e["vat_no"] = tl("الرقم الضريبي 15 رقمًا");
+    setErr(e); if (Object.keys(e).length) return;
+    setBusy(true);
     const { id, rev, ...d } = form;
     const { error } = await db.rpc("pc_supplier_save", { _org: orgId, _id: id ?? null, _d: d, _rev: rev ?? 0 });
     setBusy(false);
@@ -94,22 +101,26 @@ export function SuppliersTab({ orgId, me }: { orgId: string; me: PcMe }) {
 
   if (list.isLoading) return <LoadingState />;
   if (list.error) return <ErrorState message={arabicError(list.error)} />;
-  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => f && { ...f, [k]: e.target.value });
+  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement>) => { setForm((f) => f && { ...f, [k]: e.target.value }); setErr((x) => { if (!x[k]) return x; const n = { ...x }; delete n[k]; return n; }); };
   return (
     <div className="space-y-4">
       {form && (
-        <FormCard title={form.id ? tl("تعديل مورد") : tl("إضافة مورد")}>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Field label={tl("رقم المورد")}><Input dir="ltr" value={form.code} onChange={set("code")} placeholder={tl("يُولَّد تلقائيًا")} /></Field>
-            <Field label={tl("اسم المورد")}><Input value={form.name} onChange={set("name")} /></Field>
-            <Field label={tl("الرقم الضريبي")}><Input dir="ltr" inputMode="numeric" value={form.vat_no} onChange={set("vat_no")} placeholder="3xxxxxxxxxxxxx3" /></Field>
-            <Field label={tl("النشاط")}><Input value={form.activity} onChange={set("activity")} /></Field>
-            <Field label={tl("رقم التواصل ١")}><Input dir="ltr" inputMode="tel" value={form.phone1} onChange={set("phone1")} /></Field>
-            <Field label={tl("رقم التواصل ٢")}><Input dir="ltr" inputMode="tel" value={form.phone2} onChange={set("phone2")} /></Field>
-            <Field label={tl("رقم التواصل ٣")}><Input dir="ltr" inputMode="tel" value={form.phone3} onChange={set("phone3")} /></Field>
-            <Field label={tl("الملاحظات")}><Input value={form.notes} onChange={set("notes")} /></Field>
-          </div>
-          <div className="mt-4 flex gap-2"><Button disabled={busy} onClick={() => void save()}>{tl("حفظ")}</Button><Button variant="outline" onClick={() => setForm(null)}>{tl("إلغاء")}</Button></div>
+        <FormCard title={form.id ? tl("تعديل مورد") : tl("إضافة مورد")} subtitle={tl("الحقول المعلّمة بنجمة مطلوبة")}>
+          <FormSection title={tl("بيانات المورد")}>
+            <FField label={tl("اسم المورد")} required error={err["name"]}><Input value={form.name} onChange={set("name")} /></FField>
+            <FField label={tl("رقم المورد")} hint={tl("يُولَّد تلقائيًا إذا تُرك فارغًا")}><Input dir="ltr" className="text-end" value={form.code} onChange={set("code")} placeholder={tl("يُولَّد تلقائيًا")} /></FField>
+            <FField label={tl("الرقم الضريبي")} error={err["vat_no"]} hint={tl("يظهر تلقائيًا بجوار المورد عند تسجيل المشتريات")}><Input dir="ltr" className="text-end font-mono" inputMode="numeric" value={form.vat_no} onChange={set("vat_no")} placeholder="3xxxxxxxxxxxxx3" /></FField>
+            <FField label={tl("النشاط")}><Input value={form.activity} onChange={set("activity")} /></FField>
+          </FormSection>
+          <FormSection title={tl("أرقام التواصل")} cols={3}>
+            <FField label={tl("رقم التواصل ١")}><Input dir="ltr" className="text-end" inputMode="tel" value={form.phone1} onChange={set("phone1")} /></FField>
+            <FField label={tl("رقم التواصل ٢")}><Input dir="ltr" className="text-end" inputMode="tel" value={form.phone2} onChange={set("phone2")} /></FField>
+            <FField label={tl("رقم التواصل ٣")}><Input dir="ltr" className="text-end" inputMode="tel" value={form.phone3} onChange={set("phone3")} /></FField>
+          </FormSection>
+          <FormSection title={tl("ملاحظات")} cols={1}>
+            <FField label={tl("الملاحظات")}><Input value={form.notes} onChange={set("notes")} /></FField>
+          </FormSection>
+          <FormActions><Button disabled={busy} onClick={() => void save()}>{tl("حفظ")}</Button><Button variant="outline" onClick={() => { setForm(null); setErr({}); }}>{tl("إلغاء")}</Button></FormActions>
         </FormCard>
       )}
       {preview && (

@@ -15,7 +15,8 @@ import { SF_KEY, num, type Balance } from "@/lib/student-finance/labels";
 import { money, lazyMap } from "./sf-i18n";
 import { StudentFinance } from "./student-finance";
 import { StatementButton } from "./statement";
-import { t as tx, useT } from "@/i18n";
+import { t as tx, tl, useT } from "@/i18n";
+import { PreviousDetail, type PrevTarget } from "./previous-detail";
 
 type Acc = { id: string; name: string; nid: string; grade: string; placed: boolean; previous: number; prevCredit: number; tuition: number; transport: number; discount: number; net: number; recorded: number; remaining: number; credit: number; overdue: boolean; exempt: boolean; transportActive: boolean; hasObs: boolean; feesUnset: boolean; graduated: boolean };
 const STATE: Record<string, string> = lazyMap(() => ({ full: tx("sf.338"), partial: tx("sf.296"), unpaid: tx("sf.297"), none: tx("sf.546") }));
@@ -29,6 +30,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
   const [search, setSearch] = useState(""); const [st, setSt] = useState(mode === "collect" ? "due" : ""); const [flag, setFlag] = useState(""); const [page, setPage] = useState(0);
   const [open, setOpen] = useState<{ id: string; name: string; pay: boolean } | null>(null);
   const [sel, setSel] = useState<Set<string>>(new Set());
+  const [prev, setPrev] = useState<PrevTarget | null>(null);
   const rows = useMemo<Acc[]>(() => (q.data?.students ?? []).map((s) => {
     const obs = ((s["obligations"] ?? []) as { kind: string; status: string; balance: Balance }[]).filter((o) => o.status !== "void");
     const sum = (k: keyof Balance, kind?: string) => obs.filter((o) => !kind || o.kind === kind).reduce((a, o) => a + num(o.balance[k]), 0);
@@ -76,7 +78,9 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
             <td className="p-2"><input type="checkbox" aria-label={tx("sf.t03", { p0: r.name })} checked={sel.has(r.id)} onChange={() => toggle(r.id)} /></td>
             <td className="sticky right-0 bg-card p-2"><button className="font-semibold text-primary hover:underline" onClick={() => setOpen({ id: r.id, name: r.name, pay: false })}>{r.name}</button>{r.overdue && <span className="ms-2 rounded bg-destructive/10 px-1 text-[11px] text-destructive">{tx("sf.299")}</span>}</td>
             <td className="p-2 text-xs">{r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))}{r.feesUnset && !r.graduated && <span className="ms-1 rounded-full bg-warning/15 px-1.5 py-0.5 text-[11px]">رسوم العام غير مهيّأة</span>}</td>
-            {[r.previous, r.tuition, r.transport, r.discount, r.net, r.recorded].map((v, i) => <td key={i} className={`p-2 text-end tabular-nums ${i === 0 && v > 0 ? "font-semibold text-destructive" : ""}`}>{money(v)}</td>)}
+            {/* «رصيد سابق» opens the student's carried items directly (same school and year) */}
+            <td className="p-2 text-end tabular-nums">{r.previous > 0 || r.prevCredit > 0 ? <button type="button" data-testid="row-previous" aria-label={`${tl("تفاصيل الرصيد السابق")}: ${r.name}`} onClick={() => setPrev({ studentId: r.id, amount: r.previous, name: r.name })} className={"rounded underline decoration-dotted underline-offset-4 hover:text-primary " + (r.previous > 0 ? "font-semibold text-destructive" : "")}>{money(r.previous)}</button> : money(r.previous)}</td>
+            {[r.tuition, r.transport, r.discount, r.net, r.recorded].map((v, i) => <td key={i} className="p-2 text-end tabular-nums">{money(v)}</td>)}
             <td className={`p-2 text-end font-semibold tabular-nums ${r.remaining > 0 ? "text-destructive" : ""}`}>{money(r.remaining)}</td>
             <td className="p-2 text-end tabular-nums">{money(r.credit + r.prevCredit)}</td>
             <td className="p-2"><span className="flex gap-1">
@@ -87,6 +91,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
         {!shown.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.564")}</p>}
       </div>
       {shown.length > PAGE && <div className="flex items-center justify-center gap-2 text-sm"><Button size="sm" variant="outline" disabled={!page} onClick={() => setPage(page - 1)}>{tx("sf.565")}</Button><span>{tx("sf.m13", { p0: page + 1, p1: Math.ceil(shown.length / PAGE) })}</span><Button size="sm" variant="outline" disabled={(page + 1) * PAGE >= shown.length} onClick={() => setPage(page + 1)}>{tx("sf.566")}</Button></div>}
+      <PreviousDetail source={{ mode: "staff", schoolId, yearId }} target={prev} onClose={() => setPrev(null)} />
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl"><DialogHeader><DialogTitle>{open?.name}</DialogTitle></DialogHeader>{open && <StudentFinance studentId={open.id} initialYear={yearId} startCollect={open.pay} />}</DialogContent>
       </Dialog>

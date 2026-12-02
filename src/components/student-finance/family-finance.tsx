@@ -4,13 +4,13 @@ import { db, type Row } from "@/components/crud-page";
 import { LoadingState } from "@/components/states";
 import { selectCls } from "@/components/ui/native-select";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ReceiptButtons } from "./finance-tools";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
 import { SF_KEY, num, type Obligation } from "@/lib/student-finance/labels";
 import { KIND_LABEL, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, money, paymentState, fmtDateTime, fmtDateShort, fy } from "./sf-i18n";
-import { t as tx, useT } from "@/i18n";
+import { t as tx, tl, useT } from "@/i18n";
+import { PreviousDetail, type PrevTarget } from "./previous-detail";
 
 type Prev = { carry_id: string; direction: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 type Fin = { student: Row; updated_at: string; year_key: string | null; obligations: Obligation[]; previous: Prev[]; transport: Row[]; discounts: Row[]; summary: Record<string, Row> };
@@ -31,12 +31,16 @@ export function familyDue(d: Family | undefined) {
   return sumOf(live, "remaining") + prev;
 }
 
-/** Guardian «الحسابات المالية» + «سندات القبض»: read-only views of sf_family / sf_student_receipts (server checks the link). */
-export function FamilyFinance() { const tx = useT();
+/**
+ * Guardian «الحسابات المالية»: family summary, then every linked child by name; picking a child shows his own fees, previous balance and receipts.
+ * Read-only views of sf_family / sf_family_previous / sf_student_receipts — the server checks the guardian link on each.
+ * `child`/`onChild` let the page keep the chosen child in the URL (side menu); without them the choice is local (home page).
+ */
+export function FamilyFinance({ child, onChild }: { child?: string | null; onChild?: (id: string | null) => void } = {}) { const tx = useT();
   const [year, setYear] = useState<string | null>(null);
   const q = useFamilyFinance(year);
-  const [open, setOpen] = useState<string | null>(null);
-  const [prevOpen, setPrevOpen] = useState(false);
+  const [own, setOwn] = useState<string | null>(null);
+  const [prev, setPrev] = useState<PrevTarget | null>(null);
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">{(q.error as { code?: string }).code === "42501" ? tx("sf.050") : arabicError(q.error)}</p>;
   const kids = q.data?.children ?? [];
@@ -57,31 +61,60 @@ export function FamilyFinance() { const tx = useT();
     [tx("sf.060"), money(sumOf(all, "remaining") + prevRem)], [tx("sf.061"), money(sumOf(all, "credit") + prevCredit)], [tx("sf.062"), money(overdue)],
   ];
   const latest = kids.map((k) => k.updated_at).sort().at(-1);
+  const picked = onChild ? child ?? null : own;
+  const pick = (id: string | null) => (onChild ? onChild(id) : setOwn(id));
+  const cur = kids.find((f) => String(f.student["id"]) === picked) ?? null;
+  const tile = "rounded-xl border bg-card p-3";
   return (
     <div className="space-y-6">
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">{tx("sf.092")}</h2>
+      <section className="space-y-3" data-testid="family-summary">
+        <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">{tx("sf.092")}</h2><p className="text-xs text-muted-foreground">{tl("ملخص الأسرة")}</p></div>
           <span className="flex flex-wrap gap-2">{yearsList.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={shownYear} onChange={(e) => setYear(e.target.value)}>{yearsList.map((y) => <option key={y} value={y}>{fy(y)}</option>)}</select> : shownYear && <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{fy(shownYear)}</span>}
             {kids.length > 1 && <StatementButton fins={kids} title={tx("sf.064")} />}</span></div>
         {!kids.length ? <p className="text-sm text-muted-foreground">{tx("sf.093")}</p> : <>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">{kpis.map(([l, v], i) => i === 8 ? <button key={l} type="button" onClick={() => setPrevOpen(true)} className="rounded-xl border bg-card p-3 text-start transition-colors hover:border-primary"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold text-primary underline-offset-4 hover:underline">{v}</div></button> : <div key={l} className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold">{v}</div></div>)}</div>
-          <PreviousSheet open={prevOpen} onOpenChange={setPrevOpen} kids={kids} />
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">{kpis.map(([l, v], i) => i === 8 ? <button key={l} type="button" data-testid="family-previous" onClick={() => setPrev({ studentId: null, amount: prevRem })} className={tile + " text-start transition-colors hover:border-primary"}><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold tabular-nums text-primary underline decoration-dotted underline-offset-4">{v}</div></button> : <div key={l} className={tile}><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold tabular-nums">{v}</div></div>)}</div>
           <p className="text-xs text-muted-foreground">{tx("sf.m02", { p0: latest ? fmtDateTime(latest) : "—" })}</p>
-          <ul className="space-y-2">{kids.map((f) => {
-            const id = String(f.student["id"]); const os = live(f); const pr = prevSum(f, "remaining"); const placed = f.student["placed"] !== false;
-            return <li key={id} className="rounded-xl border bg-card">
-              <button className="flex w-full flex-wrap items-center justify-between gap-2 p-3 text-start" onClick={() => setOpen(open === id ? null : id)}>
-                <span className="font-semibold">{String(f.student["name"])} <span className="text-xs font-normal text-muted-foreground">· {String(f.student["school"])}</span></span>
-                <span className="text-sm">{os.length ? tx("sf.t06", { p0: money(sumOf(os, "remaining")) }) : placed ? tx("sf.065") : tx("sf.066")}{pr > 0 && <span className="ms-2 text-destructive">· {tx("sf.m03", { p0: money(pr) })}</span>}</span>
-              </button>
-              {open === id && <ChildTable f={f} />}
-            </li>;
-          })}</ul>
         </>}
       </section>
-      <FamilyReceipts kids={kids} />
+      {kids.length > 0 && <section className="space-y-3" data-testid="family-children">
+        <h3 className="font-bold">{tl("الأبناء")} <span className="text-xs font-normal text-muted-foreground">· {tl("اختر ابنًا لعرض رسومه وسنداته")}</span></h3>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{kids.map((f) => {
+          const id = String(f.student["id"]); const os = live(f); const pr = prevSum(f, "remaining"); const on = picked === id;
+          return <button key={id} type="button" aria-pressed={on} onClick={() => pick(on ? null : id)} className={"min-w-0 rounded-xl border p-3 text-start transition-colors " + (on ? "border-primary bg-primary/5 ring-1 ring-primary" : "bg-card hover:border-primary")}>
+            <span className="block truncate font-semibold">{String(f.student["name"])}</span>
+            <span className="block truncate text-xs text-muted-foreground">{String(f.student["school"])}</span>
+            <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs"><span>{tl("المتبقي من رسوم العام")}: <b className="tabular-nums">{os.length ? money(sumOf(os, "remaining")) : tl("غير مهيّأة")}</b></span>
+              {pr > 0 && <span className="text-destructive">{tx("sf.547")}: <b className="tabular-nums">{money(pr)}</b></span>}</span>
+          </button>; })}</div>
+        {cur && <ChildPanel f={cur} onPrev={(amount) => setPrev({ studentId: String(cur.student["id"]), amount, name: String(cur.student["name"]) })} />}
+      </section>}
+      <FamilyReceipts kids={cur ? [cur] : kids} single={!!cur} />
+      <PreviousDetail source={{ mode: "family", year }} target={prev} onClose={() => setPrev(null)} />
     </div>
   );
+}
+
+/** The chosen child's own figures: tuition, transport (only when subscribed), discounts, net, paid, remaining and previous balance. */
+function ChildPanel({ f, onPrev }: { f: Fin; onPrev: (amount: number) => void }) { const tx = useT();
+  const os = f.obligations.filter((o) => o.status !== "void");
+  const tu = os.filter((o) => o.kind === "tuition"), bus = os.filter((o) => o.kind === "transport");
+  const subscribed = bus.length > 0 || f.transport.some((t) => t["active"] !== false);
+  const pr = prevSum(f, "remaining"), pc = prevSum(f, "credit"), hasPrev = (f.previous ?? []).length > 0;
+  // fees not set up for the year are never shown as zero
+  const unset = tl("غير مهيّأة"); const v = (n: number) => (os.length ? money(n) : unset);
+  const tiles: [string, string][] = [[tx("sf.052"), tu.length ? money(sumOf(tu, "gross")) : unset], ...(subscribed ? [[tx("sf.053"), bus.length ? money(sumOf(bus, "gross")) : unset] as [string, string]] : []),
+    [tx("sf.054"), v(sumOf(os, "discount"))], [tx("sf.056"), v(sumOf(os, "net"))], [tx("sf.057"), v(sumOf(os, "recorded"))], [tx("sf.058"), v(sumOf(os, "remaining"))]];
+  const box = "rounded-xl border bg-background p-3";
+  return <div className="rounded-2xl border bg-card" data-testid="child-panel">
+    <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3"><h4 className="font-bold">{tl("رسوم")} {String(f.student["name"])}</h4><span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-bold text-primary">{fy(f.year_key)}</span>
+      {!os.length && <span className="rounded-full bg-warning/15 px-2.5 py-0.5 text-xs font-semibold">{tl("رسوم العام غير مهيّأة")}</span>}</div>
+    <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 lg:grid-cols-7">
+      {tiles.map(([l, val]) => <div key={l} className={box}><div className="text-xs text-muted-foreground">{l}</div><div className={"mt-1 font-bold tabular-nums " + (val === unset ? "text-muted-foreground" : "")}>{val}</div></div>)}
+      {hasPrev ? <button type="button" data-testid="child-previous" onClick={() => onPrev(pr)} className={box + " text-start transition-colors hover:border-primary"}><div className="text-xs text-muted-foreground">{tx("sf.547")}</div><div className={"mt-1 font-bold tabular-nums underline decoration-dotted underline-offset-4 " + (pr > 0 ? "text-destructive" : "text-primary")}>{money(pr)}</div>{pc > 0 && <div className="text-[11px] font-semibold text-emerald-700">{tl("دائن")} {money(pc)}</div>}</button>
+        : <div className={box}><div className="text-xs text-muted-foreground">{tx("sf.547")}</div><div className="mt-1 font-bold tabular-nums">{money(0)}</div></div>}
+    </div>
+    <ChildTable f={f} />
+  </div>;
 }
 
 /** Child page «البيانات المالية»: the same sf_family row as the family accounts (current year + previous balances). */
@@ -115,18 +148,18 @@ function ChildTable({ f }: { f: Fin }) { const tx = useT();
   </div>;
 }
 
-function FamilyReceipts({ kids }: { kids: Fin[] }) { const tx = useT();
+function FamilyReceipts({ kids, single = false }: { kids: Fin[]; single?: boolean }) { const tx = useT();
   const ids = kids.map((k) => String(k.student["id"]));
   const q = useQuery({ queryKey: [...SF_KEY, "family-receipts", ids.join(",")], enabled: ids.length > 0, retry: false,
     queryFn: async () => (await Promise.all(ids.map(async (id) => { const { data, error } = await db.rpc("sf_student_receipts", { _student: id }); if (error) throw error; return data as Row[]; }))).flat() });
   const [kid, setKid] = useState(""); const [st, setSt] = useState(""); const [s, setS] = useState("");
-  const rows = (q.data ?? []).filter((r) => { return (!kid || r["student_id"] === kid) && (!st || r["status"] === st) && (!s || String(r["number"]).includes(s)); })
+  const rows = (q.data ?? []).filter((r) => { return (single || !kid || r["student_id"] === kid) && (!st || r["status"] === st) && (!s || String(r["number"]).includes(s)); })
     .sort((a, b) => String(b["issued_at"]).localeCompare(String(a["issued_at"])));
   return <section className="space-y-3">
-    <h2 className="text-lg font-bold">{tx("sf.099")}</h2>
+    <h2 className="text-lg font-bold">{tx("sf.099")}{single && kids[0] ? ` — ${String(kids[0].student["name"])}` : ""}</h2>
     <p className="text-xs text-muted-foreground">{tx("sf.100")}</p>
     <div className="flex flex-wrap gap-2">
-      <select aria-label={tx("sf.083")} className={selectCls("min-w-40", true)} value={kid} onChange={(e) => setKid(e.target.value)}><option value="">{tx("sf.101")}</option>{kids.map((k) => <option key={String(k.student["id"])} value={String(k.student["id"])}>{String(k.student["name"])}</option>)}</select>
+      {!single && <select aria-label={tx("sf.083")} className={selectCls("min-w-40", true)} value={kid} onChange={(e) => setKid(e.target.value)}><option value="">{tx("sf.101")}</option>{kids.map((k) => <option key={String(k.student["id"])} value={String(k.student["id"])}>{String(k.student["name"])}</option>)}</select>}
       <select aria-label={tx("sf.084")} className={selectCls("min-w-32", true)} value={st} onChange={(e) => setSt(e.target.value)}><option value="">{tx("sf.102")}</option><option value="valid">{tx("sf.091")}</option><option value="cancelled">{tx("sf.090")}</option></select>
       <Input className="w-40" placeholder={tx("sf.085")} value={s} onChange={(e) => setS(e.target.value)} />
     </div>
@@ -140,21 +173,4 @@ function FamilyReceipts({ kids }: { kids: Fin[] }) { const tx = useT();
             <td className="p-2">{r["status"] === "cancelled" ? tx("sf.090") : tx("sf.091")}</td><td className="p-2"><ReceiptButtons r={r} /></td></tr>; })}
       </tbody></table></div>}
   </section>;
-}
-
-/** «الرصيد السابق» details: each carried balance with its kind (tuition/transport), amount and the guardian account it belongs to. */
-function PreviousSheet({ open, onOpenChange, kids }: { open: boolean; onOpenChange: (o: boolean) => void; kids: Fin[] }) {
-  const rows = kids.flatMap((f) => (f.previous ?? []).map((p) => ({ f, p })));
-  return <Sheet open={open} onOpenChange={onOpenChange}>
-    <SheetContent side="left" className="w-full overflow-y-auto sm:max-w-md" dir="rtl">
-      <SheetHeader><SheetTitle>تفاصيل الرصيد السابق</SheetTitle></SheetHeader>
-      {!rows.length ? <p className="mt-4 text-sm text-muted-foreground">لا يوجد رصيد سابق.</p> : <ul className="mt-4 space-y-3">{rows.map(({ f, p }) => {
-        const b = p.obligation.balance; const credit = num(b.credit) > 0;
-        return <li key={p.carry_id} className="space-y-1 rounded-xl border bg-card p-3 text-sm">
-          <div className="flex items-center justify-between gap-2"><span className="font-semibold">{KIND_LABEL[String(p.obligation.kind)] ?? String(p.obligation.kind)}</span><span className={credit ? "font-bold text-emerald-600" : "font-bold text-destructive"}>{money(credit ? num(b.credit) : num(b.remaining))}</span></div>
-          <div className="text-xs text-muted-foreground">{credit ? "رصيد دائن (لصالح ولي الأمر)" : "رصيد مدين متبقٍ"} · {fy(p.year)} · {p.school}{p.days_late ? ` · متأخر ${p.days_late} يومًا` : ""}</div>
-          <div className="text-xs">حساب ولي الأمر: <span className="font-medium">{String(f.student["name"])}</span>{f.student["guardian_name"] ? ` — ${String(f.student["guardian_name"])}` : ""}</div>
-        </li>; })}</ul>}
-    </SheetContent>
-  </Sheet>;
 }

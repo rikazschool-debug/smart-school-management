@@ -662,7 +662,7 @@ const ar: Record<string, string> = {
   "ws22.pc.needs.30": "طلبه",
   "ws22.pc.needs.31": "اعتمد الاحتياج",
   "ws22.pc.needs.32": "مسؤول المشتريات",
-  "ws22.pc.needs.33": "لم يُسند بعد",
+  "ws22.pc.needs.33": "لم ي��سند بعد",
   "ws22.pc.needs.34": "لا يوجد مسؤول مخوّل للفرع",
   "ws22.pc.needs.35": "التقدير",
   "ws22.pc.needs.36": "سبب الإغلاق",

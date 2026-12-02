@@ -1,5 +1,5 @@
 import { tl } from "@/i18n";
-import { CustodyExtra, CustodyTypeSelect, saveCustodyMeta } from "@/components/procurement/custody-extra";
+import { CTYPE, CustodyExtra, saveCustodyMeta } from "@/components/procurement/custody-extra";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -19,7 +19,7 @@ import { PeoplePicker } from "@/components/people-picker";
 import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx } from "@/lib/export";
 import { ACTION, C_STATUS, METHOD, MOVE, TONE, day, sar, todayRiyadh, type PcMe, type Row } from "@/components/procurement/shared";
-import { ActionBox, BackLink, DateRange, DetailHeader, Field, FormActions, FormCard, Pager, Panel, SearchBox, Stat, StatGrid, TD, TDN, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
+import { ActionBox, BackLink, DateRange, DetailHeader, FField, Field, FormActions, FormCard, FormSection, Pager, Panel, SearchBox, Stat, StatGrid, TD, TDN, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
 import { useT } from "@/i18n";
 
 const files = (fs: Row[]) => (fs ?? []).map((f: Row) => ({ ...f, size_bytes: f.size ?? 0 }));
@@ -159,7 +159,7 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   const meta = () => (ctype ? { custody_type: ctype } : {});
   /** Periodic settlement sets the first settlement date one period from today (Riyadh). */
   const setPeriod = (m: typeof dueMode, n = days) => {
-    setDueMode(m); if (m === "date") return;
+    setDueMode(m); setErr((e) => { if (!e["due"]) return e; const x = { ...e }; delete x["due"]; return x; }); if (m === "date") return;
     const d = new Date(`${todayRiyadh()}T00:00:00Z`);
     if (m === "week") d.setUTCDate(d.getUTCDate() + 7); else if (m === "month") d.setUTCMonth(d.getUTCMonth() + 1);
     else { const k = Math.floor(Number(n)); if (!(k > 0)) { setDue(""); return; } d.setUTCDate(d.getUTCDate() + k); }
@@ -168,10 +168,23 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   const inv = useInvalidate();
   // The org owner creates and approves in one step for a chosen branch + procurement officer (pc_custody_save_approve).
   const ownerDirect = me.is_owner && !initial;
+  // Errors sit beside their fields; entered values stay as typed while the user corrects them. The server still decides.
+  const [err, setErr] = useState<Record<string, string>>({});
+  const clr = (k: string) => setErr((e) => { if (!e[k]) return e; const n = { ...e }; delete n[k]; return n; });
+  const invalid = (direct: boolean) => {
+    const e: Record<string, string> = {};
+    if (!school) e["school"] = t("ws22.pc.custody.34");
+    if (direct ? !holder[0] || holder[0] === me.me : canOthers && !holder[0]) e["holder"] = direct ? t("ws22.pc.custody.35") : t("ws22.pc.custody.37");
+    if (!initial && !ctype) e["ctype"] = tl("اختر نوع العهدة");
+    if (!(Number(amount) > 0)) e["amount"] = tl("أدخل قيمة العهدة بمبلغ أكبر من صفر");
+    if (!purpose.trim()) e["purpose"] = tl("اكتب الغرض من العهدة");
+    if (!due) e["due"] = tl("حدّد موعد التسوية"); else if (due < todayRiyadh()) e["due"] = tl("موعد التسوية يجب ألا يسبق اليوم");
+    setErr(e);
+    if (Object.keys(e).length) toast.error(tl("راجع الحقول المحددة بالأحمر"));
+    return Object.keys(e).length > 0;
+  };
   async function saveApprove() {
-    if (!school) { toast.error(t("ws22.pc.custody.34")); return; }
-    if (!holder[0] || holder[0] === me.me) { toast.error(t("ws22.pc.custody.35")); return; }
-    if (!ctype) { toast.error(tl("اختر نوع العهدة")); return; }
+    if (invalid(true)) return;
     setBusy(true);
     const { data, error } = await db.rpc("pc_custody_save_approve", { _org: orgId, _school: school, _school_ids: extra.filter((x) => x !== school), _holder: holder[0],
       _purpose: purpose, _amount: Number(amount), _due: due || null, _key: key });
@@ -181,8 +194,7 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
     toast.success(t("ws22.pc.custody.36")); inv(); onDone(data as string);
   }
   async function save(submit: boolean) {
-    if (canOthers && !holder[0]) { toast.error(t("ws22.pc.custody.37")); return; }
-    if (!initial && !ctype) { toast.error(tl("اختر نوع العهدة")); return; }
+    if (invalid(false)) return;
     setBusy(true);
     const { data, error } = await db.rpc("pc_custody_save", { _org: orgId, _id: initial?.id ?? null, _school: school, _school_ids: extra.filter((x) => x !== school), _holder: holder[0] ?? me.me,
       _purpose: purpose, _amount: Number(amount), _due: due || null, _rev: initial?.rev ?? 0, _key: initial ? null : key });
@@ -198,37 +210,47 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   if (!createSchools.length) return <EmptyState title={t("ws22.pc.custody.40")} hint={t("ws22.pc.custody.41")} />;
   return (
     <FormCard title={initial ? t("ws22.pc.custody.42", { ref: initial.ref }) : canOthers ? t("ws22.pc.custody.20") : t("ws22.pc.custody.43")} subtitle={ownerDirect ? t("ws22.pc.custody.44") : t("ws22.pc.custody.45")}>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div><Label>{t("ws22.pc.custody.46")}</Label><select className={selectCls()} value={unit === "branch" ? school : unit} onChange={(e) => { const v = e.target.value; setHolder([]); if (v === "mt_bus" || v === "mt_school") setUnit(v); else { setUnit("branch"); setSchool(v); } }}>
+      <FormSection title={tl("بيانات العهدة")} desc={tl("الحقول المعلّمة بنجمة مطلوبة")}>
+        <FField label={t("ws22.pc.custody.46")} required error={err["school"]}><select className={selectCls()} value={unit === "branch" ? school : unit} onChange={(e) => { const v = e.target.value; setHolder([]); clr("school"); if (v === "mt_bus" || v === "mt_school") setUnit(v); else { setUnit("branch"); setSchool(v); } }}>
           <optgroup label={t("ws22.pc.custody.47")}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>
           {canOthers && <optgroup label={t("ws22.pc.custody.48")}><option value="mt_bus">{t("ws22.mt.shared.2")}</option><option value="mt_school">{t("ws22.mt.shared.1")}</option></optgroup>}
-        </select></div>
-        {unit !== "branch" && <div><Label>{t("ws22.pc.custody.49")}</Label><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>}
-        {!initial && <CustodyTypeSelect value={ctype} onChange={setCtype} />}
-        <div><Label>{t("ws22.pc.custody.50")}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></div>
-        <div className="sm:col-span-2 lg:col-span-3"><Label>{t("ws22.pc.archive.8")}</Label><Textarea value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={2} /></div>
-        <div><Label>{t("ws22.pc.custody.19")}</Label>
-          <div className="flex flex-wrap gap-2">
-            <select aria-label={tl("طريقة التسوية")} className={selectCls("w-40")} value={dueMode} onChange={(e) => setPeriod(e.target.value as typeof dueMode)}>
+        </select></FField>
+        {unit !== "branch" && <FField label={t("ws22.pc.custody.49")} required><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></FField>}
+        {!initial && <FField label={tl("نوع العهدة")} required error={err["ctype"]} hint={tl("مستدامة: تُعزَّز دوريًا · استثنائية: لغرض محدد")}><select aria-label={tl("نوع العهدة")} className={selectCls()} value={ctype} onChange={(e) => { setCtype(e.target.value); clr("ctype"); }}>
+          <option value="">{tl("— اختر —")}</option><option value="sustainable">{tl("مستدامة")}</option><option value="exceptional">{tl("استثنائية")}</option></select></FField>}
+        <FField label={t("ws22.pc.custody.50")} required error={err["amount"]}><Input inputMode="decimal" dir="ltr" className="text-end" value={amount} onChange={(e) => { setAmount(e.target.value); clr("amount"); }} placeholder="0.00" /></FField>
+        <FField label={t("ws22.pc.archive.8")} required error={err["purpose"]} className="sm:col-span-2"><Textarea value={purpose} onChange={(e) => { setPurpose(e.target.value); clr("purpose"); }} rows={2} /></FField>
+      </FormSection>
+      <FormSection title={tl("المسؤول عن العهدة")} cols={1}>
+        {canOthers ? (
+          <FField group label={unit === "branch" ? t("ws22.pc.custody.52") : unit === "mt_bus" ? t("ws22.pc.custody.53") : t("ws22.pc.custody.54")} required error={err["holder"]}>
+            <PeoplePicker key={unit + school} purpose={unit === "mt_bus" ? "pc_holder_mt_bus" : unit === "mt_school" ? "pc_holder_mt_school" : "pc_holder"} school={unit === "branch" ? school || null : null} org={orgId} value={holder} onChange={(v) => { setHolder(v); clr("holder"); }} single
+              label={unit === "branch" ? t("ws22.pc.custody.52") : unit === "mt_bus" ? t("ws22.pc.custody.53") : t("ws22.pc.custody.54")} compact />
+          </FField>
+        ) : <p className="text-sm text-muted-foreground">{t("ws22.pc.custody.55")}</p>}
+      </FormSection>
+      <FormSection title={tl("التسوية والفروع المستفيدة")}>
+        <FField group label={t("ws22.pc.custody.19")} required error={err["due"]} hint={dueMode !== "date" && due ? `${tl("أول تسوية")}: ${due}` : undefined}>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <select aria-label={tl("طريقة التسوية")} className={selectCls()} value={dueMode} onChange={(e) => setPeriod(e.target.value as typeof dueMode)}>
               <option value="date">{tl("تاريخ محدد")}</option><option value="week">{tl("دوري: أسبوعي")}</option><option value="month">{tl("دوري: شهري")}</option><option value="other">{tl("دوري: مدة أخرى")}</option>
             </select>
-            {dueMode === "date" ? <Input className="w-44" type="date" min={todayRiyadh()} value={due} onChange={(e) => setDue(e.target.value)} />
-              : dueMode === "other" ? <Input className="w-28" aria-label={tl("عدد الأيام")} inputMode="numeric" placeholder={tl("عدد الأيام")} value={days} onChange={(e) => { setDays(e.target.value); setPeriod("other", e.target.value); }} /> : null}
+            {dueMode === "date" ? <Input type="date" aria-label={t("ws22.pc.custody.19")} min={todayRiyadh()} value={due} onChange={(e) => { setDue(e.target.value); clr("due"); }} />
+              : dueMode === "other" ? <Input aria-label={tl("عدد الأيام")} inputMode="numeric" placeholder={tl("عدد الأيام")} value={days} onChange={(e) => { setDays(e.target.value); setPeriod("other", e.target.value); }} /> : null}
           </div>
-          {dueMode !== "date" && due && <p className="mt-1 text-xs text-muted-foreground">{tl("أول تسوية")}: {due}</p>}
-        </div>
+        </FField>
         {me.schools.length > 1 && (
-          <div><Label>{t("ws22.pc.custody.51")}</Label>
-            <div className="flex flex-wrap gap-2 pt-1 text-sm">{me.schools.filter((s) => s.id !== school).map((s) => (
-              <label key={s.id} className="flex items-center gap-1"><input type="checkbox" checked={extra.includes(s.id)} onChange={(e) => setExtra(e.target.checked ? [...extra, s.id] : extra.filter((x) => x !== s.id))} />{s.name}</label>
+          <FField group label={t("ws22.pc.custody.51")}>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-sm">{me.schools.filter((s) => s.id !== school).map((s) => (
+              <label key={s.id} className="flex min-h-8 items-center gap-1.5"><input type="checkbox" checked={extra.includes(s.id)} onChange={(e) => setExtra(e.target.checked ? [...extra, s.id] : extra.filter((x) => x !== s.id))} />{s.name}</label>
             ))}</div>
-          </div>
+          </FField>
         )}
+      </FormSection>
+      <div className="grid grid-cols-2 gap-2 rounded-xl border border-primary/30 bg-primary/5 p-3" data-testid="custody-summary">
+        <div><div className="text-xs text-muted-foreground">{tl("نوع العهدة")}</div><div className="mt-0.5 font-bold">{initial ? CTYPE()[String(initial.custody_type ?? "")] ?? tl("غير محدد") : ctype ? CTYPE()[ctype] : "—"}</div></div>
+        <div><div className="text-xs text-muted-foreground">{tl("قيمة العهدة")}</div><div className="mt-0.5 text-lg font-bold tabular-nums text-primary">{sar(Number(amount) || 0)}</div></div>
       </div>
-      {canOthers ? (
-        <PeoplePicker key={unit + school} purpose={unit === "mt_bus" ? "pc_holder_mt_bus" : unit === "mt_school" ? "pc_holder_mt_school" : "pc_holder"} school={unit === "branch" ? school || null : null} org={orgId} value={holder} onChange={setHolder} single
-          label={unit === "branch" ? t("ws22.pc.custody.52") : unit === "mt_bus" ? t("ws22.pc.custody.53") : t("ws22.pc.custody.54")} compact />
-      ) : <p className="text-sm text-muted-foreground">{t("ws22.pc.custody.55")}</p>}
       <FormActions>
         {ownerDirect ? <Button disabled={busy} onClick={() => void saveApprove()}>{t("ws22.pc.custody.56")}</Button>
           : <Button disabled={busy} onClick={() => void save(true)}>{t("ws22.pc.custody.57")}</Button>}

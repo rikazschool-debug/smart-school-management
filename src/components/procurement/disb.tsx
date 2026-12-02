@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { ask, askText } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
-import { BackLink, DateRange, DetailHeader, Field, FormCard, Panel, SearchBox, Toolbar, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
+import { BackLink, DateRange, DetailHeader, FField, Field, FormCard, FormSection, Panel, SearchBox, Toolbar, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
 import { fmt, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { tl } from "@/i18n";
@@ -40,38 +40,51 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
   const total = Math.round(lines.reduce((a, l) => a + num(l.amount), 0) * 100) / 100;
   const [f1, f2] = fieldNames(kind);
   const up = (i: number, k: keyof Line, v: string) => setLines((ls) => ls.map((l, j) => (j === i ? { ...l, [k]: v } : l)));
+  // Errors sit beside their fields and the typed values stay; the server still validates the request.
+  const [err, setErr] = useState<Record<string, string>>({});
+  const clr = (k: string) => setErr((e) => { if (!e[k]) return e; const n = { ...e }; delete n[k]; return n; });
+  const filled = lines.filter((l) => num(l.amount) > 0).length;
   async function submit() {
-    if (busy) return; setBusy(true);
+    if (busy) return;
+    const e: Record<string, string> = {};
+    if (!kind) e["kind"] = tl("اختر نوع الطلب");
+    if (!target) e["target"] = tl("اختر الجهة");
+    if (target === "branch" && !school) e["school"] = tl("اختر الفرع");
+    lines.forEach((l, i) => { if (!(num(l.amount) > 0)) e[`amount${i}`] = tl("أدخل مبلغ البند"); });
+    setErr(e);
+    if (Object.keys(e).length) { toast.error(tl("راجع الحقول المحددة بالأحمر")); return; }
+    setBusy(true);
     const { data, error } = await db.rpc("pc_disb_save", { _org: orgId, _d: { kind, target, school_id: target === "branch" ? school : null, lines: lines.map((l) => ({ ...l, amount: num(l.amount) })) }, _key: key.current });
     setBusy(false);
     if (error) toast.error(arabicError(error)); else { toast.success(tl("قُدّم الطلب وحالته «جارية»")); onDone(data as string); }
   }
   return (
     <FormCard title={tl("طلب احتياج جديد")} subtitle={tl("يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام في «طلبات الصرف».")} wide>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className={sel} value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("— اختر —")}</option>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
-        <Field label={tl("الجهة")}><select aria-label={tl("الجهة")} className={sel} value={target} onChange={(e) => setTarget(e.target.value)}><option value="">{tl("— اختر —")}</option><option value="branch">{tl("الفروع")}</option><option value="owner">{tl("المالك")}</option></select></Field>
-        {target === "branch" && <Field label={tl("الفرع")} className="sm:col-start-2"><select aria-label={tl("الفرع")} className={sel} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">{tl("— اختر الفرع —")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
-      </div>
-      <div className="mt-4 space-y-3">
+      <FormSection title={tl("بيانات الطلب")} cols={3} desc={tl("الحقول المعلّمة بنجمة مطلوبة")}>
+        <FField label={tl("نوع الطلب")} required error={err["kind"]}><select aria-label={tl("نوع الطلب")} className={sel} value={kind} onChange={(e) => { setKind(e.target.value); clr("kind"); }}><option value="">{tl("— اختر —")}</option>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></FField>
+        <FField label={tl("الجهة")} required error={err["target"]}><select aria-label={tl("الجهة")} className={sel} value={target} onChange={(e) => { setTarget(e.target.value); clr("target"); }}><option value="">{tl("— اختر —")}</option><option value="branch">{tl("الفروع")}</option><option value="owner">{tl("المالك")}</option></select></FField>
+        {target === "branch" && <FField label={tl("الفرع")} required error={err["school"]}><select aria-label={tl("الفرع")} className={sel} value={school} onChange={(e) => { setSchool(e.target.value); clr("school"); }}><option value="">{tl("— اختر الفرع —")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></FField>}
+      </FormSection>
+      <FormSection title={tl("بنود الطلب")} cols={1} aside={<span className="rounded-full bg-background px-2 py-0.5 tabular-nums text-muted-foreground">{lines.length} {tl("بند")}</span>}>
         {lines.map((l, i) => (
-          <fieldset key={i} className="rounded-xl border p-3">
-            <legend className="px-1 text-sm font-semibold">{tl("البند")} {i + 1}</legend>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              <Field label={f1!}><Input aria-label={`${f1} ${i + 1}`} dir="ltr" value={l.payee} onChange={(e) => up(i, "payee", e.target.value)} /></Field>
-              <Field label={f2!}><Input aria-label={`${f2} ${i + 1}`} dir="ltr" value={l.ref_no} onChange={(e) => up(i, "ref_no", e.target.value)} /></Field>
-              <Field label={tl("المبلغ")}><Input aria-label={`${tl("المبلغ")} ${i + 1}`} inputMode="decimal" dir="ltr" value={l.amount} onChange={(e) => up(i, "amount", e.target.value)} /></Field>
-              <Field label={tl("الوصف")}><Input aria-label={`${tl("الوصف")} ${i + 1}`} value={l.description} onChange={(e) => up(i, "description", e.target.value)} /></Field>
-              <Field label={tl("تاريخ الاستحقاق")}><Input aria-label={`${tl("تاريخ الاستحقاق")} ${i + 1}`} type="date" value={l.due_date} onChange={(e) => up(i, "due_date", e.target.value)} /></Field>
+          <fieldset key={i} className="min-w-0 rounded-xl border bg-card p-3">
+            <legend className="flex items-center gap-2 px-1 text-sm font-semibold">{tl("البند")} {i + 1}<span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums" data-testid={`disb-line-${i + 1}`}>{sar(num(l.amount))}</span></legend>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <FField label={tl("الوصف")} className="sm:col-span-2 lg:col-span-2"><Input aria-label={`${tl("الوصف")} ${i + 1}`} value={l.description} onChange={(e) => up(i, "description", e.target.value)} /></FField>
+              <FField label={tl("المبلغ")} required error={err[`amount${i}`]}><Input aria-label={`${tl("المبلغ")} ${i + 1}`} inputMode="decimal" dir="ltr" className="text-end" placeholder="0.00" value={l.amount} onChange={(e) => { up(i, "amount", e.target.value); clr(`amount${i}`); }} /></FField>
+              <FField label={f1!}><Input aria-label={`${f1} ${i + 1}`} dir="ltr" className="text-end" value={l.payee} onChange={(e) => up(i, "payee", e.target.value)} /></FField>
+              <FField label={f2!}><Input aria-label={`${f2} ${i + 1}`} dir="ltr" className="text-end" value={l.ref_no} onChange={(e) => up(i, "ref_no", e.target.value)} /></FField>
+              <FField label={tl("تاريخ الاستحقاق")}><Input aria-label={`${tl("تاريخ الاستحقاق")} ${i + 1}`} type="date" value={l.due_date} onChange={(e) => up(i, "due_date", e.target.value)} /></FField>
             </div>
-            {lines.length > 1 && <Button size="sm" variant="ghost" className="mt-2 text-destructive" onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}><Trash2 className="size-4" />{tl("إزالة البند")}</Button>}
+            {lines.length > 1 && <Button size="sm" variant="ghost" className="mt-2 text-destructive" onClick={() => { setLines((ls) => ls.filter((_, j) => j !== i)); setErr({}); }}><Trash2 className="size-4" />{tl("إزالة البند")}</Button>}
           </fieldset>
         ))}
-        <Button variant="outline" onClick={() => setLines((ls) => [...ls, blank()])}><Plus className="size-4" />{tl("إضافة بند آخر")}</Button>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-t pt-4">
-        <p className="text-base font-bold">{tl("إجمالي الطلب")}: <span className="tabular-nums" data-testid="disb-total">{sar(total)}</span></p>
-        <div className="ms-auto flex gap-2"><Button disabled={busy} onClick={() => void submit()}>{tl("تقديم الطلب")}</Button><Button variant="outline" onClick={onCancel}>{tl("إلغاء")}</Button></div>
+        <div><Button variant="outline" onClick={() => setLines((ls) => [...ls, blank()])}><Plus className="size-4" />{tl("إضافة بند آخر")}</Button></div>
+      </FormSection>
+      {/* the total follows every add / edit / removal of a line */}
+      <div className="sticky bottom-2 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-primary/40 bg-card p-3 shadow-md sm:flex sm:flex-wrap">
+        <div className="min-w-0"><div className="text-xs text-muted-foreground">{tl("إجمالي الطلب")} · {filled} {tl("من")} {lines.length} {tl("بند بمبلغ")}</div><div className="text-xl font-bold tabular-nums text-primary" aria-live="polite" data-testid="disb-total">{sar(total)}</div></div>
+        <div className="flex flex-wrap justify-end gap-2 sm:ms-auto"><Button disabled={busy} onClick={() => void submit()}>{tl("تقديم الطلب")}</Button><Button variant="outline" onClick={onCancel}>{tl("إلغاء")}</Button></div>
       </div>
     </FormCard>
   );

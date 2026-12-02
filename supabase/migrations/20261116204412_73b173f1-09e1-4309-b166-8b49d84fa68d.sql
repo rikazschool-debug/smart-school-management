@@ -30,7 +30,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
     jsonb_build_object('code','o4','label','التقويم أثناء الدرس'),jsonb_build_object('code','o5','label','مراعاة الفروق الفردية'),jsonb_build_object('code','o6','label','توظيف مصادر التعلم'))))),
   jsonb_build_object('title','التغذية الراجعة والتوصيات','fields',jsonb_build_array(jsonb_build_object('key','strengths','label','نقاط القوة الملاحظة','type','textarea'),jsonb_build_object('key','feedback','label','التغذية الراجعة','type','textarea','required',true),jsonb_build_object('key','feedback_at','label','وقت تقديم التغذية الراجعة','type','datetime','required',true),jsonb_build_object('key','recs','label','التوصيات','type','recs','required',true,'help','لكل توصية موعد متابعة')))))::text,
  '{"create":"المشرف المسند إليه المعلم","review":"المعلم يطّلع ويعقّب","approve":"المدير يعتمد التقرير أو يعيده","view":"المعلم والمدير والمالك","export":"المشرف والمدير"}',
- 'لا درجة ولا مجموع؛ الوقت المجدول و��لفعلي منفصلان؛ لكل توصية موعد متابعة؛ اطلاع المعلم لا يعني الاعتماد','تقرير زيارة وصفي'),
+ 'لا درجة ولا مجموع؛ الوقت المجدول والفعلي منفصلان؛ لكل توصية موعد متابعة؛ اطلاع المعلم لا يعني الاعتماد','تقرير زيارة وصفي'),
 ('teacher_ack','اطلاع المعلم وتعقيبه','تسجيل اطلاع المعلم على السجل وتعقيبه دون أن يعني ذلك موافقة','ack',false,
  '{"embedded":true,"create":[],"approve":"none","sections":[{"title":"الاطلاع","fields":[{"key":"ack","label":"اطلعت","type":"text"},{"key":"comment","label":"التعقيب","type":"textarea"}]}]}',
  '{"create":"المعلم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
@@ -61,7 +61,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يعتمد المدير برنامجًا أنشأه؛ الحضور يُسجَّل مرة واحدة في المصدر المشترك','برنامج معتمد'),
 ('program_eval','تقييم البرنامج التدريبي','رأي المشارك في البرنامج دون درجة إجمالية','program_eval',false,
  '{"create":["supervisor","principal","teacher"],"approve":"none","sections":[
-  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"q1","label":"ارتباط المحتوى باحتياجي","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"قابلية التطبيق في الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q3","label":"كفاية الوقت","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
+  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"q1","label":"ارتباط المحتوى باحتياجي","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"قابلية التطبيق في الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q3","label":"كفاية الو��ت","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
  '{"create":"المشاركون","approve":"لا يوجد","view":"المشرف والمدير"}',
  'لا ينتج رقمًا إجماليًا','آراء المشاركين'),
 ('trainer_eval','تقييم المدرب','رأي في أداء مقدم البرنامج منفصل عن تقييم البرنامج','trainer_eval',false,

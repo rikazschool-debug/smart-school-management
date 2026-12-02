@@ -171,7 +171,7 @@ end $$;
 
 create or replace function public.hr_hs_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _hr_hs_any(_org,'view') then raise exception 'غير مص��ح'; end if;
+  if not _hr_hs_any(_org,'view') then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'name',p.name,'kind',p.kind,'address',p.address,'notes',p.notes,'active',p.active,'school_id',p.school_id,'school',(select name from schools where id=p.school_id),
       'can_manage',_hr_hs_ok(p.school_id,'manage'),
       'units',(select coalesce(jsonb_agg(jsonb_build_object('id',u.id,'label',u.label,'capacity',u.capacity,'active',u.active,

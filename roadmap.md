@@ -1,3 +1,10 @@
+# Dec 2 — procurement forms, previous-balance details, per-child fees (test only)
+- [x] Procurement forms regrouped (custody, top-up, purchases sheet, custody invoice, supplier, payment request, custody requests) — browser 14/14 desktop + 390px (supplier saved, custody saved+approved, top-up executed, custody edit saved)
+- [x] Previous-balance side panel from the accounting card and the student row (sf_previous_detail) — sum equals the clicked amount
+- [x] Guardian «الحسابات المالية» page + children in the side menu; per-child fees, previous balance, receipts (sf_family_previous)
+- [x] Server 14/14 before, 16/16 after the 400 payment; browser 13/13 before, 14/14 after; fixtures removed
+- [ ] Not exercised in the browser (needs nothing from the user; optional follow-up): saving an invoice from the purchases sheet and submitting a payment request to the end, a previous credit balance, English display of the new texts
+
 # Prompt 6 — central management of Maqsam & WATI (test only)
 - [x] Review current links (settings, keys, functions, event receivers, screens) before changing
 - [x] «الخدمات المتصلة» cards: configured vs verified, last test + date, last error; «إدارة التكامل» opens the existing settings

@@ -89,6 +89,7 @@ export type NavKey =
   | "admissions"
   | "visits"
   | "family_visits"
+  | "family_finance"
   | "health"
   | "events"
   | "evaluation"
@@ -192,7 +193,7 @@ const NAV_BY_ROLE_RAW: Record<Role, NavKey[]> = {
   dept_head: ["home", "teachers", "courses", "classrooms", "homework", "schedule", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits"],
   supervisor: ["home", "teachers", "courses", "classrooms", "homework", "schedule", "visits", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits", "collaboration"],
   teacher: ["home", "classrooms", "virtual", "homework", "schedule", "attendance", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits", "collaboration"],
-  guardian: ["home", "classrooms", "homework", "schedule", "evaluation", "pickup", "communication", "notifications", "family_visits", "events", "family_requests"],
+  guardian: ["home", "classrooms", "homework", "schedule", "evaluation", "pickup", "communication", "notifications", "family_visits", "events", "family_finance", "family_requests"],
   student: ["home", "classrooms", "virtual", "homework", "schedule", "pickup", "communication", "notifications", "events"],
   counselor: ["home", "attendance", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits"],
   nurse: ["home", "health", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits"],
@@ -220,6 +221,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   org_docs: "الوثائق والعقود",
   school_map: "الخريطة المدرسية",
   family_visits: "الزيارات",
+  family_finance: "الحسابات المالية",
   events: "الفعاليات",
   hr_training: "التدريب والتطوير",
   home: "لوحة التحكم المركزية", academic: "الإعداد الأكاديمي", teachers: "الكادر التعليمي", courses: "المقررات والتكليفات", students: "الطلاب والتسكين", guardians: "أولياء الأمور", tags: "الوسوم", chat_settings: "ضبط المحادثات",

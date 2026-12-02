@@ -112,7 +112,7 @@ begin
     end if;
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;
     if x->>'type'='date' and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'الحقل «%» يقبل تاريخًا', x->>'label'; end if;
-    if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير مسموحة في «%»', x->>'label'; end if;
+    if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير مسموحة ف�� «%»', x->>'label'; end if;
     if x->>'type' in ('text','longtext') and not _pc_safe(v) then raise exception 'لا تُقبل الرموز أو الصيغ في «%»', x->>'label'; end if;
     if x->>'type'='file' and (v !~ '^[0-9a-f-]{36}$' or not exists(select 1 from files f where f.id=v::uuid and f.source_type='pc' and f.category='expense' and f.source_id=_expense)) then
       raise exception 'ارفع ملف «%» ضمن مرفقات المصروف ثم اختره', x->>'label'; end if;
@@ -386,7 +386,7 @@ begin
       perform _pc_log(r.org_id, 'custody', c.id, 'settle_request', jsonb_build_object('status', c.status), jsonb_build_object('status','settling','request', r.id), null);
     elsif r.kind = 'transfer' then
       select * into b from _pc_bal(c.id);
-      if b.pending > 0 then raise exception 'لا تُنقل العهدة وعليها مص��وفات قيد المراجعة'; end if;
+      if b.pending > 0 then raise exception 'لا تُنقل العهدة وعليها مصروفات قيد المراجعة'; end if;
       if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;
     elsif r.kind = 'topup' and c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة';
     end if;
@@ -527,7 +527,7 @@ begin
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, file_id, doc_date, note, actor, idem_key)
     values (c.org_id, c.id, 'return', -_amount, _pc_ref(c.org_id, 'move', 'MV'), _method, _file, _doc_date, coalesce(nullif(btrim(coalesce(_note,'')),''), 'إعادة المتبقي للإدارة'), me, _key) returning id into mid;
   perform _pc_log(c.org_id, 'custody', c.id, 'return_cash', null, jsonb_build_object('move', mid, 'amount', _amount), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'استُلم المبلغ المعاد من عهدتك', c.ref || ' — ' || _amount || ' ريال', 'pc-ret:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'استُلم المبلغ المعاد من عهدتك', c.ref || ' ��� ' || _amount || ' ريال', 'pc-ret:' || mid);
   return mid;
 end $$;
 

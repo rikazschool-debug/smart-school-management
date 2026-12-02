@@ -76,7 +76,7 @@ function SessionList({ rows, onAttendance }: { rows: Row[]; onAttendance: (s: Ro
               {s.cancel_reason && <p className="text-xs text-destructive">{tr("سبب الإلغاء: {r}", { r: s.cancel_reason })}</p>}
             </div>
             <Pill tone={tone as "ok"}>{label}</Pill>
-            {open && s.my_role === "host" && <Button size="sm" onClick={() => void start(s)}><Radio className="size-4" />{s.live_status === "live" ? tl("العودة للغرفة") : tl("بدء الجلسة")}</Button>}
+            {open && s.my_role === "host" && <Button size="sm" onClick={() => void start(s)}><Radio className="size-4" />{s.live_status === "live" ? tl("العودة ��لغرفة") : tl("بدء الجلسة")}</Button>}
             {open && s.my_role === "member" && (s.live_status === "live"
               ? <Button size="sm" asChild><Link to="/app/virtual-classes/room/$id" params={{ id: s.id }}><Radio className="size-4" />{tl("انضمام")}</Link></Button>
               : <span className="text-xs text-muted-foreground">{tl("بانتظار بدء المعلم")}</span>)}

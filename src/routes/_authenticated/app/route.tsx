@@ -22,6 +22,7 @@ import { WorkspaceYearContent, WorkspaceYearSelect, workspaceYearPage } from "@/
 import { Sanad } from "@/components/sanad";
 import { usePcMe } from "@/components/procurement/shared";
 import { SfNav } from "@/components/student-finance/sf-nav";
+import { FamilyFinanceNav } from "@/components/student-finance/family-nav";
 import { type SfView } from "@/components/student-finance/finance-shell";
 import { canFleet, hasKind, useMtMe } from "@/components/maintenance/shared";
 import { useSchoolPerms } from "@/lib/school-perms";
@@ -121,6 +122,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   hr_training: { to: "/app/hr/training", label: "التدريب والتطوير", icon: GraduationCap },
   visits: { to: "/app/visits", label: "الزيارات الصفية", icon: ClipboardList },
   family_visits: { to: "/app/family-visits", label: "الزيارات", icon: CalendarDays },
+  family_finance: { to: "/app/family-finance", label: "الحسابات المالية", icon: Wallet },
   health: { to: "/app/health", label: "الصحة المدرسية", icon: HeartPulse },
   events: { to: "/app/events", label: "الأنشطة والفعاليات", icon: PartyPopper },
   evaluation: { to: "/app/evaluation", label: "نظام التقييم الشامل", icon: Award },
@@ -189,6 +191,7 @@ function Shell() {
   useEffect(() => { setOpenGroup(null); }, [path]);
   const supTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["tab"] ?? "") });
   const sfView = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["v"] ?? "") });
+  const famChild = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["c"] ?? "") });
   const evTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["tab"] ?? "summary") });
   const ownerInSchool = useOwnerInSchool();
   const myAvatar = useMyAvatar(active?.schoolId ?? null, user.id);
@@ -316,7 +319,7 @@ function Shell() {
           const content = <div className="space-y-0.5">
               {g.keys.map((k) => {
                 const n = NAV[k];
-                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance"].includes(k) ||
+                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance"].includes(k) ||
                   (k === "evaluation" && evStaff) || (k === "support" && inSupport && !platformHelp && (active.role === "platform_admin" || !!sCaps.data)) ||
                   (k === "calls" && (mqSecs.length > 0 || !!mqCaps.data?.owner)) || (k === "classrooms" && path.startsWith("/app/classrooms/section/")) ||
                   (k === "events" && !["guardian", "student"].includes(active.role));
@@ -334,6 +337,7 @@ function Shell() {
                 const submenu = <>
                   {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
+                  {k === "family_finance" && <FamilyFinanceNav current={path.startsWith("/app/family-finance") ? famChild || null : undefined} onPick={() => setOpen(false)} />}
                   {k === "procurement" && (
                     <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {PC_SUB.filter(([t]) => (pcNeedsOnly ? t === "needs" : t !== "settings" || owner || pc.data?.caps.settings === "org")).map(([t, label]) => (
@@ -393,8 +397,9 @@ function Shell() {
                   )}
                   </>;
                 // finance section: both entries stay visible; each one unfolds its own sub-menu only while it is open
-                const fin = k === "finance" || (k === "procurement" && owner);
-                const unfold = !fin || path.startsWith(k === "finance" ? "/app/finance" : "/app/procurement");
+                // guardian «الحسابات المالية» keeps its own entry and always lists the children under it
+                const fin = k === "finance" || (k === "procurement" && owner) || k === "family_finance";
+                const unfold = !fin || k === "family_finance" || path.startsWith(k === "finance" ? "/app/finance" : "/app/procurement");
                 return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{fin && link}{unfold && submenu}</div> : link}</Fragment>;
               })}
             </div>;

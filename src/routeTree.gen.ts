@@ -40,6 +40,7 @@ import { Route as AuthenticatedAppCommunicationRouteImport } from './routes/_aut
 import { Route as AuthenticatedAppCoursesRouteImport } from './routes/_authenticated/app/courses'
 import { Route as AuthenticatedAppEvaluationRouteImport } from './routes/_authenticated/app/evaluation'
 import { Route as AuthenticatedAppEventsRouteImport } from './routes/_authenticated/app/events'
+import { Route as AuthenticatedAppFamilyFinanceRouteImport } from './routes/_authenticated/app/family-finance'
 import { Route as AuthenticatedAppFamilyRequestsRouteImport } from './routes/_authenticated/app/family-requests'
 import { Route as AuthenticatedAppFamilyVisitsRouteImport } from './routes/_authenticated/app/family-visits'
 import { Route as AuthenticatedAppFinanceRouteImport } from './routes/_authenticated/app/finance'
@@ -304,6 +305,12 @@ const AuthenticatedAppEventsRoute = AuthenticatedAppEventsRouteImport.update({
   path: '/events',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppFamilyFinanceRoute =
+  AuthenticatedAppFamilyFinanceRouteImport.update({
+    id: '/family-finance',
+    path: '/family-finance',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppFamilyRequestsRoute =
   AuthenticatedAppFamilyRequestsRouteImport.update({
     id: '/family-requests',
@@ -875,6 +882,7 @@ export interface FileRoutesByFullPath {
   '/app/courses': typeof AuthenticatedAppCoursesRoute
   '/app/evaluation': typeof AuthenticatedAppEvaluationRoute
   '/app/events': typeof AuthenticatedAppEventsRoute
+  '/app/family-finance': typeof AuthenticatedAppFamilyFinanceRoute
   '/app/family-requests': typeof AuthenticatedAppFamilyRequestsRoute
   '/app/family-visits': typeof AuthenticatedAppFamilyVisitsRoute
   '/app/finance': typeof AuthenticatedAppFinanceRoute
@@ -1000,6 +1008,7 @@ export interface FileRoutesByTo {
   '/app/courses': typeof AuthenticatedAppCoursesRoute
   '/app/evaluation': typeof AuthenticatedAppEvaluationRoute
   '/app/events': typeof AuthenticatedAppEventsRoute
+  '/app/family-finance': typeof AuthenticatedAppFamilyFinanceRoute
   '/app/family-requests': typeof AuthenticatedAppFamilyRequestsRoute
   '/app/family-visits': typeof AuthenticatedAppFamilyVisitsRoute
   '/app/finance': typeof AuthenticatedAppFinanceRoute
@@ -1128,6 +1137,7 @@ export interface FileRoutesById {
   '/_authenticated/app/courses': typeof AuthenticatedAppCoursesRoute
   '/_authenticated/app/evaluation': typeof AuthenticatedAppEvaluationRoute
   '/_authenticated/app/events': typeof AuthenticatedAppEventsRoute
+  '/_authenticated/app/family-finance': typeof AuthenticatedAppFamilyFinanceRoute
   '/_authenticated/app/family-requests': typeof AuthenticatedAppFamilyRequestsRoute
   '/_authenticated/app/family-visits': typeof AuthenticatedAppFamilyVisitsRoute
   '/_authenticated/app/finance': typeof AuthenticatedAppFinanceRoute
@@ -1256,6 +1266,7 @@ export interface FileRouteTypes {
     | '/app/courses'
     | '/app/evaluation'
     | '/app/events'
+    | '/app/family-finance'
     | '/app/family-requests'
     | '/app/family-visits'
     | '/app/finance'
@@ -1381,6 +1392,7 @@ export interface FileRouteTypes {
     | '/app/courses'
     | '/app/evaluation'
     | '/app/events'
+    | '/app/family-finance'
     | '/app/family-requests'
     | '/app/family-visits'
     | '/app/finance'
@@ -1508,6 +1520,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/courses'
     | '/_authenticated/app/evaluation'
     | '/_authenticated/app/events'
+    | '/_authenticated/app/family-finance'
     | '/_authenticated/app/family-requests'
     | '/_authenticated/app/family-visits'
     | '/_authenticated/app/finance'
@@ -1850,6 +1863,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/app/events'
       preLoaderRoute: typeof AuthenticatedAppEventsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-finance': {
+      id: '/_authenticated/app/family-finance'
+      path: '/family-finance'
+      fullPath: '/app/family-finance'
+      preLoaderRoute: typeof AuthenticatedAppFamilyFinanceRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/family-requests': {
@@ -2532,6 +2552,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppCoursesRoute: typeof AuthenticatedAppCoursesRoute
   AuthenticatedAppEvaluationRoute: typeof AuthenticatedAppEvaluationRoute
   AuthenticatedAppEventsRoute: typeof AuthenticatedAppEventsRoute
+  AuthenticatedAppFamilyFinanceRoute: typeof AuthenticatedAppFamilyFinanceRoute
   AuthenticatedAppFamilyRequestsRoute: typeof AuthenticatedAppFamilyRequestsRoute
   AuthenticatedAppFamilyVisitsRoute: typeof AuthenticatedAppFamilyVisitsRoute
   AuthenticatedAppFinanceRoute: typeof AuthenticatedAppFinanceRoute
@@ -2635,6 +2656,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppCoursesRoute: AuthenticatedAppCoursesRoute,
   AuthenticatedAppEvaluationRoute: AuthenticatedAppEvaluationRoute,
   AuthenticatedAppEventsRoute: AuthenticatedAppEventsRoute,
+  AuthenticatedAppFamilyFinanceRoute: AuthenticatedAppFamilyFinanceRoute,
   AuthenticatedAppFamilyRequestsRoute: AuthenticatedAppFamilyRequestsRoute,
   AuthenticatedAppFamilyVisitsRoute: AuthenticatedAppFamilyVisitsRoute,
   AuthenticatedAppFinanceRoute: AuthenticatedAppFinanceRoute,

@@ -20,7 +20,7 @@ import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx } from "@/lib/export";
 import { E_STATUS, TONE, calcLine, day, num, sar, todayRiyadh, usePcForms, type PcMe, type Row } from "@/components/procurement/shared";
 import { LogList, useInvalidate } from "@/components/procurement/custody";
-import { BackLink, DateRange, DetailHeader, Field, FormActions, FormCard, Pager, Panel, SearchBox, TD, TDN, TFOOT, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
+import { BackLink, DateRange, DetailHeader, FField, Field, FormActions, FormCard, FormSection, Pager, Panel, SearchBox, TD, TDN, TFOOT, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
 import { useMyNeeds } from "@/components/procurement/needs";
 import { useT } from "@/i18n";
 
@@ -142,7 +142,15 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
   const preview = useMemo(() => lines.map((l) => calcLine(Number(l.amount) || 0, tax && l.taxable, rate, incl)), [lines, tax, rate, incl]);
   const tot = preview.reduce((a, p) => ({ net: num(a.net + p.net), vat: num(a.vat + p.vat), total: num(a.total + p.total) }), { net: 0, vat: 0, total: 0 });
   const set = (k: keyof typeof d, v: string) => setD({ ...d, [k]: v });
+  // Errors sit beside their fields and the typed values stay; the server still validates and computes the saved totals.
+  const [err, setErr] = useState<Record<string, string>>({});
+  const clr = (k: string) => setErr((e) => { if (!e[k]) return e; const n = { ...e }; delete n[k]; return n; });
   async function save() {
+    const e: Record<string, string> = {};
+    if (!own && !custody) e["custody"] = tl("اختر العهدة التي يُخصم منها");
+    if (!lines.some((l) => Number(l.amount) > 0)) e["lines"] = tl("أدخل مبلغ بند واحد على الأقل");
+    setErr(e);
+    if (Object.keys(e).length) { toast.error(tl("راجع الحقول المحددة بالأحمر")); return; }
     setBusy(true);
     const body = { ...d, own_funds: own, custody_id: own ? null : custody, school_id: own ? school : null, benefit_school_id: ben || null, corrects_id: corrects?.id ?? initial?.corrects_id ?? null,
       tax_invoice: tax, vat_inclusive: incl, category_id: d.category_id || null, custom: answers, purchase_request_id: pr || null, lines: lines.map((l) => ({ description: l.description, amount: Number(l.amount), taxable: l.taxable, need_line_id: need ? l.need_line_id || null : null, qty: need && l.qty ? Number(l.qty) : null })) };
@@ -156,7 +164,7 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
   const H = (k: string) => { const h = core.find((x) => x.key === k)?.help; return h ? <p className="mt-0.5 text-xs text-muted-foreground">{h}</p> : null; };
   const blocks: Record<string, React.ReactNode> = {
     purchase_date: <div key="purchase_date"><Label>{L("purchase_date", t("ws22.pc.expense.3"))}</Label><Input type="date" max={todayRiyadh()} value={d.purchase_date} onChange={(e) => set("purchase_date", e.target.value)} />{H("purchase_date")}</div>,
-    supplier: <div key="supplier"><Label htmlFor="pc-supplier">{L("supplier", t("ws22.pc.expensegrid.16"))}</Label><SupplierPick orgId={orgId} value={d.supplier_id} keep={d.supplier_id && !initial?.supplier_id ? null : initial?.supplier_id ? { id: initial.supplier_id, name: initial.supplier, vat_no: initial.supplier_vat ?? null } : null} onChange={(x) => setD({ ...d, supplier_id: x?.id ?? "", supplier: x?.name ?? "" })} />{!d.supplier_id && d.supplier ? <p className="mt-1 text-xs text-muted-foreground">{tl("المورد المسجّل سابقًا")}: {d.supplier}</p> : null}{H("supplier")}</div>,
+    supplier: <div key="supplier" className="sm:col-span-2"><Label htmlFor="pc-supplier">{L("supplier", t("ws22.pc.expensegrid.16"))}</Label><SupplierPick orgId={orgId} value={d.supplier_id} keep={d.supplier_id && !initial?.supplier_id ? null : initial?.supplier_id ? { id: initial.supplier_id, name: initial.supplier, vat_no: initial.supplier_vat ?? null } : null} onChange={(x) => setD({ ...d, supplier_id: x?.id ?? "", supplier: x?.name ?? "" })} />{!d.supplier_id && d.supplier ? <p className="mt-1 text-xs text-muted-foreground">{tl("المورد المسجّل سابقًا")}: {d.supplier}</p> : null}{H("supplier")}</div>,
     description: <div key="description" className="sm:col-span-2"><Label htmlFor="pc-desc">{L("description", t("ws22.pc.custody.81"))}</Label><Input id="pc-desc" value={d.description} onChange={(e) => set("description", e.target.value)} />{H("description")}</div>,
     tax: <div key="tax" className="sm:col-span-2 space-y-2">
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={tax} onChange={(e) => setTax(e.target.checked)} /> {L("tax", t("ws22.pc.expense.19"))} {t("ws22.pc.expense.20")} {rate}%)</label>{H("tax")}
@@ -174,43 +182,66 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
     lines: <div key="lines" className="space-y-2 sm:col-span-2">
       <Label>{L("lines", t("ws22.pc.expense.30"))}</Label>{H("lines")}
       {lines.map((l, i) => (
-        <div key={i} className="flex flex-wrap items-center gap-2">
+        <div key={i} className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-2">
           <Input className="min-w-40 flex-1" placeholder={t("ws22.pc.expense.31")} value={l.description} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, description: e.target.value } : x)))} />
           {need && <select aria-label={t("ws22.pc.expense.32", { p: i + 1 })} className={selectCls("w-full sm:w-48")} value={l.need_line_id ?? ""} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, need_line_id: e.target.value } : x)))}>
             <option value="">{t("ws22.pc.expense.33")}</option>{(need.lines as Row[]).map((n) => <option key={n.id} value={n.id}>{t("ws22.pc.expense.34", { description: n.description, remaining: Number(n.remaining) })}</option>)}</select>}
           {need && l.need_line_id && <Input aria-label={t("ws22.pc.expense.35", { p: i + 1 })} className="w-20" inputMode="decimal" placeholder={t("ws22.pc.expense.36")} value={l.qty ?? ""} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, qty: e.target.value } : x)))} />}
-          <Input className="w-28" inputMode="decimal" placeholder={t("ws22.pc.archive.3")} value={l.amount} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x)))} />
+          <Input className="w-28 text-end" dir="ltr" inputMode="decimal" aria-label={`${t("ws22.pc.archive.3")} ${i + 1}`} placeholder={t("ws22.pc.archive.3")} value={l.amount} onChange={(e) => { setLines(lines.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x))); clr("lines"); }} />
           {tax && <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={l.taxable} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, taxable: e.target.checked } : x)))} /> {t("ws22.pc.expense.37")}</label>}
           <span className="w-40 text-xs tabular-nums text-muted-foreground">{tax ? t("ws22.pc.expense.38", { vat: sar(preview[i]!.vat) }) : ""}{sar(preview[i]!.total)}</span>
           {lines.length > 1 && <Button size="icon" variant="ghost" aria-label={t("ws22.mt.needpanel.19")} onClick={() => setLines(lines.filter((_, j) => j !== i))}><Trash2 className="size-4" /></Button>}
         </div>
       ))}
       {lines.length < 50 && <Button size="sm" variant="outline" onClick={() => setLines([...lines, { description: "", amount: "", taxable: true }])}><Plus className="size-4" />{t("ws22.mt.needpanel.20")}</Button>}
-      <p className="rounded-lg bg-muted/50 p-2 text-sm tabular-nums">{t("ws22.pc.expense.5")} {sar(tot.net)} {t("ws22.pc.expensegrid.31")} {sar(tot.vat)} · <b>{t("ws22.pc.expense.39", { total: sar(tot.total) })}</b> <span className="text-xs text-muted-foreground">{t("ws22.pc.expense.40")}</span></p>
+      {err["lines"] && <p role="alert" className="text-xs font-medium text-destructive">{err["lines"]}</p>}
+      <div className="grid gap-2 sm:grid-cols-3" data-testid="expense-totals" aria-live="polite">
+        <div className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{tl("المبلغ قبل الضريبة")}</div><div className="mt-1 font-bold tabular-nums">{sar(tot.net)}</div></div>
+        <div className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{tl("ضريبة القيمة المضافة")}</div><div className="mt-1 font-bold tabular-nums">{sar(tot.vat)}</div></div>
+        <div className="rounded-xl border border-primary/40 bg-primary/5 p-3"><div className="text-xs text-muted-foreground">{tl("الإجمالي")}</div><div className="mt-1 text-lg font-bold tabular-nums text-primary">{sar(tot.total)}</div></div>
+      </div>
+      <p className="text-xs text-muted-foreground">{t("ws22.pc.expense.40")}</p>
       {corrects && <p className="text-xs text-muted-foreground">{t("ws22.pc.expense.41")}</p>}
     </div>,
   };
   const threshold = me.settings?.purchase_request_above;
+  /** Visible core fields of one group, in the order the published form gives them. */
+  const group = (keys: string[]) => core.filter((c) => !c.hidden && keys.includes(c.key)).map((c) => blocks[c.key] ?? null).filter(Boolean);
   return (
     <FormCard wide title={initial ? t("ws22.pc.custody.42", { ref: initial.ref }) : corrects ? t("ws22.pc.expense.42", { ref: corrects.ref }) : t("ws22.pc.expense.43")} subtitle={form ? t("ws22.pc.expense.44", { version: form.version }) : undefined}>
-      {!corrects && !initial?.corrects_id && (
-        <div className="flex flex-wrap gap-4 text-sm">
-          <label className="flex items-center gap-1"><input type="radio" checked={!own} onChange={() => setOwn(false)} /> {t("ws22.pc.expensegrid.10")}</label>
-          <label className="flex items-center gap-1"><input type="radio" checked={own} onChange={() => setOwn(true)} /> {t("ws22.pc.expense.45")}</label>
-        </div>
-      )}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <FormSection title={tl("مصدر الصرف")}>
+        {!corrects && !initial?.corrects_id && (
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:col-span-2">
+            <label className="flex min-h-8 items-center gap-1.5"><input type="radio" checked={!own} onChange={() => setOwn(false)} /> {t("ws22.pc.expensegrid.10")}</label>
+            <label className="flex min-h-8 items-center gap-1.5"><input type="radio" checked={own} onChange={() => { setOwn(true); clr("custody"); }} /> {t("ws22.pc.expense.45")}</label>
+          </div>
+        )}
         {!own ? (
-          <div className="sm:col-span-2"><Label>{t("ws22.pc.expensegrid.12")}</Label>
-            <select className={selectCls()} value={custody} disabled={!!corrects || !!initial} onChange={(e) => setCustody(e.target.value)}>
+          <FField className="sm:col-span-2" label={t("ws22.pc.expensegrid.12")} required error={err["custody"]} hint={sel ? t("ws22.pc.expense.46", { available: sar(sel.bal.available) }) : undefined}>
+            <select className={selectCls()} value={custody} disabled={!!corrects || !!initial} onChange={(e) => { setCustody(e.target.value); clr("custody"); }}>
               <option value="">{t("ws22.pc.expensegrid.13")}</option>{(custodies.data ?? []).map((c) => <option key={c.id} value={c.id}>{t("ws22.pc.expensegrid.14", { ref: c.ref, holder: c.holder, available: sar(c.bal.available) })}</option>)}
             </select>
-            {sel && <p className="mt-1 text-xs text-muted-foreground">{t("ws22.pc.expense.46", { available: sar(sel.bal.available) })}</p>}
-          </div>
+          </FField>
         ) : (
-          <div><Label>{t("ws22.mt.requests.22")}</Label><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{ownSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+          <FField label={t("ws22.mt.requests.22")} required><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{ownSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></FField>
         )}
-        {core.filter((c) => !c.hidden).map((c) => blocks[c.key] ?? null)}
+        {!corrects && (needs.data?.length ?? 0) > 0 && (
+          <FField className="sm:col-span-2" label={t("ws22.pc.expense.49")} hint={need ? t("ws22.pc.expense.50") : undefined}>
+            <select className={selectCls()} value={need ? pr : ""} onChange={(e) => { setPr(e.target.value); setPrefilled(false); }}><option value="">{t("ws22.pc.expense.26")}</option>{(needs.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {r.school}</option>)}</select>
+          </FField>
+        )}
+        {!corrects && !need && (purchases.data?.length ?? 0) > 0 && (
+          <FField className="sm:col-span-2" label={<>{t("ws22.pc.expense.51")}{threshold ? t("ws22.pc.expense.52", { threshold: sar(threshold) }) : t("ws22.pc.expense.53")}</>}>
+            <select className={selectCls()} value={need ? "" : pr} onChange={(e) => setPr(e.target.value)}><option value="">{t("ws22.pc.expense.26")}</option>{(purchases.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {sar(r.amount)}</option>)}</select>
+          </FField>
+        )}
+        {!corrects && threshold && !(purchases.data?.length) && <p className="text-xs text-muted-foreground sm:col-span-2">{t("ws22.pc.expense.54", { threshold: sar(threshold) })}</p>}
+      </FormSection>
+      {/* the form builder still decides which fields show and their labels; here they are only grouped by purpose */}
+      {group(["supplier", "invoice_no", "invoice_date", "purchase_date", "tax"]).length > 0 && <FormSection title={tl("المورد والفاتورة")} desc={tl("الرقم الضريبي يظهر تلقائيًا بجوار المورد المختار")}>{group(["supplier", "invoice_no", "invoice_date", "purchase_date", "tax"])}</FormSection>}
+      {group(["lines"]).length > 0 && <FormSection title={tl("البنود والمبالغ")}>{group(["lines"])}</FormSection>}
+      <FormSection title={tl("تفاصيل ومرفقات")}>
+        {group(["description", "category", "benefit_school", "notes"])}
         {custom.map((f) => (
           <div key={f.key} className={f.type === "longtext" || f.type === "multichoice" ? "sm:col-span-2" : ""}>
             <Label>{f.label}{f.required ? " *" : ""}</Label>
@@ -220,21 +251,9 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
             {f.help && <p className="mt-0.5 text-xs text-muted-foreground">{f.help}</p>}
           </div>
         ))}
-        {!corrects && (needs.data?.length ?? 0) > 0 && (
-          <div className="sm:col-span-2"><Label>{t("ws22.pc.expense.49")}</Label>
-            <select className={selectCls()} value={need ? pr : ""} onChange={(e) => { setPr(e.target.value); setPrefilled(false); }}><option value="">{t("ws22.pc.expense.26")}</option>{(needs.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {r.school}</option>)}</select>
-            {need && <p className="mt-1 text-xs text-muted-foreground">{t("ws22.pc.expense.50")}</p>}
-          </div>
-        )}
-        {!corrects && !need && (purchases.data?.length ?? 0) > 0 && (
-          <div className="sm:col-span-2"><Label>{t("ws22.pc.expense.51")}{threshold ? t("ws22.pc.expense.52", { threshold: sar(threshold) }) : t("ws22.pc.expense.53")}</Label>
-            <select className={selectCls()} value={need ? "" : pr} onChange={(e) => setPr(e.target.value)}><option value="">{t("ws22.pc.expense.26")}</option>{(purchases.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {sar(r.amount)}</option>)}</select>
-          </div>
-        )}
-        {!corrects && threshold && !(purchases.data?.length) && <p className="text-xs text-muted-foreground sm:col-span-2">{t("ws22.pc.expense.54", { threshold: sar(threshold) })}</p>}
-        <p className="text-xs text-muted-foreground sm:col-span-2">{t("ws22.pc.expense.55")}</p>
-      </div>
-      <FormActions><Button disabled={busy || (!own && !custody)} onClick={() => void save()}>{t("ws22.mt.requests.223")}</Button><Button variant="ghost" onClick={onCancel}>{t("ws22.mt.needpanel.23")}</Button></FormActions>
+        <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground sm:col-span-2">{t("ws22.pc.expense.55")}</p>
+      </FormSection>
+      <FormActions><Button disabled={busy} onClick={() => void save()}>{t("ws22.mt.requests.223")}</Button><Button variant="ghost" onClick={onCancel}>{t("ws22.mt.needpanel.23")}</Button></FormActions>
     </FormCard>
   );
 }

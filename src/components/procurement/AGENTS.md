@@ -1,2 +1,4 @@
 # Procurement
 - Procurement (pc_*): invoice form may hide description/purchase_date (server defaults: first line text, today); supplier/lines/tax/benefit_school stay protected; custom field inputs render only via procurement/custom-field.tsx. Why: one rule for form and grid.
+- Create/edit forms group fields with FormSection and label them with FField (ui.tsx): required star, error under its field, typed values kept on error; client checks only repeat obvious server rules (missing choice, amount ≤ 0) and never replace the RPC's validation. Top-ups show BalanceFlow (before / amount / after). Why: one form language on desktop and phone.
+- Purchases registration (ExpenseGrid) renders one set of row controls as a table on wide screens and as cards on phones (useIsMobile); the VAT number is a read-only cell beside the supplier, filled from the supplier registry. Test: scripts/sf-prev-journey.py forms.

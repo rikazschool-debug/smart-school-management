@@ -363,7 +363,7 @@ end $$;
 create or replace function public.pp_export_log(_key uuid, _school uuid, _kind text, _count int) returns void
 language plpgsql security definer set search_path to 'public' as $$
 begin
-  if not (is_org_owner(school_org(_school)) or perm_allows(_school,'people','export')) then raise exception 'ليست لديك ص��اح��ة لهذا الإجراء'; end if;
+  if not (is_org_owner(school_org(_school)) or perm_allows(_school,'people','export')) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   insert into pp_ops(org_id,school_id,actor,client_key,kind,action,total,ok) values(school_org(_school),_school,auth.uid(),_key,_kind,'export',_count,_count) on conflict do nothing;
 end $$;
 

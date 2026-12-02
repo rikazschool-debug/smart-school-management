@@ -187,12 +187,50 @@ export function ActionBox({ title, children }: { title: string; children: React.
 /** Form shell used by every create/edit form. */
 export function FormCard({ title, subtitle, children, wide }: { title: string; subtitle?: React.ReactNode; children: React.ReactNode; wide?: boolean }) {
   return (
-    <div className={cn("space-y-5 rounded-2xl border bg-card p-5 sm:p-6", wide ? "max-w-4xl" : "max-w-2xl")}>
+    <div className={cn("space-y-5 rounded-2xl border bg-card p-4 sm:p-6", wide ? "max-w-5xl" : "max-w-3xl")}>
       <div className="border-b pb-3"><h2 className="text-lg font-bold">{title}</h2>{subtitle && <div className="mt-0.5 text-xs text-muted-foreground">{subtitle}</div>}</div>
       {children}
     </div>
   );
 }
+/** Titled group of related fields inside a form («بيانات العهدة», «المورد والفاتورة», «المبالغ»…). */
+export function FormSection({ title, desc, children, cols = 2, aside }: { title: string; desc?: React.ReactNode; children: React.ReactNode; cols?: 1 | 2 | 3; aside?: React.ReactNode }) {
+  return (
+    <section className="min-w-0 rounded-xl border bg-background/60">
+      <div className="flex flex-wrap items-center gap-2 border-b bg-muted/40 px-4 py-2.5">
+        <h3 className="text-sm font-bold text-primary">{title}</h3>
+        {desc && <span className="text-xs text-muted-foreground">{desc}</span>}
+        {aside && <span className="ms-auto text-xs">{aside}</span>}
+      </div>
+      <div className={cn("grid gap-x-4 gap-y-3 p-4", cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : cols === 2 ? "sm:grid-cols-2" : "")}>{children}</div>
+    </section>
+  );
+}
+
+/** One labelled field: required mark, optional hint, and the error right under the input. `group` = several controls (no <label> wrapper). */
+export function FField({ label, required, error, hint, children, className, group }: { label: React.ReactNode; required?: boolean; error?: string | undefined; hint?: React.ReactNode; children: React.ReactNode; className?: string; group?: boolean }) {
+  const Tag = group ? "div" : "label";
+  return (
+    <Tag className={cn("flex min-w-0 flex-col gap-1", error && "[&_input]:border-destructive [&_select]:border-destructive [&_textarea]:border-destructive", className)}>
+      <span className="flex items-center gap-1 text-sm font-medium">{label}{required && <span aria-hidden className="text-destructive">*</span>}</span>
+      {children}
+      {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
+    </Tag>
+  );
+}
+
+/** Balance before → amount → balance after, updated while typing. */
+export function BalanceFlow({ before, amount, labels, format }: { before: number; amount: number; labels: [string, string, string]; format: (v: number) => string }) {
+  const cell = "min-w-0 rounded-xl border p-3";
+  return (
+    <div className="grid gap-2 sm:grid-cols-3" data-testid="balance-flow">
+      <div className={cn(cell, "bg-card")}><div className="text-xs text-muted-foreground">{labels[0]}</div><div className="mt-1 text-lg font-bold tabular-nums" data-testid="balance-before">{format(before)}</div></div>
+      <div className={cn(cell, "bg-card")}><div className="text-xs text-muted-foreground">{labels[1]}</div><div className="mt-1 text-lg font-bold tabular-nums">{amount >= 0 ? "+ " : "− "}{format(Math.abs(amount))}</div></div>
+      <div className={cn(cell, "border-primary/40 bg-primary/5")}><div className="text-xs text-muted-foreground">{labels[2]}</div><div className="mt-1 text-lg font-bold tabular-nums text-primary" data-testid="balance-after">{format(Math.round((before + amount) * 100) / 100)}</div></div>
+    </div>
+  );
+}
+
 export function FormActions({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-wrap gap-2 border-t pt-4">{children}</div>;
+  return <div className="flex flex-wrap gap-2 border-t pt-4 [&>button]:min-h-10 max-sm:[&>button]:flex-1">{children}</div>;
 }

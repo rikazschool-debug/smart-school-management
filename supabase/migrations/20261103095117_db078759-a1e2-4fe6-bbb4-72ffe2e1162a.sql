@@ -56,7 +56,7 @@ insert into public.perm_roles(key,name,description) values
  ('fin_reviewer','مراجع مالي','مراجعة المصروفات وإعادتها للاستكمال'),
  ('fin_approver','معتمد مالي','القرار ضمن نطاقه وحدوده المالية'),
  ('fin_disburser','منفذ صرف','تسجيل الصرف وإثباته'),
- ('accountant','محاسب','عرض وتصدير المشتريات والعهد');
+ ('accountant','محا��ب','عرض وتصدير المشتريات والعهد');
 insert into public.perm_role_grants(role_id,section,action,scope)
 select r.id,'procurement',g.a,g.s from public.perm_roles r join (values
  ('procurement_officer','view','own'),('procurement_officer','create','own'),('procurement_officer','edit','own'),('procurement_officer','cancel','own'),

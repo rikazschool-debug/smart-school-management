@@ -19,7 +19,8 @@ import { StudentFinance } from "./student-finance";
 import { useStudentSearch } from "./search";
 import { useRowSelect } from "./row-select";
 import { Eye } from "lucide-react";
-import { t as tx, useT } from "@/i18n";
+import { t as tx, tl, useT } from "@/i18n";
+import { PreviousDetail, type PrevTarget } from "./previous-detail";
 
 const STATE: Record<string, string> = lazyMap(() => ({ new: tx("sf.230"), exists: tx("sf.231"), partial: tx("sf.232"), no_price: tx("sf.233") }));
 
@@ -288,6 +289,7 @@ export function FinanceDashboard({ schoolId, yearId, yearName }: { schoolId: str
   ];
   const meta = { title: tx("sf.330"), filters: [fy(yearName)] };
   const [tab, setTab] = useState<string>("overview");
+  const [prev, setPrev] = useState<PrevTarget | null>(null);
   const TABS: [string, string][] = [["overview", tx("sf.331")], ...groups.map((g) => [g.title, g.title] as [string, string])];
   const hero: [string, string, string][] = [[tx("sf.056"), money(n("net")), tx("sf.t32", { p0: money(n("tuition") + n("transport")) })], [tx("sf.332"), money(n("cash") + n("previous_collected")), tx("sf.t33", { p0: pct(n("recorded"), n("net")) })], [tx("sf.075"), money(n("remaining") + n("previous_remaining")), tx("sf.t34", { p0: money(n("previous_remaining")) })], [tx("sf.t90"), money(n("previous_remaining")), tx("sf.t91", { p0: money(n("previous_collected")) })], [tx("sf.333"), money(n("overdue") + n("previous_overdue")), tx("sf.t35", { p0: money(n("today")) })]];
   const daily = ((d["daily"] as Row[] | undefined) ?? []).slice().reverse(), monthly = ((d["monthly"] as Row[] | undefined) ?? []).slice().reverse();
@@ -299,10 +301,13 @@ export function FinanceDashboard({ schoolId, yearId, yearName }: { schoolId: str
       <span className="ms-auto flex gap-2"><Button size="sm" variant="outline" onClick={() => exp("pdf")}>PDF</Button><Button size="sm" variant="outline" onClick={() => exp("xlsx")}>Excel</Button><Button size="sm" variant="outline" onClick={() => exp("print")}>{tx("sf.045")}</Button></span></div>
     <div role="tablist" aria-label={tx("sf.339")} className="flex flex-wrap gap-1 rounded-xl border bg-card p-1">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={"min-h-9 rounded-lg px-3 text-sm font-semibold transition-colors " + (tab === k ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{l}</button>)}</div>
     {q.isLoading ? <p className="text-sm text-muted-foreground">{tx("sf.373")}</p> : q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : <>
-      {tab === "overview" && <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">{hero.map(([l, v, sub], i) => <div key={l} data-testid={i === 3 ? "kpi-previous-remaining" : undefined} className={"rounded-2xl border p-4 shadow-sm " + (i === 0 ? "border-primary bg-primary text-primary-foreground" : i === 3 ? "border-amber-500/40 bg-amber-500/5" : i === 4 ? "border-destructive/30 bg-destructive/5" : "bg-card")}>
-        <div className={"text-xs font-medium " + (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")}>{l}</div>
-        <div className="mt-1.5 font-display text-2xl font-bold tabular-nums">{v}</div>
-        <div className={"mt-1 text-xs " + (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")}>{sub}</div></div>)}</div>}
+      {tab === "overview" && <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">{hero.map(([l, v, sub], i) => { const cls = "rounded-2xl border p-4 shadow-sm " + (i === 0 ? "border-primary bg-primary text-primary-foreground" : i === 3 ? "border-amber-500/40 bg-amber-500/5" : i === 4 ? "border-destructive/30 bg-destructive/5" : "bg-card");
+        const inner = <><div className={"text-xs font-medium " + (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")}>{l}</div>
+        <div className={"mt-1.5 font-display text-2xl font-bold tabular-nums " + (i === 3 ? "underline decoration-dotted underline-offset-4" : "")}>{v}</div>
+        <div className={"mt-1 text-xs " + (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")}>{sub}</div></>;
+        // «الرصيد السابق المتبقي» opens its breakdown by student for the same school and year
+        return i === 3 ? <button key={l} type="button" data-testid="kpi-previous-remaining" aria-label={`${l}: ${tl("عرض التفاصيل")}`} onClick={() => setPrev({ studentId: null, amount: n("previous_remaining") })} className={cls + " text-start transition-colors hover:border-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"}>{inner}</button> : <div key={l} className={cls}>{inner}</div>; })}</div>}
+      <PreviousDetail source={{ mode: "staff", schoolId, yearId }} target={prev} onClose={() => setPrev(null)} />
       {groups.filter((g) => tab === "overview" ? false : g.title === tab).map((g) => <div key={g.title} className="space-y-2"><h3 className="text-sm font-semibold text-muted-foreground">{g.title}</h3>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8">{g.items.map(([l, v, to]) => { const inner = <><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold tabular-nums">{v}</div></>;
           return to ? <Link key={l} to="/app/finance" search={(p: Record<string, unknown>) => ({ ...p, v: to }) as never} className={`rounded-xl border border-s-4 ${g.tone} bg-card p-3 transition-colors hover:bg-muted/40`}>{inner}</Link> : <div key={l} className={`rounded-xl border border-s-4 ${g.tone} bg-card p-3`}>{inner}</div>; })}</div></div>)}

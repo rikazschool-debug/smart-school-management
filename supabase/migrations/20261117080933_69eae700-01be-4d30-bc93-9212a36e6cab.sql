@@ -9,7 +9,7 @@ declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * 
  m:=private._sv_missing(f.spec,a); if cardinality(m)>0 then raise exception 'حقول ناقصة: %', array_to_string(m,'، '); end if;
  insert into sv4_feedback(program_id,kind,form_id,form_version,form_snapshot,named,answers) values(_program,_kind,f.id,f.version,jsonb_build_object('title',f.title,'spec',f.spec,'source',f.source),_named,a) returning id into nid;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'feedback',jsonb_build_object('kind',_kind)); return nid;
-exception when unique_violation then raise exception 'سجّلت هذا التقييم من قبل'; end $$;
+exception when unique_violation then raise exception 'سجّلت ��ذا التقييم من قبل'; end $$;
 
 create or replace function private.sv4_feedback_summary(_program uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; hide text; begin select * into g from sv4_programs where id=_program;
