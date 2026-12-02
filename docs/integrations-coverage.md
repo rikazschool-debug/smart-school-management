@@ -54,7 +54,7 @@
 | المدارس | شؤون الطلاب | الصحة المدرسية | مؤشرات العيادة المدرسية (مجمعة) (`health_stats`) | `/api/public/v1/health_stats` | قراءة | `id` `school_id` `month` `kind` `visits` `suppressed` | — | أعداد شهرية لكل مدرسة فقط؛ لا أسماء ولا تفاصيل صحية، والأعداد الأقل من 5 تحجب |
 | المدارس | شؤون الطلاب | زيارات أولياء الأمور | مؤشرات زيارات أولياء الأمور (مجمعة) (`guardian_visit_stats`) | `/api/public/v1/guardian_visit_stats` | قراءة | `id` `school_id` `month` `reason_cat` `status` `visits` `suppressed` | — | أعداد شهرية فقط؛ لا أسماء ولا مواعيد فردية، والأعداد الأقل من 5 تحجب |
 | المدارس | شؤون الطلاب | البوابة والاستئذان | المفوضون بالاستلام (`authorized_pickups`) | `/api/public/v1/authorized_pickups` | قراءة | `id` `school_id` `student_id` ●`full_name` `relationship` ●`phone` ●`national_id` `active` `created_at` | — |  |
-| المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | الأنشطة والفعاليات (`events`) | `/api/public/v1/events` | ق��اءة | `id` `school_id` `kind` `title` `description` `category` `location` `mode` `audience` `reg_opens` `reg_closes` `capacity` `status` `published_at` `updated_at` | — |  |
+| المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | الأنشطة والفعاليات (`events`) | `/api/public/v1/events` | قراءة | `id` `school_id` `kind` `title` `description` `category` `location` `mode` `audience` `reg_opens` `reg_closes` `capacity` `status` `published_at` `updated_at` | — |  |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | مواعيد جلسات الفعاليات (`event_sessions`) | `/api/public/v1/event_sessions` | قراءة | `id` `school_id` `item_id` `seq` `title` `starts_at` `ends_at` `location` | — | جلسات الفعاليات المنشورة أو المكتملة فقط |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | طلبات المشاركة (`event_applications`) | `/api/public/v1/event_applications` | قراءة | `id` `school_id` `item_id` `ref` `category` `student_id` ●`participant_name` ●`phone` ●`email` `status` `created_at` `updated_at` | — | إجابات النماذج والبيانات الصحية لا تُتاح |
 | المدارس | التواصل والتعاون | التعاميم | التعاميم المنشورة (`circulars`) | `/api/public/v1/circulars` | قراءة | `id` `school_id` `title` `body` `publisher_label` `priority` `requires_ack` `ack_due` `published_at` `updated_at` | — |  |
@@ -118,10 +118,10 @@
 | السكن (`hr_housing`) | مستبعد | بيانات السكن شخصية |
 | الخطابات (`hr_letters`) | مستبعد | خطابات شخصية |
 | مسير الرواتب (`hr_payroll`) | مستبعد | رواتب فردية؛ القيود المحاسبية تنتقل إلى وافق عبر الربط المالي وليس عبر API |
-| التوظيف (`hr_recruit`) | مغطى جزئيًا | الوظائف الشاغرة — محجوب: المتقدمون وسيرهم والمقابلات وأسباب القرار |
+| التوظيف (`hr_recruit`) | مغطى جزئيًا | الوظائف الشاغرة — محجوب: المتقدمون وسيرهم والمقا��لات وأسباب القرار |
 | طباعة تقارير الموارد البشرية (`hr_reports`) | مستبعد | تقارير تتضمن رواتب فردية؛ المؤشرات العامة متاحة في «ملفات الموظفين» |
 | الخريطة المدرسية (`school_map`) | مغطى | المباني، المرافق والقاعات |
-| ��ماذج الطلبات (`admin_forms`) | مغطى جزئيًا | نماذج الطلبات المفعّلة — محجوب: مسودات النماذج والمؤرشفة والمستلم الداخلي |
+| نماذج الطلبات (`admin_forms`) | مغطى جزئيًا | نماذج الطلبات المفعّلة — محجوب: مسودات النماذج والمؤرشفة والمستلم الداخلي |
 | التكليفات الإدارية (`admin_tasks`) | مغطى | المهام الإدارية |
 | الواجبات والاختبارات (`bt_homework`) | مغطى | الواجبات والاختبارات المنشورة |
 | الجدول المدرسي (`bt_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |

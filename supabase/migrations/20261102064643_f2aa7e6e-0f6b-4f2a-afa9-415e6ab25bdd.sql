@@ -377,7 +377,7 @@ create or replace function public.gb_approve(_gb uuid, _accept boolean, _reason 
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_admin(g.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
+  if not public._gb_admin(g.school_id) then raise exception 'الاع��ماد لمدير المدرسة أو الوكيل فقط'; end if;
   if not (g.status='reviewed' or (g.status='submitted' and not public._gb_has_dept(g.course_id))) then raise exception 'السجل لم يُراجع بعد'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update gradebooks set status=case when _accept then 'approved' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,

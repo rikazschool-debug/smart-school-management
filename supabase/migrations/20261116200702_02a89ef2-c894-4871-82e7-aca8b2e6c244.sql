@@ -74,7 +74,7 @@ BEGIN
  SELECT * INTO r FROM gt_family_notes WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF r.status<>'pending' THEN RAISE EXCEPTION 'رُوجعت هذه المشاركة من قبل'; END IF;
- IF _decision NOT IN ('accepted','rejected') THEN RAISE EXCEPTION 'قرار غير صالح'; END IF;
+ IF _decision NOT IN ('accepted','rejected') THEN RAISE EXCEPTION 'قرار غير ص��لح'; END IF;
  IF _decision='rejected' AND length(trim(coalesce(_note,'')))<5 THEN RAISE EXCEPTION 'اكتب سبب عدم القبول'; END IF;
  UPDATE gt_family_notes SET status=_decision,review_note=nullif(trim(coalesce(_note,'')),''),reviewed_by=auth.uid(),reviewed_at=now() WHERE id=_id;
  PERFORM private._gt_ev(r.school_id,'family_note',_id,_decision);

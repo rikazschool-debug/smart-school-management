@@ -66,7 +66,7 @@ async def main():
         # re-upload same file: nothing duplicated
         await page.get_by_role("button", name="استيراد Excel").click()
         await run_import(page, D / "tpl-students-filled.xlsx")
-        await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
+        await page.get_by_role("button", name=re.compile("تأكيد ا��تيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         r2 = await page.locator("[role=dialog]").inner_text()
         check("5 uploading the same file again reuses records (no duplicates)", r2.count("موجود مسبقًا") >= 1, r2[:700])

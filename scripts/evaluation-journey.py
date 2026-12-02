@@ -56,7 +56,7 @@ async def main():
         d2 = await dl2.value; check("11 PDF downloads", d2.suggested_filename.endswith(".pdf"), d2.suggested_filename)
         await p.goto(B + "/app/evaluation?tab=monthly"); await p.wait_for_timeout(3000)
         vr = p.get_by_role("row").filter(has_text="وكيل التجربة")
-        check("12 monthly list shows vice; principal not listed", await vr.count() == 1 and await p.get_by_role("row").filter(has_text="مدير ��لتجربة").count() == 0)
+        check("12 monthly list shows vice; principal not listed", await vr.count() == 1 and await p.get_by_role("row").filter(has_text="مدير التجربة").count() == 0)
         await vr.get_by_role("button").click(); await p.wait_for_timeout(1500)
         for i in range(5): await p.get_by_role("radiogroup").nth(i).get_by_role("radio", name="4 — جيد").click()
         await p.get_by_role("button", name="اعتماد").click(); await confirm(p); await p.wait_for_timeout(2000)

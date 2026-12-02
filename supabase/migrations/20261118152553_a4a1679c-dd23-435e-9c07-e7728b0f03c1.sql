@@ -10,7 +10,7 @@ create function private.adm_duty_quick_save(_school uuid, _user uuid, _date date
 as $$
 declare nid uuid; loc text := btrim(coalesce(_location,'')); begin
   if _client is not null then select id into nid from adm_duty_quick where created_by=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
-  if not _adm_duty_manage(_school) then raise exception 'لا تملك صلاحية إدارة جداول المناو��ة' using errcode='42501'; end if;
+  if not _adm_duty_manage(_school) then raise exception 'لا تملك صلاحية إدارة جداول المناوبة' using errcode='42501'; end if;
   if _date is null or _date < school_today() then raise exception 'اختر تاريخًا من اليوم فصاعدًا'; end if;
   if length(loc) < 2 or length(loc) > 120 then raise exception 'اكتب الموقع (2–120 حرفًا)'; end if;
   if not exists(select 1 from memberships m where m.school_id=_school and m.user_id=_user and m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian','org_owner')) then raise exception 'اختر معلمًا أو إداريًا من الفرع'; end if;

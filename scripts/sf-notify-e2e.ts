@@ -47,7 +47,7 @@ must(await owner.c.rpc("sf_reprice_apply", { _price: price, _mode: "selected", _
 check("guardian told about the fee change", (await mine()).some((x) => x.title === "تعديل الرسوم الدراسية" && x.body.includes("6,000.00")), await titles());
 must(await owner.c.rpc("sf_price_due_save", { _price: price, _due1: day(-1), _due2: day(3) }), "due2");
 must(await owner.c.rpc("sf_due_apply", { _price: price, _reason: "اختبار الموعد" }), "due apply");
-check("guardian told about the due-date change", (await mine()).some((x) => x.title === "تعديل تاريخ الا��تحقاق" && x.body.includes(day(3))), await titles());
+check("guardian told about the due-date change", (await mine()).some((x) => x.title === "تعديل تاريخ الاستحقاق" && x.body.includes(day(3))), await titles());
 const f: any = must(await owner.c.rpc("sf_get", { _student: P, _year: Y }), "get");
 const ob1 = f.obligations.find((o: any) => o.term === 1).id, ob2 = f.obligations.find((o: any) => o.term === 2).id;
 

@@ -98,7 +98,7 @@ create or replace function private.sv5_refs(_org uuid) returns jsonb language sq
 create or replace function private.sv5_measure_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; nid uuid; scale numeric; sub uuid; begin
  if _id is not null then m:=private._sv5_get(_id,true); if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
-  if m.origin='system' then raise exception 'بيانات المقياس المرتبط باختبار في النظام تُؤخذ من الاختبار نف��ه'; end if; sch:=m.school_id; else sch:=(_p->>'school_id')::uuid; end if;
+  if m.origin='system' then raise exception 'بيانات المقياس المرتبط باختبار في النظام تُؤخذ من الاختبار نفسه'; end if; sch:=m.school_id; else sch:=(_p->>'school_id')::uuid; end if;
  select * into g from grades where id=(_p->>'grade_id')::uuid and school_id=sch; if g.id is null then raise exception 'اختر صفًا من الفرع نفسه'; end if;
  secs:=coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'section_ids','[]')) x),'{}');
  if exists(select 1 from unnest(secs) s where not exists(select 1 from sections where id=s and grade_id=g.id and school_id=sch and year_id=(_p->>'year_id')::uuid)) then raise exception 'الفصول المختارة ليست من الصف والعام نفسيهما'; end if;
@@ -260,7 +260,7 @@ create or replace function private.sv5_mastery_publish(_id uuid, _rev int) retur
 declare x sv5_mastery; begin select * into x from sv5_mastery where id=_id for update;
  if x.id is null or not is_org_owner(x.org_id) then raise exception 'ينشر مستويات الإتقان مالك المؤسسة'; end if;
  if x.status<>'draft' then raise exception 'منشورة من قبل'; end if; if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ راجعها قبل النشر'; end if;
- if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعتمد أحد ما كتبه أو عدّله؛ يعتمدها شخص آخر'; end if;
+ if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعتمد أح�� ما كتبه أو عدّله؛ يعتمدها شخص آخر'; end if;
  update sv5_mastery set status='retired', retired_at=now() where status='published' and x.version_of is not null and (id=x.version_of or version_of=x.version_of) and id<>x.id;
  update sv5_mastery set status='published', published_by=auth.uid(), published_at=now() where id=x.id;
  perform private._sv_ev(x.org_id,null,'sv5_mastery',x.id,'publish',jsonb_build_object('version',x.version)); end $$;

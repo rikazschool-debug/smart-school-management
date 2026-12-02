@@ -153,7 +153,7 @@ begin
   elsif r.status='pending_hr' then
     for u in select distinct m.user_id from memberships m where m.org_id=r.org_id and m.is_active and m.role not in ('student','guardian')
         and (m.role='org_owner' or _perm_allows_user(sch, m.user_id, 'hr_leave', 'approve')) and m.user_id is distinct from e.user_id loop
-      perform _notify(u, sch, 'hr', 'طلب استئذان بانتظار اعتماد الموارد البشرية', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/hr/leave?tab=perms', _key);
+      perform _notify(u, sch, 'hr', 'طلب استئذان بانتظار ��عتماد الموارد البشرية', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/hr/leave?tab=perms', _key);
     end loop;
   elsif e.user_id is not null then
     perform _notify(e.user_id, sch, 'hr', case r.status when 'approved' then 'اعتُمد طلب الاستئذان' else 'رُفض طلب الاستئذان' end, _hr_pm_label(r.kind) || ' ' || r.date_from, '/app/my-employment?tab=leave', _key);

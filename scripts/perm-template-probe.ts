@@ -22,7 +22,7 @@ async function user(tag: string) {
 let org = "";
 try {
   const owner = await user("owner");
-  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ف��ص القوالب", _school_name: "فرع أ" })).data;
+  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة فحص القوالب", _school_name: "فرع أ" })).data;
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const out: Record<string, string[]> = {};
   for (const role of ["principal", "vice_principal", "student_affairs", "security", "counselor", "supervisor"]) {

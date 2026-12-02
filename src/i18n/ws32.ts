@@ -48,7 +48,7 @@ const en: Record<string, string> = {
   "العقارات": "Properties", "إدارة العقارات وصيانة المباني": "Properties & building maintenance",
   "مسؤول المشتريات": "Procurement officer", "محاسب": "Accountant", "معتمد مالي": "Financial approver", "منفذ صرف": "Disbursement officer",
   "لم يُعثر على عمود «اسم المورد» في الملف": "No “Supplier name” column found in the file", "اسم مكرر داخل الملف": "Name repeated in the file", "رقم مورد مكرر داخل الملف": "Supplier number repeated in the file",
-  "اسم المورد مسجّل مسبقًا": "Supplier name already registered", "رقم المورد مسجّل مسبقًا": "Supplier number already registered",
+  "اسم المورد مسجّل مس��قًا": "Supplier name already registered", "رقم المورد مسجّل مسبقًا": "Supplier number already registered",
   // server messages
   "أضف بندًا واحدًا على الأقل (حتى 50 بندًا)": "Add at least one line (up to 50)", "إجراء غير معروف": "Unknown action", "اختر الفرع": "Choose a branch",
   "اعتمد أو احذف كل البنود قبل الاعتماد النهائي": "Approve or delete every line before final approval", "البند غير موجود": "Line not found", "البند محذوف": "Line is deleted",

@@ -174,7 +174,7 @@ create or replace function public.hr_my_contract(_id uuid) returns jsonb languag
 declare c hr_contracts;
 begin
   select c2.* into c from hr_contracts c2 join hr_employees e on e.id=c2.employee_id where c2.id=_id and e.user_id=auth.uid() and section_enabled(c2.org_id,'hr');
-  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found then raise exception '��ير موجود أو غير مصرح'; end if;
   return jsonb_build_object('self',true,'contract',jsonb_build_object('id',c.id,'contract_no',c.contract_no,'status',c.status,'in_force',c.in_force,'start_date',c.start_date,'end_date',c.end_date,
       'ended_on',c.ended_on,'school',(select name from schools where id=c.school_id)),
     'versions',coalesce((select jsonb_agg(_hr_v_json(v,true) order by v.version desc) from hr_contract_versions v where v.contract_id=c.id and v.status in ('issued','accepted','superseded','rejected')),'[]'));
@@ -347,7 +347,7 @@ begin
   perform _hr_log(c.org_id,'contract',c.id,'ack:'||_decision||case when _paper then ':paper' else '' end,null,jsonb_build_object('version',v.version),_reason);
   if v.issued_by is not null and v.issued_by <> auth.uid() then
     perform _notify(v.issued_by, c.school_id, 'hr', case when _decision='accept' then 'قُبل عقد' else 'رُفض عقد' end,
-      e.full_name||' — العقد '||c.contract_no||' (الإصدار '||v.version||')', '/app/hr/contracts', 'hr-c-ack:'||v.id);
+      e.full_name||' — ��لعقد '||c.contract_no||' (الإصدار '||v.version||')', '/app/hr/contracts', 'hr-c-ack:'||v.id);
   end if;
 end $$;
 

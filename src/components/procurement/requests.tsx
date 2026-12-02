@@ -142,7 +142,7 @@ export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone
     if (needsAmount && !(Math.abs(Number(amount)) > 0)) e["amount"] = tl("أدخل مبلغًا أكبر من صفر");
     if (kind === "transfer" && !to[0]) e["to"] = tl("اختر المستلم الجديد");
     setErr(e);
-    if (Object.keys(e).length) { toast.error(tl("راجع الحقول المحددة بالأحمر")); return; }
+    if (Object.keys(e).length) { toast.error(tl("راجع الحقول المح��دة بالأحمر")); return; }
     setBusy(true);
     const amt = needsAmount ? (kind === "adjust" ? Number(`${sign}${Math.abs(Number(amount))}`) : Number(amount)) : null;
     const d = { kind, custody_id: custody || null, amount: amt, purpose, supplier: supplier || null, category_id: cat || null, school_id: custody ? null : school, to_holder: to[0] ?? null };

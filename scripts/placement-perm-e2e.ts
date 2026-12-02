@@ -76,7 +76,7 @@ try {
   must(await place(owner.c, kid2, full));
   check("full class refuses transfer", !!(await place(vp.c, kid, full)).error);
   check("failed transfer retains old active placement", must(await admin.from("enrollments").select("section_id").eq("student_id", kid).eq("status", "active").single()).section_id === s2);
-  const edit = await vp.c.from("students").update({ full_name: "غير مسموح" }).eq("id", kid).select("id");
+  const edit = await vp.c.from("students").update({ full_name: "غير م��موح" }).eq("id", kid).select("id");
   check("placement grant cannot edit student records", !!edit.error || edit.data?.length === 0);
   check("placement grant cannot create guardians", !!(await vp.c.from("guardians").insert({ school_id: a, full_name: "غير مسموح" })).error);
   check("another vice also inherits default placement", !(await place(other.c, kid, s1)).error);
