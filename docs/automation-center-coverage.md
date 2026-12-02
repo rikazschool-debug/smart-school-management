@@ -125,7 +125,7 @@
 | قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بوظيفة قائمة / ممنوع — مغطى بالكامل بوظيفة قائمة |
 | اجتماع قادم (`adm.meeting.upcoming`) | meetings | `adm_meetings` | scan | يومي | normal | meeting_id+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب موعد الاستحقاق (`fin.due.soon`) | student_finance | `sf_obligations` | existing_job | يومي 08:30 | sensitive | obligation_id+due | sf_due_tick (08:30) يذكّر الأسر | مغطى بوظيفة قائمة / ممنوع — لا تكرار تذكير الأسر |
-| طلب شراء بانتظار الاعتماد (`pc.request.pending`) | procurement | `pc_requests` | scan | كل 15 دقيقة | sensitive | request_id+day | pc_alerts_tick (ساعيًا) | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائم�� |
+| طلب شراء بانتظار الاعتماد (`pc.request.pending`) | procurement | `pc_requests` | scan | كل 15 دقيقة | sensitive | request_id+day | pc_alerts_tick (ساعيًا) | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | admissions | `ad_applications` | existing_job | يومي | sensitive | application_id+day | ad_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contracts | `hr_contracts` | existing_job | يومي | restricted | contract_id+expiry | hr_contract_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_documents | `hr_documents` | existing_job | يومي | restricted | document_id+expiry | hr_doc_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |

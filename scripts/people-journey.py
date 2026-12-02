@@ -63,7 +63,7 @@ async def main():
         await p.screenshot(path=S+"o3-report.png")
         await p.keyboard.press("Escape"); await p.wait_for_timeout(800)
         # export selected (all 30) and open the file
-        check("selection kept after the action (all 30)", await p.get_by_text("جميع النتائج (30)").count() == 1)
+        check("selection kept after the action (all 30)", await p.get_by_text("��مي�� النتائج (30)").count() == 1)
         async with p.expect_download() as dl:
             await p.get_by_role("button", name="تصدير المحددين").click()
         d = await dl.value; path = S + "export.xlsx"; await d.save_as(path)

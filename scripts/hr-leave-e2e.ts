@@ -123,7 +123,7 @@ try {
   let gp = (await mgr.c.rpc("hr_leave_get", { _id: RP })).data; await mgr.c.rpc("hr_leave_decide", { _id: RP, _rev: gp.rev, _decision: "approve" });
   gp = (await hr.c.rpc("hr_leave_get", { _id: RP })).data; await hr.c.rpc("hr_leave_decide", { _id: RP, _rev: gp.rev, _decision: "approve" });
   gp = (await emp.c.rpc("hr_leave_get", { _id: RP })).data;
-  const eCan = await emp.c.rpc("hr_leave_cancel", { _id: RP, _rev: gp.rev, _reason: "x" }); check("employee cannot cancel a started leave", has(eCan, "بدأت الإجازة"), eCan.error);
+  const eCan = await emp.c.rpc("hr_leave_cancel", { _id: RP, _rev: gp.rev, _reason: "x" }); check("employee cannot cancel a started leave", has(eCan, "بدأت ��لإ��ازة"), eCan.error);
   const er = await hr.c.rpc("hr_leave_return", { _id: RP, _rev: gp.rev, _back: "2026-11-04", _reason: "عادت مبكرًا" });
   const my4 = (await emp.c.rpc("hr_leave_my", { _org: org })).data;
   const abs4 = (await admin.from("teacher_absences").select("date").eq("teacher_id", T)).data ?? [];

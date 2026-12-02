@@ -38,7 +38,7 @@ export function SupplierPick({ orgId, value, onChange, keep }: { orgId: string; 
           {list.map((s) => <option key={s.id} value={s.id}>{s.name}{s.code ? ` (${s.code})` : ""}</option>)}
         </select>
       </Field>
-      <Field label={tl("الرقم الضريبي")}><Input aria-label={tl("ا��رقم الضريبي")} readOnly tabIndex={-1} dir="ltr" value={cur?.vat_no ?? ""} placeholder={cur ? tl("غير مسجّل") : tl("يُعبَّأ تلقائيًا عند اختيار المورد")} className="bg-muted/40 text-end font-mono placeholder:font-sans placeholder:text-xs" /></Field>
+      <Field label={tl("الرقم الضريبي")}><Input aria-label={tl("الرقم الضريبي")} readOnly tabIndex={-1} dir="ltr" value={cur?.vat_no ?? ""} placeholder={cur ? tl("غير مسجّل") : tl("يُعبَّأ تلقائيًا عند اختيار المورد")} className="bg-muted/40 text-end font-mono placeholder:font-sans placeholder:text-xs" /></Field>
     </div>
   );
 }

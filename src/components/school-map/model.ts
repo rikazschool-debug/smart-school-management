@@ -19,7 +19,7 @@ export type Room = {
 export type MapData = { buildings: Building[]; rooms: Room[] };
 export type Caps = { owner: boolean; schools: { id: string; name: string; view: boolean; create: boolean; edit: boolean }[] };
 
-const ORD = ["الأرضي", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
+const ORD = ["الأرضي", "الأول", "الثاني", "الثالث", "الرابع", "الخا��س", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
 export const floorLabel = (f: number) => (f < 0 ? t("w28.1401") : f === 0 ? t("w28.1402") : t("w28.1403", { p0: (ORD[f] ? tw(ORD[f]!) : f) }));
 /** Floors of a building from top to bottom, as drawn on the map. */
 export const floorsOf = (b: Pick<Building, "floors" | "has_basement">) => {

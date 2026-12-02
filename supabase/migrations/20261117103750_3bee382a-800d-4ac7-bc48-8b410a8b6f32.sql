@@ -102,7 +102,7 @@ begin
     {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
       {"key":"source_ref","label":"مرجع المصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
-      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
+      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"م�� الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},
       {"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
@@ -169,7 +169,7 @@ begin
       {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
     {"title":"العينة والحدود","fields":[
       {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
-      {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
+      {"key":"skills_map","label":"ربط النتائج بالمه��رات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
       {"key":"skills","label":"المهارات وفق الربط الموثّق","type":"textarea","required":true,"when":{"field":"skills_map","eq":"يوجد ربط موثّق"}},
       {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},
     {"title":"التحليل","fields":[
@@ -232,7 +232,7 @@ begin
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
       {"key":"recommendations","label":"التوصيات","type":"textarea"},
-      {"key":"support_needed","label":"الدعم المطلوب ��ن الإدارة","type":"textarea"}]}]}},
+      {"key":"support_needed","label":"الدعم المطلوب من الإدارة","type":"textarea"}]}]}},
 
   {"key":"work_review","title":"مراجعة عمل المعلم",
    "purpose":"ملاحظة وصفية على عمل من أعمال المعلم مع طلب استكمال عند الحاجة؛ العمل الأصلي يبقى دون تغيير.",

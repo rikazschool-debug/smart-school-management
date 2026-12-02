@@ -634,7 +634,7 @@ declare c record; m record; begin
   if _role not in ('moderator','member') then raise exception 'دور غير صالح'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then raise exception 'ليس عضوًا'; end if;
-  if m.role='owner' then raise exception 'لا ي��كن تغيير دور المالك؛ انقل الملكية'; end if;
+  if m.role='owner' then raise exception 'لا يمكن تغيير دور المالك؛ انقل الملكية'; end if;
   update conversation_members set role=_role, updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'role_change', jsonb_build_object('user', _user, 'role', _role));
 end $$;

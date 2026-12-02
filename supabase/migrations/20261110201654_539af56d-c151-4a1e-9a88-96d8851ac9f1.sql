@@ -206,7 +206,7 @@ begin
     if not found then raise exception 'لا يمكنك تعديل هذا السجل'; end if;
   end if;
   perform _health_log(s,_student,'med_save',jsonb_build_object('id',i,'by',ed,'p',_p));
-  if ed='guardian' then perform _health_notify_staff(_student,'الأدوية'); end if;
+  if ed='guardian' then perform _health_notify_staff(_student,'الأدو��ة'); end if;
   return i;
 end $$;
 

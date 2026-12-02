@@ -62,7 +62,7 @@ try {
   const alog = (await admin.from("hr_events").select("after").eq("entity", "address").eq("entity_id", E)).data!;
   check("address log keeps field names, not values", alog.length === 1 && JSON.stringify(alog).indexOf("النخيل") < 0 && (alog[0].after as any).fields.includes("street"), alog);
   const r4 = (await hr.c.rpc("hr_report", { _org: org, _key: "R04", _f: {}, _mode: "view" })).data as any;
-  check("R04 (sensitive): 5 employees, 2 with address, full street", r4.count === 5 && r4.totals.with_address === 2 && r4.totals.without_address === 3 && r4.rows.some((x: any[]) => x[5] === "شا��ع 15"), r4);
+  check("R04 (sensitive): 5 employees, 2 with address, full street", r4.count === 5 && r4.totals.with_address === 2 && r4.totals.without_address === 3 && r4.rows.some((x: any[]) => x[5] === "شارع 15"), r4);
   const r4v = (await view.c.rpc("hr_report", { _org: org, _key: "R04", _f: {}, _mode: "view" })).data as any;
   check("R04 (branch view): own branch only, details masked", r4v.rows.every((x: any[]) => x[2] === "فرع أ") && r4v.rows.find((x: any[]) => x[1] === "موظف الاستئذان")[5] === "••••", r4v.rows);
   check("R04 export refused without export", has(await view.c.rpc("hr_report", { _org: org, _key: "R04", _f: {}, _mode: "export" }), "تصدير"));

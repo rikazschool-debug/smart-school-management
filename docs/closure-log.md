@@ -317,7 +317,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 
 ## P12 جولة 4 — PDF مباشر، الصيغ، تمديد للجميع — 2026-11-01
 - PDF: زر «تنزيل PDF» ينتج ملفًا مباشرًا دون نوافذ منبثقة (تخطيط HTML بخط Cairo يُرسم صورًا عبر html-to-image ويُجمع بـjsPDF). «طباعة» خيار منفصل. اختُبر: ملف صالح (%PDF)، صفحتان لـ70 سجلًا، رأس الجدول متكرر، «صفحة 2 من 2»، عربية متصلة، التفاف الأسماء الطويلة، اتجاه أفقي تلقائي لأكثر من 6 أعمدة، ملف واضح عند عدم وجود نتائج (والزر معطل حينها في القائمة). على الهاتف: ملف صالح. حد: النص في PDF صورة غير قابلة للتحديد/البحث.
-- الاستيراد: تُكتشف خلايا الصيغ (بقيمة مخبأة أو بدونها، sheetStubs) وتُرفض برسالة السطر والعمود؛ لا تنفيذ صيغ أو ماكرو؛ القالب بتنسيق نص لحفظ الأصفار الأولى؛ تجاهل الصفوف الفارغة المنسقة في القالب. اختُبر في المتصفح (صيغة → رفض «السطر 2، عمود الاسم الكامل»، 70 هوية بأصفار أولى حُفظت).
+- الاستيراد: تُكتشف خلايا الصيغ (بقيمة مخبأة أو بدونها، sheetStubs) وتُرفض برسالة ا��سطر والعمود؛ لا تنفيذ صيغ أو ماكرو؛ القالب بتنسيق نص لحفظ الأصفار الأولى؛ تجاهل الصفوف الفارغة المنسقة في القالب. اختُبر في المتصفح (صيغة → رفض «السطر 2، عمود الاسم الكامل»، 70 هوية بأصفار أولى حُفظت).
 - التصدير XLSX: خلايا نصية صريحة (t=s) لا صيغ؛ «=...» يبقى نصًا، الأصفار الأولى محفوظة، الأرقام أرقام؛ أُلغي إلحاق «'» الذي كان يغيّر القيمة. اختُبر بفتح الملف (openpyxl) وباختبارات وحدة 10/10 (المجموع 24/24).
 - «تمديد للجميع» من الواجهة: الموعد تغيّر للجميع، المحاولات السابقة احتفظت بموعدها المطبق، أُرسلت إشعارات، وظهر في سجل الواجب (4/4).
 
@@ -768,7 +768,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## B3.9 — حضور الحصة (prompt-183)
 - مسودة لكل حصة في يومها (الكل حاضر) → المعلم يحدد الغائب/المتأخر/بعذر → يعتمد. البديل في يومه هو من يرصد، والمعلم الغائب لا يعدّل.
 - التعديل بعد الاعتماد خلال 7 أيام بسبب إلزامي، ويُسجّل من/إلى والمنفّذ والوقت.
-- الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ترى حالة ��ل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
+- الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ترى حالة كل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
 - lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
 
 ## B3.10 — التحديث الفوري (prompt-184)
@@ -874,7 +874,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-08 — مكتب الدعم لدى مالك المنصة + محادثة ولي الأمر
 - كل التذاكر لمالك المنصة فقط؛ المدير/مالك المجموعة لا يريان تذاكر غيرهم. support-platform-e2e 10/10.
-- المدير يختار ولي الأمر أولًا ثم الابن عند بدء محادثة (تحقق متصفح بحساب مدير تجريبي).
+- المدير يختار ولي الأمر أولًا ثم الابن عند بدء محادثة (تحقق متصفح ب��ساب مدير تجريبي).
 
 ## 2026-11-08 — إغلاق B7
 - الاستيراد من الشاشة: طلاب/معلمون/أولياء أمور (accounts-templates-journey 17/17 مع قالب قديم وإعادة استيراد)، موظفون (hr-import-journey 22/22).
@@ -1109,7 +1109,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-16 prompt-406 stage 1 (student guidance): referral statuses draft/sent/triage/accepted/needs_info/closed, REF/CASE numbers, private._edu_ref_check (teacher draft/send only, counselor fields protected), edu_ref_act (triage/accept/needs_info/close/reopen/tips/open_case, no auto case), private._edu_ref_limited teacher view (no case link/event), edu_guidance_me/edu_guidance_board, notifications without names/categories. Owner keeps full access (user decision). UI: src/components/guidance/ (hub, board, referral wizard/list/page). Tests: guidance-e2e 46/46, guidance-journey 11/11, vitest guidance-model 5/5; plan-e2e 101/101 still passes. Test DB only; not published. References: docs/guidance-references.md.
 - 2026-11-16 prompt-406 stage 2: case statuses draft/open/following/closed, private.edu_case_check (need+assessment+goals with actions/owner/due/indicator; reports need source+date; close needs outcome+reason; reopen needs reason), referral-opened cases start as draft; UI guidance/cases.tsx (5-step wizard, 8-tab case page). guidance-e2e 60/60, guidance-case-journey 13/13, vitest case-model 6/6.
 - 2026-11-16 prompt-407 stage 3 (student guidance): edu_sessions gains status planned/done/missed/cancelled, mode individual/group (group_id, one row per case), topic/time/place/next_step/reason; recorded rows immutable (trigger); plan helpers count only done sessions. RPCs edu_case_session_save/record, edu_case_follow (progress per goal; achieved needs ≥15-char evidence; sessions never mark goals), edu_guidance_agenda (counselor only), edu_case_attach (case: counselor; referral: its teacher before triage decision; images/PDF, private storage, signed URLs), edu_case_share/withdraw + edu_family_guidance/_read (guardian sees summary text only; neutral in-app notice; reads listed for counselor). Evidence: guidance-e2e 107/107, guidance-run-journey.py 37/37 (desk+phone, counselor+guardian), guidance-journey 11/11, guidance-case-journey 13/13, plan-e2e 101/101, vitest 17/17. Note: plan-e2e and guidance-e2e teardowns both purge rpx- users, which explained the earlier unverified stage-1 rerun.
-- 2026-11-16 prompt-408 stage 4 (student guidance): edu_programs + edu_program_events (edu_prog_save/act/list; start/complete need start date reached; complete needs outcome ≥10 + participants; cancel/reopen need reason; stale rev refused), edu_guidance_report (counselor, ��1 year) vs edu_guidance_stats (principal/vice via _edu_stats_ok; small cells hidden), edu_guidance_export_log (export permission, rows/format only), edu_access_log (case opens logged in edu_detail, 10-min dedupe) + edu_access_view. UI: programs.tsx, reports.tsx, plans.tsx, case access log; principal sees only programs+reports. Evidence: guidance-e2e 140/140, guidance-reports-journey.py 27/27 (counselor+principal, desk+phone, Excel download), earlier journeys 11+13+37, plan-e2e 101/101, vitest 23/23. Fixed: participant-count prompt was blocked by the 3-character required rule.
+- 2026-11-16 prompt-408 stage 4 (student guidance): edu_programs + edu_program_events (edu_prog_save/act/list; start/complete need start date reached; complete needs outcome ≥10 + participants; cancel/reopen need reason; stale rev refused), edu_guidance_report (counselor, ≤1 year) vs edu_guidance_stats (principal/vice via _edu_stats_ok; small cells hidden), edu_guidance_export_log (export permission, rows/format only), edu_access_log (case opens logged in edu_detail, 10-min dedupe) + edu_access_view. UI: programs.tsx, reports.tsx, plans.tsx, case access log; principal sees only programs+reports. Evidence: guidance-e2e 140/140, guidance-reports-journey.py 27/27 (counselor+principal, desk+phone, Excel download), earlier journeys 11+13+37, plan-e2e 101/101, vitest 23/23. Fixed: participant-count prompt was blocked by the 3-character required rule.
 - 2026-11-16 prompt-409 stage 5 (student guidance acceptance): hub tab + open case/referral moved into the URL (?tab=&id=; guidance/search.ts, child page ?tab=guidance); edu_ref_act and edu_case_share notifications now link to the exact referral / child follow-up tab; denied and missing ids get the same neutral refusal (42501); one OfflineNote at hub level for every guidance form; stale-rev conflicts verified with two simultaneous edits. Evidence: guidance-e2e 147/147, guidance-accept-journey.py 33/33 (counselor, two teachers, guardian, owner; desk+phone), guidance-journey 11/11 (updated: reload keeps the open referral), guidance-case-journey 13/13, guidance-run-journey 37/37, guidance-reports-journey 27/27, vitest 22/22. Observed twice in 6 runs: a record took over 20 s to open on the test database, not reproduced afterwards (unexplained).
 
 - 2026-11-16 رعاية الموهوبين م1 (الترشيحات): scripts/gifted-e2e.ts 24/24، src/test/gifted-model.test.ts 6/6. الواجهة غير مجرَّبة بالمتصفح.
@@ -1358,7 +1358,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-26 — مركز الأتمتة: المرحلة الثانية (المحرك) — اختبار فقط
 - جداول au_* ودوال au_rule_save/approve/set_active، au_simulate، au_set_kill، au_platform_kill، au_status، automation_tick؛ ربط بمهمة rikaz-homework-tick القائمة.
-- أول حدث adm.task.overdue → إشعار داخلي لمُسنِد التكليف (لا تكرار مع adm_daily_reminders الذي يذك��ر المكلَّف قبل يوم).
+- أول حدث adm.task.overdue → إشعار داخلي لمُسنِد التكليف (لا تكرار مع adm_daily_reminders الذي يذكّر المكلَّف قبل يوم).
 - automation-e2e 30/30، admin-e2e 51/51. لا قاعدة مفعّلة.
 
 ## 2026-11-26 — مركز الأتمتة: المرحلة الثالثة (الدليل) — اختبار فقط
@@ -1503,7 +1503,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
 - تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
-- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة ف��لية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
+- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
 
 ## 2026-12-01 — موجز 579
 اختبار فقط: حماية الكتابة 14/14، انتقال الأعوام 27/27، النقل 11/11، المالية بعد النقل 9/9، الترقية 12/12، RLS 96/96، sf-years 14/14. المتصفح أثبت 600/3600 ثم 1000/4000 وExcel؛ رحلة الفصل بعد النقل ورحلة المحاسب لم تغلقا. التقرير المفصل docs/workspace-579-results.md؛ لا قبول كامل ولا نشر.

@@ -20,7 +20,7 @@ async def main():
         e = await login(br, "t1", 390, 1500)
         await e.goto(B + "/app/my-employment?tab=docs"); await e.wait_for_timeout(3500)
         await e.screenshot(path=SH + "1_missing.png")
-        check("1 employee sees missing document (phone)", await e.get_by_text("ما ينقصني").count() == 1 and await e.get_by_text("الهوية الوطنية").count() >= 1)
+        check("1 employee sees missing document (phone)", await e.get_by_text("ما ينقصني").count() == 1 and await e.get_by_text("اله��ية الوطنية").count() >= 1)
         check("2 no HR admin menu inside self-service", await e.get_by_role("link", name="المستندات").count() == 0)
         await upload(e); await e.screenshot(path=SH + "2_uploaded.png")
         check("3 uploaded → under review", await e.get_by_text("تحت المراجعة").count() >= 1)

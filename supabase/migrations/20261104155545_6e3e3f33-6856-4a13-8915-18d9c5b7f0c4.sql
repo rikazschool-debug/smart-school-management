@@ -89,7 +89,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','ev_visits','label','الزيارات الصفية','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit'),'scopes',jsonb_build_array('assigned','branch','org'),
         'labels',jsonb_build_object('view','عرض الزيارات الصفية','execute','تنفيذ زيارات صفية','approve','اعتماد الزيارات أو إعادتها','edit','تصحيح زيارة معتمدة بسبب')),
       jsonb_build_object('key','ev_monthly','label','التقييم الشهري','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض التقييمات الشهرية','execute','إجراء التقييم الشهري (مسودة)','approve','اعتماد التقييم الشهري','edit','تصحيح تقييم معتمد بسبب','export','تصدير التقييم الشهري')),
+        'labels',jsonb_build_object('view','عرض التقييمات الشهرية','execute','إجراء التقييم الش��ري (مسودة)','approve','اعتماد التقييم الشهري','edit','تصحيح تقييم معتمد بسبب','export','تصدير التقييم الشهري')),
       jsonb_build_object('key','ev_forms','label','النماذج والإعدادات','parent','evaluation','actions',jsonb_build_array('view','edit','publish'),'scopes',jsonb_build_array('org'),
         'labels',jsonb_build_object('view','عرض النماذج وإصداراتها','edit','تحرير النماذج (مسودة)','publish','نشر إصدار جديد من النموذج')),
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
@@ -431,7 +431,7 @@ begin
     continue when r.required = 0;
     select count(*) into c from (
       select _notify(w.user_id, r.school_id, 'evaluation', 'بدأت دورة التقييم الشهري',
-               'مطلو�� '||r.required||' تقييمًا شهريًا في الفرع لشهر '||to_char(_mo,'YYYY-MM')||' — الاستحقاق يوم '||r.due||'.', '/app/evaluation?tab=monthly',
+               'مطلوب '||r.required||' تقييمًا شهريًا في الفرع لشهر '||to_char(_mo,'YYYY-MM')||' — الاستحقاق يوم '||r.due||'.', '/app/evaluation?tab=monthly',
                'ev-start-'||r.school_id||'-'||to_char(_mo,'YYYY-MM'))
       from (select distinct m.user_id from memberships m where m.school_id=r.school_id and m.is_active and m.role not in ('student','guardian')
               and _perm_allows_user(r.school_id, m.user_id, 'ev_monthly', 'execute')) w) x;
