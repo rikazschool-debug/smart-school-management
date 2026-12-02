@@ -478,7 +478,7 @@ begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null then raise exception 'غير موجود'; end if;
   staff := public.att_approver(r.school_id) or public.att_gate(r.school_id);
-  if not staff and r.requested_by <> auth.uid() then raise exception 'غير مصرح'; end if;
+  if not staff and r.requested_by <> auth.uid() then raise exception 'غير م��رح'; end if;
   if r.status in ('handed_over','cancelled','rejected') then raise exception 'لا يمكن إلغاء الطلب بحالته الحالية'; end if;
   if not staff then
     p := public._att_default_policy(r.school_id);

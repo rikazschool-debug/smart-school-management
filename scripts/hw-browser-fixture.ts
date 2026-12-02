@@ -79,7 +79,7 @@ async function setup() {
   const base = { course_id: course.id, title: "واجب قوانين نيوتن", instructions: "حل التمارين من 1 إلى 5", submission_types: ["text", "file"], due_at: iso(3 * 24 * 60), max_score: 10,
     criteria: [{ label: "الفهم", max: 6 }, { label: "العرض", max: 4 }], allow_resubmit: true, max_attempts: 2, audience: "all", late_policy: "none" };
   const hw = must(await t1.c.rpc("save_homework", { _id: null, _d: base }), "save_homework") as string;
-  const hf = must(await t1.c.rpc("create_homework_file", { _hw: hw, _name: "ورقة التمارين.pdf", _mime: "application/pdf", _size: 30 }), "hw file")[0];
+  const hf = must(await t1.c.rpc("create_homework_file", { _hw: hw, _name: "ورقة التم��رين.pdf", _mime: "application/pdf", _size: 30 }), "hw file")[0];
   must(await t1.c.storage.from("rikaz-files").upload(hf.storage_path, pdf("sheet"), { contentType: "application/pdf" }) as any, "upload hw file");
   must(await t1.c.rpc("publish_homework", { _id: hw }), "publish");
   must(await t1.c.rpc("set_homework_join_policy", { _hw: hw, _policy: "review", _days: 3 }), "join policy");

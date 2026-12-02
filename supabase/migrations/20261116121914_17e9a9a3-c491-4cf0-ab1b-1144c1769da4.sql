@@ -14,7 +14,7 @@ BEGIN
  IF n=0 OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أضف هدفًا واحدًا على الأقل بتفاصيله'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;
-  IF length(trim(coalesce(d->>'actions','')))=0 OR length(trim(coalesce(d->>'owner','')))=0 OR nullif(d->>'due','') IS NULL OR length(trim(coalesce(d->>'indicator','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل الإجراء والمسؤ��ل والموعد ومؤشر التحقق', i; END IF;
+  IF length(trim(coalesce(d->>'actions','')))=0 OR length(trim(coalesce(d->>'owner','')))=0 OR nullif(d->>'due','') IS NULL OR length(trim(coalesce(d->>'indicator','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل الإجراء والمسؤول والموعد ومؤشر التحقق', i; END IF;
  END LOOP;
  IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('improved','partial','no_change','referred_out') OR length(trim(coalesce(pl->>'close_reason','')))<3) THEN RAISE EXCEPTION 'سجّل نتيجة الحالة وسبب الإغلاق'; END IF;
 END $$;

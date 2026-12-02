@@ -74,7 +74,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('mt.request.status','تغيير حالة طلب صيانة',array['requester'],'maint_school','school','mt_events','trigger','فوري','normal','request_id+status','قائم','registered',null),
  ('mt.request.late','تأخر تنفيذ الصيانة',array['handler','principal'],'maint_school','school','mt_requests','existing_job','يومي','normal','request_id+day','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('mt.bus.request','طلب صيانة باص',array['handler'],'maint_bus','school','mt_requests','trigger','فوري','normal','request_id','قائم','registered',null),
- ('mt.bus.docs_expiring','قرب انتهاء وثائق المركبة',array['handler'],'maint_bus','school','mt_buses','existing_job','يومي','normal','bus+doc+expiry','mt_alerts_tick','blocked','مغ��ى بوظيفة قائمة'),
+ ('mt.bus.docs_expiring','قرب انتهاء وثائق المركبة',array['handler'],'maint_bus','school','mt_buses','existing_job','يومي','normal','bus+doc+expiry','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('comm.conversation.new','محادثة جديدة',array['staff'],'bt_chat_direct','school','conversations','trigger','فوري','restricted','conversation_id','إشعار الرسائل القائم','blocked','محتوى المحادثات خاص؛ لا أتمتة'),
  ('comm.circular.published','نشر تعميم',array['staff'],'circulars','school','circulars','trigger','فوري','normal','circular_id+version','إشعار المستلمين قائم','registered',null),
  ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),

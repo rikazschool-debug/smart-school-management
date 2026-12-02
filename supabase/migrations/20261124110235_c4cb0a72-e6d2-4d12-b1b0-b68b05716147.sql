@@ -101,7 +101,7 @@ create function public._sf_event(_school uuid,_student uuid,_action text,_subjec
 create function public._sf_validate() returns trigger language plpgsql set search_path=public as $$begin
  if tg_table_name='sf_prices' then
   if new.kind not in ('tuition','transport') or new.status not in ('draft','approved','inactive') or new.term1<0 or new.term2<0 or new.term1='NaN'::numeric or new.term2='NaN'::numeric then raise exception 'تهيئة رسوم غير صالحة'; end if;
-  if not exists(select 1 from academic_years where id=new.year_id and school_id=new.school_id) then raise exception 'العام خارج الفرع'; end if;
+  if not exists(select 1 from academic_years where id=new.year_id and school_id=new.school_id) then raise exception 'الع��م خارج الفرع'; end if;
   if new.kind='tuition' then
    if new.transport_type<>'' or not exists(select 1 from grades where id=new.grade_id and school_id=new.school_id) then raise exception 'اختر صفاً من الفرع'; end if;
   elsif new.grade_id is not null or new.transport_type not in ('round_trip','outbound','return') then raise exception 'نوع نقل غير صالح'; end if;

@@ -60,7 +60,7 @@ async def main():
         await tp.get_by_role("button", name="تسجيل رسالة صوتية").click(); await tp.wait_for_timeout(3500)
         await tp.get_by_role("button", name="إيقاف التسجيل").click(); await tp.wait_for_timeout(1500)
         await tp.screenshot(path=S + "2-teacher-voice-preview.png")
-        has_prev = await tp.get_by_role("button", name="��شغيل الرسالة الصوتية").count() >= 1
+        has_prev = await tp.get_by_role("button", name="تشغيل الرسالة الصوتية").count() >= 1
         check("teacher: recording stops into a preview player before sending", has_prev)
         await tp.get_by_role("button", name="إرسال الصوت").click(); await tp.wait_for_timeout(6000)
         check("voice sent: preview cleared", await tp.get_by_text("معاينة التسجيل").count() == 0)

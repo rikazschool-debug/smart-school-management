@@ -217,7 +217,7 @@ function rikaz_adm_page() {
 		$q = get_posts( array( 'post_type' => RIKAZ_ADM_PT, 'post_status' => 'any', 'posts_per_page' => 50, 'meta_key' => '_rikaz_status' ) );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="rikaz_adm_retry">';
 		wp_nonce_field( 'rikaz_adm_retry' );
-		echo '<table class="widefat striped"><thead><tr><th></th><th>الطلب</th><th>الحالة</th><th>المحاولات</th><th>السبب</th><th>رقم ركاز</th></tr></thead><tbody>';
+		echo '<table class="widefat striped"><thead><tr><th></th><th>الطلب</th><th>الحالة</th><th>المحاولات</th><th>السبب</th><th>رقم ر��از</th></tr></thead><tbody>';
 		foreach ( $q as $p ) {
 			$st = get_post_meta( $p->ID, '_rikaz_status', true );
 			echo '<tr><td>' . ( $st !== 'success' ? '<input type="checkbox" name="ids[]" value="' . (int) $p->ID . '">' : '' ) . '</td><td>#' . (int) $p->ID . ' ' . esc_html( get_post_meta( $p->ID, 'reg_student_name', true ) ) . '</td><td>' . esc_html( $labels[ $st ] ?? $st ) . '</td><td>' . (int) get_post_meta( $p->ID, '_rikaz_attempts', true ) . '</td><td>' . esc_html( get_post_meta( $p->ID, '_rikaz_error', true ) ) . '</td><td dir="ltr">' . esc_html( get_post_meta( $p->ID, '_rikaz_ref', true ) ) . '</td></tr>';

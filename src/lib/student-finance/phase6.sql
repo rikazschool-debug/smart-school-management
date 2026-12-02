@@ -101,7 +101,7 @@ create or replace function public.sf_carry_runs_list(_org uuid) returns jsonb la
 
 create or replace function public._sf_credit_move(_student uuid,_request_key uuid,_kind text,_source uuid,_target uuid,_amount numeric,_method text,_reason text) returns uuid language plpgsql security definer set search_path=public as $$
  declare st students; o uuid; old sf_credit_moves; src sf_obligations; tg sf_obligations; v uuid; begin
- select * into st from students where id=_student for update; if st.id is null then raise exception 'غير مصرح' using errcode='42501'; end if;
+ select * into st from students where id=_student for update; if st.id is null then raise exception 'غير م��رح' using errcode='42501'; end if;
  perform _sf_guard(st.school_id,'setup'); select org_id into o from schools where id=st.school_id;
  select * into old from sf_credit_moves where org_id=o and request_key=_request_key;
  if old.id is not null then if old.student_id<>_student or old.kind<>_kind or old.source_obligation_id<>_source or old.target_obligation_id is distinct from _target or old.amount<>_amount then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if; return old.id; end if;

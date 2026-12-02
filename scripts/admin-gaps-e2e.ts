@@ -69,7 +69,7 @@ try {
   await t1.c.storage.from("rikaz-files").upload(frow.storage_path, new Blob(["%PDF-1.4\n"], { type: "application/pdf" }), { contentType: "application/pdf" });
   const sub = (await t1.c.rpc("adm_submit_request", { _id: rq.id, _rev: rq.rev })).data as number;
   const oldNote = (await notes(vp.id, "")).find((n) => (n.link ?? "").includes(rq.id));
-  const xf = await pr.c.rpc("adm_reassign_request", { _id: rq.id, _user: t2.id, _reason: "إعادة توزيع" });
+  const xf = await pr.c.rpc("adm_reassign_request", { _id: rq.id, _user: t2.id, _reason: "إ��اد�� توزيع" });
   const vpRow = await vp.c.from("adm_requests").select("id").eq("id", rq.id);
   const vpFiles = await vp.c.from("files").select("id").eq("id", fid);
   const vpUrl = await vp.c.storage.from("rikaz-files").createSignedUrl(frow.storage_path, 60);

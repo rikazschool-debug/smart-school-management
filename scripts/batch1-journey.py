@@ -29,7 +29,7 @@ async def main():
         check("1 owner home shows renamed sections", all(x in t for x in ["النقل المدرسي وصيانة المركبات", "إدارة صيانة المباني", "إدارة الإشعارات"]) and "النقل المدرسي وصيانة الباصات" not in t and "الإشعارات والاجتماعات" not in t, t[:600])
         check("2 owner home: no separate admissions / evaluation cards, links sit inside schools & HR", all(x in t for x in ["القبول والتسجيل", "الوثائق والعقود", "التدريب والتطوير"]), t[:600])
         await go(o, "/app/org-docs"); L = await links(o); await o.screenshot(path=SH + "2_owner_school_admin.png")
-        check("3 school administration menu holds admissions, documents, meetings, visits", all(x in L for x in ["القبول والتسجيل", "الوثائق والعقود", "الاجتماعات", "الزيارات"]), L)
+        check("3 school administration menu holds admissions, documents, meetings, visits", all(x in L for x in ["القبول والتسجيل", "ا��وثائق والعقود", "الاجتماعات", "الزيارات"]), L)
         await go(o, "/app/hub"); L = await links(o)
         check("4 notifications menu no longer holds meetings", "الاجتماعات" not in L, L)
         await go(o, "/app/hub?tab=meetings"); check("4b old meetings link opens the school meetings page", "/app/admin/meetings" in o.url, o.url)

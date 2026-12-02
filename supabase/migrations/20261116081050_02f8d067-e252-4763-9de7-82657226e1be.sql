@@ -119,7 +119,7 @@ BEGIN
  IF k IN ('case','referral','talent','student_plan') THEN
  IF st IS NULL OR te IS NOT NULL OR NOT EXISTS(SELECT 1 FROM students WHERE id=st AND school_id=_school) THEN RAISE EXCEPTION 'اختر طالبًا من الفرع'; END IF;
  ELSE
- IF te IS NULL OR st IS NOT NULL OR NOT EXISTS(SELECT 1 FROM teachers WHERE id=te AND school_id=_school) THEN RAISE EXCEPTION 'اختر معلمًا من الف��ع'; END IF;
+ IF te IS NULL OR st IS NOT NULL OR NOT EXISTS(SELECT 1 FROM teachers WHERE id=te AND school_id=_school) THEN RAISE EXCEPTION 'اختر معلمًا من الفرع'; END IF;
  END IF;
  IF k='student_plan' AND (c IS NULL OR NOT EXISTS(SELECT 1 FROM courses cr JOIN enrollments e ON e.section_id=cr.section_id AND e.year_id=cr.year_id WHERE cr.id=c AND cr.school_id=_school AND e.student_id=st AND e.status='active')) THEN RAISE EXCEPTION 'المقرر ليس ضمن تسكين الطالب'; END IF;
  IF k<>'student_plan' AND c IS NOT NULL THEN RAISE EXCEPTION 'المقرر خاص بخطة الطالب'; END IF;
