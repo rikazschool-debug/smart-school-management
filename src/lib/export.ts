@@ -30,7 +30,7 @@ export function moneyValue(v: string): number | null {
 }
 
 const TOTAL = "الإجمالي";
-const NEVER_SUM = ["الرصيد", "مبلغ السند", "القيمة السابقة", "القيمة الجديدة", "قبل", "بعد"];
+const NEVER_SUM = ["الرصيد", "مبلغ السند", "القيمة الس��بق��", "القيمة الجديدة", "قبل", "بعد"];
 const riyal = (n: number) => `${n.toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
 /** The exported rows plus (when meta.totals) one totals row over the same rows — sums of the shown amounts, nothing recomputed. */
 export function withTotals(meta: ExportMeta, headers: string[], rows: Cell[][]): Cell[][] {

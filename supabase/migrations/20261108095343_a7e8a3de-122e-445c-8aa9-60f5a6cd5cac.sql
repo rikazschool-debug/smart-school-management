@@ -193,7 +193,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول')),
       jsonb_build_object('key','people_identity','label','هويات الدخول (المعلمون والموظفون)','parent','school_admin',
         'actions',jsonb_build_array('view','edit'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية واعتمادها')),
+        'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية و��عت��ادها')),
       jsonb_build_object('key','evt_trips','label','الفعاليات — الرحلات المدرسية','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','consents','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),

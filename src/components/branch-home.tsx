@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
 import { PageHeader } from "@/components/states";
 
-/** Home of a non-educational branch (schools.kind = 'branch'): only «��لوثائق والمستندات» for now. */
+/** Home of a non-educational branch (schools.kind = 'branch'): only «الوثائق والمستندات» for now. */
 export function BranchHome({ name }: { name: string }) {
   return <>
     <PageHeader title="إدارة الفرع" desc={`${name} — فرع غير تعليمي، القسم المتاح حاليًا: الوثائق والمستندات`} />

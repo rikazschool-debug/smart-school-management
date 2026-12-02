@@ -129,7 +129,7 @@ export function OfferedGrades({ org }: { org: string }) { const t = useT();
 }
 
 /** Owner: «صلاحيات الوصول للأعوام السابقة» — per named user, school and closed year: مغلق / عرض فقط / عرض وتعديل (year_access_level, audited). */
-const LEVELS: [string, string][] = [["closed", "مغلق"], ["view", "عرض فق��"], ["edit", "عرض وتعديل"]];
+const LEVELS: [string, string][] = [["closed", "مغلق"], ["view", "عرض فقط"], ["edit", "عرض وتعديل"]];
 export function YearAccess({ org }: { org: string }) { const t = useT();
   const qc = useQueryClient();
   const [school, setSchool] = useState("");

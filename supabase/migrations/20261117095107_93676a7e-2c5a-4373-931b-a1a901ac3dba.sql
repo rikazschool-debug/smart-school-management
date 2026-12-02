@@ -16,7 +16,7 @@ alter table public.sv5_portfolio enable row level security; alter table public.s
 
 create or replace function private._sv5_pf_guard() returns trigger language plpgsql set search_path=public as $$ begin
  if old.status in ('verified','withdrawn') then raise exception 'العنصر المتحقق منه أو المسحوب لا يُعدّل'; end if;
- if new.teacher_id<>old.teacher_id or new.source_kind<>old.source_kind or new.source_id<>old.source_id or new.school_id<>old.school_id or new.source_snap<>old.source_snap then raise exception 'مصدر العنصر لا يتغير'; end if;
+ if new.teacher_id<>old.teacher_id or new.source_kind<>old.source_kind or new.source_id<>old.source_id or new.school_id<>old.school_id or new.source_snap<>old.source_snap then raise exception '��صدر العنصر لا يتغير'; end if;
  new.updated_at:=now(); return new; end $$;
 create trigger sv5_portfolio_guard before update on public.sv5_portfolio for each row execute function private._sv5_pf_guard();
 create or replace function private._sv5_pf_log_guard() returns trigger language plpgsql set search_path=public as $$ begin raise exception 'سجل الملف المهني لا يُعدّل ولا يُحذف'; end $$;
@@ -124,7 +124,7 @@ declare p sv5_portfolio; n text:=btrim(coalesce(_note,'')); begin select * into 
  if p.id is null or not private._sv5_pf_read(p) then raise exception 'عنصر الملف المهني غير متاح لصلاحيتك'; end if;
  if not private._sv5_pf_reviewer(p) then raise exception 'يتحقق من العنصر المالك أو مدير الفرع أو مشرف يغطي المعلم، وليس المعلم نفسه'; end if;
  if p.status<>'proposed' then raise exception 'العنصر ليس بانتظار التحقق'; end if;
- if p.rev<>_rev then raise exception 'تغيّر العنصر ب��د فتحه؛ حدّث الصفحة'; end if;
+ if p.rev<>_rev then raise exception 'تغيّر العنصر بعد فتحه؛ حدّث الصفحة'; end if;
  if _decision='verify' then
   if private._sv5_pf_src(p.source_kind,p.source_id,p.teacher_id) is null then raise exception 'المصدر لم يعد معتمدًا أو موثّقًا؛ أعد العنصر للمعلم'; end if;
   update sv5_portfolio set status='verified',verified_by=auth.uid(),verified_at=now(),review_note=nullif(n,''),rev=rev+1 where id=_id; perform private._sv5_pf_log(_id,'verify',nullif(n,''));

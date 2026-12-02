@@ -7,7 +7,7 @@ AS $function$
 DECLARE h homework; p exam_papers; teacher boolean; fs jsonb; hide boolean;
 BEGIN
  SELECT * INTO h FROM homework WHERE id=_hw;
- IF h.id IS NULL OR h.kind<>'test' OR NOT can_read_homework(_hw) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF h.id IS NULL OR h.kind<>'test' OR NOT can_read_homework(_hw) THEN RAISE EXCEPTION 'غير مص��ح' USING ERRCODE='42501'; END IF;
  teacher:=is_course_teacher(h.course_id); SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
  -- Paper/bubble tests are solved on the printed sheet: students and guardians never receive the questions online.
  hide := coalesce(p.delivery,'paper') IN ('paper','bubble') AND NOT teacher AND NOT hw_staff(_hw);

@@ -21,7 +21,7 @@ import { SuppliersTab } from "@/components/procurement/suppliers";
 import { ProcOverview } from "@/components/procurement/overview";
 import { lazyI18n } from "@/i18n/ws22";
 
-const TABS = lazyI18n(() => ({ summary: tl("ملخص العهد والمشتريات"), needs: tr("ws22.pc.needs.4"), custodies: tr("ws22.pc.custody.82"), expenses: tr("ws22.rt.procurement.2"), invoices: tr("ws22.rt.procurement.3"), requests: tl("طلبات الصرف"), suppliers: tl("الموردون"), reports: tr("ws22.pc.reports.23"), archive: tr("ws22.pc.archive.1"), settings: tr("ws22.rt.procurement.4") } as const));
+const TABS = lazyI18n(() => ({ summary: tl("ملخص العهد ��المشتريات"), needs: tr("ws22.pc.needs.4"), custodies: tr("ws22.pc.custody.82"), expenses: tr("ws22.rt.procurement.2"), invoices: tr("ws22.rt.procurement.3"), requests: tl("طلبات الصرف"), suppliers: tl("الموردون"), reports: tr("ws22.pc.reports.23"), archive: tr("ws22.pc.archive.1"), settings: tr("ws22.rt.procurement.4") } as const));
 type Tab = keyof typeof TABS;
 const INTRO: Record<Tab, [typeof Wallet, string]> = lazyI18n(() => ({
   summary: [LayoutDashboard, tr("ws22.rt.procurement.5")],

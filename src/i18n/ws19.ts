@@ -4061,7 +4061,7 @@ export const en19: Dict = {
   "ws19.records.32": "Done: {p}",
   "ws19.records.33": "Done",
   "ws19.records.34": "Complete before sending: {p}",
-  "ws19.records.35": "Based on: {title} — {issuer}",
+  "ws19.records.35": "Based on: {title} ��� {issuer}",
   "ws19.records.36": "Internal form informed by references: {p}, without claiming official approval.",
   "ws19.records.37": "Internal form, does not claim official approval.",
   "ws19.records.38": "Draft",

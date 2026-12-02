@@ -33,7 +33,7 @@ try {
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   const R = (n: string) => roles.find((r) => r.name === n)?.id;
   const a1 = await owner.c.rpc("perm_assign", { _org: org, _user: off.id, _role: R("مسؤول القبول والتسجيل"), _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
-  const a2 = await owner.c.rpc("perm_assign", { _org: org, _user: fol.id, _role: R("موظف متابعة القبول"), _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
+  const a2 = await owner.c.rpc("perm_assign", { _org: org, _user: fol.id, _role: R("موظف متابعة الق��ول"), _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
   check("1 templates exist and owner assigns them", !!R("مسؤول القبول والتسجيل") && !a1.error && !a2.error, [a1.error?.message, a2.error?.message]);
   const me = (await off.c.rpc("ad_me", { _org: org })).data as any;
   check("2 officer gets view/create/contact in branch A only, no decide/assign/transfer/export/link/students", me?.caps?.create?.length === 1 && me.caps.create[0].id === A && !me.caps.decide.length && !me.caps.assign.length && !me.caps.transfer.length && !me.caps.export.length && !me.caps.link.length && !me.caps.students.length, me?.caps);

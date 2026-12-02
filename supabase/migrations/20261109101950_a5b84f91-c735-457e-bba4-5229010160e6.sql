@@ -29,7 +29,7 @@ grant execute on function public.support_new_assignees(uuid,text) to authenticat
 create or replace function public._support_open_core(_school uuid, _title text, _body text, _priority text, _category uuid, _assignee uuid, _client_key text, _dept uuid, _files uuid[], _via_call boolean)
 returns uuid language plpgsql security definer set search_path=public as $$
 declare org uuid; r text; t support_tickets; existing uuid; f record; begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أ��لً��'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
   if _client_key is not null then
     select id into existing from support_tickets where requester=auth.uid() and client_key=_client_key;
     if existing is not null then return existing; end if;
