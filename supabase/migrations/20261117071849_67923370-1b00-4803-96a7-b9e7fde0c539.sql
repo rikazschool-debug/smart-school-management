@@ -158,7 +158,7 @@ declare p sv4_dev_plans; begin select * into p from sv4_dev_plans where id=_id f
 create or replace function private.sv4_activity_update(_plan uuid, _idx int, _state text, _note text) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; act jsonb; me text:=auth.uid()::text; teacher boolean; work boolean; nid uuid; begin select * into p from sv4_dev_plans where id=_plan;
  if p.id is null or not private._sv4_plan_read(p) then raise exception 'الخطة غير متاحة'; end if;
- if p.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
+ if p.status<>'approved' then raise exception 'تُتابع ��لأنشطة بعد اعتماد الخطة فقط'; end if;
  act:=p.data->'activities'->_idx; if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
  teacher:=private._sv_is_teacher(p.teacher_id); work:=private._sv4_plan_work(p) or private._sv4_lead(p.school_id);
  if _state in ('completed','reopened') then if not work or teacher or act->>'owner'=me then raise exception 'التحقق من الإنجاز للمخوّل فقط ولا يتحقق مسؤول النشاط من نشاطه'; end if;

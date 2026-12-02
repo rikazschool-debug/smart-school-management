@@ -115,7 +115,7 @@ try {
   const ackEv = (await admin.from("adm_events").select("id").eq("entity_id", my.id).eq("action", "acknowledged")).data ?? [];
   const nd = await t[3]!.c.rpc("adm_duty_exec", { _id: my.id, _status: "not_done", _note: "", _rev: my.rev });
   const dn = await t[3]!.c.rpc("adm_duty_exec", { _id: my.id, _status: "done", _note: "تمت", _rev: my.rev });
-  const dn2 = await t[3]!.c.rpc("adm_duty_exec", { _id: my.id, _status: "done", _note: "تمت", _rev: my.rev });
+  const dn2 = await t[3]!.c.rpc("adm_duty_exec", { _id: my.id, _status: "done", _note: "��مت", _rev: my.rev });
   check("D5 ack once; not-done needs a reason; done recorded; stale retry refused", ackEv.length === 1 && !!nd.error && !dn.error && !!dn2.error, [ackEv.length, nd.error, dn.error, dn2.error]);
   const gateMine = mine.find((x) => x.post === "البوابة");
   const other = (await t[4]!.c.rpc("adm_duty_list", { _school: S, _scope: "mine", _q: null, _from: today, _to: today, _status: null, _post: null, _limit: 25, _offset: 0 })).data as any[];

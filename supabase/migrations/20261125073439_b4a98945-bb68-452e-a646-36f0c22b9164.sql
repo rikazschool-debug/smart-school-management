@@ -32,7 +32,7 @@ begin
     insert into wa_tag_defs(org_id,name,created_by) values(_org,n,auth.uid()) returning id into rid;
   else
     select name into old from wa_tag_defs where id=_id and org_id=_org for update;
-    if not found then raise exception 'الوسم غير موجود'; end if;
+    if not found then raise exception 'الوسم غير م��جود'; end if;
     update wa_tag_defs set name=n, updated_at=now() where id=_id returning id into rid;
     update wa_conv_tags set name=n where org_id=_org and name=old;
   end if;

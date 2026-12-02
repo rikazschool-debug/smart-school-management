@@ -27,7 +27,7 @@ DO $mig$ DECLARE d text; BEGIN
  IF position($q$k='case'$q$ in d)=0 THEN RAISE EXCEPTION 'validate patch failed'; END IF;
  EXECUTE d;
  d := pg_get_functiondef('private.edu_save(uuid,uuid,integer,jsonb)'::regprocedure);
- d := replace(d, $o$ IF k='referral' THEN _p:=private._edu_ref_check(_id,_p);$o$, $n$ IF k='case' THEN PERFORM private.edu_case_check(_p,(SELECT status FROM edu_records WHERE id=_id)); IF stt='draft' AND _id IS NOT NULL AND (SELECT status FROM edu_records WHERE id=_id)<>'draft' THEN RAISE EXCEPTION 'لا تعو�� الحالة إلى مسودة بعد اعتمادها'; END IF; END IF;
+ d := replace(d, $o$ IF k='referral' THEN _p:=private._edu_ref_check(_id,_p);$o$, $n$ IF k='case' THEN PERFORM private.edu_case_check(_p,(SELECT status FROM edu_records WHERE id=_id)); IF stt='draft' AND _id IS NOT NULL AND (SELECT status FROM edu_records WHERE id=_id)<>'draft' THEN RAISE EXCEPTION 'لا تعود الحالة إلى مسودة بعد اعتمادها'; END IF; END IF;
  IF k='referral' THEN _p:=private._edu_ref_check(_id,_p);$n$);
  IF position('edu_case_check' in d)=0 THEN RAISE EXCEPTION 'save patch failed'; END IF;
  EXECUTE d;

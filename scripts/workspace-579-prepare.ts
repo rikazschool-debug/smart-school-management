@@ -29,7 +29,7 @@ must(await level('view'),'view grant');
 const blocked=await principal.rpc('request_attendance_correction',{_day:day,_new_status:'absent',_new_late:0,_reason:'اختبار منع التعديل'});
 check('live view-only attendance correction denied by year guard',blocked.error?.code==='42501'&&blocked.error.message.includes('العام'));
 must(await level('edit'),'edit grant');
-const correction=must(await principal.rpc('request_attendance_correction',{_day:day,_new_status:'absent',_new_late:0,_reason:'اختبار ��لسماح بالتعديل'}),'edit correction');
+const correction=must(await principal.rpc('request_attendance_correction',{_day:day,_new_status:'absent',_new_late:0,_reason:'اختبار السماح بالتعديل'}),'edit correction');
 must(await level('view'),'downgrade');
 const decision=await principal.rpc('decide_attendance_correction',{_id:correction,_approve:false,_note:'اختبار تخفيض المنح'});
 check('live downgrade blocks pending correction decision',decision.error?.code==='42501');

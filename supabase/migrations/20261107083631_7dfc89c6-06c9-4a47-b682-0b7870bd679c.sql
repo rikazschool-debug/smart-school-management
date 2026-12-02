@@ -17,7 +17,7 @@ BEGIN
   IF nid IS NULL OR nid !~ '^[12]\d{9}$' THEN RETURN jsonb_build_object('action','error','reason','هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2'); END IF;
   IF ph IS NULL THEN RETURN jsonb_build_object('action','error','reason','الجوال المعتمد غير صالح (05XXXXXXXX)'); END IF;
   IF em IS NOT NULL AND em !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' THEN RETURN jsonb_build_object('action','error','reason','بريد غير صالح'); END IF;
-  IF rel NOT IN ('father','mother','brother','sister','other') THEN RETURN jsonb_build_object('action','error','reason','صلة القرابة: أب / أم / ��خ / أخت / أخرى'); END IF;
+  IF rel NOT IN ('father','mother','brother','sister','other') THEN RETURN jsonb_build_object('action','error','reason','صلة القرابة: أب / أم / أخ / أخت / أخرى'); END IF;
   IF snid IS NULL AND scs IS NULL THEN RETURN jsonb_build_object('action','error','reason','أدخل هوية الابن أو رقمه في C‑Smart'); END IF;
   IF snid IS NOT NULL THEN SELECT id INTO sa FROM students WHERE school_id=_school AND national_id=snid; END IF;
   IF scs IS NOT NULL THEN SELECT id INTO sb FROM students WHERE school_id=_school AND csmart_no=scs; END IF;
@@ -29,7 +29,7 @@ BEGIN
   SELECT * INTO g FROM guardians WHERE school_id=_school AND national_id=nid ORDER BY created_at LIMIT 1;
   SELECT * INTO b FROM guardians WHERE school_id=_school AND phone=ph ORDER BY created_at LIMIT 1;
   IF b.id IS NOT NULL AND (g.id IS NULL OR b.id <> g.id) AND b.national_id IS NOT NULL AND b.national_id <> nid THEN
-    RETURN jsonb_build_object('action','conflict','reason','الجوال مسجل لولي أمر آخر برقم هوية مختلف');
+    RETURN jsonb_build_object('action','conflict','reason','الجوال مسجل لولي أمر آ��ر برقم هوية مختلف');
   END IF;
   IF g.id IS NOT NULL AND g.phone IS NOT NULL AND g.phone <> ph THEN
     RETURN jsonb_build_object('action','conflict','reason','ولي الأمر مسجل بجوال مختلف — حدّث الجوال من صفحته (يُسجّل التغيير)');

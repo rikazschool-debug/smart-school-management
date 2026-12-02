@@ -99,7 +99,7 @@ create or replace function public.hr_letter_vars() returns jsonb language sql im
 select jsonb_build_array(
   jsonb_build_object('key','employee_name','label','اسم الموظف'),
   jsonb_build_object('key','employee_no','label','الرقم الوظيفي'),
-  jsonb_build_object('key','job_title','label','المسمى الوظيفي'),
+  jsonb_build_object('key','job_title','label','المسم�� الوظيفي'),
   jsonb_build_object('key','department','label','القسم'),
   jsonb_build_object('key','hire_date','label','تاريخ المباشرة'),
   jsonb_build_object('key','school_name','label','المدرسة / الفرع'),

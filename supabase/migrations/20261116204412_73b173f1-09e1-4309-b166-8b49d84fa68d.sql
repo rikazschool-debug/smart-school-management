@@ -49,7 +49,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'المصدر إلزامي ولا يُشترط وجود زيارة','احتياج معتمد'),
 ('pd_plan','خطة التطوير الفردية','خطة لمعالجة احتياج مهني موثّق','pd_plan',false,
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[
-  {"title":"الاحتياج","fields":[{"key":"need_ref","label":"ا��احتياج المرتبط","type":"text","required":true}]},
+  {"title":"الاحتياج","fields":[{"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true}]},
   {"title":"الأنشطة","fields":[{"key":"actions","label":"الأنشطة","type":"actions","required":true},{"key":"review_date","label":"موعد المراجعة","type":"date"}]}]}',
  '{"create":"المشرف مع المعلم","approve":"المدير","view":"المعلم","export":"المدير"}',

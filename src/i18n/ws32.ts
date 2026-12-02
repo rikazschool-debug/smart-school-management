@@ -42,7 +42,7 @@ const en: Record<string, string> = {
   "يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام في «طلبات الصرف».": "The accountant and system manager see the request under the same number in “Payment requests”.",
   "يُولَّد تلقائيًا": "Generated automatically", "— اختر الفرع —": "— Choose branch —", "— اختر المورد —": "— Choose supplier —",
   "جارية": "Running", "بانتظار المراجعة": "Awaiting review", "طباعة": "Print", "النتيجة": "Result", "الوصف": "Description", "الحالة": "Status", "الجهة": "Recipient", "البند": "Line",
-  "العهد": "Custody", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "طلبات الاحتياج": "Need requests", "التقارير": "Reports", "الأرشيف": "Archive", "الإعدادات": "Settings",
+  "العهد": "Custody", "تسجيل المشتريات": "Record purchases", "ا��فواتير المسجلة": "Recorded invoices", "طلبات الاحتياج": "Need requests", "التقارير": "Reports", "الأرشيف": "Archive", "الإعدادات": "Settings",
   "المالية والمحاسبة": "Finance & accounting", "حسابات الطلاب": "Student accounts", "العهد والمشتريات": "Custody & purchases",
   "إدارة المواصلات وصيانة المركبات": "Transport & vehicle maintenance", "المركبات وحالة التشغيل": "Vehicles & operating status", "طلبات صيانة المركبات": "Vehicle maintenance requests", "المواصلات": "Transport",
   "العقارات": "Properties", "إدارة العقارات وصيانة المباني": "Properties & building maintenance",
