@@ -308,8 +308,8 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 ## P12.2–P12.4 — 2026-11-01
 - القائمة المشتركة (CrudTable) أصبحت: بحث وفلاتر على الخادم (count exact + range)، ترقيم 25، إعادة الصفحة للبداية عند أي تغيير، مفتاح استعلام يحمل كل المعاملات (لا يستبدل طلب قديم نتيجة أحدث)، شرائح الفلاتر النشطة و«مسح الفلاتر»، حالتان فارغتان مختلفتان، بطاقات على الهاتف ولوحة فلاتر سفلية بعدد الفلاتر النشطة، وتصدير Excel/PDF في موضع ثابت.
   طُبق تلقائيًا على: الطلاب (حالة/جنس/شعبة)، المعلمون (قسم/حالة)، أولياء الأمور، الإعداد الأكاديمي، المقررات.
-  لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
-- الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة التاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عب�� العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
+  لم يُعمم ��عد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
+- الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة التاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
 - التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF عربي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) عبر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
 - اختبار المتصفح (بيانات معزولة): 19/20 للطلاب (36 صفًا: 32 ناجح/4 مرفوض بأسباب، إعادة الاستيراد = 0 صالح، ترقيم، بحث، فلتر الشعبة، مسح، XLSX مفلتر ومفتوح، تقرير PDF، الهاتف)، والمعلمون (تكرار البريد بلا حساسية حالة، قسم غير موجود، تقرير PDF مقروء). البند الفاشل كان صيغة Excel حقيقية في ملف الاختبار (تُقرأ قيمتها)؛ حماية النص المكتوب مختبرة بوحدة.
 - اختبارات وحدة: 19/19 (import-export.test.ts).
@@ -455,7 +455,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ### Support tickets — phase 1 (Nov 3)
 - Built: «الدعم والمساعدة» page (tabs تذاكري / المسندة إليّ / إدارة التذاكر / الإعدادات), support_* tables + RPCs, attachments (source_type support), default categories per org.
-- Tested: scripts/support-e2e.ts 17/17 (scopes, direct-access refusal, notifications without description, concurrency, idempotent create/reply, correction history, workflow, no delete, guardian child, platform scope, files, org isolation). Browser: demo teacher creates → demo principal claims+replies → teacher sees reply; phone width no horizontal scroll.
+- Tested: scripts/support-e2e.ts 17/17 (scopes, direct-access refusal, notifications without description, concurrency, idempotent create/reply, correction history, workflow, no delete, guardian child, platform scope, files, org isolation). Browser: demo teacher creates → demo principal claims+replies �� teacher sees reply; phone width no horizontal scroll.
 - Not tested yet: export files opened, file upload in browser, platform admin view in browser.
 
 ### Support tickets — phase 2 (Nov 3)
@@ -860,7 +860,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول فقط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
 
 ## 2026-11-08 — إدارة الأشخاص P1–P2
-- تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا تمنح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
+- تصنيفات وظيفية للمؤ��سة (hr_job_categories) على تعيينات الموارد البشرية؛ لا تمنح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
 
 ## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
 - الربط: الاسم المعروض يتوحد فقط بالحساب الموثق نفسه؛ تطابق رقم الهوية دون ربط يوقف الحفظ للمراجعة. people1-e2e 28/28.
@@ -944,7 +944,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - hr_employees gains action `print` (owner always; template «مدير إدارة الموارد البشرية» org scope; others by explicit grant). Evidence: scripts/hr-print-e2e.ts 13/13, src/lib/hr-sheet.test.ts 4/4, perm7-e2e 20/20, staff-dir-e2e 24/24; browser: owner opened file, single preview and bulk preview.
 
 ## 2026-11-10 — Final acceptance round (demo group, test data removed after)
-- J1 empty section from «الإعداد الأكاديمي�� → room + class group visible to principal and owner at once; student added from the new form into it; student signed in with ID + C-Smart, set first password, saw room + group. Guardian joined the group server-side; guardian UI not opened (WhatsApp code to a placeholder number; preview session for this backend cannot be minted).
+- J1 empty section from «الإعداد الأكاديمي» → room + class group visible to principal and owner at once; student added from the new form into it; student signed in with ID + C-Smart, set first password, saw room + group. Guardian joined the group server-side; guardian UI not opened (WhatsApp code to a placeholder number; preview session for this backend cannot be minted).
 - J2 «إضافة مقرر» with teacher + two sections + direct approval → both visible to the teacher; legacy teacher–student chat read-only for both sides.
 - J3 owner calendar shows events of both branches; clicking opens the right item in its branch; branch filter works.
 - J4 print one / two employees → PDF; each employee starts a new page; owner sees national ID, view+print-only user sees masked fields (34 masked, ID shown ••••).
@@ -1123,7 +1123,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Final commit with all stage-2 files: f662b373 (migrations 20261116204251, 20261116204412 landed in 55e40a19, included). Branch main = origin/main (Lovable storage remote).
 - Local release checks on f662b373: release unittest 63 OK (8 skipped: need docker/DB); manifest 23ca7e62…; cloud/VPS schema replay, Dockerfile.verify, VPS build NOT run here (no docker) — needs GitHub Actions «فحص إصدار ركاز» on main.
 - Gap: base 17 forms are seeded published and directly usable via _sv_form_for fallback; owner adoption before use is not enforced yet (proposed fix pending approval).
-- Leftover synthetic orgs (test DB, 0 memberships, no teachers/students/courses/sv_* rows): 08c69bf0-b6bc-40e6-9e42-efd3a505e14c (schools c34877e7…, 26456b34…), 36e2db77-a959-441e-a63b-f1305314fd8d (schools d4cbe8d4…, 97882bf1…); each holds 2 academic_years rows. Not deleted.
+- Leftover synthetic orgs (test DB, 0 memberships, no teachers/students/courses/sv_* rows): 08c69bf0-b6bc-40e6-9e42-efd3a505e14c (schools c34877e7…, 26456b34…), 36e2db77-a959-441e-a63b-f1305314fd8d (schools d4cbe8d4���, 97882bf1…); each holds 2 academic_years rows. Not deleted.
 - Stage 3 scope includes private attachments (upload/preview/download permissions, linked to record).
 
 ### Stage 2 closure — template adoption fix (2026-11-16, test DB)
@@ -1518,7 +1518,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-01 — قفل التهيئة المالية بعد إغلاق عام المدرسة
 - بيئة الاختبار فقط: حراس sf_prices/sf_discounts للقديم والجديد مع قفل مشترك على سجل العام؛ النسخ يتحقق من الوجهة حتى لو كان المصدر فارغًا. صُحح تعارض اسم متغير ظهر في اختبار الخصومات بترحيلة إضافية.
-- الخادم المتصل: 9/9 لقفل الدراسة والنقل ومواعيد الأسعار والخصم الفردي/المشترك والجماعي والنسخ في الاتجاهين. تحصيل 400 من 1000 لعام مغلق أعطى 600 وسندًا داخليًا واحدًا والسعر محفوظًا؛ المعاملات ملغاة عمدًا.
+- الخادم المتصل: 9/9 لقفل الدراسة والنقل ومواعيد الأسعار والخصم الفردي/المشترك والجماعي والنسخ في الاتجاهين. تحصيل 400 من 1000 لعام مغلق أعطى 600 وسندًا داخليًا واحدًا والسعر محفو��ًا؛ المعاملات ملغاة عمدًا.
 - مطابقة التهيئة 4/4 (مدرستان × عامان): دراسة 1234/5678، نقل 234/345، خصم 7%. العام التجهيزي غير المهيأ في أجيال خُصص له KG1 مؤقت داخل المعاملة الملغاة فقط. بقي مجموع الديون وعدد السندات ثابتين.
 - إعادة فحص الهيكل: تصحيح أسماء المرحلة والصف بنفس المعرّفات، إزالة الفارغ، رفض المستخدم بسبب «هذا الصف مرتبط بشعبة واحدة»، مصدر KG1–KG3 فقط وحفظ مقرر KG ورفض المرحلة الخارجية. لا حذف قائم.
 - مقارنة قبل/بعد: 278 صفًا في 7 جداول مالية/أعوام لم تتغير. النسخة محدودة للصفوف مع تحقق استعادة JSON وليست استعادة شاملة للمشروع.

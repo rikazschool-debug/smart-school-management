@@ -97,7 +97,7 @@ async def main():
         c, p, errs = await ctx(b, "pr"); await open_rec(p, F2["r2"])
         await p.get_by_role("button", name="اعتماد", exact=True).click(); await confirm(p)
         check("principal approves", await status_is(p, "معتمد"))
-        check("approved record is read-only (no submit)", await p.get_by_role("button", name="إرسال للمراجعة").count() == 0)
+        check("approved record is read-only (no submit)", await p.get_by_role("button", name="إرسال ��لمراجعة").count() == 0)
         # 10. self-approval: principal's own submitted minutes
         if F2.get("own"):
             await open_rec(p, F2["own"])

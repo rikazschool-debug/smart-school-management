@@ -58,7 +58,7 @@ try {
     const w = await owner.c.from(t).insert({}).select();
     check(`direct insert into ${t} is blocked even for the owner`, !!w.error);
   }
-  const dl = await pr.c.rpc("au_delegation_save", { _org: org, _user: te.id, _p: { reason: "تص��يد ذاتي" } });
+  const dl = await pr.c.rpc("au_delegation_save", { _org: org, _user: te.id, _p: { reason: "تصعيد ذاتي" } });
   check("principal cannot create delegations (owner only)", !!dl.error, dl.data);
 } catch (err) { bad++; console.log("ERROR", (err as Error).stack ?? err); }
 finally {

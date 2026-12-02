@@ -115,7 +115,7 @@ declare tid uuid; c mq_calls; ph text; begin
   tid := _support_open_core(_school, _title, _body, _priority, _category, _assignee, _client_key, null, null, true);
   if _call is not null then
     select * into c from mq_calls where id=_call;
-    if c.id is null or c.org_id<>_org or not _mq_sees(c) then raise exception 'المكالمة غير متاح��'; end if;
+    if c.id is null or c.org_id<>_org or not _mq_sees(c) then raise exception 'المكالمة غير متاحة'; end if;
     insert into mq_call_tickets(call_id,ticket_id,linked_by) values (_call,tid,auth.uid()) on conflict do nothing;
     if c.school_id is null then update mq_calls set school_id=_school, school_source='manual' where id=_call; end if;
     delete from mq_ticket_pending where ticket_id=tid;

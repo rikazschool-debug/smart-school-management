@@ -53,7 +53,7 @@ returns jsonb language sql stable security definer set search_path=public as $$
     'fingerprint', _adm_meet_fp(_t, _picks),
     'by_school', coalesce((select jsonb_object_agg(n,k) from (select s.name n, count(*) k from r join schools s on s.id=r.school_id group by s.name) z), '{}'),
     'by_category', coalesce((select jsonb_object_agg(c,k) from (select cat c, count(*) k from r group by cat) z), '{}'),
-    'sample', coalesce((select jsonb_agg(x) from (select jsonb_build_object('name', coalesce(p.full_name,'—'), 'school', s.name, 'category', r.cat) x
+    'sample', coalesce((select jsonb_agg(x) from (select jsonb_build_object('name', coalesce(p.full_name,'���'), 'school', s.name, 'category', r.cat) x
        from r left join profiles p on p.id=r.user_id join schools s on s.id=r.school_id order by p.full_name limit 30) q), '[]'))
 $$;
 revoke all on function public._adm_meet_summary(jsonb,uuid[]) from public, anon, authenticated;

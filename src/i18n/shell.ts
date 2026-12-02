@@ -106,7 +106,7 @@ export const shellEn: Dict = {
   "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad
   "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
-  "المساعد سند": "Sanad assistant", "سند": "Sanad", "يجيب من سجلاتك فقط": "Answers from your records only", "إغلاق": "Close",
+  "المساعد سند": "Sanad assistant", "سند": "Sanad", "��جي�� من سجلاتك فقط": "Answers from your records only", "إغلاق": "Close",
   "مرحبًا، أنا سند. اسألني عن بيانات لوحتك أو عن طريقة استخدام أقسام ركاز.": "Hi, I'm Sanad. Ask me about your dashboard data or how to use Rikaz sections.",
   "سند يراجع سجلاتك…": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
@@ -142,7 +142,7 @@ export const shellEn: Dict = {
   "مجموعة فصل (قديمة)": "Class group (legacy)", "مجموعة الشعبة": "Section group", "مجموعة مادة (مؤرشفة)": "Subject group (archived)", "عادي": "Normal", "مهم": "Important", "عاجل": "Urgent",
   "هـ": "AH", "م": "CE",
   "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
-  "الكادر التعليمي والإداري ": "Teaching & admin staff", "ال��قم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
+  "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
   "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
   "تنزيل القالب": "Download template", "تنزيل تقرير النتائج": "Download results report", "دفعة جديدة": "New batch", "تنزيل القالب الفارغ": "Download blank template", "تنزيل تقرير الأخطاء": "Download errors report",

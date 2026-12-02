@@ -484,7 +484,7 @@ begin
   select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
   if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية تعديل هذا السجل'; end if;
   if r.status not in ('draft','needs_info') then raise exception 'السجل المرسل أو المعتمد لا يُعدَّل إلا بعد إعادته بمسار موثّق'; end if;
-  if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر بعد فتحك له؛ لم يُحفظ شيء، وما كتبته ب��قٍ أمامك'; end if;
+  if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر بعد فتحك له؛ لم يُحفظ شيء، وما كتبته باقٍ أمامك'; end if;
   update sv_records set data=_data, rev=rev+1, updated_at=now() where id=_id returning * into r;
   insert into sv_record_versions(record_id, rev, status, data, actor) values (r.id, r.rev, r.status, r.data, auth.uid());
   perform private._sv_ev(r.org_id, r.school_id, 'record', r.id, 'save', null);

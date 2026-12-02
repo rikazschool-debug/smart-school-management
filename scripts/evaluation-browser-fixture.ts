@@ -18,7 +18,7 @@ if (process.argv[2] === "teardown") {
 const run = Date.now(), pw = "Test-" + crypto.randomUUID(); const users: Record<string, { id: string; email: string }> = {};
 for (const t of ["owner", "pr", "vice", "t1", "g"]) {
   const email = `evb-${t}-${run}@rikaz.test`;
-  const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالك التجربة", pr: "مدير التجربة", vice: "وكيل التجربة", t1: "معلم التجربة", g: "ولي أمر التجربة" }[t] } });
+  const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالك التجربة", pr: "مدير التجربة", vice: "وكيل التجربة", t1: "معلم التجربة", g: "ولي أمر ا��تج��بة" }[t] } });
   users[t] = { id: r.data.user!.id, email }; tr.addUser(r.data.user!.id);
   await admin.from("profiles").upsert({ id: r.data.user!.id, full_name: { owner: "مالك التجربة", pr: "مدير التجربة", vice: "وكيل التجربة", t1: "معلم التجربة", g: "ولي أمر التجربة" }[t] });
 }

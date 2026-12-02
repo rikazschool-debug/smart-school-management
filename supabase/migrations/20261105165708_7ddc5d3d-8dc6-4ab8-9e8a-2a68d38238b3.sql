@@ -170,7 +170,7 @@ begin
         'run_status',max(r.status),'version',max(r.version),'payment',max(coalesce(r.payment_status,'pending_link')),'excluded',count(*) filter (where l.status<>'included'))
       into rows, tot from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id
       where r.org_id=_org and r.month = coalesce(mon, (select max(month) from hr_pay_runs where org_id=_org));
-    note := 'المستبعدون يظهرون بسببهم ولا يدخلون المجاميع.';
+    note := 'المستبعدون ��ظهرون بسببهم ولا يدخلون المجاميع.';
   when 'R16' then
     cols := '["الموظف","الوردية","المدرسة","من","إلى"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,s.name,(select name from schools where id=s.school_id),a.start_date,a.end_date) order by a.start_date desc),'[]')

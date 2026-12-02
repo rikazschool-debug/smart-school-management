@@ -14,7 +14,7 @@ if (d.error) throw d.error;
 const row = (d.data as any[])[0];
 const up = await owner.storage.from("rikaz-files").upload(row.storage_path, new Blob(["%PDF-1.4\n"], { type: "application/pdf" }));
 if (up.error) throw up.error;
-const T = await owner.rpc("support_open", { _school: S1, _title: "تجربة منشورة — عطل الطابعة", _body: "الطابعة في غرفة المعلمين لا تعمل", _priority: "normal", _category: null, _assignee: null, _client_key: crypto.randomUUID(), _dept: null, _files: [row.id] });
+const T = await owner.rpc("support_open", { _school: S1, _title: "تج��بة منشورة — عطل الطابعة", _body: "الطابعة في غرفة المعلمين لا تعمل", _priority: "normal", _category: null, _assignee: null, _client_key: crypto.randomUUID(), _dept: null, _files: [row.id] });
 if (T.error) throw T.error;
 writeFileSync("/tmp/browser/pub/ticket.json", JSON.stringify({ id: T.data }));
 console.log("ticket", T.data);

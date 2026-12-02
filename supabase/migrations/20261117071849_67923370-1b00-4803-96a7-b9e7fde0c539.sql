@@ -108,7 +108,7 @@ create or replace function private.sv4_plan_save(_id uuid, _rev int, _p jsonb) r
 declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}'); a uuid; nid uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid;
   if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المعلم خارج الفرع'; end if;
-  if private._sv_is_teacher(tid) or not private._sv4_work(sch,tid) then raise exception 'بناء الخطة للمشرف ضمن إسناده أو إدارة الف��ع'; end if;
+  if private._sv_is_teacher(tid) or not private._sv4_work(sch,tid) then raise exception 'بناء الخطة للمشرف ضمن إسناده أو إدارة الفرع'; end if;
   perform private._sv4_plan_check(sch,tid,d);
   if not private._sv4_lead(sch) then select x.id into a from private._sv_live(sch) x where tid=any(x.teacher_ids) order by x.ends_at desc limit 1; end if;
   insert into sv4_dev_plans(org_id,school_id,teacher_id,author_id,assignment_id,data) values(school_org(sch),sch,tid,auth.uid(),a,d) returning id into nid;
@@ -191,7 +191,7 @@ create or replace function private._sv4_prog_manage(_school uuid) returns boolea
 create or replace function private.sv4_program_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nullif(trim(coalesce(_p->>'meeting_url','')),''); needs uuid[]; nid uuid; x uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; else select * into g from sv4_programs where id=_id for update; sch:=g.school_id; end if;
- if not private._sv4_prog_manage(sch) then raise exception 'إدارة البرامج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
+ if not private._sv4_prog_manage(sch) then raise exception 'إدارة البرامج للمشرف ضمن ��سناده أو إدارة الفرع'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'objectives','')))<5 or length(trim(coalesce(_p->>'trainer_name','')))<2 or md not in ('in_person','virtual','hybrid') then raise exception 'أكمل العنوان والأهداف والمدرب ووسيلة الانعقاد'; end if;
  if md in ('in_person','hybrid') and length(trim(coalesce(_p->>'location','')))<2 then raise exception 'حدد مكان الانعقاد'; end if;
  if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط الاجتماع يجب أن يكون رابط https صالحًا'; end if;

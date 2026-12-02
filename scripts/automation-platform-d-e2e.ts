@@ -222,7 +222,7 @@ try {
   check("letter request created, waiting for review, not issued", L.length === 1 && L[0].status === "requested" && !L[0].issued_at && L[0].requested_by === owner.id && /تجديد عقد .*D/.test(L[0].purpose), L);
   await resume(HRR);
   check("no follow-up notice before the human decision", (await notes(owner.id, "تمت مراجعة طلب خطاب%")).length === 0);
-  for (const a of ["view", "review"]) must(await owner.c.rpc("perm_override_set", { _org: org, _user: hrU.id, _section: "hr_letters", _action: a, _effect: "grant", _scope: "org", _reason: "مراجع اختبار D" }), "rev grant");
+  for (const a of ["view", "review"]) must(await owner.c.rpc("perm_override_set", { _org: org, _user: hrU.id, _section: "hr_letters", _action: a, _effect: "grant", _scope: "org", _reason: "مراجع اخ��بار D" }), "rev grant");
   const dec = await hrU.c.rpc("hr_letter_decide", { _id: L[0]?.id, _rev: L[0]?.rev, _decision: "approve" });
   check("another reviewer approves through the existing HR letter path", !dec.error, dec.error);
   await resume(HRR);
