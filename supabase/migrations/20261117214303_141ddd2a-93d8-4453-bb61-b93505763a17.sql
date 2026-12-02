@@ -20,7 +20,7 @@ CREATE FUNCTION public.support_submit(_data jsonb) RETURNS uuid LANGUAGE plpgsql
 DECLARE tid uuid; old_id uuid; fids uuid[]; BEGIN
  IF auth.uid() IS NULL THEN RAISE EXCEPTION 'سجّل الدخول أولًا'; END IF;
  IF jsonb_typeof(_data) IS DISTINCT FROM 'object' OR length(_data::text)>30000 THEN RAISE EXCEPTION 'بيانات غير صالحة'; END IF;
- IF length(trim(coalesce(_data->>'title','')))>200 OR length(trim(coalesce(_data->>'body','')))>8000 OR length(coalesce(_data->>'client_key',''))>100 THEN RAISE EXCEPTION 'البيانات تتجاوز الحد المسموح'; END IF;
+ IF length(trim(coalesce(_data->>'title','')))>200 OR length(trim(coalesce(_data->>'body','')))>8000 OR length(coalesce(_data->>'client_key',''))>100 THEN RAISE EXCEPTION 'البيانات تت��اوز الحد المسموح'; END IF;
  IF nullif(_data->>'client_key','') IS NULL THEN RAISE EXCEPTION 'مفتاح الحفظ مطلوب'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(auth.uid()::text||':'||(_data->>'client_key'),0));
  SELECT id INTO old_id FROM support_tickets WHERE requester=auth.uid() AND client_key=_data->>'client_key';

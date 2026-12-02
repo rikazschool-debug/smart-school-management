@@ -240,7 +240,7 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) { const t = useT()
               {preview.conflicts.length > 0 ? (
                 <div className="rounded-lg bg-destructive/10 p-2 text-sm text-destructive">
                   <p className="font-medium">{t("w28.1740")}</p>
-                  <ul>{preview.conflicts.map((c: Row) => <li key={c.id}>{c.name} ��� {c.post} {c.date}: {c.reason}</li>)}</ul>
+                  <ul>{preview.conflicts.map((c: Row) => <li key={c.id}>{c.name} — {c.post} {c.date}: {c.reason}</li>)}</ul>
                 </div>
               ) : <p className="text-sm text-primary">{t("w28.1741")}</p>}
               <div className="flex gap-2"><Button disabled={busy || preview.conflicts.length > 0} onClick={publish}>{t("w28.1742")}</Button><Button variant="outline" onClick={() => setPreview(null)}>{t("w28.86")}</Button></div>

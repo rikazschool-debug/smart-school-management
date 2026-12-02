@@ -64,7 +64,7 @@ try {
   const over = await exp(off.c, [{ description: "أقلام", amount: 30, need_line_id: L1, qty: 15 }]);
   const dup = await exp(off.c, [{ description: "أقلام", amount: 4, need_line_id: L1, qty: 2 }, { description: "أقلام", amount: 4, need_line_id: L1, qty: 2 }]);
   check("6 only the assigned officer links invoices; over-quantity and duplicate line refused", !!by2.error && !!over.error && !!dup.error, [by2.error, over.error, dup.error]);
-  const e1 = await exp(off.c, [{ description: "أقل��م", amount: 12, need_line_id: L1, qty: 6 }, { description: "دفاتر", amount: 50, need_line_id: L2, qty: 5 }]);
+  const e1 = await exp(off.c, [{ description: "أقلام", amount: 12, need_line_id: L1, qty: 6 }, { description: "دفاتر", amount: 50, need_line_id: L2, qty: 5 }]);
   if (e1.error) throw e1.error;
   const file = async (cl: any, id: string) => { const r = await cl.rpc("create_pc_file", { _entity: "expense", _id: id, _name: "p.pdf", _mime: "application/pdf", _size: 100 }); if (r.error) throw r.error; };
   const eget = async (cl: any, id: string) => (await cl.rpc("pc_expense_get", { _id: id })).data as any;

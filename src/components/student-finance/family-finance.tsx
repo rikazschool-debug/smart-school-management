@@ -110,7 +110,7 @@ function ChildPanel({ f, onPrev }: { f: Fin; onPrev: (amount: number) => void })
       {!os.length && <span className="rounded-full bg-warning/15 px-2.5 py-0.5 text-xs font-semibold">{tl("رسوم العام غير مهيّأة")}</span>}</div>
     <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 lg:grid-cols-7">
       {tiles.map(([l, val]) => <div key={l} className={box}><div className="text-xs text-muted-foreground">{l}</div><div className={"mt-1 font-bold tabular-nums " + (val === unset ? "text-muted-foreground" : "")}>{val}</div></div>)}
-      {hasPrev ? <button type="button" data-testid="child-previous" onClick={() => onPrev(pr)} className={box + " text-start transition-colors hover:border-primary"}><div className="text-xs text-muted-foreground">{tx("sf.547")}</div><div className={"mt-1 font-bold tabular-nums underline decoration-dotted underline-offset-4 " + (pr > 0 ? "text-destructive" : "text-primary")}>{money(pr)}</div>{pc > 0 && <div className="text-[11px] font-semibold text-emerald-700">{tl("دائن")} {money(pc)}</div>}</button>
+      {hasPrev ? <button type="button" data-testid="child-previous" onClick={() => onPrev(pr)} className={box + " text-start transition-colors hover:border-primary"}><div className="text-xs text-muted-foreground">{tx("sf.547")}</div><div className={"mt-1 font-bold tabular-nums underline decoration-dotted underline-offset-4 " + (pr > 0 ? "text-destructive" : "text-primary")}>{money(pr)}</div>{pc > 0 && <div className="text-[11px] font-semibold text-emerald-700">{tl("��ائن")} {money(pc)}</div>}</button>
         : <div className={box}><div className="text-xs text-muted-foreground">{tx("sf.547")}</div><div className="mt-1 font-bold tabular-nums">{money(0)}</div></div>}
     </div>
     <ChildTable f={f} />

@@ -58,7 +58,7 @@ declare h record; c record; nid uuid; begin
   if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على المقرر الهدف'; end if;
   if _hw_year_archived(c.year_id) then raise exception 'العام الهدف مؤرشف'; end if;
   if _due_at is null or _available_from is null then raise exception 'حدد موعد الإتاحة والتسليم الجديدين'; end if;
-  if _due_at <= _available_from then raise exception 'موعد التسليم يجب أن يكون بعد الإتاحة'; end if;
+  if _due_at <= _available_from then raise exception 'مو��د التسليم يجب أن يكون بعد الإتاحة'; end if;
   if length(btrim(coalesce(_title,''))) < 3 then raise exception 'عنوان الواجب مطلوب'; end if;
   insert into homework(school_id, course_id, section_id, year_id, term_id, title, instructions, grading_notes, criteria, submission_types, available_from, due_at,
     late_policy, late_until, max_score, allow_resubmit, max_attempts, audience, file_types, file_max_bytes, remind_hours, copied_from, created_by)

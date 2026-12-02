@@ -270,7 +270,7 @@ begin
   end if;
   select * into s from hr_shifts where id=_id and org_id=_org for update; if not found then raise exception 'غير موجود'; end if;
   if exists(select 1 from hr_shift_assign where shift_id=_id) and (s.start_time,s.end_time,s.grace_in_min,s.grace_out_min,s.break_min,s.school_id) is distinct from (st,en,gi,go,br,sch) then
-    raise exception 'الوردية مستخدمة؛ لا تُغير أوقاتها لأنها تؤثر على أيام سابقة. أنشئ وردية جديدة وعيّنها بتاريخ سريان';
+    raise exception 'الور��ية مستخدمة؛ لا تُغير أوقاتها لأنها تؤثر على أيام سابقة. أنشئ وردية جديدة وعيّنها بتاريخ سريان';
   end if;
   update hr_shifts set name=nm, school_id=sch, start_time=st, end_time=en, grace_in_min=gi, grace_out_min=go, break_min=br, is_active=coalesce((_p->>'is_active')::boolean, is_active) where id=_id;
   perform _hr_log(_org,'shift',_id,'update',to_jsonb(s),_p,null); return _id;

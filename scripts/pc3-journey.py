@@ -101,7 +101,7 @@ async def main():
         ce, e = await login(b, "employee")
         try:
             await e.goto(f"{B}/app/procurement?tab=needs", wait_until="domcontentloaded")
-            await e.get_by_role("button", name="طلب احتياج جديد").click()
+            await e.get_by_role("button", name="ط��ب احتياج جديد").click()
             await e.get_by_label("نوع الطلب").select_option("invoice"); await e.get_by_label("الجهة").select_option("branch"); await e.get_by_label("الفرع", exact=True).select_option(fx["school"])
             for i, (amt, d) in enumerate([("100", "بند أول"), ("200", "بند ثانٍ"), ("300", "بند ثالث")], start=1):
                 if i > 1: await e.get_by_role("button", name="إضافة بند آخر").click()

@@ -193,7 +193,7 @@ insert into public.au_sources(key,api_key,event_code,menu,sub,label,service,perm
   '[{"key":"record","label":"نوع السجل","type":"choice","options":[{"v":"all","l":"الوثائق والعقود"},{"v":"document","l":"وثائق الموظفين"},{"v":"contract","l":"العقود"}],"default":"all"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ انتهاء"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"الأنواع السرية","why":"hr_doc_types.confidential"},{"f":"national_id/phone/iban/salary","why":"بيانات شخصية ومالية"},{"f":"compensation","why":"الرواتب"}]','wired',null,1000),
  ('admin_tasks','admin_tasks','ds.admin_tasks','إدارة المدرسة','التكليفات الإدارية','التكليفات الإدارية','adm_tasks','{admin_tasks}','school','[{"to":"departments"},{"to":"assigner/assignee","via":"users"}]',
-  '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ استحقاق"},{"v":"daily","l":"مرة ي��ميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
+  '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ استحقاق"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"description","why":"نص حر"},{"f":"proof","why":"مرفقات"}]','wired',null,1000)
 on conflict (key) do nothing;
 
@@ -212,7 +212,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' = 'attendance' then 'مرتبط عبر «غياب الطلاب»'
   when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني والمركبات»'
   when c->>'key' = 'admin_tasks' then 'مرتبط عبر «التكليفات الإدارية»'
-  when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
+  when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ي��عكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'
   when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
   when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'

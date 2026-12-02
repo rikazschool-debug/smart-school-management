@@ -7,7 +7,7 @@ import { tl } from "@/i18n";
 type Search = { c?: string };
 export const Route = createFileRoute("/_authenticated/app/family-finance")({
   validateSearch: (s: Record<string, unknown>): Search => (typeof s["c"] === "string" && s["c"] ? { c: s["c"] } : {}),
-  head: () => ({ meta: [{ title: tl("الحسابات المالية — رك��ز") }, { name: "description", content: tl("ملخص رسوم الأسرة ورسوم كل ابن وأرصدته السابقة وسندات القبض.") }, { property: "og:title", content: tl("الحسابات المالية — ركاز") }, { property: "og:description", content: tl("ملخص رسوم الأسرة ورسوم كل ابن وأرصدته السابقة وسندات القبض.") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: tl("الحسابات المالية — ركاز") }, { name: "description", content: tl("ملخص رسوم الأسرة ورسوم كل ابن وأرصدته السابقة وسندات القبض.") }, { property: "og:title", content: tl("الحسابات المالية — ركاز") }, { property: "og:description", content: tl("ملخص رسوم الأسرة ورسوم كل ابن وأرصدته السابقة وسندات القبض.") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 

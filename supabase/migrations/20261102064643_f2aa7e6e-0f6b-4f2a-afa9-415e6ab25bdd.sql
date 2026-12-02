@@ -202,7 +202,7 @@ begin
   if p.status <> 'draft' then raise exception 'الخطة ليست مسودة'; end if;
   select count(*), coalesce(sum(weight),0) into n, sw from grade_plan_items where plan_id=_id;
   if n = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;
-  if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يساوي مجموع الخطة (%)؛ ��ا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
+  if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يساوي مجموع الخطة (%)؛ لا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
   update grade_plans set status='approved', approved_by=auth.uid(), approved_at=now(), updated_at=now() where id=_id;
 end $$;
 create or replace function public.gb_new_plan_version(_id uuid) returns uuid language plpgsql security definer set search_path=public as $$
@@ -466,7 +466,7 @@ begin
       'old', jsonb_build_object('status', c.old_status, 'score', c.old_score), 'new', jsonb_build_object('status', c.new_status, 'score', c.new_score), 'reason', c.reason));
     if g.status='published' then perform public._gb_snapshot(g.id, c.student_id, 'تحديث بعد تصحيح معتمد'); end if;
   else perform public._gb_log(g.id, 'correction_rejected', jsonb_build_object('correction', _id)); end if;
-  perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'اعتُمد طلب التصحيح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
+  perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'اعتُمد طلب التصح��ح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
 end $$;
 
 -- ---------- overview / reports (scoped) ----------

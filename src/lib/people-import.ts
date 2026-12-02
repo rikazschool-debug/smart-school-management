@@ -256,7 +256,7 @@ export type Lookups = {
   rowNid?: Map<string, string>;
   /** caller lacks people_identity.view: ID numbers in the file are not saved */
   nidLocked?: boolean;
-  /** students: C���Smart number → row id, and row id → stored C‑Smart number */
+  /** students: C‑Smart number → row id, and row id → stored C‑Smart number */
   existingCsmart?: Map<string, string>;
   rowCsmart?: Map<string, string>;
 };
