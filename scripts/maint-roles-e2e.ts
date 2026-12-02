@@ -48,7 +48,7 @@ try {
   check("4 bus follow-up: follows buses only, not schools; does not execute", (await can(f.c, A, "maint_bus", "follow")) && !(await can(f.c, A, "maint_school", "follow")) && !(await can(f.c, A, "maint_bus", "execute")));
   await as(f, "مسؤول متابعة الصيانة", [A]);
   check("5 combined follow-up role covers both", (await can(f.c, A, "maint_bus", "follow")) && (await can(f.c, A, "maint_school", "follow")));
-  await as(tro, "مس��ول حركة النقل بالمدرسة", [A]);
+  await as(tro, "مسؤول حركة النقل بالمدرسة", [A]);
   check("6 transport officer: bus request+fleet, no school request, no execute", (await can(tro.c, A, "maint_bus", "request")) && (await can(tro.c, A, "maint_bus", "fleet"))
     && !(await can(tro.c, A, "maint_school", "request")) && !(await can(tro.c, A, "maint_bus", "execute")));
   const sx = await owner.c.rpc("perm_assign", { _org: org, _user: st.id, _role: tpl("مسؤول صيانة مدارس").id, _assign: true, _school_ids: [A], _limit: null, _reason: "x" });

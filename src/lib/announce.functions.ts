@@ -31,7 +31,7 @@ export const speakArabic = createServerFn({ method: "POST" })
       )?.find((p) => p.id === data.pickup);
       if (!pickup) throw new Error("طلب الاستلام لم يعد متاحًا للنداء");
       const text = `الطالب ${pickup.student_name}${pickup.section ? `، ${pickup.section}` : ""}، يُرجى التوجه إلى البوابة.`;
-      if (text.length > 300) throw new Error("نص النداء ��كبر من الحد المسموح");
+      if (text.length > 300) throw new Error("نص النداء أكبر من الحد المسموح");
       const release = reserveSpeech(context.userId);
       try {
         return await geminiSpeech(
@@ -71,7 +71,7 @@ export const speakArabic = createServerFn({ method: "POST" })
       const msg = await res.text().catch(() => "");
       throw new Error(
         res.status === 402
-          ? "��فد رصيد خدمة الصوت"
+          ? "نفد رصيد خدمة الصوت"
           : res.status === 429
             ? "ضغط على خدمة الصوت، حاول بعد قليل"
             : `تعذّر توليد الصوت (${res.status}) ${msg.slice(0, 120)}`,

@@ -420,7 +420,7 @@ begin
     end if;
   elsif _action = 'decline' then
     if r.kind <> 'transfer' or r.status <> 'approved' or r.to_holder is distinct from me then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if length(btrim(coalesce(_reason,''))) < 3 then raise exception '��لسبب مطلوب'; end if;
+    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     nxt := 'rejected';
   elsif _action = 'cancel' then
     if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذا الطلب'; end if;
@@ -523,7 +523,7 @@ begin
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الإعادة مطلوبة'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_custody and uploaded_by=me) then raise exception 'إثبات الاستلام مطلوب'; end if;
-  if _doc_date is null or _doc_date > _pc_today() then raise exception 'تا��يخ الاستلام غير صالح'; end if;
+  if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الاستلام غير صالح'; end if;
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, file_id, doc_date, note, actor, idem_key)
     values (c.org_id, c.id, 'return', -_amount, _pc_ref(c.org_id, 'move', 'MV'), _method, _file, _doc_date, coalesce(nullif(btrim(coalesce(_note,'')),''), 'إعادة المتبقي للإدارة'), me, _key) returning id into mid;
   perform _pc_log(c.org_id, 'custody', c.id, 'return_cash', null, jsonb_build_object('move', mid, 'amount', _amount), _note);
@@ -540,7 +540,7 @@ begin
   perform 1 from pc_custodies where id in (_from, _to) order by id for update;
   select * into a from pc_custodies where id=_from;
   select * into t from pc_custodies where id=_to;
-  if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العهدة غير موج��دة'; end if;
+  if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العهدة غير موجودة'; end if;
   if not section_enabled(a.org_id, 'finance') or not _pc_ok(a.org_id, me, 'approve', a.school_id, null, null) then raise exception 'الترحيل يحتاج معتمدًا مخوّلًا' using errcode='42501'; end if;
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
   if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;

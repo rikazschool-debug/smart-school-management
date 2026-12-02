@@ -90,7 +90,7 @@ begin
       jsonb_build_object('code','v2','text','الإشراف على الجداول والخطط','desc','كفاءته في متابعة الجداول وتنظيم حصص الانتظار وسد العجز الطارئ ضمن صلاحياته','na',true),
       jsonb_build_object('code','v3','text','المبادرة وحل المشكلات','desc','التعامل السريع مع المشكلات اليومية والتصعيد عند الحاجة','na',true),
       jsonb_build_object('code','v4','text','القيادة والعمل الجماعي','desc','قيادة اللجان وتوجيه الكادر بمرونة','na',true),
-      jsonb_build_object('code','v5','text','توثيق السجلات والتقارير','desc','دقة وجودة المل��ات والسجلات والتقارير','na',true)),'published',now());
+      jsonb_build_object('code','v5','text','توثيق السجلات والتقارير','desc','دقة وجودة الملفات والسجلات والتقارير','na',true)),'published',now());
   end if;
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='supervisor') then
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','supervisor',1,'التقييم الشهري — المشرف التربوي', jsonb_build_array(
@@ -169,7 +169,7 @@ declare v cv_visits; k text; s int;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not is_school_principal(v.school_id) then raise exception 'التصحيح للمدير فقط'; end if;
-  if v.status <> 'approved' then raise exception 'التص��يح للزيارات المعتمدة فقط'; end if;
+  if v.status <> 'approved' then raise exception 'التصحيح للزيارات المعتمدة فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop
     if not k = any(_cv_codes()) then raise exception 'بند غير معروف'; end if;

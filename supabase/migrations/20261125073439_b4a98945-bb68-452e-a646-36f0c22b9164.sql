@@ -27,7 +27,7 @@ returns uuid language plpgsql security definer set search_path=public as $$
 declare n text := btrim(coalesce(_name,'')); old text; rid uuid;
 begin
   if not _wa_can(_org) then raise exception 'إدارة الوسوم لمدير النظام فقط' using errcode='42501'; end if;
-  if length(n)=0 or length(n)>40 then raise exception '��سم الوسم غير صالح'; end if;
+  if length(n)=0 or length(n)>40 then raise exception 'اسم الوسم غير صالح'; end if;
   if _id is null then
     insert into wa_tag_defs(org_id,name,created_by) values(_org,n,auth.uid()) returning id into rid;
   else

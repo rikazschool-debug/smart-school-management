@@ -54,7 +54,7 @@ try {
   check("edit needs reason", has(await hr.c.rpc("hr_address_save", { _emp: E, _p: { city: "جدة" } }), "سبب"));
   await hr.c.rpc("hr_address_save", { _emp: EB, _p: { city: "الدمام", street: "طريق الملك" } });
   const av = (await view.c.rpc("hr_address_get", { _emp: E })).data as any;
-  check("view-only sees city only", av.address.city === "��لرياض" && av.address.masked === true && !("street" in av.address), av);
+  check("view-only sees city only", av.address.city === "الرياض" && av.address.masked === true && !("street" in av.address), av);
   check("view-only (branch A) cannot open branch B address", has(await view.c.rpc("hr_address_get", { _emp: EB }), "غير مصرح"));
   check("employee sees own full address", ((await emp.c.rpc("hr_address_get", { _emp: E })).data as any)?.address?.street === "شارع 15");
   check("employee cannot open colleague address", has(await emp.c.rpc("hr_address_get", { _emp: EB }), "غير مصرح"));
@@ -144,7 +144,7 @@ try {
   check("balances show opening and balance", bal.find((b: any) => b.employee_no === "E-101")?.opening === 21 && bal.find((b: any) => b.employee_no === "E-101")?.balance === 21, bal);
   const re = (await hr.c.rpc("hr_open_preview", { _org: org, _kind: "leave", _rows: good })).data as any;
   check("re-import: all 3 rows already recorded (skipped)", re.duplicates === 3 && re.ok === 0, re);
-  const rs = await hr.c.rpc("hr_open_save", { _org: org, _kind: "leave", _p: { title: "تكرار", source_ref: "ملف مكرر.xlsx", source_rows: 3, source_total: 0, rows: good } }); check("re-import save refused (nothing new)", has(rs, "لا صفوف جديد��"), rs);
+  const rs = await hr.c.rpc("hr_open_save", { _org: org, _kind: "leave", _p: { title: "تكرار", source_ref: "ملف مكرر.xlsx", source_rows: 3, source_total: 0, rows: good } }); check("re-import save refused (nothing new)", has(rs, "لا صفوف جديدة"), rs);
   const tamper = await admin.from("hr_leave_moves").update({ days: 99 }).eq("org_id", org).eq("kind", "opening");
   check("opening moves are append-only", !!tamper.error, tamper.error);
 

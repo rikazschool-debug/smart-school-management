@@ -49,7 +49,7 @@ declare oid uuid; iid uuid; em text := lower(trim(_email));
 begin
   oid := school_org(_school);
   if oid is null then raise exception 'مدرسة غير موجودة'; end if;
-  if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير ص��لح'; end if;
+  if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير صالح'; end if;
   if not can_invite(_school, _role) then raise exception 'إدارة المستخدمين والدعوات لمالك المؤسسة فقط'; end if;
   if _department is not null and not exists(select 1 from departments where id=_department and school_id=_school) then raise exception 'القسم لا يتبع المدرسة'; end if;
   select id into iid from invitations where lower(email)=em and school_id=_school and role=_role and accepted_at is null and revoked_at is null and expires_at>now() and not needs_review;
@@ -383,7 +383,7 @@ declare c record; n int; r record; tg uuid[]; lbl text; begin
       (select string_agg(distinct m.role::text, ',') from memberships m where m.user_id=a.user_id and m.school_id=a.school_id and m.is_active), 'publish', auth.uid()
     from _circ_audience_multi(tg, c.audience) a on conflict do nothing;
   get diagnostics n = row_count;
-  if n = 0 then raise exception 'ل�� يوجد مستلمون مطابقون للجمهور المحدد'; end if;
+  if n = 0 then raise exception 'لا يوجد مستلمون مطابقون للجمهور المحدد'; end if;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by, scope, target_schools, publisher_label) values (_id, 1, c.title, c.body, c.requires_ack, c.ack_due, c.audience, auth.uid(), c.scope, tg, lbl);
   update circulars set status='published', version=1, published_at=now(), target_schools=tg, publisher_label=lbl where id=_id;
   for r in select user_id, school_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop

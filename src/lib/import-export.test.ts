@@ -28,7 +28,7 @@ describe("readSheet", () => {
     expect(r.formulas).toEqual(["السطر 2، عمود «الاسم الكامل»"]);
   });
   it("reports a formula without a cached value", () => {
-    expect(readSheet(mk({ B3: { t: "n", f: "1+1" } as XLSX.CellObject })).formulas).toEqual(["السطر 3، عمود «رق�� الهوية»"]);
+    expect(readSheet(mk({ B3: { t: "n", f: "1+1" } as XLSX.CellObject })).formulas).toEqual(["السطر 3، عمود «رقم الهوية»"]);
   });
   it("accepts text that starts with = and keeps leading zeros", () => {
     const r = readSheet(mk({ A2: { t: "s", v: "=نص عادي" }, B2: { t: "s", v: "0012" } }));
@@ -45,7 +45,7 @@ describe("validateRows", () => {
   });
   it("rejects an invalid date", () => expect(validateRows("students", [{ "الاسم الكامل": "أ", "تاريخ الميلاد": "2012-13-40" }], none, lk)[0]!.errors).toContain("تاريخ الميلاد بصيغة YYYY-MM-DD"));
   it("resolves only known current-year sections", () => {
-    expect(validateRows("students", [{ "الاسم ��لكامل": "أ", "الشعبة": "الأول / أ" }], none, lk)[0]!.section_id).toBe("s1");
+    expect(validateRows("students", [{ "الاسم الكامل": "أ", "الشعبة": "الأول / أ" }], none, lk)[0]!.section_id).toBe("s1");
     expect(validateRows("students", [{ "الاسم الكامل": "أ", "الشعبة": "الثاني/ب" }], none, lk)[0]!.errors).toContain("الشعبة غير موجودة في السنة الحالية");
   });
   it("teachers: duplicate email case-insensitive, unknown department", () => {

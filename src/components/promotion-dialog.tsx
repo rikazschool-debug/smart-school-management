@@ -68,7 +68,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
     {toY && fromY && toY !== fromY && <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm font-semibold">من {formatAcademicYear(ys.find((y) => y["id"] === fromY)?.["name"])} إلى {formatAcademicYear(ys.find((y) => y["id"] === toY)?.["name"])}</p>}
     {!toY || !fromY || toY === fromY ? <p className="text-sm text-muted-foreground">يلزم عام جديد مُهيّأ (قيد التجهيز) وعام مصدر مختلف.</p> :
      pv.isLoading ? <LoadingState /> : pv.error ? <ErrorState message={arabicError(pv.error)} onRetry={() => void pv.refetch()} /> : !rows.length ? <p className="rounded-lg border bg-muted/40 p-3 text-sm">لا يوجد طلاب مسكّنون مؤهلون للترقية في العام المصدر</p> :
-     <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{["الطالب", "الصف والشعبة الس��بقان", "الصف المقترح", "الإجراء", "الشعبة في العام الجديد"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+     <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{["الطالب", "الصف والشعبة السابقان", "الصف المقترح", "الإجراء", "الشعبة في العام الجديد"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
       <tbody>{rows.map((r) => { const p = pick(r); const dest = receiver(r, p); const g = dest?.["grade"] ?? target(r, p.action); const done = r["done"] as string | null;
         const options = (receiving.data ?? []).filter((o) => o["source_grade_id"] === r["grade_id"]);
         const sections = dest ? (dest["sections"] ?? []) as Row[] : secFor(g);

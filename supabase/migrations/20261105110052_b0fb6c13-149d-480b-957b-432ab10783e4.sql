@@ -416,7 +416,7 @@ begin
     if _action='approve' then
       insert into hr_advance_moves(org_id,advance_id,employee_id,kind,amount,key,reason,created_by) values(a.org_id,a.id,a.employee_id,'grant',a.amount,'grant:'||a.id,'اعتماد السلفة',auth.uid()) on conflict (org_id,key) do nothing;
     end if;
-    if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _action='approve' then 'اعتُمدت سلفتك' else 'رُفض ط��ب السلفة' end, a.amount::text, '/app/my-employment?tab=money', 'hr-adv:'||a.id||':'||_action); end if;
+    if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _action='approve' then 'اعتُمدت سلفتك' else 'رُفض طلب السلفة' end, a.amount::text, '/app/my-employment?tab=money', 'hr-adv:'||a.id||':'||_action); end if;
     perform _hr_log(a.org_id,'advance',_id,_action,null,null,_reason);
   elsif _action='cancel' then
     if not ((a.status='requested' and (a.requested_by=auth.uid() or _hr_mn_ok(a.employee_id,'approve'))) or (a.status='approved' and a.payment_status='pending_link' and _hr_mn_ok(a.employee_id,'approve'))) then
@@ -480,7 +480,7 @@ begin
         if l->>'kind'='basic' and basic is null then basic := (l->>'amount')::numeric; end if;
         if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود العقد')); end if;
       else
-        notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المس��ر آليًا؛ يُضاف بقرار عند استحقاقه');
+        notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المسير آليًا؛ يُضاف بقرار عند استحقاقه');
       end if;
     end loop;
     if basic is null then
@@ -594,7 +594,7 @@ create or replace function public.hr_pay_line_resolve(_run uuid, _rev int, _emp 
 declare r hr_pay_runs;
 begin
   select * into r from hr_pay_runs where id=_run for update;
-  if r.id is null or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غ��ر مصرح'; end if;
+  if r.id is null or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح'; end if;
   if r.status <> 'draft' then raise exception 'المسير ليس مسودة'; end if;
   if r.rev <> _rev then raise exception 'تغير المسير؛ حدّث الصفحة'; end if;
   if _mode = 'clear' then delete from hr_pay_resolutions where run_id=_run and employee_id=_emp;

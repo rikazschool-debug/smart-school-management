@@ -282,7 +282,7 @@ create or replace function public.gb_sheet(_gb uuid) returns jsonb language plpg
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if g.id is null or not public._gb_read(g.course_id, g.school_id) then raise exception 'غير مسم��ح'; end if;
+  if g.id is null or not public._gb_read(g.course_id, g.school_id) then raise exception 'غير مسموح'; end if;
   return jsonb_build_object(
     'gradebook', to_jsonb(g) || jsonb_build_object('course_label', public._gb_course_label(g.course_id), 'can_enter', public._gb_can_enter(_gb),
        'is_teacher', public._gb_teacher(g.course_id), 'is_dept', public._gb_dept(g.course_id), 'has_dept', public._gb_has_dept(g.course_id), 'is_admin', public._gb_admin(g.school_id)),
@@ -307,7 +307,7 @@ begin
     if not exists(select 1 from public._gb_roster(_gb) x where x.student_id=(r->>'student_id')::uuid) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
     st := coalesce(r->>'status','score'); sc := nullif(r->>'score','')::numeric;
     if st not in ('missing','score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;
-    if st='score' and (sc is null or sc < 0 or sc > it.max_score) then raise exception 'الدرجة في بند «%» يجب أن تكون ب��ن 0 و%', it.name, it.max_score; end if;
+    if st='score' and (sc is null or sc < 0 or sc > it.max_score) then raise exception 'الدرجة في بند «%» يجب أن تكون بين 0 و%', it.name, it.max_score; end if;
     if st='exempt' and pl.exempt_policy='not_allowed' then raise exception 'سياسة الخطة لا تسمح بالإعفاء'; end if;
     if st <> 'score' then sc := null; end if;
     insert into gradebook_entries(gradebook_id, student_id, item_id, status, score, source, entered_by, entered_at)
@@ -328,7 +328,7 @@ begin
   if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
   if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرتبطًا بالواجبات'; end if;
   if coalesce(array_length(_homework,1),0)=0 then raise exception 'اختر واجبًا واحدًا على الأقل'; end if;
-  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من ا��مقرر نفسه وبدرجة قصوى'; end if;
+  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من المقرر نفسه وبدرجة قصوى'; end if;
   for r in select x.student_id, avg(hg.score / h.max_score) pct from public._gb_roster(_gb) x
       join homework_grades hg on hg.student_id=x.student_id and hg.homework_id = any(_homework) and hg.published_at is not null and hg.score is not null
       join homework h on h.id=hg.homework_id group by x.student_id loop

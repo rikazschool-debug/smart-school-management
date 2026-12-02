@@ -72,7 +72,7 @@ declare c uuid; r record; s text;
 begin
   for r in select * from (values
     ('school',1,'مبانٍ',false,array['جدران وأسقف','أبواب ونوافذ','دهانات','أرضيات']),
-    ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطا�� وأدوات صحية','خزانات ومضخات']),
+    ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
     ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
     ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختبر']),
@@ -304,7 +304,7 @@ begin
     perform _mt_note(r, ex[1], 'أُسند إليك طلب صيانة', 'assign:'||ex[1]);
   else
     update mt_requests set status='awaiting_assign' where id=rid returning * into r;
-    perform _mt_notify_follow(r, case when ex is null then 'طلب جديد ولا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار ال��سناد' end, 'new');
+    perform _mt_notify_follow(r, case when ex is null then 'طلب جديد ولا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار الإسناد' end, 'new');
   end if;
   if r.priority='urgent' then perform _mt_notify_follow(r,'طلب عاجل','urgent'); end if;
   return rid;

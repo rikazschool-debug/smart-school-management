@@ -98,7 +98,7 @@ try {
   const es = await emp.c.storage.from("rikaz-files").createSignedUrl(path, 60); check("employee opens own file", !es.error, es.error);
   const vf = await view.c.rpc("hr_doc_file", { _version: r3.data.version_id }); check("view without download cannot open file", has(vf, "غير مصرح"), vf.error);
   const bL = (await brB.c.rpc("hr_doc_list", { _org: org, _f: {} })).data; check("other branch sees nothing of branch A", Array.isArray(bL) && bL.length === 0, bL);
-  const xo = await stranger.c.rpc("hr_doc_get", { _id: D }); check("other organisation cannot read", has(xo, "��ير مصرح"), xo.error);
+  const xo = await stranger.c.rpc("hr_doc_get", { _id: D }); check("other organisation cannot read", has(xo, "غير مصرح"), xo.error);
   const med = await up(emp, { type_id: T2, employee_id: E });
   const vl = (await view.c.rpc("hr_doc_list", { _org: org, _f: {} })).data;
   check("confidential hidden without sensitive", !vl.some((r: any) => r.type_id === T2) && vl.some((r: any) => r.type_id === T1), vl.map((r: any) => r.type));

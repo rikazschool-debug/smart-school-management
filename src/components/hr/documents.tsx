@@ -22,7 +22,7 @@ export type DocDetail = DocRow & { versions: DocVersion[]; self: boolean; can: {
 export type DocType = { id: string; name: string; confidential?: boolean; needs_number: boolean; needs_expiry: boolean; employee_upload?: boolean; required_all?: boolean; required_kinds?: string[]; alert_days?: number[]; is_active?: boolean };
 
 export const D_STATUS: Record<string, string> = { missing: "مطلوب — لم يُرفع", required: "مطلوب", under_review: "تحت المراجعة", accepted: "مقبول", rejected: "مرفوض — يلزم إعادة الرفع", expired: "منتهٍ" };
-export const DV_STATUS: Record<string, string> = { under_review: "ت��ت المراجعة", accepted: "مقبولة", rejected: "مرفوضة", superseded: "سابقة (استُبدلت)" };
+export const DV_STATUS: Record<string, string> = { under_review: "تحت المراجعة", accepted: "مقبولة", rejected: "مرفوضة", superseded: "سابقة (استُبدلت)" };
 export const D_EVENT: Record<string, string> = { upload: "hr.doc.ev.upload", "review:accept": "hr.doc.ev.review:accept", "review:reject": "hr.doc.ev.review:reject", download: "hr.doc.ev.download" };
 const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.docx";
 

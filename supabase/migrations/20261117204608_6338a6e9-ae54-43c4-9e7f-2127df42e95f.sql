@@ -45,7 +45,7 @@ create or replace function public.perm_catalog() returns jsonb
  {"key":"student_guidance","label":"التوجيه الطلابي","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["branch","org"],
   "labels":{"view":"عرض الحالات والإحالات","record":"تسجيل ملاحظة أو إحالة","manage":"إدارة الحالات والجلسات","export":"تصدير"}},
  {"key":"gifted_care","label":"رعاية الموهوبين","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["branch","org"],
-  "labels":{"view":"عرض البرامج وخطط الرعاية","record":"تسجيل التر��يحات والمتابعة","manage":"إدارة البرامج والخطط","export":"تصدير"}},
+  "labels":{"view":"عرض البرامج وخطط الرعاية","record":"تسجيل الترشيحات والمتابعة","manage":"إدارة البرامج والخطط","export":"تصدير"}},
  {"key":"remedial_plans","label":"الخطط العلاجية","parent":"school_admin","actions":["view","record","manage","export"],"scopes":["branch","org"],
   "labels":{"view":"عرض الخطط العلاجية","record":"إعداد خطة ومتابعتها","manage":"إدارة خطط جميع المعلمين","export":"تصدير"}},
  {"key":"supervision_info","label":"الإشراف التربوي","parent":"school_admin","actions":[],"scopes":[],

@@ -44,14 +44,14 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 const pdf = (t: string) => new Blob([`%PDF-1.4 ${t}`], { type: "application/pdf" });
 
 async function setup() {
-  const owner = await user("owner", "مالك اختبار"), t1 = await user("t1", "أ. سامي المعلم"), s1 = await user("s1", "خالد الطالب"), s2 = await user("s2", "ريم الطالبة"), s3 = await user("s3", "فهد المنضم"), g1 = await user("g1", "أبو خالد"), t2 = await user("t2", "أ. منى المعلمة"), s4 = await user("s4", "سلمى أخت خالد"), pr = await user("pr", "مدير ال��ختبار"), vp = await user("vp", "وكيل الاختبار");
+  const owner = await user("owner", "مالك اختبار"), t1 = await user("t1", "أ. سامي المعلم"), s1 = await user("s1", "خالد الطالب"), s2 = await user("s2", "ريم الطالبة"), s3 = await user("s3", "فهد المنضم"), g1 = await user("g1", "أبو خالد"), t2 = await user("t2", "أ. منى المعلمة"), s4 = await user("s4", "سلمى أخت خالد"), pr = await user("pr", "مدير الاختبار"), vp = await user("vp", "وكيل الاختبار");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة اختبار الواجبات ${run}`, _school_name: "فرع الاختبار" }), "org") as string;
   const S = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id;
   const ins = async (t: string, v: any) => must(await acadClient(t, t === "teachers" ? admin : owner.c, owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: S })).select().single(), t) as any;
   const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
   const stage = await ins("stages", { name: "ثانوي" }); const grade = await ins("grades", { name: "الأول", stage_id: stage.id });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
-  const sec2 = await ins("sections", { name: "��", grade_id: grade.id, year_id: year.id, capacity: 30 });
+  const sec2 = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" });
   const subj = await ins("subjects", { name: "فيزياء", department_id: dep.id });
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id });
