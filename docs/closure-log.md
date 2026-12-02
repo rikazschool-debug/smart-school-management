@@ -153,7 +153,7 @@ Updated: 2026-11-01.
 | Pin / unpin order | teacher, student | rls-e2e | pinned post first after reload, unpin removes icon | done |
 | Close comments, server rejects | teacher, student | rls-e2e | student sees "closed", direct insert rejected by RLS; teacher reopens → earlier comment kept, student comments again | done |
 | Upload failure / cancel | teacher | rls-e2e | forced storage 500 → clear error, retry = 1 file; new "إلغاء الرفع" button mid-upload → "أُلغي الرفع ولم يُحفظ الملف", no file row, retry = 1 file | done |
-| Cancel substitution | principal | rls-e2e | before: student + guardian see "بديل:", substitute sees "حصص التغطية", vice sees it on التبديل والبدلاء, other-section student unaffected; principal cancels with reason → gone from all five, cancel notification with reason for student/guardian/substitute/teacher | done |
+| Cancel substitution | principal | rls-e2e | before: student + guardian see "بديل:", substitute sees "حصص التغطية", vice sees it on التبديل والبدلاء, other-section student unaffected; principal cancels with reason �� gone from all five, cancel notification with reason for student/guardian/substitute/teacher | done |
 | Guardian with 2 children | guardian | rls-e2e | two children in sections أ and ب: both on home, both classrooms listed, schedule filter per child halves the lessons, each classroom shows only its own post | done (family chats per child: covered in comm-e2e) |
 | Supervisor | supervisor | rls-e2e (5 new checks) | unassigned → empty schedule; principal assigns in إعداد اليوم الدراسي → teacher's lessons + classes visible; removes → empty again; direct classroom URL / API / file path denied while unassigned | done — **bug fixed**: supervisors previously read the whole school (students, posts, files, slots); now limited to assigned teachers, read-only (no comments) |
 | Class files open/download, expired link | student, guardian, outsider | rls-e2e | student signs + downloads (PDF bytes); 1-second link fetched after 3.5 s → 400 expired; other-section file path denied; guardian opens both children's files; other-section student: classroom URL "غير موجود أو ليس ضمن صلاحياتك", sign + download denied | done |
@@ -1087,7 +1087,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-15 — Report builder: more report types (prompt-390)
 - Report types are grouped by section (الطلاب، الحضور والغياب، المعلمون والجدول، الشؤون التعليمية، التواصل، إدارة المدرسة، الموارد والخدمات).
-- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكلي��ات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
+- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
 - Protected sections are read only through their own list RPCs, so each person sees only what that section already allows; a refusal shows «لا تملك صلاحية عرض بيانات هذا القسم». No new SQL.
 - Evidence: typecheck clean; report-builder tests 3/3; all direct selects validated against the test DB. Not covered yet: health, HR.
 
@@ -1215,7 +1215,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Students: stage/grade filters (nested inner filter; verified 13 vs 0 rows on test school). Guardians: children-count filter (tags filter already existed). Search box widened.
 - Staff: staff_extra(_school) RPC (owner/people_staff.view/can_edit_staff) → employee no., HR assignment title, school, stages; directory + teacher records columns/filters; account column status only. Not verified in browser (no signed-in session available).
 - Library: co_materials.stage_name/grade_name (optional); form with description, optional stage/grade, files queued before save.
-- prompt-476: «التكليفات» label everywhere; smooth menu-group animation; library grade list follows the chosen stage (branch grades + standard Saudi grades); attendance + gate/scan + pickup are one menu entry «المواظبة والاستئذان» with an in-page section switcher (AttHubNav), no sub-menu.
+- prompt-476: «التكليفات» label everywhere; smooth menu-group animation; library grade list follows the chosen stage (branch grades + standard Saudi grades); attendance + gate/scan + pickup are one menu entry «المواظبة والاست��ذا��» with an in-page section switcher (AttHubNav), no sub-menu.
 
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
@@ -1406,7 +1406,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - المصادر الثمانية: سجلات اصطناعية معزولة → automation-platform-b3-e2e 54/54؛ صارت «مختبرة» في السجل.
 - قراءة على دفعات حقيقية: نافذة GUC (_au_lo/_au_hi/_au_ex/_au_lim) داخل _api_rows..v4 (صارت plpgsql مع force_custom_plan)؛ 50,000 طالب: 51 دفعة، 50,000/50,000 فريدة، 3 مسوح متزامنة مع إدراج = 50,050 لكل مسح، 0 أخطاء. المستكشف التفاعلي يتوقف عند 20,000 ويعلن «مقتطع».
 - المطابقة المالية الكاملة: _au_fin_parity (خدمي فقط) → automation-fin-parity-e2e 18/18: 12,518/12,518، 0 اختلاف؛ بصمة دالتي الرصيد في _au_fin_guard. _sf_balance لم يتغير.
-- فصل ال��راءة عن التشغيل: قسم au_data (اجتماعات/تعاميم/بوابة)، منح صريح فقط، لا يمنح التنظيم/النشر/التشغيل.
+- فصل القراءة عن التشغيل: قسم au_data (اجتماعات/تعاميم/بوابة)، منح صريح فقط، لا يمنح التنظيم/النشر/التشغيل.
 - تغطية التكاملات: أقسام au_* مسجلة «مستبعدة» مع السبب؛ api/api2/api3 ناجحة. انحدار الأتمتة كله ناجح (phase6 82/82 بعد تحديث عدد البنود).
 
 ## الأتمتة — المرحلة C (المستلمون والمسؤوليات) — اختبار فقط
@@ -1477,7 +1477,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
-- غير متحقق: supervision3-e2e (حساباته الا��طن��عية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.
+- غير متحقق: supervision3-e2e (حساباته الاصطناعية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.
 
 ## 2026-11-30 — Schools & academic years (stage 1–2, partial, test DB only)
 - schools.kind/activity + org_school_set_kind; academic_years.status/approved_at/approved_by + school_year_approve; existing years backfilled by date (no data removed).
@@ -1540,7 +1540,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-02 — مراجعة تحديث الإنتاج المتراكم
 - جُمّدت المراجعة عند main 9bcfce889db04a18dbd68fad3eed121012215daa مقابل إنتاج c8d700505f4a999d9618b9e3beb75e8b2ee5349e؛ لا إدخال تلقائي لتعديلات لاحقة.
-- ثبت فشل بوابة المصدر applied_migration_modified_or_removed: استُعيدت 81 نسخة SQL تاري��ية إلى بايتاتها المنشورة، دون إعادة تطبيقها أو تغيير سجلها. استُعيدت النصوص التالفة من مصدر الإنتاج مع حفظ التعديلات الوظيفية الجديدة؛ صُحح موضعان متبقيان يدويًا. استُعيد خطا Cairo الفارغان بعد التحقق من checksums الجداول في النسخ السليمة.
+- ثبت فشل بوابة المصدر applied_migration_modified_or_removed: استُعيدت 81 نسخة SQL تاريخية إلى بايتاتها المنشورة، دون إعادة تطبيقها أو تغيير سجلها. استُعيدت النصوص التالفة من مصدر الإنتاج مع حفظ التعديلات الوظيفية الجديدة؛ صُحح موضعان متبقيان يدويًا. استُعيد خطا Cairo الفارغان بعد التحقق من checksums الجداول في النسخ السليمة.
 - أُعيد عميل Supabase الموافق للإنتاج لاختيار VITE/SUPABASE حسب البيئة بدل عنوان سحابي ثابت؛ بقي تخزين جلسة معاينة Lovable عبر broker كما هو، وبقي مسار SSR المقيد بمطابقة المفتاح وإزالة bearer للمفاتيح العامة غير JWT. أضيفت اختبارات عزل البيئتين والترميز. ثُبّت SDK على 2.120.0 المطابق للقفل الحالي.
 - الترحيلات الجديدة الـ19 تخضع لإعادة بناء معزولة ومقارنة السحابة ونسخة إنتاج حديثة مستعادة قبل التطبيق. إلغاء منح الأعوام القائمة على الدور يستهدف صفر صف حاليًا ويعاد فحصه قبل التنفيذ؛ تخصيص الهيكل يضيف روابط مشتقة مع حفظ السجلات والمعرفات القديمة. لا تشغيل مزود رسائل أو مهام أو أجهزة في الاختبارات. نتائج النشر النهائية تحفظ في سجل الإصدار المحمي وتقرير التسليم؛ هذا السطر لا يدعي إتمام النشر.
 

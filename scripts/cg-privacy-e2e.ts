@@ -38,7 +38,7 @@ async function main() {
   await teardown();
   const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), pr2 = await user("pr2", "مدير جديد"), t1 = await user("t1", "معلم مادتين"), t2 = await user("t2", "معلم شعبتين"),
     g1 = await user("g1", "ولي ابنين"), g2 = await user("g2", "ولي شعبتين"), st = await user("st", "طالب"), staff = await user("sa", "شؤون طلاب"), st2 = await user("st2", "طالب ثان"), other = await user("op", "مدير مدرسة أخرى");
-  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة مجموعات ال��عب", _school_name: "مدرسة الشعب" }); if (error) throw error;
+  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة مجموعات الشعب", _school_name: "مدرسة الشعب" }); if (error) throw error;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"], [t2, "teacher"], [g1, "guardian"], [g2, "guardian"], [st, "student"], [st2, "student"], [staff, "student_affairs"], [pr2, "vice_principal"]] as any[]) {
     const a = await owner.c.rpc("invite_member", { _email: u.email, _school: S, _role: r }); if (a.error) throw a.error;
@@ -76,7 +76,7 @@ async function main() {
   const g1v = await view(g1), st2v = await view(st2), g2v = await view(g2), t1v = await view(t1), prv = await view(pr), stv = await view(st);
   ok("1 student sees guardian msg as «ولي أمر» without account id", by(st2v, mG)?.sender_name === "ولي أمر" && by(st2v, mG)?.sender_id === null && !JSON.stringify(by(st2v, mG)).includes(g2.id));
   ok("2 guardian sees other student's msg as «طالب»", by(g2v, mS)?.sender_name === "طالب" && by(g2v, mS)?.sender_id === null);
-  ok("3 own message shows «أنت»", by(g2v, mG)?.sender_name === "أنت" && by(stv, mS)?.sender_name === "أنت");
+  ok("3 own message shows «أنت»", by(g2v, mG)?.sender_name === "أ��ت" && by(stv, mS)?.sender_name === "أنت");
   ok("4 guardian sees own linked child's message by real name", by(g1v, mS)?.masked === false && by(g1v, mS)?.sender_id === st.id);
   ok("5 guardian does not see another guardian's identity", by(g1v, mG)?.sender_name === "ولي أمر");
   ok("6 teacher message shows real name + label to students/guardians", by(st2v, mT)?.sender_id === t1.id && !!by(st2v, mT)?.sender_label);

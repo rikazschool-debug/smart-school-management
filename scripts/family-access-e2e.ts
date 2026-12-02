@@ -44,7 +44,7 @@ try {
   const kid = must(await admin.from("students").insert({ school_id: S, full_name: "ابن الوصول", national_id: "1100000077", csmart_no: "00077", status: "active" }).select("id").single())!.id;
   must(await admin.from("enrollments").insert({ school_id: S, student_id: kid, section_id: secA, year_id: y, status: "active" }));
   // the import path: guardian record by ID+mobile, link unverified
-  const imp = must(await oc.rpc("import_guardian_row", { _school: S, _row: { full_name: "ولي الوصول", national_id: "1200000077", phone: "966501110077", relationship: "father", student_csmart: "00077" }, _dry: false })) as any;
+  const imp = must(await oc.rpc("import_guardian_row", { _school: S, _row: { full_name: "ول�� الوصول", national_id: "1200000077", phone: "966501110077", relationship: "father", student_csmart: "00077" }, _dry: false })) as any;
   check("import creates an unverified link", imp.action === "create");
   must(await admin.from("guardians").update({ user_id: users.g1 }).eq("id", imp.guardian_id));
   const G = await as("g1");

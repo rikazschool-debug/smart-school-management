@@ -93,7 +93,7 @@ select _support_patch('public.support_action(uuid,text,integer,text,text)'::regp
   'if not _support_tcan(t,''assign'') or t.scope<>''school'' or t.status in (''resolved'',''closed'',''cancelled'') then raise exception ''إجراء غير متاح''; end if;
     nu :=',
   'if not is_org_owner(t.org_id) or t.scope<>''school'' or t.status in (''closed'',''cancelled'') then raise exception ''التحويل بين الفروع لمالك المؤسسة فقط''; end if;',
-  'if t.scope<>''school'' or t.status in (''closed'',''cancelled'') or not _support_tcan(t,''transfer'') then raise exception ''لا تملك صلاحية التحويل بين الفر��ع'' using errcode=''42501''; end if;',
+  'if t.scope<>''school'' or t.status in (''closed'',''cancelled'') or not _support_tcan(t,''transfer'') then raise exception ''لا تملك صلاحية التحويل بين الفروع'' using errcode=''42501''; end if;',
   'if ns is null or ns=t.school_id',
   'if ns is not null and not (is_org_owner(t.org_id) or _support_ok(ns,''transfer'')) then raise exception ''لا تملك صلاحية التحويل إلى هذا الفرع'' using errcode=''42501''; end if;
     if ns is null or ns=t.school_id',
@@ -212,7 +212,7 @@ declare t support_tickets; u uuid; ttl text; begin
   select * into t from support_tickets where id=new.ticket_id;
   if t.id is null or t.scope<>'school' then return new; end if;
   ttl := case new.action when 'reply' then 'رد جديد على تذكرة تتابعها' when 'resolve' then 'حُلّت تذكرة تتابعها' when 'close' then 'أُغلقت تذكرة تتابعها'
-    when 'confirm' then 'أُغلقت تذكرة تتابعها' when 'reopen' then 'أُعيد فتح تذكرة تتابعها' when 'cancel' then 'أُلغيت تذكرة تتابعها'
+    when 'confirm' then 'أُغلقت تذكرة تتابعها' when 'reopen' then 'أُعيد فتح تذكرة تتابعها' when 'cancel' then 'أُلغيت ��ذكرة تتابعها'
     when 'transfer' then 'حُوّلت تذكرة تتابعها إلى فرع آخر' when 'assign' then 'تغيّر المسؤول عن تذكرة تتابعها' else 'تغيّرت حالة تذكرة تتابعها' end;
   for u in select f.user_id from support_followers f where f.ticket_id=t.id loop
     if _support_staff_live(t, u) then

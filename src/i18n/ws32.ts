@@ -39,7 +39,7 @@ const en: Record<string, string> = {
   "ملاحظة الدفع (مرجع التحويل مثلًا)": "Payment note (e.g. transfer reference)", "ملخص العهد والمشتريات": "Custody & purchases summary", "ملغى": "Cancelled",
   "موعد التسوية": "Settlement date", "موقوف": "Stopped", "نشط": "Active", "نموذج استيراد الموردين": "Supplier import template", "نموذج الأعمدة": "Column template",
   "نوع الطلب": "Request type", "نوع العهدة": "Custody type", "يضيف الموردين من يملك صلاحية إدارتهم.": "Suppliers are added by those allowed to manage them.",
-  "يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام في «طلبات الصرف».": "The accountant and system manager see the request under the same number in “Payment requests”.",
+  "يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام ��ي «طلبات الصرف».": "The accountant and system manager see the request under the same number in “Payment requests”.",
   "يُولَّد تلقائيًا": "Generated automatically", "— اختر الفرع —": "— Choose branch —", "— اختر المورد —": "— Choose supplier —",
   "جارية": "Running", "بانتظار المراجعة": "Awaiting review", "طباعة": "Print", "النتيجة": "Result", "الوصف": "Description", "الحالة": "Status", "الجهة": "Recipient", "البند": "Line",
   "العهد": "Custody", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "طلبات الاحتياج": "Need requests", "التقارير": "Reports", "الأرشيف": "Archive", "الإعدادات": "Settings",

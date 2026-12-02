@@ -419,7 +419,7 @@ export function CrudTable({
           <select aria-label={tl("الوسم")} disabled={kindTags.length === 0} title={kindTags.length === 0 ? tl("لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)") : undefined}
             className={selectCls("w-full md:w-auto")} value={tagF} onChange={(e) => { setTagF(e.target.value); setPage(0); }}>
             <option value="">{kindTags.length === 0 ? tl("الوسوم: لا توجد بعد") : tl("الوسم: الكل")}</option>
-            {kindTags.map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : ` (${tl("مع��ل")})`}</option>)}
+            {kindTags.map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : ` (${tl("معطل")})`}</option>)}
           </select>
         )}
         {selects.length > 0 && (<>
@@ -521,7 +521,7 @@ export function CrudTable({
               <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary">{editing?.["id"] ? <Pencil className="size-4" /> : <Plus className="size-4" />}</span>
               <span>{editing?.["id"] ? tl("تعديل") : tl("إضافة")} {title}</span>
             </DialogTitle>
-            <DialogDescription className="pe-12 text-xs">{tl("أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة")} <span className="text-destructive">*</span> {tl("مطلوبة")}.</DialogDescription>
+            <DialogDescription className="pe-12 text-xs">{tl("أدخل البيانات ثم اضغط «حفظ». الحقول الممي��ة بعلامة")} <span className="text-destructive">*</span> {tl("مطلوبة")}.</DialogDescription>
           </DialogHeader>
           {editing && person && editing["id"] && caps?.tags_assign && (
             <div className="space-y-1.5 rounded-lg border p-3">

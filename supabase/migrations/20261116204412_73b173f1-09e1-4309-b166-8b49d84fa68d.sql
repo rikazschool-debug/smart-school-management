@@ -54,7 +54,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الأنشطة","fields":[{"key":"actions","label":"الأنشطة","type":"actions","required":true},{"key":"review_date","label":"موعد المراجعة","type":"date"}]}]}',
  '{"create":"المشرف مع المعلم","approve":"المدير","view":"المعلم","export":"المدير"}',
  'مرتبطة باحتياج واحد على الأقل','خطة تطوير'),
-('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل ال��ضور والساعات يُشغَّل في المرحلة الرابعة','program',true,
+('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضور والساعات يُشغَّل في المرحلة الرابعة','program',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"البرنامج","fields":[{"key":"title","label":"عنوان البرنامج","type":"text","required":true},{"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم"]},{"key":"starts","label":"التاريخ","type":"date","required":true},{"key":"hours","label":"الساعات المخططة","type":"number","required":true},{"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},{"key":"trainer","label":"المدرب أو المقدم","type":"text"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير، أو المالك أو مفوّض مستقل إن كان الكاتب هو المدير","view":"الحضور والموارد البشرية (المرحلة 4)","export":"المدير"}',
@@ -80,7 +80,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الإجراء","fields":[{"key":"action","label":"الإجراء","type":"text","required":true},{"key":"owner","label":"المسؤول","type":"text","required":true},{"key":"due","label":"الموعد","type":"date","required":true},{"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز"]},{"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}}]}]}',
  '{"create":"مسؤول الإجراء","review":"المشرف","approve":"المدير يغلق","view":"المعنيون"}',
- 'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموعد','إجراء مغلق'),
+ 'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموع��','إجراء مغلق'),
 ('outcomes_analysis','تحليل نواتج التعلم','تحليل نتائج من مصدر محدد دون دمج الداخلي بالرسمي','analysis',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},

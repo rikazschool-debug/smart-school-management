@@ -34,7 +34,7 @@ for (const tag of ["owner", "officer", "approver", "disburser", "officer2", "pri
   users[tag] = { email, id: s.data.user!.id, c };
 }
 const o = users.owner!;
-const { data: org, error } = await o.c.rpc("create_organization", { _org_name: "مؤسسة عهد تجري��ية", _school_name: "الفرع الرئيسي" }); if (error) throw error;
+const { data: org, error } = await o.c.rpc("create_organization", { _org_name: "مؤسسة عهد تجريبية", _school_name: "الفرع الرئيسي" }); if (error) throw error;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 await admin.from("memberships").insert([...["officer", "approver", "disburser", "officer2"].map((t) => ({ user_id: users[t]!.id, org_id: org, school_id: A, role: "teacher" as const })), { user_id: users.principal!.id, org_id: org, school_id: A, role: "principal" as const }]);
 const roles = (await o.c.rpc("perm_roles_list", { _org: org })).data as any[];

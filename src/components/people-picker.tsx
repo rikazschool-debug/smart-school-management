@@ -109,7 +109,7 @@ export function PeoplePicker({ purpose, school, org, post, value, onChange, sing
   return (
     <div className="space-y-2" role="group" aria-label={label}>
       <div className="flex flex-wrap gap-2">
-        <Input className="h-9 w-full sm:w-52" placeholder={task ? tl("الاسم أ�� الرقم الوظيفي") : tl("اكتب أول أحرف الاسم")} aria-label={`${tl("بحث في")} ${label}`} value={q} onChange={(e) => setQ(e.target.value)} />
+        <Input className="h-9 w-full sm:w-52" placeholder={task ? tl("الاسم أو الرقم الوظيفي") : tl("اكتب أول أحرف الاسم")} aria-label={`${tl("بحث في")} ${label}`} value={q} onChange={(e) => setQ(e.target.value)} />
         <select aria-label={tl("الفئة")} className={sm} value={role} onChange={(e) => setRole(e.target.value)}>
           <option value="">{tl(tl("كل الفئات"))}</option>{roles.map((r) => <option key={r.id} value={r.id}>{PERSON_ROLE[r.id] ?? r.id}</option>)}
         </select>

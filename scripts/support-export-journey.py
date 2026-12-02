@@ -30,7 +30,7 @@ async def main():
         await p.goto(B + "/app/support?tab=manage"); await p.wait_for_timeout(4000)
         await p.screenshot(path=D + "pr1-manage.png")
         R = xrows(await dl(p, "Excel", D + "pr1-list.xlsx"))
-        A = data_rows(R, "تذكرة فرع أ"); other = data_rows(R, "تذكرة فرع ب") + data_rows(R, "تذكرة مؤسسة")
+        A = data_rows(R, "تذكرة فرع أ"); other = data_rows(R, "تذكرة فر�� ب") + data_rows(R, "تذكرة مؤسسة")
         chk("E1 principal list Excel has all 120 branch tickets (beyond the first page), none from branch B or the other org", len(A) == 120 and not other, (len(A), len(other)))
         flat = json.dumps(R, ensure_ascii=False, default=str)
         chk("E2 Excel is Arabic: Arabic statuses/priorities, no raw codes", all(r[2] in ("جديدة",) or re.search("[a-z]", str(r[2])) is None for r in A) and "urgent" not in flat and "in_progress" not in flat, A[:1])

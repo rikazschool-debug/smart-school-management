@@ -207,7 +207,7 @@ check("teacher cannot create groups", !!tg.error);
 const oob = await t2.c.rpc("add_group_members", { _conv: G, _users: [other.id] });
 const oobG = await t2.c.rpc("add_group_members", { _conv: G, _users: [g1.id] });
 check("2 moderator cannot add outside scope / guardians", !!oob.error && !!oobG.error, [oob, oobG]);
-const sendG = await t1.c.rpc("send_message", { _conv: G, _body: "رسالة قديمة قبل انضمام نايف", _client_id: uuid() });
+const sendG = await t1.c.rpc("send_message", { _conv: G, _body: "رسالة قديمة ��بل انضمام نايف", _client_id: uuid() });
 await new Promise((r) => setTimeout(r, 1100));
 // adding members is administrative: a group moderator is refused, the organization owner adds
 const modAdd = await t2.c.rpc("add_group_members", { _conv: G, _users: [t3.id] });
