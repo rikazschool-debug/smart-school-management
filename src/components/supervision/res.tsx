@@ -25,7 +25,7 @@ import { useT } from "@/i18n";
 import { lc } from "@/i18n/ws19-locale";
 
 type Go = (s: SvSearch, replace?: boolean) => void;
-/** «الموارد والتقارير» — supervisory bulletins and resources (draft ��� review → publish, versioned). Every rule is enforced by sv5_res_*. */
+/** «الموارد والتقارير» — supervisory bulletins and resources (draft → review → publish, versioned). Every rule is enforced by sv5_res_*. */
 export function Resources({ org, me, sp, go }: { org: string; me: SvMe; sp: SvSearch; go: Go }) { const tr = useT();
   const view: ResView = sp.rs ?? "library";
   const list = useLo<Resource[]>(["res", org], "sv5_res_list", { _org: org });

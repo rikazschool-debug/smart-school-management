@@ -28,7 +28,7 @@ const en: Record<string, string> = {
   "رقم الفاتورة": "Invoice no.", "رقم الفاتورة / السداد": "Invoice / SADAD no.", "رقم المفوتر": "Biller no.", "رقم المورد": "Supplier no.",
   "سبب الإلغاء": "Cancellation reason", "سبب حذف البند": "Reason for deleting the line", "سجل الحركات": "Activity log",
   "سجل الموردين الواحد المستخدم في العهد والمشتريات، مع الاستيراد والتصدير بصيغة Excel.": "The single supplier registry used by custody and purchases, with Excel import and export.",
-  "سجل حركات العهدة": "Custody movement log", "سُجّل الدفع": "Payment recorded", "صالح": "Valid", "صح��ح الصفوف المعلّمة في الملف ثم أعد رفعه": "Fix the flagged rows in the file and upload it again",
+  "سجل حركات العهدة": "Custody movement log", "سُجّل الدفع": "Payment recorded", "صالح": "Valid", "صحّح الصفوف المعلّمة في الملف ثم أعد رفعه": "Fix the flagged rows in the file and upload it again",
   "طلب احتياج جديد": "New need request", "طلب صرف": "Payment request", "طلبات الصرف": "Payment requests", "طلبات الصرف الجارية": "Running payment requests",
   "طلبات الصرف المقدّمة من الموظفين: اعتماد كل بند أو تعديله أو حذفه، ثم الاعتماد النهائي. طلبات العهد (التعزيز والتحويل) تحتها.": "Payment requests from staff: approve, edit or delete each line, then give final approval. Custody requests (top-up and transfer) are below.",
   "طلباتي": "My requests", "عرض سعر": "Quotation", "عهدة مفتوحة": "Open custody", "عُدّل البند وأُعيد للمراجعة": "Line edited and returned for review", "عُزّزت العهدة": "Custody topped up",

@@ -44,7 +44,7 @@
 | المدارس | الشؤون التعليمية | الجدول المدرسي | حصص الجداول المعتمدة (`timetable_slots`) | `/api/public/v1/timetable_slots` | قراءة | `id` `school_id` `timetable_id` `day` `period_id` `course_id` `section_id` `teacher_id` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | قاعات الجدول المدرسي (`schedule_rooms`) | `/api/public/v1/schedule_rooms` | قراءة | `id` `school_id` `name` `kind` `capacity` `is_active` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | حصص الانتظار (`substitutions`) | `/api/public/v1/substitutions` | قراءة | `id` `school_id` `slot_id` `date` `substitute_teacher_id` `status` `created_at` | — |  |
-| المدارس | الشؤون التعليمية | الفصول الرقمية | الفصول الرقمية (`classrooms`) | `/api/public/v1/classrooms` | قراءة | `id` `school_id` `course_id` `section_room_id` `title` `status` `updated_at` | — | بيانات تعريفية فقط؛ المنشورات والمواد والمحادثات لا تظهر |
+| المدارس | الشؤون التعليمية | الفصول الرقمية | الفصول الرقمية (`classrooms`) | `/api/public/v1/classrooms` | قر��ءة | `id` `school_id` `course_id` `section_room_id` `title` `status` `updated_at` | — | بيانات تعريفية فقط؛ المنشورات والمواد والمحادثات لا تظهر |
 | المدارس | الشؤون التعليمية | الواجبات والاختبارات | الواجبات والاختبارات المنشورة (`homework`) | `/api/public/v1/homework` | قراءة | `id` `school_id` `section_id` `year_id` `term_id` `kind` `title` `available_from` `due_at` `max_score` `status` `updated_at` | — |  |
 | المدارس | شؤون الطلاب | الحضور والمواظبة | الحضور والغياب (`attendance`) | `/api/public/v1/attendance` | قراءة | `id` `school_id` `student_id` `date` `status` `late_minutes` `first_in_at` `source` `updated_at` | — |  |
 | المدارس | شؤون الطلاب | البوابة والاستئذان | حركة البوابة والاستئذان (`gate_movements`) | `/api/public/v1/gate_movements` | قراءة | `id` `school_id` `student_id` `date` `kind` `at` ●`note` | — |  |
@@ -68,7 +68,7 @@
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | طلبات المشتريات والعهد (`procurement_requests`) | `/api/public/v1/procurement_requests` | قراءة | `id` `school_id` `ref` `kind` ●`amount` `purpose` `supplier` `status` `submitted_at` `decided_at` `updated_at` | finance |  |
 | الإدارة المركزية | إدارة المدارس | الوثائق والعقود | وثائق المجموعة وتواريخ انتهائها (`org_documents`) | `/api/public/v1/org_documents` | قراءة | `id` `school_id` `kind` `name` ●`doc_no` `issuer` `issued_on` `expires_on` `days_left` `updated_at` | — | بيانات الوثيقة وتاريخ انتهائها فقط؛ الملفات والوثائق المؤرشفة لا تظهر |
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | فواتير المصروفات (`procurement_expenses`) | `/api/public/v1/procurement_expenses` | قراءة | `id` `school_id` `ref` `description` `supplier` `invoice_no` `invoice_date` ●`net` ●`vat` ●`total` `status` `decided_at` `updated_at` | finance | المسودات لا تظهر |
-| الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | العهد المالية (`custodies`) | `/api/public/v1/custodies` | ��راءة | `id` `school_id` `ref` `holder_id` `purpose` ●`amount` `settle_due` `status` `updated_at` | finance | المسودات لا تظهر |
+| الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | العهد المالية (`custodies`) | `/api/public/v1/custodies` | قراءة | `id` `school_id` `ref` `holder_id` `purpose` ●`amount` `settle_due` `status` `updated_at` | finance | المسودات لا تظهر |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | الأسطول | الباصات (`buses`) | `/api/public/v1/buses` | قراءة | `id` `school_id` `code` `plate` `model` `capacity` `odometer` `op_status` `next_service_date` `next_service_km` `inspection_date` `license_expiry` `active` `updated_at` | operations |  |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | طلبات صيانة الباصات (`bus_maintenance`) | `/api/public/v1/bus_maintenance` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` `description` `priority` `category_id` `subcategory_id` `status` `bus_id` `odometer` `bus_location` `progress` `expected_done` ●`est_cost` ●`actual_cost` `submitted_at` `closed_at` `updated_at` | operations | الطلب الوارد ينتظر اعتماد مدير النظام ثم يُنشأ عبر مسار تقديم طلبات الصيانة |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | تصنيفات الصيانة (`maint_categories`) | `/api/public/v1/maint_categories` | قراءة | `id` `kind` `parent_id` `name` `is_other` `active` | operations | مشترك بين صيانة المباني والباصات |
@@ -153,7 +153,7 @@
 | السنوات الدراسية (`academic_years`) | مغطى | الأعوام الدراسية |
 | الطلبات الإدارية (`admin_requests`) | مغطى جزئيًا | الطلبات الإدارية — محجوب: إجابات الطلبات والمرفقات وملاحظات المعالجة والمسودات |
 | المحادثات الخاصة (`bt_chat_direct`) | مستبعد | المحادثات لا تُتاح عبر API |
-| مجموعات الشعب والفصول (`bt_chat_groups`) | مستبعد | المحادثات لا تُت��ح عبر API |
+| مجموعات الشعب والفصول (`bt_chat_groups`) | مستبعد | المحادثات لا تُتاح عبر API |
 | الأداء الوظيفي (`hr_performance`) | مستبعد | نتائج تقييم فردية للموظفين؛ لا تظهر إلا بمنح صريح داخل ركاز |
 | الخطط العلاجية (`remedial_plans`) | مستبعد | خطط علاجية لطلاب بأعينهم؛ لا توجد مؤشرات مجمعة مستقلة |
 | أنصبة المعلمين (`schedule_loads`) | مستبعد | الأنصبة تُشتق مباشرة من «حصص الجداول المعتمدة» و«إسناد المعلمين»؛ لا مورد مكرر |

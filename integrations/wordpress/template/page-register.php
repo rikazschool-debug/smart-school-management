@@ -247,7 +247,7 @@ $post_school = $_POST['school'] ?? '';
             <label class="form-label fw-bold">المرحلة الدراسية <span class="text-danger">*</span></label>
             <select name="grade" class="form-select form-select-lg rounded-3" required>
               <option value="">اختر المرحلة...</option>
-              <?php foreach ( array( 'رياض ا��أطفال', 'الابتدائي', 'المتوسط', 'الثانوي' ) as $g ) : ?>
+              <?php foreach ( array( 'رياض الأطفال', 'الابتدائي', 'المتوسط', 'الثانوي' ) as $g ) : ?>
                 <option value="<?php echo esc_attr( $g ); ?>"
                   <?php selected( ( $_POST['grade'] ?? '' ), $g ); ?>>
                   <?php echo esc_html( $g ); ?>
@@ -472,7 +472,7 @@ $post_school = $_POST['school'] ?? '';
       <ol style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px;">
         <?php
         $steps = [
-          'تعبئة نموذج التسجيل الإلكتروني أو ��لح��ور لمقر المدرسة للحصول على النموذج الورقي.',
+          'تعبئة نموذج التسجيل الإلكتروني أو الحضور لمقر المدرسة للحصول على النموذج الورقي.',
           'تحديد موعد لإجراء المقابلة الشخصية واختبار القبول للطالب.',
           'سداد الرسوم الدراسية خلال الفترة المحددة لتأكيد حجز المقعد.',
           'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح إلى القسم.',

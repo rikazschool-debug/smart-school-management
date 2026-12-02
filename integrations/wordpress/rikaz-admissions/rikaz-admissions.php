@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: ركاز — مزامنة طلبات التسجيل
- * Description: يرسل طلبات التسجيل المحفوظة (almalki_registration) إلى قسم «القبول والتسجيل» في ركاز بتوقيع سري، مع قائمة انتظار وإعادة محاولة ومنع التكرار. لا يغيّر النموذج أو البريد أو فتح واتساب.
+ * Description: يرسل ��لبات التسجيل المحفوظة (almalki_registration) إلى قسم «القبول والتسجيل» في ركاز بتوقيع سري، مع قائمة انتظار وإعادة محاولة ومنع التكرار. لا يغيّر النموذج أو البريد أو فتح واتساب.
  * Version: 1.1.0
  * Requires at least: 5.6
  * Requires PHP: 7.4
@@ -226,7 +226,7 @@ function rikaz_adm_page() {
 		submit_button( 'إعادة محاولة المحدد', 'secondary' );
 		echo '</form>';
 	} else {
-		echo '<p>الطلبات المحفوظة قبل تفعيل الإضافة لا تُرسل ��لق��ئيًا. حدد ما تريد إرساله ثم أكّد.</p>';
+		echo '<p>الطلبات المحفوظة قبل تفعيل الإضافة لا تُرسل تلقائيًا. حدد ما تريد إرساله ثم أكّد.</p>';
 		$q = get_posts( array( 'post_type' => RIKAZ_ADM_PT, 'post_status' => 'publish', 'posts_per_page' => 200, 'date_query' => array( array( 'before' => gmdate( 'Y-m-d H:i:s', (int) $s['activated_at'] ), 'column' => 'post_date_gmt' ) ),
 			'meta_query' => array( array( 'key' => '_rikaz_status', 'compare' => 'NOT EXISTS' ) ) ) );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" onsubmit="return confirm(\'إرسال الطلبات المحددة إلى ركاز؟\');"><input type="hidden" name="action" value="rikaz_adm_retry"><input type="hidden" name="history" value="1">';

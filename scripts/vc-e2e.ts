@@ -24,7 +24,7 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 let org = "";
 try {
   const owner = await user("owner"), pr = await user("pr"), t1 = await user("t1"), t2 = await user("t2"), s1 = await user("s1"), s2 = await user("s2");
-  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ال��صص", _school_name: "فرع" })).data;
+  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الحصص", _school_name: "فرع" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const ins = async (t: string, v: any) => { const r = await acadClient(t, t === "teachers" ? admin : owner.c, owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: S })).select().single(); if (r.error) console.log(t, r.error); return r.data; };
   const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });

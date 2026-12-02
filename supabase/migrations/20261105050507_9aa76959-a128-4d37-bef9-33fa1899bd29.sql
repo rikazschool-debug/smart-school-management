@@ -440,7 +440,7 @@ create or replace function public.hr_letter_get(_id uuid) returns jsonb
 language plpgsql security definer set search_path=public as $$
 declare l hr_letters;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ��لدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into l from hr_letters where id=_id;
   if not found or not (_hr_l_ok(l.employee_id,'view') or _hr_l_self(l.employee_id) or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.issued_at is not null then perform _hr_log(l.org_id,'letter',l.id,'open',null,null,null); end if;

@@ -59,7 +59,7 @@ Status: implemented + server-tested + browser-tested (contracts page). Not publi
 
 ## Resume point (next in order)
 1. Track A: Excel import browser journey (desktop/phone, roles) — not started.
-2. P3 documents & letters center (hr_documents/versions/requirements, letter templates + immutable issued letters, request→review→issue) — not started.
+2. P3 documents & letters center (hr_documents/versions/requirements, letter templates + immutable issued letters, request���review→issue) — not started.
 3. «خدماتي الوظيفية» self-service hub (rename/extend my-employment) — not started.
 4. P4 work/leave policies, balance ledger, leave requests (employee→manager→HR), teacher absence link to substitutions, vice view — not started.
 
