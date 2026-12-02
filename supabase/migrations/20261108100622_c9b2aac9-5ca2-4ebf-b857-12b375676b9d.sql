@@ -30,7 +30,7 @@ declare i evt_items; sid uuid; nsid uuid; v_kind text; t text; s jsonb; keep uui
     perform _evt_log(i.id, null, 'create', jsonb_build_object('kind', v_kind));
   end if;
   update evt_items set title=t,
-    description=_evt_clean(_p->>'description', 4000, 'الوصف'), category=_evt_clean(_p->>'category', 80, 'التصنيف'),
+    description=_evt_clean(_p->>'description', 4000, 'الوصف'), category=_evt_clean(_p->>'category', 80, 'التص��يف'),
     location=_evt_clean(_p->>'location', 200, 'المكان'),
     mode=case when _p->>'mode' in ('in_person','online','hybrid') then _p->>'mode' else 'in_person' end,
     trainer=case when v_kind='course' then _evt_clean(_p->>'trainer', 120, 'المدرب') end,

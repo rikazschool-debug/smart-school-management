@@ -102,7 +102,7 @@ create or replace function public._adm_dept(_school uuid, _dept uuid) returns bo
   select _dept is not null and has_school_role(_school, array['dept_head']::app_role[]) and _dept in (select my_dept_ids())
 $$;
 create or replace function public._adm_name(_user uuid) returns text language sql stable security definer set search_path=public as $$
-  select coalesce((select full_name from profiles where id=_user), '—')
+  select coalesce((select full_name from profiles where id=_user), '��')
 $$;
 create or replace function public.adm_can_read_task(_id uuid) returns boolean language sql stable security definer set search_path=public as $$
   select exists(select 1 from adm_tasks t where t.id=_id and (t.assignee=auth.uid() or t.assigner=auth.uid() or auth.uid() = any(t.participants)
@@ -282,7 +282,7 @@ declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   if _client is not null then select id into nid from adm_tasks where assigner=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
   if not _adm_staff(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(distinct x::uuid), '{}') into parts from jsonb_array_elements_text(coalesce(_d->'participants','[]')) x where x::uuid <> (_d->>'assignee')::uuid;
-  foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'م��ارك من خارج المدرسة'; end if; end loop;
+  foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;
   if due is null or due < st then raise exception 'تاريخ الاستحقاق يجب أن يكون بعد البداية'; end if;
   if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم غير صالح'; end if;

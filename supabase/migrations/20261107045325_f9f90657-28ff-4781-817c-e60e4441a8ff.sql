@@ -137,7 +137,7 @@ declare d org_docs; sch uuid := nullif(_p->>'school_id','')::uuid; sc uuid[]; fi
   else
     select * into d from org_docs where id=(_p->>'id')::uuid and org_id=_org;
     if d.id is null or not _od_ok(_org, case when d.school_id is null then '{}'::uuid[] else array[d.school_id] end, 'edit', false)
-       or not _od_ok(_org, sc, 'edit', false) then raise exception 'لا تملك صل��حية التعديل' using errcode='42501'; end if;
+       or not _od_ok(_org, sc, 'edit', false) then raise exception 'لا تملك صلاحية التعديل' using errcode='42501'; end if;
     if fid is distinct from d.file_id then perform _od_claim(_org, fid); end if;
     update org_docs set school_id=sch, kind=trim(_p->>'kind'), name=trim(_p->>'name'), doc_no=nullif(trim(_p->>'doc_no'),''), issuer=nullif(trim(_p->>'issuer'),''),
       issued_on=nullif(_p->>'issued_on','')::date, expires_on=nullif(_p->>'expires_on','')::date, file_id=coalesce(fid, d.file_id), updated_by=auth.uid(), updated_at=now()

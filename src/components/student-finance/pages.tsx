@@ -117,7 +117,7 @@ export function Adjustments({ schoolId, yearId }: { schoolId: string; yearId: st
   if (q.isLoading) return <LoadingState />; if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const diff = (r: Row) => (r["old"] == null || r["new"] == null ? null : num(r["new"]) - num(r["old"]));
   const H = [tx("sf.425"), tx("sf.031"), tx("sf.000"), tx("sf.426"), tx("sf.427"), tx("sf.428"), tx("sf.429"), tx("sf.430"), tx("sf.431"), tx("sf.084")];
-  const data = rows.map((r) => { const df = diff(r); return [String(r["number"]), fmtStamp(String(r["created_at"]), "short"), String(r["name"] ?? tx("sf.432")), r["year"] ? fy(String(r["year"])) : "—", ADJ_LABEL[String(r["action"])] ?? String(r["action"]), r["old"] == null ? "—" : money(r["old"]), r["new"] == null ? "—" : money(r["new"]), df == null ? "—" : `${df > 0 ? "+" : ""}${money(df)}`, String(r["actor"] || "—"), String(r["status"])]; });
+  const data = rows.map((r) => { const df = diff(r); return [String(r["number"]), fmtStamp(String(r["created_at"]), "short"), String(r["name"] ?? tx("sf.432")), r["year"] ? fy(String(r["year"])) : "—", ADJ_LABEL[String(r["action"])] ?? String(r["action"]), r["old"] == null ? "—" : money(r["old"]), r["new"] == null ? "���" : money(r["new"]), df == null ? "—" : `${df > 0 ? "+" : ""}${money(df)}`, String(r["actor"] || "—"), String(r["status"])]; });
   const outA = rsA.pick(data);
   const up = rows.reduce((a, r) => a + Math.max(0, diff(r) ?? 0), 0), down = rows.filter((r) => !["credit_apply", "credit_refund"].includes(String(r["action"]))).reduce((a, r) => a + Math.max(0, -(diff(r) ?? 0)), 0);
   return <section className="space-y-3">

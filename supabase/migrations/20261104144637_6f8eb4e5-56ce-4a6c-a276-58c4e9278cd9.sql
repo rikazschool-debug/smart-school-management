@@ -36,7 +36,7 @@ returns uuid language plpgsql security definer set search_path=public as $$
 declare v cv_visits; k text; s int; _school uuid;
 begin
   if auth.uid() is null then raise exception 'غير مصرح'; end if;
-  if not _cv_can_eval(_teacher) then raise exception 'لا تملك صلاحية تقيي�� هذا المعلم'; end if;
+  if not _cv_can_eval(_teacher) then raise exception 'لا تملك صلاحية تقييم هذا المعلم'; end if;
   select school_id into _school from teachers where id=_teacher;
   if _date is null or _date > (now() at time zone 'Asia/Riyadh')::date then raise exception 'تاريخ الزيارة غير صالح'; end if;
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop

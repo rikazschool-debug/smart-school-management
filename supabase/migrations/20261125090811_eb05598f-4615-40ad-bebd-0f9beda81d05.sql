@@ -386,7 +386,7 @@ begin
     insert into api_requests(env, ip, method, resource, op, status, outcome, code, ms) values (_env, _ip, _method, left(res, 40), op, 401, 'denied', 'invalid_key', 0);
     return _api_err(401, 'invalid_key', 'مفتاح API غير صالح');
   end if;
-  if k.status = 'revoked' then out := _api_err(401, 'key_revoked', 'المفتاح ملغى');
+  if k.status = 'revoked' then out := _api_err(401, 'key_revoked', 'ال��فت��ح ملغى');
   elsif k.status = 'paused' then out := _api_err(401, 'key_paused', 'المفتاح موقوف مؤقتًا');
   elsif k.starts_at > now() then out := _api_err(401, 'key_not_active', 'لم يبدأ سريان المفتاح بعد');
   elsif k.expires_at is not null and k.expires_at <= now() then out := _api_err(401, 'key_expired', 'انتهت صلاحية المفتاح');

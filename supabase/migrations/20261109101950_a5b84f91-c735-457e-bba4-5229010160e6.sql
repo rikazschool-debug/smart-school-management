@@ -11,7 +11,7 @@ create or replace function public.support_new_assignees(_school uuid, _q text de
 returns table(user_id uuid, name text, role text, school_name text, dept_name text)
 language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _support_assign_new_ok(_school) then raise exception 'لا تملك صلاحية الإسناد في هذا الفرع' using errcode='42501'; end if;
+  if not _support_assign_new_ok(_school) then raise exception 'لا تملك صلاحية الإسناد ��ي هذا الفرع' using errcode='42501'; end if;
   return query
     select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'—')::text, _staff_title(m.school_id, m.user_id, m.role::text), s.name::text, dd.name::text
     from memberships m join schools s on s.id=m.school_id left join profiles p on p.id=m.user_id

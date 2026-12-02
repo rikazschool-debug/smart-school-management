@@ -70,7 +70,7 @@ try {
   const early = await hr.c.rpc("hr_letter_issue", { _id: L1, _rev: g0.rev }); check("issue before review refused", has(early, "مراجعة"), early.error);
   const selfDec = await emp.c.rpc("hr_letter_decide", { _id: L1, _rev: g0.rev, _decision: "approve" }); check("employee cannot review own request", !!selfDec.error, selfDec.error);
   const vDec = await view.c.rpc("hr_letter_decide", { _id: L1, _rev: g0.rev, _decision: "approve" }); check("view-only cannot review", has(vDec, "غير مصرح"), vDec.error);
-  const noWhy = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g0.rev, _decision: "return" }); check("return needs a reason", has(noWhy, "السبب"), noWhy.error);
+  const noWhy = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g0.rev, _decision: "return" }); check("return needs a reason", has(noWhy, "ال��بب"), noWhy.error);
   const ret = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g0.rev, _decision: "return", _reason: "حدد اسم الفرع البنكي" }); check("reviewer returns with reason", !ret.error, ret.error);
   const stale = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g0.rev, _decision: "approve" }); check("decision on stale revision refused", has(stale, "تغيّر"), stale.error);
   const mine = (await emp.c.rpc("hr_letter_mine", { _org: org })).data as any[];

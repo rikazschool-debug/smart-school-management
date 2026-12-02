@@ -74,7 +74,7 @@ try {
   check("the teacher never reads notes about themself", denied(self) || (self.data as any)?.notes === null);
   const deleg1 = (await deleg.c.rpc("pp_card", { _kind: "teacher", _id: T })).data as any;
   const nA = deleg1?.notes?.[0];
-  check("delegated user reads school A notes", nA?.body === "ملاحظة أ", deleg1?.notes);
+  check("delegated user reads school A notes", nA?.body === "ملا��ظة أ", deleg1?.notes);
   const vA = (await viewer.c.rpc("pp_card", { _kind: "teacher", _id: T })).data as any;
   check("view-only cannot edit note", denied(await viewer.c.rpc("pp_note_edit", { _note: nA.id, _body: "تغيير" })) && vA.notes === null);
   const noteOther = await pA.c.rpc("pp_note_add", { _kind: "teacher", _id: T2, _school: A, _body: "ملاحظة المدير" });

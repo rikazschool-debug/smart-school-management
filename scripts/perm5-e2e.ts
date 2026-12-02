@@ -65,7 +65,7 @@ try {
   check("14 other org owner refused; foreign branch refused", !!x1.error && !!x2.error && !!x3.error);
   const own2Roles = (await owner2.c.rpc("perm_roles_list", { _org: org2 })).data as any[];
   check("15 custom role invisible to other org", !own2Roles.some((r) => r.id === cr.data));
-  const pd = await padm.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: false, _reason: "تعليق تجربة" });
+  const pd = await padm.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: false, _reason: "تعليق ت��ربة" });
   const sus = await eff(owner.c, org, t.id, "create");
   const sO = await eff(owner.c, org, owner.id, "view");
   check("16 platform suspension removes access (even owner) next request", !pd.error && !sus.scope && !sO.scope, pd.error ?? sus);

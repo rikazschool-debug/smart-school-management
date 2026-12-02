@@ -106,7 +106,7 @@ begin
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},
       {"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
-      {"key":"scope","label":"يشمل","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","��لفرع"]},
+      {"key":"scope","label":"يشمل","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","الفرع"]},
       {"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]},
       {"key":"proposed_support","label":"الدعم المقترح","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","مجتمع تعلم مهني","إرشاد فردي"]},
       {"key":"teacher_view","label":"رأي المعلم","type":"textarea","help":"اختياري؛ لا يغيّر حالة الاحتياج."}]}]}},
@@ -192,7 +192,7 @@ begin
       {"key":"absent","label":"المعتذرون والغائبون","type":"textarea"}]},
     {"title":"مجتمع التعلم","fields":[
       {"key":"plc_focus","label":"سؤال التعلم أو مشكلة الممارسة","type":"textarea","required":true,"when":{"field":"meeting_kind","eq":"مجتمع تعلم"}},
-      {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دون أسماء طلاب."}]},
+      {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تع��م"},"help":"دون أسماء طلاب."}]},
     {"title":"المحضر","fields":[
       {"key":"items","label":"البنود","type":"textarea","required":true},
       {"key":"decisions","label":"القرارات","type":"textarea","required":true},

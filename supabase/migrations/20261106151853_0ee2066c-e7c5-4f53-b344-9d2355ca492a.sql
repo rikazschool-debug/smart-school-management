@@ -94,7 +94,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; n int := 0
     if f.uploaded_by is distinct from auth.uid() or f.source_type<>'support_pending' or f.school_id<>_school then raise exception 'مرفق غير صالح'; end if;
     if not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path) then raise exception 'لم يكتمل رفع الملف «%»؛ أعد رفعه أو أزله', f.name; end if;
   end loop;
-  if cardinality(coalesce(_files,'{}')) <> (select count(*) from files x where x.id = any(coalesce(_files,'{}'))) then raise exception 'مرف�� غير صالح'; end if;
+  if cardinality(coalesce(_files,'{}')) <> (select count(*) from files x where x.id = any(coalesce(_files,'{}'))) then raise exception 'مرفق غير صالح'; end if;
   insert into support_tickets(scope, org_id, school_id, requester, requester_role, category_id, title, body, priority, client_key, assignee, status, department_id)
     values ('school', org, _school, auth.uid(), r, _category, left(trim(_title),200), left(trim(_body),8000), _priority, _client_key, _assignee,
       case when _assignee is null then 'new' else 'in_progress' end, _dept) returning * into t;

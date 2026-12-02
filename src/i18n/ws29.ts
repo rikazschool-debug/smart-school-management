@@ -279,7 +279,7 @@ const en: Dict = {
   "لا توجد شاشة مشتركة الآن.": "No screen is being shared right now.",
   "كتم": "Mute",
   "خفض اليد": "Lower hand",
-  "رفع اليد": "Raise hand",
+  "��فع اليد": "Raise hand",
   "إيقاف المشاركة": "Stop sharing",
   "مشاركة الشاشة": "Share screen",
   "مع صوت التبويب (حسب دعم المتصفح)": "With tab audio (depends on browser support)",

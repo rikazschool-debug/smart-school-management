@@ -256,7 +256,7 @@ begin
   if c.id is null then return jsonb_build_object('result','rejected','message','بطاقة غير معروفة'); end if;
   select * into s from students where id=c.student_id;
   info := jsonb_build_object('student_id', s.id, 'name', s.full_name, 'section', public._att_section(s.id));
-  if c.school_id <> _school then return jsonb_build_object('result','rejected','message','البطاقة ��ا تتبع هذه المدرسة'); end if;
+  if c.school_id <> _school then return jsonb_build_object('result','rejected','message','البطاقة لا تتبع هذه المدرسة'); end if;
   if c.status <> 'active' then return info || jsonb_build_object('result','rejected','message','البطاقة ملغاة — راجع شؤون الطلاب'); end if;
   if s.status <> 'active' then return info || jsonb_build_object('result','rejected','message','الطالب غير نشط'); end if;
   p := public.attendance_policy(_school, d);
@@ -462,7 +462,7 @@ declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_gate(r.school_id) then raise exception 'التسليم للأمن والاستقبال أو الإدارة'; end if;
-  if r.status='handed_over' then raise exception 'تم التسليم مسبقًا'; end if;
+  if r.status='handed_over' then raise exception 'تم التسليم مسب��ًا'; end if;
   if r.status='cancelled' then raise exception 'الطلب ملغى'; end if;
   if r.status <> 'ready' then raise exception 'الطالب غير جاهز بعد'; end if;
   update pickup_requests set status='handed_over', handed_at=now(), handed_by=auth.uid(), updated_at=now() where id=_id;

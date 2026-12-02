@@ -60,7 +60,7 @@ try {
   check("2a reject and excuse require a reason", !!noReason.error && !!noReason2.error);
   const n0 = await notes(pr.id, "رفض دعوة اجتماع");
   const rj = await t1.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "rejected", _note: "لدي حصة" });
-  const rj2 = await t1.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "rejected", _note: "لدي حصة" });
+  const rj2 = await t1.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "rejected", _note: "لدي ح��ة" });
   check("2b reject saved with reason; organizer notified once (retry safe)", !rj.error && !rj2.error && (await notes(pr.id, "رفض دعوة اجتماع")) === n0 + 1, rj.error);
   const ex = await t2.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "declined", _note: "إجازة" });
   check("2c excuse saved separately from reject", !ex.error && (await notes(pr.id, "اعتذار عن اجتماع")) === 1);
