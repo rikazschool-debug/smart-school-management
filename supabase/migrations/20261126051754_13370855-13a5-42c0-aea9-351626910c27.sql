@@ -136,7 +136,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('request_review','إنشاء طلب مراجعة أو اعتماد',false,'adm_requests row','adm_request_submit','{form,handler}','{}','medium',true,'محاولة واحدة','rule:entity','registered',null),
  ('report','إنشاء تقرير من مصدر معتمد',false,'none','RPCs تقارير قائمة','{report}','{}','low',false,null,'rule:period','registered',null),
  ('wait','الانتظار لمدة محددة',false,'none','au_jobs.next_at','{minutes}','{}','low',false,null,null,'registered',null),
- ('recheck','إعادة ��لت��قق من شرط',false,'none','_au_eval','{when}','{}','low',false,null,null,'registered',null),
+ ('recheck','إعادة التحقق من شرط',false,'none','_au_eval','{when}','{}','low',false,null,null,'registered',null),
  ('stop','إنهاء مسار التنفيذ',false,'none','engine','{}','{}','low',false,null,null,'registered',null),
  ('email','بريد إلكتروني',false,'external','غير مبني','{}','{}','high',true,null,null,'registered','خارجي؛ يحتاج اعتمادًا'),
  ('whatsapp','واتساب',false,'external','message-delivery.server (WATI)','{template}','{}','high',true,null,'acct/sf_outbox','registered','قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة'),

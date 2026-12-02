@@ -57,7 +57,7 @@ export function setLanguage(l: Lang): void {
 
 export function useLang(): Lang { return useSyncExternalStore(subscribeLang, getLang, () => DEFAULT_LANG); }
 
-/** const t = useT(); t("auth.welcome"). يعيد الرسم عند تغيّر اللغة. */
+/** const t = useT(); t("auth.welcome"). يعيد الرسم عند ��غيّر اللغة. */
 export function useT() {
   const lang = useLang();
   return useCallback((key: string, params?: Params) => translate(key, params, lang), [lang]);

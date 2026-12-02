@@ -96,7 +96,7 @@
 - واتساب (WATI): `src/lib/message-delivery.server.ts` (`sendAutomatic`, `dispatchMessages`, `checkAutomaticTemplate`)، `src/lib/acct-outbox.server.ts`، `src/lib/message-worker.server.ts`، المسار `POST /api/internal/messages/dispatch` (سر `RIKAZ_MESSAGE_WORKER_SECRET` + قائمة سماح منظمات `RIKAZ_MESSAGE_ORG_ALLOWLIST`، و`_rk_delivery_pending` + `rk_delivery_config.not_before`).
   - **لا توجد مهمة pg_cron تستدعي هذا المسار حاليًا**؛ الإرسال الآلي لواتساب غير مُفعّل فعليًا على الاختبار.
   - Webhook الوارد: `src/routes/api/public/wati/webhook.ts` → `wa_webhook_events`.
-- ردود خدمة ا��عملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لقواعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
+- ردود خدمة العملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لقواعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
 - مقسم (اتصالات): `mq_*` + `mq_followup_tick`.
 - الرسائل النصية: `src/routes/api/public/auth/send-sms.ts` (لرموز الدخول فقط).
 - البريد: لا يوجد مسار بريد معاملاتي للتطبيق (فقط بريد Supabase Auth).
@@ -234,7 +234,7 @@
 
 ## 4. تصور الواجهات (`/app/automation`، RTL، هوية ركاز)
 
-نفس بنية `src/components/integrations/page.tsx` (بطاقات ال��بويب بالشبكة دون تمرير)، وعناصر `PageHeader`، `selectCls`، `ask/askText`، `PeoplePicker`، `PermTree`.
+نفس بنية `src/components/integrations/page.tsx` (بطاقات التبويب بالشبكة دون تمرير)، وعناصر `PageHeader`، `selectCls`، `ask/askText`، `PeoplePicker`، `PermTree`.
 
 | التبويب | المحتوى |
 |---|---|

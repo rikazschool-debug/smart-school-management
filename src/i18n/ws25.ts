@@ -1747,7 +1747,7 @@ export const ar: Record<string, string> = {
   "ws25.co.academic_allocation.3": "مرحلة",
   "ws25.co.academic_allocation.4": "صف",
   "ws25.co.academic_allocation.5": "هذا الاسم موجود مسبقًا في القائمة",
-  "ws25.co.academic_allocation.6": "تم حفظ قائمة المؤ��سة�� تخصيصات الفروع السابقة محفوظة",
+  "ws25.co.academic_allocation.6": "تم حفظ قائمة المؤسسة؛ تخصيصات الفروع السابقة محفوظة",
   "ws25.co.academic_allocation.7": "حذف «{p0}» من القوائم الموحّدة؟ ما أُضيف سابقًا داخل المدارس يبقى كما هو.",
   "ws25.co.academic_allocation.8": "حذف",
   "ws25.co.academic_allocation.9": "تم الحذف",

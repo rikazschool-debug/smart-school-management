@@ -4,7 +4,7 @@ declare p jsonb; s text := _def::text; k text; v numeric; u text; begin
     k := p->>'key';
     if p->>'type' = 'letter_template' then
       u := nullif(_vals->>k,'');
-      if u is null or u !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then raise exception 'اختر «%»', p->>'label'; end if;
+      if u is null or u !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then raise exception 'اخ��ر «%»', p->>'label'; end if;
       s := replace(s, '"$p:'||k||'"', to_jsonb(u)::text);
       continue;
     end if;

@@ -81,7 +81,7 @@ try {
   const stu = async (s: string, name: string) => must(await owner.c.from("students").insert({ school_id: s, full_name: `${name} ${run}`, status: "active" }).select("id").single(), "student")!.id as string;
   const enrol = (s: string, st: string, sec: string, y: string, status = "active") => admin.from("enrollments").insert({ school_id: s, student_id: st, section_id: sec, year_id: y, status }).select("id").single();
   const F: Record<string, string> = {};
-  // E sits in a grade that has no approved price → never «set up», never a zero balance
+  // E sits in a grade that has no approved price → never ��set up», never a zero balance
   const GE = must(await owner.c.from("grades").insert({ school_id: S1, stage_id: A1.st, name: "ثاني" }).select("id").single(), "gradeE")!.id;
   const TE = must(await admin.from("sections").select("term_id").eq("id", A1.sec2).single(), "te")!.term_id;
   const SECE = must(await owner.c.from("sections").insert({ school_id: S1, grade_id: GE, year_id: Y, term_id: TE, name: "بلا رسوم", capacity: 40 }).select("id").single(), "secE")!.id;

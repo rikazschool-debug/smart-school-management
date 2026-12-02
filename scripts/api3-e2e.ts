@@ -49,7 +49,7 @@ try {
   const rq = await ins("adm_requests", { school_id: A, form_id: fa, form_version: 1, form_name: "طلب إجازة قصيرة", fields, answers: { f1: "ظرف عائلي خاص" }, handler_user: owner.id, handler_note: "ملاحظة داخلية", submitted_by: pr.id, status: "submitted", submitted_at: new Date().toISOString() });
   const rqd = await ins("adm_requests", { school_id: A, form_id: fa, form_version: 1, form_name: "طلب إجازة قصيرة", fields, answers: {}, handler_user: owner.id, submitted_by: pr.id, status: "draft" });
   const pA = await ins("adm_duty_posts", { school_id: A, name: "البوابة الرئيسية", start_time: "06:30", end_time: "07:15" });
-  const pB = await ins("adm_duty_posts", { school_id: B, name: "الساح��", start_time: "09:30", end_time: "10:00" });
+  const pB = await ins("adm_duty_posts", { school_id: B, name: "الساحة", start_time: "09:30", end_time: "10:00" });
   const rp = await ins("adm_duty_rosters", { school_id: A, week_start: "2026-11-22", status: "published", published_at: new Date().toISOString() });
   const rd = await ins("adm_duty_rosters", { school_id: A, week_start: "2026-11-29", status: "draft" });
   const ap = await ins("adm_duty_assignments", { school_id: A, roster_id: rp, post_id: pA, date: "2026-11-23", start_time: "06:30", end_time: "07:15", user_id: pr.id, exec_note: "سري" });

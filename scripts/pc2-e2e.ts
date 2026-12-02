@@ -184,7 +184,7 @@ try {
   const pub = fg.versions.find((v: any) => v.status === "published");
   const linesCore = pub.core.find((c: any) => c.key === "lines");
   check("11 form: formulas/unknown fields/staff edits refused; draft hidden from staff until published; protected fields stay required", !!bad1.error && !!bad2.error && !!offForm.error && !sv.error
-    && !fg0.versions.some((v: any) => v.status === "draft") && linesCore.required === true && pub.core.find((c: any) => c.key === "supplier").label === "اسم الم��رد", [bad1.error, bad2.error, offForm.error, sv.error]);
+    && !fg0.versions.some((v: any) => v.status === "draft") && linesCore.required === true && pub.core.find((c: any) => c.key === "supplier").label === "اسم المورد", [bad1.error, bad2.error, offForm.error, sv.error]);
   const eNew = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C3, purchase_date: today, description: "بنموذج", supplier: "مورد النموذج", lines: [{ description: "x", amount: 20 }], custom: { [pub.fields[0].key]: "=cmd()" } }, _rev: 0, _key: k() });
   const eNew2 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C3, purchase_date: today, description: "بنموذج", supplier: "مورد النموذج", lines: [{ description: "x", amount: 20 }], custom: { [pub.fields[0].key]: "WO-77" } }, _rev: 0, _key: k() });
   await file(off.c, "expense", eNew2.data);

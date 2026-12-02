@@ -1,7 +1,7 @@
 create or replace function public.hr_att_corr_request(_org uuid, _date date, _kind text, _at timestamptz, _reason text) returns uuid language plpgsql security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org); nid uuid;
 begin
-  if emp is null or not _hr_lv_self(emp) then raise exception 'غير ��صرح'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'غير مصرح'; end if;
   if _kind not in ('punch','excuse') then raise exception 'نوع غير صالح'; end if;
   if _date is null or _date > _hr_today() or _date < _hr_today() - 60 then raise exception 'التاريخ خارج المدة المسموحة (60 يومًا)'; end if;
   if _kind='punch' and (_at is null or _at > now() or abs(extract(epoch from (_at - ((_date)::timestamp at time zone 'Asia/Riyadh'))))/3600 > 36) then raise exception 'وقت البصمة لا يطابق اليوم'; end if;

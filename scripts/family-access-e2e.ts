@@ -29,7 +29,7 @@ try {
   // academic setup follows the owner-only central catalog (stage/grade names, a term for every section)
   const y = must(await oc.from("academic_years").insert({ school_id: S, name: "1448", start_date: "2026-08-01", end_date: "2027-06-30" }).select("id").single())!.id;
   const st = must(await oc.from("stages").insert({ school_id: S, name: "الابتدائية" }).select("id").single())!.id;
-  const gr = must(await oc.from("grades").insert({ school_id: S, stage_id: st, name: "خا��س" }).select("id").single())!.id;
+  const gr = must(await oc.from("grades").insert({ school_id: S, stage_id: st, name: "خامس" }).select("id").single())!.id;
   const tm = must(await oc.from("terms").insert({ school_id: S, year_id: y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single())!.id;
   const secA = must(await oc.from("sections").insert({ school_id: S, grade_id: gr, year_id: y, term_id: tm, name: "أ" }).select("id").single())!.id;
   const secB = must(await oc.from("sections").insert({ school_id: S, grade_id: gr, year_id: y, term_id: tm, name: "ب" }).select("id").single())!.id;

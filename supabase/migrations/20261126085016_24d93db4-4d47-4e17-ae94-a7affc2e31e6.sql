@@ -193,7 +193,7 @@ insert into public.au_sources(key,api_key,event_code,menu,sub,label,service,perm
   '[{"key":"record","label":"نوع السجل","type":"choice","options":[{"v":"all","l":"الوثائق والعقود"},{"v":"document","l":"وثائق الموظفين"},{"v":"contract","l":"العقود"}],"default":"all"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ انتهاء"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"الأنواع السرية","why":"hr_doc_types.confidential"},{"f":"national_id/phone/iban/salary","why":"بيانات شخصية ومالية"},{"f":"compensation","why":"الرواتب"}]','wired',null,1000),
  ('admin_tasks','admin_tasks','ds.admin_tasks','إدارة المدرسة','التكليفات الإدارية','التكليفات الإدارية','adm_tasks','{admin_tasks}','school','[{"to":"departments"},{"to":"assigner/assignee","via":"users"}]',
-  '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ استحقاق"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
+  '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ استحقاق"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كح�� أقصى"}],"default":"once"}]',
   '[{"f":"description","why":"نص حر"},{"f":"proof","why":"مرفقات"}]','wired',null,1000)
 on conflict (key) do nothing;
 

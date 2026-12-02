@@ -275,7 +275,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
         try { await call("hr_employee_profile_save", { _org: org, _emp: id, _p: profPayload(r), _mode: "fill", _reason: why }); out.set(r.i, { ...r, state: dup ? "dup" : "ok", msg: dup ? t("hr.imp.addedBefore") : r.login?.act === "create" ? t("hr.imp.accountCreated", { role: roleLabel(r.login.role) }) : r.login?.act === "link" ? t("hr.imp.linked") : r.login?.act === "link_guardian" ? t("hr.imp.linkedGuardian", { role: roleLabel(r.login.role) }) : undefined }); }
         catch (x) { out.set(r.i, { ...r, state: "fail", msg: t("hr.imp.profFailed", { err: arabicError(x) }) }); }
       } else if (r.state === "fill") {
-        try { await call("hr_employee_profile_save", { _org: org, _emp: r.match, _p: { ...profPayload(r, r.gaps), ...(r.gaps.includes("manager_no") && typeof mgrPayload(r.mgr, ids) === "object" ? mgrPayload(r.mgr, ids) as Record<string, string> : {}) }, _mode: "fill", _reason: `${why} — استكمال صف ${r.i}` }); out.set(r.i, { ...r, state: "filled" }); }
+        try { await call("hr_employee_profile_save", { _org: org, _emp: r.match, _p: { ...profPayload(r, r.gaps), ...(r.gaps.includes("manager_no") && typeof mgrPayload(r.mgr, ids) === "object" ? mgrPayload(r.mgr, ids) as Record<string, string> : {}) }, _mode: "fill", _reason: `${why} — است��ما�� صف ${r.i}` }); out.set(r.i, { ...r, state: "filled" }); }
         catch (x) { out.set(r.i, { ...r, state: "fail", msg: arabicError(x) }); }
       }
     }

@@ -27,7 +27,7 @@ try {
   const email = `aulg-${run}@rikaz.test`; await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: "حمل" } });
   const c = createClient(URL, PK, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(PK) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error; owner = { c, id: s.data.user!.id }; tr.addUser(owner.id);
-  org = (await c.rpc("create_organization", { _org_name: "حمل تنفيذ " + run, _school_name: "فرع ��لحمل" })).data as string; orgs.push(org);
+  org = (await c.rpc("create_organization", { _org_name: "حمل تنفيذ " + run, _school_name: "فرع الحمل" })).data as string; orgs.push(org);
   S = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   let have = 0;
   for (const N of SIZES) {
