@@ -10,7 +10,7 @@ insert into public.au_sections(key,label,parent,area,status,reason) values
  ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط في المرحلة الرابعة'),
  ('_owner_subscriptions','الاشتراكات وأقسام المنصة','_owner','central','excluded','تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت'),
  ('_owner_schools','المدارس والفروع','_owner','central','excluded','تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط'),
- ('_owner_automation','مركز الأتمتة','_owner','central','excluded','منع الحلقات: الأتم��ة لا تُطلق أتمتة من سجلاتها');
+ ('_owner_automation','مركز الأتمتة','_owner','central','excluded','منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها');
 update public.au_sections set status='wired', reason=null where key='admin_tasks';
 update public.au_sections set status='excluded', reason=r from (values
  ('permissions_info','منح الصلاحيات ممنوع على الأتمتة'),('members_info','الدعوات والعضويات للمالك فقط عبر RPCs مدققة'),('branches_info','قرار بشري'),
@@ -46,7 +46,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('fin.due.soon','قرب موعد الاستحقاق',array['accountant'],'student_finance','school','sf_obligations','existing_job','يومي 08:30','sensitive','obligation_id+due','sf_due_tick (08:30) يذكّر الأسر','blocked','لا تكرار تذكير الأسر'),
  ('fin.due.overdue','تأخر السداد',array['accountant','principal'],'student_finance','school','sf_obligations','scan','يومي','sensitive','obligation_id+week','sf_due_tick','registered','للإدارة فقط'),
  ('fin.collection.low','انخفاض نسبة التحصيل',array['owner','principal'],'student_finance','shared','sf_dashboard','scan','أسبوعي','sensitive','school+week',null,'registered','تجميعي'),
- ('fin.discount.applied','تسجيل خصم أو تسوية',array['owner','accountant'],'student_finance','school','sf_discounts','trigger','فوري','sensitive','discount_id',null,'registered',null),
+ ('fin.discount.applied','تسجي�� خصم أو تسوية',array['owner','accountant'],'student_finance','school','sf_discounts','trigger','فوري','sensitive','discount_id',null,'registered',null),
  ('fin.transport.subscribed','اشتراك طالب في النقل',array['accountant'],'student_finance','school','sf_transport','trigger','فوري','normal','transport_id',null,'registered',null),
  ('pc.request.pending','طلب شراء بانتظار الاعتماد',array['principal'],'procurement','school','pc_requests','scan','كل 15 دقيقة','sensitive','request_id+day','pc_alerts_tick (ساعيًا)','blocked','مغطى بوظيفة قائمة'),
  ('ad.application.created','إنشاء طلب تسجيل',array['handler'],'admissions','school','ad_applications','trigger','فوري','sensitive','application_id','_ad_notify قائم','registered',null),

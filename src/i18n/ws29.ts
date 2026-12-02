@@ -414,7 +414,7 @@ const en: Dict = {
   "أداة تقويم": "Assessment tool",
   "قالب": "Template",
   "مادة تدريبية": "Training material",
-  "مسودة": "Draft",
+  "��سودة": "Draft",
   "بانتظار المراجعة": "Awaiting review",
   "منشور": "Published",
   "إصدار سابق": "Previous version",

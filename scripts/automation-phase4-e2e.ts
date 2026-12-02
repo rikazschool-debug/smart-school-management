@@ -156,7 +156,7 @@ try {
     const prN = await notes(pr.id), t1N = await notes(t1.id, "%");
     const ft = ((await admin.from("adm_tasks").select("id,assigner,assignee,title").eq("school_id", S).eq("title", "متابعة آلية للتكليف")).data ?? []);
     check("sequence: first step delivered", prN.filter((n) => n.title === "خطوة1").length === 1);
-    check("parallel branch A delivered", t1N.filter((n) => n.title === "ف��ع-أ").length === 1);
+    check("parallel branch A delivered", t1N.filter((n) => n.title === "فرع-أ").length === 1);
     check("parallel branch B created one follow-up task via adm_tasks", ft.length === 1 && ft[0].assignee === t1.id && ft[0].assigner === owner.id, ft);
     const ev = ((await admin.from("adm_events").select("details").eq("entity_id", ft[0]?.id ?? crypto.randomUUID())).data ?? []);
     check("follow-up task logged as automation", ev.some((e: any) => e.details?.source === "automation"), ev);

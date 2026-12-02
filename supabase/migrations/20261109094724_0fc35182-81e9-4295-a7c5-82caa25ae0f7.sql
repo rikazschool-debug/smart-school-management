@@ -88,7 +88,7 @@ create or replace function public.mq_calls_list(_org uuid, _school uuid default 
   _from date default null, _to date default null, _q text default null, _review boolean default false, _limit int default 25, _offset int default 0) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 declare r jsonb; n int; qn text := nullif(_ad_phone(_q),''); begin
-  if not (_mq_any(_org,'view') or _mq_any(_org,'own')) then raise exception 'غير ��صرح'; end if;
+  if not (_mq_any(_org,'view') or _mq_any(_org,'own')) then raise exception 'غير مصرح'; end if;
   with b as (select c.* from mq_calls c where c.org_id=_org and _mq_sees(c)
       and (_school is null or c.school_id=_school) and (_agent is null or c.agent_user=_agent) and (_dir is null or c.direction=_dir)
       and (_kind is null or (_kind='missed' and _mq_missed(c.direction,c.state)) or (_kind='answered' and not _mq_missed(c.direction,c.state)))

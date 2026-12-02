@@ -20,7 +20,7 @@ async def login(br, w=1280):
     s = requests.post(env["VITE_SUPABASE_URL"] + "/auth/v1/token?grant_type=password", headers={"apikey": env["VITE_SUPABASE_PUBLISHABLE_KEY"]}, json={"email": F["owner"], "password": F["pw"]}).json()
     await p.goto(B + "/"); await p.evaluate("([k,v]) => localStorage.setItem(k,v)", [f"sb-{env['VITE_SUPABASE_PROJECT_ID']}-auth-token", json.dumps(s)])
     await p.goto(B + "/app"); await p.wait_for_timeout(2500); return p
-TABS = ["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع", "الحساب والصلاحيات", "المراجعة والتأكيد"]
+TABS = ["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع", "الحساب والصلاحيات", "المر��جعة والتأكيد"]
 async def tab(p, i): await p.get_by_role("tab", name=TABS[i]).click(); await p.wait_for_timeout(400)
 async def opts(p, sel): return [o.strip() for o in await p.locator(f"{sel} option").all_inner_texts()]
 async def main():
@@ -99,7 +99,7 @@ async def main():
         await tab(p, 2); await p.select_option("#hr-sch", index=1); await p.fill("#hr-employee_no", eno)
         await tab(p, 5); await p.select_option("#hp-pay_method", "تحويل بنكي")
         check("intermediary frozen for bank transfer", await p.locator("#hp-mid_name").is_disabled())
-        await tab(p, 6); await p.get_by_role("radio", name="ربط بحساب م��جود").click()
+        await tab(p, 6); await p.get_by_role("radio", name="ربط بحساب موجود").click()
         await tab(p, 7); await p.wait_for_timeout(2000)
         rv = await p.get_by_role("tabpanel").inner_text()
         check("duplicate employee no. + ID flagged", "الرقم الوظيفي مستخدم لموظف آخر" in rv and "رقم الهوية مسجل لموظف آخر" in rv, rv[-400:])

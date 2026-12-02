@@ -1,7 +1,7 @@
 create or replace function private.sv4_hr_hours_org(_org uuid, _from date, _to date) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare sch uuid[];
 begin
- if _from is null or _to is null or _to < _from then raise exception 'تاريخ البداية يجب أن يسبق تاريخ ��لنهاية'; end if;
+ if _from is null or _to is null or _to < _from then raise exception 'تاريخ البداية يجب أن يسبق تاريخ النهاية'; end if;
  if _to - _from > 366 then raise exception 'أقصى مدة للتقرير سنة واحدة'; end if;
  select coalesce(array_agg(s.id),'{}') into sch from schools s where s.org_id=_org and public._hr_school_ok(s.id,'view');
  if cardinality(sch)=0 then raise exception 'عرض ساعات التطوير لمن يملك صلاحية الموارد البشرية في الفرع'; end if;

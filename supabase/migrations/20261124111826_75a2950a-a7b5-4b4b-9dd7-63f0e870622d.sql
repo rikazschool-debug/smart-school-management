@@ -106,7 +106,7 @@ create or replace function public.sf_transport_save(_student uuid,_year uuid,_te
   if price.id is null then raise exception 'رسوم النقل غير مهيأة أو غير معتمدة'; end if;
  end if;
  select * into ob from sf_obligations where student_id=st.id and year_id=_year and term=_term and kind='transport' for update;
- if ob.accounting_confirmed then raise exception '��لمستحق مرتبط بوافق؛ يتطلب تسوية معتمدة'; end if;
+ if ob.accounting_confirmed then raise exception 'المستحق مرتبط بوافق؛ يتطلب تسوية معتمدة'; end if;
  insert into sf_transport(student_id,school_id,year_id,term,bus_id,transport_type,starts,active,exempt) values(st.id,st.school_id,_year,_term,case when a then b.id end,case when a then _p->>'transport_type' end,coalesce((_p->>'starts')::date,_sf_today()),a,coalesce(old.exempt,false))
  on conflict(student_id,year_id,term) do update set bus_id=excluded.bus_id,transport_type=excluded.transport_type,starts=excluded.starts,active=excluded.active;
  if a and not coalesce(old.exempt,false) and not coalesce(ob.manual_override,false) then

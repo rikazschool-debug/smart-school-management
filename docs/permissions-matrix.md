@@ -281,7 +281,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 | مسؤول صيانة مدارس | execute | — |
 | مسؤول صيانة باصات | — | execute |
 | مسؤول متابعة صيانة المدارس | follow, view | — |
-| مسؤول متابعة صيانة الباصات | — | follow, view |
+| ��سؤول متابعة صيانة الباصات | — | follow, view |
 | مسؤول متابعة الصيانة | follow, view | follow, view |
 | مسؤول حركة النقل بالمدرسة | — | request, view, fleet |
 All scopes are per assigned branches; the platform switch «النقل المدرسي والصيانة» (operations) disables every action. Owner-only assignment, logged; no self-assignment; students/guardians excluded.
@@ -542,7 +542,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
 
-## Nov 10 2026 — تعديل بيانات الط��اب وأولياء الأمور والكادر
+## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
@@ -855,7 +855,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - 2026-11-27: إعادة تنظيم قائمة أقسام مركز الأتمتة بصريًا إلى مجموعات رئيسية وأقسام فرعية. ما زال إظهار كل قسم محكومًا بـ`tabAllowed` وبالصلاحيات والتفويض نفسيهما؛ لا تغيير للوصول أو المسارات أو قاعدة البيانات.
 
-### مركز الأتمتة — القوالب الجاه��ة وسند (اختبار فقط، 2026-11-27)
+### مركز الأتمتة — القوالب الجاهزة وسند (اختبار فقط، 2026-11-27)
 | الإجراء | من يملكه |
 |---|---|
 | عرض مكتبة القوالب | مدير النظام، أو `au_view.center` مع تفويض ساري؛ تظهر قوالب الأحداث المسموحة له فقط |
@@ -884,7 +884,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ### موجز 579 — اختبار فقط
 - النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
-- كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
+- كتابة الحضور و��صل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 
 2026-12-01 (stages/grades rename/remove, course save): school_year_structure_rename/_remove are SECURITY DEFINER with live is_org_owner plus open-year checks (anon/PUBLIC revoked; non-owner refused in test). subject_save is SECURITY INVOKER, so subjects RLS (_ws_ok_schools academic_subjects edit) still decides writers; it only adds the school/year stage-grade check.

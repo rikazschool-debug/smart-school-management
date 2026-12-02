@@ -32,7 +32,7 @@ BEGIN
     RETURN jsonb_build_object('action','conflict','reason','الجوال مسجل لولي أمر آخر برقم هوية مختلف');
   END IF;
   IF g.id IS NOT NULL AND g.phone IS NOT NULL AND g.phone <> ph THEN
-    RETURN jsonb_build_object('action','conflict','reason','ولي الأمر مسجل بجوال مختلف — ��دّ�� الجوال من صفحته (يُسجّل التغيير)');
+    RETURN jsonb_build_object('action','conflict','reason','ولي الأمر مسجل بجوال مختلف — حدّث الجوال من صفحته (يُسجّل التغيير)');
   END IF;
   IF g.id IS NULL AND b.id IS NOT NULL AND b.national_id IS NULL THEN g := b; END IF; -- same mobile, ID not yet recorded
 

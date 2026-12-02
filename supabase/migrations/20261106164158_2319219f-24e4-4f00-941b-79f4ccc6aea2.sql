@@ -212,7 +212,7 @@ declare t support_tickets; u uuid; ttl text; begin
   select * into t from support_tickets where id=new.ticket_id;
   if t.id is null or t.scope<>'school' then return new; end if;
   ttl := case new.action when 'reply' then 'رد جديد على تذكرة تتابعها' when 'resolve' then 'حُلّت تذكرة تتابعها' when 'close' then 'أُغلقت تذكرة تتابعها'
-    when 'confirm' then 'أُغلقت تذكرة تتابعها' when 'reopen' then 'أُعيد فتح تذكرة تتابعها' when 'cancel' then 'أُلغيت تذكرة تتابعها'
+    when 'confirm' then 'أُغلقت تذكرة تتابعها' when 'reopen' then 'أُعيد ��تح تذكرة تتابعها' when 'cancel' then 'أُلغيت تذكرة تتابعها'
     when 'transfer' then 'حُوّلت تذكرة تتابعها إلى فرع آخر' when 'assign' then 'تغيّر المسؤول عن تذكرة تتابعها' else 'تغيّرت حالة تذكرة تتابعها' end;
   for u in select f.user_id from support_followers f where f.ticket_id=t.id loop
     if _support_staff_live(t, u) then

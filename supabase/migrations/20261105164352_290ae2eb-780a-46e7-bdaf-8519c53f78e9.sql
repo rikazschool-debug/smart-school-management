@@ -361,7 +361,7 @@ create or replace function public.hr_in_policy_renew(_policy uuid, _p jsonb, _ca
 declare p hr_in_policies; nid uuid; s date := nullif(_p->>'start_date','')::date; e date := nullif(_p->>'end_date','')::date; map jsonb := '{}'; c hr_in_classes; ncl uuid; m hr_in_members;
 begin
   select * into p from hr_in_policies where id=_policy; if not found or not _hr_in_org(p.org_id,'manage') then raise exception 'غير مصرح'; end if;
-  if s is null or s <= p.start_date then raise exception 'سريان التجد��د بعد سريان الوثيقة الحالية'; end if;
+  if s is null or s <= p.start_date then raise exception 'سريان التجديد بعد سريان الوثيقة الحالية'; end if;
   if exists(select 1 from hr_in_policies where renewal_of=_policy) then raise exception 'جُدّدت هذه الوثيقة سابقًا'; end if;
   nid := hr_in_policy_save(p.org_id, null, jsonb_build_object('company_id',p.company_id,'policy_no',_p->>'policy_no','start_date',s,'end_date',e,'alert_days',coalesce(_p->>'alert_days',p.alert_days::text),'renewal_of',_policy));
   for c in select * from hr_in_classes where policy_id=_policy loop

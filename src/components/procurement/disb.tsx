@@ -204,7 +204,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
             <td className={TD}><Input aria-label={f2} dir="ltr" value={edit.ref_no} onChange={(e) => setEdit({ ...edit, ref_no: e.target.value })} /></td>
             <td className={TD}><Input aria-label={tl("الوصف")} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} /></td>
             <td className={TD}><Input aria-label={tl("تاريخ الاستحقاق")} type="date" value={edit.due_date ?? ""} onChange={(e) => setEdit({ ...edit, due_date: e.target.value })} /></td>
-            <td className={TD}><Input aria-label={tl("��لمبلغ")} dir="ltr" inputMode="decimal" value={edit.amount} onChange={(e) => setEdit({ ...edit, amount: e.target.value })} /></td>
+            <td className={TD}><Input aria-label={tl("المبلغ")} dir="ltr" inputMode="decimal" value={edit.amount} onChange={(e) => setEdit({ ...edit, amount: e.target.value })} /></td>
             <td className={TD} colSpan={2}><Button size="sm" disabled={busy} onClick={() => void act(l, "edit", { payee: edit.payee, ref_no: edit.ref_no, description: edit.description, due_date: edit.due_date || null, amount: num(String(edit.amount)) })}><Check className="size-4" />{tl("حفظ التعديل")}</Button><Button size="icon" variant="ghost" aria-label={tl("إلغاء")} onClick={() => setEdit(null)}><X className="size-4" /></Button></td></tr>
         ) : (
           <tr key={l.id} className={TR + (l.status === "deleted" ? " opacity-60 line-through" : "")}>

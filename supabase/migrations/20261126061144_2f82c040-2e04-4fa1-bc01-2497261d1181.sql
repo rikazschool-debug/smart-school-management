@@ -575,7 +575,7 @@ on conflict (job) do update set section=excluded.section, purpose=excluded.purpo
 
 update au_events set delivery = case when source_kind='trigger' then 'captured_instant' else 'scheduled_scan' end;
 update au_events set status='wired', recipients='{accountant,principal,owner}', covered='{owner}', sensitivity='sensitive', source='sf_events (سجل الأحداث المالية المركزي)', source_kind='trigger', delivery='captured_instant',
-  note='مدير النظام يُشعَر أصلًا عبر _sf_owners_notify وال��سرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة'
+  note='مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة'
  where code in ('fin.payment.cancelled','fin.discount.applied');
 update au_events set status='wired', note=null, recipients='{student_affairs,vice,principal,counselor,teacher,guardian}', source='enrollments (student_place)', source_kind='trigger', delivery='captured_instant'
  where code in ('people.student.placed','people.student.transferred');

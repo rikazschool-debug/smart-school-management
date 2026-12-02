@@ -23,7 +23,7 @@ const en: Record<string, string> = {
   "تعديل بند": "Line edited", "تعديل بيانات": "Edit details", "تعديل مورد": "Edit supplier", "تعزيز": "Top-up", "تعزيز العهدة": "Custody top-up",
   "تعزيز العهدة بمبلغ": "Top up custody by", "تعزيزات العهد": "Custody top-ups", "تقديم الطلب": "Submit request", "تنفيذ التعزيز": "Apply top-up",
   "حذف البند": "Delete line", "حذف المورد نهائيًا؟": "Delete this supplier permanently?", "حذف بند": "Line deleted", "حفظ التعديل": "Save change",
-  "حُذف البند": "Line deleted", "حُذف المورد": "Supplier deleted", "حُفظ ��لمورد": "Supplier saved", "حُفظ تعديل العهدة": "Custody change saved",
+  "حُذف البند": "Line deleted", "حُذف المورد": "Supplier deleted", "حُفظ المورد": "Supplier saved", "حُفظ تعديل العهدة": "Custody change saved",
   "رقم الآيبان": "IBAN", "رقم التواصل ١": "Contact 1", "رقم التواصل ٢": "Contact 2", "رقم التواصل ٣": "Contact 3", "رقم الطلب": "Request no.",
   "رقم الفاتورة": "Invoice no.", "رقم الفاتورة / السداد": "Invoice / SADAD no.", "رقم المفوتر": "Biller no.", "رقم المورد": "Supplier no.",
   "سبب الإلغاء": "Cancellation reason", "سبب حذف البند": "Reason for deleting the line", "سجل الحركات": "Activity log",
