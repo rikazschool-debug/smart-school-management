@@ -38,7 +38,7 @@ declare o uuid := public.school_org(_school); i uuid; result text; ids uuid[];
 begin
   if auth.uid() is null or o is null then raise exception 'غير مصرح'; end if;
   if _action is null or _action not in ('assignment', 'tag_add', 'tag_remove') then raise exception 'إجراء غير معروف'; end if;
-  if _ids is null or cardinality(_ids) not between 1 and 2000 or array_position(_ids, null::uuid) is not null then raise exception 'حدد م�� موظف واحد إلى 2000 موظف'; end if;
+  if _ids is null or cardinality(_ids) not between 1 and 2000 or array_position(_ids, null::uuid) is not null then raise exception 'حدد من موظف واحد إلى 2000 موظف'; end if;
   if _action = 'assignment' and (reason is null or length(reason) < 3 or length(reason) > 500 or length(note) > 500) then raise exception 'تحقق من الإسناد وسبب التعديل'; end if;
   if _action <> 'assignment' and not exists (select 1 from public.pp_tags t where t.id=_tag and t.org_id=o and (_action='tag_remove' or (t.active and 'employee'=any(t.kinds)))) then raise exception 'الوسم غير متاح'; end if;
   select array_agg(distinct id order by id) into ids from unnest(_ids) u(id);

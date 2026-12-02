@@ -65,7 +65,7 @@ async def main():
         check("11 open phone page hides file after suspension", "غير مفعّل" in t and "مديرة مدرسة" not in t, t[:300])
         await m.screenshot(path=SH + "phone_suspended.png")
         await pr.goto(B + "/app/dashboard"); await pr.wait_for_timeout(3000)
-        check("12 principal still reaches school dashboard", "/app" in pr.url and "تسجيل الدخ��ل" not in await pr.locator("body").inner_text())
+        check("12 principal still reaches school dashboard", "/app" in pr.url and "تسجيل الدخول" not in await pr.locator("body").inner_text())
         await br.close()
     print(f"\n{ok} passed, {bad} failed")
 asyncio.run(main())

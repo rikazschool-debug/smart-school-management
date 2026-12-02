@@ -14,7 +14,7 @@ const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   { label: "الموارد والخدمات", keys: ["hr", "hr_training", "finance", "procurement", "bus_fleet", "bus_maintenance", "transport", "operations", "properties", "maintenance"] },
   { label: "إدارة المنصة", keys: ["platform", "platform_subs", "signup_requests", "platform_notices"] },
   { label: "الحساب", keys: ["profile", "my_hr"] },
-  { label: "التنبيهات والدعم", keys: ["notifications", "support", "calls"] },
+  { label: "التن��يهات والدعم", keys: ["notifications", "support", "calls"] },
 ];
 
 export function navigationGroups(allowed: NavKey[]) {

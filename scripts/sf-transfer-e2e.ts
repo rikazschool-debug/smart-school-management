@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// Optional bank-transfer image on a student payment (synthetic org «اختبار المالية …», never Al-Malek). In-app only.
+// Optional bank-transfer image on a student payment (synthetic org ��اختبار المالية …», never Al-Malek). In-app only.
 // Run: NODE_PATH=node_modules bun scripts/sf-transfer-e2e.ts
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "fs";

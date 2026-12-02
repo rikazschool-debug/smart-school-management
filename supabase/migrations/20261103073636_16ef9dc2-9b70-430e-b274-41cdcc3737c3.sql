@@ -163,7 +163,7 @@ create or replace function public.support_reply(_ticket uuid, _body text, _clien
 returns uuid language plpgsql security definer set search_path=public as $$
 declare t support_tickets; mid uuid; mgr boolean; new_status text; begin
   select * into t from support_tickets where id=_ticket for update;
-  if t.id is null or not support_can_read(_ticket) then raise exception '��ير مصرح'; end if;
+  if t.id is null or not support_can_read(_ticket) then raise exception 'غير مصرح'; end if;
   if _client_key is not null then
     select id into mid from support_messages where ticket_id=_ticket and author=auth.uid() and client_key=_client_key;
     if mid is not null then return mid; end if;

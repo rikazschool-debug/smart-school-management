@@ -35,7 +35,7 @@ async def main():
             await step(f"{tag}: board shows running-plan card", expect(o.get_by_text("طلبة في خطط جارية")).to_be_visible(timeout=30000))
             await step(f"{tag}: board table lists student", expect(o.get_by_text("سارة المحالة").first).to_be_visible())
             await o.screenshot(path=SH + f"board_{tag}.png")
-            await o.get_by_role("button", name="التقاري��").click()
+            await o.get_by_role("button", name="التقارير").click()
             await step(f"{tag}: reports show definition", expect(o.get_by_text("تعريف المؤشر").first).to_be_visible(timeout=20000))
             try:
                 async with o.expect_download(timeout=30000) as dl: await o.get_by_role("button", name="Excel").click()

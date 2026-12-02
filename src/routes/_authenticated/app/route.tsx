@@ -85,7 +85,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   gifted_care: { to: "/app/gifted-care", label: "رعاية الموهوبين", icon: Award },
   remedial_plans: { to: "/app/remedial-plans", label: "الخطط العلاجية", icon: BookOpen },
   supervision: { to: "/app/supervision", label: "الإشراف التربوي", icon: ClipboardList },
-  grades: { to: "/app/grades", label: "أرشيف الدرجات الفصلية", icon: Award },
+  grades: { to: "/app/grades", label: "أرش��ف الدرجات الفصلية", icon: Award },
   results: { to: "/app/results", label: "النتائج", icon: Award },
   schedule: { to: "/app/schedule", label: "الجدول المدرسي", icon: CalendarDays },
   attendance: { to: "/app/attendance", label: "المواظبة والاستئذان", icon: ScanLine },

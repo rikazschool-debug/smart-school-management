@@ -402,7 +402,7 @@ end $$;
 create or replace function public.hr_open_cancel(_id uuid, _rev int, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare b hr_open_batches;
 begin
-  if auth.uid() is null then raise exception 'يلز�� تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into b from hr_open_batches where id=_id for update;
   if not found or not (_hr_open_json(b)->'can'->>'cancel')::boolean then raise exception 'غير موجود أو غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;

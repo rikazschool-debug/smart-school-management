@@ -27,7 +27,7 @@ export function academicYearOptions(current: string | null | undefined, followin
   return Array.from({ length: following + 1 }, (_, i) => `${y + i}/${y + i + 1} ${m[2]}`);
 }
 
-/** Display-only: «1448/1449 ه��» shows as «1448/1449 AH» in English. Never save the result; saved names stay Arabic. */
+/** Display-only: «1448/1449 هـ» shows as «1448/1449 AH» in English. Never save the result; saved names stay Arabic. */
 export function displayAcademicYear(name: string | null | undefined): string {
   return formatAcademicYear(name).replace(/ (هـ|م)$/, (_, u: string) => " " + tl(u));
 }

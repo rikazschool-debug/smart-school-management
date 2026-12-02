@@ -14,7 +14,7 @@ import { useT, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
 import { lo } from "@/i18n/ws28";
 
-const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأ��بعاء", "الخميس", "الجمعة"];
 /** Saturday that starts the week holding `d` (Riyadh dates, YYYY-MM-DD). */
 export const satWeekStart = (d: string) => addDays(d, -((new Date(d + "T00:00:00Z").getUTCDay() + 1) % 7));
 const dayNum = (d: string) => Number(d.slice(8, 10));

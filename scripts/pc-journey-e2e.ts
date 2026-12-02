@@ -34,7 +34,7 @@ try {
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   const R = (n: string) => roles.find((r) => r.name === n).id;
   const asg = (u: string, r: string) => owner.c.rpc("perm_assign", { _org: org, _user: u, _role: r, _assign: true, _school_ids: [A], _limit: null, _reason: "اختبار" });
-  await asg(off.id, R("مسؤول مشتريات")); await asg(apr.id, R("معتمد مالي")); await asg(dis.id, R("منفذ صرف"));
+  await asg(off.id, R("مسؤول مشتريات")); await asg(apr.id, R("معتمد مالي")); await asg(dis.id, R("منفذ صر��"));
 
   const cget = async (cl: any, id: string) => (await cl.rpc("pc_custody_get", { _id: id })).data as any;
   const rget = async (cl: any, id: string) => (await cl.rpc("pc_request_get", { _id: id })).data as any;

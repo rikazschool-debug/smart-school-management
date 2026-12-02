@@ -63,7 +63,7 @@ begin
   end loop;
   st := coalesce(_api_tstz(_p->>'starts_at'), now()); ex := _api_tstz(nullif(_p->>'expires_at', ''));
   if ex is not null and ex <= st then raise exception 'تاريخ الانتهاء يجب أن يكون بعد البداية'; end if;
-  if coalesce(_p->>'direction', 'out') not in ('out', 'in', 'both') or coalesce(_p->>'master', 'rikaz') not in ('rikaz', 'external') or coalesce(_p->>'on_conflict', 'reject') not in ('reject', 'overwrite') then raise exception 'إع��اد غير صالح'; end if;
+  if coalesce(_p->>'direction', 'out') not in ('out', 'in', 'both') or coalesce(_p->>'master', 'rikaz') not in ('rikaz', 'external') or coalesce(_p->>'on_conflict', 'reject') not in ('reject', 'overwrite') then raise exception 'إعداد غير صالح'; end if;
   return jsonb_build_object('name', btrim(coalesce(_p->>'name', '')), 'system_name', btrim(coalesce(_p->>'system_name', '')), 'description', coalesce(_p->>'description', ''),
     'school_ids', to_jsonb(sch), 'year_ids', to_jsonb(yrs), 'term_ids', to_jsonb(trm), 'stage_ids', to_jsonb(stg), 'grade_ids', to_jsonb(grd), 'section_ids', to_jsonb(sec),
     'scopes', sc, 'direction', coalesce(_p->>'direction', 'out'), 'master', coalesce(_p->>'master', 'rikaz'), 'on_conflict', coalesce(_p->>'on_conflict', 'reject'),

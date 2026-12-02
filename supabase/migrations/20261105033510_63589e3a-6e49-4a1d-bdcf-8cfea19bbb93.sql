@@ -72,7 +72,7 @@ begin
 end $$;
 create trigger hr_cv_guard before update or delete on public.hr_contract_versions for each row execute function public._hr_cv_guard();
 create or replace function public._hr_c_nodelete() returns trigger language plpgsql set search_path=public as $$
-begin raise exception 'لا يُحذف العقد؛ استخدم الإلغاء أو الإنهاء ��لم��ثق'; end $$;
+begin raise exception 'لا يُحذف العقد؛ استخدم الإلغاء أو الإنهاء الموثق'; end $$;
 create trigger hr_c_nodel before delete on public.hr_contracts for each row execute function public._hr_c_nodelete();
 
 create or replace function public._hr_c_ok(_c uuid, _action text) returns boolean language sql stable security definer set search_path=public as
@@ -246,7 +246,7 @@ begin
   if nullif(_p->>'school_id','') is not null and (_p->>'school_id')::uuid <> c.school_id then raise exception 'لا يغيَّر مكان العمل في الإصدار؛ أنشئ عقدًا جديدًا'; end if;
   select * into v from hr_contract_versions where contract_id=c.id and status='draft' for update;
   if found then
-    if nullif(_p->>'updated_at','') is not null and (_p->>'updated_at')::timestamptz <> v.updated_at then raise exception '��دّل شخص آخر المسودة؛ حدّث الصفحة'; end if;
+    if nullif(_p->>'updated_at','') is not null and (_p->>'updated_at')::timestamptz <> v.updated_at then raise exception 'عدّل شخص آخر المسودة؛ حدّث الصفحة'; end if;
     d := _hr_c_render(_hr_c_data(_p, v.data, ce), c);
     eff := case when c.in_force is null then (d->>'start_date')::date else coalesce(nullif(_p->>'effective_from','')::date, v.effective_from) end;
   else

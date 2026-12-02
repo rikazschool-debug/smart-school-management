@@ -186,7 +186,7 @@ begin
         for it in select * from jsonb_array_elements(coalesce(f->'items','[]')) loop
           code := it->>'code'; e := v->code;
           if e is null or (coalesce(e->>'level','')='' and coalesce(e->>'state','') not in ('nl','na')) then out := out || (lab||': '||(it->>'label'));
-          elsif e->>'state'='na' and coalesce(btrim(e->>'reason'),'')='' then out := out || (lab||': س��ب «لا ينطبق» في '||(it->>'label')); end if;
+          elsif e->>'state'='na' and coalesce(btrim(e->>'reason'),'')='' then out := out || (lab||': سبب «لا ينطبق» في '||(it->>'label')); end if;
         end loop;
       else
         if v is null or jsonb_typeof(v)='null' or btrim(v #>> '{}')='' then out := out || lab; end if;

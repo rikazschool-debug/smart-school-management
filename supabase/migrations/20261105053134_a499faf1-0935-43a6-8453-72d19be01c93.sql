@@ -104,7 +104,7 @@ begin
     if tg_table_name='hr_leave_moves' and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
     if tg_table_name='hr_leave_policies' and not exists(select 1 from hr_leave_types t where t.id=old.type_id) then return old; end if;
     if tg_table_name='hr_leave_requests' and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
-    raise exception 'سجلا�� الإجازات لا تُحذف';
+    raise exception 'سجلات الإجازات لا تُحذف';
   end if;
   if tg_table_name='hr_leave_moves' then
     if new.request_id is distinct from old.request_id and new.request_id is null and new.days=old.days and new.key=old.key then return new; end if;
@@ -276,7 +276,7 @@ create or replace function public.hr_leave_setup(_org uuid) returns jsonb langua
 declare staff boolean := _hr_lv_any(_org,'view') or _hr_lv_any(_org,'approve') or _hr_lv_any(_org,'balances') or _hrs_org(_org,'hr_leave','settings');
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الم��ارد البشرية موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if not (staff or _hr_me_emp(_org) is not null) then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
     'work_days', (select to_jsonb(work_days) from hr_leave_settings where org_id=_org),
@@ -413,7 +413,7 @@ end $$;
 
 create or replace function public.hr_leave_ledger(_emp uuid, _year int) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الد��ول'; end if;
   if not (_hr_lv_ok(_emp,'view') or _hr_lv_self(_emp)) then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('at',m.created_at,'type',t.name,'kind',m.kind,'days',m.days,'reason',m.reason,'request_id',m.request_id,'by',(select full_name from profiles where id=m.created_by)) order by m.created_at)
     from hr_leave_moves m join hr_leave_types t on t.id=m.type_id where m.employee_id=_emp and m.year=_year),'[]');
