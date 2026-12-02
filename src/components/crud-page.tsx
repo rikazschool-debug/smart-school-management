@@ -507,7 +507,7 @@ export function CrudTable({
         </ul>
         {pages > 1 && (
           <div className="flex items-center justify-center gap-2 text-sm">
-            <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>{tl("السابق")}</Button>
+            <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>{tl("ا��سابق")}</Button>
             <span>{tl("صفحة")} {page + 1} {tl("من")} {pages}</span>
             <Button variant="outline" size="sm" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>{tl("التالي")}</Button>
           </div>

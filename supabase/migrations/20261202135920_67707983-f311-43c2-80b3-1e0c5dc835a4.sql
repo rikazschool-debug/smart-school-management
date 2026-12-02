@@ -11,7 +11,7 @@ begin
   if l.id is null then raise exception 'البند غير موجود'; end if;
   select * into d from pc_disb where id=l.disb_id for update;
   if not _pc_disb_reviewer(d.org_id, me, d.school_id, d.target) or (me = d.created_by and not is_platform_admin()) then raise exception 'لا تملك مراجعة هذا الطلب' using errcode='42501'; end if;
-  if d.status <> 'running' then raise exception 'الطلب ليس جاريًا'; end if;
+  if d.status <> 'running' then raise exception 'ا��طلب ليس جاريًا'; end if;
   if d.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if l.status = 'deleted' then raise exception 'البند محذوف'; end if;
   if _action = 'approve' then

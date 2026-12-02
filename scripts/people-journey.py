@@ -32,7 +32,7 @@ async def main():
         rows = await p.locator("tbody tr").count()
         check("owner: first page shows 25 of 30", rows == 25, rows)
         # open card, add note, assign tag
-        await p.get_by_role("button", name=re.compile("أحم�� محمد العتيبي")).first.click()
+        await p.get_by_role("button", name=re.compile("أحمد محمد العتيبي")).first.click()
         await p.get_by_text("سجل الأحداث").wait_for(timeout=15000)
         await p.get_by_label("نص الملاحظة").fill("ملاحظة من المالك pbx")
         await p.get_by_role("button", name="إضافة", exact=True).last.click()

@@ -566,7 +566,7 @@ create or replace function public.submit_homework(_hw uuid, _client uuid) return
 declare st uuid; sid uuid; s record; h record; d record; js jsonb; aid uuid; nfiles int; missing int; eff timestamptz; n int; begin
   st := _hw_my_student(_hw);
   if st is null then raise exception 'غير مصرح'; end if;
-  if _client is null then raise exception 'معرف الطلب مطلوب'; end if;
+  if _client is null then raise exception 'معرف ال��لب مطلوب'; end if;
   sid := _hw_ensure_submission(_hw, st);
   select * into s from homework_submissions where id=sid for update;
   select id into aid from homework_attempts where submission_id=sid and client_id=_client;

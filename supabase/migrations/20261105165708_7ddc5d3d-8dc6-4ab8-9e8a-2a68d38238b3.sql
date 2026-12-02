@@ -19,7 +19,7 @@ create or replace function public._hr_rep_sec(_org uuid, _sec text, _action text
 
 -- static catalog R01–R29: data source, filters, module permission, extension, availability
 create or replace function public._hr_rep_meta() returns jsonb language sql immutable set search_path=public as $$ select '[
- {"key":"R01","title":"البيانات الأساسية للموظفين","sec":"hr_employees","source":"م��فات الموظفين","filters":["school","status"],"rule":"الهوية مختصرة إلا بصلاحية البيانات الحساسة؛ لا بنك ولا راتب"},
+ {"key":"R01","title":"البيانات الأساسية للموظفين","sec":"hr_employees","source":"ملفات الموظفين","filters":["school","status"],"rule":"الهوية مختصرة إلا بصلاحية البيانات الحساسة؛ لا بنك ولا راتب"},
  {"key":"R02","title":"الموظفون حسب النوع والحالة","sec":"hr_employees","source":"ملفات الموظفين","filters":["school"],"rule":"الجنسية لا تظهر إلا بصلاحية البيانات الحساسة"},
  {"key":"R03","title":"كشف المستندات للجهات الحكومية","sec":"hr_documents","source":"المستندات المعتمدة","filters":["school"],"rule":"كشف داخلي لا يساوي إرسالًا رسميًا؛ المستندات السرية بصلاحية مستقلة"},
  {"key":"R04","title":"عناوين الموظفين","sec":"hr_employees","source":"—","filters":[],"unavailable":"لا يوجد حقل عنوان في الملف الوظيفي حاليًا؛ يُضاف عند اعتماد جمعه"},
@@ -30,7 +30,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R09","title":"الوحدات والسعة والإشغال","sec":"hr_housing","ext":"housing","source":"الوحدات","filters":["school"],"rule":"هيكل وسعة وإشغال"},
  {"key":"R10","title":"الأداء الوظيفي","sec":"hr_performance","ext":"performance","source":"تقييمات الأداء","filters":["school","status"],"rule":"بلا أدلة؛ يظهر النشر والاعتراض"},
  {"key":"R11","title":"حضور الجوال","sec":"hr_attendance","source":"البصمات الخام (جوال)","filters":["school","from","to"],"rule":"المسافة والدقة لمن يملك إعدادات الحضور فقط"},
- {"key":"R12","title":"حضور البصمة","sec":"hr_attendance","source":"البصمات الخام (جهاز) والنتيجة اليومية","filters":["school","from","to"],"rule":"الخام مقابل النتيجة"},
+ {"key":"R12","title":"حضور البصمة","sec":"hr_attendance","source":"البصمات الخام (جهاز) والن��يجة اليومية","filters":["school","from","to"],"rule":"الخام مقابل النتيجة"},
  {"key":"R13","title":"الإجازات","sec":"hr_leave","source":"طلبات الإجازة","filters":["school","from","to","status"],"rule":"الحالة والمدة"},
  {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوجد في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},
  {"key":"R15","title":"الصرف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},

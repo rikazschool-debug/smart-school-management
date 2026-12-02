@@ -967,7 +967,7 @@ const ar: Dict = {
   "hr.lt.exportTitle": "سجل الخطابات",
   "hr.lt.fillNote": "تُعبّأ بياناتك (ومنها الراتب إن تضمنه النوع) من سجلك لدى الموارد البشرية؛ لا تكتبها بنفسك. يصدر الخطاب بعد مراجعته من المختصين.",
   "hr.lt.hiddenComp": "النص مخفي: يتضمن الراتب.",
-  "hr.lt.hideTemplates": "إخف��ء القوالب",
+  "hr.lt.hideTemplates": "إخفاء القوالب",
   "hr.lt.hrOnly": "بطلب من الموارد فقط",
   "hr.lt.inactiveSuffix": " · موقوف",
   "hr.lt.issue": "إصدار الخطاب",
@@ -2765,7 +2765,7 @@ registerDict("en", en);
 
 type Tf = (key: string, params?: Params) => string;
 
-/** ترجمة مفتاح مع احتياط لنص عربي من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
+/** ترجمة مفتاح مع احتياط لنص عرب�� من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
 export const lab = (t: Tf, key: string, fallback?: string | null): string => {
   const v = t(key);
   return v === key ? (fallback ?? key) : v;

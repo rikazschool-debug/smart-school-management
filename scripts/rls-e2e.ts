@@ -78,7 +78,7 @@ await owner.c.rpc("verify_guardian_link", { _id: link.id });
 const e1 = await owner.c.from("enrollments").insert({ student_id: stu.id, section_id: sec.id, year_id: year.id, school_id: S });
 check("enroll student", !e1.error, e1.error);
 const e2 = await owner.c.from("enrollments").insert({ student_id: stu2.id, section_id: sec.id, year_id: year.id, school_id: S });
-check("capacity enforced", !!e2.error && e2.error.message.includes("س��ة"), e2.error);
+check("capacity enforced", !!e2.error && e2.error.message.includes("سعة"), e2.error);
 const e3 = await owner.c.from("enrollments").insert({ student_id: stu.id, section_id: sec.id, year_id: year.id, school_id: S });
 check("no double active enrollment", !!e3.error);
 
@@ -166,7 +166,7 @@ const p1 = await ins("periods", { sort_order: 1, name: "الحصة الأولى"
 const p2 = await ins("periods", { sort_order: 2, name: "الحصة الثانية", start_time: "07:50", end_time: "08:35" });
 const brk = await ins("periods", { sort_order: 3, name: "الفسحة", start_time: "08:35", end_time: "09:00", kind: "break" });
 const room1 = await ins("rooms", { name: "قاعة 1" });
-const tch2 = await ins("teachers", { full_name: "أ. سالم" });
+const tch2 = await ins("teachers", { full_name: "أ. سا��م" });
 const subj2 = await ins("subjects", { name: "علوم" });
 const course2 = await ins("courses", { year_id: year.id, subject_id: subj2.id, section_id: sec.id });
 const asg2 = await ins("teacher_assignments", { course_id: course2.id, teacher_id: tch2.id });

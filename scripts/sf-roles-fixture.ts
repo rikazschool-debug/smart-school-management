@@ -29,7 +29,7 @@ const S = must(await admin.from("schools").select("id").eq("org_id", org).single
 const S2 = must(await admin.from("schools").insert({ org_id: org, name: "فرع الاختبار الثاني" }).select("id").single(), "school2")!.id as string;
 must(await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: S, role: "principal" }), "m-pr");
 for (const u of [acc, reg]) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" }), "m");
-const grant = (u: { id: string }, acts: string[]) => owner.c.rpc("perm_apply", { _org: org, _user: u.id, _changes: { overrides: acts.map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار أد��ار المالية" });
+const grant = (u: { id: string }, acts: string[]) => owner.c.rpc("perm_apply", { _org: org, _user: u.id, _changes: { overrides: acts.map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار أدوار المالية" });
 must(await grant(acc, ["view", "collect", "discount", "export"]), "g-acc"); must(await grant(reg, ["view", "transport", "discount"]), "g-reg");
 async function school(sid: string) {
   const Y = must(await owner.c.from("academic_years").insert({ school_id: sid, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id as string;

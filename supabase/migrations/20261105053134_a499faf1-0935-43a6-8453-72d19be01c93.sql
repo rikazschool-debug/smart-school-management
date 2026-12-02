@@ -340,7 +340,7 @@ begin
     if f <= prev.effective_from then raise exception 'تاريخ السريان يجب أن يكون بعد سريان النسخة السابقة (%)', prev.effective_from; end if;
     if f <= _hr_today() and exists(select 1 from hr_leave_requests r where r.type_id=_type and r.status in ('pending_manager','pending_hr','returned','approved') and r.end_date >= f
         and (sch is null or _hr_emp_school(r.employee_id)=sch)) then
-      raise exception 'توجد طلبات ضمن الفترة؛ اجعل سريان النسخة الجديدة من الغد أو بعده'; end if;
+      raise exception 'توجد طلبات ضمن الفترة؛ اجعل سريان النسخة الجديدة من الغد أو بع��ه'; end if;
     update hr_leave_policies set effective_to=f-1 where id=prev.id and effective_to is null;
   end if;
   v := coalesce(prev.version,0) + 1;

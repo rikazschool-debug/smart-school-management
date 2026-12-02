@@ -1,4 +1,4 @@
-# Payroll browser journey (needs: bun scripts/hrp-browser-fixture.ts setup). HR prepares (desktop) → finance reviews �� management approves (phone)
+# Payroll browser journey (needs: bun scripts/hrp-browser-fixture.ts setup). HR prepares (desktop) → finance reviews → management approves (phone)
 # → HR publishes → employee (phone + desktop) sees only own advance, installment, custody and payslip; colleague sees only their own.
 import asyncio, json
 from playwright.async_api import async_playwright
