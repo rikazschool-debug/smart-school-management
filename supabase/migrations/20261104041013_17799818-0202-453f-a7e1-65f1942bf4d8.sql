@@ -9,7 +9,7 @@ begin
   if length(trim(coalesce(_data->>'description',''))) < 5 then raise exception 'وصف العطل مطلوب'; end if;
   if coalesce(_data->>'priority','normal') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
   select * into cat from mt_categories c where c.id=nullif(_data->>'category_id','')::uuid and c.kind=_kind and c.parent_id is null and c.active and (c.org_id is null or c.org_id=org);
-  if cat.id is null then raise exception 'اختر ��لتصنيف الرئيسي'; end if;
+  if cat.id is null then raise exception 'اختر التصنيف الرئيسي'; end if;
   if nullif(_data->>'subcategory_id','') is not null then
     select * into sub from mt_categories c where c.id=(_data->>'subcategory_id')::uuid and c.parent_id=cat.id and c.active;
     if sub.id is null then raise exception 'التصنيف الفرعي لا يتبع التصنيف الرئيسي'; end if;

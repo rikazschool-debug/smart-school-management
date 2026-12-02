@@ -437,7 +437,7 @@ begin
     perform private._sv_spec_ok(f.spec);
     update sv_forms set status='review', review_by=auth.uid(), return_reason=null, rev=rev+1, updated_at=now() where id=_id;
   elsif _action='return' then
-    if f.status<>'review' or not private._sv_forms_admin(f.org_id) then raise exception 'غير ��صرح'; end if;
+    if f.status<>'review' or not private._sv_forms_admin(f.org_id) then raise exception 'غير مصرح'; end if;
     if length(btrim(coalesce(_reason,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;
     update sv_forms set status='draft', return_reason=_reason, rev=rev+1, updated_at=now() where id=_id;
   elsif _action='publish' then

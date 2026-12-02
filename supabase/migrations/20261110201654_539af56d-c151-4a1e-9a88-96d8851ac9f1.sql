@@ -228,7 +228,7 @@ create or replace function public.health_event_add(_student uuid, _p jsonb) retu
 declare s uuid := _health_school(_student); i uuid; k text := coalesce(_p->>'kind',''); sh boolean := coalesce((_p->>'shared')::boolean,true); n text; u uuid;
   lbl text;
 begin
-  if not _health_ok(s,'record') then raise exception 'غير مصرح لك بتسجيل أ��داث العيادة'; end if;
+  if not _health_ok(s,'record') then raise exception 'غير مصرح لك بتسجيل أحداث العيادة'; end if;
   if k not in ('visit','med_given','injury','sent_home','referral','screening','vaccination','guardian_call','note') then raise exception 'نوع الحدث غير معروف'; end if;
   if coalesce(trim(_p->>'summary'),'')='' then raise exception 'اكتب وصف الحدث'; end if;
   if nullif(_p->>'med_id','') is not null and not exists(select 1 from health_meds where id=(_p->>'med_id')::uuid and student_id=_student) then raise exception 'الدواء لا يخص هذا الطالب'; end if;

@@ -31,7 +31,7 @@ export function familyDue(d: Family | undefined) {
   return sumOf(live, "remaining") + prev;
 }
 
-/** Guardian «الحسابات المالية» + «سندات القبض»: read-only views of sf_family / sf_student_receipts (server checks the link). */
+/** Guardian «الحسابات المالية» + «سندات ��لقبض»: read-only views of sf_family / sf_student_receipts (server checks the link). */
 export function FamilyFinance() { const tx = useT();
   const [year, setYear] = useState<string | null>(null);
   const q = useFamilyFinance(year);

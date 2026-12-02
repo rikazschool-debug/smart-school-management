@@ -398,6 +398,6 @@ export const createHrEmployeeLogin = createServerFn({ method: "POST" })
       throw new Error(error.message); // login stays locked + pending; a retry reuses it
     }
     const ub = await supabaseAdmin.auth.admin.updateUserById(uid, { ban_duration: "none" });
-    if (ub.error) throw new Error("حُفظ الملف لكن تعذّر تفعيل الدخول؛ أعد المحاولة لإكماله");
+    if (ub.error) throw new Error("حُفظ الملف لكن تعذّ�� تفعيل الدخول؛ أعد المحاولة لإكماله");
     return { employeeId: empId as string, userId: uid };
   });

@@ -296,7 +296,7 @@ begin
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
   am := round(nullif(_p->>'amount','')::numeric, 2);
-  if am is null or am <= 0 then raise exception 'المبلغ يجب أن يكون أكبر من صفر'; end if;
+  if am is null or am <= 0 then raise exception 'المبل�� يجب أن يكون أكبر من صفر'; end if;
   if md not in ('once','monthly') then raise exception 'حدد التكرار'; end if;
   fm := _hr_month(_p->>'from_month');
   tm := case when md='monthly' and nullif(_p->>'to_month','') is not null then _hr_month(_p->>'to_month') end;
@@ -643,7 +643,7 @@ begin
     if r.submitted_by is not null then perform _notify(r.submitted_by,(select id from schools where org_id=r.org_id order by created_at limit 1),'hr',ttl||' أُعيد للتعديل',btrim(_reason),'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':return'); end if;
   elsif _action='approve' then
     if r.status <> 'finance_review' or not _hr_py_ok(r.org_id,'approve') then raise exception 'غير مصرح باعتماد المسير'; end if;
-    if r.reviewed_version is distinct from r.version then raise exception 'تعتمد الإدارة النسخة التي راجعتها المالية فقط؛ هذه النسخة لم تُراجع'; end if;
+    if r.reviewed_version is distinct from r.version then raise exception 'تعتمد ا��إدارة النسخة التي راجعتها المالية فقط؛ هذه النسخة لم تُراجع'; end if;
     if r.reviewed_by = auth.uid() or r.submitted_by = auth.uid() then raise exception 'يعتمد المسير شخص غير من أعدّه أو راجعه'; end if;
     if not exists(select 1 from hr_pay_snapshots where run_id=_id and version=r.version) then raise exception 'لا توجد نسخة مراجعة محفوظة'; end if;
     update hr_pay_runs set status='approved', approved_by=auth.uid(), approved_at=now(), approved_version=version, rev=rev+1 where id=_id;
