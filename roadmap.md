@@ -187,3 +187,10 @@
 - [x] لوحة جانبية لتفاصيل الرصيد السابق (دراسي/مواصلات، المبلغ، حساب ولي الأمر)
 - [x] قسم العقارات (سكني/تجاري) — المرفقات لاحقاً
 - [x] إزالة «المدارس والفروع» من قائمة المدرسة الداخلية
+
+## Procurement/finance brief (Dec 2 2026) — docs/procurement-brief-20261202.md
+- [ ] 1 Finance sidebar: student accounts + custody/procurement summary
+- [ ] 2 Custody type, supplier+VAT, top-up movements, edit history
+- [ ] 3 Suppliers registry, Excel import/export, invoice snapshot
+- [ ] 4 Need requests form + «طلبات الصرف» per-line approval
+- [ ] 5 Remaining items in brief
