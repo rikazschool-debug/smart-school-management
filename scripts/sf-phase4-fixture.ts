@@ -87,7 +87,7 @@ must(await admin.from("enrollments").update({ status: "ended" }).in("id", [e1, e
 await enroll(A, K1, sec.G7a); await enroll(A, K2, sec.G2a); await enroll(A, K3, sec.G1a); await enroll(A, OUT, sec.G1b);
 for (const t of [1, 2]) must(await owner.c.rpc("sf_transport_save", { _student: K3, _year: Y2, _term: t, _p: { active: true, bus_id: BUS, transport_type: "round_trip" } }), "transport k3");
 must(await owner.c.rpc("sf_transport_save", { _student: OUT, _year: Y2, _term: 1, _p: { active: true, bus_id: BUS, transport_type: "outbound" } }), "transport out");
-must(await owner.c.rpc("sf_carry_apply", { _org: org, _request_key: crypto.randomUUID(), _from: "1447/1448", _to: "1448/1449", _schools: [A], _students: [], _dirs: ["debit", "credit"], _reason: "إقفال العام التج��يبي" }), "carry");
+must(await owner.c.rpc("sf_carry_apply", { _org: org, _request_key: crypto.randomUUID(), _from: "1447/1448", _to: "1448/1449", _schools: [A], _students: [], _dirs: ["debit", "credit"], _reason: "إقفال العام التجريبي" }), "carry");
 const k1y2 = (await obs(K1, Y2)).find((o) => o.term === 1 && o.kind === "tuition").id;
 const SHARED = await pay(K1, "cash", "2026-11-22", [{ obligation_id: k1y2, amount: 3000 }, { obligation_id: o1.find((o) => o.term === 2).id, amount: 1000 }]);
 await pay(K3, "bank", "2026-11-20", [{ obligation_id: (await obs(K3, Y2)).find((o) => o.term === 1 && o.kind === "transport").id, amount: 1500 }]);

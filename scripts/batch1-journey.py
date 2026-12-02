@@ -34,7 +34,7 @@ async def main():
         check("4 notifications menu no longer holds meetings", "الاجتماعات" not in L, L)
         await go(o, "/app/hub?tab=meetings"); check("4b old meetings link opens the school meetings page", "/app/admin/meetings" in o.url, o.url)
         t = await go(o, "/app/hr/training"); L = await links(o); await o.screenshot(path=SH + "3_owner_hr_training.png")
-        check("5 HR menu holds evaluation + training, training page opens", "التدريب والتطوير" in L and "نظام التقييم الشامل" in L and "التدري��" in t, L)
+        check("5 HR menu holds evaluation + training, training page opens", "التدريب والتطوير" in L and "نظام التقييم الشامل" in L and "التدريب" in t, L)
         hid = []
         for path in ["/app", "/app/org-docs", "/app/hr", "/app/hub"]:
             await go(o, path); hid += [x for x in await links(o) if x in HIDDEN]

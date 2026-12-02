@@ -59,7 +59,7 @@ async def main():
         check("8 approver without sensitive sees masked ID", "1098765432" not in await ap.inner_text() and "••••32" in await ap.inner_text())
         await ap.get_by_role("button", name="اعتماد العرض").click(); await a.wait_for_timeout(3000)
         await r.reload(); await r.wait_for_timeout(3500)
-        await r.get_by_role("button").filter(has_text="معلمة علوم ���").click(); await r.wait_for_timeout(2500)
+        await r.get_by_role("button").filter(has_text="معلمة علوم —").click(); await r.wait_for_timeout(2500)
         await r.get_by_role("button").filter(has_text="سارة المرشحة").click(); await r.wait_for_timeout(2500)
         panel = r.get_by_role("region", name="ملف المرشح سارة المرشحة")
         await panel.get_by_role("button", name="تسجيل القبول").click(); await r.wait_for_timeout(800); await dialog(r, "OFR-SIGN-77"); await r.wait_for_timeout(2500)

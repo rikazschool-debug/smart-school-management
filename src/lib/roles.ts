@@ -302,7 +302,7 @@ export function canOrganizeMeeting(role: Role) {
 
 export type CommTab = "inbox" | "mine" | "groups" | "classes" | "circulars" | "archive" | "manage" | "meetings";
 /** Communication tabs per role. Class groups are not here: each one is the «مجموعة الفصل» tab inside its digital classroom
- *  («classes�� stays only as an old-link value that redirects there). groups = authorised administrative groups only. */
+ *  («classes» stays only as an old-link value that redirects there). groups = authorised administrative groups only. */
 export function commTabs(role: Role): CommTab[] {
   // student: chats with own school's administration/counselor (+ read-only old teacher chats); never circulars or groups
   if (role === "student") return ["inbox", "archive"];

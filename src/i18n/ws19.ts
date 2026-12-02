@@ -2622,7 +2622,7 @@ export const en19: Dict = {
   "ws19.family_visits.28": "Every confirmed visit that concerns you appears here automatically, and the calendar updates when one is rescheduled or cancelled.",
   "ws19.family_visits.29": " — Today",
   "ws19.family_visits.3": "My calendar",
-  "ws19.family_visits.30": " �� Meeting with {host}",
+  "ws19.family_visits.30": " · Meeting with {host}",
   "ws19.family_visits.31": "Parent: {guardian}",
   "ws19.family_visits.32": "Proposed change awaiting approval",
   "ws19.family_visits.33": "Recorded",

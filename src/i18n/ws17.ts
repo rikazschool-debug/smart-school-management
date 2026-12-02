@@ -1068,7 +1068,7 @@ const ar: Dict = {
   "hr.lv.deactivate": "إيقاف",
   "hr.lv.decisionReason": "سبب القرار: ",
   "hr.lv.deducted": "(المخصوم {days})",
-  "hr.lv.durationChange": " · تعديل مدة",
+  "hr.lv.durationChange": " · تع��يل مدة",
   "hr.lv.earlyReturn": "تسجيل عودة مبكرة",
   "hr.lv.editRequest": "تعديل الطلب",
   "hr.lv.effFrom": "من",

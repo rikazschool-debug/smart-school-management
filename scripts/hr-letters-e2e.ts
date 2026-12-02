@@ -75,7 +75,7 @@ try {
   const stale = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g0.rev, _decision: "approve" }); check("decision on stale revision refused", has(stale, "تغيّر"), stale.error);
   const mine = (await emp.c.rpc("hr_letter_mine", { _org: org })).data as any[];
   check("employee sees return reason", mine[0]?.status === "returned" && mine[0]?.decision_reason === "حدد اسم الفرع البنكي" && mine[0]?.can.edit, mine[0]);
-  const up = await emp.c.rpc("hr_letter_update", { _id: L1, _rev: mine[0].rev, _purpose: "فتح حساب بنكي", _addressee: "بنك التجربة — فرع الرياض" }); check("employee edits and resubmits", !up.error, up.error);
+  const up = await emp.c.rpc("hr_letter_update", { _id: L1, _rev: mine[0].rev, _purpose: "فتح حس��ب بنكي", _addressee: "بنك التجربة — فرع الرياض" }); check("employee edits and resubmits", !up.error, up.error);
   const g1 = (await rev.c.rpc("hr_letter_get", { _id: L1 })).data;
   const ap = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g1.rev, _decision: "approve" }); check("reviewer approves", !ap.error && g1.status === "requested", ap.error ?? g1.status);
   const dbl = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g1.rev + 1, _decision: "approve" }); check("second decision refused", has(dbl, "سابقًا"), dbl.error);

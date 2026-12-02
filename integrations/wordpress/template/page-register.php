@@ -337,7 +337,7 @@ $post_school = $_POST['school'] ?? '';
             </li>
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-secondary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>
-              يتم توزيع الأطفال حسب الفئة العمرية المعتمدة لكل مستوى.
+              يتم توزيع الأطفال حسب الفئة العمرية المعتمدة لك�� مستوى.
             </li>
           </ul>
         </div>

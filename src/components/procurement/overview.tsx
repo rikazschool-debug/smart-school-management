@@ -6,7 +6,7 @@ import { sar, type Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { tl } from "@/i18n";
 
-/** «ملخص العهد والمشتريات»: four indicators from real records (pc_overview); each opens its list. */
+/** «ملخص العهد و��لمشتريات»: four indicators from real records (pc_overview); each opens its list. */
 export function ProcOverview({ orgId, go }: { orgId: string; go: (tab: "custodies" | "invoices" | "requests") => void }) {
   const q = useQuery({ queryKey: ["pc-overview", orgId], queryFn: async () => { const { data, error } = await db.rpc("pc_overview", { _org: orgId }); if (error) throw error; return data as Row; } });
   if (q.isLoading) return <LoadingState />;

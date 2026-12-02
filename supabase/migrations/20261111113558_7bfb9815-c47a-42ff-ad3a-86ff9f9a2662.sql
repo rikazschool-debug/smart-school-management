@@ -14,7 +14,7 @@ create function public._ws_sections() returns jsonb language sql immutable set s
  ('academic_subjects','المواد','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المواد","edit":"إضافة المواد وتعديلها وحذفها"}'::jsonb),
  ('academic_scopes','نطاق الوكلاء والمشرفين','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض نطاق الوكلاء والمشرفين","edit":"تعديل نطاق الوكلاء والمشرفين دون تغيير أدوارهم"}'::jsonb),
  ('course_setup','المقررات','course_workspace',jsonb_build_array('view','create','edit'),'{"view":"عرض المقررات","create":"إضافة مقرر لشعبة أو عدة شعب","edit":"تعديل المقررات وحذفها"}'::jsonb),
- ('course_assignments','تكليفات المعلمين','course_workspace',jsonb_build_array('view','assign','approve','cancel'),'{"view":"عرض تكليفات المعلمين","assign":"تكليف معلم بشعبة أو عدة شعب","approve":"اعتماد تكليف المعلم أو رفضه","cancel":"إنهاء ��كل��ف المعلم"}'::jsonb),
+ ('course_assignments','تكليفات المعلمين','course_workspace',jsonb_build_array('view','assign','approve','cancel'),'{"view":"عرض تكليفات المعلمين","assign":"تكليف معلم بشعبة أو عدة شعب","approve":"اعتماد تكليف المعلم أو رفضه","cancel":"إنهاء تكليف المعلم"}'::jsonb),
  ('admin_tasks','التكليفات الإدارية','admin_workspace',jsonb_build_array('view','create','manage'),'{"view":"عرض التكليفات ضمن النطاق","create":"إنشاء تكليف ضمن نطاق المستلمين","manage":"تعديل وإدارة التكليفات المسموح بها"}'::jsonb),
  ('admin_requests','الطلبات الإدارية','admin_workspace',jsonb_build_array('view','submit','manage'),'{"view":"عرض الطلبات المسموح بها","submit":"تقديم طلب وتعديل طلباتي","manage":"معالجة الطلبات المسندة إليّ"}'::jsonb),
  ('admin_forms','نماذج الطلبات','admin_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعداد نماذج الطلبات","edit":"إعداد النماذج وإصدارها وتفعيلها"}'::jsonb),
@@ -32,7 +32,7 @@ grant execute on function public._ws_sections() to authenticated,service_role;
 
 create function public.perm_catalog() returns jsonb language sql stable security definer set search_path=public as $$
  with b as (select _perm_catalog_pre334() c offset 0)
- select jsonb_set(jsonb_set(c,'{areas}',(c->'areas') || '[{"key":"academic_setup","label":"الإعداد الأكاديمي"},{"key":"course_workspace","label":"المقررات والتكليفات"},{"key":"admin_workspace","label":"التكليفات والطلبات"},{"key":"schedule_workspace","label":"الجدول المدرسي"}]'::jsonb),'{sections}',
+ select jsonb_set(jsonb_set(c,'{areas}',(c->'areas') || '[{"key":"academic_setup","label":"الإعداد ا��أكاديمي"},{"key":"course_workspace","label":"المقررات والتكليفات"},{"key":"admin_workspace","label":"التكليفات والطلبات"},{"key":"schedule_workspace","label":"الجدول المدرسي"}]'::jsonb),'{sections}',
  (select jsonb_agg(case when s->>'key' like 'bt\_%' then (s-'base_only'-'locked_reason') || jsonb_build_object('scopes',jsonb_build_array('branch','org'))
  when s->>'key'='school_schedule' then (s-'children') || jsonb_build_object('parent','schedule_workspace') else s end)
  from jsonb_array_elements(c->'sections') s where s->>'key' not in ('academic_setup_info','course_assignments_info','admin_work_info')) || _ws_sections()) from b
