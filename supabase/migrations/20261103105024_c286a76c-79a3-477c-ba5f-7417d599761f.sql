@@ -46,7 +46,7 @@ create or replace function public._pc_safe(_t text) returns boolean language sql
 
 create or replace function public._pc_core_default() returns jsonb language sql immutable set search_path=public as $$
   select '[{"key":"description","label":"البيان","help":"","required":true},{"key":"supplier","label":"المورد","help":"","required":true},
-    {"key":"purchase_date","label":"تاريخ الشراء","help":"","required":true},{"key":"tax","label":"فاتورة ضريبية","help":"","required":false},
+    {"key":"purchase_date","label":"��اريخ الشراء","help":"","required":true},{"key":"tax","label":"فاتورة ضريبية","help":"","required":false},
     {"key":"invoice_no","label":"رقم الفاتورة","help":"","required":false},{"key":"invoice_date","label":"تاريخ الفاتورة","help":"","required":false},
     {"key":"lines","label":"البنود","help":"","required":true},{"key":"category","label":"التصنيف","help":"","required":false},
     {"key":"benefit_school","label":"الفرع المستفيد","help":"","required":false},{"key":"notes","label":"ملاحظات","help":"","required":false}]'::jsonb $$;

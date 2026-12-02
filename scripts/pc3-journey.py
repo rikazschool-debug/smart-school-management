@@ -93,7 +93,7 @@ async def main():
             await o.goto(f"{B}/app/properties", wait_until="domcontentloaded")
             await expect(nav.get_by_role("link", name="العقارات", exact=True)).to_be_visible()
             labels = [l.strip() for l in (await nav.inner_text()).split("\n") if l.strip()]
-            i1 = labels.index("العقارات") if "العقارات" in labels else -1; i2 = max((i for i, l in enumerate(labels) if l == "إدارة العقارات وصيانة المباني"), default=-1)
+            i1 = labels.index("العقارات") if "العقارات" in labels else -1; i2 = max((i for i, l in enumerate(labels) if l == "إدارة العقار��ت وصيانة المباني"), default=-1)
             chk("7 properties menu: «العقارات» then «إدارة العقارات وصيانة المباني»", 0 <= i1 < i2, labels)
         except Exception:
             print("FAILED owner at", o.url); print((await o.locator("body").aria_snapshot())[:3000]); await o.screenshot(path=str(S / "fail_owner.png")); raise

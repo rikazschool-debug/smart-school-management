@@ -326,7 +326,7 @@ begin
 
   if _action = 'assign' then
     if not is_follow then raise exception 'الإسناد لمسؤول المتابعة' using errcode='42501'; end if;
-    if r.status in ('closed','cancelled','awaiting_approval') then raise exception 'لا ي��كن الإسناد في هذه الحالة'; end if;
+    if r.status in ('closed','cancelled','awaiting_approval') then raise exception 'لا يمكن الإسناد في هذه الحالة'; end if;
     u := (_data->>'user')::uuid;
     if u is null or not _mt_ok(u, r.school_id, r.kind, 'execute') or _perm_owner(u, r.org_id) then raise exception 'الموظف غير مخول بتنفيذ هذا النوع في الفرع'; end if;
     if r.assignee_id is not null and body is null then raise exception 'سبب إعادة الإسناد مطلوب'; end if;

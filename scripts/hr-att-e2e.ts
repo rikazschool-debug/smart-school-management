@@ -32,7 +32,7 @@ try {
   const org2 = (await stranger.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "س" })).data; orgs.push(org2);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);
   for (const [u, s] of [[rec, A], [cor, A], [mgr, A], [emp, A], [night, A], [mate, A], [brB, B]] as any) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: "teacher" });
-  const grant = (u: any, a: string, scope: string) => owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: "hr_attendance", _action: a, _effect: "grant", _scope: scope, _reason: "اختبار" });
+  const grant = (u: any, a: string, scope: string) => owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: "hr_attendance", _action: a, _effect: "grant", _scope: scope, _reason: "اخت��ار" });
   for (const a of ["view", "record"]) await grant(rec, a, "branch");
   for (const a of ["view", "correct", "close"]) await grant(cor, a, "branch");
   await grant(brB, "view", "branch");

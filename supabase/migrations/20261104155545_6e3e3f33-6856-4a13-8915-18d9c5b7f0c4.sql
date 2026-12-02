@@ -281,7 +281,7 @@ begin
   for k in select key from jsonb_each_text(coalesce(_answers,'{}')) where value='na' loop
     if coalesce(trim(_na->>k),'')='' then raise exception 'اذكر سبب «غير منطبق»'; end if; end loop;
   select * into m from ev_monthly where school_id=_school and staff_user=_user and role_key=_role and month=_mo for update;
-  if m.status='approved' and not _ev_ok(_school,'ev_monthly','edit') then raise exception 'تصحيح التقييم المعتمد يحتاج صلاحية «تصحيح تقييم معتمد»'; end if;
+  if m.status='approved' and not _ev_ok(_school,'ev_monthly','edit') then raise exception 'ت��حيح التقييم المعتمد يحتاج صلاحية «تصحيح تقييم معتمد»'; end if;
   if _approve and coalesce(m.status,'draft')<>'approved' and not _ev_ok(_school,'ev_monthly','approve') then raise exception 'الاعتماد يحتاج صلاحية «اعتماد التقييم الشهري»'; end if;
   if m.id is null then
     f := _ev_form(school_org(_school),'monthly',_role);

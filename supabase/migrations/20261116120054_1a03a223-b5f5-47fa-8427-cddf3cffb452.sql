@@ -136,7 +136,7 @@ BEGIN
     VALUES(r.school_id,'case',cat,r.student_id,'دراسة حالة — '||r.ref_no,'',school_today(),'[]','open',coalesce(pr,r.priority),auth.uid(),jsonb_build_object('referral_id',r.id,'source','referral')) RETURNING * INTO c;
    INSERT INTO edu_events(record_id,action,details) VALUES(c.id,'create',jsonb_build_object('rev',c.rev,'status',c.status,'from_referral',r.ref_no));
    r.plan := r.plan||jsonb_build_object('case_id',c.id); nw:='accepted';
-  ELSE RAISE EXCEPTION 'إجراء غير معروف';
+  ELSE RAISE EXCEPTION 'إجراء غير معر��ف';
  END CASE;
  IF tips<>'' THEN r.plan := r.plan||jsonb_build_object('class_tips',tips); END IF;
  UPDATE edu_records SET status=nw, plan=r.plan, priority=coalesce(pr,priority), due_date=CASE WHEN _p ? 'due_date' THEN nullif(_p->>'due_date','')::date ELSE due_date END, rev=rev+1, updated_at=now() WHERE id=r.id RETURNING * INTO r;

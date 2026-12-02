@@ -346,7 +346,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
     end if;
     if k = 'multi' then
       if v is null or jsonb_typeof(v) <> 'array' or jsonb_array_length(v) = 0 then
-        if req then raise exception 'اختر خيارًا واحدًا على الأقل في «%»', lbl; end if;
+        if req then raise exception 'اختر خيارًا واحدًا على الأق�� في «%»', lbl; end if;
         continue;
       end if;
       if exists(select 1 from jsonb_array_elements(v) x where jsonb_typeof(x) <> 'string' or not ((f->'options') ? (x#>>'{}'))) then raise exception 'خيار غير صالح في «%»', lbl; end if;

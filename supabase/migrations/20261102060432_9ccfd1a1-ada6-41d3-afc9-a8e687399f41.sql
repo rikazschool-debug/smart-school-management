@@ -6,7 +6,7 @@ begin
   select * into st from students where id=_student;
   if st is null then raise exception 'الطالب غير موجود'; end if;
   if not can_manage_students(st.school_id) then raise exception 'لا تملك صلاحية إدارة الطلاب'; end if;
-  if ph is null and nid is null then raise exception 'أدخل رقم هوية و��ي الأمر أو جواله'; end if;
+  if ph is null and nid is null then raise exception 'أدخل رقم هوية ولي الأمر أو جواله'; end if;
   if coalesce(trim(_name),'')='' then raise exception 'أدخل اسم ولي الأمر'; end if;
   select * into g from guardians x where x.school_id=st.school_id
     and ((nid is not null and regexp_replace(coalesce(x.national_id,''),'\D','','g')=nid) or (ph is not null and regexp_replace(coalesce(x.phone,''),'\D','','g')=ph))
@@ -38,7 +38,7 @@ begin
   insert into memberships(user_id, org_id, school_id, role) values (_uid, org, g.school_id, 'guardian')
   on conflict do nothing returning id into mid;
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-  values (org, g.school_id, _actor, 'guardian_account_created', _uid, mid, jsonb_build_object('guardian_id', _guardian), 'حساب ولي أمر تلقائي عند إضافة الطالب');
+  values (org, g.school_id, _actor, 'guardian_account_created', _uid, mid, jsonb_build_object('guardian_id', _guardian), 'حساب ولي أمر تلقا��ي عند إضافة الطالب');
 end $$;
 revoke execute on function public.link_guardian_account(uuid,uuid,uuid) from public, anon, authenticated;
 grant execute on function public.link_guardian_account(uuid,uuid,uuid) to service_role;
