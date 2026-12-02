@@ -135,7 +135,7 @@ try {
   const edAfter = await off.c.rpc("pc_expense_save", { _org: org, _id: E1, _d: { custody_id: C1, purchase_date: today, description: "x", supplier: "مكتبة النور", lines: [{ description: "x", amount: 1 }] }, _rev: eg.rev + 1, _key: null });
   check("14 approved expense cannot be edited", !!edAfter.error);
   // duplicates
-  const dup = await ex({ description: "م��رر", supplier: " مكتبة النور ", invoice_no: "inv-100", tax_invoice: true, lines: [{ description: "x", amount: 10 }] });
+  const dup = await ex({ description: "مكرر", supplier: " مكتبة النور ", invoice_no: "inv-100", tax_invoice: true, lines: [{ description: "x", amount: 10 }] });
   let dg = (await off.c.rpc("pc_expense_get", { _id: dup.data })).data as any;
   await off.c.rpc("create_pc_file", { _entity: "expense", _id: dup.data, _name: "f.pdf", _mime: "application/pdf", _size: 10 });
   await off.c.rpc("pc_expense_action", { _id: dup.data, _action: "submit", _rev: dg.rev, _reason: null });

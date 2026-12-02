@@ -14,7 +14,7 @@ const facets = [
   { kind: "stage", id: "primary", label: "الابتدائية" },
   { kind: "title", id: "معلم علوم", label: "معلم علوم" },
 ];
-const person = { user_id: "second", full_name: "ري�� صالح", roles: ["teacher"], employee_no: "2042", job_title: "معلم علوم" };
+const person = { user_id: "second", full_name: "ريم صالح", roles: ["teacher"], employee_no: "2042", job_title: "معلم علوم" };
 
 function mount(single: boolean) {
   const label = single ? "المسؤول الأساسي" : "المشاركون";

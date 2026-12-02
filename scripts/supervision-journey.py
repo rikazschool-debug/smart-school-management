@@ -26,7 +26,7 @@ async def main():
         check("teacher list shows only assigned teacher", any("نورة" in o for o in opts) and not any("هند" in o for o in opts))
         await p.locator("select[aria-label=المعلم]").select_option(index=1)
         await p.get_by_role("button", name="إنشاء مسودة").click(); await p.wait_for_timeout(2000)
-        check("draft opened with incomplete notice", await p.get_by_text("يمكن حفظ المسودة ناقصة").count() > 0)
+        check("draft opened with incomplete notice", await p.get_by_text("يمك�� حفظ المسودة ناقصة").count() > 0)
         await p.locator("#f-lesson").fill("الكسور العشرية")
         await p.get_by_role("button", name="حفظ مسودة").click(); await p.wait_for_timeout(1500)
         check("draft saved", await p.get_by_text("حُفظت المسودة").count() > 0)

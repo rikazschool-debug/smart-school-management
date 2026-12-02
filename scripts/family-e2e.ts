@@ -31,7 +31,7 @@ const must = <T,>(r: { data: T; error: any }) => { if (r.error) throw r.error; r
 try {
   for (const t of ["owner", "p1", "g1", "g2", "s1"]) {
     const email = `fmx-${t}-${run}@rikaz.test`;
-    const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: "تج��بة " + t } });
+    const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: "تجربة " + t } });
     if (r.error) throw r.error;
     users[t] = r.data.user!.id; emails[t] = email; tr.addUser(r.data.user!.id);
   }

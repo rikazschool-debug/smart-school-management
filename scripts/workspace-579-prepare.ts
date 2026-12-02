@@ -50,7 +50,7 @@ must(await owner.rpc('school_year_approve',{_school:B,_year:BY.next}),'graduate 
 must(await owner.rpc('sf_carry_apply',{_org:fx.org,_from:'2026/2027',_to:'2027/2028',_schools:[B],_students:[G],_dirs:['debit'],_request_key:crypto.randomUUID(),_reason:'رصيد خريج اختباري'}),'graduate carry');
 const gr=must(await owner.rpc('sf_report',{_school:B,_year:BY.next}),'graduate roster').students.find((r:any)=>r.id===G);
 check('graduated debtor visible without new fees',gr?.student_status==='graduated'&&Number(gr.previous)===700&&(gr.obligations??[]).length===0);
-const C=must(await owner.rpc('org_school_save',{_org:fx.org,_id:null,_name:'��ستودع القبول 579',_code:null,_city:'الرياض',_stage_type:null}),'branch');
+const C=must(await owner.rpc('org_school_save',{_org:fx.org,_id:null,_name:'مستودع القبول 579',_code:null,_city:'الرياض',_stage_type:null}),'branch');
 fx.schools.C=C;writeFileSync(file,JSON.stringify(fx));
 must(await owner.rpc('org_school_set_kind',{_id:C,_kind:'branch',_activity:'مستودع'}),'branch kind');
 fx.finance={student:P,previousObligation:account.previous.find((p:any)=>Number(p.obligation.balance.remaining)>0).obligation.id};fx.graduate={student:G,school:B,year:BY.next};fx.results.push({path:'prompt579 server preparation',status:'نجح',expected:`${pass} checks`,actual:`${pass} checks`});writeFileSync(file,JSON.stringify(fx));

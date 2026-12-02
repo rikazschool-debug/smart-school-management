@@ -170,7 +170,7 @@ begin
         if jsonb_typeof(v) is distinct from 'array' or jsonb_array_length(v)=0 then out := out || lab; else
           i := 0; for it in select * from jsonb_array_elements(v) loop i := i+1;
             if coalesce(btrim(it->>'goal'),'')='' or coalesce(btrim(it->>'indicator'),'')='' or coalesce(btrim(it->>'baseline'),'')='' or coalesce(btrim(it->>'target'),'')='' then
-              out := out || (lab||' '||i||': الهدف والمؤشر وخط الأساس والمستهدف'); end if; end loop; end if;
+              out := out || (lab||' '||i||': الهدف والمؤشر وخط الأساس والم��تهدف'); end if; end loop; end if;
       when 'actions' then
         if jsonb_typeof(v) is distinct from 'array' or jsonb_array_length(v)=0 then out := out || lab; else
           i := 0; for it in select * from jsonb_array_elements(v) loop i := i+1;

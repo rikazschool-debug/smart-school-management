@@ -52,7 +52,7 @@ try {
   const bad1 = await emp.c.rpc("hr_doc_upload_start", { _org: org, _p: { type_id: T1, employee_id: E }, _name: "id.pdf", _mime: "application/pdf", _size: 100 });
   check("required number/expiry enforced", has(bad1, "رقم المستند"), bad1.error);
   const badMime = await emp.c.rpc("hr_doc_upload_start", { _org: org, _p: { type_id: T1, employee_id: E, doc_no: "1", expires_on: day(400) }, _name: "x.exe", _mime: "application/x-msdownload", _size: 100 });
-  check("file type checked", has(badMime, "نوع الملف"), badMime.error);
+  check("file type checked", has(badMime, "��وع الملف"), badMime.error);
   const forOther = await emp.c.rpc("hr_doc_upload_start", { _org: org, _p: { type_id: T1, employee_id: M, doc_no: "1", expires_on: day(400) }, _name: "id.pdf", _mime: "application/pdf", _size: 100 });
   check("employee cannot upload for a colleague", has(forOther, "غير مصرح"), forOther.error);
   const up = async (u: any, p: any) => { const s = await u.c.rpc("hr_doc_upload_start", { _org: org, _p: p, _name: "doc.pdf", _mime: "application/pdf", _size: pdf.size }); if (s.error) return s; const st = await u.c.storage.from("rikaz-files").upload(s.data.storage_path, pdf, { contentType: "application/pdf" }); if (st.error) return { error: st.error }; return { data: s.data, done: await u.c.rpc("hr_doc_upload_done", { _version: s.data.version_id }) }; };

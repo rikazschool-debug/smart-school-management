@@ -334,7 +334,7 @@ begin
   elsif _action='status' then
     if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولًا'; end if;
     if s not in ('following','incomplete','evaluating','waitlist','withdrawn','closed') then raise exception 'حالة غير مسموحة'; end if;
-    if s='incomplete' and length(trim(coalesce(_p->>'missing',''))) < 3 then raise exception 'وضّح البيانات أو المستندات الناقصة'; end if;
+    if s='incomplete' and length(trim(coalesce(_p->>'missing',''))) < 3 then raise exception 'وض��ح البيانات أو المستندات الناقصة'; end if;
     if s in ('withdrawn','closed') and reason is null then raise exception 'السبب مطلوب'; end if;
     update ad_applications set status=s, missing=case when s='incomplete' then trim(_p->>'missing') else null end,
       first_taken_at=coalesce(first_taken_at,now()) where id=_id;
