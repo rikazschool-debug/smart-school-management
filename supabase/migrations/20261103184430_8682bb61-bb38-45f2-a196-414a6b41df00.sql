@@ -11,7 +11,7 @@ begin
   if me in (e.created_by, holder) then raise exception 'لا تعدّل مصروفك بصفة مراجع'; end if;
   if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'سبب التعديل مطلوب'; end if;
-  if _p ? 'supplier' and length(btrim(coalesce(_p->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
+  if _p ? 'supplier' and length(btrim(coalesce(_p->>'supplier',''))) < 2 then raise exception 'المورد ��طلوب'; end if;
   if _p ? 'description' and length(btrim(coalesce(_p->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if _p ? 'purchase_date' then v_pd := nullif(_p->>'purchase_date','')::date; if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if; end if;
   if e.tax_invoice and _p ? 'invoice_no' and nullif(btrim(coalesce(_p->>'invoice_no','')),'') is null then raise exception 'رقم الفاتورة مطلوب للفاتورة الضريبية'; end if;
@@ -41,7 +41,7 @@ begin
   perform _pc_log(e.org_id, 'expense', _id, 'review_edit',
     jsonb_build_object('supplier', e.supplier, 'invoice_no', e.invoice_no, 'description', e.description, 'purchase_date', e.purchase_date, 'category_id', e.category_id, 'total', e.total),
     jsonb_build_object('supplier', after.supplier, 'invoice_no', after.invoice_no, 'description', after.description, 'purchase_date', after.purchase_date, 'category_id', after.category_id, 'total', after.total), btrim(_reason));
-  perform _pc_notify(e.created_by, e.school_id, 'عدّل ��لمراجع فاتورتك', e.ref || ' — ' || btrim(_reason), 'pc-e-edit:' || _id || ':' || e.rev);
+  perform _pc_notify(e.created_by, e.school_id, 'عدّل المراجع فاتورتك', e.ref || ' — ' || btrim(_reason), 'pc-e-edit:' || _id || ':' || e.rev);
 end $f$;
 REVOKE ALL ON FUNCTION public.pc_expense_review_edit(uuid,integer,jsonb,text) FROM public, anon;
 GRANT EXECUTE ON FUNCTION public.pc_expense_review_edit(uuid,integer,jsonb,text) TO authenticated, service_role;

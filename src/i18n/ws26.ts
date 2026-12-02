@@ -1084,7 +1084,7 @@ const ar: Dict = {
   "ws26.homework_exam_paper.1066": "التباين (",
   "ws26.homework_exam_paper.1067": "التباين",
   "ws26.homework_exam_paper.1068": "في المعاينة: الأخضر إجابة مقروءة بوضوح، والأحمر سؤال غير واضح أو مزدوج أو فارغ يحتاج حسمك، والأزرق علامات الورقة.",
-  "ws26.homework_exam_paper.1069": "ورقة الطالب المصورة بعد التحسين",
+  "ws26.homework_exam_paper.1069": "ورق�� الطالب المصورة بعد التحسين",
   "ws26.homework_exam_paper.1070": "بدون رقم مسجل",
   "ws26.homework_exam_paper.1071": "سؤال",
   "ws26.homework_exam_paper.1072": "الصحيح:",

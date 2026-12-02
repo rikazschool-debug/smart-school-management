@@ -68,7 +68,7 @@ try {
   const my1 = (await emp.c.rpc("hr_my_documents", { _org: org })).data;
   const mine = my1.documents.find((x: any) => x.id === D);
   check("employee sees rejection reason", mine?.status === "rejected" && mine?.latest?.review_reason === "الصورة غير واضحة", mine);
-  const dbl = await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("second decision on same version refused", has(dbl, "سابقًا"), dbl.error);
+  const dbl = await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("second decision on same version refused", has(dbl, "سابقً��"), dbl.error);
   const r2 = await up(emp, { document_id: D, doc_no: "0012345", expires_on: day(400) }); check("reupload as version 2", !r2.error && r2.data.version === 2, r2.error);
   await rev.c.rpc("hr_doc_review", { _version: r2.data.version_id, _decision: "accept" });
   const r3 = await up(emp, { document_id: D, doc_no: "0099999", expires_on: day(20) });

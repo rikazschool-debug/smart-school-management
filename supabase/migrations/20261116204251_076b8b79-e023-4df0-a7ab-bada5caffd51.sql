@@ -349,7 +349,7 @@ begin
   if _kind='forms' and not exists(select 1 from memberships where user_id=_who and org_id=_org and is_active) then raise exception 'المفوَّض ليس من منسوبي المجموعة'; end if;
   if _kind='read' and not exists(select 1 from sv_assignments where id=_asg and school_id=_school) then raise exception 'تفويض القراءة يحتاج إسنادًا محددًا من الفرع نفسه'; end if;
   if _rec is not null and not exists(select 1 from sv_records where id=_rec and school_id=_school) then raise exception 'السجل خارج الفرع'; end if;
-  if _rec is not null and exists(select 1 from sv_records where id=_rec and (author_id=_who or handled_by=_who)) then raise exception 'لا يعتم�� المفوَّض عملًا كتبه'; end if;
+  if _rec is not null and exists(select 1 from sv_records where id=_rec and (author_id=_who or handled_by=_who)) then raise exception 'لا يعتمد المفوَّض عملًا كتبه'; end if;
   if _st is null or _en is null or _en<=_st or _en<=now() then raise exception 'حدّد مدة صحيحة لم تنتهِ'; end if;
   if length(_why)<3 then raise exception 'سبب التفويض مطلوب'; end if;
   insert into sv_delegations(org_id, school_id, delegate_id, kind, form_key, record_id, assignment_id, starts_at, ends_at, reason, granted_by)
@@ -511,7 +511,7 @@ begin
     if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception 'لا تملك صلاحية طلب الاستكمال'; end if;
     if length(btrim(coalesce(_text,'')))<5 then raise exception 'اكتب سبب طلب الاستكمال'; end if;
     update sv_records set status='needs_info', needs_reason=_text, rev=rev+1, updated_at=now() where id=_id returning * into r;
-    perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'طُلب استكمال سجل إشراف��', _text, '/app/supervision?tab=records&id='||r.id, 'sv-ni-'||r.id||'-'||r.rev);
+    perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'طُلب استكمال سجل إشرافي', _text, '/app/supervision?tab=records&id='||r.id, 'sv-ni-'||r.id||'-'||r.rev);
   elsif _action='approve' then
     if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception 'لا يعتمد أحد عمله، والاعتماد للمخوّل فقط'; end if;
     update sv_records set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into r;

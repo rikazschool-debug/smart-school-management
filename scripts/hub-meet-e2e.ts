@@ -34,7 +34,7 @@ try {
   await mem(coord, A, "teacher"); await mem(tA, A, "teacher"); await mem(tB, B, "teacher"); await mem(out, C, "teacher", org2);
   const base = { title: "اجتماع منسق", starts_at: soon, duration_min: 30, mode: "virtual", privacy: "normal", scope: "school", members: [tA.id] };
   const save = (u: any, s: string, d: any = base) => u.c.rpc("adm_meeting_save", { _id: null, _school: s, _d: d, _rev: null, _client: null });
-  const grant = (action: string, effect: string | null) => owner.c.rpc("perm_override_set", { _org: org, _user: coord.id, _section: "hub_meetings", _action: action, _effect: effect, _scope: effect ? "branch" : null, _reason: "اختبار ال��وابة" });
+  const grant = (action: string, effect: string | null) => owner.c.rpc("perm_override_set", { _org: org, _user: coord.id, _section: "hub_meetings", _action: action, _effect: effect, _scope: effect ? "branch" : null, _reason: "اختبار البوابة" });
 
   const n0 = await save(coord, A);
   check("1 teacher without hub_meetings.create cannot organize", !!n0.error);

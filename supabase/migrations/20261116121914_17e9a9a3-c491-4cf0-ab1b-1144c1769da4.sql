@@ -3,7 +3,7 @@ DECLARE pl jsonb:=coalesce(_p->'plan','{}'); st text:=coalesce(_p->>'status','dr
 BEGIN
  IF coalesce(pl->>'source','') NOT IN ('','referral','observation','guardian','self','administration','other') THEN RAISE EXCEPTION 'مصدر حالة غير صالح'; END IF;
  IF coalesce(pl->>'track','') NOT IN ('','school','specialist') THEN RAISE EXCEPTION 'نوع المتابعة غير صالح'; END IF;
- IF jsonb_typeof(coalesce(pl->'reports','[]'))<>'array' THEN RAISE EXCEPTION 'التقارير يجب أن تكون قائم��'; END IF;
+ IF jsonb_typeof(coalesce(pl->'reports','[]'))<>'array' THEN RAISE EXCEPTION 'التقارير يجب أن تكون قائمة'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(coalesce(pl->'reports','[]')) LOOP
   IF length(trim(coalesce(d->>'source','')))=0 OR nullif(d->>'date','') IS NULL THEN RAISE EXCEPTION 'التقرير التخصصي يحتاج الجهة المختصة والتاريخ'; END IF;
  END LOOP;

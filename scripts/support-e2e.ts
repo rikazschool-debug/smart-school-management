@@ -27,7 +27,7 @@ try {
   const owner = await user("owner"), pr1 = await user("pr1"), pr2 = await user("pr2"), tch = await user("tch"), stu = await user("stu"), gua = await user("gua"), pa = await user("pa"), owner2 = await user("owner2");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدعم", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
+  const B = (await admin.from("schools").insert({ org_id: org, name: "فر�� ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع س" })).data; orgs.push(org2);
   const C = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(C);
   for (const [u, r, s] of [[pr1, "principal", A], [pr2, "principal", B], [tch, "teacher", A], [stu, "student", A], [gua, "guardian", A]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: r });
