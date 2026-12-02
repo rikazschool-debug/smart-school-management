@@ -305,7 +305,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     opts := null;
     if k in ('select','multi') then
       if jsonb_typeof(e->'options') <> 'array' or jsonb_array_length(e->'options') < 1 or jsonb_array_length(e->'options') > 50 then
-        raise exception 'أضف خيارًا واحدً�� على الأقل في «%»', lbl; end if;
+        raise exception 'أضف خيارًا واحدًا على الأقل في «%»', lbl; end if;
       opts := '[]';
       for o in select jsonb_array_elements_text(e->'options') loop
         o := _evt_clean(o, 120, 'الخيار');

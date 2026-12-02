@@ -42,7 +42,7 @@ async def main(kind,path):
     if False:
         for i in range(await sels.count()):
             o=await sels.nth(i).locator("option").all_inner_texts()
-            if any("—" in x or "(" in x for x in o[1:]) and len(o)>1 and "اختر" in o[0] and i>0: await sels.nth(i).select_option(index=1)
+            if any("��" in x or "(" in x for x in o[1:]) and len(o)>1 and "اختر" in o[0] and i>0: await sels.nth(i).select_option(index=1)
     inputs=p.get_by_label("العنوان",exact=True)
     if await inputs.count(): await inputs.fill(T)
     await p.get_by_label("وصف العطل").fill(T+" وصف اختبار رحلة المتصفح")

@@ -63,7 +63,7 @@ async def main():
         # phone
         vp = await login(br, "vice", 390, 844)
         await vp.goto(B + "/app/evaluation?tab=monthly"); await vp.wait_for_timeout(3000)
-        await vp.get_by_role("button", name="ا��قائمة").click(); await vp.wait_for_timeout(600)
+        await vp.get_by_role("button", name="القائمة").click(); await vp.wait_for_timeout(600)
         check("11 phone menu matches the grant", await vp.get_by_role("link", name="التقييم الشهري").is_visible() and await vp.get_by_role("link", name="تقييمات أولياء الأمور").count() == 0)
         await vp.screenshot(path=SH + "phone_menu.png")
         # revoke while the vice stays signed in

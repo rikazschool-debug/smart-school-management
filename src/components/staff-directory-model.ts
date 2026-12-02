@@ -24,7 +24,7 @@ function normalizedLabel(value: string | null) {
   return (value ?? "").split(/[|/]/)[0]?.trim().replace(/[\u064B-\u065F\u0670ـ]/g, "").replace(/[أإآ]/g, "ا").replace(/\s+/g, " ") ?? "";
 }
 
-const supportDepartments = new Set(["الخدمات المساندة", "خدمات مساندة", "الخدمات العامة", "خدمات عامة", "support", "support services"]);
+const supportDepartments = new Set(["الخدمات المساندة", "خدمات مساند��", "الخدمات العامة", "خدمات عامة", "support", "support services"]);
 const supportTitles = new Set(["دعم الخدمات المساندة", "عامل نظافة", "عاملة نظافة", "حارس امن", "حارسة امن", "حارس مدرسة", "حارسة مدرسة", "سائق حافلة", "سائق حافلة مدرسية", "فني صيانة", "فنية صيانة", "مستخدم", "مستخدمة"]);
 
 function staffCategory(row: StaffFields): StaffCategory {

@@ -3,7 +3,7 @@
 مولّدة آليًا من دليل الموارد الفعلي على قاعدة الاختبار بتاريخ 2026-11-25 (scripts/api-coverage-doc.ts). لا تُحرَّر يدويًا.
 
 - أقسام الصلاحيات المحصورة: 94 قسمًا فرعيًا ضمن 15 قسمًا رئيسيًا، إضافة إلى 4 أقسام خاصة بلوحة المالك.
-- الأقسام في الدليل: 101 — مغطاة 53 (منها جزئيًا 13)، مستبعدة بسبب موثق 48، غير مسجل�� 0.
+- الأقسام في الدليل: 101 — مغطاة 53 (منها جزئيًا 13)، مستبعدة بسبب موثق 48، غير مسجلة 0.
 - موارد API: 74 (المدارس 52، الإدارة المركزية 22).
 
 ## الموارد
@@ -71,7 +71,7 @@
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | العهد المالية (`custodies`) | `/api/public/v1/custodies` | قراءة | `id` `school_id` `ref` `holder_id` `purpose` ●`amount` `settle_due` `status` `updated_at` | finance | المسودات لا تظهر |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | الأسطول | الباصات (`buses`) | `/api/public/v1/buses` | قراءة | `id` `school_id` `code` `plate` `model` `capacity` `odometer` `op_status` `next_service_date` `next_service_km` `inspection_date` `license_expiry` `active` `updated_at` | operations |  |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | طلبات صيانة الباصات (`bus_maintenance`) | `/api/public/v1/bus_maintenance` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` `description` `priority` `category_id` `subcategory_id` `status` `bus_id` `odometer` `bus_location` `progress` `expected_done` ●`est_cost` ●`actual_cost` `submitted_at` `closed_at` `updated_at` | operations | الطلب الوارد ينتظر اعتماد مدير النظام ثم يُنشأ عبر مسار تقديم طلبات الصيانة |
-| الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | تصنيفات الصيانة (`maint_categories`) | `/api/public/v1/maint_categories` | قراءة | `id` `kind` `parent_id` `name` `is_other` `active` | operations | مشترك بين صيانة المباني والباصات |
+| الإدارة المركزية | النقل المدرسي وصيان�� المركبات | صيانة المركبات | تصنيفات الصيانة (`maint_categories`) | `/api/public/v1/maint_categories` | قراءة | `id` `kind` `parent_id` `name` `is_other` `active` | operations | مشترك بين صيانة المباني والباصات |
 | الإدارة المركزية | إدارة صيانة المباني | طلبات الصيانة | طلبات صيانة المباني (`building_maintenance`) | `/api/public/v1/building_maintenance` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` `description` `priority` `category_id` `subcategory_id` `status` `building` `floor` `place` `progress` `expected_done` ●`est_cost` ●`actual_cost` `submitted_at` `closed_at` `updated_at` | operations | الطلب الوارد ينتظر اعتماد مدير النظام ثم يُنشأ عبر مسار تقديم طلبات الصيانة |
 | الإدارة المركزية | الموارد البشرية | الموظفون | ملفات الموظفين (`hr_employees`) | `/api/public/v1/hr_employees` | قراءة | `id` `school_id` `employee_no` `full_name` `display_name` `job_title` `gender` `status` `hire_date` `end_date` ●`nationality` ●`birth_date` ●`phone` ●`email` ●`national_id` `updated_at` | hr | الرواتب والعقود والوثائق لا تُتاح |
 | الإدارة المركزية | الموارد البشرية | الموظفون | التكليفات الوظيفية (`hr_assignments`) | `/api/public/v1/hr_assignments` | قراءة | `id` `school_id` `employee_id` `job_title` `department` `start_date` `end_date` `is_primary` `updated_at` | hr |  |
@@ -126,7 +126,7 @@
 | الواجبات والاختبارات (`bt_homework`) | مغطى | الواجبات والاختبارات المنشورة |
 | الجدول المدرسي (`bt_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |
 | تقييمات أولياء الأمور (`ev_guardian`) | مغطى جزئيًا | متوسط تقييمات أولياء الأمور لكل مدرسة — محجوب: اسم المعلم ومعرّفه وأولياء الأمور والطلاب والتعليقات والإجابات لكل سؤال، وأي مدرسة لديها أقل من 5 تقييمات |
-| الفعاليات — الدورات (`evt_courses`) | مغطى | الأنشطة و��لف��اليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
+| الفعاليات — الدورات (`evt_courses`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | الفعاليات — الفعاليات العامة (`evt_general`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | رعاية الموهوبين (`gifted_care`) | مغطى جزئيًا | برامج رعاية الموهوبين — محجوب: الترشيحات والمشاركون والخطط والأعمال والملاحظات |
 | المشتريات والعهد المالية (`procurement`) | مغطى | طلبات المشتريات والعهد، فواتير المصروفات، العهد المالية |

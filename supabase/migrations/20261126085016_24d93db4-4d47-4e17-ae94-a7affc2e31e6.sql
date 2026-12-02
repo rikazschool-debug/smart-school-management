@@ -145,7 +145,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
 
  ('ds.admin_tasks','school','المدرسة','uuid',null,'adm_tasks.school_id','schools',null,'{group}'),
  ('ds.admin_tasks','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),
- ('ds.admin_tasks','department','القسم','uuid',null,'adm_tasks.department_id','departments',null,'{group}'),
+ ('ds.admin_tasks','department','��لقسم','uuid',null,'adm_tasks.department_id','departments',null,'{group}'),
  ('ds.admin_tasks','department_name','اسم القسم','text',null,'departments.name',null,null,'{}'),
  ('ds.admin_tasks','title','عنوان التكليف','text',null,'adm_tasks.title',null,null,'{}'),
  ('ds.admin_tasks','assigner','مُسنِد التكليف','uuid',null,'adm_tasks.assigner','staff',null,'{group}'),

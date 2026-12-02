@@ -2,7 +2,7 @@ CREATE FUNCTION private.exam_paper_grade(_hw uuid,_student uuid,_form text,_answ
 DECLARE h homework; p exam_papers; t homework_targets; qs jsonb; q jsonb; a jsonb; i integer; sc numeric:=0; complete boolean:=true; sid uuid; s homework_submissions; aid uuid; eff timestamptz;
 BEGIN
  SELECT * INTO h FROM homework WHERE id=_hw FOR UPDATE;
- IF h.id IS NULL OR h.kind IS DISTINCT FROM 'test' OR NOT is_course_teacher(h.course_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF h.id IS NULL OR h.kind IS DISTINCT FROM 'test' OR NOT is_course_teacher(h.course_id) THEN RAISE EXCEPTION 'غي�� مصرح' USING ERRCODE='42501'; END IF;
  IF h.status NOT IN ('published','closed') THEN RAISE EXCEPTION 'الاختبار غير منشور'; END IF;
  SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
  IF p.delivery NOT IN ('paper','bubble') THEN RAISE EXCEPTION 'هذا الاختبار إلكتروني'; END IF;

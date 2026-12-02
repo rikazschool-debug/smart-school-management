@@ -7,7 +7,7 @@ const en: Record<string, string> = {
   "أدخل قيمة العهدة بمبلغ أكبر من صفر": "Enter a custody amount greater than zero", "راجع الحقول المحددة بالأحمر": "Check the fields marked in red",
   "الحقول المعلّمة بنجمة مطلوبة": "Fields marked with a star are required", "مستدامة: تُعزَّز دوريًا · استثنائية: لغرض محدد": "Sustainable: topped up regularly · Exceptional: for one purpose",
   "اكتب الغرض من العهدة": "Enter the purpose of the custody", "حدّد موعد التسوية": "Set the settlement date", "موعد التسوية يجب ألا يسبق اليوم": "The settlement date cannot be before today",
-  "المسؤول عن العهدة": "Custody holder", "التسوية والفروع المستفيدة": "Settlement and benefiting branches", "أول تسوية": "First settlement", "طريقة التسوية": "Settlement method",
+  "المسؤول ع�� العهدة": "Custody holder", "التسوية والفروع المستفيدة": "Settlement and benefiting branches", "أول تسوية": "First settlement", "طريقة التسوية": "Settlement method",
   "عدد الأيام": "Number of days", "قيمة العهدة": "Custody amount", "اختر نوع الطلب": "Choose the request type", "اختر الجهة": "Choose the party", "أدخل مبلغ البند": "Enter the line amount",
   "بيانات الطلب": "Request details", "بنود الطلب": "Request lines", "بند": "line(s)", "بند بمبلغ": "line(s) with an amount", "من": "of", "مصدر الصرف": "Paid from",
   "المورد والفاتورة": "Supplier and invoice", "الرقم الضريبي يظهر تلقائيًا بجوار المورد المختار": "The VAT number appears automatically beside the chosen supplier", "المبالغ": "Amounts",

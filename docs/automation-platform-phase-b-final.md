@@ -38,7 +38,7 @@
 
 ## 4. مراجعة الأحداث القائمة
 - الأحداث الـ29 المربوطة لم تتغير؛ تُستعلم بالمحرك نفسه (اختبار المرحلة B: «generic query also works on the existing overdue-task event»).
-- الأحداث الخمسة بلا قوائم (`api.key.expiring`, `api.webhook.failed`, `evt.capacity.full`, `evt.registration.closed`, `hr.leave.pending_long`) لا تحتاج قوائم إضافية الآن: حقولها أرقام/أيام/حالات ثابتة؛ ويمكن استخدام المصادر الجديدة `ds.api.events` و`ds.api.hr_leaves` لنفس الأغراض مع قو��ئم المدارس والحالات.
+- الأحداث الخمسة بلا قوائم (`api.key.expiring`, `api.webhook.failed`, `evt.capacity.full`, `evt.registration.closed`, `hr.leave.pending_long`) لا تحتاج قوائم إضافية الآن: حقولها أرقام/أيام/حالات ثابتة؛ ويمكن استخدام المصادر الجديدة `ds.api.events` و`ds.api.hr_leaves` لنفس الأغراض مع قوائم المدارس والحالات.
 - الأحداث المغطاة بمهام قائمة تبقى «محجوبة» ولم تُعطّل أي مهمة قائمة.
 
 ## 5. الاختبارات (بعد آخر تغيير)
@@ -142,7 +142,7 @@
 | 66 | `api:stages` المراحل | الشؤون التعليمية / الإعداد الأكاديمي | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | 67 | `api:students` بيانات الطلاب | الطلاب والقبول / الطلاب وأولياء الأمور | مربوط ومختَبَر | ds.api.students | people | 11 | birth_date، national_id، email، csmart_no |  |
 | 68 | `api:subjects` المواد الدراسية | الشؤون التعليمية / الأقسام والمواد | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
-| 69 | `api:substitutions` حصص الانتظار | الشؤون التعليمية / الجدول المدرسي | مربوط ومختَبَر | ds.api.substitutions | school_schedule | 9 | — |  |
+| 69 | `api:substitutions` حصص الانتظار | الشؤون التعليمية / الجدول المدرسي | مر��وط ومختَبَر | ds.api.substitutions | school_schedule | 9 | — |  |
 | 70 | `api:support_tickets` تذاكر الدعم | الدعم الفني والمساعدة / التذاكر | مربوط ومختَبَر | ds.api.support_tickets | support | 20 | body |  |
 | 71 | `api:teacher_assignments` إسناد المعلمين | الشؤون التعليمية / المقررات والإسناد | مربوط ومختَبَر | ds.api.teacher_assignments | course_assignments | 11 | — |  |
 | 72 | `api:terms` الفصول الدراسية | الشؤون التعليمية / الإعداد الأكاديمي | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |

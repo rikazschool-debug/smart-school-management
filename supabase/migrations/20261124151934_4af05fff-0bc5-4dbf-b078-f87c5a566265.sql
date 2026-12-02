@@ -34,7 +34,7 @@ create or replace function public.sf_transfer_files(_student uuid) returns jsonb
 declare sc uuid;
 begin
  select school_id into sc from students where id=_student;
- if sc is null then raise exception 'ال��الب غير موجود'; end if;
+ if sc is null then raise exception 'الطالب غير موجود'; end if;
  perform _sf_guard(sc,'view');
  return coalesce((select jsonb_agg(jsonb_build_object('id',f.id,'collection_id',f.source_id,'name',f.name,'mime',f.mime_type,'path',f.storage_path,'created_at',f.created_at) order by f.created_at)
   from files f join sf_collections c on c.id=f.source_id where f.source_type='sf_transfer' and c.student_id=_student and f.school_id=c.school_id and private._sf_transfer_file_ok(f.id)),'[]'::jsonb);

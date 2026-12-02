@@ -117,7 +117,7 @@ create or replace function public.decide_late_joiner(_hw uuid, _student uuid, _a
 declare h record; t record; begin
   select * into h from homework where id=_hw;
   if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
-  if h.status not in ('published','scheduled') then raise exception 'الواجب مغلق أو مؤرشف؛ لا ��ُلحق به طلاب'; end if;
+  if h.status not in ('published','scheduled') then raise exception 'الواجب مغلق أو مؤرشف؛ لا يُلحق به طلاب'; end if;
   select * into t from homework_targets where homework_id=_hw and student_id=_student for update;
   if t is null or t.join_status is distinct from 'pending' then raise exception 'لا يوجد طلب إلحاق معلق لهذا الطالب'; end if;
   if not exists(select 1 from enrollments e where e.student_id=_student and e.section_id=h.section_id and e.year_id=h.year_id and e.status='active') then raise exception 'الطالب لم يعد مسكنًا في هذه الشعبة'; end if;
@@ -127,7 +127,7 @@ declare h record; t record; begin
   end if;
   if _due is null or _due <= now() then raise exception 'حدد موعدًا مستقبليًا للطالب المنضم'; end if;
   update homework_targets set removed_at=null, removed_reason=null, join_status='added',
-    extended_due=case when _due <> h.due_at then _due end, extend_reason=case when _due <> h.due_at then 'موعد طالب منضم بعد النشر' end
+    extended_due=case when _due <> h.due_at then _due end, extend_reason=case when _due <> h.due_at then 'موعد طالب منضم بع�� النشر' end
   where homework_id=_hw and student_id=_student;
   perform _hw_event(_hw, _student, 'late_join_added', jsonb_build_object('due', _due));
   if h.status='published' then perform _hw_notify(_hw, _student, 'homework', 'واجب جديد: ' || h.title, 'موعدك: ' || to_char(_due at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'join:' || _hw || ':' || _student); end if;

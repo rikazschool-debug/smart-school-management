@@ -57,7 +57,7 @@ export function ListTools({ s, placeholder, count, exp }: {
           {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       ))}
-      {s.active && <Button size="sm" variant="ghost" onClick={() => { s.setQ(""); s.setVals({}); }}><X className="size-4" />{tl("مسح الفلاتر")}</Button>}
+      {s.active && <Button size="sm" variant="ghost" onClick={() => { s.setQ(""); s.setVals({}); }}><X className="size-4" />{tl("مسح الفل��تر")}</Button>}
       <span className="text-xs text-muted-foreground">{count} {tl("نتيجة")}</span>
       {exp && <>
         <Button size="sm" variant="outline" disabled={busy} onClick={() => run("xlsx")}><Download className="size-4" />Excel</Button>

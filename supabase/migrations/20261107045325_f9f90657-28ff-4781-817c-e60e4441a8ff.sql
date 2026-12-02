@@ -96,7 +96,7 @@ declare q text := nullif(trim(coalesce(_q,'')),''); begin
         and (_status is null or _od_status(c.ends_on)=_status)
         and (q is null or c.name ilike '%'||q||'%' or c.service ilike '%'||q||'%' or coalesce(c.contact_name,'') ilike '%'||q||'%')), '[]'::jsonb);
   end if;
-  raise exception 'نوع غير معروف';
+  raise exception 'نوع غير ��عروف';
 end $$;
 
 create or replace function public.od_draft_file(_org uuid, _school uuid, _name text, _mime text, _size bigint)

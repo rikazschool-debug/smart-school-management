@@ -41,7 +41,7 @@
 | rikaz-file-cleanup | `7 * * * *` | `run_file_cleanup()` | 38 / 138 ms |
 | rikaz-cleanup-monitor | `37 * * * *` | `check_cleanup_health()` | 18 / 51 ms |
 | rikaz-pc-alerts | `20 * * * *` | `pc_alerts_tick()` (المشتريات) | 84 / 186 ms |
-| rikaz-sanad-alerts | `30 4 * * *` (07:30 الرياض) | `sanad_alerts_tick()` (غياب 3 أيام متتالية…) | 39 ms |
+| rikaz-sanad-alerts | `30 4 * * *` (07:30 الرياض) | `sanad_alerts_tick()` (غياب 3 أيام متتالي��…) | 39 ms |
 | rikaz-mt-alerts | `0 5 * * *` | `mt_alerts_tick()` (الصيانة) | **1,052 / 1,201 ms** |
 | rikaz-ad-alerts | `10 5 * * *` | `ad_alerts_tick()` (القبول) | 21 ms |
 | rikaz-hr-contract-alerts | `15 5 * * *` | `hr_contract_alerts_tick()` | 50 ms |

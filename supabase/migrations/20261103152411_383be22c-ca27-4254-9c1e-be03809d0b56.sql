@@ -85,7 +85,7 @@ begin
     v_school := r.school_id;
   else
     v_school := nullif(_d->>'school_id','')::uuid;
-    if school_org(v_school) is distinct from _org then raise exception 'الفرع خارج المؤسسة'; end if;
+    if school_org(v_school) is distinct from _org then raise exception 'الفرع خارج الم��سسة'; end if;
   end if;
   if not is_school_principal(v_school) or is_platform_admin() and not is_org_owner(_org) and not has_school_role(v_school, array['principal']::app_role[]) then
     raise exception 'طلب الاحتياج ينشئه مدير المدرسة لمدرسته' using errcode='42501'; end if;

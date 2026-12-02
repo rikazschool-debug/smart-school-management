@@ -16,7 +16,7 @@ const en: Record<string, string> = {
   "الرصيد قبل": "Balance before", "الرصيد قبل التعزيز": "Balance before top-up", "الرقم الضريبي": "VAT number", "الغرض": "Purpose", "الفروع": "Branches", "المالك": "Owner",
   "المبلغ": "Amount", "المبلغ المطلوب": "Requested amount", "المبلغ المعتمد": "Approved amount", "المعتمد": "Approved", "الملاحظات": "Notes",
   "الملف لا يحتوي صفوفًا": "The file has no rows", "المنفّذ": "Done by", "المورد": "Supplier",
-  "المورد مرتبط بعهدة أو فاتورة ولا يُحذف. إيقافه عن الاختيا�� مستقبلًا مع حفظ سجلاته؟": "This supplier is linked to a custody or invoice and cannot be deleted. Stop it from being selected while keeping its records?",
+  "المورد مرتبط بعهدة أو فاتورة ولا يُحذف. إيقافه عن الاختيار مستقبلًا مع حفظ سجلاته؟": "This supplier is linked to a custody or invoice and cannot be deleted. Stop it from being selected while keeping its records?",
   "الموردون": "Suppliers", "النشاط": "Activity", "الوثائق والمستندات": "Documents", "بانتظار المراجعة والاعتماد": "Awaiting review and approval", "بعده": "After",
   "بنود محذوفة (مستبعدة من الإجمالي)": "Deleted lines (excluded from total)", "تاريخ الاستحقاق": "Due date", "تسجيل الدفع": "Record payment",
   "تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.": "Requests within your permissions appear here.", "تعديل البند": "Edit line", "تعديل العهدة": "Edit custody",

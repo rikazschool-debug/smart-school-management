@@ -114,7 +114,7 @@ try {
   const old = ((await ins.c.rpc("hr_in_members", { _org: org, _f: { policy: POL } })).data as any[]);
   check("old coverage ends day before renewal", old.every((m: any) => m.end_date === day(20)), old.map((m: any) => m.end_date));
   // ending
-  const M1n = nm.find((m: any) => m.employee === "موظفة أو��ى" && m.kind === "employee").id;
+  const M1n = nm.find((m: any) => m.employee === "موظفة أولى" && m.kind === "employee").id;
   check("end needs reason", has(await ins.c.rpc("hr_in_member_end", { _id: M1n, _date: day(30), _reason: "" }), "سبب"));
   const ended = (await ins.c.rpc("hr_in_member_end", { _id: M1n, _date: day(30), _reason: "انتهاء الخدمة" })).data; check("ending employee ends dependents too", ended === 2, ended);
   check("ended coverage cannot end again", has(await ins.c.rpc("hr_in_member_end", { _id: M1n, _date: day(31), _reason: "مرة أخرى" }), "منتهية"));

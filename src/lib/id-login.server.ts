@@ -41,7 +41,7 @@ async function portalOk(uid: string, portal: Portal) {
   return data === true;
 }
 const WRONG_PORTAL = {
-  guardian: "هذا الحساب ليس حساب ولي أمر. استخ��م بوابة «الإدارة والموظفون».",
+  guardian: "هذا الحساب ليس حساب ولي أمر. استخدم بوابة «الإدارة والموظفون».",
   staff: "هذا الحساب ليس حساب موظف. استخدم بوابة «ولي الأمر» أو «الطالب».",
 };
 
