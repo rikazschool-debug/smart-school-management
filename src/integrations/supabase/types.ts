@@ -20550,6 +20550,136 @@ export type Database = {
           },
         ]
       }
+      pr_events: {
+        Row: {
+          action: string
+          actor: string | null
+          at: string
+          data: Json | null
+          id: number
+          property_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          at?: string
+          data?: Json | null
+          id?: never
+          property_id: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          at?: string
+          data?: Json | null
+          id?: never
+          property_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pr_events_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "pr_properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pr_properties: {
+        Row: {
+          address: string | null
+          archived: boolean
+          area_m2: number | null
+          category: string
+          city: string | null
+          code: string
+          created_at: string
+          created_by: string | null
+          deed_no: string | null
+          district: string | null
+          id: string
+          name: string
+          notes: string | null
+          org_id: string
+          ptype: string
+          rent_amount: number | null
+          rent_period: string | null
+          rooms: number | null
+          school_id: string | null
+          status: string
+          tenant_name: string | null
+          tenant_phone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          archived?: boolean
+          area_m2?: number | null
+          category: string
+          city?: string | null
+          code: string
+          created_at?: string
+          created_by?: string | null
+          deed_no?: string | null
+          district?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          org_id: string
+          ptype: string
+          rent_amount?: number | null
+          rent_period?: string | null
+          rooms?: number | null
+          school_id?: string | null
+          status?: string
+          tenant_name?: string | null
+          tenant_phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          archived?: boolean
+          area_m2?: number | null
+          category?: string
+          city?: string | null
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          deed_no?: string | null
+          district?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          org_id?: string
+          ptype?: string
+          rent_amount?: number | null
+          rent_period?: string | null
+          rooms?: number | null
+          school_id?: string | null
+          status?: string
+          tenant_name?: string | null
+          tenant_phone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pr_properties_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pr_properties_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       presence_sessions: {
         Row: {
           ended_at: string | null
@@ -31566,6 +31696,7 @@ export type Database = {
         Returns: string
       }
       _pp_tags_manager: { Args: { _org: string }; Returns: boolean }
+      _pr_can_read: { Args: { _org: string }; Returns: boolean }
       _presence_online: { Args: { _uid: string }; Returns: boolean }
       _promo_next_grade: {
         Args: { _grade: string; _school: string }
@@ -36920,6 +37051,16 @@ export type Database = {
       pp_tag_set: {
         Args: { _id: string; _kind: string; _on: boolean; _tag: string }
         Returns: undefined
+      }
+      pr_archive: {
+        Args: { _archived: boolean; _id: string }
+        Returns: undefined
+      }
+      pr_history: { Args: { _id: string }; Returns: Json }
+      pr_list: { Args: { _org: string }; Returns: Json }
+      pr_save: {
+        Args: { _d: Json; _id: string; _org: string }
+        Returns: string
       }
       prepare_template_files: {
         Args: { _files: string[]; _new: string }
