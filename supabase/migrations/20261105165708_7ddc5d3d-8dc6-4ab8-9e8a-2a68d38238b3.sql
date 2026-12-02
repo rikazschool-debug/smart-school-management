@@ -133,7 +133,7 @@ begin
       where d.org_id=_org and _hr_at_ok(e.id,'view') and (sch is null or d.school_id=sch) and (fr is null or d.date >= fr) and (t is null or d.date <= t)
         and exists(select 1 from hr_att_punches p where p.employee_id=d.employee_id and p.source='device' and (p.at at time zone 'Asia/Riyadh')::date=d.date);
   when 'R13' then
-    cols := '["الموظف","النوع","من","إ��ى","الأيام","الحالة"]';
+    cols := '["الموظف","النوع","من","إلى","الأيام","الحالة"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,ty.name,r.start_date,r.end_date,r.days,r.status) order by r.start_date desc),'[]'), jsonb_build_object('days',coalesce(sum(r.days),0))
       into rows, tot from hr_leave_requests r join hr_employees e on e.id=r.employee_id join hr_leave_types ty on ty.id=r.type_id
       where r.org_id=_org and _hr_lv_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or r.status=st) and (fr is null or r.end_date >= fr) and (t is null or r.start_date <= t);

@@ -42,7 +42,7 @@ create or replace function private._sv5_act_missing(a sv5_actions) returns text[
 declare r text[]:='{}'; begin
  if length(trim(coalesce(a.evidence,'')))<10 then r:=array_append(r,'الدليل من النتيجة'::text); end if;
  if a.target_kind='sections' and cardinality(a.section_ids)=0 then r:=array_append(r,'الفصول المستهدفة'::text); end if;
- if a.target_kind='students' and cardinality(a.student_ids)=0 then r:=array_append(r,'الطلاب المستهدفون'::text); end if;
+ if a.target_kind='students' and cardinality(a.student_ids)=0 then r:=array_append(r,'الطلاب المستهدفو��'::text); end if;
  if length(trim(coalesce(a.goals,'')))<5 then r:=array_append(r,'الأهداف'::text); end if;
  if jsonb_array_length(a.indicators)=0 or exists(select 1 from jsonb_array_elements(a.indicators) i where coalesce(trim(i->>'label'),'')='' or coalesce(trim(i->>'baseline'),'')='' or coalesce(trim(i->>'target'),'')='') then r:=array_append(r,'المؤشرات مع خط الأساس والمستهدف'::text); end if;
  if a.due_on is null then r:=array_append(r,'الموعد'::text); end if;

@@ -38,7 +38,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('work_review','مراجعة عمل المعلم','ملاحظة المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
  '{"teacher":true,"create":["supervisor"],"approve":"none","sections":[
   {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ"}]},
-  {"title":"الملاحظة","fields":[{"key":"observation","label":"الملاحظة","type":"textarea","required":true},{"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},{"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},{"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}}]}]}',
+  {"title":"ال��لاحظة","fields":[{"key":"observation","label":"الملاحظة","type":"textarea","required":true},{"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},{"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},{"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}}]}]}',
  '{"create":"المشرف","review":"المشرف","approve":"لا يوجد اعتماد","view":"المعلم والمدير","export":"المشرف"}',
  'يبقى العمل الأصلي دون تغيير','ملاحظة مراجعة'),
 ('pd_need','الاحتياج التدريبي','توثيق احتياج مهني من مصدر موثّق','need',false,
@@ -61,7 +61,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يعتمد المدير برنامجًا أنشأه؛ الحضور يُسجَّل مرة واحدة في المصدر المشترك','برنامج معتمد'),
 ('program_eval','تقييم البرنامج التدريبي','رأي المشارك في البرنامج دون درجة إجمالية','program_eval',false,
  '{"create":["supervisor","principal","teacher"],"approve":"none","sections":[
-  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنام��","type":"text","required":true},{"key":"q1","label":"ارتباط المحتوى باحتياجي","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"قابلية التطبيق في الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q3","label":"كفاية الوقت","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
+  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"q1","label":"ارتباط المحتوى باحتياجي","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"قابلية التطبيق في الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q3","label":"كفاية الوقت","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
  '{"create":"المشاركون","approve":"لا يوجد","view":"المشرف والمدير"}',
  'لا ينتج رقمًا إجماليًا','آراء المشاركين'),
 ('trainer_eval','تقييم المدرب','رأي في أداء مقدم البرنامج منفصل عن تقييم البرنامج','trainer_eval',false,

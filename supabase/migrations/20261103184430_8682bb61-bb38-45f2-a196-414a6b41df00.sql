@@ -41,7 +41,7 @@ begin
   perform _pc_log(e.org_id, 'expense', _id, 'review_edit',
     jsonb_build_object('supplier', e.supplier, 'invoice_no', e.invoice_no, 'description', e.description, 'purchase_date', e.purchase_date, 'category_id', e.category_id, 'total', e.total),
     jsonb_build_object('supplier', after.supplier, 'invoice_no', after.invoice_no, 'description', after.description, 'purchase_date', after.purchase_date, 'category_id', after.category_id, 'total', after.total), btrim(_reason));
-  perform _pc_notify(e.created_by, e.school_id, 'عدّل المراجع فاتورتك', e.ref || ' — ' || btrim(_reason), 'pc-e-edit:' || _id || ':' || e.rev);
+  perform _pc_notify(e.created_by, e.school_id, 'عدّل ��لمراجع فاتورتك', e.ref || ' — ' || btrim(_reason), 'pc-e-edit:' || _id || ':' || e.rev);
 end $f$;
 REVOKE ALL ON FUNCTION public.pc_expense_review_edit(uuid,integer,jsonb,text) FROM public, anon;
 GRANT EXECUTE ON FUNCTION public.pc_expense_review_edit(uuid,integer,jsonb,text) TO authenticated, service_role;

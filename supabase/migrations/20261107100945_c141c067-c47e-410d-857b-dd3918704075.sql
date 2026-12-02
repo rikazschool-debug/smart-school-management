@@ -30,7 +30,7 @@ BEGIN
   SELECT csmart_no INTO o FROM students WHERE school_id = NEW.school_id AND id <> NEW.id AND _csmart_key(csmart_no) = _csmart_key(NEW.csmart_no) LIMIT 1;
   IF o IS NULL THEN RETURN NEW; END IF;
   IF _csmart_exact(o) = _csmart_exact(NEW.csmart_no) THEN
-    RAISE EXCEPTION 'رقم C‑Smart «%» مسجل لطال�� آخر في هذه المدرسة', NEW.csmart_no USING ERRCODE = '23505';
+    RAISE EXCEPTION 'رقم C‑Smart «%» مسجل لطالب آخر في هذه المدرسة', NEW.csmart_no USING ERRCODE = '23505';
   END IF;
   RAISE EXCEPTION 'تعارض: رقم C‑Smart «%» يختلف عن رقم طالب آخر «%» بحالة الحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart', NEW.csmart_no, o USING ERRCODE = '23505';
 END $$;

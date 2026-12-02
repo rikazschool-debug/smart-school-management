@@ -58,7 +58,7 @@ export const askSanad = createServerFn({ method: "POST" })
         totals: { this_year_discounts: sum(fees, "discount"), this_year_net: sum(fees, "net"), this_year_paid: sum(fees, "paid"), this_year_remaining: sum(fees, "remaining"), previous_due: prevDue, total_due: sum(fees, "remaining") + prevDue, credit_available: credit, overdue: [...fees, ...prev].filter((o) => o.overdue).reduce((a, o) => a + N(o.remaining), 0) },
         last_payment: last ? { date: last["paid_at"], amount: N(last["amount"]), method: METHOD[String(last["method"])] ?? last["method"] } : null,
         receipts: A(rc.data).slice(0, 8).map((r) => { const y = R(r), sn = R(y["snapshot"]); return { number: y["number"], date: sn["paid_at"], amount: N(sn["amount"]), status: y["status"] === "valid" ? "ساري" : "ملغى" }; }),
-        statement: "كشف الحساب التفصيلي متاح من صفحة الحساب المالي للطالب (طباعة/PDF)" };
+        statement: "كشف الحساب التفصيلي متاح ��ن صفحة الحساب المالي للطالب (طباعة/PDF)" };
     };
     const userQs = data.messages.filter((m) => m.role === "user").map((m) => m.text.replace(/[؟?!.,،]/g, " ")).reverse();
     const norm = (t: string) => t.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[٠-٩]/g, (c) => String("٠١٢٣٤٥٦٧٨٩".indexOf(c))).trim();
@@ -160,7 +160,7 @@ export const askSanad = createServerFn({ method: "POST" })
 - أجب فقط عن بيانات المستخدم الواردة في «السجلات المتاحة» أدناه، أو عن كيفية استخدام أقسام منصة ركاز.
 - لا تخترع أرقامًا أو أسماء. إن لم تكن المعلومة في السجلات قل: «لا تتوفر لديّ هذه المعلومة في سجلاتك».
 ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن بياناته وبيانات أبنائه الواردة في السجلات، وارفض أي سؤال عن طلاب آخرين أو المدرسة عمومًا أو أي موضوع آخر بعبارة: «أستطيع الإجابة فقط عن بياناتك وبيانات أبنائك».\n"}- placement فيه المرحلة (stage) والصف (grade) والشعبة (section) للطالب؛ إذا سُئلت عن مرحلة/صف طالب ذُكر سابقًا في المحادثة فأجب منها.
-- named_students فيه الحساب الكامل للطالب المذكور بالاسم من المصدر المالي لركاز: fees لكل بند (النوع، الفصل، تاريخ الاستحقاق due_date، قبل الخصم، الخصم، الصافي، المسدد، المتبقي، overdue = متأخر)، discounts (sibling_discount = خصم إخوة)، transport، previous_balances (أرصدة الأعوام السابقة: مد��ن على الطالب أو دائن له)، totals، last_payment (آخر عملية سداد)، receipts (سندات القبض).
+- named_students فيه الحساب الكامل للطالب المذكور بالاسم من المصدر المالي لركاز: fees لكل بند (النوع، الفصل، تاريخ الاستحقاق due_date، قبل الخصم، الخصم، الصافي، المسدد، المتبقي، overdue = متأخر)، discounts (sibling_discount = خصم إخوة)، transport، previous_balances (أرصدة الأعوام السابقة: مدين على الطالب أو دائن له)، totals، last_payment (آخر عملية سداد)، receipts (سندات القبض).
 - إذا سُئلت عن رسوم طالب فاعرض لكل بند: الأصل والخصم والصافي والمسدد والمتبقي، ثم الإجمالي من totals كما هو.
 - للأسرة: children حساب كل ابن، وfamily_total هو الإجمالي المجمع للأبناء؛ انقله كما هو ولا تجمع بنفسك.
 - العام الدراسي المعروض هو academic_year؛ اذكره في الإجابة. إن سُئلت عن عام غير موجود في available_years فقل إنه غير متاح.

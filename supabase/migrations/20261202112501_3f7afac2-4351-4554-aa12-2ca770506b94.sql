@@ -241,7 +241,7 @@ begin
   if not section_enabled(c.org_id, 'finance') or not _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null) or perm_scope(c.org_id, me, 'procurement', 'disburse') is null and not is_org_owner(c.org_id) then
     raise exception 'لا تملك صلاحية تعزيز العهدة' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك تعزيز عهدتك'; end if;
-  if c.status not in ('disbursed','settling') then raise exception 'التعزيز لعهدة مصرو��ة مفتوحة فقط'; end if;
+  if c.status not in ('disbursed','settling') then raise exception 'التعزيز لعهدة مصروفة مفتوحة فقط'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount, 2) then raise exception 'مبلغ التعزيز غير صالح'; end if;
   bal := _pc_bal(_id);
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, doc_date, note, actor, idem_key)

@@ -571,7 +571,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 ## School health (Nov 10 2026)
 - health section: nurse (labelled «المرشدة الصحية») full in branch, principal/vice view, owner all, others via tree. Guardian edits own entries only.
 
-- واتساب: مالك المجموعة يرى كل المحادثات ويربط الأكواد؛ «��حادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
+- واتساب: مالك المجموعة يرى كل المحادثات ويربط الأكواد؛ «محادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
 
 - واتساب — تحويل المحادثة: «تحويل داخل الفرع» (wa_inbox.transfer_branch) و«تحويل بين الفروع» (wa_inbox.transfer_org) يمنحهما مالك المجموعة؛ المالك يحوّل لأي فرع.
 - واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.

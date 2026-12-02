@@ -21,7 +21,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
     returning id into cid;
   insert into conversation_members(conversation_id, user_id, role, source, visible_from, added_by) values (cid, owner, 'owner', 'manual', '-infinity', auth.uid());
   foreach u in array coalesce(_moderators,'{}') loop
-    if not _eligible_staff(org, _school, u) then raise exception 'مستخدم خارج نطاق المجموعة'; end if;
+    if not _eligible_staff(org, _school, u) then raise exception 'مستخدم خا��ج نطاق المجموعة'; end if;
     perform _add_member(cid, u, 'moderator', 'manual', '-infinity');
   end loop;
   foreach u in array coalesce(_members,'{}') loop
@@ -30,7 +30,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
   end loop;
   perform sync_derived_group(cid);
   for u in select user_id from conversation_members where conversation_id=cid and user_id<>auth.uid() and left_at is null loop
-    perform _notify(u, _school, 'group', 'أُضفت إل�� مجموعة: ' || btrim(_title), null, _conv_link(cid), 'grp-add:' || cid || ':' || u);
+    perform _notify(u, _school, 'group', 'أُضفت إلى مجموعة: ' || btrim(_title), null, _conv_link(cid), 'grp-add:' || cid || ':' || u);
   end loop;
   perform _audit(org, _school, cid, null, 'group_create', jsonb_build_object('title', _title, 'mode', _membership_mode, 'members', (select count(*) from conversation_members where conversation_id=cid)));
   return cid;

@@ -59,7 +59,7 @@ export function YearsStagesTab({ org }: { org: string }) {
   };
   const remove = async (item: StructureItem) => {
     if (!canAdd || busy) return;
-    if (!(await ask(`إزالة ${item.kind === "stage" ? "المرحلة" : "الصف"} «${item.name}» من ${where()}؟ تُزال من هذه المدرسة و��ذا العام فقط، ولا يُحذف أي سجل. تُرفض الإزالة إذا كان العنصر مستخدمًا.`, { destructive: true, ok: "إزالة" }))) return;
+    if (!(await ask(`إزالة ${item.kind === "stage" ? "المرحلة" : "الصف"} «${item.name}» من ${where()}؟ تُزال من هذه المدرسة وهذا العام فقط، ولا يُحذف أي سجل. تُرفض الإزالة إذا كان العنصر مستخدمًا.`, { destructive: true, ok: "إزالة" }))) return;
     setBusy(true);
     try {
       const { error } = await db.rpc("school_year_structure_remove", { _school: school, _year: year, _kind: item.kind, _id: item.id });

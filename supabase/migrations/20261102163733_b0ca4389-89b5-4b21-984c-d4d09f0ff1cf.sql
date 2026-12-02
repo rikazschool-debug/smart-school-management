@@ -373,7 +373,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   body := btrim(coalesce(_d->>'body',''));
   if length(body) < 2 then raise exception 'اكتب نص القرار'; end if;
   who := (_d->>'assignee')::uuid;
-  if not _adm_staff(m.school_id, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي المدرسة'; end if;
+  if not _adm_staff(m.school_id, who) then raise exception 'مسؤول التنفيذ يجب أن يك��ن من موظفي المدرسة'; end if;
   due := (_d->>'due_date')::date;
   if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
   if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;

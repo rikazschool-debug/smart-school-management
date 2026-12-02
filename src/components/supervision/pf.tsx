@@ -68,7 +68,7 @@ function Candidates({ schools, onDone }: { schools: { id: string; name: string }
     {c.isLoading ? <LoadingState /> : c.error ? <ErrorState message={arabicError(c.error)} onRetry={() => c.refetch()} /> : !(c.data ?? []).length ? <p className="text-sm text-muted-foreground">{tr("ws19.pf.35")}</p> :
       pick ? <ProposeForm school={school} c={pick} onDone={(saved) => { setPick(null); if (saved) onDone(); }} /> :
       <ul className="grid gap-2 md:grid-cols-2">{(c.data ?? []).map((x) => <li key={x.kind + x.id} className="flex items-start justify-between gap-2 rounded border p-2 text-sm">
-        <div><b>{x.source.title}</b><p className="text-xs text-muted-foreground">{PF_SOURCE[x.kind]} · {x.source.detail} �� {x.source.date}{x.year ? ` · ${x.year}${x.term ? ` / ${x.term}` : ""}` : ""}</p></div>
+        <div><b>{x.source.title}</b><p className="text-xs text-muted-foreground">{PF_SOURCE[x.kind]} · {x.source.detail} · {x.source.date}{x.year ? ` · ${x.year}${x.term ? ` / ${x.term}` : ""}` : ""}</p></div>
         <Button size="sm" variant="outline" onClick={() => setPick(x)}>{tr("ws19.pf.36")}</Button></li>)}</ul>}
   </section>;
 }

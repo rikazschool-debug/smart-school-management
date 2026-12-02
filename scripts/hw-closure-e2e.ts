@@ -61,7 +61,7 @@ try {
     await admin.from("memberships").insert({ user_id: u.id, org_id: A.org, school_id: A.S, role: r });
   await admin.from("memberships").insert({ user_id: tB.id, org_id: B.org, school_id: B.S, role: "teacher" });
 
-  const base = { course_id: A.course.id, title: "اختبار الح��كة", instructions: "أجب", submission_types: ["text", "paper"], due_at: iso(600), max_score: 10, criteria: [], allow_resubmit: false, max_attempts: 1, audience: "all", late_policy: "none" };
+  const base = { course_id: A.course.id, title: "اختبار الحركة", instructions: "أجب", submission_types: ["text", "paper"], due_at: iso(600), max_score: 10, criteria: [], allow_resubmit: false, max_attempts: 1, audience: "all", late_policy: "none" };
   const hw = (await t1.c.rpc("save_homework", { _id: null, _d: base })).data as string;
   await t1.c.rpc("publish_homework", { _id: hw });
   // Tests now need questions/forms before publishing (approved exam flow), so the test row for the kind checks is built

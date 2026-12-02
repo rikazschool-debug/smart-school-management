@@ -275,7 +275,7 @@ function OpsStep({ kind, data, set, r, ev, org, schools, steps }: { kind: NodeKi
   if (kind === "hr_letter") return (
     <div className="space-y-3">
       {key}
-      <Field l={tr("au.d_props.63")}><select className={selectCls("w-full")} value={String(data["template"] ?? "")} onChange={(e) => set({ ...data, template: e.target.value })}><option value="">—</option>{(tpls.data ?? []).map((t: Any) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
+      <Field l={tr("au.d_props.63")}><select className={selectCls("w-full")} value={String(data["template"] ?? "")} onChange={(e) => set({ ...data, template: e.target.value })}><option value="">���</option>{(tpls.data ?? []).map((t: Any) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
       {txt("purpose", tr("au.d_props.64"), 300)}
       <Field l={tr("au.d_props.65")}><input className={inp} maxLength={200} value={String(data["addressee"] ?? "")} onChange={(e) => set({ ...data, addressee: e.target.value })} /></Field>
       {nested("on_fail", tr("au.d_props.62"))}

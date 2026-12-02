@@ -220,7 +220,7 @@ declare e hr_employees; old jsonb; nid text := nullif(regexp_replace(coalesce(_p
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
-  if nullif(btrim(coalesce(_p->>'full_name','')),'') is null then raise exception 'الاسم مطلوب'; end if;
+  if nullif(btrim(coalesce(_p->>'full_name','')),'') is null then raise exception 'ا��اسم مطلوب'; end if;
   if nid is not null and nid !~ '^[0-9]{5,20}$' then raise exception 'رقم الهوية يقبل أرقامًا فقط (5–20 خانة)'; end if;
   if st not in ('active','suspended','ended') then raise exception 'حالة غير صحيحة'; end if;
   if st='ended' and nullif(_p->>'end_date','') is null then raise exception 'تاريخ انتهاء الخدمة مطلوب'; end if;
@@ -292,7 +292,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_employee;
   if not found or not _hr_emp_ok(e.id,'edit') and not _hr_org_ok(e.org_id,'edit') then raise exception 'غير موجود أو غير مصرح'; end if;
-  if e.user_id = auth.uid() and not is_org_owner(e.org_id) then raise exception 'لا يعدّل الم��ظف تعييناته بنفسه'; end if;
+  if e.user_id = auth.uid() and not is_org_owner(e.org_id) then raise exception 'لا يعدّل الموظف تعييناته بنفسه'; end if;
   if sch is null or sd is null then raise exception 'المدرسة وتاريخ البداية مطلوبان'; end if;
   if school_org(sch) is distinct from e.org_id then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
   if not (_hr_org_ok(e.org_id,'edit') or _hr_school_ok(sch,'edit')) then raise exception 'غير مصرح بالتعيين في هذه المدرسة'; end if;

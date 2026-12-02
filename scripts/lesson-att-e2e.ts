@@ -110,7 +110,7 @@ async function main() {
   ok("17 correction with reason saved", !cr.error, cr.error?.message);
   d = (await t1.c.rpc("la_get", { _id: id })).data as any;
   const ev = d.events.find((e: any) => e.action === "correct");
-  ok("18 correction logged with from/to and reason", !!ev && ev.reason === "قدّم عذرًا طبيًا" && ev.changes[0].from === "absent" && ev.changes[0].to === "excused");
+  ok("18 correction logged with from/to and reason", !!ev && ev.reason === "قدّ�� عذرًا طبيًا" && ev.changes[0].from === "absent" && ev.changes[0].to === "excused");
   const dir = await t1.c.from("lesson_attendance_marks").update({ status: "present" }).eq("session_id", id).select();
   ok("19 no direct table writes", !!dir.error || (dir.data ?? []).length === 0);
   const dd = await admin.from("attendance_days").select("student_id,status,source,class_session_id").eq("school_id", S).eq("date", today);

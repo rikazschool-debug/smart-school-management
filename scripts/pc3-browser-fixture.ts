@@ -39,7 +39,7 @@ await admin.from("memberships").insert(["officer", "approver", "disburser", "acc
 const roles = (await o.rpc("perm_roles_list", { _org: org })).data as any[];
 const R = (n: string) => roles.find((r) => r.name === n).id;
 const asg = (u: string, r: string, s: string[] | null) => o.rpc("perm_assign", { _org: org, _user: users[u]!.id, _role: R(r), _assign: true, _school_ids: s, _limit: null, _reason: "تجربة" });
-await asg("officer", "مسؤول مشتريات", null); await asg("approver", "معتمد مالي", [A]); await asg("disburser", "منفذ صرف", [A]); await asg("accountant", "محاسب", null);
+await asg("officer", "مسؤول مشتريات", null); await asg("approver", "معتمد مالي", [A]); await asg("disburser", "منفذ ��رف", [A]); await asg("accountant", "محاسب", null);
 const sup = (await o.rpc("pc_supplier_save", { _org: org, _id: null, _d: { name: "مؤسسة النور للقرطاسية", vat_no: "300123456700003", activity: "قرطاسية", phone1: "0551234567" }, _rev: 0 })).data as any;
 const off = users.officer!.c, apr = users.approver!.c, dis = users.disburser!.c;
 const due = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10), today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);

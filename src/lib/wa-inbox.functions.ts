@@ -61,7 +61,7 @@ export const waSync = createServerFn({ method: "POST" })
             _msgs: [],
           } as never,
         );
-        if (r.error) throw new Error("تعذّر الحفظ");
+        if (r.error) throw new Error("تعذ��ر الحفظ");
       }
       // Historical event recovery is a separate reviewed operation, never an effect of opening this tab.
       return { conversations: list.length };
@@ -535,7 +535,7 @@ export const waRunBot = createServerFn({ method: "POST" })
       // v3 POST chatbots/start answers 6002 «Start Chatbot Failed» for every bot on this account; the legacy v1 route
       // (query params whatsappNumber + chatbotId) is the one that starts it (verified on the test chat, Nov 11 2026).
       const res = await wati(`/${tenant()}/api/v1/chatbots/start?whatsappNumber=${encodeURIComponent(job.wa_id)}&chatbotId=${encodeURIComponent(data.bot)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-      if (res["result"] === true) status = "accepted"; else { status = "failed"; err = "رفض WATI تشغيل البوت"; }
+      if (res["result"] === true) status = "accepted"; else { status = "failed"; err = "رفض WATI ��شغيل البوت"; }
     } catch (e) {
       const m = e instanceof Error ? e.message : "network";
       if (/^WATI 4\d\d/.test(m)) { status = "failed"; err = m.slice(0, 200); } else { status = "unknown"; err = m.slice(0, 160); }
