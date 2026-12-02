@@ -295,7 +295,7 @@ begin
   sd := (v.data->>'start_date')::date; ed := nullif(v.data->>'end_date','')::date;
   if exists(select 1 from hr_contracts o where o.employee_id=c.employee_id and o.id<>c.id and o.status in ('pending','active')
       and daterange(o.start_date, coalesce(least(o.end_date,o.ended_on), 'infinity'::date),'[]') && daterange(sd, coalesce(ed,'infinity'::date),'[]')) then
-    raise exception 'يوجد عقد آخر ساري أو بانتظار الإق��ار في الفترة نفسها'; end if;
+    raise exception 'يوجد عقد آخر ساري أو بانتظار الإقرار في الفترة نفسها'; end if;
   update hr_contract_versions set status='issued', issued_by=auth.uid(), issued_at=now() where id=v.id;
   if c.in_force is null then update hr_contracts set status='pending' where id=c.id; end if;
   perform _hr_log(c.org_id,'contract',c.id,'issue',null,jsonb_build_object('version',v.version,'self_owner',v.created_by=auth.uid()),_reason);
@@ -356,7 +356,7 @@ language plpgsql security definer set search_path=public as $$
 declare c hr_contracts;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;
+  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر ال��بب'; end if;
   select * into c from hr_contracts where id=_id for update;
   if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   if exists(select 1 from hr_employees where id=c.employee_id and user_id=auth.uid()) then raise exception 'غير مصرح'; end if;

@@ -57,7 +57,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضور والساعات يُشغَّل في المرحلة الرابعة','program',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"البرنامج","fields":[{"key":"title","label":"عنوان البرنامج","type":"text","required":true},{"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم"]},{"key":"starts","label":"التاريخ","type":"date","required":true},{"key":"hours","label":"الساعات المخططة","type":"number","required":true},{"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},{"key":"trainer","label":"المدرب أو المقدم","type":"text"}]}]}',
- '{"create":"المشرف أو المدير","approve":"المدير، أو المالك أو مفوّض مستقل إن كان الكاتب هو المدير","view":"الحضور والموارد البشرية (المرحلة 4)","export":"المدير"}',
+ '{"create":"المشرف أو المدير","approve":"المدير، أو المالك أ�� مفوّض مستقل إن كان الكاتب هو المدير","view":"الحضور والموارد البشرية (المرحلة 4)","export":"المدير"}',
  'لا يعتمد المدير برنامجًا أنشأه؛ الحضور يُسجَّل مرة واحدة في المصدر المشترك','برنامج معتمد'),
 ('program_eval','تقييم البرنامج التدريبي','رأي المشارك في البرنامج دون درجة إجمالية','program_eval',false,
  '{"create":["supervisor","principal","teacher"],"approve":"none","sections":[

@@ -168,7 +168,7 @@ function FamilyReceipts({ kids, single = false }: { kids: Fin[]; single?: boolea
         {rows.map((r) => { const sn = r["snapshot"] as Row; const items = (sn["allocations"] as Row[] | undefined) ?? [];
           return <tr key={String(r["id"])} className="border-t"><td className="p-2 font-mono">{String(r["number"])}</td><td className="p-2">{String((sn["student"] as Row | undefined)?.["name"] ?? "")}</td>
             <td className="p-2">{sn["paid_at"] ? fmtDateShort(String(sn["paid_at"])) : "—"}</td>
-            <td className="p-2">{items.map((i) => `${KIND_LABEL[String(i["kind"])] ?? ""} ${i["term"] ? TERM_LABEL(Number(i["term"])) : ""}`).join(tx("sf.011")) || "��"}</td>
+            <td className="p-2">{items.map((i) => `${KIND_LABEL[String(i["kind"])] ?? ""} ${i["term"] ? TERM_LABEL(Number(i["term"])) : ""}`).join(tx("sf.011")) || "—"}</td>
             <td className="p-2">{money(sn["amount"])}</td><td className="p-2">{METHOD_LABEL[String(sn["method"])] ?? "—"}</td>
             <td className="p-2">{r["status"] === "cancelled" ? tx("sf.090") : tx("sf.091")}</td><td className="p-2"><ReceiptButtons r={r} /></td></tr>; })}
       </tbody></table></div>}

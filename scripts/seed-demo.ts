@@ -52,7 +52,7 @@ void asg;
 
 const stu = await ins("students", { full_name: "سارة محمد", national_id: "1100000001", email: "demo-student@rikaz.demo", user_id: ids["student"], gender: "female" });
 const stu2 = await ins("students", { full_name: "ريم عبدالله", national_id: "1100000002", gender: "female" });
-await ins("students", { full_name: "نو��ة سعد", national_id: "1100000003", gender: "female" });
+await ins("students", { full_name: "نورة سعد", national_id: "1100000003", gender: "female" });
 const g = await ins("guardians", { full_name: "محمد الأحمد", phone: "0500000000", email: "demo-guardian@rikaz.demo", user_id: ids["guardian"] });
 await ins("student_guardians", { student_id: stu.id, guardian_id: g.id, relationship: "father", can_follow: true, can_pickup: true, verified: true, verified_by: ids["student_affairs"], verified_at: new Date().toISOString() });
 await ins("enrollments", { student_id: stu.id, section_id: secA.id, year_id: year.id });

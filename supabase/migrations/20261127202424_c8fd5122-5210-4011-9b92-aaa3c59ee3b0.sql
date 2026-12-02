@@ -38,7 +38,7 @@ declare p jsonb; s text := _def::text; k text; v numeric; begin
     k := p->>'key';
     begin v := coalesce(nullif(_vals->>k,''), p->>'default')::numeric; exception when others then raise exception 'قيمة غير صالحة: %', p->>'label'; end;
     if v is null or v < (p->>'min')::numeric or v > (p->>'max')::numeric then
-      raise exception 'القيمة «%» ��جب أن تكون بين % و%', p->>'label', p->>'min', p->>'max'; end if;
+      raise exception 'القيمة «%» يجب أن تكون بين % و%', p->>'label', p->>'min', p->>'max'; end if;
     if p->>'type' in ('days','days_n') and v <> trunc(v) then raise exception 'القيمة «%» يجب أن تكون عددًا صحيحًا', p->>'label'; end if;
     s := replace(s, '"$p:'||k||'"', v::text);
     s := replace(s, '"$m:'||k||'"', (v*1440)::bigint::text);

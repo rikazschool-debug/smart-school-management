@@ -278,7 +278,7 @@ begin
   if exists(select 1 from unnest(_t) x where not exists(select 1 from teachers where id=x and school_id=_school)) then raise exception 'معلم خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_s) x where not exists(select 1 from subjects where id=x and school_id=_school)) then raise exception 'تخصص أو مادة خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_c) x where not exists(select 1 from courses where id=x and school_id=_school)) then raise exception 'مقرر خارج نطاق الفرع'; end if;
-  if exists(select 1 from unnest(_c) x where not exists(select 1 from teacher_assignments ta where ta.course_id=x and ta.status='approved' and ta.teacher_id = any(_t))) then raise exception 'مقرر لا يدرّسه أي من المعلمين المختار��ن'; end if;
+  if exists(select 1 from unnest(_c) x where not exists(select 1 from teacher_assignments ta where ta.course_id=x and ta.status='approved' and ta.teacher_id = any(_t))) then raise exception 'مقرر لا يدرّسه أي من المعلمين المختارين'; end if;
   if _st is null or _en is null or _en<=_st then raise exception 'حدّد بداية ونهاية صحيحتين (النهاية بعد البداية)'; end if;
   if _en<=now() then raise exception 'نهاية الإسناد في الماضي'; end if;
   if length(_why)<3 then raise exception 'سبب الإسناد مطلوب'; end if;
@@ -551,7 +551,7 @@ end $$;
 
 create or replace function public.sv_rec_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'غير مصرح'; end if;
+  if auth.uid() is null then raise exception 'غير مصر��'; end if;
   return coalesce((select jsonb_agg(private._sv_rec_json(r) - 'data' order by r.updated_at desc) from sv_records r where r.org_id=_org and private._sv_can_read(r)),'[]');
 end $$;
 

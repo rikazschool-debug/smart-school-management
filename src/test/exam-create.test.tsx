@@ -53,7 +53,7 @@ it("keeps the scoped roster available after a search finds no students", async (
   await openTargeting();
   fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
   await screen.findByLabelText("تحديد طالب اختبار");
-  fireEvent.change(screen.getByLabelText("بحث في الطلاب"), { target: { value: "1010" } });
+  fireEvent.change(screen.getByLabelText("بحث ��ي الطلاب"), { target: { value: "1010" } });
   expect(screen.queryByLabelText("تحديد طالب اختبار")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "مسح البحث" }));
   expect(screen.getByLabelText("تحديد طالب اختبار")).toBeInTheDocument();

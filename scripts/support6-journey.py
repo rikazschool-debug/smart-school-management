@@ -23,7 +23,7 @@ async def main():
         d = await o.locator("#rp-dept option", has_text="الرياضيات").get_attribute("value"); await o.select_option("#rp-dept", d); await o.wait_for_timeout(2500)
         lst = o.get_by_label("المؤهلون")
         check("1 department lists its eligible people with role/department/branch", await lst.count() == 1 and "الرياضيات" in await lst.inner_text() and "مدرسة الرابعة" in await lst.inner_text())
-        await o.fill("#rp-who", "معلم الرا"); await o.wait_for_timeout(2500)
+        await o.fill("#rp-who", "��علم الرا"); await o.wait_for_timeout(2500)
         await o.get_by_label("المؤهلون").get_by_role("button").first.click()
         check("2 teacher picked by part of name", await o.get_by_role("button", name="إزالة المسؤول").count() == 1)
         await o.fill("#it-title", T); await o.fill("#it-body", "السبورة الذكية في فصل الرياضيات لا تعمل")

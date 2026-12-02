@@ -219,7 +219,7 @@ function Session({ id, onClose, staff }: { id: string; onClose: () => void; staf
         <>
           <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className="text-lg font-bold">{d.subject} ��� {d.section}</h3>
+              <h3 className="text-lg font-bold">{d.subject} — {d.section}</h3>
               <p className="text-sm text-muted-foreground">{d.period} · {d.date} · {d.teacher}</p>
               {d.exception_reason && <p className="text-xs text-destructive">{tr("w27.0444")} {d.exception_reason}</p>}
               <p className="mt-1 text-sm"><StatusBadge s={d.status} />{d.approved_at && <span className="ms-2 text-xs text-muted-foreground">{tr("w27.0445")} {d.approved_by ?? tr("w27.0050")} {new Date(d.approved_at).toLocaleTimeString(localeArSA(), { hour: "2-digit", minute: "2-digit" })}</span>}</p>
