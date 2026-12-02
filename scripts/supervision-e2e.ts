@@ -154,7 +154,7 @@ async function main() {
 
   // ---- 5. incomplete draft, submit refused with missing list ----
   const sub0 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev, _action: "submit", _text: null });
-  check("incomplete draft submit refused with missing fields", err(sub0, /حقول ناقصة: .*الموعد المجدول.*التغذ��ة الراجعة/), sub0.error);
+  check("incomplete draft submit refused with missing fields", err(sub0, /حقول ناقصة: .*الموعد المجدول.*التغذية الراجعة/), sub0.error);
   // the current support-visit template also requires an agreed focus, strengths, improvements and the observed evidence per rated practice
   const obsEv = "شاهد ملاحظ في الحصة";
   const full = { scheduled_at: iso(-3600), actual_at: iso(-3000), lesson: "الخلية", visit_kind: "مجدولة", focus: "استراتيجيات التدريس", strengths: "تفاعل الطلاب", improvements: "تنويع أسئلة التقويم", feedback: "تغذية راجعة وصفية", feedback_at: iso(-2000),

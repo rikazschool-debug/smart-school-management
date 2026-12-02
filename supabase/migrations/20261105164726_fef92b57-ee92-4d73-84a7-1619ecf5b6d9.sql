@@ -212,7 +212,7 @@ declare r hr_pf_reviews; e hr_employees;
 begin
   select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=r.employee_id;
-  if r.evaluator=auth.uid() or e.user_id=auth.uid() then raise exception 'يبت في الاعتراض غير المقيّم وغير ��لموظف'; end if;
+  if r.evaluator=auth.uid() or e.user_id=auth.uid() then raise exception 'يبت في الاعتراض غير المقيّم وغير الموظف'; end if;
   if r.status<>'objected' then raise exception 'لا يوجد اعتراض قائم'; end if;
   if length(btrim(coalesce(_note,''))) < 3 then raise exception 'اكتب نتيجة البت'; end if;
   if _amend and (_total is null or _total < 0 or _total > 100) then raise exception 'النتيجة المعدلة بين 0 و100'; end if;

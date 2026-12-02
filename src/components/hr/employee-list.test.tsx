@@ -4,7 +4,7 @@ import { cleanup } from "@testing-library/react";
 import { HrEmployeeList } from "./employee-list";
 
 afterEach(cleanup);
-const rows = [{ id: "employee-1", employee_no: "E001", full_name: "مو��ف اختبار", job_title: "إداري", status: "active", has_login: true }];
+const rows = [{ id: "employee-1", employee_no: "E001", full_name: "موظف اختبار", job_title: "إداري", status: "active", has_login: true }];
 
 describe("HR employee list interaction", () => {
   it("opens the selected employee file by its identifier", () => {

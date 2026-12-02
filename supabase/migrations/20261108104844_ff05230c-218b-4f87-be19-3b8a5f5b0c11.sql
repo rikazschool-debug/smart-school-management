@@ -261,7 +261,7 @@ declare i evt_items; eff jsonb; fields jsonb; ans jsonb; r jsonb; isnew boolean 
   if auth.uid() is null then raise exception 'سجّل الدخول أولًا' using errcode='42501'; end if;
   if isnew then
     sid := nullif(_p->>'school_id','')::uuid; k := _p->>'kind';
-    if k not in ('trip','general','course') then raise exception 'نوع الفعالي�� غير معروف'; end if;
+    if k not in ('trip','general','course') then raise exception 'نوع الفعالية غير معروف'; end if;
     if sid is null or not _evt_school_ok(sid, k, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
     eff := _evt_tpl_eff(sid, k);
     if (eff->>'version_id') is distinct from nullif(_p->>'tpl_version','') then

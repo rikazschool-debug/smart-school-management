@@ -13,7 +13,7 @@ begin
     from stages st where st.school_id=_school and st.available;
   if _branch is null then
     select case s.stage_type when 'primary' then 'المرحلة الابتدائية' when 'middle' then 'المرحلة المتوسطة'
-      when 'secondary' then 'ال��رحلة الثانوية' when 'kindergarten' then 'رياض الأطفال' end into _branch
+      when 'secondary' then 'المرحلة الثانوية' when 'kindergarten' then 'رياض الأطفال' end into _branch
       from schools s where s.id=_school;
   end if;
   return query

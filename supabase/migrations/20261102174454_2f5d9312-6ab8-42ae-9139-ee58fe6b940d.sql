@@ -204,7 +204,7 @@ end $$;
 create or replace function public.adm_meeting_cancel(_id uuid, _reason text, _rev int) returns int language plpgsql security definer set search_path=public as $$
 declare m adm_meetings; x record; begin
   select * into m from adm_meetings where id=_id for update;
-  if m.id is null or m.organizer <> auth.uid() then raise exception 'إلغاء الاجتماع لمنظمه فقط'; end if;
+  if m.id is null or m.organizer <> auth.uid() then raise exception 'إلغاء الاجتماع لم��ظمه فقط'; end if;
   if m.status = 'cancelled' then return m.rev; end if;
   if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status = 'held' or m.live_status <> 'idle' then raise exception 'لا يُلغى اجتماع منعقد أو بدأ بثه'; end if;

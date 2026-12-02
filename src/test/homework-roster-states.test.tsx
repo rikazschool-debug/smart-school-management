@@ -30,7 +30,7 @@ it("homework selection loads active students only after choosing the course and 
   const Entry = Route.options.component;
   if (!Entry) throw new Error("Missing creation screen");
   mount(<Entry />);
-  await screen.findByLabelText("المقرر وا��شعبة");
+  await screen.findByLabelText("المقرر والشعبة");
   fireEvent.change(screen.getByLabelText("المستهدفون"), { target: { value: "selected" } });
   expect(state.queries.mock.calls.filter(([table]) => table === "enrollments")).toHaveLength(0);
   fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });

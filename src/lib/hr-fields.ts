@@ -121,7 +121,7 @@ export function parseDate(v: unknown, allowHijri: boolean): DateRes {
     mm = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
     if (!mm) return { ok: false, err: "تاريخ غير واضح — اكتبه بصيغة يوم/شهر/سنة" };
     d = +mm[1]!; m = +mm[2]!; y = +mm[3]!;
-    if (m > 12 && d <= 12) return { ok: false, err: "تاريخ غي�� واضح (الشهر أكبر من 12) — صحّحه" };
+    if (m > 12 && d <= 12) return { ok: false, err: "تاريخ غير واضح (الشهر أكبر من 12) — صحّحه" };
   }
   const cal: Cal = forced ?? (y >= 1300 && y <= 1500 ? "hijri" : "gregorian");
   if (cal === "hijri") {

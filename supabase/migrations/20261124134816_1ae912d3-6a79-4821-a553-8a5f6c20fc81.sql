@@ -59,7 +59,7 @@ declare r record; d date:=_sf_today(); soon int:=0; late int:=0; begin
   end if;
  end loop;
  for r in select b.school_id,count(*) n from sf_obligations b join schools sc on sc.id=b.school_id where b.status='pending' and b.due_date=d-1 and sc.is_active and section_enabled(sc.org_id,'finance') and (_sf_balance(b.id)->>'remaining')::numeric>0 group by b.school_id loop
-  perform _sf_owners_notify(r.school_id,null,'مستحقات متأخرة',r.n||' مستحقًا تجاوز موعده أ��س. ��اجع «المستحقات والمتأخرات».','sf_late_sum:'||r.school_id||':'||d);
+  perform _sf_owners_notify(r.school_id,null,'مستحقات متأخرة',r.n||' مستحقًا تجاوز موعده أمس. راجع «المستحقات والمتأخرات».','sf_late_sum:'||r.school_id||':'||d);
  end loop;
  return jsonb_build_object('soon',soon,'late',late); end$$;
 

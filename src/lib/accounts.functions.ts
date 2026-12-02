@@ -275,7 +275,7 @@ type StaffInput = { orgId: string; existingUserId?: string | null; username?: st
 export const createStaffAccount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: StaffInput) => {
-    if (!UUID.test(d?.orgId ?? "")) throw new Error("مؤسسة غير ص��لح��");
+    if (!UUID.test(d?.orgId ?? "")) throw new Error("مؤسسة غير صالحة");
     if (!Array.isArray(d.schools) || !d.schools.length || !d.schools.every((x) => UUID.test(x))) throw new Error("اختر فرعًا واحدًا على الأقل");
     if (!Array.isArray(d.roles) || d.roles.length > 20 || !d.roles.every((r) => UUID.test(r.role_id))) throw new Error("أدوار غير صالحة");
     if (!d.reason?.trim()) throw new Error("السبب مطلوب");

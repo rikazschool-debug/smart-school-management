@@ -132,7 +132,7 @@ create or replace function public._task_target_ok(_school uuid, _user uuid) retu
 
 create or replace function public.adm_task_candidates(_school uuid) returns table(user_id uuid, full_name text, role app_role, department text, department_id uuid)
 language plpgsql stable security definer set search_path=public as $$ begin
-  if not has_school_role(_school, array['principal','vice_principal','supervisor']::app_role[]) then raise exception 'إنشاء التكليفات للمدير والوكيل والمشرف'; end if;
+  if not has_school_role(_school, array['principal','vice_principal','supervisor']::app_role[]) then raise exception '��نشاء التكليفات للمدير والوكيل والمشرف'; end if;
   return query select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'—'), m.role, d.name, coalesce(m.department_id, t.department_id)
     from memberships m left join profiles p on p.id=m.user_id
       left join teachers t on t.user_id=m.user_id and t.school_id=m.school_id
