@@ -141,7 +141,7 @@ export const shellEn: Dict = {
   "تواصل أسرة": "Family contact", "محادثة داخلية": "Internal chat", "مجموعة": "Group", "محادثة طالب": "Student chat", "لجنة": "Committee", "فريق عمل": "Work team", "مجموعة مخصصة": "Custom group",
   "مجموعة فصل (قديمة)": "Class group (legacy)", "مجموعة الشعبة": "Section group", "مجموعة مادة (مؤرشفة)": "Subject group (archived)", "عادي": "Normal", "مهم": "Important", "عاجل": "Urgent",
   "هـ": "AH", "م": "CE",
-  "يناير": "January", "فبراير": "February", "مارس": "March", "أ��ريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
+  "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
   "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
   "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",

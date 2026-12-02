@@ -377,7 +377,7 @@ begin
   if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if r.custody_id is not null then select * into c from pc_custodies where id=r.custody_id for update; end if;
   holder := coalesce(c.holder_id, r.created_by);
-  label := case r.kind when 'topup' then 'تعزيز' when 'settlement' then 'تسوية' when 'purchase' then 'شراء مسبق' when 'adjust' then 'معالجة فرق' else 'نقل عهدة' end;
+  label := case r.kind when 'topup' then 'تعزيز' when 'settlement' then 'تسوية' when 'purchase' then 'شراء مسبق' when 'adjust' then 'معا��جة فرق' else 'نقل عهدة' end;
   if _action = 'submit' then
     if r.status <> 'draft' or r.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if r.kind = 'settlement' then

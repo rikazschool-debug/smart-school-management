@@ -311,7 +311,7 @@ returns void language plpgsql security definer set search_path to 'public' as $$
 declare m record; begin
   select x.*, c.org_id from messages x join conversations c on c.id=x.conversation_id into m where x.id=_id;
   if m.id is null then raise exception 'غير مصرح'; end if;
-  if m.sender_id<>auth.uid() and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اكتب سبب حذف رسالة غيرك'; end if;
+  if m.sender_id<>auth.uid() and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اكتب س��ب حذف رسالة غيرك'; end if;
   perform delete_message(_id);
   perform _audit(m.org_id, m.school_id, m.conversation_id, null, 'message_delete_reason', jsonb_build_object('message', _id, 'reason', _reason));
 end $$;

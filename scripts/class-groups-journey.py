@@ -88,7 +88,7 @@ async def main():
         # 5. archived subject group → link to section group
         for w, h in [(1280, 1800), (390, 844)]:
             ctx, p = await open_as(b, "teacher1", w, h, f"/app/communication?tab=archive&c={F['old']}")
-            link = p.get_by_text("انتقلت المحا��ثة إلى مجموعة الشعبة")
+            link = p.get_by_text("انتقلت المحادثة إلى مجموعة الشعبة")
             try: await link.wait_for(timeout=15000); vis = True
             except Exception: vis = False
             if vis:

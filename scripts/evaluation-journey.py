@@ -65,7 +65,7 @@ async def main():
         check("13b monthly row shows score 4.00 / 5 and 80٪", "4.00 / 5" in vtxt and "80٪" in vtxt, vtxt)
         await p.screenshot(path=SH + "4_monthly.png")
         await p.get_by_role("row").filter(has_text="وكيل التجربة").get_by_role("button").click(); await p.wait_for_timeout(2000)
-        check("13c staff file shows process chart and 12-month trend", await p.get_by_text("كيف يجري التقييم الشهري").count() == 1 and await p.get_by_text("التقييم الشهري خلال آخر 12 شهر��ا").count() == 1 and await p.locator(".recharts-area").count() >= 1)
+        check("13c staff file shows process chart and 12-month trend", await p.get_by_text("كيف يجري التقييم الشهري").count() == 1 and await p.get_by_text("التقييم الشهري خلال آخر 12 شهرًا").count() == 1 and await p.locator(".recharts-area").count() >= 1)
         await p.screenshot(path=SH + "4b_staff_file.png")
         side = p.get_by_role("navigation", name="القائمة الرئيسية")
         check("13d principal side menu holds evaluation sub-sections", await side.get_by_role("link", name="تقييمات أولياء الأمور").count() == 1 and await side.get_by_role("link", name="التقييم الشهري").count() == 1 and await side.get_by_role("link", name="الزيارات الصفية").count() == 1)

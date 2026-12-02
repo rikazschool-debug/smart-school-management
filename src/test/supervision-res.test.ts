@@ -5,7 +5,7 @@ const ok = { summary: "نشرة قصيرة عن التعلم النشط", body: 
 describe("resource completeness (mirrors _sv5_res_missing)", () => {
   it("a file can replace body text", () => expect(resMissing(ok)).toEqual([]));
   it("no body and no file blocks submit", () => expect(resMissing({ ...ok, files: 0 })).toEqual(["المحتوى أو ملف مرفق"]));
-  it("the no-student-data confirmation is required", () => expect(resMissing({ ...ok, no_personal_data: false })).toEqual(["تأكيد خلو المورد من بيانات الطلاب والشواهد الشخص��ة"]));
+  it("the no-student-data confirmation is required", () => expect(resMissing({ ...ok, no_personal_data: false })).toEqual(["تأكيد خلو المورد من بيانات الطلاب والشواهد الشخصية"]));
   it("source and usage rights are required", () => expect(resMissing({ ...ok, source: "", usage_rights: "x" })).toEqual(["المصدر", "حقوق الاستخدام"]));
 });
 describe("wording and search", () => {

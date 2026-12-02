@@ -15,7 +15,7 @@ alter table public.au_settings add column if not exists consent_mode text not nu
 alter table public.au_settings drop constraint if exists au_settings_consent_mode_chk;
 alter table public.au_settings add constraint au_settings_consent_mode_chk check (consent_mode in ('registered_phone','explicit'));
 
-insert into public.au_trigger_types(code,label,available) values ('on_change','فور تغيّر السجلات (خلال دقيقة)',true) on conflict (code) do nothing;
+insert into public.au_trigger_types(code,label,available) values ('on_change','فور تغيّر السجلات (خلال دقي��ة)',true) on conflict (code) do nothing;
 
 insert into public.au_actions(code,label,enabled,side_effects,service,required,optional,risk,needs_human,retry,dedupe,readiness,note) values
  ('create_document','إنشاء مستند من قالب',true,'au_reports (مستند) + ملف PDF محفوظ','قالب نصي ضمن إصدار القاعدة المعتمد؛ الخطابات الرسمية عبر طلب خطاب الموارد البشرية فقط','{title,body,share}','{key,on_fail}','medium',false,null,'md5(job+step)','ready','لا يُصدر خطابًا رسميًا؛ الخطاب الرسمي يمر بالاعتماد البشري')
@@ -184,7 +184,7 @@ declare tp au_wa_templates; prm jsonb := '{}'; k text; v text; live boolean := c
   end loop;
   insert into au_msgs(org_id,school_id,rule_id,version,job_id,outbox_id,step,channel,user_id,recipient_code,template,params,preview,claim_key,status,detail)
   values (o.org_id, o.school_id, ru.id, j.version, j.id, o.id, coalesce(st->>'key', p), 'whatsapp', u, c, tp.name, prm, left(_au_wa_fill(tp.body, prm), 1500), _key,
-          case when live then 'queued' else 'simulated' end, case when live then null else 'محاكاة: ال��رسال الخارجي معطّل' end)
+          case when live then 'queued' else 'simulated' end, case when live then null else 'محاكاة: الإرسال الخارجي معطّل' end)
   on conflict (claim_key) do nothing;
 end $$;
 revoke all on function public._au_wa_enqueue(au_jobs, au_outbox, au_rules, jsonb, jsonb, text, text, uuid, text, au_settings) from public, anon, authenticated;
