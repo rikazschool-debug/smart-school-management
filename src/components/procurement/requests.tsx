@@ -114,7 +114,9 @@ export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone
   orgId: string; me: PcMe; kind?: string | undefined; custodyId?: string | undefined; initial?: Row; onDone: (id: string) => void; onCancel: () => void; newCustody: () => void;
 }) {
   const tt = useT();
-  const [kind, setKind] = useState<string>(initial?.kind ?? kind0 ?? "topup");
+  // custody money actions are the accountant's (disburse); the holder only files a settlement (server re-checks in pc_request_save)
+  const kinds = Object.keys(R_KIND).filter((k) => me.is_owner || (me.caps.disburse ? ["topup", "adjust", "transfer", "settlement"] : ["settlement"]).includes(k));
+  const [kind, setKind] = useState<string>(initial?.kind ?? (kind0 && kinds.includes(kind0) ? kind0 : kinds[0] ?? "settlement"));
   const [custody, setCustody] = useState<string>(initial?.custody_id ?? custodyId ?? "");
   const [amount, setAmount] = useState(initial?.amount != null ? String(initial.amount) : "");
   const [purpose, setPurpose] = useState(initial?.purpose ?? "");
@@ -168,7 +170,7 @@ export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone
         <FormSection title={tl("نوع الطلب")} cols={1}>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="outline" onClick={newCustody}>{tt("ws22.pc.requests.20")}</Button>
-            {Object.entries(R_KIND).map(([k, v]) => <Button key={k} size="sm" variant={kind === k ? "default" : "outline"} aria-pressed={kind === k} onClick={() => { setKind(k); setErr({}); }}>{v}</Button>)}
+            {Object.entries(R_KIND).filter(([k]) => kinds.includes(k)).map(([k, v]) => <Button key={k} size="sm" variant={kind === k ? "default" : "outline"} aria-pressed={kind === k} onClick={() => { setKind(k); setErr({}); }}>{v}</Button>)}
           </div>
         </FormSection>
       )}
@@ -338,9 +340,9 @@ export function CustodyOps({ c, me, newRequest, openRequest }: { c: Row; me: PcM
       {mode === "return" && (
         <ActionBox title={tt("ws22.pc.requests.66", { holder: c.holder, available: sar(c.bal.available) })}>
           <div className="grid gap-3 sm:grid-cols-3">
-            <div><Label>{tt("ws22.pc.archive.3")}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
-            <div><Label>{tt("ws22.pc.requests.67")}</Label><select className={selectCls()} value={method} onChange={(e) => setMethod(e.target.value)}>{Object.entries(METHOD).map(([x, v]) => <option key={x} value={x}>{v}</option>)}</select></div>
-            <div><Label>{tt("ws22.pc.custody.64")}</Label><Input value={reason} onChange={(e) => setReason(e.target.value)} /></div>
+            <div><Label>{tt("ws22.pc.archive.3")}</Label><Input aria-label={tt("ws22.pc.archive.3")} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
+            <div><Label>{tt("ws22.pc.requests.67")}</Label><select aria-label={tt("ws22.pc.requests.67")} className={selectCls()} value={method} onChange={(e) => setMethod(e.target.value)}>{Object.entries(METHOD).map(([x, v]) => <option key={x} value={x}>{v}</option>)}</select></div>
+            <div><Label>{tt("ws22.pc.custody.64")}</Label><Input aria-label={tt("ws22.pc.custody.64")} value={reason} onChange={(e) => setReason(e.target.value)} /></div>
           </div>
           <Uploader label={tt("ws22.pc.requests.68")} create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "custody", _id: c.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }} release={(id) => db.rpc("pc_file_remove", { _file: id })} onDone={inv} />
           {fs.length > 0 && <select className={selectCls()} value={file} onChange={(e) => setFile(e.target.value)} aria-label={tt("ws22.pc.requests.69")}><option value="">{tt("ws22.pc.requests.70")}</option>{fs.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</select>}
@@ -351,9 +353,9 @@ export function CustodyOps({ c, me, newRequest, openRequest }: { c: Row; me: PcM
         <ActionBox title={tt("ws22.pc.requests.73")}>
           {!k.carry_targets.length ? <p className="text-sm text-muted-foreground">{tt("ws22.pc.requests.74", { holder: c.holder })}</p> : <>
             <div className="grid gap-3 sm:grid-cols-3">
-              <div><Label>{tt("ws22.pc.requests.75")}</Label><select className={selectCls()} value={target} onChange={(e) => setTarget(e.target.value)}><option value="">{tt("ws22.pc.expensegrid.13")}</option>{(k.carry_targets as Row[]).map((t) => <option key={t.id} value={t.id}>{t.ref} · {t.purpose}</option>)}</select></div>
-              <div><Label>{tt("ws22.pc.requests.76", { available: sar(c.bal.available) })}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
-              <div><Label>{tt("ws22.pc.expense.57")}</Label><Input value={reason} onChange={(e) => setReason(e.target.value)} /></div>
+              <div><Label>{tt("ws22.pc.requests.75")}</Label><select aria-label={tt("ws22.pc.requests.75")} className={selectCls()} value={target} onChange={(e) => setTarget(e.target.value)}><option value="">{tt("ws22.pc.expensegrid.13")}</option>{(k.carry_targets as Row[]).map((t) => <option key={t.id} value={t.id}>{t.ref} · {t.purpose}</option>)}</select></div>
+              <div><Label>{tt("ws22.pc.requests.76", { available: sar(c.bal.available) })}</Label><Input aria-label={tl("مبلغ الترحيل")} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
+              <div><Label>{tt("ws22.pc.expense.57")}</Label><Input aria-label={tt("ws22.pc.expense.57")} value={reason} onChange={(e) => setReason(e.target.value)} /></div>
             </div>
             <Button disabled={!target || !Number(amount) || reason.trim().length < 3} onClick={async () => { if (await ask(tt("ws22.pc.requests.78", { amount: sar(amount) })) && (await run(db.rpc("pc_carry", { _from: c.id, _to: target, _amount: Number(amount), _reason: reason, _key: key }), tt("ws22.pc.requests.79")))) reset(); }}>{tt("ws22.pc.requests.77")}</Button>
           </>}

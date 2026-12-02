@@ -1565,3 +1565,4 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-02 custody roles
 - topup/adjust/transfer requests: accountant (disburse) only, not holder; holder: purchases + settlement. Server-checked; not browser-tested.
+- custody journey 2026-12-02: pc4-roles-journey 12/12 (purchases + invoice review via API).
