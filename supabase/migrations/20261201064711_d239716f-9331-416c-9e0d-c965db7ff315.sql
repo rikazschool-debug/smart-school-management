@@ -10,7 +10,7 @@ BEGIN
       SELECT to_jsonb(a) INTO parent FROM lesson_attendance a WHERE a.id=(r->>'session_id')::uuid;
       s := (parent->>'school_id')::uuid; d := (parent->>'date')::date;
       SELECT year_id INTO y FROM sections WHERE id=(parent->>'section_id')::uuid;
-      IF NOT year_writable(y) THEN RAISE EXCEPTION 'العام الدراسي مغلق: لديك صلاحية العرض فقط' USING ERRCODE='42501'; END IF;
+      IF NOT year_writable(y) THEN RAISE EXCEPTION 'العام الدراسي مغلق: لديك صلاحي�� العرض فقط' USING ERRCODE='42501'; END IF;
     ELSE
       s := (r->>'school_id')::uuid; d := (r->>'date')::date;
       IF TG_TABLE_NAME='lesson_attendance' THEN

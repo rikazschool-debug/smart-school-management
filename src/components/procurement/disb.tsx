@@ -51,7 +51,7 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className={sel} value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("— اختر —")}</option>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
         <Field label={tl("الجهة")}><select aria-label={tl("الجهة")} className={sel} value={target} onChange={(e) => setTarget(e.target.value)}><option value="">{tl("— اختر —")}</option><option value="branch">{tl("الفروع")}</option><option value="owner">{tl("المالك")}</option></select></Field>
-        {target === "branch" && <Field label={tl("الفرع")} className="sm:col-start-2"><select aria-label={tl("الفرع")} className={sel} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">{tl("— اختر ��لف��ع —")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
+        {target === "branch" && <Field label={tl("الفرع")} className="sm:col-start-2"><select aria-label={tl("الفرع")} className={sel} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">{tl("— اختر الفرع —")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
       </div>
       <div className="mt-4 space-y-3">
         {lines.map((l, i) => (

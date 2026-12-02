@@ -84,7 +84,7 @@ DECLARE r edu_records; fid uuid; cur boolean; BEGIN
  r:=private._edu_plan_lock(_id,ARRAY['active','review']);
  IF _mark NOT IN ('activity','mastery') OR _done IS NULL OR _goal IS NULL OR _goal<0 OR _goal>=jsonb_array_length(r.goals) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
  SELECT completed INTO cur FROM edu_followups WHERE record_id=_id AND goal_index=_goal AND mark=_mark ORDER BY created_at DESC LIMIT 1;
- IF coalesce(cur,false)=_done THEN RAISE EXCEPTION 'العلامة مسجلة بالفعل'; END IF;
+ IF coalesce(cur,false)=_done THEN RAISE EXCEPTION 'العل��مة مسجلة بالفعل'; END IF;
  IF NOT _done AND length(trim(coalesce(_note,'')))<3 THEN RAISE EXCEPTION 'اكتب سبب التراجع عن العلامة'; END IF;
  IF _mark='mastery' AND _done AND NOT EXISTS(SELECT 1 FROM edu_measures m WHERE m.record_id=_id AND m.goal_index=_goal) THEN RAISE EXCEPTION 'سجّل قياسًا لهذا الهدف قبل تأكيد الإتقان'; END IF;
  INSERT INTO edu_followups(record_id,goal_index,completed,note,mark) VALUES(_id,_goal,_done,

@@ -536,7 +536,7 @@ begin
   update hr_pay_runs set totals=jsonb_build_object('employees',n_inc,'gross',tg,'deductions',td,'net',tn,'currencies',to_jsonb(curs),
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded')),
-    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاي�� الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
+    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 

@@ -78,7 +78,7 @@ declare g gradebooks; pl grade_plans; r jsonb; it grade_plan_items; cur gradeboo
   errs jsonb := '[]'; ok jsonb := '[]'; changed int := 0; k int;
 begin
   select * into g from gradebooks where id=_gb for update;
-  if g.id is null then raise exception 'السجل غير موجود'; end if;
+  if g.id is null then raise exception 'السجل ��ير موجود'; end if;
   if not public._gb_teacher(g.course_id) then raise exception 'الرصد لمعلم المقرر بتكليف ساري فقط'; end if;
   if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معادًا؛ لا يمكن التعديل'; end if;
   if not public._gb_window(_gb, null) then raise exception 'الرصد غير متاح: فترة الرصد مغلقة أو خارج مواعيدها'; end if;

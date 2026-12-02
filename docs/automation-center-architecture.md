@@ -119,7 +119,7 @@
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
 - مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
-- مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات ��واجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
+- مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 
 ---
 
@@ -318,7 +318,7 @@
 
 - **الحدث:** `adm.task.overdue` — تكليف `adm_tasks` حالته new/in_progress/returned/blocked وتجاوز `due_date` حسب `school_today()`.
 - **الشروط المتاحة:** المدرسة، القسم، الأولوية، عدد أيام التأخير (≥ N).
-- **الإجراء الوحيد:** إشعار داخلي `_notify` لمُسنِد التكليف (`assigner`) و/أو مدير المدرسة، بمفتاح `au:<version>:task:<id>:<date>` (مرة يوميًا كحد أقصى لكل تكليف).
+- **الإجراء الوحيد:** إشعار داخلي `_notify` لمُس��ِد التكليف (`assigner`) و/أو مدير المدرسة، بمفتاح `au:<version>:task:<id>:<date>` (مرة يوميًا كحد أقصى لكل تكليف).
 - **لماذا هي آمنة:** لا مال، لا واتساب، لا Webhook، لا تغيير حالة أو بيانات؛ القاعدة معطلة افتراضيًا؛ تُختبر بالمحاكاة؛ يعتمدها مدير النظام.
 - **لماذا لا تكرر الموجود:** `adm_daily_reminders` يذكّر **المكلَّف قبل يوم** فقط؛ لا يوجد إشعار للمُسنِد بعد التأخر (يُعاد التحقق قبل البناء من شاشة التكليفات).
 - **التشغيل:** ضمن `rikaz-homework-tick` القائم، بلا مهمة cron جديدة.

@@ -44,7 +44,7 @@ try {
   const S1 = (s1.data as any)?.id;
   check("S1 owner adds supplier (code auto, phone keeps leading zero); officer refused; duplicate name refused",
     !s1.error && (s1.data as any).phone1 === "0551234567" && /^SP-/.test((s1.data as any).code) && !!sOff.error && !!sDup.error, [s1.error, s1.data, sOff.error, sDup.error]);
-  const rows = [{ code: "007", name: "مورد مستورد", vat_no: "300000000000003", phone1: "0501112222" }, { name: "مؤسسة النور" }, { name: "مورد ب", phone1: "abc" }];
+  const rows = [{ code: "007", name: "مورد مس��ورد", vat_no: "300000000000003", phone1: "0501112222" }, { name: "مؤسسة النور" }, { name: "مورد ب", phone1: "abc" }];
   const dry = await owner.c.rpc("pc_supplier_import", { _org: org, _rows: rows, _dry: true });
   const bad1 = await owner.c.rpc("pc_supplier_import", { _org: org, _rows: rows, _dry: false });
   const good = await owner.c.rpc("pc_supplier_import", { _org: org, _rows: [rows[0]], _dry: false });

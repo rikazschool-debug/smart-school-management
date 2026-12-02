@@ -158,7 +158,7 @@ begin
         and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t) group by 1,2) z;
     note := 'مجاميع فقط دون تفصيل فردي.';
   when 'R23' then
-    cols := '["الموظف","الرقم","عدد الأشهر","الإجمالي","الاستقطاعات","الصافي"]';
+    cols := '["الموظف","الرقم","عد�� الأشهر","الإجمالي","الاستقطاعات","الصافي"]';
     select coalesce(jsonb_agg(jsonb_build_array(nm,no,n,g,dd,nt) order by nm),'[]'), jsonb_build_object('gross',coalesce(sum(g),0),'deductions',coalesce(sum(dd),0),'net',coalesce(sum(nt),0)) into rows, tot from (
       select e.full_name nm, e.employee_no no, count(*) n, sum(l.gross) g, sum(l.deductions) dd, sum(l.net) nt
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id where r.org_id=_org and r.status='approved' and l.status='included'

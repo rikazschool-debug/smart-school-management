@@ -176,7 +176,7 @@ try {
   const evs = (await admin.from("adm_events").select("id", { count: "exact", head: true }).eq("entity_id", T)).count ?? 0;
   const fls = (await admin.from("files").select("id", { count: "exact", head: true }).eq("source_id", T).eq("source_type", "admin")).count ?? 0;
   check("D1 delete keeps task (dept null), history and files", before && !del.error && !!after && after.department_id === null && evs > 0 && fls >= 1, [before, del.error, after, evs, fls]);
-  const dhList = (await dh.c.rpc("adm_task_list", { _school: S, _scope: "all", _q: "تق��ير", _status: null, _priority: null, _assignee: null, _dept: null, _from: null, _to: null, _limit: 25, _offset: 0 })).data as any[] ?? [];
+  const dhList = (await dh.c.rpc("adm_task_list", { _school: S, _scope: "all", _q: "تقرير", _status: null, _priority: null, _assignee: null, _dept: null, _from: null, _to: null, _limit: 25, _offset: 0 })).data as any[] ?? [];
   check("D2 former/other dept head lose detail, list, search, files", !(await dh.c.from("adm_tasks").select("id").eq("id", T)).data?.length && !(await dh2.c.from("adm_tasks").select("id").eq("id", T)).data?.length && !dhList.some((x) => x.id === T) && !(await dh.c.from("files").select("id").eq("source_id", T)).data?.length && !(await dh.c.from("adm_events").select("id").eq("entity_id", T)).data?.length, dhList);
   const dDirect = await dh.c.rpc("create_admin_file", { _entity: "task", _id: T, _name: "x.pdf", _mime: "application/pdf", _size: 9 });
   check("D3 direct RPC by former dept head refused", !!dDirect.error);

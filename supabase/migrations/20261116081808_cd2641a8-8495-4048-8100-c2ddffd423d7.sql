@@ -14,7 +14,7 @@ DECLARE h homework; q jsonb; total numeric:=0; BEGIN
  IF EXISTS(SELECT 1 FROM jsonb_array_elements_text(coalesce(q->'correct','[]')) x WHERE x::integer<0 OR x::integer>=jsonb_array_length(coalesce(q->'options','[]'))) THEN RAISE EXCEPTION 'مفتاح إجابة غير صالح'; END IF;
  total:=total+(q->>'points')::numeric;
  END LOOP;
- IF total IS DISTINCT FROM h.max_score THEN RAISE EXCEPTION 'مجموع درجات الأس��لة يجب أن يساوي الدرجة القصوى للاختبار'; END IF;
+ IF total IS DISTINCT FROM h.max_score THEN RAISE EXCEPTION 'مجموع درجات الأسئلة يجب أن يساوي الدرجة القصوى للاختبار'; END IF;
  INSERT INTO exam_papers(homework_id,questions) VALUES(_hw,_questions) ON CONFLICT(homework_id) DO UPDATE SET questions=excluded.questions,updated_at=now();
  PERFORM _hw_event(_hw,NULL,'exam_questions_saved',jsonb_build_object('count',jsonb_array_length(_questions)));
 END $$;
