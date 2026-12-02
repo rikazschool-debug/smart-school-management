@@ -39,7 +39,7 @@ async def main():
         await t.goto(ROOM); await t.get_by_role("button", name="انضمام").click(timeout=40000)
         await t.get_by_role("button", name="مغادرة").wait_for(timeout=40000)
         check("1 host and invited participant joined from two separate browsers", True)
-        for p in (host, t): await p.get_by_role("button", name="تشغيل الميكروفون").first.click(timeout=20000)
+        for p in (host, t): await p.get_by_role("button", name="ت��غيل الميكروفون").first.click(timeout=20000)
         await host.wait_for_timeout(10000)
         await host.screenshot(path=str(SH / "host_mic.png")); await t.screenshot(path=str(SH / "t_mic.png"))
         a1 = await host.evaluate(STATS); await host.wait_for_timeout(3000); a2 = await host.evaluate(STATS)

@@ -20,7 +20,7 @@ begin
  if _mime not in ('image/jpeg','image/png','image/webp','application/pdf') then raise exception 'يُقبل الصور وملفات PDF فقط'; end if;
  select coalesce((select max_bytes from file_policies where school_id=c.school_id),10485760) into maxb;
  if coalesce(_size,0)<=0 or _size>maxb then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', maxb/1048576; end if;
- if (select count(*) from files where source_type='sf_transfer' and source_id=_collection)>=3 then raise exception 'الحد الأقصى ثلاثة مرفقات للحوالة'; end if;
+ if (select count(*) from files where source_type='sf_transfer' and source_id=_collection)>=3 then raise exception 'ا��حد الأقصى ثلاثة مرفقات للحوالة'; end if;
  p:=c.school_id||'/sf/'||fid;
  insert into files(id,school_id,storage_path,name,mime_type,size_bytes,source_type,source_id,category,description)
   values(fid,c.school_id,p,left(coalesce(nullif(_name,''),'transfer'),200),_mime,_size,'sf_transfer',_collection,'finance','صورة الحوالة');

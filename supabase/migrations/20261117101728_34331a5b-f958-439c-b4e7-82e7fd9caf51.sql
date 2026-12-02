@@ -124,7 +124,7 @@ begin
      {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية موعد متابعة."},
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
-    'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة و��لّمها صياغة داخلية.'),
+    'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),
       src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','استرشادي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
@@ -176,7 +176,7 @@ begin
     'refs', jsonb_build_array(src_lf || jsonb_build_object('use','معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر في تقويم التطوير المهني','limits','ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية.')));
   select * into v1 from sv_forms where org_id is null and key='program_eval' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
-  values (null, null, 'program_eval', 2, 'تقييم البرنامج التدريبي', 'رأي المشارك في ملاءمة البرنامج وفرص التطبيق، بأسئلة منفصلة على مقياس واحد وتعليقات اختيارية. يقيس الرضا فقط، وهو منفصل عن الحضور والتعلم والتطبيق والأثر.',
+  values (null, null, 'program_eval', 2, 'تقييم البرنامج التدريبي', 'رأي المشارك في ملاءمة البرنامج وفرص التطبيق، بأسئلة م��فص��ة على مقياس واحد وتعليقات اختيارية. يقيس الرضا فقط، وهو منفصل عن الحضور والتعلم والتطبيق والأثر.',
     v1.kind, src, spec, v1.roles, 'إجابة لكل سؤال من المقياس نفسه، أو «لا ينطبق»؛ التعليقات اختيارية.', v1.outputs, 'published', v1.id, null, null, now());
 
   foreach k in array array['support_visit','pd_plan','program_eval'] loop

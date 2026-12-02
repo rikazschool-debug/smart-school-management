@@ -4,7 +4,7 @@ do $$ declare d text; begin
   d := replace(d, $q$jsonb_build_object('key','hr_attendance',$q$, $q$jsonb_build_object('key','hr_money','label','القرارات والمستحقات والسلف','parent','hr','actions',jsonb_build_array('view','draft','approve','items','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض القرارات والسلف والعهد','draft','إعداد القرارات والسلف','approve','اعتماد القرارات والسلف','items','إدارة بنود الاستحقاق والاستقطاع','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_payroll','label','مسير الرواتب','parent','hr','actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','export'),'scopes',jsonb_build_array('org'),
-        'labels',jsonb_build_object('view','عرض المسيرات والقسائم','prepare','إعداد المسير ونشر القسائم (��لموارد البشرية)','finance_review','المراجعة المالية','approve','اعتماد الإدارة العامة','post','تأكيد القيد المحاسبي بمرجع','pay','تأكيد الصرف بمرجع','export','تصدير التقارير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض المسيرات والقسائم','prepare','إعداد المسير ونشر القسائم (الموارد البشرية)','finance_review','المراجعة المالية','approve','اعتماد الإدارة العامة','post','تأكيد القيد المحاسبي بمرجع','pay','تأكيد الصرف بمرجع','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_attendance',$q$);
   if d not like '%hr_payroll%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -294,7 +294,7 @@ begin
   if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح بإعداد القرارات لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مالي لنفسك'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
-  if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
+  if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقا�� والاستقطاع'; end if;
   am := round(nullif(_p->>'amount','')::numeric, 2);
   if am is null or am <= 0 then raise exception 'المبلغ يجب أن يكون أكبر من صفر'; end if;
   if md not in ('once','monthly') then raise exception 'حدد التكرار'; end if;

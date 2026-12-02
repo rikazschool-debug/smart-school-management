@@ -655,7 +655,7 @@ declare c record; m record; begin
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if c is null or c.kind<>'group' or m is null then raise exception 'لست عضوًا في هذه المجموعة'; end if;
   if m.role='owner' then raise exception 'انقل الملكية قبل المغادرة'; end if;
-  if m.source='derived' then raise exception 'ع��وي��ك مشتقة من القسم؛ يمكنك كتم المجموعة بدل مغادرتها'; end if;
+  if m.source='derived' then raise exception 'عضويتك مشتقة من القسم؛ يمكنك كتم المجموعة بدل مغادرتها'; end if;
   update conversation_members set left_at=now(), left_reason='غادر', updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'member_leave', '{}');
 end $$;

@@ -34,7 +34,7 @@ async function main() {
   if (process.argv[2] === "teardown") return teardown();
   await teardown();
   const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), t1 = await user("t1", "معلم"), sa = await user("sa", "شؤون طلاب"), o2 = await user("o2", "مالك آخر");
-  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة ضب�� المحادثات", _school_name: "مدرسة الضبط" }); if (error) throw error;
+  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة ضبط المحادثات", _school_name: "مدرسة الضبط" }); if (error) throw error;
   const { data: org2 } = await o2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "مدرسة أخرى" });
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"], [sa, "student_affairs"]] as any[]) {

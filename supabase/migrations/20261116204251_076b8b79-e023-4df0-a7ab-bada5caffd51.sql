@@ -311,7 +311,7 @@ end $$;
 
 create or replace function public.sv_asg_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'غير مصرح'; end if;
+  if auth.uid() is null then raise exception 'غير ��صرح'; end if;
   return coalesce((select jsonb_agg(to_jsonb(a) || jsonb_build_object(
       'state', case when a.cancelled_at is not null and a.starts_at>=a.cancelled_at then 'cancelled' when a.ends_at<=now() or a.cancelled_at is not null then 'ended' when a.starts_at>now() then 'future' else 'current' end,
       'supervisor', private._sv_name(a.supervisor_id), 'school', (select name from schools where id=a.school_id),

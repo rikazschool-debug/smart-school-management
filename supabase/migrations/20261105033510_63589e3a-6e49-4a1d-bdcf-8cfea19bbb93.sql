@@ -81,7 +81,7 @@ $$ select coalesce((select _hrs_org(c.org_id,'hr_contracts',_action) or _hrs_sch
 create or replace function public._hr_c_data(_p jsonb, _keep jsonb, _comp_edit boolean) returns jsonb language plpgsql stable set search_path=public as $$
 declare comp jsonb; l jsonb; basics int := 0;
 begin
-  if nullif(_p->>'kind','') is null or _p->>'kind' not in ('fixed','open','part_time','temporary') then raise exception '��وع العقد غير صحيح'; end if;
+  if nullif(_p->>'kind','') is null or _p->>'kind' not in ('fixed','open','part_time','temporary') then raise exception 'نوع العقد غير صحيح'; end if;
   if nullif(_p->>'start_date','') is null then raise exception 'تاريخ البداية مطلوب'; end if;
   if _p->>'kind' in ('fixed','temporary') and nullif(_p->>'end_date','') is null then raise exception 'العقد محدد المدة يحتاج تاريخ نهاية'; end if;
   if nullif(_p->>'end_date','') is not null and (_p->>'end_date')::date < (_p->>'start_date')::date then raise exception 'تاريخ النهاية قبل البداية'; end if;
@@ -392,7 +392,7 @@ create or replace function public.hr_template_save(_org uuid, _id uuid, _name te
 language plpgsql security definer set search_path=public as $$
 declare t hr_contract_templates;
 begin
-  if not _hrs_org(_org,'hr_contracts','approve') then raise exception 'إدارة القوالب لصاحب صلاحية الاعتماد على مستوى المؤسسة'; end if;
+  if not _hrs_org(_org,'hr_contracts','approve') then raise exception 'إدارة القوالب لصاحب صلاح��ة الاعتماد على مستوى المؤسسة'; end if;
   if nullif(btrim(coalesce(_name,'')),'') is null or nullif(btrim(coalesce(_body,'')),'') is null then raise exception 'الاسم والنص مطلوبان'; end if;
   if _id is null then
     insert into hr_contract_templates(org_id,name,body,is_active,created_by) values(_org,btrim(_name),_body,coalesce(_active,true),auth.uid()) returning * into t;

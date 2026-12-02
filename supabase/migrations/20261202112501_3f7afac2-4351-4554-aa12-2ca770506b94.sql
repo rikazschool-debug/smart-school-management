@@ -232,7 +232,7 @@ begin
   if _key is null then raise exception 'مفتاح العملية مطلوب'; end if;
   select * into m from pc_moves where idem_key=_key;
   if m.id is not null then
-    if m.actor is distinct from me then raise exception 'مفتاح مس��خد��'; end if;
+    if m.actor is distinct from me then raise exception 'مفتاح مستخدم'; end if;
     bal := (select coalesce(sum(amount),0) from pc_moves where custody_id=m.custody_id and (at, id) <= (m.at, m.id));
     return jsonb_build_object('move', m.id, 'before', bal - m.amount, 'after', bal, 'repeat', true);
   end if;

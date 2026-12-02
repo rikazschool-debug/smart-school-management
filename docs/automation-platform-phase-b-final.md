@@ -159,6 +159,6 @@
 | 83 | `int:payroll` مسيرات الرواتب | الموارد البشرية / الرواتب | مستبعد | — | hr_payroll | — | — | رواتب — مستبعدة |
 | 84 | `int:remedial_plans` الخطط العلاجية | الشؤون التعليمية / الخطط العلاجية | يحتاج خدمة | — | remedial_plans | — | — | لا يوجد قارئ معتمد مغلق بعد؛ يحتاج خدمة تراعي سرية الإرشاد قبل الربط |
 | 85 | `maintenance` صيانة المباني والمركبات | الصيانة / طلبات الصيانة | مربوط ومختَبَر | ds.maintenance | maint_school، maint_bus | 18 | est_cost/actual_cost، contact |  |
-| 86 | `org_docs` وثائق المجموعة والمدارس | إدارة المدارس / الوثائق والعقود | مربوط و��ختَبَر | ds.org_docs | org_docs | 13 | file_id، owner |  |
+| 86 | `org_docs` وثائق المجموعة والمدارس | إدارة المدارس / الوثائق والعقود | مربوط ومختَبَر | ds.org_docs | org_docs | 13 | file_id، owner |  |
 | 87 | `student_absence` غياب الطلاب (لكل طالب) | شؤون الطلاب / الحضور والمواظبة | مربوط ومختَبَر | ds.student_absence | attendance | 22 | note، escalation_note |  |
 | 88 | `student_accounts` حسابات الطلاب (لكل طالب) | المالية والمحاسبة / حسابات الطلاب | مربوط ومختَبَر | ds.student_accounts | student_finance | 32 | national_id، payer/iban، wafeq_id |  |
