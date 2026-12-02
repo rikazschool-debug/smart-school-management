@@ -198,7 +198,7 @@ Staff name list (circular "specific people"): school-wide for eligible school st
 | Org owner | platform | own + all branch tickets | all branches | org |
 | Platform admin | — | platform tickets only (never internal) | platform | platform |
 
-Phase 2: assign → principal (own branch tickets, to any active staff of the org) and owner; assignee handles only that ticket, loses access when reassigned/transferred. Transfer between branches ��� owner only, reason required. Information request → manager or assignee; asked person sees only the question (inbox), never the ticket. Private note → visible to author + chosen recipient only; team note → managers + current assignee; requester sees neither. Escalation → owner only; platform sees only the new ticket text, never the internal ticket or its files.
+Phase 2: assign → principal (own branch tickets, to any active staff of the org) and owner; assignee handles only that ticket, loses access when reassigned/transferred. Transfer between branches → owner only, reason required. Information request → manager or assignee; asked person sees only the question (inbox), never the ticket. Private note → visible to author + chosen recipient only; team note → managers + current assignee; requester sees neither. Escalation → owner only; platform sees only the new ticket text, never the internal ticket or its files.
 
 Phase 3: targets/hours/alert person → org owner (org) or platform admin (platform); alert person must be active org staff. Reports and the overdue/assignee filters → owner (all branches), principal (own branch), platform admin (platform tickets); requesters never see overdue flags or alert steps.
 
@@ -525,7 +525,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | export (reports + Excel, logged) | yes | granted branches |
 | manage (link, agents, numbers) | owner only | never |
 Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an already issued token.
-- 2026-12-01: «manage» (ربط مقسم، اختبار الاتصال، الموظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفر�� واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات الموظفين في المكالمات وواتساب لم تتغير.
+- 2026-12-01: «manage» (ربط مقسم، اختبار الاتصال، الموظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفرق واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات الموظفين في المكالمات وواتساب لم تتغير.
 - 2026-12-01: اعتمد المستخدم «عرض واختبار فقط» لربط واتي؛ لا استبدال للمفتاح من الصفحة، ولا تعديل للقيم السرية ضمن هذا القرار.
 
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.
@@ -830,7 +830,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الدوال الداخلية _au_ds_api/_au_api_ctx/_au_api_extra/_au_ps_ok/_au_fin_guard | لا أحد من المستخدمين (الخادم فقط) |
 | الوثائق السرية للموظفين، الهوية، الجوال، الرواتب | غير متاحة في أي مصدر |
 
-### مركز الأتمتة — قراءة بيانا�� الأقسام التشغيلية (au_data، Nov 26 2026)
+### مركز الأتمتة — قراءة بيانات الأقسام التشغيلية (au_data، Nov 26 2026)
 | البند | من يملكه | ما يتيحه | ما لا يتيحه |
 |---|---|---|---|
 | الاجتماعات والقرارات / التعاميم / حركة البوابة | مدير النظام دائمًا؛ غيره بمنح صريح من مدير النظام فقط | استخدام بيانات القسم كمصدر في قواعد الأتمتة (قراءة) | تنظيم الاجتماعات، نشر التعاميم، تشغيل البوابة |
@@ -841,7 +841,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | من |
 |---|---|
 | فتح تقرير أتمتة وتنزيله PDF/Excel | من شاركته القاعدة معه وما زال نشطًا ويملك قراءة مصدر التقرير، ومدير النظام |
-| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
+| إنشاء طلب صيانة / طلب خطاب / تحديث حق�� آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
 
 ### مركز الأتمتة — المرحلة E (اختبار فقط)
 | العملية | من يملكها / القيود |

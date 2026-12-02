@@ -73,7 +73,7 @@ begin
   for r in select * from (values
     ('school',1,'مبانٍ',false,array['جدران وأسقف','أبواب ونوافذ','دهانات','أرضيات']),
     ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
-    ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
+    ('school',3,'كهرباء',false,array['إنا��ة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
     ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختبر']),
     ('school',9,'أخرى',true,array[]::text[]),
@@ -274,7 +274,7 @@ begin
   if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل عند اختيار «أخرى»'; end if;
   if _kind='bus' then
     select * into b from mt_buses where id=nullif(_data->>'bus_id','')::uuid and school_id=_school and active for update;
-    if b.id is null then raise exception 'اختر باصًا من باصات الفرع'; end if;
+    if b.id is null then raise exception 'اختر باصًا من با��ات الفرع'; end if;
     if nullif(_data->>'odometer','') is not null and b.odometer is not null and (_data->>'odometer')::int < b.odometer then raise exception 'قراءة العداد أقل من آخر قراءة مسجلة (%)', b.odometer; end if;
   else
     if length(trim(coalesce(_data->>'place',''))) < 2 then raise exception 'حدد المكان'; end if;
@@ -317,7 +317,7 @@ declare me uuid := auth.uid(); r mt_requests; n mt_requests; body text := nullif
   is_follow boolean; is_exec boolean; is_owner boolean; u uuid; days int; b mt_buses;
 begin
   select * into r from mt_requests where id=_id for update;
-  if r.id is null or not _mt_can_read(_id, me) then raise exception '��لط��ب غير متاح' using errcode='42501'; end if;
+  if r.id is null or not _mt_can_read(_id, me) then raise exception 'الطلب غير متاح' using errcode='42501'; end if;
   if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أعد التحميل' using errcode='40001'; end if;
   is_owner := _perm_owner(me, r.org_id);
   is_follow := is_owner or _mt_ok(me, r.school_id, r.kind, 'follow');

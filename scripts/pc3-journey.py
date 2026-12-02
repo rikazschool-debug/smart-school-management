@@ -91,7 +91,7 @@ async def main():
             chk("6 /app/operations redirects to vehicles; menu order المركبات وحالة التشغيل → طلبات صيانة المركبات → المواصلات; no «بوابة النقل والصيانة»", -1 not in idx and idx == sorted(idx) and "بوابة النقل والصيانة" not in labels, labels)
             await o.screenshot(path=str(S / "4_transport_menu.png"))
             await o.goto(f"{B}/app/properties", wait_until="domcontentloaded")
-            await expect(nav.get_by_role("link", name="العقارات", exact=True)).to_be_visible()
+            await expect(nav.get_by_role("link", name="��لعقارات", exact=True)).to_be_visible()
             labels = [l.strip() for l in (await nav.inner_text()).split("\n") if l.strip()]
             i1 = labels.index("العقارات") if "العقارات" in labels else -1; i2 = max((i for i, l in enumerate(labels) if l == "إدارة العقارات وصيانة المباني"), default=-1)
             chk("7 properties menu: «العقارات» then «إدارة العقارات وصيانة المباني»", 0 <= i1 < i2, labels)

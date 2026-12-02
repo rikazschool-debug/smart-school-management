@@ -31,7 +31,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
       'labels',jsonb_build_object('view','عرض الواجبات والتسليمات والتصحيح','create','إنشاء الواجبات والاختبارات ونسخها ونشرها')),
     jsonb_build_object('key','bt_chat_direct','label','المحادثات الخاصة','parent','base_tools','base_only',true,'actions',jsonb_build_array('use'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('use','بدء المحادثات الخاصة (موظفون وأولياء أمور وطلاب) والإرسال فيها')),
-    jsonb_build_object('key','bt_chat_groups','label','مجموع��ت الشعب والفصول','parent','base_tools','base_only',true,'actions',jsonb_build_array('use'),'scopes',jsonb_build_array('branch'),
+    jsonb_build_object('key','bt_chat_groups','label','مجموعات الشعب والفصول','parent','base_tools','base_only',true,'actions',jsonb_build_array('use'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('use','الإرسال في مجموعات الشعب والفصول والمقررات')),
     jsonb_build_object('key','bt_my_employment','label','خدمات الموظف الذاتية','parent','base_tools','base_only',true,'actions',jsonb_build_array('view'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','ملفي الوظيفي وعقودي ومستنداتي ومسيراتي'))))

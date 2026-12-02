@@ -190,7 +190,7 @@ begin
     perform _hr_log(_org,'doc_type',_id,'update',to_jsonb(t),(select to_jsonb(x) from hr_doc_types x where x.id=_id),null);
   end if;
   return t.id;
-exception when unique_violation then raise exception 'يوجد نوع بالاسم نفسه';
+exception when unique_violation then raise exception 'يوجد نوع بالاس�� نفسه';
 end $$;
 
 -- requirements: active types required for this employee (all, or by kind of an active/pending contract)
@@ -245,7 +245,7 @@ end $$;
 create or replace function public.hr_doc_upload_start(_org uuid, _p jsonb, _name text, _mime text, _size bigint) returns jsonb language plpgsql security definer set search_path=public as $$
 declare e hr_employees; t hr_doc_types; d hr_documents; staff boolean; self boolean; pol record; fid uuid := gen_random_uuid(); vid uuid := gen_random_uuid(); path text; ver int; sch uuid; cid uuid;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخو��'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if nullif(_p->>'document_id','') is not null then
     select * into d from hr_documents where id=(_p->>'document_id')::uuid and org_id=_org for update;

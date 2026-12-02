@@ -46,7 +46,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; begin
   if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير صالح'; end if;
   if _dept is not null and not exists(select 1 from departments d where d.id=_dept and d.school_id=_school) then raise exception 'القسم لا يتبع هذا الفرع'; end if;
   if _assignee is not null then
-    if not _support_assign_new_ok(_school) then raise exception 'لا تملك صلاحية الإسناد في هذا الفرع' using errcode='42501'; end if;
+    if not _support_assign_new_ok(_school) then raise exception 'لا ت��لك صلاحية الإسناد في هذا الفرع' using errcode='42501'; end if;
     if not exists(select 1 from support_new_assignees(_school, null) c where c.user_id=_assignee)
       or (_dept is not null and not exists(select 1 from memberships m left join teachers tt on tt.user_id=m.user_id and tt.school_id=m.school_id
             where m.user_id=_assignee and m.school_id=_school and m.is_active and coalesce(m.department_id, tt.department_id)=_dept)) then

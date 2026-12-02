@@ -386,7 +386,7 @@ begin
       perform _pc_log(r.org_id, 'custody', c.id, 'settle_request', jsonb_build_object('status', c.status), jsonb_build_object('status','settling','request', r.id), null);
     elsif r.kind = 'transfer' then
       select * into b from _pc_bal(c.id);
-      if b.pending > 0 then raise exception 'لا تُنقل العهدة وعليها مصروفات قيد المراجعة'; end if;
+      if b.pending > 0 then raise exception 'لا تُنقل العهدة وعليها مص��وفات قيد المراجعة'; end if;
       if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;
     elsif r.kind = 'topup' and c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة';
     end if;

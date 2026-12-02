@@ -436,7 +436,7 @@ const en: Dict = {
   "جدولة حصة / جلسة فورية": "Schedule a class / instant session",
   "لا توجد حصص افتراضية": "No virtual classes",
   "ستظهر هنا الحصص التي يجدولها معلموك، ويصلك إشعار بموعدها.": "Classes your teachers schedule will appear here, and you will be notified of their time.",
-  "جدول حصة لفصل، أو ابدأ جلسة فورية: صوت جماعي ومشاركة شاشة لطلاب الشعب��.": "Schedule a class for a section, or start an instant session: group audio and screen sharing for the section's students.",
+  "جدول حصة لفصل، أو ابدأ جلسة فورية: صوت جماعي ومشاركة شاشة لطلاب الشعبة.": "Schedule a class for a section, or start an instant session: group audio and screen sharing for the section's students.",
   "سبب إلغاء الحصة (يصل للطلاب)": "Reason for cancelling the class (students will see it)",
   "أُلغيت الحصة": "Class cancelled",
   "المعلم: {n}": "Teacher: {n}",

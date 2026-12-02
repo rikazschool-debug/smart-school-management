@@ -211,7 +211,7 @@ create or replace function public.gv_closure_add(_school uuid, _date date, _reas
 language plpgsql security definer set search_path to 'public' as $$
 begin
   if not _gv_ok(_school,'settings') then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if _date is null or _date < school_today() then raise exception 'اختر تاريخًا قادمًا'; end if;
+  if _date is null or _date < school_today() then raise exception 'اختر تا��يخًا قادمًا'; end if;
   insert into gv_closures(school_id, on_date, reason, created_by) values (_school, _date, nullif(btrim(coalesce(_reason,'')),''), auth.uid())
     on conflict (school_id, on_date) do update set reason=excluded.reason;
 end $$;

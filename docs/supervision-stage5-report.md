@@ -26,7 +26,7 @@
 - Draft may be incomplete; submit checks private._sv5_act_missing (mirrored by actMissing in act-model.ts). Principal/owner approves or returns with a reason; nobody approves an action they wrote or are responsible for.
 - Execution (start / follow-up / done / cancel) is separate from impact. Impact is recorded by someone in scope who is not the responsible person, against a later measure of the same branch and subject; an incomparable measure can only be recorded as «غير قابل للمقارنة»; point difference and percent change stay separate; indicator actual values stored.
 - Links to supervisor plans, PD plans and remedial plans by reference only; candidates and titles only where the caller can already read the item; another reader sees «عنصر خارج صلاحيتك».
-- Every change appended to the log; stale revision refused. List filters (branch, status, overdue, impact, search) and Excel/PDF/print of list and of one action (labelled «نموذج دا��لي»).
+- Every change appended to the log; stale revision refused. List filters (branch, status, overdue, impact, search) and Excel/PDF/print of list and of one action (labelled «نموذج داخلي»).
 
 ### Evidence
 - /tmp/browser/sv449/act.py (RPC, all PASS, 38 checks): pool, out-of-measure student refused, out-of-scope owner refused, teacher cannot create or read draft, incomplete submit refused, stale rev refused, creator/responsible cannot approve, return needs reason, other teacher/other-branch principal/unassigned supervisor refused, impact before execution refused, responsible cannot measure impact, impact without measure refused, incomparable cannot claim improvement, comparable impact stored, unpermitted link refused, dev-plan link, full log.
