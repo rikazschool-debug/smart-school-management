@@ -432,7 +432,7 @@ end $$;
 create or replace function public.adm_duty_decide_change(_id uuid, _accept boolean, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare c adm_duty_changes; begin
   select * into c from adm_duty_changes where id=_id for update;
-  if c.id is null or not _adm_lead(c.school_id) then raise exception 'مراجعة الطلب لمدير المدرسة والوكيل'; end if;
+  if c.id is null or not _adm_lead(c.school_id) then raise exception 'مراجعة الطلب لمدير المدرس�� والوكيل'; end if;
   if c.status <> 'open' then return; end if;
   if not _accept and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سبب الرفض'; end if;
   update adm_duty_changes set status=case when _accept then 'accepted' else 'declined' end, decided_by=auth.uid(), decided_at=now(), decision_note=nullif(btrim(_note),'') where id=_id;

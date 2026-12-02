@@ -150,7 +150,7 @@ async function main() {
   const propRow = (must(await pr.c.rpc("sv_form_list", { _org: org }), "l") as any[]).find((f) => f.id === prProp);
   check("principal branch proposal stays draft (not in force)", propRow?.status === "draft" && propRow.school_id === A, propRow?.status);
   const prPub = await pr.c.rpc("sv_form_act", { _id: prProp, _rev: propRow.rev, _action: "review", _reason: null });
-  const prPub2 = await pr.c.rpc("sv_form_act", { _id: prProp, _rev: propRow.rev + 1, _action: "publish", _reason: null }); check("principal cannot publish her proposal", !prPub.error && err(prPub2, /ينشر/), prPub2.error);
+  const prPub2 = await pr.c.rpc("sv_form_act", { _id: prProp, _rev: propRow.rev + 1, _action: "publish", _reason: null }); check("principal cannot publish her proposal", !prPub.error && err(prPub2, /ي��شر/), prPub2.error);
 
   // ---- 5. incomplete draft, submit refused with missing list ----
   const sub0 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev, _action: "submit", _text: null });

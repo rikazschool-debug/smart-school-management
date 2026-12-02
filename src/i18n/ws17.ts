@@ -920,7 +920,7 @@ const ar: Dict = {
   "hr.imp.titleLinked": "رُبط «{title}» بدور {role}",
   "hr.imp.titleMapAria": "ربط المسميات بالأدوار",
   "hr.imp.titleMapNote": "مسميات وظيفية غير مربوطة بدور دخول (يعتمدها المالك ويُحفظ الربط للمرات القادمة)",
-  "hr.imp.titleNoRole": "المسمى «{title}» غير مربوط بدور — اختر الدور",
+  "hr.imp.titleNoRole": "المس��ى «{title}» غير مربوط بدور — اختر الدور",
   "hr.imp.titleRoleAria": "دور المسمى {title}",
   "hr.imp.values": "القيم",
   "hr.imp.withLogin": "إنشاء حسابات الدخول مع الملفات",

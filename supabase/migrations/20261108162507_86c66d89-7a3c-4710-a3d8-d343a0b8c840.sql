@@ -24,7 +24,7 @@ begin
   rid := hr_employee_save(_org, null, (_p - 'teacher_id') || jsonb_build_object('user_id', _uid, 'phone', '+'||ph, 'national_id', n)
             || case when tid is not null then jsonb_build_object('teacher_id', tid) else '{}'::jsonb end, _reason);
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-    values (_org, sch, me, 'staff_created_hr', _uid, mid, jsonb_build_object('base', _base, 'employee', rid, 'teacher', tid), coalesce(_reason,'إضافة م��ظف مع حساب دخول'));
+    values (_org, sch, me, 'staff_created_hr', _uid, mid, jsonb_build_object('base', _base, 'employee', rid, 'teacher', tid), coalesce(_reason,'إضافة موظف مع حساب دخول'));
   delete from hr_login_pending where user_id=_uid;
   return rid;
 end $$;

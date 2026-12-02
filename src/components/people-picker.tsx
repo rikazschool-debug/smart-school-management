@@ -12,7 +12,7 @@ export type PickPurpose = "perm" | "group" | "direct" | "task" | "admin_form_han
 export type Person = { user_id: string; full_name: string; roles: string[]; school_id: string; school_name: string; dept_id?: string | null; dept_name?: string | null; employee_no?: string | null; job_title?: string | null; total?: number };
 
 export const PERSON_ROLE: Record<string, string> = trLabels({
-  org_owner: "مالك المؤسسة", principal: "مدير المدرسة", vice_principal: "وكيل", dept_head: "رئيس قسم", supervisor: "مشرف تربوي",
+  org_owner: "مالك ال��ؤس��ة", principal: "مدير المدرسة", vice_principal: "وكيل", dept_head: "رئيس قسم", supervisor: "مشرف تربوي",
   student_affairs: "شؤون الطلاب", teacher: "معلم", student: "طالب", guardian: "ولي أمر", counselor: "مرشد", nurse: "التوجيه الصحي", security: "الأمن",
 });
 export const rolesLabel = (rs: string[]) => rs.map((r) => PERSON_ROLE[r] ?? r).join(isRtlLang() ? "، " : ", ");

@@ -261,7 +261,7 @@ begin
   if not (staff or (self and t.employee_upload)) then raise exception 'غير مصرح برفع هذا المستند'; end if;
   if t.needs_number and nullif(btrim(coalesce(_p->>'doc_no','')),'') is null then raise exception 'رقم المستند مطلوب لهذا النوع'; end if;
   if t.needs_expiry and nullif(_p->>'expires_on','') is null then raise exception 'تاريخ الانتهاء مطلوب لهذا النوع'; end if;
-  if nullif(_p->>'issued_on','') is not null and nullif(_p->>'expires_on','') is not null and (_p->>'expires_on')::date < (_p->>'issued_on')::date then raise exception 'تاريخ الانتها�� قبل تاريخ الإصدار'; end if;
+  if nullif(_p->>'issued_on','') is not null and nullif(_p->>'expires_on','') is not null and (_p->>'expires_on')::date < (_p->>'issued_on')::date then raise exception 'تاريخ الانتهاء قبل تاريخ الإصدار'; end if;
   cid := nullif(_p->>'contract_id','')::uuid;
   if cid is not null and not exists(select 1 from hr_contracts where id=cid and employee_id=e.id) then raise exception 'العقد لا يخص هذا الموظف'; end if;
   sch := _hr_emp_school(e.id);

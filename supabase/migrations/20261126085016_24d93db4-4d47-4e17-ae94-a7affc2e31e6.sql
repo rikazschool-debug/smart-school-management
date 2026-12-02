@@ -37,7 +37,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.student_accounts','student_name','اسم الطالب','text',null,'students.display_name',null,null,'{family}'),
  ('ds.student_accounts','guardian_name','اسم ولي الأمر','text',null,'guardians (متابعة)',null,null,'{family}'),
  ('ds.student_accounts','school','المدرسة','uuid',null,'students.school_id','schools',null,'{group}'),
- ('ds.student_accounts','school_name','اسم ��لم��رسة','text',null,'schools.name',null,null,'{family}'),
+ ('ds.student_accounts','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{family}'),
  ('ds.student_accounts','stage','المرحلة','uuid',null,'enrollments→grades.stage_id','stages',null,'{group}'),
  ('ds.student_accounts','stage_name','اسم المرحلة','text',null,'stages.name',null,null,'{family}'),
  ('ds.student_accounts','grade','الصف','uuid',null,'enrollments→sections.grade_id','grades',null,'{group}'),
@@ -176,7 +176,7 @@ update public.au_variables set flags=array(select distinct unnest(flags||'{group
 
 -- ===== source registry (74 approved resources classified + 6 linked) =====
 insert into public.au_sources(key,api_key,event_code,menu,sub,label,service,perm_sections,area,relations,params,excluded,status,reason,batch) values
- ('student_accounts','fin_obligations','ds.student_accounts','المالية والمحاسبة','حسابات الطلاب','حسابات الطلا�� (لكل طالب)','_sf_balance لكل بند + sf_carries للرصيد السابق','{student_finance}','school',
+ ('student_accounts','fin_obligations','ds.student_accounts','المالية والمحاسبة','حسابات الطلاب','حسابات الطلاب (لكل طالب)','_sf_balance لكل بند + sf_carries للرصيد السابق','{student_finance}','school',
   '[{"to":"guardians","via":"student_guardians (متابعة)"},{"to":"sections","via":"enrollments"},{"to":"academic_years","via":"sf_obligations.year_id"}]',
   '[{"key":"year","label":"العام الدراسي","type":"lookup","lookup":"years","default":"current"},{"key":"term","label":"الفصل الدراسي","type":"choice","options":[{"v":"all","l":"العام كاملًا"},{"v":"1","l":"الفصل الأول"},{"v":"2","l":"الفصل الثاني"}],"default":"all"},{"key":"fee_kind","label":"نوع الرسوم","type":"choice","options":[{"v":"all","l":"إجمالي الرسوم"},{"v":"tuition","l":"الرسوم الدراسية"},{"v":"transport","l":"رسوم النقل"}],"default":"all"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"national_id","why":"هوية"},{"f":"payer/iban","why":"بيانات دفع"},{"f":"wafeq_id","why":"معرف محاسبي داخلي"}]','wired',null,1000),

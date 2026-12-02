@@ -25,7 +25,7 @@ async def main():
         check("2 missing grace/break refused", await o.get_by_text("لا توجد قيم افتراضية").count() >= 1)
         await o.get_by_label("سماح الدخول (د)").fill("10"); await o.get_by_label("سماح الخروج (د)").fill("10"); await o.get_by_label("الراحة (د)").fill("30")
         await o.get_by_role("button", name="إضافة وردية").click(); await o.wait_for_timeout(2500)
-        await o.get_by_label("الوردية", exact=True).select_option(label="صباحية"); await o.get_by_label("من", exact=True).fill("2026-10-01")
+        await o.get_by_label("الوردية", exact=True).select_option(label="صباحية"); await o.get_by_label("م��", exact=True).fill("2026-10-01")
         for n in ["معلمة الإجازات", "زميلة الإجازات"]: await o.get_by_label(n).check()
         await o.get_by_role("button", name="تعيين (2)").click(); await o.wait_for_timeout(3000)
         check("3 group assignment saved", await o.get_by_text("عُيّنت الوردية لـ 2").count() >= 1)

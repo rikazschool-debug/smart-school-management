@@ -1,5 +1,5 @@
 /**
- * Client-safe rules for the «الخدمات المتصلة» cards (Maqsam, WATI). A saved key alone is only «configured»; ��verified» needs a
+ * Client-safe rules for the «الخدمات المتصلة» cards (Maqsam, WATI). A saved key alone is only «configured»; «verified» needs a
  * passed connection test at or after the last configuration change. Errors shown in the browser never carry credentials.
  */
 export type SvcState = "not_configured" | "configured" | "verified" | "failing";

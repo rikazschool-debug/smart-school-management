@@ -243,7 +243,7 @@ end $$;
 -- ============ assignment pools ============
 create or replace function public.sv_pool(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not private._sv_can_assign(_school) then raise exception 'لا تملك صلاحية إد��رة الإسناد في هذا الفرع'; end if;
+  if not private._sv_can_assign(_school) then raise exception 'لا تملك صلاحية إدارة الإسناد في هذا الفرع'; end if;
   return jsonb_build_object(
     'supervisors', coalesce((select jsonb_agg(distinct jsonb_build_object('id', m.user_id, 'name', private._sv_name(m.user_id))) from memberships m where m.school_id=_school and m.role='supervisor' and m.is_active),'[]'),
     'teachers', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', coalesce(t.display_name, t.full_name), 'specialization', t.specialization) order by t.full_name) from teachers t where t.school_id=_school and coalesce(t.status,'active')<>'inactive'),'[]'),

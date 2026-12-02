@@ -113,7 +113,7 @@ async def main():
             await expect(ds.locator("html")).to_have_attribute("dir", "ltr")
             for w in ["Lines", "Activity log", "Total (excluding deleted)", "Approved amount", "Final approval", "Record payment", "Line deleted", "Print"]:
                 await expect(ds.get_by_text(w, exact=True).first).to_be_visible()
-            await expect(ds.get_by_text("ب��د ثانٍ").first).to_be_visible()  # user text kept
+            await expect(ds.get_by_text("بند ثانٍ").first).to_be_visible()  # user text kept
             await expect(ds.get_by_text("Disbursement officer", exact=True).first).to_be_visible()
             await ds.screenshot(path=str(S / "F_english.png"))
             async with ds.context.expect_page() as np:

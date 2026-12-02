@@ -135,7 +135,7 @@ declare b cs_auto_rules; a cs_auto_rules; begin
       values (_org,_kind,_cs_clean(_name,80),_cs_clean(_body,1000),coalesce(_schools,'{}'),coalesce(_roles,'{}'),coalesce(_priority,100),_cooldown,coalesce(_hours,'{}'),coalesce(nullif(_cs_clean(_label,60),''),'رد آلي — إدارة المدرسة'),coalesce(_active,false),case when _active then now() end,auth.uid(),auth.uid()) returning * into a;
     perform _cs_log(_org,'rule',a.id,'create',null,to_jsonb(a)-'created_by'-'updated_by');
   else
-    select * into b from cs_auto_rules where id=_id and org_id=_org; if b.id is null then raise exception 'القاعدة غير موجودة'; end if;
+    select * into b from cs_auto_rules where id=_id and org_id=_org; if b.id is null then raise exception 'ا��قاعدة غير موجودة'; end if;
     update cs_auto_rules set kind=_kind,name=_cs_clean(_name,80),body=_cs_clean(_body,1000),school_ids=coalesce(_schools,'{}'),recipient_roles=coalesce(_roles,'{}'),priority=coalesce(_priority,100),cooldown_hours=_cooldown,
       hours=coalesce(_hours,'{}'),sender_label=coalesce(nullif(_cs_clean(_label,60),''),'رد آلي — إدارة المدرسة'),active=coalesce(_active,false),
       activated_at=case when coalesce(_active,false) and not b.active then now() when coalesce(_active,false) then b.activated_at end, updated_by=auth.uid(), updated_at=now() where id=_id returning * into a;

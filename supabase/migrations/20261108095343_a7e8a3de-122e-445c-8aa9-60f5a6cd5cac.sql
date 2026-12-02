@@ -372,7 +372,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
       s := d::text;
     elsif k = 'phone' then
       s := _evt_phone(s);
-      if s is null then raise exception 'رقم الجوال في «%» غير صحيح', lbl; end if;
+      if s is null then raise exception 'رقم الجو��ل في «%» غير صحيح', lbl; end if;
     elsif k = 'email' then
       s := lower(s);
       if length(s) > 200 or s !~ '^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$' then raise exception 'البريد الإلكتروني في «%» غير صحيح', lbl; end if;

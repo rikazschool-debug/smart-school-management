@@ -36,7 +36,7 @@ async function user(tag: string) {
   tr.addUser(s.data.user!.id); return { c, id: s.data.user!.id, email };
 }
 const owner = await user("owner"), pr = await user("pr"), sa = await user("sa");
-const org = (await owner.c.rpc("create_organization", { _org_name: "مؤ��سة الاستيراد", _school_name: "فرع الاستيراد" })).data;
+const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الاستيراد", _school_name: "فرع الاستيراد" })).data;
 const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
 for (const [u, r] of [[pr, "principal"], [sa, "student_affairs"]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
 const ins = async (tb: string, v: any) => { const r = await acadClient(tb, admin, owner.c).from(tb).insert(await acadRow(owner.c, tb, { school_id: S, ...v })).select().single(); if (r.error) throw new Error(tb + r.error.message); return r.data as any; };
