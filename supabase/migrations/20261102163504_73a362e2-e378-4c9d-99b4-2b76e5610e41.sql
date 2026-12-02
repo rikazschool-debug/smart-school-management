@@ -174,7 +174,7 @@ declare nid uuid; _days int[]; _roles text[]; begin
   select coalesce(array_agg(distinct x::int), '{}') into _days from jsonb_array_elements_text(coalesce(_d->'days','[]')) x;
   if cardinality(_days) = 0 or exists(select 1 from unnest(_days) d where d not between 0 and 6) then raise exception 'اختر يومًا واحدًا على الأقل'; end if;
   select coalesce(array_agg(distinct x), '{}') into _roles from jsonb_array_elements_text(coalesce(_d->'eligible_roles','["teacher"]')) x;
-  if cardinality(_roles) = 0 or exists(select 1 from unnest(_roles) r where r in ('student','guardian','org_owner')) then raise exception 'حدد فئات مؤهلة من الموظفين'; end if;
+  if cardinality(_roles) = 0 or exists(select 1 from unnest(_roles) r where r in ('student','guardian','org_owner')) then raise exception 'ح��د فئات مؤهلة من الموظفين'; end if;
   if _id is null then
     insert into adm_duty_posts(school_id, name, kind, days, start_time, end_time, required, eligible_roles, active)
     values (_school, btrim(_d->>'name'), coalesce(_d->>'kind','break'), _days, (_d->>'start_time')::time, (_d->>'end_time')::time, coalesce((_d->>'required')::int,1), _roles, coalesce((_d->>'active')::boolean, true)) returning id into nid;

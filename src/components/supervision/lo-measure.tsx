@@ -122,7 +122,7 @@ function AnalysisPanel({ m, org, onAction }: { m: MD; org: string; onAction: (id
       {a.skills ? <div className="text-sm"><p className="font-medium">{tr("ws19.lo_measure.116", { mapping: String(a.mapping) })}</p><ul>{a.skills.map((s) => <li key={s.skill}>{tr("ws19.lo_measure.133", { skill: String(s.skill), p: String(s.mean_pct === null ? tr("ws19.lo_measure.75") : tr("ws19.lo_measure.115", { mean_pct: String(s.mean_pct) })), students: String(s.students), items: String(s.items) })}</li>)}</ul></div> : <p className="text-sm text-muted-foreground">{tr("ws19.lo_measure.118")}</p>}
       {a.items && <div className="overflow-x-auto"><p className="text-sm font-medium">{tr("ws19.lo_measure.119")}</p><table className="w-full text-sm"><thead><tr className="border-b">{[tr("ws19.lo_measure.120"), tr("ws19.lo_measure.32"), tr("ws19.lo_measure.121"), tr("ws19.lo_measure.122"), tr("ws19.lo_measure.123"), tr("ws19.lo_measure.124")].map((h) => <th key={h} className="p-1 text-start">{h}</th>)}</tr></thead>
         <tbody>{a.items.map((i) => <tr key={i.code} className="border-b"><td className="p-1">{i.code}</td><td className="p-1">{i.skill}</td><td className="p-1">{i.answered}</td><td className="p-1">{i.p === null ? tr("ws19.lo_measure.75") : tr("ws19.lo_measure.125", { p: String(Math.round(i.p * 100)) })}</td><td className="p-1">{i.discrimination ?? tr("ws19.lo_measure.126")}</td>
-          <td className="p-1">{i.options ? Object.entries(i.options).map(([o, n]) => `${o}${o === i.key ? "���" : ""}: ${n}`).join(" · ") : "—"}</td></tr>)}</tbody></table></div>}
+          <td className="p-1">{i.options ? Object.entries(i.options).map(([o, n]) => `${o}${o === i.key ? "✓" : ""}: ${n}`).join(" · ") : "—"}</td></tr>)}</tbody></table></div>}
     </>}
   </section>;
 }

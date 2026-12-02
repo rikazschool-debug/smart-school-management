@@ -219,7 +219,7 @@ declare r adm_requests; x jsonb; begin
   select * into r from adm_requests where id=_id for update;
   if r.id is null or r.submitted_by<>auth.uid() then raise exception 'غير مصرح'; end if;
   if r.status in ('submitted','in_progress') and r.rev = coalesce(_rev,-1) + 1 then return r.rev; end if;
-  if r.status not in ('draft','returned') then raise exception 'الطلب مقدم مسبقًا'; end if;
+  if r.status not in ('draft','returned') then raise exception 'الطلب م��دم مسبقًا'; end if;
   if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد التحميل'; end if;
   perform _adm_check_answers(r.fields, r.answers, true);
   for x in select * from jsonb_array_elements(r.fields) where value->>'type'='file' and (value->>'required')::boolean loop
@@ -387,7 +387,7 @@ declare t adm_tasks; ns text; begin
     ns := 'returned'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإعادة'; end if;
   elsif _action='cancel' and t.status not in ('done') then
     ns := 'cancelled'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإلغاء'; end if;
-  else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
+  else raise exception 'الإجراء غير متاح في الحالة الح��لية'; end if;
   update adm_tasks set status=ns, done_at=case when ns='done' then now() end, progress=case when ns='returned' then least(progress, 90) else progress end, rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, ns, jsonb_build_object('reason', nullif(btrim(_reason),'')));
   perform _notify(t.assignee, t.school_id, 'admin', case ns when 'done' then 'تأكد إنجاز تكليف: ' when 'returned' then 'أُعيد تكليف للاستكمال: ' else 'أُلغي تكليف: ' end || t.title,

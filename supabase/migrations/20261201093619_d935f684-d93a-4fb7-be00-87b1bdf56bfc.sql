@@ -26,7 +26,7 @@ GRANT EXECUTE ON FUNCTION public.school_year_structure(uuid,uuid) TO authenticat
 CREATE OR REPLACE FUNCTION public.school_year_structure_add(_school uuid,_year uuid,_kind text,_name text,_stage uuid DEFAULT NULL,_order integer DEFAULT 0) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE o uuid:=school_org(_school); n text:=regexp_replace(trim(_name),'\s+',' ','g'); sn text; i uuid; k integer; existing boolean; dup text;
 BEGIN
- IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'هذا الإجراء لمدير النظام فقط' USING errcode='42501'; END IF;
+ IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'هذا الإجر��ء لمدير النظام فقط' USING errcode='42501'; END IF;
  IF NOT EXISTS(SELECT 1 FROM schools WHERE id=_school AND kind='school') THEN RAISE EXCEPTION 'الفرع غير التعليمي لا يقبل هيكلًا أكاديميًا'; END IF;
  IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available AND status<>'closed') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
  IF _kind NOT IN ('stage','grade') OR n IS NULL OR n='' OR length(n)>100 OR _order<0 THEN RAISE EXCEPTION 'بيانات الإضافة غير صالحة'; END IF;

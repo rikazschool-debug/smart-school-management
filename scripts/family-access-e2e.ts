@@ -37,7 +37,7 @@ try {
   const course = async (sec: string) => must(await admin.from("courses").insert({ school_id: S, year_id: y, subject_id: sj, section_id: sec, weekly_periods: 1 }).select("id").single())!.id as string;
   const coA = await course(secA), coB = await course(secB);
   const room = async (co: string, t: string) => must(await admin.from("classrooms").upsert({ school_id: S, course_id: co, title: t }, { onConflict: "course_id" }).select("id").single())!.id as string;
-  const rA = await room(coA, "علوم أ"), rB = await room(coB, "علوم ب");
+  const rA = await room(coA, "ع��وم أ"), rB = await room(coB, "علوم ب");
   const post = async (r: string) => must(await admin.from("classroom_posts").insert({ school_id: S, classroom_id: r, author_user_id: users.owner, title: "إعلان", status: "published", audience: "students_guardians", published_at: new Date().toISOString() }).select("id").single())!.id as string;
   const pA = await post(rA), pB = await post(rB);
   const file = must(await admin.from("files").insert({ school_id: S, storage_path: `fax/${run}.pdf`, name: "a.pdf", mime_type: "application/pdf", size_bytes: 10, source_type: "post", source_id: pA, uploaded_by: users.owner }).select("id").single())!.id;

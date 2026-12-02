@@ -422,7 +422,7 @@ declare v gv_visits; lvl text; begin
   select * into v from gv_visits where id=_id;
   if v.id is null then raise exception 'الزيارة غير موجودة'; end if;
   lvl := _gv_level(v);
-  if lvl is null then raise exception '��ير مصرح بفتح هذه الزيارة' using errcode='42501'; end if;
+  if lvl is null then raise exception 'غير مصرح بفتح هذه الزيارة' using errcode='42501'; end if;
   return _gv_row(v, lvl) || jsonb_build_object('level', lvl,
     'side', case when v.guardian_user=auth.uid() then 'guardian' when _gv_ok(v.school_id,'manage') then 'school' end,
     'reception', _gv_ok(v.school_id,'reception') or _gv_ok(v.school_id,'manage'),

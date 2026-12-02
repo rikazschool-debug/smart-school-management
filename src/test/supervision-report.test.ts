@@ -6,7 +6,7 @@ describe("caller scoped visit reports", () => {
     const visit = { teacher: "معلم", course: "علوم", purpose: "زيارة", focus: "تقويم", starts_at: "2026-11-17T06:00:00Z", state: "executed", documentation_status: "approved", teacher_ack_at: null, timetable_verified: false, recommendations: [], reflections: [], events: [], school: "فرع" } as unknown as VisitFull;
     const report = fullVisitReport(visit, null, []);
     expect(report.rows.some((r) => r[0] === "نموذج الزيارة")).toBe(false);
-    expect(report.rows.some((r) => r[0] === "جلسة متابعة")).toBe(false);
+    expect(report.rows.some((r) => r[0] === "جلسة م��ابعة")).toBe(false);
     expect(report.rows.find((r) => r[1] === "المعلم")?.[2]).toBe("معلم");
   });
 });

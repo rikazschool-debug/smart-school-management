@@ -304,7 +304,7 @@ begin
     select * into pr from pc_requests where id=v;
     if pr.id is null or pr.org_id <> e.org_id then raise exception 'الطلب المرتبط غير صالح'; end if;
     if pr.kind = 'purchase' then
-      if pr.status <> 'approved' or (pr.custody_id is not null and pr.custody_id is distinct from e.custody_id) then raise exception 'طلب الشراء المسبق غير صالح أو غير معتمد'; end if;
+      if pr.status <> 'approved' or (pr.custody_id is not null and pr.custody_id is distinct from e.custody_id) then raise exception 'طلب الشراء المسبق غير صالح أو غير معتم��'; end if;
     elsif pr.kind = 'need' then
       if pr.status <> 'in_progress' or pr.assigned_to is distinct from e.created_by then raise exception 'طلب الاحتياج ليس مسندًا إليك أو ليس قيد التنفيذ'; end if;
       if e.corrects_id is not null then raise exception 'لا يُربط التصحيح بطلب احتياج'; end if;

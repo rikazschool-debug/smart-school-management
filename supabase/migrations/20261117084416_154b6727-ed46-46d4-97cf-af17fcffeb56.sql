@@ -140,7 +140,7 @@ declare h homework; c courses; s sections; tid uuid; nid uuid; begin
 create or replace function private.sv5_items_save(_measure uuid, _rev int, _source text, _items jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare m sv5_measures; it jsonb; i int:=0; begin m:=private._sv5_get(_measure,true);
  if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
- if m.origin='system' then raise exception 'ربط الأسئلة بالمهارات مت��ح للنتائج المستوردة'; end if;
+ if m.origin='system' then raise exception 'ربط الأسئلة بالمهارات متاح للنتائج المستوردة'; end if;
  if exists(select 1 from sv5_results where measure_id=m.id and items<>'{}'::jsonb) then raise exception 'توجد إجابات أسئلة مستوردة؛ لا يتغير الربط بعدها'; end if;
  if jsonb_array_length(coalesce(_items,'[]'))>0 and length(trim(coalesce(_source,'')))<3 then raise exception 'اذكر مصدر الربط الموثق (جدول المواصفات أو دليل الاختبار)'; end if;
  if jsonb_array_length(coalesce(_items,'[]'))>200 then raise exception 'الحد 200 سؤال'; end if;

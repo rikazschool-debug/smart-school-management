@@ -83,7 +83,7 @@ try {
   check("maintenance request needs a valid category", !!(await rejects("ds.org_docs", docDef([{ type: "mt_request", title: "طلب صيانة", description: "وصف كاف", category: crypto.randomUUID(), place: "مكان" }]))));
   check("HR letter on an event without an employee rejected", !!(await rejects("ds.org_docs", docDef([{ type: "hr_letter", template: crypto.randomUUID(), purpose: "غرض" }]))));
   check("report without people to share with rejected", !!(await rejects("ds.org_docs", docDef([{ type: "report", title: "تقرير", source: "rep.attendance_week" }]))));
-  check("report field outside the source registry rejected", !!(await rejects("ds.org_docs", docDef([{ type: "report", title: "تقرير", source: "ds.student_accounts", fields: ["national_id"], share: [{ by: "role", role: "principal" }] }]))));
+  check("report field outside the source registry rejected", !!(await rejects("ds.org_docs", docDef([{ type: "report", title: "تق��ير", source: "ds.student_accounts", fields: ["national_id"], share: [{ by: "role", role: "principal" }] }]))));
   check("field update outside the allowed list rejected", !!(await rejects("ds.org_docs", docDef([{ type: "set", field: "priority", value: "urgent" }]))) && !!(await rejects("ds.maintenance", { schedule: daily, steps: [{ type: "set", field: "priority", value: "low" }] })));
   check("step output of an unknown step rejected", !!(await rejects("ds.org_docs", docDef([{ type: "wait_until", when: { var: "out_zz_status", op: "eq", value: "done" } }]))));
   check("grouped variables refused outside grouped mode", !!(await rejects("ds.org_docs", docDef([{ type: "notify", title: "عدد {{batch_count}}", groups: [{ by: "role", role: "principal" }] }]))));

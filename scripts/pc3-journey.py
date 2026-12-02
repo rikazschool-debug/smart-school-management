@@ -155,7 +155,7 @@ async def main():
             sel = f.get_by_label("اسم المورد"); await expect(sel).to_be_visible(); await sel.select_option(label="مؤسسة النور للقرطاسية (SP-" + "")  if False else None
             opts = await sel.locator("option").all_inner_texts(); target = [x for x in opts if "مؤسسة النور" in x][0]
             await sel.select_option(label=target)
-            await expect(f.get_by_label("الرقم الضريبي")).to_have_value("300123456700003")
+            await expect(f.get_by_label("الرقم ��لضريبي")).to_have_value("300123456700003")
             await f.screenshot(path=str(S / "7_purchase_supplier.png"))
             chk("12 purchase form: picking the supplier fills its VAT number", True)
         except Exception:
