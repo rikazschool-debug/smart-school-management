@@ -38,7 +38,7 @@ try {
   const c3 = await save(owner, { full_name: "خلط", school_id: A, employee_no: "0071", national_id: "5555555555", import_key: "k3-" + run });
   check("number/ID of different employees = conflict", String(c3.error?.message).includes("تعارض"), c3.error);
   const o = await save(pr, { full_name: "خارج النطاق", school_id: B, import_key: "k4-" + run });
-  check("branch principal blocked on other branch (direct call)", String(o.error?.message).includes("غير مصرح"), o.error);
+  check("branch principal blocked on other branch (direct call)", String(o.error?.message).includes("غير م��رح"), o.error);
   const o2 = await save(pr, { ...row, school_id: B });
   check("replayed key from another branch still blocked", !!o2.error && !String(o2.error.message).includes("IMPORTED:"), o2.error);
   const s = await save(pr, { full_name: "حساس", school_id: A, national_id: "99999999", import_key: "k5-" + run });

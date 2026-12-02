@@ -238,7 +238,7 @@ begin
     return nid;
   end if;
   select * into r from hr_pay_items where id=_id and org_id=_org for update;
-  if r.id is null then raise exception 'البند غير موجود'; end if;
+  if r.id is null then raise exception 'البند غي�� موجود'; end if;
   if r.kind <> _kind and exists(select 1 from hr_decisions where item_id=_id) then raise exception 'لا يمكن تغيير نوع بند مستخدم في قرارات'; end if;
   update hr_pay_items set name=btrim(_name), kind=_kind, is_active=coalesce(_active,true), updated_by=auth.uid() where id=_id;
   perform _hr_log(_org,'pay_item',_id,'edit',jsonb_build_object('name',r.name,'kind',r.kind,'active',r.is_active),jsonb_build_object('name',btrim(_name),'kind',_kind,'active',_active),null);

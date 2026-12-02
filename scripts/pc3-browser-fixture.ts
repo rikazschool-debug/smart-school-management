@@ -56,7 +56,7 @@ await off.rpc("pc_ack", { _move: mv });
 const ex = await off.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: cid, purchase_date: today, description: "قرطاسية الفصل", supplier_id: sup.id, supplier: "مؤسسة النور للقرطاسية", invoice_no: "INV-P3B-1", invoice_date: today, tax_invoice: true, vat_inclusive: false, lines: [{ description: "أقلام", amount: 100, taxable: true }] }, _rev: 0, _key: crypto.randomUUID() });
 if (ex.error) throw ex.error;
 // second request (owner target) for the system-manager-alone approval
-const d2 = (await users.employee!.c.rpc("pc_disb_save", { _org: org, _d: { kind: "gov", target: "owner", lines: [{ payee: "البلدية", ref_no: "SADAD-77", amount: 75, description: "رسوم ر��صة" }] }, _key: crypto.randomUUID() }));
+const d2 = (await users.employee!.c.rpc("pc_disb_save", { _org: org, _d: { kind: "gov", target: "owner", lines: [{ payee: "البلدية", ref_no: "SADAD-77", amount: 75, description: "رسوم رخصة" }] }, _key: crypto.randomUUID() }));
 if (d2.error) throw d2.error;
 mkdirSync("/tmp/browser/pc3", { recursive: true });
 writeFileSync(FX, JSON.stringify({ org, school: A, custody: cid, supplier: sup.id, disb2: d2.data, schools: [A], userIds: Object.values(users).map((u) => u.id), pw, emails: Object.fromEntries(Object.entries(users).map(([k, u]) => [k, u.email])), names: NAMES }, null, 1));

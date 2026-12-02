@@ -235,7 +235,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   select coalesce(array_agg(distinct x::uuid), '{}') into mem from jsonb_array_elements_text(coalesce(_d->'members','[]')) x where x::uuid <> auth.uid();
   foreach p in array mem loop
     if _adm_invitee_school(org, _school, sc, p) is null then
-      raise exception '%', case when sc='school' then 'مشارك من خارج المدرسة أو حسابه غير نشط' else 'مشارك من خارج المؤسسة أو حسابه غير نشط' end;
+      raise exception '%', case when sc='school' then 'مشارك من خارج المدر��ة أو حسابه غير نشط' else 'مشارك من خارج المؤسسة أو حسابه غير نشط' end;
     end if;
   end loop;
   wr := nullif(_d->>'minutes_writer','')::uuid;

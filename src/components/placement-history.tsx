@@ -33,7 +33,7 @@ export function PlacementHistory({ studentId }: { studentId: string }) {
       ) : <p className="rounded-lg border border-dashed p-3 text-center text-xs text-muted-foreground">الطالب غير مسكّن حاليًا.</p>}
       {past.length > 0 && (
         <div className="space-y-1">
-          <div className="flex items-center gap-1 text-xs font-bold text-muted-foreground"><History className="size-3.5" />ال��سك��نات السابقة ({past.length})</div>
+          <div className="flex items-center gap-1 text-xs font-bold text-muted-foreground"><History className="size-3.5" />التسكينات السابقة ({past.length})</div>
           <ul className="max-h-32 divide-y overflow-y-auto rounded-md border text-xs">{past.map((r) => (
             <li key={r["id"]} className="flex flex-wrap items-center justify-between gap-2 p-2"><span className="font-medium">{placementLabel(r)}</span><span className="text-muted-foreground">{formatAcademicYear(r["academic_years"]?.name)} · {d(r["start_date"] ?? r["created_at"])} ← {d(r["end_date"])} · {ST[r["status"]] ?? r["status"]}</span></li>))}</ul>
         </div>

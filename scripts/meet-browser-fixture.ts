@@ -44,7 +44,7 @@ async function setup() {
   for (const [u, s, r] of [[prB, B, "principal"], [tA, A, "teacher"], [tB, B, "teacher"], [out, A, "teacher"]] as const) {
     const x = await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: r }); if (x.error) throw x.error;
   }
-  const m = await owner.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { title: "اجتماع صو��ي بين الفرعين", purpose: "اختبار الصوت", starts_at: new Date().toISOString(), duration_min: 60, mode: "virtual", scope: "org", members: [prB.id, tA.id, tB.id] }, _rev: null, _client: null });
+  const m = await owner.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { title: "اجتماع صوتي بين الفرعين", purpose: "اختبار الصوت", starts_at: new Date().toISOString(), duration_min: 60, mode: "virtual", scope: "org", members: [prB.id, tA.id, tB.id] }, _rev: null, _client: null });
   if (m.error) throw m.error;
   const M = (m.data as any).id;
   const s = await owner.c.rpc("adm_meeting_send", { _id: M, _rev: 1 }); if (s.error) throw s.error;

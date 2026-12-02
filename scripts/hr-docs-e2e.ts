@@ -42,7 +42,7 @@ try {
 
   const tNo = await hr.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "x" } }); check("types need settings permission", !!tNo.error, tNo);
   const T1 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "الهوية الوطنية", needs_number: true, needs_expiry: true, employee_upload: true, required_all: true, alert_days: [30] } })).data;
-  const T2 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "تقرير طبي", confidential: true, employee_upload: true } })).data;
+  const T2 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "تقرير ��بي", confidential: true, employee_upload: true } })).data;
   check("owner defines types", !!T1 && !!T2, null);
   const miss = (await hr.c.rpc("hr_doc_list", { _org: org, _f: { status: "missing" } })).data;
   check("missing required documents listed per employee", miss?.filter((r: any) => r.type_id === T1).length === 2, miss);

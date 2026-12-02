@@ -84,7 +84,7 @@ begin
       body := 'العقد ' || r.contract_no || ' انتهى في ' || r.end_date || '. جدّد العقد أو أنهِه بسبب موثق.';
     else
       ttl := 'عقد ' || r.full_name || ' ينتهي بعد ' || r.left_days || ' يومًا';
-      body := 'العقد ' || r.contract_no || ' ين��هي في ' || r.end_date || '.';
+      body := 'العقد ' || r.contract_no || ' ينتهي في ' || r.end_date || '.';
     end if;
     for u in select distinct v from (
         select m.user_id v from memberships m
