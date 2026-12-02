@@ -86,7 +86,7 @@ try {
 
   // purchase with supplier
   const ek = k();
-  const exd = { custody_id: C1, description: "أوراق", supplier: "مؤسس�� النور", supplier_id: S1, tax_invoice: true, invoice_no: "INV-77", purchase_date: today, lines: [{ description: "ورق", amount: 115 }] };
+  const exd = { custody_id: C1, description: "أوراق", supplier: "مؤسسة النور", supplier_id: S1, tax_invoice: true, invoice_no: "INV-77", purchase_date: today, lines: [{ description: "ورق", amount: 115 }] };
   const x1 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: exd, _rev: 0, _key: ek });
   const x2 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: exd, _rev: 0, _key: ek });
   const rowsE = (await admin.from("pc_expenses").select("id,supplier,supplier_vat,supplier_code").eq("org_id", org)).data ?? [];

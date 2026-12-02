@@ -96,7 +96,7 @@
 | school_admin | الوثائق والعقود (`org_docs`) | school | مرتبط | `adm.doc.expiring` |  |
 | school_admin | الوسوم وبطاقات الأشخاص والملاحظات (`people`) | school | مستثنى | — | وسوم وملاحظات شخصية حساسة |
 | school_admin | أولياء الأمور والطلاب (`people_family`) | school | مرتبط | `people.student.created` `people.student.placed` `people.student.transferred` |  |
-| school_admin | هويات الدخول (المعلمون وال��وظفون) (`people_identity`) | school | مستثنى | — | هويات الدخول حساسة؛ لا أتمتة |
+| school_admin | هويات الدخول (المعلمون والموظفون) (`people_identity`) | school | مستثنى | — | هويات الدخول حساسة؛ لا أتمتة |
 | school_admin | الكادر التعليمي والإداري (`people_staff`) | school | مستثنى | — | يغطيه حدث الموظفين في الموارد البشرية |
 | school_admin | الخطط العلاجية (`remedial_plans`) | school | مرتبط | `edu.remedial.late` |  |
 | school_admin | النتائج (`results_info`) | school | مستثنى | — | أرشيف للقراءة فقط |
@@ -159,7 +159,7 @@
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر تعميم (`comm.circular.published`) | circulars | `circulars` | trigger | فوري | normal | circular_id+version | إشعار المستلمين قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| إنشاء تذكرة دعم (`sup.ticket.created`) | support | `support_tickets` | trigger | فوري | normal | ticket_id | support_* يُشعر الم��ال�� | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| إنشاء تذكرة دعم (`sup.ticket.created`) | support | `support_tickets` | trigger | فوري | normal | ticket_id | support_* يُشعر المعالج | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | guardian_visits | `gv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | زيارة صفية مجدولة (`ev.visit.scheduled`) | ev_visits | `cv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر الجدول المدرسي (`tt.timetable.published`) | schedule_drafts | `timetables` | trigger | فوري | normal | timetable+version | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

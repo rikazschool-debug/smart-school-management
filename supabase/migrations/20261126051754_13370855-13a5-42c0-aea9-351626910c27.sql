@@ -40,7 +40,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('adm.request.stale','طلب إداري بلا معالجة',array['handler','principal'],'admin_requests','school','adm_requests','scan','كل 15 دقيقة','normal','request_id+day',null,'registered','فرصة جديدة'),
  ('adm.duty.changed','تغيير مناوبة',array['staff'],'duty_rosters','school','adm_duty_changes','trigger','فوري','normal','change_id','إشعار قائم عند الاستبدال','registered',null),
  ('adm.meeting.upcoming','اجتماع قادم',array['organizer','staff'],'meetings','school','adm_meetings','scan','يومي','normal','meeting_id+day','adm_daily_reminders','blocked','مغطى بوظيفة قائمة'),
- ('adm.doc.expiring','قرب انتهاء وثيقة مدرسية',array['principal','owner'],'org_docs','shared','org_docs','scan','يومي','normal','doc_id+expiry',null,'registered',null),
+ ('adm.doc.expiring','قرب انتها�� وثيقة مدرسية',array['principal','owner'],'org_docs','shared','org_docs','scan','يومي','normal','doc_id+expiry',null,'registered',null),
  ('fin.payment.recorded','تسجيل عملية سداد',array['accountant','principal'],'student_finance','school','sf_collections','trigger','فوري','sensitive','collection_id','إشعار ولي الأمر قائم','registered','إشعار داخلي فقط؛ لا مبالغ في النص'),
  ('fin.payment.cancelled','إلغاء عملية سداد',array['accountant','owner'],'student_finance','school','sf_events','trigger','فوري','sensitive','collection_id',null,'registered',null),
  ('fin.due.soon','قرب موعد الاستحقاق',array['accountant'],'student_finance','school','sf_obligations','existing_job','يومي 08:30','sensitive','obligation_id+due','sf_due_tick (08:30) يذكّر الأسر','blocked','لا تكرار تذكير الأسر'),
@@ -50,7 +50,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('fin.transport.subscribed','اشتراك طالب في النقل',array['accountant'],'student_finance','school','sf_transport','trigger','فوري','normal','transport_id',null,'registered',null),
  ('pc.request.pending','طلب شراء بانتظار الاعتماد',array['principal'],'procurement','school','pc_requests','scan','كل 15 دقيقة','sensitive','request_id+day','pc_alerts_tick (ساعيًا)','blocked','مغطى بوظيفة قائمة'),
  ('ad.application.created','إنشاء طلب تسجيل',array['handler'],'admissions','school','ad_applications','trigger','فوري','sensitive','application_id','_ad_notify قائم','registered',null),
- ('ad.application.status','تغيير حالة طلب التسجيل',array['handler'],'admissions','school','ad_events','trigger','فو��ي','sensitive','application_id+status','_ad_notify','registered',null),
+ ('ad.application.status','تغيير حالة طلب التسجيل',array['handler'],'admissions','school','ad_events','trigger','فوري','sensitive','application_id+status','_ad_notify','registered',null),
  ('ad.application.stale','تأخر استكمال طلب التسجيل',array['handler','principal'],'admissions','school','ad_applications','existing_job','يومي','sensitive','application_id+day','ad_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('people.student.created','تسجيل طالب جديد',array['principal'],'people_family','school','students','trigger','فوري','sensitive','student_id',null,'registered',null),
  ('people.student.placed','تسكين الطالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),
@@ -144,7 +144,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('update_record','تحديث سجل تشغيلي',false,'data change','RPCs القسم','{}','{}','high',true,null,null,'registered','حالة بحالة'),
  ('finance_write','تعديل أرصدة أو اعتماد سداد',false,'money','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: لا تعديل أرصدة أو اعتماد سداد'),
  ('delete_record','حذف سجلات',false,'delete','—','{}','{}','critical',true,null,null,'forbidden','ممنوع'),
- ('grant_permission','منح صلاحيات',false,'permissions','��','{}','{}','critical',true,null,null,'forbidden','ممنوع: الصلاحيات للمالك فقط');
+ ('grant_permission','منح صلاحيات',false,'permissions','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: الصلاحيات للمالك فقط');
 create table public.au_recipients (code text primary key, label text not null, resolver text not null, available boolean not null default false);
 insert into public.au_recipients values
  ('assigner','مُسنِد التكليف','payload.assigner + _adm_staff',true),('assignee','المكلَّف بالمهمة','payload.assignee + _adm_staff',true),

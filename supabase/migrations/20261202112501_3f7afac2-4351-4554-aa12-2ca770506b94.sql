@@ -353,7 +353,7 @@ language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); d pc_disb; l jsonb; i int := 0; tot numeric := 0; amt numeric; v_target text := _d->>'target'; v_school uuid := nullif(_d->>'school_id','')::uuid;
 begin
   if _key is not null then select * into d from pc_disb where idem_key=_key; if d.id is not null then
-    if d.created_by <> me then raise exception 'مفتاح مست��دم'; end if; return d.id; end if; end if;
+    if d.created_by <> me then raise exception 'مفتاح مستخدم'; end if; return d.id; end if; end if;
   if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل'; end if;
   if not (_perm_staff(_org, me) or is_org_owner(_org)) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if coalesce(_d->>'kind','') not in ('invoice','quote','gov','dues') then raise exception 'نوع الطلب مطلوب'; end if;

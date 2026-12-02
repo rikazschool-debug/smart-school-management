@@ -275,7 +275,7 @@ begin
   if c.id is null or not _pc_ok(c.org_id, me, 'view', c.school_id, c.holder_id, c.created_by) then raise exception 'العهدة غير موجودة' using errcode='42501'; end if;
   if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _action = 'submit' then
-    if c.status <> 'draft' then raise exception 'العهدة ليست مسودة'; end if;
+    if c.status <> 'draft' then raise exception 'العهدة لي��ت مسودة'; end if;
     if me not in (c.created_by, c.holder_id) or not _pc_ok(c.org_id, me, 'create', c.school_id, c.holder_id, c.created_by) then raise exception 'غير مصرح' using errcode='42501'; end if;
     nxt := 'submitted';
   elsif _action in ('approve','reject','return') then

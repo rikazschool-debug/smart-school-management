@@ -332,7 +332,7 @@ declare t adm_tasks; ns text; begin
   ns := case when t.needs_confirmation then 'awaiting_confirmation' else 'done' end;
   update adm_tasks set status=ns, progress=100, blocked_reason=null, done_at=case when ns='done' then now() end, acknowledged_at=coalesce(acknowledged_at, now()), rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, ns, jsonb_build_object('note', nullif(btrim(_note),'')));
-  perform _notify(t.assigner, t.school_id, 'admin', case when ns='done' then 'أُنجز تكليف: ' else 'تكليف بانتظار تأكيدك: ' end || t.title, _adm_name(t.assignee), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':c' || (t.rev+1));
+  perform _notify(t.assigner, t.school_id, 'admin', case when ns='done' then 'أُنجز تكليف: ' else 'تكليف ب��نتظار تأكيدك: ' end || t.title, _adm_name(t.assignee), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':c' || (t.rev+1));
   return t.rev+1;
 end $$;
 

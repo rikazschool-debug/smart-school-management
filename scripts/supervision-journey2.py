@@ -74,7 +74,7 @@ async def main():
         # 6. principal requests completion
         c, p, errs = await ctx(b, "pr"); await open_rec(p, F2["r2"])
         await p.get_by_role("button", name="طلب استكمال").click(); await confirm(p, "أضيفي شاهدًا على التوصية الأولى")
-        check("principal requests completion", await status_is(p, "مطلوب استكماله"))
+        check("principal requests completion", await status_is(p, "مطل��ب استكماله"))
         await c.close()
         # 7. supervisor sees the request and resubmits
         c, p, errs = await ctx(b, "sup"); await open_rec(p, F2["r2"])

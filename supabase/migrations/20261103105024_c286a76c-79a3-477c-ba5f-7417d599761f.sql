@@ -540,7 +540,7 @@ begin
   perform 1 from pc_custodies where id in (_from, _to) order by id for update;
   select * into a from pc_custodies where id=_from;
   select * into t from pc_custodies where id=_to;
-  if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العهدة غير موجودة'; end if;
+  if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العه��ة غير موجودة'; end if;
   if not section_enabled(a.org_id, 'finance') or not _pc_ok(a.org_id, me, 'approve', a.school_id, null, null) then raise exception 'الترحيل يحتاج معتمدًا مخوّلًا' using errcode='42501'; end if;
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
   if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;
@@ -589,7 +589,7 @@ declare me uuid := auth.uid(); c pc_custodies; chk jsonb;
 begin
   select * into c from pc_custodies where id=_id for update;
   if c.id is null or not section_enabled(c.org_id, 'finance') or not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'الإغلاق لمعتمد مخوّل' using errcode='42501'; end if;
-  if me in (c.holder_id, c.created_by) then raise exception 'لا تغلق عهدتك أو عهدة طلبتها�� تبقى بانتظار معتمد آخر'; end if;
+  if me in (c.holder_id, c.created_by) then raise exception 'لا تغلق عهدتك أو عهدة طلبتها؛ تبقى بانتظار معتمد آخر'; end if;
   if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if c.status <> 'settling' then raise exception 'الإغلاق لعهدة تحت التسوية فقط'; end if;
   chk := _pc_settle_check(_id);
