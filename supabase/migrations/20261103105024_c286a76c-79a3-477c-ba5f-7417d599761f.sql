@@ -398,7 +398,7 @@ begin
     if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if _action = 'approve' then
       lim := _pc_limit(r.org_id, me);
-      if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
+      if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ري��ل)', lim; end if;
       if r.kind = 'adjust' then
         if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
         select * into b from _pc_bal(c.id);

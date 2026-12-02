@@ -408,7 +408,7 @@ const en: Dict = {
   "سجل المورد ({n})": "Resource log ({n})",
   "تُدار هذه الموارد ومراجعتها من «الإشراف التربوي ← الموارد والتقارير».": "These resources are managed and reviewed from “Educational supervision ← Resources and reports”.",
   "لا موارد إشرافية منشورة بعد": "No published supervision resources yet",
-  "نشرة إشرافية": "Supervision bulletin",
+  "نشرة ��شرافية": "Supervision bulletin",
   "دليل": "Guide",
   "استراتيجية تدريس": "Teaching strategy",
   "أداة تقويم": "Assessment tool",

@@ -114,7 +114,7 @@ function FormBody({ org, init, onClose }: { org: string; init: Prop | null; onCl
     onSuccess: () => { void qc.invalidateQueries({ queryKey: KEY }); toast.success(init ? "تم حفظ التعديلات" : "تمت إضافة العقار"); onClose(); },
     onError: (e) => toast.error(arabicError(e)),
   });
-  const err = (f["name"] ?? "").trim().length < 2 ? "اكتب اسم العقار" : f["area_m2"] && !(Number(f["area_m2"]) > 0) ? "المساحة يجب ��ن تكون رقمًا موجبًا" : f["rent_amount"] && rented && !(Number(f["rent_amount"]) >= 0) ? "قيمة الإيجار غير صحيحة" : null;
+  const err = (f["name"] ?? "").trim().length < 2 ? "اكتب اسم العقار" : f["area_m2"] && !(Number(f["area_m2"]) > 0) ? "المساحة يجب أن تكون رقمًا موجبًا" : f["rent_amount"] && rented && !(Number(f["rent_amount"]) >= 0) ? "قيمة الإيجار غير صحيحة" : null;
   return <form className="mt-4 space-y-5" onSubmit={(e) => { e.preventDefault(); if (!err) save.mutate(); }}>
     <fieldset className="space-y-3"><legend className="mb-2 font-semibold">التصنيف</legend>
       <div className="grid grid-cols-2 gap-2">{Object.entries(CAT).map(([k, v]) => <button type="button" key={k} onClick={() => setF((p) => ({ ...p, category: k, ptype: TYPES[k]![0]![0] }))} className={"rounded-xl border p-3 text-sm font-semibold " + (f["category"] === k ? "border-primary bg-primary/10 text-primary" : "hover:bg-muted")}>{v}</button>)}</div>

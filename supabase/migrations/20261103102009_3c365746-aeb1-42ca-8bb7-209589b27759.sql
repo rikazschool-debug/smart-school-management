@@ -300,7 +300,7 @@ begin
     if me not in (c.created_by, c.holder_id) and not _pc_ok(c.org_id, me, 'cancel', c.school_id, null, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     nxt := 'cancelled';
-  else raise exception 'إجراء غير معروف'; end if;
+  else raise exception 'إجراء غ��ر معروف'; end if;
   update pc_custodies set status=nxt, rev=rev+1, updated_at=now(),
     submitted_at = case when nxt='submitted' then now() else submitted_at end,
     decided_by = case when _action in ('approve','reject','return') then me else decided_by end,

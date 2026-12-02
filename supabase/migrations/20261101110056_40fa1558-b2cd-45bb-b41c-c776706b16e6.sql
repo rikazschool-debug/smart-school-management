@@ -291,7 +291,7 @@ begin
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التسجيل اليدوي مطلوب'; end if;
   if _status not in ('arrived','excused') then raise exception 'حالة غير صحيحة'; end if;
   p := public.attendance_policy(s.school_id, d);
-  if p.id is null or not public.att_is_school_day(p, d) then raise exception 'اليوم ليس يوم دراسة أو لا توجد سي��سة'; end if;
+  if p.id is null or not public.att_is_school_day(p, d) then raise exception 'اليوم ليس يوم دراسة أو لا توجد سياسة'; end if;
   select * into day from attendance_days where student_id=_student and date=d for update;
   if day.id is not null and day.status in ('present','late') then raise exception 'تم تسجيل الحضور مسبقًا'; end if;
   select * into r from public.att_classify(p, lt);

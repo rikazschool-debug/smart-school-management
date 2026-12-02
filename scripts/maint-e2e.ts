@@ -126,7 +126,7 @@ try {
   const brakes = bcats.find((c) => c.name === "فرامل");
   const odoBad = await tro.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data, odometer: 40000 }, _key: null });
   const pb = await prin.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data }, _key: null });
-  const b1 = await tro.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيف��", category_id: brakes.id, bus_id: bus.data, odometer: 50500, stop_bus: true }, _key: null });
+  const b1 = await tro.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data, odometer: 50500, stop_bus: true }, _key: null });
   const BR = b1.data as string;
   const busRow = async () => ((await tro.c.rpc("mt_buses_list", { _org: org })).data as any[]).find((x) => x.id === bus.data);
   check("17 bus request by movement officer (not principal); odometer can't go back; bus stopped", !!odoBad.error && !!pb.error && !b1.error && (await busRow()).op_status === "stopped" && (await busRow()).odometer === 50500, [b1.error]);

@@ -7,7 +7,7 @@ begin
   if exists(select 1 from jsonb_array_elements(_spec->'sections') s where jsonb_typeof(s->'fields') is distinct from 'array' or jsonb_array_length(s->'fields')=0) then raise exception 'كل قسم يحتاج حقلًا واحدًا على الأقل'; end if;
   if _spec::text ~* '"(weight|weights|score|scores|points|total_score)"\s*:' then raise exception 'لا أوزان ولا درجات إجمالية في النماذج'; end if;
   if _spec ? 'steps' and jsonb_typeof(_spec->'steps')<>'boolean' then raise exception 'إعداد الخطوات غير صالح'; end if;
-  if _spec ? 'print' and jsonb_typeof(_spec->'print')<>'object' then raise exception 'إعدادات الطباعة غير صالحة'; end if;
+  if _spec ? 'print' and jsonb_typeof(_spec->'print')<>'object' then raise exception '��عدادات الطباعة غير صالحة'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
     if coalesce(f->>'key','')='' or coalesce(btrim(f->>'label'),'')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' !~ '^[a-z][a-z0-9_]{0,39}$' then raise exception 'مفتاح الحقل «%» يقبل حروفًا لاتينية صغيرة وأرقامًا فقط', f->>'label'; end if;

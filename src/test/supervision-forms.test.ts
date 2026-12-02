@@ -3,7 +3,7 @@ import { canUse, diffSpecs, filterCards, formCards, printable, recordNo, section
 import { missingFields, svSearch, type SvForm, type SvSpec } from "@/components/supervision/model";
 import { formPrintHtml } from "@/components/supervision/form-print";
 
-const obs: SvSpec = { sections: [{ title: "الممارسات", fields: [{ key: "obs", label: "الممارسات", type: "indicators", required: true, evidence: "required", levels: ["في طور ��لنمو", "متمكن"], items: [{ code: "o1", label: "وضوح الأهداف" }] }] },
+const obs: SvSpec = { sections: [{ title: "الممارسات", fields: [{ key: "obs", label: "الممارسات", type: "indicators", required: true, evidence: "required", levels: ["في طور النمو", "متمكن"], items: [{ code: "o1", label: "وضوح الأهداف" }] }] },
   { title: "داخلي", fields: [{ key: "sup_notes", label: "ملاحظات داخلية", type: "textarea", private: true }] }] };
 const form = (p: Partial<SvForm>): SvForm => ({ id: "x", org_id: null, school_id: null, key: "k", version: 1, title: "ن", purpose: "", kind: "observation", source: { type: "internal" }, spec: obs, roles: {}, acceptance: "", outputs: "", status: "published", rev: 1, creator: "", publisher: null, published_at: null, return_reason: null, can_edit: false, can_publish: false, created_by: null, ...p });
 

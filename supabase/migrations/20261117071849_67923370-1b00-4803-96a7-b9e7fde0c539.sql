@@ -194,7 +194,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  if not private._sv4_prog_manage(sch) then raise exception 'إدارة البرامج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'objectives','')))<5 or length(trim(coalesce(_p->>'trainer_name','')))<2 or md not in ('in_person','virtual','hybrid') then raise exception 'أكمل العنوان والأهداف والمدرب ووسيلة الانعقاد'; end if;
  if md in ('in_person','hybrid') and length(trim(coalesce(_p->>'location','')))<2 then raise exception 'حدد مكان الانعقاد'; end if;
- if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط الاجتماع يجب أن ��كون رابط https صالحًا'; end if;
+ if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط الاجتماع يجب أن يكون رابط https صالحًا'; end if;
  select coalesce(array_agg(value::uuid),'{}') into needs from jsonb_array_elements_text(coalesce(_p->'need_ids','[]'));
  foreach x in array needs loop if not exists(select 1 from sv4_needs where id=x and school_id=sch and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد في الفرع'; end if; end loop;
  if _id is null then insert into sv4_programs(org_id,school_id,title,objectives,need_ids,audience,trainer_name,mode,location,meeting_url,created_by) values(school_org(sch),sch,trim(_p->>'title'),trim(_p->>'objectives'),needs,coalesce(trim(_p->>'audience'),''),trim(_p->>'trainer_name'),md,nullif(trim(_p->>'location'),''),u,auth.uid()) returning id into nid;

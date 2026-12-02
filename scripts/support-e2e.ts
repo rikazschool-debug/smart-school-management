@@ -102,7 +102,7 @@ try {
 
   // 14 platform scope
   const tP = await tch.c.rpc("support_create", { _scope: "platform", _school: A, _title: "مشكلة منصة", _body: "لا يعمل", _priority: "normal", _category: null, _student: null, _client_key: null });
-  const pOk = await owner.c.rpc("support_create", { _scope: "platform", _school: A, _title: "مشكلة في المنصة", _body: "��أخر التحميل", _priority: "high", _category: null, _student: null, _client_key: null });
+  const pOk = await owner.c.rpc("support_create", { _scope: "platform", _school: A, _title: "مشكلة في المنصة", _body: "تأخر التحميل", _priority: "high", _category: null, _student: null, _client_key: null });
   const paL = ids(await list(pa, "manage")), prL = ids(await list(pr1, "manage"));
   check("14 platform support only from owners/principals; platform admin sees it but never internal tickets; principals don't see owner's platform ticket",
     !!tP.error && !pOk.error && paL.includes(pOk.data) && !paL.includes(T) && !prL.includes(pOk.data), [tP.error?.message, pOk.error, paL.length]);

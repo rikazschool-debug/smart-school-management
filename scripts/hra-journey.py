@@ -36,7 +36,7 @@ async def main():
         check("5 yesterday shows absent", await e.get_by_text("غائب").count() >= 1)
         await e.get_by_label("اليوم", exact=True).fill(Y); await e.get_by_label("الوقت").fill("07:02"); await e.get_by_label("السبب").fill("نسيت البصمة")
         await e.get_by_role("button", name="إرسال").click(); await e.wait_for_timeout(2500)
-        check("6 correction sent and pending", await e.get_by_text("قيد الم��اج��ة").count() >= 1)
+        check("6 correction sent and pending", await e.get_by_text("قيد المراجعة").count() >= 1)
         await e.screenshot(path=SH + "2_emp_phone.png")
         h = await login(br, "hr")
         await h.goto(B + "/app/hr/attendance?tab=corrections"); await h.wait_for_timeout(3500)

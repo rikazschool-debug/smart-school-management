@@ -119,7 +119,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
       </>}>
         <SearchBox placeholder={tl("رقم الطلب أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
         <Field label={tl("الحالة")}><select aria-label={tl("الحالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
-        <Field label={tl("نوع ال��لب")}><select aria-label={tl("نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
+        <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>
     <Panel title={title} count={rows.length} flush>
@@ -151,7 +151,7 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
     if (locked) return; setBusy(true);
     const { error } = await db.rpc("pc_disb_line_action", { _line: line.id, _action: action, _d: payload, _rev: d.rev });
     setBusy(false);
-    if (error) toast.error(arabicError(error)); else { toast.success(action === "approve" ? tl("اعتُمد البند") : action === "edit" ? tl("عُدّل البند وأُعيد للمراجعة") : tl("حُذف البند")); setEdit(null); inv(); }
+    if (error) toast.error(arabicError(error)); else { toast.success(action === "approve" ? tl("اعتُمد البند") : action === "edit" ? tl("عُدّ�� البند وأُعيد للمراجعة") : tl("حُذف البند")); setEdit(null); inv(); }
   }
   async function finalize() {
     const ok = d.lines.filter((l: Row) => l.status === "approved");

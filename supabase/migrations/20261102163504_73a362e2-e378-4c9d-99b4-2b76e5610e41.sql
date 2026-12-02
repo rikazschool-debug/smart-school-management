@@ -262,7 +262,7 @@ declare ro adm_duty_rosters; cap int; lw int; sdays int[]; d date; po adm_duty_p
     end loop;
   end loop;
   rep := jsonb_build_object('generated_at', now(), 'made', made, 'gaps', gaps, 'cap', cap, 'load_weeks', lw,
-    'method', 'يُستبعد من لديه حصة في الجدول المنشور الساري لذلك التاريخ (عدا الحصص المغطاة ببديل)، أو حصة انتظار، أو غياب مسجل، أو عدم توافر، أو إعفاء، أو مناوبة متداخلة، أو بلغ الحد الأسبوعي (' || cap || '). ثم يُختار الأقل مناوبات في هذا الأسبوع، ثم الأقل دقائق مناوبة في آخر ' || lw || ' أسابيع منشورة، ثم بالاسم. لا يضمن ذلك تساويًا تامًا في العبء.');
+    'method', 'يُستبعد من لديه حصة في الجدول المنشور الساري لذلك التاريخ (عدا الحصص المغطاة ببديل)، أو حصة انتظار، أو غياب مسجل، أو عدم توافر، أو إعفاء، أو مناوبة متداخلة، أو بلغ الحد ��لأسبوعي (' || cap || '). ثم يُختار الأقل مناوبات في هذا الأسبوع، ثم ال��قل دقائق مناوبة في آخر ' || lw || ' أسابيع منشورة، ثم بالاسم. لا يضمن ذلك تساويًا تامًا في العبء.');
   update adm_duty_rosters set report=rep, rev=rev + 1, updated_at=now() where id=_roster;
   perform _adm_log(ro.school_id, 'duty', _roster, 'suggested', jsonb_build_object('made', made, 'gaps', jsonb_array_length(gaps)));
   return rep || jsonb_build_object('rev', ro.rev + 1);
@@ -432,7 +432,7 @@ end $$;
 create or replace function public.adm_duty_decide_change(_id uuid, _accept boolean, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare c adm_duty_changes; begin
   select * into c from adm_duty_changes where id=_id for update;
-  if c.id is null or not _adm_lead(c.school_id) then raise exception 'مراجعة الطلب لمدير المدرسة والوكيل'; end if;
+  if c.id is null or not _adm_lead(c.school_id) then raise exception 'مراجعة الطلب لمدير المدرسة والو��يل'; end if;
   if c.status <> 'open' then return; end if;
   if not _accept and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سبب الرفض'; end if;
   update adm_duty_changes set status=case when _accept then 'accepted' else 'declined' end, decided_by=auth.uid(), decided_at=now(), decision_note=nullif(btrim(_note),'') where id=_id;
