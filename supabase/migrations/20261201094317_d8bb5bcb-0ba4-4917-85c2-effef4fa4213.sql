@@ -9,7 +9,7 @@ BEGIN
   SELECT coalesce(x.label,s.name),s.name INTO old_name,base FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_id AND s.school_id=_school;
   IF base IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF;
   IF n=old_name THEN RETURN jsonb_build_object('mode','unchanged'); END IF;
-  IF EXISTS(SELECT 1 FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.year_id=_year AND x.school_id=_school AND x.stage_id<>_id AND _academic_name_key(coalesce(x.label,s.name))=_academic_name_key(n)) THEN RAISE EXCEPTION 'توجد مرحلة به��ا الاسم في هذه المدرسة وهذا العام' USING errcode='23505'; END IF;
+  IF EXISTS(SELECT 1 FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.year_id=_year AND x.school_id=_school AND x.stage_id<>_id AND _academic_name_key(coalesce(x.label,s.name))=_academic_name_key(n)) THEN RAISE EXCEPTION 'توجد مرحلة بهذا الاسم في هذه المدرسة وهذا العام' USING errcode='23505'; END IF;
   shared:=EXISTS(SELECT 1 FROM school_year_stages WHERE stage_id=_id AND year_id<>_year)
    OR EXISTS(SELECT 1 FROM sections sc JOIN grades g ON g.id=sc.grade_id WHERE g.stage_id=_id AND sc.year_id<>_year)
    OR EXISTS(SELECT 1 FROM sf_prices p JOIN grades g ON g.id=p.grade_id WHERE g.stage_id=_id AND p.year_id<>_year);

@@ -58,7 +58,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Automatic class groups / allowed private chats | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | ✘ |
 | Courses visible | all | school | school | **own department's courses only** (none without a department) | assigned teachers' | school | own (+ day substitute) | own section | ✘ | via admin context |
 | Student records | all | school | school | ✘ | assigned teachers' students | school | own sections | self / own children | ✘ | via admin context |
-| Publish circular | school / branches / org | own school | own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| Publish circular | school / branches / org | own school | own school | ✘ | �� | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Receive administrative circulars | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ (targeted) | ✘ student never | ✔ |
 | Subject group (course+section) | monitor | monitor | — | — | — | moderator if assigned | member if enrolled | ✘ | — | — |
 | Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
@@ -495,7 +495,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | فتح البطاقة الجانبية | كل الفروع | مدرسته فقط | بتفويض صريح |
 | عرض/إضافة ملاحظات داخلية | كل الفروع | مدرسته فقط، لا عن نفسه | بتفويض صريح |
 | تعديل ملاحظات الآخرين | نعم | لا | بتفويض صريح |
-| قاموس الوسوم | نعم | لا | تفويض ��نطاق المجموعة |
+| قاموس الوسوم | نعم | لا | تفويض بنطاق المجموعة |
 | تعيين الوسوم / الإجراءات الجماعية / تصدير المحددين | نعم | مدرسته فقط | بتفويض صريح |
 | تعليق/إعادة الوصول لهذه المدرسة (هذه الصفة فقط) جماعيًا | نعم | لا | لا |
 | إيقاف/إعادة الدخول على مستوى المؤسسة (كل الفروع والصفات؛ الإعادة تفتح ما أوقفه هذا الإجراء فقط) | نعم (لا يشمل مالكي المجموعة ولا حسابه) | لا | لا |
@@ -531,7 +531,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.
 - الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجيل أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
 
-| ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
+| ولي ��لأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
 | مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
 | الوكيل والأدوار المشابهة | «الكادر التعليمي» و«الطلاب» و«أولياء الأمور» وفق الصلاحيات الحالية؛ لا وصول للدليل الموحّد |
 | مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء الأمور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
@@ -693,7 +693,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - مالك المجموعة ومدير الفرع: إنشاء المقاييس واستيراد النتائج وتحليلها ومقارنتها داخل فروعهم.
 - المشرف: داخل إسناده الساري فقط (المادة أو المقرر أو المعلم)؛ ينتهي الوصول بانتهاء الإسناد.
 - المعلم: قراءة مقاييس مقرراته فقط، دون استيراد.
-- مستويات الإتقان: يقترحها الما��ك أو مدير فرع، وينشرها المالك بشرط ألا يكون كاتبها أو آخر من عدّلها؛ المنشور لا يُعدّل.
+- مستويات الإتقان: يقترحها المالك أو مدير فرع، وينشرها المالك بشرط ألا يكون كاتبها أو آخر من عدّلها؛ المنشور لا يُعدّل.
 - مدير فرع آخر ومعلم آخر ومشرف بلا إسناد ساري: مرفوضون من الخادم.
 
 ## الإشراف التربوي — المرحلة 5: إجراءات التحسين من النتائج (2026-11-17)

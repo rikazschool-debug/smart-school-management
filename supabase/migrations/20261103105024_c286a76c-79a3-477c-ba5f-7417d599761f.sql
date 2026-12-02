@@ -606,7 +606,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); c pc_custodies; can_create boolean; open_settle boolean;
 begin
   select * into c from pc_custodies where id=_id;
-  if c.id is null or not _pc_ok(c.org_id, me, 'view', c.school_id, c.holder_id, c.created_by) then raise exception 'العهدة غير موجودة أو خارج نط��قك' using errcode='42501'; end if;
+  if c.id is null or not _pc_ok(c.org_id, me, 'view', c.school_id, c.holder_id, c.created_by) then raise exception 'العهدة غير موجودة أو خارج نطاقك' using errcode='42501'; end if;
   if not section_enabled(c.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   can_create := perm_scope(c.org_id, me, 'procurement', 'create') is not null and (me = c.holder_id or _pc_ok(c.org_id, me, 'create', c.school_id, c.holder_id, null));
   open_settle := exists(select 1 from pc_requests where custody_id=_id and kind='settlement' and status in ('draft','submitted','approved'));

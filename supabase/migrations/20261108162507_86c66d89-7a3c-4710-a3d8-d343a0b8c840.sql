@@ -9,7 +9,7 @@ begin
   if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;
   if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
   if nm = '' then raise exception 'الاسم مطلوب'; end if;
-  if n is null or n !~ '^[12]\d{9}$' then raise exception 'رقم الهوية/الإقامة ��ير صحيح (10 أرقام تبدأ بـ1 أو 2)'; end if;
+  if n is null or n !~ '^[12]\d{9}$' then raise exception 'رقم الهوية/الإقامة غير صحيح (10 أرقام تبدأ بـ1 أو 2)'; end if;
   if ph is null then raise exception 'رقم الجوال غير صحيح (05xxxxxxxx)'; end if;
   perform pg_advisory_xact_lock(hashtext('hr_nid:'||n));
   c := hr_login_precheck(_org, n, ph);
@@ -24,7 +24,7 @@ begin
   rid := hr_employee_save(_org, null, (_p - 'teacher_id') || jsonb_build_object('user_id', _uid, 'phone', '+'||ph, 'national_id', n)
             || case when tid is not null then jsonb_build_object('teacher_id', tid) else '{}'::jsonb end, _reason);
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-    values (_org, sch, me, 'staff_created_hr', _uid, mid, jsonb_build_object('base', _base, 'employee', rid, 'teacher', tid), coalesce(_reason,'إضافة موظف مع حساب دخول'));
+    values (_org, sch, me, 'staff_created_hr', _uid, mid, jsonb_build_object('base', _base, 'employee', rid, 'teacher', tid), coalesce(_reason,'إضافة م��ظف مع حساب دخول'));
   delete from hr_login_pending where user_id=_uid;
   return rid;
 end $$;

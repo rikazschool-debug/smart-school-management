@@ -126,7 +126,7 @@ async function main() {
   const st2Again = by(await view(st2), mG);
   ok("23 message sent earlier as guardian stays masked after sender became staff", st2Again?.sender_id == null && st2Again?.sender_name === "ولي أمر");
   await g2.c.rpc("set_active_context", { _role: "teacher", _school: S });
-  const mStaff = await send(g2, "ب��فة معلم " + run);
+  const mStaff = await send(g2, "بصفة معلم " + run);
   ok("23b message sent in staff capacity shows real name", by(await view(st2), mStaff)?.sender_id === g2.id);
   await g2.c.rpc("set_active_context", { _role: "guardian", _school: S });
   const mFam = await send(g2, "بصفة ولي أمر " + run);

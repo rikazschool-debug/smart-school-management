@@ -369,7 +369,7 @@ begin
     if dflt is not null then select * into a from ad_applications where id=_id; perform _ad_notify(a, dflt, 'طلب قبول محوّل إلى فرعك', 'ad-assign:'||a.id||':'||dflt||':'||a.rev); end if;
   elsif _action='set_branch' then
     t := nullif(_p->>'school','')::uuid;
-    if a.school_id is not null then raise exception 'الفرع محدد مسبقًا'; end if;
+    if a.school_id is not null then raise exception 'الف��ع محدد مسبقًا'; end if;
     if t is null or school_org(t) is distinct from a.org_id then raise exception 'اختر فرعًا من المؤسسة'; end if;
     dflt := nullif((select defaults->>t::text from ad_settings where org_id=a.org_id),'')::uuid;
     if dflt is not null and not (_ad_ok(dflt,t,'view') or _ad_ok(dflt,t,'view_branch')) then dflt := null; end if;
