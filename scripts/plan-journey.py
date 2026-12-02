@@ -35,7 +35,7 @@ async def main():
             if not phone:
                 dlg = o.get_by_role("alertdialog"); await o.screenshot(path=SH+"leave.png"); await dlg.wait_for(timeout=10000); check("[desktop] unsaved-changes warning before leaving", "غير محفوظة" in await dlg.inner_text()); await dlg.get_by_role("button", name="إلغاء").click()
                 await expect(o.locator("#plan-need")).to_be_visible()
-            await o.get_by_role("button", name="حفظ كم��ودة").click(); await o.get_by_text("حُفظت المسودة").first.wait_for(timeout=20000); check(f"[{tag}] draft saved mid-way", True)
+            await o.get_by_role("button", name="حفظ كمسودة").click(); await o.get_by_text("حُفظت المسودة").first.wait_for(timeout=20000); check(f"[{tag}] draft saved mid-way", True)
             await nxt(o); await o.get_by_role("button", name="إضافة هدف").click()
             await o.get_by_label("نص الهدف 1").fill("يجمع الطالب كسرين مختلفي المقام"); await o.locator("#g0-target").fill("4 من 5"); await o.locator("#g0-mastery").fill("4 من 5 مرتين")
             await o.locator("#g0-activity").fill("تدريب موجه"); await o.locator("#g0-verify").fill("اختبار قصير"); await o.screenshot(path=SH + f"step3_{tag}.png")

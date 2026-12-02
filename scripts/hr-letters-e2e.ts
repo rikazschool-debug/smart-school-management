@@ -81,7 +81,7 @@ try {
   const dbl = await rev.c.rpc("hr_letter_decide", { _id: L1, _rev: g1.rev + 1, _decision: "approve" }); check("second decision refused", has(dbl, "سابقًا"), dbl.error);
   const g2 = (await hr.c.rpc("hr_letter_get", { _id: L1 })).data;
   const is1 = await hr.c.rpc("hr_letter_issue", { _id: L1, _rev: g2.rev }); check("issuer issues with reference number", !is1.error && /^L-\d{4}-\d{4}$/.test(is1.data?.ref_no), is1.error ?? is1.data);
-  const is2 = await hr.c.rpc("hr_letter_issue", { _id: L1, _rev: g2.rev + 1 }); check("issuing twice refused", has(is2, "ساب��ًا"), is2.error);
+  const is2 = await hr.c.rpc("hr_letter_issue", { _id: L1, _rev: g2.rev + 1 }); check("issuing twice refused", has(is2, "سابقًا"), is2.error);
   const me1 = (await emp.c.rpc("hr_letter_get", { _id: L1 })).data;
   check("employee reads issued text with values + ref", me1.status === "issued" && me1.body.includes("بنك التجربة — فرع الرياض") && me1.body.includes(is1.data.ref_no) && me1.body.includes("فرع أ") && !me1.body.includes("{{"), me1.body);
   const nE = (await admin.from("notifications").select("id").eq("user_id", emp.id).eq("dedupe_key", `hr-l-iss:${L1}`)).data!; check("employee notified once on issue", nE.length === 1, nE);

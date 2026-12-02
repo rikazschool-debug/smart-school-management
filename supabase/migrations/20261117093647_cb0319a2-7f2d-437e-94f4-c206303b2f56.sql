@@ -83,7 +83,7 @@ declare r sv5_resources; org uuid; sch uuid; nid uuid; k text:=_p->>'kind'; t te
   if sch is not null and school_org(sch) is distinct from org then raise exception 'الفرع ليس من المجموعة'; end if;
  else r:=private._sv5_res_get(_id); if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
   if r.status<>'draft' or r.created_by<>auth.uid() then raise exception 'تُعدّل المسودة من كاتبها فقط قبل إرسالها'; end if; org:=r.org_id; sch:=r.school_id; end if;
- if not private._sv5_res_writer(org,sch) then raise exception 'لا تملك صلاحية كتابة موارد ��ي هذا النطاق'; end if;
+ if not private._sv5_res_writer(org,sch) then raise exception 'لا تملك صلاحية كتابة موارد في هذا النطاق'; end if;
  if k not in ('bulletin','guide','strategy','assessment_tool','template','training') then raise exception 'اختر نوع المورد'; end if;
  if length(t)<3 or length(t)>200 then raise exception 'اكتب عنوانًا من 3 إلى 200 حرف'; end if;
  if length(coalesce(_p->>'body',''))>20000 or length(coalesce(_p->>'summary',''))>1000 then raise exception 'النص أطول من المسموح'; end if;

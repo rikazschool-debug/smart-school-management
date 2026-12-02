@@ -69,7 +69,7 @@
 | الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
 | الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | محتوى الفصول الرقمية خاص بالمشاركين |
-| الشؤون التعليمية | الواجبات والاختبارات المنشورة | `homework` | منفّذ ومختَبَر | ds.api.homework | _api_rows_all:homework |
+| الشؤون التعليمية | الواجبات والاختبارات المنشورة | `homework` | من��ّذ ومختَبَر | ds.api.homework | _api_rows_all:homework |
 | شؤون الطلاب | الحضور والغياب | `attendance` | مغطى بمصدر قائم | ds.student_absence | مرتبط عبر «غياب الطلاب» |
 | شؤون الطلاب | حركة البوابة والاستئذان | `gate_movements` | منفّذ ومختَبَر | ds.api.gate_movements | _api_rows_all:gate_movements |
 | شؤون الطلاب | برامج التوجيه الطلابي | `guidance_programs` | منفّذ ومختَبَر | ds.api.guidance_programs | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
@@ -223,7 +223,7 @@
 | نشر الجدول المدرسي (`tt.timetable.published`) | إشعار قائم |
 | تكرار فشل طلبات API (`api.requests.failing`) | _api_alert |
 | تجاوز حدود الاستخدام (`api.limit.exceeded`) | _api_alert |
-| نشر تعميم (`comm.circular.published`) | إشعار المستلمين قائم |
+| نشر تعميم (`comm.circular.published`) | إشعار المست��مي�� قائم |
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | decide_assignment |
 | طلب صيانة باص (`mt.bus.request`) | قائم |
 | تسجيل عملية سداد (`fin.payment.recorded`) | إشعار ولي الأمر قائم |

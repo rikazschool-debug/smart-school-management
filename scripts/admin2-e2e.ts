@@ -31,7 +31,7 @@ try {
   const owner = await user("owner"), pr = await user("pr"), mpr = await user("mpr"), vp = await user("vp"), dh = await user("dh"), nurse = await user("nurse");
   const t = [await user("t1"), await user("t2"), await user("t3"), await user("t4"), await user("t5")];
   const ownerB = await user("ownerb"), prB = await user("prb");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ��لمناوبات", _school_name: "فرع" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة المناوبات", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "فرع" })).data; orgs.push(orgB);
   const SB = (await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id; tr.addSchool(SB);
@@ -40,7 +40,7 @@ try {
   await admin.from("memberships").insert({ user_id: prB.id, org_id: orgB, school_id: SB, role: "principal" });
   const ins = async (tb: string, v: any) => { const r = await acadClient(tb, admin, owner.c).from(tb).insert(await acadRow(owner.c, tb, { school_id: S, ...v })).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   await ins("school_day_settings", { study_days: [0, 1, 2, 3, 4, 5, 6] });
-  const P1 = await ins("periods", { sort_order: 1, name: "الأولى", start_time: "07:00", end_time: "07:45" });
+  const P1 = await ins("periods", { sort_order: 1, name: "ا��أولى", start_time: "07:00", end_time: "07:45" });
   const P2 = await ins("periods", { sort_order: 2, name: "الثانية", start_time: "09:30", end_time: "10:00" });
   const year = await ins("academic_years", { name: "1448", start_date: addDays(today, -60), end_date: addDays(today, 200), is_current: true });
   const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "الأول", stage_id: stage.id });

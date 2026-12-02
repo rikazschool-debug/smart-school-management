@@ -99,7 +99,7 @@ try {
   const E1 = e1.data as string;
   let eg = (await off.c.rpc("pc_expense_get", { _id: E1 })).data as any;
   check("9 multi-line invoice: exclusive VAT per line, totals once (150 + 15 = 165)", !e1.error && Number(eg.net) === 150 && Number(eg.vat) === 15 && Number(eg.total) === 165 && eg.lines.length === 2, [e1.error, eg]);
-  const inc = await ex({ description: "ضيافة", supplier: "مورد شامل", tax_invoice: true, invoice_no: "INC-1", vat_inclusive: true, lines: [{ description: "قهوة", amount: 115 }] });
+  const inc = await ex({ description: "ضيافة", supplier: "مورد شامل", tax_invoice: true, invoice_no: "INC-1", vat_inclusive: true, lines: [{ description: "قهو��", amount: 115 }] });
   const ig = (await off.c.rpc("pc_expense_get", { _id: inc.data })).data as any;
   const nonTax = await ex({ description: "نقل", supplier: "سائق", tax_invoice: false, lines: [{ description: "توصيل", amount: 33.33, taxable: true }] });
   const ng = (await off.c.rpc("pc_expense_get", { _id: nonTax.data })).data as any;

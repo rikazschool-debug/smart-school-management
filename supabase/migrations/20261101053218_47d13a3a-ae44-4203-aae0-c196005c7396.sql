@@ -211,7 +211,7 @@ create or replace function public._can_create_group(_org uuid, _school uuid) ret
 create or replace function public.create_group(_org uuid, _school uuid, _title text, _description text, _group_type text, _membership_mode text, _department uuid, _post_policy text, _allow_attachments boolean, _history_policy text, _expires_at date, _year uuid, _members uuid[], _moderators uuid[], _owner uuid default null, _request_key text default null)
  returns uuid language plpgsql security definer set search_path=public as $$
 declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid := coalesce(_owner, auth.uid()); u uuid; begin
-  if _school is not null and _org is not null and school_org(_school)<>_org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
+  if _school is not null and _org is not null and school_org(_school)<>_org then raise exception 'الم��رسة لا تتبع المؤسسة'; end if;
   if org is null or not _can_create_group(org, _school) then raise exception 'إنشاء المجموعات لمالك المؤسسة أو مدير المدرسة فقط'; end if;
   if coalesce(_group_type,'custom')='class' then raise exception 'مجموعات الفصول ينشئها النظام تلقائيًا'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
