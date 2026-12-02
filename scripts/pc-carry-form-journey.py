@@ -31,7 +31,7 @@ async def main():
         await box.locator("select").first.select_option(tid)
         ins=box.locator("input"); await ins.nth(0).fill("300"); await ins.nth(1).fill("ترحيل المتبقي للفصل الثاني")
         await a.screenshot(path=str(S/"1_carry_form.png"))
-        await box.get_by_role("button",name="اعت��اد الترحيل").click(); await dialog_ok(a)
+        await box.get_by_role("button",name="اعتماد الترحيل").click(); await dialog_ok(a)
         await go(a,f"/app/procurement?tab=custodies&c={cid}"); t1=await a.inner_text("main"); await a.screenshot(path=str(S/"2_old_after.png"))
         chk("1 carry: old custody book balance 770 → 470 with a «ترحيل خارج» move","470.00" in t1 and "ترحيل خارج" in t1)
         await go(a,f"/app/procurement?tab=custodies&c={tid}"); t2=await a.inner_text("main"); await a.screenshot(path=str(S/"3_new_after.png"))

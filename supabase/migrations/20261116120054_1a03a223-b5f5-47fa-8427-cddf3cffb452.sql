@@ -129,7 +129,7 @@ BEGIN
   WHEN 'tips' THEN IF old IN ('draft','closed') THEN RAISE EXCEPTION 'لا تُضاف توصيات في هذه المرحلة'; END IF; nw:=old;
   WHEN 'open_case' THEN
    IF old NOT IN ('sent','triage','accepted') THEN RAISE EXCEPTION 'لا يمكن فتح حالة من هذه المرحلة'; END IF;
-   IF r.plan ? 'case_id' THEN RAISE EXCEPTION 'فُتحت حالة لهذه الإحالة سابقًا'; END IF;
+   IF r.plan ? 'case_id' THEN RAISE EXCEPTION 'فُتحت حالة لهذه الإحالة س��بقًا'; END IF;
    cat := coalesce(nullif(_p->>'category',''), CASE WHEN r.category = ANY(private.edu_options('case','category')) THEN r.category END);
    IF cat IS NULL OR cat <> ALL(private.edu_options('case','category')) THEN RAISE EXCEPTION 'اختر تصنيف الحالة'; END IF;
    INSERT INTO edu_records(school_id,kind,category,student_id,title,description,record_date,goals,status,priority,created_by,plan)

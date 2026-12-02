@@ -70,7 +70,7 @@ export function SuppliersTab({ orgId, me }: { orgId: string; me: PcMe }) {
     const { id, rev, ...d } = form;
     const { error } = await db.rpc("pc_supplier_save", { _org: orgId, _id: id ?? null, _d: d, _rev: rev ?? 0 });
     setBusy(false);
-    if (error) toast.error(arabicError(error)); else { toast.success(tl("حُفظ ��لمورد")); setForm(null); inv(); }
+    if (error) toast.error(arabicError(error)); else { toast.success(tl("حُفظ المورد")); setForm(null); inv(); }
   }
   async function remove(s: Supplier) {
     if (s.linked) { if (!(await ask(tl("المورد مرتبط بعهدة أو فاتورة ولا يُحذف. إيقافه عن الاختيار مستقبلًا مع حفظ سجلاته؟")))) return; return setActive(s, false); }

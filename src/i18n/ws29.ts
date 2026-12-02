@@ -91,7 +91,7 @@ const en: Dict = {
   "تم حفظ جهة الاتصال (دون إنشاء حساب دخول)": "Contact saved (no login account created)",
   "حفظ": "Save",
   "التذاكر المرتبطة": "Linked tickets",
-  "لا توجد تذكرة مرتب��ة.": "No linked ticket.",
+  "لا توجد تذكرة مرتبطة.": "No linked ticket.",
   "انتهاء المكالمة لا يغيّر حالة التذكرة.": "Ending the call does not change the ticket status.",
   "تم": "Done",
   "تذكرة جديدة من المكالمة": "New ticket from the call",

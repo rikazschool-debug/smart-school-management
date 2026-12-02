@@ -218,7 +218,7 @@ try {
   const lA = (await apr.c.rpc("pc_custody_list", { _org: org, _status: null, _q: null, _school: null, _mine: false, _limit: 50, _offset: 0 })).data as any;
   check("27 lists follow branch scope", lB.total === 0 && lA.total >= 3, [lB.total, lA.total]);
   // suspension
-  await padm.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: false, _reason: "تعليق ا��تبار" });
+  await padm.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: false, _reason: "تعليق اختبار" });
   const sus = await off.c.rpc("pc_custody_get", { _id: C1 });
   const susO = await owner.c.rpc("pc_custody_list", { _org: org, _status: null, _q: null, _school: null, _mine: false, _limit: 50, _offset: 0 });
   await padm.c.rpc("platform_set_section", { _org: org, _section: "finance", _enabled: true, _reason: "إعادة" });

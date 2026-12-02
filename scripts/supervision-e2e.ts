@@ -179,7 +179,7 @@ async function main() {
   const supApprove = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "approve", _text: null }); check("author cannot approve own visit", err(supApprove, /لا يعتمد/), supApprove.error);
   // ---- 6. request info → resubmit → approve ----
   const ni0 = await pr.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "request_info", _text: "" }); check("request info needs a reason", err(ni0, /سبب/), ni0.error);
-  check("principal requests completion", !(await pr.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "request_info", _text: "أضف شاهدًا للتوصية" })).error);
+  check("principal requests completion", !(await pr.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "request_info", _text: "��ضف شاهدًا للتوصية" })).error);
   g = must(await sup.c.rpc("sv_rec_get", { _id: r1 }), "s") as any; check("returned with reason", g.status === "needs_info" && g.needs_reason === "أضف شاهدًا للتوصية", g.status);
   full.strengths = "تفاعل جيد"; check("supervisor completes", !(await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g.rev, _p: { data: full } })).error);
   check("resubmitted", !(await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev + 1, _action: "submit", _text: null })).error);

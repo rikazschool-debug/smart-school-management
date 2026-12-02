@@ -345,7 +345,7 @@ begin
     upd := _api_tstz(_q->>'updated_since'); if upd is null then return _api_err(400, 'bad_parameter', 'updated_since: تاريخ ووقت ISO 8601'); end if;
   end if;
   if _q ? 'date_from' or _q ? 'date_to' then
-    if r->>'date' is null then return _api_err(400, 'bad_parameter', 'الفلترة بالتاريخ غير مدعومة لهذا المورد'); end if;
+    if r->>'date' is null then return _api_err(400, 'bad_parameter', 'الف��ترة بالتاريخ غير مدعومة لهذا المورد'); end if;
     if _q ? 'date_from' then dfrom := _api_date(_q->>'date_from'); if dfrom is null then return _api_err(400, 'bad_parameter', 'date_from: YYYY-MM-DD'); end if; end if;
     if _q ? 'date_to' then dto := _api_date(_q->>'date_to'); if dto is null then return _api_err(400, 'bad_parameter', 'date_to: YYYY-MM-DD'); end if; end if;
   end if;

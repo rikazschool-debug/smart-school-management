@@ -62,7 +62,7 @@ try {
   const out = await P(e1, "out", { _lat: LAT + dLat(140) }); check("outside range refused with distance", has(out, "خارج نطاق"), out.error);
   const acc = await P(e1, "acc", { _accuracy: 80 }); check("weak accuracy refused", has(acc, "دقة الموقع"), acc.error);
   const old = await P(e1, "old", { _read_at: new Date(Date.now() - 5 * 60e3).toISOString() }); check("stale reading refused", has(old, "قديمة"), old.error);
-  const fut = await P(e1, "fut", { _read_at: new Date(Date.now() + 5 * 60e3).toISOString() }); check("future reading refused", has(fut, "��ديمة"), fut.error);
+  const fut = await P(e1, "fut", { _read_at: new Date(Date.now() + 5 * 60e3).toISOString() }); check("future reading refused", has(fut, "قديمة"), fut.error);
   const denied = await P(e1, "den", { _lat: null, _lng: null, _accuracy: null }); check("no location (permission denied) refused", has(denied, "تعذّر الحصول على موقعك"), denied.error);
   const other = await P(e1, "oth", { _school: B }); check("punch for an unassigned school refused", has(other, "لست معيّنًا"), other.error);
   const dup = await P(e1, "in"); check("same key not recorded twice", dup.data?.duplicate === true, dup);

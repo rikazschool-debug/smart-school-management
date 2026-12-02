@@ -57,7 +57,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare c wa_conversations; n text := btrim(coalesce(_name,''));
 begin
   c := _wa_conv_ok(_conv);
-  if length(n) = 0 or length(n) > 40 then raise exception 'اسم الوسم ��ير صالح'; end if;
+  if length(n) = 0 or length(n) > 40 then raise exception 'اسم الوسم غير صالح'; end if;
   if _on then
     if not exists(select 1 from wa_tag_defs where org_id=c.org_id and name=n) then
       raise exception 'اختر وسمًا من القائمة المعتمدة؛ إنشاء الوسوم لمدير النظام فقط'; end if;

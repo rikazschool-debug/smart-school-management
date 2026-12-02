@@ -88,7 +88,7 @@ try {
   check("duplicate correction request refused", has(dupC, "مماثل"), dupC.error);
   const wrongDay = await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-03", _kind: "punch", _at: T("2026-10-20", "14:00"), _reason: "x" });
   check("correction time must match the day", has(wrongDay, "لا يطابق"), wrongDay.error);
-  const recDec = await rec.c.rpc("hr_att_corr_decide", { _id: C1, _approve: true, _reason: null }); check("record permission cannot approve corrections", has(recDec, "��ير مصرح"), recDec.error);
+  const recDec = await rec.c.rpc("hr_att_corr_decide", { _id: C1, _approve: true, _reason: null }); check("record permission cannot approve corrections", has(recDec, "غير مصرح"), recDec.error);
   const rejNo = await cor.c.rpc("hr_att_corr_decide", { _id: C1, _approve: false, _reason: "" }); check("reject needs reason", has(rejNo, "سبب"), rejNo.error);
   const app = await cor.c.rpc("hr_att_corr_decide", { _id: C1, _approve: true, _reason: null }); check("HR applies correction", !app.error, app.error);
   const app2 = await cor.c.rpc("hr_att_corr_decide", { _id: C1, _approve: true, _reason: null }); check("second decision refused", has(app2, "مسبقًا"), app2.error);
