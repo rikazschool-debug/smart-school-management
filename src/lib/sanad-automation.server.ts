@@ -47,7 +47,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
 { "schedule": {"type":"daily","at":"07:00","quiet":false} | {"type":"weekly","dow":0..6,"at":"07:00","quiet":false} | {"type":"monthly","day":1..28,"at":"07:00","quiet":false} | {"type":"condition","quiet":true},
   "mode": "batch" (اختياري: معالجة مجمعة لمصادر البيانات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
   "params": {...} (اختياري: إعدادات المصدر المسموحة فقط من قائمة params),
-  "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (��ختياري),
+  "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (اختياري),
   "steps": [ خطوات ] }
 الخطوات المسموحة:
 - {"type":"notify","key":"n1","title":"...","body":"...","recipients":["<رمز مستلم>"],"channels":["internal"]}
@@ -75,7 +75,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
 
   const s1 = await gemini(key, `أنت «سند» في مركز الأتمتة بمنصة ركاز. مهمتك الأولى اختيار مصدر البيانات أو الحدث الأنسب لطلب المستخدم من القائمة فقط.
 أعد JSON: {"event": "<رمز من القائمة أو null>", "template": "<id قالب جاهز مناسب أو null>", "questions": ["أسئلة قصيرة فقط عن معلومات ناقصة ومؤثرة"], "refuse": "<سبب الرفض إن كان الطلب حذفًا أو تعديل أرصدة أو منح صلاحيات أو تفعيل أو إرسالًا خارجيًا، وإلا null>"}
-إن لم يناسب أي عنصر في القائمة فأعد event null واذكر سؤالًا.
+إن لم ين��سب أي عنصر في القائمة فأعد event null واذكر سؤالًا.
 الأحداث والمصادر المتاحة لهذا المستخدم: ${JSON.stringify(events)}
 القوالب الجاهزة المتاحة: ${JSON.stringify(tplList)}`, `طلب المستخدم: ${text}`, true);
   if (s1.error) return { error: s1.error };

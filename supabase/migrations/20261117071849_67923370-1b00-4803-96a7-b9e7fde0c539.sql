@@ -299,7 +299,7 @@ declare g sv4_programs; nid uuid; begin select * into g from sv4_programs where 
  if _kind='learning' and length(trim(coalesce(_tool,'')))<3 then raise exception 'تحقق التعلم يحتاج أداة قياس محددة'; end if;
  insert into sv4_outcomes(program_id,user_id,kind,due,tool) values(_program,_user,_kind,_due,nullif(trim(_tool),'')) returning id into nid;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'outcome_plan',jsonb_build_object('user',_user,'kind',_kind,'due',_due)); return nid;
-exception when unique_violation then raise exception 'المتابعة محددة لهذا المشارك بالفعل'; end $$;
+exception when unique_violation then raise exception 'المتابعة محددة ل��ذا المشارك بالفعل'; end $$;
 create or replace function private.sv4_outcome_submit(_id uuid, _rev int, _p jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'impact','not_measured'); begin select * into o from sv4_outcomes where id=_id for update; select * into g from sv4_programs where id=o.program_id;
  if o.id is null then raise exception 'غير متاح'; end if; mgr:=private._sv4_prog_manage(g.school_id);

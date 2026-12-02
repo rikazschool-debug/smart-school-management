@@ -7,7 +7,7 @@ AS $function$
 declare q text := nullif(btrim(_q), '');
 begin
   if auth.uid() is null or _school is null or not coalesce(_gv_ok(_school, 'manage'), false) then
-    raise exception 'اختيار المسؤول لمن ي��ير الزيارات' using errcode='42501';
+    raise exception 'اختيار المسؤول لمن يدير الزيارات' using errcode='42501';
   end if;
   q := replace(replace(replace(q, '\', '\\'), '%', '\%'), '_', '\_');
   return (

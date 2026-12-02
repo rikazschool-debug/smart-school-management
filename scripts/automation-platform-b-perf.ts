@@ -29,7 +29,7 @@ try {
   const Y = must(await c.from("academic_years").insert({ school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "y")!.id;
   const st = must(await c.from("stages").insert({ school_id: S, name: "الثانوية" }).select("id").single(), "st")!.id;
   const g = must(await c.from("grades").insert({ school_id: S, stage_id: st, name: "أول" }).select("id").single(), "g")!.id;
-  const T1 = must(await c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "t1")!.id;
+  const T1 = must(await c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي ا��أول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "t1")!.id;
   const T2 = must(await c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الثاني", start_date: "2027-01-16", end_date: "2027-07-31" }).select("id").single(), "t2")!.id;
   const s1 = must(await c.from("sections").insert({ school_id: S, grade_id: g, year_id: Y, term_id: T1, name: "أ", capacity: NS + 10 }).select("id").single(), "s1")!.id;
   const s2 = must(await c.from("sections").insert({ school_id: S, grade_id: g, year_id: Y, term_id: T2, name: "ب", capacity: NS + 10 }).select("id").single(), "s2")!.id;

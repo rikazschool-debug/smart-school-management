@@ -406,7 +406,7 @@ const en: Dict = {
   "حذف ملف من هذه المسودة لا يحذفه من الإصدار المنشور السابق.": "Removing a file from this draft does not remove it from the previously published version.",
   "الإصدارات": "Versions",
   "سجل المورد ({n})": "Resource log ({n})",
-  "تُدار هذه الموارد ومراجعتها من «الإشراف التربوي �� الموارد والتقارير».": "These resources are managed and reviewed from “Educational supervision ← Resources and reports”.",
+  "تُدار هذه الموارد ومراجعتها من «الإشراف التربوي ← الموارد والتقارير».": "These resources are managed and reviewed from “Educational supervision ← Resources and reports”.",
   "لا موارد إشرافية منشورة بعد": "No published supervision resources yet",
   "نشرة إشرافية": "Supervision bulletin",
   "دليل": "Guide",

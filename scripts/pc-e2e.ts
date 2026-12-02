@@ -94,7 +94,7 @@ try {
   check("8 only the holder acknowledges receipt", !!ackOther.error && !!g.moves[0].ack_at);
   // expense: multi-line VAT
   const ex = (d: any) => off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C1, purchase_date: today, ...d }, _rev: 0, _key: k() });
-  const e1 = await ex({ description: "أدوات", supplier: "مكتبة النور", invoice_no: "INV-100", invoice_date: today, tax_invoice: true, vat_inclusive: false,
+  const e1 = await ex({ description: "أدوات", supplier: "��كتبة النور", invoice_no: "INV-100", invoice_date: today, tax_invoice: true, vat_inclusive: false,
     lines: [{ description: "أقلام", amount: 100, taxable: true }, { description: "كتب معفاة", amount: 50, taxable: false }] });
   const E1 = e1.data as string;
   let eg = (await off.c.rpc("pc_expense_get", { _id: E1 })).data as any;

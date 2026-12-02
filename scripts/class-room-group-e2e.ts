@@ -38,7 +38,7 @@ try {
   // academic setup rows are owner-only (guard triggers), so they go through the owner session
   const insO = async (t: string, row: Record<string, unknown>) => must(await oc.from(t).insert(row).select("id").single()) as { id: string };
   const y = (await insO("academic_years", { school_id: s0, name: "1448", start_date: "2026-08-01", end_date: "2027-06-30", is_current: true })).id;
-  const st = (await insO("stages", { school_id: s0, name: "المتوسطة" })).id;
+  const st = (await insO("stages", { school_id: s0, name: "��لم��وسطة" })).id;
   const gr = (await insO("grades", { school_id: s0, stage_id: st, name: "أول" })).id;
   const tm = (await insO("terms", { school_id: s0, year_id: y, name: "الفصل الأول", start_date: "2026-08-01", end_date: "2027-06-30" })).id;
   const A = (await insO("sections", { school_id: s0, grade_id: gr, year_id: y, term_id: tm, name: "أ" })).id;

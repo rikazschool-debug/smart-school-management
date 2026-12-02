@@ -35,7 +35,7 @@ async def main():
         check("settings show link card", "ربط حساب Maqsam" in t and "Access Key Secret" in t)
         await p.goto(B + "/app/support"); await p.wait_for_timeout(4000)
         t = await p.locator("main").inner_text()
-        check("tickets stay in support, no call tabs", "تذكرة جديدة" in t and "إعد��دات Maqsam" not in t)
+        check("tickets stay in support, no call tabs", "تذكرة جديدة" in t and "إعدادات Maqsam" not in t)
         await p.goto(B + "/app/support?mq=calls"); await p.wait_for_timeout(3000)
         check("old link redirects to calls", "/app/calls" in p.url)
         await p.goto(B + "/app/calls?mq=live"); await p.wait_for_timeout(3000)

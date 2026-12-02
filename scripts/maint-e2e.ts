@@ -85,7 +85,7 @@ try {
   check("9 follow-up approves → closed with reopen window", !ap.error && g.status === "closed" && !!g.reopen_until && g.can.reopen, ap.error);
   const ro = await act(prin.c, R, "reopen", { reason: "عاد العطل" });
   g = await get(fol.c, R);
-  check("10a requester asks to reopen → stays closed, pending for follow-up", !ro.error && g.status === "closed" && !!g.reopen_pending && g.can.reopen_decide && !(await get(prin.c, R)).can.reopen, ro.error);
+  check("10a requester asks to reopen ��� stays closed, pending for follow-up", !ro.error && g.status === "closed" && !!g.reopen_pending && g.can.reopen_decide && !(await get(prin.c, R)).can.reopen, ro.error);
   const selfRo = await act(ex1.c, R, "reopen_decide", { approve: true, reason: "أوافق" });
   const noReason = await act(fol.c, R, "reopen_decide", { approve: false });
   const rej = await act(fol.c, R, "reopen_decide", { approve: false, reason: "العطل جديد، افتح طلبًا" });

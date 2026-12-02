@@ -2,7 +2,7 @@
 export function maqsamCutoff(env: Record<string, string | undefined>): number | null {
   if (env["MAQSAM_NEW_ONLY"] !== "true") return null;
   const at = Date.parse(env["MAQSAM_SYNC_NOT_BEFORE"] ?? "");
-  if (!Number.isFinite(at)) throw new Error("لم يُعتمد حد بداية مكالمات الإنتاج؛ لم تُسحب سجلات.");
+  if (!Number.isFinite(at)) throw new Error("لم يُعتمد حد بداية ��كا��مات الإنتاج؛ لم تُسحب سجلات.");
   return Math.ceil(at / 1000);
 }
 export function maqsamSince(previous: number | undefined, cutoff: number | null) {

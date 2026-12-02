@@ -110,7 +110,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   permissions: { to: "/app/permissions", label: "الأدوار والصلاحيات", icon: KeyRound },
   operations: { to: "/app/bus-maintenance", label: "إدارة المواصلات وصيانة المركبات", icon: Bus },
   transport: { to: "/app/transport", label: "المواصلات", icon: Construction },
-  maintenance: { to: "/app/maintenance", label: "إدارة ا��عقارات وصيانة المباني", icon: Wrench },
+  maintenance: { to: "/app/maintenance", label: "إدارة العقارات وصيانة المباني", icon: Wrench },
   properties: { to: "/app/properties", label: "العقارات", icon: Building },
   bus_fleet: { to: "/app/bus-maintenance", tab: "buses", label: "المركبات وحالة التشغيل", icon: Bus },
   bus_maintenance: { to: "/app/bus-maintenance", tab: "requests", label: "طلبات صيانة المركبات", icon: Wrench },
@@ -512,7 +512,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-lg space-y-4 rounded-2xl border bg-card p-8 shadow-sm">
         <h1 className="font-display text-2xl">{tl("وصولك موقوف حاليًا")}</h1>
-        <p className="text-sm text-muted-foreground">{tl("أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».")}</p>
+        <p className="text-sm text-muted-foreground">{tl("أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تح��يث».")}</p>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
           <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>

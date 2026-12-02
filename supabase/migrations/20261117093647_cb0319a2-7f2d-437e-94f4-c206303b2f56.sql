@@ -133,7 +133,7 @@ declare r sv5_resources; begin r:=private._sv5_res_get(_id); if r.rev is distinc
 
 create or replace function private.sv5_res_add_file(_res uuid, _name text, _mime text, _size bigint) returns jsonb language plpgsql security definer set search_path=public as $$
 declare r sv5_resources; sch uuid; p record; f files; fid uuid:=gen_random_uuid(); begin r:=private._sv5_res_get(_res);
- if r.status<>'draft' or r.created_by<>auth.uid() then raise exception 'تُرفق الملفات بالمسودة من كاتبها فقط'; end if;
+ if r.status<>'draft' or r.created_by<>auth.uid() then raise exception 'تُرفق الملفات بالمسودة من كاتبه�� فقط'; end if;
  if _mime not in ('text/plain','application/pdf','image/png','image/jpeg','image/webp') then raise exception 'المسموح: نص أو صورة أو PDF'; end if;
  sch:=coalesce(r.school_id,(select id from schools where org_id=r.org_id and is_active order by created_at limit 1));
  select * into p from _file_policy(sch); if _size<=0 or _size>p.max_bytes then raise exception 'حجم الملف غير مسموح'; end if;

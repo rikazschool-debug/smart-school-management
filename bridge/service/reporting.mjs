@@ -3,7 +3,7 @@ import {Refusal} from './legacy-v1.mjs';
 const fail=(ok,code)=>{if(!ok)throw new Refusal(422,code);};
 const stamp=n=>n?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',dateStyle:'short',timeStyle:'medium'}).format(new Date(n)):'—';
 const yn=n=>n?'فعال':'موقوف';
-const states={local:'محفوظ محليًا',pending:'معلق',sending:'قيد الإرسال',retry:'إعادة محاولة',delivered:'تم التسليم',review:'تحتاج مراجعة',held:'محجوب'};
+const states={local:'محفوظ محليًا',pending:'معلق',sending:'قيد الإرس��ل',retry:'إعادة محاولة',delivered:'تم التسليم',review:'تحتاج مراجعة',held:'محجوب'};
 const quality={valid:'صالح',old_clock:'وقت قديم',future_clock:'وقت مستقبلي',invalid_time:'وقت غير صالح',legacy_review:'مستورد للمراجعة'};
 const datasets=['overview','organizations','sites','devices','connections','records','trial','attempts','errors','integration','diagnostics','all'];
 const MAX_EXPORT=50000;
@@ -61,5 +61,5 @@ export function buildReport(store,config,trial,url){
  if(want('integration'))add('integration','تكامل ركاز',['المؤسسة','آخر اختبار ناجح — الرياض','آخر مزامنة — الرياض','آخر مؤشر','آخر خطأ'],store.db.prepare('SELECT org_id,last_test,last_sync,last_cursor,last_error FROM bridge_sync'+(f.org_id?' WHERE org_id=?':'')).all(...(f.org_id?[f.org_id]:[])).map(s=>[r.orgName(s.org_id),stamp(s.last_test),stamp(s.last_sync),s.last_cursor??'—',s.last_error||'—']));
  const overview=f.dataset==='overview'||f.dataset==='all'?metrics(store,config,f,r):null;if(overview){sections.unshift({key:'overview',title:'ملخص التشغيل',columns:['المؤشر','القيمة'],rows:[['المؤسسات',overview.organizations],['المواقع',overview.sites],['الأجهزة',overview.devices],['استقبال مفعّل',overview.receiving],['اتصال حديث بعد الاعتماد',overview.online],['الحركات في الفترة',overview.events],['أرقام المستخدمين المختلفة في الحركات',overview.users],['حفظ محلي',overview.local],['معلّق للتسليم',overview.pending],['تم التسليم',overview.delivered],['جودة الوقت تحتاج مراجعة',overview.review],['الإرسال إلى ركاز',overview.delivery_enabled?'مفعّل':'متوقف']],total:12});}
  if(f.export&&sections.reduce((n,s)=>n+s.rows.length,0)>MAX_EXPORT)throw new Refusal(413,'report_too_large');
- return {generated_at:new Date().toISOString(),brand,title:f.dataset==='all'?'التقرير الشامل لإدارة أجهزة الحضور':sections[0]?.title||'إحصائيات ��لحضور',filters,date_basis:'الحركات حسب استلام الجسر بتوقيت الرياض؛ وقت الجهاز الخام محفوظ. المحاولات والأخطاء حسب وقتها. القوائم الإدارية تعكس حالتها الحالية.',isolated_trial_excluded_from_metrics:true,metrics:overview,sections};
+ return {generated_at:new Date().toISOString(),brand,title:f.dataset==='all'?'التقرير الشامل لإدارة أجهزة الحضور':sections[0]?.title||'إحصائيات الحضور',filters,date_basis:'الحركات حسب استلام الجسر بتوقيت الرياض؛ وقت الجهاز الخام محفوظ. المحاولات والأخطاء حسب وقتها. القوائم الإدارية تعكس حالتها الحالية.',isolated_trial_excluded_from_metrics:true,metrics:overview,sections};
 }
