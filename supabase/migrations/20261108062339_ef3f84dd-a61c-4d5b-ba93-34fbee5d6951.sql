@@ -23,7 +23,7 @@ end $$;
 create or replace function public.la_section_today(_slot uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare s timetable_slots; d date := school_today();
 begin
-  if not public._la_mine(_slot, d) then raise exception 'لست معلم هذه الحصة اليوم'; end if;
+  if not public._la_mine(_slot, d) then raise exception 'لست معلم هذه ال��صة اليوم'; end if;
   select * into s from timetable_slots where id=_slot;
   return jsonb_build_object(
     'status', (select status from lesson_attendance where section_id=s.section_id and date=d and kind='daily' limit 1),

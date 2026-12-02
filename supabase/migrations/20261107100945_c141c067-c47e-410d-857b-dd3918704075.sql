@@ -14,7 +14,7 @@ DO $$ DECLARE d text; BEGIN
     $q$IF scs IS NOT NULL THEN
     SELECT id, csmart_no INTO ex FROM students WHERE school_id=_school AND _csmart_key(csmart_no)=_csmart_key(scs);
     IF ex.id IS NOT NULL AND _csmart_exact(ex.csmart_no) <> _csmart_exact(scs) THEN
-      RETURN jsonb_build_object('action','conflict','reason', format('رقم C‑Smart «%s» يطابق الرقم المسجل «%s» بعد تجاهل حالة الحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart، ص��ّح الرقم ليطابق المسجل حرفيًا', scs, ex.csmart_no));
+      RETURN jsonb_build_object('action','conflict','reason', format('رقم C‑Smart «%s» يطابق الرقم المسجل «%s» بعد تجاهل حالة الحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart، صحّح الرقم ليطابق المسجل حرفيًا', scs, ex.csmart_no));
     END IF;
     sb := ex.id;
   END IF;$q$);

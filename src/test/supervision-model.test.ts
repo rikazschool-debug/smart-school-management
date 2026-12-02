@@ -18,7 +18,7 @@ describe("supervision missingFields (mirrors private._sv_missing)", () => {
     expect(missingFields(plan, { goals: [{ goal: "تنويع التقويم", indicator: "شاهد صفّي", owner: "", due: "2026-12-01" }] })).toHaveLength(1);
   });
   it("lists every required item of an empty draft, skipping hidden conditional fields", () => {
-    expect(missingFields(spec, {})).toEqual(["النوع", "الأهداف", "الإجراءات", "المؤشرات: م1", "المؤشرات: م2"]);
+    expect(missingFields(spec, {})).toEqual(["النوع", "الأهداف", "الإجراءات", "المؤشرات: م1", "الم��شرات: م2"]);
   });
   it("conditional field becomes required only when its condition holds", () => {
     expect(missingFields(spec, { kind: "ب" })).toContain("السبب");

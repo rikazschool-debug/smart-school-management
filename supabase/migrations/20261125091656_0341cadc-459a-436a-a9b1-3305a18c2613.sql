@@ -214,7 +214,7 @@ declare k api_keys; w api_webhooks; old api_webhooks; ev text[]; sch uuid[]; x t
 begin
   perform _api_owner(_org);
   select * into k from api_keys where id = _api_uuid(_p->>'key_id') and org_id = _org;
-  if k.id is null or k.status = 'revoked' then raise exception 'اخ��ر مفتاحًا فعّالًا'; end if;
+  if k.id is null or k.status = 'revoked' then raise exception 'اختر مفتاحًا فعّالًا'; end if;
   if not _api_url_ok(_p->>'url') then raise exception 'الرابط يجب أن يكون https باسم نطاق عام دون منفذ أو عنوان IP أو بيانات دخول'; end if;
   ev := array(select distinct e from jsonb_array_elements_text(coalesce(_p->'events', '[]')) e);
   if cardinality(ev) = 0 then raise exception 'اختر حدثًا واحدًا على الأقل'; end if;

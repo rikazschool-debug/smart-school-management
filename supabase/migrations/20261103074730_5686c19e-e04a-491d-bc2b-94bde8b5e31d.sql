@@ -122,7 +122,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     nu := nullif(_value,'')::uuid;
     if nu is not null and not exists(select 1 from _people_pool('support_assign', t.school_id, null, t.id) p where p.user_id=nu) then
       raise exception 'لا يمكن الإسناد لهذا الشخص (خارج المؤسسة أو موقوف)'; end if;
-    if nu is not distinct from t.assignee then raise exception 'ال��سؤ��ل نفسه'; end if;
+    if nu is not distinct from t.assignee then raise exception 'المسؤول نفسه'; end if;
     d := d || jsonb_build_object('from', (select full_name from profiles where id=t.assignee), 'to', (select full_name from profiles where id=nu));
     update support_tickets set assignee=nu, status=case when t.status='new' and nu is not null then 'in_progress' else t.status end where id=_ticket;
     if t.status='new' and nu is not null then to_s := 'in_progress'; end if;
@@ -159,7 +159,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not (me or mgr) or t.status not in ('resolved','closed') then raise exception 'إجراء غير متاح'; end if;
     if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب إعادة الفتح'; end if;
     select coalesce((select s.reopen_days from support_settings s where s.org_id is not distinct from (case when t.scope='platform' then null else t.org_id end)), 7) into days;
-    if me and not mgr and coalesce(t.resolved_at, t.updated_at) < now() - make_interval(days => days) then raise exception 'انتهت مهلة إعادة الفتح (% أيام)؛ أنشئ تذكرة جديدة', days; end if;
+    if me and not mgr and coalesce(t.resolved_at, t.updated_at) < now() - make_interval(days => days) then raise exception 'انتهت مهلة إعادة الفتح (% أيا��)؛ أنشئ تذكرة جديدة', days; end if;
     to_s := 'in_progress'; update support_tickets set status='in_progress', resolved_at=null, closed_at=null where id=_ticket;
   elsif _action='cancel' then
     if t.status in ('closed','cancelled') then raise exception 'إجراء غير متاح'; end if;

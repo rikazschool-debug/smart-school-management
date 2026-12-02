@@ -32,7 +32,7 @@ async def main():
         await o.press("#password", "Enter"); await o.wait_for_function("location.pathname.startsWith('/app')", timeout=25000); await o.wait_for_timeout(1500)
         for rnd in (1, 2):
             if rnd == 2:  # open school 4 first, then return to the group home
-                opt = await o.locator("#ctx option", has_text="مدرسة الر��بعة").first.get_attribute("value")
+                opt = await o.locator("#ctx option", has_text="مدرسة الرابعة").first.get_attribute("value")
                 await o.select_option("#ctx", opt); await o.wait_for_timeout(3000)
             # A. circular to all four schools
             await circular(o, f"تعميم الأربع {rnd}-{RUN}", "جميع الفروع", role="معلم")

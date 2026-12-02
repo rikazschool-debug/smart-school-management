@@ -224,7 +224,7 @@ async function main() {
   check("program without objectives refused", !!(await co.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: { ...P, objectives: "قصير" } })).error);
   check("program ending before it starts refused", !!(await co.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: { ...P, end_date: "2026-01-01" } })).error);
   const pid = must(await co.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: P }), "prog") as string;
-  const fut = must(await co.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: { ...P, title: "بر��امج لاحق", start_date: tomorrow } }), "prog2") as string;
+  const fut = must(await co.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: { ...P, title: "برنامج لاحق", start_date: tomorrow } }), "prog2") as string;
   let pl = must(await co.c.rpc("edu_prog_list", { _school: S, _from: today, _to: tomorrow }), "plist") as any;
   check("annual plan lists both programs", pl.rows.length === 2 && pl.can_edit, pl.rows.length);
   const pp = (id: string) => pl.rows.find((r: any) => r.id === id);

@@ -136,7 +136,7 @@ export const askSanad = createServerFn({ method: "POST" })
     };
     // Guardians/students: only their own and their children's records (RLS-bound), nothing school-wide.
     const parts = await Promise.all(!staff ? [
-      pick("الحسابات الم��لي�� للأبناء (ركاز)", famFinance()),
+      pick("الحسابات المالية للأبناء (ركاز)", famFinance()),
       pick("الواجبات والاختبارات", sb.from("homework").select("title,kind,status,due_at,max_score").order("due_at", { ascending: false }).limit(30)),
       pick("درجات الواجبات", sb.from("homework_grades").select("homework_id,score,status").limit(100)),
       pick("الحضور (آخر الأيام)", sb.from("attendance_days").select("date,status,late_minutes").order("date", { ascending: false }).limit(60)),

@@ -18,7 +18,7 @@ export const CTYPE = () => ({ sustainable: tl("مستدامة"), exceptional: tl
 const FIELD = () => ({ custody_type: tl("نوع العهدة"), purpose: tl("الغرض"), settle_due: tl("موعد التسوية"), supplier: tl("المورد") } as Record<string, string>);
 const show = (k: string, v: unknown) => v == null || v === "" ? tl("غير محدد") : k === "custody_type" ? CTYPE()[String(v)] ?? String(v) : String(v);
 
-/** «نوع العهدة» select (required for new custodies; old ones keep «غير محدد» until someone sets it). */
+/** «نوع العهدة» select (required for new custodies; old ones keep «غير م��دد�� until someone sets it). */
 export function CustodyTypeSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return <Field label={tl("نوع العهدة")}><select aria-label={tl("نوع العهدة")} className="h-10 w-full rounded-md border bg-background px-3 text-sm" value={value} onChange={(e) => onChange(e.target.value)}>
     <option value="">{tl("— اختر —")}</option><option value="sustainable">{tl("مستدامة")}</option><option value="exceptional">{tl("استثنائية")}</option></select></Field>;
