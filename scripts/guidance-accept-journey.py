@@ -60,7 +60,7 @@ async def main():
                     async def tip(p, text):
                         await p.get_by_role("button", name="توصيات صفية للمعلم").click(); d = p.get_by_role("alertdialog"); await d.get_by_role("textbox").fill(text); await d.get_by_role("button", name="تأكيد").click()
                     await tip(o, f"اجلسه قرب السبورة {U}"); await expect(o.get_by_text("تم الحفظ").first).to_be_visible(timeout=15000)
-                    await tip(w, f"امنحه مهمة قيادية {U}"); await expect(w.get_by_text("عدّل شخص آخر هذا السجل")).to_be_visible(timeout=15000)
+                    await tip(w, f"امنحه مهمة قيادية {U}"); await expect(w.get_by_text("عدّ�� شخص آخر هذا السجل")).to_be_visible(timeout=15000)
                     check("concurrent edit: second person told, nothing overwritten", True); await w.screenshot(path=SH + "accept_conflict.png")
                     await w.reload(); await expect(w.get_by_text(f"اجلسه قرب السبورة {U}")).to_be_visible(timeout=20000); check("concurrent edit: first save kept after reopening", True)
                     check("no page errors (owner)", not w.errs, w.errs); await w.context.close()

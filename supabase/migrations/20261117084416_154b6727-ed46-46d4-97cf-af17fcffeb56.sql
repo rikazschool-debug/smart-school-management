@@ -189,7 +189,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
    else for k, v in select key, value #>> '{}' from jsonb_each(r->'items') loop
      select * into x from sv5_items where measure_id=m.id and code=k; if x.id is null then err:='سؤال غير معرّف: '||k; exit; end if;
      if nullif(trim(coalesce(v,'')),'') is null then continue; end if;
-     if x.mcq then if not trim(v) = any(x.options) then err:='إجابة غير صحيحة الشكل للسؤال '||k; exit; end if; itm:=itm||jsonb_build_object(k,trim(v));
+     if x.mcq then if not trim(v) = any(x.options) then err:='إجابة غير صحيحة الشك�� للسؤال '||k; exit; end if; itm:=itm||jsonb_build_object(k,trim(v));
      elsif trim(v) !~ '^[0-9]+(\.[0-9]+)?$' or trim(v)::numeric>x.max_score then err:='درجة السؤال '||k||' غير صالحة'; exit; else itm:=itm||jsonb_build_object(k,trim(v)::numeric); end if;
     end loop; end if; end if;
   ex:=null; if err is null then select * into ex from sv5_results where measure_id=m.id and student_id=sid; end if;
@@ -311,7 +311,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pa, ma from private._sv5_scores(a.id);
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';
- if pa=0 or pb=0 then why:=why||'لا توجد نتائج حاضرة ف�� أحد المقياسين'; end if;
+ if pa=0 or pb=0 then why:=why||'لا توجد نتائج حاضرة في أحد المقياسين'; end if;
  if pa>0 and pb>0 and abs(pa-pb)::numeric/greatest(pa,pb)>0.2 then warn:=warn||format('عدد المشاركين مختلف بوضوح (%s مقابل %s)',pa,pb); end if;
  if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=warn||format('الطلاب المشتركون في القياسين قليلون (%s)',paired); end if;
  if pa<30 or pb<30 then warn:=warn||'عينة صغيرة (أقل من 30)؛ الفروق قد تكون عرضية'; end if;

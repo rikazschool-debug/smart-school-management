@@ -231,6 +231,6 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const note = status === "done" ? "اكتمل التوزيع وفق كل القيود الإلزامية."
     : status === "timeout" ? "انتهى وقت البحث؛ هذا لا يعني استحالة الحل. يمكن إعادة التوليد."
     : proven ? "بعض الحصص لا موضع لها وفق القيود الإلزامية؛ الأسباب أدناه. النتيجة جزئية ولا تخالف أي قيد إلزامي."
-    : "تعذر إكمال التوزيع ضمن حدود البحث؛ النتيجة جزئية ولا تخالف أي قيد إلزامي.";
+    : "تعذر إكمال التوزيع ضمن حدود البحث؛ ��لنتيجة جزئية ولا تخالف أي قيد إلزامي.";
   return { status, slots: out, kept, perCourse, teacherLoads, softMisses: [...new Set(softMisses)], nodes: iter, ms: Date.now() - t0, note };
 }

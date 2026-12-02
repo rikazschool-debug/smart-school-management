@@ -88,7 +88,7 @@ export function AutoReportView({ id }: { id: string }) { useLang();
   };
   return (
     <div className="space-y-5">
-      <PageHeader title={r.title} desc={meta.filters.join(" �� ")} action={
+      <PageHeader title={r.title} desc={meta.filters.join(" · ")} action={
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => exportXlsx(meta, headers, rows)}><FileSpreadsheet className="size-4" />Excel</Button>
           <Button onClick={() => exportPdf(meta, headers, rows)}><FileText className="size-4" />PDF</Button>

@@ -64,7 +64,7 @@ await price(Y2, "tuition", 5000, 5000, { grade_id: G2 });
 const BUS = must(await admin.from("mt_buses").insert({ org_id: org, school_id: A, code: "BUS-21", plate: "ر ص د 210", capacity: 10, created_by: owner.id }).select("id").single(), "bus")!.id as string;
 const tail = String(run).slice(-7);
 const stu = async (n: string, k: string) => must(await admin.from("students").insert({ school_id: A, full_name: n, national_id: "11" + tail + k, status: "active" }).select("id").single(), "student")!.id as string;
-const K1 = await stu("سلطان ناصر العتيبي", "1"), K2 = await stu("ريم ناصر العتيبي", "2"), OUT = await stu("مها سعيد القحطاني", "3"), UNL = await stu("طالب بلا ولي أمر مرتبط", "4");
+const K1 = await stu("سلطان ناصر العت��بي", "1"), K2 = await stu("ريم ناصر العتيبي", "2"), OUT = await stu("مها سعيد القحطاني", "3"), UNL = await stu("طالب بلا ولي أمر مرتبط", "4");
 const guardian = async (u: string, name: string, k: string, kids: string[]) => {
   const g = must(await admin.from("guardians").insert({ school_id: A, full_name: name, user_id: u, national_id: "10" + tail + k }).select("id").single(), "guardian")!.id;
   must(await admin.from("memberships").insert({ user_id: u, org_id: org, school_id: A, role: "guardian" }), "m-gu");

@@ -56,7 +56,7 @@ async def main():
         await pr.get_by_role("button", name="حفظ مسودة", exact=True).click(); await pr.wait_for_url("**/admin/meetings/**", timeout=15000); await pr.wait_for_timeout(2500); murl = pr.url
         body = await pr.locator("main").inner_text()
         chk("U12 meeting saved as draft with conflict warning (class + duty)", "مسودة" in body and "حصة" in body and "مناوبة" in body, body[:500])
-        await pr.get_by_role("button", name="معاينة وإرسال الدعوة").click(); await pr.get_by_role("button", name="إرسال", exact=True).click(); chk("U13 invitations sent", await toast(pr, "أُرسلت الدعوات"))
+        await pr.get_by_role("button", name="معاينة وإرسال الدعوة").click(); await pr.get_by_role("button", name="إرسال", exact=True).click(); chk("U13 invitations sent", await toast(pr, "��ُرسلت الدعوات"))
         await t2.goto(murl); await t2.wait_for_timeout(2500); await t2.get_by_role("button", name="قبول الدعوة").click(); chk("U14 invitee accepts", await toast(t2, "سُجّل قبولك"))
         await pr.reload(); await pr.wait_for_timeout(2500)
         await pr.get_by_label("حضر").first.check(); await pr.get_by_role("button", name="حفظ الحضور").click(); chk("U15 actual attendance recorded", await toast(pr, "سُجّل الحضور")); await pr.wait_for_timeout(1500)

@@ -9,7 +9,7 @@ describe("referral rules", () => {
     expect(refIssues({ description: "لاحظت تكرار التأخر عن الحصة الأولى", plan: { observed_on: "2026-11-20" } }, "2026-11-16")).toEqual(["تاريخ الملاحظة لا يكون في المستقبل"]);
   });
   it("allows sending a complete referral", () => {
-    expect(refIssues({ description: "لاحظت تكرار التأخر عن الحصة الأولى", plan: { observed_on: "2026-11-15" } }, "2026-11-16")).toEqual([]);
+    expect(refIssues({ description: "لاحظت تكرار التأخر عن الحصة ال��ولى", plan: { observed_on: "2026-11-15" } }, "2026-11-16")).toEqual([]);
   });
   it("never offers triage on drafts and only reopen on closed", () => {
     expect(refActions("draft", false)).toEqual([]);

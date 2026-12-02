@@ -376,7 +376,7 @@ begin
   _ip := left(_ip, 64);
   begin ipx := _ip::inet; exception when others then ipx := null; end;
   if _ip is not null and (select count(*) from api_requests where key_id is null and ip = _ip and at > now() - interval '1 minute') >= 20 then
-    return _api_err(429, 'too_many_failures', 'محاولات مصادقة فاشلة كثيرة؛ أ��د المحاولة بعد دقيقة');
+    return _api_err(429, 'too_many_failures', 'محاولات مصادقة فاشلة كثيرة؛ أعد المحاولة بعد دقيقة');
   end if;
   if _hash ~ '^[0-9a-f]{64}$' then
     select * into k from api_keys where key_hash = _hash;

@@ -22,7 +22,7 @@ BEGIN
     ELSIF NEW.national_id !~ '^[12]\d{9}$' THEN RAISE EXCEPTION 'هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2' USING ERRCODE = '22023'; END IF;
   END IF;
   IF NEW.phone IS NOT NULL THEN
-    d := regexp_replace(translate(NEW.phone, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴��۶۷۸۹', '01234567890123456789'), '\D', '', 'g');
+    d := regexp_replace(translate(NEW.phone, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '\D', '', 'g');
     IF d LIKE '00%' THEN d := substr(d, 3); END IF;
     IF d ~ '^05\d{8}$' THEN d := '966' || substr(d, 2);
     ELSIF d ~ '^5\d{8}$' THEN d := '966' || d; END IF;

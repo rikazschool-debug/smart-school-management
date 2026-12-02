@@ -60,7 +60,7 @@ begin
   if _student is not null and not exists(select 1 from public._gb_roster(_gb) r where r.student_id=_student and r.active) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
   insert into grade_exceptions(gradebook_id, student_id, reason, expires_at, created_by) values (_gb, _student, trim(_reason), _until, auth.uid()) returning id into xid;
   perform public._gb_log(_gb, 'exception_granted', jsonb_build_object('exception', xid, 'student', _student, 'reason', trim(_reason), 'until', _until));
-  perform public._gb_notify_teacher(_gb, 'استثناء في موعد الرصد', trim(_reason));
+  perform public._gb_notify_teacher(_gb, 'ا��تثناء في موعد الرصد', trim(_reason));
   return xid;
 end $$;
 create or replace function public.gb_revoke_exception(_id uuid, _reason text) returns void language plpgsql security definer set search_path=public as $$

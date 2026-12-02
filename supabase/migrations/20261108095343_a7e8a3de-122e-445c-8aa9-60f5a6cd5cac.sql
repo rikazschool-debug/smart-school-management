@@ -537,7 +537,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
     target=case when kind='course' then '{"all":true}'::jsonb else jsonb_strip_nulls(jsonb_build_object('all', case when coalesce(tg->>'all','false')='true' then true end, 'sections', tg->'sections', 'grades', tg->'grades')) end,
     reg_opens=case when kind='course' then nullif(_p->>'reg_opens','')::timestamptz end,
     reg_closes=case when kind='course' then nullif(_p->>'reg_closes','')::timestamptz end,
-    capacity=cap, conditions=_evt_clean(_p->>'conditions', 4000, 'الش��وط'),
+    capacity=cap, conditions=_evt_clean(_p->>'conditions', 4000, 'الشروط'),
     consent_required=kind='trip' and coalesce(_p->>'consent_required','false')='true',
     consent_deadline=case when kind='trip' then nullif(_p->>'consent_deadline','')::timestamptz end,
     need_emergency=kind='trip' and coalesce(_p->>'need_emergency','false')='true',

@@ -52,7 +52,7 @@ async def main():
         check("8 HR shows non-teacher readiness", await sec.count() == 1)
         await sec.get_by_role("button", name="عرض التفاصيل").click(); await o.wait_for_timeout(500)
         t = await sec.inner_text()
-        check("9 missing ID/phone/account named for the guard", "حارس المتصفح" in t and "رقم الهوية" in t and "حساب الدخول" in t, t)
+        check("9 missing ID/phone/account named for the guard", "حارس المتصفح" in t and "رقم ا��هوية" in t and "حساب الدخول" in t, t)
         await o.screenshot(path=SH + "9_hr.png")
         check("10 owner pages without script errors", not o.errs, o.errs)
         v = await login(br, "vice", 390, 844)
