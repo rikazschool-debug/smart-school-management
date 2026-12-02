@@ -130,12 +130,12 @@ async def main():
             await expect(a.get_by_role("button", name="اعتماد البند")).to_have_count(1)
             await a.get_by_role("button", name="حذف البند 3").click(); await ok_dialog(a, "حذف")
             await expect(a.get_by_role("button", name="اعتماد البند")).to_have_count(0)
-            await a.get_by_role("button", name="الاعتماد النهائي").click()
-            d = a.get_by_role("alertdialog"); await expect(d).to_contain_text("350"); await ok_dialog(a, "اعتماد نهائي")
-            await expect(a.get_by_text("معتمد").first).to_be_visible(); await expect(a.get_by_role("button", name="الاعتماد النهائي")).to_have_count(0)
+            await a.get_by_role("button", name="موافق").click()
+            d = a.get_by_role("alertdialog"); await expect(d).to_contain_text("350"); await ok_dialog(a, "موافق")
+            await expect(a.get_by_text("معتمد").first).to_be_visible(); await expect(a.get_by_role("button", name="موافق")).to_have_count(0)
             await a.screenshot(path=str(S / "6_disb_after_approval.png"))
             log = (await a.get_by_role("main").inner_text()).split("سجل الحركات", 1)[-1]
-            chk("9 accountant alone: approve line 1, edit line 2 (→250) then approve, delete line 3, final approval 350; log has each step", all(w in log for w in ["اعتماد بند", "تعديل بند", "حذف بند", "الاعتماد النهائي"]) and fx["names"]["accountant"] in log, log[:400])
+            chk("9 accountant alone: approve line 1, edit line 2 (→250) then approve, delete line 3, final approval 350; log has each step", all(w in log for w in ["اعتماد بند", "تعديل بند", "حذف بند", "موافق"]) and fx["names"]["accountant"] in log, log[:400])
         except Exception:
             print("FAILED accountant at", a.url); print((await a.locator("body").aria_snapshot())[:3000]); await a.screenshot(path=str(S / "fail_acc.png")); raise
         await e.goto(f"{B}/app/procurement?tab=needs", wait_until="domcontentloaded")
@@ -144,7 +144,7 @@ async def main():
         # 7 owner alone approves second request
         await o.goto(f"{B}/app/procurement?tab=requests&d={fx['disb2']}", wait_until="domcontentloaded")
         await o.get_by_role("button", name="اعتماد البند").click(); await expect(o.get_by_role("button", name="اعتماد البند")).to_have_count(0)
-        await o.get_by_role("button", name="الاعتماد النهائي").click(); await ok_dialog(o, "اعتماد نهائي")
+        await o.get_by_role("button", name="موافق").click(); await ok_dialog(o, "موافق")
         await expect(o.get_by_text(fx["names"]["owner"]).first).to_be_visible()
         chk("11 system manager alone gives final approval on a separate request", True)
         # 8 officer purchase with supplier; invoice appears once

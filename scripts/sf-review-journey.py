@@ -65,7 +65,7 @@ async def disb(b):
     try:
         await o.goto(f"{B}/app/procurement?tab=requests&d={did}", wait_until="domcontentloaded")
         await expect(o.get_by_text("تاريخ الطلب").first).to_be_visible(); await expect(o.get_by_text("تاريخ الاعتماد").first).to_be_visible()
-        fin = o.get_by_role("button", name="الاعتماد النهائي"); await expect(fin).to_be_disabled()
+        fin = o.get_by_role("button", name="موافق"); await expect(fin).to_be_disabled()
         await o.get_by_role("button", name="اعتماد البند 1", exact=True).click()
         await expect(o.get_by_test_id("line-mark-1")).to_have_attribute("data-mark", "approved")
         await o.get_by_role("button", name="عدم اعتماد البند 2", exact=True).click()
@@ -77,7 +77,7 @@ async def disb(b):
         await o.get_by_role("button", name="عدم اعتماد البند 2", exact=True).click(); await expect(o.get_by_test_id("line-mark-2")).to_have_attribute("data-mark", "rejected")
         chk("a line can be switched between approved and not approved")
         await fin.click(); cf = o.get_by_role("alertdialog"); await expect(cf).to_contain_text(amt("100.00")); await cf.get_by_role("button").last.click()
-        await expect(o.get_by_text("اعتُمد الطلب نهائيًا")).to_be_visible()
+        await expect(o.get_by_text("تمت الموافقة على الطلب")).to_be_visible()
         d = rpc("owner", "pc_disb_get", {"_id": did})
         chk("final approval with an unreviewed line: approved amount 100.00 (approved lines only)", d["status"] == "approved" and float(d["approved_total"]) == 100 and bool(d["approved_at"]), [d["status"], d["approved_total"]])
         day = d["approved_at"][:4]
