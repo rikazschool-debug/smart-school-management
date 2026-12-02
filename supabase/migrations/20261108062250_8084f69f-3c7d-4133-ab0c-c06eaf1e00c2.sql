@@ -150,7 +150,7 @@ begin
   if _kind not in ('late_arrival','left_early') then raise exception 'نوع غير صحيح'; end if;
   if coalesce(length(trim(_reason)),0) < 3 then raise exception 'السبب مطلوب'; end if;
   select * into ad from attendance_days where student_id=_student and date=d for update;
-  if ad.id is null then raise exception 'لم يُعتمد حضور اليوم لهذا الطالب بعد'; end if;
+  if ad.id is null then raise exception 'لم ي��عت��د حضور اليوم لهذا الطالب بعد'; end if;
   update attendance_days set
     status = case when _kind='late_arrival' and status in ('absent','in_school_absent') then 'late' else status end,
     note = left(trim(both ' ·' from coalesce(note,'') || ' · ' || case when _kind='late_arrival' then 'وصل متأخرًا ' else 'خرج ' end || t || ': ' || trim(_reason)), 300),

@@ -36,7 +36,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
     jsonb_build_object('key','contracts','label','مطابقة العقود — الطلاب','parent','school_admin',
       'actions',jsonb_build_array('match'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('match','رفع كشف العقود ومطابقته واعتماده')),
-    jsonb_build_object('key','school_schedule','label','الجدول المدرسي — عرض المدرسة كاملة','parent','school_admin',
+    jsonb_build_object('key','school_schedule','label','الجدول المدرسي — عرض الم��رس�� كاملة','parent','school_admin',
       'actions',jsonb_build_array('view'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('view','عرض الجدول المنشور لكل المدرسة'))))
   from (select _perm_catalog_v11() b) x $$;

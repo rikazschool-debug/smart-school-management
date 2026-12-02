@@ -64,7 +64,7 @@ try {
     const d = await pr.c.rpc("decide_assignment", { _id: a.id, _approve: true }); if (d.error) throw d.error;
     C.push(c);
   }
-  const tt = await ins("timetables", { year_id: year.id, name: "جدول ��لنطاق", created_by: pr.id });
+  const tt = await ins("timetables", { year_id: year.id, name: "جدول النطاق", created_by: pr.id });
   for (let i = 0; i < 3; i++) await ins("timetable_slots", { timetable_id: tt.id, day: 0, period_id: P[i].id, course_id: C[i].id, section_id: sct.id, teacher_id: T[i].id });
   const draft = await ins("timetables", { year_id: year.id, name: "مسودة", created_by: pr.id });
   const pubR = await pr.c.rpc("publish_timetable", { _id: tt.id, _effective_from: today });

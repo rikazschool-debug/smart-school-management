@@ -30,7 +30,7 @@ const INTRO: Record<Tab, [typeof Wallet, string]> = lazyI18n(() => ({
   expenses: [FileSpreadsheet, tr("ws22.rt.procurement.8")],
   invoices: [ReceiptText, tr("ws22.rt.procurement.9")],
   requests: [Inbox, tl("طلبات الصرف المقدّمة من الموظفين: اعتماد كل بند أو تعديله أو حذفه، ثم الاعتماد النهائي. طلبات العهد (التعزيز والتحويل) تحتها.")],
-  suppliers: [Truck, tl("سجل الموردين الواحد المستخدم في العهد والمشتريا��، مع الاستيراد والتصدير بصيغة Excel.")],
+  suppliers: [Truck, tl("سجل الموردين الواحد المستخدم في العهد والمشتريات، مع الاستيراد والتصدير بصيغة Excel.")],
   reports: [BarChart3, tr("ws22.rt.procurement.11")],
   archive: [Archive, tr("ws22.rt.procurement.12")],
   settings: [Settings, tr("ws22.rt.procurement.13")],

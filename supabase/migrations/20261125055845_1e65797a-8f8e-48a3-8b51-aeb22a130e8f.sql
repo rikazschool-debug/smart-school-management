@@ -94,7 +94,7 @@ begin
   end if;
   if v_t.issued_at > now() - interval '3 seconds' then
     insert into signup_attempts(ip_hash, outcome) values (v_hash, 'fast');
-    raise exception 'تعذر إرسال الطلب، راجع البيانات وحاول مرة أخرى' using errcode = 'P0001';
+    raise exception 'تعذر إرسال الطلب، راجع البيانات وحاو�� مرة أخرى' using errcode = 'P0001';
   end if;
 
   if length(v_org) < 2 or length(v_org) > 150 then raise exception 'اسم المؤسسة مطلوب'; end if;

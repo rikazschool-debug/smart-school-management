@@ -283,7 +283,7 @@ create or replace function public.hr_letter_update(_id uuid, _rev int, _purpose 
 language plpgsql security definer set search_path=public as $$
 declare l hr_letters; t hr_letter_templates;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسج��ل الدخول'; end if;
   select * into l from hr_letters where id=_id for update;
   if not found or l.requested_by <> auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;

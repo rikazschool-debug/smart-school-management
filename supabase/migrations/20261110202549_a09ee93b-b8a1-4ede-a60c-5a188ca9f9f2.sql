@@ -17,7 +17,7 @@ begin
       if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا تنفّذ هذا الإجراء على ملفك'; end if;
       if _action='transfer' then
         if e.status='archived' then raise exception 'الموظف في الأرشيف'; end if;
-        if exists(select 1 from hr_assignments x where x.employee_id=e.id and x.school_id=sch and (x.end_date is null or x.end_date>=d)) then raise exception 'معيّن مسبقًا في هذا الفر��'; end if;
+        if exists(select 1 from hr_assignments x where x.employee_id=e.id and x.school_id=sch and (x.end_date is null or x.end_date>=d)) then raise exception 'معيّن مسبقًا في هذا الفرع'; end if;
         select * into a from hr_assignments x where x.employee_id=e.id and (x.end_date is null or x.end_date>=d) order by x.is_primary desc, x.start_date desc limit 1;
         perform _hr_assignment_save_base(e.id, null, jsonb_build_object('school_id',sch,'start_date',d,'is_primary',true,
           'job_title',coalesce(a.job_title,e.job_title),'department',a.department,'manager_id',case when a.school_id=sch then a.manager_id end), _reason);

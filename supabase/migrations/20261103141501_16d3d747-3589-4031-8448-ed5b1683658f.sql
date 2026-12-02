@@ -5,7 +5,7 @@ create or replace function public._branch_guard_trg() returns trigger language p
 begin
   if new.is_active and new.school_id is not null and new.role <> 'org_owner'
      and exists(select 1 from schools s where s.id=new.school_id and not s.is_active) then
-    raise exception 'هذا الفرع موقوف؛ أعد تفعيله أولًا';
+    raise exception 'هذا الف��ع موقوف؛ أعد تفعيله أولًا';
   end if;
   if new.is_active then new.branch_suspended := false; end if;
   return new;

@@ -109,7 +109,7 @@ Protections: the last active owner cannot be deactivated or demoted; ownership c
 | Branch comparison | yes | no | no | no | no | no | no | no |
 
 - الحضور (جولة الإغلاق): الأمن والمرشد والمعتمدون يرون اسم الطالب وشعبته في سجلات الحضور اليومية لمدرستهم فقط (att_day_rows) دون باقي ملف الطالب. وصول المستلم يتطلب تأكيد الموظف للهوية؛ 3 محاولات غير مطابقة توقف التفويض. سياسة الحضور لا تُقرأ مباشرة من المتصفح.
-- الحسابات التلقائية (دور ثابت لكل سجل): الطالب وولي الأمر ينشئهما مدير الطلاب (مالك/مدير/وكيل/شؤون طلاب)، والمعلم ينشئه المالك/المدير. الطالب: رقم الهوية + كلمة مرور أولية تُعرض مرة واحدة ويلزم تغييرها قبل أي وصول. المعلم وولي الأمر: الجوال + رمز واتساب، ولا وصول قبل أول دخول. الحسابات الموجودة تُربط دون تغيير كلمة المرور أو الأدوار. ولي الأمر حساب واحد لكل أبنا��ه (مطابقة بالجوال/الهوية فقط). حالة الحساب يراها من ينشئه فقط.
+- الحسابات التلقائية (دور ثابت لكل سجل): الطالب وولي الأمر ينشئهما مدير الطلاب (مالك/مدير/وكيل/شؤون طلاب)، والمعلم ينشئه المالك/المدير. الطالب: رقم الهوية + كلمة مرور أولية تُعرض مرة واحدة ويلزم تغييرها قبل أي وصول. المعلم وولي الأمر: الجوال + رمز واتساب، ولا وصول قبل أول دخول. الحسابات الموجودة تُربط دون تغيير كلمة المرور أو الأدوار. ولي الأمر حساب واحد لكل أبنائه (مطابقة بالجوال/الهوية فقط). حالة الحساب يراها من ينشئه فقط.
 
 ## Grades & results (archived)
 Since the homework/tests simplification, term gradebooks are a read-only administrative archive for principal / vice principal / org owner. All gb_* write actions (plans, periods, entry, review, approve, publish, reopen, exceptions, corrections) are revoked for every role. The table below describes the archived flow only.
@@ -549,7 +549,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
-- داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
+- داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويد��ل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
 
 ## Nov 10 2026 — قالب «تجهيز حساب ولي الأمر»
 - ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر، 2 = اسم المدرسة). الإشعار يُرسل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال مرتين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
@@ -646,7 +646,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | المدير، معلم غير مسند، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا |
 
 ## التوجيه الطلابي — الجلسات والمرفقات والتواصل (2026-11-16، المرحلة 3)
-| الدور | الجلسات والمواعيد والمتابعات | مرفقات الحالة | مرفقات الإحالة | ملخص ولي الأمر |
+| الدور | الجلسات والمواعيد والمتابعات | مرفقات الحالة | مرفقات ا��إحالة | ملخص ولي الأمر |
 | --- | --- | --- | --- | --- |
 | الموجّه / من مُنح إدارة التوجيه / المالك | يحجز ويسجل (فردية وجماعية) ويتابع الأهداف للحالات المعتمدة غير المغلقة | يضيف ويفتح برابط مؤقت | يقرأ فقط | يكتب ويشارك ويسحب بسبب، ويرى من اطّلع |
 | معلم الإحالة | لا | لا | يضيف ويرى مرفقاته فقط قبل قرار الفرز (مسودة/مرسلة/تحتاج استكمالًا) | لا |
@@ -656,7 +656,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 ## التوجيه الطلابي — البرامج والتقارير والتدقيق (2026-11-16، المرحلة 4)
 | الدور | البرامج والخطة السنوية | التقرير التشغيلي (بالأسماء) | التقرير الإحصائي | التصدير | سجل الاطلاع والتصدير |
 | --- | --- | --- | --- | --- | --- |
-| الموجّه / من ��ُنح إدارة التوجيه / المالك | إنشاء وتعديل وتنفيذ وإلغاء وإعادة فتح | نعم | نعم (أعداد كاملة) | التشغيلي بصلاحية تصدير صريحة؛ الإحصائي والخطة نعم | نعم |
+| الموجّه / من مُنح إدارة التوجيه / المالك | إنشاء وتعديل وتنفيذ وإلغاء وإعادة فتح | نعم | نعم (أعداد كاملة) | التشغيلي بصلاحية تصدير صريحة؛ الإحصائي والخطة نعم | نعم |
 | المدير / الوكيل | قراءة فقط | لا | نعم، والأعداد الأقل من 3 مخفية في المجال والنتيجة | الإحصائي والخطة (المدير) | لا |
 | المعلم، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
 
@@ -754,7 +754,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - Staff directory bulk actions: tag display and filtering require People view in the branch (or organization owner); tag editing requires Staff edit as well as the existing People bulk and tag-assignment gates. Assignment edits require HR edit in the selected branch and employee scope, with the existing self-edit restriction. Both require staff directory access and all selected employees to be currently in the branch. Prints and exports include only authorized fields.
 - Staff assignment refresh re-reads the existing authorized staff-directory and HR profile endpoints after either edit. No permission or classification rule changes.
 - Staff type is used only by the counts, including the display-only support/other group. The directory supports multi-select filters for department, job title, assignment, visible tags, and login status. Identity, tag, phone, and account permissions are unchanged.
-- HR assignment presentation omits job category and assignment-specific title; the existing save payload and authorization are unchanged. The employee file calls the school field «الفرع».
+- HR assignment presentation omits job category and assignment-specific title; the existing save payload and authorization are unchanged. The employee file calls the school field «الف��ع».
 - The HR employee file no longer shows the assignments block. Iqama profession is guarded by the existing profile edit and sensitive permissions, and returned only for resident IDs to sensitive readers (including authorized employees reading their own files).
 - Documents and contractors: archiving requires the existing edit permission at the record scope (all linked branches for a contractor). Archive metadata, print and export use the existing view scope; opening private attachments uses the separate download scope. Archived records cannot be edited.
 
@@ -782,7 +782,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - المالية (عرض): الخصومات المطبقة/حسابات النقل/التسويات/التقارير/مؤشرات لوحة الفرع — من يملك student_finance.view فقط؛ ولي الأمر والمعلم مرفوضون.
 - تفاصيل الرصيد السابق (2026-12-02): sf_previous_detail — من يملك student_finance.view للمدرسة فقط (مدير النظام أو منح صريح)، مع سندات البند الأصلية؛ ولي الأمر والمعلم وغير المسجل مرفوضون. sf_family_previous — ولي الأمر لأبنائه المرتبطين (رابط موثّق + متابعة) فقط؛ طلب ابن أسرة أخرى يُرفض 42501. لا كتابة ولا تغيير أرصدة.
-- «الحسابات المالية» لولي الأم�� (/app/family-finance): عرض فقط لملخص الأسرة ورسوم كل ابن وسنداته؛ لا يظهر لغير دور ولي الأمر، والخادم يعيد التحقق من الارتباط في sf_family/sf_get/sf_student_receipts/sf_family_previous.
+- «الحسابات المالية» لولي الأمر (/app/family-finance): عرض فقط لملخص الأسرة ورسوم كل ابن وسنداته؛ لا يظهر لغير دور ولي الأمر، والخادم يعيد التحقق من الارتباط في sf_family/sf_get/sf_student_receipts/sf_family_previous.
 
 2026-11-25 (prompt-543): Student financial detail layout only; sf_get/sf_siblings/receipt access and all server-returned action capabilities remain unchanged. No database changes.
 
@@ -869,7 +869,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | السلطة والحدود |
 |---|---|
 | إصلاح سجل متطلبات الأتمتة | ترحيلة أمامية محددة؛ إضافة أربع قيم منصة عامة فقط عند غيابها، دون توسيع RLS أو تعديل منح مستخدمين |
-| تنظيف بيانات اختبار السحابة لمرة واحدة | خارج مسار ترحيلات VPS؛ تحقق ببصمة المصدر ومطابقة تعليمات البنية البديلة؛ لا تصريح حذف ضمن إصدار التطبيق |
+| تنظيف بيانات اختبار السحابة لمرة واحدة | خارج مسار ترحيلات VPS؛ تحقق ببصمة المصدر ومطابقة تعليم��ت البنية البديلة؛ لا تصريح حذف ضمن إصدار التطبيق |
 | التحقق من إصلاح غير مطبق على السحابة | قراءة فقط؛ لا يقبل إلا إضافة سجل ثابت مثبتة البيانات أو بديل بنية مطابق لترحيلة مطبقة، مع المقارنة الكاملة للبنية والامتيازات؛ بقية الفروق توقف النشر |
 | تشغيل عامل الأتمتة الخادمي | عنوان VPS داخلي وسر Vault مستقل؛ لا وصول بلا سر، ولا إرسال حي دون بوابتي المنصة والبيئة، ولا تفعيل قواعد أو معالجة تاريخ ضمن الفحص |
 | بيانات الإنتاج والأسرار وMCP | الصلاحيات المعتمدة الحالية محفوظة؛ لا نسخ بيانات أو مفاتيح إلى السحابة، ولا توسيع صلاحيات MCP |
@@ -895,7 +895,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ### 2026-12-02 — مراجعة الإصدار
 - استعادة الترميز وعميل البيئة لا تمنح أذونات جديدة؛ اعتماد العميل العام يبقى خاضعًا لـRLS، وجلسة المستخدم تبقى منفصلة عن اعتماد الخدمة. لا نسخ بيانات أو أسرار بين السحابة وVPS.
-- منح العام المغلق الجديدة لكل مستخدم مسمى (عرض/تعديل)؛ إلغاء المنح المبنية على الدور مدقق، ويشترط فحص عددها وحفظها قبل أي تطبيق. حفظ العقارات للمالك فقط والقراءة عبر maint_school.view؛ الفحص الداخل�� للخدمات لحساب الخدمة، والواجهة للمالك فقط. اختبار الاستعادة مع الشبكة مغلقة وcron معطل؛ لا تغيير لدور Push أو MCP أو خدمات التكامل القائمة.
+- منح العام المغلق الجديدة لكل مستخدم مسمى (عرض/تعديل)؛ إلغاء المنح المبنية على الدور مدقق، ويشترط فحص عددها وحفظها قبل أي تطبيق. حفظ العقارات للمالك فقط والقراءة عبر maint_school.view؛ الفحص الداخلي للخدمات لحساب الخدمة، والواجهة للمالك فقط. اختبار الاستعادة مع الشبكة مغلقة وcron معطل؛ لا تغيير لدور Push أو MCP أو خدمات التكامل القائمة.
 
 - تقويم مستندات HR: ترجمة أسماء الأشهر والأيام والتلميحات فقط؛ صلاحيات المستندات ومصدر التواريخ والتحقق unchanged.
 

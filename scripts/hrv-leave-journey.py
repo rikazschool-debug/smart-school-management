@@ -46,7 +46,7 @@ async def main():
         check("5 owner grants annual entitlement", await o.get_by_text("مُنح الاستحقاق لـ 4").count() >= 1 and await o.locator("li").filter(has_text="معلمة الإجازات").filter(has_text="30").count() >= 1)
         e = await login(br, "emp", 390, 844)
         await e.goto(B + "/app/my-employment?tab=leave"); await e.wait_for_timeout(3500)
-        check("6 employee phone: «إجازاتي» shows balance 30", await e.get_by_text("30").count() >= 1 and await e.get_by_text("يوم ��تاح").count() == 1)
+        check("6 employee phone: «إجازاتي» shows balance 30", await e.get_by_text("30").count() >= 1 and await e.get_by_text("يوم متاح").count() == 1)
         await e.get_by_role("button", name="طلب إجازة").click()
         await e.get_by_label("من").fill("2026-11-15"); await e.get_by_label("إلى").fill("2026-11-21"); await e.wait_for_timeout(2500)
         check("7 live count: 5 work days, routed via manager", await e.get_by_text("المدة 5 يوم").count() == 1 and await e.get_by_text("المديرة المباشرة").count() >= 1)

@@ -273,7 +273,7 @@ function Versions({ id }: { id: string }) {
   if (!q.data || q.data.length < 2) return null;
   return (
     <details className="text-sm"><summary className="cursor-pointer font-semibold">{t("ws23.circs.104")}{q.data.length})</summary>
-      <ul className="mt-2 space-y-2">{q.data.map((v) => <li key={v["version"]} className="rounded border p-2"><b>{t("ws23.circs.95")} {v["version"]}</b> — {fmtDateTime(v["published_at"])}{v["publisher_label"] ? ` — ${v["publisher_label"]}` : ""}<p className="font-semibold">{v["title"]}</p><p className="whitespace-pre-wrap text-muted-foreground">{v["body"]}</p></li>)}</ul>
+      <ul className="mt-2 space-y-2">{q.data.map((v) => <li key={v["version"]} className="rounded border p-2"><b>{t("ws23.circs.95")} {v["version"]}</b> �� {fmtDateTime(v["published_at"])}{v["publisher_label"] ? ` — ${v["publisher_label"]}` : ""}<p className="font-semibold">{v["title"]}</p><p className="whitespace-pre-wrap text-muted-foreground">{v["body"]}</p></li>)}</ul>
     </details>
   );
 }

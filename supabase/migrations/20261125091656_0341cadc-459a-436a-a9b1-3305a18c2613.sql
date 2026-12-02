@@ -413,7 +413,7 @@ create or replace function public.api_explore(_key uuid, _method text, _path tex
 declare k api_keys; out jsonb; t0 timestamptz := clock_timestamp(); p text[]; st int;
 begin
   select * into k from api_keys where id = _key;
-  if k.id is null then raise exception '��لمفتاح غير موجود'; end if;
+  if k.id is null then raise exception 'المفتاح غير موجود'; end if;
   perform _api_owner(k.org_id);
   _method := upper(coalesce(_method, 'GET'));
   p := array(select x from unnest(string_to_array(trim(both '/' from coalesce(_path, '')), '/')) x where x <> '');

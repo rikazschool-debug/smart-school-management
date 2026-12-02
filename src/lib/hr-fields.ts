@@ -46,7 +46,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "marital_status", label: "الحالة الاجتماعية", group: "personal", kind: "text", where: "prof", template: true, syn: ["marital status"] },
   { key: "nationality", label: "الجنسية", group: "personal", kind: "text", where: "base", sensitive: true, template: true, syn: ["nationality"] },
   { key: "address", label: "العنوان", group: "personal", kind: "text", where: "prof", sensitive: true, template: true, syn: ["address"] },
-  { key: "birth_date", label: "تاريخ الميلاد", group: "personal", kind: "date", where: "base", sensitive: true, template: true, syn: ["الميلا��", "birth date"] },
+  { key: "birth_date", label: "تاريخ الميلاد", group: "personal", kind: "date", where: "base", sensitive: true, template: true, syn: ["الميلاد", "birth date"] },
   { key: "national_id", label: "رقم الهوية", group: "docs", kind: "digits", where: "base", sensitive: true, template: true, syn: ["الهوية", "رقم الهوية / الإقامة", "رقم الاقامة", "السجل المدني", "id"] },
   { key: "id_expiry", label: "تاريخ إنتهاء الهوية", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ انتهاء الهوية", "انتهاء الهوية"] },
   { key: "passport_no", label: "رقم جواز السفر", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الجواز", "الجواز", "passport"] },

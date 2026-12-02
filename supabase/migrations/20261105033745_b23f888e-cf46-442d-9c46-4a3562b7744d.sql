@@ -1,7 +1,7 @@
 create or replace function public._hr_c_nodelete() returns trigger language plpgsql set search_path=public as $$
 begin
   if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
-  raise exception 'لا يُحذف العقد؛ استخدم الإلغاء أو الإن��اء الموثق';
+  raise exception 'لا يُحذف العقد؛ استخدم الإلغاء أو الإنهاء الموثق';
 end $$;
 create or replace function public._hr_cv_guard() returns trigger language plpgsql set search_path=public as $$
 begin

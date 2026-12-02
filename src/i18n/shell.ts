@@ -61,7 +61,7 @@ export const shellEn: Dict = {
   "زيارات الإشراف التربوي ونماذجها واعتمادها.": "Educational supervision visits, their forms and approval.",
   "نتائج الطلاب المنشورة.": "Published student results.",
   "الجدول المدرسي المعتمد وحصص كل شعبة ومعلم.": "The approved timetable and the lessons of each section and teacher.",
-  "تسجيل الحضور والغياب والاستئذان ومتابع��ه.": "Record and follow attendance, absence and permissions.",
+  "تسجيل الحضور والغياب والاستئذان ومتابعته.": "Record and follow attendance, absence and permissions.",
   "مسح بطاقات الطلاب عند البوابة ونداء الانصراف.": "Scan student cards at the gate and call dismissal.",
   "طلبات خروج الطلاب واستئذانهم وتسليمهم.": "Student exit requests, permissions and handover.",
   "مواقع المناوبة والإشراف اليومي وجدول توزيعها.": "Duty locations, daily supervision and the roster.",

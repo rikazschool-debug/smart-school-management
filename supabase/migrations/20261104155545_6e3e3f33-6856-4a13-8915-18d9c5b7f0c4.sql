@@ -277,7 +277,7 @@ begin
   if auth.uid() is null or not _ev_ok(_school,'ev_monthly','execute') then raise exception 'لا تملك صلاحية إجراء التقييم الشهري'; end if;
   if _user = auth.uid() then raise exception 'لا يمكنك تقييم نفسك'; end if;
   if not (_role = any(_ev_staff_roles(_school,_user))) then raise exception 'الموظف لا يؤدي هذا الدور في الفرع'; end if;
-  if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم شهر لم يبدأ'; end if;
+  if _mo > date_trunc('month', school_today())::date then raise exception '��ا يمكن تقييم شهر لم يبدأ'; end if;
   for k in select key from jsonb_each_text(coalesce(_answers,'{}')) where value='na' loop
     if coalesce(trim(_na->>k),'')='' then raise exception 'اذكر سبب «غير منطبق»'; end if; end loop;
   select * into m from ev_monthly where school_id=_school and staff_user=_user and role_key=_role and month=_mo for update;

@@ -308,7 +308,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
         raise exception 'أضف خيارًا واحدًا على الأقل في «%»', lbl; end if;
       opts := '[]';
       for o in select jsonb_array_elements_text(e->'options') loop
-        o := _evt_clean(o, 120, 'ا��خيار');
+        o := _evt_clean(o, 120, 'الخيار');
         if o is null then raise exception 'خيار فارغ في «%»', lbl; end if;
         if opts ? o then raise exception 'خيار مكرر في «%»', lbl; end if;
         opts := opts || to_jsonb(o);

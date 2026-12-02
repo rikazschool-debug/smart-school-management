@@ -43,7 +43,7 @@ begin
           end loop;
         end if;
       else -- org_login_on: restore only what an organization-level stop paused
-        msg := 'لا تغيير';
+        msg := 'لا تغي��ر';
         for m in select x.id from memberships x where x.user_id=r.uid and x.org_id=o and not x.is_active
                  and (select a.reason from access_audit a where a.target_membership=x.id and a.action in ('membership_activate','membership_deactivate') order by a.created_at desc, a.id desc limit 1) like '[org_login]%' loop
           perform set_membership_active(m.id, true, '[org_login] ' || rsn); msg := '';
