@@ -29,7 +29,7 @@ type Mine = { employee: boolean; employee_id?: string; year?: number; manager?: 
 type Preview = { ok: boolean; error?: string; days?: number; balance: number; pending: number; uses_balance?: boolean; count_mode?: string; manager?: string | null };
 
 export const LV_STATUS: Record<string, string> = {
-  pending_manager: "بانتظار المدير المباشر", pending_hr: "بانتظار الموارد البشرية", returned: "أُعيد للتعديل", rejected: "مرفوض",
+  pending_manager: "بانتظار المدير المباشر", pending_hr: "بانتظار الموارد البشرية", returned: "أُعيد للتعد��ل", rejected: "مرفوض",
   approved: "معتمدة", cancelled: "ملغاة", superseded: "عُدّلت بطلب لاحق",
 };
 export const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];

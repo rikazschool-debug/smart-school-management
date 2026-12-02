@@ -209,7 +209,7 @@ async def forms(b):
         await o.goto(f"{B}/app/procurement?tab=expenses&new=expense", wait_until="domcontentloaded")
         for t in ["مصدر الصرف", "المورد والفاتورة", "المبالغ"]: await expect(o.get_by_role("heading", name=t, exact=True)).to_be_visible()
         sup = o.get_by_role("combobox", name=re.compile("المورد.* 1$")); await expect(sup.get_by_role("option", name="مكتبة الرياض التجريبية")).to_be_attached()
-        await sup.select_option(label="مكتبة الرياض التجريبية")
+        await sup.select_option(label="مكتبة ال��يا�� التجريبية")
         await expect(o.get_by_label("الرقم الضريبي 1", exact=True)).to_have_value("310123456700003")
         await o.get_by_role("textbox", name=re.compile("المبلغ.* 1$")).fill("100")
         await expect(o.get_by_test_id("grid-total")).to_contain_text(amt("100.00"))

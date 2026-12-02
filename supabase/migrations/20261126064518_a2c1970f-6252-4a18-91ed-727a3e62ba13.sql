@@ -415,7 +415,7 @@ declare f timestamptz := coalesce(_from, school_today() - 29)::timestamp at time
             'avg_wait_ms',(avg(extract(epoch from done_at - created_at)*1000) filter (where status='done' and path='0'))::int) from jb),
   'series',(select coalesce(jsonb_agg(jsonb_build_object('day',dday,'done',dn,'dead',dd,'cancelled',dc) order by dday),'[]') from (
             select (created_at at time zone 'Asia/Riyadh')::date dday, count(*) filter (where status='done') dn, count(*) filter (where status='dead') dd, count(*) filter (where status='cancelled') dc from jb group by 1) s),
-  'by_school',(select coalesce(jsonb_agg(jsonb_build_object('name',coalesce(sc.name,'الإدارة المركزية'),'n',n) order by n desc),'[]') from (select school_id, count(*) n from jb group by 1) q left join schools sc on sc.id=q.school_id),
+  'by_school',(select coalesce(jsonb_agg(jsonb_build_object('name',coalesce(sc.name,'الإدا��ة المركزية'),'n',n) order by n desc),'[]') from (select school_id, count(*) n from jb group by 1) q left join schools sc on sc.id=q.school_id),
   'by_section',(select coalesce(jsonb_agg(jsonb_build_object('name',coalesce(s.label,q.section),'n',n) order by n desc),'[]') from (select section, count(*) n from jb group by 1) q left join au_sections s on s.key=q.section),
   'top_rules',(select coalesce(jsonb_agg(jsonb_build_object('name',r.name,'n',n) order by n desc),'[]') from (select rule_id, count(*) n from jb where status='done' group by 1 order by 2 desc limit 8) q join au_rules r on r.id=q.rule_id),
   'failures',(select coalesce(jsonb_agg(jsonb_build_object('reason',reason,'n',n) order by n desc),'[]') from (

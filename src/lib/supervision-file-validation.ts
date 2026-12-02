@@ -2,7 +2,7 @@ import { unzipSync } from "fflate";
 export const SV_FILE_LIMIT = 10485760;
 const extensions: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "application/pdf": "pdf", "application/msword": "doc", "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx" };
 export function validateSupervisionFile(bytes: Uint8Array, mime: string, name: string) {
-  if (!bytes.length || bytes.length > SV_FILE_LIMIT) throw Error("الملف يتجاوز الحد المسموح: 10 ميغابايت");
+  if (!bytes.length || bytes.length > SV_FILE_LIMIT) throw Error("الملف يتجاوز ال��د المسموح: 10 ميغابايت");
   const extension = name.toLowerCase().split(".").at(-1);
   if (!extensions[mime] || (extension !== extensions[mime] && !(mime === "image/jpeg" && extension === "jpeg"))) throw Error("نوع الملف وامتداده غير متطابقين");
   const matches = (offset: number, signature: number[]) => signature.every((v, i) => bytes[offset + i] === v);

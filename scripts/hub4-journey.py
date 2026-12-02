@@ -54,7 +54,7 @@ async def main():
             await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(3000)
             txt = await o.get_by_text("سيصل إلى").first.inner_text()
             body = await o.locator("ul.max-h-48").first.inner_text()
-            check(f"{rnd}.4 group circular: 4 members only, decoys excluded", txt.startswith("سيصل إلى 4") and "خارج المجموعة" not in body and "الثالثة" not in body, [txt, body])
+            check(f"{rnd}.4 group circular: 4 members only, decoys excluded", txt.startswith("سيصل إلى 4") and "خارج ال��جموعة" not in body and "الثالثة" not in body, [txt, body])
             await o.screenshot(path=SH + f"{rnd}_2_groups_preview.png")
             # C. notice for one school
             await open_hub(o)

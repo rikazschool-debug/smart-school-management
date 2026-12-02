@@ -401,7 +401,7 @@ create or replace function public.adm_duty_exec(_id uuid, _status text, _note te
 declare a adm_duty_assignments; pub uuid; begin
   a := _duty_assignment_mine(_id);
   if a.status <> 'assigned' then raise exception 'المناوبة لم تعد مسندة إليك'; end if;
-  if a.rev <> coalesce(_rev, -1) then raise exception 'عُدّلت هذه المناوبة من نافذة أخرى؛ أعد التحميل'; end if;
+  if a.rev <> coalesce(_rev, -1) then raise exception 'عُدّلت هذه المناوبة من نافذة أخرى؛ ��عد التحميل'; end if;
   if _status not in ('done','not_done') then raise exception 'حالة غير صالحة'; end if;
   if a.date > school_today() then raise exception 'يُوثّق التنفيذ في يوم المناوبة أو بعده'; end if;
   if _status = 'not_done' and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سبب تعذر التنفيذ'; end if;

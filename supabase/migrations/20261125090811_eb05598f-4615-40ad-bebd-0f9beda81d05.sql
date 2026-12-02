@@ -249,7 +249,7 @@ begin
   _q := coalesce(_q, '{}'::jsonb); _body := coalesce(_body, '{}'::jsonb);
   if cardinality(_path) > 2 then return _api_err(404, 'not_found', 'المسار غير موجود'); end if;
   if res is null or res = '' or res = 'me' then
-    if _method <> 'GET' then return _api_err(405, 'method_not_allowed', 'ال��ملية غير مدعومة'); end if;
+    if _method <> 'GET' then return _api_err(405, 'method_not_allowed', 'العملية غير مدعومة'); end if;
     return jsonb_build_object('status', 200, 'body', jsonb_build_object('data', jsonb_build_object('name', k.name, 'system', k.system_name, 'env', k.env, 'direction', k.direction,
       'expires_at', k.expires_at, 'rate_limit', jsonb_build_object('per_minute', k.rate_min, 'per_day', k.rate_day),
       'resources', (select coalesce(jsonb_object_agg(e.key, jsonb_build_object('read', coalesce((e.value->>'read')::boolean, false), 'create', coalesce((e.value->>'create')::boolean, false), 'update', coalesce((e.value->>'update')::boolean, false))), '{}'::jsonb) from jsonb_each(k.scopes) e))));

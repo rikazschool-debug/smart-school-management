@@ -121,7 +121,7 @@ async def main():
             await a.goto(f"{B}/app/procurement?tab=requests", wait_until="domcontentloaded")
             await a.get_by_role("cell", name=ref, exact=True).click()
             await expect(a.get_by_role("button", name="اعتماد البند").first).to_be_visible()
-            await a.get_by_role("button", name="اعتماد البند").first.click(); await expect(a.get_by_role("button", name="اعتماد البند")).to_have_count(2)
+            await a.get_by_role("button", name="اعتماد البند").first.click(); await expect(a.get_by_role("button", name="اعتماد ��لبند")).to_have_count(2)
             await a.get_by_role("button", name="تعديل البند 2").click(); await a.get_by_label("المبلغ", exact=True).fill("250"); await a.get_by_role("button", name="حفظ التعديل").click()
             await expect(a.get_by_role("cell", name=re.compile("250"))).to_be_visible()
             await expect(a.get_by_role("button", name="اعتماد البند")).to_have_count(2)

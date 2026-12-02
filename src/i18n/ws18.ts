@@ -316,7 +316,7 @@ export const ar: Record<string, string> = {
   "hou.54": " · غير نشط",
   "hou.55": "{p} · {school}{p2}{p3}",
   "hou.56": "وحدة جديدة",
-  "hou.57": "نقل {employee}",
+  "hou.57": "نق�� {employee}",
   "hou.58": "تأكيد النقل",
   "hou.59": "تأكيد الإخلاء",
   "hou.60": "نقل إلى {p}",

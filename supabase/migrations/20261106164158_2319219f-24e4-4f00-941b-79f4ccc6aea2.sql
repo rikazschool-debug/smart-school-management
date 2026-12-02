@@ -229,7 +229,7 @@ declare r record; begin
   for r in select f.user_id, p.full_name from support_followers f left join profiles p on p.id=f.user_id
     where f.ticket_id=new.id and not _support_staff_live(new, f.user_id) loop
     delete from support_followers where ticket_id=new.id and user_id=r.user_id;
-    insert into support_events(ticket_id, actor, action, details) values (new.id, auth.uid(), 'follower_removed', jsonb_build_object('name', r.full_name, 'reason', 'لم يعد ضمن فرع التذكرة بعد التحويل'));
+    insert into support_events(ticket_id, actor, action, details) values (new.id, auth.uid(), 'follower_removed', jsonb_build_object('name', r.full_name, 'reason', 'لم يعد ضمن فرع الت��كرة بعد التحويل'));
   end loop;
   return new;
 end $$;

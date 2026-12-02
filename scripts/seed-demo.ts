@@ -17,7 +17,7 @@ for (const acc of DEMO_ACCOUNTS.filter((d) => !d.template)) {
   ids[acc.role] = r.data.user!.id;
 }
 
-const existing = await a.from("organizations").select("id").eq("name", "مجموعة ركاز التجريبية").maybeSingle();
+const existing = await a.from("organizations").select("id").eq("name", "��جم��عة ركاز التجريبية").maybeSingle();
 if (existing.data) { console.log("demo org exists"); process.exit(0); }
 
 const org = must(await a.from("organizations").insert({ name: "مجموعة ركاز التجريبية", created_by: ids["org_owner"] }).select().single());

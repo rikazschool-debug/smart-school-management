@@ -17,7 +17,7 @@ const facets = [
 const person = { user_id: "second", full_name: "ريم صالح", roles: ["teacher"], employee_no: "2042", job_title: "معلم علوم" };
 
 function mount(single: boolean) {
-  const label = single ? "المسؤول الأساسي" : "المشاركون";
+  const label = single ? "المسؤول الأسا��ي" : "المشاركون";
   const onChange = vi.fn();
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const ui = render(<QueryClientProvider client={client}><PeoplePicker purpose="task" label={label} school="branch" single={single} value={single ? [] : ["third"]} exclude={single ? [] : ["lead"]} onChange={onChange} /></QueryClientProvider>);

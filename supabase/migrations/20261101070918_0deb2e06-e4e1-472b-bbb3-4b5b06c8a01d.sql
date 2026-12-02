@@ -276,7 +276,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   if att > 10 then raise exception 'الحد الأقصى للمحاولات 10'; end if;
   select * into pol from _file_policy(c.school_id);
   ftypes := case when _d ? 'file_types' and jsonb_typeof(_d->'file_types')='array' and jsonb_array_length(_d->'file_types')>0 then array(select jsonb_array_elements_text(_d->'file_types')) else null end;
-  if ftypes is not null and not (ftypes <@ pol.allowed_types) then raise exception 'أنواع الملفات يجب أن تكون ضمن سياسة المدرسة'; end if;
+  if ftypes is not null and not (ftypes <@ pol.allowed_types) then raise exception 'أنواع الملفات يجب أن تك��ن ضمن سياسة المدرسة'; end if;
   fmax := nullif(_d->>'file_max_bytes','')::bigint;
   if fmax is not null and (fmax <= 0 or fmax > pol.max_bytes) then raise exception 'حجم الملف يتجاوز سياسة المدرسة'; end if;
   sel := array(select jsonb_array_elements_text(coalesce(_d->'students','[]'))::uuid);

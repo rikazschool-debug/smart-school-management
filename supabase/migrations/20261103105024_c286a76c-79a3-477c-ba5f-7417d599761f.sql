@@ -574,7 +574,7 @@ begin
     jsonb_build_object('key','settle','label','طلب التسوية معتمد','ok', settle.status in ('approved','done')),
     jsonb_build_object('key','pending','label','لا مصروفات قيد المراجعة أو معادة للاستكمال','ok', b.pending = 0, 'value', b.pending),
     jsonb_build_object('key','drafts','label','لا مسودات مصروفات غير مقدّمة','ok', drafts = 0, 'value', drafts),
-    jsonb_build_object('key','refunds','label','لا استردادات بانت��ار التأكيد','ok', refunds = 0, 'value', refunds),
+    jsonb_build_object('key','refunds','label','لا استردادات بانتظار التأكيد','ok', refunds = 0, 'value', refunds),
     jsonb_build_object('key','requests','label','لا طلبات تعزيز أو معالجة أو شراء مفتوحة','ok', reqs = 0, 'value', reqs),
     jsonb_build_object('key','balance','label','المتبقي صفر (أُعيد أو رُحّل أو عولج الفرق بقيد معتمد)','ok', b.book = 0, 'value', b.book));
   return jsonb_build_object('items', items, 'ok', not exists(select 1 from jsonb_array_elements(items) x where not (x->>'ok')::boolean),
@@ -731,7 +731,7 @@ create or replace function public.pc_form_publish(_org uuid, _reason text) retur
 language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); fid uuid; v int;
 begin
-  if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'settings') is distinct from 'org' then raise exception 'نشر النموذج لمن يم��ك صلاحية الإعدادات' using errcode='42501'; end if;
+  if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'settings') is distinct from 'org' then raise exception 'نشر النموذج لمن يملك صلاحية الإعدادات' using errcode='42501'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   select id, version into fid, v from pc_forms where org_id=_org and status='draft' for update;
   if fid is null then raise exception 'لا مسودة لنشرها'; end if;

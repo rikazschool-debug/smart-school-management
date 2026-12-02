@@ -63,7 +63,7 @@ GRANT EXECUTE ON FUNCTION public.school_year_structure_add(uuid,uuid,text,text,u
 CREATE OR REPLACE FUNCTION public.school_year_structure_rename(_school uuid,_year uuid,_kind text,_id uuid,_name text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE o uuid:=school_org(_school); n text:=regexp_replace(trim(coalesce(_name,'')),'\s+',' ','g'); old_name text; base text; st uuid; sn text; shared boolean; mode text;
 BEGIN
- IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'هذا الإجراء لمدير النظام فقط' USING errcode='42501'; END IF;
+ IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'ه��ا الإجراء لمدير النظام فقط' USING errcode='42501'; END IF;
  IF NOT EXISTS(SELECT 1 FROM academic_years y JOIN schools s ON s.id=y.school_id WHERE y.id=_year AND y.school_id=_school AND y.available AND y.status<>'closed' AND s.kind='school') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
  IF _kind NOT IN ('stage','grade') OR n='' OR length(n)>100 THEN RAISE EXCEPTION 'اكتب اسمًا صالحًا (حتى 100 حرف)'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));

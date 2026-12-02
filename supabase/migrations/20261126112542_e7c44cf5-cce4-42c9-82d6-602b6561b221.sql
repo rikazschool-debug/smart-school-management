@@ -129,7 +129,7 @@ INSERT INTO public.au_recipients(code,label,resolver,available) VALUES
  ('school_accountant','المحاسب المسؤول عن المدرسة','school_responsibilities kind accountant (يحدده مدير النظام في صفحة المدارس)',true),
  ('school_maint','مسؤول الصيانة في المدرسة','school_responsibilities kind maintenance',true),
  ('school_transport','مسؤول النقل في المدرسة','school_responsibilities kind transport',true),
- ('school_hr','مسؤول الموارد البشرية في المدرسة','school_responsibilities kind hr',true),
+ ('school_hr','مسؤول الموارد البشرية ��ي المدرسة','school_responsibilities kind hr',true),
  ('school_docs','مسؤول الوثائق في المدرسة','school_responsibilities kind documents',true),
  ('doc_owner','مسؤول الوثيقة','org_docs.responsible_user للوثيقة في السجل',true),
  ('bus_owner','مسؤول المركبة','mt_buses.responsible_user للمركبة في السجل',true),

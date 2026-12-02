@@ -164,7 +164,7 @@ begin
   src := _hr_pf_sources(r.employee_id);
   select array_agg(v) into refs from jsonb_array_elements_text(coalesce(_p->'evidence','[]')) v;
   for x in select * from jsonb_array_elements(src) loop if x->>'ref' = any(coalesce(refs,'{}')) then ev := ev || x; end if; end loop;
-  if coalesce(array_length(refs,1),0) <> jsonb_array_length(ev) then raise exception 'مرج�� دليل غير مصرح'; end if;
+  if coalesce(array_length(refs,1),0) <> jsonb_array_length(ev) then raise exception 'مرجع دليل غير مصرح'; end if;
   if _submit and (select count(*) from jsonb_array_elements(r.criteria)) <> (select count(*) from jsonb_object_keys(s)) then raise exception 'أكمل درجات جميع المعايير قبل الإرسال'; end if;
   update hr_pf_reviews set scores=s, total=_hr_pf_total(r.criteria,s), comments=nullif(btrim(coalesce(_p->>'comments','')),''), evidence=ev,
     status=case when _submit then 'submitted' else status end, rev=rev+1 where id=_id returning * into r;

@@ -71,7 +71,7 @@ async def main():
         r2 = await page.locator("[role=dialog]").inner_text()
         check("5 uploading the same file again reuses records (no duplicates)", r2.count("موجود مسبقًا") >= 1, r2[:700])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
-        await page.get_by_placeholder(re.compile("بحث")).first.fill("طالب قا��ب أول"); await page.wait_for_timeout(2500)
+        await page.get_by_placeholder(re.compile("بحث")).first.fill("طالب قالب أول"); await page.wait_for_timeout(2500)
         check("5b display name typed in the file is what the list shows", await page.get_by_text("طالب القالب").count() >= 1)
         await page.get_by_placeholder(re.compile("بحث")).first.fill("")
         # old template (before display name / C-Smart columns): still read by header names
