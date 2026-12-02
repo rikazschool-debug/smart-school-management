@@ -12,7 +12,7 @@ export const uploadSupervisionEvidence = createServerFn({ method: "POST" }).midd
   const m = await context.supabase.rpc("sv3_file_meta", { _file: id, _write: true }); if (m.error) throw Error(m.error.message);
   const meta = m.data as unknown as Meta;
   const bytes = new Uint8Array(await file.arrayBuffer()); validateSupervisionFile(bytes, meta.mime, meta.name);
-  if (bytes.length !== meta.size || file.type !== meta.mime) throw Error("حجم الملف أو نوعه لا ��طابق طلب الرفع");
+  if (bytes.length !== meta.size || file.type !== meta.mime) throw Error("حجم الملف أو نوعه لا يطابق طلب الرفع");
   // Only after the session-scoped RPC authorizes this exact pending file.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const up = await supabaseAdmin.storage.from("rikaz-files").upload(meta.path, bytes, { contentType: meta.mime, upsert: false }); if (up.error) throw Error("تعذر حفظ الملف");

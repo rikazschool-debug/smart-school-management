@@ -526,7 +526,7 @@ begin
     update sv_records set teacher_ack_at=now(), rev=rev+1 where id=_id returning * into r;
   elsif _action='comment' then
     if not private._sv_is_teacher(r.teacher_id) or r.status='draft' then raise exception 'التعقيب للمعلم صاحب السجل بعد إرساله'; end if;
-    if r.status='approved' then raise exception 'لا يُضاف تعقيب بعد الاع��ماد'; end if;
+    if r.status='approved' then raise exception 'لا يُضاف تعقيب بعد الاعتماد'; end if;
     if length(btrim(coalesce(_text,''))) not between 3 and 2000 then raise exception 'التعقيب بين 3 و2000 حرف'; end if;
     update sv_records set teacher_comment=_text, teacher_comment_at=now(), rev=rev+1 where id=_id returning * into r;
   else raise exception 'إجراء غير معروف'; end if;

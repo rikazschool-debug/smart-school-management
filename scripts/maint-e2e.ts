@@ -72,7 +72,7 @@ try {
 
   const p1 = await act(ex1.c, R, "progress", { progress: 100, body: "تم استبدال القاطع" }); g = await get(prin.c, R);
   check("6 100% progress does not close", !p1.error && g.status === "in_progress" && g.progress === 100);
-  await act(ex1.c, R, "note", { body: "م��احظة داخلية للفريق" });
+  await act(ex1.c, R, "note", { body: "ملاحظة داخلية للفريق" });
   check("7 internal note hidden from requester, visible to follow-up", !(await get(prin.c, R)).events.some((e: any) => e.internal) && (await get(fol.c, R)).events.some((e: any) => e.internal));
 
   await act(ex1.c, R, "submit_completion", { body: "استبدال القاطع واختبار الإنارة" });

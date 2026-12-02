@@ -27,7 +27,7 @@ async def main():
         chk("U2 vice principal manages the week but not the policy", await vp.get_by_role("tab", name="جدول الأسبوع").count() == 1 and await vp.get_by_role("tab", name="الإعداد والسياسة").count() == 0)
         await vp.get_by_role("button", name="إنشاء جدول الأسبوع").click(); await toast(vp, "أُنشئ جدول الأسبوع"); await vp.wait_for_timeout(1500)
         await vp.get_by_role("button", name="اقتراح توزيع").click(); chk("U3 suggestion runs", await toast(vp, "اكتمل الاقتراح")); await vp.wait_for_timeout(2500)
-        await vp.get_by_text("طريقة الاقتراح").click(); await vp.wait_for_timeout(500)
+        await vp.get_by_text("ط��يق�� الاقتراح").click(); await vp.wait_for_timeout(500)
         body = await vp.locator("main").inner_text(); card = await vp.locator("div.rounded-xl.p-3", has_text=T).first.inner_text()
         chk("U4 report states the method; teacher with a class is not assigned today", "يُستبعد" in body and "معلم لديه حصة" not in card and "2/2" in card, card)
         await vp.screenshot(path=SH + "week_draft.png")

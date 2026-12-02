@@ -179,7 +179,7 @@ begin
   if exists(select 1 from hr_leave_requests r where r.employee_id=_emp and r.id is distinct from _self and r.id is distinct from _parent
       and r.status in ('pending_manager','pending_hr','returned','approved')
       and daterange(r.start_date, coalesce(r.actual_end, r.end_date), '[]') && daterange(_from,_to,'[]')) then
-    raise exception 'تتداخل الفترة مع طلب إجازة آخر'; end if;
+    raise exception 'تتداخل الفترة مع طلب إجا��ة آخر'; end if;
   y := extract(year from _from)::int;
   if p.uses_balance and not p.allow_negative then
     bal := _hr_lv_balance(_emp,_type,y);

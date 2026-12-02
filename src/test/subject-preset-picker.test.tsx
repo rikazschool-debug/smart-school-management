@@ -26,7 +26,7 @@ it("excludes subjects not linked to the selected stage and grade", () => {
   expect(fill).toHaveBeenCalledWith({ name: "الحلقة" });
 });
 it("offers no subjects before choosing both stage and grade", () => {
-  render(<SubjectNameSelect value="" values={{ _subjectStage: "ال��انوية" }} set={vi.fn()} />);
+  render(<SubjectNameSelect value="" values={{ _subjectStage: "الثانوية" }} set={vi.fn()} />);
   expect(screen.getByRole("combobox")).toBeDisabled();
   expect(screen.queryByRole("option", { name: "الفيزياء" })).toBeNull();
 });

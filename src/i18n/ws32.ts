@@ -5,7 +5,7 @@ import { registerDict } from "./core";
 const en: Record<string, string> = {
   "أدخل مبلغ التعزيز": "Enter the top-up amount", "أرصدة العهد المفتوحة": "Open custody balances", "أضف موردًا أو استورد ملف Excel.": "Add a supplier or import an Excel file.",
   "أُعيد تفعيل المورد": "Supplier reactivated", "أُلغي الطلب": "Request cancelled", "أُوقف المورد عن الاختيار": "Supplier can no longer be selected",
-  "إجمالي الطلب": "Request total", "إجمالي المشتريات المعتمدة": "Approved purchases total", "إدارة المدارس والف��وع": "Schools and branches",
+  "إجمالي الطلب": "Request total", "إجمالي المشتريات المعتمدة": "Approved purchases total", "إدارة المدارس والفروع": "Schools and branches",
   "إزالة البند": "Remove line", "إضافة بند آخر": "Add another line", "إضافة مورد": "Add supplier", "إعادة تفعيل": "Reactivate", "إلغاء الطلب": "Cancel request",
   "ابحث بالاسم أو الرقم أو الرقم الضريبي": "Search by name, number or VAT number", "استثنائية": "Exceptional", "استيراد Excel": "Import Excel",
   "اسم المورد": "Supplier name", "اعتماد الاستيراد": "Confirm import", "اعتماد البند": "Approve line", "اعتماد بند": "Line approved", "اعتماد نهائي": "Final approval",
@@ -50,7 +50,7 @@ const en: Record<string, string> = {
   "لم يُعثر على عمود «اسم المورد» في الملف": "No “Supplier name” column found in the file", "اسم مكرر داخل الملف": "Name repeated in the file", "رقم مورد مكرر داخل الملف": "Supplier number repeated in the file",
   "اسم المورد مسجّل مسبقًا": "Supplier name already registered", "رقم المورد مسجّل مسبقًا": "Supplier number already registered",
   // server messages
-  "أضف بندًا واحدًا على الأقل (حتى 50 بندًا)": "Add at least one line (up to 50)", "إجراء غير معروف": "Unknown action", "اختر الفرع": "Choose a branch",
+  "أضف بندًا واحدًا على الأقل (حتى 50 بندًا)": "Add at least one line (up to 50)", "إجراء غي�� معروف": "Unknown action", "اختر الفرع": "Choose a branch",
   "اعتمد أو احذف كل البنود قبل الاعتماد النهائي": "Approve or delete every line before final approval", "البند غير موجود": "Line not found", "البند محذوف": "Line is deleted",
   "البند معتمد مسبقًا": "Line already approved", "التعزيز لعهدة مصروفة مفتوحة فقط": "Top-ups are only for open, disbursed custody", "الجهة مطلوبة": "Recipient is required",
   "الطلب غير موجود": "Request not found", "الطلب غير موجود أو خارج نطاقك": "Request not found or outside your scope", "الطلب ليس جاريًا": "The request is not running",
