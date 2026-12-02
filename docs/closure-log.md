@@ -75,7 +75,7 @@ Updated: 2026-11-01.
 - GitHub: base c0b77d0d2db720daf0ac9cbd11c1312b5f908097 exists, isolated-checks succeeded at 08:58:11 UTC. New observed 563aebb76e49b2c160b6007c2e97de3d23cb3322 absent at check time (422). Local changes continue to be committed by the harness; no success claimed for this version and no push/workflow/deployment performed. Security lint introduced warnings resolved with invoker wrappers/private implementations; 1164 older findings remain.
 
 ## 2026-11-15 — Ready stages and grades in their add dialogs (prompt-376)
-- Added AcademicPresetPicker to both «المراحل ← إضافة» and «الصفوف ��� إضافة», reading existing base and organization catalog entries, with grades filtered by available school stage and correctly filling stage_id/name/order. Existing manual fields, owner-only save path and data remain unchanged; no migration or deployment.
+- Added AcademicPresetPicker to both «المراحل ← إضافة» and «الصفوف ← إضافة», reading existing base and organization catalog entries, with grades filtered by available school stage and correctly filling stage_id/name/order. Existing manual fields, owner-only save path and data remain unchanged; no migration or deployment.
 - Added isolated picker interactions; hosted authenticated saving remains unverified because external Supabase has no available test session.
 - 16 targeted tests passed: two stage/grade picker interactions, one subject picker and 13 existing database rules. Fixed a test callback typing error detected by the preview checker; no production or database changes.
 
@@ -325,7 +325,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 ## حزمة الحضور والمواظبة والخروج (2026-11-01)
 - الخادم: scripts/attendance-e2e.ts 66/66 (بيانات معزولة): حدود السماح 07:10:59 حاضر و07:11 متأخر 11 د، احتساب من نهاية السماح، عطلة ترفض المسح، مسح مكرر بلا حركة إضافية، بطاقة ملغاة/مدرسة أخرى مرفوضة، مراجعة الغياب ثم وصول متأخر مع حفظ الحالة السابقة، تسجيل يدوي بسبب، تصحيح معتمد يحفظ الأصل، ولي أمر لابن غير مرتبط/مستلم غير مفوض مرفوض، طلبان متزامنان ← واحد، الأمن لا يعتمد ولا يرى السبب، المرشد يقرأ فقط، الطالب لا يطلب خروجًا، تسليم مرة واحدة متزامنًا، الخروج المبكر ليس غيابًا، عودة مستقلة، إلغاء يزيل النداء، فشل الصوت يُسجل، عزل مؤسسة أخرى. rls-e2e 94/94، vitest 27/27.
 - المتصفح: 25/25 رحلة بأدوار المالك/الأمن/ولي الأمر/الوكيل/المعلم/المرشد على مدرسة معزولة حُذفت بعد الاختبار؛ ملفا XLSX وPDF فُتحا وتحقق العربية والعدد.
-- الأجهزة: لم يُختبر قارئ باركود فعلي (المحاكاة بإدخال الرمز + Enter كما يفعل القارئ). لم تُختبر سماعات فعلية؛ في المتصفح الآلي فشل النطق وظهر العطل والبديل اليدوي كما هو مصمم — الاختبار الميداني ما زال مطلوبًا.
+- الأجهزة: لم يُختبر قارئ باركود فعلي (المحاكاة بإدخال الرمز + Enter كما يفعل القارئ). لم تُختبر سماعات فعلية؛ في المتصفح الآلي فشل النطق وظهر العطل والبديل اليدوي كما هو مصمم — الاختبار الميد��ني ما زال مطلوبًا.
 - حدود: صورة الطالب غير متوفرة في السجلات (البطاقة والبوابة تعرضان الاسم والشعبة)، مقارنة الفروع للمالك تتم بالتبديل بين المدارس لا بلوحة واحدة، المرفق في طلب الاستئذان غير مُنفّذ.
 
 ## A1 حصر الغياب (2026-11-02)
@@ -350,7 +350,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - AC1 الحصر التلقائي: att_tick(_limit,_now,_only) يعالج فقط المدارس المستحقة (تجاوزت موعد سياستها النافذة في التاريخ، يوم دراسة، بلا تشغيل ناجح اليوم)، دفعات 200، إعادة محاولة كل 10 د حتى 12 محاولة، إشعار المخولين عند الفشل (مرة يوميًا). لا نافذة ثابتة؛ المسائية مغطاة. cron كل 10 د (144/يوم، أقصى تأخير 10 د). scripts/attendance-tick-e2e.ts 14/14 (صباحية/مسائية 16:30/عطلة/إصدار جديد يغير الموعد/إعادة محاولة/سقف/نطاق/منع الاستدعاء من المتصفح) + `--cron`: تشغيل مجدول فعلي 05:10 UTC عالج مدرسة الاختبار (15/15).
 - حد: كل المدارس بتوقيت الرياض؛ لا يوجد حقل منطقة زمنية لكل مدرسة (ينتظر قرار المالك).
 - AC2: rls-e2e 94/94 بعد الإصلاح السابق (تواريخ مشتقة من اليوم).
-- AC3 وقت الخادم: حالات تحميل/��شل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
+- AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
 - AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفويض وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
 - AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
 - AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
@@ -480,7 +480,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Remaining outside the code: leaked-password protection is a Supabase dashboard setting.
 
 ## Package 64 — phases 1–2 (2026-11-03)
-- Owner home with 4 cards; HR «تحت الإنشاء»; locked state «غير مفعّل لمؤسستك». Browser: platform admin suspended finance → owner saw lock; restored.
+- Owner home with 4 cards; HR «تح�� الإنشاء»; locked state «غير مفعّل لمؤسستك». Browser: platform admin suspended finance → owner saw lock; restored.
 - Platform per-org section availability (org_sections, reason/actor/time, org_section_log).
 - Flexible permissions (perm_*): templates, custom roles, assignments with branches/limit, grant/deny overrides, effective view with source, change log. scripts/perm5-e2e.ts 20/20. Browser: permissions page renders templates and people chooser.
 - Not tested: open-session revocation in browser, phone width.
@@ -891,7 +891,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - 2026-11-09 B11b: empty contract cells → «لا يوجد»; manual edit via ct_set (logged ct_manual_log); browser-tested, test effects restored.
 - 2026-11-09 B13 admin assistant + central HR director + guardian-account linking + named owner manager: scripts/b13-e2e.ts 38/38; hr-login-e2e 17/17; hr-leave-e2e 54/54; perm7 20/20; attendance-e2e blocked pre-existing (direct teachers insert revoked). Browser: assistant menu/timetable (all sections and teachers)/today board + manual entry; HR director central home and HR files; test data removed.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): ال��سؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 - 2026-11-09 Fix: «إعداد المستخدمين والصلاحيات» blank screen (UsersBySection read undefined after perm_section_people hit the statement timeout). Cause: perm_catalog layers re-evaluated their parent per reference (exponential, ~3.5s per call); patched with `offset 0` (now ~0.1s, same 49 sections/9 areas). Page now loads section counts per section (perm_section_people(_org,_sections[]), owner-only, ≤12 keys, 3 in parallel) and the user list never waits on them. Browser: demo owner, 49/49 requests 200, counts in 6.4s, no page errors.
 - 2026-11-09 ZKTeco ADMS link: bridge (bridge/adms-bridge.mjs) + _hr_att_ingest2, serial binding, PIN mapping, unmatched review, device status (last contact / device contact / last record), key rotation. scripts/adms-e2e.ts 21/21 (real bridge process + simulated device pushes); hr-att-e2e 52/52. Physical device not tested yet.
 - 2026-11-09 Maqsam calls in support (B17): calls/follow-ups/reports/settings tabs; keys bound to مجموعة المالكي only (DB mq_link + server constant); real read-only sync pulled 1196 calls (30 days), 5 agents, 1 service number — none mapped yet. maqsam-e2e 39/39, maqsam-journey 10/10 (owner desktop + viewer 390px), support-platform-e2e 10/10. Dialer probe: iframe opens Maqsam sign-in page; employee sign-in inside the frame and microphone inside the frame not tested; voice item open until a real inbound + outbound call from inside Rikaz.
@@ -1049,7 +1049,7 @@ Added a dedicated owner-portal card and sidebar subsection links with persisted 
 
 Added «أخرى» to the shared creation/filter/detail/export kind catalog. New test-only migration `20261115110158_9ae245e2-25c2-4c4e-a467-2e977e239516.sql` extends the existing guard without changing prior migrations, records, permissions or downstream actions. Isolated PostgreSQL tests cover free-text preservation, school scope, admissions visibility, unrelated-child rejection and invalid details/types alongside the original request regression suite. Actual authenticated UI acceptance remains unavailable for the external Supabase session. The React hook already imports React and was not changed; no observed TS2686 failure. The migration introduced no linter findings; 1167 findings predate it. No production/VPS changes, accounts, messages or publishing.
 
-- 15 Nov 2026 — إصلاح «التعاون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة تسمح لعضوية المالك على مستوى المجموعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
+- 15 Nov 2026 — إصلاح «الت��اون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة تسمح لعضوية المالك على مستوى المجموعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
 
 ## 15 Nov 2026 — Grade presets: single stage field
 - Removed the duplicate «مرحلة الصف الجاهز» selector; ready grades are one list grouped by stage and fill the form's own stage field. Test: academic-preset-picker (2 passed).
@@ -1375,7 +1375,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - automation-phase4b-e2e 67/67، automation-phase4-e2e 105/105، automation-registry-e2e 40/40، automation-e2e 30/30، admin-e2e 51/51. rikaz-automation: 57 تشغيلًا، 0 فشل، متوسط 40 ms. القواعد المفعّلة: 0.
 
 ## مركز الأتمتة — المرحلة الخامسة (2026-11-26، قاعدة الاختبار فقط)
-- مصمم مرئي (React Flow) يحوّل الرسم إلى تعريف المحرك نفسه ويعيد رسم المسودات المحفوظة؛ الخادم يبقى المتحقق الوحيد. حفظ مسودة + المخطط، محاكاة بلا كتابة، إصدارات واستعادة، الاعتماد مستقل عن التفعيل، نسخ وأرشفة (السجلات محفوظة).
+- مصمم مرئي (React Flow) يحوّل الرسم إلى تعريف المحرك نفسه ويعيد رسم المسودات المحفوظة؛ الخادم يبقى المتحقق الوحيد. حفظ مسودة + المخطط، محاكاة بلا كتابة، إصدارات و��ست��ادة، الاعتماد مستقل عن التفعيل، نسخ وأرشفة (السجلات محفوظة).
 - مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمليات بترقيم على الخادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
 - أمن: الأوامر الجديدة للمالك فقط (_au_owner) ومرفوضة للمدير ولمالك مجموعة أخرى وللزائر؛ سُحبت أي صلاحية مباشرة على au_trace وtest_pool_claims؛ لا تنبيهات أمنية جديدة من الترحيل.
 - اختبارات: automation-phase5-e2e 50/50؛ ومعها بالتوازي automation-phase4 105/105، phase4b 67/67، registry 40/40، automation-e2e 30/30، admin-e2e 51/51. القياسات: رسم 200 عنصر 2ms، قائمة 121 قاعدة 39ms، لوحة 1000 عملية 51ms.
@@ -1512,7 +1512,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-01 — تعديل وإزالة المراحل والصفوف، وربط المقررات بالتهيئة
 اختبار فقط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغى بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.
 - سبب التكرار في «مدارس الضاحية الأهلية للبنات»: تعريفان مختلفان؛ «الابتدائية» (528b3c3a…) و«المتوسطة» (9ff59038…) أُنشئا في 1 ديسمبر 07:45 بلا صفوف، بجانب «المرحلة الابتدائية» (6 صفوف) و«المرحلة المتوسطة» (3 صفوف، 10 شعب تاريخية). ربطتهما لقطة التخصيص الأولى (08:16) بكل أعوام المدرسة لأنها شملت كل المراحل المتاحة. لم يُدمج أو يُحذف شيء تلقائيًا.
-- الهيكل: 14/14 (رفض إزالة مرحلة تضم 6 صفوف، ورفض صف مرتبط بشعبة واحدة، ورفض التكرار المتشابه، وتصحيح الاسم بنفس المعرّف، وإزالة العناصر الفارغة مع بقاء التعريف، وحصر تصحيح الاسم المشترك في العام المحدد، ونافذة رياض الأطفال في «أجيال المعالي» تعرض KG1–KG3 فقط، ورفض مرحلة أو صف من مدرسة أخرى عند الإضافة والتعديل، ورفض غير مدير النظام).
+- الهيكل: 14/14 (رفض إزالة مرحلة تضم 6 صفوف، ورفض صف مرتبط بشعبة واحدة، ورفض التكرار المتشابه، وتصحيح الاسم بنفس المعرّف، وإزالة العناصر الفارغة مع بقاء التعريف، وحصر تصحيح الاسم المشترك في العام المحدد، ونافذة رياض الأطفال في «أجيال المعالي» تعرض KG1–KG3 فقط، ورفض مرحلة أو صف من مدرسة أخرى عند الإضافة والتعدي��، ورفض غير مدير النظام).
 - المالية: حُفظت رسوم دراسية ورسوم نقل وخصم تجريبي في مدرستين × عامين (4/4)، وأعاد مصدر العرض المدرسي (sf_setup) القيم نفسها. بعد تغيير سعر مرتبط بـ15 مستحقًا سابقًا لم تتغير المبالغ (2400)، وبقيت 5 سندات قبض بمجموع 6400 كما هي.
 - لم يُتحقق: رحلات المتصفح بحساب مسجّل واللقطات، لأن قاعدة البيانات مدارة من المستخدم ولا تسمح بإنشاء جلسة اختبار.
 

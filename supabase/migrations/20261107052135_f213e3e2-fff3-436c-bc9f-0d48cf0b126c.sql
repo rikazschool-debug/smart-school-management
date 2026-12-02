@@ -345,7 +345,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     exception when unique_violation then raise exception 'الموعد المؤكد السابق لم يعد متاحًا' using errcode='23505'; end;
     title := 'رُفض التعديل وبقي الموعد المؤكد';
   elsif _action = 'decline' then
-    if side is null or v.status not in ('pending','proposed') or v.awaiting is distinct from side then raise exception 'ل�� يمكنك الرد على هذه الزيارة الآن'; end if;
+    if side is null or v.status not in ('pending','proposed') or v.awaiting is distinct from side then raise exception 'لا يمكنك الرد على هذه الزيارة الآن'; end if;
     if why is null then raise exception 'اذكر السبب'; end if;
     update gv_visits set status=case side when 'guardian' then 'cancelled' else 'rejected' end, awaiting=null, decision_reason=why, rev=rev+1, updated_at=now() where id=v.id returning * into v;
     title := case side when 'guardian' then 'اعتذر ولي الأمر عن الزيارة' else 'رُفض طلب الزيارة' end;

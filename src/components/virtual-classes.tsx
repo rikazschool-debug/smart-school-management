@@ -172,7 +172,7 @@ function Report({ school, from, to }: { school: string; from: string; to: string
   );
   return (
     <div className="space-y-5">
-      <section className="space-y-2"><h3 className="font-semibold">{tl("المعلم��ن")}</h3>
+      <section className="space-y-2"><h3 className="font-semibold">{tl("المعلمون")}</h3>
         {!T.length ? <p className="text-sm text-muted-foreground">{tl("لا حصص في الفترة.")}</p> : table([tl("المعلم"), tl("مجدولة"), tl("عُقدت"), tl("ملغاة"), tl("إجمالي الدقائق"), tl("أول حصة"), tl("آخر حصة")], T, (r) => [r.full_name, r.scheduled, r.held, r.cancelled, mins(r.minutes), r.first_at ? fmt(r.first_at) : "—", r.last_at ? fmt(r.last_at) : "—"])}
       </section>
       <section className="space-y-2"><h3 className="font-semibold">{tl("الطلاب")}</h3>

@@ -37,7 +37,7 @@ const en: Record<string, string> = {
   "لا يوجد موردون": "No suppliers", "لم يُسجَّل بعد": "Not recorded yet", "مبلغ التعزيز": "Top-up amount", "محذوف": "Deleted", "مدفوع": "Paid", "مدفوعات حكومية": "Government payments",
   "مستحقات": "Dues", "مستدامة": "Sustainable", "معاينة الاستيراد": "Import preview", "معتمد": "Approved", "مقدّم الطلب": "Requested by", "ملاحظة": "Note",
   "ملاحظة الدفع (مرجع التحويل مثلًا)": "Payment note (e.g. transfer reference)", "ملخص العهد والمشتريات": "Custody & purchases summary", "ملغى": "Cancelled",
-  "موعد التسوية": "Settlement date", "موقوف": "Stopped", "نشط": "Active", "نموذج استيراد الموردين": "Supplier import template", "نموذج الأعمدة": "Column template",
+  "موعد التسوية": "Settlement date", "موقوف": "Stopped", "نشط": "Active", "نموذج استيرا�� الموردين": "Supplier import template", "نموذج الأعمدة": "Column template",
   "نوع الطلب": "Request type", "نوع العهدة": "Custody type", "يضيف الموردين من يملك صلاحية إدارتهم.": "Suppliers are added by those allowed to manage them.",
   "يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام في «طلبات الصرف».": "The accountant and system manager see the request under the same number in “Payment requests”.",
   "يُولَّد تلقائيًا": "Generated automatically", "— اختر الفرع —": "— Choose branch —", "— اختر المورد —": "— Choose supplier —",

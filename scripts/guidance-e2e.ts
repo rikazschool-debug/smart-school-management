@@ -36,7 +36,7 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 
 
 async function main() {
-  const owner = await user("owner", "مالك التوجيه"), co = await user("co", "أ. منى الموجّهة"), t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند معلمة أخرى");
+  const owner = await user("owner", "مالك التوجيه"), co = await user("co", "أ. منى الموجّهة"), t1 = await user("t1", "أ. نو��ة المعلمة"), t2 = await user("t2", "أ. هند معلمة أخرى");
   const s1 = await user("s1", "سارة"), g1 = await user("g1", "ولي أمر سارة"), pr = await user("pr", "مديرة الفرع"), x = await user("x", "مالك مؤسسة أخرى");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة توجيه ${run}`, _school_name: "فرع التوجيه" }), "org") as string;
   must(await x.c.rpc("create_organization", { _org_name: `مؤسسة أخرى ${run}`, _school_name: "فرع آخر" }), "org2");
@@ -129,7 +129,7 @@ async function main() {
   let k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k") as any;
   check("opening without need/assessment/goals refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k) })).error);
   const goal = { actions: "جلسة فردية أسبوعية", owner: "الموجّه", due: "2026-12-15", indicator: "حضور منتظم 4 أسابيع" };
-  check("goal missing indicator refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصب��حي"], plan: { ...k.plan, assessment: "تقدير: ظرف نقل مؤقت", goal_details: [{ ...goal, indicator: "" }] } }) })).error);
+  check("goal missing indicator refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, assessment: "تقدير: ظرف نقل مؤقت", goal_details: [{ ...goal, indicator: "" }] } }) })).error);
   check("report without source/date refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { status: "draft", plan: { ...k.plan, reports: [{ source: "", date: "" }] } }) })).error);
   const full = { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, facts: "تأخر 4 مرات", statements: "الطالب: النقل يتأخر", assessment: "تقدير: ظرف نقل مؤقت", track: "school", reports: [{ source: "مستشفى (اصطناعي)", date: "2026-11-01", recommendations: "متابعة" }], goal_details: [goal] } };
   check("complete case is approved (open)", !(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, full) })).error);

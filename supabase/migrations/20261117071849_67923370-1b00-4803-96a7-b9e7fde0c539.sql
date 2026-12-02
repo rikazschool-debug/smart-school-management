@@ -245,7 +245,7 @@ declare s sv4_sessions; g sv4_programs; begin select * into s from sv4_sessions 
  if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'تسجيل الحضور لإدارة البرنامج'; end if;
  if s.status<>'scheduled' or s.starts_at>now() then raise exception 'يُسجل الحضور لجلسة بدأت ولم تُلغَ'; end if;
  if _status not in ('present','absent','excused') then raise exception 'حالة حضور غير صالحة'; end if;
- if not exists(select 1 from sv4_enrollments where program_id=g.id and user_id=_user and status in ('registered','excused')) then raise exception 'الحضور للمسجلين فقط؛ الترش��ح وحده لا يكفي'; end if;
+ if not exists(select 1 from sv4_enrollments where program_id=g.id and user_id=_user and status in ('registered','excused')) then raise exception 'الحضور للمسجلين فقط؛ الترشيح وحده لا يكفي'; end if;
  insert into sv4_attendance(session_id,user_id,status) values(_session,_user,_status) on conflict(session_id,user_id) do update set status=excluded.status,actor=auth.uid(),at=now();
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'attendance',jsonb_build_object('session',_session,'user',_user,'status',_status)); end $$;
 create or replace function private._sv4_hours(_program uuid, _user uuid) returns numeric language sql stable security definer set search_path=public as $$
@@ -299,7 +299,7 @@ declare g sv4_programs; nid uuid; begin select * into g from sv4_programs where 
  if _kind='learning' and length(trim(coalesce(_tool,'')))<3 then raise exception 'تحقق التعلم يحتاج أداة قياس محددة'; end if;
  insert into sv4_outcomes(program_id,user_id,kind,due,tool) values(_program,_user,_kind,_due,nullif(trim(_tool),'')) returning id into nid;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'outcome_plan',jsonb_build_object('user',_user,'kind',_kind,'due',_due)); return nid;
-exception when unique_violation then raise exception 'المتابعة محددة لهذا المشارك بالفعل'; end $$;
+exception when unique_violation then raise exception 'المتابعة محددة لهذا المشارك بال��عل'; end $$;
 create or replace function private.sv4_outcome_submit(_id uuid, _rev int, _p jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'impact','not_measured'); begin select * into o from sv4_outcomes where id=_id for update; select * into g from sv4_programs where id=o.program_id;
  if o.id is null then raise exception 'غير متاح'; end if; mgr:=private._sv4_prog_manage(g.school_id);

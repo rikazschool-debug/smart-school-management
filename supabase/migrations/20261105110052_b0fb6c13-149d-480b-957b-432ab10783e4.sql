@@ -149,7 +149,7 @@ begin
     if tg_table_name='hr_pay_snapshots' and not exists(select 1 from hr_pay_runs r where r.id=old.run_id) then return old; end if;
     raise exception 'السجلات المالية للموارد البشرية لا تُحذف';
   end if;
-  raise exception 'هذه السجلات لا تُعدل؛ أضف حركة تسوية';
+  raise exception 'هذه السجلات لا تُعدل؛ أضف حركة ��سوية';
 end $$;
 create trigger hr_advm_guard before update or delete on public.hr_advance_moves for each row execute function public._hr_pay_guard();
 create trigger hr_snap_guard before update or delete on public.hr_pay_snapshots for each row execute function public._hr_pay_guard();
