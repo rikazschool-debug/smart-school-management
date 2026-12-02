@@ -1,4 +1,4 @@
-// «إعدادات النماذج»: four fixed section forms per organization (trips, general events, courses, registration requests).
+// ��إعدادات النماذج»: four fixed section forms per organization (trips, general events, courses, registration requests).
 // Draft → publish; the newest published version is applied automatically when a new item is created
 // (school customization wins only when explicitly granted and published). Every rule is enforced by evt_tpl_* RPCs.
 import { useEffect, useState } from "react";

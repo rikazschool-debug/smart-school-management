@@ -460,7 +460,7 @@ declare me uuid := auth.uid(); r pc_requests; c pc_custodies; mid uuid;
 begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
   select * into r from pc_requests where id=_id for update;
-  if r.id is null or r.kind <> 'topup' then raise exception 'الطلب غير موجود'; end if;
+  if r.id is null or r.kind <> 'topup' then raise exception 'ا��طلب غير موجود'; end if;
   select * into c from pc_custodies where id=r.custody_id for update;
   if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف تعزيز لنفسك'; end if;

@@ -131,7 +131,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
     need.set(c.teacher_id, (need.get(c.teacher_id) ?? 0) + c.weekly);
     if (c.room_kind) {
       const rs = input.rooms.filter((r) => r.kind === c.room_kind);
-      if (!rs.length) out.push({ level: "block", text: `${c.subject} — ${c.section}: لا توجد ��اعة من نوع «${c.room_kind}»` });
+      if (!rs.length) out.push({ level: "block", text: `${c.subject} — ${c.section}: لا توجد قاعة من نوع «${c.room_kind}»` });
     }
   }
   for (const [tid, n] of need) {

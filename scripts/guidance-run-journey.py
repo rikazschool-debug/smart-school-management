@@ -21,7 +21,7 @@ async def main():
                 if tag == "desk": await o.screenshot(path=SH + "agenda_desk.png")
                 await o.get_by_role("button", name="الحالات ودراسة الحالة").click(); await o.get_by_role("button", name="سارة المحالة").first.click()
                 await o.get_by_role("button", name="الجلسات", exact=True).click()
-                await o.get_by_label("التاريخ").fill(TOM); await o.get_by_label("هدف الجلسة").fill(f"متابعة أسبوعية {U}")
+                await o.get_by_label("التاريخ").fill(TOM); await o.get_by_label("هدف الجلسة").fill(f"متا��عة أسبوعية {U}")
                 await o.get_by_role("button", name="حجز الموعد").click()
                 await expect(o.get_by_text(f"متابعة أسبوعية {U}")).to_be_visible(timeout=20000); check(f"{tag}: appointment booked", True)
                 await expect(o.get_by_role("button", name="تسجيل التنفيذ").first).to_be_disabled(); check(f"{tag}: future appointment cannot be recorded early", True)

@@ -56,7 +56,7 @@ try {
   check("R2 submit blocked when required field missing", !!miss.error && /مطلوب/.test(miss.error.message), miss.error);
   const badChoice = await t1.c.rpc("adm_save_request", { _id: rq.id, _form: null, _answers: { f1: "رحلة", f2: "2026-12-01", f3: "سياسي" }, _rev: rq.rev });
   check("R3 choice outside options rejected", !!badChoice.error);
-  const s1 = (await t1.c.rpc("adm_save_request", { _id: rq.id, _form: null, _answers: { f1: "رحلة علمية", f2: "2026-12-01", f3: "ثق��في" }, _rev: rq.rev })).data as any;
+  const s1 = (await t1.c.rpc("adm_save_request", { _id: rq.id, _form: null, _answers: { f1: "رحلة علمية", f2: "2026-12-01", f3: "ثقافي" }, _rev: rq.rev })).data as any;
   const n0 = await notes(vp.id);
   const sub = await t1.c.rpc("adm_submit_request", { _id: rq.id, _rev: s1.rev });
   const again = await t1.c.rpc("adm_submit_request", { _id: rq.id, _rev: s1.rev });

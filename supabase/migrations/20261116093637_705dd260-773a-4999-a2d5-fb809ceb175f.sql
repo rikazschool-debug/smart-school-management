@@ -25,7 +25,7 @@ BEGIN
  END LOOP;
  eff:=coalesce(t.extended_due,h.due_at);
  INSERT INTO homework_attempts(submission_id,homework_id,student_id,attempt_no,kind,body,submitted_at,due_applied,is_late,homework_version,recorded_by,note,client_id)
- VALUES(sid,_hw,_student,1,'paper',jsonb_build_object('form',_form,'answers',_answers)::text,now(),eff,now()>eff,h.version,auth.uid(),'ورقة اختبار — النموذج '||_form,_client) RETURNING id INTO aid;
+ VALUES(sid,_hw,_student,1,'paper',jsonb_build_object('form',_form,'answers',_answers)::text,now(),eff,now()>eff,h.version,auth.uid(),'ورقة اخ��بار — النموذج '||_form,_client) RETURNING id INTO aid;
  UPDATE homework_submissions SET status='paper',attempt_count=1,last_submitted_at=now(),updated_at=now() WHERE id=sid;
  IF complete THEN
   INSERT INTO homework_grades(submission_id,homework_id,student_id,attempt_no,score,criteria_scores,feedback,status,rubric_version,graded_by)

@@ -21,7 +21,7 @@ const mkSchema = () => z.object({
   email: z.union([z.literal(""), z.string().trim().email(tw("البريد الإلكتروني غير صحيح")).max(255)]),
   city: z.string().trim().max(80),
   schools_count: z.string().regex(/^\d{0,3}$/, tw("عدد غير صحيح")),
-  students_count: z.string().regex(/^\d{0,6}$/, tw("عدد غير صحيح")),
+  students_count: z.string().regex(/^\d{0,6}$/, tw("ع��د غير صحيح")),
   notes: z.string().trim().max(1000),
 });
 type F = z.infer<ReturnType<typeof mkSchema>>;

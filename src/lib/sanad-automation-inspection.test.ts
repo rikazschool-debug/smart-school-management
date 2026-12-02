@@ -28,6 +28,6 @@ describe("read-only Sanad inspection", () => {
   });
   it("does not invent a recipient fallback or force a false condition", () => {
     expect(failureAdvice("no_recipient:group1")).toContain("لا يُختار شخص عشوائي");
-    expect(failureAdvice("rule condition false")).toContain("لا تعِد تشغيله");
+    expect(failureAdvice("rule condition false")).toContain("لا تعِ�� تشغيله");
   });
 });

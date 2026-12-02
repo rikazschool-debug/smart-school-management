@@ -917,7 +917,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_wizard.43": "نقاط القوة التي يُبنى عليها",
   "ws25.edu.plan_wizard.44": "مثال: يتقن جدول الضرب ويحب العمل في مجموعة",
   "ws25.edu.plan_wizard.45": "مصدر الاستدلال",
-  "ws25.edu.plan_wizard.46": "ربط دليل من ركاز ورفع الصور ي��تيان في مرحلة الأدلة.",
+  "ws25.edu.plan_wizard.46": "ربط دليل من ركاز ورفع الصور يأتيان في مرحلة الأدلة.",
   "ws25.edu.plan_wizard.47": "مستوى البداية",
   "ws25.edu.plan_wizard.48": "عدد الإجابات الصحيحة من إجمالي",
   "ws25.edu.plan_wizard.49": "سلم تقدير",
