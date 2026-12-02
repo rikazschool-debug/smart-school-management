@@ -29,7 +29,7 @@ const STG = must(await owner.c.from("stages").insert({ school_id: S.id, name: "�
 const G = must(await owner.c.from("grades").insert({ school_id: S.id, stage_id: STG, name: "أول" }).select("id").single(), "grade")!.id;
 const term = async (y: string, a: string, b: string, n = "الفصل الدراسي الأول") => must(await owner.c.from("terms").insert({ school_id: S.id, year_id: y, name: n, start_date: a, end_date: b }).select("id").single(), "term")!.id as string;
 const sec = async (y: string, t: string, n: string) => must(await owner.c.from("sections").insert({ school_id: S.id, grade_id: G, year_id: y, term_id: t, name: n, capacity: 30 }).select("id").single(), "section")!.id as string;
-const SEC1A = await sec(Y1, await term(Y1, "2025-08-01", "2026-01-15"), "قديم1"), SEC1 = await sec(Y1, await term(Y1, "2026-01-16", "2026-07-31", "ا��فص�� الدراسي الثاني"), "قديم");
+const SEC1A = await sec(Y1, await term(Y1, "2025-08-01", "2026-01-15"), "قديم1"), SEC1 = await sec(Y1, await term(Y1, "2026-01-16", "2026-07-31", "الفصل الدراسي الثاني"), "قديم");
 const SEC2A = await sec(Y2, await term(Y2, "2026-08-01", "2027-01-15"), "جديد1"), SEC2 = await sec(Y2, await term(Y2, "2027-01-16", "2027-07-31", "الفصل الدراسي الثاني"), "جديد");
 const P = must(await owner.c.from("students").insert({ school_id: S.id, full_name: `طالب أعوام ${run}`, status: "active" }).select("id").single(), "student")!.id as string;
 const GU = must(await admin.from("guardians").insert({ school_id: S.id, full_name: "ولي أمر تجريبي", user_id: parent.id }).select("id").single(), "guardian")!.id;

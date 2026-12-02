@@ -105,7 +105,7 @@ language sql stable security definer set search_path to 'public' as $$
 -- central (no-school) creation: only the HR director job, only by the owner
 create or replace function public.hr_login_central_roles(_org uuid) returns text[]
 language sql stable security definer set search_path to 'public' as $$
-  select case when auth.uid() is not null and is_org_owner(_org) then array['tpl:مدير إدارة الموارد البشرية'] else array[]::text[] end $$;
+  select case when auth.uid() is not null and is_org_owner(_org) then array['tpl:مدير إدارة الموارد ال��شرية'] else array[]::text[] end $$;
 revoke all on function public.hr_login_central_roles(uuid) from public, anon;
 grant execute on function public.hr_login_central_roles(uuid) to authenticated;
 

@@ -1,5 +1,5 @@
 // «الخدمات المتصلة»: one card per existing provider link (Maqsam, WATI). Status comes from intServices (owner-only, no secrets);
-// «إدا��ة التكامل» opens the same settings screens and server functions the calls/WhatsApp screens used before — nothing is re-created.
+// «إدارة التكامل» opens the same settings screens and server functions the calls/WhatsApp screens used before — nothing is re-created.
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";

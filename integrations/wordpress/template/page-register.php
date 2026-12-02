@@ -157,7 +157,7 @@ $post_school = $_POST['school'] ?? '';
 <section class="page-hero py-5 text-white text-center">
   <div class="container">
     <h1 class="display-4 fw-bolder mb-2">سجل ابنك معنا</h1>
-    <p class="lead opacity-90">اختر المدرسة المناسبة وابدأ رحلة تعليمية م��مي��ة</p>
+    <p class="lead opacity-90">اختر المدرسة المناسبة وابدأ رحلة تعليمية متميزة</p>
   </div>
 </section>
 
@@ -407,7 +407,7 @@ $post_school = $_POST['school'] ?? '';
       <div class="row g-3">
         <?php
         $docs = [
-          ['bi-person-vcard-fill',    'الهوية الوطنية / الإقامة',    'صو��ة من الهوية الوطنية أو الإقامة للطالب وولي الأمر.'],
+          ['bi-person-vcard-fill',    'الهوية الوطنية / الإقامة',    'صورة من الهوية الوطنية أو الإقامة للطالب وولي الأمر.'],
           ['bi-book-fill',            'سجل العائلة / جواز السفر',    'سجل العائلة للسعوديين، أو جواز السفر لغير السعوديين.'],
           ['bi-file-earmark-person',  'شهادة الميلاد',               'شهادة ميلاد الطالب/الطالبة.'],
           ['bi-clipboard2-pulse-fill','سجل التطعيمات',               'سجل التطعيمات الطبية مكتمل.'],

@@ -69,7 +69,7 @@ async function main() {
     must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role }) as any, "member " + role);
 
   // ---- 1. assignment scope ----
-  const P = (o: any = {}) => ({ school_id: A, supervisor_id: sup.id, teacher_ids: [te1.id], course_ids: [a.course.id], subject_ids: [a.subj.id], starts_at: iso(-60), ends_at: iso(86400), reason: "إسناد الفصل الأول", ...o });
+  const P = (o: any = {}) => ({ school_id: A, supervisor_id: sup.id, teacher_ids: [te1.id], course_ids: [a.course.id], subject_ids: [a.subj.id], starts_at: iso(-60), ends_at: iso(86400), reason: "إس��اد الفصل الأول", ...o });
   const prNo = await pr.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P() }); check("principal without delegation cannot assign", err(prNo, /صلاحية/), prNo.error);
   const outT = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ teacher_ids: [te1.id, teB.id] }) }); check("teacher of another branch refused", err(outT, /معلم خارج/), outT.error);
   const outC = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ course_ids: [b.course.id] }) }); check("course of another branch refused", err(outC, /مقرر خارج/), outC.error);

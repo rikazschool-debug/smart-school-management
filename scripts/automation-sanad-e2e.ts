@@ -42,7 +42,7 @@ try {
     const grant = async (u: any, k: string) => { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: "grant", _scope: "org", _reason: "اختبار" }); if (r.error) throw new Error(k + r.error.message); };
     for (const k of ["au_view.center", "au_view.rules", "au_manage.designer", "student_finance.view"]) await grant(fin, k);
     const dg = await owner.c.rpc("au_deleg_save", { _org: org, _user: fin.id, _schools: [S], _central: false, _sections: null, _events: ["ds.student_accounts"], _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "اختبار" }); if (dg.error) throw new Error(dg.error.message);
-    const r4: any = await buildAutomationDraft(fin.c as any, org, "تابع عقود الموظفين التي تنتهي خلال شهر", KEY);
+    const r4: any = await buildAutomationDraft(fin.c as any, org, "تابع عقود الموظف��ن التي تنتهي خلال شهر", KEY);
     check("delegate limited to finance cannot get an HR draft", !r4.def || !String(r4.event).includes("hr"), r4);
   }
   const after = ((await admin.from("au_rules").select("id").eq("org_id", org)).data ?? []).length;

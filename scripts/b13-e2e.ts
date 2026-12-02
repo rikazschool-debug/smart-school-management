@@ -91,7 +91,7 @@ try {
   const zm = (await admin.from("memberships").select("school_id, role").eq("user_id", pz.id).eq("org_id", org)).data!;
   const za = (await admin.from("hr_assignments").select("school_id").eq("employee_id", Z)).data!;
   check("Ziad: one staff membership with no school; assignment without school", zm.length === 1 && zm[0].school_id === null && za.every((x) => x.school_id === null), [zm, za]);
-  const mkE = async (n: string, s: string) => (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: s, job_title: "مع��م", hire_date: "2024-09-01" } })).data as string;
+  const mkE = async (n: string, s: string) => (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: s, job_title: "معلم", hire_date: "2024-09-01" } })).data as string;
   const EA = await mkE("موظف فرع أ", A), EB = await mkE("موظف فرع ب", B);
   const zc = await signIn(pz.email, pw);
   const zl = ((await zc.c.rpc("hr_employee_list", { _org: org, _school: null, _q: null, _status: "active" })).data ?? []) as any[];

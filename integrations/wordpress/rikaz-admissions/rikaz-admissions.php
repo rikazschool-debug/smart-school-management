@@ -123,7 +123,7 @@ function rikaz_adm_send( $post_id ) {
 	}
 	$c = is_array( $j ) && isset( $j['code'] ) ? sanitize_key( $j['code'] ) : 'http_' . $code;
 	$msg = array( 'bad_signature' => 'توقيع غير صحيح — راجع المفتاح السري', 'unknown_source' => 'معرّف الربط غير صحيح أو موقوف', 'stale' => 'وقت الخادم غير مضبوط',
-		'section_paused' => 'قسم القبول معلّق في ركاز', 'rate_limited' => 'طلبات كثيرة — ستُعاد لاحقًا', 'invalid' => 'بيانات الطلب غير مقبولة', 'unavailable' => 'ركاز غير متاح مؤقتًا' );
+		'section_paused' => 'قسم القبول معلّق في ركاز', 'rate_limited' => 'طلبات كثيرة — ستُع��د لاحقًا', 'invalid' => 'بيانات الطلب غير مقبولة', 'unavailable' => 'ركاز غير متاح مؤقتًا' );
 	// Wrong key/source/data will not fix itself, but stays retryable from the settings page.
 	$retry = ! in_array( $c, array( 'bad_signature', 'unknown_source', 'invalid' ), true );
 	rikaz_adm_fail( $post_id, isset( $msg[ $c ] ) ? $msg[ $c ] : 'رد غير متوقع (' . $code . ')', $retry );
