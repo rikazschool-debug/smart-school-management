@@ -123,7 +123,7 @@ begin
      {"key":"feedback_at","label":"وقت تقديم التغذية الراجعة","type":"datetime","required":true},
      {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية موعد متابعة."},
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
-  src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
+  src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسم�� أو توافق كامل.',
     'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),
       src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','استرشادي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
@@ -154,7 +154,7 @@ begin
       src_lf || jsonb_build_object('use','معايير Evidence وLearning Designs وImplementation: الاحتياج من البيانات، أهداف التعلم، التطبيق والمتابعة، قياس الأثر','limits','ممارسة دولية استرشادية؛ ليست متطلبًا سعوديًا ولم يُنسخ نصها.')));
   select * into v1 from sv_forms where org_id is null and key='pd_plan' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
-  values (null, null, 'pd_plan', 2, 'خطة التطوير الفردية', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف والأنشطة والمسؤوليات، وكيف يظهر ��لت��بيق في الصف وكيف يُقاس الأثر.',
+  values (null, null, 'pd_plan', 2, 'خطة التطوير الفردية', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف والأنشطة والمسؤوليات، وكيف يظهر التطبيق في الصف وكيف يُقاس الأثر.',
     v1.kind, src, spec, v1.roles, 'احتياج بمصدره ودليله، وهدف واحد على الأقل بمؤشر وخط أساس ومستهدف، ونشاط بمسؤول وموعد وشاهد، وطريقة التطبيق وقياس الأثر وموعد المراجعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- program_eval (select questions keep the same scale; new options only extend it)

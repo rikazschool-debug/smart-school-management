@@ -479,7 +479,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
 update public.au_sections set status='pending', reason='التوعية الصحية التشغيلية فقط؛ الملفات والتشخيصات مستثناة' where key='health';
 update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار'
  where status='registered' and existing is not null;
-update public.au_events set note=coalesce(note||' — ','')||'بانتظ��ر: '||case
+update public.au_events set note=coalesce(note||' — ','')||'بانتظار: '||case
   when code like 'fin.%' then 'مصدر حدث معاملات معتمد من المالية'
   when code like 'hr.%' then 'قاعدة الموارد البشرية تحدد المستلم المسؤول'
   when code like 'gifted.%' then 'سرية الترشيح — يحتاج قرارًا'
@@ -521,7 +521,7 @@ update public.au_actions set enabled=true, readiness='ready', service=v.svc, not
  ('create_followup_task','adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف','مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار'),
  ('wait','au_jobs.next_at (طابور دائم)','5 دقائق حتى 30 يومًا'),
  ('recheck','_au_eval على بيانات محدّثة','خطوة «إذا» مع فرعين'),
- ('stop','المحرك','ينهي المسار')) v(code,svc,nt) where au_actions.code=v.code;
+ ('stop','المحرك','ينهي ��لمسار')) v(code,svc,nt) where au_actions.code=v.code;
 update public.au_actions set note='غير جاهز: الطلبات الإدارية تتطلب نموذجًا ومقدّم طلب حقيقيًا؛ لا مسار إنشاء آلي دون انتحال مقدّم' where code='request_review';
 update public.au_actions set note='غير جاهز: التقارير تُولَّد عند الطلب في الشاشات ولا يوجد مخزن تقارير معتمد' where code='report';
 insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs_human,readiness,note) values

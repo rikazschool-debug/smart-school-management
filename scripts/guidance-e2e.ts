@@ -38,7 +38,7 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 async function main() {
   const owner = await user("owner", "مالك التوجيه"), co = await user("co", "أ. منى الموجّهة"), t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند معلمة أخرى");
   const s1 = await user("s1", "سارة"), g1 = await user("g1", "ولي أمر سارة"), pr = await user("pr", "مديرة الفرع"), x = await user("x", "مالك مؤسسة أخرى");
-  const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة توجيه ${run}`, _school_name: "فرع التوجيه" }), "org") as string;
+  const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة توجيه ${run}`, _school_name: "فرع التوجي��" }), "org") as string;
   must(await x.c.rpc("create_organization", { _org_name: `مؤسسة أخرى ${run}`, _school_name: "فرع آخر" }), "org2");
   const S = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id;
   const ins = async (t: string, v: any) => must(await (["teachers","students","guardians","enrollments"].includes(t) ? admin : owner.c).from(t).insert({ ...v, school_id: S }).select().single(), t) as any;

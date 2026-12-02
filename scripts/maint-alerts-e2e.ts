@@ -33,7 +33,7 @@ try {
     ...[ex1, ex2, fol, tro, bex, outsider].map((u) => ({ user_id: u.id, org_id: org, school_id: A, role: "teacher" }))]);
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   const tpl = (n: string) => roles.find((r) => r.name === n).id;
-  const as = (u: any, n: string) => owner.c.rpc("perm_assign", { _org: org, _user: u.id, _role: tpl(n), _assign: true, _school_ids: [A], _limit: null, _reason: "تكلي��" });
+  const as = (u: any, n: string) => owner.c.rpc("perm_assign", { _org: org, _user: u.id, _role: tpl(n), _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
   await as(ex1, "مسؤول صيانة مدارس"); await as(fol, "مسؤول متابعة الصيانة"); await as(tro, "مسؤول حركة النقل بالمدرسة"); await as(bex, "مسؤول صيانة باصات");
   const cats = (await prin.c.rpc("mt_categories_list", { _org: org, _kind: "school" })).data as any[];
   const elec = cats.find((c) => c.name === "كهرباء"), other = cats.find((c) => c.is_other);

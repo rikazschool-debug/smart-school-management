@@ -149,7 +149,7 @@ declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is 
  else
   if not (a.owner_id=auth.uid() or a.created_by=auth.uid()) then raise exception 'يتابع التنفيذ المسؤول عنه أو كاتب الإجراء'; end if;
   if _kind='start' then if a.status<>'approved' then raise exception 'يبدأ التنفيذ بعد الاعتماد'; end if; ns:='running';
-  elsif _kind='followup' then if a.status<>'running' then raise exception 'المتابعة أثناء التنفيذ'; end if; if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب ملاحظة المتابعة'; end if; ns:='running';
+  elsif _kind='followup' then if a.status<>'running' then raise exception 'المتابعة أثناء التنفيذ'; end if; if length(trim(coalesce(_note,'')))<5 then raise exception '��كتب ملاحظة المتابعة'; end if; ns:='running';
   elsif _kind='done' then if a.status<>'running' then raise exception 'يُنهى التنفيذ بعد بدئه'; end if; if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب ما نُفّذ'; end if; ns:='done';
   else raise exception 'إجراء غير معروف'; end if; end if;
  update sv5_actions set status=ns,rev=rev+1,updated_at=now() where id=a.id;
@@ -186,7 +186,7 @@ declare a sv5_actions; ok boolean; begin a:=private._sv5_act_get(_id); if a.rev 
  if _remove then delete from sv5_action_links where action_id=a.id and kind=_kind and ref_id=_ref; if not found then raise exception 'الرابط غير موجود'; end if;
  else
   ok:=exists(select 1 from jsonb_array_elements(private.sv5_act_link_refs(a.id)->_kind) e where (e->>'id')::uuid=_ref);
-  if not coalesce(ok,false) then raise exception 'العنصر غير متاح لصلاحيتك أ�� ليس من نطاق الإجراء نفسه'; end if;
+  if not coalesce(ok,false) then raise exception 'العنصر غير متاح لصلاحيتك أو ليس من نطاق الإجراء نفسه'; end if;
   insert into sv5_action_links(action_id,kind,ref_id,created_by) values(a.id,_kind,_ref,auth.uid()) on conflict do nothing; end if;
  update sv5_actions set rev=rev+1,updated_at=now() where id=a.id;
  perform private._sv5_act_log(a.id,case when _remove then 'unlink' else 'link' end,_kind,null,jsonb_build_object('kind',_kind,'ref',_ref)); end $$;

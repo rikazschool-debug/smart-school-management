@@ -52,7 +52,7 @@ create or replace function public.gb_grant_exception(_gb uuid, _student uuid, _r
 declare g gradebooks; xid uuid;
 begin
   select * into g from gradebooks where id=_gb; if g.id is null then raise exception 'السجل غير موجود'; end if;
-  if not public._gb_admin(g.school_id) then raise exception 'منح استثناء موعد الرصد لمدير المدرسة أو الوكيل فقط'; end if;
+  if not public._gb_admin(g.school_id) then raise exception 'منح استث��اء موعد الرصد لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستثناء مطلوب'; end if;
   if _until is null or _until <= now() then raise exception 'تاريخ انتهاء الاستثناء يجب أن يكون في المستقبل'; end if;
   if _until > now() + interval '30 days' then raise exception 'مدة الاستثناء لا تتجاوز 30 يومًا'; end if;
@@ -257,7 +257,7 @@ declare g gradebooks; miss int; u uuid; dep uuid;
 begin
   select * into g from gradebooks where id=_gb for update;
   if not public._gb_teacher(g.course_id) then raise exception 'الإرسال لمعلم المقرر بتكليف ساري'; end if;
-  if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معا��ًا'; end if;
+  if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معادًا'; end if;
   select count(*) into miss from public._gb_roster(_gb) x cross join grade_plan_items i
     left join gradebook_entries e on e.gradebook_id=_gb and e.student_id=x.student_id and e.item_id=i.id
     where x.active and i.plan_id=g.plan_id and (e.id is null or e.status='missing');
