@@ -36,7 +36,7 @@ must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { ove
 async function year(sid: string, name: string, start: string, end: string, cur: boolean, mid: string) {
   const Y = must(await owner.c.from("academic_years").insert({ school_id: sid, name, start_date: start, end_date: end, is_current: cur }).select("id").single(), "year")!.id as string;
   const T1 = must(await owner.c.from("terms").insert({ school_id: sid, year_id: Y, name: "الفصل الدراسي الأول", start_date: start, end_date: mid }).select("id").single(), "term1")!.id as string;
-  must(await owner.c.from("terms").insert({ school_id: sid, year_id: Y, name: "الفصل الد��اسي الثاني", start_date: mid.replace(/\d\d$/, (d) => String(Number(d) + 1).padStart(2, "0")), end_date: end }), "term2");
+  must(await owner.c.from("terms").insert({ school_id: sid, year_id: Y, name: "الفصل الدراسي الثاني", start_date: mid.replace(/\d\d$/, (d) => String(Number(d) + 1).padStart(2, "0")), end_date: end }), "term2");
   return { Y, T1 };
 }
 async function school(sid: string, two: boolean) {

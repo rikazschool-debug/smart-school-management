@@ -97,7 +97,7 @@ try {
   check("delegate with view-only grant cannot create drafts", !!fu.error);
 
   // ---- group templates ----
-  const ts = await owner.c.rpc("au_tpl_save", { _org: org, _id: null, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "أول نسخة" });
+  const ts = await owner.c.rpc("au_tpl_save", { _org: org, _id: null, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "أول ��سخة" });
   check("owner saves a group template from a draft", !ts.error && !!ts.data, ts.error);
   const ts2 = await owner.c.rpc("au_tpl_save", { _org: org, _id: ts.data, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "تحديث" });
   const row = (await admin.from("au_templates").select("version,status,org_id").eq("id", ts.data).single()).data;

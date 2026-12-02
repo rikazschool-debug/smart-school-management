@@ -404,7 +404,7 @@ declare a adm_duty_assignments; pub uuid; begin
   if a.rev <> coalesce(_rev, -1) then raise exception 'عُدّلت هذه المناوبة من نافذة أخرى؛ أعد التحميل'; end if;
   if _status not in ('done','not_done') then raise exception 'حالة غير صالحة'; end if;
   if a.date > school_today() then raise exception 'يُوثّق التنفيذ في يوم المناوبة أو بعده'; end if;
-  if _status = 'not_done' and coalesce(btrim(_note),'') = '' then raise exception '��كتب سبب تعذر التنفيذ'; end if;
+  if _status = 'not_done' and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سبب تعذر التنفيذ'; end if;
   update adm_duty_assignments set exec_status=_status, exec_note=nullif(btrim(_note),''), exec_at=now(), ack_at=coalesce(ack_at, now()), rev=rev + 1, updated_at=now() where id=_id;
   perform _adm_log(a.school_id, 'duty', a.id, case when _status='done' then 'executed' else 'not_executed' end, jsonb_build_object('note', nullif(btrim(_note),'')));
   if _status = 'not_done' then

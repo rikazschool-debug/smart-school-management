@@ -509,7 +509,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('evt.capacity.full','fill_rate','نسبة الإشغال','percent',null,'registered / capacity'),
  ('fin.transport.subscribed','transport_type','نوع النقل','text',null,'sf_transport.transport_type'),('fin.transport.subscribed','term','الفصل','number',null,'sf_transport.term'),
  ('fin.transport.subscribed','exempt','معفى','bool',null,'sf_transport.exempt'),('fin.transport.subscribed','school','المدرسة','uuid',null,'sf_transport.school_id'),
- ('people.student.created','status','حالة الطالب','text',null,'students.status'),('people.student.created','gender','الجنس','text',null,'students.gender'),
+ ('people.student.created','status','حالة الطالب','text',null,'students.status'),('people.student.created','gender','الج��س','text',null,'students.gender'),
  ('people.student.created','school','المدرسة','uuid',null,'students.school_id'),
  ('api.key.expiring','days_left','الأيام المتبقية','number',null,'expires_at'),('api.key.expiring','env','البيئة','status',array['test','live'],'api_keys.env'),
  ('api.webhook.failed','failed_24h','فشل خلال 24 ساعة','number',null,'api_deliveries'),('api.webhook.failed','dead_24h','معزول خلال 24 ساعة','number',null,'api_deliveries'),

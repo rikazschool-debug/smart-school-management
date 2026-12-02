@@ -31,7 +31,7 @@ test('authoritative registry, privacy and immutable history',async t=>{
   const changed=s.saveDevice({...f.device,name:'Renamed device',active:false});assert.equal(changed.id,f.device.id);assert.equal(changed.last_seen,null);s.close();
  });
  await t.test('local sites produce no outbox and no integration feed, including boats',()=>{
-  const f=fixture(),s=f.store,b=s.saveSite({org_id:f.org.id,name:'مكتب البواخر',mode:'local',active:true}),d=s.saveDevice({org_id:f.org.id,site_id:b.id,name:'Synthetic boat',serial_no:'BOAT00001',model:'Synthetic',active:true});
+  const f=fixture(),s=f.store,b=s.saveSite({org_id:f.org.id,name:'مكتب ��لبواخر',mode:'local',active:true}),d=s.saveDevice({org_id:f.org.id,site_id:b.id,name:'Synthetic boat',serial_no:'BOAT00001',model:'Synthetic',active:true});
   s.enqueue(d,decodeAttlog('001\t'+stamp(now),d,now),now);assert.equal(s.db.prepare('SELECT count(*)n FROM bridge_outbox').get().n,0);
   const page=s.syncPage(f.org.id,0,500);const text=JSON.stringify(page);for(const v of [b.id,b.name,d.id,d.name,d.serial_no])assert.equal(text.includes(v),false);assert.equal(s.db.prepare('SELECT count(*)n FROM bridge_events').get().n,1);s.close();
  });

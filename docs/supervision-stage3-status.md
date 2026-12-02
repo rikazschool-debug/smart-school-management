@@ -42,7 +42,7 @@
 
 ## التغييرات
 - ترحيلة واحدة 443: 20261117054054_3427910c-6169-4273-8a74-be61a383fbb6.sql؛ لا تعديل ترحيلات قديمة. 1250 ملاحظة linter سابقة، لا جديدة؛ لا إصلاحات أمنية خارج النطاق.
-- use-unsaved.ts جديد؛ work-plan/work/work-visit/records/filler/evidence، supervision-files/report tests، قواعد AGENTS و��لت��رير/الصلاحيات/roadmap.
+- use-unsaved.ts جديد؛ work-plan/work/work-visit/records/filler/evidence، supervision-files/report tests، قواعد AGENTS والتقرير/الصلاحيات/roadmap.
 - الجداول RPC-only؛ followup.teacher_visible افتراضيًا false، اختيار مسؤولي الخطة من pool الخادمي، internal_notes حذف خادمي لا مجرد إخفاء شاشة.
 
 ## قرار التسليم

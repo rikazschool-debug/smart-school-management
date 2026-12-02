@@ -22,7 +22,7 @@ try {
     if (r.error) throw r.error; users[t] = r.data.user!.id; emails[t] = email; tr.addUser(r.data.user!.id);
   }
   const oc = await as("owner");
-  org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة الدليل", _school_name: "مدرسة الدلي��" })) as string;
+  org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة الدليل", _school_name: "مدرسة الدليل" })) as string;
   const S = must(await admin.from("schools").select("id").eq("org_id", org).single())!.id; tr.addSchool(S);
   const S2 = must(await admin.from("schools").insert({ org_id: org, name: "فرع آخر" }).select("id").single())!.id; tr.addSchool(S2);
   const mem = (u: string, role: string) => ({ user_id: users[u], org_id: org, school_id: S, role });

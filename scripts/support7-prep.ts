@@ -9,7 +9,7 @@ const c = createClient(env.VITE_SUPABASE_URL, PK, { auth: { persistSession: fals
 await c.auth.signInWithPassword({ email: f.owner, password: f.pw });
 const title = "تذكرة متابعة " + Date.now().toString().slice(-5);
 const T = (await c.rpc("support_open", { _school: f.schools[0], _title: title, _body: "الطابعة في غرفة المعلمين لا تعمل", _assignee: f.ids.t1, _client_key: crypto.randomUUID() })).data;
-await c.rpc("support_reply", { _ticket: T, _body: "رد علني من المالك" });
+await c.rpc("support_reply", { _ticket: T, _body: "رد علني من ا��مالك" });
 await c.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "ملاحظة داخلية سرية" });
 writeFileSync("/tmp/browser/h4/t7.json", JSON.stringify({ T, title }));
 console.log("ok", title);

@@ -51,7 +51,7 @@ AS $f$
 declare org uuid := school_org(_school); old uuid; begin
  if org is null or not is_org_owner(org) then raise exception 'تحديد المسؤولين لمدير النظام فقط' using errcode='42501'; end if;
  if _kind not in ('accountant','maintenance','transport','hr','documents') then raise exception 'نوع مسؤولية غير معروف'; end if;
- if _user is not null and not _resp_staff_ok(org, _school, _user) then raise exception 'المسؤول يجب أن يكون موظفًا نشطًا في هذه المدرسة'; end if;
+ if _user is not null and not _resp_staff_ok(org, _school, _user) then raise exception 'المسؤول ��جب أن يكون موظفًا نشطًا في هذه المدرسة'; end if;
  select user_id into old from school_responsibilities where school_id=_school and kind=_kind;
  if _user is null then delete from school_responsibilities where school_id=_school and kind=_kind;
  else insert into school_responsibilities(school_id,kind,user_id,set_by) values (_school,_kind,_user,auth.uid())

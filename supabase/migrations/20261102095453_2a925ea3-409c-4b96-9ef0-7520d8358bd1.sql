@@ -340,7 +340,7 @@ create or replace function public.adm_task_blocked(_id uuid, _reason text) retur
 declare t adm_tasks; begin
   t := _adm_task_for(_id, null, 'assignee');
   if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب تعذر التنفيذ'; end if;
-  if t.status in ('done','awaiting_confirmation') then raise exception 'التكليف منجز'; end if;
+  if t.status in ('done','awaiting_confirmation') then raise exception 'التكليف منج��'; end if;
   update adm_tasks set blocked_reason=btrim(_reason), blocked_at=now(), updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, 'blocked', jsonb_build_object('reason', btrim(_reason)));
   perform _notify(t.assigner, t.school_id, 'admin', 'تعذر تنفيذ تكليف: ' || t.title, btrim(_reason), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':b:' || md5(btrim(_reason)));
