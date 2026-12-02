@@ -311,7 +311,7 @@ create function public.sf_collect(_student uuid,_request_key uuid,_p jsonb) retu
  for item in select x from jsonb_array_elements(_p->'allocations') x order by x->>'obligation_id' loop
   select * into b from sf_obligations where id=(item->>'obligation_id')::uuid and student_id=_student for update;
   v:=(item->>'amount')::numeric;
-  if b.id is null or b.status<>'pending' or v is null or v<=0 or v='NaN'::numeric or v<>(round(v,2)) or v>( _sf_balance(b.id)->>'remaining')::numeric then raise exception 'مبلغ السدا�� غير صالح أو أكبر من المتبقي'; end if;
+  if b.id is null or b.status<>'pending' or v is null or v<=0 or v='NaN'::numeric or v<>(round(v,2)) or v>( _sf_balance(b.id)->>'remaining')::numeric then raise exception 'مبلغ السداد غير صالح أو أكبر من المتبقي'; end if;
   total:=total+v;
  end loop;
  insert into sf_collections(org_id,student_id,school_id,request_key,payload,amount,method,paid_at,ref,payer,notes) values(o,st.id,st.school_id,_request_key,_p,total,_p->>'method',(_p->>'paid_at')::date,_p->>'ref',_p->>'payer',_p->>'notes') returning id into cid;

@@ -50,7 +50,7 @@ async function main() {
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: secA.id });
   const te1 = await ins("teachers", { full_name: "أ. نورة المعلمة", email: t1.email, department_id: dep.id }), te2 = await ins("teachers", { full_name: "أ. هند", email: t2.email, department_id: dep.id });
   const st = [await ins("students", { full_name: "سارة المحالة", csmart_no: `CS${run}1` }), await ins("students", { full_name: "ليان", csmart_no: `CS${run}2` })];
-  const gu1 = await ins("guardians", { full_name: "ولي أمر سارة" });
+  const gu1 = await ins("guardians", { full_name: "ولي أمر سا��ة" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id); await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);
   await admin.from("students").update({ user_id: s1.id }).eq("id", st[0].id); await admin.from("guardians").update({ user_id: g1.id }).eq("id", gu1.id);
   await admin.from("student_guardians").insert({ school_id: S, student_id: st[0].id, guardian_id: gu1.id, relationship: "father", verified: true, can_follow: true });

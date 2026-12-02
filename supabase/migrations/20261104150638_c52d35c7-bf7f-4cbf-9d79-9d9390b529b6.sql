@@ -105,7 +105,7 @@ begin
       jsonb_build_object('code','a1','text','الالتزام والإنتاجية','desc','الالتزام والإنتاجية ودقة إنجاز المعاملات','na',true),
       jsonb_build_object('code','a2','text','جودة خدمة المستفيدين','desc','جودة خدمة المستفيدين','na',true),
       jsonb_build_object('code','a3','text','إتقان الأنظمة الإلكترونية','desc','إتقان الأنظمة الإلكترونية المطلوبة لوظيفته','na',true),
-      jsonb_build_object('code','a4','text','المحافظة على العهد والسرية','desc','المحافظة على العهد وسرية البيانات والملفات','na',true),
+      jsonb_build_object('code','a4','text','المحافظة على العهد والسرية','desc','المحافظة على العهد و��رية البيانات والملفات','na',true),
       jsonb_build_object('code','a5','text','المرونة والتعاون','desc','المرونة والتعاون ودعم الفريق','na',true)),'published',now());
   end if;
 end $$;

@@ -99,7 +99,7 @@ create or replace function public.health_students(_school uuid, _q text default 
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare r jsonb; t date := school_today();
 begin
-  if not _health_ok(_school,'view') then raise exception 'غير مصرح لك بالملفات الصحية'; end if;
+  if not _health_ok(_school,'view') then raise exception 'غير مصرح لك بال��لف��ت الصحية'; end if;
   select coalesce(jsonb_agg(x order by x->>'name'),'[]') into r from (
     select jsonb_build_object('id',s.id,'name',coalesce(s.display_name,s.full_name),'national_id',s.national_id,'gender',s.gender,
       'section', (select gl.name||' / '||se.name from enrollments e join sections se on se.id=e.section_id left join grade_levels gl on gl.id=se.grade_id where e.student_id=s.id and e.status='active' order by e.start_date desc nulls last limit 1),

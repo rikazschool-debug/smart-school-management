@@ -64,7 +64,7 @@ try {
   const selfRev = await emp.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("employee cannot accept own document", !!selfRev.error, selfRev.error);
   const vRev = await view.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("view-only cannot review", has(vRev, "غير مصرح"), vRev.error);
   const rj0 = await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "reject" }); check("reject needs reason", has(rj0, "سبب"), rj0.error);
-  await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "reject", _reason: "الصورة غير واضح��" });
+  await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "reject", _reason: "الصورة غير واضحة" });
   const my1 = (await emp.c.rpc("hr_my_documents", { _org: org })).data;
   const mine = my1.documents.find((x: any) => x.id === D);
   check("employee sees rejection reason", mine?.status === "rejected" && mine?.latest?.review_reason === "الصورة غير واضحة", mine);
