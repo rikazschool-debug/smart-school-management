@@ -5,7 +5,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare s schools; p text := nullif(regexp_replace(coalesce(_phone,''), '[^0-9+]', '', 'g'), '');
 begin
   select * into s from schools where id=_school;
-  if s.id is null then raise exception 'المدرسة غير موجودة'; end if;
+  if s.id is null then raise exception 'المدرس�� غير موجودة'; end if;
   if not (is_platform_admin() or is_org_owner(s.org_id) or is_school_principal(_school)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if length(coalesce(_address,'')) > 300 then raise exception 'العنوان طويل جدًا'; end if;
   if p is not null and length(p) not between 7 and 15 then raise exception 'رقم الهاتف غير صحيح'; end if;

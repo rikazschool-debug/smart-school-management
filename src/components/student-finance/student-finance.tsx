@@ -346,7 +346,7 @@ function FeeTable({ rows }: { rows: { k: "tuition" | "transport"; t: number; o?:
     </table></div>;
 }
 
-/** «ا��أرصدة السابقة»: carried items with the live balance of the original obligation (one source, no new debt). */
+/** «الأرصدة السابقة»: carried items with the live balance of the original obligation (one source, no new debt). */
 function PreviousBalances({ prev, canSetup, onCredit }: { prev: Prev[]; canSetup: boolean; onCredit: (p: Prev, refund: boolean) => void }) { const tx = useT();
   const H = [tx("sf.076"), tx("sf.077"), tx("sf.348"), tx("sf.302"), tx("sf.004"), tx("sf.080"), tx("sf.006"), tx("sf.622"), ""];
   return <Section title={tx("sf.098")}>{!prev.length ? <EmptyDetail text={tx("sf.623")} /> : <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-xs">

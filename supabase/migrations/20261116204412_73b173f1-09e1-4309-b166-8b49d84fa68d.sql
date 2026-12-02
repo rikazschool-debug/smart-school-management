@@ -108,7 +108,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"teacher":true,"create":["teacher","supervisor"],"approve":"none","sections":[
   {"title":"البنود","fields":[{"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true},{"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]}]}',
  '{"create":"المعلم أو المشرف","review":"المشرف","approve":"لا يوجد","view":"المعلم والمدير"}',
- 'كل بند يفتح سجله الأصلي','ملخص ملف')
+ 'كل ��ند يفتح سجله الأصلي','ملخص ملف')
 )
 insert into public.sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, published_at)
 select null, null, d.key, 1, d.title, d.purpose, d.kind, case when d.official then src.off else src.intl end, d.spec::jsonb, d.roles::jsonb, d.acceptance, d.outputs, 'published', now()

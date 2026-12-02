@@ -81,7 +81,7 @@ try {
   check("child overview: digital classroom of the section", o1.classrooms.some((c: any) => c.id === room));
   check("finance shows 'awaiting link' when not linked", o1.finance?.linked === false);
   const o2 = await G1.rpc("family_child", { _student: k2 });
-  check("second child in another school opens", !o2.error && (o2.data as any).student.school === "مدرسة ال��سرة الثانية");
+  check("second child in another school opens", !o2.error && (o2.data as any).student.school === "مدرسة الأسرة الثانية");
   check("guardian blocked from unlinked student (direct request)", !!(await G1.rpc("family_child", { _student: k3 })).error);
   check("guardian blocked from unverified child", !!(await G1.rpc("family_child", { _student: k4 })).error);
   check("other guardian blocked from child", !!(await G2.rpc("family_child", { _student: k1 })).error);

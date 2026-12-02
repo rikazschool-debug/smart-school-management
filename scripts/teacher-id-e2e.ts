@@ -25,7 +25,7 @@ try {
   const S = must(await admin.from("schools").select("id").eq("org_id", org).single())!.id; tr.addSchool(S);
   must(await admin.from("memberships").insert([{ user_id: users.t1, org_id: org, school_id: S, role: "teacher" }, { user_id: users.t2, org_id: org, school_id: S, role: "teacher" }]));
   const t1 = must(await admin.from("teachers").insert({ school_id: S, full_name: "معلم أول", phone: "966501230001", user_id: users.t1, status: "active" }).select("id").single())!.id;
-  const t2 = must(await admin.from("teachers").insert({ school_id: S, full_name: "معلم ثا��", phone: "966501230002", user_id: users.t2, national_id: "1300000002", status: "active" }).select("id").single())!.id;
+  const t2 = must(await admin.from("teachers").insert({ school_id: S, full_name: "معلم ثان", phone: "966501230002", user_id: users.t2, national_id: "1300000002", status: "active" }).select("id").single())!.id;
   const s0 = new Map((must(await oc.rpc("teacher_id_status", { _school: S })) as any[]).map((x) => [x.teacher_id, x]));
   check("missing ID reported", s0.get(t1)?.state === "missing" && /الهوية/.test(s0.get(t1)?.problem), s0.get(t1));
   check("complete teacher ready", s0.get(t2)?.state === "ready", s0.get(t2));

@@ -183,7 +183,7 @@ try {
   // ---------- 12. gifted: status follow-up only ----------
   { const n = await ins("gt_nominations", { school_id: S, student_id: st1.id, domains: ["math"], indicators: { secret: "مؤشر سري" }, source: "teacher", status: "sent", nominated_by: te.id });
     await admin.from("gt_nominations").update({ updated_at: ago(72) }).eq("id", n.id);
-    const r = await rule("ترشيح متأخر", "gifted.nomination", cond(["owner", "counselor"], "ترشيح با��تظار القرار", { when: { var: "days_pending", op: "gte", value: 2 } })); await go(r);
+    const r = await rule("ترشيح متأخر", "gifted.nomination", cond(["owner", "counselor"], "ترشيح بانتظار القرار", { when: { var: "days_pending", op: "gte", value: 2 } })); await go(r);
     await tick(); await tick();
     const on = await notes(owner.id, "ترشيح بانتظار القرار");
     const gOk = check("gifted pending: owner notified once", once(on))

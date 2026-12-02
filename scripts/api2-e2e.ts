@@ -43,7 +43,7 @@ try {
   for (const S of [A, B]) {
     const y = await ins("academic_years", { school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-06-30" });
     const y2 = await ins("academic_years", { school_id: S, name: "1449/1450", start_date: "2027-08-01", end_date: "2028-06-30" });
-    const t = await ins("terms", { school_id: S, year_id: y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2026-12-30" });
+    const t = await ins("terms", { school_id: S, year_id: y, name: "الفصل الد��اسي الأول", start_date: "2026-08-01", end_date: "2026-12-30" });
     const st = await ins("stages", { school_id: S, name: "الابتدائية", sort_order: 1 });
     const st2 = await ins("stages", { school_id: S, name: "المتوسطة", sort_order: 2 });
     const g = await ins("grades", { school_id: S, stage_id: st, name: "أول", sort_order: 1 });

@@ -420,7 +420,7 @@ create or replace function public.gv_get(_id uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$
 declare v gv_visits; lvl text; begin
   select * into v from gv_visits where id=_id;
-  if v.id is null then raise exception 'الزيارة غير موجودة'; end if;
+  if v.id is null then raise exception 'الزيارة غي�� موجودة'; end if;
   lvl := _gv_level(v);
   if lvl is null then raise exception 'غير مصرح بفتح هذه الزيارة' using errcode='42501'; end if;
   return _gv_row(v, lvl) || jsonb_build_object('level', lvl,
