@@ -247,7 +247,7 @@ const en: Dict = {
   "أوقف المضيف أو النظام وصولك إلى الاجتماع.": "The host or the system stopped your access to the meeting.",
   "انتهت صلاحية الدخول ولم تُجدّد.": "Your access expired and was not renewed.",
   "كتمك المضيف. انتظر طلبه بتشغيل الميكروفون.": "The host muted you. Wait for their request to turn on the microphone.",
-  "لا يسمح لك المضيف بالتحدث الآن": "The host does not allow you to speak right now",
+  "لا يسمح لك المضيف بالتحدث ا��آن": "The host does not allow you to speak right now",
   "هذا المتصفح لا يدعم مشاركة الشاشة": "This browser does not support screen sharing",
   "أُلغي اختيار الشاشة أو رُفض الإذن. أعد المحاولة عند الجاهزية.": "Screen selection was cancelled or permission denied. Try again when ready.",
   "تعذّر بدء مشاركة الشاشة": "Could not start screen sharing",

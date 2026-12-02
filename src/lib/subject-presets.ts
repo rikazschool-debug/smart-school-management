@@ -10,7 +10,7 @@ export const SUBJECT_PRESETS: Readonly<Record<string, Readonly<Record<string, re
   "رياض الأطفال": { KG1: kindergarten, KG2: kindergarten, KG3: kindergarten },
   "الابتدائية": { "أول": primaryLower, "ثاني": primaryLower, "ثالث": primaryLower, "رابع": primaryUpper, "خامس": primaryUpper, "سادس": primaryUpper },
   "المتوسطة": { "أول": primaryUpper, "ثاني": primaryUpper, "ثالث": [...primaryUpper, "التفكير الناقد"] },
-  "الثانوية": { "أول": secondaryFirst, "ثاني": secondarySecond, "ثالث": secondaryThird },
+  "الثانوية": { "أول": secondaryFirst, "ثا��ي": secondarySecond, "ثالث": secondaryThird },
 };
 
 export function subjectPresets(stage: string, grade: string): readonly string[] {

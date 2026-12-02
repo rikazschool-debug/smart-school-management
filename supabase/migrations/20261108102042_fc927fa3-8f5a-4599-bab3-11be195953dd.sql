@@ -61,7 +61,7 @@ create or replace function public._evt_file_slot(_item evt_items, _field jsonb, 
 language plpgsql security definer set search_path to 'public' as $$
 declare pol record; lim bigint; fid uuid := gen_random_uuid(); p text; n int; nm text := left(btrim(coalesce(_name,'')), 200); begin
   if _field is null then return jsonb_build_object('error', 'invalid', 'message', 'حقل المرفق غير موجود في النموذج'); end if;
-  if nm = '' then return jsonb_build_object('error', 'invalid', 'message', 'اسم الملف مطلوب'); end if;
+  if nm = '' then return jsonb_build_object('error', 'invalid', 'message', 'اسم ا��ملف مطلوب'); end if;
   select * into pol from _file_policy(_item.school_id);
   if not (_mime = any(_evt_mimes(_field->'accept'))) or not (_mime = any(pol.allowed_types)) then
     return jsonb_build_object('error', 'invalid', 'message', 'نوع الملف غير مسموح في «' || (_field->>'label') || '»'); end if;

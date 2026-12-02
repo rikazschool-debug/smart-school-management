@@ -11,7 +11,7 @@ create table public.support_categories(
 create table public.support_settings(
   id uuid primary key default gen_random_uuid(),
   org_id uuid unique references public.organizations(id) on delete cascade, -- null row = platform
-  work_hours text not null default 'الأحد–الخميس، 7:00 ص – 3:00 م',
+  work_hours text not null default 'الأحد–الخميس، 7:00 ص �� 3:00 م',
   response_note text not null default 'نرد عادة خلال يوم عمل واحد.',
   reopen_days int not null default 7,
   updated_at timestamptz not null default now()

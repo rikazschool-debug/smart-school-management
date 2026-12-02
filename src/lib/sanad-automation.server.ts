@@ -65,7 +65,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
 export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, text: string, key: string): Promise<DraftResult> {
   if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تعتمد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتماد والتفعيل لك ولمن يخوّله النظام." };
   const reg = await sb.rpc("au_registry" as never, { _org: orgId } as never);
-  if (reg.error) return { error: "لا تملك صلاحية استخدام مركز الأتمتة في هذه المجموعة" };
+  if (reg.error) return { error: "لا ت��لك صلاحية استخدام مركز الأتمتة في هذه المجموعة" };
   const r = reg.data as Any;
   const allEvents = ((r.events ?? []) as Any[]).filter((e) => ["tested", "wired"].includes(e.status));
   const events = allEvents.map((e) => ({ code: e.code, label: e.label }));

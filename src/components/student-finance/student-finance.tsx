@@ -406,6 +406,6 @@ function PendingTransfers({ school, studentId, onChange }: { school: string; stu
       <span className="text-xs text-muted-foreground" dir="ltr">{r["paid_at"]}</span>{r["ref"] && <bdi className="text-xs">{r["ref"]}</bdi>}{r["reason"] && <span className="text-xs text-muted-foreground">{r["reason"]}</span>}
       {r["status"] === "pending" && r["can_decide"] && <span className="ms-auto flex gap-2">
         <Button size="sm" disabled={!!busy} onClick={() => void decide(r, true)}>{r["collection_id"] ? "تأكيد المراجعة" : "اعتماد"}</Button>
-        <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void decide(r, false)}>رفض</Button></span>}
+        <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void decide(r, false)}>رف��</Button></span>}
     </div>))}</Section>;
 }

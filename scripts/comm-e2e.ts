@@ -216,7 +216,7 @@ const addT3 = await owner.c.rpc("add_group_members", { _conv: G, _users: [t3.id]
 check("owner adds in-scope member", addT3.data === 1, addT3);
 await t1.c.rpc("send_message", { _conv: G, _body: "بعد الانضمام", _client_id: uuid() });
 const h3 = await t3.c.from("messages").select("body").eq("conversation_id", G);
-check("5 new member sees only messages since joining", h3.data?.length === 1 && h3.data[0].body === "بعد الانضمام", h3);
+check("5 new member sees only messages since joining", h3.data?.length === 1 && h3.data[0].body === "بعد الانض��ام", h3);
 const na = await t3.c.from("notifications").select("id").like("dedupe_key", "grp-add:%");
 check("added member notified", na.data?.length === 1, na);
 // 4 removed member

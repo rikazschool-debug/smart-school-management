@@ -323,12 +323,12 @@ end $$;
 create or replace function public.gb_pull_homework(_gb uuid, _item uuid, _homework uuid[]) returns int language plpgsql security definer set search_path=public as $$
 declare g gradebooks; it grade_plan_items; n int := 0; r record;
 begin
-  if not public._gb_can_enter(_gb) then raise exception 'الرصد غير متاح'; end if;
+  if not public._gb_can_enter(_gb) then raise exception 'الرص�� غير متاح'; end if;
   select * into g from gradebooks where id=_gb; select * into it from grade_plan_items where id=_item and plan_id=g.plan_id;
   if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
   if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرتبطًا بالواجبات'; end if;
   if coalesce(array_length(_homework,1),0)=0 then raise exception 'اختر واجبًا واحدًا على الأقل'; end if;
-  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من ��لمقرر نفسه وبدرجة قصوى'; end if;
+  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من المقرر نفسه وبدرجة قصوى'; end if;
   for r in select x.student_id, avg(hg.score / h.max_score) pct from public._gb_roster(_gb) x
       join homework_grades hg on hg.student_id=x.student_id and hg.homework_id = any(_homework) and hg.published_at is not null and hg.score is not null
       join homework h on h.id=hg.homework_id group by x.student_id loop

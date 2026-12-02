@@ -36,7 +36,7 @@ async def main():
         try:
             await expect(t1.get_by_role("button", name="إحالة جديدة")).to_be_visible(timeout=30000)
             check("teacher sees only referrals (no board/cases)", await t1.get_by_role("button", name="لوحة العمل والمواعيد").count() == 0 and await t1.get_by_text("الحالات ودراسة الحالة").count() == 0)
-            await t1.get_by_role("button", name="سارة المحالة").first.click()
+            await t1.get_by_role("button", name="سارة ��لمحالة").first.click()
             await expect(t1.get_by_text("ملف التوجيه سري")).to_be_visible(timeout=20000)
             tt = await t1.locator("main").inner_text()
             check("teacher view: tips shown, no decision tools", "توصيات صفية" in tt and "قرار الموجّه" not in tt, tt[:300]); await t1.screenshot(path=SH + "referral_teacher.png")
@@ -58,7 +58,7 @@ async def main():
         ph = await login(br, "co", {"width": 390, "height": 844})
         await expect(ph.get_by_role("button", name="لوحة العمل والمواعيد")).to_be_visible(timeout=30000); await expect(ph.get_by_text("إحالات جديدة", exact=True)).to_be_visible(timeout=20000)
         w = await ph.evaluate("document.documentElement.scrollWidth"); check("phone: page does not scroll sideways", w <= 392, w); await ph.screenshot(path=SH + "board_phone.png")
-        g = await login(br, "g1", {"width": 1280, "height": 1800}); await g.wait_for_function("document.body.innerText.includes('لا توجد صلا��ية') || document.body.innerText.includes('غير مصرح') || !location.pathname.includes('student-guidance')", timeout=30000)
+        g = await login(br, "g1", {"width": 1280, "height": 1800}); await g.wait_for_function("document.body.innerText.includes('لا توجد صلاحية') || document.body.innerText.includes('غير مصرح') || !location.pathname.includes('student-guidance')", timeout=30000)
         check("guardian has no access to guidance", "سارة المحالة" not in await g.locator("body").inner_text())
         await br.close()
     print(f"\n{ok} passed, {bad} failed")

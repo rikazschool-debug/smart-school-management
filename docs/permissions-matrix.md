@@ -61,7 +61,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Publish circular | school / branches / org | own school | own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Receive administrative circulars | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ (targeted) | ✘ student never | ✔ |
 | Subject group (course+section) | monitor | monitor | — | — | — | moderator if assigned | member if enrolled | ✘ | — | — |
-| Add/remove manual group members | �� org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Publisher label | derived from scope: «إدارة المدرسة — <school>» / «إدارة المؤسسة — <org>»; free text ignored; stored on each version with `published_by` | | | | | | | | | |
 | Cleanup health & alerts | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ read |
 
@@ -880,7 +880,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - فروق خدمة إشعارات الجوال الموجودة: وصف بصمات وصلاحيات قائمة فقط؛ المقارنة صارمة خارجها وتمنع أي تعارض لاحق مع ملفات التطبيق. دور push_worker في الاستعادة المعزولة هوية بلا تسجيل دخول أو كلمة مرور أو عضويات أو تجاوز RLS، وليس تعديلًا للدور الحقيقي. لا تغيير لصلاحيات MCP أو الخدمات.
 | العملية | الحدود |
 |---|---|
-| تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
+| تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابت�� البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
 | اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
 

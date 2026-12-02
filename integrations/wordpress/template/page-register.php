@@ -128,7 +128,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $wa_text .= "\u{1F464} *اسم الطالب:* {$student_name}\n";
                 $wa_text .= "\u{1F4DA} *المرحلة الدراسية:* {$grade}\n";
                 $wa_text .= "\u{1F46A} *اسم ولي الأمر:* {$parent_name}\n";
-                $wa_text .= "\u{1F4DE} *ر��م التواصل:* {$phone}\n";
+                $wa_text .= "\u{1F4DE} *رقم التواصل:* {$phone}\n";
                 if ( ! empty( $email ) ) {
                     $wa_text .= "\u{1F4E7} *البريد الإلكتروني:* {$email}\n";
                 }

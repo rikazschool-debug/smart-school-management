@@ -24,7 +24,7 @@ it("third secondary has the sixteen supplied subjects", () => {
 });
 
 it("returns nothing for invalid grade subjects", () => {
-  expect(subjectPresets("رياض الأطفال", "سادس")).toEqual([]);
+  expect(subjectPresets("ريا�� الأطفال", "سادس")).toEqual([]);
 });
 import { presetKeys, subjectPresetsFor } from "@/lib/subject-presets";
 it("maps a school's own stage and grade names to the course presets", () => {

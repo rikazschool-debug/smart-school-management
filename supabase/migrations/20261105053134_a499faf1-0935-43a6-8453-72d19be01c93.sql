@@ -333,7 +333,7 @@ begin
   if ub and ad is null then raise exception 'حدد الاستحقاق السنوي بالأيام'; end if;
   if ad is not null and (ad < 0 or ad > 365) then raise exception 'الاستحقاق السنوي غير صحيح'; end if;
   if mx is not null and (mx <= 0 or mx > 365) then raise exception 'الحد الأعلى للطلب غير صحيح'; end if;
-  if cm='work' and not exists(select 1 from hr_leave_settings where org_id=_org and cardinality(work_days) > 0) then raise exception 'ح��د أيام العمل أولًا قبل سياسة تحتسب أيام العمل'; end if;
+  if cm='work' and not exists(select 1 from hr_leave_settings where org_id=_org and cardinality(work_days) > 0) then raise exception 'حدد أيام العمل أولًا قبل سياسة تحتسب أيام العمل'; end if;
   perform 1 from hr_leave_types where id=_type for update;
   select * into prev from hr_leave_policies where type_id=_type and school_id is not distinct from sch order by version desc limit 1;
   if prev.id is not null then

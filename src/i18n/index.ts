@@ -18,7 +18,7 @@ export function initLanguage(): Lang {
   return l;
 }
 
-/** يضبط RTL/LTR على عنصر <html>. يسري فورًا في المتصفح بلا إعادة تحميل. */
+/** يضبط RTL/LTR على عنصر <html>. يسري فورًا في المتص��ح بلا إعادة تحميل. */
 export function applyDirection(l: Lang): void {
   if (typeof document === "undefined") return;
   const rtl = isRtlLang(l);

@@ -67,7 +67,7 @@ begin
   if tg_op='DELETE' then
     if current_setting('rikaz.hr_purge', true) is not null and current_setting('rikaz.hr_purge', true) <> '' then return old; end if;
     if not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
-    raise exception 'لا تُحذ�� الخطابات';
+    raise exception 'لا تُحذف الخطابات';
   end if;
   if old.issued_at is not null and (new.body_snapshot is distinct from old.body_snapshot or new.vars_snapshot is distinct from old.vars_snapshot
       or new.ref_no is distinct from old.ref_no or new.issued_at is distinct from old.issued_at or new.issued_by is distinct from old.issued_by) then
