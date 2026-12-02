@@ -56,7 +56,7 @@ declare t au_templates; d jsonb; err text; rid uuid; p jsonb; begin
  if jsonb_typeof(coalesce(_vals,'{}')) <> 'object' then raise exception 'values invalid'; end if;
  for p in select * from jsonb_array_elements(t.params) loop
    if p->>'type'='letter_template' and not exists (select 1 from hr_letter_templates l where l.id=_au_uuid(_vals->>(p->>'key')) and l.org_id=_org and l.is_active) then
-     raise exception 'اختر قالب خطاب مفعّلًا من مجم��عت��'; end if;
+     raise exception 'اختر قالب خطاب مفعّلًا من مجموعتك'; end if;
  end loop;
  d := _au_tpl_fill(t.def, t.params, coalesce(_vals,'{}'));
  err := _au_tpl_check(t.event_code, d);

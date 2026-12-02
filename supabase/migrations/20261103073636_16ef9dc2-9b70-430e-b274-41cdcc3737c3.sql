@@ -190,7 +190,7 @@ create or replace function public.support_edit_message(_message uuid, _body text
 returns void language plpgsql security definer set search_path=public as $$
 declare m support_messages; begin
   select * into m from support_messages where id=_message for update;
-  if m.id is null or m.author<>auth.uid() then raise exception 'يعدّل الرد كاتبه فقط'; end if;
+  if m.id is null or m.author<>auth.uid() then raise exception 'يعدّل الرد كاتب�� فقط'; end if;
   if exists(select 1 from support_tickets t where t.id=m.ticket_id and t.status in ('closed','cancelled')) then raise exception 'التذكرة مغلقة'; end if;
   if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب التصحيح'; end if;
   if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب النص'; end if;
@@ -205,7 +205,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb := '{}'; begin
   select * into t from support_tickets where id=_ticket for update;
   if t.id is null or not support_can_read(_ticket) then raise exception 'غير مصرح'; end if;
-  if _rev is distinct from t.rev then raise exception 'ح��دّثت التذكرة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
+  if _rev is distinct from t.rev then raise exception 'حُدّثت التذكرة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   mgr := support_manager(t); me := t.requester=auth.uid();
   to_s := t.status;
   if _reason is not null then d := jsonb_build_object('reason', left(_reason,1000)); end if;

@@ -206,7 +206,7 @@ begin
   fp := _bc_fp(t);
   select count(*) into c from _bc_audience(t);
   if c = 0 then raise exception 'لا يوجد مستلمون'; end if;
-  if _fingerprint is distinct from fp then raise exception 'تغيّر المستلمون منذ المعاين�� (العدد الآن %)؛ راجع القائمة المحدّثة', c; end if;
+  if _fingerprint is distinct from fp then raise exception 'تغيّر المستلمون منذ المعاينة (العدد الآن %)؛ راجع القائمة المحدّثة', c; end if;
   perform pg_advisory_xact_lock(hashtext('bc:' || n.org_id));
   r := 'N-' || to_char(now() at time zone 'Asia/Riyadh','YYYY') || '-' || lpad(((select count(*) from bc_notices where org_id=n.org_id and ref is not null) + 1)::text, 5, '0');
   insert into bc_notice_recipients(notice_id,user_id,school_id,category) select _id, a.user_id, a.school_id, a.category from _bc_audience(t) a;
@@ -237,7 +237,7 @@ declare n bc_notices; nid uuid;
 begin
   select * into n from bc_notices where id=_id;
   if n.id is null or not _bc_visible(n) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if coalesce(array_length(_bc_schools(n.org_id,'draft'),1),0) = 0 then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if coalesce(array_length(_bc_schools(n.org_id,'draft'),1),0) = 0 then raise exception 'غير ��صرح' using errcode='42501'; end if;
   insert into bc_notices(org_id,title,body,target,created_by,copied_from) values (n.org_id,n.title,n.body,n.target,auth.uid(),n.id) returning id into nid;
   insert into bc_notice_log(notice_id,action,actor,details) values (nid,'copy',auth.uid(),jsonb_build_object('from',n.id));
   return nid;

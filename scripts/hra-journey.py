@@ -19,7 +19,7 @@ async def main():
         br = await pw.chromium.launch(headless=True)
         o = await login(br, "owner")
         await o.goto(B + "/app/hr/attendance?tab=shifts"); await o.wait_for_timeout(3500)
-        check("1 owner: empty shifts state", await o.get_by_text("لا توجد ورديات").count() >= 1)
+        check("1 owner: empty shifts state", await o.get_by_text("لا توجد ورديا��").count() >= 1)
         await o.get_by_label("الاسم", exact=True).fill("صباحية"); await o.get_by_label("البداية").fill("07:00"); await o.get_by_label("النهاية").fill("14:00")
         await o.get_by_role("button", name="إضافة وردية").click(); await o.wait_for_timeout(2000)
         check("2 missing grace/break refused", await o.get_by_text("لا توجد قيم افتراضية").count() >= 1)

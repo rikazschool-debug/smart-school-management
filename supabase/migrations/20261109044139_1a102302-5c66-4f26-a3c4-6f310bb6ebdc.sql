@@ -23,7 +23,7 @@ create or replace function public._perm_catalog_v9() returns jsonb language sql 
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(jsonb_set(b, '{areas}', (b->'areas') || jsonb_build_array(jsonb_build_object('key','base_tools','label','أدوات الدور الأساسي'))),
     '{sections}', (b->'sections') || jsonb_build_array(
-    jsonb_build_object('key','bt_schedule','label','الجدول ��لمدرسي','parent','base_tools','base_only',true,'actions',jsonb_build_array('view'),'scopes',jsonb_build_array('branch'),
+    jsonb_build_object('key','bt_schedule','label','الجدول المدرسي','parent','base_tools','base_only',true,'actions',jsonb_build_array('view'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','عرض الجدول المدرسي')),
     jsonb_build_object('key','bt_classroom','label','الفصول الرقمية','parent','base_tools','base_only',true,'actions',jsonb_build_array('view','post'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','فتح الفصول الرقمية ومنشوراتها','post','النشر في الفصل')),

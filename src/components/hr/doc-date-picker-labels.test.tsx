@@ -41,7 +41,7 @@ describe("document-date calendar labels in Arabic", () => {
     const titles = within(grid).getAllByRole("button").map((b) => b.getAttribute("title") ?? "");
     const withTitle = titles.filter(Boolean);
     expect(withTitle.length).toBeGreaterThan(0);
-    expect(withTitle.some((t) => /يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر/.test(t))).toBe(true);
+    expect(withTitle.some((t) => /ينا��ر|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر/.test(t))).toBe(true);
     expect(withTitle.filter((t) => KEY.test(t.split(" ")[1] ?? ""))).toEqual([]);
   });
 

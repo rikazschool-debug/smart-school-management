@@ -178,7 +178,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
       end if;
     end loop;
     foreach p in array old loop
-      if not (p = any(mem)) then perform _notify(p, _school, 'admin', 'أُزلت من دعوة اج��ما��', case when m.privacy='restricted' then '' else m.title end, '/app/admin/meetings', 'adm:meet:' || nid || ':rm' || nr || ':' || p); end if;
+      if not (p = any(mem)) then perform _notify(p, _school, 'admin', 'أُزلت من دعوة اجتماع', case when m.privacy='restricted' then '' else m.title end, '/app/admin/meetings', 'adm:meet:' || nid || ':rm' || nr || ':' || p); end if;
     end loop;
   end if;
   return jsonb_build_object('id', nid, 'rev', nr);
@@ -342,7 +342,7 @@ create or replace function public.adm_live_start(_id uuid) returns void language
 declare m adm_meetings; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or _adm_live_role(_id) is distinct from 'host' then raise exception 'بدء الاجتماع لمضيفه فقط'; end if;
-  if m.mode <> 'virtual' then raise exception 'الاجتماع الحضوري لا يملك غرفة صوت'; end if;
+  if m.mode <> 'virtual' then raise exception 'الاجتماع الحضو��ي لا يملك غرفة صوت'; end if;
   if m.status <> 'scheduled' then raise exception 'أرسل الدعوات قبل بدء الاجتماع'; end if;
   if m.live_status = 'ended' then raise exception 'انتهى هذا الاجتماع'; end if;
   if m.live_status = 'live' then return; end if;
