@@ -25,7 +25,7 @@ begin
   s := _hr_settings(_org);
   return jsonb_build_object('contract_alert_days',to_jsonb(s.contract_alert_days),'reviewed',s.alert_days_reviewed,'notify_employee',s.notify_employee_expiry,
     'updated_at',s.updated_at,'updated_by',(select full_name from profiles where id=s.updated_by),'can_edit',_hrs_org(_org,'hr_contracts','approve'),
-    'job_time','يوميًا 08:15 بتوقيت الرياض');
+    'job_time','يوميًا 08:15 بتوقي�� الرياض');
 end $$;
 
 create or replace function public.hr_settings_save(_org uuid, _days int[], _notify_employee boolean) returns void language plpgsql security definer set search_path=public as $$

@@ -103,7 +103,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('request','تقديم طلبات صيانة للفرع','execute','تنفيذ طلبات الصيانة المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات الفرع')),
       jsonb_build_object('key','maint_bus','label','صيانة الباصات','parent','operations','actions',jsonb_build_array('request','execute','follow','view','fleet'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
-    'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الب��صات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
+    'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المعلمون المسندون','branch','فروعه','org','المؤسسة كاملة'),
     'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه','التقييم الذاتي والاطلاع على تقييم الشخص نفسه (لا يُمنح لأحد)'))
 $$;
@@ -277,7 +277,7 @@ begin
   if auth.uid() is null or not _ev_ok(_school,'ev_monthly','execute') then raise exception 'لا تملك صلاحية إجراء التقييم الشهري'; end if;
   if _user = auth.uid() then raise exception 'لا يمكنك تقييم نفسك'; end if;
   if not (_role = any(_ev_staff_roles(_school,_user))) then raise exception 'الموظف لا يؤدي هذا الدور في الفرع'; end if;
-  if _mo > date_trunc('month', school_today())::date then raise exception 'لا ي��كن تقييم شهر لم يبدأ'; end if;
+  if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم شهر لم يبدأ'; end if;
   for k in select key from jsonb_each_text(coalesce(_answers,'{}')) where value='na' loop
     if coalesce(trim(_na->>k),'')='' then raise exception 'اذكر سبب «غير منطبق»'; end if; end loop;
   select * into m from ev_monthly where school_id=_school and staff_user=_user and role_key=_role and month=_mo for update;

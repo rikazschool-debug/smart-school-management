@@ -20,7 +20,7 @@ const en: Record<string, string> = {
   "الموردون": "Suppliers", "النشاط": "Activity", "الوثائق والمستندات": "Documents", "بانتظار المراجعة والاعتماد": "Awaiting review and approval", "بعده": "After",
   "بنود محذوفة (مستبعدة من الإجمالي)": "Deleted lines (excluded from total)", "تاريخ الاستحقاق": "Due date", "تسجيل الدفع": "Record payment",
   "تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.": "Requests within your permissions appear here.", "تعديل البند": "Edit line", "تعديل العهدة": "Edit custody",
-  "تعديل بند": "Line edited", "تعديل بيانات": "Edit details", "تعديل مورد": "Edit supplier", "تعزيز": "Top-up", "تعزي�� العهدة": "Custody top-up",
+  "تعديل بند": "Line edited", "تعديل بيانات": "Edit details", "تعديل مورد": "Edit supplier", "تعزيز": "Top-up", "تعزيز العهدة": "Custody top-up",
   "تعزيز العهدة بمبلغ": "Top up custody by", "تعزيزات العهد": "Custody top-ups", "تقديم الطلب": "Submit request", "تنفيذ التعزيز": "Apply top-up",
   "حذف البند": "Delete line", "حذف المورد نهائيًا؟": "Delete this supplier permanently?", "حذف بند": "Line deleted", "حفظ التعديل": "Save change",
   "حُذف البند": "Line deleted", "حُذف المورد": "Supplier deleted", "حُفظ المورد": "Supplier saved", "حُفظ تعديل العهدة": "Custody change saved",

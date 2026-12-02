@@ -73,7 +73,7 @@ async def main():
             if state["n"] == 1: await route.abort("failed")
             else: await route.continue_()
         await o.route("**/rest/v1/rpc/hr_employee_save", flaky)
-        btn = o.get_by_role("button", name="��فظ 3 صفًا صالحًا")
+        btn = o.get_by_role("button", name="حفظ 3 صفًا صالحًا")
         await btn.dblclick()
         await o.wait_for_timeout(8000)
         await o.unroute("**/rest/v1/rpc/hr_employee_save")

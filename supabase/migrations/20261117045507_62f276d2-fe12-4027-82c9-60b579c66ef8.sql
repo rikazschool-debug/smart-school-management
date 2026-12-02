@@ -118,7 +118,7 @@ create function public.sv3_visit_save(_id uuid,_rev int,_p jsonb) returns uuid l
  if not private._sv3_enabled(sch) or not (is_org_owner(org) or private._sv_principal(sch) or a is not null) then raise exception 'خارج نطاق الإسناد الساري'; end if;
  if is_org_owner(org) or private._sv_principal(sch) then a:=null; end if;
  else select * into v from sv_scheduled_visits where id=_id for update; sch:=v.school_id;org:=v.org_id;a:=v.assignment_id;
- if not private._sv3_visit_work(v) then raise exception 'لا تملك إعادة جدولة الزيارة'; end if;
+ if not private._sv3_visit_work(v) then raise exception 'لا تملك إعاد�� جدولة الزيارة'; end if;
  if v.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  if v.state<>'scheduled' then raise exception 'لا يعاد جدولة زيارة منفذة أو ملغاة'; end if;
  if length(trim(coalesce(_p->>'reason','')))<3 then raise exception 'اكتب سبب إعادة الجدولة'; end if;

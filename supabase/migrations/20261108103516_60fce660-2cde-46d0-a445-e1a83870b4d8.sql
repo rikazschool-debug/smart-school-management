@@ -61,7 +61,7 @@ end $$;
 create or replace function public.school_set_logo(_school uuid, _path text) returns void language plpgsql security definer set search_path to 'public' as $$
 declare r schools; begin
   select * into r from schools where id=_school for update;
-  if r.id is null or not is_org_owner(r.org_id) then raise exception 'ليست لديك ص��احية لهذا الإجراء' using errcode='42501'; end if;
+  if r.id is null or not is_org_owner(r.org_id) then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
   if _path is not null and split_part(_path,'/',1) <> _school::text then raise exception 'مسار غير صالح'; end if;
   update schools set logo_path=_path, updated_at=now() where id=_school;
   perform _access_audit(r.org_id, r.id, 'school_logo', null, null, null, jsonb_build_object('logo', r.logo_path), jsonb_build_object('logo', _path), null);

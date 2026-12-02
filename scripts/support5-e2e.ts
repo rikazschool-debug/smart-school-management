@@ -30,7 +30,7 @@ const asg = await t1.rpc("support_list", { _box: "assigned" });
 check("4 ticket appears in the teacher's «assigned to me»", ((asg.data ?? []) as any[]).some((r) => r.id === T), asg.error);
 const own = await owner.rpc("support_list", { _box: "manage", _status: "open" });
 check("5 owner's own internal ticket listed in the org box", ((own.data ?? []) as any[]).some((r) => r.id === T));
-const rp = await t1.rpc("support_reply", { _ticket: T, _body: "سأتابع مع الصيا��ة", _client_key: crypto.randomUUID() });
+const rp = await t1.rpc("support_reply", { _ticket: T, _body: "سأتابع مع الصيانة", _client_key: crypto.randomUUID() });
 const st = (await admin.from("support_tickets").select("status").eq("id", T).single()).data!.status;
 check("6 reply does not close the ticket", !rp.error && !["resolved", "closed"].includes(st), [rp.error, st]);
 const pn = await owner.rpc("support_add_note", { _ticket: T, _kind: "private", _recipient: id.t1, _body: "ملاحظة خاصة للمعلم", _client_key: crypto.randomUUID() });

@@ -443,7 +443,7 @@ begin
   elsif _action='publish' then
     if f.status<>'review' then raise exception 'يُنشر النموذج بعد المراجعة فقط'; end if;
     if not private._sv_forms_admin(f.org_id) then raise exception 'ينشر النماذج مالك المجموعة أو مفوَّضه'; end if;
-    if auth.uid() = f.created_by or auth.uid() = f.updated_by then raise exception 'لا يعتمد أحد عمله: يحتاج النشر شخصًا غير من أعدّ الإصدار'; end if;
+    if auth.uid() = f.created_by or auth.uid() = f.updated_by then raise exception 'لا يعتمد أحد عمله: يحتاج النشر شخصًا غير من أعدّ الإص��ار'; end if;
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where key=f.key and org_id=f.org_id and school_id is not distinct from f.school_id and status='published';
     update sv_forms set status='published', published_by=auth.uid(), published_at=now(), rev=rev+1, updated_at=now() where id=_id;
   elsif _action='archive' then

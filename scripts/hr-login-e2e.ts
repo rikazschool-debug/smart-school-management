@@ -27,7 +27,7 @@ async function pending(org: string, actor: string, nid: string) {
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), hr = await user("hr"), other = await user("x");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة حساب موظف", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة حساب موظ��", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data?.id as string;
   if (B) tr.addSchool(B);
