@@ -315,7 +315,7 @@ $post_school = $_POST['school'] ?? '';
 
     <div class="text-center mb-5">
       <span style="font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--almalki-secondary);">قبل التقديم</span>
-      <h2 style="font-size:clamp(1.7rem,4vw,2.2rem);font-weight:800;color:var(--almalki-primary);margin:6px 0 4px;">شروط القبول والمستندات الم��لو��ة</h2>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.2rem);font-weight:800;color:var(--almalki-primary);margin:6px 0 4px;">شروط القبول والمستندات المطلوبة</h2>
       <span style="display:block;width:56px;height:4px;background:var(--almalki-secondary);border-radius:4px;margin:10px auto 0;"></span>
     </div>
 

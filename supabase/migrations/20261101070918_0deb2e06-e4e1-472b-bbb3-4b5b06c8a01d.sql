@@ -404,7 +404,7 @@ end $$;
 create or replace function public.extend_homework(_id uuid, _student uuid, _due timestamptz, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare h record; begin
   select * into h from homework where id=_id for update;
-  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
+  if h is null or not is_course_teacher(h.course_id) then raise exception 'غ��ر مصرح'; end if;
   if h.status not in ('published','closed') then raise exception 'التمديد متاح للواجب المنشور أو المغلق فقط'; end if;
   if _due is null or _due <= now() then raise exception 'الموعد الجديد يجب أن يكون في المستقبل'; end if;
   if _student is null then

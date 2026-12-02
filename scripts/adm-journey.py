@@ -15,7 +15,7 @@ async def login(p, tag, mobile=False):
     await pg.get_by_role("button", name="دخول", exact=True).click(); await pg.wait_for_timeout(6000)
     return ctx, pg, errs
 async def answer(pg, text):
-    d = pg.get_by_role("alertdialog"); await d.get_by_role("textbox").fill(text); await d.get_by_role("button", name="��أكيد").click(); await pg.wait_for_timeout(1800)
+    d = pg.get_by_role("alertdialog"); await d.get_by_role("textbox").fill(text); await d.get_by_role("button", name="تأكيد").click(); await pg.wait_for_timeout(1800)
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(headless=True)

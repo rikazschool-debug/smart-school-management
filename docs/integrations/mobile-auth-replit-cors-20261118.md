@@ -9,7 +9,7 @@
 
 ## التغيير المحدد
 
-في طبقة HTTP الخاصة بـ`request-code` و`verify-code` و`student-login` فقط:
+في طب��ة HTTP الخاصة بـ`request-code` و`verify-code` و`student-login` فقط:
 
 - مقارنة Origin بالنص الكامل المعتمد، دون `*` أو مطابقة suffix/نطاق Replit كامل أو الثقة بترويسات forwarded.
 - OPTIONS المطابق للأصل وPOST والترويسة Content-Type يعيد 204 وجسمًا فارغًا، قبل قراءة جسم الطلب أو تحميل وحدة الدخول أو استدعاء قاعدة/مزود إرسال.

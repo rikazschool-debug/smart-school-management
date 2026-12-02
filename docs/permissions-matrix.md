@@ -154,7 +154,7 @@ Virtual meetings (2026-11-02): tokens are minted on the server only after adm_li
 | Settings (periods, rooms, course requirements, loads, availability, substitute policy) | ✔ | ✔ | ✘ (since 2026-11-03) | ✘ | ✘ | ✘ (reads loads/availability) | ✘ (reads own) | ✘ |
 | Create draft, edit slots, pin, generate, apply, validate, publish, revise | ✔ | ✔ | ✘ (since 2026-11-03) | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Generation runs / inputs (`tt_input`, `tt_gen_*`, `tt_validate`) | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Published timetable | school | school | vice scope only (departments + named teachers), whole or per teacher, print/Excel/PDF | department courses | assigned teachers | school | own lessons + cover («جدول��») | own section / each child |
+| Published timetable | school | school | vice scope only (departments + named teachers), whole or per teacher, print/Excel/PDF | department courses | assigned teachers | school | own lessons + cover («جدولي») | own section / each child |
 | Substitutes (record absence, assign, cancel) | ✔ | ✔ | ✔ | ✘ | ✘ | ✘ | sees own cover | sees substitute name |
 
 
@@ -317,7 +317,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | تقييمات أولياء الأمور عبر API | قراءة متوسط لكل مدرسة وعام فقط (5 تقييمات فأكثر، دون معلم) | مفتاح يمنحه مدير النظام صراحة | لا شيء دون منح |
 | الزيارات الصفية | عرض، تنفيذ، اعتماد، تصحيح | المعلمون المسندون، الفرع، المؤسسة | المدير لفرعه؛ المشرف تنفيذ لمعلميه |
 | التقييم الشهري | عرض، إجراء، اعتماد، تصحيح، تصدير | الفرع، المؤسسة | المدير لفرعه |
-| النماذج والإعدادات | عرض، تحري��، نشر | المؤسسة | المالك وحده |
+| النماذج والإعدادات | عرض، تحرير، نشر | المؤسسة | المالك وحده |
 
 تحديد القسم يمنح العرض فقط. لا يُقيّم أحد نفسه ولا يرى تقييمه. ولي الأمر لمعلمي أبنائه الحاليين فقط (خارج الشجرة). المنع الصريح يغلب الأساس. التذكيرات لمن يملك «إجراء التقييم الشهري» فقط، بالأعداد.
 
@@ -513,7 +513,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى و��لملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -643,7 +643,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | معلم مسند للطالب | ينشئ مسودة ويرسل؛ يستكمل عند الطلب فقط؛ يرى المرحلة والتوصيات الصفية وسبب الإغلاق | لا | لا | لا |
 | الموجّه الطلابي / من مُنح إدارة التوجيه | يقرأ كل إحالات الفرع | نعم | نعم | نعم |
 | مالك المجموعة | كالموجّه (قرار المستخدم) | نعم | نعم | نعم |
-| المدير، معلم غير مسند، ولي الأمر، الطالب، مؤسس�� أخرى | لا | لا | لا | لا |
+| المدير، معلم غير مسند، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا |
 
 ## التوجيه الطلابي — الجلسات والمرفقات والتواصل (2026-11-16، المرحلة 3)
 | الدور | الجلسات والمواعيد والمتابعات | مرفقات الحالة | مرفقات الإحالة | ملخص ولي الأمر |
@@ -869,7 +869,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | إصلاح سجل متطلبات الأتمتة | ترحيلة أمامية محددة؛ إضافة أربع قيم منصة عامة فقط عند غيابها، دون توسيع RLS أو تعديل منح مستخدمين |
 | تنظيف بيانات اختبار السحابة لمرة واحدة | خارج مسار ترحيلات VPS؛ تحقق ببصمة المصدر ومطابقة تعليمات البنية البديلة؛ لا تصريح حذف ضمن إصدار التطبيق |
 | التحقق من إصلاح غير مطبق على السحابة | قراءة فقط؛ لا يقبل إلا إضافة سجل ثابت مثبتة البيانات أو بديل بنية مطابق لترحيلة مطبقة، مع المقارنة الكاملة للبنية والامتيازات؛ بقية الفروق توقف النشر |
-| تشغيل عامل الأتمتة الخادمي | عنوان VPS داخلي وسر Vault مستقل؛ لا وصول بلا سر، ولا إرسال حي ��ون بوابتي المنصة والبيئة، ولا تفعيل قواعد أو معالجة تاريخ ضمن الفحص |
+| تشغيل عامل الأتمتة الخادمي | عنوان VPS داخلي وسر Vault مستقل؛ لا وصول بلا سر، ولا إرسال حي دون بوابتي المنصة والبيئة، ولا تفعيل قواعد أو معالجة تاريخ ضمن الفحص |
 | بيانات الإنتاج والأسرار وMCP | الصلاحيات المعتمدة الحالية محفوظة؛ لا نسخ بيانات أو مفاتيح إلى السحابة، ولا توسيع صلاحيات MCP |
 - 2026-11-30: no capability changes. publish_timetable now re-checks duty conflicts after the new version becomes current (alerts principal/vice once); who may publish is unchanged.
 ### حدود مراجعة تحديث VPS — 2026-11-30

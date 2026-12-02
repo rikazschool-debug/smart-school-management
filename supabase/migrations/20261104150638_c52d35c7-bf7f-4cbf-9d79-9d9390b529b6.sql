@@ -73,7 +73,7 @@ create or replace function public._ev_seed(_org uuid) returns void language plpg
 begin
   if not exists(select 1 from ev_forms where org_id=_org and kind='guardian') then
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'guardian','',1,'تقييم ولي الأمر للمعلم', jsonb_build_array(
-      jsonb_build_object('code','g1','text','التواصل والرد','desc','مدى رضاك عن تواصل المعلم معك واستجابته لاستفساراتك','na',true),
+      jsonb_build_object('code','g1','text','ا��تواصل والرد','desc','مدى رضاك عن تواصل المعلم معك واستجابته لاستفساراتك','na',true),
       jsonb_build_object('code','g2','text','وضوح الملاحظات والتصحيح','desc','تقييمك لمتابعة المعلم لواجبات واختبارات ابنك وتقديم ملاحظات مفيدة','na',true),
       jsonb_build_object('code','g3','text','تشجيع الطالب وتحفيزه','desc','مدى قدرة المعلم على تحفيز ابنك وحبه للمادة الدراسية','na',true),
       jsonb_build_object('code','g4','text','حجم الواجبات والمهام','desc','مدى ملاءمة حجم الواجبات المنزلية والمهام التي يطلبها المعلم بدون إرهاق للطالب','na',true),

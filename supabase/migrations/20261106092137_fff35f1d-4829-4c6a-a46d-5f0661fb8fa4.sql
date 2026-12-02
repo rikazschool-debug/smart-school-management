@@ -91,7 +91,7 @@ create or replace function public._hr_pm_range(_kind text, _df date, _dt date, _
     else tsrange(_df + _tf, _df + _tt) end $$;
 
 create or replace function public._hr_pm_label(_kind text) returns text language sql immutable as $$
-  select case _kind when 'early_exit' then 'خر��ج مبكر' when 'late_arrival' then 'إذن تأخر حضور' when 'mission' then 'مأمورية عمل'
+  select case _kind when 'early_exit' then 'خروج مبكر' when 'late_arrival' then 'إذن تأخر حضور' when 'mission' then 'مأمورية عمل'
     when 'out_return' then 'خروج وعودة أثناء الدوام' when 'absence' then 'غياب' else _kind end $$;
 
 create or replace function public._hr_pm_check(_emp uuid, _p jsonb, _except uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$

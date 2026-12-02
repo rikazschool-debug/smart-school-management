@@ -15,7 +15,7 @@ describe("review dates and filters", () => {
 });
 import { planIssues, emptyPlan, EMPTY_GOAL } from "@/components/education/model";
 describe("student plan readiness", () => {
-  const full = () => ({ description: "يخطئ في توحيد ال��قامات", goals: ["يجمع كسرين"], plan: { ...emptyPlan(), skills: ["جمع الكسور"], evidence: ["diagnostic"], baseline: { type: "count" as const, score: "1", total: "5" }, goal_details: [{ ...EMPTY_GOAL, target: "4 من 5", mastery: "4 من 5 مرتين", activity: "تدريب موجه", verify: "اختبار قصير" }] } });
+  const full = () => ({ description: "يخطئ في توحيد المقامات", goals: ["يجمع كسرين"], plan: { ...emptyPlan(), skills: ["جمع الكسور"], evidence: ["diagnostic"], baseline: { type: "count" as const, score: "1", total: "5" }, goal_details: [{ ...EMPTY_GOAL, target: "4 من 5", mastery: "4 من 5 مرتين", activity: "تدريب موجه", verify: "اختبار قصير" }] } });
   it("a draft needs no diagnosis or goals", () => { expect(planIssues({ description: "", goals: [], plan: emptyPlan() }, "draft")).toEqual([]); });
   it("a complete plan is ready", () => { expect(planIssues(full(), "ready")).toEqual([]); });
   it("readiness needs a skill, evidence, baseline and goal details", () => { const p = full(); p.plan.skills = []; p.plan.evidence = []; p.plan.goal_details[0]!.mastery = ""; expect(planIssues(p, "ready")).toHaveLength(3); });

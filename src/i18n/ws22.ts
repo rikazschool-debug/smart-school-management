@@ -845,7 +845,7 @@ const ar: Record<string, string> = {
   "ws22.pc.shared.18": "بطاقة",
   "ws22.pc.shared.19": "شيك",
   "ws22.pc.shared.20": "إنشاء",
-  "ws22.pc.shared.21": "تأكيد الاسترداد",
+  "ws22.pc.shared.21": "ت��كيد الاسترداد",
   "ws22.pc.shared.22": "رفض الاسترداد",
   "ws22.pc.shared.23": "طلب تسوية",
   "ws22.pc.shared.24": "إعادة فتح بعد التسوية",
