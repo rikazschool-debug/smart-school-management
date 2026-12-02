@@ -6,7 +6,7 @@
 type Any = any;
 const ACAD = new Set(["academic_years", "terms", "stages", "grades", "sections"]);
 const STAGE: Record<string, string> = { "متوسط": "المتوسطة", "ابتدائي": "الابتدائية", "ثانوي": "الثانوية" };
-const ORD: Record<string, string> = { "الأول": "أول", "الثاني": "ثاني", "الثالث": "ثالث", "الرابع": "رابع", "الخامس": "خامس", "السادس": "سادس" };
+const ORD: Record<string, string> = { "الأول": "أول", "الثاني": "ثاني", "الثالث": "ثالث", "الرابع": "رابع", "الخامس": "خامس", "السادس": "ساد��" };
 export const normStage = (n: string) => STAGE[n.trim()] ?? n;
 export const normGrade = (n: string) => {
   const base = n.trim().replace(/\s+(الابتدائي|ابتدائي|المتوسط|متوسط|الثانوي|ثانوي)$/, "");

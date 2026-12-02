@@ -247,7 +247,7 @@ function AddEmployee({ org, m, onClose, onDone }: { org: string; m: HrMe; onClos
             </div>}
             {tab === 2 && <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <div><Label htmlFor="hr-sch">{bi("school", "الفرع")}</Label>
+                <div><Label htmlFor="hr-sch">{bi("school", "��لفرع")}</Label>
                   <select id="hr-sch" className={selectCls("mt-1 w-full")} value={f.school_id} onChange={(e) => { setF((x) => ({ ...x, school_id: e.target.value, teacher_id: "" })); setBase(""); }}>
                     <option value="">{t("hr.home.chooseBranch")}</option>{schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                     {m.owner && mode === "new" && <option value={CENTRAL}>{t("hr.imp.centralNoSchool")}</option>}

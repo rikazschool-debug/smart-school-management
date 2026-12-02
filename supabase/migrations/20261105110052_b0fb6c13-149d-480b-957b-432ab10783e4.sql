@@ -665,7 +665,7 @@ begin
     end loop;
   elsif _action in ('post','pay') then
     if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدارة العامة'; end if;
-    if not _hr_py_ok(r.org_id,_action) then raise exception 'غير مصرح'; end if;
+    if not _hr_py_ok(r.org_id,_action) then raise exception 'غير مص��ح'; end if;
     select finance_link into lk from hr_pay_settings where org_id=r.org_id;
     if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
     if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب المرجع'; end if;

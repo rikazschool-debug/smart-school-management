@@ -7,7 +7,7 @@ begin
  for c in select e from jsonb_array_elements(_api_catalog()) e where cfg ? (e->>'key') loop
   r := c->>'key'; vcode := 'ds.api.'||r; excl := '[]'::jsonb;
   insert into au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,delivery)
-   values (vcode,'مصدر بيانات: '||(c->>'label'),'{owner}',split_part(cfg->r->>'p',':',1),case when c->>'area'='central' then 'central' else 'school' end,
+   values (vcode,'مصدر بيا��ات: '||(c->>'label'),'{owner}',split_part(cfg->r->>'p',':',1),case when c->>'area'='central' then 'central' else 'school' end,
     '_api_rows_all:'||r,'scan','حسب جدولة القاعدة',case when c->>'sens' in ('شخصي','مالي','وظيفي') then 'sensitive' else 'normal' end,
     'rule+record+date (+تكرار)','wired','scheduled_scan') on conflict (code) do nothing;
   for f in select * from jsonb_array_elements(c->'fields') loop

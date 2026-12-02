@@ -68,7 +68,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
 create or replace function private.sv4_need_review(_id uuid, _rev int, _decision text, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare n sv4_needs; begin select * into n from sv4_needs where id=_id for update;
  if n.id is null or not private._sv4_work(n.school_id,n.teacher_id) then raise exception 'مراجعة الاحتياج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
- if n.created_by=auth.uid() or private._sv_is_teacher(n.teacher_id) then raise exception '��ا يراجع أحد احتياجًا سجّله أو يخصه'; end if;
+ if n.created_by=auth.uid() or private._sv_is_teacher(n.teacher_id) then raise exception 'لا يراجع أحد احتياجًا سجّله أو يخصه'; end if;
  if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if n.status<>'proposed' or _decision not in ('accepted','declined') then raise exception 'قرار غير صالح لحالة الاحتياج'; end if;
  if _decision='declined' and length(trim(coalesce(_note,'')))<5 then raise exception 'سبب عدم الاعتماد مطلوب'; end if;
@@ -270,7 +270,7 @@ create or replace function private.sv4_hr_hours(_school uuid) returns jsonb lang
 
 create or replace function private.sv4_feedback_save(_program uuid, _kind text, _named boolean, _answers jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * into g from sv4_programs where id=_program;
- if g.id is null or _kind not in ('program_eval','trainer_eval') or _named is null then raise exception 'طلب غير صالح'; end if;
+ if g.id is null or _kind not in ('program_eval','trainer_eval') or _named is null then raise exception 'طل�� غير صالح'; end if;
  if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم لمن حضر جلسة واحدة على الأقل'; end if;
  f:=private._sv_form_for(g.org_id,g.school_id,_kind); if f.id is null then raise exception 'لم يعتمد المالك أو مفوضه نموذج التقييم بعد'; end if;
  if jsonb_typeof(_answers) is distinct from 'object' then raise exception 'الإجابات غير صالحة'; end if;

@@ -61,7 +61,7 @@ async def main():
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         res = await page.locator("[role=dialog]").inner_text()
         await page.screenshot(path=str(SH / "t2_students_result.png"))
-        check("4 only valid rows saved and placed; guardian added", res.count("سُكّن") >= 1 and "أ��ضيف ولي الأمر" in res, res[:700])
+        check("4 only valid rows saved and placed; guardian added", res.count("سُكّن") >= 1 and "أُضيف ولي الأمر" in res, res[:700])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
         # re-upload same file: nothing duplicated
         await page.get_by_role("button", name="استيراد Excel").click()
