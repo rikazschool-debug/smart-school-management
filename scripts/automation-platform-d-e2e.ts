@@ -140,7 +140,7 @@ try {
   // ================= Scenario 2: documents — task to the document owner, renewal ends the follow-up =================
   const D1 = await ins("org_docs", { org_id: org, school_id: S, kind: "سجل تجاري", name: "سجل الفرع D", expires_on: day(20), responsible_user: docU.id });
   const DR = await start("متابعة الوثائق", "ds.org_docs", docDef([
-    { type: "task", key: "ren", title: "��جديد {{name}} قبل {{expires_on}}", due_in_days: 5, groups: [{ by: "record", code: "doc_owner" }] },
+    { type: "task", key: "ren", title: "تجديد {{name}} قبل {{expires_on}}", due_in_days: 5, groups: [{ by: "record", code: "doc_owner" }] },
     { type: "wait", minutes: 5 },
     { type: "if", when: { var: "days_left", op: "lte", value: 30 }, then: [{ type: "escalate", title: "لم تُجدَّد {{name}}", groups: [{ by: "role", role: "principal" }] }] }]));
   const dT = ((await admin.from("adm_tasks").select("id,title,assignee").eq("auto_rule_id", DR)).data ?? []) as any[];

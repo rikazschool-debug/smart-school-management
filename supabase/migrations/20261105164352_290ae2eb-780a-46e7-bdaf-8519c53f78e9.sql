@@ -79,7 +79,7 @@ begin
     insert into hr_hs_properties(org_id,school_id,name,kind,address,notes,created_by) values(_org,sc,btrim(_p->>'name'),coalesce(nullif(_p->>'kind',''),'building'),nullif(btrim(coalesce(_p->>'address','')),''),nullif(btrim(coalesce(_p->>'notes','')),''),auth.uid()) returning id into nid;
     perform _hr_log(_org,'hs_property',nid,'create',null,_p,null); return nid;
   end if;
-  if coalesce((_p->>'active')::boolean,true)=false and exists(select 1 from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id where u.property_id=_id and s.end_date is null) then raise exception 'لا يُعطّل عقار فيه ساك��ون'; end if;
+  if coalesce((_p->>'active')::boolean,true)=false and exists(select 1 from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id where u.property_id=_id and s.end_date is null) then raise exception 'لا يُعطّل عقار فيه ساكنون'; end if;
   update hr_hs_properties set school_id=sc, name=btrim(_p->>'name'), kind=coalesce(nullif(_p->>'kind',''),kind), address=nullif(btrim(coalesce(_p->>'address','')),''), notes=nullif(btrim(coalesce(_p->>'notes','')),''), active=coalesce((_p->>'active')::boolean,active) where id=_id;
   perform _hr_log(_org,'hs_property',_id,'update',to_jsonb(r),_p,null); return _id;
 end $$;

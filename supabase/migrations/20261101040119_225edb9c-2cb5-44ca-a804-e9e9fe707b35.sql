@@ -252,7 +252,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
   insert into messages(id, conversation_id, school_id, seq, sender_id, body, reply_to, client_id) values (mid, _conv, c.school_id, nseq, auth.uid(), b, _reply_to, _client_id);
   update files set source_type='message', source_id=mid where files.id = any(coalesce(_files,'{}'));
   update conversation_members set last_read_seq=nseq where conversation_id=_conv and user_id=auth.uid() and left_at is null;
-  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة من ' || coalesce((select p.full_name from profiles p where p.id=auth.uid()),'مست��دم') end;
+  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة من ' || coalesce((select p.full_name from profiles p where p.id=auth.uid()),'مستخدم') end;
   begin
     for mem in select cm.user_id from conversation_members cm where cm.conversation_id=_conv and cm.left_at is null and not cm.muted and cm.user_id<>auth.uid() loop
       perform _notify(mem.user_id, c.school_id, 'message', title, null, _conv_link(_conv), 'msg:' || mid);

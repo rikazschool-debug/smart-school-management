@@ -34,7 +34,7 @@
 
 ### 1.2 المهام المجدولة الفعلية (`cron.job`)
 
-| المهمة | الجدول (UTC) | الدالة | متوسط/أقصى زمن (48 ساعة) |
+| المهمة | الجدول (UTC) | ��لدالة | متوسط/أقصى زمن (48 ساعة) |
 |---|---|---|---|
 | rikaz-attendance-tick | `*/10 * * * *` | `att_tick()` — إقفال الحضور وإشعار أولياء الأمور `_att_notify_guardians` | 46 / 212 ms |
 | rikaz-homework-tick | `*/15 * * * *` | `hw_tick(); support_sla_tick(); ev_monthly_tick(); mq_followup_tick();` | 52 / 717 ms |
@@ -105,7 +105,7 @@
 
 - `api_keys`, `api_requests`, `api_webhooks`, `api_deliveries`, `api_inbox`, `api_idem`، البوابة `src/routes/api/public/v1/$.ts` → `_api_call`.
 - الإرسال: `api_dispatch_claim` / `api_dispatch_result` يُستدعيان **يدويًا** من لوحة المالك (`dispatchWebhooks` في `src/lib/integrations.functions.ts`). `api_deliveries` فارغ حاليًا.
-- **قرار ملزم:** مفاتيح API الخارجية لا تُستخدم لأي أتمتة داخلية، والمحرك ل�� يرسل Webhooks.
+- **قرار ملزم:** مفاتيح API الخارجية لا تُستخدم لأي أتمتة داخلية، والمحرك لا يرسل Webhooks.
 
 ### 1.9 الصلاحيات والنطاقات
 

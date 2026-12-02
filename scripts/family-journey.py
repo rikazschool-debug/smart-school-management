@@ -49,7 +49,7 @@ async def main():
         s = await login(br, "s1")
         t = await go(s, "/app"); await s.screenshot(path=SH + "4_student_home.png")
         check("student home: schedule / classroom / homework only", "الجدول" in t and "الفصل الرقمي" in t and "الواجبات" in t and "البيانات المالية" not in t and "الزيارات" not in t.split("سالم الأسرة", 1)[-1][:300], t[:600])
-        t = await go(s, "/app/finance"); check("student blocked from finance page", "بنك تجرب��" not in t and ("صلاحية" in t or "غير مسموح" in t or "لا تملك" in t), t[:300])
+        t = await go(s, "/app/finance"); check("student blocked from finance page", "بنك تجربة" not in t and ("صلاحية" in t or "غير مسموح" in t or "لا تملك" in t), t[:300])
         t = await go(s, "/app/child/00000000-0000-0000-0000-000000000001"); check("student blocked from child page", "بنك" not in t and ("صلاحية" in t or "لا تملك" in t or "غير مسموح" in t), t[:300])
         await s.reload(); await s.wait_for_timeout(3000); t = await go(s, "/app"); check("student refresh keeps signed-in overview", "سالم الأسرة" in t, t[:300])
         o = await login(br, "owner")

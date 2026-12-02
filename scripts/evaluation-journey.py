@@ -26,7 +26,7 @@ async def main():
         await groups.nth(0).get_by_role("radio", name="4 — جيد").click()
         await groups.nth(1).get_by_role("radio").first.focus(); await g.keyboard.press("ArrowLeft"); await g.keyboard.press("ArrowLeft")
         check("3 keyboard: ArrowLeft moves to 2 stars (RTL)", await groups.nth(1).get_by_role("radio", name="2 — ضعيف").get_attribute("aria-checked") == "true")
-        await g.get_by_role("button", name="لا أ��تطيع التقييم").nth(2).click()
+        await g.get_by_role("button", name="لا أستطيع التقييم").nth(2).click()
         check("4 completion shows 3 of 10 handled, 2 answered", await g.get_by_text("أُجيب 2 من 10").count() == 1)
         hs = await g.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         await g.screenshot(path=SH + "2_guardian_form_phone.png")

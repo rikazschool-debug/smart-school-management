@@ -86,7 +86,7 @@ create function public.sv3_plan_save(_id uuid,_rev int,_p jsonb) returns uuid la
  if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
  if r.status not in ('draft','needs_info') then raise exception 'الخطة المعتمدة تحتاج مراجعة موثقة قبل التعديل'; end if; end if;
  if y is not null and not exists(select 1 from academic_years where academic_years.id=y and school_id=sch) then raise exception 'العام خارج الفرع'; end if;
- if t is not null and not exists(select 1 from terms where terms.id=t and school_id=sch and year_id=y) then raise exception 'الفصل خارج العام أو الفرع'; end if;
+ if t is not null and not exists(select 1 from terms where terms.id=t and school_id=sch and year_id=y) then raise exception 'الفصل خارج ��لعام أو الفرع'; end if;
  if parent is not null then select * into par from sv_records where sv_records.id=parent;
  if parent=id or not private._sv3_record_read(par) or par.school_id<>sch or not exists(select 1 from sv_plan_details where record_id=parent and kind=case when k='term' then 'annual' when k='weekly' then 'term' else '' end) then raise exception 'الخطة الأصل خارج النطاق أو ليست من النوع المطلوب'; end if; end if;
  if id is null then id:=private._sv3_new_record(sch,'improvement_plan',null,d);
