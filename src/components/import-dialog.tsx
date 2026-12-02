@@ -17,7 +17,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
   students: {
     title: "الطلاب",
     cols: [
-      { h: "الاسم الكامل", key: "full_name", required: true, hint: "مطلوب" },
+      { h: "الاسم الك��مل", key: "full_name", required: true, hint: "مطلوب" },
       { h: "رقم الهوية", key: "national_id", hint: "اختياري، فريد" },
       { h: "تاريخ الميلاد", key: "birth_date", hint: "YYYY-MM-DD" },
       { h: "الجنس", key: "gender", hint: "ذكر / أنثى" },

@@ -37,7 +37,7 @@ try {
   const tabA = randomUUID(), tabB = randomUUID();
   await t.c.rpc("presence_beat", { _tab: tabA });
   po = await owner.c.rpc("presence_org", { _org: org });
-  check("teacher beat → owner sees ��مت��ل»", get(po.data, t.id)?.online === true, po.data);
+  check("teacher beat → owner sees «متصل»", get(po.data, t.id)?.online === true, po.data);
 
   const conv = (await owner.c.rpc("start_direct_conversation", { _school: A, _other: t.id })).data as string;
   const pc = await owner.c.rpc("presence_conv", { _conv: conv });

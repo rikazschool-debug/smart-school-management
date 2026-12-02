@@ -67,6 +67,6 @@ try {
   await admin.from("wa_webhook_events").delete().eq("payload->>conversationId", CONV);
   await admin.from("wa_webhook_events").delete().eq("payload->>id", OUT);
   await admin.from("wa_conversations").delete().eq("wati_conv_id", CONV);
-  await admin.from("notifications").delete().like("dedupe_key", "wa:%").in("title", ["رسالة واتساب جديدة"]).like("body", "اختبار%");
+  await admin.from("notifications").delete().like("dedupe_key", "wa:%").in("title", ["ر��ال�� واتساب جديدة"]).like("body", "اختبار%");
 }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -36,7 +36,7 @@ export const askSanad = createServerFn({ method: "POST" })
     const N = (v: unknown) => Number(v ?? 0) || 0;
     const KIND: Record<string, string> = { tuition: "رسوم دراسية", transport: "رسوم نقل" };
     const TT: Record<string, string> = { round_trip: "ذهاب وعودة", outbound: "ذهاب فقط", return: "عودة فقط" };
-    const METHOD: Record<string, string> = { cash: "نقدًا", bank: "تحويل بنكي", card: "شبكة/بطاقة", transfer: "تحويل بنكي", online: "دفع إلكتروني" };
+    const METHOD: Record<string, string> = { cash: "نقدًا", bank: "تحويل بنكي", card: "شبكة/ب��اقة", transfer: "تحويل بنكي", online: "دفع إلكتروني" };
     const today = new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10); // Asia/Riyadh
     const ob = (o: unknown) => { const x = R(o), b = R(x["balance"]); const rem = N(b["remaining"]); return { type: KIND[String(x["kind"])] ?? x["kind"], term: x["term"], status: x["status"] === "exempt" ? "معفى" : undefined, due_date: x["due_date"] ?? null, overdue: !!x["due_date"] && String(x["due_date"]) < today && rem > 0, before_discount: b["gross"], discount: b["discount"], net: b["net"], paid: b["recorded"], remaining: rem, credit: N(b["credit"]) || undefined }; };
     /** One student's full operational account from sf_get (the central source) + its receipts. */
@@ -71,7 +71,7 @@ export const askSanad = createServerFn({ method: "POST" })
       return { data: { children: rows, family_total: { children: rows.length, this_year_net: t("this_year_net"), this_year_paid: t("this_year_paid"), this_year_remaining: t("this_year_remaining"), previous_due: t("previous_due"), total_due: t("total_due"), credit_available: t("credit_available"), overdue: t("overdue") } }, error: null, count: rows.length };
     };
     const STOP = new Set(["كم", "رسوم", "رصيد", "متبقي", "المتبقي", "مسدد", "المسدد", "الطالب", "الطالبه", "ما", "هل", "على", "علي", "في", "من", "عن", "لـ", "حساب", "سداد", "مستحقات", "الرسوم"]);
-    const STOP2 = new Set(["اي", "مرحله", "المرحله", "صف", "الصف", "شعبه", "الشعبه", "فصل", "الفصل", "يدرس", "تدرس", "هو", "هي", "له", "لها", "كذلك", "وما", "وكم", "العام", "عام", "السابق", "الحالي", "الماضي", "خصم", "الخصم", "الخصومات", "خصومات", "الاخوه", "اخوه", "النقل", "نقل", "الباص", "سند", "سندات", "القبض", "كشف", "اخر", "اخري", "عمليه", "تاريخ", "تواريخ", "الاستحقاق", "متاخرات", "المتاخرات", "دائن", "الدا��ن", "مدين", "المدفوع", "دفع", "كامل", "التفاصيل", "تفاصيل", "ابني", "ابنتي", "ابنائي", "عندي", "عليه", "عليها", "طلاب", "الطلاب", "كل", "الف"]);
+    const STOP2 = new Set(["اي", "مرحله", "المرحله", "صف", "الصف", "شعبه", "الشعبه", "فصل", "الفصل", "يدرس", "تدرس", "هو", "هي", "له", "لها", "كذلك", "وما", "وكم", "العام", "عام", "السابق", "الحالي", "الماضي", "خصم", "الخصم", "الخصومات", "خصومات", "الاخوه", "اخوه", "النقل", "نقل", "الباص", "سند", "سندات", "القبض", "كشف", "اخر", "اخري", "عمليه", "تاريخ", "تواريخ", "الاستحقاق", "متاخرات", "المتاخرات", "دائن", "الدائن", "مدين", "المدفوع", "دفع", "كامل", "التفاصيل", "تفاصيل", "ابني", "ابنتي", "ابنائي", "عندي", "عليه", "عليها", "طلاب", "الطلاب", "كل", "الف"]);
     const toks = (t: string) => norm(t).split(/\s+/).filter((w) => w.length >= 2 && !/^\d/.test(w) && !STOP.has(w) && !STOP2.has(w));
     let tokens: string[] = [];
     const nameScore = (n: unknown) => { const v = norm(String(n ?? "")); return tokens.filter((t) => v.includes(t)).length; };
@@ -204,7 +204,7 @@ ${JSON.stringify(facts).slice(0, 30000)}`;
     }
     const j = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
     const text = (j.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("").trim();
-    return { text: text || "لم أستطع تكوين إجاب��، أعد صياغة السؤال." };
+    return { text: text || "لم أستطع تكوين إجابة، أعد صياغة السؤال." };
   });
 
 /** Caller-sent history is never trusted as model output: earlier turns travel as quoted context inside one user turn,

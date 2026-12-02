@@ -106,7 +106,7 @@ async def main():
         check("no page errors (principal)", not errs); await c.close()
         # 11. branch isolation on phone: other-branch principal refused
         c, p, errs = await ctx(b, "prB", 390, 844, f"/app/supervision?tab=records&id={F2['r2']}"); await p.wait_for_timeout(3000)
-        check("other-branch principal refused (phone)", await p.get_by_text("لا ��ملك صلاحية عرضه").count() > 0); await c.close()
+        check("other-branch principal refused (phone)", await p.get_by_text("لا تملك صلاحية عرضه").count() > 0); await c.close()
         # 12. owner ends the supervisor's assignment; supervisor loses access at once
         c, p, errs = await ctx(b, "owner", path="/app/supervision?tab=assign")
         card = p.locator("li, article, div.rounded-2xl").filter(has_text="أ. سلمى المشرفة").filter(has=p.get_by_role("button", name="إنهاء")).last

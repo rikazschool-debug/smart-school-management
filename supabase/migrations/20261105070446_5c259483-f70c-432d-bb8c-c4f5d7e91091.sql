@@ -345,7 +345,7 @@ end $$;
 create or replace function public.hr_att_holiday_save(_org uuid, _school uuid, _date date, _name text) returns uuid language plpgsql security definer set search_path=public as $$
 declare nid uuid; e uuid;
 begin
-  if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
+  if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير م��رح'; end if;
   if _date is null or nullif(btrim(coalesce(_name,'')),'') is null then raise exception 'التاريخ والاسم مطلوبان'; end if;
   if _school is not null and school_org(_school) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   if exists(select 1 from schools s where s.org_id=_org and (_school is null or s.id=_school) and _hr_at_closed(s.id,_date)) then raise exception 'اليوم مغلق؛ أعد فتحه أولًا'; end if;

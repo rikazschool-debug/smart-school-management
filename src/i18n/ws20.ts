@@ -337,7 +337,7 @@ const ar: Dict = {
   "au.page.158": "نهاية الفترة",
   "au.page.159": "الحد الأقصى لإشعارات الأتمتة لكل مستخدم يوميًا",
   "au.page.160": "الحد اليومي لإشعارات الأتمتة لولي الأمر",
-  "au.page.161": "أيام تأجيل ما يتجاوز الحد قبل إلغائه",
+  "au.page.161": "أيام تأجيل ما يتجاوز الحد قبل إ��غا��ه",
   "au.page.162": "عند تعارض قاعدتين على السجل والشخص نفسيهما تُرسل الأعلى أولوية فقط",
   "au.page.163": "ما يتجاوز الحد لا يُسقط: يؤجل إلى 7:00 صباح اليوم التالي ويُعاد التحقق من شرطه، ثم يُلغى بسبب موثق بعد مهلة التأجيل. التصعيد لا يخضع للحد.",
   "au.page.164": "أيام العمل (للقواعد التي تعمل في أيام العمل فقط)",
@@ -779,7 +779,7 @@ const ar: Dict = {
   "au.d_meta.18": "تحديث حقل",
   "au.d_meta.19": "يغيّر حقلًا مسموحًا فقط (مثل رفع الأولوية)",
   "au.d_meta.20": "انتظار حتى شرط",
-  "au.d_meta.21": "ينتظر تحقق شرط أو قرار اعتماد، مع مهلة قصوى ومسار عند انتهائها",
+  "au.d_meta.21": "ي��تظر تحقق شرط أو قرار اعتماد، مع مهلة قصوى ومسار عند انتهائها",
   "au.d_meta.22": "انتظار",
   "au.d_meta.23": "يؤجل بقية المسار ثم يعيد التحقق من السجل",
   "au.d_meta.24": "فروع متوازية",
@@ -2322,7 +2322,7 @@ const en: Dict = {
   "بيانات الدخول غير صحيحة.": "The login details are incorrect.",
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts; wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "The email address has not been confirmed yet.",
-  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
+  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شي��. م�� كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
   "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
 };
 

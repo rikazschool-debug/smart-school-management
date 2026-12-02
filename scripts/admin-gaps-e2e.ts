@@ -50,7 +50,7 @@ try {
     { school_id: S, roster_id: ro.id, post_id: po.id, date: tomorrow, start_time: "06:45", end_time: "07:15", user_id: t2.id, status: "cancelled" }]);
   const r1 = await admin.rpc("adm_daily_reminders", { _only: [S] });
   const r2 = await admin.rpc("adm_daily_reminders", { _only: [S] });
-  const t1Task = await notes(t1.id, "تكليف مستحق غدًا"), t2Task = await notes(t2.id, "تكليف مستحق غدً��");
+  const t1Task = await notes(t1.id, "تكليف مستحق غدًا"), t2Task = await notes(t2.id, "تكليف مستحق غدًا");
   const t1Meet = await notes(t1.id, "اجتماع غدًا"), t2Meet = await notes(t2.id, "اجتماع غدًا"), t3Meet = await notes(t3.id, "اجتماع غدًا");
   const t1Duty = await notes(t1.id, "مناوبة غدًا"), t2Duty = await notes(t2.id, "مناوبة غدًا");
   check("RM1 reminder run twice: due task, meeting and duty reminded once each", !r1.error && t1Task.length === 1 && t1Meet.length === 1 && t1Duty.length === 1, [r1.error, t1Task.length, t1Meet.length, t1Duty.length]);

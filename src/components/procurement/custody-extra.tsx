@@ -21,7 +21,7 @@ const show = (k: string, v: unknown) => v == null || v === "" ? tl("غير مح�
 /** «نوع العهدة» select (required for new custodies; old ones keep «غير محدد» until someone sets it). */
 export function CustodyTypeSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return <Field label={tl("نوع العهدة")}><select aria-label={tl("نوع العهدة")} className="h-10 w-full rounded-md border bg-background px-3 text-sm" value={value} onChange={(e) => onChange(e.target.value)}>
-    <option value="">{tl("— اختر —")}</option><option value="sustainable">{tl("مستدامة")}</option><option value="exceptional">{tl("استثنائ��ة")}</option></select></Field>;
+    <option value="">{tl("— اختر —")}</option><option value="sustainable">{tl("مستدامة")}</option><option value="exceptional">{tl("استثنائية")}</option></select></Field>;
 }
 
 /** Saves type/supplier right after the custody row exists (draft, by its creator — or an editor later). */

@@ -46,7 +46,7 @@ try {
   const dev = (await owner.c.rpc("hr_att_device_save", { _org: org, _school: A, _name: "بوابة أ" })).data as { id: string; secret: string };
   const SN = "CQZ7" + String(run).slice(-8);
   check("non-HR user cannot configure device", has(await plain.c.rpc("hr_att_device_config", { _id: dev.id, _school: A, _serial: SN }), "غير مصرح"));
-  check("serial format validated", has(await owner.c.rpc("hr_att_device_config", { _id: dev.id, _school: A, _serial: "ab-1" }), "الرقم التسلسلي"));
+  check("serial format validated", has(await owner.c.rpc("hr_att_device_config", { _id: dev.id, _school: A, _serial: "ab-1" }), "الرقم التسلسل��"));
   // before serial is set, the bridge path is refused
   const old = dev.secret;
   const rot = (await owner.c.rpc("hr_att_device_rotate", { _id: dev.id })).data as { secret: string };

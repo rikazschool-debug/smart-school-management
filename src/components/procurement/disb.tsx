@@ -62,7 +62,7 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
               <Field label={f2!}><Input aria-label={`${f2} ${i + 1}`} dir="ltr" value={l.ref_no} onChange={(e) => up(i, "ref_no", e.target.value)} /></Field>
               <Field label={tl("المبلغ")}><Input aria-label={`${tl("المبلغ")} ${i + 1}`} inputMode="decimal" dir="ltr" value={l.amount} onChange={(e) => up(i, "amount", e.target.value)} /></Field>
               <Field label={tl("الوصف")}><Input aria-label={`${tl("الوصف")} ${i + 1}`} value={l.description} onChange={(e) => up(i, "description", e.target.value)} /></Field>
-              <Field label={tl("تاريخ الا��تحقاق")}><Input aria-label={`${tl("تاريخ الاستحقاق")} ${i + 1}`} type="date" value={l.due_date} onChange={(e) => up(i, "due_date", e.target.value)} /></Field>
+              <Field label={tl("تاريخ الاستحقاق")}><Input aria-label={`${tl("تاريخ الاستحقاق")} ${i + 1}`} type="date" value={l.due_date} onChange={(e) => up(i, "due_date", e.target.value)} /></Field>
             </div>
             {lines.length > 1 && <Button size="sm" variant="ghost" className="mt-2 text-destructive" onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}><Trash2 className="size-4" />{tl("إزالة البند")}</Button>}
           </fieldset>

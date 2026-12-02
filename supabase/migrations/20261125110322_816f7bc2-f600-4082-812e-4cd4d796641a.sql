@@ -37,7 +37,7 @@ left join (values
   ('admin_forms', '["admin_forms"]'::jsonb, 'مسودات النماذج والمؤرشفة والمستلم الداخلي'),
   ('admin_requests', '["admin_requests"]', 'إجابات الطلبات والمرفقات وملاحظات المعالجة والمسودات'),
   ('duty_setup', '["duty_posts"]', 'إعدادات الاستثناء والتوزيع الآلي'),
-  ('duty_rosters', '["duty_rosters","duty_assignments"]', 'المسودات وتقرير التوزيع وأسباب الإلغاء وملاحظات التنفيذ والمناوبات السريعة'),
+  ('duty_rosters', '["duty_rosters","duty_assignments"]', 'المسودات وتقرير التوزيع وأسباب الإلغاء وملا��ظا�� التنفيذ والمناوبات السريعة'),
   ('schedule_rooms', '["schedule_rooms"]', null),
   ('bt_classroom', '["classrooms"]', 'المنشورات والمواد والمحادثات والتفاعلات'),
   ('student_guidance', '["guidance_programs"]', 'ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية'),

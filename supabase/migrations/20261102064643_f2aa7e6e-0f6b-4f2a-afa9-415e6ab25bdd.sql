@@ -307,7 +307,7 @@ begin
     if not exists(select 1 from public._gb_roster(_gb) x where x.student_id=(r->>'student_id')::uuid) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
     st := coalesce(r->>'status','score'); sc := nullif(r->>'score','')::numeric;
     if st not in ('missing','score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;
-    if st='score' and (sc is null or sc < 0 or sc > it.max_score) then raise exception 'الدرجة في بند «%» يجب أن تكون بين 0 و%', it.name, it.max_score; end if;
+    if st='score' and (sc is null or sc < 0 or sc > it.max_score) then raise exception 'الدرجة في بند «%�� يجب أن تكون بين 0 و%', it.name, it.max_score; end if;
     if st='exempt' and pl.exempt_policy='not_allowed' then raise exception 'سياسة الخطة لا تسمح بالإعفاء'; end if;
     if st <> 'score' then sc := null; end if;
     insert into gradebook_entries(gradebook_id, student_id, item_id, status, score, source, entered_by, entered_at)
@@ -466,7 +466,7 @@ begin
       'old', jsonb_build_object('status', c.old_status, 'score', c.old_score), 'new', jsonb_build_object('status', c.new_status, 'score', c.new_score), 'reason', c.reason));
     if g.status='published' then perform public._gb_snapshot(g.id, c.student_id, 'تحديث بعد تصحيح معتمد'); end if;
   else perform public._gb_log(g.id, 'correction_rejected', jsonb_build_object('correction', _id)); end if;
-  perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'اعتُمد طلب التصحيح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
+  perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'ا��تُ��د طلب التصحيح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
 end $$;
 
 -- ---------- overview / reports (scoped) ----------

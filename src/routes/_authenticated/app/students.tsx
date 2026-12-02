@@ -32,7 +32,7 @@ import { useT, t } from "@/i18n";
 import { tw } from "@/i18n/ws28";
 import { useWorkspaceYear } from "@/lib/workspace-year";
 
-export const Route = createFileRoute("/_authenticated/app/students")({ component: Page, head: () => ({ meta: [{ title: "الطلاب والتسكين — ركاز" }, { name: "description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:title", content: "الطلاب والتسكين — ركاز" }, { property: "og:description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
+export const Route = createFileRoute("/_authenticated/app/students")({ component: Page, head: () => ({ meta: [{ title: "الطلاب والتسكين — ركاز" }, { name: "description", content: "سجلات الطلاب وتسكينهم في الش��ب حسب الصلاحيات." }, { property: "og:title", content: "الطلاب والتسكين — ركاز" }, { property: "og:description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
 
 const STATUS = [
   { value: "active", get label() { return t("w28.2176"); } },
@@ -128,7 +128,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
               </div>
             </div>) },
           { label: t("w28.2188"), text: (r) => r["national_id"] ?? "", render: (r) => (
-            <div className="space-y-0.5 whitespace-nowrap text-xs" dir="ltr"><div className="font-medium text-foreground">{r["national_id"] ?? "—"}</div><div className="text-muted-foreground">{r["csmart_no"] ? `C‑Smart ${r["csmart_no"]}` : "C‑Smart ��"}</div></div>) },
+            <div className="space-y-0.5 whitespace-nowrap text-xs" dir="ltr"><div className="font-medium text-foreground">{r["national_id"] ?? "—"}</div><div className="text-muted-foreground">{r["csmart_no"] ? `C‑Smart ${r["csmart_no"]}` : "C‑Smart —"}</div></div>) },
           { label: t("w28.1205"), exportOnly: true, text: (r) => r["csmart_no"] ?? "", render: () => null },
           { label: t("w28.1655"), text: (r) => { const e = placement(r); return e ? `${e["sections"]?.grades?.name} / ${e["sections"]?.name}` : t("w28.509"); }, render: (r) => {
             const e = placement(r);

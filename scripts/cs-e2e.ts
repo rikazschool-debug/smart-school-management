@@ -87,7 +87,7 @@ async function main() {
   await sa.c.rpc("send_message", { _conv: conv2, _body: "رسالة ثانية", _client_id: crypto.randomUUID(), _reply_to: null, _files: [] });
   ok("19 no loop / no reply to the auto message, no second welcome", (((await sa.c.rpc("conv_messages", { _conv: conv2, _before: null, _limit: 50 })).data ?? []) as any[]).filter((m) => m.kind === "auto").length === 1);
   // off hours: rule with empty working days = always off hours, cooldown
-  const ruleO = await owner.c.rpc("cs_rule_save", { _org: org, _id: null, _kind: "off_hours", _name: "خارج الدوام", _body: "نر�� في وقت الدوام", _schools: [S], _roles: [], _priority: 20, _cooldown: 12, _hours: { days: [], start: "07:00", end: "14:00" }, _label: "", _active: true });
+  const ruleO = await owner.c.rpc("cs_rule_save", { _org: org, _id: null, _kind: "off_hours", _name: "خارج الدوام", _body: "نرد في وقت الدوام", _schools: [S], _roles: [], _priority: 20, _cooldown: 12, _hours: { days: [], start: "07:00", end: "14:00" }, _label: "", _active: true });
   ok("20 off-hours rule saved", !ruleO.error, ruleO.error?.message);
   await sa.c.rpc("send_message", { _conv: conv2, _body: "مساءً", _client_id: crypto.randomUUID(), _reply_to: null, _files: [] });
   await sa.c.rpc("send_message", { _conv: conv2, _body: "مساءً 2", _client_id: crypto.randomUUID(), _reply_to: null, _files: [] });

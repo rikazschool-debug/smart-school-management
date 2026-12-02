@@ -267,7 +267,7 @@ create function public.conv_messages(_conv uuid, _before bigint default null, _l
  language sql stable security definer set search_path to 'public' as $$
   select x.id, x.seq,
     case when v.ok and x.auto_rule_id is null then x.sender_id end,
-    case when x.auto_rule_id is not null then coalesce(ar.sender_label,'رد آلي') when x.sender_id=auth.uid() then 'أنت' when v.ok then coalesce(p.full_name,'مستخدم') else _cg_generic_label2(_conv, x.sender_id) end,
+    case when x.auto_rule_id is not null then coalesce(ar.sender_label,'رد آلي') when x.sender_id=auth.uid() then 'أنت' when v.ok then coalesce(p.full_name,'مست��دم') else _cg_generic_label2(_conv, x.sender_id) end,
     case when x.auto_rule_id is null and v.ok and x.sender_id<>auth.uid() then (select _cg_label(m.reasons) from conversation_members m where m.conversation_id=_conv and m.user_id=x.sender_id order by m.left_at nulls first limit 1) end,
     not v.ok, x.sender_id=auth.uid() and x.auto_rule_id is null, x.body, x.reply_to, x.created_at, x.edited_at, x.deleted_at, x.pinned_at,
     coalesce((select jsonb_agg(jsonb_build_object('id',f.id,'name',case when v.ok then f.name else 'مرفق' || coalesce(substring(f.name from '\.[A-Za-z0-9]{1,6}$'),'') end,'size_bytes',f.size_bytes,'storage_path',f.storage_path,'mime',f.mime_type,'duration',f.duration_sec) order by f.created_at)

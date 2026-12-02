@@ -681,7 +681,7 @@ end $$;
 create or replace function public.evt_form_copy(_item uuid, _from uuid) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
 declare src jsonb; f evt_forms; begin
-  if not _evt_ok(_item, 'forms') or not _evt_ok(_from, 'view') then raise exception 'ليست لديك صلاحية' using errcode='42501'; end if;
+  if not _evt_ok(_item, 'forms') or not _evt_ok(_from, 'view') then raise exception 'ليست لديك ص��احية' using errcode='42501'; end if;
   if (select org_id from evt_items where id=_item) <> (select org_id from evt_items where id=_from) then raise exception 'النسخ داخل المؤسسة نفسها فقط'; end if;
   select coalesce((select v.fields from evt_form_versions v where v.form_id=x.id and v.version=x.version), x.draft) into src from evt_forms x where x.item_id=_from;
   if src is null then raise exception 'لا يوجد نموذج محفوظ في المصدر'; end if;
