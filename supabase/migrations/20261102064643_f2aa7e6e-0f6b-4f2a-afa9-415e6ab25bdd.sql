@@ -355,7 +355,7 @@ begin
   for u in select m.user_id from memberships m where m.school_id=g.school_id and m.is_active and (
       (m.role='dept_head' and public._gb_has_dept(g.course_id) and exists(select 1 from courses c join subjects s on s.id=c.subject_id join teachers t on t.department_id=s.department_id and t.user_id=m.user_id where c.id=g.course_id))
       or (m.role in ('principal','vice_principal') and not public._gb_has_dept(g.course_id))) loop
-    perform public._notify(u, g.school_id, 'grades', 'سجل درجات بانتظ��ر المراجعة', public._gb_course_label(g.course_id), '/app/grades?gb=' || _gb, 'gb-sub-' || _gb || '-' || extract(epoch from now())::bigint);
+    perform public._notify(u, g.school_id, 'grades', 'سجل درجات بانتظار المراجعة', public._gb_course_label(g.course_id), '/app/grades?gb=' || _gb, 'gb-sub-' || _gb || '-' || extract(epoch from now())::bigint);
   end loop;
 end $$;
 create or replace function public._gb_notify_teacher(_gb uuid, _title text, _body text) returns void language sql security definer set search_path=public as $$

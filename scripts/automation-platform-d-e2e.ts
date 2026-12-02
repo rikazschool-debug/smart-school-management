@@ -106,7 +106,7 @@ try {
   must(await owner.c.rpc("sf_price_due_save", { _price: P, _due1: day(-10), _due2: day(40) }), "due");
   const F: Record<string, string> = {};
   for (const k of ["X", "Y", "Z"]) {
-    F[k] = must(await owner.c.from("students").insert({ school_id: S, full_name: `طالب ${k} ${run}`, status: "active" }).select("id").single(), "stu")!.id;
+    F[k] = must(await owner.c.from("students").insert({ school_id: S, full_name: `طال�� ${k} ${run}`, status: "active" }).select("id").single(), "stu")!.id;
     must(await admin.from("enrollments").insert({ school_id: S, student_id: F[k], section_id: sec, year_id: Y, status: "ended" }), "enr");
     must(await admin.from("enrollments").insert({ school_id: S, student_id: F[k], section_id: sec2, year_id: Y, status: "active" }), "enr2");
     must(await owner.c.rpc("sf_create_tuition", { _student: F[k], _year: Y }), "tuition");

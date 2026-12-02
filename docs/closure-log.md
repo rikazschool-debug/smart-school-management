@@ -870,7 +870,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الاستيراد: عمود الاسم المعروض (معلمون/طلاب/أولياء أمور) والتصنيف + الاسم المعروض (الموارد البشرية) في القوالب والمعاينة وتقرير النتائج؛ اختبارات الوحدة 28/28؛ لم يُجرَّب رفع ملف في المتصفح.
 
 ## 2026-11-08 — الإيقاف الجماعي
-- pp_bulk: account_off/on = هذه المدرسة وهذه الصفة فقط؛ org_login_off/on = كل عضويات الشخص في المؤسسة (الإعادة تفتح فقط ما أوقفه هذا الإجراء عبر access_audit). pp_access_preview يعرض الأثر في نافذة التأكيد. my_access_paused يعرض «وصولك موقوف حاليًا». الأدلة: people2-e2e 55/55، people-journey 23/23، people-suspend-journey 7/7.
+- pp_bulk: account_off/on = هذه المدرسة وهذه الصفة فقط؛ org_login_off/on = كل عضويات الشخص في المؤسسة (الإعادة تفتح فقط ما أوقفه هذا ال��جراء عبر access_audit). pp_access_preview يعرض الأثر في نافذة التأكيد. my_access_paused يعرض «وصولك موقوف حاليًا». الأدلة: people2-e2e 55/55، people-journey 23/23، people-suspend-journey 7/7.
 
 ## 2026-11-08 — مكتب الدعم لدى مالك المنصة + محادثة ولي الأمر
 - كل التذاكر لمالك المنصة فقط؛ المدير/مالك المجموعة لا يريان تذاكر غيرهم. support-platform-e2e 10/10.
@@ -971,7 +971,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Read checks: conversations/messages/templates/channels OK; webhooks read 403 (needs webhooks:read or api scope); attachment download OK via documented GET /api/ext/v3/conversations/messages/file/{message_id} (JPEG 58 KB).
 - Built wa_* inbox, webhook storage, «واتساب» tab (platform admins). scripts/wa-inbox-e2e.ts 11/11. Live send test pending user (one text + one file to the agreed number).
 
-## Nov 11 2026 �� WhatsApp assignment from WATI
+## Nov 11 2026 — WhatsApp assignment from WATI
 - Codes from WATI conversations/query linked by the owner (staff code → login, team code → branch); perms wa_inbox.mine / wa_inbox.branch; unlinked = owner only; server checks on list/messages/media/reply + fresh sync before send. scripts/wa-assign-e2e.ts 17/17 (two branches, real WATI sync, simulated move then real re-sync).
 
 ## 2026-11-11 — WhatsApp «تحويل المحادثة»
@@ -1438,7 +1438,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 28 نوفمبر 2026 — تسريع قراءة جدول الطلاب (الاختبار فقط)
 - قاعدة «student read» صارت تحسب مرة واحدة لكل طلب: `_student_read_schools()` (staff_view أو مالك المدرسة) و`_student_read_ids()` (معلم بإسناد ساري، ولي أمر موثّق متابع، الطالب نفسه، مشرف). الشروط منقولة حرفيًا من `can_view_student` و`is_supervised_student`؛ لم يتغير من يرى ماذا.
 - الدليل: rls-e2e 96/96، people-e2e 30/30، scope-e2e 37/37، family-readonly-e2e لم تعد تنتهي مهلتها (29/30؛ الفحص المتبقي تعديل ولي الأمر من المالك، لا علاقة له بقراءة الطلاب، لم يُحقق فيه). صفحات الطلاب والمعلمين والحضور والمالية فتحت بلا أخطاء على الكمبيوتر والجوال.
-- المدقق نبّه أن المستخدم المسجل يستطيع استدعاء الدالتين؛ ذلك لازم لتقييم القاعدة، وتعيدان فقط ما يراه المستخدم أصلًا.
+- المدقق نبّه أن المستخدم المسجل يستطيع استدعاء الدالتين؛ ذلك لازم لتقييم القاعدة، وتعيدان فقط ما يراه ال��ست��دم أصلًا.
 
 ## 28 نوفمبر 2026 — تسريع قراءة تسعة جداول مرتبطة بالطلاب (الاختبار فقط)
 - الجداول: الحضور اليومي، حركة البوابة، التسجيل، روابط أولياء الأمور، أولياء الأمور، المفوَّضون بالاستلام، طلبات الاستلام، طلبات الأسرة، درجات حضور الحصة.
@@ -1475,7 +1475,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-30 — إغلاق المرحلة 9 للأتمتة (قاعدة الاختبار rikaz2027 فقط)
 - القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
-- إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
+- إصلاح: publish_timetable يعيد ف��ص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
 - غير متحقق: supervision3-e2e (حساباته الاصطناعية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.
 
@@ -1507,7 +1507,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-01 — موجز 579
 اختبار فقط: حماية الكتابة 14/14، انتقال الأعوام 27/27، النقل 11/11، المالية بعد النقل 9/9، الترقية 12/12، RLS 96/96، sf-years 14/14. المتصفح أثبت 600/3600 ثم 1000/4000 وExcel؛ رحلة الفصل بعد النقل ورحلة المحاسب لم تغلقا. التقرير المفصل docs/workspace-579-results.md؛ لا قبول كامل ولا نشر.
-- Dec 1 2026: fee setup moved to ��إدارة الأعوام الدراسية ← الرسوم والخصومات»; academic page shows it read-only. No schema change (server guard sf_setup 'setup' unchanged).
+- Dec 1 2026: fee setup moved to «إدارة الأعوام الدراسية ← الرسوم والخصومات»; academic page shows it read-only. No schema change (server guard sf_setup 'setup' unchanged).
 
 ## 2026-12-01 — تعديل وإزالة المراحل والصفوف، وربط المقررات بالتهيئة
 اختبار فقط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغى بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.
@@ -1536,7 +1536,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-01 — فحص خطأ الهاتف بعد إعادة النسخ
 - TS2686 غير معاد إنتاجه: ملف use-mobile يستورد الدوال مباشرة؛ فحص الملف منفردًا بلا تشخيصات واختباره نجح 1/1.
-- سجل البناء كشف TS2367 في الحالات: تصحيح سلسلة تبويب «الإحالات والتواصل» التالفة لتطابق مفتاح التبويب الحالي، دون تغيير وصول أو بيانات.
+- سجل البناء كشف TS2367 في الحالات: تصحيح سلسلة تبويب «��لإحالات والتواصل» التالفة لتطابق مفتاح التبويب الحالي، دون تغيير وصول أو بيانات.
 
 ## 2026-12-02 — مراجعة تحديث الإنتاج المتراكم
 - جُمّدت المراجعة عند main 9bcfce889db04a18dbd68fad3eed121012215daa مقابل إنتاج c8d700505f4a999d9618b9e3beb75e8b2ee5349e؛ لا إدخال تلقائي لتعديلات لاحقة.

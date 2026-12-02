@@ -166,7 +166,7 @@ CREATE FUNCTION public.edu_ack(_id uuid,_rev integer) RETURNS void LANGUAGE plpg
 DECLARE r edu_records; BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
  IF r.id IS NULL OR NOT _edu_read(r) OR r.kind<>'student_plan' OR NOT r.shared OR NOT is_guardian_of(r.student_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدلت الخطة؛ أعد الاطلاع'; END IF;
+ IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدلت الخط��؛ أعد الاطلاع'; END IF;
  INSERT INTO edu_acks(record_id,user_id,rev) VALUES(_id,auth.uid(),r.rev) ON CONFLICT DO NOTHING;
 END $$;
 CREATE FUNCTION public.edu_pool(_school uuid,_kind text,_q text DEFAULT '') RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$

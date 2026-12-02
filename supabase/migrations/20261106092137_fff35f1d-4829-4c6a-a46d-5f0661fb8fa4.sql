@@ -390,7 +390,7 @@ begin
         'رصيد سلفة افتتاحي — '||b.title||' ('||b.source_ref||')',false,'approved',b.prepared_by,auth.uid(),now(),'اعتماد رصيد افتتاحي','paid','opening:'||b.id,auth.uid(),now())
       returning id into aid;
       insert into hr_advance_moves(org_id,advance_id,employee_id,kind,amount,key,reason,created_by)
-      values(b.org_id,aid,(r->>'employee_id')::uuid,'opening',(r->>'remaining')::numeric,'open:'||b.id||':'||(r->>'employee_id'),'رصيد افتتاحي متبقٍ من '||b.source_ref,auth.uid());
+      values(b.org_id,aid,(r->>'employee_id')::uuid,'opening',(r->>'remaining')::numeric,'open:'||b.id||':'||(r->>'employee_id'),'رصيد افتتاحي ��تب��ٍ من '||b.source_ref,auth.uid());
     end if;
     n := n + 1;
   end loop;

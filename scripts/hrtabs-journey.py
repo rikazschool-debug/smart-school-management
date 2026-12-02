@@ -47,7 +47,7 @@ async def main():
         await p.screenshot(path=SH + "tabs1.png")
         # 2 docs
         await tab(p, 1)
-        check("ID type list", (await opts(p, "#hr-id_type"))[1:] == ["هو��ة وطنية", "هوية مقيم", "هوية خليجية", "رقم حدود", "لا يوجد"])
+        check("ID type list", (await opts(p, "#hr-id_type"))[1:] == ["هوية وطنية", "هوية مقيم", "هوية خليجية", "رقم حدود", "لا يوجد"])
         check("licence fields frozen until ticked", await p.locator("#hp-licence_type").is_disabled() and await p.locator("#hp-licence_expiry").is_disabled())
         await p.check("#hp-has_licence"); await p.wait_for_timeout(200)
         check("licence fields open when ticked", await p.locator("#hp-licence_type").is_enabled())

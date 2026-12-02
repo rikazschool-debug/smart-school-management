@@ -28,7 +28,7 @@ async def main():
                 await card.get_by_role("button", name="تسجيل التنفيذ").click(); await answer(o, "ما الذي تحقق", "انتظم 18 طالبًا في تسليم الواجبات"); await answer(o, "عدد المستفيدين", "18")
                 await expect(card.get_by_text("المستفيدون: 18")).to_be_visible(timeout=20000); check(f"{tag}: program execution recorded with outcome", True)
                 if tag == "desk": await o.screenshot(path=SH + "programs_desk.png")
-                await o.get_by_role("button", name="��طط التدخل", exact=True).click(); await expect(o.get_by_text("سارة المحالة").first).to_be_visible(timeout=20000)
+                await o.get_by_role("button", name="خطط التدخل", exact=True).click(); await expect(o.get_by_text("سارة المحالة").first).to_be_visible(timeout=20000)
                 await expect(o.get_by_text("تحقق المؤشر").first).to_be_visible(); check(f"{tag}: consolidated plans show goal progress", True)
                 await o.get_by_role("button", name="التقارير", exact=True).click(); await expect(o.get_by_role("heading", name="الحالات", exact=False).first).to_be_visible(timeout=20000)
                 async with o.expect_download() as dl: await o.get_by_role("button", name="Excel").first.click()

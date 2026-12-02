@@ -163,7 +163,7 @@ try {
   const advs = (await admin.from("hr_advances").select("employee_id, amount, installments, payment_status, status").eq("org_id", org)).data!;
   check("2 approved, disbursed opening advances (4 and 6 installments)", advs.length === 2 && advs.every((a: any) => a.status === "approved" && a.payment_status === "paid") && advs.map((a: any) => a.installments).sort().join() === "4,6", advs);
   const r28 = (await hr.c.rpc("hr_report", { _org: org, _key: "R28", _f: {}, _mode: "view" })).data as any;
-  const row101 = r28.rows.find((x: any[]) => x[0] === "موظف الاستئذان");
+  const row101 = r28.rows.find((x: any[]) => x[0] === "موظف الا��تئذان");
   check("R28 opening row: paid 2000, remaining 4000", Number(row101[6]) === 2000 && Number(row101[7]) === 4000, row101);
   check("R28 totals: amount 9000, paid 2000, remaining 7000 = source", Number(r28.totals.amount) === 9000 && Number(r28.totals.paid) === 2000 && Number(r28.totals.remaining) === 7000, r28.totals);
   check("advance re-import skipped", ((await hr.c.rpc("hr_open_preview", { _org: org, _kind: "advance", _rows: advRows.slice(0, 2) })).data as any).duplicates === 2);

@@ -290,7 +290,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع حقل غير معروف'; end if;
     if coalesce(fid,'') !~ '^[a-z0-9_]{1,40}$' then raise exception 'معرّف حقل غير صالح'; end if;
     if fid = any(ids) then raise exception 'معرّف الحقل «%» مكرر', fid; end if;
-    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز لبيانات النظام', fid; end if;
+    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز ��بيانات النظام', fid; end if;
     ids := ids || fid;
     lbl := _evt_clean(e->>'label', 200, 'اسم الحقل');
     if lbl is null then raise exception 'كل بند يحتاج اسمًا'; end if;
@@ -672,7 +672,7 @@ declare f evt_forms; clean jsonb; begin
     if coalesce(_rev,0) <> 0 then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
     insert into evt_forms(item_id, draft, updated_by) values (_item, clean, auth.uid()) returning * into f;
   else
-    if f.draft_rev <> _rev then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
+    if f.draft_rev <> _rev then raise exception 'تغيّر ال��موذج من شخص آخر؛ حدّث الصفحة'; end if;
     update evt_forms set draft=clean, draft_rev=draft_rev+1, updated_by=auth.uid(), updated_at=now() where id=f.id returning * into f;
   end if;
   return jsonb_build_object('draft_rev', f.draft_rev, 'draft', f.draft);

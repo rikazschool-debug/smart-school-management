@@ -221,7 +221,7 @@ try {
   const e1 = await emp("1", cT.id), e2 = await emp("2", cA.id), e3 = await emp("3", cT.id);
   let cn = 0; const ctr = (e: string, end: number) => ins("hr_contracts", { org_id: org, employee_id: e, school_id: S1, contract_no: `C-${run}-${++cn}`, status: "active", start_date: day(-300), end_date: day(end) });
   await ctr(e1, 50); await ctr(e2, 40); await ctr(e3, 90);
-  const dtN = await ins("hr_doc_types", { org_id: org, name: "ج��از السفر" }), dtC = await ins("hr_doc_types", { org_id: org, name: "تقرير طبي سري", confidential: true });
+  const dtN = await ins("hr_doc_types", { org_id: org, name: "جواز السفر" }), dtC = await ins("hr_doc_types", { org_id: org, name: "تقرير طبي سري", confidential: true });
   for (const [t, e] of [[dtN.id, e1], [dtC.id, e2]] as any[]) { const d = await ins("hr_documents", { org_id: org, employee_id: e, type_id: t }); await ins("hr_document_versions", { document_id: d.id, version: 1, status: "accepted", uploaded_by: owner.id, expires_on: day(15) }); await admin.from("hr_documents").update({ accepted_version: 1 }).eq("id", d.id); }
   const h1: any = must(await q(owner.c, { _event: HR, _params: { record: "contract" }, _where: { all: [{ var: "category", op: "in", value: [cT.id] }, { var: "days_left", op: "between", value: [0, 60] }] } }), "hr1");
   check("contracts of one job category ending within 60 days: 1", h1.matched === 1 && h1.items[0].fields.employee === e1 && h1.items[0].fields.category_name === "معلمون", h1.items);
