@@ -322,7 +322,7 @@ begin
   end if;
   page := case when _q ? 'page' then _api_int(_q->>'page') else 1 end;
   per := case when _q ? 'per_page' then _api_int(_q->>'per_page') else 25 end;
-  if page is null or page < 1 or page > 100000 then return _api_err(400, 'bad_parameter', 'page: رقم صفحة صحيح'); end if;
+  if page is null or page < 1 or page > 100000 then return _api_err(400, 'bad_parameter', 'page: رقم ص��حة صحيح'); end if;
   if per is null or per < 1 or per > 100 then return _api_err(400, 'bad_parameter', 'per_page: من 1 إلى 100'); end if;
   if _q ? 'sort' then
     srt := _q->>'sort';

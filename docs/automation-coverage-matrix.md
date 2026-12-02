@@ -1,6 +1,6 @@
 # مصفوفة تغطية الأتمتة — الحالة الفعلية حتى المرحلة E
 
-مو��ّدة من سجلات الاختبار في 2026-11-27 عبر `scripts/automation-expansion-matrix.ts` (قراءة فقط). لا تُحرَّر يدويًا.
+مولّدة من سجلات الاختبار في 2026-11-27 عبر `scripts/automation-expansion-matrix.ts` (قراءة فقط). لا تُحرَّر يدويًا.
 
 هذا الملف يصف الحالة الفعلية المسجلة، وليس اقتراح المرحلة A. «مختَبَر» تخص مصدر البيانات؛ لا تعني جاهزية كل إجراء أو قناة، ولا اكتمال المرحلة E. راجع تقرير المرحلة E للفجوات والأدلة.
 
@@ -89,7 +89,7 @@
 | إدارة المدارس | مؤشرات المجموعة | `org_summary` | مغطى بمصدر قائم | au_query (aggregates) | المؤشرات تُحسب بخطوة الاستعلام والتجميع |
 | المالية والمحاسبة | ملخص حسابات الطلاب لكل مدرسة | `fin_summary` | مغطى بمصدر قائم | ds.student_accounts | ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام |
 | المالية والمحاسبة | الخصومات المعتمدة | `discounts` | منفّذ ومختَبَر | ds.api.discounts | _api_rows_all:discounts |
-| المالية والمحاسبة | طلبات المشتريات والعهد | `procurement_requests` | منفّذ ومختَبَر | ds.api.procurement_requests | _api_rows_all:procurement_requests |
+| الم��لي�� والمحاسبة | طلبات المشتريات والعهد | `procurement_requests` | منفّذ ومختَبَر | ds.api.procurement_requests | _api_rows_all:procurement_requests |
 | إدارة المدارس | وثائق المجموعة وتواريخ انتهائها | `org_documents` | مغطى بمصدر قائم | ds.org_docs | مرتبط عبر «وثائق المجموعة والمدارس» |
 | المالية والمحاسبة | فواتير المصروفات | `procurement_expenses` | منفّذ ومختَبَر | ds.api.procurement_expenses | _api_rows_all:procurement_expenses |
 | المالية والمحاسبة | العهد المالية | `custodies` | منفّذ ومختَبَر | ds.api.custodies | _api_rows_all:custodies |

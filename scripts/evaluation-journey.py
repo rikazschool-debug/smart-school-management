@@ -95,7 +95,7 @@ async def main():
         sec = o.locator("section").filter(has_text="تقييم ولي الأمر للمعلم")
         await sec.get_by_role("button").first.click(); await o.wait_for_timeout(800)
         await o.get_by_role("button", name="حذف").last.click()
-        await o.get_by_role("button", name="معاي��ة").click(); await o.wait_for_timeout(400)
+        await o.get_by_role("button", name="معاينة").click(); await o.wait_for_timeout(400)
         check("16 preview shows 9 questions after deleting one", await o.get_by_role("radiogroup").count() == 9)
         await o.get_by_role("button", name="رجوع للتحرير").click()
         await o.get_by_role("button", name="نشر إصدار جديد").click(); await confirm(o); await o.wait_for_timeout(2000)

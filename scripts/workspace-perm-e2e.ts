@@ -52,7 +52,7 @@ try {
     { section: "admin_forms", action: "view", scope: "branch" },
     { section: "bt_schedule", action: "view", scope: "branch" },
   ];
-  const role = must(await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "مفوّض أقسام التجربة", _description: "صلاحيات مستقلة", _grants: grants, _reason: "تجر��ة" }));
+  const role = must(await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "مفوّض أقسام التجربة", _description: "صلاحيات مستقلة", _grants: grants, _reason: "تجربة" }));
   must(await owner.c.rpc("perm_assign", { _org: org, _user: delegate.id, _role: role, _assign: true, _school_ids: [a], _limit: null, _reason: "تجربة" }));
   // academic years are owner-only (owner decision Nov 25 2026): even an explicit grant does not let staff create/edit them
   check("granted staff still cannot create an academic year", !!(await delegate.c.from("academic_years").insert({ school_id: a, name: "ممنوع", start_date: "2026-08-01", end_date: "2027-07-31" })).error);

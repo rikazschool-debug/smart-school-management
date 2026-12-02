@@ -24,7 +24,7 @@
 - 11 نوع تشغيل (المتاح: عند تحقق الشرط، وكل 15 دقيقة).
 
 ## منع التكرار مع الوظائف القائمة
-الأحداث التي تغطيها مهام قائمة مُعلَّمة `blocked`، ويرفض المحرك حفظ قواعد عليها. المهام القائمة: sf_due_tick، adm_daily_reminders، hr_*_alerts_tick، mt_alerts_tick، pc_alerts_tick، ad_alerts_tick، support_sla_tick، ev_monthly_tick.
+الأحداث التي ��غطيها مهام قائمة مُعلَّمة `blocked`، ويرفض المحرك حفظ قواعد عليها. المهام القائمة: sf_due_tick، adm_daily_reminders، hr_*_alerts_tick، mt_alerts_tick، pc_alerts_tick، ad_alerts_tick، support_sla_tick، ev_monthly_tick.
 
 ## الاختبارات
 - `scripts/automation-registry-e2e.ts`: 39/39.

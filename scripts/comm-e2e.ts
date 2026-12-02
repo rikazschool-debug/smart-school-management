@@ -185,7 +185,7 @@ await owner.c.from("comm_settings").upsert({ school_id: S, staff_direct_enabled:
 const dirOff = await t2.c.rpc("send_message", { _conv: dir.data, _body: "x", _client_id: uuid() });
 check("admin can disable staff direct messages", !!dirOff.error, dirOff);
 await owner.c.from("comm_settings").upsert({ school_id: S, staff_direct_enabled: true, dept_head_groups: false });
-const dirOn = await t2.c.rpc("send_message", { _conv: dir.data, _body: "صباح الخير", _client_id: uuid() });
+const dirOn = await t2.c.rpc("send_message", { _conv: dir.data, _body: "��باح الخير", _client_id: uuid() });
 check("staff direct works when enabled", !dirOn.error, dirOn.error);
 // 10 multi-role: t2 also guardian? t2 cannot read t1-g1 chat
 const mr = await t2.c.from("messages").select("id").eq("conversation_id", cid);

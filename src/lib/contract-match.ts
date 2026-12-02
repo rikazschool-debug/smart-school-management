@@ -7,7 +7,7 @@ const SYN: Record<CtKey, string[]> = {
   nid: ["رقم الهويه", "الهويه", "رقم الاقامه", "الاقامه", "رقم الهويه/الاقامه", "السجل المدني", "national id", "id number"],
   status: ["حاله العقد", "contract status"],
   type: ["نوع العقد", "contract type"],
-  year: ["العام الدراسي", "السنه الدراسيه", "academic year"],
+  year: ["العام الدراسي", "السنه الدرا��يه", "academic year"],
 };
 
 export function ctHeaderMap(g: string[][]): { row: number; map: Partial<Record<CtKey, number>> } {

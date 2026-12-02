@@ -18,7 +18,7 @@ export const shellEn: Dict = {
   "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات الطلاب": "Student accounts",
   "الموارد البشرية": "Human resources", "ملفي الوظيفي": "My employment file", "الأدوار والصلاحيات": "Roles & permissions", "بوابة النقل والصيانة": "Transport & maintenance portal",
   "المواصلات": "School transport", "إدارة العقارات وصيانة المباني": "Building maintenance", "إدارة المواصلات وصيانة المركبات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
-  "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
+  "مركز الأتمتة الذ��ية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
   "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
   "المجموعات الإدارية": "Admin groups", "الفعاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",

@@ -36,7 +36,7 @@ begin
     raise exception '%', case _kind when 'template' then 'يوجد إرسال قالب لم تتأكد نتيجته بعد؛ راجع المحادثة قبل الإعادة' else 'يوجد تشغيل بوت لم تتأكد نتيجته بعد؛ راجع المحادثة قبل الإعادة' end; end if;
   fp := md5(_kind || '|' || _ref || '|' || p::text);
   if _kind = 'template' and exists(select 1 from wa_actions where conversation_id=c.id and fingerprint=fp and status='accepted' and created_at > now() - interval '10 minutes') then
-    raise exception 'أُرسل هذا القالب بالقيم نفسها له��ه المحادثة قبل أقل من 10 دقائق'; end if;
+    raise exception 'أُرسل هذا القالب بالقيم نفسها لهذه المحادثة قبل أقل من 10 دقائق'; end if;
   if _kind = 'bot' then
     select * into rb from wa_actions where conversation_id=c.id and kind='bot' and status='accepted' and created_at > now() - interval '5 minutes' order by created_at desc limit 1;
     if found then

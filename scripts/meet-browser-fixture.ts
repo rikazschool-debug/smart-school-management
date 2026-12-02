@@ -38,7 +38,7 @@ async function user(tag: string, name: string) {
 async function setup() {
   mkdirSync("/tmp/browser/meet", { recursive: true });
   const owner = await user("owner", "مالك المؤسسة"), prB = await user("prb", "مديرة الفرع ب"), tA = await user("ta", "معلم الفرع أ"), tB = await user("tb", "معلمة الفرع ب"), out = await user("out", "معلم غير مدعو");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة اجتماعات المتصفح", _school_name: "الفرع أ" })).data as string;
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة اجتماعات المت��فح", _school_name: "الفرع أ" })).data as string;
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
   const B = (await admin.from("schools").insert({ org_id: org, name: "الفرع ب" }).select().single()).data!.id;
   for (const [u, s, r] of [[prB, B, "principal"], [tA, A, "teacher"], [tB, B, "teacher"], [out, A, "teacher"]] as const) {
