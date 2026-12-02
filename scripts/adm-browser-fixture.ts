@@ -27,7 +27,7 @@ async function user(tag: string) {
   const s = await c.auth.signInWithPassword({ email, password: pw }); users.push(s.data.user!.id); creds[tag] = email; return { c, id: s.data.user!.id };
 }
 const owner = await user("owner"), off = await user("off"), fol = await user("fol"), pr = await user("pr");
-const { data: org } = await owner.c.rpc("create_organization", { _org_name: "��ؤسسة قبول للمتصفح", _school_name: "فرع الشمال" });
+const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة قبول للمتصفح", _school_name: "فرع الشمال" });
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 const B = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع الجنوب", _code: null, _city: null, _stage_type: null })).data as string;
 for (const [u, r] of [[off.id, "teacher"], [fol.id, "teacher"], [pr.id, "principal"]]) await admin.from("memberships").insert({ user_id: u, org_id: org, school_id: A, role: r, is_active: true });

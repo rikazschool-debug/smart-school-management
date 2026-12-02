@@ -252,7 +252,7 @@ declare c record; u uuid; n int := 0; begin
     if not _eligible_staff(c.org_id, c.school_id, u) then raise exception 'لا يمكن إضافة مستخدم خارج نطاق المجموعة'; end if;
     if _add_member(_conv, u, 'member', 'manual', case when c.history_policy='full' then '-infinity'::timestamptz else now() end) then
       n := n + 1;
-      perform _notify(u, c.school_id, 'group', 'أُضفت إلى مج��وعة: ' || c.title, null, _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
+      perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, null, _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
       perform _audit(c.org_id, c.school_id, _conv, null, 'member_add', jsonb_build_object('user', u));
     end if;
   end loop;

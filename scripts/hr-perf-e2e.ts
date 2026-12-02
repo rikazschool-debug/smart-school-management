@@ -70,7 +70,7 @@ try {
   check("return needs reason", has(await rev.c.rpc("hr_pf_review", { _id: R, _approve: false, _note: "" }), "سبب"));
   await rev.c.rpc("hr_pf_review", { _id: R, _approve: false, _note: "أضف ملاحظة عن التخطيط" });
   check("returned to evaluator", ((await evu.c.rpc("hr_pf_get", { _id: R })).data as any).status === "returned");
-  await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4, class: 5 }, comments: "متميزة؛ التخطيط جيد ويحتاج تنويع الأنشطة", evidence: VID ? [VID] : [] }, _submit: true });
+  await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4, class: 5 }, comments: "متميزة؛ التخطيط جيد ويحتاج ��نويع الأنشطة", evidence: VID ? [VID] : [] }, _submit: true });
   check("publish before review refused", has(await pub.c.rpc("hr_pf_publish", { _id: R }), "بعد المراجعة"));
   check("employee sees nothing before publish", (((await emp.c.rpc("hr_pf_my", { _org: org })).data as any).items as any[]).length === 0);
   await rev.c.rpc("hr_pf_review", { _id: R, _approve: true, _note: null });

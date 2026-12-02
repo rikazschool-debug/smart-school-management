@@ -462,7 +462,7 @@ declare h record; pol record; fid uuid := gen_random_uuid(); p text; begin
   if h is null or not is_course_teacher(h.course_id) or h.status not in ('draft','scheduled','published') then raise exception 'غير مصرح بإرفاق ملف لهذا الواجب'; end if;
   select * into pol from _file_policy(h.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الح�� المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := h.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category) values (fid, h.school_id, p, left(_name,200), _mime, _size, 'homework', _hw, 'instructions');
   return query select fid, p;
@@ -659,7 +659,7 @@ declare s record; h record; g record; sc numeric; begin
   select * into g from homework_grades where submission_id=_sub for update;
   if g is not null then
     if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
-    if g.published_at is not null then raise exception 'النتيجة منشورة؛ استخدم «تعديل نتيجة منشورة» مع ذكر السبب'; end if;
+    if g.published_at is not null then raise exception 'النتيجة منشورة؛ استخدم «تعديل نتيج�� منشورة» مع ذكر السبب'; end if;
     update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), status=case when _final then 'graded' else 'in_progress' end,
       attempt_no=s.attempt_count, rubric_version=h.version, needs_review=false, graded_by=auth.uid(), graded_at=now(), rev=rev+1 where id=g.id returning rev into g.rev;
     return g.rev;
@@ -688,7 +688,7 @@ declare g record; h record; sc numeric; nr int; begin
   select * into h from homework where id=g.homework_id;
   if g is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if g.published_at is null then raise exception 'النتيجة غير منشورة؛ عدّلها مباشرة'; end if;
-  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب ��عديل النتيجة المنشورة'; end if;
+  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب تعديل النتيجة المنشورة'; end if;
   if g.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
   sc := _hw_check_score(h, _score, _criteria);
   insert into homework_grade_history(grade_id, old_score, new_score, old_feedback, new_feedback, reason, actor) values (g.id, g.score, sc, g.feedback, nullif(_feedback,''), _reason, auth.uid());

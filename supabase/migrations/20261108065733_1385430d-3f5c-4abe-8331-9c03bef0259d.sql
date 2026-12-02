@@ -116,7 +116,7 @@ declare s record; y record; cid uuid; c record; u record; key text := 'class:' |
     end if;
   end loop;
   for u in
-    update conversation_members x set left_at=now(), left_reason=case when exists(select 1 from conv_member_overrides o where o.conversation_id=cid and o.user_id=x.user_id and o.removed) then 'أزاله مدير المدرسة' else '��نتهى سبب العضوية' end, updated_at=now()
+    update conversation_members x set left_at=now(), left_reason=case when exists(select 1 from conv_member_overrides o where o.conversation_id=cid and o.user_id=x.user_id and o.removed) then 'أزاله مدير المدرسة' else 'انتهى سبب العضوية' end, updated_at=now()
     where x.conversation_id=cid and x.left_at is null
       and (exists(select 1 from conv_member_overrides o where o.conversation_id=cid and o.user_id=x.user_id and o.removed)
         or (x.user_id not in (select w.uid from _class_want(_section,_year) w)
@@ -257,7 +257,7 @@ declare c conversations; staff boolean; auto boolean; begin
   c := _cg_admin(_conv);
   staff := exists(select 1 from memberships m where m.user_id=_user and m.school_id=c.school_id and m.is_active and m.role not in ('student','guardian'));
   auto := exists(select 1 from _class_want(c.section_id, c.year_id) w where w.uid=_user);
-  if not staff and not auto then raise exception 'لا يمكن إضافة هذا المستخدم: الطالب أو ولي الأمر يحتاج علاقة معتمدة بالشعبة، والموظف يجب أن يكون عضوًا نشطًا في المدرسة'; end if;
+  if not staff and not auto then raise exception 'لا يمكن إضافة هذا المستخدم: الطا��ب أو ولي الأمر يحتاج علاقة معتمدة بالشعبة، والموظف يجب أن يكون عضوًا نشطًا في المدرسة'; end if;
   if not auto and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اكتب سبب إضافة الموظف'; end if;
   insert into conv_member_overrides(conversation_id, user_id, added, removed, reason, actor) values (_conv, _user, not auto, false, _reason, auth.uid())
     on conflict (conversation_id, user_id) do update set added = conv_member_overrides.added or not auto, removed=false, reason=excluded.reason, actor=auth.uid(), updated_at=now();

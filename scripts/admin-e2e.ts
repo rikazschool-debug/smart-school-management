@@ -74,7 +74,7 @@ try {
   check("R9 sender sees returned status and note", mine.status === "returned" && mine.handler_note === "أضف عدد الطلاب", mine);
   const stale = await vp.c.rpc("adm_handle_request", { _id: rq.id, _action: "complete", _note: null, _rev: sub.data });
   check("R10 stale revision rejected", !!stale.error);
-  const r2 = (await t1.c.rpc("adm_save_request", { _id: rq.id, _form: null, _answers: { f1: "رحلة ع��مية - 30 طالبًا", f2: "2026-12-01" }, _rev: ret })).data as any;
+  const r2 = (await t1.c.rpc("adm_save_request", { _id: rq.id, _form: null, _answers: { f1: "رحلة علمية - 30 طالبًا", f2: "2026-12-01" }, _rev: ret })).data as any;
   const sub2 = (await t1.c.rpc("adm_submit_request", { _id: rq.id, _rev: r2.rev })).data as number;
   const done = await vp.c.rpc("adm_handle_request", { _id: rq.id, _action: "complete", _note: "تمت الموافقة على النشاط", _rev: sub2 });
   const fin = (await admin.from("adm_requests").select("status,closed_at").eq("id", rq.id).single()).data!;

@@ -52,7 +52,7 @@ async def main():
         check("branch viewer sees only branch A (2 calls)", "2 مكالمة" in t and "فرع ب" not in t)
         check("viewer has no reports/settings", "تقارير الاتصال" not in t and "إعدادات Maqsam" not in t)
         await v.goto(B + "/app/calls?mq=settings"); await v.wait_for_timeout(3000)
-        check("direct link to settings falls back for viewer", "إعداد��ت Maqsam" not in await v.locator("main").inner_text())
+        check("direct link to settings falls back for viewer", "إعدادات Maqsam" not in await v.locator("main").inner_text())
         await br.close()
     print(f"\n{ok} passed, {bad} failed")
 asyncio.run(main())

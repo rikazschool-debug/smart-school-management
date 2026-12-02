@@ -46,7 +46,7 @@ begin
     if not (coalesce((e.value->>'read')::boolean, false) or coalesce((e.value->>'create')::boolean, false) or coalesce((e.value->>'update')::boolean, false)) then continue; end if;
     if coalesce((e.value->>'create')::boolean, false) and not coalesce((r->'ops'->>'create')::boolean, false) then raise exception 'الإضافة غير مدعومة في %', r->>'label'; end if;
     if coalesce((e.value->>'update')::boolean, false) and not coalesce((r->'ops'->>'update')::boolean, false) then raise exception 'التعديل غير مدعوم في %', r->>'label'; end if;
-    if coalesce((r->>'all_schools_only')::boolean, false) and sch is not null then raise exception '% متاح فقط لمفاتيح جميع المدارس', r->>'label'; end if;
+    if coalesce((r->>'all_schools_only')::boolean, false) and sch is not null then raise exception '% ��تاح فقط لمفاتيح جميع المدارس', r->>'label'; end if;
     cat := array(select f->>'k' from jsonb_array_elements(r->'fields') f);
     fl := array(select distinct x2 from jsonb_array_elements_text(coalesce(e.value->'fields', '[]')) x2);
     if exists (select 1 from unnest(fl) y where not y = any(cat)) then raise exception 'حقل غير معروف في %', r->>'label'; end if;

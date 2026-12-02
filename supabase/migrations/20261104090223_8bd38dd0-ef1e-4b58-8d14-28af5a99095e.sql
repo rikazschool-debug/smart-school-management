@@ -4,4 +4,4 @@ begin if new.student_gender is not null and new.student_gender not in ('boys','g
 drop trigger if exists school_gender_chk on public.schools;
 create trigger school_gender_chk before insert or update on public.schools for each row execute function public._school_gender_trg();
 update public.schools set student_gender = case city when 'بنين' then 'boys' when 'بنات' then 'girls' else 'mixed' end, city = null
- where org_id='a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074' and city in ('بنين','بنات','بنين وبنات');
+ where org_id='a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074' and city in ('بن��ن','بنات','بنين وبنات');

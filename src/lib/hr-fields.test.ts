@@ -18,7 +18,7 @@ describe("employee data rules", () => {
     expect(TEMPLATE_HEAD.length).toBe(43);
     expect(TEMPLATE_SECTIONS[1]!.fields.map((f) => f.key)).toContain("passport_issue");
     expect(TEMPLATE_SECTIONS.flatMap((x) => x.fields).every((f) => f.group === TEMPLATE_SECTIONS.find((x) => x.fields.includes(f))!.key)).toBe(true);
-    expect(TEMPLATE_HEAD).not.toContain("المهنة في الإقامة");
+    expect(TEMPLATE_HEAD).not.toContain("المهنة في ال��قامة");
     // every column header is read back by the import as the same field
     for (const f of TEMPLATE_SECTIONS.flatMap((x) => x.fields)) expect(fieldForHeader(f.label)).toBe(f.key);
   });

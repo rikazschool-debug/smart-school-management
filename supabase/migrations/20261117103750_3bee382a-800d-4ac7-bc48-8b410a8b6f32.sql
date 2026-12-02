@@ -16,7 +16,7 @@ begin
   {"key":"trainer_eval","title":"تقييم مقدم البرنامج",
    "purpose":"رأي المشارك في أداء مقدم البرنامج بأسئلة منفصلة على مقياس واحد. منفصل عن تقييم البرنامج، ولا يقيس التعلم أو التطبيق أو الأثر.",
    "acceptance":"إجابة لكل سؤال من المقياس نفسه أو «لا ينطبق»؛ التعليقات اختيارية ولا تظهر في ملخص الإدارة.",
-   "note":"نم��ذج داخلي من إعداد ركاز يقيس رأي المشارك في المقدم فقط.",
+   "note":"نموذج داخلي من إعداد ركاز يقيس رأي المشارك في المقدم فقط.",
    "refs":[{"s":"lf","use":"معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر","limits":"ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية."}],
    "spec":{"approve":"none","create":["supervisor","principal","teacher"],"sections":[
     {"title":"البرنامج والمقدم","fields":[
@@ -242,7 +242,7 @@ begin
    "spec":{"approve":"none","teacher":true,"create":["supervisor"],"steps":true,"sections":[
     {"title":"العمل","fields":[
       {"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","خطة علاجية","أخرى"]},
-      {"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ."}]},
+      {"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ ل�� يُنسخ."}]},
     {"title":"البنود الوصفية","fields":[
       {"key":"review","label":"جوانب العمل","type":"indicators","evidence":"optional",
        "levels":["يحتاج استكمالًا","مكتمل جزئيًا","مكتمل"],

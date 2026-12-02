@@ -293,7 +293,7 @@ try {
   check("delegate detail only for requester/approver", coDet === null && guDet?.phone === "0551234567", { coDet, guDet });
   await vp.c.rpc("decide_pickup", { _id: r3, _approve: true, _note: null });
   const arrPend = await sec.c.rpc("pickup_arrived", { _id: r3, _id_last4: "4321", _confirmed: true });
-  check("exit approval alone does not authorize delegate", !!arrPend.error && /لم يُعتمد/.test(arrPend.error.message), arrPend.error?.message);
+  check("exit approval alone does not authorize delegate", !!arrPend.error && /ل�� يُعتمد/.test(arrPend.error.message), arrPend.error?.message);
   check("security cannot approve delegate", !!(await sec.c.rpc("decide_delegate", { _id: r3, _approve: true, _note: null })).error);
   await vp.c.rpc("decide_delegate", { _id: r3, _approve: true, _note: null });
   const upd = await gu.c.rpc("update_pickup_delegate", { _id: r3, _mode: "one_time", _person: null, _delegate: { ...D, phone: "0559999999" } });

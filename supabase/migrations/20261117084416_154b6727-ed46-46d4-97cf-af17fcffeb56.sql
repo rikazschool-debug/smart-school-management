@@ -130,7 +130,7 @@ declare h homework; c courses; s sections; tid uuid; nid uuid; begin
  if h.status not in ('published','closed') then raise exception 'يُحلَّل الاختبار بعد نشره'; end if;
  if coalesce(_kind,'') not in ('school','diagnostic','formative','final') then raise exception 'نوع الاختبار المدرسي: مدرسي أو تشخيصي أو تكويني أو ختامي'; end if;
  if coalesce(h.max_score,0)<=0 then raise exception 'الاختبار بلا درجة عظمى؛ لا يمكن تحليله'; end if;
- if exists(select 1 from sv5_measures where homework_id=h.id) then raise exception 'الاختبار مضاف مقياسًا من قبل'; end if;
+ if exists(select 1 from sv5_measures where homework_id=h.id) then raise exception 'الاختبار مضاف مقيا��ًا من قبل'; end if;
  insert into sv5_measures(org_id,school_id,origin,kind,homework_id,title,source_note,measured_on,year_id,term_id,period_label,stage_id,grade_id,section_ids,subject_id,course_id,teacher_id,scale_max,created_by)
  values(school_org(h.school_id),h.school_id,'system',_kind,h.id,h.title,'اختبار في ركاز (الدرجات المنشورة فقط)',coalesce((h.due_at at time zone 'Asia/Riyadh')::date,(h.created_at at time zone 'Asia/Riyadh')::date),h.year_id,h.term_id,coalesce(nullif(trim(_period),''),'—'),
   (select stage_id from grades where id=s.grade_id),s.grade_id,array[h.section_id],c.subject_id,c.id,tid,h.max_score,auth.uid()) returning id into nid;
@@ -252,7 +252,7 @@ declare x sv5_mastery; src sv5_mastery; nid uuid; begin
   insert into sv5_mastery(org_id,title,levels,note,version,version_of,created_by,updated_by) values(_org,trim(_title),(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),nullif(trim(_note),''),
    case when src.id is null then 1 else (select max(version)+1 from sv5_mastery where id=coalesce(src.version_of,src.id) or version_of=coalesce(src.version_of,src.id)) end, coalesce(src.version_of,src.id),auth.uid(),auth.uid()) returning id into nid;
   perform private._sv_ev(_org,null,'sv5_mastery',nid,'create',null); return nid; end if;
- select * into x from sv5_mastery where id=_id and org_id=_org for update; if x.id is null or x.status<>'draft' then raise exception 'المستويات ��لمنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
+ select * into x from sv5_mastery where id=_id and org_id=_org for update; if x.id is null or x.status<>'draft' then raise exception 'المستويات المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
  if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  update sv5_mastery set title=trim(_title),levels=(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),note=nullif(trim(_note),''),updated_by=auth.uid(),rev=rev+1 where id=x.id;
  perform private._sv_ev(_org,null,'sv5_mastery',x.id,'save',null); return x.id; end $$;

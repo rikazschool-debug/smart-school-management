@@ -115,7 +115,7 @@ declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}');
   perform private._sv_ev(school_org(sch),sch,'sv4_plan',nid,'create',null); return nid; end if;
  select * into p from sv4_dev_plans where id=_id for update;
  if p.id is null or not private._sv4_plan_work(p) then raise exception 'لا تملك تعديل هذه الخطة'; end if;
- if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته با��ٍ أمامك'; end if;
+ if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
  if p.status not in ('draft','needs_info') then raise exception 'الخطة المرسلة أو المعتمدة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
  perform private._sv4_plan_check(p.school_id,p.teacher_id,d);
  update sv4_dev_plans set data=d,rev=rev+1,updated_at=now() where id=_id; perform private._sv_ev(p.org_id,p.school_id,'sv4_plan',_id,'save',null); return _id; end $$;
@@ -306,7 +306,7 @@ declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'im
  if o.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if; if o.state='verified' then raise exception 'تم التحقق من هذه المتابعة'; end if;
  if o.kind='application' then if o.user_id<>auth.uid() or length(trim(coalesce(_p->>'evidence','')))<3 then raise exception 'يقدم المشارك شاهد التطبيق بنفسه'; end if;
   update sv4_outcomes set evidence=trim(_p->>'evidence'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
- elsif o.kind='learning' then if not mgr or o.user_id=auth.uid() or length(trim(coalesce(_p->>'post','')))<1 then raise exception 'تسجيل نتيجة أداة ا��تعلم لإدارة البرنامج'; end if;
+ elsif o.kind='learning' then if not mgr or o.user_id=auth.uid() or length(trim(coalesce(_p->>'post','')))<1 then raise exception 'تسجيل نتيجة أداة التعلم لإدارة البرنامج'; end if;
   update sv4_outcomes set pre=nullif(trim(_p->>'pre'),''),post=trim(_p->>'post'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
  else if not mgr or o.user_id=auth.uid() or imp not in ('not_measured','not_met','partial','met') or (imp<>'not_measured' and length(trim(coalesce(_p->>'evidence','')))<3) then raise exception 'إثبات الأثر يحتاج دليلًا ويسجله المخوّل'; end if;
   update sv4_outcomes set impact=imp,evidence=nullif(trim(_p->>'evidence'),''),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id; end if;
