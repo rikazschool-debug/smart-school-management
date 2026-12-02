@@ -108,7 +108,7 @@ try {
   // other school's card
   const yB = await ins(owner2.c, B, "academic_years", { name: "1448", start_date: "2026-01-01", end_date: "2027-12-31", is_current: true });
   void yB;
-  const sB = await ins(owner2.c, B, "students", { full_name: "��الب فرع آخر", gender: "male" });
+  const sB = await ins(owner2.c, B, "students", { full_name: "طالب فرع آخر", gender: "male" });
   const cB = (await owner2.c.rpc("issue_student_card", { _student: sB.id })).data;
   const tB = (await owner2.c.from("student_cards").select("token").eq("id", cB).single()).data!.token;
   const xs = (await sec.c.rpc("scan_attendance", { _school: A, _token: tB })).data;

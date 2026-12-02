@@ -66,7 +66,7 @@ export const ar: Dict = {
   "auth.accountType": "نوع الحساب",
   "auth.tabStudent": "الطالب",
   "auth.tabGuardian": "ولي الأمر",
-  "auth.tabStaff": "الإدارة وال��وظفون",
+  "auth.tabStaff": "الإدارة والموظفون",
   "auth.titleStudent": "الدخول إلى حساب الطالب",
   "auth.titleGuardian": "الدخول إلى حساب ولي الأمر",
   "auth.titleStaff": "الدخول إلى حساب الإدارة والموظفين",
@@ -103,7 +103,7 @@ export const ar: Dict = {
   "auth.errPassword": "كلمة المرور 8 أحرف على الأقل",
   "auth.errName": "الاسم الكامل مطلوب",
   "auth.sentConfirm": "أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.",
-  "auth.sentReset": "إن كان البريد مسجلًا فستصلك رسالة لاستعادة كلمة المرور.",
+  "auth.sentReset": "إن كان البريد مسجلًا فستصلك رس��لة لاستعادة كلمة المرور.",
   "auth.errOwnerEmail": "أدخل بريد مالك المنصة",
   "auth.errOwnerRole": "هذا الحساب لا يملك صلاحية مالك المنصة",
 };

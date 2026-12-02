@@ -6,7 +6,7 @@ export const Route = createFileRoute("/_authenticated/app/")({
     { title: "الرئيسية — لوحة ركاز" },
     { name: "description", content: "الرئيسية في ركاز: الجدول والأعمال والأقسام المتاحة لكل حساب مدرسي." },
     { property: "og:title", content: "الرئيسية — لوحة ركاز" },
-    { property: "og:description", content: "الرئيسية في ركاز: الجدول والأعمال والأقسام المتاحة لكل ح��اب مدرسي." },
+    { property: "og:description", content: "الرئيسية في ركاز: الجدول والأعمال وا��أقسام المتاحة لكل حساب مدرسي." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

@@ -242,7 +242,7 @@ end $$;
 create or replace function public.tt_input(_tt uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare t record; ref date; begin
   select * into t from timetables where id=_tt;
-  if t.id is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
+  if t.id is null or not can_manage_school(t.school_id) then raise exception 'غير مصر��'; end if;
   ref := _tt_ref_date(_tt);
   return jsonb_build_object(
     'timetable', jsonb_build_object('id', t.id, 'status', t.status, 'year_id', t.year_id, 'term_id', t.term_id, 'ref', ref),

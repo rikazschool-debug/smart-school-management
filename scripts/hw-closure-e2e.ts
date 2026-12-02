@@ -67,7 +67,7 @@ try {
   // Tests now need questions/forms before publishing (approved exam flow), so the test row for the kind checks is built
   // through exam_draft_save; homework grading checks below use the homework itself (grades visible at once).
   const Q = [{ type: "single", prompt: "ناتج 2+3؟", points: 2, options: ["4", "5", "6", "7"], correct: [1], answer: "" }, { type: "truefalse", prompt: "الماء يغلي عند 100°م", points: 1, options: ["صح", "خطأ"], correct: [0], answer: "" }];
-  const ex = await t1.c.rpc("exam_draft_save", { _id: null, _d: { ...base, title: "ا��تبار الحركة", max_score: 3, submission_types: ["text"], available_from: null, audience: "all", students: [] }, _questions: Q, _delivery: "online", _duration: 20, _count: 1 });
+  const ex = await t1.c.rpc("exam_draft_save", { _id: null, _d: { ...base, title: "اختبار الحركة", max_score: 3, submission_types: ["text"], available_from: null, audience: "all", students: [] }, _questions: Q, _delivery: "online", _duration: 20, _count: 1 });
   const tst = ex.data as string;
   const exPub = await t1.c.rpc("publish_homework", { _id: tst });
   if (ex.error || exPub.error) throw new Error("test fixture: " + (ex.error ?? exPub.error)?.message);

@@ -276,7 +276,7 @@ begin
       base := round((case when p_gosi.params->>'base' = 'basic' then basic else allm end) * fac, 2);
       if nullif(p_gosi.params->>'cap','') is not null then base := least(base, (p_gosi.params->>'cap')::numeric); end if;
       amt := round(base * (p_gosi.params->>'employee_rate')::numeric / 100, 2);
-      if amt > 0 then items := items || jsonb_build_array(jsonb_build_object('label','التأمينات الاجتماعية (حصة المو��ف)','kind','deduction','amount',amt,'source','gosi')); end if;
+      if amt > 0 then items := items || jsonb_build_array(jsonb_build_object('label','التأمينات الاجتماعية (حصة الموظف)','kind','deduction','amount',amt,'source','gosi')); end if;
       amt := round(base * (p_gosi.params->>'employer_rate')::numeric / 100, 2);
       if amt > 0 then notes := notes || jsonb_build_array('حصة صاحب العمل في التأمينات: '||amt||' (تكلفة لا تُخصم من الموظف)'); ercost := ercost + amt; end if;
     end if;

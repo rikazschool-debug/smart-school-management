@@ -461,7 +461,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('adm.task.overdue','scan',array['assigner','assignee'],'حسب جدولة القاعدة',null,null,null,'task+due_date',null),
  ('adm.request.stale','scan',array['handler','requester'],'حسب جدولة القاعدة',null,null,null,'request+submitted','لا تداخل مع إشعار التقديم القائم'),
  ('att.student.repeated','scan',array['counselor','student_affairs','vice'],'حسب جدولة القاعدة',null,null,null,'student+ISO week','للإدارة والمرشد فقط؛ لا إشعار للأسرة'),
- ('fin.due.overdue','scan',array['accountant'],'حسب جدولة القاعدة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick)'),
+ ('fin.due.overdue','scan',array['accountant'],'حسب جدولة القا��دة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick)'),
  ('fin.collection.low','scan',array['accountant'],'حسب جدولة القاعدة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط'),
  ('hr.attendance.absent','scan',array['hr_officer','employee'],'حسب جدولة القاعدة (اليوم السابق)',null,null,null,'employee+date',null),
  ('edu.remedial.late','scan',array['counselor','vice'],'حسب جدولة القاعدة',null,null,null,'program+end_date',null),
@@ -516,7 +516,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('health.awareness.upcoming','days_left','الأيام المتبقية','number',null,'health_calendar.starts_on'),('health.awareness.upcoming','school','المدرسة','uuid',null,'schools.id');
 
 update public.au_actions set enabled=true, readiness='ready', service=v.svc, note=v.nt from (values
- ('reminder','_notify (ن��فذة تكرار عبر dedupe الحدث)','يُستخدم مع الانتظار لتذكير متكرر'),
+ ('reminder','_notify (نافذة تكرار عبر dedupe الحدث)','يُستخدم مع الانتظار لتذكير متكرر'),
  ('escalate','_notify لمدير المدرسة أو مدير النظام','بادئة «تصعيد»'),
  ('create_followup_task','adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف','مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار'),
  ('wait','au_jobs.next_at (طابور دائم)','5 دقائق حتى 30 يومًا'),

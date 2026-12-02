@@ -638,7 +638,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('evt.trip.upcoming','hours_left','الساعات المتبقية','number',null,'evt_sessions.starts_at'),
  ('evt.trip.upcoming','registered','عدد المسجلين','number',null,'evt_applications'),
  ('evt.trip.upcoming','school','المدرسة','uuid',null,'evt_items.school_id'),
- ('evt.course.upcoming','days_left','الأيام المتبقية','number',null,'evt_sessions.starts_at'),
+ ('evt.course.upcoming','days_left','الأيام ا��متبقية','number',null,'evt_sessions.starts_at'),
  ('evt.course.upcoming','hours_left','الساعات المتبقية','number',null,'evt_sessions.starts_at'),
  ('evt.course.upcoming','registered','عدد المسجلين','number',null,'evt_applications'),
  ('evt.course.upcoming','mode','نمط الحضور','status','{in_person,online,hybrid}','evt_items.mode'),

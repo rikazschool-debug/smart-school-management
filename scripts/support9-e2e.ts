@@ -50,7 +50,7 @@ try {
   check("2 another org's owner cannot read or add holidays here", !!lO2.error && !!hol2.error);
   const holBad = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2026-12-05", _to: "2026-12-01", _name: "خطأ" });
   check("3 holiday end before start rejected", !!holBad.error);
-  const hDup1 = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2027-01-10", _to: "2027-01-10", _name: "مكررة" }), hDup2 = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2027-01-10", _to: "2027-01-10", _name: "مكررة" });
+  const hDup1 = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2027-01-10", _to: "2027-01-10", _name: "��كررة" }), hDup2 = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2027-01-10", _to: "2027-01-10", _name: "مكررة" });
   check("3b same holiday cannot be added twice", !hDup1.error && !!hDup2.error && /مسبق/.test(hDup2.error.message), [hDup1.error, hDup2.error]);
 
   const add = (start: string, hours: number, days: number[], s: string, e: string, school: string) =>

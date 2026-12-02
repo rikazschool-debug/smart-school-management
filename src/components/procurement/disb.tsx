@@ -156,7 +156,7 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
   async function finalize() {
     const ok = d.lines.filter((l: Row) => l.status === "approved");
     const sum = ok.reduce((a: number, l: Row) => a + Number(l.amount), 0);
-    const msg = `${tl("الاعتماد النهائي للطلب")} ${d.ref}:\n${ok.map((l: Row) => `• ${tl("البند")} ${l.pos}: ${l.description} — ${sar(l.amount)}`).join("\n")}\n${tl("الإج��ال�� النهائي")}: ${sar(sum)}`;
+    const msg = `${tl("الاعتماد النهائي للطلب")} ${d.ref}:\n${ok.map((l: Row) => `• ${tl("البند")} ${l.pos}: ${l.description} — ${sar(l.amount)}`).join("\n")}\n${tl("الإجمالي النهائي")}: ${sar(sum)}`;
     if (!(await ask(msg, { ok: tl("اعتماد نهائي") })) || busy) return;
     setBusy(true);
     const { error } = await db.rpc("pc_disb_finalize", { _id: id, _rev: d.rev });
@@ -219,7 +219,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
             <td className={TD}><Input aria-label={tl("الوصف")} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} /></td>
             <td className={TD}><Input aria-label={tl("تاريخ الاستحقاق")} type="date" value={edit.due_date ?? ""} onChange={(e) => setEdit({ ...edit, due_date: e.target.value })} /></td>
             <td className={TD}><Input aria-label={tl("المبلغ")} dir="ltr" inputMode="decimal" value={edit.amount} onChange={(e) => setEdit({ ...edit, amount: e.target.value })} /></td>
-            <td className={TD} colSpan={2}><Button size="sm" disabled={busy} onClick={() => void act(l, "edit", { payee: edit.payee, ref_no: edit.ref_no, description: edit.description, due_date: edit.due_date || null, amount: num(String(edit.amount)) })}><Check className="size-4" />{tl("حفظ التعديل")}</Button><Button size="icon" variant="ghost" aria-label={tl("إلغاء")} onClick={() => setEdit(null)}><X className="size-4" /></Button></td></tr>
+            <td className={TD} colSpan={2}><Button size="sm" disabled={busy} onClick={() => void act(l, "edit", { payee: edit.payee, ref_no: edit.ref_no, description: edit.description, due_date: edit.due_date || null, amount: num(String(edit.amount)) })}><Check className="size-4" />{tl("حفظ التعديل")}</Button><Button size="icon" variant="ghost" aria-label={tl("إ��غاء")} onClick={() => setEdit(null)}><X className="size-4" /></Button></td></tr>
         ) : (
           <tr key={l.id} className={TR + (l.status === "deleted" ? " opacity-60 line-through" : "")}>
             <td className={TD}>{l.pos}</td><td className={TD} dir="ltr">{l.payee}</td><td className={TD} dir="ltr">{l.ref_no}</td><td className={TD}>{l.description}</td><td className={TD}>{l.due_date ?? "—"}</td><td className={TDN}>{sar(l.amount)}</td>

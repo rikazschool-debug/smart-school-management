@@ -8,7 +8,7 @@ export const ACADEMIC_PARTS = [
   { key: "academic_sections", tab: "sections", label: "الشعب" },
   { key: "academic_departments", tab: "subjects", label: "الأقسام" },
   { key: "academic_subjects", tab: "subjects", label: "المقررات" },
-  { key: "academic_scopes", tab: "scopes", label: "نطاق الوكلاء والمشرفين" },
+  { key: "academic_scopes", tab: "scopes", label: "��طاق الوكلاء والمشرفين" },
 ] as const;
 
 export function anyPermission(p: SchoolPerms | undefined, keys: readonly string[]) {

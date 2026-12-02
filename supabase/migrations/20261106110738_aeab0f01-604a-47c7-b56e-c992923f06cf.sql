@@ -267,7 +267,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   end loop;
   if m.id is not null and m.status = 'scheduled' then
     foreach p in array mem loop
-      if not (p = any(old)) then perform _notify(p, (select school_id from adm_meeting_members where meeting_id=nid and user_id=p), 'admin', 'د��وة لاجتماع: ' || btrim(_d->>'title'), to_char(ts at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), '/app/admin/meetings/' || nid, 'adm:meet:' || nid || ':inv:' || p);
+      if not (p = any(old)) then perform _notify(p, (select school_id from adm_meeting_members where meeting_id=nid and user_id=p), 'admin', 'دعوة لاجتماع: ' || btrim(_d->>'title'), to_char(ts at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), '/app/admin/meetings/' || nid, 'adm:meet:' || nid || ':inv:' || p);
       else
         if moved then update adm_meeting_members set rsvp=case when rsvp='accepted' then 'pending' else rsvp end where meeting_id=nid and user_id=p; end if;
         perform _notify(p, (select school_id from adm_meeting_members where meeting_id=nid and user_id=p), 'admin', 'تعديل اجتماع: ' || btrim(_d->>'title'),
