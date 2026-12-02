@@ -55,7 +55,7 @@ const en: Record<string, string> = {
   "البند معتمد مسبقًا": "Line already approved", "التعزيز لعهدة مصروفة مفتوحة فقط": "Top-ups are only for open, disbursed custody", "الجهة مطلوبة": "Recipient is required",
   "الطلب غير موجود": "Request not found", "الطلب غير موجود أو خارج نطاقك": "Request not found or outside your scope", "الطلب ليس جاريًا": "The request is not running",
   "المورد غير متاح": "Supplier unavailable", "المورد غير موجود": "Supplier not found", "المورد مرتبط بعهدة أو فاتورة؛ أوقفه بدل حذفه": "Supplier is linked to a custody or invoice; stop it instead of deleting",
-  "المورد موقوف": "Supplier is stopped", "بيانات البند ناقصة": "Line details are incomplete", "تغيّر السجل؛ حدّث الصفحة": "The record changed; refresh the page", "تغيّر الطلب؛ حدّث الصفحة": "The request changed; refresh the page",
+  "المورد موقوف": "Supplier is stopped", "بيانات البند ناقصة": "Line details are incomplete", "تغيّر السجل؛ حدّث الصفحة": "The record changed; refresh the page", "��غي��ر الطلب؛ حدّث الصفحة": "The request changed; refresh the page",
   "سُجّل الدفع مسبقًا": "Payment already recorded", "صحّح الصفوف غير الصالحة قبل الاعتماد": "Fix invalid rows before confirming", "لا تملك اعتماد هذا الطلب": "You cannot approve this request",
   "لا تملك تسجيل الدفع": "You cannot record payment", "لا تملك تعديل هذه العهدة": "You cannot edit this custody", "لا تملك صلاحية إدارة الموردين": "You cannot manage suppliers",
   "لا تملك صلاحية تعزيز العهدة": "You cannot top up this custody", "لا تملك مراجعة هذا الطلب": "You cannot review this request", "لا يُلغى الطلب بعد بدء اعتماده": "A request cannot be cancelled once approval has started",

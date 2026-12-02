@@ -506,7 +506,7 @@ begin
       for u in select distinct m.user_id from memberships m where m.school_id=r.school_id and m.role='principal' and m.is_active and m.user_id<>r.author_id loop
         perform _notify(u.user_id, r.school_id, 'supervision', 'سجل إشرافي بانتظار المراجعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-sub-'||r.id||'-'||r.rev); end loop;
     end if;
-    if r.teacher_id is not null then perform _notify((select user_id from teachers where id=r.teacher_id), r.school_id, 'supervision', 'سجل إشرافي يخصك', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-t-'||r.id||'-'||r.rev); end if;
+    if r.teacher_id is not null then perform _notify((select user_id from teachers where id=r.teacher_id), r.school_id, 'supervision', 'سجل إش��اف�� يخصك', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-t-'||r.id||'-'||r.rev); end if;
   elsif _action='request_info' then
     if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception 'لا تملك صلاحية طلب الاستكمال'; end if;
     if length(btrim(coalesce(_text,'')))<5 then raise exception 'اكتب سبب طلب الاستكمال'; end if;

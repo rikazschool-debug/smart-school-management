@@ -86,7 +86,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
     let book: XLSX.WorkBook; try { book = XLSX.read(await file.arrayBuffer()); } catch { return toast.error(t("hr.imp.fileRead")); }
     if (!book.SheetNames.length) return toast.error(t("hr.imp.fileEmpty"));
     setWb({ name: file.name, book });
-    pickSheet(book, book.SheetNames.find((s) => !/��قو��|عقد|contract/i.test(s)) ?? book.SheetNames[0]!);
+    pickSheet(book, book.SheetNames.find((s) => !/عقود|عقد|contract/i.test(s)) ?? book.SheetNames[0]!);
     return null;
   };
   const head = useMemo(() => (grid?.txtA[hdr - 1] ?? []).map((h) => String(h).trim()), [grid, hdr]);

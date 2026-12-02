@@ -284,7 +284,7 @@ create or replace function public.invite_member(_email text, _school uuid, _role
 declare oid uuid; iid uuid; uid uuid;
 begin
   oid := school_org(_school);
-  if oid is null then raise exception 'مدرسة غير ��وجودة'; end if;
+  if oid is null then raise exception 'مدرسة غير موجودة'; end if;
   if _role = 'org_owner' then raise exception 'لا يمكن دعوة مالك عبر هذا النموذج'; end if;
   if not (is_platform_admin() or is_org_owner(oid)
      or (has_school_role(_school, array['principal']::app_role[]) and _role <> 'principal')

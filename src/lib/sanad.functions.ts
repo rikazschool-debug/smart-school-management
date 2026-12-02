@@ -36,7 +36,7 @@ export const askSanad = createServerFn({ method: "POST" })
     const N = (v: unknown) => Number(v ?? 0) || 0;
     const KIND: Record<string, string> = { tuition: "رسوم دراسية", transport: "رسوم نقل" };
     const TT: Record<string, string> = { round_trip: "ذهاب وعودة", outbound: "ذهاب فقط", return: "عودة فقط" };
-    const METHOD: Record<string, string> = { cash: "نقدًا", bank: "تحويل بنكي", card: "شبكة/ب��اقة", transfer: "تحويل بنكي", online: "دفع إلكتروني" };
+    const METHOD: Record<string, string> = { cash: "نقدًا", bank: "تحويل بنكي", card: "شبكة/بطاقة", transfer: "تحويل بنكي", online: "دفع إلكتروني" };
     const today = new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10); // Asia/Riyadh
     const ob = (o: unknown) => { const x = R(o), b = R(x["balance"]); const rem = N(b["remaining"]); return { type: KIND[String(x["kind"])] ?? x["kind"], term: x["term"], status: x["status"] === "exempt" ? "معفى" : undefined, due_date: x["due_date"] ?? null, overdue: !!x["due_date"] && String(x["due_date"]) < today && rem > 0, before_discount: b["gross"], discount: b["discount"], net: b["net"], paid: b["recorded"], remaining: rem, credit: N(b["credit"]) || undefined }; };
     /** One student's full operational account from sf_get (the central source) + its receipts. */
