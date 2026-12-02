@@ -118,7 +118,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
       if (!p["full_name"]) errs.push(t("hr.imp.e.nameRequired"));
       const sName = String(cells[map["school"] ?? -1] ?? "").trim();
       // central administration (no school): owner only, same rule as the manual add form
-      const sch = pick[i] ?? (m.owner && /^(ال)?ادار[هة] (ال)?مركزي[هة]/.test(norm(sName)) ? CENTRAL : schools.find((s) => norm(s.name) === norm(sName))?.id);
+      const sch = pick[i] ?? (m.owner && /^(��ل)?ادار[هة] (ال)?مركزي[هة]/.test(norm(sName)) ? CENTRAL : schools.find((s) => norm(s.name) === norm(sName))?.id);
       const branchErrs: string[] = [];
       if (sch) p["school_id"] = sch; else branchErrs.push(sName ? t("hr.imp.e.branchMismatch", { name: sName }) : t("hr.imp.e.branchRequired"));
       const cn = norm(cells[map["category"] ?? -1]); if (cn) { const c = cats.find((x) => norm(x.name) === cn); if (!c) errs.push(t("hr.imp.e.catUnknown")); else p["category_id"] = c.id; }

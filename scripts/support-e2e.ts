@@ -95,7 +95,7 @@ try {
   check("12 tickets can't be deleted from the app", still.length === 1, del.error);
 
   // 13 guardian child link
-  const gOk = await gua.c.rpc("support_create", { _scope: "school", _school: A, _title: "استفسار عن ابن��", _body: "متى يبدأ الاختبار؟", _priority: "normal", _category: null, _student: kid.id, _client_key: null });
+  const gOk = await gua.c.rpc("support_create", { _scope: "school", _school: A, _title: "استفسار عن ابني", _body: "متى يبدأ الاختبار؟", _priority: "normal", _category: null, _student: kid.id, _client_key: null });
   const gBad = await gua.c.rpc("support_create", { _scope: "school", _school: A, _title: "استفسار", _body: "عن طالب آخر", _priority: "normal", _category: null, _student: other.id, _client_key: null });
   const kids = await gua.c.rpc("support_my_children", { _school: A });
   check("13 guardian links only a verified child", !gOk.error && !!gBad.error && (kids.data as any[]).length === 1, [gOk.error, gBad.error?.message, kids.data]);

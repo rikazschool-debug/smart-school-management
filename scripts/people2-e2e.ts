@@ -146,7 +146,7 @@ try {
   const card = (await owner.c.rpc("pp_card", { _kind: "teacher", _id: T })).data as any;
   check("timeline shows tag and bulk/account events", card.events.some((e: any) => e.type === "tag") && card.events.some((e: any) => e.type === "bulk") && card.events.some((e: any) => e.type === "account"), card.events);
   const ops = (await admin.from("pp_ops").select("results").eq("org_id", org)).data!;
-  check("bulk log stores ids/status only (no names)", !JSON.stringify(ops).includes("س��ما��"));
+  check("bulk log stores ids/status only (no names)", !JSON.stringify(ops).includes("سلمان"));
   // permission withdrawal takes effect at once
   await admin.from("memberships").update({ is_active: false }).eq("user_id", pA.id);
   check("principal loses access immediately after withdrawal", denied(await pA.c.rpc("pp_card", { _kind: "teacher", _id: T2 })));

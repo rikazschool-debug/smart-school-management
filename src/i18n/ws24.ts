@@ -56,7 +56,7 @@ const ar24: Dict = {
   "ws24.calls.691": "تم حفظ جهة الاتصال (دون إنشاء حساب دخول)",
   "ws24.calls.692": "تم",
   "ws24.calls.693": "عنوان التذكرة",
-  "ws24.calls.694": "التفا��يل",
+  "ws24.calls.694": "التفاصيل",
   "ws24.calls.695": "الأولوية",
   "ws24.calls.696": "أُنشئت التذكرة وربطت بالمكالمة",
   "ws24.calls.697": "ابحث برقم التذكرة أو عنوانها",
@@ -890,7 +890,7 @@ const ar24: Dict = {
   "ws24.permperson.461": "من دوره الأساسي",
   "ws24.permperson.462": "تعذّر قراءة صلاحيات هذا الموظف. أعد المحاولة.",
   "ws24.permperson.463": "لا تخصيصات شخصية؛ الموظف يتبع أدواره بالفعل",
-  "ws24.permperson.464": "ستُزال {length} من التخصيصات الشخصية (منح ومنع) ويعود الموظف لصلاحيات أدواره فقط. تبقى مسودة حتى تحفظها.",
+  "ws24.permperson.464": "ستُزال {length} من التخصيصات ��لشخصية (منح ومنع) ويعود الموظف لصلاحيات أدواره فقط. تبقى مسودة حتى تحفظها.",
   "ws24.permperson.465": "استعادة افتراضي الدور",
   "ws24.permperson.466": "سبب التعديل (يُسجَّل)",
   "ws24.permperson.467": "حفظ التغييرات",
@@ -1777,7 +1777,7 @@ const ar24: Dict = {
   "ws24v.الشكاوى والملاحظات": "الشكاوى والملاحظات",
   "ws24v.الصحة والسلامة": "الصحة والسلامة",
   "ws24v.المالية": "المالية",
-  "ws24v.النقل والمواصلات": "النقل والمواصلات",
+  "ws24v.ال��قل والمواصلات": "النقل والمواصلات",
   "ws24v.تحديث بيانات ولي الأمر أو الطالب": "تحديث بيانات ولي الأمر أو الطالب",
   "ws24v.تحويل إلى قسم آخر": "تحويل إلى قسم آخر",
   "ws24v.تم الحل في المكالمة": "تم الحل في المكالمة",
@@ -3616,5 +3616,5 @@ export function trv(value: string): string {
 /** Date/number locale: the exact original Arabic locale string in Arabic (output unchanged), en-GB in English. */
 export const loc = (arabicLocale: string): string => (getLang() === "ar" ? arabicLocale : "en-GB");
 
-/** "from ← to" arrow that follows the reading direction (← in Arabic/RTL, → in English/LTR). */
+/** "from �� to" arrow that follows the reading direction (← in Arabic/RTL, → in English/LTR). */
 export const arw = (): string => (getLang() === "ar" ? "←" : "→");

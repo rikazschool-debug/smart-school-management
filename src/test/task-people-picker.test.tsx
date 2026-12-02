@@ -28,7 +28,7 @@ it.each([true, false])("sends branch academic filters and the employee-number se
   rpc.mockImplementation(async (_method, args) => ({ data: args._facets ? facets : [], error: null }));
   const { group, label } = mount(single);
   await group.findByRole("option", { name: "الابتدائية" });
-  fireEvent.change(group.getByRole("combobox", { name: "ا��فئة" }), { target: { value: "teacher" } });
+  fireEvent.change(group.getByRole("combobox", { name: "الفئة" }), { target: { value: "teacher" } });
   fireEvent.change(group.getByRole("combobox", { name: "القسم التعليمي" }), { target: { value: "science" } });
   fireEvent.change(group.getByRole("combobox", { name: "المرحلة التعليمية" }), { target: { value: "primary" } });
   fireEvent.change(group.getByRole("combobox", { name: "المسمى الوظيفي" }), { target: { value: "معلم علوم" } });

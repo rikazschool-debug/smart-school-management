@@ -62,7 +62,7 @@ begin
   if by_id is null and by_ph is not null then return jsonb_build_object('action','review','why','الجوال مسجّل لحساب شخص آخر'); end if;
   if by_id is null then return jsonb_build_object('action','create'); end if;
   if exists(select 1 from teachers where _idl_nid(national_id)=n and exists(select 1 from schools s where s.id=teachers.school_id and s.org_id<>_org)) then
-    return jsonb_build_object('action','review','why','الهوية لمعلم في ��ؤس��ة أخرى'); end if;
+    return jsonb_build_object('action','review','why','الهوية لمعلم في مؤسسة أخرى'); end if;
   u := by_id[1];
   if exists(select 1 from hr_employees where org_id=_org and user_id=u) then return jsonb_build_object('action','review','why','الحساب مرتبط بملف موظف آخر'); end if;
   select array_agg(distinct role::text) into roles from memberships where org_id=_org and user_id=u and is_active and role not in ('student','guardian');

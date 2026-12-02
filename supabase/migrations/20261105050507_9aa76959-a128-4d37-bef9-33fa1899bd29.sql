@@ -308,7 +308,7 @@ begin
   if l.requested_by = auth.uid() then raise exception 'لا يراجع مقدم الطلب طلبه؛ يلزم مراجع آخر'; end if;
   if l.has_comp and not _hr_l_ok(l.employee_id,'comp') then raise exception 'الخطاب يتضمن الراتب ويحتاج صلاحيته'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-  if l.status <> 'requested' then raise exception 'تم البت في هذا الطلب سابقًا'; end if;
+  if l.status <> 'requested' then raise exception 'تم ال��ت في هذا الطلب سابقًا'; end if;
   if _decision in ('return','reject') and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;
   st := case _decision when 'approve' then 'approved' when 'return' then 'returned' else 'rejected' end;
   update hr_letters set status=st, rev=rev+1, reviewed_by=auth.uid(), reviewed_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),'') where id=_id;

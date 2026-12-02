@@ -581,7 +581,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
 - الوسوم تحت «الوسوم وبطاقات الأشخاص والملاحظات»: عرض البطاقة people.view، تعيين/إزالة الوسوم people.tags_assign، إدارة القاموس people.tags_manage (المجموعة فقط). لا تعديل ملفات أو إنشاء حسابات بسبب تفويض الوسوم.
 - الإعداد الأكاديمي والمقررات/التكليفات والتكليفات/الطلبات والنتائج تظهر مع أقسامها الفرعية وقيد الدور الحالي. هذه عناصر توضيحية مقفلة، وليست منحًا جديدًا لإدارة الأكاديميات أو الجدول أو النماذج. عرض الجدول المنشور لكل المدرسة يبقى تفويض school_schedule.view المستقل.
-- لم تُ��دل صلاحيات أي موظف فعلي تلقائيًا. تحقق: placement-perm-e2e 21/21، rls-e2e 94/94، رحلة مالك للشجرة ووكيل تجريبي للتسكين على الكمبيوتر والجوال.
+- لم تُعدل صلاحيات أي موظف فعلي تلقائيًا. تحقق: placement-perm-e2e 21/21، rls-e2e 94/94، رحلة مالك للشجرة ووكيل تجريبي للتسكين على الكمبيوتر والجوال.
 
 - شجرة الصلاحيات (prompt-334/335): الإعداد الأكاديمي (ثمانية أقسام)، المقررات وتكليفات المعلمين، التكليفات والطلبات والنماذج، والمسودات وإعدادات الجدول لها إجراءات مستقلة قابلة للمنح والمنع من المالك. صفحات الدور الأساسي تقبل التفويض مع بقاء هوية المعلم ونطاق سجلاته الخاصة. المستخدمون والفروع والصلاحيات تبقى للمالك؛ المحاسبة العامة والنقل مؤجلان.
 - تنظيم الشجرة (prompt-337): قائمة تخصيص واحدة للأشخاص والقوالب وإضافة الموظفين؛ التنقل والبحث والتصفية لا يغيرون المنح، ومنح العرض لا يمنح التعديل. الإلغاء الجماعي يتطلب تأكيدًا ويبقى مسودة حتى المعاينة والحفظ؛ لم تتغير قواعد الوصول.
@@ -682,7 +682,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
 
-## الإشراف التربوي — المرحل�� 4: المعلمون والتطوير المهني (2026-11-17)
+## الإشراف التربوي — المرحلة 4: المعلمون والتطوير المهني (2026-11-17)
 - المشرف: داخل فرعه وإسناده الساري فقط — يقترح احتياجات ويراجع احتياجات غيره، يبني خطط التطوير ويرسلها، يدير البرامج والجلسات والحضور والمتابعات، يتحقق من أنشطة لا يملكها. ينقطع كل ذلك فور انتهاء الإسناد.
 - مدير الفرع: كل ما سبق في فرعه، ويعتمد الخطط أو يعيدها (ليس خطة كتبها)، ويسلّم الخطط يدويًا لمستلم مطابق.
 - المالك: كل الفروع بفلاتر، اعتماد نماذج التقييم الداخلية (أو مفوض النماذج)، ويرى برامج كل الفروع.

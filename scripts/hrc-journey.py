@@ -22,7 +22,7 @@ async def main():
         await d.get_by_label("اسم البند").fill("الراتب الأساسي"); await d.get_by_label("المبلغ").fill("7500"); await d.get_by_label("العملة").fill("SAR")
         await d.get_by_role("button", name="حفظ المسودة").click(); await d.wait_for_timeout(3500)
         await d.screenshot(path=SH + "1_draft.png")
-        reg = d.get_by_role("region", name="��فاصيل العقد")
+        reg = d.get_by_role("region", name="تفاصيل العقد")
         check("1 drafter creates draft with pay line", await reg.count() == 1 and await reg.get_by_text("7,500 SAR").count() >= 1 and await reg.get_by_text("مسودة").count() >= 1)
         check("2 drafter has no approve button", await reg.get_by_role("button", name="مراجعة واعتماد الإصدار 1").count() == 0)
         url = d.url
