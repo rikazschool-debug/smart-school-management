@@ -80,7 +80,7 @@ try {
   const ret0 = await act(fol.c, R, "return", {});
   const ret = await act(fol.c, R, "return", { body: "ما زال مصباح لا يعمل" });
   check("8 executor cannot approve own work; return needs notes", !!selfA.error && !!ret0.error && !ret.error && (await get(ex1.c, R)).status === "returned");
-  await act(ex1.c, R, "submit_completion", { body: "است��دا�� المصباح المتبقي" });
+  await act(ex1.c, R, "submit_completion", { body: "استبدال المصباح المتبقي" });
   const ap = await act(fol.c, R, "approve", { actual_cost: 150 }); g = await get(prin.c, R);
   check("9 follow-up approves → closed with reopen window", !ap.error && g.status === "closed" && !!g.reopen_until && g.can.reopen, ap.error);
   const ro = await act(prin.c, R, "reopen", { reason: "عاد العطل" });

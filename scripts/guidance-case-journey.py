@@ -20,7 +20,7 @@ async def main():
                 await o.get_by_role("button", name="حفظ مسودة").click()
                 await expect(o.get_by_role("button", name="متابعة المسودة")).to_be_visible(timeout=20000); check(f"{tag}: draft saved and case page opens", True)
                 await o.get_by_role("button", name="متابعة المسودة").click()
-                await o.get_by_role("button", name="التال��").click(); await o.get_by_label("الوقائع المشاهدة").fill("لم يسلّم 3 واجبات")
+                await o.get_by_role("button", name="التالي").click(); await o.get_by_label("الوقائع المشاهدة").fill("لم يسلّم 3 واجبات")
                 await o.get_by_role("button", name="التالي").click(); await o.get_by_label("التقدير المهني للموجّه").fill("يحتاج جدولًا منزليًا ومتابعة أسبوعية")
                 await o.get_by_role("button", name="التالي").click()
                 await o.get_by_label("الهدف 1").fill("تسليم الواجبات في موعدها"); await o.get_by_label("الإجراء").fill("جدول أسبوعي"); await o.get_by_label("المسؤول").fill("الموجّه")

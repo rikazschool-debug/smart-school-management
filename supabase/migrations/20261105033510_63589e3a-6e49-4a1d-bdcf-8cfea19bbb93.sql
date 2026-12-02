@@ -288,7 +288,7 @@ begin
   select * into e from hr_employees where id=c.employee_id;
   if e.user_id = auth.uid() then raise exception 'لا يعتمد الموظف عقده'; end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;
-  if not found then raise exception 'الإصدار غير موجود'; end if;
+  if not found then raise exception 'الإصدار غير موجو��'; end if;
   if v.status <> 'draft' then raise exception 'تم البت في هذا الإصدار سابقًا'; end if;
   if (v.created_by = auth.uid() or v.updated_by = auth.uid()) and not is_org_owner(c.org_id) then raise exception 'لا يعتمد معدّ المسودة إصدارها؛ يلزم مراجع آخر'; end if;
   if c.status in ('terminated','cancelled') then raise exception 'العقد منتهٍ أو ملغى'; end if;

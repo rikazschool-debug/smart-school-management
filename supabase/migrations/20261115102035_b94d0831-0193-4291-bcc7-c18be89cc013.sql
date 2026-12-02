@@ -21,6 +21,6 @@ insert into public.health_calendar(title,starts_on,ends_on,source_year,source_ur
 ('اليوم العالمي للإسعافات الأولية','2026-09-12','2026-09-12',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بالإسعافات الأولية.'),
 ('اليوم العالمي للقلب','2026-09-29','2026-09-29',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بصحة القلب.'),
 ('شهر التوعية بسرطان الثدي','2026-10-01','2026-10-31',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية والكشف المبكر.'),
-('ا��يوم العالمي للصحة النفسية','2026-10-10','2026-10-10',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الوعي بالصحة النفسية.'),
+('اليوم العالمي للصحة النفسية','2026-10-10','2026-10-10',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الوعي بالصحة النفسية.'),
 ('اليوم العالمي لغسل اليدين','2026-10-15','2026-10-15',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بغسل اليدين والوقاية من العدوى.'),
 ('اليوم العالمي للسكري','2026-11-14','2026-11-14',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/healthday-2026-11-14-001.aspx','التوعية بالسكري والوقاية والرعاية.');

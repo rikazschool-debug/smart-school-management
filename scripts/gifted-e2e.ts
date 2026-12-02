@@ -67,7 +67,7 @@ async function main() {
   const bad1 = await t1.c.rpc("gt_nom_save", { _school: S, _id: id, _rev: 1, _p: { ...p("sent"), indicators: [{ domain: "creative", note: "قصير", date: today }] } }); check("short indicator refused", !!bad1.error);
   const t2r = await t2.c.rpc("gt_nom_save", { _school: S, _id: null, _rev: null, _p: { ...p("draft", ["sports"]) } }); check("non-teacher of student refused", !!t2r.error);
   const sent = await t1.c.rpc("gt_nom_save", { _school: S, _id: id, _rev: 1, _p: p("sent") }); check("teacher sends", !sent.error, sent.error);
-  const dup = await t1.c.rpc("gt_nom_save", { _school: S, _id: null, _rev: null, _p: p("draft", ["creative", "sports"]) }); check("duplicate domain same year refused", !!dup.error && /��رشّح/.test(dup.error.message), dup.error);
+  const dup = await t1.c.rpc("gt_nom_save", { _school: S, _id: null, _rev: null, _p: p("draft", ["creative", "sports"]) }); check("duplicate domain same year refused", !!dup.error && /مرشّح/.test(dup.error.message), dup.error);
   const stale = await co.c.rpc("gt_nom_act", { _id: id, _rev: 1, _action: "review" }); check("stale rev refused", !!stale.error);
   const tAct = await t1.c.rpc("gt_nom_act", { _id: id, _rev: 2, _action: "approve", _reason: "x" }); check("teacher cannot decide", !!tAct.error);
   check("coord reviews", !(await co.c.rpc("gt_nom_act", { _id: id, _rev: 2, _action: "review" })).error);

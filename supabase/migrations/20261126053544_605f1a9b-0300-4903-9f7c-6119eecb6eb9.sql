@@ -488,7 +488,7 @@ update public.au_sections s set status='wired', reason=null where exists (select
 
 delete from public.au_variables where event_code <> 'adm.task.overdue';
 insert into public.au_variables(event_code,key,label,type,options,source) values
- ('adm.request.stale','days_waiting','أيام الانتظا��','number',null,'school_today() - submitted_at'),('adm.request.stale','status','حالة الطلب','status',array['submitted','in_progress','returned'],'adm_requests.status'),
+ ('adm.request.stale','days_waiting','أيام الانتظار','number',null,'school_today() - submitted_at'),('adm.request.stale','status','حالة الطلب','status',array['submitted','in_progress','returned'],'adm_requests.status'),
  ('adm.request.stale','form_name','اسم النموذج','text',null,'adm_requests.form_name'),('adm.request.stale','school','المدرسة','uuid',null,'adm_requests.school_id'),
  ('att.student.repeated','absences_30d','أيام الغياب (30 يومًا)','number',null,'attendance_days'),('att.student.repeated','lates_30d','مرات التأخر (30 يومًا)','number',null,'attendance_days'),
  ('att.student.repeated','absences_7d','أيام الغياب (7 أيام)','number',null,'attendance_days'),('att.student.repeated','excused_30d','غياب بعذر (30 يومًا)','number',null,'attendance_days'),

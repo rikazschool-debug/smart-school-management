@@ -62,7 +62,7 @@ export function PropertiesPage() {
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rows.map((r) => (
           <li key={r.id} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
-              <div className="min-w-0"><div className="flex items-center gap-2 text-xs text-muted-foreground">{r.category === "residential" ? <Building className="size-3.5" /> : <Building2 className="size-3.5" />}{CAT[r.category]} · {TYPE_LABEL(r.category, r.ptype)} · {r.code}</div><h3 className="mt-1 truncate font-bold">{r.name}</h3></div>
+              <div className="min-w-0"><div className="flex items-center gap-2 text-xs text-muted-foreground">{r.category === "residential" ? <Building className="size-3.5" /> : <Building2 className="size-3.5" />}{CAT[r.category]} · {TYPE_LABEL(r.category, r.ptype)} �� {r.code}</div><h3 className="mt-1 truncate font-bold">{r.name}</h3></div>
               <span className={"shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold " + (STATUS_CLS[r.status] ?? "")}>{STATUS[r.status] ?? r.status}</span>
             </div>
             <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">

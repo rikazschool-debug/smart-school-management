@@ -551,7 +551,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.59": "طلب استرداد",
   "ws22.pc.expense.60": "سُجّل طلب الاسترداد — لا يرفع الرصيد قبل التأكيد",
   "ws22.pc.expense.61": "اعتماد {total}؟ سيُخصم من رصيد العهدة مرة واحدة.",
-  "ws22.pc.expense.62": "اعتُمد المصروف",
+  "ws22.pc.expense.62": "اعتُمد المصرو��",
   "ws22.pc.expense.63": "الفواتير",
   "ws22.pc.expense.64": " · تصحيح",
   "ws22.pc.expense.65": "إرسال للمراجعة",

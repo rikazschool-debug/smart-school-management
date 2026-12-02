@@ -37,7 +37,7 @@ const path = `${A}/${run}-logo.png`;
 must(await owner.c.storage.from("school-logos").upload(path, new Blob([readFileSync("/tmp/browser/sfp4-logo.png")], { type: "image/png" }), { contentType: "image/png" }), "logo upload");
 must(await owner.c.rpc("school_set_logo", { _school: A, _path: path }), "logo set");
 must(await admin.from("memberships").insert({ user_id: acc.id, org_id: org, school_id: A, role: "teacher" }), "m-acc");
-must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { overrides: ["view", "collect", "export"].map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار المرحلة الرابعة" }), "grant");
+must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { overrides: ["view", "collect", "export"].map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار ال��رح��ة الرابعة" }), "grant");
 const year = async (sid: string, name: string, start: string, end: string, cur: boolean) => {
   const Y = must(await owner.c.from("academic_years").insert({ school_id: sid, name, start_date: start, end_date: end, is_current: cur }).select("id").single(), "year")!.id as string;
   const mid = start.slice(0, 4) === "2025" ? ["2026-01-15", "2026-01-16"] : ["2027-01-15", "2027-01-16"];

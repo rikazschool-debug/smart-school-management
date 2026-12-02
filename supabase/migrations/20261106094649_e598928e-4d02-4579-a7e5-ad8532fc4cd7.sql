@@ -206,7 +206,7 @@ begin
   fp := _bc_fp(t);
   select count(*) into c from _bc_audience(t);
   if c = 0 then raise exception 'لا يوجد مستلمون'; end if;
-  if _fingerprint is distinct from fp then raise exception 'تغيّر المستلمون منذ المعاينة (العدد الآن %)؛ راجع القائمة المحدّثة', c; end if;
+  if _fingerprint is distinct from fp then raise exception 'تغيّر المستلمون منذ المعاين�� (العدد الآن %)؛ راجع القائمة المحدّثة', c; end if;
   perform pg_advisory_xact_lock(hashtext('bc:' || n.org_id));
   r := 'N-' || to_char(now() at time zone 'Asia/Riyadh','YYYY') || '-' || lpad(((select count(*) from bc_notices where org_id=n.org_id and ref is not null) + 1)::text, 5, '0');
   insert into bc_notice_recipients(notice_id,user_id,school_id,category) select _id, a.user_id, a.school_id, a.category from _bc_audience(t) a;

@@ -40,7 +40,7 @@ export function SchoolResponsibilitiesDialog({ school, org, onClose }: { school:
                 <div className="flex items-center gap-2">
                   <span className="font-semibold">{RESP_KIND[r.kind] ?? r.kind}</span>
                   <span className={"ms-auto " + (r.user_id ? "" : "text-muted-foreground")}>{r.user_id ? (r.name ?? "—") : "غير محدد"}</span>
-                  {r.user_id && !r.active && <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[11px]">لم يعد مؤهلًا</span>}
+                  {r.user_id && !r.active && <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[11px]">لم ي��د مؤهلًا</span>}
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="outline" onClick={() => setEdit(edit === r.kind ? null : r.kind)}>{r.user_id ? "تغيير" : "تحديد"}</Button>

@@ -42,7 +42,7 @@ const DICT: Record<string, string> = {
   "سعودي": "Saudi", "سعوديه": "Saudi", "مصري": "Egyptian", "مصريه": "Egyptian", "اردني": "Jordanian", "اردنيه": "Jordanian", "سوداني": "Sudanese", "سودانيه": "Sudanese",
   "سوري": "Syrian", "سوريه": "Syrian", "يمني": "Yemeni", "يمنيه": "Yemeni", "فلسطيني": "Palestinian", "فلسطينيه": "Palestinian", "لبناني": "Lebanese", "لبنانيه": "Lebanese",
   "مغربي": "Moroccan", "مغربيه": "Moroccan", "تونسي": "Tunisian", "تونسيه": "Tunisian", "جزائري": "Algerian", "جزائريه": "Algerian", "عراقي": "Iraqi", "عراقيه": "Iraqi",
-  "باكستاني": "Pakistani", "باكستانيه": "Pakistani", "هندي": "Indian", "هنديه": "Indian", "فلبيني": "Filipino", "فلبينيه": "Filipino", "بنغل��ديشي": "Bangladeshi",
+  "باكستاني": "Pakistani", "باكستانيه": "Pakistani", "هندي": "Indian", "هنديه": "Indian", "فلبيني": "Filipino", "فلبينيه": "Filipino", "بنغلاديشي": "Bangladeshi",
   // religion
   "مسلم": "Muslim", "مسلمه": "Muslim", "الاسلام": "Islam", "مسيحي": "Christian", "مسيحيه": "Christian",
   // education

@@ -186,7 +186,7 @@ create or replace function public._ad_phone(_p text) returns text language sql i
 
 create or replace function public._ad_label(_s text) returns text language sql immutable as $$
   select case _s when 'new' then 'جديد' when 'received' then 'تم الاستلام' when 'following' then 'جارٍ المتابعة' when 'incomplete' then 'غير مكتمل'
-    when 'evaluating' then 'قيد التقييم' when 'waitlist' then 'قائمة انتظار' when 'accepted' then 'مقبول' when 'rejected' then 'غير مقبول'
+    when 'evaluating' then 'قيد التقييم' when 'waitlist' then 'قائمة انتظار' when 'accepted' then 'مقبول' when 'rejected' then '��ير مقبول'
     when 'withdrawn' then 'منسحب' when 'closed' then 'مغلق' else _s end $$;
 
 create or replace function public._ad_notify(a ad_applications, _user uuid, _title text, _key text) returns void

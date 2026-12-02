@@ -15,7 +15,7 @@ begin
   get diagnostics added = row_count;
   for r in select * from attendance_days a where a.school_id=_school and a.date=_date and a.status='pending_review'
       and a.student_id not in (select public._att_expected(_school, _date)) loop
-    insert into attendance_events(school_id, actor, entity, entity_id, action, before, reason) values (_school, _actor, 'day', r.id, 'review_removed', to_jsonb(r), 'لم يعد ضمن المتوقع حضورهم');
+    insert into attendance_events(school_id, actor, entity, entity_id, action, before, reason) values (_school, _actor, 'day', r.id, 'review_removed', to_jsonb(r), 'ل�� يعد ضمن المتوقع حضورهم');
     delete from attendance_days where id=r.id; removed := removed + 1;
   end loop;
   return jsonb_build_object('added', added, 'removed', removed);
