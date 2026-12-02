@@ -16,7 +16,7 @@ const riyadh = () => new Date(Date.now() + 3 * 3600e3);
 const today = riyadh().toISOString().slice(0, 10), dow = riyadh().getUTCDay();
 const addDays = (d: string, n: number) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 let pass = 0, fail = 0;
-const ok = (n: string, c: boolean, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "���" : "✗"} ${n}${extra ? " — " + extra : ""}`); };
+const ok = (n: string, c: boolean, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "✓" : "✗"} ${n}${extra ? " — " + extra : ""}`); };
 
 async function teardown() {
   const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });

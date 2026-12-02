@@ -248,7 +248,7 @@ declare x sv5_mastery; src sv5_mastery; nid uuid; begin
  perform private._sv5_levels_ok(_levels); if length(trim(coalesce(_title,'')))<3 then raise exception 'اكتب عنوانًا'; end if;
  if _id is null then
   if _from is not null then select * into src from sv5_mastery where id=_from and org_id=_org; if src.id is null or src.status='draft' then raise exception 'الإصدار السابق غير متاح'; end if;
-   if exists(select 1 from sv5_mastery where version_of=coalesce(src.version_of,src.id) and status='draft') then raise exception 'توجد مسودة إصدار جد��د مفتوحة'; end if; end if;
+   if exists(select 1 from sv5_mastery where version_of=coalesce(src.version_of,src.id) and status='draft') then raise exception 'توجد مسودة إصدار جديد مفتوحة'; end if; end if;
   insert into sv5_mastery(org_id,title,levels,note,version,version_of,created_by,updated_by) values(_org,trim(_title),(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),nullif(trim(_note),''),
    case when src.id is null then 1 else (select max(version)+1 from sv5_mastery where id=coalesce(src.version_of,src.id) or version_of=coalesce(src.version_of,src.id)) end, coalesce(src.version_of,src.id),auth.uid(),auth.uid()) returning id into nid;
   perform private._sv_ev(_org,null,'sv5_mastery',nid,'create',null); return nid; end if;

@@ -10,7 +10,7 @@ begin
   if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
   if nm = '' then raise exception 'الاسم مطلوب'; end if;
   if n is null or n !~ '^[12]\d{9}$' then raise exception 'رقم الهوية/الإقامة غير صحيح (10 أرقام تبدأ بـ1 أو 2)'; end if;
-  if ph is null then raise exception 'رقم الجوال غير صحيح (05xxxxxxxx)'; end if;
+  if ph is null then raise exception 'رقم الجوال غي�� صحيح (05xxxxxxxx)'; end if;
   perform pg_advisory_xact_lock(hashtext('hr_nid:'||n));
   c := hr_login_precheck(_org, n, ph);
   if jsonb_array_length(c) > 0 then raise exception 'CONFLICT:%', c::text; end if;

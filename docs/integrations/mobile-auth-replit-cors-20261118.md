@@ -3,7 +3,7 @@
 ## السبب المثبت ونطاق الفحص
 
 - المعاينة التي قدّمها المستخدم: `https://de465eba-d58f-4044-a96f-e509a0f51668-00-2hirn3vv6u77u.expo.sisko.replit.dev/`؛ السماح للأصل فقط، دون `/` أو مسار أو معاملات.
-- فحص HTTPS الخارجي للمسارات الثلاثة الحالية، باستخدام هذا Origin وطلب POST و`Access-Control-Request-Headers: content-type`، أعاد OPTIONS=405 و`Allow: POST` دون أي ترويسات CORS. هذا يمنع المتصفح من إرسال طل�� JSON التالي.
+- فحص HTTPS الخارجي للمسارات الثلاثة الحالية، باستخدام هذا Origin وطلب POST و`Access-Control-Request-Headers: content-type`، أعاد OPTIONS=405 و`Allow: POST` دون أي ترويسات CORS. هذا يمنع المتصفح من إرسال طلب JSON التالي.
 - HTML وحزمة JavaScript الفعلية للمعاينة أعادا 200؛ `callPlatform` يستعمل POST مع `Content-Type: application/json` و`Accept: application/json` دون credentials أو Authorization. `Accept` ترويسة آمنة لا تحتاج إضافة إلى Allow-Headers؛ المطلوب Content-Type وحده.
 - الإنتاج عند الفحص هو صورة `c3b14b15f3e991146e7169c6d5202cca49d59723`، سليمة. فرع المراجعة بدأ من main عند `080d95659ed557a93004638f4278305bee3669b2`؛ ملفات دخول الجوال وتوجيه Nginx متطابقة بينهما. توجد تعديلات أخرى في main؛ هذا التغيير لا يعتمد نشرها تلقائيًا.
 

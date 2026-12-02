@@ -28,7 +28,7 @@ async def main():
         row = pr.locator("li", has_text="طلب صيانة رحلة").first
         chk("R1b form shown as draft (preview before activation)", await row.get_by_text("إصدار 1").count() > 0)
         await row.get_by_role("button", name="تفعيل").click(); chk("R1c principal activates form", await seen(pr, "فُعّل النموذج"))
-        t2 = await login(br, "t2"); u1 = await new_req(t2, "طلب صيانة ر��لة")
+        t2 = await login(br, "t2"); u1 = await new_req(t2, "طلب صيانة رحلة")
         await t2.get_by_role("button", name="تقديم الطلب").click(); await t2.wait_for_timeout(2500)
         chk("R9a required field blocks submit", "مسودة" in await t2.locator("body").inner_text())
         await t2.locator("input[type=text], textarea").first.fill("المكيف معطل")

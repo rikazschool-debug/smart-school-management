@@ -140,7 +140,7 @@ try {
   const pubA = await pubC(pA.c, cs.data), pubO = await pubC(owner.c, co.data);
   const lab = Object.fromEntries(((await admin.from("circulars").select("id, publisher_label").in("id", [cs.data, co.data])).data ?? []).map((r) => [r.id, r.publisher_label]));
   const ver = (await admin.from("circular_versions").select("publisher_label, published_by").eq("circular_id", cs.data).single()).data;
-  check("13 publisher label derived from scope, free text ignored, stored on the version", lab[cs.data] === "إدارة المدرسة — فرع أ" && lab[co.data] === "إدارة المؤسسة — مؤسسة الصلاحيات" && ver?.publisher_label === lab[cs.data] && ver?.published_by === pA.id, [lab, ver, pubA.error, pubO.error]);
+  check("13 publisher label derived from scope, free text ignored, stored on the version", lab[cs.data] === "إدارة المدرسة — فرع أ" && lab[co.data] === "إدارة المؤسسة — ��ؤسسة الصلاحيات" && ver?.publisher_label === lab[cs.data] && ver?.published_by === pA.id, [lab, ver, pubA.error, pubO.error]);
 } catch (e) { bad++; console.log("ERROR", e); } finally {
   console.log(`\n${ok} passed, ${bad} failed`);
   for (const o of orgs) {

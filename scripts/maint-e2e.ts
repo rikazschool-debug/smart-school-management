@@ -48,7 +48,7 @@ try {
   check("1 «أخرى» needs description; teacher and other-branch requests refused", !!bad1.error && !!bad2.error && !!bad3.error);
 
   // 2 one executor → auto-assigned, idempotent by key, server ref
-  const d = { title: "انقطاع الإنارة", description: "ال��نارة لا تعمل في الفصل", category_id: elec.id, subcategory_id: elec.subs[0].id, building: "أ", floor: "1", place_type: "فصل", place: "فصل 3/1", priority: "high" };
+  const d = { title: "انقطاع الإنارة", description: "الإنارة لا تعمل في الفصل", category_id: elec.id, subcategory_id: elec.subs[0].id, building: "أ", floor: "1", place_type: "فصل", place: "فصل 3/1", priority: "high" };
   const c1 = await prin.c.rpc("mt_create", { _school: A, _kind: "school", _data: d, _key: "k1-" + run });
   const c1b = await prin.c.rpc("mt_create", { _school: A, _kind: "school", _data: d, _key: "k1-" + run });
   const R = c1.data as string; let g = await get(prin.c, R);
