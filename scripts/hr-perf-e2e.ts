@@ -68,7 +68,7 @@ try {
   check("viewer without evidence perm sees no evidence", ((await viewer.c.rpc("hr_pf_get", { _id: R })).data as any).evidence === null);
   check("evaluator cannot review own", has(await evu.c.rpc("hr_pf_review", { _id: R, _approve: true, _note: null }), "غير مصرح") || has(await evu.c.rpc("hr_pf_review", { _id: R, _approve: true, _note: null }), "المراجع"));
   check("return needs reason", has(await rev.c.rpc("hr_pf_review", { _id: R, _approve: false, _note: "" }), "سبب"));
-  await rev.c.rpc("hr_pf_review", { _id: R, _approve: false, _note: "أضف ملاحظ�� عن التخطيط" });
+  await rev.c.rpc("hr_pf_review", { _id: R, _approve: false, _note: "أضف ملاحظة عن التخطيط" });
   check("returned to evaluator", ((await evu.c.rpc("hr_pf_get", { _id: R })).data as any).status === "returned");
   await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4, class: 5 }, comments: "متميزة؛ التخطيط جيد ويحتاج تنويع الأنشطة", evidence: VID ? [VID] : [] }, _submit: true });
   check("publish before review refused", has(await pub.c.rpc("hr_pf_publish", { _id: R }), "بعد المراجعة"));

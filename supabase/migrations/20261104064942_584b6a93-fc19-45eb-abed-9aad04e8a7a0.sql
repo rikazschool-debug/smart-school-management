@@ -15,7 +15,7 @@ begin
   -- The new custody belongs to the recipient alone: created_by = recipient, so the previous holder's own-scope access does not reach it.
   insert into pc_custodies(org_id, ref, holder_id, school_id, school_ids, purpose, amount, settle_due, status, created_by, submitted_at, decided_by, decided_at, decision_reason)
     values (c.org_id, _pc_ref(c.org_id, 'custody', 'CU'), me, c.school_id, c.school_ids, left('منقولة من ' || c.ref || ' — ' || c.purpose, 500), b.book, greatest(c.settle_due, _pc_today()), 'disbursed',
-      me, r.submitted_at, r.decided_by, r.decided_at, 'نقل عهدة ' || r.ref) returning * into n;
+      me, r.submitted_at, r.decided_by, r.decided_at, '��قل عهدة ' || r.ref) returning * into n;
   ref := _pc_ref(c.org_id, 'move', 'MV');
   insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor) values (c.org_id, c.id, 'carry_out', -b.book, ref, _pc_today(), 'نقل إلى ' || _pc_name(me) || ' — ' || n.ref, me);
   insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor, holder_ack_at, holder_ack_by) values (c.org_id, n.id, 'carry_in', b.book, ref, _pc_today(), 'استلام من ' || _pc_name(c.holder_id) || ' — ' || c.ref, me, now(), me);

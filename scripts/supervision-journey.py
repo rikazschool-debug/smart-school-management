@@ -43,7 +43,7 @@ async def main():
         c, p, errs = await ctx(b, "t1", 390, 844, f"/app/supervision?tab=records&id={FX['visit']}")
         check("teacher sees approved visit", await p.get_by_text("معتمد").count() > 0)
         check("teacher sees ack/comment section", await p.get_by_text("اطلاع المعلم وتعقيبه").count() > 0)
-        check("teacher has no approve button", await p.get_by_role("button", name="اعتماد").count() == 0)
+        check("teacher has no approve button", await p.get_by_role("button", name="اع��ما��").count() == 0)
         w = await p.evaluate("document.documentElement.scrollWidth"); check("phone: no horizontal overflow", w <= 392)
         await p.screenshot(path=OUT + "2_teacher_phone.png"); check("no page errors (teacher)", not errs); await c.close()
         # principal: assignments + library preview

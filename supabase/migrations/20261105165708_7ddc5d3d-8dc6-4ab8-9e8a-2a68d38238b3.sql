@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_money',$q$, $q$jsonb_build_object('key','hr_reports','label','طباعة تقارير الموارد البشرية','parent','hr','actions',jsonb_build_array('print'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('print','طباعة التقارير التي ��مل�� عرضها (منفصلة عن التصدير)')),
+        'labels',jsonb_build_object('print','طباعة التقارير التي يملك عرضها (منفصلة عن التصدير)')),
       jsonb_build_object('key','hr_money',$q$);
   if d not like '%hr_reports%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -34,7 +34,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R13","title":"الإجازات","sec":"hr_leave","source":"طلبات الإجازة","filters":["school","from","to","status"],"rule":"الحالة والمدة"},
  {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوجد في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},
  {"key":"R15","title":"الصرف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},
- {"key":"R16","title":"تغيير الورديات","sec":"hr_attendance","source":"إسناد الورديات","filters":["school","from","to"],"rule":"السريان والوردية والمدرسة"},
+ {"key":"R16","title":"تغي��ر الورديات","sec":"hr_attendance","source":"إسناد الورديات","filters":["school","from","to"],"rule":"السريان والوردية والمدرسة"},
  {"key":"R17","title":"الحركة الإدارية (القرارات)","sec":"hr_money","source":"القرارات المالية والإدارية","filters":["school","status"],"rule":"لمن يملك صلاحية القرارات فقط"},
  {"key":"R18","title":"العمل الإضافي","sec":"hr_money","source":"قرارات العمل الإضافي","filters":["school","status"],"rule":"الساعات المعتمدة ومبلغها"},
  {"key":"R19","title":"الاستحقاقات والاستقطاعات","sec":"hr_money","source":"القرارات المالية","filters":["school","status"],"rule":"المصدر والاعتماد"},

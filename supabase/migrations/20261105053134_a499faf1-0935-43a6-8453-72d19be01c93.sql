@@ -610,7 +610,7 @@ begin
   if not found or _hr_lv_self(r.employee_id) or not _hr_lv_ok(r.employee_id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
-  if r.rev <> _rev then raise exception 'تغيّر ��لطلب؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if r.status <> 'approved' or r.actual_end is not null then raise exception 'تسجيل العودة لإجازة معتمدة لم تُسجل عودتها'; end if;
   if _back is null or _back <= r.start_date or _back > r.end_date then raise exception 'تاريخ العودة يجب أن يكون بعد بداية الإجازة وحتى نهايتها'; end if;
   if _back > _hr_today() then raise exception 'لا تُسجل عودة في تاريخ لاحق'; end if;

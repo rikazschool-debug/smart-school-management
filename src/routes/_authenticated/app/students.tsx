@@ -128,7 +128,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
               </div>
             </div>) },
           { label: t("w28.2188"), text: (r) => r["national_id"] ?? "", render: (r) => (
-            <div className="space-y-0.5 whitespace-nowrap text-xs" dir="ltr"><div className="font-medium text-foreground">{r["national_id"] ?? "—"}</div><div className="text-muted-foreground">{r["csmart_no"] ? `C‑Smart ${r["csmart_no"]}` : "C‑Smart —"}</div></div>) },
+            <div className="space-y-0.5 whitespace-nowrap text-xs" dir="ltr"><div className="font-medium text-foreground">{r["national_id"] ?? "—"}</div><div className="text-muted-foreground">{r["csmart_no"] ? `C‑Smart ${r["csmart_no"]}` : "C‑Smart ��"}</div></div>) },
           { label: t("w28.1205"), exportOnly: true, text: (r) => r["csmart_no"] ?? "", render: () => null },
           { label: t("w28.1655"), text: (r) => { const e = placement(r); return e ? `${e["sections"]?.grades?.name} / ${e["sections"]?.name}` : t("w28.509"); }, render: (r) => {
             const e = placement(r);

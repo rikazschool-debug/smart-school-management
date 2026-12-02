@@ -14,7 +14,7 @@ export const registerDict = (lang: Lang, d: Dict) => { dicts[lang] = { ...(dicts
 export const getLang = (): Lang => current;
 export const isLang = (v: unknown): v is Lang => v === "ar" || v === "en";
 export const isRtlLang = (l: Lang = current) => l === "ar";
-/** تغيير اللغة في الذاكرة و��شعار المشتركين (الحفظ وتطبيق الاتجاه في i18n/index.ts). */
+/** تغيير اللغة في الذاكرة وإشعار المشتركين (الحفظ وتطبيق الاتجاه في i18n/index.ts). */
 export function setLangMemory(l: Lang) {
   if (l === current) return;
   current = l;

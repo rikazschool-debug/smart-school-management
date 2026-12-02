@@ -29,7 +29,7 @@
 |---|---|---|
 | `/api/public/auth/request-code` | `nid`, `portal` | `challenge`, `masked` فقط |
 | `/api/public/auth/verify-code` | `challenge`, `code`, `portal` | `token` لمرة واحدة |
-| `/api/public/auth/student-login` | `nid`, `csmart` | `token` لمرة واحدة |
+| `/api/public/auth/student-login` | `nid`, `csmart` | `token` ��مرة واحدة |
 
 خدمات Supabase تبقى على `https://api.kalmalki.com` منفصلة عن هذه الخدمات. لا فتح لـ`/api/public/auth/send-sms` أو مسارات إدارة Auth، ولا تغيير للمفتاح العام أو أسرار الإنتاج.
 
