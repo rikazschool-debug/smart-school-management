@@ -84,7 +84,7 @@ async def main():
         await p.get_by_role("button", name="الحساب والصلاحيات").last.click(); await p.wait_for_timeout(600)
         await p.select_option("#hr-role", index=1); await tab(p, 7); await p.wait_for_timeout(1500)
         rv = await p.get_by_role("tabpanel").inner_text()
-        check("review: personal + job summaries", "ملخص البيانات الشخصية" in rv and "خالد بن سعد الحربي" in rv and "محاسب" in rv and eno in rv, rv[:500])
+        check("review: personal + job summaries", "ملخص ال��يانات الشخصية" in rv and "خالد بن سعد الحربي" in rv and "محاسب" in rv and eno in rv, rv[:500])
         check("review: required complete + no duplicates", "الحقول الإلزامية مكتملة" in rv and "الرقم الوظيفي غير مكرر" in rv and "رقم الهوية غير مكرر" in rv, rv[-500:])
         await p.screenshot(path=SH + "tabs8.png")
         await p.get_by_role("button", name="حفظ بيانات الموظف وإنشاء الحساب").click(); await p.wait_for_timeout(7000)

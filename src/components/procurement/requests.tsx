@@ -321,7 +321,7 @@ export function CustodyOps({ c, me, newRequest, openRequest }: { c: Row; me: PcM
         <ActionBox title={tt("ws22.pc.requests.73")}>
           {!k.carry_targets.length ? <p className="text-sm text-muted-foreground">{tt("ws22.pc.requests.74", { holder: c.holder })}</p> : <>
             <div className="grid gap-3 sm:grid-cols-3">
-              <div><Label>{tt("ws22.pc.requests.75")}</Label><select className={selectCls()} value={target} onChange={(e) => setTarget(e.target.value)}><option value="">{tt("ws22.pc.expensegrid.13")}</option>{(k.carry_targets as Row[]).map((t) => <option key={t.id} value={t.id}>{t.ref} �� {t.purpose}</option>)}</select></div>
+              <div><Label>{tt("ws22.pc.requests.75")}</Label><select className={selectCls()} value={target} onChange={(e) => setTarget(e.target.value)}><option value="">{tt("ws22.pc.expensegrid.13")}</option>{(k.carry_targets as Row[]).map((t) => <option key={t.id} value={t.id}>{t.ref} · {t.purpose}</option>)}</select></div>
               <div><Label>{tt("ws22.pc.requests.76", { available: sar(c.bal.available) })}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
               <div><Label>{tt("ws22.pc.expense.57")}</Label><Input value={reason} onChange={(e) => setReason(e.target.value)} /></div>
             </div>

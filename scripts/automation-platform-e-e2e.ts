@@ -127,7 +127,7 @@ try {
   must(await pay(F["B"]!, [{ obligation_id: (await obs("B"))[0].id, amount: 1500 }]), "pay B");
   check("a registered phone does not imply communication consent", (await admin.rpc("_au_consent_ok", { _org: org, _u: g1.id, _ch: "whatsapp", _mode: "registered_phone" })).data === false);
   for (const u of [g1,g2,g3,g6]) must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: u.id, _channel: "whatsapp", _allowed: true, _reason: "موافقة اصطناعية صريحة للاختبار المعزول فقط" }), "test consent");
-  must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g4.id, _channel: "whatsapp", _allowed: false, _reason: "طلب ولي الأمر عدم ��لت��اصل عبر واتساب" }), "optout g4");
+  must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g4.id, _channel: "whatsapp", _allowed: false, _reason: "طلب ولي الأمر عدم التواصل عبر واتساب" }), "optout g4");
   check("contact preference is owner-only", !!(await pr.c.rpc("au_contact_pref_set", { _org: org, _user: g1.id, _channel: "whatsapp", _allowed: false, _reason: "x" })).error);
   // the existing daily fee service already reminded F's guardian today
   must(await admin.from("notifications").insert({ user_id: g6.id, school_id: S, kind: "admin", title: "تأخر السداد", body: "اختبار", dedupe_key: `sf_late:${(await obs("F"))[0].id}:${day(-10)}` }), "existing fee notice");

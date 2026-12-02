@@ -448,7 +448,7 @@ begin
 
   elsif _action = 'cancel' then
     if r.status in ('closed','cancelled') then raise exception 'الطلب منتهٍ'; end if;
-    if not (is_follow or (me = r.requested_by and r.status in ('new','awaiting_assign','assigned','clarify'))) then raise exception 'الإلغاء بعد ب��ء العمل لمسؤول المتابعة' using errcode='42501'; end if;
+    if not (is_follow or (me = r.requested_by and r.status in ('new','awaiting_assign','assigned','clarify'))) then raise exception 'الإلغاء بعد بدء العمل لمسؤول المتابعة' using errcode='42501'; end if;
     if body is null then raise exception 'سبب الإلغاء مطلوب'; end if;
     update mt_requests set status='cancelled', cancel_reason=body, closed_at=now(), closed_by=me, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'cancel','public',body,jsonb_build_object('status',r.status),null);

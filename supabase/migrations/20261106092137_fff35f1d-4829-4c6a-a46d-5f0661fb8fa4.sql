@@ -199,7 +199,7 @@ begin
   select * into r from hr_perm_requests where id=_id for update;
   if r.status not in ('pending_manager','pending_hr') then
     if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-    raise exception 'تم البت في هذا الطلب سابقًا';
+    raise exception 'تم البت في هذا الطلب سا��قًا';
   end if;
   if not _hr_pm_can_decide(r) then
     if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
@@ -370,7 +370,7 @@ declare b hr_open_batches; c jsonb; r jsonb; aid uuid; n int := 0;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into b from hr_open_batches where id=_id for update;
-  if not found or not _hr_open_gate(b.org_id,b.kind,case b.kind when 'leave' then 'balances' else 'approve' end) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not _hr_open_gate(b.org_id,b.kind,case b.kind when 'leave' then 'balances' else 'approve' end) then raise exception 'غير موجود أ�� غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
   if b.status <> 'draft' then raise exception 'الدفعة ليست مسودة'; end if;
   if b.prepared_by = auth.uid() then raise exception 'يعتمد الدفعة شخص غير من أعدّها'; end if;
