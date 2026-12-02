@@ -38,7 +38,7 @@ describe("supervision forms library", () => {
     expect(recordNo("abcdef12-0000-0000-0000-000000000000")).toBe("SV-ABCDEF12");
   });
   it("progress counts missing required items per section", () => {
-    expect(sectionProgress(obs, {})).toEqual([{ title: "الممارسات", required: 1, missing: 1 }, { title: "داخلي", required: 0, missing: 0 }]);
+    expect(sectionProgress(obs, {})).toEqual([{ title: "الممارسات", required: 1, missing: 1 }, { title: "داخل��", required: 0, missing: 0 }]);
   });
   it("search accepts a form key to use", () => { expect(svSearch({ tab: "records", use: "support_visit" })).toEqual({ tab: "records", use: "support_visit" }); expect(svSearch({ use: "X;drop" })).toEqual({}); });
 });

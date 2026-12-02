@@ -585,7 +585,7 @@ update au_events set status='wired', note=null, recipients='{teacher,counselor,s
  where code='edu.achievement.low';
 update au_events set status='wired', note='الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط', recipients='{organizer,principal,vice,student_affairs}', source='evt_items + evt_sessions', source_kind='scan', delivery='scheduled_scan'
  where code in ('evt.item.upcoming','evt.trip.upcoming','evt.course.upcoming','evt.registration.opened');
-update au_events set status='wired', label='ترشيح موهوب بانتظار القرار', note='متابعة الحالة فقط: رقم ال��رشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة',
+update au_events set status='wired', label='ترشيح موهوب بانتظار القرار', note='متابعة الحالة فقط: رقم الترشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة',
   recipients='{counselor,principal,owner}', sensitivity='restricted', source='gt_nominations (الحالة فقط)', source_kind='scan', timing='يومي', dedupe='nomination+status+week', delivery='scheduled_scan'
  where code='gifted.nomination';
 update au_events set status='wired', note='عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خلال 7 أيام', recipients='{hr_officer,manager,owner}', source='hr_asset_custodies', source_kind='scan', delivery='scheduled_scan'
@@ -598,7 +598,7 @@ update au_events set recipients = recipients || '{manager}'::text[] where code i
 update au_sections set status='wired' where key in ('bt_homework','evt_trips','evt_courses','gifted_care','hr_assets','hr_performance') and status='pending';
 
 update au_recipients set available=true, resolver='المعلمون المسندون فعليًا لشعبة الطالب أو منشئ الواجب (teacher_assignments حية) — لا بث جماعي' where code='teacher';
-update au_recipients set available=true, resolver='المشرف المسند لمعلمي السيا�� عبر supervisor_teachers في نفس المدرسة' where code='supervisor';
+update au_recipients set available=true, resolver='المشرف المسند لمعلمي السياق عبر supervisor_teachers في نفس المدرسة' where code='supervisor';
 update au_recipients set available=true, resolver='المدير المباشر من hr_assignments.manager_id النشط — مسارات الاعتماد القائمة لا تتغير' where code='manager';
 update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: رابط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس المدرسة؛ إشعار داخلي فقط' where code='guardian';
 

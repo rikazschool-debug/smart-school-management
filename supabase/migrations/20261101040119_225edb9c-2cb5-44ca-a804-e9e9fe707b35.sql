@@ -236,7 +236,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
   if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلًا'; end if;
   if _reply_to is not null then
     select cm.role into myrole from conversation_members cm where cm.conversation_id=_conv and cm.user_id=auth.uid() and cm.left_at is null;
-    if not (select allow_replies from conversations where conversations.id=_conv) and myrole not in ('owner','moderator') then raise exception 'الردود مغلقة في هذه المجموعة'; end if;
+    if not (select allow_replies from conversations where conversations.id=_conv) and myrole not in ('owner','moderator') then raise exception 'الردود ��غلقة في هذه المجموعة'; end if;
     select * into r from messages m where m.id=_reply_to;
     if r.id is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا يمكن الرد على هذه الرسالة'; end if;
     reply_sender := r.sender_id;

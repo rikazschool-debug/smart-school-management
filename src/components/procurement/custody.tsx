@@ -180,7 +180,7 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
     if (!purpose.trim()) e["purpose"] = tl("اكتب الغرض من العهدة");
     if (!due) e["due"] = tl("حدّد موعد التسوية"); else if (due < todayRiyadh()) e["due"] = tl("موعد التسوية يجب ألا يسبق اليوم");
     setErr(e);
-    if (Object.keys(e).length) toast.error(tl("راجع الحقول المحددة بالأحمر"));
+    if (Object.keys(e).length) toast.error(tl("راجع ا��حقول المحددة بالأحمر"));
     return Object.keys(e).length > 0;
   };
   async function saveApprove() {

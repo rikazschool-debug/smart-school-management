@@ -204,7 +204,7 @@
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | ad_alerts_tick |
 | تغيير حالة طلب التسجيل (`ad.application.status`) | _ad_notify |
 | تغيير مناوبة (`adm.duty.changed`) | إشعار قائم عند الاستبدال |
-| ق��ب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contract_alerts_tick |
+| قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contract_alerts_tick |
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_doc_alerts_tick |
 | تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات يُشعر المدير |
 | إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |

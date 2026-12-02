@@ -33,7 +33,7 @@ async function mk(tag: string, name: string) {
 const owner = await mk("owner", "مدير نظام تجريبي");
 const c = createClient(URL, PK, { auth: { persistSession: false }, global: { fetch: shim(PK) as any } });
 await c.auth.signInWithPassword({ email: owner.email, password: pw });
-const org = (await c.rpc("create_organization", { _org_name: "م��موعة شاشات C", _school_name: "فرع الشاشات" })).data;
+const org = (await c.rpc("create_organization", { _org_name: "مجموعة شاشات C", _school_name: "فرع الشاشات" })).data;
 const school = (await c.from("schools").select("id").eq("org_id", org).single()).data!.id;
 const a = await mk("acc", "سارة المحاسبة"), b = await mk("drv", "خالد مسؤول النقل");
 for (const u of [a, b]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: school, role: "teacher" });

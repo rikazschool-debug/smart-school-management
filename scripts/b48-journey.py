@@ -46,7 +46,7 @@ async def id_login(br, who, entry, vp, wrong_first=False):
     await pg.route("**/_serverFn/**", router)
     await pg.goto(B + "/auth"); await pg.wait_for_timeout(5000)
     await pg.get_by_role("button", name=entry).click(); await pg.wait_for_timeout(800)
-    await pg.fill("#idl-nid", F["nid"][who]); await pg.get_by_role("button", name="إرسا�� الرمز").click()
+    await pg.fill("#idl-nid", F["nid"][who]); await pg.get_by_role("button", name="إرسال الرمز").click()
     try: await pg.locator("#idl-code").wait_for(timeout=15000)
     except Exception:
         await pg.screenshot(path=SH + f"a_{who}_fail.png"); al = pg.get_by_role("alert")
