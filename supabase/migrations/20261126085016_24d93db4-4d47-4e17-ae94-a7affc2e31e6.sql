@@ -182,7 +182,7 @@ insert into public.au_sources(key,api_key,event_code,menu,sub,label,service,perm
   '[{"f":"national_id","why":"هوية"},{"f":"payer/iban","why":"بيانات دفع"},{"f":"wafeq_id","why":"معرف محاسبي داخلي"}]','wired',null,1000),
  ('org_docs','org_documents','ds.org_docs','إدارة المدارس','الوثائق والعقود','وثائق المجموعة والمدارس','org_docs (غير المؤرشفة)','{org_docs}','shared','[{"to":"schools","via":"school_id (فارغ = مركزي)"}]',
   '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ انتهاء"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
-  '[{"f":"file_id","why":"المرفق يُفتح بروابط موقعة فقط"},{"f":"owner","why":"ل�� يوجد حقل مسؤول بعد — المرحلة C"}]','wired',null,1000),
+  '[{"f":"file_id","why":"المرفق يُفتح بروابط موقعة فقط"},{"f":"owner","why":"لا يوجد حقل مسؤول بعد — المرحلة C"}]','wired',null,1000),
  ('student_absence','attendance','ds.student_absence','شؤون الطلاب','الحضور والمواظبة','غياب الطلاب (لكل طالب)','attendance_days (تعريفات نظام الحضور)','{attendance}','school','[{"to":"students"},{"to":"sections","via":"enrollments"}]',
   '[{"key":"range","label":"الفترة","type":"choice","options":[{"v":"last_days","l":"آخر عدد من الأيام"},{"v":"term","l":"الفصل الدراسي الحالي"},{"v":"year","l":"العام الدراسي الحالي"},{"v":"custom","l":"فترة محددة"}],"default":"last_days"},{"key":"days","label":"عدد الأيام","type":"number","min":1,"max":180,"default":30},{"key":"from","label":"من تاريخ","type":"date"},{"key":"to","label":"إلى تاريخ","type":"date"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة للفترة"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"weekly"}]',
   '[{"f":"note","why":"ملاحظات حرة"},{"f":"escalation_note","why":"ملاحظات حرة"}]','wired',null,1000),
@@ -218,7 +218,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'
   when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيًا'
   when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص بالمشاركين'
-  when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة'
+  when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'مص��ر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة'
   when c->>'key' in ('schools','academic_years','terms','stages','grades','sections','departments','subjects','leave_types','maint_categories','hr_holidays','fee_prices','school_buildings','school_rooms','schedule_rooms','timetable_slots','admin_forms','duty_posts') then 'قائمة اختيار (مرجع) تُستخدم داخل الشروط'
   else 'مؤهل للربط في الدفعات التالية' end
 from jsonb_array_elements(public._api_catalog()) c

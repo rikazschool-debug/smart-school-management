@@ -62,7 +62,7 @@ async def main():
         await a.goto(f"{B}/app/procurement?tab=invoices&e={e3}",wait_until="networkidle"); await a.wait_for_timeout(3000)
         await a.screenshot(path=str(S/"4_direct_link.png")); n=await a.get_by_role("button",name="اعتماد",exact=True).count()
         txt=await a.inner_text("main")
-        chk("8 direct link after withdrawal shows no approve action and no invoice data","مناديل" not in txt and n==0,[n,txt[:300]])
+        chk("8 direct link after withdrawal shows no approve action and no invoice data","��ناديل" not in txt and n==0,[n,txt[:300]])
         await b.close()
     print(f"{sum(1 for _,o in res if o)}/{len(res)} passed")
 asyncio.run(main())

@@ -284,7 +284,7 @@ try {
   const D = { name: "فهد سالم العتيبي", relationship: "صديق العائلة", phone: "0551234567", id_last4: "4321", ack: true };
   const noAck = await gu.c.rpc("submit_pickup_request", { _student: s2.id, _kind: "permission", _reason: "موعد", _planned_at: null, _mode: "one_time", _person: null, _delegate: { ...D, ack: false } });
   check("delegation needs guardian acknowledgement", !!noAck.error && /إقرار/.test(noAck.error.message), noAck.error?.message);
-  const r3 = (await gu.c.rpc("submit_pickup_request", { _student: s2.id, _kind: "permission", _reason: "موعد", _planned_at: null, _mode: "one_time", _person: null, _delegate: D })).data as string;
+  const r3 = (await gu.c.rpc("submit_pickup_request", { _student: s2.id, _kind: "permission", _reason: "موع��", _planned_at: null, _mode: "one_time", _person: null, _delegate: D })).data as string;
   check("one-time delegation request created", !!r3);
   const secPh = await sec.c.from("pickup_requests").select("delegate_phone").eq("id", r3);
   const coPh = await co.c.from("pickup_requests").select("delegate_phone, delegate_id_last4").eq("id", r3);

@@ -543,7 +543,7 @@ begin
   update hr_leave_requests set status='approved', rev=rev+1, hr_by=auth.uid(), hr_at=now(), days=(c->>'days')::numeric, policy_id=(c->>'policy')::uuid where id=_id returning * into r;
   if r.parent_id is not null then
     select * into par from hr_leave_requests where id=r.parent_id for update;
-    perform _hr_lv_settle(par, 0, 'chg:' || r.id || ':p', 'ت��ديل الإجازة بطلب لاحق');
+    perform _hr_lv_settle(par, 0, 'chg:' || r.id || ':p', 'تعديل الإجازة بطلب لاحق');
     update hr_leave_requests set status='superseded', rev=rev+1 where id=par.id;
   end if;
   if (c->>'uses_balance')::boolean then perform _hr_lv_settle(r, r.days, 'take:' || r.id, 'إجازة معتمدة'); end if;

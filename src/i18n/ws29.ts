@@ -319,7 +319,7 @@ const en: Dict = {
   "إعادة المحاولة": "Try again",
   "جارٍ الانضمام…": "Joining…",
   "انضمام": "Join",
-  "بدء الاجتماع": "Start meeting",
+  "بدء ال��جتماع": "Start meeting",
   "لم يبدأ المضيف الاجتماع بعد. تتحدث هذه الصفحة تلقائيًا عند البدء.": "The host has not started the meeting yet. This page joins automatically when it starts.",
   "رجوع": "Back",
   "الموارد والتقارير": "Resources and reports",

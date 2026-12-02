@@ -9,7 +9,7 @@ import { PdHours } from "@/components/hr/pd-hours";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/training")({
-  head: () => ({ meta: [{ title: "التدريب والتطوير — ركاز" }, { name: "description", content: "البرامج التدريبية وإدارة المدر��ين الضيوف ضمن الموارد البشرية." }, { property: "og:title", content: "التدريب والتطوير — ركاز" }, { property: "og:description", content: "التدريب والتطوير في الموارد البشرية." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "التدريب والتطوير — ركاز" }, { name: "description", content: "البرامج التدريبية وإدارة المدربين الضيوف ضمن الموارد البشرية." }, { property: "og:title", content: "التدريب والتطوير — ركاز" }, { property: "og:description", content: "التدريب والتطوير في الموارد البشرية." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 
