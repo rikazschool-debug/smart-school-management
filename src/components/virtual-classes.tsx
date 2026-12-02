@@ -173,7 +173,7 @@ function Report({ school, from, to }: { school: string; from: string; to: string
   return (
     <div className="space-y-5">
       <section className="space-y-2"><h3 className="font-semibold">{tl("المعلمون")}</h3>
-        {!T.length ? <p className="text-sm text-muted-foreground">{tl("لا حصص في الفترة.")}</p> : table([tl("المعلم"), tl("مجدولة"), tl("عُقدت"), tl("ملغاة"), tl("إجمالي الد��ائق"), tl("أول حصة"), tl("آخر حصة")], T, (r) => [r.full_name, r.scheduled, r.held, r.cancelled, mins(r.minutes), r.first_at ? fmt(r.first_at) : "—", r.last_at ? fmt(r.last_at) : "—"])}
+        {!T.length ? <p className="text-sm text-muted-foreground">{tl("لا حصص في الفترة.")}</p> : table([tl("المعلم"), tl("مجدولة"), tl("عُقدت"), tl("ملغاة"), tl("إجمالي الدقائق"), tl("أول حصة"), tl("آخر حصة")], T, (r) => [r.full_name, r.scheduled, r.held, r.cancelled, mins(r.minutes), r.first_at ? fmt(r.first_at) : "—", r.last_at ? fmt(r.last_at) : "—"])}
       </section>
       <section className="space-y-2"><h3 className="font-semibold">{tl("الطلاب")}</h3>
         {!S.length ? <p className="text-sm text-muted-foreground">{tl("لا دعوات في الفترة.")}</p> : table([tl("الطالب"), tl("مدعو"), tl("حضر"), tl("نسبة الحضور"), tl("إجمالي الدقائق"), tl("آخر دخول")], S, (r) => [r.full_name, r.invited, r.attended, r.invited ? `${Math.round((100 * r.attended) / r.invited)}%` : "—", mins(r.minutes), r.last_at ? fmt(r.last_at) : "—"])}

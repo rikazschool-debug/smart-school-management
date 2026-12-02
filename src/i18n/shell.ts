@@ -21,7 +21,7 @@ export const shellEn: Dict = {
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
   "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
-  "المجموعات الإدارية": "Admin groups", "ال��عاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
+  "المجموعات الإدارية": "Admin groups", "الفعاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
   "جدولي": "My timetable", "خدمة العملاء": "Customer service", "الرئيسية": "Home",
   // groups
   "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
@@ -127,7 +127,7 @@ export const shellEn: Dict = {
   // crud / lists / pickers
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
   "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
-  "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
+  "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز��": "Preparing…",
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",
   "تحديد جميع النتائج": "Select all results", "إلغاء التحديد": "Clear selection", "صيغة التصدير": "Export format", "تصدير المحددين": "Export selected", "لا نتائج مطابقة": "No matching results",

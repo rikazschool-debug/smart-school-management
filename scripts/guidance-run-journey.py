@@ -31,7 +31,7 @@ async def main():
                 await o.get_by_label("مستوى التقدم").select_option("achieved"); await o.get_by_label("دليل تحقق المؤشر").fill("حضر")
                 await expect(o.get_by_text("لا مجرد حضور الجلسات")).to_be_visible(); check(f"{tag}: achievement without evidence blocked in form", await o.get_by_role("button", name="حفظ المتابعة").is_disabled())
                 await o.get_by_label("مستوى التقدم").select_option("in_progress"); await o.get_by_label("ملاحظة المتابعة").fill(f"تحسن تدريجي {U}")
-                await o.get_by_role("button", name="حفظ المتابعة").click(); await expect(o.get_by_text(f"تح��ن تدريجي {U}")).to_be_visible(timeout=20000); check(f"{tag}: follow-up saved", True)
+                await o.get_by_role("button", name="حفظ المتابعة").click(); await expect(o.get_by_text(f"تحسن تدريجي {U}")).to_be_visible(timeout=20000); check(f"{tag}: follow-up saved", True)
                 await o.get_by_role("button", name="المرفقات").click()
                 await o.get_by_label("عنوان المرفق").fill(f"ملاحظة صفية {U}"); await o.get_by_label("اختيار صور أو PDF").set_input_files("/tmp/browser/guidance/page.png")
                 await o.get_by_role("button", name="حفظ المرفق").click(); await expect(o.get_by_text(f"ملاحظة صفية {U}")).to_be_visible(timeout=20000); check(f"{tag}: attachment uploaded", True)

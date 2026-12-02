@@ -21,7 +21,7 @@
  function pageHTML(report,section,rows,page,total){return header(report,section)+'<table>'+tableHead(section)+'<tbody>'+(rows.length?rows.map(rowHTML).join(''):'<tr><td colspan="'+section.columns.length+'" class="export-empty">لا توجد سجلات مطابقة للفلاتر المحددة</td></tr>')+'</tbody></table><div class="export-footer"><span>ركاز · تقرير إداري لا يعتمد حضورًا أو رواتب</span><span>صفحة '+page+' من '+total+'</span></div>';}
  async function pdf(report,progress){
   const count=report.sections.reduce((n,s)=>n+s.rows.length,0);if(count>5000)throw Error('ملف PDF يتجاوز 5000 صف. ضيّق الفترة أو استخدم Excel لكامل البيانات.');
-  await Promise.all([load('jspdf.umd.min.js'),load('html-to-image.js')]);await Promise.all([document.fonts.load('400 12px Cairo','ال��ربية'),document.fonts.load('700 18px Cairo','العربية')]);await document.fonts.ready;
+  await Promise.all([load('jspdf.umd.min.js'),load('html-to-image.js')]);await Promise.all([document.fonts.load('400 12px Cairo','العربية'),document.fonts.load('700 18px Cairo','العربية')]);await document.fonts.ready;
   const host=document.createElement('div');host.className='export-host';host.setAttribute('aria-hidden','true');document.body.append(host);const pages=[];
   function mount(section,rows,page,total){const node=document.createElement('div');node.className='export-page';node.innerHTML=pageHTML(report,section,rows,page,total);host.replaceChildren(node);return node;}
   try{for(const section of report.sections){const node=mount(section,section.rows,1,1),table=node.querySelector('table'),top=table.offsetTop+node.querySelector('thead').offsetHeight,available=794-66-top,heights=[...node.querySelectorAll('tbody tr')].map(r=>r.offsetHeight);let rows=[],used=0;

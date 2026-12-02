@@ -12,7 +12,7 @@ delete from public.perm_role_grants g using public.perm_roles r where g.role_id=
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_leave',$q$, $q$jsonb_build_object('key','hr_assets','label','العهد العينية','parent','hr','actions',jsonb_build_array('view','manage','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض ال��صن��ف والعهد','manage','إضافة الأصناف وتسليمها ونقلها واستلامها','export','تصدير السجل')),
+        'labels',jsonb_build_object('view','عرض الأصناف والعهد','manage','إضافة الأصناف وتسليمها ونقلها واستلامها','export','تصدير السجل')),
       jsonb_build_object('key','hr_leave',$q$);
   if d not like '%hr_assets%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -72,7 +72,7 @@ begin
   if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
   if _school is null or not exists(select 1 from _hr_att_my_schools(emp) m where m.school_id=_school) then raise exception 'لست معيّنًا في هذه المدرسة اليوم'; end if;
   select * into st from hr_att_sites where school_id=_school;
-  if not found then raise exception 'لم يُضبط موقع المدرسة بعد؛ تواصل مع الموارد البشرية'; end if;
+  if not found then raise exception 'لم يُ��بط موقع المدرسة بعد؛ تواصل مع الموارد البشرية'; end if;
   if _lat is null or _lng is null or _accuracy is null or _read_at is null then raise exception 'تعذّر الحصول على موقعك؛ اسمح بالوصول للموقع وأعد المحاولة'; end if;
   if _read_at > t + interval '10 seconds' or _read_at < t - interval '60 seconds' then raise exception 'قراءة الموقع قديمة؛ أعد المحاولة'; end if;
   if _accuracy > st.max_accuracy_m then raise exception 'دقة الموقع ضعيفة (% م، المسموح % م)؛ انتقل لمكان مفتوح وأعد المحاولة', round(_accuracy), st.max_accuracy_m; end if;

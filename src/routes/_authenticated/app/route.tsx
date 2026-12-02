@@ -64,7 +64,7 @@ export const Route = createFileRoute("/_authenticated/app")({
 const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: "groups" | "manage" | "notices" | "meetings" | "circulars" | "buses" | "requests" }> = {
   collaboration: { to: "/app/collaboration", label: "المجتمع المهني والمكتبة", icon: UsersRound },
   family_requests: { to: "/app/family-requests", label: "طلبات ولي الأمر", icon: ClipboardList },
-  home: { to: "/app", label: "لو��ة التحكم المركزية", icon: Home },
+  home: { to: "/app", label: "لوحة التحكم المركزية", icon: Home },
   platform: { to: "/app/platform", label: "المجموعات والصلاحيات", icon: ShieldCheck },
   signup_requests: { to: "/app/signup-requests", label: "طلبات التسجيل", icon: Inbox },
   platform_notices: { to: "/app/platform-notices", label: "إشعارات المنصة", icon: Send },

@@ -132,7 +132,7 @@ begin
   select * into b from _pc_bal(c.id);
   if b.available > st.low_balance then return; end if;
   select count(*) into n from pc_moves where custody_id=c.id and kind in ('disburse','topup','carry_in');
-  perform _pc_notify(c.holder_id, c.school_id, 'انخفض رصيد عهدتك', c.ref || ' — ال��تا�� ' || b.available || ' ريال', 'pc-low:' || c.id || ':' || n);
+  perform _pc_notify(c.holder_id, c.school_id, 'انخفض رصيد عهدتك', c.ref || ' — المتاح ' || b.available || ' ريال', 'pc-low:' || c.id || ':' || n);
 end $$;
 
 create or replace function public._pc_expense_ext(_eid uuid, _d jsonb, _new boolean) returns void

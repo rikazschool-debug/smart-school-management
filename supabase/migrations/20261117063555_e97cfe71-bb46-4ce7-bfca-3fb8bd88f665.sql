@@ -14,7 +14,7 @@ language plpgsql security definer set search_path=public as $$
 declare r sv_records; act jsonb; owner_txt text; nid uuid; me uuid := auth.uid(); work boolean; verifier boolean;
 begin
  select * into r from sv_records where id=_record;
- if r.id is null or not exists(select 1 from sv_plan_details where record_id=r.id) then raise exception 'الخطة ��ير موجودة'; end if;
+ if r.id is null or not exists(select 1 from sv_plan_details where record_id=r.id) then raise exception 'الخطة غير موجودة'; end if;
  if not private._sv3_record_read(r) then raise exception 'لا تملك صلاحية على هذه الخطة'; end if;
  if r.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
  if _state not in ('not_started','ongoing','submitted','completed','blocked') then raise exception 'حالة النشاط غير صالحة'; end if;

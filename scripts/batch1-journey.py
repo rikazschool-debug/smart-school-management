@@ -27,7 +27,7 @@ async def main():
         o = await login(br, "owner")
         t = await go(o, "/app"); await o.screenshot(path=SH + "1_owner_home.png")
         check("1 owner home shows renamed sections", all(x in t for x in ["النقل المدرسي وصيانة المركبات", "إدارة صيانة المباني", "إدارة الإشعارات"]) and "النقل المدرسي وصيانة الباصات" not in t and "الإشعارات والاجتماعات" not in t, t[:600])
-        check("2 owner home: no separate admissions / evaluation cards, links sit inside schools & HR", all(x in t for x in ["القبول والتسجيل", "ال��ثا��ق والعقود", "التدريب والتطوير"]), t[:600])
+        check("2 owner home: no separate admissions / evaluation cards, links sit inside schools & HR", all(x in t for x in ["القبول والتسجيل", "الوثائق والعقود", "التدريب والتطوير"]), t[:600])
         await go(o, "/app/org-docs"); L = await links(o); await o.screenshot(path=SH + "2_owner_school_admin.png")
         check("3 school administration menu holds admissions, documents, meetings, visits", all(x in L for x in ["القبول والتسجيل", "الوثائق والعقود", "الاجتماعات", "الزيارات"]), L)
         await go(o, "/app/hub"); L = await links(o)

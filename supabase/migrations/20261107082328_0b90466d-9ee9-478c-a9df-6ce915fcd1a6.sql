@@ -4,7 +4,7 @@ BEGIN
     NEW.csmart_no := regexp_replace(translate(NEW.csmart_no, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '[\s\-]', '', 'g');
     IF NEW.csmart_no = '' THEN NEW.csmart_no := NULL;
     ELSIF NEW.csmart_no !~ '^[A-Za-z0-9]{1,20}$' THEN
-      RAISE EXCEPTION 'رقم C‑Smart: أرقام أو حروف لاتينية فقط (حتى 20)' USING ERRCODE = '22023';
+      RAISE EXCEPTION 'رقم C‑Smart: أرقام أ�� حروف لاتينية فقط (حتى 20)' USING ERRCODE = '22023';
     END IF;
   END IF;
   RETURN NEW;

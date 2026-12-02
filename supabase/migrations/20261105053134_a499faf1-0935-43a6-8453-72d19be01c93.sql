@@ -139,7 +139,7 @@ $$ select p from hr_leave_policies p where p.type_id=_type and p.effective_from 
 create or replace function public._hr_lv_days(_org uuid, _from date, _to date, _mode text) returns numeric language plpgsql stable security definer set search_path=public as $$
 declare wd int[];
 begin
-  if _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
+  if _to < _from then raise exception 'تاريخ النهاية قبل البد��ية'; end if;
   if _mode='calendar' then return (_to - _from + 1); end if;
   select work_days into wd from hr_leave_settings where org_id=_org;
   if wd is null or cardinality(wd)=0 then raise exception 'لم تُحدد أيام العمل في إعدادات الإجازات؛ يحددها المالك أو المختص أولًا'; end if;
@@ -489,7 +489,7 @@ begin
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if r.status not in ('pending_manager','returned') then raise exception 'لا يمكن تعديل الطلب في حالته الحالية'; end if;
   if length(coalesce(_note,'')) > 500 then raise exception 'الملاحظة أطول من المسموح'; end if;
-  if r.parent_id is not null and _from <> r.start_date then raise exception 'تعديل إجازة معتمدة يغيّر تاريخ النهاية فقط'; end if;
+  if r.parent_id is not null and _from <> r.start_date then raise exception 'تعديل إجازة معتمدة يغيّر تاريخ النهاية ف��ط'; end if;
   c := _hr_lv_check(r.employee_id,r.type_id,_from,_to,r.id,r.parent_id,false);
   mgr := _hr_lv_manager(r.employee_id);
   update hr_leave_requests set start_date=_from, end_date=_to, days=(c->>'days')::numeric, policy_id=(c->>'policy')::uuid, note=nullif(btrim(coalesce(_note,'')),''),
@@ -610,7 +610,7 @@ begin
   if not found or _hr_lv_self(r.employee_id) or not _hr_lv_ok(r.employee_id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
-  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفح��'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if r.status <> 'approved' or r.actual_end is not null then raise exception 'تسجيل العودة لإجازة معتمدة لم تُسجل عودتها'; end if;
   if _back is null or _back <= r.start_date or _back > r.end_date then raise exception 'تاريخ العودة يجب أن يكون بعد بداية الإجازة وحتى نهايتها'; end if;
   if _back > _hr_today() then raise exception 'لا تُسجل عودة في تاريخ لاحق'; end if;

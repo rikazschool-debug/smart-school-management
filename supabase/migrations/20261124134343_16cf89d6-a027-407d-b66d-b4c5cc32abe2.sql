@@ -12,7 +12,7 @@ create or replace function public._sf_money(_v numeric) returns text language sq
 create or replace function public._sf_receipt_notify_trg() returns trigger language plpgsql security definer set search_path=public as $$
 begin
  perform _sf_notify_guardians(new.student_id,new.school_id,'تسجيل دفعة',
-  'سُجّلت ��فعة بمبلغ '||_sf_money((new.snapshot->>'amount')::numeric)||' للطالب '||coalesce(new.snapshot->'student'->>'name','')||
+  'سُجّلت دفعة بمبلغ '||_sf_money((new.snapshot->>'amount')::numeric)||' للطالب '||coalesce(new.snapshot->'student'->>'name','')||
   ' — سند قبض داخلي رقم '||new.number||'. ليس إيصالًا محاسبيًا رسميًا.','sf_rc:'||new.id);
  return null; end$$;
 create trigger sf_receipt_notify after insert on public.sf_receipts for each row execute function public._sf_receipt_notify_trg();

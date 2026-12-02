@@ -20,7 +20,7 @@ declare i evt_items; sid uuid; nsid uuid; v_kind text; t text; s jsonb; keep uui
     raise exception 'السعة أقل من عدد المقبولين الحاليين'; end if;
   tg := coalesce(_p->'target', '{"all":true}');
   if v_kind <> 'course' and not (coalesce(tg->>'all','false')='true' or jsonb_array_length(coalesce(tg->'sections','[]')) > 0 or jsonb_array_length(coalesce(tg->'grades','[]')) > 0) then
-    raise exception 'حدد الجمهور (كل الطلاب أو صفوف أو شعب)'; end if;
+    raise exception 'حدد الجمهور (كل الط��اب أو صفوف أو شعب)'; end if;
   if v_kind <> 'course' and jsonb_typeof(tg->'sections') = 'array' and exists(select 1 from jsonb_array_elements_text(tg->'sections') x where not exists(select 1 from sections where id::text=x and school_id=sid)) then
     raise exception 'شعبة غير تابعة لهذه المدرسة'; end if;
   if nullif(_p->>'reg_opens','') is not null and nullif(_p->>'reg_closes','') is not null and (_p->>'reg_closes')::timestamptz <= (_p->>'reg_opens')::timestamptz then
