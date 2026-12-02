@@ -61,7 +61,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Publish circular | school / branches / org | own school | own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Receive administrative circulars | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ (targeted) | ✘ student never | ✔ |
 | Subject group (course+section) | monitor | monitor | — | — | — | moderator if assigned | member if enrolled | ✘ | — | — |
-| Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | �� | �� |
+| Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Publisher label | derived from scope: «إدارة المدرسة — <school>» / «إدارة المؤسسة — <org>»; free text ignored; stored on each version with `published_by` | | | | | | | | | |
 | Cleanup health & alerts | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ read |
 
@@ -862,7 +862,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|
 | عرض مكتبة القوالب | مدير النظام، أو `au_view.center` مع تفويض ساري؛ تظهر قوالب الأحداث المسموحة له فقط |
 | استخدام قالب أو حفظ مسودة سند | مدير النظام، أو `au_manage.designer` مع تفويض ساري (المسار نفسه للمصمم)؛ المسودة غير مفعّلة |
-| حفظ قوالب المجموعة وإصدارها واعتمادها وأرشفتها | مدير النظام فقط |
+| ��فظ قوالب المجموعة وإصدارها واعتمادها وأرشفتها | مدير النظام فقط |
 | قراءة دليل القنوات وجداول المصادر | مدير النظام أو تفويض أتمتة ساري (لم تعد لكل عضو) |
 | سند | يقترح فقط؛ لا يحفظ ولا يعتمد ولا يفعّل ولا يرسل |
 ### فحص إصدار VPS وعزل عمليات الاختبار — 2026-11-28

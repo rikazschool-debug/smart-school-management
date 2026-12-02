@@ -187,7 +187,7 @@ async function main() {
   const tdraft = await sup.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: TP() }); check("supervisor saves teacher-plan draft", !tdraft.error, tdraft.error);
   const tp = tdraft.data as string; let tr = must(await sup.c.rpc("edu_detail", { _id: tp }), "tr") as any;
   const tplan = { source: "visit", visit_id: visit.data, strengths: "تمكن من المحتوى", opportunity: "تنويع التقويم التكويني", goal_details: [{ indicator: "ملاحظة في زيارتين", support: "ورشة + زيارة زميل", owner: "المشرف", start: "2026-11-16", review: "2026-12-01", end: "2026-12-30", evidence: "", feedback: "", impact: "" }] };
-  check("ready refused without indicator", !!(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ status: "ready", goals: ["يوظف أدوات تقويم"], plan: { ...tplan, goal_details: [{ ...tplan.goal_details[0], indicator: "" }] } }) })).error);
+  check("ready refused without indicator", !!(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ status: "ready", goals: ["ي��ظف أدوات تقويم"], plan: { ...tplan, goal_details: [{ ...tplan.goal_details[0], indicator: "" }] } }) })).error);
   check("link to a visit of another teacher refused", !!(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ goals: ["يوظف"], plan: { ...tplan, visit_id: crypto.randomUUID() } }) })).error);
   check("teacher plan becomes ready with linked visit", !(await sup.c.rpc("edu_save", { _school: S, _id: tp, _rev: tr.rev, _p: TP({ status: "ready", goals: ["يوظف أدوات تقويم"], description: "احتياج", plan: tplan }) })).error);
   const tv = await t1.c.rpc("edu_detail", { _id: tp });

@@ -32,7 +32,7 @@ async def main():
             await step(f"{tag}: student sees own care file", expect(s.get_by_text("المشاركات والإنجازات الموثقة")).to_be_visible(timeout=30000))
             check(f"{tag}: student has no consent buttons", await s.get_by_role("button", name="أوافق").count() == 0)
             o, oe = await page(br, vp, "co"); await o.goto(B + "/app/gifted-care")
-            await step(f"{tag}: board shows running-plan card", expect(o.get_by_text("طلبة في خطط جارية")).to_be_visible(timeout=30000))
+            await step(f"{tag}: board shows running-plan card", expect(o.get_by_text("طلبة في خ��ط جارية")).to_be_visible(timeout=30000))
             await step(f"{tag}: board table lists student", expect(o.get_by_text("سارة المحالة").first).to_be_visible())
             await o.screenshot(path=SH + f"board_{tag}.png")
             await o.get_by_role("button", name="التقارير").click()

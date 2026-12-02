@@ -57,7 +57,7 @@ try {
   // academic years are owner-only (owner decision Nov 25 2026): even an explicit grant does not let staff create/edit them
   check("granted staff still cannot create an academic year", !!(await delegate.c.from("academic_years").insert({ school_id: a, name: "ممنوع", start_date: "2026-08-01", end_date: "2027-07-31" })).error);
   const year = must(await owner.c.from("academic_years").insert({ school_id: a, name: "سنة المالك", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single()).id;
-  check("staff read the owner's year", must(await delegate.c.from("academic_years").select("name").eq("id", year).single()).name === "سنة ا��مالك");
+  check("staff read the owner's year", must(await delegate.c.from("academic_years").select("name").eq("id", year).single()).name === "سنة المالك");
   const ued = await delegate.c.from("academic_years").update({ name: "ممنوع" }).eq("id", year).select("id");
   check("granted staff cannot edit the year", !!ued.error || ued.data?.length === 0);
   check("year edit does not grant stage edit", !!(await delegate.c.from("stages").insert({ school_id: a, name: "ممنوع" })).error);

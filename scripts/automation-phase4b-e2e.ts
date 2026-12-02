@@ -67,7 +67,7 @@ try {
   await ins("supervisor_teachers", { school_id: S, supervisor_user_id: sup.id, teacher_id: tRow.id });
   const st1 = await ins("students", { school_id: S, full_name: "طالب أول سري" }); const st2 = await ins("students", { school_id: S, full_name: "طالب ثان" });
   const gr1 = await ins("guardians", { school_id: S, full_name: "ولي الأول", user_id: g1.id }); const gr2 = await ins("guardians", { school_id: S, full_name: "ولي الثاني", user_id: g2.id });
-  const gr3 = await ins("guardians", { school_id: S, full_name: "قريب بلا متابعة", user_id: g3.id }); const grB = await ins("guardians", { school_id: SB, full_name: "ولي منظمة أخرى", user_id: gB.id });
+  const gr3 = await ins("guardians", { school_id: S, full_name: "قريب بلا متابعة", user_id: g3.id }); const grB = await ins("guardians", { school_id: SB, full_name: "ولي م��ظمة أخرى", user_id: gB.id });
   await ins("student_guardians", { school_id: S, student_id: st1.id, guardian_id: gr1.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
   await ins("student_guardians", { school_id: S, student_id: st2.id, guardian_id: gr2.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
   await ins("student_guardians", { school_id: S, student_id: st1.id, guardian_id: gr3.id, relationship: "عم", can_follow: false, can_pickup: false, verified: true });

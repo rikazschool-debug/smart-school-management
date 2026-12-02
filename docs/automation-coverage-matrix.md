@@ -191,7 +191,7 @@
 | تأخر تنفيذ الصيانة (`mt.request.late`) | mt_alerts_tick |
 | تأخر الرد على تذكرة (`sup.ticket.late_reply`) | support_sla_tick |
 | تأخر حل التذكرة (`sup.ticket.late_resolve`) | support_sla_tick |
-| محادثة ��ديدة (`comm.conversation.new`) | إشعار الرسائل القائم |
+| محادثة جديدة (`comm.conversation.new`) | إشعار الرسائل القائم |
 | تأخر الرد على محادثة عميل (`cs.reply.late`) | support_sla_tick |
 | تسجيل حالة صحية (`health.event.recorded`) | — |
 | موعد التقييم الشهري (`ev.monthly.due`) | ev_monthly_tick |

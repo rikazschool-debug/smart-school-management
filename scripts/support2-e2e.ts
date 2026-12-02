@@ -69,7 +69,7 @@ try {
     [pn.error, bodies(gB), bodies(gO), bodies(gR), pnReq.error?.message, noteByReq.error?.message]);
   check("5 team note visible to managers and assignee, never to the requester", !tn.error && bodies(gO).some((b) => b.startsWith("ملاحظة الفريق")) && !bodies(gR).some((b) => b.startsWith("ملاحظة الفريق")), [tn.error]);
   const nn = await notifs(tchB.id, T);
-  check("6 note notification carries no note text", nn.length > 0 && nn.every((n) => !n.body.includes("سري") && !n.title.includes("س��ي")), nn);
+  check("6 note notification carries no note text", nn.length > 0 && nn.every((n) => !n.body.includes("سري") && !n.title.includes("سري")), nn);
 
   // 7 reassign: previous assignee loses access at once; new assignee doesn't see the earlier private note
   await act(pr1, T, "assign", tchA2.id);

@@ -149,7 +149,7 @@ END $$;
 CREATE OR REPLACE FUNCTION public.gt_prog_list(_school uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 DECLARE c boolean:=private._gt_coord(_school);
 BEGIN
- IF NOT private._gt_viewer(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT private._gt_viewer(_school) THEN RAISE EXCEPTION 'غير مص��ح' USING ERRCODE='42501'; END IF;
  RETURN (SELECT coalesce(jsonb_agg(to_jsonb(g)-'created_by'||jsonb_build_object(
    'counts',(SELECT jsonb_build_object('total',count(*),'approved',count(*) FILTER (WHERE nom_status='approved'),'registered',count(*) FILTER (WHERE reg_status='registered'),'attending',count(*) FILTER (WHERE att_status='attending'),'completed',count(*) FILTER (WHERE done_status='completed'),'consent_pending',count(*) FILTER (WHERE consent='pending' AND nom_status='approved')) FROM gt_participants WHERE program_id=g.id),
    'participants',CASE WHEN c THEN (SELECT coalesce(jsonb_agg(jsonb_build_object('student_id',s.id,'name',s.full_name,'grade',en.grade,'section',en.section,'nom',p.nom_status,'reg',p.reg_status,'att',p.att_status,'done',p.done_status,'consent',p.consent,'consent_at',p.consent_at,'ack_at',p.ack_at,'note',p.note,'rev',p.rev) ORDER BY s.full_name),'[]')

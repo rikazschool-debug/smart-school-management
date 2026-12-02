@@ -171,7 +171,7 @@ begin
      {"key":"q6","label":"وُضّح كيف سأُتابَع بعد البرنامج","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
    {"title":"تعليقات اختيارية","fields":[
      {"key":"apply_first","label":"ما الذي ستطبقه أولًا؟","type":"textarea"},
-     {"key":"comments","label":"ملاحظات أخرى","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}$j$::jsonb;
+     {"key":"comments","label":"ملاحظات أخرى","type":"textarea","help":"ل�� تظهر النصوص الحرة في ملخص الإدارة."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز يقيس رضا المشارك وملاءمة البرنامج فقط، ولا يقيس التعلم أو التطبيق أو الأثر.',
     'refs', jsonb_build_array(src_lf || jsonb_build_object('use','معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر في تقويم التطوير المهني','limits','ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية.')));
   select * into v1 from sv_forms where org_id is null and key='program_eval' and version=1;

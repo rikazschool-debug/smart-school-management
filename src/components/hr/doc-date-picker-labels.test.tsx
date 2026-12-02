@@ -32,7 +32,7 @@ describe("document-date calendar labels in Arabic", () => {
 
   it("shows Arabic Hijri month names and a Gregorian tooltip without keys", () => {
     open("تاريخ الرخصة");
-    fireEvent.click(screen.getByRole("radio", { name: "هجري (أم القرى)" }));
+    fireEvent.click(screen.getByRole("radio", { name: "هجري (أم ال��رى)" }));
     const months = within(screen.getByLabelText("الشهر")).getAllByRole("option").map((o) => o.textContent);
     expect(months).toContain("محرم");
     expect(months).toContain("ذو الحجة");

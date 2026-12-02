@@ -365,7 +365,7 @@ export const createHrEmployeeLogin = createServerFn({ method: "POST" })
   .inputValidator((d: HrLoginInput) => {
     if (!UUID.test(d?.orgId ?? "")) throw new Error("مؤسسة غير صالحة");
     if (!d.p || typeof d.p !== "object") throw new Error("بيانات غير صالحة");
-    if (!/^[12]\d{9}$/.test((d.p["national_id"] ?? "").replace(/\D/g, ""))) throw new Error("رقم الهوية/الإقامة غي�� صحيح");
+    if (!/^[12]\d{9}$/.test((d.p["national_id"] ?? "").replace(/\D/g, ""))) throw new Error("رقم الهوية/الإقامة غير صحيح");
     // only the HR director may be created in the central administration (no school); the server re-checks
     if (!UUID.test(d.p["school_id"] ?? "") && !(d.base === "tpl:مدير إدارة الموارد البشرية" && !d.p["school_id"])) throw new Error("اختر المدرسة");
     return d;
