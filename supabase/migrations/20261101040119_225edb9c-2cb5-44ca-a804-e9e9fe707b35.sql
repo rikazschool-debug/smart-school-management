@@ -157,7 +157,7 @@ begin
   if coalesce(current_setting('rikaz.sync', true), '0') = '1' then return new; end if;
   if not exists(select 1 from conversations c where c.id=new.conversation_id and c.group_type='section') then return new; end if;
   if tg_op='INSERT' or new.role is distinct from old.role or new.left_at is distinct from old.left_at or new.visible_from is distinct from old.visible_from then
-    raise exception 'عضوية مجموعة الفصل تلقائية من التسكين والتكليف ولا تُعدّل يدويًا';
+    raise exception 'عضوية مجموعة الفصل تلقائية من التسكين والتكليف ولا تُعدّل ي��وي��ا';
   end if;
   return new;
 end $$;

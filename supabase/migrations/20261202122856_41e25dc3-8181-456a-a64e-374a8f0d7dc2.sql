@@ -13,7 +13,7 @@ begin
 
   d := pg_get_functiondef('public._pc_check_answers'::regproc);
   n := replace(d, $q$    if x->>'type' in ('text','longtext') and$q$, $q$    if x->>'type'='multichoice' and exists(select 1 from unnest(string_to_array(v, '،')) p where not (x->'options' ? btrim(p))) then raise exception 'قيمة غير مسموحة في «%»', x->>'label'; end if;
-    if x->>'type'='phone' and v !~ '^\+?[0-9]{7,15}$' then raise exception 'الحقل «%» يقبل رقم جوال', x->>'label'; end if;
+    if x->>'type'='phone' and v !~ '^\+?[0-9]{7,15}$' then raise exception 'الحقل «%» يق��ل رقم جوال', x->>'label'; end if;
     if x->>'type'='email' and v !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'الحقل «%» يقبل بريدًا إلكترونيًا', x->>'label'; end if;
     if x->>'type'='yesno' and v not in ('نعم','لا') then raise exception 'الحقل «%» يقبل نعم أو لا', x->>'label'; end if;
     if x->>'type' in ('text','longtext') and$q$);

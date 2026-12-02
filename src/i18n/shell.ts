@@ -21,7 +21,7 @@ export const shellEn: Dict = {
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
   "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
-  "المجموعات الإدارية": "Admin groups", "الفعاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
+  "المجموعات الإدارية": "Admin groups", "ال��عاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
   "جدولي": "My timetable", "خدمة العملاء": "Customer service", "الرئيسية": "Home",
   // groups
   "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
@@ -112,7 +112,7 @@ export const shellEn: Dict = {
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
   "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
   "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",
-  "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي ال��ادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
+  "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
   // people picker / owner portal / files
   "مالك المؤسسة": "Organization owner", "وكيل": "Vice principal", "رئيس قسم": "Department head", "مشرف تربوي": "Supervisor", "معلم": "Teacher", "طالب": "Student", "ولي أمر": "Guardian", "مرشد": "Counselor", "التوجيه الصحي ": "School nurse", "الأمن": "Security",
   "الأشخاص": "People", "اختر الفرع أولًا.": "Choose a branch first.", "الاسم أو الرقم الوظيفي": "Name or employee number", "اكتب أول أحرف الاسم": "Type the first letters of the name", "بحث في": "Search in",

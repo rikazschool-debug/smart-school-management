@@ -70,7 +70,7 @@ declare emp uuid := _hr_me_emp(_org); t timestamptz := now(); k text; st hr_att_
 begin
   if emp is null or not _hr_lv_self(emp) then raise exception 'غير مصرح'; end if;
   if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
-  if _school is null or not exists(select 1 from _hr_att_my_schools(emp) m where m.school_id=_school) then raise exception 'لست مع��ّنًا في هذه المدرسة اليوم'; end if;
+  if _school is null or not exists(select 1 from _hr_att_my_schools(emp) m where m.school_id=_school) then raise exception 'لست معيّنًا في هذه المدرسة اليوم'; end if;
   select * into st from hr_att_sites where school_id=_school;
   if not found then raise exception 'لم يُضبط موقع المدرسة بعد؛ تواصل مع الموارد البشرية'; end if;
   if _lat is null or _lng is null or _accuracy is null or _read_at is null then raise exception 'تعذّر الحصول على موقعك؛ اسمح بالوصول للموقع وأعد المحاولة'; end if;

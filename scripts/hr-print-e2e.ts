@@ -45,7 +45,7 @@ try {
   const h0 = must(await H.rpc("hr_employee_print", { _org: org, _ids: [e1] })) as any;
   check("view without print → refused", h0.items.length === 0 && h0.refused === 1, h0);
   check("hr_me print false without grant", (must(await H.rpc("hr_me", { _org: org })) as any).caps.print === false);
-  must(await admin.from("perm_overrides").insert({ org_id: org, user_id: users.hr, section: "hr_employees", action: "print", effect: "grant", scope: "branch", reason: "��ختبار", created_by: users.owner }));
+  must(await admin.from("perm_overrides").insert({ org_id: org, user_id: users.hr, section: "hr_employees", action: "print", effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner }));
   const h1 = must(await H.rpc("hr_employee_print", { _org: org, _ids: [e1, e2] })) as any;
   check("print grant: own branch only, other branch refused", h1.items.length === 1 && h1.items[0].employee.id === e1 && h1.refused === 1, h1);
   const hi = h1.items[0];

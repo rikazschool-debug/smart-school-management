@@ -59,7 +59,7 @@ function Page() {
   if (!m || !org) return null;
   return (
     <>
-      <HrPageTop title={tl("الموارد البشرية")} desc={t("hr.home.desc")} nav={m.enabled} home={m.owner} />
+      <HrPageTop title={tl("ا��موارد البشرية")} desc={t("hr.home.desc")} nav={m.enabled} home={m.owner} />
       {!m.enabled ? <SectionLocked /> : !m.caps.view ? <ForbiddenState /> : <Workspace org={org} m={m} />}
     </>
   );

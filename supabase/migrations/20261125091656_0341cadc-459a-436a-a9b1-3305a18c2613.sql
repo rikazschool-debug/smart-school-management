@@ -91,7 +91,7 @@ begin
     if env not in ('test', 'live') then raise exception 'بيئة غير صالحة'; end if;
     secret := _api_secret('rk_' || env || '_');
     insert into api_keys(org_id, name, system_name, description, env, key_hash, key_hint, school_ids, year_ids, term_ids, stage_ids, grade_ids, section_ids, scopes, direction, master, on_conflict, starts_at, expires_at, rate_min, rate_day, ip_allow, created_by)
-    values (_org, n->>'name', n->>'system_name', n->>'description', env, _api_sha(secret), '��' || right(secret, 4),
+    values (_org, n->>'name', n->>'system_name', n->>'description', env, _api_sha(secret), '…' || right(secret, 4),
       _api_ids(n->'school_ids'), _api_ids(n->'year_ids'), _api_ids(n->'term_ids'), _api_ids(n->'stage_ids'), _api_ids(n->'grade_ids'), _api_ids(n->'section_ids'),
       n->'scopes', n->>'direction', n->>'master', n->>'on_conflict', (n->>'starts_at')::timestamptz, (n->>'expires_at')::timestamptz, (n->>'rate_min')::int, (n->>'rate_day')::int,
       nullif(array(select x::cidr from jsonb_array_elements_text(n->'ip_allow') x), '{}'), auth.uid())

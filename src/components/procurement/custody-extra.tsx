@@ -92,7 +92,7 @@ export function CustodyExtra({ id, orgId, purpose, due }: { id: string; orgId: s
             <Field label={tl("ملاحظة")} className="sm:col-span-2"><Input aria-label={tl("ملاحظة")} value={top.note} onChange={(e) => setTop({ ...top, note: e.target.value })} /></Field>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">{tl("الرصيد قبل التعزيز")}: {sar(h.balance)} · {tl("بعده")}: {sar(Number(h.balance) + (Number(top.amount) || 0))}</p>
-          <div className="mt-3 flex gap-2"><Button disabled={busy} onClick={() => void topup()}>{tl("تنفيذ ال��عزيز")}</Button><Button variant="outline" onClick={() => setTop(null)}>{tl("إلغاء")}</Button></div>
+          <div className="mt-3 flex gap-2"><Button disabled={busy} onClick={() => void topup()}>{tl("تنفيذ التعزيز")}</Button><Button variant="outline" onClick={() => setTop(null)}>{tl("إلغاء")}</Button></div>
         </Panel>
       )}
       <Panel title={tl("سجل حركات العهدة")} count={h.moves.length + edits.length} flush>

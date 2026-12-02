@@ -228,7 +228,7 @@ declare s sv4_sessions; g sv4_programs; begin select * into s from sv4_sessions 
  update sv4_sessions set status='cancelled',cancel_reason=_reason,rev=rev+1 where id=_id; perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'session_cancel',jsonb_build_object('session',_id,'reason',_reason)); end $$;
 create or replace function private.sv4_enroll(_program uuid, _user uuid, _action text, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self boolean; cur sv4_enrollments; st text; begin
- select * into g from sv4_programs where id=_program; if g.id is null then raise exception 'البرنامج غير ��تا��'; end if;
+ select * into g from sv4_programs where id=_program; if g.id is null then raise exception 'البرنامج غير متاح'; end if;
  mgr:=private._sv4_prog_manage(g.school_id); self:=u=auth.uid();
  if not exists(select 1 from teachers where school_id=g.school_id and user_id=u) then raise exception 'المشارك يجب أن يكون معلمًا في الفرع'; end if;
  if not (mgr or (self and private._sv3_enabled(g.school_id))) then raise exception 'غير مصرح'; end if;

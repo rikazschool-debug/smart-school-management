@@ -271,7 +271,7 @@ declare m adm_meetings; p uuid; begin
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', rev=rev + 1, updated_at=now() where id=_id;
   for p in select user_id from adm_meeting_members where meeting_id=_id loop
-    perform _notify(p, m.school_id, 'admin', 'دعوة لاجتماع: ' || m.title, to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), '/app/admin/meetings/' || _id, 'adm:meet:' || _id || ':inv:' || p);
+    perform _notify(p, m.school_id, 'admin', 'دعو�� لاجتماع: ' || m.title, to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), '/app/admin/meetings/' || _id, 'adm:meet:' || _id || ':inv:' || p);
   end loop;
   perform _adm_log(m.school_id, 'meeting', _id, 'invited', '{}');
   return m.rev + 1;

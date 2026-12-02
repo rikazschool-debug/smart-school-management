@@ -423,7 +423,7 @@ alter function public._hr_rep_meta() rename to _hr_rep_meta_v1;
 create or replace function public._hr_rep_meta() returns jsonb language sql stable set search_path=public as $$
   select jsonb_agg(case x->>'key'
     when 'R04' then '{"key":"R04","title":"عناوين الموظفين","sec":"hr_employees","source":"عناوين الموظفين","filters":["school"],"rule":"المدينة لمن يملك العرض؛ الحي والشارع والمبنى والرمز البريدي بصلاحية البيانات الحساسة"}'::jsonb
-    when 'R14' then '{"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"طلبات الاستئذان","filters":["school","from","to","status"],"rule":"النوع والتاريخ والوقت والحالة؛ لا أث�� على الراتب أو الرصيد دون سياسة معتمدة"}'::jsonb
+    when 'R14' then '{"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"طلبات الاستئذان","filters":["school","from","to","status"],"rule":"النوع والتاريخ والوقت والحالة؛ لا أثر على الراتب أو الرصيد دون سياسة معتمدة"}'::jsonb
     else x end order by x->>'key') from jsonb_array_elements(_hr_rep_meta_v1()) x $$;
 
 create or replace function public._hr_rep_rows_x(_org uuid, _key text, _f jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
