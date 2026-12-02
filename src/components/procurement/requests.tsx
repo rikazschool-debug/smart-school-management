@@ -190,7 +190,7 @@ export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone
         )}
         {/* top-up / adjustment: the custody balance before and after, updated while typing */}
         {sel && (kind === "topup" || kind === "adjust") && <div className="sm:col-span-2"><BalanceFlow before={Number(sel.bal.book)} amount={(kind === "adjust" && sign === "-" ? -1 : 1) * (Math.abs(Number(amount)) || 0)}
-          labels={[tl("الرصيد قبل العملية"), kind === "topup" ? tl("مبلغ التعزيز") : tl("مبلغ التسوية"), tl("الرصيد بعد العملية")]} format={sar} /></div>}
+          labels={[tl("الرصيد قبل العملية"), kind === "topup" ? tl("مبلغ التعزيز") : tl("مبلغ التسوية"), tl("الرصيد بعد ا��عملية")]} format={sar} /></div>}
       </FormSection>
       <FormSection title={tl("التفاصيل")}>
         {kind === "purchase" && <>

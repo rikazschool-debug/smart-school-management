@@ -91,7 +91,7 @@
 - `au_registry`: يعرض الأحداث بطريقة تنفيذها ومستلميها والمستلمين المستبعدين، والمتغيرات، والإجراءات، والمستلمين بمحدداتهم.
 - `au_validate` و`au_simulate`: المحاكاة تخفي المعرّفات الداخلية.
 - `au_rule_save` (مع الأولوية)، و`au_rule_approve`، و`au_rule_set_active`، و`au_rule_run_now`.
-- `au_monitor`: يعرض أسباب التخطي خلال 24 ساعة والمؤجل بالحد. وأيضًا `au_existing_jobs` (ال��تالوج والأحداث المغلقة)، و`au_job_retry`، و`au_settings_save`.
+- `au_monitor`: يعرض أسباب التخطي خلال 24 ساعة والمؤجل بالحد. وأيضًا `au_existing_jobs` (الكتالوج والأحداث المغلقة)، و`au_job_retry`، و`au_settings_save`.
 
 تعريف القاعدة: `{schedule, when, steps[]}`، والخطوات: notify/reminder/escalate/task/review/wait/if/parallel/stop.
 

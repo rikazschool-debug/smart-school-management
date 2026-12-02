@@ -183,7 +183,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
   const docTitle = () => `${tl("طلب صرف")} ${d.ref}`;
   async function pay() {
     if (locked) return;
-    const note = await askText(tl("ملاحظة الدفع (مرجع ا��تحويل مثلًا)"), { required: false, ok: tl("تسجيل الدفع") });
+    const note = await askText(tl("ملاحظة الدفع (مرجع التحويل مثلًا)"), { required: false, ok: tl("تسجيل الدفع") });
     if (note === null) return;
     setBusy(true);
     const { error } = await db.rpc("pc_disb_pay", { _id: id, _note: note });

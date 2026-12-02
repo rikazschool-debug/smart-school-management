@@ -20,6 +20,6 @@ declare r record; m record; begin
   perform _audit(r.org_id, r.school_id, null, null, case when _status='open' then 'report_reopen' else 'report_decide' end, jsonb_build_object('report', _id, 'status', _status, 'hidden', _hide, 'reason', _decision));
   -- the reporter learns the outcome only; the reviewer's internal reason stays in the audit log
   if _status<>'open' then perform _notify(r.reporter_id, r.school_id, 'report', 'تمت مراجعة بلاغك',
-    case when _status='dismissed' then 'رُوجع البلاغ ولم يُتخذ إجراء على الرسالة.' when _hide then 'رُوجع البلاغ وأُخفيت الرسالة.' else 'رُوجع البلاغ وأُغلق.' end,
+    case when _status='dismissed' then 'رُوجع البلاغ ولم يُتخذ إجراء على الرسالة.' when _hide then 'رُوج�� البلاغ وأُخفيت الرسالة.' else 'رُوجع البلاغ وأُغلق.' end,
     '/app/communication', 'report-done:' || _id || ':' || extract(epoch from now())::bigint); end if;
 end $function$;

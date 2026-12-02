@@ -13,7 +13,7 @@ declare p jsonb; s text := _def::text; k text; v numeric; u text; begin
     begin v := coalesce(nullif(_vals->>k,''), p->>'default')::numeric; exception when others then raise exception 'قيمة غير صالحة: %', p->>'label'; end;
     if v is null or v < (p->>'min')::numeric or v > (p->>'max')::numeric then
       raise exception 'القيمة «%» يجب أن تكون بين % و%', p->>'label', p->>'min', p->>'max'; end if;
-    if p->>'type' in ('days','days_n') and v <> trunc(v) then raise exception 'القيمة «%» يجب ��ن تكون عددًا صحيحًا', p->>'label'; end if;
+    if p->>'type' in ('days','days_n') and v <> trunc(v) then raise exception 'القيمة «%» يجب أن تكون عددًا صحيحًا', p->>'label'; end if;
     s := replace(s, '"$p:'||k||'"', v::text);
     s := replace(s, '"$m:'||k||'"', (v*1440)::bigint::text);
   end loop;
@@ -82,7 +82,7 @@ insert into public.au_templates(org_id,code,name,description,goal,category,secti
  '[{"key": "days", "label": "المتابعة قبل الموعد", "type": "days_n", "default": 5, "min": 1, "max": 60, "unit": "يوم"}, {"key": "min", "label": "أقل عدد مسجلين مقبول", "type": "number", "default": 10, "min": 1, "max": 1000, "unit": "طالب"}]'::jsonb,'active',1),
 (null,'evt.capacity_full','إشعار اكتمال العدد','يبلغ المنظم فور اكتمال العدد المسموح في الفعالية.','إيقاف التسجيل الزائد بقرار بشري','الأنشطة والفعاليات','evt_general','evt.capacity.full','low',
  '{"schedule": {"type": "event"}, "steps": [{"type": "notify", "title": "اكتمل العدد المسموح ({{registered}} من {{capacity}})", "recipients": ["organizer"]}]}'::jsonb,'[]'::jsonb,'active',1),
-(null,'evt.course_upcoming','تذكير بدورة قريبة','يذكّر منظم الدورة قبل موعدها بالمدة المحددة.','الاستعداد المبكر للدورات','الأنشطة والفعاليات','evt_courses','evt.course.upcoming','low',
+(null,'evt.course_upcoming','تذكير بدورة قريبة','يذكّر منظم الدورة قبل موعدها بالمدة المحددة.','الاستعداد المبكر ل��دورات','الأنشطة والفعاليات','evt_courses','evt.course.upcoming','low',
  '{"schedule": {"type": "daily", "at": "07:00", "quiet": false}, "when": {"var": "days_left", "op": "lte", "value": "$p:days"}, "steps": [{"type": "reminder", "title": "دورة بعد {{days_left}} يوم", "body": "عدد المسجلين: {{registered}}", "recipients": ["organizer"]}]}'::jsonb,
  '[{"key": "days", "label": "التذكير قبل الموعد", "type": "days_n", "default": 3, "min": 1, "max": 60, "unit": "يوم"}]'::jsonb,'active',1),
 (null,'api.key_expiring','تنبيه قرب انتهاء مفتاح تكامل','ينبه مدير النظام قبل انتهاء صلاحية مفتاح API بالمدة المحددة.','عدم توقف التكاملات فجأة','التكاملات','_owner_integrations','api.key.expiring','low',

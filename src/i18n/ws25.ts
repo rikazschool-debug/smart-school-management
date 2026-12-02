@@ -1143,7 +1143,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.hub.7": "خطط الرعاية",
   "ws25.gift.hub.8": "فردية وجماعية",
   "ws25.gift.hub.9": "البرامج والمشاركات",
-  "ws25.gift.hub.10": "مدرسية وخارجية",
+  "ws25.gift.hub.10": "مدر��ية وخارجية",
   "ws25.gift.hub.11": "المشروعات والإنجازات",
   "ws25.gift.hub.12": "ملف الأعمال",
   "ws25.gift.hub.13": "التقارير",
