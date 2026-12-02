@@ -10,10 +10,11 @@ import { selectCls } from "@/components/ui/native-select";
 import { arabicError } from "@/lib/session";
 import { calcLine, num, sar, todayRiyadh, usePcForms, type PcMe, type Row } from "@/components/procurement/shared";
 import { useInvalidate } from "@/components/procurement/custody";
-import { useT } from "@/i18n";
+import { tl, useT } from "@/i18n";
+import { useSuppliers } from "@/components/procurement/suppliers";
 
-type G = { k: string; date: string; supplier: string; invoice_no: string; description: string; category_id: string; amount: string; tax: boolean; notes: string; custom: Record<string, string>; err?: string | undefined; id?: string | undefined };
-const blank = (): G => ({ k: crypto.randomUUID(), date: todayRiyadh(), supplier: "", invoice_no: "", description: "", category_id: "", amount: "", tax: true, notes: "", custom: {} });
+type G = { k: string; date: string; supplier: string; supplier_id: string; invoice_no: string; description: string; category_id: string; amount: string; tax: boolean; notes: string; custom: Record<string, string>; err?: string | undefined; id?: string | undefined };
+const blank = (): G => ({ k: crypto.randomUUID(), date: todayRiyadh(), supplier: "", supplier_id: "", invoice_no: "", description: "", category_id: "", amount: "", tax: true, notes: "", custom: {} });
 
 /** Spreadsheet-style entry: one row per invoice, saved together. Each row goes through the same pc_expense_save RPC (server checks, VAT, form version). */
 
@@ -38,6 +39,7 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
   const [rows, setRows] = useState<G[]>(() => Array.from({ length: 10 }, blank));
   const [busy, setBusy] = useState(false);
   const inv = useInvalidate();
+  const sups = useSuppliers(orgId, false);
   const rate = Number(me.settings?.vat_rate ?? 15);
   const upd = (i: number, p: Partial<G>) => setRows(rows.map((r, j) => (j === i ? (r.id ? r : { ...r, ...p, err: undefined }) : r)));
   const calc = useMemo(() => rows.map((r) => calcLine(Number(r.amount) || 0, r.tax, rate, incl)), [rows, rate, incl]);
@@ -52,7 +54,7 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
     const out: G[] = [];
     for (const r of rows) {
       if (r.id || !(r.supplier || r.description || r.amount)) { out.push(r); continue; }
-      const body = { purchase_date: r.date, supplier: r.supplier, invoice_no: r.invoice_no, invoice_date: r.date, description: r.description, notes: r.notes,
+      const body = { purchase_date: r.date, supplier: r.supplier, supplier_id: r.supplier_id || null, invoice_no: r.invoice_no, invoice_date: r.date, description: r.description, notes: r.notes,
         own_funds: own, custody_id: own ? null : custody, school_id: own ? school : null, benefit_school_id: null, corrects_id: null, purchase_request_id: null,
         tax_invoice: r.tax, vat_inclusive: incl, category_id: r.category_id || null, custom: r.custom,
         lines: [{ description: r.description, amount: Number(r.amount), taxable: r.tax, need_line_id: null, qty: null }] };
@@ -128,7 +130,9 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
               <tr key={r.k} className={r.err ? "bg-destructive/10" : r.id ? "bg-primary/5" : ""} title={r.err}>
                 <td className={`${td} px-2 text-xs text-muted-foreground`}>{i + 1}</td>
                 <td className={td}><Input type="date" max={todayRiyadh()} className={cell} value={r.date} onChange={(e) => upd(i, { date: e.target.value })} aria-label={t("ws22.pc.expensegrid.20", { p: i + 1 })} /></td>
-                <td className={td}><Input className={cell} value={r.supplier} onChange={(e) => upd(i, { supplier: e.target.value })} aria-label={t("ws22.pc.expensegrid.21", { p: i + 1 })} /></td>
+                <td className={td}><select className="h-9 w-full min-w-40 bg-transparent px-2 text-sm" value={r.supplier_id} onChange={(e) => { const s = sups.data?.find((x) => x.id === e.target.value); upd(i, { supplier_id: s?.id ?? "", supplier: s?.name ?? "" }); }} aria-label={t("ws22.pc.expensegrid.21", { p: i + 1 })}>
+                  <option value="">{tl("— اختر المورد —")}</option>{(sups.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+                  {r.supplier_id && <span className="block px-2 pb-1 text-[11px] text-muted-foreground" dir="ltr">{tl("الرقم الضريبي")}: {sups.data?.find((x) => x.id === r.supplier_id)?.vat_no ?? "—"}</span>}</td>
                 {shown("invoice_no") && <td className={td}><Input className={cell} value={r.invoice_no} onChange={(e) => upd(i, { invoice_no: e.target.value })} aria-label={t("ws22.pc.expensegrid.22", { p: i + 1 })} /></td>}
                 <td className={td}><Input className={cell} value={r.description} onChange={(e) => upd(i, { description: e.target.value })} aria-label={t("ws22.pc.expensegrid.23", { p: i + 1 })} /></td>
                 {shown("category") && me.categories.length > 0 && <td className={td}><select className="h-9 w-full bg-transparent px-2 text-sm" value={r.category_id} onChange={(e) => upd(i, { category_id: e.target.value })} aria-label={t("ws22.pc.expensegrid.24", { p: i + 1 })}><option value="">—</option>{me.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></td>}

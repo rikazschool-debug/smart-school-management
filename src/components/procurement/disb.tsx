@@ -1,0 +1,175 @@
+import { useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
+import { db } from "@/components/crud-page";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ask, askText } from "@/components/confirm";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
+import { Pill } from "@/components/admin/shared";
+import { BackLink, DetailHeader, Field, FormCard, Panel, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
+import { fmt, sar, type PcMe, type Row } from "@/components/procurement/shared";
+import { arabicError } from "@/lib/session";
+import { tl } from "@/i18n";
+
+export const D_KIND = () => ({ invoice: tl("فاتورة"), quote: tl("عرض سعر"), gov: tl("مدفوعات حكومية"), dues: tl("مستحقات") } as Record<string, string>);
+export const D_STATUS = () => ({ running: tl("جارية"), approved: tl("معتمد"), cancelled: tl("ملغى") } as Record<string, string>);
+const L_STATUS = () => ({ pending: tl("بانتظار المراجعة"), approved: tl("معتمد"), deleted: tl("محذوف") } as Record<string, string>);
+const TONE: Record<string, "warn" | "ok" | "muted" | "bad"> = { running: "warn", approved: "ok", cancelled: "muted", pending: "warn", deleted: "bad" };
+/** Field names follow the payment route: dues are paid to a bank account, the rest to a biller/invoice. */
+export const fieldNames = (kind: string) => kind === "dues" ? [tl("البنك"), tl("رقم الآيبان")] : kind === "gov" ? [tl("رقم المفوتر"), tl("رقم الفاتورة / السداد")] : [tl("رقم المفوتر"), tl("رقم الفاتورة")];
+const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("الاعتماد النهائي"), paid: tl("تسجيل الدفع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
+
+type Line = { payee: string; ref_no: string; amount: string; description: string; due_date: string };
+const blank = (): Line => ({ payee: "", ref_no: "", amount: "", description: "", due_date: "" });
+const num = (s: string) => { const n = Number(String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/,/g, "")); return Number.isFinite(n) ? n : 0; };
+const sel = "h-10 w-full rounded-md border bg-background px-3 text-sm";
+
+export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: PcMe; onDone: (id: string) => void; onCancel: () => void }) {
+  const [kind, setKind] = useState("");
+  const [target, setTarget] = useState("");
+  const [school, setSchool] = useState("");
+  const [lines, setLines] = useState<Line[]>([blank()]);
+  const [busy, setBusy] = useState(false);
+  const key = useRef(crypto.randomUUID());
+  const total = Math.round(lines.reduce((a, l) => a + num(l.amount), 0) * 100) / 100;
+  const [f1, f2] = fieldNames(kind);
+  const up = (i: number, k: keyof Line, v: string) => setLines((ls) => ls.map((l, j) => (j === i ? { ...l, [k]: v } : l)));
+  async function submit() {
+    if (busy) return; setBusy(true);
+    const { data, error } = await db.rpc("pc_disb_save", { _org: orgId, _d: { kind, target, school_id: target === "branch" ? school : null, lines: lines.map((l) => ({ ...l, amount: num(l.amount) })) }, _key: key.current });
+    setBusy(false);
+    if (error) toast.error(arabicError(error)); else { toast.success(tl("قُدّم الطلب وحالته «جارية»")); onDone(data as string); }
+  }
+  return (
+    <FormCard title={tl("طلب احتياج جديد")} subtitle={tl("يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام في «طلبات الصرف».")} wide>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className={sel} value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("— اختر —")}</option>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
+        <Field label={tl("الجهة")}><select aria-label={tl("الجهة")} className={sel} value={target} onChange={(e) => setTarget(e.target.value)}><option value="">{tl("— اختر —")}</option><option value="branch">{tl("الفروع")}</option><option value="owner">{tl("المالك")}</option></select></Field>
+        {target === "branch" && <Field label={tl("الفرع")} className="sm:col-start-2"><select aria-label={tl("الفرع")} className={sel} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">{tl("— اختر الفرع —")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
+      </div>
+      <div className="mt-4 space-y-3">
+        {lines.map((l, i) => (
+          <fieldset key={i} className="rounded-xl border p-3">
+            <legend className="px-1 text-sm font-semibold">{tl("البند")} {i + 1}</legend>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <Field label={f1!}><Input aria-label={`${f1} ${i + 1}`} dir="ltr" value={l.payee} onChange={(e) => up(i, "payee", e.target.value)} /></Field>
+              <Field label={f2!}><Input aria-label={`${f2} ${i + 1}`} dir="ltr" value={l.ref_no} onChange={(e) => up(i, "ref_no", e.target.value)} /></Field>
+              <Field label={tl("المبلغ")}><Input aria-label={`${tl("المبلغ")} ${i + 1}`} inputMode="decimal" dir="ltr" value={l.amount} onChange={(e) => up(i, "amount", e.target.value)} /></Field>
+              <Field label={tl("الوصف")}><Input aria-label={`${tl("الوصف")} ${i + 1}`} value={l.description} onChange={(e) => up(i, "description", e.target.value)} /></Field>
+              <Field label={tl("تاريخ الاستحقاق")}><Input aria-label={`${tl("تاريخ الاستحقاق")} ${i + 1}`} type="date" value={l.due_date} onChange={(e) => up(i, "due_date", e.target.value)} /></Field>
+            </div>
+            {lines.length > 1 && <Button size="sm" variant="ghost" className="mt-2 text-destructive" onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}><Trash2 className="size-4" />{tl("إزالة البند")}</Button>}
+          </fieldset>
+        ))}
+        <Button variant="outline" onClick={() => setLines((ls) => [...ls, blank()])}><Plus className="size-4" />{tl("إضافة بند آخر")}</Button>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t pt-4">
+        <p className="text-base font-bold">{tl("إجمالي الطلب")}: <span className="tabular-nums" data-testid="disb-total">{sar(total)}</span></p>
+        <div className="ms-auto flex gap-2"><Button disabled={busy} onClick={() => void submit()}>{tl("تقديم الطلب")}</Button><Button variant="outline" onClick={onCancel}>{tl("إلغاء")}</Button></div>
+      </div>
+    </FormCard>
+  );
+}
+
+export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; mine: boolean; open: (id: string) => void; onNew?: (() => void) | undefined; title: string }) {
+  const [status, setStatus] = useState("");
+  const q = useQuery({ queryKey: ["pc-disb", orgId, mine, status], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_list", { _org: orgId, _mine: mine, _status: status || null }); if (error) throw error; return data as Row[]; } });
+  return (
+    <Panel title={title} count={q.data?.length} flush actions={<div className="flex gap-2">
+      <select aria-label={tl("الحالة")} className="h-9 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+      {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب احتياج جديد")}</Button>}</div>}>
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب احتياج جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{[tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("التاريخ")].map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{tl("المبلغ المطلوب")}</th><th className={THN}>{tl("المعتمد")}</th><th className={TH}>{tl("الحالة")}</th></tr></thead>
+          <tbody>{q.data.map((r) => (
+            <tr key={r.id} className={TRC} onClick={() => open(r.id)}>
+              <td className={`${TD} font-mono text-xs`}>{r.ref}</td><td className={TD}>{D_KIND()[r.kind]}</td><td className={TD}>{r.target === "owner" ? tl("المالك") : r.school}</td><td className={TD}>{r.creator}</td><td className={TD}>{fmt(r.created_at)}</td>
+              <td className={TDN}>{sar(r.requested_total)}</td><td className={TDN}>{r.approved_total == null ? "—" : sar(r.approved_total)}</td>
+              <td className={TD}><Pill tone={TONE[r.status] ?? "muted"}>{D_STATUS()[r.status]}</Pill>{r.paid_at ? <Pill tone="ok">{tl("مدفوع")}</Pill> : null}</td>
+            </tr>))}</tbody></table></div>)}
+    </Panel>
+  );
+}
+
+export function DisbDetail({ id, back }: { id: string; back: () => void }) {
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ["pc-disb-get", id], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_get", { _id: id }); if (error) throw error; return data as Row; } });
+  const [edit, setEdit] = useState<Row | null>(null);
+  const [busy, setBusy] = useState(false);
+  const inv = () => { void qc.invalidateQueries({ queryKey: ["pc-disb-get", id] }); void qc.invalidateQueries({ queryKey: ["pc-disb"] }); };
+  if (q.isLoading) return <LoadingState />;
+  if (q.error) return <><BackLink onClick={back} /><ErrorState message={arabicError(q.error)} /></>;
+  const d = q.data;
+  const [f1, f2] = fieldNames(d.kind);
+  const locked = busy || q.isFetching;
+  async function act(line: Row, action: "approve" | "edit" | "delete", payload: Row = {}) {
+    if (locked) return; setBusy(true);
+    const { error } = await db.rpc("pc_disb_line_action", { _line: line.id, _action: action, _d: payload, _rev: d.rev });
+    setBusy(false);
+    if (error) toast.error(arabicError(error)); else { toast.success(action === "approve" ? tl("اعتُمد البند") : action === "edit" ? tl("عُدّل البند وأُعيد للمراجعة") : tl("حُذف البند")); setEdit(null); inv(); }
+  }
+  async function finalize() {
+    const ok = d.lines.filter((l: Row) => l.status === "approved");
+    const sum = ok.reduce((a: number, l: Row) => a + Number(l.amount), 0);
+    const msg = `${tl("الاعتماد النهائي للطلب")} ${d.ref}:\n${ok.map((l: Row) => `• ${tl("البند")} ${l.pos}: ${l.description} — ${sar(l.amount)}`).join("\n")}\n${tl("الإجمالي النهائي")}: ${sar(sum)}`;
+    if (!(await ask(msg, { ok: tl("اعتماد نهائي") })) || busy) return;
+    setBusy(true);
+    const { error } = await db.rpc("pc_disb_finalize", { _id: id, _rev: d.rev });
+    setBusy(false);
+    if (error) { toast.error(arabicError(error)); inv(); } else { toast.success(tl("اعتُمد الطلب نهائيًا")); inv(); }
+  }
+  async function pay() {
+    const note = await askText(tl("ملاحظة الدفع (مرجع التحويل مثلًا)"), { required: false, ok: tl("تسجيل الدفع") });
+    if (note === null) return;
+    const { error } = await db.rpc("pc_disb_pay", { _id: id, _note: note });
+    if (error) toast.error(arabicError(error)); else { toast.success(tl("سُجّل الدفع")); inv(); }
+  }
+  async function cancel() {
+    const r = await askText(tl("سبب الإلغاء"), { required: true });
+    if (!r) return;
+    const { error } = await db.rpc("pc_disb_cancel", { _id: id, _reason: r });
+    if (error) toast.error(arabicError(error)); else { toast.success(tl("أُلغي الطلب")); inv(); }
+  }
+  const pending = d.lines.filter((l: Row) => l.status === "pending").length;
+  return (
+    <div className="space-y-4">
+      <BackLink onClick={back} />
+      <DetailHeader refText={d.ref} title={`${D_KIND()[d.kind]} — ${d.target === "owner" ? tl("المالك") : d.school}`} status={<Pill tone={TONE[d.status] ?? "muted"}>{D_STATUS()[d.status]}</Pill>}
+        facts={[[tl("مقدّم الطلب"), d.creator], [tl("المبلغ المطلوب"), sar(d.requested_total)], [tl("الإجمالي الحالي"), sar(d.current_total)], [tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total)],
+          ...(d.approved_by ? [[tl("اعتمده"), `${d.approved_by} · ${fmt(d.approved_at)}`] as [string, string]] : []), [tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد")]]}
+        actions={<>
+          {d.can.review && <Button disabled={locked || pending > 0 || !d.lines.some((l: Row) => l.status === "approved")} title={pending ? tl("اعتمد أو احذف كل البنود أولًا") : undefined} onClick={() => void finalize()}>{tl("الاعتماد النهائي")}</Button>}
+          {d.can.pay && <Button variant="outline" onClick={() => void pay()}>{tl("تسجيل الدفع")}</Button>}
+          {d.can.cancel && <Button variant="outline" onClick={() => void cancel()}>{tl("إلغاء الطلب")}</Button>}
+        </>} />
+      <TableCard caption={tl("البنود")}><table className="w-full text-sm"><thead className={THEAD}><tr><th className={TH}>#</th><th className={TH}>{f1}</th><th className={TH}>{f2}</th><th className={TH}>{tl("الوصف")}</th><th className={TH}>{tl("تاريخ الاستحقاق")}</th><th className={THN}>{tl("المبلغ")}</th><th className={TH}>{tl("الحالة")}</th>{d.can.review && <th className={TH} />}</tr></thead>
+        <tbody>{d.lines.map((l: Row) => edit?.id === l.id ? (
+          <tr key={l.id} className={TR}><td className={TD}>{l.pos}</td>
+            <td className={TD}><Input aria-label={f1} dir="ltr" value={edit.payee} onChange={(e) => setEdit({ ...edit, payee: e.target.value })} /></td>
+            <td className={TD}><Input aria-label={f2} dir="ltr" value={edit.ref_no} onChange={(e) => setEdit({ ...edit, ref_no: e.target.value })} /></td>
+            <td className={TD}><Input aria-label={tl("الوصف")} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} /></td>
+            <td className={TD}><Input aria-label={tl("تاريخ الاستحقاق")} type="date" value={edit.due_date ?? ""} onChange={(e) => setEdit({ ...edit, due_date: e.target.value })} /></td>
+            <td className={TD}><Input aria-label={tl("المبلغ")} dir="ltr" inputMode="decimal" value={edit.amount} onChange={(e) => setEdit({ ...edit, amount: e.target.value })} /></td>
+            <td className={TD} colSpan={2}><Button size="sm" disabled={busy} onClick={() => void act(l, "edit", { payee: edit.payee, ref_no: edit.ref_no, description: edit.description, due_date: edit.due_date || null, amount: num(String(edit.amount)) })}><Check className="size-4" />{tl("حفظ التعديل")}</Button><Button size="icon" variant="ghost" aria-label={tl("إلغاء")} onClick={() => setEdit(null)}><X className="size-4" /></Button></td></tr>
+        ) : (
+          <tr key={l.id} className={TR + (l.status === "deleted" ? " opacity-60 line-through" : "")}>
+            <td className={TD}>{l.pos}</td><td className={TD} dir="ltr">{l.payee}</td><td className={TD} dir="ltr">{l.ref_no}</td><td className={TD}>{l.description}</td><td className={TD}>{l.due_date ?? "—"}</td><td className={TDN}>{sar(l.amount)}</td>
+            <td className={TD}><Pill tone={TONE[l.status] ?? "muted"}>{L_STATUS()[l.status]}</Pill>{l.approved_by ? <span className="block text-xs text-muted-foreground">{l.approved_by}</span> : null}</td>
+            {d.can.review && <td className={`${TD} whitespace-nowrap`}>{l.status !== "deleted" && <>
+              {l.status === "pending" && <Button size="sm" disabled={locked} onClick={() => void act(l, "approve")}><Check className="size-4" />{tl("اعتماد البند")}</Button>}
+              <Button size="icon" variant="ghost" aria-label={`${tl("تعديل البند")} ${l.pos}`} disabled={locked} onClick={() => setEdit({ ...l })}><Pencil className="size-4" /></Button>
+              <Button size="icon" variant="ghost" aria-label={`${tl("حذف البند")} ${l.pos}`} disabled={locked} onClick={async () => { const r = await askText(tl("سبب حذف البند"), { required: false, ok: tl("حذف") }); if (r !== null) void act(l, "delete", { reason: r }); }}><Trash2 className="size-4" /></Button></>}</td>}
+          </tr>))}</tbody>
+        <tfoot><tr className="border-t font-bold"><td className={TD} colSpan={5}>{tl("الإجمالي (بدون المحذوف)")}</td><td className={TDN}>{sar(d.current_total)}</td><td className={TD} colSpan={2} /></tr></tfoot></table></TableCard>
+      <Panel title={tl("سجل الحركات")} count={d.log.length} flush>
+        <ul className="divide-y text-sm">{d.log.map((g: Row, i: number) => (
+          <li key={i} className="px-4 py-2.5"><span className="font-medium">{ACTION()[g.action] ?? g.action}</span> — {g.actor} · <span className="text-muted-foreground">{fmt(g.at)}</span>
+            {g.action === "line_edit" && <span className="block text-xs text-muted-foreground">{tl("البند")} {g.before?.pos}: {sar(g.before?.amount)} ← {sar(g.after?.amount)}{g.before?.description !== g.after?.description ? ` · ${g.before?.description} ← ${g.after?.description}` : ""}</span>}
+            {g.action === "line_delete" && <span className="block text-xs text-muted-foreground">{tl("البند")} {g.before?.pos}: {g.before?.description} — {sar(g.before?.amount)} ({g.before?.payee} / {g.before?.ref_no}){g.reason ? ` · ${g.reason}` : ""}</span>}
+            {(g.action === "approve" || g.action === "submit") && g.after?.total != null && <span className="block text-xs text-muted-foreground">{tl("الإجمالي")}: {sar(g.after.total)}</span>}
+          </li>))}</ul>
+      </Panel>
+    </div>
+  );
+}

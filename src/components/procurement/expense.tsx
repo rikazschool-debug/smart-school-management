@@ -1,3 +1,5 @@
+import { tl } from "@/i18n";
+import { SupplierPick } from "@/components/procurement/suppliers";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -105,7 +107,7 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
   const [school, setSchool] = useState<string>(initial?.school_id ?? ownSchools[0]?.id ?? "");
   const [ben, setBen] = useState<string>(initial?.benefit_school_id ?? "");
   const [d, setD] = useState({
-    description: initial?.description ?? (corrects ? t("ws22.pc.expense.17", { ref: corrects.ref }) : ""), supplier: initial?.supplier ?? corrects?.supplier ?? "", invoice_no: initial?.invoice_no ?? "",
+    description: initial?.description ?? (corrects ? t("ws22.pc.expense.17", { ref: corrects.ref }) : ""), supplier: initial?.supplier ?? corrects?.supplier ?? "", supplier_id: initial?.supplier_id ?? corrects?.supplier_id ?? "", invoice_no: initial?.invoice_no ?? "",
     invoice_date: initial?.invoice_date ?? "", purchase_date: initial?.purchase_date ?? todayRiyadh(), category_id: initial?.category_id ?? corrects?.category_id ?? "",
     notes: initial?.notes ?? "", no_attachment_reason: initial?.no_attachment_reason ?? "",
   });
@@ -153,7 +155,7 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
   const H = (k: string) => { const h = core.find((x) => x.key === k)?.help; return h ? <p className="mt-0.5 text-xs text-muted-foreground">{h}</p> : null; };
   const blocks: Record<string, React.ReactNode> = {
     purchase_date: <div key="purchase_date"><Label>{L("purchase_date", t("ws22.pc.expense.3"))}</Label><Input type="date" max={todayRiyadh()} value={d.purchase_date} onChange={(e) => set("purchase_date", e.target.value)} />{H("purchase_date")}</div>,
-    supplier: <div key="supplier"><Label htmlFor="pc-supplier">{L("supplier", t("ws22.pc.expensegrid.16"))}</Label><Input id="pc-supplier" value={d.supplier} onChange={(e) => set("supplier", e.target.value)} />{H("supplier")}</div>,
+    supplier: <div key="supplier"><Label htmlFor="pc-supplier">{L("supplier", t("ws22.pc.expensegrid.16"))}</Label><SupplierPick orgId={orgId} value={d.supplier_id} keep={d.supplier_id && !initial?.supplier_id ? null : initial?.supplier_id ? { id: initial.supplier_id, name: initial.supplier, vat_no: initial.supplier_vat ?? null } : null} onChange={(x) => setD({ ...d, supplier_id: x?.id ?? "", supplier: x?.name ?? "" })} />{!d.supplier_id && d.supplier ? <p className="mt-1 text-xs text-muted-foreground">{tl("المورد المسجّل سابقًا")}: {d.supplier}</p> : null}{H("supplier")}</div>,
     description: <div key="description" className="sm:col-span-2"><Label htmlFor="pc-desc">{L("description", t("ws22.pc.custody.81"))}</Label><Input id="pc-desc" value={d.description} onChange={(e) => set("description", e.target.value)} />{H("description")}</div>,
     tax: <div key="tax" className="sm:col-span-2 space-y-2">
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={tax} onChange={(e) => setTax(e.target.checked)} /> {L("tax", t("ws22.pc.expense.19"))} {t("ws22.pc.expense.20")} {rate}%)</label>{H("tax")}

@@ -189,8 +189,6 @@
 - [x] إزالة «المدارس والفروع» من قائمة المدرسة الداخلية
 
 ## Procurement/finance brief (Dec 2 2026) — docs/procurement-brief-20261202.md
-- [ ] 1 Finance sidebar: student accounts + custody/procurement summary
-- [ ] 2 Custody type, supplier+VAT, top-up movements, edit history
-- [ ] 3 Suppliers registry, Excel import/export, invoice snapshot
-- [ ] 4 Need requests form + «طلبات الصرف» per-line approval
-- [ ] 5 Remaining items in brief
+- [x] 1–7 built and tested on test DB (pc3-e2e 12/12, scripts/pc3-journey.py 13 browser checks)
+- [ ] Investigate pc-e2e check 26 (platform admin financial read) — unexplained, not yet traced
+- [ ] English labels for new procurement screens

@@ -25,7 +25,7 @@ export function WorkToday({ schoolId }: { schoolId: string }) {
   const d = q.data!;
   const mt = (k: "school" | "bus"): Item[] => {
     const m = d.mt[k]; if (!m) return [];
-    const to = k === "bus" ? "/app/bus-maintenance" : "/app/maintenance"; const icon = k === "bus" ? Bus : Wrench; const w = k === "bus" ? "صيانة باصات" : "صيانة";
+    const to = k === "bus" ? "/app/bus-maintenance" : "/app/maintenance"; const icon = k === "bus" ? Bus : Wrench; const w = k === "bus" ? "صيانة مركبات" : "صيانة";
     return [
       { n: m.overdue, label: tw(`طلب ${w} متأخر`), to, search: { overdue: "1" }, icon, urgent: true },
       { n: m.assigned, label: tw(`طلب ${w} مسند إليّ`), to, search: { mine: "assigned" }, icon },

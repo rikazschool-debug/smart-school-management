@@ -84,6 +84,7 @@ export type NavKey =
   | "maintenance"
   | "properties"
   | "bus_maintenance"
+  | "bus_fleet"
   | "transport"
   | "admissions"
   | "visits"
@@ -100,17 +101,17 @@ export type NavKey =
 
 /** Owner home is split into four sections; each section shows only its own side menu. */
 export type OwnerSection = "school_admin" | "evaluation" | "admissions" | "finance" | "student_accounts" | "operations" | "maintenance" | "hr" | "users" | "hub" | "support" | "calls";
-export const OWNER_SECTION_LABELS: Record<OwnerSection, string> = trLabels({ school_admin: "إدارة المدارس", evaluation: "نظام التقييم الشامل", admissions: "القبول والتسجيل", finance: "العهد والمشتريات", student_accounts: "حسابات الطلاب", operations: "المواصلات وصيانة المركبات", maintenance: "إدارة العقارات وصيانة المباني", hr: "الموارد البشرية", users: "المستخدمون والصلاحيات", hub: "إدارة الإشعارات", support: "الدعم الفني والمساعدة", calls: "المكالمات الهاتفية" });
+export const OWNER_SECTION_LABELS: Record<OwnerSection, string> = trLabels({ school_admin: "إدارة المدارس", evaluation: "نظام التقييم الشامل", admissions: "القبول والتسجيل", finance: "المالية والمحاسبة", student_accounts: "حسابات الطلاب", operations: "إدارة المواصلات وصيانة المركبات", maintenance: "إدارة العقارات وصيانة المباني", hr: "الموارد البشرية", users: "المستخدمون والصلاحيات", hub: "إدارة الإشعارات", support: "الدعم الفني والمساعدة", calls: "المكالمات الهاتفية" });
 const OWNER_SECTION_KEYS: Record<OwnerSection, NavKey[]> = {
   school_admin: ["school_home", "schools", "academic", "teachers", "courses", "students", "guardians", "tags", "classrooms", "homework", "tests", "student_guidance", "gifted_care", "remedial_plans", "supervision", "results", "schedule", "attendance", "pickup", "station", "admin", "duties", "meetings", "communication", "comm_groups", "circulars", "comm_manage", "chat_settings", "admissions", "org_docs", "school_map", "family_visits", "health", "events", "collaboration", "reports"],
   // evaluation is its own owner section: only its sub-menu (guardians, visits, monthly, forms) shows inside it
   evaluation: ["evaluation"],
   admissions: ["admissions", "students", "guardians"],
-  // procurement and student accounts are separate owner sections, each with only its own side menu
-  finance: ["procurement"],
+  // «المالية والمحاسبة»: student accounts first (default), then custody & procurement — one section, side-menu navigation
+  finance: ["finance", "procurement"],
   student_accounts: ["finance"],
-  operations: ["operations", "transport", "bus_maintenance"],
-  maintenance: ["maintenance", "properties"],
+  operations: ["bus_fleet", "bus_maintenance", "transport"],
+  maintenance: ["properties", "maintenance"],
   // evaluation admin entry and training live inside HR for the owner
   hr: ["hr", "evaluation", "hr_training"],
   users: ["members", "permissions"],
@@ -132,7 +133,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
   if (p === "/app/automation") return null; // automation center: own tab bar
   if (p === "/app/integrations") return null; // integrations: own tab bar, no section side menu
   if (p === "/app/accounting") return null; // finance landing: section cards only, like the owner home
-  if (p.startsWith("/app/finance")) return "student_accounts";
+  if (p.startsWith("/app/finance")) return "finance";
   if (p.startsWith("/app/procurement")) return "finance";
   if (p.startsWith("/app/hr")) return "hr";
   if (p === "/app/hub" || p.startsWith("/app/notice/")) return "hub";
@@ -148,7 +149,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
 
 /** Side-menu keys an owner sees inside a section (filtered further by what the role may open). */
 export function ownerSectionNav(section: OwnerSection, allowed: NavKey[]): NavKey[] {
-  const own = OWNER_SECTION_KEYS[section].filter((k) => allowed.includes(k) || k === "school_home" || k === "finance" || k === "hr" || k === "permissions" || k === "procurement" || k === "operations" || k === "transport" || k === "maintenance" || k === "properties" || k === "bus_maintenance" || k === "admissions" || k === "org_docs" || k === "school_map" || k === "family_visits" || k === "health" || k === "tags" || k === "chat_settings" || k === "events" || k === "evaluation" || k === "hr_training" || section === "hub");
+  const own = OWNER_SECTION_KEYS[section].filter((k) => allowed.includes(k) || k === "school_home" || k === "finance" || k === "hr" || k === "permissions" || k === "procurement" || k === "operations" || k === "transport" || k === "maintenance" || k === "properties" || k === "bus_maintenance" || k === "bus_fleet" || k === "admissions" || k === "org_docs" || k === "school_map" || k === "family_visits" || k === "health" || k === "tags" || k === "chat_settings" || k === "events" || k === "evaluation" || k === "hr_training" || section === "hub");
   // "calls" is added to `allowed` only when mq_caps grants a section
   return [...new Set([...own, ...(section === "hub" ? OWNER_COMMON : OWNER_COMMON.filter((k) => k !== "notifications" && k !== "support"))])];
 }

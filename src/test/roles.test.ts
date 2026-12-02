@@ -205,13 +205,21 @@ describe("staff directory", () => {
   });
 });
 
-describe("owner finance sections are separate", () => {
-  it("procurement and student accounts each show only their own menu", async () => {
+describe("owner finance section «المالية والمحاسبة»", () => {
+  it("student accounts first, then custody & procurement, in one side menu", async () => {
     const { ownerSection, ownerSectionNav, NAV_BY_ROLE: N } = await import("@/lib/roles");
     expect(ownerSection("/app/procurement")).toBe("finance");
-    expect(ownerSection("/app/finance")).toBe("student_accounts");
-    expect(ownerSectionNav("finance", N.org_owner)).not.toContain("finance");
-    expect(ownerSectionNav("student_accounts", N.org_owner)).not.toContain("procurement");
+    expect(ownerSection("/app/finance")).toBe("finance");
+    const nav = ownerSectionNav("finance", N.org_owner);
+    expect(nav.indexOf("finance")).toBeGreaterThanOrEqual(0);
+    expect(nav.indexOf("finance")).toBeLessThan(nav.indexOf("procurement"));
+  });
+  it("transport and properties menus follow the requested order", async () => {
+    const { ownerSectionNav, NAV_BY_ROLE: N } = await import("@/lib/roles");
+    const ops = ownerSectionNav("operations", N.org_owner).filter((k) => ["bus_fleet", "bus_maintenance", "transport"].includes(k));
+    expect(ops).toEqual(["bus_fleet", "bus_maintenance", "transport"]);
+    const pr = ownerSectionNav("maintenance", N.org_owner).filter((k) => ["properties", "maintenance"].includes(k));
+    expect(pr).toEqual(["properties", "maintenance"]);
   });
 });
 

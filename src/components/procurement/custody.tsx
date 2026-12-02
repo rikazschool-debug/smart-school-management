@@ -1,3 +1,6 @@
+import { tl } from "@/i18n";
+import { CustodyExtra, CustodyTypeSelect, saveCustodyMeta } from "@/components/procurement/custody-extra";
+import { SupplierPick } from "@/components/procurement/suppliers";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -151,26 +154,33 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   const [due, setDue] = useState(initial?.settle_due ?? "");
   const [busy, setBusy] = useState(false);
   const [key] = useState(() => crypto.randomUUID());
+  const [ctype, setCtype] = useState("");
+  const [supplier, setSupplier] = useState("");
+  const meta = () => ({ ...(ctype ? { custody_type: ctype } : {}), ...(supplier ? { supplier_id: supplier } : {}) });
   const inv = useInvalidate();
   // The org owner creates and approves in one step for a chosen branch + procurement officer (pc_custody_save_approve).
   const ownerDirect = me.is_owner && !initial;
   async function saveApprove() {
     if (!school) { toast.error(t("ws22.pc.custody.34")); return; }
     if (!holder[0] || holder[0] === me.me) { toast.error(t("ws22.pc.custody.35")); return; }
+    if (!ctype) { toast.error(tl("اختر نوع العهدة")); return; }
     setBusy(true);
     const { data, error } = await db.rpc("pc_custody_save_approve", { _org: orgId, _school: school, _school_ids: extra.filter((x) => x !== school), _holder: holder[0],
       _purpose: purpose, _amount: Number(amount), _due: due || null, _key: key });
     setBusy(false);
     if (error) { toast.error(arabicError(error)); return; }
+    const me2 = await saveCustodyMeta(data as string, meta()); if (me2) toast.error(arabicError(me2));
     toast.success(t("ws22.pc.custody.36")); inv(); onDone(data as string);
   }
   async function save(submit: boolean) {
     if (canOthers && !holder[0]) { toast.error(t("ws22.pc.custody.37")); return; }
+    if (!initial && !ctype) { toast.error(tl("اختر نوع العهدة")); return; }
     setBusy(true);
     const { data, error } = await db.rpc("pc_custody_save", { _org: orgId, _id: initial?.id ?? null, _school: school, _school_ids: extra.filter((x) => x !== school), _holder: holder[0] ?? me.me,
       _purpose: purpose, _amount: Number(amount), _due: due || null, _rev: initial?.rev ?? 0, _key: initial ? null : key });
     if (error) { setBusy(false); toast.error(arabicError(error)); return; }
     const id = data as string;
+    if (!initial) { const me2 = await saveCustodyMeta(id, meta()); if (me2) toast.error(arabicError(me2)); }
     if (submit) {
       const g = await db.rpc("pc_custody_get", { _id: id });
       if (g.error || !(await run(db.rpc("pc_custody_action", { _id: id, _action: "submit", _rev: g.data.rev, _reason: null }), t("ws22.pc.custody.38")))) { setBusy(false); inv(); onDone(id); return; }
@@ -186,6 +196,8 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
           {canOthers && <optgroup label={t("ws22.pc.custody.48")}><option value="mt_bus">{t("ws22.mt.shared.2")}</option><option value="mt_school">{t("ws22.mt.shared.1")}</option></optgroup>}
         </select></div>
         {unit !== "branch" && <div><Label>{t("ws22.pc.custody.49")}</Label><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>}
+        {!initial && <CustodyTypeSelect value={ctype} onChange={setCtype} />}
+        {!initial && <div className="sm:col-span-2"><SupplierPick orgId={orgId} value={supplier} onChange={(x) => setSupplier(x?.id ?? "")} /></div>}
         <div><Label>{t("ws22.pc.custody.50")}</Label><Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" /></div>
         <div className="sm:col-span-2"><Label>{t("ws22.pc.archive.8")}</Label><Textarea value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={2} /></div>
         <div><Label>{t("ws22.pc.custody.19")}</Label><Input type="date" min={todayRiyadh()} value={due} onChange={(e) => setDue(e.target.value)} /></div>
@@ -313,6 +325,7 @@ export function CustodyDetail({ id, me, orgName, back, openExpense, newExpense, 
       )}
       {disb && <DisburseForm c={c} onDone={() => setDisb(false)} />}
       {["disbursed", "settling", "closed"].includes(c.status) && <Balances bal={c.bal} />}
+      <CustodyExtra id={c.id} orgId={c.org_id} purpose={c.purpose} due={c.settle_due} />
       {ops?.(c)}
       {Number(me.settings?.low_balance ?? 0) > 0 && c.status === "disbursed" && Number(c.bal.available) <= Number(me.settings!.low_balance) && <p className="rounded-lg bg-warning/10 px-3 py-2 text-sm">{t("ws22.pc.custody.101", { low_balance: sar(me.settings!.low_balance) })}</p>}
       <Panel title={t("ws22.pc.custody.102")} count={c.moves.length} flush

@@ -118,7 +118,7 @@ const CARDS: Card[] = [
     ],
   },
   {
-    key: "finance", section: "finance", get title() { return tr("ws24.ownerportal.353"); }, icon: Wallet, to: "/app/accounting", get open() { return tr("ws24.ownerportal.397"); },
+    key: "finance", section: "finance", get title() { return tr("ws24.ownerportal.353"); }, icon: Wallet, to: "/app/finance", get open() { return tr("ws24.ownerportal.397"); },
     get desc() { return tr("ws24.ownerportal.398"); },
     features: [
       { icon: Wallet, get label() { return tr("ws24.ownerportal.399"); }, to: "/app/procurement" },

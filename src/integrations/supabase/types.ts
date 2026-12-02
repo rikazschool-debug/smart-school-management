@@ -18888,6 +18888,7 @@ export type Database = {
           created_at: string
           created_by: string
           currency: string
+          custody_type: string | null
           decided_at: string | null
           decided_by: string | null
           decision_reason: string | null
@@ -18904,6 +18905,9 @@ export type Database = {
           settle_due: string
           status: string
           submitted_at: string | null
+          supplier_id: string | null
+          supplier_name: string | null
+          supplier_vat: string | null
           updated_at: string
           _pc_custody_row: Json | null
         }
@@ -18915,6 +18919,7 @@ export type Database = {
           created_at?: string
           created_by: string
           currency?: string
+          custody_type?: string | null
           decided_at?: string | null
           decided_by?: string | null
           decision_reason?: string | null
@@ -18931,6 +18936,9 @@ export type Database = {
           settle_due: string
           status?: string
           submitted_at?: string | null
+          supplier_id?: string | null
+          supplier_name?: string | null
+          supplier_vat?: string | null
           updated_at?: string
         }
         Update: {
@@ -18940,6 +18948,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           currency?: string
+          custody_type?: string | null
           decided_at?: string | null
           decided_by?: string | null
           decision_reason?: string | null
@@ -18956,6 +18965,9 @@ export type Database = {
           settle_due?: string
           status?: string
           submitted_at?: string | null
+          supplier_id?: string | null
+          supplier_name?: string | null
+          supplier_vat?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -18971,6 +18983,161 @@ export type Database = {
             columns: ["school_id"]
             isOneToOne: false
             referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pc_custodies_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "pc_suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pc_disb: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          approved_total: number | null
+          created_at: string
+          created_by: string
+          id: string
+          idem_key: string | null
+          kind: string
+          org_id: string
+          paid_at: string | null
+          paid_by: string | null
+          paid_note: string | null
+          ref: string
+          requested_total: number
+          rev: number
+          school_id: string | null
+          status: string
+          target: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          approved_total?: number | null
+          created_at?: string
+          created_by: string
+          id?: string
+          idem_key?: string | null
+          kind: string
+          org_id: string
+          paid_at?: string | null
+          paid_by?: string | null
+          paid_note?: string | null
+          ref: string
+          requested_total?: number
+          rev?: number
+          school_id?: string | null
+          status?: string
+          target: string
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          approved_total?: number | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          idem_key?: string | null
+          kind?: string
+          org_id?: string
+          paid_at?: string | null
+          paid_by?: string | null
+          paid_note?: string | null
+          ref?: string
+          requested_total?: number
+          rev?: number
+          school_id?: string | null
+          status?: string
+          target?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pc_disb_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pc_disb_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pc_disb_lines: {
+        Row: {
+          amount: number
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          deleted_at: string | null
+          deleted_by: string | null
+          description: string
+          disb_id: string
+          due_date: string | null
+          id: string
+          payee: string
+          pos: number
+          ref_no: string
+          status: string
+          updated_at: string | null
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
+          description: string
+          disb_id: string
+          due_date?: string | null
+          id?: string
+          payee: string
+          pos: number
+          ref_no: string
+          status?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Update: {
+          amount?: number
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          deleted_by?: string | null
+          description?: string
+          disb_id?: string
+          due_date?: string | null
+          id?: string
+          payee?: string
+          pos?: number
+          ref_no?: string
+          status?: string
+          updated_at?: string | null
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pc_disb_lines_disb_id_fkey"
+            columns: ["disb_id"]
+            isOneToOne: false
+            referencedRelation: "pc_disb"
             referencedColumns: ["id"]
           },
         ]
@@ -19077,6 +19244,9 @@ export type Database = {
           status: string
           submitted_at: string | null
           supplier: string
+          supplier_code: string | null
+          supplier_id: string | null
+          supplier_vat: string | null
           tax_invoice: boolean
           total: number
           updated_at: string
@@ -19119,6 +19289,9 @@ export type Database = {
           status?: string
           submitted_at?: string | null
           supplier: string
+          supplier_code?: string | null
+          supplier_id?: string | null
+          supplier_vat?: string | null
           tax_invoice?: boolean
           total?: number
           updated_at?: string
@@ -19159,6 +19332,9 @@ export type Database = {
           status?: string
           submitted_at?: string | null
           supplier?: string
+          supplier_code?: string | null
+          supplier_id?: string | null
+          supplier_vat?: string | null
           tax_invoice?: boolean
           total?: number
           updated_at?: string
@@ -19221,6 +19397,13 @@ export type Database = {
             columns: ["school_id"]
             isOneToOne: false
             referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pc_expenses_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "pc_suppliers"
             referencedColumns: ["id"]
           },
         ]
@@ -19713,6 +19896,70 @@ export type Database = {
             foreignKeyName: "pc_settings_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pc_suppliers: {
+        Row: {
+          active: boolean
+          activity: string | null
+          code: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          notes: string | null
+          org_id: string
+          phone1: string | null
+          phone2: string | null
+          phone3: string | null
+          rev: number
+          updated_at: string
+          vat_no: string | null
+          _pc_sup_json: Json | null
+        }
+        ComputedFields: "_pc_sup_json"
+        Insert: {
+          active?: boolean
+          activity?: string | null
+          code: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          org_id: string
+          phone1?: string | null
+          phone2?: string | null
+          phone3?: string | null
+          rev?: number
+          updated_at?: string
+          vat_no?: string | null
+        }
+        Update: {
+          active?: boolean
+          activity?: string | null
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          org_id?: string
+          phone1?: string | null
+          phone2?: string | null
+          phone3?: string | null
+          rev?: number
+          updated_at?: string
+          vat_no?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pc_suppliers_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
@@ -31318,6 +31565,7 @@ export type Database = {
           topups: number
         }[]
       }
+      _pc_bal_sum: { Args: { _custody: string }; Returns: number }
       _pc_branches: {
         Args: { _action: string; _org: string; _uid: string }
         Returns: string[]
@@ -31355,6 +31603,20 @@ export type Database = {
         }
         Returns: Json
       }
+      _pc_disb_json: {
+        Args: {
+          _uid: string
+          d: Omit<
+            Database["public"]["Tables"]["pc_disb"]["Row"],
+            Database["public"]["Tables"]["pc_disb"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      _pc_disb_reviewer: {
+        Args: { _org: string; _school: string; _target: string; _uid: string }
+        Returns: boolean
+      }
       _pc_expense_approved: { Args: { _eid: string }; Returns: undefined }
       _pc_expense_ext: {
         Args: { _d: Json; _eid: string; _new: boolean }
@@ -31370,6 +31632,10 @@ export type Database = {
         Returns: Json
       }
       _pc_expense_submit_check: { Args: { _eid: string }; Returns: undefined }
+      _pc_expense_supplier: {
+        Args: { _d: Json; _eid: string; _new: boolean }
+        Returns: undefined
+      }
       _pc_file_ok: {
         Args: { _category: string; _id: string }
         Returns: boolean
@@ -31491,6 +31757,21 @@ export type Database = {
         }
       }
       _pc_settle_check: { Args: { _id: string }; Returns: Json }
+      _pc_sup_check: {
+        Args: { _d: Json; _id: string; _org: string }
+        Returns: string
+      }
+      _pc_sup_json: {
+        Args: {
+          s: Omit<
+            Database["public"]["Tables"]["pc_suppliers"]["Row"],
+            Database["public"]["Tables"]["pc_suppliers"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      _pc_sup_manage: { Args: { _org: string; _uid: string }; Returns: boolean }
+      _pc_sup_read: { Args: { _org: string; _uid: string }; Returns: boolean }
       _pc_today: { Args: Record<PropertyKey, never>; Returns: string }
       _people_pool: {
         Args: { _org: string; _post: string; _purpose: string; _school: string }
@@ -36530,6 +36811,7 @@ export type Database = {
         Returns: undefined
       }
       pc_custody_get: { Args: { _id: string }; Returns: Json }
+      pc_custody_history: { Args: { _id: string }; Returns: Json }
       pc_custody_list: {
         Args: {
           _from?: string
@@ -36570,6 +36852,33 @@ export type Database = {
           _school: string
           _school_ids: string[]
         }
+        Returns: string
+      }
+      pc_custody_topup: {
+        Args: { _amount: number; _id: string; _key: string; _note: string }
+        Returns: Json
+      }
+      pc_custody_update: {
+        Args: { _d: Json; _id: string; _rev: number }
+        Returns: undefined
+      }
+      pc_disb_cancel: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      pc_disb_finalize: { Args: { _id: string; _rev: number }; Returns: Json }
+      pc_disb_get: { Args: { _id: string }; Returns: Json }
+      pc_disb_line_action: {
+        Args: { _action: string; _d: Json; _line: string; _rev: number }
+        Returns: undefined
+      }
+      pc_disb_list: {
+        Args: { _mine: boolean; _org: string; _status?: string }
+        Returns: Json
+      }
+      pc_disb_pay: { Args: { _id: string; _note: string }; Returns: undefined }
+      pc_disb_save: {
+        Args: { _d: Json; _key: string; _org: string }
         Returns: string
       }
       pc_disburse: {
@@ -36664,6 +36973,7 @@ export type Database = {
         }
         Returns: string
       }
+      pc_overview: { Args: { _org: string }; Returns: Json }
       pc_refund_create: {
         Args: {
           _amount: number
@@ -36747,6 +37057,23 @@ export type Database = {
       pc_summary: {
         Args: { _from: string; _org: string; _school: string; _to: string }
         Returns: Json
+      }
+      pc_supplier_delete: { Args: { _id: string }; Returns: undefined }
+      pc_supplier_import: {
+        Args: { _dry: boolean; _org: string; _rows: Json }
+        Returns: Json
+      }
+      pc_supplier_list: {
+        Args: { _all?: boolean; _org: string; _q?: string }
+        Returns: Json
+      }
+      pc_supplier_save: {
+        Args: { _d: Json; _id: string; _org: string; _rev?: number }
+        Returns: Json
+      }
+      pc_supplier_set_active: {
+        Args: { _active: boolean; _id: string }
+        Returns: undefined
       }
       pc_tasks: { Args: { _org: string }; Returns: Json }
       pc_topup_disburse: {
