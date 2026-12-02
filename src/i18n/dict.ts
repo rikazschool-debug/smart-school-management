@@ -22,3 +22,4 @@ import "./ws28";
 import "./ws29";
 import "./ws30";
 import "./ws31";
+import "./ws32";

@@ -12,6 +12,9 @@ import { BackLink, DetailHeader, Field, FormCard, Panel, TableCard, TD, TDN, TH,
 import { fmt, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { tl } from "@/i18n";
+import { getLang } from "@/i18n/core";
+import { exportPagePdf, printPage } from "@/lib/export";
+import { brandHeaderHtml } from "@/lib/export-brand";
 
 export const D_KIND = () => ({ invoice: tl("فاتورة"), quote: tl("عرض سعر"), gov: tl("مدفوعات حكومية"), dues: tl("مستحقات") } as Record<string, string>);
 export const D_STATUS = () => ({ running: tl("جارية"), approved: tl("معتمد"), cancelled: tl("ملغى") } as Record<string, string>);
@@ -119,10 +122,31 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
     setBusy(false);
     if (error) { toast.error(arabicError(error)); inv(); } else { toast.success(tl("اعتُمد الطلب نهائيًا")); inv(); }
   }
+  function docHtml() {
+    const e = (v: unknown) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+    const dir = getLang() === "en" ? "ltr" : "rtl", al = dir === "rtl" ? "right" : "left";
+    const cell = `border:1px solid #cfd8d5;padding:6px 8px;text-align:${al}`;
+    const live = d.lines.filter((l: Row) => l.status !== "deleted"), gone = d.lines.filter((l: Row) => l.status === "deleted");
+    const row = (l: Row) => `<tr><td style="${cell}">${e(l.pos)}</td><td style="${cell}" dir="ltr">${e(l.payee)}</td><td style="${cell}" dir="ltr">${e(l.ref_no)}</td><td style="${cell}">${e(l.description)}</td><td style="${cell}">${e(L_STATUS()[l.status])}</td><td style="${cell}" dir="ltr">${e(sar(l.amount))}</td></tr>`;
+    const head = `<tr style="background:#eef3f1"><th style="${cell}">#</th><th style="${cell}">${e(f1)}</th><th style="${cell}">${e(f2)}</th><th style="${cell}">${e(tl("الوصف"))}</th><th style="${cell}">${e(tl("الحالة"))}</th><th style="${cell}">${e(tl("المبلغ"))}</th></tr>`;
+    const fact = (k: string, v: string) => `<div><div style="color:#667">${e(k)}</div><div style="font-weight:700">${e(v)}</div></div>`;
+    return `<div dir="${dir}" style="direction:${dir};text-align:${al}">${brandHeaderHtml()}
+<h2 style="margin:12px 0 4px">${e(tl("طلب صرف"))} ${e(d.ref)} — ${e(D_STATUS()[d.status])}</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0">${fact(tl("نوع الطلب"), D_KIND()[d.kind] ?? d.kind)}${fact(tl("الجهة"), d.target === "owner" ? tl("المالك") : d.school)}${fact(tl("مقدّم الطلب"), d.creator)}
+${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total))}${fact(tl("اعتمده"), d.approved_by ? `${d.approved_by} · ${fmt(d.approved_at)}` : "—")}
+${fact(tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد"))}</div>
+<table style="width:100%;border-collapse:collapse;font-size:13px">${head}${live.map(row).join("")}<tr style="font-weight:700"><td style="${cell}" colspan="5">${e(tl("الإجمالي (بدون المحذوف)"))}</td><td style="${cell}" dir="ltr">${e(sar(d.current_total))}</td></tr></table>
+${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (مستبعدة من الإجمالي)"))}</h3><table style="width:100%;border-collapse:collapse;font-size:12px;color:#777">${gone.map(row).join("")}</table>` : ""}
+<h3 style="margin:16px 0 6px">${e(tl("سجل الحركات"))}</h3><ul style="margin:0;padding-inline-start:18px;font-size:12px">${d.log.map((g: Row) => `<li>${e(ACTION()[g.action] ?? g.action)} — ${e(g.actor)} · ${e(fmt(g.at))}</li>`).join("")}</ul></div>`;
+  }
+  const docTitle = () => `${tl("طلب صرف")} ${d.ref}`;
   async function pay() {
+    if (locked) return;
     const note = await askText(tl("ملاحظة الدفع (مرجع التحويل مثلًا)"), { required: false, ok: tl("تسجيل الدفع") });
     if (note === null) return;
+    setBusy(true);
     const { error } = await db.rpc("pc_disb_pay", { _id: id, _note: note });
+    setBusy(false);
     if (error) toast.error(arabicError(error)); else { toast.success(tl("سُجّل الدفع")); inv(); }
   }
   async function cancel() {
@@ -140,8 +164,10 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
           ...(d.approved_by ? [[tl("اعتمده"), `${d.approved_by} · ${fmt(d.approved_at)}`] as [string, string]] : []), [tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد")]]}
         actions={<>
           {d.can.review && <Button disabled={locked || pending > 0 || !d.lines.some((l: Row) => l.status === "approved")} title={pending ? tl("اعتمد أو احذف كل البنود أولًا") : undefined} onClick={() => void finalize()}>{tl("الاعتماد النهائي")}</Button>}
-          {d.can.pay && <Button variant="outline" onClick={() => void pay()}>{tl("تسجيل الدفع")}</Button>}
+          {d.can.pay && <Button variant="outline" disabled={locked} onClick={() => void pay()}>{tl("تسجيل الدفع")}</Button>}
           {d.can.cancel && <Button variant="outline" onClick={() => void cancel()}>{tl("إلغاء الطلب")}</Button>}
+          <Button variant="outline" onClick={() => { try { printPage(docTitle(), docHtml()); } catch (e) { toast.error(arabicError(e)); } }}>{tl("طباعة")}</Button>
+          <Button variant="outline" onClick={() => void exportPagePdf(docTitle(), docHtml()).catch((e) => toast.error(arabicError(e)))}>PDF</Button>
         </>} />
       <TableCard caption={tl("البنود")}><table className="w-full text-sm"><thead className={THEAD}><tr><th className={TH}>#</th><th className={TH}>{f1}</th><th className={TH}>{f2}</th><th className={TH}>{tl("الوصف")}</th><th className={TH}>{tl("تاريخ الاستحقاق")}</th><th className={THN}>{tl("المبلغ")}</th><th className={TH}>{tl("الحالة")}</th>{d.can.review && <th className={TH} />}</tr></thead>
         <tbody>{d.lines.map((l: Row) => edit?.id === l.id ? (

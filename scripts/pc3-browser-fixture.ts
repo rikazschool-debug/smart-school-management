@@ -33,6 +33,8 @@ for (const tag of Object.keys(NAMES)) {
 const o = users.owner!.c;
 const { data: org, error } = await o.rpc("create_organization", { _org_name: "مؤسسة موردين تجريبية", _school_name: "الفرع الرئيسي" }); if (error) throw error;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
+mkdirSync("/tmp/browser/pc3", { recursive: true });
+writeFileSync(FX, JSON.stringify({ org, school: A, schools: [A], userIds: Object.values(users).map((u) => u.id) }));
 await admin.from("memberships").insert(["officer", "approver", "disburser", "accountant", "employee"].map((t) => ({ user_id: users[t]!.id, org_id: org, school_id: A, role: "teacher" as const })));
 const roles = (await o.rpc("perm_roles_list", { _org: org })).data as any[];
 const R = (n: string) => roles.find((r) => r.name === n).id;
@@ -50,6 +52,9 @@ await apr.rpc("pc_custody_action", { _id: cid, _action: "approve", _rev: await r
 const f = (await dis.rpc("create_pc_file", { _entity: "custody", _id: cid, _name: "سند-صرف.pdf", _mime: "application/pdf", _size: 100 })).data[0].id;
 const mv = (await dis.rpc("pc_disburse", { _id: cid, _rev: await rev(dis), _method: "transfer", _external_ref: "TRX-100", _file: f, _doc_date: today, _note: null, _key: crypto.randomUUID() })).data;
 await off.rpc("pc_ack", { _move: mv });
+// one saved purchase with the registry supplier (must appear once in «الفواتير المسجلة»)
+const ex = await off.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: cid, purchase_date: today, description: "قرطاسية الفصل", supplier_id: sup.id, supplier: "مؤسسة النور للقرطاسية", invoice_no: "INV-P3B-1", invoice_date: today, tax_invoice: true, vat_inclusive: false, lines: [{ description: "أقلام", amount: 100, taxable: true }] }, _rev: 0, _key: crypto.randomUUID() });
+if (ex.error) throw ex.error;
 // second request (owner target) for the system-manager-alone approval
 const d2 = (await users.employee!.c.rpc("pc_disb_save", { _org: org, _d: { kind: "gov", target: "owner", lines: [{ payee: "البلدية", ref_no: "SADAD-77", amount: 75, description: "رسوم رخصة" }] }, _key: crypto.randomUUID() }));
 if (d2.error) throw d2.error;

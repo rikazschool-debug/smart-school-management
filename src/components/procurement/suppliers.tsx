@@ -120,7 +120,7 @@ export function SuppliersTab({ orgId, me }: { orgId: string; me: PcMe }) {
           <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr><th className={TH}>#</th>{head().slice(0, 5).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={TH}>{tl("النتيجة")}</th></tr></thead>
             <tbody>{preview.rows.map((r, i) => { const e = preview.res.rows[i]?.error as string | null; return (
               <tr key={i} className={TR}><td className={TD}>{i + 1}</td><td className={TD} dir="ltr">{r.code}</td><td className={TD}>{r.name}</td><td className={TD} dir="ltr">{r.vat_no}</td><td className={TD}>{r.activity}</td><td className={TD} dir="ltr">{r.phone1}</td>
-                <td className={TD}>{e ? <Pill tone="bad">{e}</Pill> : <Pill tone="ok">{tl("صالح")}</Pill>}</td></tr>); })}</tbody></table></div>
+                <td className={TD}>{e ? <Pill tone="bad">{tl(e)}</Pill> : <Pill tone="ok">{tl("صالح")}</Pill>}</td></tr>); })}</tbody></table></div>
         </Panel>
       )}
       <Toolbar actions={<>

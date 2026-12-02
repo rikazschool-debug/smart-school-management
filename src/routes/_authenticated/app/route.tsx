@@ -311,7 +311,7 @@ function Shell() {
       </div>
       {owner && section && <p className="mx-3 mb-3 rounded-lg bg-secondary px-3 py-2 text-sm font-bold text-primary">{OWNER_SECTION_LABELS[section]}</p>}
       <div className="flex-1 space-y-2 overflow-y-auto px-3 pb-4" data-workspace-nav>
-        {schoolAppearance && <p className="px-3 pb-1 text-xs font-bold text-muted-foreground">{ops.title ?? ROLE_LABELS[active.role]}</p>}
+        {schoolAppearance && <p className="px-3 pb-1 text-xs font-bold text-muted-foreground">{ops.title ? tl(ops.title) : ROLE_LABELS[active.role]}</p>}
         {groups.map((g) => {
           const content = <div className="space-y-0.5">
               {g.keys.map((k) => {

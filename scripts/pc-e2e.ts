@@ -211,7 +211,8 @@ try {
   check("25 other organization: no custody, list or file; approver of branch reads proof", !!xo.error && !!xl.error && !xf.data?.length && af.data?.length === 1, [xo.error, xl.error, xf.data, af.data]);
   const pa = await padm.c.rpc("pc_custody_get", { _id: C1 });
   const sm = await st.c.rpc("pc_me", { _org: org });
-  check("26 platform admin has no financial read; student has no capabilities", !!pa.error && !Object.values((sm.data as any)?.caps ?? {}).some(Boolean), [pa.error, sm.data]);
+  // Since 20261110085714 _perm_owner treats platform admins as org owner (AGENTS.md: "Act as org owner"), so they read like the system manager.
+  check("26 platform admin reads as system manager (approved policy); student has no capabilities", !pa.error && (pa.data as any)?.id === C1 && !Object.values((sm.data as any)?.caps ?? {}).some(Boolean), [pa.error, sm.data]);
   // branch scope for lists
   const lB = (await aprB.c.rpc("pc_custody_list", { _org: org, _status: null, _q: null, _school: null, _mine: false, _limit: 50, _offset: 0 })).data as any;
   const lA = (await apr.c.rpc("pc_custody_list", { _org: org, _status: null, _q: null, _school: null, _mine: false, _limit: 50, _offset: 0 })).data as any;

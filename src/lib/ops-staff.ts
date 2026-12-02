@@ -24,14 +24,22 @@ export function opsTitle(me: MtMe | undefined): string {
 }
 
 /** Every operations job the account holds (from server capabilities), without repeats. */
-export function opsTitles(me: MtMe | undefined, pc: boolean, ad = false): string[] {
+/** Display-only procurement title from the server capabilities (never used for access). */
+export function pcTitle(caps: Record<string, string | null> | null | undefined): string {
+  if (caps?.["create"]) return "مسؤول المشتريات";
+  if (caps?.["approve"]) return "معتمد مالي";
+  if (caps?.["disburse"]) return "منفذ صرف";
+  return "محاسب";
+}
+
+export function opsTitles(me: MtMe | undefined, pc: boolean | string, ad = false): string[] {
   const c = me?.caps; const out: string[] = [];
   if (c?.school.execute.length) out.push("مدير صيانة المباني");
   if (c?.bus.execute.length) out.push("مدير صيانة المركبات");
   if (c?.school.follow.length && !c.school.execute.length) out.push("مسؤول متابعة صيانة المباني");
   if (c?.bus.follow.length && !c.bus.execute.length) out.push("مسؤول متابعة صيانة المركبات");
   if (c?.bus.fleet.length && !c.bus.execute.length) out.push("مسؤول حركة النقل");
-  if (pc) out.push("مسؤول المشتريات");
+  if (pc) out.push(typeof pc === "string" ? pc : "مسؤول المشتريات");
   if (ad) out.push("مسؤول القبول والتسجيل");
   return out;
 }
@@ -65,8 +73,8 @@ export function useOpsStaff(active: AppContext | null, userId: string | undefine
   const hasOps = hasMt || hasPc || hasAd || asst || cs;
   const opsOnly = central || (isTeacherType && teachRow.data === false && hasOps);
   if (central) return { loading: false, opsOnly: true, central: true, asst: false, title: "الإدارة المركزية — الموارد البشرية", jobs: ["مدير إدارة الموارد البشرية"], cs: false, hasPc: false, me: undefined };
-  const jobs = opsOnly ? [...opsTitles(mt.data, hasPc, hasAd), ...(asst ? ["مساعد إداري"] : []), ...(cs ? ["مسؤول خدمة العملاء"] : [])] : [];
+  const jobs = opsOnly ? [...opsTitles(mt.data, hasPc ? pcTitle(pc.data?.caps) : false, hasAd), ...(asst ? ["مساعد إداري"] : []), ...(cs ? ["مسؤول خدمة العملاء"] : [])] : [];
   // several jobs on one account → one neutral «لوحة عملي», never one role's name over the others
-  const title = !opsOnly ? null : jobs.length > 1 ? "عملي" : hasMt ? opsTitle(mt.data) : hasPc ? "مسؤول المشتريات" : hasAd ? "مسؤول القبول والتسجيل" : asst ? "مساعد إداري" : "مسؤول خدمة العملاء";
+  const title = !opsOnly ? null : jobs.length > 1 ? "عملي" : hasMt ? opsTitle(mt.data) : hasPc ? pcTitle(pc.data?.caps) : hasAd ? "مسؤول القبول والتسجيل" : asst ? "مساعد إداري" : "مسؤول خدمة العملاء";
   return { loading, opsOnly, central: false, asst: opsOnly && asst, cs: opsOnly && cs, title, jobs, hasPc, me: mt.data };
 }
