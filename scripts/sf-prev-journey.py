@@ -238,7 +238,7 @@ async def forms(b):
     await c.close()
     c, m = await login(b, fx["emails"]["owner"], fx["pw"], mobile=True)
     try:
-        for name, url, head in [("custody form", "tab=custodies&new=custody", "بيانات العهدة"), ("purchases registration", "tab=expenses&new=expense", "المورد والفاتورة"), ("disbursement form", "tab=needs&disb=1", "بنود الطلب")]:
+        for name, url, head in [("custody form", "tab=custodies&new=custody", "بيانا�� العهدة"), ("purchases registration", "tab=expenses&new=expense", "المورد والفاتورة"), ("disbursement form", "tab=needs&disb=1", "بنود الطلب")]:
             await m.goto(f"{B}/app/procurement?{url}", wait_until="domcontentloaded"); await expect(m.get_by_role("heading", name=head)).to_be_visible()
             await no_overflow(m, name); await m.get_by_role("heading", name=head).scroll_into_view_if_needed(); await m.screenshot(path=str(S / f"m1_{url.split('=')[-1]}.png"))
     except Exception:

@@ -76,7 +76,7 @@ begin
     select id into rid from pc_requests where idem_key=_key and created_by=me;
     if rid is not null then return rid; end if;
   end if;
-  if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
+  if not section_enabled(_org, 'finance') then raise exception 'القسم غ��ر مفعّل' using errcode='42501'; end if;
   if _id is not null then
     select * into r from pc_requests where id=_id and org_id=_org and kind='need' for update;
     if r.id is null or r.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;

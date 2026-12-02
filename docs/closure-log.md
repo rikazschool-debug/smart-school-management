@@ -919,7 +919,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
-- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
+- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلا��»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
@@ -1000,7 +1000,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الأدلة: placement-perm-e2e 21/21، perm-tree-rules 2/2، فحص متصفح لقالب دور جديد كمالك (كل الأقسام ظاهرة ومقفلة).
 
 ## 2026-11-11 — المناوبات قابلة للتخصيص وتسريع فحص الصلاحيات (prompt-336)
-- قسمان جديدان في الشجرة: «جداول المناوبة» (عرض/إدارة) و«إعداد المناوبات» (عرض/تعديل)، الافتراضي كما كان (المدير والوكيل / المدير)؛ أزيل سطرا «المناوبات» و«التواصل والمحادثات» المقفلان (التواصل يُمنح من أقسامه الفعلية).
+- قسمان جديدان في الشجرة: «جداول المناوبة» (عرض/إدار��) و«إعداد المناوبات» (عرض/تعديل)، الافتراضي كما كان (المدير والوكيل / المدير)؛ أزيل سطرا «المناوبات» و«التواصل والمحادثات» المقفلان (التواصل يُمنح من أقسامه الفعلية).
 - كل دوال المناوبات وقوائمها ومنتقي الموظفين تتحقق من الصلاحية المسماة؛ المالك يبقى على ملخص الأعداد.
 - سياسات الجدول والمقررات والإعداد الأكاديمي تحسب نطاق المستخدم مرة لكل طلب (_ws_*_schools)؛ عولج انتهاء مهلة قراءة حصص الجدول.
 - الأدلة: workspace-perm-e2e 47/47، rls-e2e 94/94، admin2-e2e 45/45، timetable-e2e 31/31، scope-e2e 37/37، admin-e2e 51/51، base-tools 23/23، placement 21/21، perm7 20/20؛ فحص متصفح لموظف بعرض المناوبات فقط + تعديل الإعداد.
@@ -1230,7 +1230,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-489 (Nov 18 2026): org owner always passes _adm_duty_view/_manage/_setup/_setup_view (no principal role needed); duty post kind «الفصل» (classroom) added. Unverified in a signed-in browser.
 
-- prompt-490 (Nov 18 2026): «مالك المجموعة» displayed as «مدير النظام» (UI + server messages; role unchanged; stored HR job titles untouched). Several people per duty location (required = target, same person twice refused). Quick assignment tab (adm_duty_quick via adm_duty_quick_save/cancel/list; person+date+location, optional grade/section/period/note; managers only, employee notified). Unverified signed-in.
+- prompt-490 (Nov 18 2026): «مالك المج��وعة» displayed as «مدير النظام» (UI + server messages; role unchanged; stored HR job titles untouched). Several people per duty location (required = target, same person twice refused). Quick assignment tab (adm_duty_quick via adm_duty_quick_save/cancel/list; person+date+location, optional grade/section/period/note; managers only, employee notified). Unverified signed-in.
 
 - prompt-491: manual contract edit removed (ct_set revoked; only contract matching changes contract fields); quick duty location is free text (adm_duty_quick.location); quick tab first.
 
@@ -1443,7 +1443,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 28 نوفمبر 2026 — تسريع قراءة تسعة جداول مرتبطة بالطلاب (الاختبار فقط)
 - الجداول: الحضور اليومي، حركة البوابة، التسجيل، روابط أولياء الأمور، أولياء الأمور، المفوَّضون بالاستلام، طلبات الاستلام، طلبات الأسرة، درجات حضور الحصة.
 - كل قاعدة قراءة صارت تستخدم مجموعات `_sv_*` المحسوبة مرة لكل طلب، وكل مجموعة تستدعي الدالة الأصلية نفسها (staff_view, can_manage_students, att_counselor, att_gate, att_approver, _ad_me_ok) أو تنسخ شروط is_teacher_of_student/is_guardian_of/is_student_self/is_supervised_student حرفيًا. لم يتغير من يرى ماذا.
-- الدليل: rls 96/96، الحضور 106/106، قراءة الأسرة 30/30، الأسرة 24/24، الأشخاص 30/30، النطاقات 37/37، القبول 18/18، مجموعة الفصل 54/54؛ صفحات الطلاب والحضور فتحت دون أخطاء ��لى الكمبيوتر والجوال.
+- الدليل: rls 96/96، الحضور 106/106، قراءة الأسرة 30/30، الأسرة 24/24، الأشخاص 30/30، النطاقات 37/37، القبول 18/18، مجموعة الفصل 54/54؛ صفحات الطلاب والحضور فتحت دون أخطاء على الكمبيوتر والجوال.
 - فحص «المالك يعدّل ولي الأمر» كان يغيّر الجوال مباشرة، وهذا ترفضه حماية تغيير الجوال عمدًا؛ صار الفحص يعدّل الاسم.
 - المدقق ينبّه أن المستخدم المسجّل يستطيع استدعاء الدوال الجديدة؛ ذلك لازم لقواعد القراءة، ولا تُرجع إلا معرّفات يراها المستخدم أصلًا.
 ## 2026-11-28 — فحص إصدار VPS بعد تحديثات Lovable
@@ -1474,7 +1474,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-30 — إغلاق المرحلة 9 للأتمتة (قاعدة الاختبار rikaz2027 فقط)
 - القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
-- حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
+- حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ��م معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
 - غير متحقق: supervision3-e2e (حساباته الاصطناعية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.

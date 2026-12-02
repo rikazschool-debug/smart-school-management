@@ -68,7 +68,7 @@ try {
   const dup = await P(e1, "in"); check("same key not recorded twice", dup.data?.duplicate === true, dup);
   const pun = (await admin.from("hr_att_punches").select("school_id,distance_m,accuracy_m").eq("employee_id", E1).eq("source", "mobile")).data!;
   check("only accepted punches stored, with school/distance/accuracy (no coordinates)", pun.length === 2 && pun.every((p: any) => p.school_id === A && p.accuracy_m === 10) && !("lat" in pun[0]!), pun);
-  const strangerP = await stranger.c.rpc("hr_att_self_punch", { _org: org, _key: "s", _school: A, _lat: LAT, _lng: LNG, _accuracy: 5, _read_at: new Date().toISOString() }); check("non-employee refused", has(strangerP, "غير مصرح"), strangerP.error);
+  const strangerP = await stranger.c.rpc("hr_att_self_punch", { _org: org, _key: "s", _school: A, _lat: LAT, _lng: LNG, _accuracy: 5, _read_at: new Date().toISOString() }); check("non-employee refused", has(strangerP, "��ير مصرح"), strangerP.error);
   const my = (await e1.c.rpc("hr_att_my", { _org: org, _from: "2026-11-01", _to: "2026-11-01" })).data; check("employee sees allowed punch schools", my.punch_schools.length === 1 && my.punch_schools[0].id === A && my.punch_schools[0].configured, my.punch_schools);
 
   // assets

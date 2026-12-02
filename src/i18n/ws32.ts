@@ -46,7 +46,7 @@ const en: Record<string, string> = {
   "المالية والمحاسبة": "Finance & accounting", "حسابات الطلاب": "Student accounts", "العهد والمشتريات": "Custody & purchases",
   "إدارة المواصلات وصيانة المركبات": "Transport & vehicle maintenance", "المركبات وحالة التشغيل": "Vehicles & operating status", "طلبات صيانة المركبات": "Vehicle maintenance requests", "المواصلات": "Transport",
   "العقارات": "Properties", "إدارة العقارات وصيانة المباني": "Properties & building maintenance",
-  "مسؤول المشتريات": "Procurement officer", "محاسب": "Accountant", "معتمد ما��ي": "Financial approver", "منفذ صرف": "Disbursement officer",
+  "مسؤول المشتريات": "Procurement officer", "محاسب": "Accountant", "معتمد مالي": "Financial approver", "منفذ صرف": "Disbursement officer",
   "لم يُعثر على عمود «اسم المورد» في الملف": "No “Supplier name” column found in the file", "اسم مكرر داخل الملف": "Name repeated in the file", "رقم مورد مكرر داخل الملف": "Supplier number repeated in the file",
   "اسم المورد مسجّل مسبقًا": "Supplier name already registered", "رقم المورد مسجّل مسبقًا": "Supplier number already registered",
   // server messages

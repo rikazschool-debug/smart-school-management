@@ -25,7 +25,7 @@ async def main():
                 await o.get_by_role("button", name="حفظ البرنامج").click()
                 card = o.locator("li").filter(has_text=f"برنامج مهارات المذاكرة {U}")
                 await expect(card).to_be_visible(timeout=20000); check(f"{tag}: program appears in the annual plan", True)
-                await card.get_by_role("button", name="تسجيل التنفيذ").click(); await answer(o, "ما الذي تحقق", "انتظم 18 طالبًا في تسليم الواجبات"); await answer(o, "عد�� المستفيدين", "18")
+                await card.get_by_role("button", name="تسجيل التنفيذ").click(); await answer(o, "ما الذي تحقق", "انتظم 18 طالبًا في تسليم الواجبات"); await answer(o, "عدد المستفيدين", "18")
                 await expect(card.get_by_text("المستفيدون: 18")).to_be_visible(timeout=20000); check(f"{tag}: program execution recorded with outcome", True)
                 if tag == "desk": await o.screenshot(path=SH + "programs_desk.png")
                 await o.get_by_role("button", name="خطط التدخل", exact=True).click(); await expect(o.get_by_text("سارة المحالة").first).to_be_visible(timeout=20000)

@@ -43,7 +43,7 @@
 | إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
 | إدارة المدرسة | الاجتماعات المدرسية | `admin_meetings` | منفّذ ومختَبَر | ds.api.admin_meetings | _api_rows_all:admin_meetings |
 | إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
-| إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) ��ُس��خدم داخل الشروط |
+| إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | المرافق والقاعات | `school_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الطلاب والقبول | طلبات التسجيل | `admissions` | منفّذ ومختَبَر | ds.api.admissions | _api_rows_all:admissions |
 | الطلاب والقبول | بيانات الطلاب | `students` | منفّذ ومختَبَر | ds.api.students | _api_rows_all:students |

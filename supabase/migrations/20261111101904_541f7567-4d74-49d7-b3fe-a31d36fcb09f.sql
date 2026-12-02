@@ -4,7 +4,7 @@ CREATE OR REPLACE FUNCTION public._perm_catalog_v19()
 AS $function$
   select jsonb_set(b, '{sections}', (select jsonb_agg(case when s->>'key'='wa_inbox' then
       jsonb_set(jsonb_set(jsonb_set(s, '{actions}', (s->'actions') || '["send_template","run_bot"]'::jsonb),
-        '{labels,send_template}', to_jsonb('إرسال قوا��ب واتساب'::text)), '{labels,run_bot}', to_jsonb('تشغيل بوت واتساب'::text))
+        '{labels,send_template}', to_jsonb('إرسال قوالب واتساب'::text)), '{labels,run_bot}', to_jsonb('تشغيل بوت واتساب'::text))
       else s end order by o) from jsonb_array_elements(b->'sections') with ordinality t(s,o)))
   from (select _perm_catalog_v18() b offset 0) x $function$;
 

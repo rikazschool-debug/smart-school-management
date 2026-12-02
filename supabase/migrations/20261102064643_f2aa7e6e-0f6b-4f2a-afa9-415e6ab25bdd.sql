@@ -163,7 +163,7 @@ create or replace function public.gb_save_plan(_id uuid, _d jsonb) returns uuid 
 declare p grade_plans; sch uuid := (_d->>'school_id')::uuid; pid uuid; it jsonb; n int := 0;
 begin
   if _id is not null then select * into p from grade_plans where id=_id; if not found then raise exception 'الخطة غير موجودة'; end if; sch := p.school_id;
-    if p.status <> 'draft' then raise exception 'الخطة معتمدة؛ أنشئ إصدارًا جديدًا بدل تعديلها'; end if; end if;
+    if p.status <> 'draft' then raise exception '��لخطة معتمدة؛ أنشئ إصدارًا جديدًا بدل تعديلها'; end if; end if;
   if not public._gb_admin(sch) then raise exception 'إعداد خطط التقييم لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_d->>'name'),'') = '' then raise exception 'اسم الخطة مطلوب'; end if;
   if _id is null then

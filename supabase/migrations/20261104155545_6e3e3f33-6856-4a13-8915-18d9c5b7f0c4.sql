@@ -184,7 +184,7 @@ declare v cv_visits; k text; s int;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not _cv_can(v,'edit') then raise exception 'لا تملك صلاحية تصحيح هذه الزيارة'; end if;
-  if v.status <> 'approved' then raise exception 'التصحيح للزيارات المعتمدة فقط'; end if;
+  if v.status <> 'approved' then raise exception 'التصحيح للزيارات المعتمدة فق��'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop
     if not k = any(_cv_codes()) then raise exception 'بند غير معروف'; end if;

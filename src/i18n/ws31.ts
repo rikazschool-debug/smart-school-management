@@ -17,7 +17,7 @@ const ar: Record<string, string> = {
   "w31.lastTest": "آخر اختبار اتصال:",
   "w31.never": "لم يُجرَ بعد",
   "w31.ok": "نجح",
-  "w31.fail": "ف��ل",
+  "w31.fail": "فشل",
   "w31.lastError": "آخر خطأ:",
   "w31.none": "لا يوجد",
   "w31.lastSync": "آخر مزامنة للمكالمات:",

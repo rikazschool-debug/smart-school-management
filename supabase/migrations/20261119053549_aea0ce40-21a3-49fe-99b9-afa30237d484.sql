@@ -4,7 +4,7 @@ returns table(user_id uuid, job_title text) language sql stable security definer
     select m.user_id, array_agg(distinct m.role::text) roles from memberships m
     where m.school_id=_school and m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian','org_owner')
     group by m.user_id)
-  select p.user_id, coalesce(h.job_title, (select case r when 'principal' then 'المدير' when 'vice_principal' then 'الوكيل' when 'nurse' then 'التوجيه الصحي' when 'counselor' then 'الموجه الطلابي' when 'teacher' then 'المعلم' when 'student_affairs' then 'شؤون الطلاب' when 'supervisor' then 'المشرف التربوي' when 'dept_head' then 'رئيس القسم' when 'security' then 'الأمن' end
+  select p.user_id, coalesce(h.job_title, (select case r when 'principal' then 'المدير' when 'vice_principal' then 'الوكيل' when 'nurse' then 'التوجيه الصحي' when 'counselor' then 'الموجه الطلابي' when 'teacher' then 'المعلم' when 'student_affairs' then 'شؤون الطلاب' when 'supervisor' then 'المشرف التربوي' when 'dept_head' then 'رئيس القسم' when 'security' then 'ا��أمن' end
       from unnest(p.roles) r order by array_position(array['principal','vice_principal','nurse','counselor','student_affairs','supervisor','dept_head','teacher','security'], r) nulls last limit 1))
   from pool p join schools s on s.id=_school
   left join lateral (

@@ -9,7 +9,7 @@ uid = [u for u in requests.get(f"{SB}/auth/v1/admin/users?per_page=1000", header
 requests.patch(f"{SB}/rest/v1/memberships?user_id=eq.{uid}&role=eq.teacher", headers=H, json={"is_active": True}).raise_for_status()
 res = []
 def check(n, c): res.append(bool(c)); print(("✓ " if c else "✗ ") + n)
-STU = "رسالة طال�� " + str(F["run"])
+STU = "رسالة طالب " + str(F["run"])
 async def sender_of(p):
     li = p.locator("li", has_text=STU).first
     try: await li.wait_for(timeout=20000)

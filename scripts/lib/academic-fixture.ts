@@ -1,6 +1,6 @@
 // Shared test-fixture adapter for academic setup rows (years/terms/stages/grades/sections).
 // Production rules (guard triggers) require: owner session for these rows, stage/grade names from the approved
-// catalogue, and a term on every section. Old fixtures used free names ("متوسط", "الأو��") and the service role;
+// catalogue, and a term on every section. Old fixtures used free names ("متوسط", "الأول") and the service role;
 // this adapter maps them to approved names and routes the insert through the org owner — business rules are untouched.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
