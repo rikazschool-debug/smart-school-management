@@ -16,7 +16,7 @@ begin
   {"key":"trainer_eval","title":"تقييم مقدم البرنامج",
    "purpose":"رأي المشارك في أداء مقدم البرنامج بأسئلة منفصلة على مقياس واحد. منفصل عن تقييم البرنامج، ولا يقيس التعلم أو التطبيق أو الأثر.",
    "acceptance":"إجابة لكل سؤال من المقياس نفسه أو «لا ينطبق»؛ التعليقات اختيارية ولا تظهر في ملخص الإدارة.",
-   "note":"نموذج داخلي من إعداد ركاز يقيس رأي المشارك في المقدم فقط.",
+   "note":"نموذج داخلي من إعداد ركاز يقيس رأي المشارك ف�� المقدم فقط.",
    "refs":[{"s":"lf","use":"معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر","limits":"ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية."}],
    "spec":{"approve":"none","create":["supervisor","principal","teacher"],"sections":[
     {"title":"البرنامج والمقدم","fields":[
@@ -142,7 +142,7 @@ begin
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"قياس التعلم","fields":[
       {"key":"program_ref","label":"البرنامج","type":"text","required":true},
-      {"key":"tool","label":"أداة القياس","type":"text","required":true,"example":"��ختبار قصير من 5 أسئلة عن التقويم البنائي"},
+      {"key":"tool","label":"أداة القياس","type":"text","required":true,"example":"اختبار قصير من 5 أسئلة عن التقويم البنائي"},
       {"key":"same_tool","label":"هل استُخدمت الأداة نفسها قبل وبعد؟","type":"select","required":true,"options":["نعم","لا — أداتان مختلفتان","قياس بعدي فقط"]},
       {"key":"pre","label":"النتيجة قبل","type":"number","when":{"field":"same_tool","eq":"نعم"},"help":"اتركه فارغًا إن لم يُقس؛ الفارغ ليس صفرًا."},
       {"key":"post","label":"النتيجة بعد","type":"number","when":{"field":"same_tool","in":["نعم","قياس بعدي فقط"]}},
@@ -267,7 +267,7 @@ begin
    "spec":{"approve":"none","teacher":true,"create":["teacher","supervisor"],"sections":[
     {"title":"البنود","fields":[
       {"key":"period","label":"الفترة","type":"text"},
-      {"key":"items","label":"رو��بط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
+      {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
       {"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]},
     {"title":"التأمل","fields":[
       {"key":"reflection","label":"ما الذي تعلمته وطبقته؟","type":"textarea"},

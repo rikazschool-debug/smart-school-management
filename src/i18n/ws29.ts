@@ -200,7 +200,7 @@ const en: Dict = {
   "رُفض الميكروفون أو غير متاح": "Microphone denied or unavailable",
   "لوحة الاتصال (Maqsam)": "Call panel (Maqsam)",
   "إنشاء تذكرة": "Create ticket",
-  "لوحة Maqsam مفتوحة في نافذة مستقلة": "Maqsam panel is open in a separate window",
+  "لوحة Maqsam مف��وحة في نافذة مستقلة": "Maqsam panel is open in a separate window",
   "لوحة Maqsam غير مفتوحة": "Maqsam panel is not open",
   "فتح لوحة Maqsam في نافذة مستقلة": "Open the Maqsam panel in a separate window",
   "منع المتصفح فتح النافذة تلقائيًا — اضغط الزر أعلاه، أو اسمح بالنوافذ المنبثقة لركاز.": "The browser blocked the window from opening automatically. Press the button above, or allow pop-ups for Rikaz.",

@@ -58,7 +58,7 @@ await denied("sup2", "sv3_plan_save", { _id: plan, _rev: rec.rev, _p: { ...paylo
 rec = await rpc("sup2", "sv_rec_get", { _id: plan }); check("no arbitrary numeric goal required", rec.missing.length === 0);
 await rpc("sup2", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "submit", _text: null }); rec = await rpc("pr", "sv_rec_get", { _id: plan });
 await denied("sup2", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "approve", _text: null }, "self approval denied");
-await rpc("pr", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "request_info", _text: "أضف وصفًا أوضح للشاهد" }); rec = await rpc("sup2", "sv_rec_get", { _id: plan }); check("principal returns with reason", rec.status === "needs_info");
+await rpc("pr", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "request_info", _text: "أضف وصفًا أوضح ل��شاهد" }); rec = await rpc("sup2", "sv_rec_get", { _id: plan }); check("principal returns with reason", rec.status === "needs_info");
 await rpc("sup2", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "submit", _text: null }); rec = await rpc("pr", "sv_rec_get", { _id: plan });
 await rpc("pr", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "approve", _text: null });
 const list = await rpc("sup2", "sv3_plan_list", { _org: org }); check("approval does not imply execution", list[0].status === "approved" && list[0].execution === "not_started");

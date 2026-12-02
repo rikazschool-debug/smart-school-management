@@ -53,7 +53,7 @@ async function setup() {
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const sec2 = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" });
-  const subj = await ins("subjects", { name: "في��ياء", department_id: dep.id });
+  const subj = await ins("subjects", { name: "فيزياء", department_id: dep.id });
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id });
   const subj2 = await ins("subjects", { name: "كيمياء", department_id: dep.id });
   const course2 = await ins("courses", { year_id: year.id, subject_id: subj2.id, section_id: sec2.id });

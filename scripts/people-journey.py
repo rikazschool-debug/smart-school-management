@@ -90,7 +90,7 @@ async def main():
         await p.get_by_role("button", name=re.compile("معلم ب 1")).first.click()
         await p.get_by_text("سجل الأحداث").wait_for(timeout=15000)
         await p.screenshot(path=S+"b1-card-mobile.png")
-        check("principal B card shows notes box (own branch) and no branch-A note", "ملاحظة من ال��الك" not in await p.inner_text("body"))
+        check("principal B card shows notes box (own branch) and no branch-A note", "ملاحظة من المالك" not in await p.inner_text("body"))
         check("principal B mobile without errors", not errs, errs)
         await ctx.close()
         # ---------- principal A sees owner's note? (owner wrote it under branch A)

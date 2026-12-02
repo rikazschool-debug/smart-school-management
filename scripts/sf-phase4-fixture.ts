@@ -94,7 +94,7 @@ await pay(K3, "bank", "2026-11-20", [{ obligation_id: (await obs(K3, Y2)).find((
 // branch B: one student the branch-A accountant and the guardian must never see
 const YBB = await year(B, "1448/1449", "2026-08-01", "2027-07-31", true), YB = YBB.Y;
 const GB = await grade(B, await stage(B, "الابتدائية"), "أول");
-await price(B, YB, "tuition", 3000, 3000, { grade_id: GB }); await enroll(B, R, await section(B, GB, YBB, "��1"));
+await price(B, YB, "tuition", 3000, 3000, { grade_id: GB }); await enroll(B, R, await section(B, GB, YBB, "ب1"));
 mkdirSync("/tmp/browser/sfp4", { recursive: true });
 writeFileSync(FX, JSON.stringify({ org, A, B, Y1, Y2, YB, G1, G2, G7, sec, BUS, K1, K2, K3, OUT, R, SHARED, users }, null, 1));
 console.log("fixture ready", org);
