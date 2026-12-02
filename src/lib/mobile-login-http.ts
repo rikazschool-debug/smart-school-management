@@ -23,7 +23,7 @@ const reply = (body: Result, status: number) =>
     status,
     headers: status === 405 ? { ...headers, Allow: "POST" } : headers,
   });
-const invalid = () => reply({ error: "بيانات الطلب غير صحيحة." }, 400);
+const invalid = () => reply({ error: "بيانات الطلب غير صح��حة." }, 400);
 
 export async function mobileLoginHandler(
   request: Request,

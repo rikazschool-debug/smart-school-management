@@ -37,7 +37,7 @@ export const shellEn: Dict = {
   "الدورات": "Courses", "طلبات المشاركة": "Participation requests", "إعدادات النماذج": "Form settings", "الملخص والمؤشرات": "Summary & indicators", "تقييمات أولياء الأمور": "Guardian ratings",
   "التقييم الشهري": "Monthly evaluation", "النماذج والإعدادات": "Forms & settings", "المجتمع المهني": "Professional community", "المكتبة الرقمية": "Digital library",
   // comm
-  "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعا�� والإعدادات": "Manage groups & settings",
+  "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
   "التواصل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
   "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
@@ -102,7 +102,7 @@ export const shellEn: Dict = {
   "بيانات الدخول غير صحيحة.": "Incorrect login details.",
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts. Wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
-  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
+  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في ال��فحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
   "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad
   "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",

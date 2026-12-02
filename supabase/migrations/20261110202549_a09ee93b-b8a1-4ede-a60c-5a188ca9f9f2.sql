@@ -14,7 +14,7 @@ begin
     select * into e from hr_employees where id=nid and org_id=_org;
     begin
       if not found or not (_hr_emp_ok(e.id,'edit') or _hr_org_ok(_org,'edit')) then raise exception 'غير مصرح'; end if;
-      if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا تنفّذ هذا ا��إجراء على ملفك'; end if;
+      if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا تنفّذ هذا الإجراء على ملفك'; end if;
       if _action='transfer' then
         if e.status='archived' then raise exception 'الموظف في الأرشيف'; end if;
         if exists(select 1 from hr_assignments x where x.employee_id=e.id and x.school_id=sch and (x.end_date is null or x.end_date>=d)) then raise exception 'معيّن مسبقًا في هذا الفرع'; end if;

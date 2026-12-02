@@ -51,7 +51,7 @@
 | rikaz-admin-reminders | `0 15 * * *` (18:00 الرياض) | `adm_daily_reminders()` — تكليف/مناوبة مستحقة غدًا | 40 ms |
 
 - إجمالي التشغيلات اليومية ≈ **320 تشغيل/يوم، كلها ناجحة** (`cron.job_run_details`).
-- المرجع البرمج��: migrations تحتوي `cron.schedule(...)`؛ تعريف القواعد في `scripts/AGENTS.md` و`src/components/attendance/AGENTS.md`.
+- المرجع البرمجي: migrations تحتوي `cron.schedule(...)`؛ تعريف القواعد في `scripts/AGENTS.md` و`src/components/attendance/AGENTS.md`.
 
 ### 1.3 الإشعارات الداخلية
 

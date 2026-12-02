@@ -74,7 +74,7 @@ export const speakArabic = createServerFn({ method: "POST" })
           ? "نفد رصيد خدمة الصوت"
           : res.status === 429
             ? "ضغط على خدمة الصوت، حاول بعد قليل"
-            : `تعذّر تول��د الصوت (${res.status}) ${msg.slice(0, 120)}`,
+            : `تعذّر توليد الصوت (${res.status}) ${msg.slice(0, 120)}`,
       );
     }
     const buf = new Uint8Array(await res.arrayBuffer());

@@ -282,7 +282,7 @@ try {
 
   // ---- one-time delegation ----
   const D = { name: "فهد سالم العتيبي", relationship: "صديق العائلة", phone: "0551234567", id_last4: "4321", ack: true };
-  const noAck = await gu.c.rpc("submit_pickup_request", { _student: s2.id, _kind: "permission", _reason: "��وع��", _planned_at: null, _mode: "one_time", _person: null, _delegate: { ...D, ack: false } });
+  const noAck = await gu.c.rpc("submit_pickup_request", { _student: s2.id, _kind: "permission", _reason: "موعد", _planned_at: null, _mode: "one_time", _person: null, _delegate: { ...D, ack: false } });
   check("delegation needs guardian acknowledgement", !!noAck.error && /إقرار/.test(noAck.error.message), noAck.error?.message);
   const r3 = (await gu.c.rpc("submit_pickup_request", { _student: s2.id, _kind: "permission", _reason: "موعد", _planned_at: null, _mode: "one_time", _person: null, _delegate: D })).data as string;
   check("one-time delegation request created", !!r3);

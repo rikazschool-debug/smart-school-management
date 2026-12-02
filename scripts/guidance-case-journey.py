@@ -24,7 +24,7 @@ async def main():
                 await o.get_by_role("button", name="التالي").click(); await o.get_by_label("التقدير المهني للموجّه").fill("يحتاج جدولًا منزليًا ومتابعة أسبوعية")
                 await o.get_by_role("button", name="التالي").click()
                 await o.get_by_label("الهدف 1").fill("تسليم الواجبات في موعدها"); await o.get_by_label("الإجراء").fill("جدول أسبوعي"); await o.get_by_label("المسؤول").fill("الموجّه")
-                await o.get_by_label("الم��عد").fill("2026-12-20"); await o.get_by_label("مؤشر التحقق").fill("تسليم 4 واجبات متتالية")
+                await o.get_by_label("الموعد").fill("2026-12-20"); await o.get_by_label("مؤشر التحقق").fill("تسليم 4 واجبات متتالية")
                 if tag == "desk": await o.screenshot(path=SH + "case_plan_step.png")
                 await o.get_by_role("button", name="اعتماد الحالة").click()
                 await expect(o.get_by_role("button", name="بدء المتابعة")).to_be_visible(timeout=20000); check(f"{tag}: case approved", True)

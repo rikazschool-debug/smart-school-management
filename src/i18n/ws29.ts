@@ -52,7 +52,7 @@ const en: Dict = {
   "المتصل": "Caller",
   "المدة": "Duration",
   "التذاكر": "Tickets",
-  "ت��ابقات متعددة": "Multiple matches",
+  "تطابقات متعددة": "Multiple matches",
   "مطابق": "Matched",
   "غير معروف": "Unknown",
   "للمراجعة": "Needs review",

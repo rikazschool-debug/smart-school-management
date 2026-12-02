@@ -51,7 +51,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
             $wa_url  = 'https://wa.me/' . ALMALKI_WA_NUMBER;
         } elseif ( empty( $parent_name ) || empty( $phone ) || empty( $student_name ) || empty( $grade ) || empty( $school ) ) {
             $error = 'يرجى تعبئة جميع الحقول المطلوبة.';
-        } elseif ( ! in_array( $grade, array( 'رياض الأطفال', 'الابتدائي', 'المتوسط', 'الثانوي' ), true )
+        } elseif ( ! in_array( $grade, array( 'رياض الأطفال', 'الابتد��ئي', 'المتوسط', 'الثانوي' ), true )
                 || ! in_array( $school, wp_list_pluck( almalki_get_schools(), 'short' ), true ) ) {
             /* Rikaz patch: school and stage are checked on the server, not only in the browser */
             $error = 'يرجى اختيار المدرسة والمرحلة من القائمة.';

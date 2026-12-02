@@ -7,7 +7,7 @@ export function idLoginMessage(key: string): string {
     case "cooldown": return "انتظر دقيقة قبل طلب رمز جديد.";
     case "too_many": return "تجاوزت عدد طلبات الرمز. حاول بعد 15 دقيقة.";
     case "wrong": return "الرمز غير صحيح.";
-    case "expired": return "انتهت صلاحية الرمز. اطلب رمزًا ��ديدًا.";
+    case "expired": return "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.";
     case "used": return "هذا الرمز لم يعد صالحًا. اطلب رمزًا جديدًا.";
     case "conn_wait": return "محاولات كثيرة من هذا الجهاز. انتظر 15 دقيقة ثم حاول مرة أخرى.";
     case "locked": return "تجاوزت عدد المحاولات. حاول بعد 15 دقيقة.";
