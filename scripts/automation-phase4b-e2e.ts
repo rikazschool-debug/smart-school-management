@@ -100,7 +100,7 @@ try {
     await admin.from("enrollments").update({ status: "ended", end_date: day(0) }).eq("id", enA.id);
     await ins("enrollments", { school_id: S, student_id: st1.id, section_id: secB.id, year_id: yr.id, start_date: day(0) });
     await tick(); await tick();
-    const tOk = check("transferred: teacher of the new section notified", once(await notes(te.id, "انتقل الطالب لشعبة ج��يدة")))
+    const tOk = check("transferred: teacher of the new section notified", once(await notes(te.id, "انتقل الطالب لشعبة جديدة")))
       & +check("transferred: supervisor of that teacher notified", once(await notes(sup.id, "انتقل الطالب لشعبة جديدة")))
       & +check("transferred: guardian notified", once(await notes(g1.id, "انتقل الطالب لشعبة جديدة")))
       & +check("transfer is not reported as a new placement", (await notes(sa.id, "تم تسكين الطالب")).length === 1);
@@ -233,7 +233,7 @@ try {
   // ---------- priority + conflicts ----------
   { await admin.from("adm_tasks").update({ status: "done" }).eq("school_id", S);
     await ins("adm_tasks", { school_id: S, title: "تعارض", assignee: te.id, assigner: vp.id, due_date: day(-2), status: "new" });
-    const lo = await rule("منخفضة", "adm.task.overdue", cond(["assigner"], "أولوية منخفضة", { priority: 9 }));
+    const lo = await rule("منخفضة", "adm.task.overdue", cond(["assigner"], "أولوية منخف��ة", { priority: 9 }));
     const hi = await rule("عالية", "adm.task.overdue", cond(["assigner"], "أولوية عالية", { priority: 1 }));
     await go(lo); await go(hi); await owner.c.rpc("au_rule_run_now", { _id: lo }); await tick(); await tick();
     check("two rules on the same record and person: higher priority delivers", once(await notes(vp.id, "أولوية عالية")));

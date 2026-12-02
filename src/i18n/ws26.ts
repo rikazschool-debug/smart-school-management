@@ -888,7 +888,7 @@ const ar: Dict = {
   "ws26.health_health_desk.870": "إعطاء {p0}{p1}",
   "ws26.health_health_desk.871": "سُجّل إعطاء الجرعة وأُشعر ولي الأمر",
   "ws26.health_health_desk.872": "جدول أدوية اليوم",
-  "ws26.health_health_desk.873": "ل�� توجد أدوية مجدولة خلال الدوام اليوم.",
+  "ws26.health_health_desk.873": "لا توجد أدوية مجدولة خلال الدوام اليوم.",
   "ws26.health_health_desk.874": "أُعطي",
   "ws26.health_calendar.875": "يناير",
   "ws26.health_calendar.876": "فبراير",

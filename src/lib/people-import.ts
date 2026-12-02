@@ -328,7 +328,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       data["csmart_no"] = cs || null;
       if (cs) {
         const prev = seenCs.get(csmartKey(cs));
-        if (prev === cs) e.push("رقم C‑Smart مكرر في الملف");
+        if (prev === cs) e.push("رقم C‑Smart مكرر ��ي الملف");
         else if (prev) e.push(`تعارض: رقم C‑Smart «${cs}» يختلف عن «${prev}» في الملف بحالة الحروف فقط — لا يُعدّان رقمًا واحدًا ولا رقمين مختلفين حتى تُعتمد مواصفات C‑Smart`);
         else seenCs.set(csmartKey(cs), cs);
       }

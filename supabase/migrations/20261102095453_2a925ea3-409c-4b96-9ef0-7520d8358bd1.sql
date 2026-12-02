@@ -290,7 +290,7 @@ declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   values (_school, (_d->>'department_id')::uuid, btrim(_d->>'title'), nullif(btrim(_d->>'description'),''), (_d->>'assignee')::uuid, parts, st, due,
     coalesce(_d->>'priority','normal'), nullif(btrim(_d->>'proof_required'),''), coalesce((_d->>'needs_confirmation')::boolean,false), _client, (_d->>'decision_id')::uuid) returning id into nid;
   perform _adm_log(_school, 'task', nid, 'created', jsonb_build_object('assignee', _adm_name((_d->>'assignee')::uuid), 'due', due));
-  perform _notify((_d->>'assignee')::uuid, _school, 'admin', 'تكليف جديد: ' || btrim(_d->>'title'), 'الاستحقاق ' || due, '/app/admin/tasks/' || nid, 'adm:task:' || nid || ':assigned');
+  perform _notify((_d->>'assignee')::uuid, _school, 'admin', 'تكليف جديد: ' || btrim(_d->>'title'), 'الاستح��اق ' || due, '/app/admin/tasks/' || nid, 'adm:task:' || nid || ':assigned');
   foreach p in array parts loop perform _notify(p, _school, 'admin', 'أُضفت مشاركًا في تكليف: ' || btrim(_d->>'title'), '', '/app/admin/tasks/' || nid, 'adm:task:' || nid || ':part'); end loop;
   return nid;
 end $$;

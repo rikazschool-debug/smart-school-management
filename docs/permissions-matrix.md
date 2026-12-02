@@ -398,7 +398,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 
 | hr_assets | view / manage / export | owner + granted (branch/org) | employee sees and acknowledges own items only; loss/damage has no automatic money effect |
 | School site for mobile punch | location, radius, accuracy limit | owner + hr_attendance `settings` | |
-| Principal and HR | — | no default access since 2026-11-05 | own file via ��ملفي الوظيفي»; HR screens only by explicit grant |
+| Principal and HR | — | no default access since 2026-11-05 | own file via «ملفي الوظيفي»; HR screens only by explicit grant |
 
 | Personal HR file access (self_access) | HR with hr_employees.edit in scope (or owner) links + activates/suspends; the employee/principal cannot change own access; linked-but-inactive sees nothing of own file |
 | HR address (full) | hr_employees.sensitive (+ edit to change); view = city only; employee reads own |
@@ -815,7 +815,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|---|---|---|
 | العرض والإدارة (au_view / au_manage) | كامل | بمنح من الشجرة + تفويض نشط فقط | بمنح من الشجرة + تفويض نشط فقط | لا |
 | المراجعة والرفض والإيقاف وإعادة التشغيل | كامل | بمنح + تفويض | بمنح + تفويض | لا |
-| الاعتماد والتفعيل | كامل (والعالية الخطورة له وحده) | بمنح + تفويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
+| الاعتماد والتفعيل | كامل (والعالية الخطورة له وحده) | ب��نح + تفويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
 | الإعدادات والإيقاف الطارئ والتفويض والمصفوفة | فقط | لا | لا | لا |
 
 
@@ -853,7 +853,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | إعادة حسم رسالة غير مؤكدة | مدير النظام في المجموعة فقط، بعد التحقق من المزود؛ لا إعادة إرسال آلية |
 | العامل الخادمي | سر خادمي ثم دوال داخلية خدمية؛ عامل الإرسال يحتاج بوابتين حيتين مطفأتين حاليًا؛ لا تغيير لصلاحيات التشغيل الأصلية |
 
-- 2026-11-27: إعادة تنظيم قائمة أقسام مركز الأتمتة بصريًا إلى مجموعات رئيسية وأقسام فرعية. ما زال إظهار كل قسم محكومًا بـ`tabAllowed` وبالصلاحيات والتفويض ��فس��هما؛ لا تغيير للوصول أو المسارات أو قاعدة البيانات.
+- 2026-11-27: إعادة تنظيم قائمة أقسام مركز الأتمتة بصريًا إلى مجموعات رئيسية وأقسام فرعية. ما زال إظهار كل قسم محكومًا بـ`tabAllowed` وبالصلاحيات والتفويض نفسيهما؛ لا تغيير للوصول أو المسارات أو قاعدة البيانات.
 
 ### مركز الأتمتة — القوالب الجاهزة وسند (اختبار فقط، 2026-11-27)
 | الإجراء | من يملكه |

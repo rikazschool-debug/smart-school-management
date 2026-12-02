@@ -71,7 +71,7 @@ async def main():
         await panel.get_by_role('checkbox',name='ولي الأمر',exact=True).check()
         await field(panel,page,'عنوان الإشعار','input').fill('تذكير {{student_name}} — {{overdue}} ريال')
         await page.locator('.react-flow__node').filter(has=page.get_by_text('إعادة التحقق (إذا / وإلا)',exact=True)).click()
-        await page.get_by_role('button',name='إنهاء المسار',exact=True).click()
+        await page.get_by_role('button',name='إنهاء ا��مسار',exact=True).click()
         save = page.get_by_role('button',name='حفظ المسودة',exact=True)
         await save.wait_for()
         await page.wait_for_function('''() => [...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='حفظ المسودة' && !b.disabled)''',timeout=20000)

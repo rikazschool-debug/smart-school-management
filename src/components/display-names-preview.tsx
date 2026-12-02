@@ -30,7 +30,7 @@ export function DisplayNamesPreview({ org }: { org: string }) {
       {open && (q.isLoading ? <p className="mt-3 text-sm">جارٍ التحميل…</p> : q.error ? <p className="mt-3 text-sm text-destructive">{arabicError(q.error)}</p> : q.data && (
         <div className="mt-3 space-y-2">
           <p className="text-sm">{q.data.total} سجلًا بلا اسم معروض، منها <b>{q.data.conflicts}</b> متعارض.</p>
-          {q.data.total > 0 && <Button size="sm" disabled={apply.isPending || q.data.total === q.data.conflicts} onClick={async () => { if (await ask(`تطبيق ${q.data!.total - q.data!.conflicts} اسمًا غير متعارض؟ تبقى المتعارضة لتُحدد يدويًا.`)) apply.mutate(); }}>تطبيق غير المتعارض</Button>}
+          {q.data.total > 0 && <Button size="sm" disabled={apply.isPending || q.data.total === q.data.conflicts} onClick={async () => { if (await ask(`تطبيق ${q.data!.total - q.data!.conflicts} اسمًا غير متعارض؟ تبقى المتعارضة لت��حد�� يدويًا.`)) apply.mutate(); }}>تطبيق غير المتعارض</Button>}
           <div className="max-h-80 overflow-auto rounded-lg border">
             <table className="w-full text-sm"><thead className="bg-muted/50"><tr><th className="p-2 text-start">الاسم الرسمي</th><th className="p-2 text-start">الصفة</th><th className="p-2 text-start">المقترح</th><th className="p-2 text-start">الحالة</th></tr></thead>
               <tbody>{q.data.rows.slice(0, 300).map((r) => (

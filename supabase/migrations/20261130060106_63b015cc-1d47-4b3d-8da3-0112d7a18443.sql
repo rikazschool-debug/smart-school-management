@@ -30,7 +30,7 @@ declare e enrollments; wid uuid;
 begin
   if auth.uid() is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   select * into e from enrollments where id=_enrollment for update;
-  if e.id is null or not can_edit_students(e.school_id) then raise exception 'ليست لديك صلاحية اعتماد ال��نسحاب' using errcode='42501'; end if;
+  if e.id is null or not can_edit_students(e.school_id) then raise exception 'ليست لديك صلاحية اعتماد الانسحاب' using errcode='42501'; end if;
   if exists(select 1 from student_withdrawals where enrollment_id=_enrollment) then raise exception 'اعتُمد انسحاب هذا القيد مسبقًا'; end if;
   if e.status <> 'active' then raise exception 'القيد غير نشط'; end if;
   if _effective is null then raise exception 'حدد تاريخ سريان الانسحاب'; end if;

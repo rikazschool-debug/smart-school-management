@@ -136,7 +136,7 @@ try {
     check("principal cannot run a rule now", !!(await pr.c.rpc("au_rule_run_now", { _id: id })).error);
     await owner.c.rpc("au_rule_run_now", { _id: id }); await tick(); await tick();
     const after = (await admin.from("au_rules").select("next_run_at,last_run_at").eq("id", id).single()).data!;
-    check("run-now executes once and re-arms next daily time", (await notes(pr.id)).filter((n) => n.title === "��ومية").length >= 1 && new Date(after.next_run_at).getTime() > Date.now(), after);
+    check("run-now executes once and re-arms next daily time", (await notes(pr.id)).filter((n) => n.title === "يومية").length >= 1 && new Date(after.next_run_at).getTime() > Date.now(), after);
     await off(id);
     const mid = await rule("يدوية", "adm.task.overdue", { steps: [{ type: "notify", recipients: ["assigner"], title: "يدوية" }], schedule: { type: "manual", quiet: false } }); await go(mid);
     await tick(); check("manual rule does nothing until run", (await notes(pr.id)).filter((n) => n.title === "يدوية").length === 0);

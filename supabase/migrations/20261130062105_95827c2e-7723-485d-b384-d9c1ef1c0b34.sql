@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.promo_preview(_school uuid, _from_year uuid, _
  RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public'
 AS $function$
 begin
-  if not can_place_students(_school) then raise exception 'ليس�� لديك صلاحية التسكين' using errcode='42501'; end if;
+  if not can_place_students(_school) then raise exception 'ليست لديك صلاحية التسكين' using errcode='42501'; end if;
   if not exists(select 1 from academic_years where id=_from_year and school_id=_school) or not exists(select 1 from academic_years where id=_to_year and school_id=_school and status<>'closed') or _from_year=_to_year then raise exception 'اختر عامًا مصدرًا وعامًا جديدًا صحيحين'; end if;
   return coalesce((select jsonb_agg(r order by r->>'grade_order', r->>'name') from (
     select jsonb_build_object('student', s.id, 'name', s.full_name, 'national_id', s.national_id, 'enrollment', e.id,
