@@ -35,7 +35,7 @@ describe("document-date calendar labels in Arabic", () => {
     fireEvent.click(screen.getByRole("radio", { name: "هجري (أم القرى)" }));
     const months = within(screen.getByLabelText("الشهر")).getAllByRole("option").map((o) => o.textContent);
     expect(months).toContain("محرم");
-    expect(months).toContain("ذو الحج��");
+    expect(months).toContain("ذو الحجة");
     expect(months.filter((m) => KEY.test(m ?? ""))).toEqual([]);
     const grid = screen.getByRole("grid", { name: /14\d\d/ });
     const titles = within(grid).getAllByRole("button").map((b) => b.getAttribute("title") ?? "");

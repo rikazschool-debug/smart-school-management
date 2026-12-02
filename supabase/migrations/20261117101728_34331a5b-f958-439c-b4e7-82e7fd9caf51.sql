@@ -84,7 +84,7 @@ begin perform private._sv3_record_guard(_id,false); result:=public._sv_rec_get_s
 do $mig$
 declare v1 sv_forms; src_moe jsonb; src_etec jsonb; src_lf jsonb; spec jsonb; src jsonb; k text;
 begin
-  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة ال��عليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
+  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
     'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17');
   src_etec := jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
     'url','https://se.etec.gov.sa/','checked_on','2026-11-17');
@@ -121,7 +121,7 @@ begin
      {"key":"improvements","label":"فرص التحسين","type":"textarea","required":true,"help":"مرتبطة بالمحور المتفق عليه وبالشواهد، دون أحكام عامة."},
      {"key":"feedback","label":"التغذية الراجعة المقدمة للمعلم","type":"textarea","required":true},
      {"key":"feedback_at","label":"وقت تقديم التغذية الراجعة","type":"datetime","required":true},
-     {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية موعد متابعة."},
+     {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب ��لأولوية، ولكل توصية موعد متابعة."},
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
     'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),

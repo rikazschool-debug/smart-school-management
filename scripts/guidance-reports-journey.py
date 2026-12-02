@@ -37,7 +37,7 @@ async def main():
                 await o.get_by_role("tab", name="تقرير إحصائي").click(); await expect(o.get_by_text("مستفيدو البرامج")).to_be_visible(timeout=20000); check(f"{tag}: statistical report shows indicators", True)
                 await o.screenshot(path=SH + f"reports_{tag}.png")
                 await o.get_by_role("button", name="الحالات ودراسة الحالة").click(); await o.get_by_role("button", name="سارة المحالة").first.click(); await o.get_by_role("button", name="سجل الإجراءات").click()
-                await expect(o.get_by_text("س��ل الاطلاع على الملف")).to_be_visible(timeout=20000); await expect(o.get_by_text("مالك التوجيه").first).to_be_visible(); check(f"{tag}: case access log lists who opened it", True)
+                await expect(o.get_by_text("سجل الاطلاع على الملف")).to_be_visible(timeout=20000); await expect(o.get_by_text("مالك التوجيه").first).to_be_visible(); check(f"{tag}: case access log lists who opened it", True)
                 if tag == "phone": w = await o.evaluate("document.documentElement.scrollWidth"); check("phone: no sideways page scroll", w <= 392, w)
                 check(f"{tag}: no page errors (counselor)", not errs, errs)
                 p = await (await br.new_context(viewport=vp)).new_page(); perr = []; p.on("pageerror", lambda e: perr.append(str(e)))

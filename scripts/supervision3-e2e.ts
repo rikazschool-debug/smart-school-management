@@ -26,7 +26,7 @@ const getUser = (who: string) => { const u = users[who]; if (!u) throw Error("mi
 const rpc = async (who: string, fn: string, args: Record<string, unknown>) => must(await getUser(who).c.rpc(fn, args), fn);
 const denied = async (who: string, fn: string, args: Record<string, unknown>, label: string) => { const r = await getUser(who).c.rpc(fn, args); check(label, !!r.error); };
 const owner = getUser("owner").c;
-const org = await rpc("owner", "create_organization", { _org_name: `إشراف المرحلة الثالثة ${Date.now()}`, _school_name: "فرع اختبار الخطط والزيارات" });
+const org = await rpc("owner", "create_organization", { _org_name: `إشراف المرحلة الثالثة ${Date.now()}`, _school_name: "فرع اختبار الخط�� والزيارات" });
 const school = must(await owner.from("schools").select("id").eq("org_id", org).single(), "new school").id;
 for (const [who, role] of [["pr", "principal"], ["sup2", "supervisor"], ["t1", "teacher"], ["t2", "teacher"]]) {
   if (!who || !role) throw Error("fixture membership");

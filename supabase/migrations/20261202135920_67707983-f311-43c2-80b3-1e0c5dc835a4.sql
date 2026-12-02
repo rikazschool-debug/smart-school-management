@@ -103,7 +103,7 @@ begin
     end if;
     update sf_pending_transfers set status='approved',collection_id=cid,decided_by=auth.uid(),decided_at=now(),updated_at=now() where id=t.id;
   else
-    if coalesce(btrim(_reason),'')='' then raise exception 'سبب الرفض مطلوب'; end if;
+    if coalesce(btrim(_reason),'')='' then raise exception 'س��ب الرفض مطلوب'; end if;
     if cid is not null then
       perform 1 from students where id=t.student_id for update;
       select * into c from sf_collections where id=cid for update;

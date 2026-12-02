@@ -32,7 +32,7 @@ async def main():
             await expect(p.get_by_role("button", name="تحقق ومحاكاة")).to_be_visible(timeout=30_000)
             await p.screenshot(path=str(D / "2_designer.png"))
             print("check 3 ok: saved draft opened in the designer:", p.url)
-            NEW = "متابعة الصيانة المتأ��رة (معدلة)"
+            NEW = "متابعة الصيانة المتأخرة (معدلة)"
             await p.get_by_label("اسم القاعدة").fill(NEW)
             await p.get_by_role("button", name="حفظ المسودة").click()
             await expect(p.get_by_role("button", name="حفظ المسودة")).to_be_disabled(timeout=30_000)

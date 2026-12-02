@@ -358,7 +358,7 @@ function EmpFields({ f, set, sensitive, withStatus, loginPhone, px, setPx, only,
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {on("personal") && <>
         {F("full_name", only ? "الاسم باللغة العربية" : "الاسم الرسمي الكامل")}
-        {F("display_name", "الاسم المعروض", "text", { placeholder: t("hr.home.displayNamePh") })}
+        {F("display_name", "الاسم ا��معروض", "text", { placeholder: t("hr.home.displayNamePh") })}
         <div><Label htmlFor="hr-gender">{bi("gender", "الجنس")}</Label><select id="hr-gender" className={selectCls("mt-1 w-full")} value={f["gender"] ?? ""} onChange={(e) => s("gender", e.target.value)}><option value="">—</option>{Object.entries(GENDER).map(([k, v]) => <option key={k} value={k}>{lab(t, "hr.sh.gender." + k, v)}</option>)}</select><EnHint k="gender" v={GENDER[f["gender"] as keyof typeof GENDER]} /></div>
         {sensitive ? <>
           {F("birth_date", "تاريخ الميلاد", "date")}

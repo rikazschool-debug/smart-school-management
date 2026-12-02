@@ -142,7 +142,7 @@ try {
 
   // ---------- 6-7. results published / low achievement ----------
   { await admin.from("au_rate").delete().in("user_id", [g1.id, g2.id, te.id, pr.id]);
-    const rr = await rule("نشر نتائج", "edu.results.published", event(["teacher", "principal"], "نُشرت نتائج اخت��ار"));
+    const rr = await rule("نشر نتائج", "edu.results.published", event(["teacher", "principal"], "نُشرت نتائج اختبار"));
     const rl = await rule("تحصيل منخفض", "edu.achievement.low", cond(["guardian", "counselor", "teacher"], "انخفاض التحصيل", { when: { var: "avg_pct", op: "lt", value: 50 } }));
     await go(rr); await go(rl);
     const hwT = await ins("homework", { school_id: S, course_id: crsB.id, section_id: secB.id, year_id: yr.id, title: "اختبار قصير", due_at: ago(24), max_score: 10, status: "published", created_by: te.id, kind: "test" });
@@ -198,7 +198,7 @@ try {
   { const em = await ins("hr_employees", { org_id: org, employee_no: "M" + run, full_name: "مدير مباشر", user_id: mgr.id });
     const e = await ins("hr_employees", { org_id: org, employee_no: "E" + run, full_name: "موظف العهدة", user_id: evl.id });
     await ins("hr_assignments", { org_id: org, employee_id: e.id, school_id: S, start_date: day(-100), is_primary: true, manager_id: em.id });
-    const as = await ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول", status: "assigned" }).catch(async () => ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول" }));
+    const as = await ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمو��", status: "assigned" }).catch(async () => ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول" }));
     await ins("hr_asset_custodies", { org_id: org, asset_id: as.id, employee_id: e.id, handed_at: ago(240), condition_out: "جيد" });
     const ra = await rule("عهدة لم تسترد", "hr.asset.unreturned", cond(["manager", "owner"], "عهدة بلا إقرار")); await go(ra);
     const fm = await ins("hr_pf_forms", { org_id: org, name: "نموذج أداء" });

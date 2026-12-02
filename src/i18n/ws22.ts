@@ -300,7 +300,7 @@ const ar: Record<string, string> = {
   "ws22.mt.shared.21": "إسناد تلقائي",
   "ws22.mt.shared.22": "إعادة إسناد",
   "ws22.mt.shared.23": "اعتذار عن الإسناد",
-  "ws22.mt.shared.24": "توضيح من مقدم الطلب",
+  "ws22.mt.shared.24": "��وضيح من مقدم الطلب",
   "ws22.mt.shared.25": "رد",
   "ws22.mt.shared.26": "ملاحظة داخلية",
   "ws22.mt.shared.27": "تحديد موعد الزيارة",

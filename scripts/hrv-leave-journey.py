@@ -75,7 +75,7 @@ async def main():
         await h.goto(B + "/app/hr/leave"); await h.wait_for_timeout(3500)
         await h.get_by_role("button").filter(has_text="معلمة الإجازات").first.click(); await h.wait_for_timeout(2500)
         await h.get_by_role("button", name="اعتماد نهائي").click(); await h.wait_for_timeout(3500)
-        check("13 HR final approval; 4 days recorded for cover", await h.locator("section").get_by_text("معتمدة").count() >= 1 and await h.get_by_text("أيام غياب مسجلة للبدلاء: 4").count() == 1)
+        check("13 HR final approval; 4 days recorded for cover", await h.locator("section").get_by_text("مع��مدة").count() >= 1 and await h.get_by_text("أيام غياب مسجلة للبدلاء: 4").count() == 1)
         await h.screenshot(path=SH + "3_hr_approved.png")
         ab = cnt("teacher_absences", {"teacher_id": F["teacher"]})
         vn = cnt("notifications", {"user_id": F["users"][5], "kind": "substitution"})

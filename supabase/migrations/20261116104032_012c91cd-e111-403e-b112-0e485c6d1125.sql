@@ -36,7 +36,7 @@ BEGIN
  IF st='draft' THEN RETURN; END IF;
  IF jsonb_array_length(coalesce(pl->'skills','[]'))=0 THEN RAISE EXCEPTION 'حدد مهارة غير متقنة واحدة على الأقل'; END IF;
  IF jsonb_array_length(coalesce(pl->'evidence','[]'))=0 THEN RAISE EXCEPTION 'حدد مصدر الاستدلال'; END IF;
- IF b IS NULL OR coalesce(b->>'type','')='' OR (b->>'type'='scale' AND length(trim(coalesce(b->>'level','')))=0) THEN RAISE EXCEPTION 'سجّل مستوى البداية'; END IF;
+ IF b IS NULL OR coalesce(b->>'type','')='' OR (b->>'type'='scale' AND length(trim(coalesce(b->>'level','')))=0) THEN RAISE EXCEPTION 'سجّل مست��ى البداية'; END IF;
  IF jsonb_typeof(coalesce(pl->'goal_details','[]'))<>'array' OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أكمل تفاصيل كل هدف'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;
