@@ -186,7 +186,7 @@ begin
     {"title":"الاجتماع","fields":[
       {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه."},
       {"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},
-      {"key":"place","label":"المكان أو الرابط","type":"text"},
+      {"key":"place","label":"المكان أو ��لر��بط","type":"text"},
       {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
       {"key":"attendees","label":"الحضور","type":"textarea","required":true},
       {"key":"absent","label":"المعتذرون والغائبون","type":"textarea"}]},
@@ -251,7 +251,7 @@ begin
         {"code":"w1","label":"اتساق العمل مع أهداف التعلم","look_for":"المهام تخدم الهدف المعلن مباشرة."},
         {"code":"w2","label":"وضوح التعليمات للطلاب","look_for":"يفهم الطالب المطلوب دون شرح إضافي."},
         {"code":"w3","label":"ملاءمة المستوى والتنوع","look_for":"مهام بمستويات مختلفة أو دعم لمن يحتاج."},
-        {"code":"w4","label":"التغذية الراجعة للطلاب","look_for":"تعليقات تبين للطالب ما الصحيح و��ا الخطوة التالية."}]}]},
+        {"code":"w4","label":"التغذية الراجعة للطلاب","look_for":"تعليقات تبين للطالب ما الصحيح وما الخطوة التالية."}]}]},
     {"title":"الملاحظة","fields":[
       {"key":"observation","label":"الملاحظة","type":"textarea","required":true},
       {"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},

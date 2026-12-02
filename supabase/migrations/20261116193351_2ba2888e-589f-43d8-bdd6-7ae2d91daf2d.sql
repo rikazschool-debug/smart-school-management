@@ -54,7 +54,7 @@ BEGIN
  IF stu IS NULL OR NOT EXISTS(SELECT 1 FROM students WHERE id=stu AND school_id=_school) THEN RAISE EXCEPTION 'اختر الطالب'; END IF;
  IF NOT (private._gt_coord(_school) OR (_edu_ok(_school,'talent','view') AND is_teacher_of_student(stu))) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF array_length(doms,1) IS NULL THEN RAISE EXCEPTION 'اختر مجالًا واحدًا على الأقل'; END IF;
- IF EXISTS(SELECT 1 FROM unnest(doms) d WHERE d<>ALL(allowed)) THEN RAISE EXCEPTION 'مجال غير معروف'; END IF;
+ IF EXISTS(SELECT 1 FROM unnest(doms) d WHERE d<>ALL(allowed)) THEN RAISE EXCEPTION 'مجال غير مع��وف'; END IF;
  IF jsonb_typeof(ind)<>'array' THEN RAISE EXCEPTION 'مؤشرات غير صالحة'; END IF;
  IF st='sent' AND (jsonb_array_length(ind)=0 OR EXISTS(SELECT 1 FROM jsonb_array_elements(ind) e WHERE length(trim(coalesce(e->>'note','')))<10 OR (e->>'date') IS NULL OR (e->>'date')::date>school_today(_school))) THEN
   RAISE EXCEPTION 'لكل مؤشر وصف لا يقل عن 10 أحرف وتاريخ لا يتجاوز اليوم'; END IF;

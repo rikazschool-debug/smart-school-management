@@ -17,7 +17,7 @@ declare u uuid; begin
       end if;
     end loop;
   elsif _t.requester <> coalesce(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid) then
-    perform _notify(_t.requester, _t.school_id, 'support', _title, 'تذكرة ' || _t.ref, '/app/support?t=' || _t.id, _key || ':' || _t.id);
+    perform _notify(_t.requester, _t.school_id, 'support', _title, 'تذك��ة ' || _t.ref, '/app/support?t=' || _t.id, _key || ':' || _t.id);
   end if;
 end $$;
 -- Assignee of any ticket scope may read (and, via support_handler, reply and change status).

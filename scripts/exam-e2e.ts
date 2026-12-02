@@ -38,7 +38,7 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 const Q = [
   { type: "single", prompt: "ناتج 2+3؟", points: 2, options: ["4", "5", "6", "7"], correct: [1], answer: "" },
   { type: "truefalse", prompt: "الماء يغلي عند 100°م", points: 1, options: ["صح", "خطأ"], correct: [0], answer: "" },
-  { type: "single", prompt: "عاصمة السعودية؟", points: 2, options: ["جدة", "الدم��م", "الرياض"], correct: [2], answer: "" },
+  { type: "single", prompt: "عاصمة السعودية؟", points: 2, options: ["جدة", "الدمام", "الرياض"], correct: [2], answer: "" },
 ];
 const keyOf = (form: any) => form.questions.map((q: any) => q.correct);
 const hasKey = (x: any) => JSON.stringify(x).includes('"correct"') || JSON.stringify(x).includes('"answer"');

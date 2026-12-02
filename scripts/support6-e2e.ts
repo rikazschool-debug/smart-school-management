@@ -84,7 +84,7 @@ const sd = await owner.rpc("support_set_department", { _ticket: o2.data, _dept: 
 const ev = (await admin.from("support_events").select("action, details").eq("ticket_id", o2.data).eq("action", "department")).data ?? [];
 check("26 department change saved and logged in timeline", !sd.error && ev.length === 1, sd.error);
 check("27 department change by teacher refused", !!(await t1.rpc("support_set_department", { _ticket: T, _dept: null, _rev: await rev(T) })).error);
-const tr = await owner.rpc("support_action", { _ticket: T, _action: "transfer", _rev: await rev(T), _reason: "تخص ا��فر�� الثاني", _value: S2 });
+const tr = await owner.rpc("support_action", { _ticket: T, _action: "transfer", _rev: await rev(T), _reason: "تخص الفرع الثاني", _value: S2 });
 const after = (await admin.from("support_tickets").select("department_id, assignee").eq("id", T).single()).data;
 check("28 transfer clears old department and assignee", !tr.error && after?.department_id === null && after?.assignee === null, [tr.error, after]);
 check("29 old assignee loses access after transfer", !!(await t1.rpc("support_get", { _ticket: T })).error);

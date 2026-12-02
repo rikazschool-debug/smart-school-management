@@ -6,7 +6,7 @@ create or replace function public.perm_section_people(_org uuid, _sections text[
 language plpgsql stable security definer set search_path to 'public' as $function$
 declare cat jsonb := perm_catalog();
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لم��لك المؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if coalesce(array_length(_sections,1),0) > 12 then raise exception 'عدد الأقسام في الطلب كبير' using errcode='22023'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('user_id', u, 'sections', secs)) from (
     select u, array_agg(sec->>'key') secs

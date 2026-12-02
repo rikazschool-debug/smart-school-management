@@ -349,7 +349,7 @@ begin
   select count(*) into miss from public._gb_roster(_gb) x cross join grade_plan_items i
     left join gradebook_entries e on e.gradebook_id=_gb and e.student_id=x.student_id and e.item_id=i.id
     where x.active and i.plan_id=g.plan_id and (e.id is null or e.status='missing');
-  if miss > 0 then raise exception 'توجد % خانة غير مرصودة؛ ارصد الدرجة أو ��دد غائب/معفى', miss; end if;
+  if miss > 0 then raise exception 'توجد % خانة غير مرصودة؛ ارصد الدرجة أو حدد غائب/معفى', miss; end if;
   update gradebooks set status='submitted', submitted_by=auth.uid(), submitted_at=now(), return_reason=null, reopen_until=null, updated_at=now() where id=_gb;
   perform public._gb_log(_gb, 'submitted', '{}');
   for u in select m.user_id from memberships m where m.school_id=g.school_id and m.is_active and (

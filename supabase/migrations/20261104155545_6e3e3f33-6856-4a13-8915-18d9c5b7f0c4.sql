@@ -199,7 +199,7 @@ declare v cv_visits;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not (v.evaluator_id=auth.uid() or _cv_can(v,'edit')) then raise exception 'غير مصرح'; end if;
-  if v.status='approved' and not _cv_can(v,'edit') then raise exception 'الزيارة معتمدة'; end if;
+  if v.status='approved' and not _cv_can(v,'edit') then raise exception 'الزيارة معتمد��'; end if;
   update cv_visits set improvement_plan=nullif(trim(_plan),''), follow_up=_follow, subject=coalesce(nullif(trim(_subject),''),subject), section=coalesce(nullif(trim(_section),''),section), visit_type=coalesce(nullif(trim(_type),''),visit_type), updated_at=now() where id=_id;
   insert into cv_events(visit_id,actor,action,details) values(_id,auth.uid(),'plan',jsonb_build_object('follow_up',_follow));
 end $$;

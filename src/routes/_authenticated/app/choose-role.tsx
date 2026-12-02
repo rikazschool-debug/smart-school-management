@@ -11,7 +11,7 @@ import { useT } from "@/i18n";
 // After ID sign-in: a person with more than one role (e.g. staff + guardian) picks which one to open.
 // Choosing only changes the displayed workspace; every permission is still checked by the server for that membership.
 export const Route = createFileRoute("/_authenticated/app/choose-role")({
-  head: () => ({ meta: [{ title: "اختيار الصفة — ركاز" }, { name: "description", content: "اختر الصفة التي تريد الدخول بها." }] }),
+  head: () => ({ meta: [{ title: "اختيار الصف�� — ركاز" }, { name: "description", content: "اختر الصفة التي تريد الدخول بها." }] }),
   component: ChooseRole,
 });
 

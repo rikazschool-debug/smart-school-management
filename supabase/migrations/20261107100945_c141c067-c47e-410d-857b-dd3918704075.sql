@@ -32,7 +32,7 @@ BEGIN
   IF _csmart_exact(o) = _csmart_exact(NEW.csmart_no) THEN
     RAISE EXCEPTION 'رقم C‑Smart «%» مسجل لطالب آخر في هذه المدرسة', NEW.csmart_no USING ERRCODE = '23505';
   END IF;
-  RAISE EXCEPTION 'تعارض: رقم C‑Smart «%» يختلف عن رقم طالب آخر «%» بحالة ��لحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart', NEW.csmart_no, o USING ERRCODE = '23505';
+  RAISE EXCEPTION 'تعارض: رقم C‑Smart «%» يختلف عن رقم طالب آخر «%» بحالة الحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart', NEW.csmart_no, o USING ERRCODE = '23505';
 END $$;
 DROP TRIGGER IF EXISTS students_csmart_guard ON public.students;
 CREATE TRIGGER students_csmart_guard BEFORE INSERT OR UPDATE OF csmart_no ON public.students FOR EACH ROW EXECUTE FUNCTION public._students_csmart_guard();

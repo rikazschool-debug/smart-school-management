@@ -63,7 +63,7 @@ begin
   if day.id is null or not public.att_approver(day.school_id) then raise exception 'غير مصرح'; end if;
   if day.status <> 'pending_review' then raise exception 'السجل ليس بانتظار المراجعة'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصعيد مطلوب'; end if;
-  if day.escalated_at is not null then raise exception 'صُعّد مسب��ًا'; end if;
+  if day.escalated_at is not null then raise exception 'صُعّد مسبقًا'; end if;
   update attendance_days set escalated_at=now(), escalated_by=auth.uid(), escalation_note=_reason, updated_at=now() where id=_day;
   perform public._att_event(day.school_id, 'day', _day, 'escalate', null, null, _reason);
   select full_name into sname from students where id=day.student_id;

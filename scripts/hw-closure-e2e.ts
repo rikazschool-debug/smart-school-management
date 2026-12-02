@@ -44,7 +44,7 @@ try {
   const ownerB = await user("ownerb"), tB = await user("tb");
   const A = await school(owner, "مؤسسة إغلاق الواجبات"), B = await school(ownerB, "مؤسسة أخرى");
   const te1 = await A.ins("teachers", { full_name: "معلم 1", email: t1.email }), te2 = await A.ins("teachers", { full_name: "معلم 2", email: t2.email });
-  const teB = await B.ins("teachers", { full_name: "معلم ب", email: tB.email });
+  const teB = await B.ins("teachers", { full_name: "مع��م ب", email: tB.email });
   const st1 = await A.ins("students", { full_name: "طالب 1" }), st2 = await A.ins("students", { full_name: "طالب 2" });
   const gu = await A.ins("guardians", { full_name: "ولي 1" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id);

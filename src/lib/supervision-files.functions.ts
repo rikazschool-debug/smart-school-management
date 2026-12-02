@@ -29,7 +29,7 @@ export const readSupervisionEvidence = createServerFn({ method: "POST" }).middle
   const again = await context.supabase.rpc("sv3_file_meta", { _file: data.id, _write: false }); if (again.error) throw Error("انتهت صلاحية الاطلاع");
   const bytes = new Uint8Array(await r.data.arrayBuffer());
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (b) => b.toString(16).padStart(2,"0")).join("");
-  if (bytes.length !== meta.size || hash !== meta.hash) throw Error("تعذر ا��تحقق من سلامة الملف");
+  if (bytes.length !== meta.size || hash !== meta.hash) throw Error("تعذر التحقق من سلامة الملف");
   let binary = ""; for (let i=0;i<bytes.length;i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
   return { base64: btoa(binary), mime: meta.mime, name: meta.name };
 });

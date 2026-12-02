@@ -201,7 +201,7 @@ async function main() {
   check("coordinator export logged", !(await co.c.rpc("gt_export_log", { _school: S, _report: "inventory", _format: "xlsx", _rows: 2, _filters: {} })).error);
   check("teacher cannot export", !!(await t1.c.rpc("gt_export_log", { _school: S, _report: "inventory", _format: "pdf", _rows: 1, _filters: {} })).error);
   check("guardian cannot export", !!(await g1.c.rpc("gt_export_log", { _school: S, _report: "inventory", _format: "pdf", _rows: 1, _filters: {} })).error);
-  const ex = await admin.from("gt_events").select("details").eq("entity", "export").eq("school_id", S); check("export log keeps no student content", (ex.data ?? []).length >= 1 && !JSON.stringify(ex.data).includes("سارة"), ex.data);
+  const ex = await admin.from("gt_events").select("details").eq("entity", "export").eq("school_id", S); check("export log keeps no student content", (ex.data ?? []).length >= 1 && !JSON.stringify(ex.data).includes("سار��"), ex.data);
   if (process.argv.includes("--keep")) { mkdirSync("/tmp/browser/gifted", { recursive: true }); writeFileSync("/tmp/browser/gifted/fixture.json", JSON.stringify({ pw, co: co.email, g1: g1.email, s1: s1.email, t1: t1.email, student: st[0].id, school: S })); }
   console.log(`\n${ok} passed, ${bad} failed`);
   if (!process.argv.includes("--keep")) await teardown();
