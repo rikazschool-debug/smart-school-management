@@ -46,7 +46,7 @@ begin
       delegate_valid_until=((r.req_date + 1)::timestamp at time zone 'Asia/Riyadh'), delegate_used_at=null where id=_id;
     perform public._notify(m.user_id, r.school_id, 'pickup', 'تفويض استلام بانتظار الاعتماد', (select full_name from students where id=r.student_id), '/app/attendance', 'pickup-deleg:' || _id || ':' || extract(epoch from now())::bigint || ':' || m.user_id)
     from memberships m where m.school_id=r.school_id and m.is_active and m.role = any((public._att_default_policy(r.school_id)).approver_roles);
-  else raise exception '��وع المستلم غير صحيح'; end if;
+  else raise exception 'نوع المستلم غير صحيح'; end if;
 end $$;
 revoke execute on function public._pickup_delegate_set(uuid,text,uuid,jsonb) from public, anon, authenticated;
 

@@ -78,7 +78,7 @@ await owner.c.rpc("verify_guardian_link", { _id: link.id });
 const e1 = await owner.c.from("enrollments").insert({ student_id: stu.id, section_id: sec.id, year_id: year.id, school_id: S });
 check("enroll student", !e1.error, e1.error);
 const e2 = await owner.c.from("enrollments").insert({ student_id: stu2.id, section_id: sec.id, year_id: year.id, school_id: S });
-check("capacity enforced", !!e2.error && e2.error.message.includes("سعة"), e2.error);
+check("capacity enforced", !!e2.error && e2.error.message.includes("س��ة"), e2.error);
 const e3 = await owner.c.from("enrollments").insert({ student_id: stu.id, section_id: sec.id, year_id: year.id, school_id: S });
 check("no double active enrollment", !!e3.error);
 

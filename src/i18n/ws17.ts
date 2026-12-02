@@ -967,7 +967,7 @@ const ar: Dict = {
   "hr.lt.exportTitle": "سجل الخطابات",
   "hr.lt.fillNote": "تُعبّأ بياناتك (ومنها الراتب إن تضمنه النوع) من سجلك لدى الموارد البشرية؛ لا تكتبها بنفسك. يصدر الخطاب بعد مراجعته من المختصين.",
   "hr.lt.hiddenComp": "النص مخفي: يتضمن الراتب.",
-  "hr.lt.hideTemplates": "إخفاء القوالب",
+  "hr.lt.hideTemplates": "إخف��ء القوالب",
   "hr.lt.hrOnly": "بطلب من الموارد فقط",
   "hr.lt.inactiveSuffix": " · موقوف",
   "hr.lt.issue": "إصدار الخطاب",

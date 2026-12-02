@@ -15,7 +15,7 @@ export const ar19: Dict = {
   "ws19.act_model.19": "أُنشئ",
   "ws19.act_model.2": "بانتظار مراجعة المدير",
   "ws19.act_model.20": "عُدّل",
-  "ws19.act_model.21": "أُ��سل للمراجعة",
+  "ws19.act_model.21": "أُرسل للمراجعة",
   "ws19.act_model.22": "اعتُمد",
   "ws19.act_model.23": "بدأ التنفيذ",
   "ws19.act_model.24": "متابعة",

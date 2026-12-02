@@ -21,6 +21,6 @@ begin
     values (c.org_id, _id, 'topup', _amount, c.ref, 'other', _pc_today(), coalesce(nullif(btrim(coalesce(_note,'')),''), 'تعزيز العهدة'), me, _key) returning * into m;
   update pc_custodies set rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(c.org_id, 'custody', _id, 'topup', jsonb_build_object('balance', bal), jsonb_build_object('balance', bal + _amount, 'amount', _amount, 'move', m.id), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'عُزّزت عهدتك', c.ref || ' �� ' || _amount || ' ريال', 'pc-topup:' || m.id);
+  perform _pc_notify(c.holder_id, c.school_id, 'عُزّزت عهدتك', c.ref || ' — ' || _amount || ' ريال', 'pc-topup:' || m.id);
   return jsonb_build_object('move', m.id, 'before', bal, 'after', bal + _amount, 'repeat', false);
 end $$;

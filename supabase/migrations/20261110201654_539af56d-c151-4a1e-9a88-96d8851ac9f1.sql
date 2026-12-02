@@ -90,7 +90,7 @@ declare s uuid := _health_school(_student); n text; u uuid;
 begin
   select coalesce(display_name, full_name) into n from students where id=_student;
   for u in select distinct user_id from memberships where school_id=s and role='nurse' and is_active loop
-    perform _notify(u, s, 'health', 'تحديث في الملف الصحي', 'حدّث ولي الأمر ' || _what || ' للطالب ' || coalesce(n,''), '/app/health/' || _student,
+    perform _notify(u, s, 'health', 'تحديث في الملف الصحي', 'حدّث و��ي الأمر ' || _what || ' للطالب ' || coalesce(n,''), '/app/health/' || _student,
       'health-g:' || _student || ':' || to_char(now() at time zone 'Asia/Riyadh','YYYYMMDDHH24'));
   end loop;
 end $$;

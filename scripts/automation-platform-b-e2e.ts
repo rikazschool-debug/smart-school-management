@@ -217,7 +217,7 @@ try {
   const HR = "ds.hr_docs";
   const cT = await ins("hr_job_categories", { org_id: org, name: "معلمون" }), cA = await ins("hr_job_categories", { org_id: org, name: "إداريون" });
   const NID = "19" + String(run).slice(-7);
-  const emp = async (n: string, cat: string) => { const e = await ins("hr_employees", { org_id: org, employee_no: `E${run}${n}`, full_name: `موظف ${n}`, national_id: NID + n, phone: "05" + NID.slice(2) + n }); await ins("hr_assignments", { org_id: org, employee_id: e.id, school_id: S1, start_date: day(-100), is_primary: true, category_id: cat, job_title: "معلم", department: "المرحلة المتوسطة" }); return e.id as string; };
+  const emp = async (n: string, cat: string) => { const e = await ins("hr_employees", { org_id: org, employee_no: `E${run}${n}`, full_name: `موظ�� ${n}`, national_id: NID + n, phone: "05" + NID.slice(2) + n }); await ins("hr_assignments", { org_id: org, employee_id: e.id, school_id: S1, start_date: day(-100), is_primary: true, category_id: cat, job_title: "معلم", department: "المرحلة المتوسطة" }); return e.id as string; };
   const e1 = await emp("1", cT.id), e2 = await emp("2", cA.id), e3 = await emp("3", cT.id);
   let cn = 0; const ctr = (e: string, end: number) => ins("hr_contracts", { org_id: org, employee_id: e, school_id: S1, contract_no: `C-${run}-${++cn}`, status: "active", start_date: day(-300), end_date: day(end) });
   await ctr(e1, 50); await ctr(e2, 40); await ctr(e3, 90);

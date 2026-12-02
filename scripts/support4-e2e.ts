@@ -108,7 +108,7 @@ try {
 
   // 7 private notes stay out of search, notifications, lists and reports
   await act(pr1, T6, "assign", tchB.id);
-  await pr1.c.rpc("support_add_note", { _ticket: T6, _kind: "private", _recipient: tchB.id, _body: "سر��يxyz لا تنشر", _client_key: null });
+  await pr1.c.rpc("support_add_note", { _ticket: T6, _kind: "private", _recipient: tchB.id, _body: "سرّيxyz لا تنشر", _client_key: null });
   const [s1, s2, s3, st] = await Promise.all([list(pr1, "manage", { _q: "سرّيxyz" }), list(tchB, "assigned", { _q: "سرّيxyz" }), list(owner, "manage", {}), owner.c.rpc("support_stats", { _school: null, _from: null, _to: null })]);
   const allN = ((await admin.from("notifications").select("title, body").like("link", `%${T6}%`)).data ?? []) as any[];
   check("7 private note text is not searchable, not in any notification, not in list rows or report data used for export",

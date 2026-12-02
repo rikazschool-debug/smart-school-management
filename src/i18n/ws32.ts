@@ -43,7 +43,7 @@ const en: Record<string, string> = {
   "يُولَّد تلقائيًا": "Generated automatically", "— اختر الفرع —": "— Choose branch —", "— اختر المورد —": "— Choose supplier —",
   "جارية": "Running", "بانتظار المراجعة": "Awaiting review", "طباعة": "Print", "النتيجة": "Result", "الوصف": "Description", "الحالة": "Status", "الجهة": "Recipient", "البند": "Line",
   "العهد": "Custody", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "طلبات الاحتياج": "Need requests", "التقارير": "Reports", "الأرشيف": "Archive", "الإعدادات": "Settings",
-  "المالية ��المحاسبة": "Finance & accounting", "حسابات الطلاب": "Student accounts", "العهد والمشتريات": "Custody & purchases",
+  "المالية والمحاسبة": "Finance & accounting", "حسابات الطلاب": "Student accounts", "العهد والمشتريات": "Custody & purchases",
   "إدارة المواصلات وصيانة المركبات": "Transport & vehicle maintenance", "المركبات وحالة التشغيل": "Vehicles & operating status", "طلبات صيانة المركبات": "Vehicle maintenance requests", "المواصلات": "Transport",
   "العقارات": "Properties", "إدارة العقارات وصيانة المباني": "Properties & building maintenance",
   "مسؤول المشتريات": "Procurement officer", "محاسب": "Accountant", "معتمد مالي": "Financial approver", "منفذ صرف": "Disbursement officer",

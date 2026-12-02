@@ -157,7 +157,7 @@ export const provisionAccounts = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { kind: Kind; ids: string[] }) => {
     if (!["student", "teacher", "guardian"].includes(d?.kind)) throw new Error("نوع غير صالح");
-    if (!Array.isArray(d.ids) || d.ids.length > 200 || !d.ids.every((x) => UUID.test(x))) throw new Error("معرّفات غير صال��ة");
+    if (!Array.isArray(d.ids) || d.ids.length > 200 || !d.ids.every((x) => UUID.test(x))) throw new Error("معرّفات غير صالحة");
     return d;
   })
   .handler(async ({ data, context }) => provisionCore(context as unknown as Ctx, data.kind, data.ids));

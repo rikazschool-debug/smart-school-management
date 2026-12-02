@@ -511,7 +511,7 @@ begin
   for a in select * from ad_applications where next_follow <= today and assignee is not null and school_id is not null
      and status not in ('accepted','rejected','withdrawn','closed') and section_enabled(org_id,'admissions') loop
     if _ad_ok(a.assignee, a.school_id, 'view') or _ad_ok(a.assignee, a.school_id, 'view_branch') then
-      perform _ad_notify(a, a.assignee, case when a.next_follow < today then 'متابعة قبول متأخرة' else 'متابعة قبول مستحقة اليو��' end, 'ad-follow:'||a.id||':'||a.next_follow);
+      perform _ad_notify(a, a.assignee, case when a.next_follow < today then 'متابعة قبول متأخرة' else 'متابعة قبول مستحقة اليوم' end, 'ad-follow:'||a.id||':'||a.next_follow);
       n := n + 1;
     end if;
   end loop;

@@ -95,7 +95,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.39": "{total} طلب",
   "ws22.mt.requests.40": "المركبة",
   "ws22.mt.requests.41": "المكان",
-  "ws22.mt.requests.42": "الموعد",
+  "ws22.mt.requests.42": "الم��عد",
   "ws22.mt.requests.43": "التقدم",
   "ws22.mt.requests.44": "الفرع: {school} ({school2})",
   "ws22.mt.requests.45": "متأخر",

@@ -44,7 +44,7 @@ try {
   const ehr = await ins("hr_employees", { org_id: org, employee_no: "C2-B-" + run, full_name: "موظف ب", user_id: bstaff.id, status: "active" });
   await ins("hr_assignments", { org_id: org, employee_id: ehr.id, school_id: B, start_date: day(-30), is_primary: true, job_title: "مسمى فرع ب" });
   const doc = await ins("org_docs", { org_id: org, school_id: A, kind: "سجل تجاري", name: "وثيقة اختبار C2" });
-  const docB = await ins("org_docs", { org_id: orgB, school_id: SB, kind: "سجل تجاري", name: "وثيقة منظمة أخ��ى" });
+  const docB = await ins("org_docs", { org_id: orgB, school_id: SB, kind: "سجل تجاري", name: "وثيقة منظمة أخرى" });
   const bus = await ins("mt_buses", { org_id: org, school_id: A, code: "C2-" + run, created_by: owner.id });
 
   const opt = (c: any, kind = "role", o = org) => c.rpc("au_rcpt_options", { _org: o, _kind: kind, _event: null, _q: null, _limit: 50, _offset: 0 });
