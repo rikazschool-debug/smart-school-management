@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright, expect
 from session_login import sign_in
 F = json.load(open("/tmp/browser/aud/fixture.json")); D = Path("/tmp/browser/sanad-draft"); B = "http://localhost:8080"
 expect.set_options(timeout=30_000)
-TEXT = "أريد كل يوم متابعة طلبات الصيانة المفتوحة المتأخرة أكثر من 3 أيام، وتذكير المعالج بها، ثم التصعيد لمسؤول الصيانة في المدرسة إذا تجاوز التأخر 7 أيام."
+TEXT = "أريد كل يوم متابعة طلبات الصيانة المفتوحة المتأخرة أكثر من 3 أيام، و��ذك��ر المعالج بها، ثم التصعيد لمسؤول الصيانة في المدرسة إذا تجاوز التأخر 7 أيام."
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(headless=True)

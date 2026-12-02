@@ -71,7 +71,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "sponsor_no", label: "رقم الكفيل", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الكفيل"] },
   // Rikaz-only (old templates / form)
   { key: "id_type", label: "نوع الهوية", group: "docs", kind: "idtype", where: "prof", sensitive: true, syn: ["id type"] },
-  { key: "id_version", label: "رقم النسخة", group: "docs", kind: "text", where: "prof", sensitive: true, syn: ["رقم نسخة الهوية", "id version", "id version number"] },
+  { key: "id_version", label: "��قم النسخة", group: "docs", kind: "text", where: "prof", sensitive: true, syn: ["رقم نسخة الهوية", "id version", "id version number"] },
   { key: "iqama_profession", label: "المهنة في الإقامة", group: "docs", kind: "text", where: "prof", sensitive: true, syn: [] },
   { key: "display_name", label: "الاسم المعروض", group: "personal", kind: "text", where: "base", syn: ["اسم العرض", "display name"] },
   { key: "category", label: "التصنيف الوظيفي", group: "job", kind: "category", where: "meta", syn: ["التصنيف", "category"] },

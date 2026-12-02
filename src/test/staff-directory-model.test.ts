@@ -15,7 +15,7 @@ it("counts each employee once, with support staff and unmatched categories in أ
 });
 
 it.each([
-  ["department", "الإدارة", "المالية", "شؤون الطلاب"],
+  ["department", "الإدارة", "المالية", "شؤون الطل��ب"],
   ["job_title", "منسق", "مدير", "وكيل"],
   ["assignment_note", "مكتب التنسيق", "إشراف الفصول", "تنظيم الأنشطة"],
   ["account", "linked", "inactive", "none"],

@@ -182,7 +182,7 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   }
   async function save(submit: boolean) {
     if (canOthers && !holder[0]) { toast.error(t("ws22.pc.custody.37")); return; }
-    if (!initial && !ctype) { toast.error(tl("اختر نوع ال��هدة")); return; }
+    if (!initial && !ctype) { toast.error(tl("اختر نوع العهدة")); return; }
     setBusy(true);
     const { data, error } = await db.rpc("pc_custody_save", { _org: orgId, _id: initial?.id ?? null, _school: school, _school_ids: extra.filter((x) => x !== school), _holder: holder[0] ?? me.me,
       _purpose: purpose, _amount: Number(amount), _due: due || null, _rev: initial?.rev ?? 0, _key: initial ? null : key });

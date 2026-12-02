@@ -3,7 +3,7 @@
 import asyncio, json, re, time
 from playwright.async_api import async_playwright
 F = json.load(open("/tmp/browser/sup/fixture.json")); B = "http://localhost:8080"; D = "/tmp/browser/sup/"
-res = []; TITLE = f"تعذر رفع الدرجات {int(time.time())}"; BODY = "الوصف الأصلي السري لل��شكلة"
+res = []; TITLE = f"تعذر رفع الدرجات {int(time.time())}"; BODY = "الوصف الأصلي السري للمشكلة"
 def chk(n, c, info=""): res.append(bool(c)); print("PASS" if c else "FAIL", n, "" if c else info, flush=True)
 async def login(br, who):
     ctx = await br.new_context(viewport={"width": 1280, "height": 1800}); p = await ctx.new_page()
@@ -41,7 +41,7 @@ async def main():
         b = P["tchB"]; await go(b, "?tab=assigned")
         chk("J2 principal assigns to a teacher in another branch; it appears in his «المسندة إليّ»", TITLE in await body(b), "")
         await go(b, f"?t={T}"); bb = await body(b)
-        chk("J3 assignee opens it and sees the private note addressed to him", TITLE in bb and "سري-ج" in bb, "")
+        chk("J3 assignee opens it and sees the private note addressed to him", TITLE in bb and "سر��-ج" in bb, "")
         await go(p1, f"?t={T}"); await pick(p1, "مسؤول المعالجة", "معلمة مساندة"); await p1.get_by_role("button", name="إسناد", exact=True).click(); await p1.wait_for_timeout(3000)
         await go(b, f"?t={T}"); bb = await body(b)
         c2 = P["tch2"]; await go(c2, f"?t={T}"); cc = await body(c2)

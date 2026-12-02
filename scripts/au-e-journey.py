@@ -86,7 +86,7 @@ async def main():
         await page.reload(); await page.get_by_label('اسم القاعدة',exact=True).wait_for(timeout=30000)
         check('saved source settings read back through UI', await page.get_by_label('العام الدراسي',exact=True).input_value()=='1448/1449' and await field(panel,page,'نوع الرسوم','select').input_value()=='tuition')
         await page.locator('.react-flow__node').filter(has=page.get_by_text('شرط القاعدة',exact=True)).click()
-        check('saved amount and comparison read back as overdue > 2000', await panel.get_by_label('المتغير',exact=True).input_value()=='overdue' and await panel.get_by_label('المقارنة',exact=True).input_value()=='gt' and await panel.get_by_label('القيمة',exact=True).input_value()=='2000')
+        check('saved amount and comparison read back as overdue > 2000', await panel.get_by_label('المتغير',exact=True).input_value()=='overdue' and await panel.get_by_label('المقا��نة',exact=True).input_value()=='gt' and await panel.get_by_label('القيمة',exact=True).input_value()=='2000')
         check('created rule left inactive', await page.get_by_text('مسودة',exact=True).count()>0)
         await page.goto(B+f'/app/automation?tab=designer&rule={F["busRule"]}')
         await page.get_by_label('اسم القاعدة',exact=True).wait_for(timeout=30000)

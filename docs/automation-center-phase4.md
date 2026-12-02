@@ -93,7 +93,7 @@
 - `au_rule_save` (مع الأولوية)، و`au_rule_approve`، و`au_rule_set_active`، و`au_rule_run_now`.
 - `au_monitor`: يعرض أسباب التخطي خلال 24 ساعة والمؤجل بالحد. وأيضًا `au_existing_jobs` (الكتالوج والأحداث المغلقة)، و`au_job_retry`، و`au_settings_save`.
 
-تعريف القاعدة: `{schedule, when, steps[]}`، والخطوات: notify/reminder/escalate/task/review/wait/if/parallel/stop.
+تعريف القاعدة: `{schedule, when, steps[]}`، والخط��ات: notify/reminder/escalate/task/review/wait/if/parallel/stop.
 
 ## قرارات تحتاج اعتمادك
 1. تكرار العامل المركزي عند النقل للإنتاج: كل دقيقة أو كل 5 دقائق.

@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// «إرسال قالب» / «تشغ��ل بوت» permissions (no WATI call, no message sent): owner vs granted staff in two branches, chat access
+// «إرسال قالب» / «تشغيل بوت» permissions (no WATI call, no message sent): owner vs granted staff in two branches, chat access
 // still required, duplicate guards, log + audit, service-only internals. Temporary fake conversation; removes everything at the end.
 import { createClient } from "@supabase/supabase-js";
 const URL_ = process.env.VITE_SUPABASE_URL!, ANON = process.env.VITE_SUPABASE_PUBLISHABLE_KEY!, SR = process.env.SUPABASE_SERVICE_ROLE_KEY!;

@@ -85,7 +85,7 @@
 | الصلاحيات | `perm_apply` مالك فقط + `perm_preview` |
 | الاختبارات | نتيجة أولية → مراجعة → اعتماد → نشر |
 
-### 1.6 المهام والتكليفات
+### 1.6 المهام والتكليف��ت
 
 - `adm_tasks` (status: new/in_progress/returned/blocked/done، due_date، assigner، assignee، rev) — كتابة عبر `adm_*` RPCs فقط (`src/components/admin/AGENTS.md`).
 - `adm_duty_*` (المناوبات)، `adm_meetings`, `adm_minutes`, `adm_decisions` (القرارات قد تولّد تكليفات).

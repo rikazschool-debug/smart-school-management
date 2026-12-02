@@ -88,7 +88,7 @@ begin
   select * into r from invitations where token=_token for update;
   if r.id is null then raise exception 'الدعوة غير موجودة'; end if;
   if r.accepted_at is not null then raise exception 'تم استخدام هذه الدعوة مسبقًا'; end if;
-  if r.revoked_at is not null then raise exception 'ا��دعوة ملغاة'; end if;
+  if r.revoked_at is not null then raise exception 'الدعوة ملغاة'; end if;
   if r.expires_at <= now() then raise exception 'انتهت صلاحية الدعوة'; end if;
   if lower(r.email) <> em then raise exception 'هذه الدعوة موجهة إلى بريد آخر'; end if;
   if conf is null then raise exception 'يجب تأكيد البريد الإلكتروني أولًا'; end if;

@@ -85,7 +85,7 @@ try {
   await admin.from("schools").update({ is_active: true }).eq("id", B);
 
   // 12 revoke on next request
-  await owner.c.rpc("perm_assign", { _org: org, _user: t.id, _role: tpl("البوابة والاستلام").id, _assign: false, _school_ids: null, _limit: null, _reason: "انتهاء" });
+  await owner.c.rpc("perm_assign", { _org: org, _user: t.id, _role: tpl("البوابة والاستلام").id, _assign: false, _school_ids: null, _limit: null, _reason: "ا��ته��ء" });
   check("12 withdrawing the role removes access at once", !(await yes(t.c, "att_gate", { _school: A })) && !!(await t.c.rpc("call_next", { _school: A })).error);
 
   // 13-16 protections

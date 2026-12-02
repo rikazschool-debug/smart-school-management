@@ -219,7 +219,7 @@ declare t support_tickets; rid uuid; begin
   end if;
   if t.status in ('resolved','closed','cancelled') then raise exception 'التذكرة ليست مفتوحة'; end if;
   if length(trim(coalesce(_question,''))) < 3 then raise exception 'اكتب السؤال أو الجزء المطلوب الإفادة عنه'; end if;
-  if not exists(select 1 from _people_pool('support_info', t.school_id, null, t.id) p where p.user_id=_to) then raise exception 'لا يمكن طلب الإفاد�� من هذا الشخص'; end if;
+  if not exists(select 1 from _people_pool('support_info', t.school_id, null, t.id) p where p.user_id=_to) then raise exception 'لا يمكن طلب الإفادة من هذا الشخص'; end if;
   insert into support_info_requests(ticket_id, asked_by, asked_to, question, client_key) values (_ticket, auth.uid(), _to, left(trim(_question),2000), _client_key) returning id into rid;
   update support_tickets set status=case when status in ('new','in_progress') then 'waiting_internal' else status end, rev=rev+1, updated_at=now() where id=_ticket;
   perform _support_event(_ticket, 'info_requested', t.status, case when t.status in ('new','in_progress') then 'waiting_internal' end, jsonb_build_object('to', (select full_name from profiles where id=_to)));

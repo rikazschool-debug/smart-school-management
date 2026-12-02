@@ -85,7 +85,7 @@ begin
   when 'R03','R05' then
     cols := '["الموظف","الرقم","المستند","رقم المستند","جهة الإصدار","تاريخ الإصدار","تاريخ الانتهاء","الأيام المتبقية"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,e.employee_no,ty.name,
-        case when _hr_d_ok(e.id,'sensitive') then v.doc_no when v.doc_no is null then null else '•��••'||right(v.doc_no,2) end, v.issuer, v.issued_on, v.expires_on, v.expires_on - _hr_today()) order by v.expires_on nulls last, e.full_name),'[]')
+        case when _hr_d_ok(e.id,'sensitive') then v.doc_no when v.doc_no is null then null else '••••'||right(v.doc_no,2) end, v.issuer, v.issued_on, v.expires_on, v.expires_on - _hr_today()) order by v.expires_on nulls last, e.full_name),'[]')
       into rows from hr_documents d join hr_doc_types ty on ty.id=d.type_id join hr_employees e on e.id=d.employee_id
         join lateral (select * from hr_document_versions x where x.document_id=d.id and x.status='accepted' order by x.version desc limit 1) v on true
       where d.org_id=_org and _hr_d_see(d.id,'view') and (sch is null or _hr_emp_school(e.id)=sch)

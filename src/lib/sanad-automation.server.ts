@@ -49,7 +49,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
   "params": {...} (اختياري: إعدادات المصدر المسموحة فقط من قائمة params),
   "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (اختياري),
   "steps": [ خطوات ] }
-الخطوات المسموحة:
+الخ��وات المسموحة:
 - {"type":"notify","key":"n1","title":"...","body":"...","recipients":["<رمز مستلم>"],"channels":["internal"]}
 - {"type":"reminder", نفس حقول notify}
 - {"type":"escalate","title":"...","to":"principal"|"owner"}
