@@ -45,7 +45,7 @@ async def main():
             await t1.get_by_role("button", name="تحصيل دراسي").click(); await t1.get_by_label("الملاحظات الواقعية").fill("لم يسلّم ثلاثة واجبات متتالية في العلوم")
             await t1.screenshot(path=SH + "wizard_step2.png")
             await t1.get_by_role("button", name="التالي").click(); await t1.get_by_label("ما اتُّخذ من دعم سابق (اختياري)").fill("تذكير فردي")
-            await t1.get_by_role("button", name="التالي").click(); await expect(t1.get_by_role("button", name="إرسال إلى الموجّه")).to_be_enabled()
+            await t1.get_by_role("button", name="��لت��لي").click(); await expect(t1.get_by_role("button", name="إرسال إلى الموجّه")).to_be_enabled()
             await t1.screenshot(path=SH + "wizard_review.png")
             await t1.get_by_role("button", name="إرسال إلى الموجّه").click()
             await expect(t1.get_by_text("ملف التوجيه سري")).to_be_visible(timeout=20000)

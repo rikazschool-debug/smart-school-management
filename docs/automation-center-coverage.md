@@ -46,7 +46,7 @@
 | evaluation | النماذج والإعدادات (`ev_forms`) | school | مستثنى | — | إعداد نماذج |
 | evaluation | تقييمات أولياء الأمور (`ev_guardian`) | school | مستثنى | — | تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم |
 | evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
-| evaluation | الملخص والمؤشرات (`ev_summary`) | school | مستثنى | — | مؤشرات قراءة فقط |
+| evaluation | الملخص والمؤشرات (`ev_summary`) | school | ��ستثنى | — | مؤشرات قراءة فقط |
 | evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وافق؛ لا تعديل أرصدة |
 | finance | المشتريات والعهد المالية (`procurement`) | school | مستثنى | `pc.request.pending` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
@@ -132,7 +132,7 @@
 | قرب انتهاء التأمين (`hr.insurance.expiring`) | hr_insurance | `hr_*` | existing_job | يومي | restricted | policy+expiry | hr_in_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر تنفيذ الصيانة (`mt.request.late`) | maint_school | `mt_requests` | existing_job | يومي | normal | request_id+day | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء وثائق المركبة (`mt.bus.docs_expiring`) | maint_bus | `mt_buses` | existing_job | يومي | normal | bus+doc+expiry | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
-| محادثة جديدة (`comm.conversation.new`) | bt_chat_direct | `conversations` | trigger | فوري | restricted | conversation_id | إشعار الرسائل القائم | مغطى بوظيفة قائمة / ممنوع — محتوى المحادثات خاص؛ لا أتمتة |
+| محادثة جديدة (`comm.conversation.new`) | bt_chat_direct | `conversations` | trigger | فوري | restricted | conversation_id | إ��عار الرسائل القائم | مغطى بوظيفة قائمة / ممنوع — محتوى المحادثات خاص؛ لا أتمتة |
 | تأخر الرد على محادثة عميل (`cs.reply.late`) | customer_service | `wa_conversations` | existing_job | كل 15 دقيقة | sensitive | conversation+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر الرد على تذكرة (`sup.ticket.late_reply`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر حل التذكرة (`sup.ticket.late_resolve`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
@@ -195,7 +195,7 @@
 | واتساب (`whatsapp`) | message-delivery.server (WATI) | high | نعم | registered | قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة |
 | Webhook (`webhook`) | api_deliveries | high | نعم | registered | الإرسال يدوي حتى اعتماد أول تكامل |
 | تحديث سجل تشغيلي (`update_record`) | RPCs القسم | high | نعم | registered | حالة بحالة |
-| تعديل أرصدة أو اعتماد سداد (`finance_write`) | — | critical | نعم | forbidden | ممنوع: لا تعديل أرصدة أو اعتماد سداد |
+| تعديل أرصدة أو اعتماد سد��د (`finance_write`) | — | critical | نعم | forbidden | ممنوع: لا تعديل أرصدة أو اعتماد سداد |
 | حذف سجلات (`delete_record`) | — | critical | نعم | forbidden | ممنوع |
 | منح صلاحيات (`grant_permission`) | — | critical | نعم | forbidden | ممنوع: الصلاحيات للمالك فقط |
 | إرسال تذكير (`reminder`) | _notify (نافذة تكرار عبر dedupe الحدث) | low | لا | ready | يُستخدم مع الانتظار لتذكير متكرر |

@@ -528,7 +528,7 @@ begin
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   insert into pc_refunds(org_id, expense_id, custody_id, amount, reason, created_by, idem_key) values (e.org_id, _expense, c.id, _amount, btrim(_reason), me, _key) returning id into rid;
   perform _pc_log(e.org_id, 'expense', _expense, 'refund_request', null, jsonb_build_object('refund', rid, 'amount', _amount), _reason);
-  perform _pc_notify_can(e.org_id, c.school_id, 'disburse', array[me, c.holder_id], 'استرداد بانتظار تأكيد التحصيل', e.ref || ' — ' || _amount || ' ريال', 'pc-r-sub:' || rid);
+  perform _pc_notify_can(e.org_id, c.school_id, 'disburse', array[me, c.holder_id], 'استرد��د بانتظار تأكيد التحصيل', e.ref || ' — ' || _amount || ' ريال', 'pc-r-sub:' || rid);
   return rid;
 end $$;
 

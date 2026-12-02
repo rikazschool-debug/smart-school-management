@@ -27,7 +27,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
     sample: ["محمد أحمد العتيبي", "1100000001", "2012-05-14", "ذكر", "", "الأول/أ"],
   },
   teachers: {
-    title: "ا��معلمون",
+    title: "المعلمون",
     cols: [
       { h: "الاسم الكامل", key: "full_name", required: true, hint: "مطلوب" },
       { h: "البريد", key: "email", hint: "لدعوته لاحقًا، فريد" },

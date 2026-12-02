@@ -55,7 +55,7 @@ try {
   check("add building refused without create", !!(await emp.c.rpc("fm_save_building", { _org: org, _p: { school_id: S, name: "مبنى p8", floors: 1 } })).error);
 
   r = await apply([{ section: "school_map", action: "create", effect: "grant", scope: "branch" }]);
-  const b = await emp.c.rpc("fm_save_building", { _org: org, _p: { school_id: S, name: "مبنى p8", floors: 1 } });
+  const b = await emp.c.rpc("fm_save_building", { _org: org, _p: { school_id: S, name: "م��نى p8", floors: 1 } });
   check("with create: building added", !r.error && !b.error, r.error ?? b.error);
   check("edit still refused", !!(await emp.c.rpc("fm_delete", { _org: org, _kind: "building", _id: b.data })).error);
 

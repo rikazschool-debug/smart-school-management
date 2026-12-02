@@ -59,7 +59,7 @@ async def main():
         await o.get_by_label("جميع الفروع المتاحة").check(); await o.get_by_label("المعلمون").check(); await o.get_by_label("أشخاص محددون").check()
         await o.get_by_label("بحث بالاسم").fill("هند"); await o.wait_for_timeout(2500)
         await o.get_by_role("button").filter(has_text="هند معلمة").first.click()
-        await o.get_by_label("بحث بالاسم").fill("خالد"); await o.wait_for_timeout(2500)
+        await o.get_by_label("بحث ب��لاسم").fill("خالد"); await o.wait_for_timeout(2500)
         await o.get_by_role("button").filter(has_text="خالد معلم").first.click()
         await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(2500)
         check("5 picked from two branches: 2 unique", await o.get_by_text("2 مستلم فريد").count() == 1 and await o.get_by_text("فرع الورود 1").count() >= 1)

@@ -133,7 +133,7 @@ try {
   must(await admin.from("notifications").insert({ user_id: g6.id, school_id: S, kind: "admin", title: "تأخر السداد", body: "اختبار", dedupe_key: `sf_late:${(await obs("F"))[0].id}:${day(-10)}` }), "existing fee notice");
 
   const wa = (tpl = "payment_reminder_v1") => ({ template: tpl, params: { "1": "{{guardian_name}}", "2": "{{overdue}}", "3": "{{overdue_since}}", "4": "{{term_label}}" } });
-  const claim = (extra: any = {}) => ({ type: "notify", key: "claim", title: "مطالبة رسوم: {{student_name}}", body: "المتأخر {{overdue}} ريال — {{school_name}} — {{year_name}}", recipients: ["guardian"], channels: ["internal", "whatsapp"], wa: wa(), ...extra });
+  const claim = (extra: any = {}) => ({ type: "notify", key: "claim", title: "مطالبة رسوم: {{student_name}}", body: "المتأخر {{overdue}} ريال — {{school_name}} �� {{year_name}}", recipients: ["guardian"], channels: ["internal", "whatsapp"], wa: wa(), ...extra });
   const feeDef = (amount = 2000) => ({ schedule: daily, params: { year: "current", term: "all", fee_kind: "all", repeat: "once" }, when: { var: "overdue", op: "gt", value: amount }, steps: [
     claim(), { type: "wait", minutes: 4320 },
     { type: "if", when: { var: "overdue", op: "gt", value: amount }, then: [{ type: "reminder", key: "again", title: "تذكير بالمطالبة: {{student_name}}", recipients: ["guardian"], channels: ["internal", "whatsapp"], wa: wa() }], else: [{ type: "stop" }] }] });

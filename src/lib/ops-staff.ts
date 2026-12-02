@@ -28,7 +28,7 @@ export function opsTitle(me: MtMe | undefined): string {
 export function pcTitle(caps: Record<string, string | null> | null | undefined): string {
   if (caps?.["create"]) return "مسؤول المشتريات";
   if (caps?.["approve"]) return "معتمد مالي";
-  if (caps?.["disburse"]) return "منفذ صرف";
+  if (caps?.["disburse"]) return "منفذ ��رف";
   return "محاسب";
 }
 

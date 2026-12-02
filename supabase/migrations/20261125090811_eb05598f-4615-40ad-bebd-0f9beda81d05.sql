@@ -188,7 +188,7 @@ begin
     if k.master = 'rikaz' or k.on_conflict = 'reject' then
       v := _api_int(_body->>'rev');
       if v is null then return _api_err(422, 'rev_required', 'أرسل rev من آخر قراءة للسجل'); end if;
-      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر قراءة؛ أعد القراءة ثم أرسل التعديل'); end if;
+      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر ا��سج�� في ركاز منذ آخر قراءة؛ أعد القراءة ثم أرسل التعديل'); end if;
     end if;
     if _body ? 'guardian_name' then gname := nullif(btrim(coalesce(_body->>'guardian_name', '')), ''); if length(coalesce(gname, '')) > 120 then return _api_err(422, 'invalid_field', 'guardian_name أطول من المسموح'); end if; changed := changed || 'guardian_name'; end if;
     if _body ? 'email' then em := nullif(btrim(coalesce(_body->>'email', '')), ''); if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غير صحيحة'); end if; changed := changed || 'email'; end if;

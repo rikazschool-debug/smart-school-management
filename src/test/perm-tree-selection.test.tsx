@@ -7,7 +7,7 @@ const ask = vi.hoisted(() => vi.fn());
 vi.mock("@/components/confirm", () => ({ ask }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 const c: PermCatalog = {
-  areas: [{ key: "academic", label: "الإعداد الأكاديمي" }, { key: "admin", label: "الإدارة" }],
+  areas: [{ key: "academic", label: "الإعداد الأكا��يمي" }, { key: "admin", label: "الإدارة" }],
   sections: [
     { key: "years", label: "السنوات", parent: "academic", actions: ["view", "edit"], scopes: ["branch"] },
     { key: "classes", label: "الشعب", parent: "academic", actions: ["view", "edit"], scopes: ["branch"] },

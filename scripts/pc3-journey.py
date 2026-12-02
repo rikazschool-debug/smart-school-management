@@ -80,7 +80,7 @@ async def main():
             labels = [l.strip() for l in (await nav.inner_text()).split("\n") if l.strip()]
             want = ["العهد", "تسجيل المشتريات", "الفواتير المسجلة", "طلبات الاحتياج", "طلبات الصرف", "الموردون"]
             idx = [labels.index(w) if w in labels else -1 for w in want]
-            chk("5 procurement sub-menu order: العهد، تسجيل المشتريات، الفواتير ��لمسجلة، طلبات الاحتياج، طلبات الصرف، الموردون", -1 not in idx and idx == sorted(idx), labels)
+            chk("5 procurement sub-menu order: العهد، تسجيل المشتريات، الفواتير المسجلة، طلبات الاحتياج، طلبات الصرف، الموردون", -1 not in idx and idx == sorted(idx), labels)
             await o.screenshot(path=str(S / "3_finance_menu.png"))
             # 4 transport + properties menus, old link redirect
             await o.goto(f"{B}/app/operations", wait_until="domcontentloaded")

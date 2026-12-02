@@ -74,7 +74,7 @@ async def main(kind,path):
     st=await status(f2); await f2.screenshot(path=f"/tmp/browser/{kind}2.png")
     ok(f"{kind}: approved and closed", "مغلق" in st or "أُغلق" in st)
     if kind=="bus":
-        ct,m=await login(b,"مسؤول حر��ة النقل"); await m.goto(B+path); await m.wait_for_timeout(2000)
+        ct,m=await login(b,"مسؤول حركة النقل"); await m.goto(B+path); await m.wait_for_timeout(2000)
         for t in ["الباصات وحالة التشغيل"]:
             tb=m.get_by_text(t,exact=True)
             if await tb.count(): await tb.first.click(); await m.wait_for_timeout(1000); break
