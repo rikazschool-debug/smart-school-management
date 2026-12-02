@@ -40,7 +40,7 @@
 | المدارس | الشؤون التعليمية | الأقسام والمواد | المواد الدراسية (`subjects`) | `/api/public/v1/subjects` | قراءة | `id` `school_id` `department_id` `name` `code` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | المقررات والإسناد | المقررات (`courses`) | `/api/public/v1/courses` | قراءة | `id` `school_id` `year_id` `term_id` `subject_id` `section_id` `weekly_periods` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | المقررات والإسناد | إسناد المعلمين (`teacher_assignments`) | `/api/public/v1/teacher_assignments` | قراءة | `id` `school_id` `course_id` `teacher_id` `start_date` `end_date` `status` `updated_at` | — |  |
-| ا��مدارس | الشؤون التعليمية | الجدول المدرسي | الجداول الدراسية المعتمدة (`timetables`) | `/api/public/v1/timetables` | قراءة | `id` `school_id` `year_id` `term_id` `name` `version` `effective_from` `is_active` `published_at` `updated_at` | — |  |
+| المدارس | الشؤون التعليمية | الجدول المدرسي | الجداول الدراسية المعتمدة (`timetables`) | `/api/public/v1/timetables` | قراءة | `id` `school_id` `year_id` `term_id` `name` `version` `effective_from` `is_active` `published_at` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | حصص الجداول المعتمدة (`timetable_slots`) | `/api/public/v1/timetable_slots` | قراءة | `id` `school_id` `timetable_id` `day` `period_id` `course_id` `section_id` `teacher_id` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | قاعات الجدول المدرسي (`schedule_rooms`) | `/api/public/v1/schedule_rooms` | قراءة | `id` `school_id` `name` `kind` `capacity` `is_active` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | حصص الانتظار (`substitutions`) | `/api/public/v1/substitutions` | قراءة | `id` `school_id` `slot_id` `date` `substitute_teacher_id` `status` `created_at` | — |  |
@@ -89,7 +89,7 @@
 
 | القسم | الحالة | الموارد / سبب الاستبعاد |
 |---|---|---|
-| البوابة والاستلام (`gate`) | مغطى | حر��ة البوابة والاستئذان، المفوضون بالاستلام |
+| البوابة والاستلام (`gate`) | مغطى | حركة البوابة والاستئذان، المفوضون بالاستلام |
 | الدعم الفني — المكالمات (Maqsam) (`calls`) | مستبعد | سجل المكالمات يحوي أرقام هواتف وتسجيلات؛ لا تُحفظ مؤشرات مجمعة موثوقة لكل مدرسة |
 | مجموعات المدرسة (`groups`) | مستبعد | المحادثات لا تُتاح عبر API |
 | الصحة المدرسية — الملف الصحي للطلاب (`health`) | مغطى جزئيًا | التقويم الصحي التوعوي، مؤشرات العيادة المدرسية (مجمعة) — محجوب: الملفات الصحية والحالات والأدوية وتفاصيل الزيارات الفردية |

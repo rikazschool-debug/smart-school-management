@@ -32,7 +32,7 @@
 تُضاف كأسرار خادمية في المشروع عند قرار التفعيل:
 - `ADMS_REGISTRY_KEYS` — مصفوفة JSON لكل مؤسسة: `rikaz_org_id`, `bridge_org_id`, `base_url` (`https://attendance.kalmalki.com`), `key_id`, `secret` (≥32).
 - `ADMS_INGEST_KEYS` — مصفوفة JSON: `key_id`, `secret`, `bridge_org_id`, `rikaz_org_id`, `scope: "events:ingest"`, `enabled`, واختياريًا `not_before`/`expires_at` (يسمح بمفتاحين أثناء التدوير).
-- `ADMS_EVENTS_INTAKE=enabled` — يفتح المستقبل. بدونه 503.
+- `ADMS_EVENTS_INTAKE=enabled` — يفتح ال��ستقبل. بدونه 503.
 
 ## اختلافات/نقاط تحتاج اتفاقًا مع العقد
 1. المسار خارج `/api/public/`؛ يعمل لأن الموقع المنشور عام. إن قُيّدت رؤية الموقع لاحقًا سيُحجب المسار.

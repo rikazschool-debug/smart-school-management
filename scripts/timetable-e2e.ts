@@ -56,7 +56,7 @@ try {
   for (let i = 0; i < 7; i++) P.push(await ins("periods", { sort_order: i < 3 ? i + 1 : i + 2, name: `الحصة ${i + 1}`, start_time: times[i]![0], end_time: times[i]![1], kind: "lesson", days: i === 6 ? [0, 1, 2, 3] : null }));
   const BRK = await ins("periods", { sort_order: 4, name: "الفسحة", start_time: "09:15", end_time: "09:45", kind: "break" });
   const lab = await ins("rooms", { name: "معمل العلوم", kind: "معمل", capacity: 30 });
-  const room1 = await ins("rooms", { name: "��اعة 1", kind: "general", capacity: 30 });
+  const room1 = await ins("rooms", { name: "قاعة 1", kind: "general", capacity: 30 });
   // academic setup is owner-only and follows the central catalog (stage/grade names, a term for every section)
   const insO = async (tb: string, v: any) => { const r = await owner.c.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   const year = await insO("academic_years", { name: "1448 تجريبي", start_date: addDays(today, -30), end_date: addDays(today, 250), is_current: true });

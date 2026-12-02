@@ -176,7 +176,7 @@ declare id uuid;
 begin
   if not _perm_owner(auth.uid(),_org) then raise exception 'إدارة التصنيفات لمالك المؤسسة' using errcode='42501'; end if;
   if _kind not in ('school','bus') or length(trim(coalesce(_name,''))) < 2 then raise exception 'اسم التصنيف مطلوب'; end if;
-  if _parent is not null and not exists(select 1 from mt_categories where id=_parent and kind=_kind and parent_id is null and (org_id is null or org_id=_org)) then raise exception 'تصنيف رئيسي غير صالح'; end if;
+  if _parent is not null and not exists(select 1 from mt_categories where id=_parent and kind=_kind and parent_id is null and (org_id is null or org_id=_org)) then raise exception 'تصني�� رئيسي غير صالح'; end if;
   insert into mt_categories(org_id,kind,parent_id,name,sort) values (_org,_kind,_parent,trim(_name),5) returning mt_categories.id into id;
   return id;
 end $$;

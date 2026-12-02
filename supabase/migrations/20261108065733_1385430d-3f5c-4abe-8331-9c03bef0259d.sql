@@ -116,7 +116,7 @@ declare s record; y record; cid uuid; c record; u record; key text := 'class:' |
     end if;
   end loop;
   for u in
-    update conversation_members x set left_at=now(), left_reason=case when exists(select 1 from conv_member_overrides o where o.conversation_id=cid and o.user_id=x.user_id and o.removed) then 'أزاله مدير المدرسة' else 'انتهى سبب العضوية' end, updated_at=now()
+    update conversation_members x set left_at=now(), left_reason=case when exists(select 1 from conv_member_overrides o where o.conversation_id=cid and o.user_id=x.user_id and o.removed) then 'أزاله مدير المدرسة' else '��نتهى سبب العضوية' end, updated_at=now()
     where x.conversation_id=cid and x.left_at is null
       and (exists(select 1 from conv_member_overrides o where o.conversation_id=cid and o.user_id=x.user_id and o.removed)
         or (x.user_id not in (select w.uid from _class_want(_section,_year) w)

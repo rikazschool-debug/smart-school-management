@@ -10,7 +10,7 @@ create function public._ws_sections() returns jsonb language sql immutable set s
  ('academic_stages','المراحل','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المراحل","edit":"إضافة المراحل وتعديلها وحذفها"}'::jsonb),
  ('academic_grades','الصفوف','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الصفوف","edit":"إضافة الصفوف وتعديلها وحذفها"}'::jsonb),
  ('academic_sections','الشعب','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الشعب","edit":"إضافة الشعب وتعديلها وحذفها"}'::jsonb),
- ('academic_departments','الأقسام التعليمية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الأقسام التعليمية","edit":"إضا��ة الأقسام وتعديلها وحذفها"}'::jsonb),
+ ('academic_departments','الأقسام التعليمية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الأقسام التعليمية","edit":"إضافة الأقسام وتعديلها وحذفها"}'::jsonb),
  ('academic_subjects','المواد','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المواد","edit":"إضافة المواد وتعديلها وحذفها"}'::jsonb),
  ('academic_scopes','نطاق الوكلاء والمشرفين','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض نطاق الوكلاء والمشرفين","edit":"تعديل نطاق الوكلاء والمشرفين دون تغيير أدوارهم"}'::jsonb),
  ('course_setup','المقررات','course_workspace',jsonb_build_array('view','create','edit'),'{"view":"عرض المقررات","create":"إضافة مقرر لشعبة أو عدة شعب","edit":"تعديل المقررات وحذفها"}'::jsonb),
@@ -106,7 +106,7 @@ declare a teacher_assignments; dept uuid; begin
  if a.id is null then raise exception 'التكليف غير موجود'; end if;
  if a.status<>'pending' then raise exception 'تم البت في هذا التكليف مسبقًا'; end if;
  select s.department_id into dept from courses c join subjects s on s.id=c.subject_id where c.id=a.course_id;
- if not _ws_ok(a.school_id,'course_assignments','approve') or not (is_school_principal(a.school_id) or _perm_owner(auth.uid(),school_org(a.school_id)) or _perm_granted(a.school_id,auth.uid(),'course_assignments','approve') or exists(select 1 from memberships m where m.user_id=auth.uid() and m.school_id=a.school_id and m.role='dept_head' and m.is_active and m.department_id=dept)) then raise exception 'غير مصرح باعتماد هذا التكليف' using errcode='42501'; end if;
+ if not _ws_ok(a.school_id,'course_assignments','approve') or not (is_school_principal(a.school_id) or _perm_owner(auth.uid(),school_org(a.school_id)) or _perm_granted(a.school_id,auth.uid(),'course_assignments','approve') or exists(select 1 from memberships m where m.user_id=auth.uid() and m.school_id=a.school_id and m.role='dept_head' and m.is_active and m.department_id=dept)) then raise exception 'غير مصرح باعتماد هذا التك��يف' using errcode='42501'; end if;
  update teacher_assignments set status=case when _approve then 'approved' else 'rejected' end,decided_by=auth.uid(),decided_at=now(),note=_note where id=_id;
  if _approve then perform ensure_classroom(a.course_id); end if;
 end $$;

@@ -28,7 +28,7 @@ begin
   select * into r from mt_requests where id=_id for update;
   if r.id is null or not _mt_can_read(_id, me) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if not has_school_role(r.school_id, array['principal']::app_role[]) then raise exception 'تحويل الطلب إلى احتياج شراء لمدير المدرسة' using errcode='42501'; end if;
-  if r.status in ('closed','cancelled') then raise exception 'ال��لب منتهٍ'; end if;
+  if r.status in ('closed','cancelled') then raise exception 'الطلب منتهٍ'; end if;
   if r.need_id is not null then
     select status into old from pc_requests where id=r.need_id;
     if old is distinct from 'cancelled' then raise exception 'للطلب احتياج شراء قائم'; end if;

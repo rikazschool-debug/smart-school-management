@@ -166,7 +166,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
  select coalesce(array_agg(u),'{}') into dup from (select u from unnest(ids) u where u is not null group by u having count(*)>1) d;
  i:=0;
  for r in select * from jsonb_array_elements(_rows) loop i:=i+1; err:=null; warn:=null; sid:=null; sid2:=null; st:=null; sc:=null; nm:=null; itm:='{}';
-  if nullif(trim(r->>'national_id'),'') is null and nullif(trim(r->>'csmart_no'),'') is null then err:='لا رقم هوية ولا رقم سي سمارت؛ لا يُطاب�� الطالب بالاسم وحده'; end if;
+  if nullif(trim(r->>'national_id'),'') is null and nullif(trim(r->>'csmart_no'),'') is null then err:='لا رقم هوية ولا رقم سي سمارت؛ لا يُطابق الطالب بالاسم وحده'; end if;
   if err is null and nullif(trim(r->>'national_id'),'') is not null then select id into sid from students where school_id=m.school_id and national_id=trim(r->>'national_id'); end if;
   if err is null and nullif(trim(r->>'csmart_no'),'') is not null then select id into sid2 from students where school_id=m.school_id and csmart_no=trim(r->>'csmart_no'); end if;
   if err is null and sid is not null and sid2 is not null and sid<>sid2 then err:='رقم الهوية ورقم سي سمارت لطالبين مختلفين'; end if;
@@ -252,7 +252,7 @@ declare x sv5_mastery; src sv5_mastery; nid uuid; begin
   insert into sv5_mastery(org_id,title,levels,note,version,version_of,created_by,updated_by) values(_org,trim(_title),(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),nullif(trim(_note),''),
    case when src.id is null then 1 else (select max(version)+1 from sv5_mastery where id=coalesce(src.version_of,src.id) or version_of=coalesce(src.version_of,src.id)) end, coalesce(src.version_of,src.id),auth.uid(),auth.uid()) returning id into nid;
   perform private._sv_ev(_org,null,'sv5_mastery',nid,'create',null); return nid; end if;
- select * into x from sv5_mastery where id=_id and org_id=_org for update; if x.id is null or x.status<>'draft' then raise exception 'المستويات المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
+ select * into x from sv5_mastery where id=_id and org_id=_org for update; if x.id is null or x.status<>'draft' then raise exception 'المستويات ��لمنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
  if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  update sv5_mastery set title=trim(_title),levels=(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),note=nullif(trim(_note),''),updated_by=auth.uid(),rev=rev+1 where id=x.id;
  perform private._sv_ev(_org,null,'sv5_mastery',x.id,'save',null); return x.id; end $$;

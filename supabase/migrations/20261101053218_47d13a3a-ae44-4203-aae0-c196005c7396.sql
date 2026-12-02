@@ -252,7 +252,7 @@ declare c record; u uuid; n int := 0; begin
     if not _eligible_staff(c.org_id, c.school_id, u) then raise exception 'لا يمكن إضافة مستخدم خارج نطاق المجموعة'; end if;
     if _add_member(_conv, u, 'member', 'manual', case when c.history_policy='full' then '-infinity'::timestamptz else now() end) then
       n := n + 1;
-      perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, null, _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
+      perform _notify(u, c.school_id, 'group', 'أُضفت إلى مج��وعة: ' || c.title, null, _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
       perform _audit(c.org_id, c.school_id, _conv, null, 'member_add', jsonb_build_object('user', u));
     end if;
   end loop;
@@ -387,7 +387,7 @@ declare c record; n int; r record; tg uuid[]; lbl text; begin
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by, scope, target_schools, publisher_label) values (_id, 1, c.title, c.body, c.requires_ack, c.ack_due, c.audience, auth.uid(), c.scope, tg, lbl);
   update circulars set status='published', version=1, published_at=now(), target_schools=tg, publisher_label=lbl where id=_id;
   for r in select user_id, school_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop
-    perform _notify(r.user_id, r.school_id, 'circular', case when c.requires_ack then 'تعميم يتطلب إقرارك: ' else 'تعميم ��ديد: ' end || c.title, lbl, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':1');
+    perform _notify(r.user_id, r.school_id, 'circular', case when c.requires_ack then 'تعميم يتطلب إقرارك: ' else 'تعميم جديد: ' end || c.title, lbl, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':1');
   end loop;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_publish', jsonb_build_object('version', 1, 'recipients', n, 'scope', c.scope, 'schools', tg, 'publisher_label', lbl));
   return n;
