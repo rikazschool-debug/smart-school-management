@@ -196,7 +196,7 @@ end $$;
 create or replace function public.hr_hs_my(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org);
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل ال��خول'; end if;
   if emp is null or not _hr_self_live(emp) or not _hr_ext_on(_org,'housing') then return jsonb_build_object('enabled',_hr_ext_on(_org,'housing'),'stays','[]'::jsonb); end if;
   return jsonb_build_object('enabled',true,'stays',coalesce((select jsonb_agg(jsonb_build_object('property',p.name,'address',p.address,'unit',u.label,'start_date',s.start_date,'end_date',s.end_date,'end_kind',s.end_kind) order by s.start_date desc)
     from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id join hr_hs_properties p on p.id=u.property_id where s.employee_id=emp),'[]'));

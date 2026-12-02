@@ -26,7 +26,7 @@ CREATE OR REPLACE FUNCTION public._grade_offered(_year uuid,_grade uuid) RETURNS
  SELECT EXISTS(SELECT 1 FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.year_id=_year AND x.grade_id=_grade AND g.school_id=x.school_id AND EXISTS(SELECT 1 FROM academic_years y WHERE y.id=x.year_id AND y.school_id=x.school_id)) $$;
 CREATE FUNCTION public.school_year_structure(_school uuid,_year uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SET search_path=public AS $$
 BEGIN
- IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available) OR NOT year_allowed(_year) THEN RAISE EXCEPTION 'العام غير متاح لهذه المدرسة' USING errcode='42501'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available) OR NOT year_allowed(_year) THEN RAISE EXCEPTION 'ال��ام غير متاح لهذه المدرسة' USING errcode='42501'; END IF;
  RETURN jsonb_build_object('stages',coalesce((SELECT jsonb_agg(to_jsonb(s) ORDER BY s.sort_order,s.name) FROM stages s JOIN school_year_stages x ON x.stage_id=s.id WHERE x.school_id=_school AND x.year_id=_year AND s.school_id=_school),'[]'::jsonb),'grades',coalesce((SELECT jsonb_agg(to_jsonb(g) ORDER BY s.sort_order,g.sort_order,g.name) FROM grades g JOIN stages s ON s.id=g.stage_id JOIN school_year_grades x ON x.grade_id=g.id JOIN school_year_stages ys ON ys.stage_id=s.id AND ys.year_id=x.year_id WHERE x.school_id=_school AND x.year_id=_year AND g.school_id=_school),'[]'::jsonb));
 END $$;
 REVOKE ALL ON FUNCTION public.school_year_structure(uuid,uuid) FROM PUBLIC,anon;

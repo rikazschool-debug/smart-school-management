@@ -188,7 +188,7 @@ create policy "evt_hits rpc only" on public.evt_hits for select to authenticated
 -- ============ permissions: three sections under school administration ============
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-      jsonb_build_object('key','guardian_visits','label','زيارات أولياء الأمور','parent','school_admin',
+      jsonb_build_object('key','guardian_visits','label','زيارات أوليا�� الأمور','parent','school_admin',
         'actions',jsonb_build_array('view','manage','settings','reception'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول')),
       jsonb_build_object('key','people_identity','label','هويات الدخول (المعلمون والموظفون)','parent','school_admin',

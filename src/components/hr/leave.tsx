@@ -32,7 +32,7 @@ export const LV_STATUS: Record<string, string> = {
   pending_manager: "بانتظار المدير المباشر", pending_hr: "بانتظار الموارد البشرية", returned: "أُعيد للتعديل", rejected: "مرفوض",
   approved: "معتمدة", cancelled: "ملغاة", superseded: "عُدّلت بطلب لاحق",
 };
-export const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+export const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربع��ء", "الخميس", "الجمعة", "السبت"];
 const EVENT: Record<string, string> = {
   request: "hr.lv.ev.request", resubmit: "hr.lv.ev.resubmit", "manager:approve": "hr.lv.ev.manager:approve", "manager:return": "hr.lv.ev.manager:return", "manager:reject": "hr.lv.ev.manager:reject",
   "hr:approve": "hr.lv.ev.hr:approve", "hr:return": "hr.lv.ev.hr:return", "hr:reject": "hr.lv.ev.hr:reject", cancel: "hr.lv.ev.cancel", change: "hr.lv.ev.change", early_return: "hr.lv.ev.early_return",

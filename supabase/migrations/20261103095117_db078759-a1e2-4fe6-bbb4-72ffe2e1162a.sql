@@ -181,7 +181,7 @@ begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if _user = auth.uid() then raise exception 'لا يمكن تعديل صلاحياتك بنفسك'; end if;
   if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح صلاحيات إدارية'; end if;
-  if not _perm_valid(_section,_action,_scope) then raise exception 'صلا��ية غير مدعومة'; end if;
+  if not _perm_valid(_section,_action,_scope) then raise exception 'صلاحية غير مدعومة'; end if;
   if _effect is not null and length(trim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   if _effect='grant' and _scope is null then raise exception 'حدد النطاق'; end if;
   select to_jsonb(o) into prev from perm_overrides o where org_id=_org and user_id=_user and section=_section and action=_action;

@@ -103,7 +103,7 @@ try {
   check("HC2a first save visible to student and guardian at once", vis.data?.[0]?.score === 7 && fam.data?.[0]?.score === 7, [r1.error, vis.data, fam.data]);
   const rev1 = r1.data as number;
   const e1 = await t1.c.rpc("grade_submission", { _sub: sub1, _score: 8, _criteria: null, _feedback: "تعديل نافذة 1", _final: true, _rev: rev1 });
-  const stale = await t1.c.rpc("grade_submission", { _sub: sub1, _score: 3, _criteria: null, _feedback: "نافذة قديمة", _final: true, _rev: rev1 });
+  const stale = await t1.c.rpc("grade_submission", { _sub: sub1, _score: 3, _criteria: null, _feedback: "نافذة ق��يم��", _final: true, _rev: rev1 });
   const now = (await admin.from("homework_grades").select("score,rev").eq("submission_id", sub1).single()).data!;
   check("HC2b stale-revision save rejected, newer edit kept", !e1.error && !!stale.error && now.score === 8, [e1.error, stale.data, now]);
   const gid = (await admin.from("homework_grades").select("id").eq("submission_id", sub1).single()).data!.id;

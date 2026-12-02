@@ -125,7 +125,7 @@ create table public.adms_devices (
 grant all on public.adms_devices to service_role;
 alter table public.adms_devices enable row level security;
 
--- 5) Explicit PIN ��� employee per (organization, bridge device). No automatic matching.
+-- 5) Explicit PIN → employee per (organization, bridge device). No automatic matching.
 create table public.adms_pins (
   id uuid primary key default gen_random_uuid(),
   org_id uuid not null references public.organizations(id) on delete cascade,

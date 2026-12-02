@@ -188,7 +188,7 @@ begin
     if k.master = 'rikaz' or k.on_conflict = 'reject' then
       v := _api_int(_body->>'rev');
       if v is null then return _api_err(422, 'rev_required', 'أرسل rev من آخر قراءة للسجل'); end if;
-      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر قراءة؛ أعد القراءة ثم أرسل التعديل'); end if;
+      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر ق��اءة؛ أعد القراءة ثم أرسل التعديل'); end if;
     end if;
     if _body ? 'guardian_name' then gname := nullif(btrim(coalesce(_body->>'guardian_name', '')), ''); if length(coalesce(gname, '')) > 120 then return _api_err(422, 'invalid_field', 'guardian_name أطول من المسموح'); end if; changed := changed || 'guardian_name'; end if;
     if _body ? 'email' then em := nullif(btrim(coalesce(_body->>'email', '')), ''); if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غير صحيحة'); end if; changed := changed || 'email'; end if;
@@ -232,7 +232,7 @@ begin
       perform _notify(owner, null, 'integrations', 'عملية سداد واردة بانتظار الاعتماد', k.system_name || ' — ' || total || ' ر.س', '/app/integrations?tab=inbox', 'api-inbox:' || inbox || ':' || owner);
     end loop;
     return jsonb_build_object('status', 202, 'body', jsonb_build_object('data', jsonb_build_object('id', inbox, 'status', 'pending_approval', 'amount', total),
-      'message', 'استُلمت العمل��ة وتنتظر اعتماد الإدارة؛ تابع حالتها عبر payment_requests'), 'rid', inbox, 'sid', stu.school_id, 'changes', jsonb_build_object('queued', inbox));
+      'message', 'استُلمت العملية وتنتظر اعتماد الإدارة؛ تابع حالتها عبر payment_requests'), 'rid', inbox, 'sid', stu.school_id, 'changes', jsonb_build_object('queued', inbox));
   end if;
   return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد');
 end $$;

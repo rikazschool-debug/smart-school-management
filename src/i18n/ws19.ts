@@ -2115,7 +2115,7 @@ export const ar19: Dict = {
   "ws19.work_plan.24": "عام الخطة",
   "ws19.work_plan.25": "اختر العام",
   "ws19.work_plan.26": "الفصل",
-  "ws19.work_plan.27": "فصل الخطة",
+  "ws19.work_plan.27": "فصل الخ��ة",
   "ws19.work_plan.28": "اختر الفصل",
   "ws19.work_plan.29": "الخطة الأصل",
   "ws19.work_plan.3": "حُفظت مسودة الخطة",
