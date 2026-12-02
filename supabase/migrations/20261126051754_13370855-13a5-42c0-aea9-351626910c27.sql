@@ -77,7 +77,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('mt.bus.docs_expiring','قرب انتهاء وثائق المركبة',array['handler'],'maint_bus','school','mt_buses','existing_job','يومي','normal','bus+doc+expiry','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('comm.conversation.new','محادثة جديدة',array['staff'],'bt_chat_direct','school','conversations','trigger','فوري','restricted','conversation_id','إشعار الرسائل القائم','blocked','محتوى المحادثات خاص؛ لا أتمتة'),
  ('comm.circular.published','نشر تعميم',array['staff'],'circulars','school','circulars','trigger','فوري','normal','circular_id+version','إشعار المستلمين قائم','registered',null),
- ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
+ ('cs.reply.late','تأخر الرد على محا��ثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('evt.item.upcoming','قرب موعد فعالية',array['organizer'],'evt_general','school','evt_items','scan','يومي','normal','item+day',null,'registered',null),
  ('evt.registration.opened','بداية التسجيل في فعالية',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
  ('evt.registration.closed','انتهاء التسجيل',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
@@ -93,7 +93,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('tt.timetable.published','نشر الجدول المدرسي',array['staff'],'schedule_drafts','school','timetables','trigger','فوري','normal','timetable+version','إشعار قائم','registered',null),
  ('course.assignment.decided','قرار تكليف معلم بمقرر',array['teacher'],'course_assignments','school','teacher_assignments','trigger','فوري','normal','assignment_id','decide_assignment','registered',null),
  ('api.key.expiring','قرب انتهاء صلاحية مفتاح API',array['owner'],'_owner_integrations','central','api_keys','scan','يومي','sensitive','key+expiry','_api_alert جزئيًا','registered',null),
- ('api.requests.failing','تكرار فشل طلبات API',array['owner'],'_owner_integrations','central','api_requests','scan','��ل 15 دقيقة','sensitive','key+hour','_api_alert','registered',null),
+ ('api.requests.failing','تكرار فشل طلبات API',array['owner'],'_owner_integrations','central','api_requests','scan','كل 15 دقيقة','sensitive','key+hour','_api_alert','registered',null),
  ('api.limit.exceeded','تجاوز حدود الاستخدام',array['owner'],'_owner_integrations','central','api_requests','trigger','فوري','sensitive','key+window','_api_alert','registered',null),
  ('api.webhook.failed','فشل إرسال Webhook',array['owner'],'_owner_integrations','central','api_deliveries','trigger','عند الإرسال اليدوي','sensitive','delivery_id',null,'registered','الإرسال يبقى يدويًا');
 

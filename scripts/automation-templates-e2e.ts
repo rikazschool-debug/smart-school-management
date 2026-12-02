@@ -99,7 +99,7 @@ try {
   // ---- group templates ----
   const ts = await owner.c.rpc("au_tpl_save", { _org: org, _id: null, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "أول نسخة" });
   check("owner saves a group template from a draft", !ts.error && !!ts.data, ts.error);
-  const ts2 = await owner.c.rpc("au_tpl_save", { _org: org, _id: ts.data, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "تحديث" });
+  const ts2 = await owner.c.rpc("au_tpl_save", { _org: org, _id: ts.data, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالي�� والمحاسبة", _note: "تحديث" });
   const row = (await admin.from("au_templates").select("version,status,org_id").eq("id", ts.data).single()).data;
   check("a new save issues a new version and returns to draft", !ts2.error && row?.version === 2 && row?.status === "draft" && row?.org_id === org, row);
   const vs = ((await admin.from("au_template_versions").select("version").eq("template_id", ts.data)).data ?? []) as any[];

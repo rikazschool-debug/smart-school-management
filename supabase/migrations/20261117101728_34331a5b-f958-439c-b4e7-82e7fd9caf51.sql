@@ -132,7 +132,7 @@ begin
     v1.kind, src, spec, v1.roles, 'لكل ممارسة مستوى وصفي مع شاهد، أو «لم يُلاحظ»، أو «لا ينطبق» بسبب؛ ونقاط قوة وفرص تحسين وتغذية راجعة موقوتة وتوصية واحدة على الأقل بموعد متابعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- pd_plan
-  spec := $j${"teacher":true,"approve":"principal","create":["supervisor","principal"],"autofill":["الفرع","المعلم"],"steps":true,
+  spec := $j${"teacher":true,"approve":"principal","create":["supervisor","principal"],"autofill":["الفرع","المع��م"],"steps":true,
   "sections":[
    {"title":"الاحتياج والدليل","fields":[
      {"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true,"example":"توظيف التقويم أثناء التعلم في حصص الرياضيات"},

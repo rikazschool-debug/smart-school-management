@@ -45,7 +45,7 @@ try {
   const twinT = await admin.from("teachers").select("display_name").eq("id", TB).single();
   check("same login in two branches shares one display name", twinT.data?.display_name === "سلمان الحربي", twinT.data);
   const g2 = await admin.from("guardians").insert({ school_id: A, full_name: "فيصل خالد العنزي", national_id: "1200000009" }).select("id, display_name").single();
-  const e2 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيص�� خالد العنزي", national_id: "1200000009" }).select("display_name");
+  const e2 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيصل خالد العنزي", national_id: "1200000009" }).select("display_name");
   check("same ID number without verified link → stopped for review (no merge)", String(e2.error?.message).includes("تعارض يحتاج مراجعة"), e2);
   const e3 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيصل خالد العنزي", national_id: "1200000009", display_name: "فيصل العنزي (موظف)" }).select("id, display_name").single();
   check("…a different typed name saves as a separate person", !e3.error, e3.error);
@@ -146,7 +146,7 @@ try {
   const card = (await owner.c.rpc("pp_card", { _kind: "teacher", _id: T })).data as any;
   check("timeline shows tag and bulk/account events", card.events.some((e: any) => e.type === "tag") && card.events.some((e: any) => e.type === "bulk") && card.events.some((e: any) => e.type === "account"), card.events);
   const ops = (await admin.from("pp_ops").select("results").eq("org_id", org)).data!;
-  check("bulk log stores ids/status only (no names)", !JSON.stringify(ops).includes("سلمان"));
+  check("bulk log stores ids/status only (no names)", !JSON.stringify(ops).includes("س��ما��"));
   // permission withdrawal takes effect at once
   await admin.from("memberships").update({ is_active: false }).eq("user_id", pA.id);
   check("principal loses access immediately after withdrawal", denied(await pA.c.rpc("pp_card", { _kind: "teacher", _id: T2 })));

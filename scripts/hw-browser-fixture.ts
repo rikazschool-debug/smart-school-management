@@ -76,7 +76,7 @@ async function setup() {
   for (const [u, role] of [[t1, "teacher"], [s1, "student"], [s2, "student"], [s3, "student"], [g1, "guardian"], [t2, "teacher"], [s4, "student"], [pr, "principal"], [vp, "vice_principal"]] as const)
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role });
 
-  const base = { course_id: course.id, title: "واجب قوانين نيوتن", instructions: "حل التمارين من 1 إلى 5", submission_types: ["text", "file"], due_at: iso(3 * 24 * 60), max_score: 10,
+  const base = { course_id: course.id, title: "واجب قوانين نيوتن", instructions: "حل التم��رين من 1 إلى 5", submission_types: ["text", "file"], due_at: iso(3 * 24 * 60), max_score: 10,
     criteria: [{ label: "الفهم", max: 6 }, { label: "العرض", max: 4 }], allow_resubmit: true, max_attempts: 2, audience: "all", late_policy: "none" };
   const hw = must(await t1.c.rpc("save_homework", { _id: null, _d: base }), "save_homework") as string;
   const hf = must(await t1.c.rpc("create_homework_file", { _hw: hw, _name: "ورقة التمارين.pdf", _mime: "application/pdf", _size: 30 }), "hw file")[0];

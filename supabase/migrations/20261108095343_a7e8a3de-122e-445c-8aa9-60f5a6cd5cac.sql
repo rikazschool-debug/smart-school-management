@@ -509,7 +509,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
     kind := i.kind; sid := i.school_id;
   else
     kind := _p->>'kind'; sid := nullif(_p->>'school_id','')::uuid;
-    if kind not in ('trip','general','course') then raise exception 'نوع الفعالية غير معروف'; end if;
+    if kind not in ('trip','general','course') then raise exception 'نوع الفعالية غ��ر معروف'; end if;
     if sid is null or not _evt_school_ok(sid, kind, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
   end if;
   t := _evt_clean(_p->>'title', 150, 'الاسم');
@@ -820,7 +820,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   end if;
   if _action in ('accept','reject') and a.status not in ('new','review','info_needed') then raise exception 'القرار متخذ مسبقًا؛ استخدم «إعادة النظر»'; end if;
   if _action = 'reject' and (ri is null or length(ri) < 3) then raise exception 'اكتب سبب الرفض (داخلي)'; end if;
-  if _action = 'cancel' and (a.status in ('rejected','cancelled') or ri is null) then raise exception 'اكتب سبب الإلغ��ء'; end if;
+  if _action = 'cancel' and (a.status in ('rejected','cancelled') or ri is null) then raise exception 'اكتب سبب الإلغاء'; end if;
   if _action = 'reconsider' and (a.status not in ('accepted','rejected','cancelled') or ri is null or length(ri) < 3) then raise exception 'إعادة النظر لطلب متخذ فيه قرار، مع سبب'; end if;
   if _action = 'accept' then
     if i.status in ('cancelled','archived') then raise exception 'الدورة ملغاة أو مؤرشفة'; end if;

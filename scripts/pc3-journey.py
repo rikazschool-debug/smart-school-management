@@ -56,7 +56,7 @@ async def main():
             async with o.expect_file_chooser() as fc:
                 await o.get_by_role("button", name="استيراد Excel").click()
             await (await fc.value).set_files("/tmp/browser/pc3j/import.xlsx")
-            await expect(o.get_by_text("معاينة ا��اس��يراد")).to_be_visible()
+            await expect(o.get_by_text("معاينة الاستيراد")).to_be_visible()
             await expect(o.get_by_text("اسم المورد مسجّل مسبقًا")).to_be_visible()
             await expect(o.get_by_role("button", name="اعتماد الاستيراد")).to_be_disabled()
             await o.screenshot(path=str(S / "2_import_preview.png"))
