@@ -318,7 +318,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
   prev := v.status; tell_school := side='guardian';
   if _action = 'confirm' then
     if side is null or v.status not in ('pending','proposed') or v.awaiting is distinct from side then raise exception 'لا يمكنك تأكيد هذه الزيارة الآن'; end if;
-    if (v.slot_date + v.slot_time) <= nowl then raise exception 'هذا الموعد مضى، اقترح موعدًا آخر'; end if;
+    if (v.slot_date + v.slot_time) <= nowl then raise exception 'هذا الموعد مضى، اقترح موعدًا ��خر'; end if;
     if side='school' then
       host := coalesce(host, v.host_id);
       if host is null or not _gv_host_ok(v.school_id, host) then raise exception 'اختر المسؤول الذي سيقابل ولي الأمر'; end if;

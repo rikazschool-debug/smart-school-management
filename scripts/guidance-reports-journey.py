@@ -20,7 +20,7 @@ async def main():
                 await o.get_by_role("button", name="برنامج جديد").click()
                 await o.get_by_role("button", name="حفظ البرنامج").click(); await expect(o.get_by_text("اكتب عنوان البرنامج")).to_be_visible(); check(f"{tag}: incomplete program blocked", True)
                 today = await o.evaluate("new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date())")
-                await o.get_by_label("عنوان البرنامج").fill(f"برنامج مهارات المذاكرة {U}"); await o.get_by_label("البداية").fill(today); await o.get_by_label("النهاية").fill(today)
+                await o.get_by_label("عنوان البرنامج").fill(f"برنا��ج مهارات المذاكرة {U}"); await o.get_by_label("البداية").fill(today); await o.get_by_label("النهاية").fill(today)
                 await o.get_by_label("الأهداف").fill("تحسين تنظيم وقت المذاكرة لدى الطلاب"); await o.get_by_label("مؤشر النجاح").fill("انتظام تسليم الواجبات")
                 await o.get_by_role("button", name="حفظ البرنامج").click()
                 card = o.locator("li").filter(has_text=f"برنامج مهارات المذاكرة {U}")

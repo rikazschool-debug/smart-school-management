@@ -329,14 +329,14 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - حدود: صورة الطالب غير متوفرة في السجلات (البطاقة والبوابة تعرضان الاسم والشعبة)، مقارنة الفروع للمالك تتم بالتبديل بين المدارس لا بلوحة واحدة، المرفق في طلب الاستئذان غير مُنفّذ.
 
 ## A1 حصر الغياب (2026-11-02)
-- المتوقعون من التسكين الساري بالتاريخ (_att_expected)؛ حصر خادمي att_tick كل 5 دقائق 06:00–14:55 الرياض؛ «تحديث قائمة الغياب» يضيف الناقص ويزيل غير المتوقع مع سجل؛ escalate_absence للوكيل؛ الوصول بعد غياب/عذر معتمد → متأخر مع حفظ القرار.
+- المتوقعون من التسكين الساري بالتاريخ (_att_expected)؛ حصر خادمي att_tick كل 5 دقائق 06:00–14:55 الرياض؛ «تحديث قائمة الغياب» يضيف الناقص ويزيل غير المتوقع مع سجل؛ escalate_absence للوكيل؛ الوصول بعد غياب/ع��ر معتمد → متأخر مع حفظ القرار.
 - اختبار خادمي: scripts/attendance-e2e.ts 78/78. لم يُختبر تشغيل المهمة المجدولة فعليًا في موعدها (مسجّلة ونشطة).
 
 ## A2–A7 (2026-11-02)
 - A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإلا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حالة الاتصال.
 - A3/A4 تفويض لمرة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
 - A7 مرفق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
-- خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — ��لق��رئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
+- خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
 - غير مختبر ميدانيًا: قارئ باركود حقيقي، قراءة بطاقة مطبوعة بكاميرا هاتف حقيقي، الإضاءة.
 - rls-e2e: 4 حالات جدول تفشل لأن الاختبار يستخدم تاريخ سريان ثابتًا (2026-11-01) أصبح ماضيًا — لا علاقة لها بالحضور.
 
@@ -351,7 +351,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - حد: كل المدارس بتوقيت الرياض؛ لا يوجد حقل منطقة زمنية لكل مدرسة (ينتظر قرار المالك).
 - AC2: rls-e2e 94/94 بعد الإصلاح السابق (تواريخ مشتقة من اليوم).
 - AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
-- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفويض وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
+- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفويض وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم مت��امن مرة واحدة.
 - AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
 - AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
 - AC7: من دوال الحضور القابلة للاستدعاء، attendance_policy كانت بلا فحص → أُغلقت (اختبار). create/submit_pickup_request تتحقق من صلة ولي الأمر الموثقة. بقية الدوال تفحص الدور داخليًا.
@@ -414,7 +414,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
   Browser (headless Chromium, fake mic/screen, real Agora network): audio 5/5 — three accounts from two branches each send and receive; moderation 17/17 — request/grant/revoke screen, one sharer, host share/stop, mute (cannot self-unmute), ask-to-unmute, network drop→reconnect with one attendance row, removal, leave≠end, end for all, missing-mic message; provider 2/2 — a client ignoring the app is cut by Agora (DISCONNECTED:UID_BANNED) on removal and on account suspension; phone emulation 2/2; form/communication 6/6.
   Not verified: real phones/microphones/speakers, tab-audio sharing, the browser's own "stop sharing" bar (code path track-ended only), the first real 15:00 UTC reminder cron run (job created after today's slot), meetings XLSX/PDF files not opened.
 - [2026-11-02] scripts/admin-rpc-scope-e2e.ts 13/13: every signed-in-callable duty/meeting/minutes/decision/calendar/live RPC tried as other-org principal, student and uninvited teacher (27 writes + 13 reads each), invited teacher as organizer (8), 27 malformed inputs. Found+fixed: adm_minutes_save / adm_meeting_attendance / adm_task_comment NULL-bypass in permission check (no minutes writer → outsider could save minutes). Meetings XLSX/PDF downloaded and opened: headers, filters, no links or room secrets.
-- [2026-11-02] Timetable package (TT1–TT8): one «الجدول المدرسي» link with tabs الجدول / البدلاء / الإ��دادات (old school-day/substitutes links redirect; «جدولي» for other roles); settings for periods per day, rooms/types, course requirements, yearly/term loads, availability (hard/soft, dated), substitute daily policy; readiness report; deterministic constraint solver in a Web Worker with server-owned runs (start/finish/apply/ignore, input-hash freshness, 10-minute expiry); pins, fill vs redistribute (fill rebuilds a broken double); server check_slot on every edit and tt_validate on publish.
+- [2026-11-02] Timetable package (TT1–TT8): one «الجدول المدرسي» link with tabs الجدول / البدلاء / الإعدادات (old school-day/substitutes links redirect; «جدولي» for other roles); settings for periods per day, rooms/types, course requirements, yearly/term loads, availability (hard/soft, dated), substitute daily policy; readiness report; deterministic constraint solver in a Web Worker with server-owned runs (start/finish/apply/ignore, input-hash freshness, 10-minute expiry); pins, fill vs redistribute (fill rebuilds a broken double); server check_slot on every edit and tt_validate on publish.
   Evidence: scripts/timetable-e2e.ts 29/29 (demo 5 sections, 10+1 teachers, 5 days, 7/6 lessons + break, lab: 160/160 placed in ~45 ms solver / ~450 ms incl. server; independent DB re-check clean). Vitest 50/50 (solver 8/8). rls-e2e 94/94, admin2-e2e 44/44 (fixtures updated for full-count publish). Browser journey 17/17 (principal settings→generate→apply→delete→check→fill→Excel/PDF→publish revision; teacher, student, guardian on a 390px phone with child names; no page errors). PDF opened: 7 pages, times read «من 07:00 إلى 07:45».
   Not verified: very large schools (performance beyond the demo size), real phones.
 
@@ -617,7 +617,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Inspection/license alerts: maint-e2e 21c (10 days = soon, 40 = valid; one alert each to transport + follow-up after two ticks). maint-e2e 30/30.
 - Browser reopen journeys (maint-journey.py): bus 14/14, school 10/10 — request pending, executor cannot decide, reject with reason, approve → cycle 2 with previous closure in history, bus stays «متاح للخدمة». Test rows cleaned (7 requests, 6 buses).
 - Demo isolation: all 19 demo accounts belong only to «مجموعة ركاز التجريبية»; FOUND demo-admin@rikaz.demo was a platform admin (reach into real orgs incl. Al-Malki) → removed from platform_admins and from the demo buttons.
-- Resume point: live-session revocation in browser → duties/substitutes → class visits/teacher evaluation → imports/grade visibility → timetable regression → screens/phone/reports → security review.
+- Resume point: live-session revocation in browser �� duties/substitutes → class visits/teacher evaluation → imports/grade visibility → timetable regression → screens/phone/reports → security review.
 
 ## 2026-11-04 (b) — Bus workflow per owner + custody recipient by unit
 - Bus maintenance officer template now org-scope (sees all branches' buses/requests); follow-up stays branch. Bus requests assigned only by group owner or bus maintenance staff (forward), not follow-up. New steps: استلام الباص → صيانة بملاحظات → تسليم الباص للمدرسة → follow-up approve/return/notes. Evidence: maint-e2e 32/32 (19b, 21a), browser bus 16/16.
@@ -1317,7 +1317,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
 
-## Finance phase 4 — Sanad answers, receipts by year, filters, documents (Nov 24 2026, test DB)
+## Finance phase 4 ��� Sanad answers, receipts by year, filters, documents (Nov 24 2026, test DB)
 - Sanad reads each named student's full account from sf_get + sf_student_receipts (fees per term with due dates/overdue, discounts incl. sibling, transport, previous debit/credit, last payment, receipts); guardians get per-child accounts and a family total summed from server balances; a year named in the question (1447/1448) is used; group-level owners read only their own group's branches; staff need only finance view (sf_obligation_lines) instead of export; financial actions refused.
 - Fixed: sibling discount was lost for a term whose class had ended and other siblings were not refreshed for term 2 (_sf_siblings/_sf_create_tuition2); receipts list/report totals counted the full value of a two-year receipt in both years (sf_receipts year_amount); grade filters mixed «أول» of different stages; finance exports now end with a totals row (never summing receipt face values, running balances or before/after values).
 - Evidence: scripts/sf-phase4-e2e.ts 11/11 on scripts/sf-phase4-fixture.ts; browser 22/22 (receipts, reports, filters, bus roster PDF/Excel/print with logo, five PDFs viewed); Sanad asked 17 questions as owner/accountant/guardian — every answer matched sf_get; vitest export totals 3/3 + statement 7/7. Gemini was intermittently busy (503); retried.
@@ -1530,7 +1530,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - المتصفح (مجموعة اختبار معزولة mqb-، حُذفت بعد الاختبار): 22/22 (المالك: البطاقات، فتح الإعدادات الحالية، اختبار بلا ربط محفوظ، تحويل الرابط القديم، القائمة؛ الموظف: المكالمات كما هي، لا رابط إدارة، صفحة التكاملات ممنوعة؛ الخادم يرفض الموظف ومالك مجموعة أخرى والكاتبات الداخلية).
 - إعادة الأحداث (معاملة مُلغاة): 6/6 — حالة رسالة واتي تُحدَّث مرة واحدة ولا ترجع للخلف، حدث واتي يُخزَّن مرة واحدة، مكالمة مقسم صف واحد بالحالة الأخيرة، ربط واحد لكل خدمة. تأكدنا من عدم بقاء أي أثر.
 - استقبال الأحداث: مفتاح خاطئ 401، حدث غير معروف بمفتاح صحيح «ignored» دون كتابة، رابط التسجيل برمز غير صالح 400.
-- اختبار المزود (قراءة فقط): فشل الاثنان بسبب القيم المحفوظة في هذه النسخة — مفتاح مقسم المحفوظ لا يُقرأ بمفتاح التشفير الحالي، ومفتاح المنصة الاحتياطي رُفض من مقسم (401/403)؛ عنوان خادم واتي المحفوظ غير صالح. لم تُجرَ مكالمة ولم تُرسل رسالة.
+- اختبار المزود (قراءة فقط): فشل الاثنان بسبب القيم المحفوظة في هذه النسخة — ��فتاح مقسم المحفوظ لا يُقرأ بمفتاح التشفير الحالي، ومفتاح المنصة الاحتياطي رُفض من مقسم (401/403)؛ عنوان خادم واتي المحفوظ غير صالح. لم تُجرَ مكالمة ولم تُرسل رسالة.
 - التقرير: docs/integrations/connected-services-20261201.md.
 - قرار المستخدم اللاحق: «عرض واختبار فقط» لواتي؛ أُغلق بند انتظار القرار دون إضافة استبدال المفتاح أو تغيير أي سر. خطأ TS2686 المرسل آليًا لا يطابق الملف الحالي، الذي يستورد useState/useEffect مباشرةً.
 

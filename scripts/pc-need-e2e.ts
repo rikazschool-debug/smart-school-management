@@ -100,7 +100,7 @@ try {
   check("10 other organization cannot read the need", !!outsider.error && !list2.rows.some((r: any) => r.id === N), outsider.error);
   // auto-assign with exactly one officer
   await owner.c.rpc("perm_assign", { _org: org, _user: off2.id, _role: R("مسؤول مشتريات"), _assign: false, _school_ids: null, _limit: null, _reason: "اختبار" });
-  const n2 = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "احتي��ج آخر", lines: [{ description: "حبر", qty: 1 }] }, _rev: 0, _key: k() });
+  const n2 = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "احتياج آخر", lines: [{ description: "حبر", qty: 1 }] }, _rev: 0, _key: k() });
   await act(pri.c, n2.data, "approve"); g = (await get(off.c, n2.data)).data;
   check("11 one authorized officer → assigned automatically", g.status === "in_progress" && g.assigned_to === off.id, [g.status, g.assigned_to]);
   const pc = await act(off.c, n2.data, "close", "المورد لم يوفر الصنف"); g = (await get(off.c, n2.data)).data;

@@ -223,7 +223,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   if sc = 'org' and not section_enabled(org,'comm_hub') then raise exception 'بوابة الإشعارات والاجتماعات معلّقة لهذه المؤسسة' using errcode='42501'; end if;
   md := coalesce(_d->>'mode', m.mode, 'in_person');
   if md not in ('in_person','virtual') then raise exception 'نوع اجتماع غير صالح'; end if;
-  if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'ا��تب عنوان الاجتماع'; end if;
+  if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'اكتب عنوان الاجتماع'; end if;
   ts := (_d->>'starts_at')::timestamptz; if ts is null then raise exception 'حدد موعد الاجتماع'; end if;
   dur := coalesce((_d->>'duration_min')::int, 60);
   if _d ? 'ends_at' and nullif(_d->>'ends_at','') is not null then

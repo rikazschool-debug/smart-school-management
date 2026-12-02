@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_leave',$q$, $q$jsonb_build_object('key','hr_attendance','label','الحضور والانصراف','parent','hr','actions',jsonb_build_array('view','record','correct','settings','close','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض حضور الموظفين','record','تسجيل بصمة يدوية واستيراد','correct','اعتماد طلبات التصحيح والأعذار','settings','إعداد الورديات والعطلات والأجهزة','close','إغلاق يوم الحضور وإعادة فتحه','export','تصدير التقارير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض حضور الموظفين','record','تسجيل بصمة يدوية واستيراد','correct','اعتماد طلبات التصحي�� والأعذار','settings','إعداد الورديات والعطلات والأجهزة','close','إغلاق يوم الحضور وإعادة فتحه','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_leave',$q$);
   if d not like '%hr_attendance%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -483,7 +483,7 @@ begin
   if e.user_id = auth.uid() or c.requested_by = auth.uid() then raise exception 'لا تبت في طلب تصحيح يخصك'; end if;
   if c.status <> 'pending' then raise exception 'تم البت في الطلب مسبقًا'; end if;
   if _hr_at_closed(_hr_emp_school(c.employee_id),c.date) then raise exception 'يوم الحضور مغلق؛ أعد فتحه أولًا'; end if;
-  if not _approve and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'س��ب الرفض مطلوب'; end if;
+  if not _approve and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'سبب الرفض مطلوب'; end if;
   update hr_att_corrections set status=case when _approve then 'applied' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),'') where id=_id;
   if _approve and c.kind='punch' then
     insert into hr_att_punches(org_id,employee_id,at,source,key,reason,created_by) values(c.org_id,c.employee_id,c.at,'correction','corr:' || c.id,c.reason,auth.uid()) on conflict (org_id,key) do nothing;

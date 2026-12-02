@@ -677,7 +677,7 @@ const ar: Dict = {
   "ws26.guidance_case_model.659": "اكتب التقدير المهني قبل اعتماد الحالة",
   "ws26.guidance_case_model.660": "أضف هدفًا واحدًا على الأقل بتفاصيله",
   "ws26.guidance_case_model.661": "الهدف {p0}: أكمل الإجراء والمسؤول والموعد ومؤشر التحقق",
-  "ws26.guidance_case_model.662": "سجّل نتيجة ��لحالة وسبب الإغلاق",
+  "ws26.guidance_case_model.662": "سجّل نتيجة الحالة وسبب الإغلاق",
   "ws26.guidance_case_model.663": "منفّذة",
   "ws26.guidance_case_model.664": "لم يحضر",
   "ws26.guidance_case_model.665": "أُلغيت",

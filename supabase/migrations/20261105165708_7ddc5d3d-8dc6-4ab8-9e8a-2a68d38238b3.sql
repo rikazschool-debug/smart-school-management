@@ -164,7 +164,7 @@ begin
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id where r.org_id=_org and r.status='approved' and l.status='included'
         and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t) group by 1,2) z;
   when 'R24' then
-    cols := '["الموظف","الرقم","الحالة","الإجمالي","الاستقطا��ات","الصافي","استثناء/سبب"]';
+    cols := '["الموظف","الرقم","الحالة","الإجمالي","الاستقطاعات","الصافي","استثناء/سبب"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,e.employee_no,l.status,l.gross,l.deductions,l.net,coalesce(l.exclude_reason,l.exception::text)) order by e.full_name),'[]'),
       jsonb_build_object('gross',coalesce(sum(l.gross) filter (where l.status='included'),0),'deductions',coalesce(sum(l.deductions) filter (where l.status='included'),0),'net',coalesce(sum(l.net) filter (where l.status='included'),0),
         'run_status',max(r.status),'version',max(r.version),'payment',max(coalesce(r.payment_status,'pending_link')),'excluded',count(*) filter (where l.status<>'included'))

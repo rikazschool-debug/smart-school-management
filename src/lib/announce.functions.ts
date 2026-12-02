@@ -73,7 +73,7 @@ export const speakArabic = createServerFn({ method: "POST" })
         res.status === 402
           ? "نفد رصيد خدمة الصوت"
           : res.status === 429
-            ? "ضغط على خدمة الصوت، حاول بعد قليل"
+            ? "ضغط على ��دمة الصوت، حاول بعد قليل"
             : `تعذّر توليد الصوت (${res.status}) ${msg.slice(0, 120)}`,
       );
     }

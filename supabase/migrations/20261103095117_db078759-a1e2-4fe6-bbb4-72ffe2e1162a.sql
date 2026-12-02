@@ -56,7 +56,7 @@ insert into public.perm_roles(key,name,description) values
  ('fin_reviewer','مراجع مالي','مراجعة المصروفات وإعادتها للاستكمال'),
  ('fin_approver','معتمد مالي','القرار ضمن نطاقه وحدوده المالية'),
  ('fin_disburser','منفذ صرف','تسجيل الصرف وإثباته'),
- ('accountant','محا��ب','عرض وتصدير المشتريات والعهد');
+ ('accountant','محاسب','عرض وتصدير المشتريات والعهد');
 insert into public.perm_role_grants(role_id,section,action,scope)
 select r.id,'procurement',g.a,g.s from public.perm_roles r join (values
  ('procurement_officer','view','own'),('procurement_officer','create','own'),('procurement_officer','edit','own'),('procurement_officer','cancel','own'),
@@ -156,7 +156,7 @@ language plpgsql security definer set search_path=public as $$
 declare prev jsonb;
 begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
-  if _user = auth.uid() then raise exception 'لا يمكن تعديل صلاحياتك بنفسك'; end if;
+  if _user = auth.uid() then raise exception 'لا يمكن تعديل صل��حياتك بنفسك'; end if;
   if _assign then
     if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح أدوارًا إدارية'; end if;
     if not exists(select 1 from perm_roles where id=_role and archived_at is null and (org_id is null or org_id=_org)) then raise exception 'الدور غير متاح'; end if;

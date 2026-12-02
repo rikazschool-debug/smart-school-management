@@ -450,7 +450,7 @@ declare sch uuid; ok boolean := false; pol record; fid uuid := gen_random_uuid()
   else raise exception 'نوع غير مدعوم'; end if;
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(sch);
-  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
+  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع ا��ملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := sch || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by) values (fid, sch, p, left(_name,200), _mime, _size, 'admin', _id, _entity, auth.uid());

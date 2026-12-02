@@ -134,7 +134,7 @@ describe("validation rules (import and single add)", () => {
   });
   it("teacher needs a valid mobile; same mobile twice is rejected", () => {
     const r = validate("teachers", [raw({ full_name: "م1", phone: "0501111111" }), raw({ full_name: "م2", phone: "501111111" }), raw({ full_name: "م3" })], empty);
-    expect(r[0]!.errors).toEqual([]); expect(r[1]!.errors.join()).toMatch(/مك��ر/); expect(r[2]!.errors.join()).toMatch(/الجوال مطلوب/);
+    expect(r[0]!.errors).toEqual([]); expect(r[1]!.errors.join()).toMatch(/مكرر/); expect(r[2]!.errors.join()).toMatch(/الجوال مطلوب/);
   });
 });
 

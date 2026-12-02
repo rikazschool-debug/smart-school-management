@@ -60,7 +60,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
   insert into sv4_needs(org_id,school_id,teacher_id,domain,description,source,source_ref,source_note,priority,priority_reason,expected_outcome,internal_note,created_by)
   values(school_org(sch),sch,tid,trim(_p->>'domain'),trim(_p->>'description'),src,ref,nullif(trim(_p->>'source_note'),''),_p->>'priority',trim(_p->>'priority_reason'),trim(_p->>'expected_outcome'),case when self and not private._sv4_work(sch,tid) then null else nullif(trim(_p->>'internal_note'),'') end,auth.uid()) returning id into nid;
   perform private._sv_ev(school_org(sch),sch,'sv4_need',nid,'create',jsonb_build_object('source',src)); return nid; end if;
- if n.created_by<>auth.uid() or n.status<>'proposed' then raise exception 'يعدّل الاحتياج صاحبه قبل مراجعته ��قط'; end if;
+ if n.created_by<>auth.uid() or n.status<>'proposed' then raise exception 'يعدّل الاحتياج صاحبه قبل مراجعته فقط'; end if;
  if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
  update sv4_needs set domain=trim(_p->>'domain'),description=trim(_p->>'description'),source=src,source_ref=ref,source_note=nullif(trim(_p->>'source_note'),''),priority=_p->>'priority',priority_reason=trim(_p->>'priority_reason'),expected_outcome=trim(_p->>'expected_outcome'),internal_note=case when private._sv4_work(sch,tid) then nullif(trim(_p->>'internal_note'),'') else internal_note end,rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(n.org_id,sch,'sv4_need',_id,'save',null); return _id; end $$;
@@ -194,7 +194,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  if not private._sv4_prog_manage(sch) then raise exception 'إدارة البرامج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'objectives','')))<5 or length(trim(coalesce(_p->>'trainer_name','')))<2 or md not in ('in_person','virtual','hybrid') then raise exception 'أكمل العنوان والأهداف والمدرب ووسيلة الانعقاد'; end if;
  if md in ('in_person','hybrid') and length(trim(coalesce(_p->>'location','')))<2 then raise exception 'حدد مكان الانعقاد'; end if;
- if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط الاجتماع يجب أن يكون رابط https صالحًا'; end if;
+ if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط الاجتماع يجب أن ��كون رابط https صالحًا'; end if;
  select coalesce(array_agg(value::uuid),'{}') into needs from jsonb_array_elements_text(coalesce(_p->'need_ids','[]'));
  foreach x in array needs loop if not exists(select 1 from sv4_needs where id=x and school_id=sch and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد في الفرع'; end if; end loop;
  if _id is null then insert into sv4_programs(org_id,school_id,title,objectives,need_ids,audience,trainer_name,mode,location,meeting_url,created_by) values(school_org(sch),sch,trim(_p->>'title'),trim(_p->>'objectives'),needs,coalesce(trim(_p->>'audience'),''),trim(_p->>'trainer_name'),md,nullif(trim(_p->>'location'),''),u,auth.uid()) returning id into nid;

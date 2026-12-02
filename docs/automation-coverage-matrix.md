@@ -208,7 +208,7 @@
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_doc_alerts_tick |
 | تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات يُشعر المدير |
 | إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
-| تغي��ر حالة طلب صيانة (`mt.request.status`) | قائم |
+| تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
 | قرب موعد الاستحقاق (`fin.due.soon`) | sf_due_tick (08:30) يذكّر الأسر |

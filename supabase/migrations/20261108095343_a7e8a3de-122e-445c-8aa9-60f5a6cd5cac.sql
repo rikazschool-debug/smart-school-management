@@ -735,7 +735,7 @@ declare i evt_items; f evt_forms; fv jsonb; chk jsonb; b jsonb; a evt_applicatio
   b := chk->'bind';
   nm := case when _student is not null then (select full_name from students where id=_student) else b->>'name' end;
   if nm is null then raise exception 'اسم المشارك مطلوب'; end if;
-  if _cat = 'external' and b->>'phone' is null then raise exception 'رق�� الجوال مطلوب'; end if;
+  if _cat = 'external' and b->>'phone' is null then raise exception 'رقم الجوال مطلوب'; end if;
   code := encode(extensions.gen_random_bytes(24), 'hex');
   loop
     v_ref := 'EV-' || to_char(now() at time zone 'Asia/Riyadh', 'YYMM') || '-' || upper(encode(extensions.gen_random_bytes(3), 'hex'));
