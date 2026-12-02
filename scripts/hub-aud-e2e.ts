@@ -64,7 +64,7 @@ try {
   check("7 stored audience materializes 5 members", (sa.data as any)?.count === 5 && ((await admin.from("adm_meeting_members").select("user_id").eq("meeting_id", M)).data?.length === 5), [s1.error, sa.error]);
   // list changes after the preview: a new guardian joins branch B
   const late = await user("late"); await mem(late, B, "guardian");
-  const GL = await gd(B, late.id, "متأخ��"); await admin.from("student_guardians").insert({ school_id: B, student_id: b2, guardian_id: GL, verified: true, relationship: "أم" });
+  const GL = await gd(B, late.id, "متأخر"); await admin.from("student_guardians").insert({ school_id: B, student_id: b2, guardian_id: GL, verified: true, relationship: "أم" });
   const sd0 = await owner.c.rpc("adm_meeting_send", { _id: M, _rev: (s1.data as any)?.rev });
   check("8 send refused when the list changed since the preview", !!sd0.error && /تغيّرت/.test(sd0.error.message), sd0.error);
   await owner.c.rpc("adm_meeting_set_audience", { _id: M, _rev: (s1.data as any)?.rev, _t: { mode: "all", schools: [A, B], categories: ["guardian", "teacher"] } });

@@ -28,7 +28,7 @@ async def main():
             await o.get_by_role("button", name="إرفاق ملف").click()
         await (await fc.value).set_files("/tmp/browser/bc/agenda.pdf"); await o.wait_for_timeout(4000)
         check("2a attachment uploaded on the draft", await o.get_by_label("تنزيل agenda.pdf").count() == 1)
-        await o.get_by_role("button", name="معاينة المستل��ين").click(); await o.wait_for_timeout(2500)
+        await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(2500)
         check("2 preview: 1 unique guardian (two children)", await o.get_by_text("1 مستلم فريد").count() == 1 and await o.get_by_text("منى ولية أمر — ولي أمر").count() == 1)
         await o.screenshot(path=SH + "1_preview.png")
         await o.get_by_role("button", name="إرسال", exact=True).click(); await o.wait_for_timeout(1200)

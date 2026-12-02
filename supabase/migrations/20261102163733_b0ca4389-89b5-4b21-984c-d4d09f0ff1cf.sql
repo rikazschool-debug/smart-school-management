@@ -266,7 +266,7 @@ declare m adm_meetings; p uuid; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'إرسال الدعوة لمنظم الاجتماع فقط'; end if;
   if m.status = 'scheduled' and m.rev = coalesce(_rev,-1) + 1 then return m.rev; end if;
-  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى�� أعد التحميل'; end if;
+  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status <> 'draft' then raise exception 'أُرسلت الدعوة مسبقًا'; end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', rev=rev + 1, updated_at=now() where id=_id;
@@ -381,7 +381,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   did := gen_random_uuid();
   insert into adm_tasks(school_id, department_id, title, description, assignee, assigner, due_date, priority, decision_id)
     values (m.school_id, m.department_id, left('قرار: ' || body, 200),
-      body || E'\n\nمرجع القرار: ' || case when m.privacy='restricted' then 'اجتماع مقيد' else 'اجتماع «' || m.title || '» بتاريخ ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD') end,
+      body || E'\n\nمرجع القرا��: ' || case when m.privacy='restricted' then 'اجتماع مقيد' else 'اجتماع «' || m.title || '» بتاريخ ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD') end,
       who, auth.uid(), due, coalesce(_d->>'priority','normal'), did) returning id into tid;
   insert into adm_decisions(id, school_id, meeting_id, minutes_id, body, assignee, due_date, priority, task_id, client_id)
     values (did, m.school_id, _meeting, mid, body, who, due, coalesce(_d->>'priority','normal'), tid, _client);

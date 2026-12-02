@@ -33,7 +33,7 @@ async def fail(pg, tag):
 async def finance(b):
     fx = json.load(open("/tmp/browser/sfprev/fixture.json")); U = fx["users"]
     E = {"k1": "1,000.00", "k2": "500.00", "family": "1,500.00", "school": "2,500.00"} if MODE == "before" else {"k1": "600.00", "k2": "500.00", "family": "1,100.00", "school": "2,100.00"}
-    K1, K2 = "سلطان ��اصر العتيبي", "ريم ناصر العتيبي"
+    K1, K2 = "سلطان ناصر العتيبي", "ريم ناصر العتيبي"
     # ---- guardian
     c, g = await login(b, U["guardian"]["email"], fx["pw"])
     try:

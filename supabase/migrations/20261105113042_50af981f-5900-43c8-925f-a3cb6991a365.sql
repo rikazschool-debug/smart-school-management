@@ -133,7 +133,7 @@ declare emp uuid := nullif(_p->>'employee_id','')::uuid; it hr_pay_items; am num
 begin
   select * into e from hr_employees where id=emp and org_id=_org;
   if e.id is null then raise exception 'الموظف غير موجود'; end if;
-  if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح بإعداد القرارات لهذا الموظف'; end if;
+  if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح ��إعداد القرارات لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مالي لنفسك'; end if;
   if cat not in ('general','bonus','penalty','promotion','comp_change','overtime','settlement') then raise exception 'نوع القرار غير معروف'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;

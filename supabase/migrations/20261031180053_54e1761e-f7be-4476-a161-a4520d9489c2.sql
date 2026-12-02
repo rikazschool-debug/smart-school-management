@@ -273,7 +273,7 @@ create or replace function public.create_organization(_org_name text, _school_na
 declare oid uuid; sid uuid;
 begin
   if auth.uid() is null then raise exception 'يجب تسجيل الدخول'; end if;
-  if coalesce(trim(_org_name),'')='' or coalesce(trim(_school_name),'')='' then raise exception 'اسم المؤسسة والمدرسة مطلوبان'; end if;
+  if coalesce(trim(_org_name),'')='' or coalesce(trim(_school_name),'')='' then raise exception 'اسم المؤسسة والمدرسة مط��وبان'; end if;
   insert into organizations(name, created_by) values (trim(_org_name), auth.uid()) returning id into oid;
   insert into memberships(user_id, org_id, role) values (auth.uid(), oid, 'org_owner');
   insert into schools(org_id, name) values (oid, trim(_school_name)) returning id into sid;

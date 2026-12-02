@@ -37,7 +37,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
         'actions',jsonb_build_array('view','view_branch','create','edit','contact','assign','transfer','decide','export','link','students','settings'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الطلبات المسندة إليه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل الب��انات وتحديث الحالة',
+        'labels',jsonb_build_object('view','عرض الطلبات المسندة إليه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل البيانات وتحديث الحالة',
           'contact','تسجيل التواصل والملاحظات والمتابعة','assign','الإسناد وإعادة الإسناد','transfer','التحويل بين الفروع','decide','قرار القبول أو عدم القبول',
           'export','تصدير الطلبات','link','ربط الطلب بسجل طالب','students','عرض الطلاب الحاليين (قراءة)','settings','إعدادات القبول والربط'),'sensitive',true),
       jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
@@ -389,7 +389,7 @@ begin
       (select jsonb_build_object('student_name',x.student_name,'guardian_name',x.guardian_name,'guardian_phone',x.guardian_phone,'email',x.email,'stage',x.stage,'grade',x.grade,'year_label',x.year_label) from ad_applications x where x.id=_id),_key);
   elsif _action='link' then
     t := nullif(_p->>'student','')::uuid;
-    if t is null or not exists(select 1 from students where id=t and school_id=a.school_id) then raise exception 'اختر طال��ًا من سجلات الفرع نفسه'; end if;
+    if t is null or not exists(select 1 from students where id=t and school_id=a.school_id) then raise exception 'اختر طالبًا من سجلات الفرع نفسه'; end if;
     if a.student_id is not null and reason is null then raise exception 'تصحيح الربط يحتاج سببًا'; end if;
     update ad_applications set student_id=t, linked_by=me, linked_at=now() where id=_id;
     perform _ad_ev(_id,'link',reason,jsonb_build_object('student',(select full_name from students where id=a.student_id)),jsonb_build_object('student',(select full_name from students where id=t)),_key);

@@ -18,7 +18,7 @@ if (process.argv[2] === "teardown") {
 }
 const run = Date.now(), pw = "Test-" + crypto.randomUUID();
 const users: Record<string, { id: string; email: string; c: any }> = {};
-const names: Record<string, string> = { owner: "مالكة الموقع", mgr: "مسؤولة العهد", emp: "موظفة الحضور", pr: "م��يرة الفرع" };
+const names: Record<string, string> = { owner: "مالكة الموقع", mgr: "مسؤولة العهد", emp: "موظفة الحضور", pr: "مديرة الفرع" };
 for (const t of Object.keys(names)) {
   const email = `hlab-${t}-${run}@rikaz.test`;
   await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: names[t] } });

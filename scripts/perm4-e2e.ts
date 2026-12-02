@@ -126,7 +126,7 @@ try {
   // 12 multi-role user does not get scope across organizations
   await owner.c.rpc("invite_member", { _email: multi.email, _school: A, _role: "principal" }); await owner2.c.rpc("invite_member", { _email: multi.email, _school: X, _role: "teacher" });
   await multi.c.rpc("accept_my_invitations");
-  const mx1 = await multi.c.rpc("create_group", grp(org2, X, "��بر مؤسسة"));
+  const mx1 = await multi.c.rpc("create_group", grp(org2, X, "عبر مؤسسة"));
   const mx2 = await multi.c.rpc("invite_member", { _email: late.email, _school: X, _role: "teacher" });
   const mxS = (await multi.c.from("teachers").select("id, school_id")).data ?? [];
   check("12 principal in org A is only a teacher in org B (no group, no invites, no staff list there)", !!mx1.error && !!mx2.error && mxS.every((t) => t.school_id !== X), [mx1.data, mx2.data, mxS]);

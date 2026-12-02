@@ -147,7 +147,7 @@ create function public.sv3_visit_act(_id uuid,_rev int,_action text,_text text d
  if _action='cancel' then if v.state<>'scheduled' or length(trim(coalesce(_text,'')))<3 then raise exception 'إلغاء الزيارة المجدولة يحتاج سببًا'; end if;
  update sv_scheduled_visits set state='cancelled',reason=_text,rev=rev+1,updated_at=now() where id=_id;
  elsif _action='execute' then if v.state<>'scheduled' then raise exception 'تُنفّذ الزيارة المجدولة فقط'; end if;
- rid:=private._sv3_new_record(v.school_id,'support_visit',v.teacher_id,jsonb_build_object('scheduled_at',v.starts_at,'actual_at',now(),'lesson',v.purpose,'visit_kind','��جدولة'));
+ rid:=private._sv3_new_record(v.school_id,'support_visit',v.teacher_id,jsonb_build_object('scheduled_at',v.starts_at,'actual_at',now(),'lesson',v.purpose,'visit_kind','مجدولة'));
  update sv_scheduled_visits set state='executed',actual_at=now(),record_id=rid,rev=rev+1,updated_at=now() where id=_id;
  else raise exception 'إجراء غير صالح'; end if;
  perform private._sv_ev(v.org_id,v.school_id,'scheduled_visit',v.id,_action,jsonb_build_object('reason',_text,'record_id',rid)); return rid; end $$;

@@ -128,7 +128,7 @@ begin
   rid := _hr_employee_create_login_v1_ops(_org,_uid, case when central then _p || '{"central":"true"}'::jsonb else _p end,_reason);
   perform set_config('rikaz.hr_central','',true);
   perform perm_assign(_org, _uid, tpl, true, case when central then null else array[sch] end, null,
-    coalesce(_reason, case when central then 'إضافة موظف في الإدارة المركزية من الموارد البشرية' else 'إضافة موظف تشغيل من الموارد البشرية' end));
+    coalesce(_reason, case when central then 'إضافة موظف في الإ��ارة المركزية من الموارد البشرية' else 'إضافة موظف تشغيل من الموارد البشرية' end));
   return rid;
 end $$;
 grant execute on function public.hr_employee_create_login(uuid,uuid,text,jsonb,text) to authenticated, service_role;
