@@ -252,7 +252,7 @@ begin
     perform _hr_log(_org,'employee',e.id,'create',null,_hr_emp_json(e,false),_reason);
     perform _hr_log(_org,'assignment',new_id,'create',null,_hr_assign_json(e.id,false),null);
     if e.user_id is not null then
-      perform _notify(e.user_id, sch, 'hr', 'أُنشئ ملفك الوظيفي', 'يمكنك الاطلاع على بياناتك الوظيفية وتعييناتك.', '/app/my-employment', 'hr-file:'||e.id);
+      perform _notify(e.user_id, sch, 'hr', 'أُنشئ ملفك الوظي��ي', 'يمكنك الاطلاع على بياناتك الوظيفية وتعييناتك.', '/app/my-employment', 'hr-file:'||e.id);
     end if;
     return e.id;
   end if;
@@ -260,7 +260,7 @@ begin
   select * into e from hr_employees where id=_id and org_id=_org for update;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   if not _hr_emp_ok(e.id,'edit') then raise exception 'غير مصرح بتعديل هذا الملف'; end if;
-  if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملف�� الوظيفي بنفسه'; end if;
+  if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');
   if not sens and (nid is distinct from e.national_id and _p ? 'national_id' or (_p ? 'birth_date' and nullif(_p->>'birth_date','')::date is distinct from e.birth_date)
        or (_p ? 'nationality' and nullif(_p->>'nationality','') is distinct from e.nationality)) then raise exception 'تعديل البيانات الحساسة يحتاج صلاحية مستقلة'; end if;

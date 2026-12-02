@@ -203,7 +203,7 @@ begin
   if length(btrim(coalesce(_p->>'full_name',''))) < 3 then raise exception 'اكتب اسم المرشح'; end if;
   if nidv is not null and not _hr_rc_ok(v.school_id,'sensitive') then raise exception 'إدخال الهوية يحتاج صلاحية البيانات الحساسة للمرشحين'; end if;
   if nidv is not null and nidv !~ '^[0-9]{6,15}$' then raise exception 'رقم الهوية أرقام فقط'; end if;
-  if (nullif(_p->>'email','') is not null or nullif(_p->>'phone','') is not null) and not _hr_rc_ok(v.school_id,'sensitive') then raise exception 'بيانات التواصل تحتاج صلاحية البيانات الحساسة للمرشحين'; end if;
+  if (nullif(_p->>'email','') is not null or nullif(_p->>'phone','') is not null) and not _hr_rc_ok(v.school_id,'sensitive') then raise exception 'ب��انات التواصل تحتاج صلاحية البيانات الحساسة للمرشحين'; end if;
   insert into hr_rc_candidates(org_id,vacancy_id,full_name,email,phone,national_id,education,experience,languages,notes,created_by)
   values(v.org_id,_vac,btrim(_p->>'full_name'),nullif(lower(btrim(coalesce(_p->>'email',''))),''),nullif(btrim(coalesce(_p->>'phone','')),''),nidv,
     nullif(btrim(coalesce(_p->>'education','')),''),nullif(btrim(coalesce(_p->>'experience','')),''),nullif(btrim(coalesce(_p->>'languages','')),''),nullif(btrim(coalesce(_p->>'notes','')),''),auth.uid()) returning id into nid;
@@ -218,7 +218,7 @@ begin
   select * into c from hr_rc_candidates where id=_id for update; select * into v from hr_rc_vacancies where id=c.vacancy_id;
   if c.id is null or not _hr_rc_ok(v.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if c.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
-  if c.stage in ('converted','rejected','withdrawn') then raise exception 'المرشح في ��الة نهائية'; end if;
+  if c.stage in ('converted','rejected','withdrawn') then raise exception 'المرشح في حالة نهائية'; end if;
   if _stage not in ('screening','shortlisted','interview','rejected','withdrawn') then raise exception 'المرحلة تُحدد من الفرز أو المقابلة؛ العرض والقبول عبر العرض'; end if;
   if _stage in ('rejected','withdrawn') and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب السبب'; end if;
   if c.stage in ('offer','accepted') and _stage not in ('rejected','withdrawn') then raise exception 'المرشح لديه عرض؛ لا يعود لمرحلة سابقة'; end if;

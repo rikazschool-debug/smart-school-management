@@ -235,7 +235,7 @@ try {
   const TK = "ds.admin_tasks";
   await ins("adm_tasks", { school_id: S1, title: "تكليف متأخر", assignee: pr.id, assigner: owner.id, due_date: day(-2), start_date: day(-5) });
   await ins("adm_tasks", { school_id: S1, title: "تكليف قادم", assignee: pr.id, assigner: owner.id, due_date: day(3), start_date: day(-1) });
-  await ins("adm_tasks", { school_id: S1, title: "تكليف منجز", assignee: pr.id, assigner: owner.id, due_date: day(-3), start_date: day(-6), status: "done" });
+  await ins("adm_tasks", { school_id: S1, title: "ت��ليف منجز", assignee: pr.id, assigner: owner.id, due_date: day(-3), start_date: day(-6), status: "done" });
   const k1: any = must(await q(owner.c, { _event: TK, _where: { all: [{ var: "open", op: "eq", value: true }, { var: "days_overdue", op: "gt", value: 0 }] } }), "tk");
   check("late unfinished tasks: 1, with assigner/assignee names", k1.matched === 1 && k1.items[0].fields.assignee === pr.id && !!k1.items[0].fields.assignee_name, k1.items);
   const prName = String((must(await admin.from("profiles").select("full_name").eq("id", pr.id).single(), "prof") as any)?.full_name ?? "");

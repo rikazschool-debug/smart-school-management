@@ -131,7 +131,7 @@ async function main() {
   const goal = { actions: "جلسة فردية أسبوعية", owner: "الموجّه", due: "2026-12-15", indicator: "حضور منتظم 4 أسابيع" };
   check("goal missing indicator refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, assessment: "تقدير: ظرف نقل مؤقت", goal_details: [{ ...goal, indicator: "" }] } }) })).error);
   check("report without source/date refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { status: "draft", plan: { ...k.plan, reports: [{ source: "", date: "" }] } }) })).error);
-  const full = { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, facts: "تأخر 4 مرات", statements: "الطالب: النقل يتأخر", assessment: "تقدير: ظرف نقل مؤقت", track: "school", reports: [{ source: "مستشفى (اصطناعي)", date: "2026-11-01", recommendations: "متابعة" }], goal_details: [goal] } };
+  const full = { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, facts: "تأخر 4 مرات", statements: "الطالب: النقل ي��أخر", assessment: "تقدير: ظرف نقل مؤقت", track: "school", reports: [{ source: "مستشفى (اصطناعي)", date: "2026-11-01", recommendations: "متابعة" }], goal_details: [goal] } };
   check("complete case is approved (open)", !(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, full) })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k2") as any;
   check("facts, statements and assessment stored separately", k.status === "open" && k.plan.facts && k.plan.statements && k.plan.assessment, k.plan);

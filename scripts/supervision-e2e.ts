@@ -208,7 +208,7 @@ async function main() {
   const minPr = await pr.c.rpc("sv_rec_act", { _id: mins, _rev: 2, _action: "approve", _text: null }); check("editor cannot approve own minutes", err(minPr), minPr.error);
   check("owner approves group minutes", !(await owner.c.rpc("sv_rec_act", { _id: mins, _rev: 2, _action: "approve", _text: null })).error);
   // teacher request for PD need (no visit prerequisite)
-  const need = await t1.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "pd_need", teacher_id: te1.id, data: { source: "طلب المعلم", source_ref: "طلب مباشر", need: "التقويم البنائي" } } }); check("teacher files own PD need without a visit", !need.error, need.error);
+  const need = await t1.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "pd_need", teacher_id: te1.id, data: { source: "طلب المعلم", source_ref: "طلب مباشر", need: "الت��ويم البنائي" } } }); check("teacher files own PD need without a visit", !need.error, need.error);
   const needOther = await t1.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "pd_need", teacher_id: te2.id, data: {} } }); check("teacher cannot file need for a colleague", err(needOther), needOther.error);
   const embedded = await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "teacher_ack", data: {} } }); check("embedded ack form has no standalone record", err(embedded, /من داخل/), embedded.error);
 

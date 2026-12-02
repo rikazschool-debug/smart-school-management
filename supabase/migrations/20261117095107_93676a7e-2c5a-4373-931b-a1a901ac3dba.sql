@@ -115,7 +115,7 @@ declare p sv5_portfolio; sch uuid; t uuid; src jsonb; per jsonb; ttl text:=btrim
 create or replace function private.sv5_pf_withdraw(_id uuid, _rev int) returns void language plpgsql security definer set search_path=public as $$
 declare p sv5_portfolio; begin select * into p from sv5_portfolio where id=_id for update;
  if p.id is null or not private._sv5_pf_read(p) or not private._sv_is_teacher(p.teacher_id) then raise exception 'يسحب العنصر المعلم صاحب الملف فقط'; end if;
- if p.status not in ('proposed','returned') then raise exception 'ا��عنصر المتحقق منه لا يُسحب'; end if;
+ if p.status not in ('proposed','returned') then raise exception 'العنصر المتحقق منه لا يُسحب'; end if;
  if p.rev<>_rev then raise exception 'تغيّر العنصر بعد فتحه؛ حدّث الصفحة'; end if;
  update sv5_portfolio set status='withdrawn',rev=rev+1 where id=_id; perform private._sv5_pf_log(_id,'withdraw',null); end $$;
 

@@ -27,7 +27,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   if is_org_owner(org) then r := 'org_owner';
   elsif has_school_role(_school, array['principal']::app_role[]) then r := 'principal';
   else raise exception 'إنشاء التذاكر الموجّهة لمالك المجموعة ومدير المدرسة'; end if;
-  if coalesce(_priority,'') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
+  if coalesce(_priority,'') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صا��حة'; end if;
   if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عنوانًا واضحًا'; end if;
   if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;
   if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير صالح'; end if;

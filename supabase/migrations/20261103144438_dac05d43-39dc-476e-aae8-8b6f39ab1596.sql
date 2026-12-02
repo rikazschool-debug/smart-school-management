@@ -29,7 +29,7 @@ create or replace function public._perm_area(_section text) returns text languag
 create or replace function public.perm_catalog() returns jsonb language sql immutable set search_path=public as $$
   select jsonb_build_object(
     'areas', jsonb_build_array(
-      jsonb_build_object('key','school_admin','label','إدارة ��لمدارس'),
+      jsonb_build_object('key','school_admin','label','إدارة المدارس'),
       jsonb_build_object('key','finance','label','المالية والمحاسبة'),
       jsonb_build_object('key','hr','label','الموارد البشرية','soon',true)),
     'sections', jsonb_build_array(

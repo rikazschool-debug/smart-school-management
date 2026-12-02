@@ -38,7 +38,7 @@ try {
   const stage = await ins("stages", { name: "ثانوي" }); const grade = await ins("grades", { name: "أول", stage_id: stage.id });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const sec2 = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, capacity: 30 });
-  const sA = await ins("subjects", { name: "ري��ضيات" }), sB = await ins("subjects", { name: "علوم" });
+  const sA = await ins("subjects", { name: "رياضيات" }), sB = await ins("subjects", { name: "علوم" });
   const cA = await ins("courses", { year_id: year.id, subject_id: sA.id, section_id: sec.id }), cB = await ins("courses", { year_id: year.id, subject_id: sB.id, section_id: sec.id });
   const cC = await ins("courses", { year_id: year.id, subject_id: sA.id, section_id: sec2.id });
   const te1 = await ins("teachers", { full_name: "معلم متعدد المواد", user_id: t1.id }), te2 = await ins("teachers", { full_name: "معلم الشعبة ب", user_id: t2.id });
