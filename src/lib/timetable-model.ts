@@ -96,7 +96,7 @@ export function verify(input: TTInput, slots: TTSlot[]): string[] {
   const by = <K,>(f: (s: TTSlot) => K) => { const r = new Map<K, number>(); for (const s of slots) r.set(f(s), (r.get(f(s)) ?? 0) + 1); return r; };
   for (const [cid, n] of by((s) => s.course_id)) { const c = m.course.get(cid); if (c && n > c.weekly) out.push(`${c.subject} — ${c.section}: ${n} حصة أكثر من المطلوب ${c.weekly}`); }
   for (const [k, n] of by((s) => `${s.course_id}|${s.day}`)) { const [cid, d] = k.split("|"); const c = m.course.get(cid!); if (c?.daily_max != null && n > c.daily_max) out.push(`${c.subject} — ${c.section}: ${n} حصة يوم ${DAYS_AR[Number(d)]} (الحد ${c.daily_max})`); }
-  for (const [tid, n] of by((s) => s.teacher_id)) { const t = m.teacher.get(tid); if (t?.weekly_max != null && n > t.weekly_max) out.push(`${t.name}: ${n} ح��ة تتجاوز النصاب ${t.weekly_max}`); }
+  for (const [tid, n] of by((s) => s.teacher_id)) { const t = m.teacher.get(tid); if (t?.weekly_max != null && n > t.weekly_max) out.push(`${t.name}: ${n} حصة تتجاوز النصاب ${t.weekly_max}`); }
   for (const [k, n] of by((s) => `${s.teacher_id}|${s.day}`)) { const [tid, d] = k.split("|"); const t = m.teacher.get(tid!); if (t?.daily_max != null && n > t.daily_max) out.push(`${t.name}: ${n} حصة يوم ${DAYS_AR[Number(d)]} (الحد ${t.daily_max})`); }
   return [...new Set(out)];
 }

@@ -115,7 +115,7 @@ async function main() {
   check("activity mark", !(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: true, _note: "" })).error);
   check("duplicate mark refused", !!(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: true, _note: "" })).error);
   check("undo without reason refused", !!(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: false, _note: "" })).error);
-  check("undo with reason recorded", !(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: false, _note: "لم تكتم�� الأنشطة" })).error);
+  check("undo with reason recorded", !(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: false, _note: "لم تكتمل الأنشطة" })).error);
   check("mastery mark", !(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "mastery", _done: true, _note: "" })).error);
   c2 = must(await t1.c.rpc("edu_detail", { _id: p2 }), "c2b") as any;
   const last = (m: string) => c2.followups.filter((f: any) => f.mark === m).at(-1);

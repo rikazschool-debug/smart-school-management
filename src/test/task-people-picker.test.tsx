@@ -49,7 +49,7 @@ it("visit host picker filters by academic stage and job title, without functiona
   rpc.mockImplementation(async (_method, args) => ({ data: args._facets ? facets : [], error: null }));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const ui = render(<QueryClientProvider client={client}><PeoplePicker purpose="visit_host" label="المسؤول" school="branch" single compact value={[]} onChange={vi.fn()} /></QueryClientProvider>);
-  const group = within(ui.getByRole("group", { name: "المسؤول" }));
+  const group = within(ui.getByRole("group", { name: "ا��مس��ول" }));
   await group.findByRole("option", { name: "الابتدائية" });
   expect(group.queryByRole("combobox", { name: "القسم التعليمي" })).toBeNull();
   fireEvent.change(group.getByRole("combobox", { name: "المرحلة التعليمية" }), { target: { value: "primary" } });

@@ -8,7 +8,7 @@ begin
   if e.status not in ('submitted','in_review') then raise exception 'يُعدّل المراجع الفاتورة المرسلة للمراجعة فقط'; end if;
   if e.custody_id is not null then select * into c from pc_custodies where id=e.custody_id for update; end if;
   holder := coalesce(c.holder_id, e.created_by);
-  if me in (e.created_by, holder) then raise exception 'لا تعدّل مصروفك بصفة مراجع'; end if;
+  if me in (e.created_by, holder) then raise exception 'لا تع��ّل مصروفك بصفة مراجع'; end if;
   if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'سبب التعديل مطلوب'; end if;
   if _p ? 'supplier' and length(btrim(coalesce(_p->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;

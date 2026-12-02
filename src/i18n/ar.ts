@@ -67,7 +67,7 @@ export const ar: Dict = {
   "auth.tabStudent": "الطالب",
   "auth.tabGuardian": "ولي الأمر",
   "auth.tabStaff": "الإدارة والموظفون",
-  "auth.titleStudent": "ال��خول إلى حساب الطالب",
+  "auth.titleStudent": "الدخول إلى حساب الطالب",
   "auth.titleGuardian": "الدخول إلى حساب ولي الأمر",
   "auth.titleStaff": "الدخول إلى حساب الإدارة والموظفين",
   "auth.descStudent": "برقم الهوية أو الإقامة ورقم الطالب في C‑Smart",

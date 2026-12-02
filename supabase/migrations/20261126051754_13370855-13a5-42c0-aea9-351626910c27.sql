@@ -61,7 +61,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('hr.attendance.absent','غياب أو تأخر موظف',array['hr_officer','principal'],'hr_attendance','school','hr_att_days','trigger','عند إقفال اليوم','restricted','employee+day',null,'registered',null),
  ('hr.leave.requested','تقديم طلب إجازة',array['manager','hr_officer'],'hr_leave','school','hr_leave_requests','trigger','فوري','restricted','request_id','مسار الإجازات يُشعر المدير','registered',null),
  ('hr.leave.decided','اعتماد أو رفض إجازة',array['employee'],'hr_leave','school','hr_leave_moves','trigger','فوري','restricted','request_id+stage','إشعار قائم','registered',null),
- ('edu.homework.published','نشر واجب أو اختبار',array['teacher'],'bt_homework','school','homework','trigger','فوري','normal','homework_id','hw_tick يُشعر الطلاب','registered',null),
+ ('edu.homework.published','نشر واجب أو اختبار',array['teacher'],'bt_homework','school','homework','trigger','فوري','normal','homework_id','hw_tick يُشعر ا��طلاب','registered',null),
  ('edu.homework.missed','عدم تنفيذ واجب',array['teacher','counselor'],'bt_homework','school','homework_targets','scan','بعد الموعد','sensitive','homework+student','hw_tick','registered','لا تنبيه للأسرة في هذه المرحلة'),
  ('edu.results.published','نشر النتائج',array['teacher'],'bt_homework','school','homework_grades','trigger','فوري','sensitive','homework_id',null,'registered',null),
  ('edu.achievement.low','انخفاض مستوى التحصيل',array['teacher','counselor'],'bt_homework','school','homework_grades','scan','أسبوعي','sensitive','student+week',null,'registered','تجميعي'),

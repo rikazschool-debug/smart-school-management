@@ -43,7 +43,7 @@ create or replace function public._perm_catalog_v16() returns jsonb language sql
     jsonb_build_object('key','health','label','الصحة المدرسية — الملف الصحي للطلاب','parent','school_admin',
       'actions',jsonb_build_array('view','record','manage','export'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','عرض الملفات الصحية لطلاب الفرع','record','تسجيل أحداث العيادة (زيارة، إعطاء دواء، إصابة، تحويل…)',
-        'manage','تعديل البطاقة الصحية والأمراض والأدوية','export','تصدير وط��اعة الكشوف الصحية'))))
+        'manage','تعديل البطاقة الصحية والأمراض والأدوية','export','تصدير وطباعة الكشوف الصحية'))))
   from (select _perm_catalog_v15() b offset 0) x $$;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $function$
   select jsonb_set(c, '{sections}', (select jsonb_agg(case when s->>'key'='hr_employees'
@@ -203,7 +203,7 @@ begin
     update health_meds set name=left(trim(_p->>'name'),200), dose=nullif(left(_p->>'dose',120),''), times=tm, at_school=coalesce((_p->>'at_school')::boolean,false),
       start_date=nullif(_p->>'start_date','')::date, end_date=nullif(_p->>'end_date','')::date, instructions=nullif(left(_p->>'instructions',1000),''), updated_at=now()
      where id=i and student_id=_student and active and (ed='staff' or source='guardian');
-    if not found then raise exception 'لا يمكنك تعدي�� هذا السجل'; end if;
+    if not found then raise exception 'لا يمكنك تعديل هذا السجل'; end if;
   end if;
   perform _health_log(s,_student,'med_save',jsonb_build_object('id',i,'by',ed,'p',_p));
   if ed='guardian' then perform _health_notify_staff(_student,'الأدوية'); end if;

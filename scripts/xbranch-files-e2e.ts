@@ -31,7 +31,7 @@ try {
   [A, B].forEach((s) => tr.addSchool(s));
   const join = async (u: { c: any; email: string }, s: string, role: string) => { await owner.c.rpc("invite_member", { _email: u.email, _school: s, _role: role }); await u.c.rpc("accept_my_invitations"); };
   await join(tA, A, "teacher"); await join(tB, B, "teacher"); await join(tA2, A, "teacher");
-  const g = await owner.c.rpc("create_group", { _org: org, _school: null, _title: "لجنة الفروع", _description: null, _group_type: "committee", _membership_mode: "manual",
+  const g = await owner.c.rpc("create_group", { _org: org, _school: null, _title: "لجنة ال��روع", _description: null, _group_type: "committee", _membership_mode: "manual",
     _department: null, _post_policy: "all", _allow_attachments: true, _history_policy: "from_join", _expires_at: null, _year: null, _members: [tA.id, tB.id], _moderators: [] });
   const G = g.data as string;
   const conv = (await admin.from("conversations").select("school_id, allow_attachments").eq("id", G).single()).data;

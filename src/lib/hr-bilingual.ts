@@ -25,7 +25,7 @@ export const hasHint = (key: string) => !NO_HINT.has(key);
 
 const DICT: Record<string, string> = {
   // job titles
-  "معلم": "Teacher", "معلمه": "Teacher", "مدير": "Manager", "مدير المدرسه": "School Principal", "مدير مدرسه": "School Principal", "م��يره": "Manager",
+  "معلم": "Teacher", "معلمه": "Teacher", "مدير": "Manager", "مدير المدرسه": "School Principal", "مدير مدرسه": "School Principal", "مديره": "Manager",
   "وكيل": "Vice Principal", "وكيله": "Vice Principal", "وكيل المدرسه": "Vice Principal", "مرشد طلابي": "Student Counselor", "مرشده طلابيه": "Student Counselor",
   "مرشد": "Counselor", "مشرف": "Supervisor", "مشرفه": "Supervisor", "محاسب": "Accountant", "محاسبه": "Accountant", "سكرتير": "Secretary", "سكرتيره": "Secretary",
   "اداري": "Administrator", "اداريه": "Administrator", "مساعد اداري": "Administrative Assistant", "مساعده اداريه": "Administrative Assistant",

@@ -230,7 +230,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.174": "الإنشاء: {created_at}",
   "ws22.mt.requests.175": "موعد الزيارة:",
   "ws22.mt.requests.176": "الإنجاز المتوقع: {expected_done}",
-  "ws22.mt.requests.177": "الإغلاق: {closed_at}",
+  "ws22.mt.requests.177": "الإ��لاق: {closed_at}",
   "ws22.mt.requests.178": "إعادة الفتح متاحة حتى: {reopen_until}",
   "ws22.mt.requests.179": "نتيجة الفحص قبل إعادة المركبة للخدمة",
   "ws22.mt.requests.180": "سبب تغيير حالة المركبة",

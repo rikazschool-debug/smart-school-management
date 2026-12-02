@@ -189,7 +189,7 @@ declare x jsonb; v text; out jsonb := '{}'; begin
     end if;
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;
     if x->>'type'='date' and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'الحقل «%» يقبل تاريخًا', x->>'label'; end if;
-    if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير مسموحة في «%»', x->>'label'; end if;
+    if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير م��موحة في «%»', x->>'label'; end if;
     out := out || jsonb_build_object(x->>'key', left(v, case when x->>'type'='longtext' then 4000 else 300 end));
   end loop;
   return out;
