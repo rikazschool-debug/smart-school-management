@@ -104,7 +104,7 @@ try {
   check("17 internal per-user resolver not callable by signed-in users", !!pa.error);
 
   // 18 custom title built from a template + extra section, multi-role union
-  const cr = await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "منسق النشاط", _description: "مخصص", _grants: [...tpl("مرشد طلابي").grants, { section: "meetings", action: "organize", scope: "branch" }], _reason: "مسمى مخصص" });
+  const cr = await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "منسق الن��اط", _description: "مخصص", _grants: [...tpl("مرشد طلابي").grants, { section: "meetings", action: "organize", scope: "branch" }], _reason: "مسمى مخصص" });
   await owner.c.rpc("perm_assign", { _org: org, _user: t.id, _role: cr.data, _assign: true, _school_ids: [A], _limit: null, _reason: "إسناد" });
   check("18 custom title: template actions + extra section", !cr.error && (await yes(t.c, "att_counselor", { _school: A })) && (await yes(t.c, "_adm_can_organize", { _school: A })) && !(await yes(t.c, "att_approver", { _school: A })));
   const ef = (await owner.c.rpc("perm_effective", { _org: org, _user: t.id })).data.effective as any[];

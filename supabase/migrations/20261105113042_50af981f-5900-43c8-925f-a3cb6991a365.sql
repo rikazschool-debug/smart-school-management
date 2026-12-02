@@ -66,7 +66,7 @@ begin
     if _topic = 'proration' then
       if coalesce(x->>'method','') not in ('calendar','fixed') then raise exception 'حدد طريقة الاحتساب الجزئي'; end if;
       pr := jsonb_build_object('method',x->>'method');
-      if x->>'method'='fixed' then n := nullif(x->>'divisor','')::numeric; if n is null or n < 1 or n > 31 or n <> trunc(n) then raise exception 'عدد أيام الشهر الثابت بين 1 و31'; end if; pr := pr || jsonb_build_object('divisor',n::int); end if;
+      if x->>'method'='fixed' then n := nullif(x->>'divisor','')::numeric; if n is null or n < 1 or n > 31 or n <> trunc(n) then raise exception 'عدد أيام الشهر الثاب�� بين 1 و31'; end if; pr := pr || jsonb_build_object('divisor',n::int); end if;
     elsif _topic = 'gosi' then
       if coalesce(x->>'base','') not in ('basic','all_monthly') then raise exception 'حدد الأجر الخاضع'; end if;
       if nullif(x->>'employee_rate','') is null or (x->>'employee_rate')::numeric not between 0 and 100 or nullif(x->>'employer_rate','') is null or (x->>'employer_rate')::numeric not between 0 and 100 then raise exception 'النسب بين 0 و100'; end if;

@@ -19,7 +19,7 @@ declare e hr_employees; a hr_employee_addresses; self boolean;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_emp;
-  if not found or not section_enabled(e.org_id,'hr') then raise exception 'غير مصرح'; end if;
+  if not found or not section_enabled(e.org_id,'hr') then raise exception 'غير مصر��'; end if;
   self := e.user_id = auth.uid() and e.self_access and e.status='active';
   if not (self or _hr_emp_ok(_emp,'view')) then raise exception 'غير مصرح'; end if;
   select * into a from hr_employee_addresses where employee_id=_emp;
@@ -376,7 +376,7 @@ begin
   if b.prepared_by = auth.uid() then raise exception 'يعتمد الدفعة شخص غير من أعدّها'; end if;
   -- re-validate on the approver's scope; totals must equal the source before anything is posted
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
-  if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ألغِ الدفعة وأعد إعدادها', c->>'errors'; end if;
+  if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ��لغِ الدفعة وأعد إعدادها', c->>'errors'; end if;
   if (c->>'duplicates')::int > 0 then raise exception 'سُجل % صف من مصدر آخر بعد الإعداد؛ ألغِ الدفعة وأعد إعدادها', c->>'duplicates'; end if;
   if (c->>'total')::numeric <> b.source_total then raise exception 'إجمالي الدفعة (%) لا يطابق إجمالي المصدر (%)', c->>'total', b.source_total; end if;
   if (c->>'ok')::int + b.skipped <> b.source_rows then raise exception 'عدد الصفوف (% جديدة + % مسجلة سابقًا) لا يطابق عدد صفوف المصدر (%)', c->>'ok', b.skipped, b.source_rows; end if;

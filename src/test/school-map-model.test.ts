@@ -39,7 +39,7 @@ describe("school map", () => {
   });
   it("requires the authorized person's name when responsible details are entered", () => {
     const base = { name: "مختبر", floor: 0, capacity: "", area: "" };
-    expect(roomProblems({ ...base, resp_title: "معلم" }, { floors: 2, has_basement: false })).toContain("اختر اسم المخوَّل من منسوبي الفرع");
+    expect(roomProblems({ ...base, resp_title: "معلم" }, { floors: 2, has_basement: false })).toContain("اختر اسم المخوَّل من ��نس��بي الفرع");
     expect(roomProblems({ ...base, resp_title: "معلم", resp_user: "u1" }, { floors: 2, has_basement: false })).toEqual([]);
     expect(roomProblems(base, { floors: 2, has_basement: false })).toEqual([]);
   });
