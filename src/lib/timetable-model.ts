@@ -121,7 +121,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
   if (!lessons.length) out.push({ level: "block", text: "لا توجد حصص تعليمية في اليوم الدراسي" });
   const kept = input.slots.filter((s) => mode === "fill" || s.pinned);
   const keptBad = verify(input, kept);
-  for (const k of keptBad) out.push({ level: "block", text: `حصة ${mode === "fill" ? "موجودة" : "مثبتة"} م��الفة: ${k}` });
+  for (const k of keptBad) out.push({ level: "block", text: `حصة ${mode === "fill" ? "موجودة" : "مثبتة"} مخالفة: ${k}` });
   const weekSlots = m.days.reduce((a, d) => a + (m.dayLessons.get(d)?.length ?? 0), 0);
   const need = new Map<string, number>();
   for (const c of input.courses) {

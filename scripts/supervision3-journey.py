@@ -19,7 +19,7 @@ async def main():
    await page.screenshot(path='/tmp/browser/sv3/'+who+'.png')
    print(who,'authenticated page visible','overflow',await page.evaluate('document.documentElement.scrollWidth>innerWidth'))
    if who=='sup2':
-    await page.get_by_role('button',name='خطة جديدة',exact=True).click();await page.get_by_label('عام الخطة',exact=True).select_option(FX['year']);await page.get_by_role('button',name='حفظ مسودة',exact=True).click()
+    await page.get_by_role('button',name='خطة جديدة',exact=True).click();await page.get_by_label('ع��م الخطة',exact=True).select_option(FX['year']);await page.get_by_role('button',name='حفظ مسودة',exact=True).click()
     await page.get_by_text('حُفظت مسودة الخطة',exact=True).wait_for();await page.screenshot(path='/tmp/browser/sv3/saved-draft.png');print('supervisor incomplete draft saved through UI')
    if who=='t2':
     await page.get_by_label('تأمل المعلم المشارك',exact=True).fill('تأمل مشارك من واجهة الجوال');await page.get_by_role('button',name='حفظ التأمل',exact=True).click();await page.get_by_text('حُفظ التأمل',exact=True).wait_for();print('peer reflection saved through mobile UI')

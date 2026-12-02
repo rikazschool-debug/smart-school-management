@@ -23,7 +23,7 @@ insert into public.au_operators(code,label,types,arity) values ('not_in','ليس
 -- ===== six data-source events =====
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note,delivery) values
  ('ds.student_accounts','مصدر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدولة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراءة فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
- ('ds.org_docs','مصدر بيانات: وثائق المجمو��ة والمدارس','{owner,principal,staff}','org_docs','shared','org_docs','scan','حسب جدولة القاعدة','normal','rule+doc+expires_on (+تكرار)','wired',null,'scheduled_scan'),
+ ('ds.org_docs','مصدر بيانات: وثائق المجموعة والمدارس','{owner,principal,staff}','org_docs','shared','org_docs','scan','حسب جدولة القاعدة','normal','rule+doc+expires_on (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','تعريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
  ('ds.maintenance','مصدر بيانات: الصيانة (المباني والمركبات)','{handler,requester,principal,maint_officer,transport_officer,owner,staff}','maint_school','school','mt_requests','scan','حسب جدولة القاعدة','normal','rule+request+expected_done (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.hr_docs','مصدر بيانات: وثائق وعقود الموظفين','{hr_officer,employee,manager,owner,staff}','hr_documents','school','hr_documents + hr_document_versions + hr_contracts','scan','حسب جدولة القاعدة','sensitive','rule+record+expiry (+تكرار)','wired','الأنواع السرية والرواتب والهوية مستثناة','scheduled_scan'),
@@ -217,7 +217,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
   when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'
   when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيًا'
-  when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص بالمشاركين'
+  when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص با��مشاركين'
   when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة'
   when c->>'key' in ('schools','academic_years','terms','stages','grades','sections','departments','subjects','leave_types','maint_categories','hr_holidays','fee_prices','school_buildings','school_rooms','schedule_rooms','timetable_slots','admin_forms','duty_posts') then 'قائمة اختيار (مرجع) تُستخدم داخل الشروط'
   else 'مؤهل للربط في الدفعات التالية' end

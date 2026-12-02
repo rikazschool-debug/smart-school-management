@@ -6,7 +6,7 @@ export * from "./core";
 
 const KEY = "rikaz.lang";
 
-/** يُنادى مرة عند الإقلاع قبل رسم الواجهة: يقرأ ��لتفضيل المحفوظ ويضبط اتجاه المستند. */
+/** يُنادى مرة عند الإقلاع قبل رسم الواجهة: يقرأ التفضيل المحفوظ ويضبط اتجاه المستند. */
 export function initLanguage(): Lang {
   let l: Lang = DEFAULT_LANG;
   try {

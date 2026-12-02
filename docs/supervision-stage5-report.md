@@ -37,7 +37,7 @@
 - Linking to a supervisor plan or a remedial plan (no such records in the test branch's scope); code path untested.
 - PDF file contents of action exports (print view built from the same rows).
 
-## Batch 3: الم��ارد والنشرات — implemented and tested on the test DB
+## Batch 3: الموارد والنشرات — implemented and tested on the test DB
 - Tables sv5_resources (versioned by series_id/version_of, one open draft per series), sv5_resource_files (file references, reused by later versions without copying), sv5_resource_log (append-only). RPC-only sv5_res_*.
 - Kinds: bulletin, guide, strategy, assessment tool, template, training. Metadata: domain, subjects, stages, keywords, source, usage rights, explicit «no student data / evidence» confirmation.
 - Writers: owner (group-wide), branch principal or supervisor with a live assignment (branch). Only the writer edits a draft. Publisher: owner (group-wide) or branch principal (branch), never the writer or last editor; return needs a reason. Published versions are immutable (trigger); a new version reuses files and needs re-confirmation; publishing it keeps the old one as «إصدار سابق».

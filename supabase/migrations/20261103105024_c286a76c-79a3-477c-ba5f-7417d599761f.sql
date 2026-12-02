@@ -374,7 +374,7 @@ begin
   select * into r from pc_requests where id=_id for update;
   if r.id is null or not _pc_req_ok(_id, 'view') then raise exception 'الطلب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   if not section_enabled(r.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
-  if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر ال��جل؛ حدّث الصفحة'; end if;
   if r.custody_id is not null then select * into c from pc_custodies where id=r.custody_id for update; end if;
   holder := coalesce(c.holder_id, r.created_by);
   label := case r.kind when 'topup' then 'تعزيز' when 'settlement' then 'تسوية' when 'purchase' then 'شراء مسبق' when 'adjust' then 'معالجة فرق' else 'نقل عهدة' end;
@@ -393,7 +393,7 @@ begin
     nxt := 'submitted';
   elsif _action in ('approve','reject','return') then
     if r.status <> 'submitted' then raise exception 'الطلب ليس بانتظار القرار'; end if;
-    if me in (r.created_by, holder) or me is not distinct from r.to_holder then raise exception 'لا يمكنك البت في طلب أنت مقدّمه أو صاحب العهدة فيه؛ يبقى بانتظار معتمد آ��ر'; end if;
+    if me in (r.created_by, holder) or me is not distinct from r.to_holder then raise exception 'لا يمكنك البت في طلب أنت مقدّمه أو صاحب العهدة فيه؛ يبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(r.org_id, me, 'approve', r.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if _action = 'approve' then

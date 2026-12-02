@@ -34,7 +34,7 @@ begin
   end loop;
   update au_sources set event_code=vcode, status='wired', perm_sections=array[cfg->r->>'p'], service='_api_rows_all:'||r,
     date_field=nullif(c->>'date',''), org_section=cfg->r->>'o', relations=cfg->r->'rel', excluded=excl,
-    params=$p$[{"key":"repeat","type":"choice","label":"تكرار معالجة السجل نفسه","default":"once","options":[{"l":"مرة واحدة لكل سجل وتاريخ","v":"once"},{"l":"مرة يوميًا كحد أقصى","v":"daily"},{"l":"مرة أسبوعيًا كحد أقصى","v":"weekly"},{"l":"مر�� شهريًا كحد أقصى","v":"monthly"}]}]$p$::jsonb,
+    params=$p$[{"key":"repeat","type":"choice","label":"تكرار معالجة السجل نفسه","default":"once","options":[{"l":"مرة واحدة لكل سجل وتاريخ","v":"once"},{"l":"مرة يوميًا كحد أقصى","v":"daily"},{"l":"مرة أسبوعيًا كحد أقصى","v":"weekly"},{"l":"مرة شهريًا كحد أقصى","v":"monthly"}]}]$p$::jsonb,
     aggs='{count,count_distinct,sum,avg,min,max,pct}', reason=null, updated_at=now() where key='api:'||r;
  end loop;
 end $do$;

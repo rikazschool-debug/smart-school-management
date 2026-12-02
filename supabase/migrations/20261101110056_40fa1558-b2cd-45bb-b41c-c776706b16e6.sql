@@ -239,7 +239,7 @@ create or replace function public.revoke_student_card(_card uuid, _reason text) 
 declare c student_cards;
 begin
   select * into c from student_cards where id=_card for update;
-  if c.id is null or not public.can_manage_students(c.school_id) then raise exception 'غير مصرح'; end if;
+  if c.id is null or not public.can_manage_students(c.school_id) then raise exception 'غي�� مصرح'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'السبب مطلوب'; end if;
   if c.status='revoked' then raise exception 'البطاقة ملغاة مسبقًا'; end if;
   update student_cards set status='revoked', revoked_by=auth.uid(), revoked_at=now(), revoke_reason=_reason where id=_card;
@@ -419,8 +419,8 @@ create or replace function public.decide_pickup(_id uuid, _approve boolean, _not
 declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
-  if r.id is null or not public.att_approver(r.school_id) then raise exception 'الاعتماد للمخولين فقط'; end if;
-  if r.kind <> 'permission' or r.status not in ('submitted','under_review') then raise exception 'لا يمكن البت في الطلب بحالته ال��ال��ة'; end if;
+  if r.id is null or not public.att_approver(r.school_id) then raise exception 'الاعتم��د للمخولين فقط'; end if;
+  if r.kind <> 'permission' or r.status not in ('submitted','under_review') then raise exception 'لا يمكن البت في الطلب بحالته الحالية'; end if;
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب الرفض مطلوب'; end if;
   update pickup_requests set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=_note, updated_at=now() where id=_id;
   perform public._att_event(r.school_id, 'pickup', _id, case when _approve then 'approve' else 'reject' end, null, null, _note);

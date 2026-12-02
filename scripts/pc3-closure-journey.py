@@ -76,7 +76,7 @@ async def main():
             await ow.goto(f"{B}/app/procurement?tab=requests&d={did}", wait_until="domcontentloaded")
             await expect(ow.get_by_text(ref).first).to_be_visible()
             async with ow.context.expect_page() as np:
-                await ow.get_by_role("button", name="طباعة", exact=True).click()
+                await ow.get_by_role("button", name="طبا��ة", exact=True).click()
             pp = await np.value; await pp.wait_for_load_state("domcontentloaded")
             body = await pp.locator("body").inner_text()
             await pp.screenshot(path=str(S / "D_print_preview.png"), full_page=True); await pp.close()
