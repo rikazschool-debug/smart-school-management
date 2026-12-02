@@ -140,7 +140,7 @@ try {
     await off(id);
     const mid = await rule("يدوية", "adm.task.overdue", { steps: [{ type: "notify", recipients: ["assigner"], title: "يدوية" }], schedule: { type: "manual", quiet: false } }); await go(mid);
     await tick(); check("manual rule does nothing until run", (await notes(pr.id)).filter((n) => n.title === "يدوية").length === 0);
-    await owner.c.rpc("au_rule_run_now", { _id: mid }); await tick(); check("manual run delivers", (await notes(pr.id)).filter((n) => n.title === "��دوية").length >= 1); await off(mid);
+    await owner.c.rpc("au_rule_run_now", { _id: mid }); await tick(); check("manual run delivers", (await notes(pr.id)).filter((n) => n.title === "يدوية").length >= 1); await off(mid);
     void tk; }
 
   // ---------- workflow: sequence, parallel, task, wait, recheck, escalate, stop ----------

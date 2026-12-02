@@ -1075,7 +1075,7 @@ const ar: Dict = {
   "hr.lv.effTo": "إلى",
   "hr.lv.effectiveFrom": "تاريخ السريان",
   "hr.lv.emptyHint": "تظهر هنا طلبات الموظفين ضمن نطاقك.",
-  "hr.lv.emptyTitle": "لا توجد طلبات إجازة",
+  "hr.lv.emptyTitle": "لا توج�� طلبات إجازة",
   "hr.lv.ev.cancel": "إلغاء",
   "hr.lv.ev.change": "طلب تعديل المدة",
   "hr.lv.ev.early_return": "تسجيل عودة مبكرة",

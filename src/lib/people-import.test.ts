@@ -6,7 +6,7 @@ import { verifyAuthHook, watiStatus } from "./wati-otp";
 const buf = (wb: XLSX.WorkBook) => XLSX.write(wb, { type: "array", bookType: "xlsx" }) as ArrayBuffer;
 const empty: Lookups = { sections: new Map(), departments: new Map(), existingIds: new Map(), existingPhones: new Map() };
 
-/** Ministry-style student sheet (synthetic names/IDs): titles, «الصف��/«الفصل» labels, two-line header, English duplicate rows, footer. */
+/** Ministry-style student sheet (synthetic names/IDs): titles, «الصف»/«الفصل» labels, two-line header, English duplicate rows, footer. */
 function ministrySheet(grade: string, fasl: string, people: [string, string][]) {
   const aoa: (string | number | null)[][] = [];
   aoa[1] = [null, null, "المملكة العربية السعودية"];

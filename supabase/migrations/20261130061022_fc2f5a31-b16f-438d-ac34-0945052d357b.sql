@@ -36,7 +36,7 @@ GRANT EXECUTE ON FUNCTION public.school_year_grades_set(uuid,uuid,uuid[]) TO aut
 
 CREATE OR REPLACE FUNCTION public._section_grade_offered_trg() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 begin
-  if not _grade_offered(NEW.year_id, NEW.grade_id) then raise exception 'هذا الصف غير متاح في هذا العام الدرا��ي'; end if;
+  if not _grade_offered(NEW.year_id, NEW.grade_id) then raise exception 'هذا الصف غير متاح في هذا العام الدراسي'; end if;
   return NEW;
 end $$;
 REVOKE EXECUTE ON FUNCTION public._section_grade_offered_trg() FROM public, anon, authenticated;

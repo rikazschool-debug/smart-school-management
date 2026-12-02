@@ -207,7 +207,7 @@ declare g sv4_programs; begin select * into g from sv4_programs where id=_id for
  if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير مصرح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if _action='open' and g.status='draft' then if not exists(select 1 from sv4_sessions where program_id=_id and status='scheduled') then raise exception 'أضف جلسة واحدة على الأقل قبل فتح التسجيل'; end if; update sv4_programs set status='open',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='close' and g.status='open' then update sv4_programs set status='closed',rev=rev+1,updated_at=now() where id=_id;
- elsif _action='cancel' and g.status in ('draft','open') then if length(trim(coalesce(_text,'')))<5 then raise exception 'سبب الإلغاء مطلوب'; end if; update sv4_programs set status='cancelled',cancel_reason=_text,rev=rev+1,updated_at=now() where id=_id;
+ elsif _action='cancel' and g.status in ('draft','open') then if length(trim(coalesce(_text,'')))<5 then raise exception 'سبب الإل��اء مطلوب'; end if; update sv4_programs set status='cancelled',cancel_reason=_text,rev=rev+1,updated_at=now() where id=_id;
  else raise exception 'إجراء غير صالح لحالة البرنامج'; end if;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_id,_action,jsonb_build_object('reason',_text)); end $$;
 create or replace function private.sv4_session_save(_program uuid, _id uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
@@ -264,7 +264,7 @@ create or replace function private.sv4_program_list(_org uuid) returns jsonb lan
  select coalesce(jsonb_agg(private._sv4_prog_json(g) order by g.updated_at desc),'[]') from sv4_programs g where g.org_id=_org and (private._sv4_prog_manage(g.school_id)
   or (private._sv3_enabled(g.school_id) and private._sv4_school_teacher(g.school_id) is not null and (g.status in ('open','closed') or exists(select 1 from sv4_enrollments e where e.program_id=g.id and e.user_id=auth.uid())))) $$;
 create or replace function private.sv4_hr_hours(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$ begin
- if not public._hr_school_ok(_school,'view') then raise exception 'عرض ساعات التطوير ��من يملك صلاحية الموارد البشرية في الفرع'; end if;
+ if not public._hr_school_ok(_school,'view') then raise exception 'عرض ساعات التطوير لمن يملك صلاحية الموارد البشرية في الفرع'; end if;
  return coalesce((select jsonb_agg(jsonb_build_object('user_id',a.user_id,'name',private._sv_name(a.user_id),'program',g.title,'session_start',s.starts_at,'hours',round((extract(epoch from s.ends_at-s.starts_at)/3600)::numeric,2)) order by s.starts_at)
   from sv4_attendance a join sv4_sessions s on s.id=a.session_id join sv4_programs g on g.id=s.program_id where g.school_id=_school and a.status='present' and s.status='scheduled'),'[]'); end $$;
 
@@ -303,7 +303,7 @@ exception when unique_violation then raise exception 'المتابعة محدد�
 create or replace function private.sv4_outcome_submit(_id uuid, _rev int, _p jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'impact','not_measured'); begin select * into o from sv4_outcomes where id=_id for update; select * into g from sv4_programs where id=o.program_id;
  if o.id is null then raise exception 'غير متاح'; end if; mgr:=private._sv4_prog_manage(g.school_id);
- if o.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if; if o.state='verified' then raise exception 'تم التحقق من هذه المتابعة'; end if;
+ if o.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if; if o.state='verified' then raise exception 'تم التحقق من هذه ال��تابعة'; end if;
  if o.kind='application' then if o.user_id<>auth.uid() or length(trim(coalesce(_p->>'evidence','')))<3 then raise exception 'يقدم المشارك شاهد التطبيق بنفسه'; end if;
   update sv4_outcomes set evidence=trim(_p->>'evidence'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
  elsif o.kind='learning' then if not mgr or o.user_id=auth.uid() or length(trim(coalesce(_p->>'post','')))<1 then raise exception 'تسجيل نتيجة أداة التعلم لإدارة البرنامج'; end if;

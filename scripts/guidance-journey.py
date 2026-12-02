@@ -58,7 +58,7 @@ async def main():
         ph = await login(br, "co", {"width": 390, "height": 844})
         await expect(ph.get_by_role("button", name="لوحة العمل والمواعيد")).to_be_visible(timeout=30000); await expect(ph.get_by_text("إحالات جديدة", exact=True)).to_be_visible(timeout=20000)
         w = await ph.evaluate("document.documentElement.scrollWidth"); check("phone: page does not scroll sideways", w <= 392, w); await ph.screenshot(path=SH + "board_phone.png")
-        g = await login(br, "g1", {"width": 1280, "height": 1800}); await g.wait_for_function("document.body.innerText.includes('ل�� توجد صلاحية') || document.body.innerText.includes('غير مصرح') || !location.pathname.includes('student-guidance')", timeout=30000)
+        g = await login(br, "g1", {"width": 1280, "height": 1800}); await g.wait_for_function("document.body.innerText.includes('لا توجد صلاحية') || document.body.innerText.includes('غير مصرح') || !location.pathname.includes('student-guidance')", timeout=30000)
         check("guardian has no access to guidance", "سارة المحالة" not in await g.locator("body").inner_text())
         await br.close()
     print(f"\n{ok} passed, {bad} failed")

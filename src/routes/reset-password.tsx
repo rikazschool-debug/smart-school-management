@@ -12,7 +12,7 @@ export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
       { title: "تعيين كلمة مرور جديدة — ركاز" },
-      { name: "description", content: "تعيين كلمة مرور جديدة لحسابك في رك��ز." },
+      { name: "description", content: "تعيين كلمة مرور جديدة لحسابك في ركاز." },
       { property: "og:title", content: "تعيين كلمة مرور جديدة — ركاز" },
       { property: "og:description", content: "تعيين كلمة مرور جديدة لحسابك في ركاز." },
       { property: "og:type", content: "website" },

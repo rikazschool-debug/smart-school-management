@@ -116,7 +116,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                     $c_subject = 'تم استلام طلب التسجيل — ' . get_bloginfo( 'name' );
                     $c_message = "السلام عليكم ورحمة الله وبركاته،\n\n"
                                . "عزيزي/عزيزتي {$parent_name}،\n\n"
-                               . "تم استلام طلب تسجيل {$student_name} في {$school} بنجاح.\n"
+                               . "تم استلام طلب تسجيل {$student_name} في {$school} ��نجاح.\n"
                                . "سيتواصل معك فريقنا في أقرب وقت.\n\n"
                                . "مجموعة المالكي التعليمية\n" . home_url();
                     wp_mail( $email, $c_subject, $c_message, array( 'Content-Type: text/plain; charset=UTF-8' ) );

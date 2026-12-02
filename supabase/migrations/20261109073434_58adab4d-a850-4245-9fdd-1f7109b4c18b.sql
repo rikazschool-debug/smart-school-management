@@ -173,7 +173,7 @@ declare me uuid := auth.uid(); sch uuid := nullif(_p->>'school_id','')::uuid; n 
   pl jsonb; tpl uuid; tid uuid; mid uuid; rid uuid; nm text := btrim(coalesce(_p->>'full_name',''));
 begin
   if me is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;
+  if sch is null or school_org(sch) is distinct from _org then raise exception 'اخت�� مدرسة من المؤسسة'; end if;
   if not (_hr_org_ok(_org,'sensitive') or _hr_school_ok(sch,'sensitive')) then raise exception 'يلزم صلاحية البيانات الحساسة' using errcode='42501'; end if;
   if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
   if nm = '' then raise exception 'الاسم مطلوب'; end if;

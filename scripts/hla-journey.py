@@ -56,7 +56,7 @@ async def main():
         _, d = await login(br, "emp", "/app/my-employment?tab=attendance", 390, 844, geo=IN, perm=False)
         await d.context.clear_permissions()
         await d.get_by_role("button", name="تسجيل بصمة الآن").click(); await d.wait_for_timeout(4000)
-        check("8 permission denied → reason + retry", "رُفض إذن الموقع" in await d.get_by_role("alert").inner_text() or "تعذّر" in await d.get_by_role("alert").inner_text(), await d.get_by_role("alert").inner_text())
+        check("8 permission denied → reason + retry", "رُفض إذن الموقع" in await d.get_by_role("alert").inner_text() or "ت��ذّر" in await d.get_by_role("alert").inner_text(), await d.get_by_role("alert").inner_text())
         # assets
         _, m = await login(br, "mgr", "/app/hr/assets")
         await m.get_by_role("button", name="صنف جديد").click()

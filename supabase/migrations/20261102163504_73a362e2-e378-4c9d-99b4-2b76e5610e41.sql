@@ -319,7 +319,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; why text; nid uuid; pname t
   select * into a from adm_duty_assignments where id=_id for update;
   if a.id is null then raise exception 'غير موجود'; end if;
   ro := _duty_roster_for(a.roster_id, null);
-  if ro.status <> 'published' then raise exception 'البديل للجدول المنشور؛ عدّل المسودة مباشرة'; end if;
+  if ro.status <> 'published' then raise exception 'ا��بديل للجدول المنشور؛ عدّل المسودة مباشرة'; end if;
   if a.status <> 'assigned' then raise exception 'المناوبة لم تعد قائمة؛ أعد التحميل'; end if;
   if a.date < school_today() then raise exception 'لا يُعيّن بديل لتاريخ مضى'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب البديل'; end if;
@@ -434,7 +434,7 @@ declare c adm_duty_changes; begin
   select * into c from adm_duty_changes where id=_id for update;
   if c.id is null or not _adm_lead(c.school_id) then raise exception 'مراجعة الطلب لمدير المدرسة والوكيل'; end if;
   if c.status <> 'open' then return; end if;
-  if not _accept and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سب�� الرفض'; end if;
+  if not _accept and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سبب الرفض'; end if;
   update adm_duty_changes set status=case when _accept then 'accepted' else 'declined' end, decided_by=auth.uid(), decided_at=now(), decision_note=nullif(btrim(_note),'') where id=_id;
   perform _adm_log(c.school_id, 'duty', c.assignment_id, case when _accept then 'change_accepted' else 'change_declined' end, jsonb_build_object('note', nullif(btrim(_note),'')));
   perform _notify(c.user_id, c.school_id, 'admin', case when _accept then 'قُبل طلبك بشأن المناوبة' else 'لم يُقبل طلبك بشأن المناوبة' end, coalesce(nullif(btrim(_note),''), ''), '/app/admin/duties', 'adm:duty:chg:' || c.id || ':d');
@@ -486,7 +486,7 @@ declare ro record; n int; tot int := 0; u uuid; begin
     select count(*) into n from adm_duty_assignments a where a.roster_id=ro.id and a.status='assigned' and a.date >= school_today() and _duty_busy(a.school_id, a.user_id, a.date, a.start_time, a.end_time, a.id) is not null;
     if n > 0 then
       tot := tot + n;
-      perform _adm_log(_school, 'duty', ro.id, 'conflict_detected', jsonb_build_object('note', n || ' مناوبة متعارضة بعد تغيير الجدول أو الغياب', 'count', n));
+      perform _adm_log(_school, 'duty', ro.id, 'conflict_detected', jsonb_build_object('note', n || ' مناوبة متعارضة بعد ت��يير الجدول أو الغياب', 'count', n));
       for u in select distinct m.user_id from memberships m where m.school_id=_school and m.is_active and m.role in ('principal','vice_principal') loop
         perform _notify(u, _school, 'admin', 'تعارض في جدول المناوبات', n || ' مناوبة تتعارض بعد تغيير الجدول أو الغياب — أسبوع ' || ro.week_start, '/app/admin/duties', 'adm:duty:conf:' || ro.id || ':' || _key);
       end loop;

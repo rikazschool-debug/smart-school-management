@@ -209,7 +209,7 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
   const group = (keys: string[]) => core.filter((c) => !c.hidden && keys.includes(c.key)).map((c) => blocks[c.key] ?? null).filter(Boolean);
   return (
     <FormCard wide title={initial ? t("ws22.pc.custody.42", { ref: initial.ref }) : corrects ? t("ws22.pc.expense.42", { ref: corrects.ref }) : t("ws22.pc.expense.43")} subtitle={form ? t("ws22.pc.expense.44", { version: form.version }) : undefined}>
-      <FormSection title={tl("مصدر ��لصرف")}>
+      <FormSection title={tl("مصدر الصرف")}>
         {!corrects && !initial?.corrects_id && (
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:col-span-2">
             <label className="flex min-h-8 items-center gap-1.5"><input type="radio" checked={!own} onChange={() => setOwn(false)} /> {t("ws22.pc.expensegrid.10")}</label>
