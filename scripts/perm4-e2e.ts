@@ -54,7 +54,7 @@ try {
   for (const [c, t] of [[cSci, teSci], [cMath2, teSci], [cMath, teMath]] as const) { const a = await ins("teacher_assignments", { course_id: c.id, teacher_id: t.id }); await owner.c.rpc("decide_assignment", { _id: a.id, _approve: true }); }
 
   // 1-3 group creation
-  const g1 = await owner.c.rpc("create_group", grp(org, A, "لجنة المالك"));
+  const g1 = await owner.c.rpc("create_group", grp(org, A, "لجنة المال��"));
   const g2 = await owner.c.rpc("create_group", grp(org, null, "لجنة الفروع"));
   check("1 owner creates a group in a branch and across branches", !g1.error && !g2.error, [g1.error, g2.error]);
   const gp = await pA.c.rpc("create_group", grp(org, A, "لجنة المدير"));

@@ -196,7 +196,7 @@ declare org uuid; begin
   return query select * from _people_pool_v6(_purpose, _school, _org, _post);
 end $function$;
 
--- the old «الزيارات الإشرافية» desk duplicates «��لإشراف التربوي» visits; drop it from the permission tree (no grants, no records)
+-- the old «الزيارات الإشرافية» desk duplicates «الإشراف التربوي» visits; drop it from the permission tree (no grants, no records)
 create or replace function public.perm_catalog() returns jsonb
  language sql stable security definer set search_path = public as $function$
  WITH b AS (SELECT private.edu_catalog_base() c)

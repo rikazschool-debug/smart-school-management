@@ -375,7 +375,7 @@ end $$;
 create or replace function public.hr_leave_adjust(_emp uuid, _type uuid, _year int, _days numeric, _reason text, _key text) returns void language plpgsql security definer set search_path=public as $$
 declare e hr_employees;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ��سجيل الدخول'; end if;
   select * into e from hr_employees where id=_emp;
   if not found or not _hr_lv_ok(_emp,'balances') then raise exception 'غير مصرح'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يسوّي الموظف رصيده'; end if;

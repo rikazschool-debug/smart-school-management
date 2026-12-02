@@ -96,7 +96,7 @@ declare x jsonb; tu uuid:=private._sv4_teacher_user(_teacher); begin
  if jsonb_typeof(d) is distinct from 'object' or length(d::text)>100000 then raise exception 'بيانات الخطة غير صالحة'; end if;
  for x in select value from jsonb_array_elements(coalesce(d->'need_ids','[]')) loop if not exists(select 1 from sv4_needs where id=(x#>>'{}')::uuid and teacher_id=_teacher and school_id=_school and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد أو لا يخص المعلم'; end if; end loop;
  for x in select value from jsonb_array_elements(coalesce(d->'goals','[]')||coalesce(d->'activities','[]')) loop
-  if coalesce(x->>'owner','')<>'' and x->>'owner' not in (auth.uid()::text, coalesce(tu::text,'-')) and not exists(select 1 from memberships m where m.user_id::text=x->>'owner' and m.school_id=_school and m.is_active and m.role in ('principal','supervisor')) then raise exception 'المسؤول خارج الفرع أو غير مرتبط بال��طة'; end if; end loop;
+  if coalesce(x->>'owner','')<>'' and x->>'owner' not in (auth.uid()::text, coalesce(tu::text,'-')) and not exists(select 1 from memberships m where m.user_id::text=x->>'owner' and m.school_id=_school and m.is_active and m.role in ('principal','supervisor')) then raise exception 'المسؤول خارج الفرع أو غير مرتبط بالخطة'; end if; end loop;
  for x in select value from jsonb_array_elements(coalesce(d->'activities','[]')) loop
   if coalesce(x->>'type','') not in ('','training','classroom','reading','exchange','other') then raise exception 'نوع النشاط غير صالح'; end if; end loop; end $$;
 create or replace function private._sv4_plan_missing(d jsonb) returns text[] language sql immutable set search_path=public as $$

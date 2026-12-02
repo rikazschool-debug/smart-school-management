@@ -53,7 +53,7 @@ declare sch uuid; cur uuid; org uuid; mid uuid; was boolean; r app_role; begin
   elsif _kind = 'guardian' then select school_id, user_id into sch, cur from guardians where id=_subject; r := 'guardian';
   else raise exception 'نوع غير معروف'; end if;
   if sch is null then raise exception 'السجل غير موجود'; end if;
-  if cur is not null and cur <> _uid then raise exception 'السجل مر��بط بحساب آخر'; end if;
+  if cur is not null and cur <> _uid then raise exception 'السجل مرتبط بحساب آخر'; end if;
   if cur = _uid then return 'linked'; end if;
   if _kind = 'student' and exists(select 1 from students where user_id=_uid and id <> _subject) then raise exception 'هذا الحساب مرتبط بطالب آخر'; end if;
   if _kind = 'teacher' and exists(select 1 from teachers where user_id=_uid and school_id=sch and id <> _subject) then raise exception 'هذا الحساب مرتبط بمعلم آخر في المدرسة'; end if;

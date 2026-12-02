@@ -43,7 +43,7 @@ try {
   await ins("teachers", { full_name: "متعارض", national_id: nid(4), phone: ph(4), user_id: x.id });
   await ins("guardians", { full_name: "متعارض", national_id: nid(4), phone: ph(5), user_id: x.id });
   await ins("students", { full_name: "طالب", national_id: nid(6), csmart_no: "CS-" + sfx, user_id: st.id, status: "active" });
-  await ins("students", { full_name: "طالب٢", national_id: nid(7), csmart_no: "CS2-" + sfx, user_id: st2.id, status: "active" });
+  await ins("students", { full_name: "طا��ب٢", national_id: nid(7), csmart_no: "CS2-" + sfx, user_id: st2.id, status: "active" });
   for (const n of [1, 2, 3, 4, 6, 7]) hashCache.set(nid(n), (await admin.rpc("_idl_hash" as any, { _s: nid(n) })).data as string);
 
   // staff code lifecycle

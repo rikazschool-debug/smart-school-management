@@ -13,7 +13,7 @@ async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True); o = await login(br, "t1", {"width": 1280, "height": 1800})
         await o.get_by_role("button", name="تحتاج متابعة").wait_for(timeout=30000); await o.locator("table tbody tr").first.wait_for(timeout=30000)
-        t = await o.locator("body").inner_text(); check("cards: mine/active/attention/closed + activity vs mastery", all(x in t for x in ["خططي", "الجارية", "تحتاج متابعة", "المغلقة", "تنفيذ الأنشطة", "إتقان الأهداف", "تنفيذ النشاط لا يعني إتقان الهدف"]))
+        t = await o.locator("body").inner_text(); check("cards: mine/active/attention/closed + activity vs mastery", all(x in t for x in ["خططي", "الجارية", "تحتاج متابعة", "المغلقة", "تنفيذ الأنشطة", "إتقان الأهداف", "تنفيذ النشاط لا يعني إتقان ال��دف"]))
         th = await o.locator("thead").inner_text(); check("table columns", all(x in th for x in ["المهارة", "المسؤول", "الموعد القادم", "التقدم", "آخر متابعة"]))
         await o.screenshot(path=SH + "board_desktop.png")
         n_active = await o.locator("table tbody tr").count()

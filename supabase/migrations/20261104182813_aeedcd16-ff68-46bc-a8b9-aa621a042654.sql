@@ -2,7 +2,7 @@ alter table public.hr_employees add column if not exists import_key text;
 create unique index if not exists hr_employees_import_uq on public.hr_employees(org_id, import_key) where import_key is not null;
 do $$ declare d text; begin
   d := pg_get_functiondef('public.hr_employee_save(uuid,uuid,jsonb,text)'::regprocedure);
-  d := replace(d, $q$  if nid is not null and exists(select 1 from hr_employees where org_id=_org and national_id=nid and id is distinct from _id) then raise exception 'رقم الهوية مسجل لموظف آخر في المؤسسة'; end if;$q$,
+  d := replace(d, $q$  if nid is not null and exists(select 1 from hr_employees where org_id=_org and national_id=nid and id is distinct from _id) then raise exception 'رقم الهوية مسجل لمو��ف آخر في المؤسسة'; end if;$q$,
 $q$  if _id is null and nullif(_p->>'import_key','') is not null then
     perform pg_advisory_xact_lock(hashtext('hr_imp:'||_org||(_p->>'import_key')));
     select id into new_id from hr_employees where org_id=_org and import_key=_p->>'import_key';
