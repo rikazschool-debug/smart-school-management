@@ -383,7 +383,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   if nd <> h.due_at and nd <= now() then raise exception 'لا يمكن تقديم الموعد إلى وقت مضى؛ التسليمات السابقة تبقى محكومة بموعدها الأصلي'; end if;
   lp := coalesce(_d->>'late_policy', h.late_policy);
   lu := case when _d ? 'late_until' then nullif(_d->>'late_until','')::timestamptz else h.late_until end;
-  if lp='until' and (lu is null or lu <= nd) then raise exception 'الموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
+  if lp='until' and (lu is null or lu <= nd) then raise exception '��لموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
   if lp<>'until' then lu := null; end if;
   important := nd <> h.due_at or coalesce(_d->>'instructions', h.instructions) <> h.instructions or mx is distinct from h.max_score or lp <> h.late_policy;
   update homework set title=coalesce(nullif(btrim(_d->>'title'),''), h.title), instructions=coalesce(_d->>'instructions', h.instructions),

@@ -95,7 +95,7 @@ begin
       update cleanup_alerts set resolved_at=_now, last_checked_at=_now where id=a.id;
       resolved := resolved + 1;
       foreach u in array recips loop
-        perform _notify(u, null, 'system', 'عاد تنظيف الملفات للعمل', 'انتهى التنبيه: ' || (titles->>k), '/app/platform', 'cleanup-recovered:' || a.id);
+        perform _notify(u, null, 'system', 'عاد ��نظيف الملفات للعمل', 'انتهى التنبيه: ' || (titles->>k), '/app/platform', 'cleanup-recovered:' || a.id);
       end loop;
     end if;
   end loop;

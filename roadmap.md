@@ -172,7 +172,7 @@
 ### نتيجة متابعة 579
 - [x] حماية الكتابة و600/3600 ثم عكس السداد وExcel، وتحقق السداد المالي بعد النقل (docs/workspace-579-results.md).
 - [ ] إغلاق النقل: فحص الفصل التاريخي للمعلم/الطالب بعد الاعتماد ورحلة محاسب المدرسة الأصلية؛ نتائج المتصفح غير مكتملة، ليست قبولًا نهائيًا.
-- [ ] PDF/طباعة و��لأسرة بعد النقل بالمتصفح وتطبيق الجوال (مستودع الجوال غير متاح).
+- [ ] PDF/طباعة والأسرة بعد النقل بالمتصفح وتطبيق الجوال (مستودع الجوال غير متاح).
 
 ## Brief 2026-12-01 (docs/academic-setup-brief-20261201.md) — test DB only
 - [x] 1. (code done, browser untested) Academic setup (years/terms/stages/grades per school+year) only in group «إدارة الأعوام الدراسية»; school view read-only; remove in-school create/edit entries

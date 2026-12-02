@@ -99,7 +99,7 @@ async def finance(b):
         await st.get_by_role("button", name=K1).click()
         items = sheet.get_by_test_id("prev-items")
         await expect(items.get_by_role("listitem").filter(has_text="دراسة")).to_have_count(1); await expect(sheet.get_by_test_id("prev-sum")).to_contain_text(amt(E["k1"]))
-        for t in ["المبلغ الأصلي", "الخصم", "المسدد", "المتبقي", "العام الأصلي", "مدرسة الرصيد السابق التجريب��ة"]: await expect(items).to_contain_text(t)
+        for t in ["المبلغ الأصلي", "الخصم", "المسدد", "المتبقي", "العام الأصلي", "مدرسة الرصيد السابق التجريبية"]: await expect(items).to_contain_text(t)
         await items.screenshot(path=str(S / f"2b_accounting_items_{MODE}.png"))
         await a.keyboard.press("Escape"); await expect(sheet).to_be_hidden()
         await expect(a).to_have_url(re.compile(r"v=dashboard"))

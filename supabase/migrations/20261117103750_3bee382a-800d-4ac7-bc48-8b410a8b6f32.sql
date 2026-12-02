@@ -65,7 +65,7 @@ begin
       {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
       {"key":"followup_date","label":"تاريخ المتابعة","type":"date","required":true},
-      {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتا�� من ثلاث؛ حضر 9 من 11 معلمًا."},
+      {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتان من ثلاث؛ حضر 9 من 11 معلمًا."},
       {"key":"exec_state","label":"حالة الإنجاز","type":"select","required":true,"options":["مُنجز","جارٍ","متأخر","تعذّر التنفيذ"]},
       {"key":"delay_reason","label":"سبب التأخر أو التعذر","type":"textarea","required":true,"when":{"field":"exec_state","in":["متأخر","تعذّر التنفيذ"]}},
       {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","تعذّر التنفيذ"]}}]},
@@ -135,7 +135,7 @@ begin
       {"key":"followup_plan","label":"كيف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
 
   {"key":"learning_impact","title":"قياس التعلم والتطبيق والأثر",
-   "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف، وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
+   "purpose":"قياس ما تعلّمه المشارك، ومتابعة تط��يقه في الصف، وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
    "acceptance":"أداة قياس للتعلم، والمقارنة قبل/بعد بالأداة نفسها فقط، وحالة تطبيق بدليل، وحالة أثر بدليل؛ لا يُستنتج الأثر من الحضور أو الرضا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Evidence وImplementation: قياس التعلم والتطبيق والأثر كلٌّ على حدة","limits":"ممارسة دولية استرشادية."}],

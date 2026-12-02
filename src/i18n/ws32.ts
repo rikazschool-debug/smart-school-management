@@ -13,7 +13,7 @@ const en: Record<string, string> = {
   "اعتُمد الطلب نهائيًا": "Request finally approved", "الإجمالي (بدون المحذوف)": "Total (excluding deleted)", "الإجمالي الحالي": "Current total", "الإجمالي النهائي": "Final total",
   "الاعتماد النهائي": "Final approval", "الاعتماد النهائي للطلب": "Final approval of request", "البنك": "Bank", "البنود": "Lines", "التاريخ": "Date", "التاريخ والوقت": "Date and time",
   "الحركة": "Movement", "الدفع": "Payment", "الرصيد الحالي": "Current balance", "الرصيد بعد": "Balance after", "الرصيد بعد التعزيز": "Balance after top-up",
-  "الرصيد قبل": "Balance before", "الرصيد قبل التعزيز": "Balance before top-up", "الرقم الضريبي": "VAT number", "الغرض": "Purpose", "الفروع": "Branches", "��لم��لك": "Owner",
+  "الرصيد قبل": "Balance before", "الرصيد قبل التعزيز": "Balance before top-up", "الرقم الضريبي": "VAT number", "الغرض": "Purpose", "الفروع": "Branches", "المالك": "Owner",
   "المبلغ": "Amount", "المبلغ المطلوب": "Requested amount", "المبلغ المعتمد": "Approved amount", "المعتمد": "Approved", "الملاحظات": "Notes",
   "الملف لا يحتوي صفوفًا": "The file has no rows", "المنفّذ": "Done by", "المورد": "Supplier",
   "المورد مرتبط بعهدة أو فاتورة ولا يُحذف. إيقافه عن الاختيار مستقبلًا مع حفظ سجلاته؟": "This supplier is linked to a custody or invoice and cannot be deleted. Stop it from being selected while keeping its records?",
@@ -60,7 +60,7 @@ const en: Record<string, string> = {
   "لا تملك تسجيل الدفع": "You cannot record payment", "لا تملك تعديل هذه العهدة": "You cannot edit this custody", "لا تملك صلاحية إدارة الموردين": "You cannot manage suppliers",
   "لا تملك صلاحية تعزيز العهدة": "You cannot top up this custody", "لا تملك مراجعة هذا الطلب": "You cannot review this request", "لا يُلغى الطلب بعد بدء اعتماده": "A request cannot be cancelled once approval has started",
   "لا يمكنك تعزيز عهدتك": "You cannot top up your own custody", "لا يوجد بند معتمد": "No approved line", "مبلغ البند غير صالح": "Invalid line amount", "مبلغ التعزيز غير صالح": "Invalid top-up amount",
-  "ملف غير صالح (حتى 2000 صف)": "Invalid file (up to 2000 rows)", "نوع الطلب مطلوب": "Request type is required", "نوع العهدة غير صالح": "Invalid custody type", "نوع العهدة مطلوب": "Custody type is required",
+  "ملف غير صالح (حتى 2000 صف)": "Invalid file (up to 2000 rows)", "نوع الطلب مطلوب": "Request type is required", "نو�� العهدة غير صالح": "Invalid custody type", "نوع العهدة مطلوب": "Custody type is required",
   "يُسجَّل الدفع بعد الاعتماد النهائي فقط": "Payment can be recorded only after final approval",
 };
 registerDict("en", en);

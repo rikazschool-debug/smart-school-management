@@ -60,7 +60,7 @@ create or replace function public._evt_file_field(_fields jsonb, _fid text) retu
 create or replace function public._evt_file_slot(_item evt_items, _field jsonb, _key text, _user uuid, _name text, _mime text, _size bigint) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
 declare pol record; lim bigint; fid uuid := gen_random_uuid(); p text; n int; nm text := left(btrim(coalesce(_name,'')), 200); begin
-  if _field is null then return jsonb_build_object('error', 'invalid', 'message', 'حقل المرفق غير موجود في النموذج'); end if;
+  if _field is null then return jsonb_build_object('error', 'invalid', 'message', 'حقل المرفق غير موجود في النموذ��'); end if;
   if nm = '' then return jsonb_build_object('error', 'invalid', 'message', 'اسم الملف مطلوب'); end if;
   select * into pol from _file_policy(_item.school_id);
   if not (_mime = any(_evt_mimes(_field->'accept'))) or not (_mime = any(pol.allowed_types)) then

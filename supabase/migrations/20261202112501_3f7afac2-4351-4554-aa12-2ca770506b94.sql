@@ -178,7 +178,7 @@ begin
   for r in select * from jsonb_array_elements(_rows) loop
     i := i + 1; n := lower(btrim(coalesce(r->>'name',''))); c := nullif(btrim(coalesce(r->>'code','')),'');
     err := _pc_sup_check(_org, null, r);
-    if err is null and n = any(names) then err := 'ا��م مكرر داخل الملف'; end if;
+    if err is null and n = any(names) then err := 'اسم مكرر داخل الملف'; end if;
     if err is null and c is not null and c = any(codes) then err := 'رقم مورد مكرر داخل الملف'; end if;
     names := names || n; if c is not null then codes := codes || c; end if;
     out := out || jsonb_build_object('row', i, 'name', r->>'name', 'error', err);

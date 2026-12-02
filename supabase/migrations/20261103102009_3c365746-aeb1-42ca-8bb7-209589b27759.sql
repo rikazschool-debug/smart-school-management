@@ -338,7 +338,7 @@ begin
     values (c.org_id, _id, 'disburse', c.amount, _pc_ref(c.org_id, 'move', 'MV'), _method, nullif(btrim(coalesce(_external_ref,'')),''), _file, _doc_date, nullif(btrim(coalesce(_note,'')),''), me, _key) returning id into mid;
   update pc_custodies set status='disbursed', rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(c.org_id, 'custody', _id, 'disburse', jsonb_build_object('status', c.status), jsonb_build_object('status','disbursed','move',mid,'amount',c.amount,'method',_method), _note);
-  perform _pc_notify(c.holder_id, c.school_id, '��ُر��ت عهدتك — أكّد الاستلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'صُرفت عهدتك — أكّد الاستلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
   return mid;
 end $$;
 

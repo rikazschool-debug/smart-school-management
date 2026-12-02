@@ -21,7 +21,7 @@ const en: Record<string, string> = {
   "نوع الطلب": "Request type", "التفاصيل": "Details", "فاتورة": "invoice(s)", "الإجمالي": "Total",
   "ملخص الأسرة": "Family summary", "الأبناء": "Children", "اختر ابنًا لعرض رسومه وسنداته": "Choose a child to see his fees and receipts", "المتبقي من رسوم العام": "Remaining of this year's fees",
   "غير مهيّأة": "Not set up", "رسوم": "Fees of", "رسوم العام غير مهيّأة": "This year's fees are not set up", "دائن": "Credit", "عرض التفاصيل": "View details", "مواصلات": "Transport", "دراسة": "Tuition",
-  "تفاصيل الرصي�� السابق": "Previous balance details", "تفصيل الإجمالي حسب": "Total split by", "المبلغ المعروض": "Amount shown", "مجموع البنود": "Sum of items",
+  "تفاصيل الرصيد السابق": "Previous balance details", "تفصيل الإجمالي حسب": "Total split by", "المبلغ المعروض": "Amount shown", "مجموع البنود": "Sum of items",
   "مطابق للمبلغ المعروض": "Matches the amount shown", "يختلف عن المبلغ المعروض — حدّث الصفحة": "Differs from the amount shown — refresh the page",
   "رصيد دائن سابق (لصالح ولي الأمر)": "Previous credit (in the guardian's favour)", "لا يوجد رصيد سابق.": "No previous balance.", "غير مرتبط": "Not linked", "العودة إلى": "Back to",
   "رصيد دائن": "Credit balance", "مسدد": "Paid", "رصيد مدين": "Debit balance", "العام الأصلي": "Original year", "المبلغ الأصلي": "Original amount", "الخصم": "Discount", "المسدد": "Paid",

@@ -202,7 +202,7 @@ begin
   select * into r from hr_pf_reviews where id=_id for update;
   if not found or not _hr_self_live(r.employee_id) or not _hr_ext_on(r.org_id,'performance') then raise exception 'غير موجود أو غير مصرح'; end if;
   if r.status<>'published' then raise exception 'لا يمكن الرد على هذا التقييم'; end if;
-  if not _ack and length(btrim(coalesce(_text,''))) < 10 then raise exception 'اكتب أسباب الاعتراض (10 أحرف على الأقل)'; end if;
+  if not _ack and length(btrim(coalesce(_text,''))) < 10 then raise exception 'اكتب أسباب الاعتراض (10 أحرف ع��ى الأقل)'; end if;
   update hr_pf_reviews set status=case when _ack then 'acknowledged' else 'objected' end, responded_at=now(), objection=case when _ack then null else btrim(_text) end where id=_id;
   perform _hr_log(r.org_id,'pf_review',_id,case when _ack then 'ack' else 'object' end,null,null,case when _ack then null else btrim(_text) end);
 end $$;
