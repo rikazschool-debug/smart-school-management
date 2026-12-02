@@ -13,7 +13,7 @@ export const DEMO_ACCOUNTS: { role: Role; email: string; name: string; label?: s
   { role: "org_owner", email: "demo-owner@rikaz.demo", name: "مدير النظام" },
   { role: "principal", email: "demo-principal@rikaz.demo", name: "مدير المدرسة" },
   { role: "vice_principal", email: "demo-vice@rikaz.demo", name: "الوكيل" },
-  { role: "dept_head", email: "demo-depthead@rikaz.demo", name: "رئيس قسم الرياضيات" },
+  { role: "dept_head", email: "demo-depthead@rikaz.demo", name: "��ئيس قسم الرياضيات" },
   { role: "supervisor", email: "demo-supervisor@rikaz.demo", name: "المشرف التربوي" },
   { role: "student_affairs", email: "demo-affairs@rikaz.demo", name: "شؤون الطلاب" },
   { role: "teacher", email: "demo-teacher@rikaz.demo", name: "أ. خالد العتيبي" },

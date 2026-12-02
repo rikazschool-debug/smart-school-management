@@ -114,7 +114,7 @@ BEGIN
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
  IF _kind='stage' THEN
   SELECT coalesce(x.label,s.name) INTO nm FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_id;
-  IF nm IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في ا��مدرسة والعام المحددين'; END IF;
+  IF nm IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF;
   SELECT count(*) INTO c FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.year_id=_year AND g.stage_id=_id;
   IF c>0 THEN RAISE EXCEPTION '%', 'هذه المرحلة تضم '||_ar_count(c,'صفًا واحدًا','صفّين','صفوف','صفًا') USING errcode='23503'; END IF;
   SELECT count(*) INTO c FROM sections sc JOIN grades g ON g.id=sc.grade_id WHERE sc.year_id=_year AND g.stage_id=_id;

@@ -128,7 +128,7 @@ export function parseDate(v: unknown, allowHijri: boolean): DateRes {
     if (!allowHijri) return { ok: false, err: "أدخل التاريخ بالميلادي" };
     if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > 30) return { ok: false, err: "تاريخ هجري غير صحيح" };
   } else {
-    if (y < 1900 || y > 2100) return { ok: false, err: "سنة غير صحيحة" };
+    if (y < 1900 || y > 2100) return { ok: false, err: "سنة غي�� صحيحة" };
     const dt = new Date(Date.UTC(y, m - 1, d));
     if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return { ok: false, err: "تاريخ غير صحيح" };
   }

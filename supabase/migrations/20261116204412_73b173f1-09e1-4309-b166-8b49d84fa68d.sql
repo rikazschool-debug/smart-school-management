@@ -83,7 +83,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموعد','إجراء مغلق'),
 ('outcomes_analysis','تحليل نواتج التعلم','تحليل نتائج من مصدر محدد دون دمج الداخلي بالرسمي','analysis',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
-  {"title":"��لمصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
+  {"title":"المصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
   {"title":"التحليل","fields":[{"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},{"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير","view":"المعلمون المعنيون","export":"المدير"}',
  'الداخلي منفصل عن الرسمي ولا تتغير أي درجة','تقرير تحليل'),
@@ -107,7 +107,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,
  '{"teacher":true,"create":["teacher","supervisor"],"approve":"none","sections":[
   {"title":"البنود","fields":[{"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true},{"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]}]}',
- '{"create":"المعلم أو المشرف","review":"المشرف","approve":"لا يوجد","view":"المعلم والمدير"}',
+ '{"create":"المعلم أو المشرف","review":"ال��شرف","approve":"لا يوجد","view":"المعلم والمدير"}',
  'كل بند يفتح سجله الأصلي','ملخص ملف')
 )
 insert into public.sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, published_at)

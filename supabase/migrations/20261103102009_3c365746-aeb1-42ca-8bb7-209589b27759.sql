@@ -243,7 +243,7 @@ begin
     select id into cid from pc_custodies where idem_key=_key and created_by=me;
     if cid is not null then return cid; end if;
   end if;
-  if school_org(_school) is distinct from _org then raise exception 'الفرع خارج ال��ؤسسة'; end if;
+  if school_org(_school) is distinct from _org then raise exception 'الفرع خارج المؤسسة'; end if;
   ben := array(select distinct x from unnest(coalesce(_school_ids,'{}') || array[_school]) x);
   if exists(select 1 from unnest(ben) x where school_org(x) is distinct from _org) then raise exception 'فرع مستفيد خارج المؤسسة'; end if;
   if _holder is null or not _perm_staff(_org, _holder) then raise exception 'المستلم يجب أن يكون موظفًا نشطًا في المؤسسة'; end if;
@@ -759,7 +759,7 @@ create or replace function public.pc_settings_save(_org uuid, _vat_rate numeric,
 returns void language plpgsql security definer set search_path=public as $$
 declare s pc_settings;
 begin
-  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is distinct from 'org' then raise exception 'إعدادات القسم لمن يملك صلاح��ة الإعدادات على المؤسسة' using errcode='42501'; end if;
+  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is distinct from 'org' then raise exception 'إعدادات القسم لمن يملك صلاحية الإعدادات على المؤسسة' using errcode='42501'; end if;
   s := _pc_settings(_org);
   if s.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _vat_rate is null or _vat_rate < 0 or _vat_rate > 100 then raise exception 'نسبة الضريبة غير صالحة'; end if;

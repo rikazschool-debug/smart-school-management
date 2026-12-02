@@ -294,7 +294,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if (!isNationalId(nid)) e.push("هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2");
     if (!ph) e.push("الجوال المعتمد غير صالح (05XXXXXXXX)");
     if (!rel) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");
-    if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرق��م");
+    if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرقام");
     if (scs === "") e.push("رقم C‑Smart غير صالح");
     if (!snid && !scs) e.push("أدخل هوية الابن أو رقمه في C‑Smart");
     if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}» ليست المدرسة الحالية — استورد صفوفها من مدرستها`);

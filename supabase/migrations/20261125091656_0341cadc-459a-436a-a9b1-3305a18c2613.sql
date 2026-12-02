@@ -52,7 +52,7 @@ begin
     if exists (select 1 from unnest(fl) y where not y = any(cat)) then raise exception 'حقل غير معروف في %', r->>'label'; end if;
     okw := array(select f->>'k' from jsonb_array_elements(r->'fields') f where coalesce((f->>'c')::boolean, false) or coalesce((f->>'u')::boolean, false));
     wf := array(select distinct x2 from jsonb_array_elements_text(coalesce(e.value->'write_fields', '[]')) x2);
-    if exists (select 1 from unnest(wf) y where not y = any(okw)) then raise exception 'حقل كتابة غير ��سموح في %', r->>'label'; end if;
+    if exists (select 1 from unnest(wf) y where not y = any(okw)) then raise exception 'حقل كتابة غير مسموح في %', r->>'label'; end if;
     if not 'id' = any(fl) then fl := array['id'] || fl; end if;
     sc := sc || jsonb_build_object(e.key, jsonb_build_object('read', coalesce((e.value->>'read')::boolean, false), 'create', coalesce((e.value->>'create')::boolean, false),
       'update', coalesce((e.value->>'update')::boolean, false), 'fields', to_jsonb(fl), 'write_fields', to_jsonb(wf)));

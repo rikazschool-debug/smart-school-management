@@ -84,7 +84,7 @@ DECLARE r gt_plans; ns text; e text;
 BEGIN
  SELECT * INTO r FROM gt_plans WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه الخطة، حدّث الصفحة ثم أعد المحاولة'; END IF;
+ IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه الخطة، حدّث الصفح�� ثم أعد المحاولة'; END IF;
  ns:=CASE WHEN _action='ready' AND r.status='draft' THEN 'ready' WHEN _action='start' AND r.status='ready' THEN 'running'
   WHEN _action='review' AND r.status='running' THEN 'review' WHEN _action='resume' AND r.status='review' THEN 'running'
   WHEN _action='close' AND r.status IN ('running','review') THEN 'closed' WHEN _action='draft' AND r.status='ready' THEN 'draft' END;

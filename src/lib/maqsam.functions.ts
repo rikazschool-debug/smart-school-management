@@ -95,7 +95,7 @@ export const mqTest = createServerFn({ method: "POST" })
         return { ok: true, agents: n, unsaved: true };
       }
       const cr = await c.orgCreds(data.orgId);
-      if (!cr) return { ok: false, error: "لا يوجد ربط محفو��" };
+      if (!cr) return { ok: false, error: "لا يوجد ربط محفوظ" };
       n = await c.probe(cr.base, cr.auth);
       await supabaseAdmin.rpc("_mq_test_result" as never, { _org: data.orgId, _ok: true, _err: null } as never);
       return { ok: true, agents: n };
