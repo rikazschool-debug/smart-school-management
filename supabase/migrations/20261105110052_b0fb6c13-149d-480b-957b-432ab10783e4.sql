@@ -528,7 +528,7 @@ begin
       insert into hr_pay_lines(run_id,org_id,employee_id,status,items,gross,deductions,net,currency,notes,exclude_reason) values(_run,r.org_id,e.id,'excluded',items,gross,ded,gross-ded,cur,notes,'استبعاد: '||res.reason);
       continue;
     end if;
-    if res.mode = 'confirm' then notes := notes || jsonb_build_array('أُكدت البنود كما هي لشهر ��زئي: '||res.reason); end if;
+    if res.mode = 'confirm' then notes := notes || jsonb_build_array('أُكدت البنود كما هي لشهر جزئي: '||res.reason); end if;
     insert into hr_pay_lines(run_id,org_id,employee_id,status,items,gross,deductions,net,currency,blockers,notes) values(_run,r.org_id,e.id,'included',items,gross,ded,gross-ded,cur,blk,notes);
     n_inc := n_inc + 1; tg := tg + gross; td := td + ded; tn := tn + gross - ded;
     if not cur = any(curs) then curs := curs || cur; end if;

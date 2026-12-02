@@ -218,7 +218,7 @@ try {
     const sk = await auTick(admin, { expectKill: true });
     check("engine stopped: event kept in outbox, nothing sent", sk.skipped === "platform_kill" && (await notes(vp.id)).filter((n) => n.title === "بعد الانقطاع").length === 0, sk);
     await admin.from("au_platform").update({ kill_switch: false }).eq("id", true); await tick();
-    check("after resume: event processed once (no loss)", (await notes(vp.id)).filter((n) => n.title === "بعد الان��طا��").length === 1);
+    check("after resume: event processed once (no loss)", (await notes(vp.id)).filter((n) => n.title === "بعد الانقطاع").length === 1);
     // a job that fails repeatedly is isolated, others continue, owner can retry
     const ob = (await admin.from("au_outbox").select("id").eq("org_id", org).eq("event_code", "people.student.created").order("id", { ascending: false }).limit(1).single()).data!;
     const ver = (await admin.from("au_rules").select("approved_version").eq("id", id).single()).data!.approved_version;

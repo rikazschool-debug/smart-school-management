@@ -66,7 +66,7 @@ describe("ws/27 label adapters: English output", () => {
   });
   it("time formatting uses the English clock", () => {
     expect(hmL(TS)).toMatch(/^\d{2}:\d{2}$/);
-    expect(hmL(null)).toBe("���");
+    expect(hmL(null)).toBe("—");
     expect(localeArSA()).toBe("en-GB");
   });
   it("unknown keys fall back like the original maps", () => {

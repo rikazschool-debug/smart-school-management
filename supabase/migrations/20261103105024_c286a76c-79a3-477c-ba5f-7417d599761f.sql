@@ -589,7 +589,7 @@ declare me uuid := auth.uid(); c pc_custodies; chk jsonb;
 begin
   select * into c from pc_custodies where id=_id for update;
   if c.id is null or not section_enabled(c.org_id, 'finance') or not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'الإغلاق لمعتمد مخوّل' using errcode='42501'; end if;
-  if me in (c.holder_id, c.created_by) then raise exception 'لا تغلق عهدتك أو عهدة طلبتها؛ تبقى بانتظار معتمد آخر'; end if;
+  if me in (c.holder_id, c.created_by) then raise exception 'لا تغلق عهدتك أو عهدة طلبتها�� تبقى بانتظار معتمد آخر'; end if;
   if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if c.status <> 'settling' then raise exception 'الإغلاق لعهدة تحت التسوية فقط'; end if;
   chk := _pc_settle_check(_id);

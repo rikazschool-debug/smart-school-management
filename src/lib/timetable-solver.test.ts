@@ -45,7 +45,7 @@ describe("timetable solver", () => {
     const t = inp.teachers.find((x) => x.id === "t1")!; t.weekly_max = 30; t.daily_max = 4;
     inp.courses.filter((c) => c.teacher_id === "t1").forEach((c) => (c.weekly = 8, c.daily_max = 2));
     const block = readiness(inp, "fill").filter((x) => x.level === "block");
-    expect(block.some((b) => b.text.includes("م��لم 1") && b.text.includes("20"))).toBe(true);
+    expect(block.some((b) => b.text.includes("معلم 1") && b.text.includes("20"))).toBe(true);
     const r = solve(inp, { mode: "fill", timeLimitMs: 4000 });
     expect(r.status).not.toBe("done");
     expect(verify(inp, r.slots)).toEqual([]);

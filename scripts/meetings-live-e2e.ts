@@ -47,7 +47,7 @@ try {
   check("3a multi-role invitee and duplicate ids invited once", omRows.filter((r) => r.user_id === multi.id).length === 1);
   const pm = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "حضوري", mode: "in_person", location: "قاعة 1", members: [tA.id] }, _rev: null, _client: null });
   const pv = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "افتراضي المدرسة", members: [tA.id, multi.id] }, _rev: null, _client: null });
-  const pnl = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "بلا قاعة", mode: "in_person", members: [tA.id] }, _rev: null, _client: null });
+  const pnl = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "��لا قاعة", mode: "in_person", members: [tA.id] }, _rev: null, _client: null });
   check("1b principal creates in-person and virtual meetings in own school; in-person needs a room", !pm.error && !pv.error && !!pnl.error, [pm.error, pv.error]);
   const PV = (pv.data as any)?.id;
 

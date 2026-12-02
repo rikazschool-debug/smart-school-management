@@ -122,7 +122,7 @@ create function public.sv3_visit_save(_id uuid,_rev int,_p jsonb) returns uuid l
  if v.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  if v.state<>'scheduled' then raise exception 'لا يعاد جدولة زيارة منفذة أو ملغاة'; end if;
  if length(trim(coalesce(_p->>'reason','')))<3 then raise exception 'اكتب سبب إعادة الجدولة'; end if;
- if a is not null and not (is_org_owner(org) or private._sv_principal(sch) or private._sv3_assignment(a,sch,teacher,course)) then raise exception 'المعلم أو المقرر خارج الإسناد'; end if; end if;
+ if a is not null and not (is_org_owner(org) or private._sv_principal(sch) or private._sv3_assignment(a,sch,teacher,course)) then raise exception 'المعلم أو المقرر خار�� الإسناد'; end if; end if;
  if k not in ('classroom','peer') or st is null or en is null or en<=st or length(trim(coalesce(_p->>'purpose','')))<3 then raise exception 'حدد نوعًا وموعدًا وهدفًا صحيحًا للزيارة'; end if;
  select section_id into sec from courses where id=course and school_id=sch;
  if sec is null or not exists(select 1 from teacher_assignments ta where ta.teacher_id=teacher and ta.course_id=course and ta.status='approved' and assignment_live(ta.start_date,ta.end_date)) then raise exception 'المقرر ليس من تكليفات المعلم السارية'; end if;

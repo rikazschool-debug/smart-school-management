@@ -3,7 +3,7 @@ language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); b mt_buses; bid uuid := _id; prev jsonb; odo int := nullif(trim(coalesce(_data->>'odometer','')),'')::int;
 begin
   if bid is not null then select * into b from mt_buses where id=bid for update; if b.id is null then raise exception 'الباص غير موجود'; end if; _school := b.school_id; end if;
-  if not _mt_ok(me,_school,'bus','fleet') then raise exception 'إدارة بيانات الباصات لمسؤول الحركة أو المالك' using errcode='42501'; end if;
+  if not _mt_ok(me,_school,'bus','fleet') then raise exception 'إدارة بيانات الباصات لمس��ول الحركة أو المالك' using errcode='42501'; end if;
   if length(trim(coalesce(_data->>'code',''))) < 1 then raise exception 'رقم الباص مطلوب'; end if;
   if odo is not null and odo < 0 then raise exception 'قراءة العداد غير صالحة'; end if;
   if bid is null then

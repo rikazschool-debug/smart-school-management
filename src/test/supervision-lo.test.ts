@@ -30,7 +30,7 @@ describe("learning outcomes labels", () => {
   });
   it("never shows a percent change for an incomparable pair", () => {
     const c = { comparable: false, pct_change: null } as unknown as Compare;
-    expect(pctChangeText(c)).toBe("غير قابل للمقارنة");
+    expect(pctChangeText(c)).toBe("غير قاب�� للمقارنة");
     expect(pctChangeText({ ...c, comparable: true, pct_change: 20.43 })).toBe("+20.43٪");
   });
 });

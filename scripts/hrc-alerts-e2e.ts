@@ -25,7 +25,7 @@ const day = (n: number) => { const d = riyadh(); d.setUTCDate(d.getUTCDate() + n
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), drafter = await user("draft"), approver = await user("appr"), viewer = await user("view"), emp = await user("emp"), drB = await user("drb");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة تنبيهات عقود", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "��ؤسسة تنبيهات عقود", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   for (const [u, s] of [[drafter, A], [approver, A], [viewer, A], [emp, A], [drB, B]] as any)
