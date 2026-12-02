@@ -502,7 +502,7 @@ begin
    where id=_id;
   perform _pc_log(e.org_id, 'expense', _id, _action, jsonb_build_object('status', e.status), jsonb_build_object('status', nxt, 'move', mid), _reason);
   if nxt = 'submitted' then
-    perform _pc_notify_can(e.org_id, e.school_id, 'approve', array[e.created_by, holder], 'مصروف بانتظار القرار', e.ref || ' — ' || e.supplier || ' — ' || e.total || ' ريال', 'pc-e-sub:' || _id || ':' || e.rev);
+    perform _pc_notify_can(e.org_id, e.school_id, 'approve', array[e.created_by, holder], 'مصروف بانتظار القرار', e.ref || ' — ' || e.supplier || ' — ' || e.total || ' ريا��', 'pc-e-sub:' || _id || ':' || e.rev);
   elsif nxt in ('approved','rejected','returned') then
     perform _pc_notify(e.created_by, e.school_id, case nxt when 'approved' then 'اعتُمد المصروف' when 'rejected' then 'رُفض المصروف' else 'أُعيد المصروف للاستكمال' end,
       e.ref || coalesce(' — ' || nullif(btrim(coalesce(_reason,'')),''), ''), 'pc-e-' || nxt || ':' || _id || ':' || e.rev);

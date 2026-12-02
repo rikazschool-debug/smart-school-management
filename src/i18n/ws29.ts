@@ -337,7 +337,7 @@ const en: Dict = {
   "المادة": "Subject",
   "كل المواد": "All subjects",
   "المرحلة": "Stage",
-  "كل ��لمراحل": "All stages",
+  "كل المراحل": "All stages",
   "لا موارد تطابق البحث": "No resources match the search",
   "لا موارد منشورة بعد": "No published resources yet",
   "بلا مجال": "No domain",

@@ -66,7 +66,7 @@ try {
   const gst = await gu.c.from("students").select("id,status").eq("id", stu.data.id);
   check("11 guardian still reads the withdrawn child (finance follow-up)", (gst.data ?? []).length === 1 && gst.data![0].status === "withdrawn", gst.error ?? gst.data);
   const fin = await gu.c.rpc("sf_get" as never, { _student: stu.data.id } as never);
-  check("12 guardian finance view still answers for the withdrawn child", !fin.error || !/forbidden|not allowed|غير مصرح/i.test(fin.error.message), fin.error);
+  check("12 guardian finance view still answers for the withdrawn child", !fin.error || !/forbidden|not allowed|غير م��رح/i.test(fin.error.message), fin.error);
 } catch (e) { bad++; console.error(e); }
 finally {
   console.log(`\n${ok} passed, ${bad} failed`);

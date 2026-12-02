@@ -73,7 +73,7 @@ try {
   const g1 = await R(p1, "evt_get", { _id: tr1.d.id });
   check("answer and field shown in trip details", g1.d.extra?.transport === "حافلة المدرسة" && g1.d.extra_fields[0].label === "وسيلة النقل" && g1.d.tpl.version === 1 && !g1.d.tpl.outdated, g1.d);
   const stale = await R(p1, "evt_save", base("trip", S1, { transport: "حافلة المدرسة" }, null));
-  check("version changed while filling → clear refusal", !!stale.e && /نُشر تعديل جديد/.test(stale.e.message), stale);
+  check("version changed while filling → clear refusal", !!stale.e && /نُشر تعدي�� جديد/.test(stale.e.message), stale);
 
   // 4. publish v2 (edit transport, add notes) → old trip keeps v1, new gets v2, explicit update with preview
   const t2 = await R(ownerA, "evt_tpl_get", { _org: OA, _school: null, _kind: "trip" });

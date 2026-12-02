@@ -34,7 +34,7 @@ begin
       out := _api_err(429, 'rate_limited', 'تجاوزت حد الطلبات في الدقيقة');
       perform _api_alert(k.org_id, k.id, 'rate', 'تجاوز حد الطلبات', k.name || ' — ' || k.rate_min || ' طلب/دقيقة');
     elsif (select count(*) from api_requests where key_id = k.id and at > now() - interval '1 day' and outcome <> 'rate_limited') >= k.rate_day then
-      out := _api_err(429, 'rate_limited_daily', 'تجاوزت حد الطلبات اليومي');
+      out := _api_err(429, 'rate_limited_daily', 'تجاوزت حد ال��لب��ت اليومي');
       perform _api_alert(k.org_id, k.id, 'rate_day', 'تجاوز الحد اليومي للطلبات', k.name || ' — ' || k.rate_day || ' طلب/يوم');
     end if;
   end if;

@@ -202,7 +202,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
     <div className="space-y-4">
       <BackLink onClick={back} />
       <DetailHeader refText={d.ref} title={`${D_KIND()[d.kind]} — ${d.target === "owner" ? tl("المالك") : d.school}`} status={<Pill tone={TONE[d.status] ?? "muted"}>{D_STATUS()[d.status]}</Pill>}
-        facts={[[tl("مقدّم الطلب"), d.creator], [tl("تاريخ الطلب"), fmt(d.created_at)], [tl("تاريخ الاعتماد"), d.approved_at ? fmt(d.approved_at) : "—"], [tl("المبلغ المطلوب"), sar(d.requested_total)], [tl("الإجمالي الحالي"), sar(d.current_total)], [tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total)],
+        facts={[[tl("مقدّم الطلب"), d.creator], [tl("تاريخ الطلب"), fmt(d.created_at)], [tl("تاريخ الاعتماد"), d.approved_at ? fmt(d.approved_at) : "—"], [tl("المبلغ المطلوب"), sar(d.requested_total)], [tl("الإ��مالي الحالي"), sar(d.current_total)], [tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total)],
           ...(d.approved_by ? [[tl("اعتمده"), String(d.approved_by)] as [string, string]] : []), [tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد")]]}
         actions={<>
           {d.can.review && <Button disabled={locked || !d.lines.some((l: Row) => l.status === "approved")} title={!d.lines.some((l: Row) => l.status === "approved") ? tl("اعتمد بندًا واحدًا على الأقل") : pending ? tl("البنود غير المعتمدة لا تدخل في المبلغ المعتمد") : undefined} onClick={() => void finalize()}>{tl("الاعتماد النهائي")}</Button>}

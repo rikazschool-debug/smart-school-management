@@ -199,7 +199,7 @@ export function NeedDetail({ id, me, back, edit, openExpense, newInvoice }: { id
   );
 }
 
-/** Needs assigned to me and in progress — used by the invoice form to link lines. */
+/** Needs assigned to me and in progress ��� used by the invoice form to link lines. */
 
 /** Needs assigned to me and in progress — used by the invoice form to link lines. */
 export function useMyNeeds(orgId: string) {
