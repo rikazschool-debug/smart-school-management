@@ -37,7 +37,7 @@ try {
   // link E to a teacher record with an approved class visit (authorized source)
   const T = (await admin.from("teachers").insert({ school_id: A, full_name: "الموظفة المقيَّمة", user_id: emp.id }).select("id").single()).data!.id;
   await admin.from("hr_assignments").update({ teacher_id: T }).eq("employee_id", E);
-  const V = (await admin.from("cv_visits").insert({ school_id: A, teacher_id: T, evaluator_id: owner.id, visit_date: "2026-10-01", form_version: 1, scores: {}, notes: {}, summary: "أداء جيد", status: "approved", subject: "رياضيات", lesson: "الكسور" }).select("id").single());
+  const V = (await admin.from("cv_visits").insert({ school_id: A, teacher_id: T, evaluator_id: owner.id, visit_date: "2026-10-01", form_version: 1, scores: {}, notes: {}, summary: "أد��ء جيد", status: "approved", subject: "رياضيات", lesson: "الكسور" }).select("id").single());
   const VID = V.data?.id; if (V.error) console.log("visit insert", V.error.message);
 
   check("performance off: setup refused", has(await hr.c.rpc("hr_pf_setup", { _org: org }), "غير مصرح"));

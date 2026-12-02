@@ -53,7 +53,7 @@ create or replace function public.sf_override(_student uuid,_action text,_id uui
  if _action in ('discount_edit','discount_remove','exception_clear') then
   select * into a from sf_applied where id=_id for update; select * into b from sf_obligations where id=a.obligation_id and student_id=_student for update; old:=to_jsonb(a);
  else select * into b from sf_obligations where id=_id and student_id=_student and kind='transport' for update; old:=to_jsonb(b); end if;
- if b.id is null then raise exception 'غير ��صر��' using errcode='42501'; end if;
+ if b.id is null then raise exception 'غير مصرح' using errcode='42501'; end if;
  if b.accounting_confirmed then raise exception 'المستند معتمد في وافق؛ التسوية مؤجلة لحين الربط'; end if;
  if _action='discount_edit' then
   select coalesce(sum(amount),0) into used from sf_applied where obligation_id=b.id and active and id<>a.id;

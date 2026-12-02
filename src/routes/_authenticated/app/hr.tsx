@@ -281,7 +281,7 @@ function AddEmployee({ org, m, onClose, onDone }: { org: string; m: HrMe; onClos
                   <select id="hr-acc" className={selectCls("mt-1 w-full")} value={f.user_id} onChange={(e) => e.target.value ? pickAccount(e.target.value) : set("user_id", "")}>
                     <option value="">{t("hr.home.noAcc")}</option>{cand.data!.accounts.map((a) => <option key={a.user_id} value={a.user_id}>{a.name} — {(a.schools ?? []).map((s) => s.name).join("، ")}</option>)}
                   </select></div>
-                <div><Label htmlFor="hr-t">{bi("teacher", "ربط بسجل معلم موجود في الفرع (اختياري)")}</Label>
+                <div><Label htmlFor="hr-t">{bi("teacher", "ربط بسجل معلم موجود في الفر�� (ا��تياري)")}</Label>
                   <select id="hr-t" className={selectCls("mt-1 w-full")} value={f.teacher_id} disabled={!f.school_id} onChange={(e) => e.target.value ? pickTeacher(e.target.value) : set("teacher_id", "")}>
                     <option value="">{t("hr.home.notTeacher")}</option>{teachers.map((x) => <option key={x.teacher_id} value={x.teacher_id}>{x.name}{x.specialization ? ` — ${x.specialization}` : ""}{x.user_id ? t("hr.home.hasAcc") : ""}</option>)}
                   </select>

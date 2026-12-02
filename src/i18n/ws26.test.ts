@@ -17,7 +17,7 @@ describe("ws26 dictionary", () => {
   });
   it("interpolates params in both languages", () => {
     expect(translate("ws26.results.7", { name: "Sara" }, "en")).toBe("No published results for Sara yet");
-    expect(translate("ws26.results.7", { name: "سارة" }, "ar")).toBe("لا تو��د نتائج منشورة لـ سارة بعد");
+    expect(translate("ws26.results.7", { name: "سارة" }, "ar")).toBe("لا توجد نتائج منشورة لـ سارة بعد");
   });
 });
 

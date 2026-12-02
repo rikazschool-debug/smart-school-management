@@ -225,7 +225,7 @@ begin
     if t.based_on is null then raise exception 'يوجد جدول منشور لهذه الفترة؛ عدّل عليه عبر «نسخة تعديل»';
     else raise exception 'نُشر إصدار أحدث بعد إنشاء هذه النسخة؛ أنشئ نسخة تعديل من الإصدار الأخير'; end if;
   end if;
-  if latest is not null and _effective_from < (select effective_from from timetables where id=latest) then raise exception 'تاريخ السريان قبل سريان الإصدار السابق'; end if;
+  if latest is not null and _effective_from < (select effective_from from timetables where id=latest) then raise exception 'تاريخ السريان قب�� سريان الإصدار السابق'; end if;
   if not exists(select 1 from timetable_slots where timetable_id=_id) then raise exception 'الجدول فارغ'; end if;
   select s.id, te.full_name into bad from timetable_slots s join teachers te on te.id=s.teacher_id where s.timetable_id=_id and not exists(select 1 from teacher_assignments a where a.course_id=s.course_id and a.teacher_id=s.teacher_id and a.status='approved' and a.start_date<=_effective_from and (a.end_date is null or a.end_date>=_effective_from)) limit 1;
   if bad.id is not null then raise exception 'تكليف المعلم % غير ساري في تاريخ السريان %', bad.full_name, _effective_from; end if;

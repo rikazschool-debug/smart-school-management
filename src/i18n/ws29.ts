@@ -372,7 +372,7 @@ const en: Dict = {
   "لا يوصف المحتوى الداخلي بأنه معتمد رسميًا؛ سيرفض الحفظ.": "Internal content cannot be described as officially approved; saving will be refused.",
   "يمكن حفظ المسودة؛ قبل الإرسال أكمل:": "The draft can be saved; before submitting, complete:",
   "حفظ المسودة": "Save draft",
-  "ا��إصدار {n}": "Version {n}",
+  "الإصدار {n}": "Version {n}",
   "نُشر {d}": "Published {d}",
   "المجال: {d} · المواد: {s} · المراحل: {g}": "Domain: {d} · Subjects: {s} · Stages: {g}",
   "المصدر: {s} · حقوق الاستخدام: {u}": "Source: {s} · Usage rights: {u}",

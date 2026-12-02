@@ -654,7 +654,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Owner: /app/evaluation and /app/visits are now their own owner section «نظام التقييم الشامل» — the side menu shows only the evaluation sub-menu (no academic/teachers/other school pages). Principal/owner/granted platform: sub-sections (الملخص، تقييمات أولياء الأمور، الزيارات الصفية، التقييم الشهري، النماذج والإعدادات) moved from in-page tabs to a side sub-menu; the separate «الزيارات الصفية» top entry is folded into it; «النماذج» shows for a principal only with evaluation.forms (ev_me) — page/RPCs still re-check.
 - Teacher evaluation file: process diagram (guardians → class visit → principal approval → improvement plan, with live counts), score rings (guardian latest-version average, last approved visit), visit-axis bars, visit trend chart, guardian per-question bars. Sources stay separate (no combined score).
 - Staff (monthly) file: process diagram (role form → principal rating → approval → reasoned correction), month score ring, 12-month trend (new read-only RPC ev_m_person, same read rule as ev_m_staff), per-item bars.
-- Monthly list: new «الدرجة والنسبة» column (weighted avg /5 and ٪ = avg×20, from ev_m_staff via _ev_score on the stored form snapshot); drafts shown faded with «مسودة».
+- Monthly list: new ��الدرجة والنسبة» column (weighted avg /5 and ٪ = avg×20, from ev_m_staff via _ev_score on the stored form snapshot); drafts shown faded with «مسودة».
 - Evidence: scripts/evaluation-journey.py 26/26 (8 new: teacher-file chart, 4.00/5 · 80٪ in the row, staff-file chart+trend, principal sub-menu, tab bar removed, 390px phone menu + no overflow, owner menu shows only evaluation); evaluation-e2e 26/26 rerun; vitest roles+stars 24/24 (new owner-evaluation-section test); fixtures torn down; existing records untouched.
 - Still open: monthly-cycle start/overdue reminders (daily job), forms-delegation node in the permission tree UI.
 
@@ -862,7 +862,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-08 — إدارة الأشخاص P1–P2
 - تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا تمنح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
 
-## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
+## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلا��)
 - الربط: الاسم المعروض يتوحد فقط بالحساب الموثق نفسه؛ تطابق رقم الهوية دون ربط يوقف الحفظ للمراجعة. people1-e2e 28/28.
 - البطاقة والأحداث والملاحظات والوسوم والإجراءات الجماعية وصلاحيات `people`: people2-e2e 48/48.
 - إصلاح: قائمة المعلمين كانت لا تقرأ عمود الاسم المعروض (منع وصول) فلا تُحمَّل؛ مُنحت القراءة لهذا العمود فقط.
@@ -1260,7 +1260,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - School workspace light-mode `--sidebar` set to #F7F4ED (same as page background). Dark mode and owner/platform interfaces unchanged. Status: منفّذ ومختَبَر (computed color checked in browser).
 
 ## prompt-509 — لوحة المدرسة والتنقل والقبول
-- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع الطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
+- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع الطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمع��م والتاريخ.
 - منفّذ دون اختبار: dash_staff_absence على بيانات بصمة حقيقية (قاعدة الاختبار بلا ورديات).
 - صلاحية جديدة: مدير المدرسة ومن يدير المدرسة يرى أسماء الكادر الغائب/غير المبصم اليوم فقط (دون ملفات الموارد البشرية).
 
@@ -1424,7 +1424,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير مغلق: تشغيل عامل الملفات آليًا ينتظر إعداد اختبار مصرحًا به؛ المرفقات، هوية ملفات الخادم الكاملة والتفاعل الفوري لكل المصادر غير مكتملة. الملاحظات الأمنية السابقة1451 ليست محل هذه الجولة. التفاصيل: docs/automation-platform-phase-e.md؛ مصفوفة التغطية مولدة من السجل الحالي.
 - لم يُلمس الإنتاج أو النشر أو الأسرار أو WATI أو المهام الـ13 أو `_sf_balance`، ولا إرسال خارجي أو قواعد حقيقية نشطة؛ لم تبدأ F.
 
-## 2026-11-27 — تحسين قائمة م��كز الأتمتة (واجهة فقط)
+## 2026-11-27 — تحسين قائمة مركز الأتمتة (واجهة فقط)
 - قائمة من مستويين: أربع مجموعات واضحة بأيقونات ووصف وعدد الأقسام، ثم أقسام المجموعة المختارة فقط؛ إبراز القسم الحالي وتباين وتركيز لوحة مفاتيح واضحان.
 - لا تغيير للروابط أو `tabAllowed` أو البيانات أو قاعدة البيانات. بناء المعاينة ناجح، ورحلة Playwright بحساب اختبار معزول نجحت على سطح المكتب والجوال (390px): التنقل بين الإدارة والأدلة والتشغيل والضبط، الحالات النشطة، عدم وجود تمرير أفقي أو أخطاء تشغيل؛ حُذفت بيانات الاختبار بعدها.
 
@@ -1432,7 +1432,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - مطابقة: 746 ترحيلًا في الكود = 746 مطبّقًا على الاختبار. آخر commit قبل العمل `995608dc`.
 - أمان: `au_channels`/`au_source_tables` صارتا تتبعان التفويض الساري، وليس مجرد العضوية.
 - قوالب: `au_templates`/`au_template_versions` وRPCs `au_tpl_*` و16 قالبًا عامًا. اختبار `automation-templates-e2e` 36/36. متصفح: المكتبة والتصفية والمعاينة وإنشاء المسودة وفتح المصمم والجوال.
-- سند: `sanadAutomationDraft` (جلسة المستخدم، بيانات الدليل فقط، فحص المحرك، لا حفظ ذاتي). اختبار `automation-sanad-e2e` 20/20.
+- سند: `sanadAutomationDraft` (جلسة المستخدم، بيانات الدليل فقط، فحص المحر��، لا حفظ ذاتي). اختبار `automation-sanad-e2e` 20/20.
 - انحدار: phase6 82/82، registry 42/42، E 61/61. لا إنتاج ولا نشر ولا إرسال ولا تفعيل. المهام الـ13 و`_sf_balance` وWATI دون تغيير.
 
 ## 28 نوفمبر 2026 — تسريع قراءة جدول الطلاب (الاختبار فقط)
@@ -1527,7 +1527,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-01 — إدارة مقسم وواتي من «الخدمات المتصلة» (بيئة الاختبار فقط)
 - النقل: بطاقتا مقسم وواتي في «التكاملات وواجهات API»؛ «إدارة التكامل» تفتح نفس إعدادات مقسم ونفس ربط موظفي/فرق واتي. «إعدادات مقسم» أُزيلت من قسم المكالمات (الرابط القديم يُحوَّل للمالك)، وزر الربط في صندوق واتساب صار «إدارة التكامل». لا تغيير في وظائف التشغيل أو عناوين استقبال الأحداث أو صلاحيات الموظفين.
 - الإعداد ≠ التحقق: «تم التحقق» فقط بعد اختبار ناجح بعد آخر تغيير. تغيير الرابط الأساسي لمقسم دون مفتاح جديد يُبقي المفتاح المحفوظ بعد اختباره على الرابط الجديد.
-- المتصفح (مجموعة اختبار معزولة mqb-، حُذفت بعد الاختبار): 22/22 (المالك: البطاقات، فتح الإعدادات الحالية، اختبار بلا ربط محفوظ، تحويل الرابط القديم، القائمة؛ الموظف: المكالمات كما هي، لا رابط إدارة، صفحة التكاملات ممنوعة؛ الخادم يرفض الموظف ومالك مجموعة أخرى والكاتبات الداخل��ة).
+- المتصفح (مجموعة اختبار معزولة mqb-، حُذفت بعد الاختبار): 22/22 (المالك: البطاقات، فتح الإعدادات الحالية، اختبار بلا ربط محفوظ، تحويل الرابط القديم، القائمة؛ الموظف: المكالمات كما هي، لا رابط إدارة، صفحة التكاملات ممنوعة؛ الخادم يرفض الموظف ومالك مجموعة أخرى والكاتبات الداخلية).
 - إعادة الأحداث (معاملة مُلغاة): 6/6 — حالة رسالة واتي تُحدَّث مرة واحدة ولا ترجع للخلف، حدث واتي يُخزَّن مرة واحدة، مكالمة مقسم صف واحد بالحالة الأخيرة، ربط واحد لكل خدمة. تأكدنا من عدم بقاء أي أثر.
 - استقبال الأحداث: مفتاح خاطئ 401، حدث غير معروف بمفتاح صحيح «ignored» دون كتابة، رابط التسجيل برمز غير صالح 400.
 - اختبار المزود (قراءة فقط): فشل الاثنان بسبب القيم المحفوظة في هذه النسخة — مفتاح مقسم المحفوظ لا يُقرأ بمفتاح التشفير الحالي، ومفتاح المنصة الاحتياطي رُفض من مقسم (401/403)؛ عنوان خادم واتي المحفوظ غير صالح. لم تُجرَ مكالمة ولم تُرسل رسالة.

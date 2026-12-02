@@ -25,7 +25,7 @@ begin
         s := _pp_tag_apply(_kind,i,_tag,_action='tag_add'); st := split_part(s,':',1); msg := substr(s, length(st)+2);
       elsif not is_org_owner(o) then st := 'refused'; msg := 'تعليق الوصول وإيقاف الدخول لمالك المجموعة فقط';
       elsif r.uid is null then st := 'refused'; msg := 'لا يوجد حساب دخول مرتبط';
-      elsif r.uid = me then st := 'refused'; msg := 'لا يمكنك تطبيق هذا على حسابك';
+      elsif r.uid = me then st := 'refused'; msg := 'لا يمكن�� تطبيق هذا على حسابك';
       elsif _action in ('account_on','account_off') then
         -- this school + this capacity only
         msg := 'لا تغيير'; hit := false;

@@ -155,7 +155,7 @@ try {
 
   // 23 linking notification once per employee
   const n1 = await admin.from("notifications").select("id").eq("user_id", t1.id).eq("dedupe_key", "hr-file:" + e1);
-  check("23 linked employee got one «file created�� notice", n1.data?.length === 1, n1);
+  check("23 linked employee got one «file created» notice", n1.data?.length === 1, n1);
 
   // 24 template mirror: base_principal template carries no HR grant
   const tpl = await admin.from("perm_roles").select("id").eq("key", "base_principal").is("org_id", null).single();

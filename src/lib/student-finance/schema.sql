@@ -90,7 +90,7 @@ create function public._sf_ok(_school uuid,_action text) returns boolean languag
  from schools sc join organizations org on org.id=sc.org_id where sc.id=_school$$;
 create function public._sf_guard(_school uuid,_action text) returns void language plpgsql security definer set search_path=public as $$begin
  if not coalesce(_sf_ok(_school,_action),false) then raise exception 'ليست لديك صلاحية مالية لهذا الفرع' using errcode='42501'; end if; end$$;
-create function public._sf_immutable() returns trigger language plpgsql set search_path=public as $$begin raise exception 'السجل المالي التاريخي محمي'; end$$;
+create function public._sf_immutable() returns trigger language plpgsql set search_path=public as $$begin raise exception 'السجل المالي التاريخ�� محمي'; end$$;
 create trigger sf_events_immutable before update or delete on public.sf_events for each row execute function public._sf_immutable();
 create function public._sf_event(_school uuid,_student uuid,_action text,_subject uuid,_before jsonb,_after jsonb,_reason text default null)
  returns uuid language plpgsql security definer set search_path=public as $$declare eid uuid; begin

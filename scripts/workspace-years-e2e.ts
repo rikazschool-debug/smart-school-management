@@ -72,7 +72,7 @@ try {
   ]).select("id"), "memberships");
   must(await owner.c.rpc("perm_apply", { _org: org, _user: accountant.id, _changes: { overrides: ["view", "collect", "export"].map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار الأعوام" }), "accountant permission");
   const teacherId = must(await admin.from("teachers").insert({ school_id: A, user_id: teacher.id, full_name: "معلم القبول", status: "active" }).select("id").single(), "teacher").id;
-  for (const [who, name, teacherRow] of [[principal, "إداري القبول", null], [teacher, "معلم القبول", teacherId], [accountant, "محاسب القبول", null]] as const) {
+  for (const [who, name, teacherRow] of [[principal, "إداري القبول", null], [teacher, "معلم القبول", teacherId], [accountant, "مح��سب القبول", null]] as const) {
     must(await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: name, user_id: who.id, school_id: A, teacher_id: teacherRow, job_title: teacherRow ? "معلم" : "إداري" } }), "HR employee");
   }
   const overview = must(await owner.c.rpc("org_schools_overview", { _org: org }), "overview") as any[];

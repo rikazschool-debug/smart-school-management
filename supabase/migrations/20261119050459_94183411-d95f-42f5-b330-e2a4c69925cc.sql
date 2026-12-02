@@ -3,7 +3,7 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare q text := nullif(btrim(_q), '');
 begin
   if auth.uid() is null or _school is null or not coalesce(_ws_ok(_school, 'admin_tasks', 'create'), false) then
-    raise exception 'غير مصرح باختيار المستلمين' using errcode='42501';
+    raise exception 'غير مصر�� باختيار المستلمين' using errcode='42501';
   end if;
   q := replace(replace(replace(q, '\', '\\'), '%', '\%'), '_', '\_');
   return (

@@ -305,7 +305,7 @@ declare m adm_meetings; x adm_meeting_members; begin
   if x.rsvp = _rsvp and coalesce(x.rsvp_note,'') = coalesce(nullif(btrim(_note),''),'') then return; end if;
   update adm_meeting_members set rsvp=_rsvp, rsvp_note=nullif(btrim(_note),''), rsvp_at=now() where meeting_id=_id and user_id=auth.uid();
   perform _adm_log(m.school_id, 'meeting', _id, case when _rsvp='accepted' then 'rsvp_accepted' else 'rsvp_declined' end, jsonb_build_object('note', nullif(btrim(_note),'')));
-  if _rsvp = 'declined' then perform _notify(m.organizer, m.school_id, 'admin', 'اعتذار ��ن اجتماع: ' || m.title, _adm_name(auth.uid()), '/app/admin/meetings/' || _id, 'adm:meet:' || _id || ':decl:' || auth.uid() || ':' || md5(coalesce(_note,''))); end if;
+  if _rsvp = 'declined' then perform _notify(m.organizer, m.school_id, 'admin', 'اعتذار عن اجتماع: ' || m.title, _adm_name(auth.uid()), '/app/admin/meetings/' || _id, 'adm:meet:' || _id || ':decl:' || auth.uid() || ':' || md5(coalesce(_note,''))); end if;
 end $$;
 
 create or replace function public.adm_meeting_attendance(_id uuid, _marks jsonb) returns void language plpgsql security definer set search_path=public as $$

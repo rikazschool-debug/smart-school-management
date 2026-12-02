@@ -47,7 +47,7 @@ create function public.sv_rec_act(_id uuid,_rev int,_action text,_text text) ret
  perform private._sv_ev(r.org_id,r.school_id,'record',r.id,'comment',jsonb_build_object('text',_text)); return; end if;
  perform public._sv_rec_act_stage2(_id,_rev,_action,_text); end $$;
 -- Exposed lists must not retain confidential stage-3 records after assignment end.
-create or replace function public.sv_rec_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$ begin if auth.uid() is null then raise exception 'غي�� مصرح'; end if;
+create or replace function public.sv_rec_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$ begin if auth.uid() is null then raise exception 'غير مصرح'; end if;
  return coalesce((select jsonb_agg(private._sv_rec_json(r)-'data' order by r.updated_at desc) from sv_records r where r.org_id=_org and private._sv_can_read(r) and (not exists(select 1 from sv_plan_details where record_id=r.id) and not exists(select 1 from sv_scheduled_visits where record_id=r.id) or private._sv3_record_read(r))),'[]'); end $$;
 
 create table public.sv_evidence (

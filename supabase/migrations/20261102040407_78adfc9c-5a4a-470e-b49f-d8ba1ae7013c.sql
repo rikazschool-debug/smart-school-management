@@ -112,7 +112,7 @@ begin
     if r.delegate_used_at is not null then raise exception 'استُخدم هذا التفويض مسبقًا'; end if;
     if r.delegate_valid_until < now() then raise exception 'انتهت صلاحية التفويض'; end if;
     if coalesce(trim(_id_last4),'') <> r.delegate_id_last4 then
-      perform public._att_event(r.school_id, 'pickup', _id, 'delegate_mismatch', null, null, 'بيانات المستلم غي�� مطابقة');
+      perform public._att_event(r.school_id, 'pickup', _id, 'delegate_mismatch', null, null, 'بيانات المستلم غير مطابقة');
       return jsonb_build_object('ok', false, 'message', 'المستلم غير مطابق لبيانات التفويض — لا تسلّم الطالب');
     end if;
   end if;
