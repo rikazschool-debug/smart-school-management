@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_contracts','label','العقود والتعويض','parent','hr','actions',jsonb_build_array('view','draft','approve','comp_view','comp_edit','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض العقود وإصداراتها (دون مبالغ)','draft','إنشاء مسودات العقود وتعديلها','approve','مراجعة العقود واعتماد إصدارها','comp_view','عرض تفاصيل التعويض','comp_edit','تعديل التعويض في المسودات','export','تصدير العقود'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض العقود وإصداراتها (دو�� مبالغ)','draft','إنشاء مسودات العقود وتعديلها','approve','مراجعة العقود واعتماد إصدارها','comp_view','عرض تفاصيل التعويض','comp_edit','تعديل التعويض في المسودات','export','تصدير العقود'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
   if d not like '%hr_contracts%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -85,7 +85,7 @@ begin
   if nullif(_p->>'start_date','') is null then raise exception 'تاريخ البداية مطلوب'; end if;
   if _p->>'kind' in ('fixed','temporary') and nullif(_p->>'end_date','') is null then raise exception 'العقد محدد المدة يحتاج تاريخ نهاية'; end if;
   if nullif(_p->>'end_date','') is not null and (_p->>'end_date')::date < (_p->>'start_date')::date then raise exception 'تاريخ النهاية قبل البداية'; end if;
-  if nullif(_p->>'probation_days','') is not null and ((_p->>'probation_days')::int < 0 or (_p->>'probation_days')::int > 365) then raise exception 'فترة ال��جربة غير صحيحة'; end if;
+  if nullif(_p->>'probation_days','') is not null and ((_p->>'probation_days')::int < 0 or (_p->>'probation_days')::int > 365) then raise exception 'فترة التجربة غير صحيحة'; end if;
   if _comp_edit then
     comp := coalesce(_p->'comp','[]'::jsonb);
     if jsonb_typeof(comp) <> 'array' then raise exception 'بنود التعويض غير صحيحة'; end if;

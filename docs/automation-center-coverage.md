@@ -48,7 +48,7 @@
 | evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | evaluation | الملخص والمؤشرات (`ev_summary`) | school | مستثنى | — | مؤشرات قراءة فقط |
 | evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وافق؛ لا تعديل أرصدة |
+| finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وا��ق؛ لا تعديل أرصدة |
 | finance | المشتريات والعهد المالية (`procurement`) | school | مستثنى | `pc.request.pending` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | finance | رسوم الطلاب والنقل (`student_finance`) | school | مرتبط | `fin.payment.cancelled` `fin.discount.applied` `fin.due.soon` `fin.payment.recorded` `fin.due.overdue` `fin.collection.low` `fin.transport.subscribed` |  |
 | hr | العهد العينية (`hr_assets`) | school | مرتبط | `hr.asset.unreturned` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
@@ -202,7 +202,7 @@
 | تصعيد للمسؤول الأعلى (`escalate`) | _notify لمدير المدرسة أو مدير النظام | medium | لا | ready | بادئة «تصعيد» |
 | إنشاء مهمة متابعة (`create_followup_task`) | adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف | medium | لا | ready | مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار |
 | الانتظار لمدة محددة (`wait`) | au_jobs.next_at (طابور دائم) | low | لا | ready | 5 دقائق حتى 30 يومًا |
-| إعادة التحقق من شرط (`recheck`) | _au_eval على بيانات محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
+| إعادة التحقق من شرط (`recheck`) | _au_eval على ب��انات محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
 | إنهاء مسار التنفيذ (`stop`) | المحرك | low | لا | ready | ينهي المسار |
 | تنفيذ متوازٍ (`parallel`) | المحرك | low | لا | ready | 2–3 فروع |
 | تنفيذ متسلسل (`sequence`) | المحرك | low | لا | ready | ترتيب الخطوات |

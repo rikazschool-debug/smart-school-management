@@ -18,7 +18,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "section", label: "الفصل", hint: "اسم الشعبة كما في ركاز", syn: ["الفصل", "الشعبة"] },
     { key: "guardian_name", label: "اسم ولي الأمر", hint: "مطلوب — يُضاف ولي الأمر ويُربط بالطالب تلقائيًا", syn: ["اسم ولي الأمر", "ولي الأمر", "اسم ولي الامر"] },
     { key: "guardian_id", label: "هوية ولي الأمر", hint: "مطلوب مع اسم ولي الأمر — 10 أرقام", syn: ["هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر"] },
-    { key: "guardian_phone", label: "جوال ولي الأمر", hint: "اختياري — 05XXXXXXXX، يلزم لرمز الدخول ورسالة الجوال", syn: ["جوال ولي الأمر", "رقم جوال ولي الأمر", "جوال ولي الامر"] },
+    { key: "guardian_phone", label: "جوال ولي الأمر", hint: "اختياري — 05XXXXXXXX، يلزم لرمز ال��خول ورسالة الجوال", syn: ["جوال ولي الأمر", "رقم جوال ولي الأمر", "جوال ولي الامر"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
   ],
   guardians: [
@@ -237,7 +237,7 @@ export function templateBook(kind: IKind): XLSX.WorkBook {
   for (let r = 1; r <= 1000; r++) f.forEach((_, c) => { const a = XLSX.utils.encode_cell({ r, c }); ws[a] = { t: "s", v: "", z: "@" }; });
   ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: 1000, c: f.length - 1 } });
   ws["!cols"] = f.map(() => ({ wch: 22 }));
-  const help = XLSX.utils.aoa_to_sheet([["العمود", "الوصف"], ...f.map((c) => [c.label, c.hint])]);
+  const help = XLSX.utils.aoa_to_sheet([["العم��د", "الوصف"], ...f.map((c) => [c.label, c.hint])]);
   const wb = XLSX.utils.book_new();
   wb.Workbook = { Views: [{ RTL: true }] };
   XLSX.utils.book_append_sheet(wb, ws, "البيانات");

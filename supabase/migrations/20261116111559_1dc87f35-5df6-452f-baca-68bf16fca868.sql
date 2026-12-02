@@ -21,7 +21,7 @@ DECLARE pl jsonb:=coalesce(_p->'plan','{}'); st text:=coalesce(_p->>'status','dr
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;
   IF length(trim(coalesce(d->>'indicator','')))=0 OR length(trim(coalesce(d->>'support','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل المؤشر وإجراءات الدعم', i; END IF;
-  IF nullif(d->>'start','') IS NOT NULL AND nullif(d->>'end','') IS NOT NULL AND (d->>'end')::date<(d->>'start')::date THEN RAISE EXCEPTION 'الهدف %: ت��ريخ النهاية قبل البداية', i; END IF;
+  IF nullif(d->>'start','') IS NOT NULL AND nullif(d->>'end','') IS NOT NULL AND (d->>'end')::date<(d->>'start')::date THEN RAISE EXCEPTION 'الهدف %: تاريخ النهاية قبل البداية', i; END IF;
  END LOOP;
  IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('achieved','partial','revise') OR length(trim(coalesce(pl->>'outcome_note','')))=0) THEN RAISE EXCEPTION 'سجّل نتيجة الإغلاق والخطوة التالية'; END IF;
 END $f$;

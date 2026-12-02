@@ -109,7 +109,7 @@ async def main():
                 await e.get_by_label(f"المبلغ {i}").fill(amt); await e.get_by_label(f"الوصف {i}").fill(d)
             await expect(e.get_by_test_id("disb-total")).to_contain_text("600")
             await e.screenshot(path=str(S / "5_need_form.png"))
-            await e.get_by_role("button", name="تق��يم الطلب").click()
+            await e.get_by_role("button", name="تقديم الطلب").click()
             await expect(e.get_by_text("جارية").first).to_be_visible()
             ref = re.search(r"DR-\d{4}-\d{4}", await e.get_by_text(re.compile(r"DR-\d{4}-\d{4}")).first.inner_text()).group(0)
             chk("8 employee submits 3-line request (600) with status «جارية»", True, ref)

@@ -15,7 +15,7 @@ if (process.argv[2] === "setup") {
   const { data: org, error } = await c.rpc("create_organization", { _org_name: "مؤسسة تكامل متصفح", _school_name: "فرع المتصفح" }); if (error) throw error;
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
   const B = (await c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع المتصفح الثاني" })).data as string;
-  await admin.from("students").insert([{ school_id: A, full_name: "طالب متصفح أول" }, { school_id: A, full_name: "طالب متصفح ثان" }, { school_id: B, full_name: "طالب الفرع الثاني" }]);
+  await admin.from("students").insert([{ school_id: A, full_name: "طالب متصفح أول" }, { school_id: A, full_name: "طالب متصفح ثا��" }, { school_id: B, full_name: "طالب الفرع الثاني" }]);
   mkdirSync("/tmp/browser/api", { recursive: true });
   writeFileSync(F, JSON.stringify({ email, pw, org, school: A, school2: B, user: u.data.user!.id }));
   console.log("fixture ready", org);

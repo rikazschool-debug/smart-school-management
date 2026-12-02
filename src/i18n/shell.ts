@@ -99,7 +99,7 @@ export const shellEn: Dict = {
   "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",
   "السجل موجود مسبقًا (تكرار غير مسموح).": "The record already exists (duplicates are not allowed).",
   "ليست لديك صلاحية لهذا الإجراء.": "You do not have permission for this action.",
-  "بيانات الدخول غير صحيحة.": "Incorrect login details.",
+  "بيانات الدخول غي�� صحيحة.": "Incorrect login details.",
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts. Wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",

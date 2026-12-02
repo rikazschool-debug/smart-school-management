@@ -120,7 +120,7 @@ create policy "files delete" on public.files for delete to authenticated using (
 
 -- ===== triggers =====
 create or replace function public.check_slot() returns trigger language plpgsql security definer set search_path=public as $$
-declare tt record; co record; per record; days int[]; d date; c record; dn text[] := array['الأحد','الإ��نين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+declare tt record; co record; per record; days int[]; d date; c record; dn text[] := array['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 begin
   select * into tt from timetables where id=new.timetable_id;
   if tt.status <> 'draft' then raise exception 'لا يمكن تعديل جدول منشور؛ أنشئ نسخة تعديل منه'; end if;
