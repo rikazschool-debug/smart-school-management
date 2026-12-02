@@ -10,7 +10,7 @@ it("can be expanded, collapsed and reopened when navigating into it", () => {
   fireEvent.click(screen.getByRole("button", { name: "طي قسم" }));
   expect(screen.queryByRole("link", { name: "وجهة" })).toBeNull();
   rerender(<NavigationSection label="قسم" active={true} routeKey="b"><a href="/destination">وجهة</a></NavigationSection>);
-  expect(screen.getByRole("link", { name: "وجهة" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "��جه��" })).toBeTruthy();
 });
 
 it("toggling children does not activate the parent's navigation command", () => {

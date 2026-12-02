@@ -24,7 +24,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(jsonb_set(b, '{areas}', (b->'areas') || jsonb_build_array(jsonb_build_object('key','base_tools','label','أدوات الدور الأساسي'))),
     '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','bt_schedule','label','الجدول المدرسي','parent','base_tools','base_only',true,'actions',jsonb_build_array('view'),'scopes',jsonb_build_array('branch'),
-      'labels',jsonb_build_object('view','عرض الجدول المدرسي')),
+      'labels',jsonb_build_object('view','عرض الجد��ل المدرسي')),
     jsonb_build_object('key','bt_classroom','label','الفصول الرقمية','parent','base_tools','base_only',true,'actions',jsonb_build_array('view','post'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','فتح الفصول الرقمية ومنشوراتها','post','النشر في الفصل')),
     jsonb_build_object('key','bt_homework','label','الواجبات والاختبارات','parent','base_tools','base_only',true,'actions',jsonb_build_array('view','create'),'scopes',jsonb_build_array('branch'),

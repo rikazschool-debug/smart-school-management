@@ -67,7 +67,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
     'areas', jsonb_build_array(
       jsonb_build_object('key','school_admin','label','إدارة المدارس'),
       jsonb_build_object('key','evaluation','label','نظام التقييم الشامل'),
-      jsonb_build_object('key','admissions','label','��لق��ول والتسجيل'),
+      jsonb_build_object('key','admissions','label','القبول والتسجيل'),
       jsonb_build_object('key','finance','label','المالية والمحاسبة'),
       jsonb_build_object('key','operations','label','النقل المدرسي والصيانة'),
       jsonb_build_object('key','hr','label','الموارد البشرية','soon',true)),
@@ -79,7 +79,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
+        'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة ا��مواظبة (الإرشاد)'),'sensitive',true),
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
       jsonb_build_object('key','ev_summary','label','الملخص والمؤشرات','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),

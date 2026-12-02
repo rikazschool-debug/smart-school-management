@@ -28,7 +28,7 @@ declare s record; h record; g record; sc numeric; nr int; begin
     if g.published_at is not null then
       if not _final then raise exception 'الدرجة ظاهرة للطالب؛ لا يمكن إرجاعها لمسودة'; end if;
       insert into homework_grade_history(grade_id, old_score, new_score, old_feedback, new_feedback, reason, actor)
-        values (g.id, g.score, sc, g.feedback, nullif(_feedback,''), 'تعديل المعلم للتصحيح', auth.uid());
+        values (g.id, g.score, sc, g.feedback, nullif(_feedback,''), 'تعديل المعلم ل��تصحيح', auth.uid());
       update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), attempt_no=s.attempt_count,
         rubric_version=h.version, needs_review=false, graded_by=auth.uid(), graded_at=now(), rev=rev+1 where id=g.id returning rev into nr;
       perform _hw_event(h.id, g.student_id, 'result_corrected', jsonb_build_object('old', g.score, 'new', sc));

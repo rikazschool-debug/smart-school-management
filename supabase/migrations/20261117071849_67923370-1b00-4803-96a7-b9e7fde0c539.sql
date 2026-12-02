@@ -204,7 +204,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  perform private._sv_ev(school_org(sch),sch,'sv4_program',nid,case when _id is null then 'create' else 'save' end,null); return nid; end $$;
 create or replace function private.sv4_program_act(_id uuid, _rev int, _action text, _text text) returns void language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; begin select * into g from sv4_programs where id=_id for update;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير مصرح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد الت��مي��'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير مصرح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if _action='open' and g.status='draft' then if not exists(select 1 from sv4_sessions where program_id=_id and status='scheduled') then raise exception 'أضف جلسة واحدة على الأقل قبل فتح التسجيل'; end if; update sv4_programs set status='open',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='close' and g.status='open' then update sv4_programs set status='closed',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='cancel' and g.status in ('draft','open') then if length(trim(coalesce(_text,'')))<5 then raise exception 'سبب الإلغاء مطلوب'; end if; update sv4_programs set status='cancelled',cancel_reason=_text,rev=rev+1,updated_at=now() where id=_id;

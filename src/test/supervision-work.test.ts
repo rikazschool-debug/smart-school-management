@@ -49,7 +49,7 @@ describe("follow-up impact states", () => {
     expect(impactNeedsEvidence("not_measured", "")).toBe(false);
   });
   it("met, partial and not met each require documented evidence", () => {
-    for (const s of ["met", "partial", "not_met"]) { expect(impactNeedsEvidence(s, "")).toBe(true); expect(impactNeedsEvidence(s, "  ab ")).toBe(true); expect(impactNeedsEvidence(s, "نتائج اختبار ق��ير")).toBe(false); }
+    for (const s of ["met", "partial", "not_met"]) { expect(impactNeedsEvidence(s, "")).toBe(true); expect(impactNeedsEvidence(s, "  ab ")).toBe(true); expect(impactNeedsEvidence(s, "نتائج اختبار قصير")).toBe(false); }
     expect(impactLine("partial", "ملاحظة صفية")).toBe("تحقق جزئيًا بدليل — الدليل: ملاحظة صفية");
   });
 });

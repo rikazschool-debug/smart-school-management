@@ -406,7 +406,7 @@ declare h record; begin
   select * into h from homework where id=_id for update;
   if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if h.status not in ('published','closed') then raise exception 'التمديد متاح للواجب المنشور أو المغلق فقط'; end if;
-  if _due is null or _due <= now() then raise exception 'الموعد ا��جديد يجب أن يكون في المستقبل'; end if;
+  if _due is null or _due <= now() then raise exception 'الموعد الجديد يجب أن يكون في المستقبل'; end if;
   if _student is null then
     if _due <= h.due_at then raise exception 'التمديد يجب أن يكون بعد الموعد الحالي'; end if;
     update homework set due_at=_due, status='published', closed_at=null, late_until=case when late_until is not null and late_until <= _due then null else late_until end,
@@ -620,7 +620,7 @@ declare s record; h record; begin
   select * into h from homework where id=s.homework_id;
   if s is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if s.status not in ('submitted','resubmitted','paper') then raise exception 'لا يمكن إعادة تسليم بحالة %', s.status; end if;
-  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب الإعادة للاستكمال'; end if;
+  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب ��لإعادة للاستكمال'; end if;
   if s.attempt_count >= h.max_attempts and not h.allow_resubmit then
     update homework set max_attempts=least(max_attempts+1, 10) where id=h.id and false; -- attempts limit stays; returned status grants exactly one more attempt
   end if;

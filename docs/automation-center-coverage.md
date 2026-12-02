@@ -60,7 +60,7 @@
 | hr | التأمين الطبي (`hr_insurance`) | school | مستثنى | `hr.insurance.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | الإجازات (`hr_leave`) | school | مرتبط | `hr.leave.requested` `hr.leave.decided` `hr.leave.pending_long` |  |
 | hr | الخطابات (`hr_letters`) | school | مستثنى | — | خطابات تصدر بطلب بشري |
-| hr | القرارات والمس��حقات والسلف (`hr_money`) | school | مستثنى | — | قرارات مالية للموظفين؛ لا أتمتة |
+| hr | القرارات والمستحقات والسلف (`hr_money`) | school | مستثنى | — | قرارات مالية للموظفين؛ لا أتمتة |
 | hr | مسير الرواتب (`hr_payroll`) | school | مستثنى | — | الرواتب تمر بمراحل اعتماد بشرية |
 | hr | الأداء الوظيفي (`hr_performance`) | school | مرتبط | `hr.performance.due` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | hr | التوظيف (`hr_recruit`) | school | مستثنى | — | مسار توظيف بشري |

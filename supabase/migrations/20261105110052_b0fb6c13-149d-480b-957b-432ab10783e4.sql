@@ -635,7 +635,7 @@ begin
     update hr_pay_runs set reviewed_version=version, reviewed_by=auth.uid(), reviewed_at=now(), rev=rev+1 where id=_id;
     perform _hr_py_notify(r.org_id,'approve',ttl||' روجع ماليًا وبانتظار اعتماد الإدارة','النسخة '||r.version,'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':approve',auth.uid());
   elsif _action='return' then
-    if r.status <> 'finance_review' then raise exception '��لم��ير ليس قيد المراجعة'; end if;
+    if r.status <> 'finance_review' then raise exception 'المسير ليس قيد المراجعة'; end if;
     if not ((r.reviewed_version is null and _hr_py_ok(r.org_id,'finance_review')) or (r.reviewed_version is not null and _hr_py_ok(r.org_id,'approve'))) then raise exception 'غير مصرح بالإرجاع'; end if;
     if r.submitted_by = auth.uid() then raise exception 'لا يرجع المسير من أعدّه'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الإرجاع'; end if;

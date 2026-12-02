@@ -7,7 +7,7 @@ begin
   srcs := jsonb_build_object(
     'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
-    'etec', jsonb_build_object('kind','saudi','issuer','هي��ة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
+    'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
     'lf', jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','الإصدار المعدّل — أبريل 2022',
       'url','https://standards.learningforward.org/standards-for-professional-learning/','checked_on','2026-11-17'));
@@ -270,7 +270,7 @@ begin
       {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
       {"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]},
     {"title":"التأمل","fields":[
-      {"key":"reflection","label":"ما الذي تعلمته وطبقته؟","type":"textarea"},
+      {"key":"reflection","label":"ما الذي تعلمته وط��قته؟","type":"textarea"},
       {"key":"next_goals","label":"أهدافي القادمة","type":"textarea"}]}]}}
   ]$j$::jsonb;
 

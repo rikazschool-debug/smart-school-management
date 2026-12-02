@@ -89,7 +89,7 @@ async function setup() {
     must(await s.c.rpc("submit_homework", { _hw: hw, _client: crypto.randomUUID() }), "submit");
     subs.push(must(await t1.c.from("homework_submissions").select("id").eq("homework_id", hw).eq("student_id", st[i].id).single(), "sub")!.id);
   }
-  must(await t1.c.rpc("grade_submission", { _sub: subs[0], _score: null, _criteria: [5, 3], _feedback: "عمل جيد، ��اجع التمرين 4", _final: true, _rev: null }), "grade");
+  must(await t1.c.rpc("grade_submission", { _sub: subs[0], _score: null, _criteria: [5, 3], _feedback: "عمل جيد، راجع التمرين 4", _final: true, _rev: null }), "grade");
   const g = must(await t1.c.from("homework_grades").select("id").eq("submission_id", subs[0]).single(), "grade row")!;
   const ff = must(await t1.c.rpc("create_feedback_file", { _grade: g.id, _name: "ملاحظات التصحيح.pdf", _mime: "application/pdf", _size: 20 }), "feedback")[0];
   must(await t1.c.storage.from("rikaz-files").upload(ff.storage_path, pdf("feedback"), { contentType: "application/pdf" }) as any, "upload feedback");

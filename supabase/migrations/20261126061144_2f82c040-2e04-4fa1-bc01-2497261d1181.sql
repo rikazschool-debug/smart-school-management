@@ -259,7 +259,7 @@ begin
                   case when t='review' then 'طلب مراجعة: ' else '' end || (st->>'title'),
                   case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
                        ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
-                       else coalesce(ctx->>'label','')||E'\n'||'أ��شئت آليًا بموجب قاعدة «'||ru.name||'».' end,
+                       else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
                   u, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
                   case when t='review' then 'high' else 'normal' end, 'new', t='review', md5(j.idem_key||p)::uuid, ru.id)
           on conflict (assigner, client_id) where client_id is not null do nothing returning id into tid;
@@ -560,7 +560,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-file-cleanup','الملفات','حذف الملفات غير المرتبطة من التخزين بعد مهلة','لا أحد (سجل file_cleanup_runs)','file_cleanup_config','keep','يحذف ملفات فعلية — الحذف ممنوع على المحرك'),
  ('rikaz-cleanup-monitor','الملفات','مراقبة صحة التنظيف وتنبيه المسؤول','مالك المنصة (cleanup_alerts)','file_cleanup_config','keep','يراقب وظيفة الحذف نفسها ويجب أن يبقى مستقلًا عنها'),
  ('rikaz-attendance-tick','الحضور والغياب','حصر الغياب التلقائي وإشعار أولياء الأمور','أولياء الأمور والإدارة','attendance_policies, att_daily_settings','keep','يكتب سجلات حضور رسمية — تحديث السجلات ليس من صلاحيات المحرك'),
- ('rikaz-admin-reminders','الإدارة المدرسية','تذكير يومي بالمهام والمناوبات والاجتماعات','المكلَّفون والمنظمون','مدمجة في الدالة','candidate','إشعارات فقط ويمكن نقلها لقواعد adm.task.* بعد اعتمادك'),
+ ('rikaz-admin-reminders','الإدارة المدرسية','تذكير يومي بالمهام والمناوبات والاجتماعات','المكلَّفون والمنظمون','مدمجة في الدالة','candidate','��شعارات فقط ويمكن نقلها لقواعد adm.task.* بعد اعتمادك'),
  ('rikaz-pc-alerts','المشتريات والعهد','تنبيهات العهد والفواتير المتأخرة','حامل العهدة والمسؤولون','حدود pc_*','later','مرتبطة بأموال العهد — تُنقل فقط بعد اعتماد مالي'),
  ('rikaz-mt-alerts','الصيانة','تنبيهات بلاغات الصيانة المتأخرة والفحوص','مسؤولو الصيانة','صلاحيات maint_*','candidate','إشعارات فقط'),
  ('rikaz-ad-alerts','القبول والتسجيل','تنبيهات طلبات القبول المتأخرة','مسؤولو القبول','صلاحية admissions','candidate','إشعارات فقط'),
@@ -579,7 +579,7 @@ update au_events set status='wired', recipients='{accountant,principal,owner}', 
  where code in ('fin.payment.cancelled','fin.discount.applied');
 update au_events set status='wired', note=null, recipients='{student_affairs,vice,principal,counselor,teacher,guardian}', source='enrollments (student_place)', source_kind='trigger', delivery='captured_instant'
  where code in ('people.student.placed','people.student.transferred');
-update au_events set status='wired', note='الأسرة تُشعَر أصلًا عبر _hw_notify — غ��ر متاحة هنا', recipients='{teacher,principal,vice,supervisor,dept_head}', source='homework_grades (published_at)', source_kind='trigger', delivery='captured_instant'
+update au_events set status='wired', note='الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا', recipients='{teacher,principal,vice,supervisor,dept_head}', source='homework_grades (published_at)', source_kind='trigger', delivery='captured_instant'
  where code='edu.results.published';
 update au_events set status='wired', note=null, recipients='{teacher,counselor,supervisor,principal,vice,guardian}', source='homework_grades (المرئية فقط)', source_kind='scan', delivery='scheduled_scan'
  where code='edu.achievement.low';

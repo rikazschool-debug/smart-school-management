@@ -11,7 +11,7 @@ if v.id is not null and not private._sv3_visit_work(v) and private._sv_is_teache
 create or replace function private.sv3_plan_save(_id uuid,_rev int,_p jsonb) returns uuid language plpgsql security definer set search_path=public as $$ declare nid uuid; sch uuid; pool jsonb; item jsonb; groupkey text; olddata jsonb; parent sv_plan_details; k text:=coalesce(_p->>'kind','annual'); y uuid:=nullif(_p->>'year_id','')::uuid; t uuid:=nullif(_p->>'term_id','')::uuid; pid uuid:=nullif(_p->>'parent_id','')::uuid;
 begin if _id is null then sch:=(_p->>'school_id')::uuid; else select school_id,data into sch,olddata from sv_records where id=_id; end if;
 pool:=private.sv3_pool(sch);
-if pid is not null then select * into parent from sv_plan_details where record_id=pid; if parent.year_id is distinct from y or (k='weekly' and parent.term_id is distinct from t) then raise exception 'الخطة المرتبطة يجب أن تتطاب�� في العام والفصل'; end if; end if;
+if pid is not null then select * into parent from sv_plan_details where record_id=pid; if parent.year_id is distinct from y or (k='weekly' and parent.term_id is distinct from t) then raise exception 'الخطة المرتبطة يجب أن تتطابق في العام والفصل'; end if; end if;
 foreach groupkey in array array['goals','actions'] loop
 if _p->'data' ? groupkey and jsonb_typeof(_p->'data'->groupkey) is distinct from 'array' then raise exception 'بنود الخطة غير صالحة'; end if;
 for item in select value from jsonb_array_elements(coalesce(_p->'data'->groupkey,'[]')) loop

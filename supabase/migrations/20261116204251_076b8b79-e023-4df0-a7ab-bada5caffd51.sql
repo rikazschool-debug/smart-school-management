@@ -463,7 +463,7 @@ begin
   if _id is null then
     _org := school_org(_school); if _org is null then raise exception 'الفرع غير موجود'; end if;
     f := private._sv_form_for(_org, _school, _p->>'form_key'); if f.id is null then raise exception 'لا يوجد إصدار منشور لهذا النموذج'; end if;
-    if coalesce((f.spec->>'embedded')::boolean,false) then raise exception 'هذا النموذج يُعبّأ من داخل سجل آخر'; end if;
+    if coalesce((f.spec->>'embedded')::boolean,false) then raise exception 'هذ�� النموذج يُعبّأ من داخل سجل آخر'; end if;
     select array_agg(x) into _roles from jsonb_array_elements_text(coalesce(f.spec->'create','[]')) x;
     if coalesce((f.spec->>'teacher')::boolean,false) then
       if _teacher is null then raise exception 'اختر المعلم'; end if;
@@ -482,7 +482,7 @@ begin
     return r.id;
   end if;
   select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
-  if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية تعديل هذا ال��جل'; end if;
+  if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية تعديل هذا السجل'; end if;
   if r.status not in ('draft','needs_info') then raise exception 'السجل المرسل أو المعتمد لا يُعدَّل إلا بعد إعادته بمسار موثّق'; end if;
   if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر بعد فتحك له؛ لم يُحفظ شيء، وما كتبته باقٍ أمامك'; end if;
   update sv_records set data=_data, rev=rev+1, updated_at=now() where id=_id returning * into r;
