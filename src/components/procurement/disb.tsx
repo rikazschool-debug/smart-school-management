@@ -23,6 +23,7 @@ export const D_STATUS = () => ({ running: tl("جارية"), approved: tl("معت
 const L_STATUS = () => ({ pending: tl("بانتظار المراجعة"), approved: tl("معتمد"), rejected: tl("غير معتمد"), deleted: tl("محذوف") } as Record<string, string>);
 const TONE: Record<string, "warn" | "ok" | "muted" | "bad"> = { running: "warn", approved: "ok", rejected: "bad", cancelled: "muted", pending: "warn", deleted: "bad" };
 const statusLabel = (r: Row) => { const s = disbDisplayStatus(r); return s === "rejected" ? tl("غير معتمد") : D_STATUS()[s] ?? s; };
+const placeLabel = (r: Row) => r.target === "owner" ? tl("المالك") : r.school ?? r.other_place ?? "—";
 /** Field names follow the payment route: dues are paid to a bank account, the rest to a biller/invoice. */
 export const fieldNames = (kind: string) => kind === "dues" ? [tl("البنك"), tl("رقم الآيبان")] : kind === "gov" ? [tl("رقم المفوتر"), tl("رقم الفاتورة / السداد")] : [tl("رقم المفوتر"), tl("رقم الفاتورة")];
 const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_reject: tl("عدم اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("موافق"), paid: tl("تسجيل الدفع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
@@ -36,6 +37,7 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
   const [kind, setKind] = useState("");
   const [target, setTarget] = useState("");
   const [school, setSchool] = useState("");
+  const [otherPlace, setOtherPlace] = useState("");
   const [lines, setLines] = useState<Line[]>([blank()]);
   const [busy, setBusy] = useState(false);
   const key = useRef(crypto.randomUUID());
@@ -52,20 +54,22 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
     if (!kind) e["kind"] = tl("اختر نوع الطلب");
     if (!target) e["target"] = tl("اختر الجهة");
     if (target === "branch" && !school) e["school"] = tl("اختر الفرع");
+    if (target === "branch" && school === "__other" && otherPlace.trim().length < 2) e["place"] = tl("اكتب المكان");
     lines.forEach((l, i) => { if (!(num(l.amount) > 0)) e[`amount${i}`] = tl("أدخل مبلغ البند"); });
     setErr(e);
     if (Object.keys(e).length) { toast.error(tl("راجع الحقول المحددة بالأحمر")); return; }
     setBusy(true);
-    const { data, error } = await db.rpc("pc_disb_save", { _org: orgId, _d: { kind, target, school_id: target === "branch" ? school : null, lines: lines.map((l) => ({ ...l, amount: num(l.amount) })) }, _key: key.current });
+    const { data, error } = await db.rpc("pc_disb_save", { _org: orgId, _d: { kind, target, school_id: target === "branch" && school !== "__other" ? school : null, other_place: target === "branch" && school === "__other" ? otherPlace.trim() : null, lines: lines.map((l) => ({ ...l, amount: num(l.amount) })) }, _key: key.current });
     setBusy(false);
     if (error) toast.error(arabicError(error)); else { toast.success(tl("قُدّم الطلب وحالته «جارية»")); onDone(data as string); }
   }
   return (
-    <FormCard title={tl("طلب احتياج جديد")} subtitle={tl("يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام في «طلبات الصرف».")} wide>
+    <FormCard title={tl("طلب صرف جديد")} subtitle={tl("يظهر الطلب بالرقم نفسه للمحاسب ومدير النظام في «طلبات الصرف».")} wide>
       <FormSection title={tl("بيانات الطلب")} cols={3} desc={tl("الحقول المعلّمة بنجمة مطلوبة")}>
         <FField label={tl("نوع الطلب")} required error={err["kind"]}><select aria-label={tl("نوع الطلب")} className={sel} value={kind} onChange={(e) => { setKind(e.target.value); clr("kind"); }}><option value="">{tl("— اختر —")}</option>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></FField>
         <FField label={tl("الجهة")} required error={err["target"]}><select aria-label={tl("الجهة")} className={sel} value={target} onChange={(e) => { setTarget(e.target.value); clr("target"); }}><option value="">{tl("— اختر —")}</option><option value="branch">{tl("الفروع")}</option><option value="owner">{tl("المالك")}</option></select></FField>
-        {target === "branch" && <FField label={tl("الفرع")} required error={err["school"]}><select aria-label={tl("الفرع")} className={sel} value={school} onChange={(e) => { setSchool(e.target.value); clr("school"); }}><option value="">{tl("— اختر الفرع —")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></FField>}
+        {target === "branch" && <FField label={tl("الفرع")} required error={err["school"]}><select aria-label={tl("الفرع")} className={sel} value={school} onChange={(e) => { setSchool(e.target.value); clr("school"); clr("place"); }}><option value="">{tl("— اختر الفرع —")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}<option value="__other">{tl("أخرى")}</option></select></FField>}
+        {target === "branch" && school === "__other" && <FField label={tl("المكان")} required error={err["place"]}><Input aria-label={tl("المكان")} value={otherPlace} onChange={(e) => { setOtherPlace(e.target.value); clr("place"); }} placeholder={tl("اكتب مكان الفرع أو الجهة")} maxLength={200} /></FField>}
       </FormSection>
       <FormSection title={tl("بنود الطلب")} cols={1} aside={<span className="rounded-full bg-background px-2 py-0.5 tabular-nums text-muted-foreground">{lines.length} {tl("بند")}</span>}>
         {lines.map((l, i) => (
@@ -101,10 +105,10 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const q = useQuery({ queryKey: ["pc-disb", orgId, mine, status], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_list", { _org: orgId, _mine: mine, _status: status || null }); if (error) throw error; return data as Row[]; } });
   const k = term.trim().toLowerCase();
   const rows = (q.data ?? []).filter((r) => (!kind || r.kind === kind)
-    && (!k || [r.ref, r.creator, r.school].some((x) => String(x ?? "").toLowerCase().includes(k)))
+    && (!k || [r.ref, r.creator, r.school, r.other_place].some((x) => String(x ?? "").toLowerCase().includes(k)))
     && (!from || String(r.created_at).slice(0, 10) >= from) && (!to || String(r.created_at).slice(0, 10) <= to));
   const heads = [tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("تاريخ الطلب"), tl("تاريخ الاعتماد"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
-  const cells = () => rows.map((r) => [r.ref, D_KIND()[r.kind] ?? r.kind, r.target === "owner" ? tl("المالك") : r.school ?? "", r.creator ?? "", fmt(r.created_at), r.approved_at ? fmt(r.approved_at) : "", Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), statusLabel(r)]);
+  const cells = () => rows.map((r) => [r.ref, D_KIND()[r.kind] ?? r.kind, placeLabel(r), r.creator ?? "", fmt(r.created_at), r.approved_at ? fmt(r.approved_at) : "", Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), statusLabel(r)]);
   const filters = [status && D_STATUS()[status], kind && D_KIND()[kind], term && term, from && `${tl("من")} ${from}`, to && `${tl("إلى")} ${to}`].filter(Boolean) as string[];
   const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   function print() {
@@ -117,19 +121,19 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
       <Toolbar actions={<>
         <ExportButtons meta={{ title, filters }} headers={heads} rows={cells} />
         <Button size="sm" variant="outline" onClick={print}><Printer className="size-4" />{tl("طباعة")}</Button>
-        {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب احتياج جديد")}</Button>}
+        {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب صرف جديد")}</Button>}
       </>}>
         <SearchBox placeholder={tl("رقم الطلب أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
         <Field label={tl("الحالة")}><select aria-label={tl("الحالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
-        <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
+        <Field label={tl("نوع الطلب")}><select aria-label={tl("تصفية حسب نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>
     <Panel title={title} count={rows.length} flush>
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !rows.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب احتياج جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !rows.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب صرف جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
         <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{heads.slice(0, 6).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{heads[6]}</th><th className={THN}>{heads[7]}</th><th className={TH}>{heads[8]}</th></tr></thead>
           <tbody>{rows.map((r) => (
             <tr key={r.id} className={TRC} onClick={() => open(r.id)}>
-              <td className={`${TD} font-mono text-xs`}>{r.ref}</td><td className={TD}>{D_KIND()[r.kind]}</td><td className={TD}>{r.target === "owner" ? tl("المالك") : r.school}</td><td className={TD}>{r.creator}</td><td className={TD}>{fmt(r.created_at)}</td><td className={TD}>{r.approved_at ? fmt(r.approved_at) : "—"}</td>
+              <td className={`${TD} font-mono text-xs`}>{r.ref}</td><td className={TD}>{D_KIND()[r.kind]}</td><td className={TD}>{placeLabel(r)}</td><td className={TD}>{r.creator}</td><td className={TD}>{fmt(r.created_at)}</td><td className={TD}>{r.approved_at ? fmt(r.approved_at) : "—"}</td>
               <td className={TDN}>{sar(r.requested_total)}</td><td className={TDN}>{r.approved_total == null ? "—" : sar(r.approved_total)}</td>
               <td className={TD}><div className="flex flex-wrap items-center gap-1.5"><Pill tone={TONE[disbDisplayStatus(r)] ?? "muted"}>{statusLabel(r)}</Pill>{r.paid_at ? <Pill tone="ok">{tl("مدفوع")}</Pill> : null}</div></td>
             </tr>))}</tbody></table></div>)}
@@ -175,7 +179,7 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
     const fact = (k: string, v: string) => `<div><div style="color:#667">${e(k)}</div><div style="font-weight:700">${e(v)}</div></div>`;
     return `<div dir="${dir}" style="direction:${dir};text-align:${al}">${brandHeaderHtml()}
 <h2 style="margin:12px 0 4px">${e(tl("طلب صرف"))} ${e(d.ref)} — ${e(statusLabel(d))}</h2>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0">${fact(tl("نوع الطلب"), D_KIND()[d.kind] ?? d.kind)}${fact(tl("الجهة"), d.target === "owner" ? tl("المالك") : d.school)}${fact(tl("مقدّم الطلب"), d.creator)}
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0">${fact(tl("نوع الطلب"), D_KIND()[d.kind] ?? d.kind)}${fact(tl("الجهة"), placeLabel(d))}${fact(tl("مقدّم الطلب"), d.creator)}
 ${fact(tl("تاريخ الطلب"), fmt(d.created_at))}${fact(tl("تاريخ الاعتماد"), d.approved_at ? fmt(d.approved_at) : "—")}${fact(tl("اعتمده"), d.approved_by ?? "—")}
 ${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total))}
 ${fact(tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد"))}</div>
@@ -207,7 +211,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
   return (
     <div className="space-y-4">
       <BackLink onClick={back} />
-      <DetailHeader refText={d.ref} title={`${D_KIND()[d.kind]} — ${d.target === "owner" ? tl("المالك") : d.school}`} status={<Pill tone={TONE[disbDisplayStatus(d)] ?? "muted"}>{statusLabel(d)}</Pill>}
+      <DetailHeader refText={d.ref} title={`${D_KIND()[d.kind]} — ${placeLabel(d)}`} status={<Pill tone={TONE[disbDisplayStatus(d)] ?? "muted"}>{statusLabel(d)}</Pill>}
         facts={[[tl("مقدّم الطلب"), d.creator], [tl("تاريخ الطلب"), fmt(d.created_at)], [tl("تاريخ الاعتماد"), d.approved_at ? fmt(d.approved_at) : "—"], [tl("المبلغ المطلوب"), sar(d.requested_total)], [tl("الإجمالي الحالي"), sar(d.current_total)], [tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total)],
           ...(d.approved_by ? [[tl("اعتمده"), String(d.approved_by)] as [string, string]] : []), [tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد")]]}
         actions={<>

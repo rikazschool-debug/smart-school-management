@@ -54,16 +54,19 @@ try {
     (dry.data as any)?.valid === 1 && (dry.data as any).rows[1].error && (dry.data as any).rows[2].error && !!bad1.error && !good.error && imp?.phone1 === "0501112222", [dry.data, bad1.error, good.error, imp]);
 
   // custody 1000 + type + supplier
-  const c1 = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة قرطاسية", _amount: 1000, _due: later, _rev: 0, _key: k() });
+  const cOff = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "محاولة غير مصرح بها", _amount: 1000, _due: later, _rev: 0, _key: k() });
+  const cAcc = await acc.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة يضيفها المحاسب", _amount: 50, _due: later, _rev: 0, _key: k() });
+  check("C0 procurement officer cannot add a custody; accountant and disbursing officer can", !!cOff.error && !cAcc.error, [cOff.error, cAcc.error]);
+  const c1 = await dis.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة قرطاسية", _amount: 1000, _due: later, _rev: 0, _key: k() });
   const C1 = c1.data as string;
   const h0 = await off.c.rpc("pc_custody_history", { _id: C1 }); if (h0.error) console.log("HIST", JSON.stringify(h0.error)); let h = h0.data as any;
-  const u1 = await off.c.rpc("pc_custody_update", { _id: C1, _d: { custody_type: "sustainable", supplier_id: S1 }, _rev: h.rev });
+  const u1 = await dis.c.rpc("pc_custody_update", { _id: C1, _d: { custody_type: "sustainable", supplier_id: S1 }, _rev: h.rev });
   const badType = await off.c.rpc("pc_custody_update", { _id: C1, _d: { custody_type: "x" }, _rev: h.rev + 1 });
   h = (await off.c.rpc("pc_custody_history", { _id: C1 })).data as any;
   check("C1 custody type «مستدامة» + supplier set; VAT auto-filled from supplier; invalid type refused",
     !u1.error && h.custody_type === "sustainable" && h.supplier_vat === "300123456700003" && !!badType.error, [u1.error, h, badType.error]);
   let g = (await off.c.rpc("pc_custody_get", { _id: C1 })).data as any;
-  await off.c.rpc("pc_custody_action", { _id: C1, _action: "submit", _rev: g.rev, _reason: null, _exception: null });
+  await dis.c.rpc("pc_custody_action", { _id: C1, _action: "submit", _rev: g.rev, _reason: null, _exception: null });
   g = (await apr.c.rpc("pc_custody_get", { _id: C1 })).data as any;
   const ap = await apr.c.rpc("pc_custody_action", { _id: C1, _action: "approve", _rev: g.rev, _reason: null, _exception: null });
   const f = await dis.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "إيصال.pdf", _mime: "application/pdf", _size: 1000 });

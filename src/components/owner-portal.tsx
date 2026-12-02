@@ -277,7 +277,6 @@ const FIN_CARDS: Card[] = [
       { icon: Wallet, get label() { return tr("ws24.ownerportal.433"); }, to: "/app/procurement", search: { tab: "summary" } },
       { icon: Wallet, get label() { return tr("ws24.ownerportal.434"); }, to: "/app/procurement", search: { tab: "custodies" } },
       { icon: Wallet, get label() { return tr("ws24.ownerportal.435"); }, to: "/app/procurement", search: { tab: "invoices" } },
-      { icon: Wallet, get label() { return tr("ws24.ownerportal.436"); }, to: "/app/procurement", search: { tab: "needs" } },
       { icon: Wallet, get label() { return tr("ws24.ownerportal.437"); }, to: "/app/procurement", search: { tab: "requests" } },
       { icon: Wallet, get label() { return tr("ws24.ownerportal.438"); }, to: "/app/procurement", search: { tab: "reports" } },
       { icon: Wallet, get label() { return tr("ws24.ownerportal.439"); }, to: "/app/procurement", search: { tab: "archive" } },

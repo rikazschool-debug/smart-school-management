@@ -43,11 +43,11 @@ await asg("officer", "مسؤول مشتريات", null); await asg("approver", "
 const sup = (await o.rpc("pc_supplier_save", { _org: org, _id: null, _d: { name: "مؤسسة النور للقرطاسية", vat_no: "300123456700003", activity: "قرطاسية", phone1: "0551234567" }, _rev: 0 })).data as any;
 const off = users.officer!.c, apr = users.approver!.c, dis = users.disburser!.c;
 const due = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10), today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
-const cid = (await off.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: users.officer!.id, _purpose: "عهدة قرطاسية تجريبية", _amount: 1000, _due: due, _rev: 0, _key: crypto.randomUUID() })).data;
+const cid = (await dis.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: users.officer!.id, _purpose: "عهدة قرطاسية تجريبية", _amount: 1000, _due: due, _rev: 0, _key: crypto.randomUUID() })).data;
 const hist = async (cl: any) => (await cl.rpc("pc_custody_history", { _id: cid })).data;
-await off.rpc("pc_custody_update", { _id: cid, _d: { custody_type: "sustainable", supplier_id: sup.id }, _rev: (await hist(off)).rev });
+await dis.rpc("pc_custody_update", { _id: cid, _d: { custody_type: "sustainable", supplier_id: sup.id }, _rev: (await hist(off)).rev });
 const rev = async (cl: any) => (await cl.rpc("pc_custody_get", { _id: cid })).data.rev;
-await off.rpc("pc_custody_action", { _id: cid, _action: "submit", _rev: await rev(off), _reason: null, _exception: null });
+await dis.rpc("pc_custody_action", { _id: cid, _action: "submit", _rev: await rev(dis), _reason: null, _exception: null });
 await apr.rpc("pc_custody_action", { _id: cid, _action: "approve", _rev: await rev(apr), _reason: null, _exception: null });
 const f = (await dis.rpc("create_pc_file", { _entity: "custody", _id: cid, _name: "سند-صرف.pdf", _mime: "application/pdf", _size: 100 })).data[0].id;
 const mv = (await dis.rpc("pc_disburse", { _id: cid, _rev: await rev(dis), _method: "transfer", _external_ref: "TRX-100", _file: f, _doc_date: today, _note: null, _key: crypto.randomUUID() })).data;

@@ -248,12 +248,14 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 ## Procurement & custody (finance)
 | Capability | Who |
 |---|---|
-| Request a custody / record expenses | Holders of procurement «create» (own = self only; branch/org = for others in scope); the custody holder must also hold «create» — other staff (security, reception…) can't receive a custody |
+| Add a custody | System manager, procurement «disburse» holder, or accountant template (org view+export), in scope; creation grants no payment/approval right |
+| Record expenses | Custody holder or procurement «create» in scope; any active staff member may be the holder without procurement permission |
 | Approve/reject custody or expense | «approve» in scope, within approval limit; never the requester/holder (owner included) |
 | Review / return an expense | «review» or «approve» in scope; reviewers cannot approve |
-| Disburse (proof + reference required) / confirm refunds | «disburse» in scope; never to self |
+| Disburse / confirm refunds | «disburse» in scope; never to self; custody/top-up proof optional, but a supplied file must belong to the same record; refund proof remains required |
 | Confirm receipt of disbursed cash | The custody holder only |
-| Request top-up / settlement / pre-purchase / adjustment / transfer | Holder of the custody (or «create» in scope); never decided by the requester |
+| Request top-up / adjustment / transfer | Accountant/system manager in scope from inside the custody; never the holder |
+| Submit settlement | Custody holder from inside the custody page; never decided by the requester |
 | Approve requests | «approve» in scope within limit; transfer also needs the new holder to accept; after acceptance the new custody belongs to the new holder only — the previous holder keeps read access to the closed old custody but cannot open the new one |
 | Disburse a top-up, receive returned cash | «disburse» in scope, proof required |
 | Carry balance / close custody | «approve» in scope; close only when every reconciliation check passes |

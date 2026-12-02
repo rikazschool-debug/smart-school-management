@@ -78,9 +78,9 @@ async def main():
             await expect(o).to_have_url(re.compile("/app/procurement"))
             await expect(nav.get_by_role("link", name="الموردون")).to_be_visible()
             labels = [l.strip() for l in (await nav.inner_text()).split("\n") if l.strip()]
-            want = ["العهد", "تسجيل المشتريات", "الفواتير المسجلة", "طلبات الاحتياج", "طلبات الصرف", "الموردون"]
+            want = ["العهد", "تسجيل المشتريات", "الفواتير المسجلة", "طلبات الصرف", "الموردون"]
             idx = [labels.index(w) if w in labels else -1 for w in want]
-            chk("5 procurement sub-menu order: العهد، تسجيل المشتريات، الفواتير المسجلة، طلبات الاحتياج، طلبات الصرف، الموردون", -1 not in idx and idx == sorted(idx), labels)
+            chk("5 procurement sub-menu without needs: العهد، تسجيل المشتريات، الفواتير المسجلة، طلبات الصرف، الموردون", -1 not in idx and idx == sorted(idx) and "طلبات الاحتياج" not in labels, labels)
             await o.screenshot(path=str(S / "3_finance_menu.png"))
             # 4 transport + properties menus, old link redirect
             await o.goto(f"{B}/app/operations", wait_until="domcontentloaded")
@@ -101,7 +101,9 @@ async def main():
         ce, e = await login(b, "employee")
         try:
             await e.goto(f"{B}/app/procurement?tab=needs", wait_until="domcontentloaded")
-            await e.get_by_role("button", name="طلب احتياج جديد").click()
+            await expect(e.get_by_role("heading", name="طلبات الصرف", exact=True)).to_be_visible()
+            chk("legacy «طلبات الاحتياج» link opens the unified payment-requests workspace", True)
+            await e.get_by_role("button", name="طلب صرف جديد").click()
             await e.get_by_label("نوع الطلب").select_option("invoice"); await e.get_by_label("الجهة").select_option("branch"); await e.get_by_label("الفرع", exact=True).select_option(fx["school"])
             for i, (amt, d) in enumerate([("100", "بند أول"), ("200", "بند ثانٍ"), ("300", "بند ثالث")], start=1):
                 if i > 1: await e.get_by_role("button", name="إضافة بند آخر").click()
@@ -138,7 +140,7 @@ async def main():
             chk("9 accountant alone: approve line 1, edit line 2 (→250) then approve, delete line 3, final approval 350; log has each step", all(w in log for w in ["اعتماد بند", "تعديل بند", "حذف بند", "موافق"]) and fx["names"]["accountant"] in log, log[:400])
         except Exception:
             print("FAILED accountant at", a.url); print((await a.locator("body").aria_snapshot())[:3000]); await a.screenshot(path=str(S / "fail_acc.png")); raise
-        await e.goto(f"{B}/app/procurement?tab=needs", wait_until="domcontentloaded")
+        await e.goto(f"{B}/app/procurement?tab=requests", wait_until="domcontentloaded")
         row = e.get_by_role("row").filter(has_text=ref); await expect(row).to_contain_text("معتمد"); await expect(row).to_contain_text("350")
         chk("10 employee sees «معتمد» and approved 350 for the same number", True)
         # 7 owner alone approves second request

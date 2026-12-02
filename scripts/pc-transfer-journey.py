@@ -19,17 +19,20 @@ async def confirm(pg):
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(headless=True); cid=fx["custody"]
-        # 1 holder requests transfer
-        c1,o=await login(b,"officer")
-        await o.goto(f"{B}/app/procurement?tab=requests&new=request&kind=transfer&for={cid}",wait_until="networkidle"); await o.wait_for_timeout(2500)
+        # 1 accountant requests transfer from inside the custody
+        c1,o=await login(b,"disburser")
+        await o.goto(f"{B}/app/procurement?tab=custodies&c={cid}",wait_until="networkidle"); await o.wait_for_timeout(2500)
+        await o.get_by_role("button",name="نقل عهدة لشخص آخر").click()
         await o.locator("textarea").first.fill("انتقال المهمة إلى زميلة")
         await o.screenshot(path=str(S/"1_form.png"))
         pick=o.get_by_placeholder(re.compile("اكتب أول")).first
         await pick.fill("هند"); await o.wait_for_timeout(2000)
         await o.get_by_text("هند المستلمة").first.click(); await o.wait_for_timeout(500)
         await o.get_by_role("button",name="حفظ وإرسال").click(); await o.wait_for_timeout(3500)
+        assert "tab=custodies" in o.url
+        await o.locator("li").filter(has_text="انتقال المهمة إلى زميلة").last.click(); await o.wait_for_timeout(1500)
         rid=re.search(r"r=([0-9a-f-]{36})",o.url); await o.screenshot(path=str(S/"2_sent.png"))
-        chk("1 holder sends transfer request from the form",bool(rid),o.url); rid=rid.group(1) if rid else None
+        chk("1 accountant sends transfer request from inside the custody",bool(rid),o.url); rid=rid.group(1) if rid else None
         # 2 approver approves
         c2,a=await login(b,"approver")
         await a.goto(f"{B}/app/procurement?tab=requests&r={rid}",wait_until="networkidle"); await a.wait_for_timeout(2500)

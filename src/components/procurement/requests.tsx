@@ -110,8 +110,8 @@ export function RequestList({ orgId, me, open, onNew, orgName }: { orgId: string
   );
 }
 
-export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone, onCancel, newCustody }: {
-  orgId: string; me: PcMe; kind?: string | undefined; custodyId?: string | undefined; initial?: Row; onDone: (id: string) => void; onCancel: () => void; newCustody: () => void;
+export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone, onCancel }: {
+  orgId: string; me: PcMe; kind?: string | undefined; custodyId?: string | undefined; initial?: Row; onDone: (id: string) => void; onCancel: () => void;
 }) {
   const tt = useT();
   // custody money actions are the accountant's (disburse); the holder only files a settlement (server re-checks in pc_request_save)
@@ -165,11 +165,10 @@ export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone
     transfer: tt("ws22.pc.requests.19"),
   };
   return (
-    <FormCard title={initial ? tt("ws22.pc.custody.42", { ref: initial.ref }) : tt("ws22.mt.opshome.14")} subtitle={hint[kind]}>
+    <FormCard className="max-w-none" title={initial ? tt("ws22.pc.custody.42", { ref: initial.ref }) : custodyId ? R_KIND[kind] ?? kind : tt("ws22.mt.opshome.14")} subtitle={hint[kind]}>
       {!initial && (
         <FormSection title={tl("نوع الطلب")} cols={1}>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="outline" onClick={newCustody}>{tt("ws22.pc.requests.20")}</Button>
             {Object.entries(R_KIND).filter(([k]) => kinds.includes(k)).map(([k, v]) => <Button key={k} size="sm" variant={kind === k ? "default" : "outline"} aria-pressed={kind === k} onClick={() => { setKind(k); setErr({}); }}>{v}</Button>)}
           </div>
         </FormSection>
@@ -177,7 +176,7 @@ export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone
       <FormSection title={needsAmount ? tl("العهدة والمبلغ") : tl("العهدة")}>
         <FField className="sm:col-span-2" label={<>{tt("ws22.pc.expensegrid.12")}{kind === "purchase" ? tt("ws22.pc.expense.53") : ""}</>} required={onCustody} error={err["custody"]}
           hint={sel ? tt("ws22.pc.requests.21", { book: sar(sel.bal.book), pending: sar(sel.bal.pending), available: sar(sel.bal.available) }) : undefined}>
-          <select className={selectCls()} value={custody} disabled={!!initial} onChange={(e) => { setCustody(e.target.value); clr("custody"); }}>
+          <select aria-label={tt("ws22.pc.expensegrid.12")} className={selectCls()} value={custody} disabled={!!initial || !!custodyId} onChange={(e) => { setCustody(e.target.value); clr("custody"); }}>
             <option value="">{tt("ws22.pc.expensegrid.13")}</option>{(custodies.data ?? []).map((c) => <option key={c.id} value={c.id}>{tt("ws22.pc.expensegrid.14", { ref: c.ref, holder: c.holder, available: sar(c.bal.available) })}</option>)}
           </select>
         </FField>
@@ -199,7 +198,7 @@ export function RequestForm({ orgId, me, kind: kind0, custodyId, initial, onDone
           <FField label={tt("ws22.pc.requests.28")}><Input value={supplier} onChange={(e) => setSupplier(e.target.value)} /></FField>
           {me.categories.length > 0 && <FField label={tt("ws22.mt.requests.23")}><select className={selectCls()} value={cat} onChange={(e) => setCat(e.target.value)}><option value="">{tt("ws22.pc.expense.26")}</option>{me.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></FField>}
         </>}
-        <FField className="sm:col-span-2" label={kind === "adjust" ? tt("ws22.pc.requests.29") : tt("ws22.pc.archive.8")}><Textarea rows={2} value={purpose} onChange={(e) => setPurpose(e.target.value)} /></FField>
+        <FField className="sm:col-span-2" label={kind === "adjust" ? tt("ws22.pc.requests.29") : tt("ws22.pc.archive.8")}><Textarea aria-label={kind === "adjust" ? tt("ws22.pc.requests.29") : tt("ws22.pc.archive.8")} rows={2} value={purpose} onChange={(e) => setPurpose(e.target.value)} /></FField>
         {kind === "transfer" && <FField group className="sm:col-span-2" label={tt("ws22.pc.requests.30")} required error={err["to"]}>
           <PeoplePicker purpose="pc_transfer" school={sel?.school_id ?? null} org={orgId} value={to} onChange={(v) => { setTo(v); clr("to"); }} single label={tt("ws22.pc.requests.30")} compact exclude={sel ? [sel.holder_id] : []} /></FField>}
       </FormSection>
@@ -307,10 +306,11 @@ export function RequestDetail({ id, me, back, openCustody, openExpense, edit }: 
 /** Settlement checklist + return / carry / close actions on a custody (all checks repeated on the server). */
 
 /** Settlement checklist + return / carry / close actions on a custody (all checks repeated on the server). */
-export function CustodyOps({ c, me, newRequest, openRequest }: { c: Row; me: PcMe; newRequest: (kind: string) => void; openRequest: (id: string) => void }) {
+export function CustodyOps({ c, me, openRequest }: { c: Row; me: PcMe; openRequest: (id: string) => void }) {
   const tt = useT();
   const q = useQuery({ queryKey: ["pc-caps", c.id, c.rev], queryFn: async () => { const { data, error } = await db.rpc("pc_custody_caps", { _id: c.id }); if (error) throw error; return data as Row; } });
   const [mode, setMode] = useState<"" | "return" | "carry">("");
+  const [requestKind, setRequestKind] = useState("");
   const [amount, setAmount] = useState("");
   const [method, setMethod] = useState("cash");
   const [file, setFile] = useState("");
@@ -328,15 +328,16 @@ export function CustodyOps({ c, me, newRequest, openRequest }: { c: Row; me: PcM
       {(anyReq || k.return_cash || k.carry || k.close) && (
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-3">
           <span className="me-1 text-sm font-semibold">{tt("ws22.pc.requests.59")}</span>
-          {k.topup && <Button size="sm" variant="outline" onClick={() => newRequest("topup")}>{tt("ws22.pc.requests.60")}</Button>}
-          {k.purchase && <Button size="sm" variant="outline" onClick={() => newRequest("purchase")}>{tt("ws22.pc.requests.61")}</Button>}
-          {k.settle && <Button size="sm" variant="outline" onClick={() => newRequest("settlement")}>{tt("ws22.pc.requests.62")}</Button>}
-          {k.adjust && <Button size="sm" variant="outline" onClick={() => newRequest("adjust")}>{tt("ws22.pc.requests.4")}</Button>}
-          {k.transfer && <Button size="sm" variant="outline" onClick={() => newRequest("transfer")}>{tt("ws22.pc.requests.63")}</Button>}
+          {k.topup && <Button size="sm" variant="outline" onClick={() => setRequestKind("topup")}>{tt("ws22.pc.requests.60")}</Button>}
+          {k.purchase && <Button size="sm" variant="outline" onClick={() => setRequestKind("purchase")}>{tt("ws22.pc.requests.61")}</Button>}
+          {k.settle && <Button size="sm" variant="outline" onClick={() => setRequestKind("settlement")}>{tt("ws22.pc.requests.62")}</Button>}
+          {k.adjust && <Button size="sm" variant="outline" onClick={() => setRequestKind("adjust")}>{tt("ws22.pc.requests.4")}</Button>}
+          {k.transfer && <Button size="sm" variant="outline" onClick={() => setRequestKind("transfer")}>{tt("ws22.pc.requests.63")}</Button>}
           {k.return_cash && <Button size="sm" variant="outline" onClick={() => setMode(mode === "return" ? "" : "return")}>{tt("ws22.pc.requests.64")}</Button>}
           {k.carry && <Button size="sm" variant="outline" onClick={() => setMode(mode === "carry" ? "" : "carry")}>{tt("ws22.pc.requests.65")}</Button>}
         </div>
       )}
+      {requestKind && <RequestForm key={requestKind} orgId={c.org_id} me={me} kind={requestKind} custodyId={c.id} onDone={() => { setRequestKind(""); inv(); }} onCancel={() => setRequestKind("")} />}
       {mode === "return" && (
         <ActionBox title={tt("ws22.pc.requests.66", { holder: c.holder, available: sar(c.bal.available) })}>
           <div className="grid gap-3 sm:grid-cols-3">

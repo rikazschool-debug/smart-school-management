@@ -47,19 +47,19 @@ try {
   await asg(rev.id, R("مراجع مالي"), [A], null);
 
   // 1 create: own scope = only for self
-  const c1 = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: [B], _holder: off.id, _purpose: "مشتريات الفصل", _amount: 800, _due: later, _rev: 0, _key: k() });
+  const c1 = await dis.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: [B], _holder: off.id, _purpose: "مشتريات الفصل", _amount: 800, _due: later, _rev: 0, _key: k() });
   const cOther = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: dis.id, _purpose: "لغيري", _amount: 50, _due: later, _rev: 0, _key: k() });
   const stu = await st.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: st.id, _purpose: "طالب", _amount: 50, _due: later, _rev: 0, _key: k() });
   const apr0 = await owner.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: apr.id, _purpose: "لمعتمد بلا صلاحية إنشاء", _amount: 50, _due: later, _rev: 0, _key: k() });
   const pool = await owner.c.rpc("people_pick", { _purpose: "pc_holder", _school: null, _org: org, _limit: 200 } as any);
   const poolIds = JSON.stringify(pool.data ?? pool.error);
   check("1b holder needs no procurement permission (user decision Dec 2 2026): owner opens a custody for an approver-only user", !apr0.error, [apr0.error, poolIds.slice(0, 300)]);
-  check("1 officer creates own custody; cannot create for another person; student refused", !c1.error && !!cOther.error && !!stu.error, [c1.error, cOther.error, stu.error]);
+  check("1 disbursing accountant creates for the officer; procurement officer and student cannot add custodies", !c1.error && !!cOther.error && !!stu.error, [c1.error, cOther.error, stu.error]);
   const C1 = c1.data as string;
   const get = async (cl: any, id: string) => (await cl.rpc("pc_custody_get", { _id: id })).data as any;
   let g = await get(off.c, C1);
   check("2 reference number assigned, draft, SAR", /^CU-\d{4}-\d{4}$/.test(g.ref) && g.status === "draft" && g.currency === "SAR", g);
-  await off.c.rpc("pc_custody_action", { _id: C1, _action: "submit", _rev: g.rev, _reason: null });
+  await dis.c.rpc("pc_custody_action", { _id: C1, _action: "submit", _rev: g.rev, _reason: null });
   g = await get(off.c, C1);
   const selfApr = await off.c.rpc("pc_custody_action", { _id: C1, _action: "approve", _rev: g.rev, _reason: null });
   const bApr = await aprB.c.rpc("pc_custody_action", { _id: C1, _action: "approve", _rev: g.rev, _reason: null });
@@ -70,8 +70,8 @@ try {
   const oSelf = await owner.c.rpc("pc_custody_action", { _id: oc.data, _action: "approve", _rev: og.rev, _reason: null });
   check("4 owner cannot approve own custody — stays pending", !!oSelf.error && (await get(owner.c, oc.data)).status === "submitted", oSelf.error);
   // limit
-  const big = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة كبيرة", _amount: 1500, _due: later, _rev: 0, _key: k() });
-  let bg = await get(off.c, big.data); await off.c.rpc("pc_custody_action", { _id: big.data, _action: "submit", _rev: bg.rev, _reason: null }); bg = await get(off.c, big.data);
+  const big = await dis.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة كبيرة", _amount: 1500, _due: later, _rev: 0, _key: k() });
+  let bg = await get(off.c, big.data); await dis.c.rpc("pc_custody_action", { _id: big.data, _action: "submit", _rev: bg.rev, _reason: null }); bg = await get(off.c, big.data);
   const overLim = await apr.c.rpc("pc_custody_action", { _id: big.data, _action: "approve", _rev: bg.rev, _reason: null });
   check("5 approval above the approver limit is refused server-side", !!overLim.error && /حد اعتمادك/.test(overLim.error.message), overLim.error);
   g = await get(apr.c, C1);
@@ -79,15 +79,15 @@ try {
   g = await get(off.c, C1);
   check("6 approval within limit; approval does not raise the balance", !a1.error && g.status === "approved" && Number(g.bal.book) === 0, [a1.error, g.bal]);
   // disburse
-  const noProof = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "cash", _external_ref: null, _file: null, _doc_date: today, _note: null, _key: k() });
+  const key = k();
+  const noProof = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "cash", _external_ref: null, _file: null, _doc_date: today, _note: null, _key: key });
   const holderFile = await off.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "x.pdf", _mime: "application/pdf", _size: 1000 });
   const f = await dis.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "إيصال.pdf", _mime: "application/pdf", _size: 1000 });
   const fid = (f.data as any[])[0].id;
-  const key = k();
   const d1 = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "transfer", _external_ref: "TRX-1", _file: fid, _doc_date: today, _note: "تحويل", _key: key });
   const d2 = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "transfer", _external_ref: "TRX-1", _file: fid, _doc_date: today, _note: "تحويل", _key: key });
   g = await get(off.c, C1);
-  check("7 disbursement needs proof; holder cannot attach/disburse; retry with same key is one movement", !!noProof.error && !!holderFile.error && !d1.error && d1.data === d2.data && g.moves.length === 1 && Number(g.bal.book) === 800 && g.status === "disbursed", [noProof.error, d1.error, g.moves]);
+  check("7 disbursement proof is optional; holder cannot attach/disburse; retry with same key is one movement", !noProof.error && !!holderFile.error && !d1.error && d1.data === noProof.data && d1.data === d2.data && g.moves.length === 1 && Number(g.bal.book) === 800 && g.status === "disbursed", [noProof.error, d1.error, g.moves]);
   const ackOther = await dis.c.rpc("pc_ack", { _move: d1.data });
   await off.c.rpc("pc_ack", { _move: d1.data });
   g = await get(off.c, C1);
@@ -176,8 +176,8 @@ try {
   const rOver = await off.c.rpc("pc_refund_create", { _expense: E1, _amount: 200, _reason: "زائد", _key: k() });
   check("19 refund raises balance only after independent confirmation with proof; cannot exceed original", !rf.error && !!rSelf.error && !!rNoProof.error && beforeRefund === 630 && !rOk.error && Number(g.bal.book) === 650 && !!rOver.error, [rf.error, rSelf.error, rNoProof.error, rOk.error, g.bal, rOver.error]);
   // concurrency: two parallel disbursements of one custody with different keys → one movement
-  const c2 = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة ثانية", _amount: 300, _due: later, _rev: 0, _key: k() });
-  let g2 = await get(off.c, c2.data); await off.c.rpc("pc_custody_action", { _id: c2.data, _action: "submit", _rev: g2.rev, _reason: null });
+  const c2 = await dis.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة ثانية", _amount: 300, _due: later, _rev: 0, _key: k() });
+  let g2 = await get(off.c, c2.data); await dis.c.rpc("pc_custody_action", { _id: c2.data, _action: "submit", _rev: g2.rev, _reason: null });
   g2 = await get(apr.c, c2.data); await apr.c.rpc("pc_custody_action", { _id: c2.data, _action: "approve", _rev: g2.rev, _reason: null });
   g2 = await get(dis.c, c2.data);
   const f2 = ((await dis.c.rpc("create_pc_file", { _entity: "custody", _id: c2.data, _name: "p.pdf", _mime: "application/pdf", _size: 10 })).data as any[])[0].id;

@@ -9,9 +9,12 @@ export type Scope = "own" | "assigned" | "branch" | "org" | null;
 export type PcMe = {
   enabled: boolean; is_owner: boolean; me: string; limit: number | null;
   caps: Record<"view" | "create" | "edit" | "review" | "approve" | "disburse" | "cancel" | "export" | "settings", Scope>;
-  schools: { id: string; name: string }[]; create_schools: string[]; categories: { id: string; name: string }[];
+  schools: { id: string; name: string }[]; create_schools: string[]; custody_create_schools?: string[]; categories: { id: string; name: string }[];
   settings: { vat_rate: number; vat_inclusive: boolean; require_attachment: boolean; block_overdue: boolean; low_balance: number; purchase_request_above: number | null; due_soon_days: number; rev: number } | null;
 };
+
+/** Only the system manager or accounting (disburse permission / accountant template) adds a new custody. */
+export const canAddCustody = (me: PcMe) => me.is_owner || !!me.caps.disburse || (me.caps.view === "org" && me.caps.export === "org");
 
 /** Capabilities come only from the server (pc_me → perm_scope); the UI just mirrors them. */
 

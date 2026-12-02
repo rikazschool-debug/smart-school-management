@@ -54,11 +54,13 @@ async def main():
             await expect(off.get_by_role("button", name="استلام مبلغ معاد")).to_have_count(0)
             await expect(off.get_by_role("button", name="تسوية ومراجعة العهدة")).to_be_visible()
             await off.screenshot(path=str(S / "2_officer_custody_no_topup.png"))
-            await off.goto(f"{B}/app/procurement?tab=requests&new=request&kind=topup&for={C}", wait_until="domcontentloaded")
+            await off.get_by_role("button", name="تسوية ومراجعة العهدة").click()
             kinds = off.get_by_role("button", name="تسوية عهدة", exact=True); await expect(kinds).to_be_visible()
             for n in ["تعزيز عهدة", "معالجة عجز/زيادة", "نقل عهدة لشخص آخر"]: await expect(off.get_by_role("button", name=n, exact=True)).to_have_count(0)
             await expect(kinds).to_have_attribute("aria-pressed", "true")
+            assert "tab=custodies" in off.url
             await off.screenshot(path=str(S / "3_officer_request_types_settlement_only.png"))
+            await off.get_by_role("button", name="إلغاء", exact=True).last.click()
             r = rpc("officer", "pc_request_save", {"_org": fx["org"], "_id": None, "_d": {"kind": "topup", "custody_id": C, "amount": 500, "purpose": "محاولة تعزيز"}, "_rev": 0, "_key": None})
             assert r.status_code >= 400 and "المحاسب" in r.text, r.text
         await step("2 officer sees balance, no top-up/return; request types = settlement only; server refuses his top-up", off, s2)
@@ -68,7 +70,9 @@ async def main():
             await expect(acc.get_by_role("button", name="تعزيز عهدة", exact=True)).to_have_attribute("aria-pressed", "true")
             await acc.get_by_label("المبلغ", exact=True).fill("500"); await acc.get_by_label("الغرض").fill("تعزيز لشراء مستلزمات إضافية")
             await acc.get_by_role("button", name="حفظ وإرسال").click()
-            await expect(acc).to_have_url(re.compile(r"[?&]r=")); rid["t"] = re.search(r"[?&]r=([0-9a-f-]+)", acc.url).group(1)
+            await expect(acc.get_by_text("طلبات العهدة")).to_be_visible(); assert "tab=custodies" in acc.url
+            caps = rpc("accountant", "pc_custody_caps", {"_id": C}).json()
+            rid["t"] = next(x["id"] for x in caps["requests"] if x["kind"] == "topup" and x["status"] == "submitted")
             await expect(acc.get_by_text("بانتظار", exact=False).first).to_be_visible()
             await acc.screenshot(path=str(S / "4_accountant_topup_request_500.png"))
         await step("3 accountant files a 500 top-up request", acc, s3)
@@ -103,7 +107,10 @@ async def main():
             await expect(off.get_by_role("button", name="تسوية عهدة", exact=True)).to_have_attribute("aria-pressed", "true")
             await off.get_by_label("الغرض").fill("تسوية عهدة الفصل الأول")
             await off.get_by_role("button", name="حفظ وإرسال").click()
-            await expect(off).to_have_url(re.compile(r"[?&]r=")); rid["s"] = re.search(r"[?&]r=([0-9a-f-]+)", off.url).group(1)
+            await expect(off.get_by_role("button", name="حفظ وإرسال")).to_have_count(0)
+            await expect(off.get_by_text("طلبات العهدة")).to_be_visible(); assert "tab=custodies" in off.url
+            listed = rpc("officer", "pc_request_list", {"_org": fx["org"], "_kind": None, "_status": None, "_q": None, "_custody": C, "_from": None, "_to": None, "_limit": 20, "_offset": 0}).json()
+            rid["s"] = next(x["id"] for x in listed["rows"] if x.get("purpose") == "تسوية عهدة الفصل الأول")
             await off.screenshot(path=str(S / "7_officer_settlement_submitted.png"))
         await step("7 officer files the settlement request", off, s7)
         async def s8():
@@ -141,4 +148,5 @@ async def main():
         chk("12 officer cannot top up through the server", k.status_code >= 400, k.text)
         await b.close()
     print(f"{sum(1 for _, o in res if o)}/{len(res)} passed")
+    if any(not o for _, o in res): raise SystemExit(1)
 asyncio.run(main())

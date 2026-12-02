@@ -18,7 +18,7 @@ import { fmt } from "@/components/procurement/shared";
 import { PeoplePicker } from "@/components/people-picker";
 import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx } from "@/lib/export";
-import { ACTION, C_STATUS, METHOD, MOVE, TONE, day, sar, todayRiyadh, type PcMe, type Row } from "@/components/procurement/shared";
+import { ACTION, C_STATUS, METHOD, MOVE, TONE, canAddCustody, day, sar, todayRiyadh, type PcMe, type Row } from "@/components/procurement/shared";
 import { ActionBox, BackLink, DateRange, DetailHeader, FField, Field, FormActions, FormCard, FormSection, Pager, Panel, SearchBox, Stat, StatGrid, TD, TDN, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
 import { useT } from "@/i18n";
 
@@ -97,7 +97,7 @@ export function CustodyList({ orgId, me, open, onNew, orgName }: { orgId: string
     <div className="space-y-3">
       <Toolbar actions={<>
         {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button></>}
-        {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{me.caps.create && me.caps.create !== "own" ? t("ws22.pc.custody.20") : t("ws22.pc.custody.21")}</Button>}
+        {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{canAddCustody(me) ? t("ws22.pc.custody.20") : t("ws22.pc.custody.21")}</Button>}
       </>}>
         <SearchBox placeholder={t("ws22.pc.custody.22")} value={q} onChange={(v) => { setQ(v); setPage(0); }} />
         <Field label={t("ws22.mt.requests.26")}><select className={selectCls("w-44", true)} value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }}>
@@ -142,8 +142,9 @@ export function CustodyList({ orgId, me, open, onNew, orgName }: { orgId: string
 
 export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: string; me: PcMe; initial?: Row; onDone: (id: string) => void; onCancel: () => void }) {
   const t = useT();
-  const createSchools = me.schools.filter((s) => me.create_schools.includes(s.id));
-  const canOthers = me.caps.create && me.caps.create !== "own";
+  const custodyCreateSchools = me.custody_create_schools ?? (me.is_owner || me.caps.disburse ? me.create_schools : []);
+  const createSchools = me.schools.filter((s) => custodyCreateSchools.includes(s.id));
+  const canOthers = canAddCustody(me);
   const [school, setSchool] = useState<string>(initial?.school_id ?? createSchools[0]?.id ?? "");
   const [unit, setUnit] = useState<"branch" | "mt_bus" | "mt_school">("branch");
   const [holder, setHolder] = useState<string[]>(initial?.holder_id ? [initial.holder_id] : canOthers ? [] : [me.me]);
@@ -209,7 +210,8 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
   }
   if (!createSchools.length) return <EmptyState title={t("ws22.pc.custody.40")} hint={t("ws22.pc.custody.41")} />;
   return (
-    <FormCard title={initial ? t("ws22.pc.custody.42", { ref: initial.ref }) : canOthers ? t("ws22.pc.custody.20") : t("ws22.pc.custody.43")} subtitle={ownerDirect ? t("ws22.pc.custody.44") : t("ws22.pc.custody.45")}>
+    <FormCard className="max-w-none" title={initial ? t("ws22.pc.custody.42", { ref: initial.ref }) : canOthers ? t("ws22.pc.custody.20") : t("ws22.pc.custody.43")} subtitle={ownerDirect ? t("ws22.pc.custody.44") : t("ws22.pc.custody.45")}>
+      <div className="grid items-start gap-5 xl:grid-cols-2">
       <FormSection title={tl("بيانات العهدة")} desc={tl("الحقول المعلّمة بنجمة مطلوبة")}>
         <FField label={t("ws22.pc.custody.46")} required error={err["school"]}><select className={selectCls()} value={unit === "branch" ? school : unit} onChange={(e) => { const v = e.target.value; setHolder([]); clr("school"); if (v === "mt_bus" || v === "mt_school") setUnit(v); else { setUnit("branch"); setSchool(v); } }}>
           <optgroup label={t("ws22.pc.custody.47")}>{createSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>
@@ -219,8 +221,9 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
         {!initial && <FField label={tl("نوع العهدة")} required error={err["ctype"]} hint={tl("مستدامة: تُعزَّز دوريًا · استثنائية: لغرض محدد")}><select aria-label={tl("نوع العهدة")} className={selectCls()} value={ctype} onChange={(e) => { setCtype(e.target.value); clr("ctype"); }}>
           <option value="">{tl("— اختر —")}</option><option value="sustainable">{tl("مستدامة")}</option><option value="exceptional">{tl("استثنائية")}</option></select></FField>}
         <FField label={t("ws22.pc.custody.50")} required error={err["amount"]}><Input inputMode="decimal" dir="ltr" className="text-end" value={amount} onChange={(e) => { setAmount(e.target.value); clr("amount"); }} placeholder="0.00" /></FField>
-        <FField label={t("ws22.pc.archive.8")} required error={err["purpose"]} className="sm:col-span-2"><Textarea value={purpose} onChange={(e) => { setPurpose(e.target.value); clr("purpose"); }} rows={2} /></FField>
+        <FField label={t("ws22.pc.archive.8")} required error={err["purpose"]} className="sm:col-span-2"><Textarea aria-label={t("ws22.pc.archive.8")} value={purpose} onChange={(e) => { setPurpose(e.target.value); clr("purpose"); }} rows={2} /></FField>
       </FormSection>
+      <div className="space-y-5">
       <FormSection title={tl("المسؤول عن العهدة")} cols={1}>
         {canOthers ? (
           <FField group label={unit === "branch" ? t("ws22.pc.custody.52") : unit === "mt_bus" ? t("ws22.pc.custody.53") : t("ws22.pc.custody.54")} required error={err["holder"]}>
@@ -247,6 +250,8 @@ export function CustodyForm({ orgId, me, initial, onDone, onCancel }: { orgId: s
           </FField>
         )}
       </FormSection>
+      </div>
+      </div>
       <div className="grid grid-cols-2 gap-2 rounded-xl border border-primary/30 bg-primary/5 p-3" data-testid="custody-summary">
         <div><div className="text-xs text-muted-foreground">{tl("نوع العهدة")}</div><div className="mt-0.5 font-bold">{initial ? CTYPE()[String(initial.custody_type ?? "")] ?? tl("غير محدد") : ctype ? CTYPE()[ctype] : "—"}</div></div>
         <div><div className="text-xs text-muted-foreground">{tl("قيمة العهدة")}</div><div className="mt-0.5 text-lg font-bold tabular-nums text-primary">{sar(Number(amount) || 0)}</div></div>

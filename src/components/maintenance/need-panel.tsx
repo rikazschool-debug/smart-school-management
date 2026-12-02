@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { db } from "@/components/crud-page";
@@ -53,7 +52,6 @@ export function NeedPanel({ id }: { id: string }) {
           <div className="rounded-lg border bg-muted/30 p-3">
             <p className="font-semibold">{d.need.ref} — {NEED_STATUS[d.need.status] ?? d.need.status}</p>
             {d.need.estimate !== null && <p className="mt-1 text-muted-foreground">{t("ws22.mt.needpanel.12", { estimate: money(d.need.estimate), spent: money(d.need.spent) })}</p>}
-            {d.need.estimate !== null && <Link to="/app/procurement" search={{ tab: "needs" }} className="mt-2 inline-block text-primary">{t("ws22.mt.needpanel.13")}</Link>}
           </div>
         ) : <p className="text-muted-foreground">{t("ws22.mt.needpanel.14")}</p>}
         {d.parts.length > 0 && !mode && (

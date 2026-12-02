@@ -185,9 +185,9 @@ export function ActionBox({ title, children }: { title: string; children: React.
 /** Form shell used by every create/edit form. */
 
 /** Form shell used by every create/edit form. */
-export function FormCard({ title, subtitle, children, wide }: { title: string; subtitle?: React.ReactNode; children: React.ReactNode; wide?: boolean }) {
+export function FormCard({ title, subtitle, children, wide, className }: { title: string; subtitle?: React.ReactNode; children: React.ReactNode; wide?: boolean; className?: string }) {
   return (
-    <div className={cn("space-y-5 rounded-2xl border bg-card p-4 sm:p-6", wide ? "max-w-5xl" : "max-w-3xl")}>
+    <div className={cn("space-y-5 rounded-2xl border bg-card p-4 sm:p-6", wide ? "max-w-5xl" : "max-w-3xl", className)}>
       <div className="border-b pb-3"><h2 className="text-lg font-bold">{title}</h2>{subtitle && <div className="mt-0.5 text-xs text-muted-foreground">{subtitle}</div>}</div>
       {children}
     </div>

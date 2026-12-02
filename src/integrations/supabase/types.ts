@@ -18883,6 +18883,7 @@ export type Database = {
       pc_custodies: {
         Row: {
           amount: number
+          benefit_other: string | null
           closed_at: string | null
           closed_by: string | null
           created_at: string
@@ -18914,6 +18915,7 @@ export type Database = {
         ComputedFields: "_pc_custody_row"
         Insert: {
           amount: number
+          benefit_other?: string | null
           closed_at?: string | null
           closed_by?: string | null
           created_at?: string
@@ -18943,6 +18945,7 @@ export type Database = {
         }
         Update: {
           amount?: number
+          benefit_other?: string | null
           closed_at?: string | null
           closed_by?: string | null
           created_at?: string
@@ -19005,6 +19008,7 @@ export type Database = {
           idem_key: string | null
           kind: string
           org_id: string
+          other_place: string | null
           paid_at: string | null
           paid_by: string | null
           paid_note: string | null
@@ -19027,6 +19031,7 @@ export type Database = {
           idem_key?: string | null
           kind: string
           org_id: string
+          other_place?: string | null
           paid_at?: string | null
           paid_by?: string | null
           paid_note?: string | null
@@ -19048,6 +19053,7 @@ export type Database = {
           idem_key?: string | null
           kind?: string
           org_id?: string
+          other_place?: string | null
           paid_at?: string | null
           paid_by?: string | null
           paid_note?: string | null
@@ -31594,6 +31600,10 @@ export type Database = {
       _pc_check_core: { Args: { _c: Json }; Returns: Json }
       _pc_check_custom: { Args: { _f: Json }; Returns: Json }
       _pc_core_default: { Args: Record<PropertyKey, never>; Returns: Json }
+      _pc_custody_creator: {
+        Args: { _org: string; _school: string; _uid: string }
+        Returns: boolean
+      }
       _pc_custody_row: {
         Args: {
           c: Omit<

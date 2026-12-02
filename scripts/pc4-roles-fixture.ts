@@ -47,8 +47,8 @@ const off = users.officer!.c, apr = users.approver!.c, acc = users.accountant!.c
 const due = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10), today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 const rev = async (cl: any, id: string) => must(await cl.rpc("pc_custody_get", { _id: id })).rev;
 async function custody(purpose: string, amount: number) {
-  const id = must(await off.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: users.officer!.id, _purpose: purpose, _amount: amount, _due: due, _rev: 0, _key: crypto.randomUUID() }));
-  must(await off.rpc("pc_custody_action", { _id: id, _action: "submit", _rev: await rev(off, id), _reason: null, _exception: null }));
+  const id = must(await acc.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: users.officer!.id, _purpose: purpose, _amount: amount, _due: due, _rev: 0, _key: crypto.randomUUID() }));
+  must(await acc.rpc("pc_custody_action", { _id: id, _action: "submit", _rev: await rev(acc, id), _reason: null, _exception: null }));
   must(await apr.rpc("pc_custody_action", { _id: id, _action: "approve", _rev: await rev(apr, id), _reason: null, _exception: null }));
   return id;
 }

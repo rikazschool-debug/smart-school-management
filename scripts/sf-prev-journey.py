@@ -198,7 +198,8 @@ async def forms(b):
         await o.get_by_label("نوع العهدة").select_option("sustainable"); await o.get_by_role("button", name="حفظ", exact=True).click()
         await expect(o.get_by_role("heading", name="بيانات العهدة", exact=True)).to_be_hidden(); await expect(o.get_by_text("مستدامة").first).to_be_visible()
         chk("custody edit panel: grouped and saves the type")
-        await o.goto(f"{B}/app/procurement?tab=requests&new=request&kind=topup&for={fx['custody']}", wait_until="domcontentloaded")
+        await o.goto(f"{B}/app/procurement?tab=custodies&c={fx['custody']}", wait_until="domcontentloaded")
+        await o.get_by_role("button", name="طلب تعزيز").click()
         for t in ["نوع الطلب", "العهدة والمبلغ", "التفاصيل"]: await expect(o.get_by_role("heading", name=t, exact=True)).to_be_visible()
         await o.get_by_label("المبلغ", exact=True).fill("300")
         await expect(o.get_by_test_id("balance-before")).to_contain_text(amt("1,270.00")); await expect(o.get_by_test_id("balance-after")).to_contain_text(amt("1,570.00"))
@@ -224,7 +225,7 @@ async def forms(b):
         await expect(o.get_by_label("الرقم الضريبي", exact=True)).to_have_value("310123456700003")
         chk("invoice form from a custody: grouped; VAT number beside the supplier")
         # disbursement request: live total
-        await o.goto(f"{B}/app/procurement?tab=needs&disb=1", wait_until="domcontentloaded")
+        await o.goto(f"{B}/app/procurement?tab=requests&disb=1", wait_until="domcontentloaded")
         tot = o.get_by_test_id("disb-total")
         await o.get_by_label("المبلغ 1").fill("100"); await expect(tot).to_contain_text(amt("100.00"))
         await o.get_by_role("button", name="إضافة بند آخر").click(); await o.get_by_label("المبلغ 2").fill("250.5"); await expect(tot).to_contain_text(amt("350.50"))
@@ -238,7 +239,7 @@ async def forms(b):
     await c.close()
     c, m = await login(b, fx["emails"]["owner"], fx["pw"], mobile=True)
     try:
-        for name, url, head in [("custody form", "tab=custodies&new=custody", "بيانات العهدة"), ("purchases registration", "tab=expenses&new=expense", "المورد والفاتورة"), ("disbursement form", "tab=needs&disb=1", "بنود الطلب")]:
+        for name, url, head in [("custody form", "tab=custodies&new=custody", "بيانات العهدة"), ("purchases registration", "tab=expenses&new=expense", "المورد والفاتورة"), ("disbursement form", "tab=requests&disb=1", "بنود الطلب")]:
             await m.goto(f"{B}/app/procurement?{url}", wait_until="domcontentloaded"); await expect(m.get_by_role("heading", name=head)).to_be_visible()
             await no_overflow(m, name); await m.get_by_role("heading", name=head).scroll_into_view_if_needed(); await m.screenshot(path=str(S / f"m1_{url.split('=')[-1]}.png"))
     except Exception:
