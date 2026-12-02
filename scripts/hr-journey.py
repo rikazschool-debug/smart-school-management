@@ -30,7 +30,7 @@ async def main():
         panel = o.get_by_role("region", name="ملف معلم التجربة")
         check("4 saved file opens: number, full ID with leading zeros, teacher link", await panel.count() == 1 and await panel.get_by_text("E0001").count() >= 1 and await panel.get_by_text("0012345678").count() == 1 and await panel.get_by_text("سجل المعلم: معلم التجربة").count() == 1)
         # second branch assignment
-        await panel.get_by_role("button", name="تعيين جديد").click()
+        await panel.get_by_role("button", name="تع��ين جديد").click()
         await o.get_by_label("المدرسة", exact=True).last.select_option(label="فرع الموارد ب"); await o.get_by_label("من", exact=True).fill("2026-09-01")
         await o.get_by_role("button", name="حفظ التعيين").click(); await o.wait_for_timeout(2500)
         check("5 second-branch assignment added; history logged", await panel.get_by_text("فرع الموارد ب").count() >= 1 and await panel.get_by_text("سجل التغييرات").count() == 1)

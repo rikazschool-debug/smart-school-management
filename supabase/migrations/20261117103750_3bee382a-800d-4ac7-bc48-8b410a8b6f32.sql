@@ -144,7 +144,7 @@ begin
       {"key":"program_ref","label":"البرنامج","type":"text","required":true},
       {"key":"tool","label":"أداة القياس","type":"text","required":true,"example":"اختبار قصير من 5 أسئلة عن التقويم البنائي"},
       {"key":"same_tool","label":"هل استُخدمت الأداة نفسها قبل وبعد؟","type":"select","required":true,"options":["نعم","لا — أداتان مختلفتان","قياس بعدي فقط"]},
-      {"key":"pre","label":"النتيجة قبل","type":"number","when":{"field":"same_tool","eq":"نعم"},"help":"ا��ركه فارغًا إن لم يُقس؛ الفارغ ليس صفرًا."},
+      {"key":"pre","label":"النتيجة قبل","type":"number","when":{"field":"same_tool","eq":"نعم"},"help":"اتركه فارغًا إن لم يُقس؛ الفارغ ليس صفرًا."},
       {"key":"post","label":"النتيجة بعد","type":"number","when":{"field":"same_tool","in":["نعم","قياس بعدي فقط"]}},
       {"key":"learning_note","label":"ملاحظة التعلم","type":"textarea","help":"عند اختلاف الأداتين لا تُقارن النتيجتان رقميًا."}]},
     {"title":"التطبيق","fields":[

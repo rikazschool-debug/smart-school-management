@@ -119,7 +119,7 @@ try {
   for (const [k, u] of [["g1", g1], ["g2", g2], ["g3", g3], ["g4", g4], ["g5", g5], ["g6", g6]] as any[]) { GR[k] = await ins("guardians", { school_id: S, full_name: `ولي ${k}`, user_id: u.id, phone: phone[k] }); await ins("memberships", { user_id: u.id, org_id: org, school_id: S, role: "guardian" }); }
   const link = (s: string, gk: string, follow = true) => ins("student_guardians", { school_id: S, student_id: F[s], guardian_id: GR[gk].id, relationship: "أب", can_follow: follow, can_pickup: follow, verified: true });
   await link("A", "g1"); await link("E", "g1"); await link("B", "g2"); await link("C", "g3"); await link("D", "g4"); await link("F", "g6"); await link("A", "g5", false);
-  const stB = await ins("students", { school_id: SB, full_name: "طالب منظمة ��خرى" });
+  const stB = await ins("students", { school_id: SB, full_name: "طالب منظمة أخرى" });
   const grB = await ins("guardians", { school_id: SB, full_name: "ولي أخرى", user_id: gB.id, phone: "0551234569" }); await ins("memberships", { user_id: gB.id, org_id: orgB, school_id: SB, role: "guardian" });
   await ins("student_guardians", { school_id: SB, student_id: stB.id, guardian_id: grB.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
   const obs = async (k: string) => must(await admin.from("sf_obligations").select("id,term,amount").eq("student_id", F[k]!).eq("year_id", Y).order("term"), "ob") as any[];
@@ -238,7 +238,7 @@ try {
     { type: "mt_request", kind: "bus", bus: "record", key: "br", title: "صيانة دورية للباص {{code}}", description: "فحص دوري بعد تجاوز العداد", category: BCAT, priority: "normal" },
     { type: "wait_until", when: { var: "out_br_status", op: "in", value: ["completed", "closed"] }, every_minutes: 15, max_minutes: 60 }] };
   check("bus request needs a bus category", !!(await rejects("ds.api.buses", { ...busDef, steps: [{ ...busDef.steps[0], category: crypto.randomUUID() }] })));
-  const MB = await start("صيانة ��لباصات", "ds.api.buses", busDef);
+  const MB = await start("صيانة الباصات", "ds.api.buses", busDef);
   const breq = ((await admin.from("mt_requests").select("id,ref,kind,bus_id,status,assignee_id,requested_by").eq("org_id", org).eq("kind", "bus")).data ?? []) as any[];
   M["bus"] = breq;
   check("bus maintenance request created with bus numbering (MB-), linked to the bus, assigned to the bus maintenance executor", breq.length === 1 && /^MB-\d{4}-\d{4}$/.test(breq[0].ref) && breq[0].bus_id === bus.id && breq[0].assignee_id === mx.id && breq[0].requested_by === owner.id, { breq, sk: await skips(MB) });

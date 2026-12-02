@@ -24,7 +24,7 @@ async def main():
         await p.goto("http://localhost:8080/app/integrations?tab=keys", wait_until="domcontentloaded"); await p.wait_for_timeout(5000)
         await p.get_by_role("button", name="مفتاح جديد").click(); await p.wait_for_timeout(1500)
         dlg = p.locator("[role=dialog]").last
-        await dlg.get_by_placeholder("مثال: تطبيق الجوال — ق��اء��").fill("مفتاح المتصفح")
+        await dlg.get_by_placeholder("مثال: تطبيق الجوال — قراءة").fill("مفتاح المتصفح")
         await dlg.get_by_placeholder("مثال: نظام نور، الموقع الإلكتروني").fill("نظام تجريبي")
         row = dlg.locator("div.border-t", has_text="بيانات الطلاب").first
         await row.get_by_label("قراءة").check(); await p.wait_for_timeout(300)

@@ -83,7 +83,7 @@ declare comp jsonb; l jsonb; basics int := 0;
 begin
   if nullif(_p->>'kind','') is null or _p->>'kind' not in ('fixed','open','part_time','temporary') then raise exception 'نوع العقد غير صحيح'; end if;
   if nullif(_p->>'start_date','') is null then raise exception 'تاريخ البداية مطلوب'; end if;
-  if _p->>'kind' in ('fixed','temporary') and nullif(_p->>'end_date','') is null then raise exception 'ال��قد محدد المدة يحتاج تاريخ نهاية'; end if;
+  if _p->>'kind' in ('fixed','temporary') and nullif(_p->>'end_date','') is null then raise exception 'العقد محدد المدة يحتاج تاريخ نهاية'; end if;
   if nullif(_p->>'end_date','') is not null and (_p->>'end_date')::date < (_p->>'start_date')::date then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if nullif(_p->>'probation_days','') is not null and ((_p->>'probation_days')::int < 0 or (_p->>'probation_days')::int > 365) then raise exception 'فترة التجربة غير صحيحة'; end if;
   if _comp_edit then
@@ -256,7 +256,7 @@ begin
     if nullif(btrim(coalesce(_reason,'')),'') is null and c.in_force is not null then raise exception 'اذكر سبب التعديل'; end if;
     d := _hr_c_render(_hr_c_data(_p, prev.data, ce), c);
     eff := case when c.in_force is null then (d->>'start_date')::date else nullif(_p->>'effective_from','')::date end;
-    if eff is null then raise exception 'ح��ّد تاريخ سريان التعديل'; end if;
+    if eff is null then raise exception 'حدّد تاريخ سريان التعديل'; end if;
     if c.in_force is not null then
       if eff < prev.effective_from then raise exception 'تاريخ السريان قبل الإصدار الساري'; end if;
       if (d->>'start_date')::date <> c.start_date then raise exception 'لا تُغيَّر بداية عقد ساري؛ استخدم التجديد'; end if;

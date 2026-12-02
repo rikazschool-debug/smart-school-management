@@ -60,7 +60,7 @@ begin
   if st is null or st not in ('set','not_applicable') then raise exception 'حدد حالة السياسة'; end if;
   ef := _hr_month(_p->>'effective_from');
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب ضبط السياسة أو مرجعها'; end if;
-  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعده؛ لا يُغيّر المعتمد بصمت — اختر شهرًا لاحقًا'; end if;
+  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعد��؛ لا يُغيّر المعتمد بصمت — اختر شهرًا لاحقًا'; end if;
   if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='finance_review') then raise exception 'يوجد مسير تحت المراجعة المالية متأثر؛ يُعاد للتعديل أولًا'; end if;
   if st = 'set' then
     if _topic = 'proration' then
@@ -77,7 +77,7 @@ begin
       if coalesce(x->>'base','') not in ('basic','all_monthly') then raise exception 'حدد أساس أجر الساعة'; end if;
       if nullif(x->>'month_days','') is null or (x->>'month_days')::int not between 1 and 31 then raise exception 'أيام الشهر بين 1 و31'; end if;
       if nullif(x->>'day_hours','') is null or (x->>'day_hours')::numeric <= 0 or (x->>'day_hours')::numeric > 24 then raise exception 'ساعات اليوم بين 1 و24'; end if;
-      if nullif(x->>'multiplier','') is null or (x->>'multiplier')::numeric < 1 or (x->>'multiplier')::numeric > 5 then raise exception 'مع��مل الإضافي بين 1 و5'; end if;
+      if nullif(x->>'multiplier','') is null or (x->>'multiplier')::numeric < 1 or (x->>'multiplier')::numeric > 5 then raise exception 'معامل الإضافي بين 1 و5'; end if;
       pr := jsonb_build_object('base',x->>'base','month_days',(x->>'month_days')::int,'day_hours',(x->>'day_hours')::numeric,'multiplier',(x->>'multiplier')::numeric);
     elsif _topic = 'eos' then
       if length(btrim(coalesce(x->>'basis',''))) < 3 then raise exception 'اكتب أساس التسوية المعتمد ومرجعه'; end if;

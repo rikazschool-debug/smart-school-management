@@ -131,7 +131,7 @@ revoke all on function public._hr_pf_row(hr_pf_reviews,boolean) from public, ano
 
 create or replace function public.hr_pf_list(_org uuid, _f jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception '��لز�� تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not _hr_ext_on(_org,'performance') then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(_hr_pf_row(r,false) order by r.created_at desc) from hr_pf_reviews r join hr_employees e on e.id=r.employee_id
     where r.org_id=_org and e.user_id is distinct from auth.uid() and (r.evaluator=auth.uid() or _hr_pf_ok(r.school_id,'view') or _hr_pf_ok(r.school_id,'review') or _hr_pf_ok(r.school_id,'publish'))

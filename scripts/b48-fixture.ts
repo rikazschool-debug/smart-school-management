@@ -86,7 +86,7 @@ const pub = await U.pr!.c.rpc("adm_duty_publish", { _roster: R.data, _rev: ro.re
 
 // meeting today in 2 hours, invites h1 only
 const start = new Date(Date.now() + 2 * 3600e3); start.setUTCMinutes(0, 0, 0);
-const md = { title: "اجتماع لجنة التجربة", purpose: "مراجعة الخطة", starts_at: start.toISOString(), duration_min: 45, location: "قاعة الاجتماعات", agenda: "1. الخطة", privacy: "normal", members: [U.h1!.id] };
+const md = { title: "اجتماع لجنة ا��تجربة", purpose: "مراجعة الخطة", starts_at: start.toISOString(), duration_min: 45, location: "قاعة الاجتماعات", agenda: "1. الخطة", privacy: "normal", members: [U.h1!.id] };
 const mt = await U.pr!.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: md, _rev: null, _client: crypto.randomUUID() }); if (mt.error) throw mt.error;
 const snd = await U.pr!.c.rpc("adm_meeting_send", { _id: (mt.data as any).id, _rev: (mt.data as any).rev }); if (snd.error) throw snd.error;
 

@@ -38,7 +38,7 @@ export function opsTitles(me: MtMe | undefined, pc: boolean | string, ad = false
   if (c?.bus.execute.length) out.push("مدير صيانة المركبات");
   if (c?.school.follow.length && !c.school.execute.length) out.push("مسؤول متابعة صيانة المباني");
   if (c?.bus.follow.length && !c.bus.execute.length) out.push("مسؤول متابعة صيانة المركبات");
-  if (c?.bus.fleet.length && !c.bus.execute.length) out.push("مسؤول حركة النقل");
+  if (c?.bus.fleet.length && !c.bus.execute.length) out.push("مسؤول حركة ال��قل");
   if (pc) out.push(typeof pc === "string" ? pc : "مسؤول المشتريات");
   if (ad) out.push("مسؤول القبول والتسجيل");
   return out;

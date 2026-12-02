@@ -108,7 +108,7 @@ create or replace function private.sv4_plan_save(_id uuid, _rev int, _p jsonb) r
 declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}'); a uuid; nid uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid;
   if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المعلم خارج الفرع'; end if;
-  if private._sv_is_teacher(tid) or not private._sv4_work(sch,tid) then raise exception 'بناء الخطة للمشرف ضمن إسناده أو إدارة الفرع'; end if;
+  if private._sv_is_teacher(tid) or not private._sv4_work(sch,tid) then raise exception 'بناء الخطة للمشرف ضم�� إسناده أو إدارة الفرع'; end if;
   perform private._sv4_plan_check(sch,tid,d);
   if not private._sv4_lead(sch) then select x.id into a from private._sv_live(sch) x where tid=any(x.teacher_ids) order by x.ends_at desc limit 1; end if;
   insert into sv4_dev_plans(org_id,school_id,teacher_id,author_id,assignment_id,data) values(school_org(sch),sch,tid,auth.uid(),a,d) returning id into nid;

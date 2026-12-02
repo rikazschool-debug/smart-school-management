@@ -58,7 +58,7 @@ begin
       if bb.id is null then return _api_err(422, 'invalid_field', 'bus_id: باص غير موجود في هذه المدرسة'); end if;
       if _body ? 'odometer' then
         odo := _api_int(_body->>'odometer');
-        if odo is null or odo < 0 or (bb.odometer is not null and odo < bb.odometer) then return _api_err(422, 'invalid_field', 'odometer أقل من آخر قراءة مس��لة'); end if;
+        if odo is null or odo < 0 or (bb.odometer is not null and odo < bb.odometer) then return _api_err(422, 'invalid_field', 'odometer أقل من آخر قراءة مسجلة'); end if;
       end if;
       if length(coalesce(_body->>'bus_location', '')) > 200 then return _api_err(422, 'invalid_field', 'bus_location أطول من المسموح'); end if;
     else

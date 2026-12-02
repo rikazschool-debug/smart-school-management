@@ -55,7 +55,7 @@ BEGIN
   IF EXISTS (SELECT 1 FROM teachers o WHERE o.id <> t.id AND _idl_nid(o.national_id) = n AND o.user_id IS DISTINCT FROM t.user_id)
      OR EXISTS (SELECT 1 FROM hr_employees e WHERE _idl_nid(e.national_id) = n AND coalesce(e.status,'') <> 'terminated' AND e.user_id IS NOT NULL AND e.user_id IS DISTINCT FROM t.user_id)
      OR EXISTS (SELECT 1 FROM guardians g WHERE _idl_nid(g.national_id) = n AND g.user_id IS NOT NULL AND g.user_id IS DISTINCT FROM t.user_id) THEN
-    RAISE EXCEPTION 'تعارض: الهوية مسجلة لحساب شخص آخر ��� راجع السجلين';
+    RAISE EXCEPTION 'تعارض: الهوية مسجلة لحساب شخص آخر — راجع السجلين';
   END IF;
   UPDATE teachers SET national_id = n WHERE id = _teacher;
   RETURN n;

@@ -50,7 +50,7 @@ export const shellEn: Dict = {
   "بيانات المدارس والفروع التابعة للمجموعة وحالتها.": "Data and status of the group's schools and branches.",
   "المراحل والصفوف والشعب والأقسام والمواد التي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
   "سجل الكادر التعليمي والإداري في الفرع مع الإسناد والوسوم.": "The branch's teaching and admin staff register with assignments and tags.",
-  "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
+  "المقر��ات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
   "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",
@@ -83,7 +83,7 @@ export const shellEn: Dict = {
   "جارٍ…": "Working…", "تسجيل المؤسسة": "Register organization",
   // shared components
   "جارٍ التحميل…": "Loading…", "إعادة المحاولة": "Try again", "ليست لديك صلاحية لهذه الصفحة في السياق الحالي.": "You do not have permission for this page in the current context.",
-  "بدّل الدور أو المدرسة من الشريط العلو��.": "Switch role or school from the top bar.", "مطلوب توضيح": "Details required", "تأكيد الإجراء": "Confirm action", "ثلاثة أحرف على الأقل.": "At least three characters.",
+  "بدّل الدور أو المدرسة من الشريط العلوي.": "Switch role or school from the top bar.", "مطلوب توضيح": "Details required", "تأكيد الإجراء": "Confirm action", "ثلاثة أحرف على الأقل.": "At least three characters.",
   "إلغاء": "Cancel", "تأكيد": "Confirm", "طي": "Collapse", "فتح": "Expand", "اضغط لفتح القسم": "Tap to open the section", "إشعار جديد": "new notification", "في": "in",
   "بحث": "Search", "لا توجد سجلات للتصدير": "No records to export", "تعذر التصدير، حاول مرة أخرى": "Export failed, try again", "الكل": "All", "مسح الفلاتر": "Clear filters", "نتيجة": "results",
   "تنزيل PDF": "Download PDF", "تعذر جلب السجلات للتصدير": "Could not fetch records to export", "غير مقروء": "unread", "دعوة": "Invite", "طلب حساب من المالك": "Request account from owner",

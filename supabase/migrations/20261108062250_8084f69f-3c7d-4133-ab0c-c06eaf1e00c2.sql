@@ -40,7 +40,7 @@ begin
   if s.id is null or not public.can_manage_school(s.school_id) then raise exception 'غير مصرح'; end if;
   if _date <> school_today() then raise exception 'يُفتح الرصد في يومه فقط'; end if;
   if not public._la_is_daily(_slot, _date) then raise exception 'الرصد اليومي يتم في الحصة الأولى للشعبة فقط'; end if;
-  if coalesce(length(trim(_reason)),0) < 3 then raise exception 'سبب الرصد الاستثنائي مطلوب'; end if;
+  if coalesce(length(trim(_reason)),0) < 3 then raise exception 'سبب الر��د الاستثنائي مطلوب'; end if;
   select id into id_ from lesson_attendance where slot_id=_slot and date=_date;
   if id_ is not null then
     update lesson_attendance set exception_by=auth.uid(), exception_reason=trim(_reason), updated_at=now() where id=id_ and exception_by is null and status='draft';

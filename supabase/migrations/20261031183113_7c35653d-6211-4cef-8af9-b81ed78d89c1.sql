@@ -159,7 +159,7 @@ create or replace function public.check_timetable() returns trigger language plp
 begin
   if (select school_id from academic_years where id=new.year_id) <> new.school_id then raise exception 'السنة لا تتبع المدرسة'; end if;
   if new.term_id is not null and (select year_id from terms where id=new.term_id) <> new.year_id then raise exception 'الفصل الدراسي لا يتبع السنة'; end if;
-  if tg_op='UPDATE' and old.status='draft' and new.status='published' and current_setting('rikaz.publishing', true) is distinct from 'on' then raise exception '��لن��ر يتم عبر زر النشر فقط'; end if;
+  if tg_op='UPDATE' and old.status='draft' and new.status='published' and current_setting('rikaz.publishing', true) is distinct from 'on' then raise exception 'النشر يتم عبر زر النشر فقط'; end if;
   return new; end $$;
 create trigger timetable_check before insert or update on public.timetables for each row execute function public.check_timetable();
 create trigger touch_timetables before update on public.timetables for each row execute function public.touch_updated_at();
