@@ -129,7 +129,7 @@ function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v:
         <div className="space-y-1">
           <Label htmlFor="ps-gender">{tt("w28.1016")}</Label>
           <select id="ps-gender" className={sel} value={v["gender"] ?? ""} onChange={(e) => set({ ...v, gender: e.target.value })}>
-            <option value="">{tt("w28.1017")}</option><option value="ذكر">{tt("w28.1018")}</option><option value="أنثى">{tt("w28.1019")}</option>
+            <option value="">{tt("w28.1017")}</option><option value="ذكر">{tt("w28.1018")}</option><option value="أن��ى">{tt("w28.1019")}</option>
           </select>
         </div>
       </FormSection>

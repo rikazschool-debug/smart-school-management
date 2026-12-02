@@ -3,7 +3,7 @@
 مولّدة آليًا من الدليل الفعلي على قاعدة الاختبار بتاريخ 2026-11-26 (scripts/automation-registry-doc.ts). لا تُحرَّر يدويًا.
 
 - الأقسام: 98 (مرتبط 18، بانتظار الربط 12، مستثنى 68) ضمن 16 قسمًا رئيسيًا.
-- الأحداث: 71 — جاهز للتشغيل 29، بانتظار الربط 0، مغطى بوظيفة قائمة/ممنوع 42.
+- الأحداث: 71 — ��اهز للتشغيل 29، بانتظار الربط 0، مغطى بوظيفة قائمة/ممنوع 42.
 - المتغيرات: 106. الإجراءات: 18 (جاهز 10، ممنوع 3).
 - فحص الاكتمال: أقسام غير مسجلة 0، أقسام بلا أحداث 0، استثناءات بلا سبب 0.
 
@@ -92,7 +92,7 @@
 | school_admin | مجموعات المدرسة (`groups`) | school | مستثنى | — | محادثات جماعية خاصة؛ لا أتمتة على محتواها |
 | school_admin | زيارات أولياء الأمور (`guardian_visits`) | school | بانتظار الربط | `gv.visit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | الصحة المدرسية — الملف الصحي للطلاب (`health`) | school | مرتبط | `health.event.recorded` `health.awareness.upcoming` |  |
-| school_admin | الاجتماعات (`meetings`) | school | مستثنى | `adm.meeting.upcoming` | كل أحداثه مغطاة بوظا��ف قائمة؛ لا تكرار |
+| school_admin | الاجتماعات (`meetings`) | school | مستثنى | `adm.meeting.upcoming` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | school_admin | الوثائق والعقود (`org_docs`) | school | مرتبط | `adm.doc.expiring` |  |
 | school_admin | الوسوم وبطاقات الأشخاص والملاحظات (`people`) | school | مستثنى | — | وسوم وملاحظات شخصية حساسة |
 | school_admin | أولياء الأمور والطلاب (`people_family`) | school | مرتبط | `people.student.created` `people.student.placed` `people.student.transferred` |  |
@@ -105,7 +105,7 @@
 | school_admin | الإشراف التربوي (`supervision_info`) | school | مستثنى | — | الإشراف بلا درجات رقمية؛ لا أتمتة تقييم |
 | support | التواصل — خدمة العملاء (`cs_comm`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء |
 | support | تذاكر الدعم الداخلية (`support`) | school | بانتظار الربط | `sup.ticket.late_reply` `sup.ticket.late_resolve` `sup.ticket.created` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| support | واتساب — المحادثات (`wa_inbox`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء؛ لا واتساب في هذه المرحلة |
+| support | وا��ساب — المحادثات (`wa_inbox`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء؛ لا واتساب في هذه المرحلة |
 | users_admin | الفروع ولوحة المدرسة (`branches_info`) | school | مستثنى | — | قرار بشري |
 | users_admin | المستخدمون والدعوات (`members_info`) | school | مستثنى | — | الدعوات والعضويات للمالك فقط عبر RPCs مدققة |
 | users_admin | الصلاحيات والأدوار (`permissions_info`) | school | مستثنى | — | منح الصلاحيات ممنوع على الأتمتة |

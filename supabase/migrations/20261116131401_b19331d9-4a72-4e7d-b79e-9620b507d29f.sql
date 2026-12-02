@@ -114,7 +114,7 @@ END $$;
 
 CREATE OR REPLACE FUNCTION private.edu_prog_list(_school uuid, _from date, _to date) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 BEGIN
-  IF NOT private._edu_stats_ok(_school) THEN RAISE EXCEPTION '��ير مصرح' USING ERRCODE='42501'; END IF;
+  IF NOT private._edu_stats_ok(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF _to<_from OR _to-_from>400 THEN RAISE EXCEPTION 'نطاق التاريخ غير صالح'; END IF;
   RETURN jsonb_build_object('can_edit',private._edu_counselor(_school),'today',school_today(),
     'rows',coalesce((SELECT jsonb_agg(to_jsonb(g)||jsonb_build_object('owner_name',_adm_name(g.created_by),

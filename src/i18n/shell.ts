@@ -21,7 +21,7 @@ export const shellEn: Dict = {
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
   "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
-  "المجموعات الإدارية": "Admin groups", "ال��عاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
+  "المجموعات الإدارية": "Admin groups", "الفعاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
   "جدولي": "My timetable", "خدمة العملاء": "Customer service", "الرئيسية": "Home",
   // groups
   "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
@@ -138,7 +138,7 @@ export const shellEn: Dict = {
   "لا بيانات للتصدير": "No data to export", "بحث بالاسم": "Search by name", "تصفية بالدور": "Filter by role", "كل الأدوار": "All roles", "تصفية بالقسم": "Filter by department",
   "تحديد الظاهرين": "Select visible", "لا يوجد مستخدمون مطابقون ضمن النطاق": "No matching users in scope", "المحدد": "Selected",
   "لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا": "You do not have permission to open this file or it is no longer available", "تعذر رفع الملف؛ لم يُحفظ. أعد المحاولة.": "Could not upload the file; it was not saved. Try again.",
-  "تواصل أسرة": "Family contact", "محادثة داخلية": "Internal chat", "مجموعة": "Group", "محادثة طالب": "Student chat", "لجنة": "Committee", "فريق عمل": "Work team", "مجموعة مخصصة": "Custom group",
+  "تواصل أسرة": "Family contact", "محادثة داخلية": "Internal chat", "مجموعة": "Group", "محادثة طالب": "Student chat", "لج��ة": "Committee", "فريق عمل": "Work team", "مجموعة مخصصة": "Custom group",
   "مجموعة فصل (قديمة)": "Class group (legacy)", "مجموعة الشعبة": "Section group", "مجموعة مادة (مؤرشفة)": "Subject group (archived)", "عادي": "Normal", "مهم": "Important", "عاجل": "Urgent",
   "هـ": "AH", "م": "CE",
   "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",

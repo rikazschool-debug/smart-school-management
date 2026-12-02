@@ -35,13 +35,13 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; begin
     if existing is not null then return existing; end if;
   end if;
   select s.org_id into org from schools s where s.id=_school and s.is_active;
-  if org is null then raise exception 'المدرس�� غير متاحة'; end if;
+  if org is null then raise exception 'المدرسة غير متاحة'; end if;
   if not _via_call and not _support_ok(_school, 'create') then raise exception 'لا تملك صلاحية إنشاء تذكرة داخلية لهذا الفرع' using errcode='42501'; end if;
   if is_org_owner(org) then r := 'org_owner';
   else r := coalesce((select m.role::text from memberships m where m.user_id=auth.uid() and m.school_id=_school and m.is_active order by (m.role='principal') desc limit 1),
     (select m.role::text from memberships m where m.user_id=auth.uid() and m.org_id=org and m.is_active limit 1), 'staff'); end if;
   if coalesce(_priority,'') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
-  if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عنوانًا واضحًا'; end if;
+  if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عن��انًا واضحًا'; end if;
   if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;
   if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير صالح'; end if;
   if _dept is not null and not exists(select 1 from departments d where d.id=_dept and d.school_id=_school) then raise exception 'القسم لا يتبع هذا الفرع'; end if;

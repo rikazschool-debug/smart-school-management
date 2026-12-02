@@ -294,7 +294,7 @@ create function public.sf_override(_student uuid,_action text,_id uuid,_amount n
   update sf_obligations set amount=0,status=case when _action='transport_exempt' then 'exempt' else 'void' end,manual_override=true where id=b.id;
   update sf_applied set active=false where obligation_id=b.id;
   update sf_transport set exempt=true,active=case when _action='transport_cancel' then false else active end where student_id=_student and year_id=b.year_id and term=b.term;
- else raise exception 'إجراء غير صالح'; end if;
+ else raise exception 'إج��اء غير صالح'; end if;
  perform _sf_event(s,_student,_action,_id,old,jsonb_build_object('amount',_amount,'term',b.term,'kind',b.kind),_reason); end$$;
 
 create function public._sf_balance(_ob uuid) returns jsonb language sql stable security definer set search_path=public as $$

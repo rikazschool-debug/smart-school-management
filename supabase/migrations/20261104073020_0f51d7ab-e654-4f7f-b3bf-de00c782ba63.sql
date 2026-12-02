@@ -332,7 +332,7 @@ begin
     update ad_applications set next_follow=nullif(_p->>'next_follow','')::date where id=_id;
     perform _ad_ev(_id,'follow',null,jsonb_build_object('next_follow',a.next_follow),jsonb_build_object('next_follow',_p->>'next_follow'),_key);
   elsif _action='status' then
-    if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولًا'; end if;
+    if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولً��'; end if;
     if s not in ('following','incomplete','evaluating','waitlist','withdrawn','closed') then raise exception 'حالة غير مسموحة'; end if;
     if s='incomplete' and length(trim(coalesce(_p->>'missing',''))) < 3 then raise exception 'وضّح البيانات أو المستندات الناقصة'; end if;
     if s in ('withdrawn','closed') and reason is null then raise exception 'السبب مطلوب'; end if;

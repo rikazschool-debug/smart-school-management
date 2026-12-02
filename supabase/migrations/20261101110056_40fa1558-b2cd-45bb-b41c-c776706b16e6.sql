@@ -439,7 +439,7 @@ begin
   insert into call_queue(school_id, pickup_id, announce)
   select r.school_id, _id, 'الطالب ' || s.full_name || '، ' || public._att_section(s.id) || '، يتوجه إلى ' || p.call_point from students s where s.id=r.student_id
   on conflict (pickup_id) do update set status='queued', last_error=null;
-  perform public._notify(t.user_id, r.school_id, 'pickup', 'تجهيز طالب للاستلام', s.full_name || ' ��� ' || public._att_section(s.id), '/app/attendance', 'pickup-prep:' || _id)
+  perform public._notify(t.user_id, r.school_id, 'pickup', 'تجهيز طالب للاستلام', s.full_name || ' — ' || public._att_section(s.id), '/app/attendance', 'pickup-prep:' || _id)
     from students s, enrollments e join courses co on co.section_id=e.section_id and co.year_id=e.year_id
     join teacher_assignments a on a.course_id=co.id and a.status='approved' and public.assignment_live(a.start_date, a.end_date) join teachers t on t.id=a.teacher_id
     where s.id=r.student_id and e.student_id=s.id and e.status='active' and t.user_id is not null;

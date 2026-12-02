@@ -774,7 +774,7 @@ language plpgsql security definer set search_path=public as $$
 declare cid uuid := _id;
 begin
   if perm_scope(_org, auth.uid(), 'procurement', 'settings') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if length(btrim(coalesce(_name,''))) < 2 then raise exception 'اسم التصنيف مطلو��'; end if;
+  if length(btrim(coalesce(_name,''))) < 2 then raise exception 'اسم التصنيف مطلوب'; end if;
   if cid is null then insert into pc_categories(org_id, name) values (_org, btrim(_name)) returning id into cid;
   else update pc_categories set name=btrim(_name), archived_at=case when _archived then coalesce(archived_at, now()) end where id=cid and org_id=_org;
     if not found then raise exception 'غير موجود'; end if; end if;

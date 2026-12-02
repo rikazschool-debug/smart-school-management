@@ -23,7 +23,7 @@ create function public._sf_reprice_rows(_price uuid,_mode text,_students uuid[])
 
 create function public.sf_reprice_preview(_price uuid,_mode text,_students uuid[] default null) returns jsonb language plpgsql stable security definer set search_path=public as $$
  declare s uuid; rows jsonb; begin select school_id into s from sf_prices where id=_price; perform _sf_guard(s,'setup');
- if _mode not in('unpaid','selected') then raise exception 'خيار غير صالح'; end if;
+ if _mode not in('unpaid','selected') then raise exception 'خيار غير ��الح'; end if;
  select coalesce(jsonb_agg(to_jsonb(r)),'[]') into rows from _sf_reprice_rows(_price,_mode,_students) r;
  return jsonb_build_object('rows',rows,'affected',(select count(distinct x->>'student_id') from jsonb_array_elements(rows) x where (x->>'eligible')::boolean),
   'difference',(select coalesce(sum((x->>'new_amount')::numeric-(x->>'old_amount')::numeric),0)::text from jsonb_array_elements(rows) x where (x->>'eligible')::boolean),

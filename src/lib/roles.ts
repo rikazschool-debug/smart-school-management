@@ -226,7 +226,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",
   attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
-  procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة العقارات وصيانة المباني", properties: "العقارات", bus_maintenance: "��دارة المواصلات وصيانة المركبات", admissions: "القبول والتسجيل",
+  procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة العقارات وصيانة المباني", properties: "العقارات", bus_maintenance: "إدارة المواصلات وصيانة المركبات", admissions: "القبول والتسجيل",
 });
 
 /** Shared menu label; it does not grant directory access. Teachers keep the teaching-only label. */

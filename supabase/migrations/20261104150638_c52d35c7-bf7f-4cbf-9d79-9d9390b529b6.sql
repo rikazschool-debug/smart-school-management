@@ -144,7 +144,7 @@ declare x record; f ev_forms; r ev_guardian; _org uuid;
 begin
   if auth.uid() is null or not is_guardian_of(_student) then raise exception 'غير مصرح'; end if;
   select * into x from _ev_g_teachers(_student) where teacher_id=_teacher;
-  if x.teacher_id is null then raise exception 'هذا ��لمعلم لا يدرّس ابنك حاليًا'; end if;
+  if x.teacher_id is null then raise exception 'هذا المعلم لا يدرّس ابنك حاليًا'; end if;
   if exists(select 1 from teachers where id=_teacher and user_id=auth.uid()) then raise exception 'لا يمكنك تقييم نفسك'; end if;
   _org := school_org(x.school_id);
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;

@@ -46,7 +46,7 @@ declare s record; h record; g record; sc numeric; nr int; begin
   end if;
   if _final then
     perform _hw_event(h.id, s.student_id, 'result_published', jsonb_build_object('score', sc));
-    perform _hw_notify(h.id, s.student_id, 'homework', 'درجة جديدة: ' || h.title, coalesce('الدرجة ' || sc || ' من ' || h.max_score, 'تمت إضافة مل��حظات'), 'res:' || g.id);
+    perform _hw_notify(h.id, s.student_id, 'homework', 'درجة جديدة: ' || h.title, coalesce('الدرجة ' || sc || ' من ' || h.max_score, 'تمت إضافة ملاحظات'), 'res:' || g.id);
   end if;
   return nr;
 end $function$;

@@ -85,5 +85,5 @@
 ### Not verified
 - «صفر» state with live data (covered by unit test only); PDF file contents of the dashboard.
 
-## Remaining stage-5 batches («غ��ر مكتملة»)
+## Remaining stage-5 batches («غير مكتملة»)
  portfolio, periodic reports and dashboard.
