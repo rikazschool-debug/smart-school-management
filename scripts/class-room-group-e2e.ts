@@ -44,7 +44,7 @@ try {
   const A = (await insO("sections", { school_id: s0, grade_id: gr, year_id: y, term_id: tm, name: "أ" })).id;
   const B = (await insO("sections", { school_id: s0, grade_id: gr, year_id: y, term_id: tm, name: "ب" })).id;
   const C = (await insO("sections", { school_id: s0, grade_id: gr, year_id: y, term_id: tm, name: "ج" })).id;
-  const math = (await ins("subjects", { school_id: s0, name: "ريا��يات" })).id;
+  const math = (await ins("subjects", { school_id: s0, name: "رياضيات" })).id;
   const course = async (sec: string) => (await ins("courses", { school_id: s0, year_id: y, subject_id: math, section_id: sec })).id;
   const cA = await course(A), cB = await course(B), cC = await course(C);
   const T1 = (await ins("teachers", { school_id: s0, full_name: "معلم 1", user_id: users.t1 })).id;

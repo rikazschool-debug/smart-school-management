@@ -153,7 +153,7 @@ begin
   elsif r.status='pending_hr' then
     for u in select distinct m.user_id from memberships m where m.org_id=r.org_id and m.is_active and m.role not in ('student','guardian')
         and (m.role='org_owner' or _perm_allows_user(sch, m.user_id, 'hr_leave', 'approve')) and m.user_id is distinct from e.user_id loop
-      perform _notify(u, sch, 'hr', 'طلب استئذان بانتظار ��عتماد الموارد البشرية', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/hr/leave?tab=perms', _key);
+      perform _notify(u, sch, 'hr', 'طلب استئذان بانتظار اعتماد الموارد البشرية', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/hr/leave?tab=perms', _key);
     end loop;
   elsif e.user_id is not null then
     perform _notify(e.user_id, sch, 'hr', case r.status when 'approved' then 'اعتُمد طلب الاستئذان' else 'رُفض طلب الاستئذان' end, _hr_pm_label(r.kind) || ' ' || r.date_from, '/app/my-employment?tab=leave', _key);
@@ -378,7 +378,7 @@ begin
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
   if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ألغِ الدفعة وأعد إعدادها', c->>'errors'; end if;
   if (c->>'duplicates')::int > 0 then raise exception 'سُجل % صف من مصدر آخر بعد الإعداد؛ ألغِ الدفعة وأعد إعدادها', c->>'duplicates'; end if;
-  if (c->>'total')::numeric <> b.source_total then raise exception 'إجمالي الدفعة (%) لا يطابق إجمالي المصدر (%)', c->>'total', b.source_total; end if;
+  if (c->>'total')::numeric <> b.source_total then raise exception 'إجمالي الدفعة (%) لا يطابق إجمالي ��لمصدر (%)', c->>'total', b.source_total; end if;
   if (c->>'ok')::int + b.skipped <> b.source_rows then raise exception 'عدد الصفوف (% جديدة + % مسجلة سابقًا) لا يطابق عدد صفوف المصدر (%)', c->>'ok', b.skipped, b.source_rows; end if;
   for r in select * from jsonb_array_elements(c->'rows') loop
     if b.kind='leave' then

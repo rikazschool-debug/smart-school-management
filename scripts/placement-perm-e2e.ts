@@ -58,7 +58,7 @@ try {
   const kid = must(await admin.from("students").insert({ school_id: a, full_name: "طالب تفويض التسكين" }).select("id").single()).id;
   const kid2 = must(await admin.from("students").insert({ school_id: a, full_name: "طالب المقعد الوحيد" }).select("id").single()).id;
   const foreign = must(await admin.from("students").insert({ school_id: b, full_name: "طالب الفرع الآخر" }).select("id").single()).id;
-  const staff = must(await owner.c.from("teachers").insert({ school_id: a, full_name: "معلم اختبار صلاحيات الوكيل", status: "active" }).select("id").single()).id;
+  const staff = must(await owner.c.from("teachers").insert({ school_id: a, full_name: "معل�� اختبار صلاحيات الوكيل", status: "active" }).select("id").single()).id;
   const place = (c: SupabaseClient, student: string, section: string) => c.rpc("student_place", { _student: student, _section: section });
   check("vice places in own branch by default", !(await place(vp.c, kid, s1)).error);
   check("vice default placement is visible in permissions", must(await vp.c.rpc("perm_my_school", { _school: a }))["people_family.place"] === true);
@@ -76,7 +76,7 @@ try {
   must(await place(owner.c, kid2, full));
   check("full class refuses transfer", !!(await place(vp.c, kid, full)).error);
   check("failed transfer retains old active placement", must(await admin.from("enrollments").select("section_id").eq("student_id", kid).eq("status", "active").single()).section_id === s2);
-  const edit = await vp.c.from("students").update({ full_name: "غير م��موح" }).eq("id", kid).select("id");
+  const edit = await vp.c.from("students").update({ full_name: "غير مسموح" }).eq("id", kid).select("id");
   check("placement grant cannot edit student records", !!edit.error || edit.data?.length === 0);
   check("placement grant cannot create guardians", !!(await vp.c.from("guardians").insert({ school_id: a, full_name: "غير مسموح" })).error);
   check("another vice also inherits default placement", !(await place(other.c, kid, s1)).error);

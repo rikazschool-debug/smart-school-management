@@ -27,7 +27,7 @@ export const ROLE_LABELS: Record<Role, string> = trLabels({
   student: "الطالب",
   counselor: "المرشد الطلابي",
   nurse: "التوجيه الصحي",
-  security: "الأمن والاستقبال",
+  security: "الأمن وا��استقبال",
 });
 
 export type NavKey =

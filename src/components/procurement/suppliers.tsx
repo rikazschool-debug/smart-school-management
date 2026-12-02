@@ -76,7 +76,7 @@ export function SuppliersTab({ orgId, me }: { orgId: string; me: PcMe }) {
     if (s.linked) { if (!(await ask(tl("المورد مرتبط بعهدة أو فاتورة ولا يُحذف. إيقافه عن الاختيار مستقبلًا مع حفظ سجلاته؟")))) return; return setActive(s, false); }
     if (!(await ask(tl("حذف المورد نهائيًا؟"), { destructive: true }))) return;
     const { error } = await db.rpc("pc_supplier_delete", { _id: s.id });
-    if (error) toast.error(arabicError(error)); else { toast.success(tl("حُذف ال��ورد")); inv(); }
+    if (error) toast.error(arabicError(error)); else { toast.success(tl("حُذف المورد")); inv(); }
   }
   async function setActive(s: Supplier, v: boolean) {
     const { error } = await db.rpc("pc_supplier_set_active", { _id: s.id, _active: v });

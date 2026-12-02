@@ -260,7 +260,7 @@ create or replace function private.sv5_mastery_publish(_id uuid, _rev int) retur
 declare x sv5_mastery; begin select * into x from sv5_mastery where id=_id for update;
  if x.id is null or not is_org_owner(x.org_id) then raise exception 'ينشر مستويات الإتقان مالك المؤسسة'; end if;
  if x.status<>'draft' then raise exception 'منشورة من قبل'; end if; if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ راجعها قبل النشر'; end if;
- if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعتمد أح�� ما كتبه أو عدّله؛ يعتمدها شخص آخر'; end if;
+ if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعتمد أحد ما كتبه أو عدّله؛ يعتمدها شخص آخر'; end if;
  update sv5_mastery set status='retired', retired_at=now() where status='published' and x.version_of is not null and (id=x.version_of or version_of=x.version_of) and id<>x.id;
  update sv5_mastery set status='published', published_by=auth.uid(), published_at=now() where id=x.id;
  perform private._sv_ev(x.org_id,null,'sv5_mastery',x.id,'publish',jsonb_build_object('version',x.version)); end $$;

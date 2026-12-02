@@ -107,7 +107,7 @@ function PlanWizard({ plan, d, onSaved }: { plan: DevPlan; d: PdData; onSaved: (
 
 function PlanView({ plan }: { plan: DevPlan }) { const tr = useT();
   return <section className="space-y-2 rounded-lg border p-3 text-sm">
-    <h3 className="font-bold">{tr("ws19.pd_plans.72")}</h3><ul className="list-inside list-disc">{plan.needs.map((n) => <li key={n.id}>{n.domain} — {n.description}</li>)}</ul>
+    <h3 className="font-bold">{tr("ws19.pd_plans.72")}</h3><ul className="list-inside list-disc">{plan.needs.map((n) => <li key={n.id}>{n.domain} ��� {n.description}</li>)}</ul>
     <h3 className="font-bold">{tr("ws19.pd_plans.2")}</h3><ul className="space-y-1">{(plan.data.goals ?? []).map((g, i) => <li key={i}>{tr("ws19.pd_plans.103", { p: String(i + 1), goal: String(g.goal), indicator: String(g.indicator), p2: String(g.baseline || tr("ws19.pd_plans.74")), target: String(g.target), due: String(g.due) })}</li>)}</ul>
   </section>;
 }

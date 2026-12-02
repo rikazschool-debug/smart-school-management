@@ -26,7 +26,7 @@ export const readSupervisionEvidence = createServerFn({ method: "POST" }).middle
   const meta = m.data as unknown as Meta;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const r = await supabaseAdmin.storage.from("rikaz-files").download(meta.path); if (r.error || !r.data) throw Error("تعذر قراءة الملف");
-  const again = await context.supabase.rpc("sv3_file_meta", { _file: data.id, _write: false }); if (again.error) throw Error("انتهت صلاحية الاطلا��");
+  const again = await context.supabase.rpc("sv3_file_meta", { _file: data.id, _write: false }); if (again.error) throw Error("انتهت صلاحية الاطلاع");
   const bytes = new Uint8Array(await r.data.arrayBuffer());
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (b) => b.toString(16).padStart(2,"0")).join("");
   if (bytes.length !== meta.size || hash !== meta.hash) throw Error("تعذر التحقق من سلامة الملف");

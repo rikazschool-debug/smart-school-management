@@ -14,7 +14,7 @@ export const Route = createFileRoute("/reset-password")({
       { title: "تعيين كلمة مرور جديدة — ركاز" },
       { name: "description", content: "تعيين كلمة مرور جديدة لحسابك في ركاز." },
       { property: "og:title", content: "تعيين كلمة مرور جديدة — ركاز" },
-      { property: "og:description", content: "تعيين كلمة مرور جديدة لحسابك في ركاز." },
+      { property: "og:description", content: "تعيين ��لم�� مرور جديدة لحسابك في ركاز." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

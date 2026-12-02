@@ -32,7 +32,7 @@ async def main():
         await o.press("#password", "Enter"); await o.wait_for_function("location.pathname.startsWith('/app')", timeout=25000); await o.wait_for_timeout(1500)
         for rnd in (1, 2):
             if rnd == 2:  # open school 4 first, then return to the group home
-                opt = await o.locator("#ctx option", has_text="مدرسة الرابعة").first.get_attribute("value")
+                opt = await o.locator("#ctx option", has_text="مدرسة الر��بعة").first.get_attribute("value")
                 await o.select_option("#ctx", opt); await o.wait_for_timeout(3000)
             # A. circular to all four schools
             await circular(o, f"تعميم الأربع {rnd}-{RUN}", "جميع الفروع", role="معلم")
@@ -47,7 +47,7 @@ async def main():
             await o.get_by_role("alertdialog").get_by_role("button", name="نشر").click(); await o.wait_for_timeout(3500)
             check(f"{rnd}.2 org circular published to 6 recipients", await o.get_by_text("نُشر إلى 6").count() >= 1)
             # B. two same-named groups from two branches
-            await circular(o, f"تعميم اللجنتين {rnd}-{RUN}", "عدة ��دارس وفروع", branches=["مدرسة الأولى", "مدرسة الثانية"])
+            await circular(o, f"تعميم اللجنتين {rnd}-{RUN}", "عدة مدارس وفروع", branches=["مدرسة الأولى", "مدرسة الثانية"])
             g = o.get_by_label("لجنة الأنشطة")
             check(f"{rnd}.3 groups of both branches listed under branch names, same title disambiguated", await g.count() == 2 and await o.get_by_text("(مدرسة الأولى)").count() == 1 and await o.get_by_text("(مدرسة الثانية)").count() == 1)
             for i in range(await g.count()): await g.nth(i).check()

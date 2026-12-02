@@ -273,7 +273,7 @@ export type CheckedRow = RawRow & {
 };
 
 const LETTERS = ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح", "ط", "ي", "ك", "ل"];
-const REL: Record<string, string> = { [norm("أب")]: "father", [norm("الأب")]: "father", [norm("والد")]: "father", [norm("أم")]: "mother", [norm("الأم")]: "mother", [norm("والدة")]: "mother", [norm("أخ")]: "brother", [norm("أخت")]: "sister", [norm("أخرى")]: "other" };
+const REL: Record<string, string> = { [norm("أب")]: "father", [norm("الأب")]: "father", [norm("والد")]: "father", [norm("أ��")]: "mother", [norm("الأم")]: "mother", [norm("والدة")]: "mother", [norm("أخ")]: "brother", [norm("أخت")]: "sister", [norm("أخرى")]: "other" };
 
 /** Arabic relationship label → code; "" when unknown, "father" when empty. */
 export function relCode(s: unknown): string { const r = norm(s); return r ? REL[r] ?? "" : "father"; }
@@ -293,7 +293,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if (!(v["full_name"] ?? "").trim()) e.push("اسم ولي الأمر مطلوب");
     if (!isNationalId(nid)) e.push("هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2");
     if (!ph) e.push("الجوال المعتمد غير صالح (05XXXXXXXX)");
-    if (!rel) e.push("صل�� القرابة: أب / أم / أخ / أخت / أخرى");
+    if (!rel) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");
     if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرقام");
     if (scs === "") e.push("رقم C‑Smart غير صالح");
     if (!snid && !scs) e.push("أدخل هوية الابن أو رقمه في C‑Smart");

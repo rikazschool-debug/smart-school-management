@@ -355,7 +355,7 @@ create or replace function public.hr_letter_cancel(_id uuid, _rev int, _reason t
 language plpgsql security definer set search_path=public as $$
 declare l hr_letters; staff boolean;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ت��جي�� الدخول'; end if;
   select * into l from hr_letters where id=_id for update;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_l_ok(l.employee_id,'issue') and not _hr_l_self(l.employee_id);

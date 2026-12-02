@@ -42,7 +42,7 @@ const topics = async (u: any, since: number) => ((await u.c.from("live_signals")
 async function main() {
   await teardown();
   const ownerA = await user("ownera"), pr = await user("pr"), t = await user("t"), g = await user("g"), ownerB = await user("ownerb");
-  const { data: orgA } = await ownerA.c.rpc("create_organization", { _org_name: "مؤ��سة أ", _school_name: "مدرسة أ" });
+  const { data: orgA } = await ownerA.c.rpc("create_organization", { _org_name: "مؤسسة أ", _school_name: "مدرسة أ" });
   await ownerB.c.rpc("create_organization", { _org_name: "مؤسسة ب", _school_name: "مدرسة ب" });
   const S = (await ownerA.c.from("schools").select("id").eq("org_id", orgA).single()).data!.id;
   for (const [u, r] of [[pr, "principal"], [t, "teacher"], [g, "guardian"]] as any[]) {

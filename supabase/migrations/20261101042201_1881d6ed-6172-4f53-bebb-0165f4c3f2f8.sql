@@ -201,7 +201,7 @@ declare c record; full_access boolean; begin
   select * into c from circulars where id=_id;
   if c is null then raise exception 'غير مصرح'; end if;
   full_access := _can_circ_scope(c.org_id, c.scope, c.school_id);
-  if not full_access and not exists(select 1 from unnest(c.target_schools) t where _circ_branch_viewer(_id, t)) then raise exception 'غ��ر مصرح'; end if;
+  if not full_access and not exists(select 1 from unnest(c.target_schools) t where _circ_branch_viewer(_id, t)) then raise exception 'غير مصرح'; end if;
   return query select r.user_id, coalesce(p.full_name,'—'), r.roles, r.opened_at, a.acked_at, a.version, r.ack_required_version, r.school_id, s.name,
       exists(select 1 from memberships m where m.user_id=r.user_id and m.school_id=r.school_id and m.is_active), r.added_reason
     from circular_recipients r left join profiles p on p.id=r.user_id left join schools s on s.id=r.school_id

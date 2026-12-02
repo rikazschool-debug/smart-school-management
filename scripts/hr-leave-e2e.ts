@@ -75,7 +75,7 @@ try {
   const stale = await mgr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "approve" }); check("stale revision refused", !!stale.error, stale.error);
   const team = (await mgr.c.rpc("hr_leave_team", { _org: org })).data as any[]; check("manager sees team request", team.length === 1 && team[0].id === R1, team);
   g = (await emp.c.rpc("hr_leave_get", { _id: R1 })).data;
-  const up = await emp.c.rpc("hr_leave_update", { _id: R1, _rev: g.rev, _from: "2026-11-15", _to: "2026-11-19", _note: "سفر عائلي — معدّل" }); check("employee edits and resubmits to manager", !up.error, up.error);
+  const up = await emp.c.rpc("hr_leave_update", { _id: R1, _rev: g.rev, _from: "2026-11-15", _to: "2026-11-19", _note: "��فر عائلي — معدّل" }); check("employee edits and resubmits to manager", !up.error, up.error);
   g = (await mgr.c.rpc("hr_leave_get", { _id: R1 })).data;
   const mOk = await mgr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "approve" });
   g = (await hr.c.rpc("hr_leave_get", { _id: R1 })).data;

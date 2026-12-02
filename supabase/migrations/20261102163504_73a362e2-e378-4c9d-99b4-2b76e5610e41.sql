@@ -249,7 +249,7 @@ declare ro adm_duty_rosters; cap int; lw int; sdays int[]; d date; po adm_duty_p
           select coalesce(jsonb_object_agg(rs, n), '{}') into reasons from (
             select rs, count(*) n from (
               select coalesce(split_part(_duty_busy(ro.school_id, c.u, d, po.start_time, po.end_time, null), ':', 1),
-                case when (select count(*) from adm_duty_assignments a where a.roster_id=_roster and a.user_id=c.u and a.status='assigned') >= cap then 'بلغ الحد الأسبوعي' end) rs
+                case when (select count(*) from adm_duty_assignments a where a.roster_id=_roster and a.user_id=c.u and a.status='assigned') >= cap then 'بلغ الحد الأسبو��ي' end) rs
               from (select distinct m.user_id u from memberships m where m.school_id=ro.school_id and m.is_active and m.role::text = any(po.eligible_roles)) c) y
             where rs is not null group by rs) z;
           if elig = 0 then reasons := jsonb_build_object('لا يوجد موظفون من الفئات المؤهلة', 0); end if;
@@ -417,7 +417,7 @@ end $$;
 create or replace function public.adm_duty_request_change(_id uuid, _kind text, _reason text) returns uuid language plpgsql security definer set search_path=public as $$
 declare a adm_duty_assignments; cid uuid; pub uuid; begin
   a := _duty_assignment_mine(_id);
-  if a.status <> 'assigned' then raise exception 'المناوبة لم تعد مسندة إليك'; end if;
+  if a.status <> 'assigned' then raise exception 'المناوبة لم تعد مسن��ة إليك'; end if;
   if _kind not in ('excuse','change') then raise exception 'نوع غير صالح'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب السبب'; end if;
   select id into cid from adm_duty_changes where assignment_id=_id and status='open';
