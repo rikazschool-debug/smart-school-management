@@ -291,7 +291,7 @@ const en: Dict = {
   "إنهاء الاجتماع للجميع؟ ستُغلق الاتصالات لكل المشاركين.": "End the meeting for everyone? Connections will close for all participants.",
   "أنهيت الاجتماع للجميع.": "You ended the meeting for everyone.",
   "إنهاء للجميع": "End for everyone",
-  "المشار��ون ({a} حاضر من {b})": "Participants ({a} present of {b})",
+  "المشاركون ({a} حاضر من {b})": "Participants ({a} present of {b})",
   "المضيف": "Host",
   "يتحدث": "Speaking",
   "مكتوم من المضيف": "Muted by host",

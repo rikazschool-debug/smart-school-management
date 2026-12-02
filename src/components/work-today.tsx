@@ -41,7 +41,7 @@ export function WorkToday({ schoolId }: { schoolId: string }) {
     { n: d.tasks_overdue, label: tw("تكليف متأخر"), to: "/app/admin", icon: ClipboardCheck, urgent: true },
     { n: d.tasks, label: tw("تكليف مفتوح لي"), to: "/app/admin", icon: ClipboardCheck },
     { n: d.requests_handle, label: tw("طلب إداري أعالجه"), to: "/app/admin", icon: Inbox },
-    { n: d.requests_mine, label: tw("طلب إداري ��دّمته"), to: "/app/admin", icon: Inbox },
+    { n: d.requests_mine, label: tw("طلب إداري قدّمته"), to: "/app/admin", icon: Inbox },
     ...mt("school"), ...mt("bus"),
     { n: d.pc ?? 0, label: tw("مهمة مشتريات وعهد بانتظاري"), to: "/app/procurement", icon: ReceiptText },
     { n: d.support_assigned, label: tw("تذكرة دعم مسندة إليّ"), to: "/app/support", search: { tab: "assigned" }, icon: LifeBuoy },

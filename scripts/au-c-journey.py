@@ -25,7 +25,7 @@ async def main():
         await p.screenshot(path=f"{D}/2_doc_pick.png")
         await p.get_by_text("سارة المحاسبة").first.click(); await p.wait_for_timeout(2500)
         t = await p.locator("main").inner_text()
-        check("doc responsible saved and shown", "سارة المحاسبة" in t, t[:400])
+        check("doc responsible saved and shown", "سارة ال��حاسبة" in t, t[:400])
         await p.screenshot(path=f"{D}/3_doc_saved.png")
         # buses
         await p.goto("http://localhost:8080/app/bus-maintenance?tab=buses", wait_until="domcontentloaded"); await p.wait_for_timeout(6000)

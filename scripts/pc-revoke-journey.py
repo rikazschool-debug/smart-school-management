@@ -50,7 +50,7 @@ async def main():
         chk("4 owner withdraws the approver role while the approver's page is open",s_rev in (200,204),[s_rev,body])
         await a.get_by_role("button",name="اعتماد",exact=True).first.click(); await a.wait_for_timeout(700)
         d=a.get_by_role("alertdialog").or_(a.get_by_role("dialog"))
-        await d.get_by_role("button").filter(has_text=re.compile("تأكيد|نعم|موافق|م��ابعة|اعتماد")).first.click(); await a.wait_for_timeout(3000)
+        await d.get_by_role("button").filter(has_text=re.compile("تأكيد|نعم|موافق|متابعة|اعتماد")).first.click(); await a.wait_for_timeout(3000)
         await a.screenshot(path=str(S/"3_after_revoke_click.png"))
         _,g3=rpc(tok("officer"),"pc_expense_get",{"_id":e3})
         chk("5 stale button in the open page is refused by the server; invoice stays pending",g3["status"]=="submitted",g3["status"])

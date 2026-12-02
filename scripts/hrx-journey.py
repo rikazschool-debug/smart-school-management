@@ -100,7 +100,7 @@ async def main():
         db(f"await a.from('hr_employee_profile').update({{religion:null, team:null}}).eq('employee_id','{E['01003']['id']}'); console.log('null')")
         await open_import(o, "employees-row1.xlsx")
         check("16 headers on row 1 detected, 14 rows", await o.get_by_label("صف العناوين").input_value() == "1" and await o.get_by_text("employees-row1.xlsx — 14 صف").count() == 1)
-        await o.get_by_role("radio", name="استكمال ا��بيانات الناقصة للموظفين الموجودين").click(); await o.wait_for_timeout(6000)
+        await o.get_by_role("radio", name="استكمال البيانات الناقصة للموظفين الموجودين").click(); await o.wait_for_timeout(6000)
         t = await o.locator("table").inner_text()
         check("17 completion: one file to complete, conflict stopped", "سيُستكمل" in t and "الديانة: الإسلام" in t and "تعارض" in t, t[:1500])
         await o.screenshot(path=SH + "3_fill.png")
