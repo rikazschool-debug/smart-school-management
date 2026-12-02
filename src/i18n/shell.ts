@@ -33,7 +33,7 @@ export const shellEn: Dict = {
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
   // sub menus
   "طلبات الاحتياج": "Needs requests", "العهد": "Custodies", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "الطلبات": "Requests", "الأرشيف": "Archive",
-  "طلبات القبول": "Applications", "الإعدادات والربط (WordPress)": "Settings & WordPress link", "تقويم الأنشطة": "Activities calendar", "الفعاليات العامة": "Public events", "ال��حلات المدرسية": "School trips",
+  "طلبات القبول": "Applications", "الإعدادات والربط (WordPress)": "Settings & WordPress link", "تقويم الأنشطة": "Activities calendar", "الفعاليات العامة": "Public events", "الرحلات المدرسية": "School trips",
   "الدورات": "Courses", "طلبات المشاركة": "Participation requests", "إعدادات النماذج": "Form settings", "الملخص والمؤشرات": "Summary & indicators", "تقييمات أولياء الأمور": "Guardian ratings",
   "التقييم الشهري": "Monthly evaluation", "النماذج والإعدادات": "Forms & settings", "المجتمع المهني": "Professional community", "المكتبة الرقمية": "Digital library",
   // comm

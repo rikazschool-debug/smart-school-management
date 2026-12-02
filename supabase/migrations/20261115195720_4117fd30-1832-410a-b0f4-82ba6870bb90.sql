@@ -32,7 +32,7 @@ declare c record; s cs_settings; blk text; fid uuid := gen_random_uuid(); path t
   sch := coalesce(c.school_id,
     (select mm.school_id from memberships mm join schools x on x.id=mm.school_id and x.is_active where mm.user_id=auth.uid() and mm.is_active and mm.org_id=c.org_id order by mm.created_at limit 1),
     (select x.id from schools x where x.org_id=c.org_id and x.is_active and is_org_owner(c.org_id) order by x.created_at limit 1));
-  if sch is null then raise exception 'لا يوجد فرع سارٍ لك في هذه المؤسسة لحفظ المرف��'; end if;
+  if sch is null then raise exception 'لا يوجد فرع سارٍ لك في هذه المؤسسة لحفظ المرفق'; end if;
   path := sch || '/m/' || _conv || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, duration_sec)
     values (fid, sch, path, 'رسالة صوتية', m, _size, 'message_pending', _conv, _duration);

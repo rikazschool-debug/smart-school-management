@@ -177,7 +177,7 @@ create or replace function public._gb_hw_check(_gb uuid, _item uuid, _homework u
 declare g gradebooks; it grade_plan_items; dup text;
 begin
   select * into g from gradebooks where id=_gb; select * into it from grade_plan_items where id=_item and plan_id=g.plan_id;
-  if it.id is null then raise exception 'بند ��ير تابع لخطة السجل'; end if;
+  if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
   if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرتبطًا بالواجبات'; end if;
   if coalesce(array_length(_homework,1),0)=0 then raise exception 'اختر واجبًا واحدًا على الأقل'; end if;
   if (select count(distinct x) from unnest(_homework) x) <> array_length(_homework,1) then raise exception 'الواجب نفسه مختار أكثر من مرة'; end if;

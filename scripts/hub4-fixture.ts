@@ -52,7 +52,7 @@ async function mkOrg(who: string, name: string, first: string) {
 }
 const org = await mkOrg("owner", "مجموعة تجربة الفروع الأربعة", "مدرسة الأولى");
 S.push((await admin.from("schools").select("id").eq("org_id", org).single()).data!.id);
-for (const n of ["مدرسة الثانية", "مدرسة ا��ثالثة", "مدرسة الرابعة"]) S.push((await admin.from("schools").insert({ org_id: org, name: n }).select("id").single()).data!.id);
+for (const n of ["مدرسة الثانية", "مدرسة الثالثة", "مدرسة الرابعة"]) S.push((await admin.from("schools").insert({ org_id: org, name: n }).select("id").single()).data!.id);
 S.forEach((s) => tr.addSchool(s)); save();
 const other = await mkOrg("other", "مؤسسة أخرى للتجربة", "مدرسة خارجية");
 const OS = (await admin.from("schools").select("id").eq("org_id", other).single()).data!.id; S.push(OS); tr.addSchool(OS); save();

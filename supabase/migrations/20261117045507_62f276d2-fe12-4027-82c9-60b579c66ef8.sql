@@ -67,7 +67,7 @@ create function private._sv3_new_record(_school uuid,_key text,_teacher uuid,_da
 
 create function public.sv3_pool(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
  begin
- if not private._sv3_enabled(_school) or not (is_org_owner(school_org(_school)) or private._sv_principal(_school) or exists(select 1 from private._sv_live(_school))) then raise exception 'لا تملك نطاق عمل ساريًا في الفرع'; end if;
+ if not private._sv3_enabled(_school) or not (is_org_owner(school_org(_school)) or private._sv_principal(_school) or exists(select 1 from private._sv_live(_school))) then raise exception 'لا تملك نطاق عمل س��ريًا في الفرع'; end if;
  return jsonb_build_object(
  'teachers',coalesce((select jsonb_agg(jsonb_build_object('id',t.id,'name',coalesce(t.display_name,t.full_name),'user_id',t.user_id)) from teachers t where t.school_id=_school and (is_org_owner(school_org(_school)) or private._sv_principal(_school) or private._sv_covers(_school,t.id))),'[]'),
  'courses',coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'name',s.name||' — '||g.name||' / '||se.name,'section_id',c.section_id,'subject_id',c.subject_id,'teacher_ids',(select jsonb_agg(ta.teacher_id) from teacher_assignments ta where ta.course_id=c.id and ta.status='approved' and assignment_live(ta.start_date,ta.end_date)))) from courses c join subjects s on s.id=c.subject_id join sections se on se.id=c.section_id join grades g on g.id=se.grade_id where c.school_id=_school and (is_org_owner(school_org(_school)) or private._sv_principal(_school) or exists(select 1 from private._sv_live(_school) a join teacher_assignments ta on ta.teacher_id=any(a.teacher_ids) and ta.course_id=c.id where ta.status='approved' and assignment_live(ta.start_date,ta.end_date) and (cardinality(a.course_ids)=0 or c.id=any(a.course_ids)) and (cardinality(a.subject_ids)=0 or c.subject_id=any(a.subject_ids))))),'[]'),
@@ -86,7 +86,7 @@ create function public.sv3_plan_save(_id uuid,_rev int,_p jsonb) returns uuid la
  if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
  if r.status not in ('draft','needs_info') then raise exception 'الخطة المعتمدة تحتاج مراجعة موثقة قبل التعديل'; end if; end if;
  if y is not null and not exists(select 1 from academic_years where academic_years.id=y and school_id=sch) then raise exception 'العام خارج الفرع'; end if;
- if t is not null and not exists(select 1 from terms where terms.id=t and school_id=sch and year_id=y) then raise exception 'الفصل خارج ��لعام أو الفرع'; end if;
+ if t is not null and not exists(select 1 from terms where terms.id=t and school_id=sch and year_id=y) then raise exception 'الفصل خارج العام أو الفرع'; end if;
  if parent is not null then select * into par from sv_records where sv_records.id=parent;
  if parent=id or not private._sv3_record_read(par) or par.school_id<>sch or not exists(select 1 from sv_plan_details where record_id=parent and kind=case when k='term' then 'annual' when k='weekly' then 'term' else '' end) then raise exception 'الخطة الأصل خارج النطاق أو ليست من النوع المطلوب'; end if; end if;
  if id is null then id:=private._sv3_new_record(sch,'improvement_plan',null,d);

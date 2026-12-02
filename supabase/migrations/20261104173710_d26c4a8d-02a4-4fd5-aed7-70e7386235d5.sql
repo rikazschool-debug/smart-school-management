@@ -260,7 +260,7 @@ begin
   select * into e from hr_employees where id=_id and org_id=_org for update;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   if not _hr_emp_ok(e.id,'edit') then raise exception 'غير مصرح بتعديل هذا الملف'; end if;
-  if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
+  if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملف�� الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');
   if not sens and (nid is distinct from e.national_id and _p ? 'national_id' or (_p ? 'birth_date' and nullif(_p->>'birth_date','')::date is distinct from e.birth_date)
        or (_p ? 'nationality' and nullif(_p->>'nationality','') is distinct from e.nationality)) then raise exception 'تعديل البيانات الحساسة يحتاج صلاحية مستقلة'; end if;

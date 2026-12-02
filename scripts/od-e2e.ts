@@ -52,7 +52,7 @@ try {
   check("14 principal cannot draft a file without create/edit", !!(await draft(p1, S1)).error);
   const C1 = await owner.rpc("od_save_contractor", { _org: org, _p: { name: "مقصف النور", service: "المقصف", phone: "0500000000", school_ids: [S1, S2], starts_on: "2026-01-01", ends_on: "2027-01-01" } });
   check("15 owner saves contractor linked to two schools", !C1.error, C1.error); cons.push(C1.data);
-  const C2 = await owner.rpc("od_save_contractor", { _org: org, _p: { name: "ز�� الثانية", service: "الزي المدرسي", school_ids: [S2] } }); cons.push(C2.data);
+  const C2 = await owner.rpc("od_save_contractor", { _org: org, _p: { name: "زي الثانية", service: "الزي المدرسي", school_ids: [S2] } }); cons.push(C2.data);
   const pc = (await p1.rpc("od_list", { _org: org, _what: "contractors" })).data as any[];
   check("16 principal sees contractor of own branch only", pc.length === 1 && pc[0].id === C1.data, pc);
   await owner.rpc("perm_override_set", { _org: org, _user: id.p1, _section: "org_docs", _action: "edit", _effect: "grant", _scope: "branch", _reason: "اختبار الوثائق" });

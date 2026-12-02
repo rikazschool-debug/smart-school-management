@@ -104,7 +104,7 @@ test('real service listeners: admin CRUD, scoped sync, local intake, durable rec
   assert.equal((await fetch(admin+'/manage/api/sites',{method:'POST',headers:auth,body:'{}'})).status,403);
   const fields={org_id:f.org.id,name:'Created only in isolation',mode:'rikaz',active:true};let r=await fetch(admin+'/manage/api/sites',{method:'POST',headers:{...auth,Origin:c.public_origin,'Content-Type':'application/json','X-CSRF-Token':summary.csrf},body:JSON.stringify(fields)});assert.equal(r.status,200);const saved=(await r.json()).item;assert.equal(saved.delivery_from,null);
   const target='/integration/v1/sync?cursor=0&limit=100',key=f.keys.integrations.test_registry_key,headers=signRequest('GET',target,'test_registry_key',key.secret);
-  assert.equal((await fetch(admin+target)).status,401);r=await fetch(admin+target,{headers});assert.equal(r.status,200);const page=await r.json();assert.equal(page.org_id,f.org.id);assert.equal(JSON.stringify(page).includes('مكتب البو��خر'),false);assert.equal(JSON.stringify(page).includes('TEST00001'),false);
+  assert.equal((await fetch(admin+target)).status,401);r=await fetch(admin+target,{headers});assert.equal(r.status,200);const page=await r.json();assert.equal(page.org_id,f.org.id);assert.equal(JSON.stringify(page).includes('مكتب البواخر'),false);assert.equal(JSON.stringify(page).includes('TEST00001'),false);
   assert.equal((await fetch(admin+target,{headers})).status,409);
   const wrongQuery=target+'&org_id='+f.other.id;assert.equal((await fetch(admin+wrongQuery,{headers:signRequest('GET',wrongQuery,'test_registry_key',key.secret)})).status,400);
   assert.equal((await fetch(intake+'/integration/v1/sync',{headers:auth})).status,404);

@@ -45,7 +45,7 @@ for (const t of Object.keys(NAMES)) {
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   U[t] = { id: r.data.user!.id, email, c };
 }
-const org = (await U.owner!.c.rpc("create_organization", { _org_name: "مجموعة تجربة القبول", _school_name: "مدرسة تجربة ��لقبول" })).data as string;
+const org = (await U.owner!.c.rpc("create_organization", { _org_name: "مجموعة تجربة القبول", _school_name: "مدرسة تجربة القبول" })).data as string;
 const S = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id as string;
 const m = await admin.from("memberships").insert([["pr", "principal"], ["r1", "security"], ["h1", "teacher"], ["t2", "teacher"], ["g1", "guardian"], ["st", "student"]].map(([u, role]) => ({ user_id: U[u!]!.id, org_id: org, school_id: S, role })));
 if (m.error) throw m.error;
