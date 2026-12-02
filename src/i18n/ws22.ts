@@ -765,7 +765,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.45": "اعتُمد الطلب",
   "ws22.pc.requests.46": "صرف التعزيز",
   "ws22.pc.requests.47": "تسلّم العهدة",
-  "ws22.pc.requests.48": "تسلّم العهدة {custody_ref} برصيد {book}؟ ستصب�� مسؤولًا عنها.",
+  "ws22.pc.requests.48": "تسلّم العهدة {custody_ref} برصيد {book}؟ ستصبح مسؤولًا عنها.",
   "ws22.pc.requests.49": "تسلّمت العهدة",
   "ws22.pc.requests.50": "اعتذرت عن التسلّم",
   "ws22.pc.requests.51": "سبب الاعتذار",

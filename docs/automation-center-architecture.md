@@ -13,7 +13,7 @@
 - يوجد بالفعل نمطان صالحان لإعادة الاستخدام: **Outbox** (`acct_outbox`, `evt_outbox`, `sf_outbox`, `api_deliveries`) و**Triggers تُدرج في قائمة انتظار** (`_api_emit_trg` على 6 جداول).
 - البنية المقترحة: **محرك داخل Postgres بالكامل** (SQL + SECURITY DEFINER) بدون خدمات خارجية: Outbox للأحداث ← طابور تنفيذ بـ `FOR UPDATE SKIP LOCKED` ← إجراءات داخلية مسجلة في دليل مغلق (Action Registry) تستدعي RPCs القائمة فقط.
 - **لا مهمة cron جديدة في الشريحة الأولى**: يُضاف استدعاء `automation_tick()` إلى مهمة قائمة (`rikaz-homework-tick` كل 15 دقيقة) بشرط خروج فوري عند فراغ الطابور.
-- **أول شريحة رأسية مقترحة**: «متابعة التكليفات الإدارية المتأخرة» → إشعار داخلي لمُسنِد التكليف فقط (لا مال، لا واتساب، لا تعديل بيانات)، بقاعدة معطلة افتراضيًا، ومحاكاة قبل الاعتماد، واعتماد مدير النظام.
+- **أول شريحة رأسية مقترحة**: «متابعة التكليفات الإدارية المتأخرة» → إشعار داخلي لمُسنِد التكليف فقط (ل�� مال، لا واتساب، لا تعديل بيانات)، بقاعدة معطلة افتراضيًا، ومحاكاة قبل الاعتماد، واعتماد مدير النظام.
 
 ---
 
@@ -95,7 +95,7 @@
 
 - واتساب (WATI): `src/lib/message-delivery.server.ts` (`sendAutomatic`, `dispatchMessages`, `checkAutomaticTemplate`)، `src/lib/acct-outbox.server.ts`، `src/lib/message-worker.server.ts`، المسار `POST /api/internal/messages/dispatch` (سر `RIKAZ_MESSAGE_WORKER_SECRET` + قائمة سماح منظمات `RIKAZ_MESSAGE_ORG_ALLOWLIST`، و`_rk_delivery_pending` + `rk_delivery_config.not_before`).
   - **لا توجد مهمة pg_cron تستدعي هذا المسار حاليًا**؛ الإرسال الآلي لواتساب غير مُفعّل فعليًا على الاختبار.
-  - Webhook ا��وارد: `src/routes/api/public/wati/webhook.ts` → `wa_webhook_events`.
+  - Webhook الوارد: `src/routes/api/public/wati/webhook.ts` → `wa_webhook_events`.
 - ردود خدمة العملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لقواعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
 - مقسم (اتصالات): `mq_*` + `mq_followup_tick`.
 - الرسائل النصية: `src/routes/api/public/auth/send-sms.ts` (لرموز الدخول فقط).

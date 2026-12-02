@@ -65,7 +65,7 @@ begin
       {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
       {"key":"followup_date","label":"تاريخ المتابعة","type":"date","required":true},
-      {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتان من ثلاث؛ حضر 9 من 11 معلمًا."},
+      {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت و��شتان من ثلاث؛ حضر 9 من 11 معلمًا."},
       {"key":"exec_state","label":"حالة الإنجاز","type":"select","required":true,"options":["مُنجز","جارٍ","متأخر","تعذّر التنفيذ"]},
       {"key":"delay_reason","label":"سبب التأخر أو التعذر","type":"textarea","required":true,"when":{"field":"exec_state","in":["متأخر","تعذّر التنفيذ"]}},
       {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","تعذّر التنفيذ"]}}]},
@@ -178,7 +178,7 @@ begin
       {"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}},
 
   {"key":"minutes","title":"محضر الاجتماع أو مجتمع التعلم",
-   "purpose":"توثيق اجتماع: جدول الأعمال والحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر لا يعتمد محضره.",
+   "purpose":"توثيق اجتماع: جدول الأعمال ��الحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر لا يعتمد محضره.",
    "acceptance":"نوع ووقت وجدول أعمال وحضور وبنود وقرارات؛ لمجتمع التعلم سؤال التعلم والبيانات المناقشة؛ لا يعتمد المحرّر محضره.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"lf","use":"مجتمعات التعلم المهني تتمحور حول سؤال تعلم وبيانات من أعمال الطلاب","limits":"ممارسة دولية استرشادية."}],

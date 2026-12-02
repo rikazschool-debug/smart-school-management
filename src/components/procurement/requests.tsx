@@ -34,7 +34,7 @@ const run = async (p: PromiseLike<{ error: unknown }>, ok?: string) => {
   return true;
 };
 const PAGE = 20;
-const amountText = (r: Row) => (r.amount != null ? sar(r.amount) : r.custody_amount != null ? tr("ws22.pc.requests.7", { custody_amount: sar(r.custody_amount) }) : "—");
+const amountText = (r: Row) => (r.amount != null ? sar(r.amount) : r.custody_amount != null ? tr("ws22.pc.requests.7", { custody_amount: sar(r.custody_amount) }) : "��");
 
 export function RequestList({ orgId, me, open, onNew, orgName }: { orgId: string; me: PcMe; open: (id: string) => void; onNew?: (() => void) | undefined; orgName: string }) {
   const tt = useT();

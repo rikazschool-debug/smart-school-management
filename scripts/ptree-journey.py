@@ -19,7 +19,7 @@ async def open_person(p):
     await p.get_by_role("button", name="إدارة الحساب والصلاحيات").nth(1).click(); await p.wait_for_timeout(3500)
     await p.get_by_role("button", name="التنبيهات والدعم").last.click(); await p.wait_for_timeout(1000)
 async def save(p, reason, shot):
-    await p.get_by_role("button", name="معاينة قبل وبعد").click(); await p.wait_for_timeout(2500)
+    await p.get_by_role("button", name="معاينة قبل وب��د").click(); await p.wait_for_timeout(2500)
     await p.screenshot(path=f"/tmp/browser/ptree/{shot}_preview.png")
     await p.get_by_role("button", name="حفظ التغييرات").first.click(); await p.wait_for_timeout(1200)
     await p.screenshot(path=f"/tmp/browser/ptree/{shot}_ask.png")

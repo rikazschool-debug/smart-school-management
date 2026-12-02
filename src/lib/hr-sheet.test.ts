@@ -10,7 +10,7 @@ const item = (sensitive: boolean) => ({
 });
 
 describe("employee file sheet", () => {
-  it("uses the «إ��اف�� موظف» section order, then account and permissions", () => {
+  it("uses the «إضافة موظف» section order, then account and permissions", () => {
     expect(buildSheet(item(true)).map((s) => s.title)).toEqual([...HR_GROUPS.map((g) => g.label), ACCOUNT_TITLE]);
     expect(HR_GROUPS.map((g) => g.label)).toEqual(["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع"]);
   });

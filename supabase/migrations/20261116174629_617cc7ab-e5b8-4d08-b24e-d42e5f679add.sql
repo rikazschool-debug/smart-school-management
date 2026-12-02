@@ -13,7 +13,7 @@ DECLARE r edu_records; sid uuid; u uuid; sm text:=trim(coalesce(_p->>'summary','
   INSERT INTO edu_events(record_id,action,details) VALUES(r.id,'share_summary',jsonb_build_object('share_id',sid));
   FOR u IN SELECT DISTINCT g.user_id FROM student_guardians sg JOIN guardians g ON g.id=sg.guardian_id JOIN memberships m ON m.user_id=g.user_id AND m.school_id=r.school_id AND m.role='guardian' AND m.is_active AND NOT coalesce(m.branch_suspended,false)
     WHERE sg.student_id=r.student_id AND sg.verified AND sg.can_follow AND g.user_id IS NOT NULL LOOP
-    PERFORM _notify(u, r.school_id, 'edu', 'رسالة متابعة من المدرسة', 'شاركت المدرسة ملخص متابعة؛ ا��تحه من صفحة الابن.', '/app/child/'||r.student_id||'?tab=guidance', 'edu-share:'||sid);
+    PERFORM _notify(u, r.school_id, 'edu', 'رسالة متابعة من المدرسة', 'شاركت المدرسة ملخص متابعة؛ افتحه من صفحة الابن.', '/app/child/'||r.student_id||'?tab=guidance', 'edu-share:'||sid);
   END LOOP;
   RETURN sid;
 END $function$;
@@ -28,7 +28,7 @@ DECLARE r edu_records; c edu_records; old text; nw text; note text:=trim(coalesc
 BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
  IF r.id IS NULL OR r.kind<>'referral' OR NOT _edu_read(r) OR NOT private._edu_counselor(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
+ IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتح��'; END IF;
  old := r.status;
  IF pr IS NOT NULL AND pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;
  IF length(note)>2000 OR length(tips)>2000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;

@@ -58,7 +58,7 @@ export const askSanad = createServerFn({ method: "POST" })
         totals: { this_year_discounts: sum(fees, "discount"), this_year_net: sum(fees, "net"), this_year_paid: sum(fees, "paid"), this_year_remaining: sum(fees, "remaining"), previous_due: prevDue, total_due: sum(fees, "remaining") + prevDue, credit_available: credit, overdue: [...fees, ...prev].filter((o) => o.overdue).reduce((a, o) => a + N(o.remaining), 0) },
         last_payment: last ? { date: last["paid_at"], amount: N(last["amount"]), method: METHOD[String(last["method"])] ?? last["method"] } : null,
         receipts: A(rc.data).slice(0, 8).map((r) => { const y = R(r), sn = R(y["snapshot"]); return { number: y["number"], date: sn["paid_at"], amount: N(sn["amount"]), status: y["status"] === "valid" ? "ساري" : "ملغى" }; }),
-        statement: "كشف الحساب التفصيلي متاح من صفحة الحساب المالي للطالب (طباعة/PDF)" };
+        statement: "كشف الحساب ال��فصيلي متاح من صفحة الحساب المالي للطالب (طباعة/PDF)" };
     };
     const userQs = data.messages.filter((m) => m.role === "user").map((m) => m.text.replace(/[؟?!.,،]/g, " ")).reverse();
     const norm = (t: string) => t.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[٠-٩]/g, (c) => String("٠١٢٣٤٥٦٧٨٩".indexOf(c))).trim();

@@ -1,5 +1,5 @@
 // Browser-safe helpers for ID sign-in: generic messages (never reveal which record is missing) and phone masking.
-const CONTACT = "إن استمرت ال��شكلة فتواصل مع إدارة المدرسة لتحديث بياناتك.";
+const CONTACT = "إن استمرت المشكلة فتواصل مع إدارة المدرسة لتحديث بياناتك.";
 
 export function idLoginMessage(key: string): string {
   switch (key) {

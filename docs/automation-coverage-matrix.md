@@ -39,7 +39,7 @@
 | إدارة المدرسة | نماذج الطلبات المفعّلة | `admin_forms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | الطلبات الإدارية | `admin_requests` | منفّذ ومختَبَر | ds.api.admin_requests | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
 | إدارة المدرسة | مواقع المناوبة | `duty_posts` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
-| إدارة المدرسة | جداو�� المناوبة المنشورة | `duty_rosters` | منفّذ ومختَبَر | ds.api.duty_rosters | _api_rows_all:duty_rosters |
+| إدارة المدرسة | جداول المناوبة المنشورة | `duty_rosters` | منفّذ ومختَبَر | ds.api.duty_rosters | _api_rows_all:duty_rosters |
 | إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
 | إدارة المدرسة | الاجتماعات المدرسية | `admin_meetings` | منفّذ ومختَبَر | ds.api.admin_meetings | _api_rows_all:admin_meetings |
 | إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
@@ -77,7 +77,7 @@
 | شؤون الطلاب | التقويم الصحي التوعوي | `health_calendar` | منفّذ ومختَبَر | ds.api.health_calendar | _api_rows_all:health_calendar |
 | شؤون الطلاب | مؤشرات العيادة المدرسية (مجمعة) | `health_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | مؤشرات زيارات أولياء الأمور (مجمعة) | `guardian_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
-| شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مستبعد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
+| شؤون الطلاب | المفو��ون بالاستلام | `authorized_pickups` | مستبعد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
 | الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
 | الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |

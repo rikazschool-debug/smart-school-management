@@ -571,7 +571,7 @@ const ar: Dict = {
   "hr.doc.th.employee": "الموظف",
   "hr.doc.th.expiry": "الانتهاء",
   "hr.doc.th.no": "الرقم الوظيفي",
-  "hr.doc.th.school": "المدر��ة",
+  "hr.doc.th.school": "المدرسة",
   "hr.doc.th.status": "الحالة",
   "hr.doc.th.type": "النوع",
   "hr.doc.titleLbl": "العنوان (اختياري)",

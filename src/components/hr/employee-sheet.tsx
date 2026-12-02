@@ -31,7 +31,7 @@ const VAL_KEY: Record<string, string> = {
   "ذكر": "hr.sh.gender.male",
   "أنثى": "hr.sh.gender.female",
   "على رأس العمل": "hr.sh.st.active",
-  "موقوف مؤقتًا": "hr.sh.st.suspended",
+  "موقوف م��قت��ا": "hr.sh.st.suspended",
   "انتهت الخدمة": "hr.sh.st.ended",
   "مرتبط": "hr.sheet.linked",
   "لا يوجد حساب مرتبط": "hr.sheet.notLinked",

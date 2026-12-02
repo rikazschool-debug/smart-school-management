@@ -61,7 +61,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
   values(school_org(sch),sch,tid,trim(_p->>'domain'),trim(_p->>'description'),src,ref,nullif(trim(_p->>'source_note'),''),_p->>'priority',trim(_p->>'priority_reason'),trim(_p->>'expected_outcome'),case when self and not private._sv4_work(sch,tid) then null else nullif(trim(_p->>'internal_note'),'') end,auth.uid()) returning id into nid;
   perform private._sv_ev(school_org(sch),sch,'sv4_need',nid,'create',jsonb_build_object('source',src)); return nid; end if;
  if n.created_by<>auth.uid() or n.status<>'proposed' then raise exception 'يعدّل الاحتياج صاحبه قبل مراجعته فقط'; end if;
- if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
+ if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم ي��حفظ شيء وما كتبته باقٍ أمامك'; end if;
  update sv4_needs set domain=trim(_p->>'domain'),description=trim(_p->>'description'),source=src,source_ref=ref,source_note=nullif(trim(_p->>'source_note'),''),priority=_p->>'priority',priority_reason=trim(_p->>'priority_reason'),expected_outcome=trim(_p->>'expected_outcome'),internal_note=case when private._sv4_work(sch,tid) then nullif(trim(_p->>'internal_note'),'') else internal_note end,rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(n.org_id,sch,'sv4_need',_id,'save',null); return _id; end $$;
 
