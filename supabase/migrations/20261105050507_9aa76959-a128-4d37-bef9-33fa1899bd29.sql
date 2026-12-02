@@ -109,7 +109,7 @@ select jsonb_build_array(
   jsonb_build_object('key','contract_end','label','نهاية العقد'),
   jsonb_build_object('key','basic_salary','label','الراتب الأساسي','comp',true),
   jsonb_build_object('key','addressee','label','الجهة الموجه إليها'),
-  jsonb_build_object('key','purpose','label','��لغ��ض'),
+  jsonb_build_object('key','purpose','label','الغرض'),
   jsonb_build_object('key','today','label','تاريخ الإصدار'),
   jsonb_build_object('key','ref_no','label','الرقم المرجعي')) $$;
 grant execute on function public.hr_letter_vars() to authenticated;
@@ -292,7 +292,7 @@ begin
   update hr_letters set purpose=nullif(btrim(coalesce(_purpose,'')),''), addressee=nullif(btrim(coalesce(_addressee,'')),''), status='requested', rev=rev+1,
     template_version=t.version, has_comp=t.has_comp, reviewed_by=null, reviewed_at=null where id=_id;
   perform _hr_log(l.org_id,'letter',_id,'resubmit',jsonb_build_object('purpose',l.purpose,'addressee',l.addressee),jsonb_build_object('purpose',_purpose,'addressee',_addressee),null);
-  if l.status='returned' then perform _hr_l_notify(l, case when t.needs_review then 'review' else 'issue' end, 'أعيد إرسال طلب خطاب', 'hr-l-re:' || l.id || ':' || (l.rev+1)); end if;
+  if l.status='returned' then perform _hr_l_notify(l, case when t.needs_review then 'review' else 'issue' end, 'أع��د إرسال طلب خطاب', 'hr-l-re:' || l.id || ':' || (l.rev+1)); end if;
 end $$;
 
 create or replace function public.hr_letter_decide(_id uuid, _rev int, _decision text, _reason text default null) returns void

@@ -2,7 +2,7 @@
  * https://ai.google.dev/gemini-api/docs/generate-content/speech-generation
  * 2.5/3.1 unary audio may be headerless PCM; normalize it to a browser-playable WAV. */
 export function speechWav(base64: string, mime: string): string {
-  if (base64.length > 7_000_000) throw new Error("استجابة الصوت أكبر من الحد ال��سموح");
+  if (base64.length > 7_000_000) throw new Error("استجابة الصوت أكبر من الحد المسموح");
   const binary = atob(base64),
     pcm = Uint8Array.from(binary, (c) => c.charCodeAt(0));
   if (/^audio\/(?:wav|wave|x-wav)(?:;|$)/i.test(mime)) {

@@ -63,7 +63,7 @@ begin
    and (_entity is null or e.id=_entity) and (_entity is not null or e.created_at > now()-interval '7 days') limit _lim;
  elsif _ev='fin.discount.applied' then return query
   select e.id, e.school_id, e.id::text, jsonb_build_object('action',e.action,'amount',coalesce(nullif(e.after_data->>'amount','')::numeric,nullif(e.before_data->>'amount','')::numeric,0),
-    'manual',e.actor is not null,'school',e.school_id,'label',coalesce(st.display_name,st.full_name,'تسوية مالية'),'link','/app/finance')
+    'manual',e.actor is not null,'school',e.school_id,'label',coalesce(st.display_name,st.full_name,'تسوية ما��ية'),'link','/app/finance')
   from sf_events e join schools s on s.id=e.school_id left join students st on st.id=e.student_id
   where e.org_id=_org and s.is_active and e.action in ('discount_apply','discount_edit','discount_remove','credit_apply','credit_refund') and (_schools is null or e.school_id=any(_schools))
    and (_entity is null or e.id=_entity) and (_entity is not null or e.created_at > now()-interval '7 days') limit _lim;
@@ -652,7 +652,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('gifted.nomination','school','المدرسة','uuid',null,'gt_nominations.school_id'),
  ('hr.asset.unreturned','days_open','أيام منذ التسليم','number',null,'hr_asset_custodies.handed_at'),
  ('hr.asset.unreturned','reason','السبب','status','{employee_ended,not_acknowledged}','hr_employees.status / ack_at'),
- ('hr.asset.unreturned','acknowledged','أقر الموظف بال��ستلام','bool',null,'hr_asset_custodies.ack_at'),
+ ('hr.asset.unreturned','acknowledged','أقر الموظف بالاستلام','bool',null,'hr_asset_custodies.ack_at'),
  ('hr.asset.unreturned','school','المدرسة','uuid',null,'hr_assets.school_id'),
  ('hr.performance.due','days_left','الأيام المتبقية لنهاية الدورة','number',null,'hr_pf_cycles.period_end'),
  ('hr.performance.due','status','حالة التقييم','status','{assigned,returned}','hr_pf_reviews.status'),

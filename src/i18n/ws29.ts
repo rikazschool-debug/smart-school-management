@@ -300,7 +300,7 @@ const en: Dict = {
   "مُزال": "Removed",
   " · حاضر": " · present",
   " · غير متصل": " · not connected",
-  "السماح بمشاركة الشاشة": "Allow screen sharing",
+  "السم��ح بمشاركة الشاشة": "Allow screen sharing",
   "منح إذن الشاشة": "Grant screen permission",
   "سحب إذن الشاشة": "Revoke screen permission",
   "إيقاف شاشته": "Stop their screen",

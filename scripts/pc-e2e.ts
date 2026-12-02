@@ -85,7 +85,7 @@ try {
   const fid = (f.data as any[])[0].id;
   const key = k();
   const d1 = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "transfer", _external_ref: "TRX-1", _file: fid, _doc_date: today, _note: "تحويل", _key: key });
-  const d2 = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "transfer", _external_ref: "TRX-1", _file: fid, _doc_date: today, _note: "تحويل", _key: key });
+  const d2 = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "transfer", _external_ref: "TRX-1", _file: fid, _doc_date: today, _note: "��حويل", _key: key });
   g = await get(off.c, C1);
   check("7 disbursement needs proof; holder cannot attach/disburse; retry with same key is one movement", !!noProof.error && !!holderFile.error && !d1.error && d1.data === d2.data && g.moves.length === 1 && Number(g.bal.book) === 800 && g.status === "disbursed", [noProof.error, d1.error, g.moves]);
   const ackOther = await dis.c.rpc("pc_ack", { _move: d1.data });

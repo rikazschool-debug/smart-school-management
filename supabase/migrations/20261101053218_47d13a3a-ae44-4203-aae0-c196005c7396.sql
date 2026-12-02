@@ -191,7 +191,7 @@ end $$;
 create or replace function public.decide_account_request(_id uuid, _approve boolean, _note text default null) returns uuid language plpgsql security definer set search_path=public as $$
 declare r record; iid uuid; rl app_role; begin
   select * into r from account_requests where id=_id for update;
-  if r is null or not is_org_owner(r.org_id) then raise exception 'مراجعة طلبات الحسابات لمالك المؤسسة فقط'; end if;
+  if r is null or not is_org_owner(r.org_id) then raise exception 'مراجعة طلبات الحسابات لمالك ��لمؤسسة فقط'; end if;
   if r.status<>'pending' then raise exception 'تمت مراجعة الطلب مسبقًا'; end if;
   if _approve then
     rl := r.kind::app_role;
@@ -375,7 +375,7 @@ create or replace function public.publish_circular(_id uuid) returns integer lan
 declare c record; n int; r record; tg uuid[]; lbl text; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'draft' then raise exception 'التعميم من��ور مسبقًا'; end if;
+  if c.status<>'draft' then raise exception 'التعميم منشور مسبقًا'; end if;
   lbl := _circ_label(c.scope, c.school_id, c.org_id);
   tg := _circ_targets(c.org_id, c.scope, c.school_id, c.target_schools);
   insert into circular_recipients(circular_id, user_id, first_version, ack_required_version, school_id, roles, added_reason, added_by)

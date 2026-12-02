@@ -354,7 +354,7 @@ declare x adm_minutes; m adm_meetings; p uuid; begin
   select * into m from adm_meetings where id=x.meeting_id;
   if x.id is null or m.organizer <> auth.uid() then raise exception 'تثبيت المحضر لمنظم الاجتماع فقط'; end if;
   if x.status = 'confirmed' then return; end if;
-  if x.rev <> coalesce(_rev,-1) then raise exception 'عُدّل المحضر من نافذة أخرى؛ أعد التحم��ل'; end if;
+  if x.rev <> coalesce(_rev,-1) then raise exception 'عُدّل المحضر من نافذة أخرى؛ أعد التحميل'; end if;
   if jsonb_array_length(x.topics) = 0 and coalesce(x.notes,'') = '' then raise exception 'المحضر فارغ'; end if;
   update adm_minutes set status='confirmed', confirmed_by=auth.uid(), confirmed_at=now() where id=_id;
   update adm_meetings set status='held', updated_at=now() where id=m.id and status='scheduled';
@@ -368,7 +368,7 @@ create or replace function public.adm_decision_create(_meeting uuid, _d jsonb, _
 declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body text; begin
   if _client is not null then select id into did from adm_decisions where created_by=auth.uid() and client_id=_client; if did is not null then return did; end if; end if;
   select * into m from adm_meetings where id=_meeting;
-  if m.id is null or m.organizer <> auth.uid() then raise exception 'تسجيل القرارات لمنظم الاجتماع فقط'; end if;
+  if m.id is null or m.organizer <> auth.uid() then raise exception 'تسجيل القرا��ات لمنظم الاجتماع فقط'; end if;
   if m.status not in ('scheduled','held') then raise exception 'القرارات لاجتماع منعقد أو مجدول'; end if;
   body := btrim(coalesce(_d->>'body',''));
   if length(body) < 2 then raise exception 'اكتب نص القرار'; end if;

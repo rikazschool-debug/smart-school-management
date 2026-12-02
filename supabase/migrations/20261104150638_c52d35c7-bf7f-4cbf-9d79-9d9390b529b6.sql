@@ -258,7 +258,7 @@ create or replace function public.ev_summary(_org uuid, _school uuid, _month dat
 declare _mo date := date_trunc('month',coalesce(_month,school_today()))::date;
 begin
   if _school is null then if not _ev_org_read(_org) then raise exception 'غير مصرح'; end if;
-  elsif not _ev_school_read(_school) or school_org(_school)<>_org then raise exception 'غير م��رح'; end if;
+  elsif not _ev_school_read(_school) or school_org(_school)<>_org then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
    'teachers', coalesce((select jsonb_agg(row_to_json(z)::jsonb order by z.school, z.name) from (
       select t.id, t.full_name name, s.name school, s.id school_id,

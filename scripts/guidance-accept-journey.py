@@ -30,7 +30,7 @@ async def main():
                 if tag == "phone": w = await o.evaluate("document.documentElement.scrollWidth"); check("phone: no sideways page scroll", w <= 392, w)
                 await o.screenshot(path=SH + f"accept_refused_{tag}.png")
                 t = await login(br, vp, "t1"); await t.goto(f"{G}?tab=cases&id={F['case']}")
-                await expect(t.get_by_text("هذا الرابط يخص قسمًا غير متاح لحسابك")).to_be_visible(timeout=20000)
+                await expect(t.get_by_text("هذا الرابط ��خص قسمًا غير متاح لحسابك")).to_be_visible(timeout=20000)
                 body = await t.locator("main").inner_text(); check(f"{tag}: teacher case link shows no case", "CASE-" not in body and await t.get_by_role("navigation", name="أقسام الحالة").count() == 0, body[:200])
                 await t.goto(f"{G}?tab=referrals&id={F['referral']}"); await expect(t.get_by_text("REF-").first).to_be_visible(timeout=20000)
                 check(f"{tag}: teacher notification link opens own referral without case number", "CASE-" not in await t.locator("main").inner_text())

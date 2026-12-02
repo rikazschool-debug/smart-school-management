@@ -206,7 +206,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   org uuid; sc text; md text; reason text; bs uuid; begin
   if _id is null then
     if _client is not null then select * into m from adm_meetings where organizer=auth.uid() and client_id=_client; if m.id is not null then return jsonb_build_object('id', m.id, 'rev', m.rev); end if; end if;
-    if _school is null or not _adm_can_organize(_school) then raise exception 'تنظيم الاجتماعات لمالك المؤسسة ومدير المدرسة وا��وكيل ورؤساء الأقسام'; end if;
+    if _school is null or not _adm_can_organize(_school) then raise exception 'تنظيم الاجتماعات لمالك المؤسسة ومدير المدرسة والوكيل ورؤساء الأقسام'; end if;
     sc := coalesce(_d->>'scope','school');
   else
     select * into m from adm_meetings where id=_id for update;

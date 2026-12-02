@@ -157,7 +157,7 @@ begin
   if r.status not in ('assigned','returned') then raise exception 'التقييم ليس في مرحلة التعبئة'; end if;
   for c in select * from jsonb_array_elements(r.criteria) loop
     if (_p->'scores') ? (c->>'key') and nullif(_p->'scores'->>(c->>'key'),'') is not null then
-      if (_p->'scores'->>(c->>'key')) !~ '^[0-9]+(\.[0-9]+)?$' or (_p->'scores'->>(c->>'key'))::numeric > (c->>'max')::numeric then raise exception 'درجة «%�� بين 0 و%', c->>'label', c->>'max'; end if;
+      if (_p->'scores'->>(c->>'key')) !~ '^[0-9]+(\.[0-9]+)?$' or (_p->'scores'->>(c->>'key'))::numeric > (c->>'max')::numeric then raise exception 'درجة «%» بين 0 و%', c->>'label', c->>'max'; end if;
       s := s || jsonb_build_object(c->>'key', (_p->'scores'->>(c->>'key'))::numeric);
     end if;
   end loop;
