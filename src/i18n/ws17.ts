@@ -650,7 +650,7 @@ const ar: Dict = {
   "hr.f.pay_method": "طريقة الدفع",
   "hr.f.phone": "رقم الجوال",
   "hr.f.religion": "الديانة",
-  "hr.f.school": "الفرع",
+  "hr.f.school": "ال��رع",
   "hr.f.specialization": "التخصص",
   "hr.f.sponsor_name": "اسم الكفيل",
   "hr.f.sponsor_no": "رقم الكفيل",

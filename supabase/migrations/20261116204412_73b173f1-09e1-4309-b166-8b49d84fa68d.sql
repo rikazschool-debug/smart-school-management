@@ -85,7 +85,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
   {"title":"التحليل","fields":[{"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},{"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}',
- '{"create":"المشرف أو المدير","approve":"المدير","view":"المعلمون المعنيون","export":"المدير"}',
+ '{"create":"المشرف ��و المدير","approve":"المدير","view":"المعلمون المعنيون","export":"المدير"}',
  'الداخلي منفصل عن الرسمي ولا تتغير أي درجة','تقرير تحليل'),
 ('minutes','محضر الاجتماع أو مجتمع التعلم','توثيق اجتماع وقراراته؛ المحرّر لا يعتمد محضره','minutes',true,
  '{"create":["supervisor","principal","dept_head"],"approve":"principal","sections":[

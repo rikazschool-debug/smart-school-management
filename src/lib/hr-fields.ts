@@ -33,7 +33,7 @@ export type HrField = { key: string; label: string; group: HrGroup; kind: HrKind
 export const HR_FIELDS: HrField[] = [
   { key: "employee_no", label: "الرقم الوظيفي", group: "job", kind: "text", where: "base", template: true, syn: ["رقم الموظف", "employee no", "employee number"] },
   { key: "full_name", label: "اسم الموظف", group: "personal", kind: "text", where: "base", required: true, template: true, syn: ["الاسم الكامل", "الاسم الرسمي الكامل", "الاسم", "name", "full name"] },
-  { key: "name_en", label: "الاسم الكام�� - انجليزي", group: "personal", kind: "text", where: "prof", template: true, max: NAME_EN_MAX, syn: ["الاسم الانجليزي", "الاسم بالانجليزي", "الاسم الكامل انجليزي", "english name"] },
+  { key: "name_en", label: "الاسم الكامل - انجليزي", group: "personal", kind: "text", where: "prof", template: true, max: NAME_EN_MAX, syn: ["الاسم الانجليزي", "الاسم بالانجليزي", "الاسم الكامل انجليزي", "english name"] },
   { key: "job_title", label: "المسمى الوظيفي", group: "job", kind: "text", where: "base", template: true, syn: ["الوظيفة", "job", "job title"] },
   { key: "school", label: "الفرع", group: "job", kind: "school", where: "meta", required: true, template: true, syn: ["المدرسة", "school", "branch"] },
   { key: "department", label: "القسم", group: "job", kind: "text", where: "asg", template: true, syn: ["department"] },

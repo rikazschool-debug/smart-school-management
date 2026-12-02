@@ -80,7 +80,7 @@ begin
   if tg_op='UPDATE' then raise exception 'نسخ القوالب لا تُعدل'; end if;
   if current_setting('rikaz.hr_purge', true) is not null and current_setting('rikaz.hr_purge', true) <> '' then return old; end if;
   if not exists(select 1 from hr_letter_templates t where t.id=old.template_id) then return old; end if;
-  raise exception 'نسخ القوالب لا ��ُحذف';
+  raise exception 'نسخ القوالب لا تُحذف';
 end $$;
 create trigger hr_ltv_guard before update or delete on public.hr_letter_template_versions for each row execute function public._hr_ltv_guard();
 

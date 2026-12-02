@@ -142,7 +142,7 @@ try {
   // 6 return and resubmit; attempts limit
   const ret = await t1.c.rpc("return_submission", { _sub: sub1, _reason: "أكمل السؤال 3" });
   check("6a published result: returning is allowed with reason", !ret.error, ret.error);
-  await s1.c.rpc("save_submission_draft", { _hw: hw, _body: "��جابة كاملة", _link: null });
+  await s1.c.rpc("save_submission_draft", { _hw: hw, _body: "إجابة كاملة", _link: null });
   const re = await s1.c.rpc("submit_homework", { _hw: hw, _client: crypto.randomUUID() });
   const gAfter = (await admin.from("homework_grades").select("needs_review,attempt_no").eq("submission_id", sub1).single()).data!;
   const oldKept = (await admin.from("homework_attempts").select("attempt_no").eq("submission_id", sub1)).data!.length;

@@ -38,7 +38,7 @@
 
 ## 3. الخدمات التي يُعاد استخدامها (لا تكرار)
 
-`_notify` للإشعارات · `adm_tasks`/`adm_requests` للتكليفات والطلبات · `people_pick` لاختيار الأشخاص · `perm_allows`/`_perm_allows_user` للصلاحيات · حسابات الرسوم الق��ئم�� (`sf_get`, `sf_arrears`) لأرقام المالية · `message-delivery.server` لواتساب · `api_deliveries` للـWebhooks (يدوي) · `create_post_file` + `rikaz-files` لحفظ أي ملف · دليل موارد التكاملات (`_api_catalog`) كمرجع للحقول والحساسية · مسار الاعتماد والتفويض والمخاطر من المرحلة 6 كما هو.
+`_notify` للإشعارات · `adm_tasks`/`adm_requests` للتكليفات والطلبات · `people_pick` لاختيار الأشخاص · `perm_allows`/`_perm_allows_user` للصلاحيات · حسابات الرسوم القائمة (`sf_get`, `sf_arrears`) لأرقام المالية · `message-delivery.server` لواتساب · `api_deliveries` للـWebhooks (يدوي) · `create_post_file` + `rikaz-files` لحفظ أي ملف · دليل موارد التكاملات (`_api_catalog`) كمرجع للحقول والحساسية · مسار الاعتماد والتفويض والمخاطر من المرحلة 6 كما هو.
 
 ## 4. التعديلات المطلوبة
 

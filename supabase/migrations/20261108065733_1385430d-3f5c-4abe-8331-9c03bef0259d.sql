@@ -257,7 +257,7 @@ declare c conversations; staff boolean; auto boolean; begin
   c := _cg_admin(_conv);
   staff := exists(select 1 from memberships m where m.user_id=_user and m.school_id=c.school_id and m.is_active and m.role not in ('student','guardian'));
   auto := exists(select 1 from _class_want(c.section_id, c.year_id) w where w.uid=_user);
-  if not staff and not auto then raise exception 'لا يمكن إضافة هذا المستخدم: الطالب أو ولي الأمر يحتا�� علاقة معتمدة بالشعبة، والموظف يجب أن يكون عضوًا نشطًا في المدرسة'; end if;
+  if not staff and not auto then raise exception 'لا يمكن إضافة هذا المستخدم: الطالب أو ولي الأمر يحتاج علاقة معتمدة بالشعبة، والموظف يجب أن يكون عضوًا نشطًا في المدرسة'; end if;
   if not auto and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اكتب سبب إضافة الموظف'; end if;
   insert into conv_member_overrides(conversation_id, user_id, added, removed, reason, actor) values (_conv, _user, not auto, false, _reason, auth.uid())
     on conflict (conversation_id, user_id) do update set added = conv_member_overrides.added or not auto, removed=false, reason=excluded.reason, actor=auth.uid(), updated_at=now();
