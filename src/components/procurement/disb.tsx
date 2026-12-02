@@ -191,7 +191,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
       <Panel title={tl("سجل الحركات")} count={d.log.length} flush>
         <ul className="divide-y text-sm">{d.log.map((g: Row, i: number) => (
           <li key={i} className="px-4 py-2.5"><span className="font-medium">{ACTION()[g.action] ?? g.action}</span> — {g.actor} · <span className="text-muted-foreground">{fmt(g.at)}</span>
-            {g.action === "line_edit" && <span className="block text-xs text-muted-foreground">{tl("البند")} {g.before?.pos}: {sar(g.before?.amount)} ← {sar(g.after?.amount)}{g.before?.description !== g.after?.description ? ` · ${g.before?.description} ← ${g.after?.description}` : ""}</span>}
+            {g.action === "line_edit" && <span className="block text-xs text-muted-foreground">{tl("البند")} {g.before?.pos}: {sar(g.before?.amount)} {getLang() === "en" ? "→" : "←"} {sar(g.after?.amount)}{g.before?.description !== g.after?.description ? ` · ${g.before?.description} ${getLang() === "en" ? "→" : "←"} ${g.after?.description}` : ""}</span>}
             {g.action === "line_delete" && <span className="block text-xs text-muted-foreground">{tl("البند")} {g.before?.pos}: {g.before?.description} — {sar(g.before?.amount)} ({g.before?.payee} / {g.before?.ref_no}){g.reason ? ` · ${g.reason}` : ""}</span>}
             {(g.action === "approve" || g.action === "submit") && g.after?.total != null && <span className="block text-xs text-muted-foreground">{tl("الإجمالي")}: {sar(g.after.total)}</span>}
           </li>))}</ul>

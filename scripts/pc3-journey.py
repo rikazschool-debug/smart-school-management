@@ -134,7 +134,7 @@ async def main():
             d = a.get_by_role("alertdialog"); await expect(d).to_contain_text("350"); await ok_dialog(a, "اعتماد نهائي")
             await expect(a.get_by_text("معتمد").first).to_be_visible(); await expect(a.get_by_role("button", name="الاعتماد النهائي")).to_have_count(0)
             await a.screenshot(path=str(S / "6_disb_after_approval.png"))
-            log = await a.get_by_text("سجل الحركات").locator("xpath=ancestor::*[self::section or self::div][1]").inner_text()
+            log = (await a.get_by_role("main").inner_text()).split("سجل الحركات", 1)[-1]
             chk("9 accountant alone: approve line 1, edit line 2 (→250) then approve, delete line 3, final approval 350; log has each step", all(w in log for w in ["اعتماد بند", "تعديل بند", "حذف بند", "الاعتماد النهائي"]) and fx["names"]["accountant"] in log, log[:400])
         except Exception:
             print("FAILED accountant at", a.url); print((await a.locator("body").aria_snapshot())[:3000]); await a.screenshot(path=str(S / "fail_acc.png")); raise

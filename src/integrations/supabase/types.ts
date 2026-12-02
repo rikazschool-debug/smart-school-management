@@ -31613,6 +31613,10 @@ export type Database = {
         }
         Returns: Json
       }
+      _pc_disb_payer: {
+        Args: { _org: string; _school: string; _target: string; _uid: string }
+        Returns: boolean
+      }
       _pc_disb_reviewer: {
         Args: { _org: string; _school: string; _target: string; _uid: string }
         Returns: boolean
