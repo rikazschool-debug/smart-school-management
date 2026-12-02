@@ -57,7 +57,7 @@ function Task({ role, school }: { role: string; school: string }) { const tt = u
     setBusy(false);
     if (error) {
       toast.error(arabicError(error));
-      if (String(error.message).includes("نافذة أخرى")) q.refetch();
+      if (String(error.message).includes("نافذة ��خرى")) q.refetch();
       return;
     }
     toast.success(ok);

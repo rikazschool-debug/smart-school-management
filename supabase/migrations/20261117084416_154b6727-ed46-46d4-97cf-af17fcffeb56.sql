@@ -111,7 +111,7 @@ declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; 
  if coalesce(_p->>'kind','') not in ('school','diagnostic','formative','final','nafes','qudrat','tahsili') then raise exception 'اختر نوع المقياس'; end if;
  scale:=nullif(_p->>'scale_max','')::numeric; if scale is null or scale<=0 or scale>1000 then raise exception 'حدد الدرجة العظمى لسلم القياس (أكبر من صفر)'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'source_note','')))<3 or length(trim(coalesce(_p->>'period_label','')))<2 or nullif(_p->>'measured_on','') is null then raise exception 'أكمل العنوان ومصدر البيانات والفترة وتاريخ القياس'; end if;
- if _id is not null and scale<>m.scale_max and exists(select 1 from sv5_results where measure_id=m.id) then raise exception 'لا يتغير ��لم الدرجات بعد إدخال نتائج'; end if;
+ if _id is not null and scale<>m.scale_max and exists(select 1 from sv5_results where measure_id=m.id) then raise exception 'لا يتغير سلم الدرجات بعد إدخال نتائج'; end if;
  if _id is null then
   insert into sv5_measures(org_id,school_id,origin,kind,title,source_note,measured_on,year_id,term_id,period_label,stage_id,grade_id,section_ids,subject_id,course_id,teacher_id,scale_max,scale_note,created_by)
   values(school_org(sch),sch,'external',_p->>'kind',trim(_p->>'title'),trim(_p->>'source_note'),(_p->>'measured_on')::date,(_p->>'year_id')::uuid,nullif(_p->>'term_id','')::uuid,trim(_p->>'period_label'),g.stage_id,g.id,secs,sub,crs.id,tid,scale,nullif(trim(_p->>'scale_note'),''),auth.uid()) returning id into nid;
@@ -140,7 +140,7 @@ declare h homework; c courses; s sections; tid uuid; nid uuid; begin
 create or replace function private.sv5_items_save(_measure uuid, _rev int, _source text, _items jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare m sv5_measures; it jsonb; i int:=0; begin m:=private._sv5_get(_measure,true);
  if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
- if m.origin='system' then raise exception 'ربط الأسئلة بالمهارات متاح للنتائج المستوردة'; end if;
+ if m.origin='system' then raise exception 'ربط الأسئلة بالمهارات مت��ح للنتائج المستوردة'; end if;
  if exists(select 1 from sv5_results where measure_id=m.id and items<>'{}'::jsonb) then raise exception 'توجد إجابات أسئلة مستوردة؛ لا يتغير الربط بعدها'; end if;
  if jsonb_array_length(coalesce(_items,'[]'))>0 and length(trim(coalesce(_source,'')))<3 then raise exception 'اذكر مصدر الربط الموثق (جدول المواصفات أو دليل الاختبار)'; end if;
  if jsonb_array_length(coalesce(_items,'[]'))>200 then raise exception 'الحد 200 سؤال'; end if;

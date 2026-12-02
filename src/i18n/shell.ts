@@ -44,7 +44,7 @@ export const shellEn: Dict = {
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
   "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
-  "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
+  "طلبات الانض��ام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
   "بيانات المدارس والفروع التابعة للمجموعة وحالتها.": "Data and status of the group's schools and branches.",
@@ -128,7 +128,7 @@ export const shellEn: Dict = {
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
   "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
   "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
-  "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
+  "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إض��فة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",
   "تحديد جميع النتائج": "Select all results", "إلغاء التحديد": "Clear selection", "صيغة التصدير": "Export format", "تصدير المحددين": "Export selected", "لا نتائج مطابقة": "No matching results",
   "غيّر البحث أو امسح الفلاتر.": "Change the search or clear the filters.", "لا توجد سجلات": "No records", "ابدأ بإضافة أول سجل.": "Start by adding the first record.", "إجراءات": "Actions", "تحديد": "Select",

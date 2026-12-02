@@ -53,7 +53,7 @@ try {
   const term = await insO("terms", { name: "الفصل الدراسي الأول", year_id: year.id, start_date: today, end_date: "2027-01-15" });
   const sct = await insO("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   await ins("school_day_settings", { study_days: [0, 1, 2, 3, 4] });
-  const P = [await ins("periods", { sort_order: 1, name: "ا��أولى", start_time: "07:00", end_time: "07:45", kind: "lesson" }),
+  const P = [await ins("periods", { sort_order: 1, name: "الأولى", start_time: "07:00", end_time: "07:45", kind: "lesson" }),
     await ins("periods", { sort_order: 2, name: "الثانية", start_time: "07:45", end_time: "08:30", kind: "lesson" }),
     await ins("periods", { sort_order: 3, name: "الثالثة", start_time: "08:30", end_time: "09:15", kind: "lesson" })];
   const C: any[] = [];

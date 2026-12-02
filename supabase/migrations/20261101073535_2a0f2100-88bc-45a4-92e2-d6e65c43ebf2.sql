@@ -211,7 +211,7 @@ declare c record; m record; begin
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then return; end if;
   if m.role='owner' then raise exception 'انقل الملكية أولًا؛ لا تُترك المجموعة بلا مالك'; end if;
-  if m.source='derived' then raise exception 'العضو مشتق من القسم؛ غيّر قسمه أو قاعدة المجموعة'; end if;
+  if m.source='derived' then raise exception 'ال��ضو مشتق من القسم؛ غيّر قسمه أو قاعدة المجموعة'; end if;
   update conversation_members set left_at=now(), left_reason='أزاله المسؤول', updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'member_remove', jsonb_build_object('user', _user));
 end $$;

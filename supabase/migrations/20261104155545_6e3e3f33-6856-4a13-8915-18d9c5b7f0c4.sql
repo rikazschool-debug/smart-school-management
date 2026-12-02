@@ -78,7 +78,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
-      jsonb_build_object('key','attendance','label','الحضو�� والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
@@ -212,7 +212,7 @@ begin
   select school_id into _school from teachers where id=_teacher;
   if _date is null or _date > (now() at time zone 'Asia/Riyadh')::date then raise exception 'تاريخ الزيارة غير صالح'; end if;
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop
-    if not k = any(_cv_codes()) then raise exception 'بن�� غير معروف'; end if;
+    if not k = any(_cv_codes()) then raise exception 'بند غير معروف'; end if;
     s := (_scores->>k)::int; if s < 1 or s > 5 then raise exception 'الدرجة من 1 إلى 5'; end if;
   end loop;
   if _submit and (select count(*) from jsonb_object_keys(coalesce(_scores,'{}'))) < 24 then raise exception 'أكمل تقييم جميع البنود قبل الإرسال'; end if;
