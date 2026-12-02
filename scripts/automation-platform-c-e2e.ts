@@ -109,7 +109,7 @@ try {
     check("record-linked school accountant reached", d === 1);
     const sk = await skips(rid);
     check("outsider from another org never notified", (await notes(outsider.id, T)) === 0, sk);
-    const rx = await save("أجنبي", cond([{ type: "notify", title: "أجنبي", groups: [{ by: "person", users: [outsider.id] }] }]));
+    const rx = await save("أجنبي", cond([{ type: "notify", title: "أج��بي", groups: [{ by: "person", users: [outsider.id] }] }]));
     check("rule naming a person from another organization rejected at save", !!rx.error, rx.data);
   }
   // ---------- fallback and logged failure ----------

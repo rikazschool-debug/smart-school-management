@@ -7,7 +7,7 @@ declare h record; g record; n int := 0; begin
   for g in select * from homework_grades where homework_id=_hw and status='graded' and published_at is null and not needs_review and (_subs is null or submission_id = any(_subs)) for update loop
     update homework_grades set status='published', published_at=now(), revealed_by=auth.uid(), revealed_at=now() where id=g.id;
     perform _hw_event(_hw, g.student_id, 'legacy_revealed', jsonb_build_object('score', g.score, 'graded_by', g.graded_by));
-    perform _hw_notify(_hw, g.student_id, 'homework', '��رجة جديدة: ' || h.title, case when g.score is not null then 'الدرجة ' || g.score || ' من ' || h.max_score else 'تمت إضافة ملاحظات' end, 'res:' || g.id);
+    perform _hw_notify(_hw, g.student_id, 'homework', 'درجة جديدة: ' || h.title, case when g.score is not null then 'الدرجة ' || g.score || ' من ' || h.max_score else 'تمت إضافة ملاحظات' end, 'res:' || g.id);
     n := n + 1;
   end loop;
   return n;

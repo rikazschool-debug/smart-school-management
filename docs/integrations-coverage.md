@@ -8,7 +8,7 @@
 
 ## الموارد
 
-| المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | ال��مليات | الحقول (● حساس) | قسم المنصة | ملاحظات |
+| المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |
 |---|---|---|---|---|---|---|---|---|
 | المدارس | إدارة المدرسة | الموظفون | بيانات الموظفين (`staff`) | `/api/public/v1/staff` | قراءة | `id` `school_id` `full_name` `display_name` `specialization` `status` ●`phone` ●`email` ●`national_id` `updated_at` | — |  |
 | المدارس | إدارة المدرسة | المهام | المهام الإدارية (`admin_tasks`) | `/api/public/v1/admin_tasks` | قراءة | `id` `school_id` `title` `description` `priority` `status` `progress` `start_date` `due_date` `done_at` `updated_at` | school_admin |  |

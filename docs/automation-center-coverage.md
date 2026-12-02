@@ -44,7 +44,7 @@
 | course_workspace | تكليفات المعلمين (`course_assignments`) | school | بانتظار الربط | `course.assignment.decided` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | course_workspace | المقررات (`course_setup`) | school | مستثنى | — | إعداد؛ الحدث في تكليفات المعلمين |
 | evaluation | النماذج والإعدادات (`ev_forms`) | school | مستثنى | — | إعداد نماذج |
-| evaluation | تقييمات أولياء الأمور (`ev_guardian`) | school | مس��ثن�� | — | تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم |
+| evaluation | تقييمات أولياء الأمور (`ev_guardian`) | school | مستثنى | — | تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم |
 | evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | evaluation | الملخص والمؤشرات (`ev_summary`) | school | مستثنى | — | مؤشرات قراءة فقط |
 | evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
@@ -131,7 +131,7 @@
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_documents | `hr_documents` | existing_job | يومي | restricted | document_id+expiry | hr_doc_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء التأمين (`hr.insurance.expiring`) | hr_insurance | `hr_*` | existing_job | يومي | restricted | policy+expiry | hr_in_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر تنفيذ الصيانة (`mt.request.late`) | maint_school | `mt_requests` | existing_job | يومي | normal | request_id+day | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
-| قرب انتهاء وثائق المركبة (`mt.bus.docs_expiring`) | maint_bus | `mt_buses` | existing_job | يوم�� | normal | bus+doc+expiry | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
+| قرب انتهاء وثائق المركبة (`mt.bus.docs_expiring`) | maint_bus | `mt_buses` | existing_job | يومي | normal | bus+doc+expiry | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | محادثة جديدة (`comm.conversation.new`) | bt_chat_direct | `conversations` | trigger | فوري | restricted | conversation_id | إشعار الرسائل القائم | مغطى بوظيفة قائمة / ممنوع — محتوى المحادثات خاص؛ لا أتمتة |
 | تأخر الرد على محادثة عميل (`cs.reply.late`) | customer_service | `wa_conversations` | existing_job | كل 15 دقيقة | sensitive | conversation+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر الرد على تذكرة (`sup.ticket.late_reply`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |

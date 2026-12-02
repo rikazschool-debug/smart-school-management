@@ -8,7 +8,7 @@ export type Field = { key: string; label: string; required?: boolean; hint: stri
 export type IKind = PKind | "guardians";
 export const FIELDS: Record<IKind, Field[]> = {
   students: [
-    { key: "full_name", label: "اسم الطالب", required: true, hint: "مطلوب — الاسم بالعربية", syn: ["اسم الطالب", "الاسم الكامل", "الاسم", "الإسم", "اسم الطالبة"] },
+    { key: "full_name", label: "اسم الطالب", required: true, hint: "مطلوب — ا��اسم بالعربية", syn: ["اسم الطالب", "الاسم الكامل", "الاسم", "الإسم", "اسم الطالبة"] },
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
     { key: "national_id", label: "رقم الهوية", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["رقم الهوية", "رقمها", "الهوية", "السجل المدني", "رقم السجل المدني", "رقم الهوية/الإقامة"] },
     { key: "csmart_no", label: "رقم الطالب الداخلي — C‑Smart", hint: "يُكتب نصًا وتُحفظ الأصفار الأولى — مطلوب لدخول الطالب", syn: ["رقم الطالب الداخلي — C‑Smart", "رقم الطالب الداخلي", "رقم الطالب", "رقم C-Smart", "رقم سي سمارت", "C-Smart", "csmart"] },
@@ -297,7 +297,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرقام");
     if (scs === "") e.push("رقم C‑Smart غير صالح");
     if (!snid && !scs) e.push("أدخل هوية الابن أو رقمه في C‑Smart");
-    if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}�� ليست المدرسة الحالية — استورد صفوفها من مدرستها`);
+    if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}» ليست المدرسة الحالية — استورد صفوفها من مدرستها`);
     if (nid && ph) { const p = phoneOf.get(nid); if (p && p !== ph) e.push("ولي الأمر نفسه بجوالين مختلفين في الملف"); phoneOf.set(nid, ph); }
     const pair = `${nid}|${snid || scs}`;
     if (nid && (snid || scs)) { if (pairs.has(pair)) e.push("العلاقة نفسها مكررة في الملف"); pairs.add(pair); }

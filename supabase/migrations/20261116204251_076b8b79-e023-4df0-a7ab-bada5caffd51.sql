@@ -267,7 +267,7 @@ begin
     select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد غير موجود'; end if;
     _school := a.school_id; _sup := a.supervisor_id;
     if a.rev<>_rev then raise exception 'تغيّر هذا الإسناد من مستخدم آخر؛ أعد تحميله'; end if;
-    if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد المنتهي لا يُعدَّل'; end if;
+    if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد ا��منتهي لا يُعدَّل'; end if;
     if a.starts_at<=now() and _st is distinct from a.starts_at then raise exception 'لا تتغير بداية إسناد بدأ'; end if;
   end if;
   if _school is null or not private._sv_can_assign(_school) then raise exception 'لا تملك صلاحية إدارة الإسناد في هذا الفرع'; end if;

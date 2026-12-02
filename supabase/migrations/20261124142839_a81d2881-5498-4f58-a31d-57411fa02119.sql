@@ -260,7 +260,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'due_apply' then t:='تعديل تاريخ الاستحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';
   when 'transport_edit' then t:='تعديل اشتراك النقل'; m:='عُدّلت '||_sf_lbl('transport',ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'transport_exempt' then t:='إعفاء من رسوم النقل'; m:='أُعفي الطالب '||nm||' من '||_sf_lbl('transport',ob.term)||'.';
-  when 'transport_cancel' then t:='إلغاء اشتراك النقل'; m:='أُل��ي اشتراك النقل للطالب '||nm||' في '||case when ob.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||'.';
+  when 'transport_cancel' then t:='إلغاء اشتراك النقل'; m:='أُلغي اشتراك النقل للطالب '||nm||' في '||case when ob.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||'.';
   when 'transport_save' then
    if coalesce((a->>'active')::boolean,false) and coalesce((b->>'active')::boolean,false) then t:='تعديل اشتراك النقل';
    elsif coalesce((a->>'active')::boolean,false) then t:='تسجيل اشتراك النقل';
@@ -271,7 +271,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
     ||case when coalesce((a->>'debit')::numeric,0)>0 then ': مستحق '||_sf_money((a->>'debit')::numeric) else '' end
     ||case when coalesce((a->>'credit')::numeric,0)>0 then ' — رصيد دائن '||_sf_money((a->>'credit')::numeric) else '' end||'.';
   when 'credit_apply' then t:='استخدام رصيد دائن'; m:='استُخدم رصيد دائن بمبلغ '||_sf_money((a->>'amount')::numeric)||' لسداد '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
-  when 'credit_refund' then t:='استرداد رصيد دائن'; m:='سُجّل استرداد رصيد دائن بمبلغ '||_sf_money((a->>'amount')::numeric)||' للطالب '||nm||'.';
+  when 'credit_refund' then t:='استرداد رصيد دائن'; m:='سُجّل استر��اد رصيد دائن بمبلغ '||_sf_money((a->>'amount')::numeric)||' للطالب '||nm||'.';
   else null;
  end case;
  if t is not null then perform _sf_notify_guardians(new.student_id,new.school_id,t,m,k); end if;

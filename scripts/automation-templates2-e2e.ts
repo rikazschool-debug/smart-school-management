@@ -24,7 +24,7 @@ async function user(tag: string) {
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), other = await user("other"), te = await user("te");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "قوا��ب 2 " + run, _school_name: "فرع" })).data as string; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "قوالب 2 " + run, _school_name: "فرع" })).data as string; orgs.push(org);
   const S = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const org2 = (await other.c.rpc("create_organization", { _org_name: "قوالب أخرى " + run, _school_name: "فرع" })).data as string; orgs.push(org2);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);

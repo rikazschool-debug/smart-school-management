@@ -67,7 +67,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
 
 create or replace function private.sv4_need_review(_id uuid, _rev int, _decision text, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare n sv4_needs; begin select * into n from sv4_needs where id=_id for update;
- if n.id is null or not private._sv4_work(n.school_id,n.teacher_id) then raise exception 'مراجعة الاحتياج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
+ if n.id is null or not private._sv4_work(n.school_id,n.teacher_id) then raise exception 'مراجعة الاحتياج للمشرف ��من إسناده أو إدارة الفرع'; end if;
  if n.created_by=auth.uid() or private._sv_is_teacher(n.teacher_id) then raise exception 'لا يراجع أحد احتياجًا سجّله أو يخصه'; end if;
  if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if n.status<>'proposed' or _decision not in ('accepted','declined') then raise exception 'قرار غير صالح لحالة الاحتياج'; end if;

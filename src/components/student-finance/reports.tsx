@@ -135,7 +135,7 @@ export const REPORTS: Rep[] = lazyList(() => ([
 ]));
 const GROUPS = lazyList(() => ([...new Set(REPORTS.map((r) => r.group))]));
 
-/** «التقارير المالية»: grouped catalog; every report is computed from the same sf_* lines (no report-only balances). */
+/** «التقا��ير المالية»: grouped catalog; every report is computed from the same sf_* lines (no report-only balances). */
 export function ReportsCatalog({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
   const [q, setQ] = useState(""); const [open, setOpen] = useState<Rep | null>(null);
   if (open) return <ReportView rep={open} schoolId={schoolId} yearId={yearId} onBack={() => setOpen(null)} />;

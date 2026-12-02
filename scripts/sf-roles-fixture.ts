@@ -24,7 +24,7 @@ async function user(tag: string) {
   users[tag] = { id: s.user.id, email, session: s.session }; return { c, id: s.user.id as string };
 }
 const owner = await user("owner"), pr = await user("principal"), acc = await user("accountant"), reg = await user("registrar"), parent = await user("guardian");
-const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار أدوار المالية ${run}`, _school_name: "فرع الاختبار الأول" }), "org") as string;
+const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار أدوار المالية ${run}`, _school_name: "فرع الا��تبار الأول" }), "org") as string;
 const S = must(await admin.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;
 const S2 = must(await admin.from("schools").insert({ org_id: org, name: "فرع الاختبار الثاني" }).select("id").single(), "school2")!.id as string;
 must(await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: S, role: "principal" }), "m-pr");

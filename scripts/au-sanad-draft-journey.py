@@ -51,7 +51,7 @@ async def main():
             await p.goto(B + "/app/automation?tab=templates")
             rev = p.get_by_role("region", name="سند: مراجعة قاعدة موجودة")
             await expect(rev.get_by_label("القاعدة التي يراجعها سند").locator("option", has_text=NEW)).to_have_count(1)
-            await rev.get_by_label("القاعدة التي يراجعها سند").select_option(rid)
+            await rev.get_by_label("القاعدة ا��تي يراجعها سند").select_option(rid)
             await rev.get_by_role("button", name="شرح القاعدة").click()
             await expect(rev.get_by_text("المصدر:", exact=False)).to_be_visible(timeout=60_000)
             print("check 6 ok: Sanad explains the edited draft")
