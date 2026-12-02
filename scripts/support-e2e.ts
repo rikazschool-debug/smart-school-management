@@ -62,7 +62,7 @@ try {
   const stale = await owner.c.rpc("support_action", { _ticket: T, _action: "priority", _rev: cur.rev, _reason: null, _value: "high" });
   check("6 principal claims; a concurrent update with an old version is refused", !claim.error && !!stale.error, [claim.error, stale.error?.message]);
   const r1 = await pr1.c.rpc("support_reply", { _ticket: T, _body: "هل جربت تحديث الصفحة؟", _client_key: "r1" });
-  const r1b = await pr1.c.rpc("support_reply", { _ticket: T, _body: "هل جربت تحديث الصف��ة؟", _client_key: "r1" });
+  const r1b = await pr1.c.rpc("support_reply", { _ticket: T, _body: "هل جربت تحديث الصفحة؟", _client_key: "r1" });
   const msgs = (await tch.c.rpc("support_get", { _ticket: T })).data;
   check("7 reply is not duplicated on retry; first response time recorded", r1.data === r1b.data && msgs.messages.length === 1 && !!msgs.ticket.first_response_at && msgs.ticket.status === "in_progress", msgs.ticket);
 

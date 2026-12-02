@@ -29,7 +29,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
   teachers: {
     title: "المعلمون",
     cols: [
-      { h: "الاسم الكامل", key: "full_name", required: true, hint: "مطلوب" },
+      { h: "الا��م الكامل", key: "full_name", required: true, hint: "مطلوب" },
       { h: "البريد", key: "email", hint: "لدعوته لاحقًا، فريد" },
       { h: "الجوال", key: "phone", hint: "اختياري" },
       { h: "التخصص", key: "specialization", hint: "اختياري" },

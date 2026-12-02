@@ -210,7 +210,7 @@ create or replace function public.adm_meeting_save(_id uuid, _school uuid, _d js
 declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz; dur int; wr uuid; dep uuid; moved boolean := false; nr int; begin
   if _id is null then
     if _client is not null then select * into m from adm_meetings where organizer=auth.uid() and client_id=_client; if m.id is not null then return jsonb_build_object('id', m.id, 'rev', m.rev); end if; end if;
-    if _school is null or not has_school_role(_school, array['principal','vice_principal','dept_head']::app_role[]) then raise exception 'تنظيم الاجتماعات لمدير المدرسة والوكيل ورؤساء الأقسام'; end if;
+    if _school is null or not has_school_role(_school, array['principal','vice_principal','dept_head']::app_role[]) then raise exception 'تنظيم الاجتماعات لمدير الم��رسة والوكيل ورؤساء الأقسام'; end if;
   else
     select * into m from adm_meetings where id=_id for update;
     if m.id is null or m.organizer <> auth.uid() then raise exception 'تعديل الاجتماع لمنظمه فقط'; end if;
@@ -381,7 +381,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   did := gen_random_uuid();
   insert into adm_tasks(school_id, department_id, title, description, assignee, assigner, due_date, priority, decision_id)
     values (m.school_id, m.department_id, left('قرار: ' || body, 200),
-      body || E'\n\nمرجع القرار: ' || case when m.privacy='restricted' then 'اجتماع مقيد' else 'اجتماع «' || m.title || '» بتاريخ ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD') end,
+      body || E'\n\nمرجع القرار: ' || case when m.privacy='restricted' then 'اجتماع مقيد' else 'اجتماع «' || m.title || '» بتاري�� ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD') end,
       who, auth.uid(), due, coalesce(_d->>'priority','normal'), did) returning id into tid;
   insert into adm_decisions(id, school_id, meeting_id, minutes_id, body, assignee, due_date, priority, task_id, client_id)
     values (did, m.school_id, _meeting, mid, body, who, due, coalesce(_d->>'priority','normal'), tid, _client);

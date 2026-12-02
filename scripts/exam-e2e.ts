@@ -68,7 +68,7 @@ async function main() {
   await admin.from("teacher_assignments").insert({ school_id: S, course_id: course.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" });
   for (const [u, role] of [[t1, "teacher"], [t2, "teacher"], [s1, "student"], [s2, "student"], [s3, "student"], [g1, "guardian"], [g2, "guardian"]] as const)
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role });
-  const d = (title: string, types: string[], audience: string, students: string[]) => ({ course_id: course.id, title, instructions: "أ��ب عن جميع الأسئلة", submission_types: types, available_from: null, due_at: iso(600), late_policy: "none", max_score: 5, criteria: [], allow_resubmit: false, max_attempts: 1, audience, students });
+  const d = (title: string, types: string[], audience: string, students: string[]) => ({ course_id: course.id, title, instructions: "أجب عن جميع الأسئلة", submission_types: types, available_from: null, due_at: iso(600), late_policy: "none", max_score: 5, criteria: [], allow_resubmit: false, max_attempts: 1, audience, students });
 
   // ---- 1. Online exam, one selected student
   const on = await t1.c.rpc("exam_draft_save", { _id: null, _d: d("اختبار إلكتروني", ["text"], "selected", [st[0].id]), _questions: Q, _delivery: "online", _duration: 20, _count: 2 });

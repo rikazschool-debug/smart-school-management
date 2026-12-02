@@ -193,7 +193,7 @@ export function FormCard({ title, subtitle, children, wide }: { title: string; s
     </div>
   );
 }
-/** Titled group of related fields inside a form («بيانات العهدة», «المورد والفاتورة», «ا��مبالغ»…). */
+/** Titled group of related fields inside a form («بيانات العهدة», «المورد والفاتورة», «المبالغ»…). */
 export function FormSection({ title, desc, children, cols = 2, aside }: { title: string; desc?: React.ReactNode; children: React.ReactNode; cols?: 1 | 2 | 3; aside?: React.ReactNode }) {
   return (
     <section className="min-w-0 rounded-xl border bg-background/60">

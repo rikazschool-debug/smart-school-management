@@ -282,7 +282,7 @@ create or replace function public.hr_in_policy_save(_org uuid, _id uuid, _p json
 declare nid uuid; s date := nullif(_p->>'start_date','')::date; e date := nullif(_p->>'end_date','')::date; c uuid := nullif(_p->>'company_id','')::uuid; cl jsonb;
 begin
   if not _hr_in_org(_org,'manage') then raise exception 'إدارة الوثائق تحتاج صلاحية على مستوى المؤسسة'; end if;
-  if not exists(select 1 from hr_in_companies where id=c and org_id=_org) then raise exception 'اختر شر��ة التأمين'; end if;
+  if not exists(select 1 from hr_in_companies where id=c and org_id=_org) then raise exception 'اختر شركة التأمين'; end if;
   if length(btrim(coalesce(_p->>'policy_no',''))) < 1 then raise exception 'اكتب رقم الوثيقة'; end if;
   if s is null or e is null or e <= s then raise exception 'تاريخ الانتهاء بعد تاريخ السريان'; end if;
   if _id is null then
@@ -441,7 +441,7 @@ select cron.schedule('rikaz-hr-insurance-alerts','25 5 * * *','select public.hr_
 -- ===== extensions: housing & insurance can now be switched on =====
 create or replace function public.hr_ext_set(_org uuid, _ext text, _on boolean, _reason text) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفع��ل امتدادات الموارد البشرية قرار المالك'; end if;
+  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات الموارد البشرية قرار المالك'; end if;
   if _ext not in ('recruit','performance','insurance','housing') then raise exception 'امتداد غير معروف'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب القرار'; end if;
   insert into hr_ext_settings(org_id,ext,enabled,reason,by_user,at) values(_org,_ext,_on,btrim(_reason),auth.uid(),now())

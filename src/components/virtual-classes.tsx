@@ -119,7 +119,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2"><Label>{tl("الفصل (المقرر)")}</Label><select className={selectCls()} value={course} onChange={(e) => setCourse(e.target.value)}>{usable.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select></div>
         {canManage && <div><Label>{tl("المعلم")}</Label><select className={selectCls()} value={tch} onChange={(e) => setTeacher(e.target.value)}>{sel?.teachers.map((t: Row) => <option key={t.user_id} value={t.user_id}>{t.name}</option>)}</select></div>}
-        <div><Label>{tl("العنوان (اخ��ياري)")}</Label><Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tl("مثال: مراجعة الوحدة الثانية")} /></div>
+        <div><Label>{tl("العنوان (اختياري)")}</Label><Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tl("مثال: مراجعة الوحدة الثانية")} /></div>
         <div><Label>{tl("الموعد")}</Label><Input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} /></div>
         <div><Label>{tl("المدة (دقيقة)")}</Label><Input type="number" min={5} max={600} value={dur} onChange={(e) => setDur(e.target.value)} /></div>
       </div>

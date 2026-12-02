@@ -236,7 +236,7 @@ declare r adm_requests; ns text; label text; begin
   select * into r from adm_requests where id=_id for update;
   if r.id is null or r.handler_user<>auth.uid() then raise exception 'معالجة الطلب للمسؤول المحدد فقط'; end if;
   if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد التحميل'; end if;
-  if _action='start' and r.status='submitted' then ns := 'in_progress'; label := 'بدأت ��عالجة طلبك';
+  if _action='start' and r.status='submitted' then ns := 'in_progress'; label := 'بدأت معالجة طلبك';
   elsif _action in ('complete','reject','return') and r.status in ('submitted','in_progress') then
     ns := case _action when 'complete' then 'completed' when 'reject' then 'rejected' else 'returned' end;
     label := case _action when 'complete' then 'اكتمل طلبك' when 'reject' then 'رُفض طلبك' else 'أُعيد طلبك للاستكمال' end;

@@ -125,7 +125,7 @@ try {
   const [paGet, paInternal, ownInt] = await Promise.all([get(pa, P), get(pa, T), get(owner, T)]);
   const paJson = JSON.stringify(paGet.data ?? {});
   check("14 only the org owner escalates; retry doesn't duplicate; the platform ticket carries only what the owner wrote",
-    !!escP.error && !esc.error && esc.data === esc2.data && paGet.data?.ticket?.body === "يحدث عند الحصة الثالثة فقط في فرع ب" && !paJson.includes("لا يحفظ ��لحضور") && !paJson.includes(T), [escP.error?.message, esc.error, paGet.error]);
+    !!escP.error && !esc.error && esc.data === esc2.data && paGet.data?.ticket?.body === "يحدث عند الحصة الثالثة فقط في فرع ب" && !paJson.includes("لا يحفظ الحضور") && !paJson.includes(T), [escP.error?.message, esc.error, paGet.error]);
   check("15 platform admin can't open the internal ticket; the internal ticket shows the platform reference to the owner",
     !!paInternal.error && (ownInt.data.ticket.escalations ?? []).some((x: any) => x.id === P) && ids(await list(pa, "manage")).includes(P), [paInternal.error, ownInt.data?.ticket?.escalations]);
   const f = await owner.c.rpc("create_support_file", { _ticket: T, _name: "داخلي.png", _mime: "image/png", _size: 100 });

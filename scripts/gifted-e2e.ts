@@ -73,7 +73,7 @@ async function main() {
   check("coord reviews", !(await co.c.rpc("gt_nom_act", { _id: id, _rev: 2, _action: "review" })).error);
   const noReason = await co.c.rpc("gt_nom_act", { _id: id, _rev: 3, _action: "needs_info", _reason: "" }); check("needs_info requires reason", !!noReason.error);
   check("coord asks for info", !(await co.c.rpc("gt_nom_act", { _id: id, _rev: 3, _action: "needs_info", _reason: "أرفق نموذجًا من عمل الطالب" })).error);
-  const re = await t1.c.rpc("gt_nom_save", { _school: S, _id: id, _rev: 4, _p: { ...p("sent"), indicators: [{ domain: "creative", note, date: today }, { domain: "creative", note: "شارك بالنموذج في معرض المدرسة", date: today }] } }); check("teacher completes and resends", !re.error, re.error);
+  const re = await t1.c.rpc("gt_nom_save", { _school: S, _id: id, _rev: 4, _p: { ...p("sent"), indicators: [{ domain: "creative", note, date: today }, { domain: "creative", note: "��ارك بالنموذج في معرض المدرسة", date: today }] } }); check("teacher completes and resends", !re.error, re.error);
   check("coord reviews again", !(await co.c.rpc("gt_nom_act", { _id: id, _rev: 5, _action: "review" })).error);
   const ev = await t1.c.rpc("gt_nom_evidence", { _id: id, _rev: 6, _item: { domain: "creative", note: "فاز بالمركز الأول في تحدي الابتكار", date: today } }); check("extra evidence on existing nomination", !ev.error, ev.error);
   check("coord approves with reason", !(await co.c.rpc("gt_nom_act", { _id: id, _rev: 7, _action: "approve", _reason: "شواهد متكررة في مجال الإبداع" })).error);

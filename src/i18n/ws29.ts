@@ -270,7 +270,7 @@ const en: Dict = {
   "الكاميرا والتسجيل غير متاحين في هذه الاجتماعات": "Camera and recording are not available in these meetings",
   "يطلب المضيف تشغيل الميكروفون.": "The host asks you to turn on your microphone.",
   "تشغيل الميكروفون": "Turn on microphone",
-  "تج��هل": "Dismiss",
+  "تجاهل": "Dismiss",
   "شاشة {n}": "{n}'s screen",
   "مشارك": "Participant",
   "تكبير الشاشة": "Enlarge screen",

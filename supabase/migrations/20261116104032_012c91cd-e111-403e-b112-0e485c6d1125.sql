@@ -34,7 +34,7 @@ BEGIN
   IF b->>'type'='count' AND NOT (coalesce(b->>'score','')~'^\d+(\.\d+)?$' AND coalesce(b->>'total','')~'^\d+(\.\d+)?$' AND (b->>'total')::numeric>0 AND (b->>'score')::numeric<=(b->>'total')::numeric) THEN RAISE EXCEPTION 'مستوى البداية: الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
  END IF;
  IF st='draft' THEN RETURN; END IF;
- IF jsonb_array_length(coalesce(pl->'skills','[]'))=0 THEN RAISE EXCEPTION 'حدد مهارة غير متقنة واح��ة على الأقل'; END IF;
+ IF jsonb_array_length(coalesce(pl->'skills','[]'))=0 THEN RAISE EXCEPTION 'حدد مهارة غير متقنة واحدة على الأقل'; END IF;
  IF jsonb_array_length(coalesce(pl->'evidence','[]'))=0 THEN RAISE EXCEPTION 'حدد مصدر الاستدلال'; END IF;
  IF b IS NULL OR coalesce(b->>'type','')='' OR (b->>'type'='scale' AND length(trim(coalesce(b->>'level','')))=0) THEN RAISE EXCEPTION 'سجّل مستوى البداية'; END IF;
  IF jsonb_typeof(coalesce(pl->'goal_details','[]'))<>'array' OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أكمل تفاصيل كل هدف'; END IF;

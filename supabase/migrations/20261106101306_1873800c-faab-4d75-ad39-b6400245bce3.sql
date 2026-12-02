@@ -54,7 +54,7 @@ create or replace function public._bc_files_ready_trg() returns trigger language
 begin
   if new.status='sent' and old.status='draft' and exists(select 1 from files f where f.source_type='notice' and f.source_id=new.id
      and not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path)) then
-    raise exception 'أ��د المرفقات لم يكتمل رفعه؛ احذفه أو أعد رفعه';
+    raise exception 'أحد المرفقات لم يكتمل رفعه؛ احذفه أو أعد رفعه';
   end if;
   return new;
 end $$;
