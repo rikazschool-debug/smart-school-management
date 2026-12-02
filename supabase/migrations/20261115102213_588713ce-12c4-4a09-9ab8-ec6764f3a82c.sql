@@ -10,7 +10,7 @@ alter table public.family_request_history enable row level security;
 create policy family_history_read on public.family_request_history for select to authenticated using(exists(select 1 from family_requests r where r.id=request_id));
 create policy family_history_insert on public.family_request_history for insert to authenticated with check(actor=auth.uid() and exists(select 1 from family_requests r where r.id=request_id and ((r.requested_by=auth.uid() and is_guardian_of(r.student_id)) or _ad_ok(auth.uid(),r.school_id,'decide'))));
 create or replace function public._family_request_guard() returns trigger language plpgsql set search_path=public as $$ begin
-if new.kind not in ('mother_account','withdrawal','data_change') or length(trim(new.body))<3 or length(new.body)>10000 then raise exception 'بيانات الطلب غير صالحة'; end if;
+if new.kind not in ('mother_account','withdrawal','data_change') or length(trim(new.body))<3 or length(new.body)>10000 then raise exception 'بيانات الطلب غير ��الحة'; end if;
 if new.status not in ('processing','accepted','rejected') then raise exception 'حالة غير صالحة'; end if;
 if tg_op='INSERT' then new.requested_by:=auth.uid(); new.status:='processing'; new.response:=null; new.rejection_reason:=null; new.decided_by:=null; new.decided_at:=null;
 else

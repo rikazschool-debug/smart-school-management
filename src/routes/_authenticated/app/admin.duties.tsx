@@ -23,7 +23,7 @@ import {
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/duties")({
-  head: () => ({ meta: [{ title: "المناوبات والإشراف اليومي | ركاز" }, { name: "description", content: "جداول المناوبة الأسبوعية والتغطية ومناوباتي" }] }),
+  head: () => ({ meta: [{ title: "المناوبات وال��شراف اليومي | ركاز" }, { name: "description", content: "جداول المناوبة الأسبوعية والتغطية ومناوباتي" }] }),
   component: () => <RequireSchool nav="duties">{(ctx) => <Duties ctx={ctx} />}</RequireSchool>,
 });
 

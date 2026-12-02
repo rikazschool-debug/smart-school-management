@@ -343,7 +343,7 @@ const en: Dict = {
   "بلا مجال": "No domain",
   "إصدار {n}": "Version {n}",
   "{n} ملف": "{n} files",
-  "نموذج داخلي": "Internal template",
+  "نموذ�� داخلي": "Internal template",
   "أُعيد:": "Returned:",
   "مورد جديد": "New resource",
   "بانتظار مراجعتك": "Awaiting your review",

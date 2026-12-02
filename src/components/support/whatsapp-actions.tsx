@@ -19,7 +19,7 @@ const ST: Record<string, string> = { get pending() { return tr("ws24.whatsappact
 const CAT: Record<string, string> = { get UTILITY() { return tr("ws24.whatsappacti.1245"); }, get MARKETING() { return tr("ws24.whatsappacti.1246"); } };
 const HDR: Record<string, string> = { get image() { return tr("ws24.whatsappacti.1247"); }, get video() { return tr("ws24.whatsappacti.1248"); }, get document() { return tr("ws24.whatsappacti.1249"); }, get text() { return tr("ws24.whatsappacti.1250"); } };
 
-/** «��رسال قالب» / «تشغيل بوت» above the composer; each button shows only when wa_act_caps allows it (the server re-checks). */
+/** «إرسال قالب» / «تشغيل بوت» above the composer; each button shows only when wa_act_caps allows it (the server re-checks). */
 export function ActionBar({ conv, windowOpen }: { conv: string; windowOpen: boolean }) {
   const qc = useQueryClient();
   const c = useQuery({ queryKey: ["wa-card", conv, "acts"], queryFn: async () => { const r = await supabase.rpc("wa_act_caps" as never, { _conv: conv } as never); if (r.error) throw r.error; return r.data as Row; } });

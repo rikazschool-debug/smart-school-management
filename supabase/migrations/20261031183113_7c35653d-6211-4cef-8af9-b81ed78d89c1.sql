@@ -281,7 +281,7 @@ declare a record; s record; tt record; xid uuid; u uuid; per text; begin
   select * into s from timetable_slots where id=_slot;
   if s.id is null or s.teacher_id <> a.teacher_id then raise exception 'الحصة لا تخص المعلم الغائب'; end if;
   if s.timetable_id is distinct from current_timetable(a.school_id, a.date) then raise exception 'الحصة ليست في الجدول الساري لهذا التاريخ'; end if;
-  if s.day <> extract(dow from a.date)::int then raise exception 'الحصة ليست في يوم الغياب'; end if;
+  if s.day <> extract(dow from a.date)::int then raise exception 'ال��صة ليست في يوم الغياب'; end if;
   perform pg_advisory_xact_lock(hashtext('sub:' || a.date || s.period_id));
   select id into xid from substitutions where slot_id=_slot and date=a.date and status='active';
   if xid is not null then

@@ -88,7 +88,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   const vars = ((r.variables ?? []) as Any[]).filter((v) => v.event_code === ev.code).map((v) => ({ key: v.key, label: v.label, type: v.type, unit: v.unit ?? undefined }));
   const src = ((r.sources ?? []) as Any[]).find((s) => s.event_code === ev.code);
   const ctx = `الحدث المختار: ${ev.code} (${ev.label})
-المتغيرات: ${JSON.stringify(vars)}
+ا��مت��يرات: ${JSON.stringify(vars)}
 إعدادات المصدر params المسموحة: ${JSON.stringify(src?.params ?? null)}
 رموز المستلمين المسموحة لهذا الحدث فقط (في recipients): ${JSON.stringify(((r.recipients ?? []) as Any[]).filter((x) => ((allEvents.find((e) => e.code === ev.code)?.recipients ?? []) as string[]).includes(x.code)).map((x) => ({ code: x.code, label: x.label })))}
 بديل للمستلمين: "groups":[{"by":"role","role":"principal|vice_principal|student_affairs|counselor|teacher"}] عند الحاجة لدور غير موجود في القائمة.

@@ -631,7 +631,7 @@ begin
     perform _hr_py_notify(r.org_id,'finance_review',ttl||' بانتظار المراجعة المالية','النسخة '||r.version,'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':review',auth.uid());
   elsif _action='review' then
     if r.status <> 'finance_review' or r.reviewed_version is not null or not _hr_py_ok(r.org_id,'finance_review') then raise exception 'غير مصرح بالمراجعة المالية'; end if;
-    if r.submitted_by = auth.uid() then raise exception 'لا يراجع المسير م�� أعدّه'; end if;
+    if r.submitted_by = auth.uid() then raise exception 'لا يراجع المسير من أعدّه'; end if;
     update hr_pay_runs set reviewed_version=version, reviewed_by=auth.uid(), reviewed_at=now(), rev=rev+1 where id=_id;
     perform _hr_py_notify(r.org_id,'approve',ttl||' روجع ماليًا وبانتظار اعتماد الإدارة','النسخة '||r.version,'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':approve',auth.uid());
   elsif _action='return' then

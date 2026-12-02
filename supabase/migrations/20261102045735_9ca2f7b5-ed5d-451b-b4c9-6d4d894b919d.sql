@@ -52,7 +52,7 @@ begin
     exception when others then
       insert into attendance_tick_runs(school_id, date, status, error, cutoff, ran_at) values (s.id, d, 'failed', sqlerrm, p.absence_review_at, _now)
       on conflict (school_id, date) do update set status='failed', error=excluded.error, attempts=attendance_tick_runs.attempts+1, ran_at=_now;
-      perform public._notify(m.user_id, s.id, 'attendance', 'فشل الحصر التلقائي للغياب', 'سيُعاد المحاولة تلقائيًا كل 10 دقائق. يمكنك استخدام «تحديث قائمة الغياب» للتسوية.', '/app/attendance', 'att-tick-fail:' || s.id || ':' || d)
+      perform public._notify(m.user_id, s.id, 'attendance', 'فشل الحصر التلقائي للغياب', 'سيُعاد ال��حاولة تلقائيًا كل 10 دقائق. يمكنك استخدام «تحديث قائمة الغياب» للتسوية.', '/app/attendance', 'att-tick-fail:' || s.id || ':' || d)
       from memberships m where m.school_id=s.id and m.is_active and (m.role = any(p.approver_roles) or m.role in ('principal','org_owner'));
     end;
   end loop;

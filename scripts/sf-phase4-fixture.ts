@@ -53,7 +53,7 @@ const section = async (sid: string, g: string, y: { Y: string; T1: string; T2: s
 const PRI = await stage(A, "الابتدائية"), MID = await stage(A, "المتوسطة");
 const G1 = await grade(A, PRI, "أول"), G2 = await grade(A, PRI, "ثاني"), G7 = await grade(A, MID, "أول");
 const old = { G1: await section(A, G1, YA1, "قديم-أ1"), G2: await section(A, G2, YA1, "قديم-أ2") };
-const sec = { G1a: await section(A, G1, YA2, "1أ"), G1b: await section(A, G1, YA2, "1ب"), G2a: await section(A, G2, YA2, "2��"), G7a: await section(A, G7, YA2, "7أ") };
+const sec = { G1a: await section(A, G1, YA2, "1أ"), G1b: await section(A, G1, YA2, "1ب"), G2a: await section(A, G2, YA2, "2أ"), G7a: await section(A, G7, YA2, "7أ") };
 const price = async (sid: string, y: string, kind: string, t1: number, t2: number, extra: Record<string, unknown>) => must(await owner.c.rpc("sf_setup_save", { _school: sid, _kind: "price", _p: { year_id: y, kind, term1: t1, term2: t2, status: "approved", ...extra } }), "price") as string;
 const due = async (p: string, d1: string, d2: string) => must(await owner.c.rpc("sf_price_due_save", { _price: p, _due1: d1, _due2: d2 }), "due");
 for (const g of [G1, G2, G7]) await due(await price(A, Y1, "tuition", 4000, 4000, { grade_id: g }), "2025-10-01", "2026-02-01");

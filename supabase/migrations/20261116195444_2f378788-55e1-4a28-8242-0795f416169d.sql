@@ -108,7 +108,7 @@ BEGIN
   IF _value NOT IN ('none','registered','withdrawn') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
   IF _value='registered' THEN
    IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غير مفتوح للتسجيل'; END IF;
-   IF p.nom_status<>'approved' THEN RAISE EXCEPTION 'يُسجَّل الطالب بعد إقرار ترشيحه للبرنامج'; END IF;
+   IF p.nom_status<>'approved' THEN RAISE EXCEPTION 'يُسجَّل الطالب بعد إقرار ترشيح�� للبرنامج'; END IF;
    IF p.consent NOT IN ('granted','not_needed') THEN RAISE EXCEPTION 'بانتظار موافقة ولي الأمر'; END IF;
    SELECT count(*) INTO used FROM gt_participants WHERE program_id=_program AND reg_status='registered';
    IF r.seats IS NOT NULL AND used>=r.seats THEN RAISE EXCEPTION 'اكتملت المقاعد'; END IF;

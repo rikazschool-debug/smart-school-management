@@ -12,7 +12,7 @@ const orgs: string[] = [];
 try {
   const owner = await mk("owner"), fin = await mk("fin"), plain = await mk("plain"), ownerB = await mk("ownerb");
   const org = (await owner.c.rpc("create_organization", { _org_name: "قوالب " + run, _school_name: "فرع" })).data as string; orgs.push(org);
-  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "قوالب ب " + run, _school_name: "فرع ب" })).data as string; orgs.push(orgB);
+  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "��والب ب " + run, _school_name: "فرع ب" })).data as string; orgs.push(orgB);
   const S = (await admin.from("schools").select("id").eq("org_id", org).single()).data.id; tr.addSchool(S);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", orgB).single()).data.id);
   for (const u of [fin, plain]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" });

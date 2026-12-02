@@ -115,7 +115,7 @@ end $$;
 create or replace function public.hr_att_unmatched_list(_dev uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare d hr_att_devices;
 begin
-  select * into d from hr_att_devices where id=_dev; if not found or not _hrs_org(d.org_id,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
+  select * into d from hr_att_devices where id=_dev; if not found or not _hrs_org(d.org_id,'hr_attendance','settings') then raise exception 'غير مص��ح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('pin',pin,'reason',reason,'count',n,'first_at',f,'last_at',l) order by l desc) from (
     select pin, (array_agg(reason order by last_seen desc))[1] reason, count(*) n, min(at) f, max(at) l from hr_att_unmatched where device_id=_dev and status='open' group by pin) x),'[]');
 end $$;

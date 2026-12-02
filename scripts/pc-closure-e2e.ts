@@ -49,7 +49,7 @@ async function user(tag: string) {
 }
 try {
   const owner = await user("owner"), pri = await user("principal"), off = await user("officer"), apr = await user("approver"), dis = await user("disburser"), acc = await user("accountant");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة إغلاق المشتريات", _school_name: "فرع أ" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤ��سة إغلاق المشتريات", _school_name: "فرع أ" }); orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A); schools.push(A);
   await admin.from("memberships").insert([{ user_id: pri.id, org_id: org, school_id: A, role: "principal" }, ...[off, apr, dis, acc].map((u) => ({ user_id: u.id, org_id: org, school_id: A, role: "teacher" as const }))]);
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];

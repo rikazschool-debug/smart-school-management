@@ -87,7 +87,7 @@ begin
     if x->>'type'='choice' then
       if jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2 then raise exception 'القائمة «%» تحتاج خيارين على الأقل', x->>'label'; end if;
       for o in select * from jsonb_array_elements(x->'options') loop
-        if jsonb_typeof(o) <> 'string' or btrim(o #>> '{}') = '' or not _pc_safe(o #>> '{}') then raise exception 'خ��ار غير صالح في «%»', x->>'label'; end if;
+        if jsonb_typeof(o) <> 'string' or btrim(o #>> '{}') = '' or not _pc_safe(o #>> '{}') then raise exception 'خيار غير صالح في «%»', x->>'label'; end if;
       end loop;
     end if;
     k := coalesce(nullif(x->>'key',''), 'c' || i);
