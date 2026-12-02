@@ -28,7 +28,7 @@ for (const t of Object.keys(names)) {
   await admin.from("profiles").update({ full_name: names[t] }).eq("id", s.data.user!.id);
 }
 const o = users.owner!.c;
-const org = (await o.rpc("create_organization", { _org_name: "مؤسسة تجربة الملف الذاتي", _school_name: "فرع ال��لف" })).data as string;
+const org = (await o.rpc("create_organization", { _org_name: "مؤسسة تجربة الملف الذاتي", _school_name: "فرع الملف" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 await admin.from("memberships").insert([{ user_id: users.hr!.id, org_id: org, school_id: A, role: "teacher" }, { user_id: users.mate!.id, org_id: org, school_id: A, role: "teacher" }, { user_id: users.pr!.id, org_id: org, school_id: A, role: "principal" }]);
 for (const a of ["view", "create", "edit", "sensitive"]) await o.rpc("perm_override_set", { _org: org, _user: users.hr!.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" });

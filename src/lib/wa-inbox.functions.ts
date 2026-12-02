@@ -479,7 +479,7 @@ export const waSendTemplate = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await freshAccess(context.supabase, data.conv);
     const tpl = (await liveTemplates()).find((t) => t.name === data.name);
-    if (!tpl) throw new Error("القالب غير متاح للإرسال (غير معتمد في WATI أو قالب مصادقة)");
+    if (!tpl) throw new Error("القالب غير متاح ل��إرسال (غير معتمد في WATI أو قالب مصادقة)");
     const vals = Object.fromEntries(Object.entries(data.values).map(([k, v]) => [k, String(v ?? "").trim()]));
     const bad = waTplCheck(tpl, vals); if (bad) throw new Error(bad);
     const params = tpl.vars.map((v) => ({ name: v.name, value: vals[v.name]! }));

@@ -20,7 +20,7 @@ begin
       if exists(select 1 from jsonb_array_elements_text(f->'levels') l where btrim(l)='' or l in ('nl','na','لم يُلاحظ','لا ينطبق')) then raise exception '«لم يُلاحظ» و«لا ينطبق» متاحان تلقائيًا ولا يُكتبان مستوى'; end if;
       codes := '{}';
       for it in select * from jsonb_array_elements(f->'items') loop
-        if coalesce(it->>'code','')='' or coalesce(btrim(it->>'label'),'')='' then raise exception 'كل بند مؤ��ر يحتاج رمزًا ونصًا'; end if;
+        if coalesce(it->>'code','')='' or coalesce(btrim(it->>'label'),'')='' then raise exception 'كل بند مؤشر يحتاج رمزًا ونصًا'; end if;
         if it->>'code' = any(codes) then raise exception 'رمز بند مكرر: %', it->>'code'; end if; codes := codes || (it->>'code');
       end loop;
       if f ? 'level_desc' and (jsonb_typeof(f->'level_desc')<>'object' or exists(select 1 from jsonb_object_keys(f->'level_desc') k where not ((f->'levels') ? k))) then raise exception 'وصف مستوى غير موجود في سلّم «%»', f->>'label'; end if;
@@ -101,7 +101,7 @@ begin
      {"key":"visit_kind","label":"نوع الزيارة","type":"select","required":true,"options":["مجدولة","بطلب المعلم","متابعة"]},
      {"key":"teacher_request","label":"ما طلبه المعلم","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"بطلب المعلم"},"help":"الجانب الذي طلب المعلم الدعم فيه بكلماته."},
      {"key":"followup_of","label":"التوصية السابقة التي تتابعها الزيارة","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"متابعة"}},
-     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
+     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استرات��جيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
      {"key":"pre_meeting","label":"اللقاء القبلي مع المعلم","type":"select","options":["عُقد","لم يُعقد"]}]},
    {"title":"الممارسات الملاحظة","fields":[
      {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",

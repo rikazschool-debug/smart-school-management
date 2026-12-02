@@ -249,7 +249,7 @@ begin
   if _holder is null or not _perm_staff(_org, _holder) then raise exception 'المستلم يجب أن يكون موظفًا نشطًا في المؤسسة'; end if;
   if not _pc_ok(_org, me, 'create', _school, _holder, null) then raise exception 'لا تملك صلاحية إنشاء عهدة لهذا المستلم أو الفرع' using errcode='42501'; end if;
   if length(btrim(coalesce(_purpose,''))) < 3 then raise exception 'الغرض مطلوب'; end if;
-  if _amount is null or _amount <= 0 or _amount <> round(_amount, 2) then raise exception 'المبلغ غير صالح (موجب وبحد أقصى منزلتين عشريتين)'; end if;
+  if _amount is null or _amount <= 0 or _amount <> round(_amount, 2) then raise exception 'المبلغ غير صالح (��وجب وبحد أقصى منزلتين عشريتين)'; end if;
   if _due is null or _due < _pc_today() then raise exception 'موعد التسوية يجب ألا يسبق اليوم'; end if;
   if _id is null then
     insert into pc_custodies(org_id, ref, holder_id, school_id, school_ids, purpose, amount, settle_due, created_by, idem_key)
@@ -391,7 +391,7 @@ begin
   end if;
   if length(btrim(coalesce(_d->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if length(btrim(coalesce(_d->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
-  if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للفاتورة ال��ريبية'; end if;
+  if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للفاتورة الضريبية'; end if;
   if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if;
   if v_id is not null and v_id > _pc_today() then raise exception 'تاريخ الفاتورة لا يتجاوز اليوم'; end if;
   if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;

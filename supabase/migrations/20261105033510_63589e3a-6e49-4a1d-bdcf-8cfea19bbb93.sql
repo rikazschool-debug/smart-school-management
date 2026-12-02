@@ -356,7 +356,7 @@ language plpgsql security definer set search_path=public as $$
 declare c hr_contracts;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر ال��بب'; end if;
+  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;
   select * into c from hr_contracts where id=_id for update;
   if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   if exists(select 1 from hr_employees where id=c.employee_id and user_id=auth.uid()) then raise exception 'غير مصرح'; end if;

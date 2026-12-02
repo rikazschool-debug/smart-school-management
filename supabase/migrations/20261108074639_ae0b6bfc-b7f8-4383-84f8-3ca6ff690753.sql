@@ -89,7 +89,7 @@ create or replace function public.conversation_people(_conv uuid)
     and _cg_sender_visible(_conv, m.user_id)
   order by case m.role when 'owner' then 0 when 'moderator' then 1 else 2 end, p.full_name $function$;
 
--- hidden-member count so the client can show "و N من الطلاب وأ��لياء الأمور" without identities
+-- hidden-member count so the client can show "و N من الطلاب وأولياء الأمور" without identities
 create or replace function public.conv_hidden_count(_conv uuid) returns bigint language sql stable security definer set search_path=public as $$
   select count(*) from conversation_members m where m.conversation_id=_conv and m.left_at is null and is_conv_member(_conv) and not _cg_sender_visible(_conv, m.user_id)
 $$;

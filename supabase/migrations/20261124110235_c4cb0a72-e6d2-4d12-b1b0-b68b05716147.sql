@@ -114,7 +114,7 @@ create function public._sf_validate() returns trigger language plpgsql set searc
  elsif tg_table_name='sf_applied' then
   if new.amount<0 or new.amount='NaN'::numeric then raise exception 'خصم غير صالح'; end if;
  elsif tg_table_name='sf_transport' then
-  if new.term not in (1,2) or (new.active and (new.bus_id is null or new.transport_type not in ('round_trip','outbound','return'))) then raise exception 'اشتراك غير ص��لح'; end if;
+  if new.term not in (1,2) or (new.active and (new.bus_id is null or new.transport_type not in ('round_trip','outbound','return'))) then raise exception 'اشتراك غير صالح'; end if;
  elsif tg_table_name='sf_settings' then
   if new.mode<>'disabled' or new.mappings::text ~* '(api.?key|secret|password|token)' then raise exception 'الاتصال بوافق معطل؛ لا تحفظ مفاتيح هنا'; end if;
  end if;

@@ -54,7 +54,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
  if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى زيارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
  if src<>'teacher_request' and length(trim(coalesce(_p->>'source_note','')))<3 then raise exception 'اذكر مرجع المصدر'; end if;
  if src='visit' and ref is not null and not exists(select 1 from sv_scheduled_visits where id=ref and school_id=sch and teacher_id=tid) then raise exception 'الزيارة المرجعية ليست لهذا المعلم'; end if;
- if src='recommendation' and ref is not null and not exists(select 1 from sv_recommendations r join sv_scheduled_visits v on v.id=r.visit_id where r.id=ref and v.school_id=sch and v.teacher_id=tid) then raise exception 'التوصية المرجعية ليست ��هذا المعلم'; end if;
+ if src='recommendation' and ref is not null and not exists(select 1 from sv_recommendations r join sv_scheduled_visits v on v.id=r.visit_id where r.id=ref and v.school_id=sch and v.teacher_id=tid) then raise exception 'التوصية المرجعية ليست لهذا المعلم'; end if;
  if length(trim(coalesce(_p->>'domain','')))<2 or length(trim(coalesce(_p->>'description','')))<5 or coalesce(_p->>'priority','') not in ('high','medium','low') or length(trim(coalesce(_p->>'priority_reason','')))<3 or length(trim(coalesce(_p->>'expected_outcome','')))<3 then raise exception 'أكمل المجال والوصف والأولوية وسببها والنتيجة المتوقعة'; end if;
  if _id is null then
   insert into sv4_needs(org_id,school_id,teacher_id,domain,description,source,source_ref,source_note,priority,priority_reason,expected_outcome,internal_note,created_by)
@@ -108,7 +108,7 @@ create or replace function private.sv4_plan_save(_id uuid, _rev int, _p jsonb) r
 declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}'); a uuid; nid uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid;
   if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المعلم خارج الفرع'; end if;
-  if private._sv_is_teacher(tid) or not private._sv4_work(sch,tid) then raise exception 'بناء الخطة للمشرف ضمن إسناده أو إدارة الفرع'; end if;
+  if private._sv_is_teacher(tid) or not private._sv4_work(sch,tid) then raise exception 'بناء الخطة للمشرف ضمن إسناده أو إدارة الف��ع'; end if;
   perform private._sv4_plan_check(sch,tid,d);
   if not private._sv4_lead(sch) then select x.id into a from private._sv_live(sch) x where tid=any(x.teacher_ids) order by x.ends_at desc limit 1; end if;
   insert into sv4_dev_plans(org_id,school_id,teacher_id,author_id,assignment_id,data) values(school_org(sch),sch,tid,auth.uid(),a,d) returning id into nid;

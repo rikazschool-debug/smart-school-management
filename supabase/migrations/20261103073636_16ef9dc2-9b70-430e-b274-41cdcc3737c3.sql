@@ -119,7 +119,7 @@ declare u uuid; begin
       union select _t.assignee where _t.assignee is not null
     loop
       if u <> coalesce(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid) then
-        perform _notify(u, _t.school_id, 'support', _title, 'تذكرة ' || _t.ref, '/app/support?t=' || _t.id, _key || ':' || _t.id);
+        perform _notify(u, _t.school_id, 'support', _title, '��ذكرة ' || _t.ref, '/app/support?t=' || _t.id, _key || ':' || _t.id);
       end if;
     end loop;
   elsif _t.requester <> coalesce(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid) then

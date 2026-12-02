@@ -11,7 +11,7 @@ B = "http://localhost:8080"
 expect.set_options(timeout=25_000)
 res = []
 def chk(n, ok=True, info=""): res.append((n, ok)); print("PASS" if ok else "FAIL", n, info)
-AR = "٠١٢٣٤٥٦٧٨٩"
+AR = "٠١٢٣٤٥��٧٨��"
 def amt(s): return re.compile("".join(f"[{c}{AR[int(c)]}]" if c.isdigit() else "[,٬]" if c == "," else "[.٫]" if c == "." else re.escape(c) for c in s))
 def token(email, pw): return requests.post(f"{URL}/auth/v1/token?grant_type=password", headers={"apikey": PK}, json={"email": email, "password": pw}).json()
 async def login(b, email, pw):
