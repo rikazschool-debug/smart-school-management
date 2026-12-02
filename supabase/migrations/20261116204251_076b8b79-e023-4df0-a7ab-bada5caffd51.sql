@@ -281,7 +281,7 @@ begin
   if exists(select 1 from unnest(_c) x where not exists(select 1 from teacher_assignments ta where ta.course_id=x and ta.status='approved' and ta.teacher_id = any(_t))) then raise exception 'مقرر لا يدرّسه أي من المعلمين المختارين'; end if;
   if _st is null or _en is null or _en<=_st then raise exception 'حدّد بداية ونهاية صحيحتين (النهاية بعد البداية)'; end if;
   if _en<=now() then raise exception 'نهاية الإسناد في الماضي'; end if;
-  if length(_why)<3 then raise exception 'سبب الإسناد مطلوب'; end if;
+  if length(_why)<3 then raise exception 'سبب الإ��ناد مطلوب'; end if;
   if exists(select 1 from sv_assignments o where o.school_id=_school and o.supervisor_id=_sup and o.cancelled_at is null and o.id is distinct from _id
       and tstzrange(o.starts_at, o.ends_at) && tstzrange(_st, _en)) then raise exception 'يوجد إسناد آخر لهذا المشرف في الفرع نفسه يتداخل مع هذه المدة'; end if;
   if _id is null then

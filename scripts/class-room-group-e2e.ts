@@ -116,7 +116,7 @@ try {
   check("family view: no student or guardian lists", fam.view === "family" && fam.students == null && fam.guardians == null);
   check("guardian posts in class group (group rules)", !(await G1.rpc("send_message", { _conv: GA, _body: "مرحبا", _client_id: uuid() })).error);
 
-  // transfer one of two children: guardian stays (other child still there), then transfer both ��� leaves
+  // transfer one of two children: guardian stays (other child still there), then transfer both → leaves
   must(await admin.from("enrollments").update({ status: "ended", end_date: "2026-11-06" }).eq("id", e1));
   await ins("enrollments", { school_id: s0, student_id: k1, section_id: B, year_id: y, start_date: "2026-11-07" });
   const mA2 = await m(GA), mB2 = await m(gB[0].id);
