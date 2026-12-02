@@ -19,7 +19,7 @@ async function user(tag: string) {
   const c = client(); const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   tr.addUser(s.data.user!.id); return { c, id: s.data.user!.id };
 }
-const GUARD = "موقوفة لحسابك";
+const GUARD = "م��قوفة لحسابك";
 const on = (eff: any, sec: string, act: string) => { const e = eff.effective.find((x: any) => x.section === sec && x.action === act); return !!e && e.source !== "deny" && e.allowed_schools.length > 0; };
 let org: string | null = null;
 try {

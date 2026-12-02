@@ -100,7 +100,7 @@ try {
   ]) { const r = await pr.c.from("teacher_unavailability").insert({ school_id: S, ...u }); if (r.error) throw r.error; }
 
   // ---------- 1. all teachers visible; only eligible ones used ----------
-  const tt = (await pr.c.from("timetables").insert({ school_id: S, year_id: year.id, name: "الجدول التجريبي" }).select().single()).data!;
+  const tt = (await pr.c.from("timetables").insert({ school_id: S, year_id: year.id, name: "الج��ول التجريبي" }).select().single()).data!;
   const inp = (await rpc(pr.c, "tt_input", { _tt: tt.id })).data as TTInput;
   check("1 input lists all 11 teacher profiles incl. no-login and no-assignment", inp.teachers.length === 11 && inp.teachers.some((t) => t.id === tNoLogin.id && !t.has_account) && inp.teachers.some((t) => t.id === tNoAsg.id));
   check("1b no course uses the teacher without assignment", !inp.courses.some((c) => c.teacher_id === tNoAsg.id) && inp.courses.length === 45, inp.courses.length);

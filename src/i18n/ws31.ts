@@ -77,7 +77,7 @@ const en: Record<string, string> = {
   "w31.manage": "Manage integration",
   "w31.back": "All services",
   "w31.test": "Test connection",
-  "w31.testing": "Testing��",
+  "w31.testing": "Testing…",
   "w31.testOkWati": "Connection works — the template list was read without sending any message.",
   "w31.notBound": "WATI is not linked to this group. The current link belongs to one group and stays as it is.",
   "w31.keys": "Connection keys:",

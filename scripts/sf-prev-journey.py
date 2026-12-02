@@ -70,7 +70,7 @@ async def finance(b):
         if MODE == "after":
             await expect(sheet.get_by_test_id("prev-items")).to_contain_text(amt("400.00"))
             await sheet.get_by_role("button", name=re.compile("سند")).last.click()
-            await expect(g.get_by_role("dialog", name="سند ال��بض")).to_be_visible(); await g.keyboard.press("Escape"); await expect(g.get_by_role("dialog", name="سند القبض")).to_be_hidden()
+            await expect(g.get_by_role("dialog", name="سند القبض")).to_be_visible(); await g.keyboard.press("Escape"); await expect(g.get_by_role("dialog", name="سند القبض")).to_be_hidden()
             chk("guardian opens the receipt of the 400 payment from the item")
         chk("first child's panel: tuition item only, with guardian, original year and amounts")
         await settled(g); await sheet.screenshot(path=str(S / f"3b_guardian_previous_{MODE}.png"))

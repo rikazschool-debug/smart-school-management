@@ -228,7 +228,7 @@ begin
     {"title":"المحتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
       {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
-      {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
+      {"key":"linked","label":"السجلات المعتمدة المرتب��ة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
       {"key":"recommendations","label":"التوصيات","type":"textarea"},
@@ -251,7 +251,7 @@ begin
         {"code":"w1","label":"اتساق العمل مع أهداف التعلم","look_for":"المهام تخدم الهدف المعلن مباشرة."},
         {"code":"w2","label":"وضوح التعليمات للطلاب","look_for":"يفهم الطالب المطلوب دون شرح إضافي."},
         {"code":"w3","label":"ملاءمة المستوى والتنوع","look_for":"مهام بمستويات مختلفة أو دعم لمن يحتاج."},
-        {"code":"w4","label":"التغذية الراجعة للطلاب","look_for":"تعليقات تبين للط��لب ما الصحيح وما الخطوة التالية."}]}]},
+        {"code":"w4","label":"التغذية الراجعة للطلاب","look_for":"تعليقات تبين للطالب ما الصحيح وما الخطوة التالية."}]}]},
     {"title":"الملاحظة","fields":[
       {"key":"observation","label":"الملاحظة","type":"textarea","required":true},
       {"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},
