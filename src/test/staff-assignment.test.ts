@@ -11,7 +11,7 @@ it("refreshes both staff directories and the selected employee file from the sav
   const observers = keys.map((queryKey) => new QueryObserver(client, { queryKey, queryFn: async () => persisted }));
   const stops = observers.map((observer) => observer.subscribe(() => {}));
   try {
-    persisted = "وكيل المرحلة";
+    persisted = "وكيل المر��لة";
     await refreshStaffAssignment(client, ["e1"]);
     for (const key of keys) expect(client.getQueryData(key)).toBe("وكيل المرحلة");
     expect(client.getQueryState(["hr-prof", "e2"])?.isInvalidated).toBe(false);

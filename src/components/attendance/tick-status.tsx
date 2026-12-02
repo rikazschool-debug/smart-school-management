@@ -18,7 +18,7 @@ export function TickStatus({ schoolId }: { schoolId: string }) { useT();
       <span className="font-semibold">{tr("w27.0697")}</span>
       {!d["school_day"] ? <span>{tr("w27.0698")}</span>
         : today?.["status"] === "ok" ? <span>{tr("w27.0699")} {fmt(today["ran_at"])} {tr("w27.0700")} {today["added"]} {tr("w27.0701")}</span>
-        : today?.["status"] === "failed" ? <span>{tr("w27.0702")}{fmt(today["ran_at"])}) �� {Number(today["attempts"]) >= 12 ? tr("w27.0703") : tr("w27.0704", { p0: String(today["attempts"]) })}</span>
+        : today?.["status"] === "failed" ? <span>{tr("w27.0702")}{fmt(today["ran_at"])}) — {Number(today["attempts"]) >= 12 ? tr("w27.0703") : tr("w27.0704", { p0: String(today["attempts"]) })}</span>
         : <span>{tr("w27.0705")} {cutoff ?? "—"}</span>}
       {d["overdue"] && <span className="font-semibold text-destructive">{tr("w27.0706")}</span>}
       <span className="ms-auto text-muted-foreground">{tr("w27.0707")} {fmt(d["last_ok_at"] as string)}</span>

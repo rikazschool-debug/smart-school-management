@@ -49,7 +49,7 @@ await off.rpc("pc_custody_update", { _id: cid, _d: { custody_type: "sustainable"
 const rev = async (cl: any) => (await cl.rpc("pc_custody_get", { _id: cid })).data.rev;
 await off.rpc("pc_custody_action", { _id: cid, _action: "submit", _rev: await rev(off), _reason: null, _exception: null });
 await apr.rpc("pc_custody_action", { _id: cid, _action: "approve", _rev: await rev(apr), _reason: null, _exception: null });
-const f = (await dis.rpc("create_pc_file", { _entity: "custody", _id: cid, _name: "سند-صرف.pdf", _mime: "application/pdf", _size: 100 })).data[0].id;
+const f = (await dis.rpc("create_pc_file", { _entity: "custody", _id: cid, _name: "سند-ص��ف.pdf", _mime: "application/pdf", _size: 100 })).data[0].id;
 const mv = (await dis.rpc("pc_disburse", { _id: cid, _rev: await rev(dis), _method: "transfer", _external_ref: "TRX-100", _file: f, _doc_date: today, _note: null, _key: crypto.randomUUID() })).data;
 await off.rpc("pc_ack", { _move: mv });
 // one saved purchase with the registry supplier (must appear once in «الفواتير المسجلة»)

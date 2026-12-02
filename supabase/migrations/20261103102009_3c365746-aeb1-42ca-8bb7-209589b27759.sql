@@ -488,7 +488,7 @@ begin
     end if;
     nxt := 'approved';
   elsif _action = 'cancel' then
-    if e.status not in ('draft','returned') then raise exception 'يُلغى المصروف قبل تقديمه فقط'; end if;
+    if e.status not in ('draft','returned') then raise exception 'يُلغى المصروف قبل تقد��مه فقط'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     nxt := 'cancelled';
   else raise exception 'إجراء غير معروف'; end if;

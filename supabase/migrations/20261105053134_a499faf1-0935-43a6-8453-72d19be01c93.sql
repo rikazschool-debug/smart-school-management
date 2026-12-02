@@ -481,7 +481,7 @@ end $$;
 create or replace function public.hr_leave_update(_id uuid, _rev int, _from date, _to date, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare r hr_leave_requests; c jsonb; mgr uuid;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجي�� الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
   if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;

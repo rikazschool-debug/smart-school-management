@@ -384,7 +384,7 @@ end $$;
 create or replace function public._duty_assignment_mine(_id uuid) returns adm_duty_assignments language plpgsql security definer set search_path=public as $$
 declare a adm_duty_assignments; begin
   select a2.* into a from adm_duty_assignments a2 join adm_duty_rosters r on r.id=a2.roster_id where a2.id=_id and r.status='published' for update of a2;
-  if a.id is null or a.user_id <> auth.uid() then raise exception 'هذا الإجراء لص��حب المناوبة فقط'; end if;
+  if a.id is null or a.user_id <> auth.uid() then raise exception 'هذا الإجراء لصاحب المناوبة فقط'; end if;
   return a;
 end $$;
 revoke execute on function public._duty_assignment_mine(uuid) from public, anon, authenticated;

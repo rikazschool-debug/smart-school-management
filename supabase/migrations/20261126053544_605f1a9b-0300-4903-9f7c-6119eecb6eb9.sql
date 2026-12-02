@@ -477,7 +477,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('health.awareness.upcoming','موعد نشاط توعوي صحي',array['nurse','student_affairs'],'health','school','health_calendar','scan','حسب جدولة القاعدة','normal','calendar+school','wired','تشغيلي فقط؛ لا بيانات صحية للطلاب')
  on conflict (code) do nothing;
 update public.au_sections set status='pending', reason='التوعية الصحية التشغيلية فقط؛ الملفات والتشخيصات مستثناة' where key='health';
-update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمن�� التكرار'
+update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار'
  where status='registered' and existing is not null;
 update public.au_events set note=coalesce(note||' — ','')||'بانتظار: '||case
   when code like 'fin.%' then 'مصدر حدث معاملات معتمد من المالية'
@@ -529,7 +529,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs
  ('sequence','تنفيذ متسلسل',true,'none','المحرك','low',false,'ready','ترتيب الخطوات')
  on conflict (code) do nothing;
 update public.au_recipients set available=true where code in ('assigner','assignee','owner','principal','vice','counselor','nurse','accountant','hr_officer','staff','requester','handler','organizer','employee','dept_head');
-update public.au_recipients set resolver='غير متاح: لا سياق معلم في الأحداث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';
+update public.au_recipients set resolver='غير متاح: لا سياق معلم في الأ��داث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';
 update public.au_recipients set resolver='غير متاح: نطاق المشرف عبر supervisor_teachers لا يرتبط بالأحداث الحالية' where code='supervisor';
 update public.au_recipients set resolver='غير متاح: المدير المباشر في الموارد البشرية مسار اعتماد قائم' where code='manager';
 update public.au_recipients set resolver='غير متاح: إشعارات الأسرة تبقى عبر المسارات القائمة' where code='guardian';

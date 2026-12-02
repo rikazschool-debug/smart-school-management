@@ -62,7 +62,7 @@ async def main():
         eno = "T" + str(random.randint(10000, 99999)); await p.fill("#hr-employee_no", eno)
         # 4 qual
         await tab(p, 3); check("qualifications tab", await p.locator("#hp-education").count() == 1 and await p.locator("#hp-specialization").count() == 1)
-        await p.fill("#hp-education", "بكالوريوس")
+        await p.fill("#hp-education", "بكال��ريوس")
         # 5 contact
         await tab(p, 4); check("contact tab: phone + email", await p.locator("#hr-phone").count() == 1 and await p.locator("#hr-email").count() == 1)
         phone = "05" + "".join(random.choice("0123456789") for _ in range(8)); await p.fill("#hr-phone", phone)

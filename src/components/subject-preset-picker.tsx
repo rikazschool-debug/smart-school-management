@@ -13,7 +13,7 @@ export function SubjectNameSelect({ value, values, set, stageName, gradeName }: 
   const current = String(value ?? "");
   if (stage && grade && !names.length) return <Input id="name" value={current} maxLength={150} onChange={e => set({ name: e.target.value })} />;
   return <select id="name" className={selectCls("w-full")} value={current} disabled={!stage || !grade} onChange={e => set({ name: e.target.value })}>
-    <option value="">{!stage ? "اختر المرحلة أول��ا" : !grade ? "اختر الصف أولًا" : "اختر المقرر"}</option>
+    <option value="">{!stage ? "اختر المرحلة أولًا" : !grade ? "اختر الصف أولًا" : "اختر المقرر"}</option>
     {current && !names.includes(current) && <option value={current}>{current}</option>}
     {names.map(name => <option key={name} value={name}>{name}</option>)}
   </select>;

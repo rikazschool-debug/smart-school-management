@@ -302,7 +302,7 @@ begin
   select fields into flds from pc_forms where id=fid;
   if v is not null then
     select * into pr from pc_requests where id=v;
-    if pr.id is null or pr.org_id <> e.org_id then raise exception 'الطلب ا��مر��بط غير صالح'; end if;
+    if pr.id is null or pr.org_id <> e.org_id then raise exception 'الطلب المرتبط غير صالح'; end if;
     if pr.kind = 'purchase' then
       if pr.status <> 'approved' or (pr.custody_id is not null and pr.custody_id is distinct from e.custody_id) then raise exception 'طلب الشراء المسبق غير صالح أو غير معتمد'; end if;
     elsif pr.kind = 'need' then

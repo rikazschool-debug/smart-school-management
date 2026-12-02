@@ -1547,7 +1547,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.programs.65": "حُفظ البرنامج",
   "ws25.gift.programs.66": "تعديل البرنامج",
   "ws25.gift.programs.67": "برنامج أو فرصة جديدة",
-  "ws25.gift.programs.68": "ستفقد التغييرات غير المحفوظة. هل تريد ��لخروج؟",
+  "ws25.gift.programs.68": "ستفقد التغييرات غير المحفوظة. هل تريد الخروج؟",
   "ws25.gift.programs.69": "إلغاء",
   "ws25.gift.programs.70": "النوع",
   "ws25.gift.programs.71": "برنامج مدرسي",

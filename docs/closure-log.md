@@ -309,7 +309,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - القائمة المشتركة (CrudTable) أصبحت: بحث وفلاتر على الخادم (count exact + range)، ترقيم 25، إعادة الصفحة للبداية عند أي تغيير، مفتاح استعلام يحمل كل المعاملات (لا يستبدل طلب قديم نتيجة أحدث)، شرائح الفلاتر النشطة و«مسح الفلاتر»، حالتان فارغتان مختلفتان، بطاقات على الهاتف ولوحة فلاتر سفلية بعدد الفلاتر النشطة، وتصدير Excel/PDF في موضع ثابت.
   طُبق تلقائيًا على: الطلاب (حالة/جنس/شعبة)، المعلمون (قسم/حالة)، أولياء الأمور، الإعداد الأكاديمي، المقررات.
   لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
-- الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة التاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم ل�� ينشئ دورًا أو دعوة.
+- الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة التاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
 - التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF عربي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) عبر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
 - اختبار المتصفح (بيانات معزولة): 19/20 للطلاب (36 صفًا: 32 ناجح/4 مرفوض بأسباب، إعادة الاستيراد = 0 صالح، ترقيم، بحث، فلتر الشعبة، مسح، XLSX مفلتر ومفتوح، تقرير PDF، الهاتف)، والمعلمون (تكرار البريد بلا حساسية حالة، قسم غير موجود، تقرير PDF مقروء). البند الفاشل كان صيغة Excel حقيقية في ملف الاختبار (تُقرأ قيمتها)؛ حماية النص المكتوب مختبرة بوحدة.
 - اختبارات وحدة: 19/19 (import-export.test.ts).
@@ -654,7 +654,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Owner: /app/evaluation and /app/visits are now their own owner section «نظام التقييم الشامل» — the side menu shows only the evaluation sub-menu (no academic/teachers/other school pages). Principal/owner/granted platform: sub-sections (الملخص، تقييمات أولياء الأمور، الزيارات الصفية، التقييم الشهري، النماذج والإعدادات) moved from in-page tabs to a side sub-menu; the separate «الزيارات الصفية» top entry is folded into it; «النماذج» shows for a principal only with evaluation.forms (ev_me) — page/RPCs still re-check.
 - Teacher evaluation file: process diagram (guardians → class visit → principal approval → improvement plan, with live counts), score rings (guardian latest-version average, last approved visit), visit-axis bars, visit trend chart, guardian per-question bars. Sources stay separate (no combined score).
 - Staff (monthly) file: process diagram (role form → principal rating → approval → reasoned correction), month score ring, 12-month trend (new read-only RPC ev_m_person, same read rule as ev_m_staff), per-item bars.
-- Monthly list: new «الدرجة والنسبة» column (weighted avg /5 and ٪ = avg×20, from ev_m_staff via _ev_score on the stored form snapshot); drafts shown faded with «مسودة».
+- Monthly list: new «الدرج�� والنسبة» column (weighted avg /5 and ٪ = avg×20, from ev_m_staff via _ev_score on the stored form snapshot); drafts shown faded with «مسودة».
 - Evidence: scripts/evaluation-journey.py 26/26 (8 new: teacher-file chart, 4.00/5 · 80٪ in the row, staff-file chart+trend, principal sub-menu, tab bar removed, 390px phone menu + no overflow, owner menu shows only evaluation); evaluation-e2e 26/26 rerun; vitest roles+stars 24/24 (new owner-evaluation-section test); fixtures torn down; existing records untouched.
 - Still open: monthly-cycle start/overdue reminders (daily job), forms-delegation node in the permission tree UI.
 
@@ -1098,7 +1098,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Database privileges: exam_papers has no authenticated direct privileges; exam_get uses can_read_homework and removes correct/answer for non-teachers. edu/exam public endpoints are invoker wrappers over scoped private implementations. New linter warnings closed; 1167 prior findings untouched.
 - Automated checks cover navigation/roles, goal progress, scoring, roster binding and synthetic image marks. Browser access check returned /auth without runtime errors; authenticated save/readback and real phone camera accuracy remain unverified (external unmanaged Supabase session unavailable). No real accounts/messages, production/VPS, secret edits or publishing.
 
-- 2026-11-16 prompt-392: edu_* and exam_papers direct writes and anon reads revoked (all writes via edu_*/exam RPCs); subject labels renamed to «المقررات» across screens (library «مادة» = learning material kept); vitest 365 passed. Not verified with a signed-in account: plan/ack journeys, role permissions in browser, phone-camera grading.
+- 2026-11-16 prompt-392: edu_* and exam_papers direct writes and anon reads revoked (all writes via edu_*/exam RPCs); subject labels renamed to «المقررات�� across screens (library «مادة» = learning material kept); vitest 365 passed. Not verified with a signed-in account: plan/ack journeys, role permissions in browser, phone-camera grading.
 
 - 2026-11-16 prompt-393: owner full bt_homework (homework+tests) via _perm_base owner shortcut; edu_records gained priority/due_date/area/actions/level/rating with server option lists (private.edu_options), filtered edu_find + edu_stats (RLS-scoped via _edu_read); education desks now have dashboard/filters/records table/export/print; attendance renamed «الحضور والمواظبة»; owner menu: central dashboard, school dashboard, schools first; visits tabs redesigned. vitest passed; signed-in browser journeys not verified.
 
@@ -1116,7 +1116,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-16 رعاية الموهوبين م2 (ملف الطالب والخطط): scripts/gifted-e2e.ts 48/48، gifted-model 12/12. الواجهة غير مجرَّبة بالمتصفح.
 - 2026-11-16 رعاية الموهوبين م3 (البرامج والمشاركات): scripts/gifted-e2e.ts 74/74، gifted-model 16/16. الواجهة غير مجرَّبة بالمتصفح.
 - 2026-11-16 رعاية الموهوبين م4 (الأعمال والإنجازات والشواهد): scripts/gifted-e2e.ts 96/96، gifted-model 17/17. الواجهة والكاميرا غير مجرَّبتين.
-- 2026-11-16 رعاية ا��موهوبين المرحلة 5: عرض الطالب/ولي الأمر (gt_family)، مشاركات الأسرة بمراجعة المنسق، لوحة عمل بمؤشرات جديدة، تقارير بتعريفات وتصدير PDF/Excel/طباعة مسجّل. أدلة: gifted-e2e 125/125، gifted-model 26/26، gifted-family-journey 40/40 (سطح مكتب + جوال).
+- 2026-11-16 رعاية الموهوبين المرحلة 5: عرض الطالب/ولي الأمر (gt_family)، مشاركات الأسرة بمراجعة المنسق، لوحة عمل بمؤشرات جديدة، تقارير بتعريفات وتصدير PDF/Excel/طباعة مسجّل. أدلة: gifted-e2e 125/125، gifted-model 26/26، gifted-family-journey 40/40 (سطح مكتب + جوال).
 - 2026-11-16 الإشراف التربوي المرحلة 2 (الأساس المشترك): ترحيلتان جديدتان (sv_assignments، sv_delegations، sv_forms، sv_records، sv_record_versions، sv_events + 17 تعريفًا منشورًا إ1). scripts/supervision-e2e.ts 80/80، src/test/supervision-model.test.ts 11/11، scripts/supervision-journey.py 21/21 (مشرف، معلم على الجوال 390px، مدير، مالك، مدير فرع آخر). المرفقات غير ضمن هذه المرحلة. VPS لم يُلمس.
 
 ## Supervision stage 2 closure (2026-11-16)
@@ -1374,7 +1374,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - لا إسقاط صامت: au_skips تسجل التعارض بالأولوية، والتأجيل بالحد اليومي، والإلغاء الموثق. أضيف كتالوج الوظائف القائمة au_job_catalog وعرض الأحداث المغلقة حسب القسم. العامل يعود خاملًا فورًا.
 - automation-phase4b-e2e 67/67، automation-phase4-e2e 105/105، automation-registry-e2e 40/40، automation-e2e 30/30، admin-e2e 51/51. rikaz-automation: 57 تشغيلًا، 0 فشل، متوسط 40 ms. القواعد المفعّلة: 0.
 
-## م��كز الأتمتة — المرحلة الخامسة (2026-11-26، قاعدة الاختبار فقط)
+## مركز الأتمتة — المرحلة الخامسة (2026-11-26، قاعدة الاختبار فقط)
 - مصمم مرئي (React Flow) يحوّل الرسم إلى تعريف المحرك نفسه ويعيد رسم المسودات المحفوظة؛ الخادم يبقى المتحقق الوحيد. حفظ مسودة + المخطط، محاكاة بلا كتابة، إصدارات واستعادة، الاعتماد مستقل عن التفعيل، نسخ وأرشفة (السجلات محفوظة).
 - مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمليات بترقيم على الخادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
 - أمن: الأوامر الجديدة للمالك فقط (_au_owner) ومرفوضة للمدير ولمالك مجموعة أخرى وللزائر؛ سُحبت أي صلاحية مباشرة على au_trace وtest_pool_claims؛ لا تنبيهات أمنية جديدة من الترحيل.
@@ -1547,7 +1547,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الفحص الكامل كشف ثلاثة إخفاقات في تقويم مستندات HR: أسماء الأشهر والأيام والتلميحات أعادت مفاتيح القاموس بدل ترجمتها. صُححت مواضع العرض فقط، وأضيف تحقق الإنجليزية مع إبقاء فحوص العربية؛ لا تغيير لتحويل التاريخ أو التحقق أو الحفظ.
 
 ## 2026-12-02 — نماذج العهد والمشتريات، تفاصيل الرصيد السابق، رسوم كل ابن (بيئة الاختبار فقط)
-- النماذج: العهدة والتعزيز وكشف تسجيل المشتريات وفاتورة العهدة والمورد وطلب الصرف وطلبات العهدة أُعيد تنظيمها في مجموعات معنونة مع نجمة للمطلوب وخطأ بجوار الحقل وحفظ القيم؛ التعزيز يعرض الرصيد قبل/بعد، والرقم الضريبي بجوار المورد، وإجمالي طلب الصرف يتبع الإضافة والتعديل والحذف. إجراءات الحفظ والاعتماد والصلاحيات لم تتغير (نفس RPC).
+- النماذج: العهدة والتعزيز وكشف تسجيل المشتريات وفاتورة العهدة والمورد وطلب الصرف وطلبات العهدة أُعيد تنظيمها في مجموعات معنونة مع نجمة للمطلوب وخ��أ بجوار الحقل وحفظ القيم؛ التعزيز يعرض الرصيد قبل/بعد، والرقم الضريبي بجوار المورد، وإجمالي طلب الصرف يتبع الإضافة والتعديل والحذف. إجراءات الحفظ والاعتماد والصلاحيات لم تتغير (نفس RPC).
 - الرصيد السابق: ترحيل إضافي للقراءة فقط (sf_previous_detail, sf_family_previous, مساعد داخلي _sf_prev_rows لدور الخدمة). البطاقة الإجمالية ومبلغ صف الطالب يفتحان لوحة جانبية من اليمين؛ مجموع البنود يطابق الرقم المضغوط.
 - ولي الأمر: صفحة «الحسابات المالية» مع قائمة الأبناء في القائمة الجانبية؛ الرسوم غير المهيّأة تظهر «غير مهيّأة» مع بقاء الرصيد السابق.
 - الأدلة الفعلية: خادم قبل السداد 14/14 وبعد سداد 400 ريال 16/16 (1,500 → 1,100؛ الابن الأول 1,000 → 600؛ أخوه 500؛ المحاسبة 2,500 → 2,100)، عزل ولي أمر آخر مرفوض. متصفح: قبل 13/13، بعد 14/14، النماذج 14/14 على الكمبيوتر وبعرض 390 (تشمل حفظ مورد، حفظ واعتماد عهدة 2,500، تنفيذ تعزيز 770 → 1,270، تعديل نوع العهدة). اختبارات الوحدة المرتبطة ناجحة. لم يُنشر شيء ولم يُمس الإنتاج؛ أُزيلت بيانات التجربة بعد الاختبار.

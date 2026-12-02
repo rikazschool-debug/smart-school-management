@@ -22,7 +22,7 @@ async function user(tag: string) {
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   tr.addUser(s.data.user!.id); return { c, id: s.data.user!.id };
 }
-const meta = (id: number, f: Record<string, string>) => ({ [id]: { reg_student_name: f.s ?? "", reg_parent_name: "ولي تجريبي", reg_phone: f.p ?? "", reg_grade: f.g ?? "الابتدائي", reg_school: f.sc ?? "", reg_email: "", reg_notes: "اختبار", reg_date: "2026-11-04 10:00:00", reg_ip: "1.2.3.4", _rikaz_status: "pending", _rikaz_attempts: 0 } });
+const meta = (id: number, f: Record<string, string>) => ({ [id]: { reg_student_name: f.s ?? "", reg_parent_name: "ولي تجريبي", reg_phone: f.p ?? "", reg_grade: f.g ?? "الابتدائي", reg_school: f.sc ?? "", reg_email: "", reg_notes: "اخ��بار", reg_date: "2026-11-04 10:00:00", reg_ip: "1.2.3.4", _rikaz_status: "pending", _rikaz_attempts: 0 } });
 function php(cfg: unknown) {
   const p = Bun.spawnSync([PHP, "scripts/wp/harness.php", JSON.stringify(cfg)]);
   const out = p.stdout.toString(); try { return JSON.parse(out); } catch { console.log("php:", out, p.stderr.toString()); return {}; }
