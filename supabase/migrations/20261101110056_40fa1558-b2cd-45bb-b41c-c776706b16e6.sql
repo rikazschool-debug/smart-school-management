@@ -462,7 +462,7 @@ declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_gate(r.school_id) then raise exception 'التسليم للأمن والاستقبال أو الإدارة'; end if;
-  if r.status='handed_over' then raise exception 'تم التسليم مسب��ًا'; end if;
+  if r.status='handed_over' then raise exception 'تم التسليم مسبقًا'; end if;
   if r.status='cancelled' then raise exception 'الطلب ملغى'; end if;
   if r.status <> 'ready' then raise exception 'الطالب غير جاهز بعد'; end if;
   update pickup_requests set status='handed_over', handed_at=now(), handed_by=auth.uid(), updated_at=now() where id=_id;

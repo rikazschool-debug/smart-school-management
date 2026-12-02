@@ -64,7 +64,7 @@
 ### 1.4 الأحداث الناتجة عن الإنشاء والتعديل والاعتماد
 
 **سجلات أحداث لكل قسم (append-only)** — مصدر جاهز لمحرك الأحداث دون تعديل الأقسام:
-`adm_events` (نماذج/طلبات/تكليفات/مناوبات/اجتماعات)، `attendance_events`, `lesson_attendance_events`, `homework_events`, `gradebook_events`, `mt_events`, `mt_bus_events`, `pc_log`, `sf_events`, `hr_events`, `support_events`, `sv_events`, `edu_events`, `edu_program_events`, `gt_events`, `gv_events`, `cv_events`, `ev_log`, `ad_events`, `evt_log`, `health_log`, `perm_log`, `access_audit`, `comm_audit`, `org_section_log`, `wa_webhook_events`.
+`adm_events` (نماذج/طلبات/تكليفات/مناوبات/اجتماع��ت)، `attendance_events`, `lesson_attendance_events`, `homework_events`, `gradebook_events`, `mt_events`, `mt_bus_events`, `pc_log`, `sf_events`, `hr_events`, `support_events`, `sv_events`, `edu_events`, `edu_program_events`, `gt_events`, `gv_events`, `cv_events`, `ev_log`, `ad_events`, `evt_log`, `health_log`, `perm_log`, `access_audit`, `comm_audit`, `org_section_log`, `wa_webhook_events`.
 
 **Triggers تفاعلية قائمة على الأحداث** (`pg_trigger`):
 - `_api_emit_trg` على: `students`, `attendance_days`, `ad_applications`, `bc_notices`, `sf_collections`, `sf_transport` → `api_deliveries`.
@@ -346,7 +346,7 @@
 - migrations إضافية فقط على قاعدة الاختبار، ثم نسخة احتياطية موثقة وموافقة قبل الإنتاج.
 
 **نقاط عدم يقين**
-- لم يُتحقق ��ن أن واجهة التكليفات لا ترسل تنبيه تأخر للمُسنِد بطريقة أخرى غير `notifications` (مثل شارة حمراء فقط).
+- لم يُتحقق من أن واجهة التكليفات لا ترسل تنبيه تأخر للمُسنِد بطريقة أخرى غير `notifications` (مثل شارة حمراء فقط).
 - `sections` (185 صفًا) ودليل الصلاحيات (58 قسمًا بمنح) ودليل التغطية (101) مصادر متقاربة غير متطابقة؛ يحتاج دليل الأحداث ربطًا بالمصدر الصحيح (`perm_catalog`) عند البناء.
 - إرسال واتساب الآلي غير مجدول حاليًا؛ أي أتمتة خارجية مستقبلية تمر عبر `message-worker` وقيوده، وليس عبر هذا المحرك.
 

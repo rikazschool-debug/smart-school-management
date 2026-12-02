@@ -541,7 +541,7 @@ begin
   select * into c from pc_custodies where id=r.custody_id for update;
   select * into e from pc_expenses where id=r.expense_id;
   if not (_pc_ok(r.org_id, me, 'disburse', c.school_id, null, null) or _pc_ok(r.org_id, me, 'approve', c.school_id, null, null)) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if me in (r.created_by, c.holder_id) then raise exception 'لا تؤكد استردادًا قدّمته أو يخص عهدتك'; end if;
+  if me in (r.created_by, c.holder_id) then raise exception 'ل�� تؤكد استردادًا قدّمته أو يخص عهدتك'; end if;
   if r.status <> 'pending' then raise exception 'تم البت فيه مسبقًا'; end if;
   if _collect then
     select id into f from files where source_type='pc' and category='refund' and source_id=_id order by created_at desc limit 1;

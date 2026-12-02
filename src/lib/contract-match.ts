@@ -1,4 +1,4 @@
-// Header detection for the «مدارس» student-accounts export (contract matching).
+// Header detection for the ��مدارس» student-accounts export (contract matching).
 export const CT_KEYS = ["nid", "status", "type", "year"] as const;
 export type CtKey = (typeof CT_KEYS)[number];
 

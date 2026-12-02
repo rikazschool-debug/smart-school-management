@@ -48,7 +48,7 @@ function syncHardcodedDir(rtl: boolean): void {
   dirObserver.observe(document.body ?? document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["dir"] });
 }
 
-/** يحفظ التف��يل ويغيّر اللغة فورًا. */
+/** يحفظ التفضيل ويغيّر اللغة فورًا. */
 export function setLanguage(l: Lang): void {
   try { localStorage.setItem(KEY, l); } catch { /* يبقى في الذاكرة لهذه الجلسة */ }
   setLangMemory(l);

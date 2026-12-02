@@ -6,7 +6,7 @@ import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { FeeSetup } from "./fee-setup";
 
-/** Central «الرسوم والخصومات» (owner): pick the school once, then the year and section inside FeeSetup. */
+/** Central «الر��وم والخصومات» (owner): pick the school once, then the year and section inside FeeSetup. */
 export function FeeCentral({ org, initialSchool = "", initialYear = "", section = "tuition" }: { org: string; initialSchool?: string; initialYear?: string; section?: string }) {
   const [school, setSchool] = useState(initialSchool);
   const schools = useQuery({ queryKey: ["ys-schools", org], queryFn: async () => { const { data, error } = await db.from("schools").select("id,name,kind").eq("org_id", org).order("name"); if (error) throw error; return (data as Row[]).filter((s) => s["kind"] !== "branch"); } });

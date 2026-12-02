@@ -353,7 +353,7 @@ begin
     if length(v_purpose) < 5 then raise exception 'اشرح سبب العجز أو الزيادة'; end if;
   elsif k = 'transfer' then
     if c.status <> 'disbursed' then raise exception 'النقل لعهدة مصروفة مفتوحة فقط'; end if;
-    if v_to is null or v_to = c.holder_id or not _perm_staff(_org, v_to) then raise exception 'اختر مستلمًا جديدًا ��ن موظفي المؤسسة'; end if;
+    if v_to is null or v_to = c.holder_id or not _perm_staff(_org, v_to) then raise exception 'اختر مستلمًا جديدًا من موظفي المؤسسة'; end if;
     v_amount := null;
   end if;
   if _id is null then

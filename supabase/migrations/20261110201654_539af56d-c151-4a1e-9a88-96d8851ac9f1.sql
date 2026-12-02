@@ -203,7 +203,7 @@ begin
     update health_meds set name=left(trim(_p->>'name'),200), dose=nullif(left(_p->>'dose',120),''), times=tm, at_school=coalesce((_p->>'at_school')::boolean,false),
       start_date=nullif(_p->>'start_date','')::date, end_date=nullif(_p->>'end_date','')::date, instructions=nullif(left(_p->>'instructions',1000),''), updated_at=now()
      where id=i and student_id=_student and active and (ed='staff' or source='guardian');
-    if not found then raise exception 'لا يمكنك تع��يل هذا السجل'; end if;
+    if not found then raise exception 'لا يمكنك تعديل هذا السجل'; end if;
   end if;
   perform _health_log(s,_student,'med_save',jsonb_build_object('id',i,'by',ed,'p',_p));
   if ed='guardian' then perform _health_notify_staff(_student,'الأدوية'); end if;

@@ -312,7 +312,7 @@ create or replace function public.ev_form_save(_org uuid, _kind text, _role text
 declare _id uuid; _v int; i jsonb; codes text[] := '{}';
 begin
   if not _ev_forms_admin(_org) then raise exception 'إدارة النماذج للمالك أو المفوّض فقط'; end if;
-  if _kind not in ('guardian','monthly') then raise exception 'نوع غير صالح'; end if;
+  if _kind not in ('guardian','monthly') then raise exception 'نوع غير ص��لح'; end if;
   if _kind='guardian' then _role := ''; elsif _role not in ('vice','supervisor','admin','teacher') then raise exception 'دور غير صالح'; end if;
   if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان والبنود مطلوبة'; end if;
   for i in select * from jsonb_array_elements(_items) loop

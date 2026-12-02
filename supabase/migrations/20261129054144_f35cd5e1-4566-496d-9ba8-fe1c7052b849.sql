@@ -85,7 +85,7 @@ insert into public.au_templates(org_id,code,name,description,goal,category,secti
 (null,'evt.course_upcoming','تذكير بدورة قريبة','يذكّر منظم الدورة قبل موعدها بالمدة المحددة.','الاستعداد المبكر للدورات','الأنشطة والفعاليات','evt_courses','evt.course.upcoming','low',
  '{"schedule": {"type": "daily", "at": "07:00", "quiet": false}, "when": {"var": "days_left", "op": "lte", "value": "$p:days"}, "steps": [{"type": "reminder", "title": "دورة بعد {{days_left}} يوم", "body": "عدد المسجلين: {{registered}}", "recipients": ["organizer"]}]}'::jsonb,
  '[{"key": "days", "label": "التذكير قبل الموعد", "type": "days_n", "default": 3, "min": 1, "max": 60, "unit": "يوم"}]'::jsonb,'active',1),
-(null,'api.key_expiring','تنب��ه قرب انتهاء مفتاح تكامل','ينبه مدير النظام قبل انتهاء صلاحية مفتاح API بالمدة المحددة.','عدم توقف التكاملات فجأة','التكاملات','_owner_integrations','api.key.expiring','low',
+(null,'api.key_expiring','تنبيه قرب انتهاء مفتاح تكامل','ينبه مدير النظام قبل انتهاء صلاحية مفتاح API بالمدة المحددة.','عدم توقف التكاملات فجأة','التكاملات','_owner_integrations','api.key.expiring','low',
  '{"schedule": {"type": "daily", "at": "07:00", "quiet": false}, "when": {"var": "days_left", "op": "lte", "value": "$p:days"}, "steps": [{"type": "notify", "title": "مفتاح تكامل ينتهي بعد {{days_left}} يوم", "recipients": ["owner"]}]}'::jsonb,
  '[{"key": "days", "label": "التنبيه قبل الانتهاء", "type": "days_n", "default": 14, "min": 1, "max": 90, "unit": "يوم"}]'::jsonb,'active',1),
 (null,'api.webhook_failures','تنبيه تكرار فشل Webhook','ينبه مدير النظام عند تكرار فشل إرسال Webhook خلال 24 ساعة.','اكتشاف أعطال التكامل مبكرًا','التكاملات','_owner_integrations','api.webhook.failed','low',
