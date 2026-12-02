@@ -132,7 +132,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | See draft roster | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
 | See own published duties, acknowledge, document done/not done, request excuse/change | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
 | Decide excuse/change requests | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
-| Organize meeting (create/edit/send/cancel/confirm minutes/add decisions) | ✔ (own school only) | ✘ (since 2026-11-03) | ✘ (since 2026-11-03) | �� | ✔ one branch or several branches of own org (host branch + room) | ✘ |
+| Organize meeting (create/edit/send/cancel/confirm minutes/add decisions) | ✔ (own school only) | ✘ (since 2026-11-03) | ✘ (since 2026-11-03) | ✘ | ✔ one branch or several branches of own org (host branch + room) | ✘ |
 | Invitees allowed | active staff of own school | same | same | — | active staff of any branch in own org | never invited |
 | Draft minutes | organizer or assigned writer | | | writer if assigned | ✘ | ✘ |
 | Read normal meeting | ✔ | ✔ | own department | invited | ✘ | ✘ |
@@ -463,7 +463,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - ولي الأمر/الطالب: سجلات الابن/الطالب نفسه فقط.
 
 ## الدعم — ساعات العمل والإجازات
-- إضافة/حذف الساعات الخاصة والإجازات: مالك المؤسسة أو من يملك ��لاحية إعدادات الدعم.
+- إضافة/حذف الساعات الخاصة والإجازات: مالك المؤسسة أو من يملك صلاحية إعدادات الدعم.
 - إيقاف المهلة (طلب معلومات): معالج التذكرة، بسبب إلزامي يراه مقدم الطلب.
 - مجموعات الشعب: الطالب وولي الأمر يريان رسائل نظرائهم باسم «طالب»/«ولي أمر» فقط ولا يريان قائمتهم؛ المعلم المكلف والمدير والكادر المخول في المدرسة يرون الهوية الحقيقية (B6).
 
@@ -576,7 +576,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - واتساب — تحويل المحادثة: «تحويل داخل الفرع» (wa_inbox.transfer_branch) و«تحويل بين الفروع» (wa_inbox.transfer_org) يمنحهما مالك المجموعة؛ المالك يحوّل لأي فرع.
 - واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
 
-## Nov 11 2026 — شجرة منطقة العمل والتس��ين (prompt-332)
+## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
 - «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
 - تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
 - الوسوم تحت «الوسوم وبطاقات الأشخاص والملاحظات»: عرض البطاقة people.view، تعيين/إزالة الوسوم people.tags_assign، إدارة القاموس people.tags_manage (المجموعة فقط). لا تعديل ملفات أو إنشاء حسابات بسبب تفويض الوسوم.
@@ -628,7 +628,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - Private direct chats remain member-only (not opened by this change).
 - Owner menu now includes duties, pickup, gate station, health and results.
 
-- منشئ التقارير (reports): مالك المجموعة، المدير، الوكيل، شؤون الطلاب — قراءة فقط عبر RLS؛ لا يمنح أي صلاحية بيانات جديدة.
+- ��نشئ التقارير (reports): مالك المجموعة، المدير، الوكيل، شؤون الطلاب — قراءة فقط عبر RLS؛ لا يمنح أي صلاحية بيانات جديدة.
 - تقارير الأقسام المحمية (القبول، الصيانة، المشتريات، الدعم، الإدارة، الزيارات الصفية) تُقرأ عبر دوال القوائم الخاصة بكل قسم بنفس صلاحياتها؛ لا وصول إضافي.
 
 ## Educational care and examinations — prompt-391
@@ -674,7 +674,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | إسناد مشرف (فرع واحد، معلمون/مقررات/تخصصات، مدة) | — | — | قراءة فرعه | ينشئ ويعدّل وينهي في فرعه | — | الكل |
 | منح/إلغاء التفويضات | — | — | — | — | — | فقط |
 | إنشاء سجل | داخل إسناد ساري ولمعلميه | نماذج المعلم لنفسه | نماذج المدير | — | — | قراءة |
-| تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاح��ه | صاحبه أو المستلَم | — | — | — |
+| تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
 | إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
@@ -892,7 +892,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 2026-12-01 (remix compile repair): repaired the case referrals tab's corrupted comparison only; existing counselor access and server authorization are unchanged. Mobile hook verification required no code change.
 
 ### 2026-12-02 — مراجعة الإصدار
-- استعادة الترميز وعميل البيئة لا تمنح أذونات جديدة؛ اعتماد العميل العام يبقى خاضعًا لـRLS، وجلسة المستخدم تبقى منفصلة عن اعتماد الخدمة. لا نسخ ب��انات أو أسرار بين السحابة وVPS.
+- استعادة الترميز وعميل البيئة لا تمنح أذونات جديدة؛ اعتماد العميل العام يبقى خاضعًا لـRLS، وجلسة المستخدم تبقى منفصلة عن اعتماد الخدمة. لا نسخ بيانات أو أسرار بين السحابة وVPS.
 - منح العام المغلق الجديدة لكل مستخدم مسمى (عرض/تعديل)؛ إلغاء المنح المبنية على الدور مدقق، ويشترط فحص عددها وحفظها قبل أي تطبيق. حفظ العقارات للمالك فقط والقراءة عبر maint_school.view؛ الفحص الداخلي للخدمات لحساب الخدمة، والواجهة للمالك فقط. اختبار الاستعادة مع الشبكة مغلقة وcron معطل؛ لا تغيير لدور Push أو MCP أو خدمات التكامل القائمة.
 
 - تقويم مستندات HR: ترجمة أسماء الأشهر والأيام والتلميحات فقط؛ صلاحيات المستندات ومصدر التواريخ والتحقق unchanged.

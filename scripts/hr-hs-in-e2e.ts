@@ -37,7 +37,7 @@ try {
   for (const a of ["view", "manage"]) await g(hs, "hr_housing", a);
   for (const a of ["view", "manage", "sensitive"]) await g(ins, "hr_insurance", a, "org");
   for (const a of ["view", "manage"]) await g(insB, "hr_insurance", a);
-  const mk = async (u: any, n: string, s: string) => { const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: s, user_id: u.id, job_title: "معل��ة", hire_date: "2024-09-01" } })).data as string; await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id; };
+  const mk = async (u: any, n: string, s: string) => { const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: s, user_id: u.id, job_title: "معلمة", hire_date: "2024-09-01" } })).data as string; await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id; };
   const E1 = await mk(e1, "موظفة أولى", A), E2 = await mk(e2, "موظفة ثانية", A), E3 = await mk(e3, "موظفة الفرع ب", B);
 
   // ---- extension switch

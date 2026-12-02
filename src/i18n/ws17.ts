@@ -489,7 +489,7 @@ const ar: Dict = {
   "hr.doc.acceptPrompt": "قبول النسخة {n}؟ ملاحظة اختيارية",
   "hr.doc.acceptVersion": "قبول النسخة {n}",
   "hr.doc.alertDays": "تنبيه قبل {days} يومًا",
-  "hr.doc.alertDaysLbl": "أيام التنبيه قبل الانتهاء (اختياري، مفصولة بفاصلة)",
+  "hr.doc.alertDaysLbl": "أيام التنبيه قبل الانتهاء (اختياري، مفصولة بفاصل��)",
   "hr.doc.allDates": "كل التواريخ",
   "hr.doc.allSchools": "كل المدارس",
   "hr.doc.allStatuses": "كل الحالات",

@@ -190,7 +190,7 @@ AS $function$
 declare t wa_transfers; c wa_conversations;
 begin
   select * into t from wa_transfers where id=_id;
-  if not found then raise exception 'غي�� مصرح'; end if;
+  if not found then raise exception 'غير مصرح'; end if;
   select * into c from wa_conversations where id=t.conversation_id;
   if t.actor <> auth.uid() and _wa_access(c) is null then raise exception 'غير مصرح'; end if;
   return jsonb_build_object('id', t.id, 'status', t.status, 'error', t.error, 'actor', t.actor = auth.uid(), 'access', _wa_access(c));

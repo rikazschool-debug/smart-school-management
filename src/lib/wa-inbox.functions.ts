@@ -464,7 +464,7 @@ export const waTemplates = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
   .inputValidator((d: { conv: string }) => { if (!UUID.test(d.conv)) throw new Error("bad"); return d; })
   .handler(async ({ data, context }) => {
-    if (!(await caps(context.supabase, data.conv)).template) throw new Error("لا تملك صلاحية «إرسال ق��الب واتساب» لهذه المحادثة");
+    if (!(await caps(context.supabase, data.conv)).template) throw new Error("لا تملك صلاحية «إرسال قوالب واتساب» لهذه المحادثة");
     try { return { ok: true as const, templates: await liveTemplates() }; }
     catch (e) { return { ok: false as const, templates: [] as WaTpl[], error: e instanceof Error ? e.message.slice(0, 160) : "WATI" }; }
   });

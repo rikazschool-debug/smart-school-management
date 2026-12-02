@@ -42,7 +42,7 @@ try {
 
   const tNo = await hr.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "x" } }); check("types need settings permission", !!tNo.error, tNo);
   const T1 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "الهوية الوطنية", needs_number: true, needs_expiry: true, employee_upload: true, required_all: true, alert_days: [30] } })).data;
-  const T2 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "تقرير ��بي", confidential: true, employee_upload: true } })).data;
+  const T2 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "تقرير طبي", confidential: true, employee_upload: true } })).data;
   check("owner defines types", !!T1 && !!T2, null);
   const miss = (await hr.c.rpc("hr_doc_list", { _org: org, _f: { status: "missing" } })).data;
   check("missing required documents listed per employee", miss?.filter((r: any) => r.type_id === T1).length === 2, miss);
@@ -64,7 +64,7 @@ try {
   const selfRev = await emp.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("employee cannot accept own document", !!selfRev.error, selfRev.error);
   const vRev = await view.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("view-only cannot review", has(vRev, "غير مصرح"), vRev.error);
   const rj0 = await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "reject" }); check("reject needs reason", has(rj0, "سبب"), rj0.error);
-  await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "reject", _reason: "الصورة غير واضحة" });
+  await rev.c.rpc("hr_doc_review", { _version: V1, _decision: "reject", _reason: "الصورة غير واضح��" });
   const my1 = (await emp.c.rpc("hr_my_documents", { _org: org })).data;
   const mine = my1.documents.find((x: any) => x.id === D);
   check("employee sees rejection reason", mine?.status === "rejected" && mine?.latest?.review_reason === "الصورة غير واضحة", mine);

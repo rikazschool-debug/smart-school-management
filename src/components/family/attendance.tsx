@@ -19,7 +19,7 @@ const ICON: Record<string, { icon: LucideIcon; cls: string }> = {
   in_school_absent: { icon: DoorOpen, cls: "bg-destructive/10 text-destructive" },
   pending_review: { icon: HelpCircle, cls: "bg-muted text-muted-foreground" },
 };
-const WEEK = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const WEEK = ["ا��أحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 type Range = { today: string; rows: AttRow[] };
 

@@ -5,7 +5,7 @@ import { lazyList } from "@/i18n/ws25";
 
 export const STAR_LABELS = lazyList(["ws25.manual.st1", "ws25.manual.st2", "ws25.manual.st3", "ws25.manual.st4", "ws25.manual.st5"]);
 
-/** Accessible 1–5 star picker + optional «لا أستطيع التق��يم»/«غير منطبق». Toward the end of the line = more stars (ArrowLeft in RTL, ArrowRight in LTR). */
+/** Accessible 1–5 star picker + optional «لا أستطيع التقييم»/«غير منطبق». Toward the end of the line = more stars (ArrowLeft in RTL, ArrowRight in LTR). */
 export function StarPicker({ value, onChange, label, naLabel }: { value: number | "na" | undefined; onChange: (v: number | "na" | undefined) => void; label: string; naLabel?: string | undefined }) { const t = useT();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const cur = typeof value === "number" ? value : 0;

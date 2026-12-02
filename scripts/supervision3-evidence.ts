@@ -6,7 +6,7 @@ let n=0;const ck=(label:string,ok:boolean)=>{if(!ok)throw Error(label);console.l
 const f=await rpc('sup2','sv3_file_create',{_p:{visit_id:fx.visit,name:'synthetic-evidence.png',mime:'image/png',size:68,teacher_visible:false}});
 const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jUu0AAAAASUVORK5CYII=','base64');let up=await clients.sup2.storage.from('rikaz-files').upload(f.path,bytes,{contentType:'image/png'});if(up.error)throw up.error;ck('private evidence uploaded',true);
 for(const who of ['t1','t2','prb']){const r=await clients[who].storage.from('rikaz-files').createSignedUrl(f.path,30);ck(who+' internal file denied',!!r.error)}
-const a=(await rpc('owner','sv_asg_list',{_org:fx.org})).find((x:any)=>x.id===fx.assignment);await rpc('owner','sv_asg_end',{_id:fx.assignment,_rev:a.rev,_reason:'اختبار توقف الوصول لهذه الجولة فقط'});
+const a=(await rpc('owner','sv_asg_list',{_org:fx.org})).find((x:any)=>x.id===fx.assignment);await rpc('owner','sv_asg_end',{_id:fx.assignment,_rev:a.rev,_reason:'ا��تب��ر توقف الوصول لهذه الجولة فقط'});
 for(const [fn,p]of[['sv3_visit_get',{_id:fx.visit}],['sv_rec_get',{_id:fx.document}],['sv_rec_save',{_id:fx.document,_rev:1,_p:{data:{}}}]]){const r=await clients.sup2.rpc(fn,p);ck('ended assignment denies '+fn,!!r.error)}
 const sign=await clients.sup2.storage.from('rikaz-files').createSignedUrl(f.path,30);ck('expired uploader cannot sign file URL',!!sign.error);
 const pending=await rpc('t1','sv3_visit_get',{_id:fx.visit});ck('teacher keeps own recommendation after assignment ends',pending.recommendations.length>0);console.log('RESULT',n);
