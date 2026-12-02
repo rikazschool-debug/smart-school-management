@@ -479,7 +479,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
 update public.au_sections set status='pending', reason='التوعية الصحية التشغيلية فقط؛ الملفات والتشخيصات مستثناة' where key='health';
 update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار'
  where status='registered' and existing is not null;
-update public.au_events set note=coalesce(note||' — ','')||'بانتظار: '||case
+update public.au_events set note=coalesce(note||' — ','')||'بانتظ��ر: '||case
   when code like 'fin.%' then 'مصدر حدث معاملات معتمد من المالية'
   when code like 'hr.%' then 'قاعدة الموارد البشرية تحدد المستلم المسؤول'
   when code like 'gifted.%' then 'سرية الترشيح — يحتاج قرارًا'

@@ -521,7 +521,7 @@ export function CrudTable({
               <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary">{editing?.["id"] ? <Pencil className="size-4" /> : <Plus className="size-4" />}</span>
               <span>{editing?.["id"] ? tl("تعديل") : tl("إضافة")} {title}</span>
             </DialogTitle>
-            <DialogDescription className="pe-12 text-xs">{tl("أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة")} <span className="text-destructive">*</span> {tl("مطلوب��")}.</DialogDescription>
+            <DialogDescription className="pe-12 text-xs">{tl("أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة")} <span className="text-destructive">*</span> {tl("مطلوبة")}.</DialogDescription>
           </DialogHeader>
           {editing && person && editing["id"] && caps?.tags_assign && (
             <div className="space-y-1.5 rounded-lg border p-3">

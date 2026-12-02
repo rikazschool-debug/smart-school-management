@@ -276,7 +276,7 @@ begin
     update hr_rc_offers set status='approved', approved_by=auth.uid(), approved_at=now() where id=_offer;
   elsif _action in ('accept','decline') then
     if o.status <> 'approved' or not _hr_rc_ok(v.school_id,'manage') then raise exception 'يُسجَّل رد المرشح على عرض معتمد فقط'; end if;
-    if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب مرجع رد المرشح (توقيع/رسالة)'; end if;
+    if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب م��جع رد المرشح (توقيع/رسالة)'; end if;
     if _action='decline' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الاعتذار'; end if;
     update hr_rc_offers set status=case when _action='accept' then 'accepted' else 'declined' end, response_ref=btrim(_ref), responded_by=auth.uid(), responded_at=now(), response_reason=nullif(btrim(coalesce(_reason,'')),'') where id=_offer;
     update hr_rc_candidates set stage=case when _action='accept' then 'accepted' else 'rejected' end, stage_reason=case when _action='decline' then 'اعتذر عن العرض: '||btrim(_reason) end, rev=rev+1 where id=c.id;

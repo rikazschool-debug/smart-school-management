@@ -99,7 +99,7 @@ export function validateRows(kind: ImportKind, raw: Row[], existing: { ids: Set<
       if (d["section"]) { out.section_id = lookups.sections.get(String(d["section"]).replace(/\s*\/\s*/, "/")) ?? null; if (!out.section_id) e.push("الشعبة غير موجودة في السنة الحالية"); }
     } else if (d["department"]) {
       out.department_id = lookups.departments.get(d["department"]) ?? null;
-      if (!out.department_id) e.push("القسم غير موجود");
+      if (!out.department_id) e.push("القسم غي�� موجود");
     }
     return out;
   });

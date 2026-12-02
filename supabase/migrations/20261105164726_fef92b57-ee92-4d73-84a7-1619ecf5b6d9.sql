@@ -193,7 +193,7 @@ begin
   if r.status<>'reviewed' then raise exception 'النشر بعد المراجعة فقط'; end if;
   update hr_pf_reviews set status='published', publisher=auth.uid(), published_at=now(), published_total=r.total, published_scores=r.scores, published_comments=r.comments, final_total=r.total where id=_id;
   perform _hr_log(r.org_id,'pf_review',_id,'publish',null,jsonb_build_object('total',r.total),null);
-  if e.user_id is not null and e.self_access then perform _notify(e.user_id, r.school_id, 'hr', 'نُشرت نتيجة تقييم أدائك', 'يمكنك الاطلاع عليها والإقرار بها أو الاعتراض.', '/app/my-employment?tab=performance', 'hr-pf-pub:'||_id); end if;
+  if e.user_id is not null and e.self_access then perform _notify(e.user_id, r.school_id, 'hr', 'نُش��ت نتيجة تقييم أدائك', 'يمكنك الاطلاع عليها والإقرار بها أو الاعتراض.', '/app/my-employment?tab=performance', 'hr-pf-pub:'||_id); end if;
 end $$;
 
 create or replace function public.hr_pf_respond(_id uuid, _ack boolean, _text text) returns void language plpgsql security definer set search_path=public as $$

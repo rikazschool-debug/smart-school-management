@@ -578,7 +578,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 
 ## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
 - «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
-- تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
+- تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوق�� التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
 - الوسوم تحت «الوسوم وبطاقات الأشخاص والملاحظات»: عرض البطاقة people.view، تعيين/إزالة الوسوم people.tags_assign، إدارة القاموس people.tags_manage (المجموعة فقط). لا تعديل ملفات أو إنشاء حسابات بسبب تفويض الوسوم.
 - الإعداد الأكاديمي والمقررات/التكليفات والتكليفات/الطلبات والنتائج تظهر مع أقسامها الفرعية وقيد الدور الحالي. هذه عناصر توضيحية مقفلة، وليست منحًا جديدًا لإدارة الأكاديميات أو الجدول أو النماذج. عرض الجدول المنشور لكل المدرسة يبقى تفويض school_schedule.view المستقل.
 - لم تُعدل صلاحيات أي موظف فعلي تلقائيًا. تحقق: placement-perm-e2e 21/21، rls-e2e 94/94، رحلة مالك للشجرة ووكيل تجريبي للتسكين على الكمبيوتر والجوال.
@@ -658,7 +658,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | --- | --- | --- | --- | --- | --- |
 | الموجّه / من مُنح إدارة التوجيه / المالك | إنشاء وتعديل وتنفيذ وإلغاء وإعادة فتح | نعم | نعم (أعداد كاملة) | التشغيلي بصلاحية تصدير صريحة؛ الإحصائي والخطة نعم | نعم |
 | المدير / الوكيل | قراءة فقط | لا | نعم، والأعداد الأقل من 3 مخفية في المجال والنتيجة | الإحصائي والخطة (المدير) | لا |
-| ا��مع��م، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
+| المعلم، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
 
 ## التوجيه الطلابي — الروابط المباشرة (2026-11-16، المرحلة 5)
 | الدور | رابط حالة | رابط إحالة | رابط «رسائل المتابعة» |
@@ -677,7 +677,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
-| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
+| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أ��دّه |
 | بعد انتهاء الإسناد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
@@ -766,7 +766,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - prompt-507: تغيير لون خلفية الصفحات المدرسية في الوضع الفاتح فقط؛ الأدوار والصلاحيات بلا تغيير.
 
-- لوح�� المدرسة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض الاسم والفئة والحالة فقط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
+- لوحة المدرسة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض الاسم والفئة والحالة فقط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
 
 2026-11-24 release review: menu labels and navigation order do not grant database access. `seesStaffDirectory` stays limited to organization owner/principal, with explicit vice-principal and teacher denial assertions. The updated label test covers every existing role without widening any server permission.
 
@@ -781,7 +781,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - صورة الحوالة في سداد الرسوم: يرفقها من يملك صلاحية التحصيل (للتحويل البنكي فقط، حتى 3 ملفات)، ويطّلع عليها من يملك عرض المالية؛ ولي الأمر والمعلم لا يرونها.
 
 - المالية (عرض): الخصومات المطبقة/حسابات النقل/التسويات/التقارير/مؤشرات لوحة الفرع — من يملك student_finance.view فقط؛ ولي الأمر والمعلم مرفوضون.
-- تفاصيل الرصيد السابق (2026-12-02): sf_previous_detail — من يملك student_finance.view للمدرسة فقط (مدير النظام أو منح صريح)، مع سندات البند الأصلية؛ ولي الأمر والمعلم وغير المسجل مرفوضون. sf_family_previous — ولي الأمر لأبنائه المرتبطين (رابط موثّق + متابعة) فقط؛ طلب ابن أسرة أخرى يُرفض 42501. لا كتابة ولا تغيير أرصدة.
+- تفاصيل الرصيد السابق (2026-12-02): sf_previous_detail — م�� يملك student_finance.view للمدرسة فقط (مدير النظام أو منح صريح)، مع سندات البند الأصلية؛ ولي الأمر والمعلم وغير المسجل مرفوضون. sf_family_previous — ولي الأمر لأبنائه المرتبطين (رابط موثّق + متابعة) فقط؛ طلب ابن أسرة أخرى يُرفض 42501. لا كتابة ولا تغيير أرصدة.
 - «الحسابات المالية» لولي الأمر (/app/family-finance): عرض فقط لملخص الأسرة ورسوم كل ابن وسنداته؛ لا يظهر لغير دور ولي الأمر، والخادم يعيد التحقق من الارتباط في sf_family/sf_get/sf_student_receipts/sf_family_previous.
 
 2026-11-25 (prompt-543): Student financial detail layout only; sf_get/sf_siblings/receipt access and all server-returned action capabilities remain unchanged. No database changes.
@@ -894,7 +894,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 2026-12-01 (remix compile repair): repaired the case referrals tab's corrupted comparison only; existing counselor access and server authorization are unchanged. Mobile hook verification required no code change.
 
 ### 2026-12-02 — مراجعة الإصدار
-- استعادة الترميز وعميل البيئة لا تمنح أذونات جديدة؛ اعتماد العميل العام يبقى خاضعًا لـRLS، وجلسة المستخدم تبقى منفصلة عن اعتماد الخدمة. لا نسخ بيانات أو أسرار بين السحابة وVPS.
+- استعادة الترميز وعميل البيئة لا تمنح أذونات جديد��؛ اعتماد العميل العام يبقى خاضعًا لـRLS، وجلسة المستخدم تبقى منفصلة عن اعتماد الخدمة. لا نسخ بيانات أو أسرار بين السحابة وVPS.
 - منح العام المغلق الجديدة لكل مستخدم مسمى (عرض/تعديل)؛ إلغاء المنح المبنية على الدور مدقق، ويشترط فحص عددها وحفظها قبل أي تطبيق. حفظ العقارات للمالك فقط والقراءة عبر maint_school.view؛ الفحص الداخلي للخدمات لحساب الخدمة، والواجهة للمالك فقط. اختبار الاستعادة مع الشبكة مغلقة وcron معطل؛ لا تغيير لدور Push أو MCP أو خدمات التكامل القائمة.
 
 - تقويم مستندات HR: ترجمة أسماء الأشهر والأيام والتلميحات فقط؛ صلاحيات المستندات ومصدر التواريخ والتحقق unchanged.

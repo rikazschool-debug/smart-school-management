@@ -6,7 +6,7 @@ alter function private._sv_spec_ok(jsonb) set search_path = public;
 with src as (select
   '{"type":"official","issuer":"وزارة التعليم","title":"النموذج الإشرافي في ضوء تمكين المدرسة","version":"الإصدار الثاني 1446هـ","url":"https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf","checked_on":"2026-11-16","limits":"استُخدم اسم الاستمارة ومجالاتها من الوثيقة؛ حقولها التفصيلية داخلية مقترحة. لم يُتحقق من وجود إصدار أحدث."}'::jsonb off,
   '{"type":"internal","note":"نموذج داخلي مقترح — لا يستند إلى وثيقة رسمية متحقق منها"}'::jsonb intl),
-lv as (select '["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"]'::jsonb l),
+lv as (select '["يحتاج ��عمًا","في طور النمو","متمكن","ممارسة متقدمة"]'::jsonb l),
 d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (values
 ('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات الممارسات الإشرافية في الفرع','plan',true,
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"sections":[

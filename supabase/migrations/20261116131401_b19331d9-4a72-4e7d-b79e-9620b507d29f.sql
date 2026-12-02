@@ -126,7 +126,7 @@ END $$;
 CREATE OR REPLACE FUNCTION private.edu_guidance_report(_school uuid, _from date, _to date) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 BEGIN
   IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
-  IF _to<_from OR _to-_from>366 THEN RAISE EXCEPTION 'ن��اق التقرير لا يتجاوز سنة'; END IF;
+  IF _to<_from OR _to-_from>366 THEN RAISE EXCEPTION 'نطاق التقرير لا يتجاوز سنة'; END IF;
   RETURN jsonb_build_object('today',school_today(),
    'cases',coalesce((SELECT jsonb_agg(x ORDER BY x->>'ref_no') FROM (SELECT jsonb_build_object('id',r.id,'ref_no',r.ref_no,'person',st.full_name,'status',r.status,'category',r.category,'record_date',r.record_date,'due_date',r.due_date,
       'overdue',r.status<>'closed' AND r.due_date IS NOT NULL AND r.due_date<school_today(),

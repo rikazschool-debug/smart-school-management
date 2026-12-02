@@ -15,12 +15,12 @@
   }return book;
  }
  const cell=x=>'<bdi dir="'+(/^[0-9A-Za-z]/.test(String(x??''))?'ltr':'auto')+'">'+escape(x)+'</bdi>';
- function header(report,section){return '<div class="export-letterhead"><div><div class="export-brand-name">'+escape(report.brand)+'</div><div class="export-origin">مركز إدارة الحضور · تقري�� إداري</div></div><div class="export-wordmark">ركاز</div></div><h1 class="export-title">'+escape(section.title)+'</h1><div class="export-meta">تاريخ الاستخراج — الرياض: '+escape(date(report))+' · عدد السجلات: '+section.rows.length+'</div><div class="export-meta">'+escape(report.filters.join(' · '))+'</div><div class="export-meta">'+escape(report.date_basis)+'</div>';}
+ function header(report,section){return '<div class="export-letterhead"><div><div class="export-brand-name">'+escape(report.brand)+'</div><div class="export-origin">مركز إدارة الحضور · تقرير إداري</div></div><div class="export-wordmark">ركاز</div></div><h1 class="export-title">'+escape(section.title)+'</h1><div class="export-meta">تاريخ الاستخراج — الرياض: '+escape(date(report))+' · عدد السجلات: '+section.rows.length+'</div><div class="export-meta">'+escape(report.filters.join(' · '))+'</div><div class="export-meta">'+escape(report.date_basis)+'</div>';}
  function tableHead(section){return '<thead><tr>'+section.columns.map(c=>'<th scope="col">'+escape(c)+'</th>').join('')+'</tr></thead>';}
  const rowHTML=row=>'<tr>'+row.map(v=>'<td>'+cell(v)+'</td>').join('')+'</tr>';
  function pageHTML(report,section,rows,page,total){return header(report,section)+'<table>'+tableHead(section)+'<tbody>'+(rows.length?rows.map(rowHTML).join(''):'<tr><td colspan="'+section.columns.length+'" class="export-empty">لا توجد سجلات مطابقة للفلاتر المحددة</td></tr>')+'</tbody></table><div class="export-footer"><span>ركاز · تقرير إداري لا يعتمد حضورًا أو رواتب</span><span>صفحة '+page+' من '+total+'</span></div>';}
  async function pdf(report,progress){
-  const count=report.sections.reduce((n,s)=>n+s.rows.length,0);if(count>5000)throw Error('ملف PDF يتجاوز 5000 صف. ضيّق الفترة أو استخدم Excel لكامل ال��يانات.');
+  const count=report.sections.reduce((n,s)=>n+s.rows.length,0);if(count>5000)throw Error('ملف PDF يتجاوز 5000 صف. ضيّق الفترة أو استخدم Excel لكامل البيانات.');
   await Promise.all([load('jspdf.umd.min.js'),load('html-to-image.js')]);await Promise.all([document.fonts.load('400 12px Cairo','العربية'),document.fonts.load('700 18px Cairo','العربية')]);await document.fonts.ready;
   const host=document.createElement('div');host.className='export-host';host.setAttribute('aria-hidden','true');document.body.append(host);const pages=[];
   function mount(section,rows,page,total){const node=document.createElement('div');node.className='export-page';node.innerHTML=pageHTML(report,section,rows,page,total);host.replaceChildren(node);return node;}
@@ -34,6 +34,6 @@
    download(doc.output('arraybuffer'),filename(report,'pdf'),'application/pdf');return {pages:pages.length};
   }finally{host.remove();}
  }
- async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا يوجد قسم متاح للتصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
+ async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا يو��د قسم متاح للتصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
  window.BridgeExport={run,workbook};
 })();

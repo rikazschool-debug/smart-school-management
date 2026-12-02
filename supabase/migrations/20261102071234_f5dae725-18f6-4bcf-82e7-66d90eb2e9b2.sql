@@ -257,7 +257,7 @@ declare g gradebooks; miss int; u uuid; dep uuid;
 begin
   select * into g from gradebooks where id=_gb for update;
   if not public._gb_teacher(g.course_id) then raise exception 'الإرسال لمعلم المقرر بتكليف ساري'; end if;
-  if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معادًا'; end if;
+  if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معا��ًا'; end if;
   select count(*) into miss from public._gb_roster(_gb) x cross join grade_plan_items i
     left join gradebook_entries e on e.gradebook_id=_gb and e.student_id=x.student_id and e.item_id=i.id
     where x.active and i.plan_id=g.plan_id and (e.id is null or e.status='missing');

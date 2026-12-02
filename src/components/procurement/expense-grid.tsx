@@ -137,7 +137,7 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
         )}
         <label className="flex min-h-10 items-center gap-1.5 self-end text-sm"><input type="checkbox" checked={incl} onChange={(e) => setIncl(e.target.checked)} /> {t("ws22.pc.expensegrid.15")}{rate}%)</label>
       </FormSection>
-      <FormSection title={tl("المورد والفاتورة")} cols={1} desc={tl("الرقم الضريبي يظهر تلقائيًا بجوار المورد المختار")} aside={<span className="rounded-full bg-background px-2 py-0.5 tabular-nums text-muted-foreground">{filled.length} {tl("فاتورة")}</span>}>
+      <FormSection title={tl("المورد والفاتورة")} cols={1} desc={tl("الرقم ا��ضر��بي يظهر تلقائيًا بجوار المورد المختار")} aside={<span className="rounded-full bg-background px-2 py-0.5 tabular-nums text-muted-foreground">{filled.length} {tl("فاتورة")}</span>}>
         {mobile ? (
           <div className="space-y-3" data-testid="grid-cards">{rows.slice(0, Math.max(1, lastFilled + 2)).map((r, i) => { const c = ctl(r, i, true); return (
             <fieldset key={r.k} className={"min-w-0 rounded-xl border p-3 " + (r.err ? "border-destructive bg-destructive/5" : r.id ? "border-primary/40 bg-primary/5" : "bg-card")}>

@@ -476,7 +476,7 @@ begin
   update pc_requests set status='done', done_by=me, done_at=now(), move_id=mid, rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(r.org_id, 'request', _id, 'topup_paid', jsonb_build_object('status','approved'), jsonb_build_object('status','done','move',mid), _note);
   perform _pc_log(r.org_id, 'custody', c.id, 'topup', null, jsonb_build_object('move', mid, 'amount', r.amount, 'request', _id), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'صُرف تعزيز عهدتك — أكّد الاستلام', c.ref || ' — ' || r.amount || ' ريال', 'pc-t-paid:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'ص��رف تعزيز عهدتك — أكّد الاستلام', c.ref || ' — ' || r.amount || ' ريال', 'pc-t-paid:' || mid);
   return mid;
 end $$;
 

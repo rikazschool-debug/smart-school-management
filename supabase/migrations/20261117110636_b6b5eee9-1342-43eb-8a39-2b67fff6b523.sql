@@ -134,7 +134,7 @@ declare sch uuid; begin
   if sch is null or not private._fm_ok(_org, sch, 'edit') then raise exception 'لا تملك صلاحية الحذف' using errcode='42501'; end if;
   if _kind = 'room' then delete from fm_rooms where id=_id;
   else
-    if exists(select 1 from fm_rooms where building_id=_id) then raise exception 'احذف غرف ��لم��نى أو انقلها أولًا'; end if;
+    if exists(select 1 from fm_rooms where building_id=_id) then raise exception 'احذف غرف المبنى أو انقلها أولًا'; end if;
     delete from fm_buildings where id=_id;
   end if;
 end $$;

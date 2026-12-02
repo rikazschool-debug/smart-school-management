@@ -17,7 +17,7 @@ export type TTInput = {
   unavailability: TTUnav[]; busy: TTBusy[]; slots: TTSlot[];
 };
 
-export const DAYS_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+export const DAYS_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "��لسبت"];
 export const UNAV_KIND: Record<TTUnav["kind"], string> = { day: "يوم كامل", period: "حصة محددة", first: "أول حصة", last: "آخر حصة", last2: "آخر حصتين" };
 
 export class Model {

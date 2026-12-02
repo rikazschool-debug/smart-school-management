@@ -180,7 +180,7 @@ try {
   await ins("attendance_days", { school_id: S, student_id: F["Y"], date: day(-1), status: "late", source: "manual" });
   await ins("attendance_days", { school_id: S, student_id: F["X"], date: day(-2), status: "absent", source: "manual" });
   const RR = await start("تقرير الحضور الأسبوعي", "ds.api.students", { mode: "batch", schedule: { type: "weekly", dow: 0, at: "07:00", quiet: false }, steps: [
-    { type: "report", key: "att", title: "تقرير الحضور ا��أس��وعي", source: "rep.attendance_week", share: [{ by: "role", role: "principal" }], notify: true },
+    { type: "report", key: "att", title: "تقرير الحضور الأسبوعي", source: "rep.attendance_week", share: [{ by: "role", role: "principal" }], notify: true },
     { type: "report", key: "fin", title: "أرصدة الطلاب", source: "ds.student_accounts", fields: ["student_name", "remaining"], share: [{ by: "role", role: "principal" }, { by: "person", users: [acc.id, te.id] }] }] });
   const reps = ((await admin.from("au_reports").select("id,title,summary,row_count,source,school_name").eq("rule_id", RR).order("created_at")).data ?? []) as any[];
   M["reports"] = reps;

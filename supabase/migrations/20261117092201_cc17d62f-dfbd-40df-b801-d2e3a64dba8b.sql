@@ -186,7 +186,7 @@ declare a sv5_actions; ok boolean; begin a:=private._sv5_act_get(_id); if a.rev 
  if _remove then delete from sv5_action_links where action_id=a.id and kind=_kind and ref_id=_ref; if not found then raise exception 'الرابط غير موجود'; end if;
  else
   ok:=exists(select 1 from jsonb_array_elements(private.sv5_act_link_refs(a.id)->_kind) e where (e->>'id')::uuid=_ref);
-  if not coalesce(ok,false) then raise exception 'العنصر غير متاح لصلاحيتك أو ليس من نطاق الإجراء نفسه'; end if;
+  if not coalesce(ok,false) then raise exception 'العنصر غير متاح لصلاحيتك أ�� ليس من نطاق الإجراء نفسه'; end if;
   insert into sv5_action_links(action_id,kind,ref_id,created_by) values(a.id,_kind,_ref,auth.uid()) on conflict do nothing; end if;
  update sv5_actions set rev=rev+1,updated_at=now() where id=a.id;
  perform private._sv5_act_log(a.id,case when _remove then 'unlink' else 'link' end,_kind,null,jsonb_build_object('kind',_kind,'ref',_ref)); end $$;

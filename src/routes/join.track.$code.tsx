@@ -14,7 +14,7 @@ import { useT } from "@/i18n";
 export const Route = createFileRoute("/join/track/$code")({
   head: () => ({ meta: [
     { title: "متابعة طلب التسجيل — ركاز" }, { name: "description", content: "تابع حالة طلب تسجيلك في الدورة واستكمل البيانات المطلوبة." },
-    { property: "og:title", content: "متابعة طلب التسجيل — ركاز" }, { property: "og:description", content: "صفحة خاص�� بصاحب الطلب لمتابعة حالته." },
+    { property: "og:title", content: "متابعة طلب التسجيل — ركاز" }, { property: "og:description", content: "صفحة خاصة بصاحب الطلب لمتابعة حالته." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex, nofollow" },
   ] }),
   component: TrackPage,

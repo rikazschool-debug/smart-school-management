@@ -1,5 +1,5 @@
 create or replace function public._stage_key(_t text) returns text language sql immutable set search_path to 'public' as $$
-  select regexp_replace(regexp_replace(translate(btrim(coalesce(_t,'')),'أإآ','ااا'),'^(ال��رح��ة\s+)?(ال)?',''),'ة$','')
+  select regexp_replace(regexp_replace(translate(btrim(coalesce(_t,'')),'أإآ','ااا'),'^(المرحلة\s+)?(ال)?',''),'ة$','')
 $$;
 
 create or replace function public.staff_extra(_school uuid)

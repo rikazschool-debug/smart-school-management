@@ -216,7 +216,7 @@ function TransportPrices({ schoolId, year, d, ro }: { schoolId: string; year: st
         <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.128"), tx("sf.095"), tx("sf.096"), tx("sf.125"), tx("sf.084"), ...(ro ? [] : [tx("sf.089")])].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{TRANSPORT_TYPES.map((t) => { const p = prices.find((x) => x["transport_type"] === t.value); return (
             <tr key={t.value} className="border-t"><td className="p-2 font-medium">{t.label}</td>
-              <td className="p-2">{p ? money(p["term1"]) : "���"}</td><td className="p-2">{p ? money(p["term2"]) : "—"}</td><td className="p-2 font-semibold">{p ? money(num(p["term1"]) + num(p["term2"])) : "—"}</td>
+              <td className="p-2">{p ? money(p["term1"]) : "—"}</td><td className="p-2">{p ? money(p["term2"]) : "—"}</td><td className="p-2 font-semibold">{p ? money(num(p["term1"]) + num(p["term2"])) : "—"}</td>
               <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">{p ? PRICE_STATUS[p["status"]] : tx("sf.126")}</span></td>
               {!ro && <td className="p-2"><div className="flex gap-1"><Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ type: t.value, label: t.label, ...(p ? { price: p } : {}) })}><Pencil className="size-4" /></Button>{p && <PriceActions p={p} save={save} />}</div></td>}</tr>); })}</tbody></table>
       </div>
