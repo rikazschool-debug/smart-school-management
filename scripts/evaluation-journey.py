@@ -61,7 +61,7 @@ async def main():
         for i in range(5): await p.get_by_role("radiogroup").nth(i).get_by_role("radio", name="4 — جيد").click()
         await p.get_by_role("button", name="اعتماد").click(); await confirm(p); await p.wait_for_timeout(2000)
         check("13 monthly approved", await p.get_by_role("row").filter(has_text="وكيل التجربة").filter(has_text="معتمد").count() == 1)
-        vtxt = await p.get_by_role("row").filter(has_text="وكيل التجربة").inner_text()
+        vtxt = await p.get_by_role("row").filter(has_text="و��يل التجربة").inner_text()
         check("13b monthly row shows score 4.00 / 5 and 80٪", "4.00 / 5" in vtxt and "80٪" in vtxt, vtxt)
         await p.screenshot(path=SH + "4_monthly.png")
         await p.get_by_role("row").filter(has_text="وكيل التجربة").get_by_role("button").click(); await p.wait_for_timeout(2000)

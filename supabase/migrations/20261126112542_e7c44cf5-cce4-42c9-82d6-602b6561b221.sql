@@ -94,7 +94,7 @@ DO $do$ declare d text; begin
    d := replace(d, '  return query select * from _people_pool_v6(_purpose, _school, _org, _post);',
 $x$  if _purpose = 'automation' then
     org := coalesce(_org, school_org(_school));
-    if org is null or not (_au_full(org) or exists(select 1 from au_delegations dl where dl.org_id=org and dl.user_id=auth.uid() and _au_dlive(dl))) then raise exception 'اختيار الأشخاص لمن يدير الأتمتة' using errcode='42501'; end if;
+    if org is null or not (_au_full(org) or exists(select 1 from au_delegations dl where dl.org_id=org and dl.user_id=auth.uid() and _au_dlive(dl))) then raise exception 'اختيار ا��أش��اص لمن يدير الأتمتة' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m join schools s on s.id=m.school_id and s.org_id=org and s.is_active
       where m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian') and (_school is null or m.school_id=_school)
         and (_au_full(org) or exists(select 1 from au_delegations dl where dl.org_id=org and dl.user_id=auth.uid() and _au_dlive(dl) and (dl.school_ids is null or m.school_id = any(dl.school_ids))));

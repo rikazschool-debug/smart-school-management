@@ -105,7 +105,7 @@ export const shellEn: Dict = {
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
   "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad
-  "الأحد–ا��خميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
+  "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
   "المساعد سند": "Sanad assistant", "سند": "Sanad", "يجيب من سجلاتك فقط": "Answers from your records only", "إغلاق": "Close",
   "مرحبًا، أنا سند. اسألني عن بيانات لوحتك أو عن طريقة استخدام أقسام ركاز.": "Hi, I'm Sanad. Ask me about your dashboard data or how to use Rikaz sections.",
   "سند يراجع سجلاتك…": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
@@ -117,7 +117,7 @@ export const shellEn: Dict = {
   "مالك المؤسسة": "Organization owner", "وكيل": "Vice principal", "رئيس قسم": "Department head", "مشرف تربوي": "Supervisor", "معلم": "Teacher", "طالب": "Student", "ولي أمر": "Guardian", "مرشد": "Counselor", "التوجيه الصحي ": "School nurse", "الأمن": "Security",
   "الأشخاص": "People", "اختر الفرع أولًا.": "Choose a branch first.", "الاسم أو الرقم الوظيفي": "Name or employee number", "اكتب أول أحرف الاسم": "Type the first letters of the name", "بحث في": "Search in",
   "الفئة": "Category", "كل الفئات": "All categories", "القسم التعليمي": "Academic department", "القسم": "Department", "كل الأقسام التعليمية": "All academic departments", "كل الأقسام": "All departments",
-  "المسمى الوظيفي": "Job title", "كل المسميات الوظيفية": "All job titles", "المرحلة التعليمية": "Education stage", "كل المراحل التعليمية": "All stages", "الفرع": "Branch", "كل الفروع": "All branches",
+  "المسمى الوظيفي": "Job title", "كل المسميات الوظيفية": "All job titles", "المرحلة التعليمية": "Education stage", "كل المراحل ��لتعليمية": "All stages", "الفرع": "Branch", "كل الفروع": "All branches",
   "المختارون": "Selected", "غير متاح ضمن النطاق": "Not available in scope", "إزالة": "Remove", "لا يوجد أشخاص مطابقون ضمن صلاحيتك": "No matching people within your permissions",
   "يظهر أول 50 من": "Showing the first 50 of", "ضيّق البحث أو الفلاتر": "narrow the search or filters", "اكتب أحرفًا أكثر لتضييق النتائج": "type more letters to narrow the results", "المختار": "Selected",
   "غير مفعّل لمؤسستك": "Not enabled for your organization", "هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.": "This section is suspended by the platform owner. Its data is kept and access returns when it is re-enabled.",

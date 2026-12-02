@@ -50,7 +50,7 @@ const en: Record<string, string> = {
   "لم يُعثر على عمود «اسم المورد» في الملف": "No “Supplier name” column found in the file", "اسم مكرر داخل الملف": "Name repeated in the file", "رقم مورد مكرر داخل الملف": "Supplier number repeated in the file",
   "اسم المورد مسجّل مسبقًا": "Supplier name already registered", "رقم المورد مسجّل مسبقًا": "Supplier number already registered",
   // server messages
-  "أضف بندًا واحدًا على الأقل (حتى 50 بندًا)": "Add at least one line (up to 50)", "إجر��ء غير معروف": "Unknown action", "اختر الفرع": "Choose a branch",
+  "أضف بندًا واحدًا على الأقل (حتى 50 بندًا)": "Add at least one line (up to 50)", "إجراء غير معروف": "Unknown action", "اختر الفرع": "Choose a branch",
   "اعتمد أو احذف كل البنود قبل الاعتماد النهائي": "Approve or delete every line before final approval", "البند غير موجود": "Line not found", "البند محذوف": "Line is deleted",
   "البند معتمد مسبقًا": "Line already approved", "التعزيز لعهدة مصروفة مفتوحة فقط": "Top-ups are only for open, disbursed custody", "الجهة مطلوبة": "Recipient is required",
   "الطلب غير موجود": "Request not found", "الطلب غير موجود أو خارج نطاقك": "Request not found or outside your scope", "الطلب ليس جاريًا": "The request is not running",

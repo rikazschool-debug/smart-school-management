@@ -288,7 +288,7 @@ create function public.sf_override(_student uuid,_action text,_id uuid,_amount n
  elsif _action='exception_clear' then update sf_applied set manual_override=false,active=false where id=a.id; perform _sf_apply(b.id,a.discount_id);
  elsif _action='transport_edit' then
   select coalesce(sum(amount),0) into used from sf_applied where obligation_id=b.id and active;
-  if _amount is null or _amount<used or _amount='NaN'::numeric then raise exception 'المبلغ أقل من الخصومات'; end if;
+  if _amount is null or _amount<used or _amount='NaN'::numeric then raise exception 'المبلغ أقل ��ن الخصومات'; end if;
   update sf_obligations set amount=_amount,manual_override=true where id=b.id;
  elsif _action in('transport_exempt','transport_cancel') then
   update sf_obligations set amount=0,status=case when _action='transport_exempt' then 'exempt' else 'void' end,manual_override=true where id=b.id;

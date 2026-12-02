@@ -44,7 +44,7 @@ function xlsx(path: string, rows: unknown[][], formula?: string) {
 }
 
 async function setup() {
-  const owner = await user("owner", "مالك الدرجات"), te = await user("te", "أ. نورة المعلمة"), dh = await user("dh", "رئيس قسم الرياضيات"), pr = await user("pr", "مدير المدرسة"), gu = await user("gu", "أبو سعد"), stu = await user("stu", "سعد الطالب");
+  const owner = await user("owner", "��الك الدرجات"), te = await user("te", "أ. نورة المعلمة"), dh = await user("dh", "رئيس قسم الرياضيات"), pr = await user("pr", "مدير المدرسة"), gu = await user("gu", "أبو سعد"), stu = await user("stu", "سعد الطالب");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة اختبار الدرجات ${run}`, _school_name: "فرع الدرجات" }), "org") as string;
   const S = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id;
   const ins = async (t: string, v: any) => must(await acadClient(t, t === "teachers" ? admin : owner.c, owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: S })).select().single(), t) as any;

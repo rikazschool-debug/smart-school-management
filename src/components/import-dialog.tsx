@@ -92,7 +92,7 @@ export function validateRows(kind: ImportKind, raw: Row[], existing: { ids: Set<
     const out: Checked = { line: i + 2, data: d, errors: e };
     if (kind === "students") {
       const nid = d["national_id"] as string;
-      if (nid && (seenId.has(nid) || existing.ids.has(nid))) e.push("ر��م الهوية مكرر");
+      if (nid && (seenId.has(nid) || existing.ids.has(nid))) e.push("رقم الهوية مكرر");
       if (nid) seenId.add(nid);
       if (d["birth_date"] && !isDate(d["birth_date"])) e.push("تاريخ الميلاد بصيغة YYYY-MM-DD");
       if (d["gender"] && !["ذكر", "أنثى"].includes(d["gender"])) e.push("الجنس: ذكر أو أنثى");

@@ -48,7 +48,7 @@ create or replace function public.org_school_set_kind(_id uuid, _kind text, _act
 language plpgsql security definer set search_path=public as $$
 declare o uuid := school_org(_id); b jsonb;
 begin
-  if o is null or not is_org_owner(o) then raise exception 'من صلاحية مدير النظام فقط'; end if;
+  if o is null or not is_org_owner(o) then raise exception 'من صلاحية مدير ا��نظام فقط'; end if;
   select jsonb_build_object('kind',kind,'activity',activity) into b from schools where id=_id;
   update schools set kind=_kind, activity=_activity where id=_id;
   perform _access_audit(o, _id, 'school_kind', null, null, null, b, jsonb_build_object('kind',_kind,'activity',_activity), null);

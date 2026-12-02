@@ -126,7 +126,7 @@ end $f$;
 -- principal report: per teacher and per student over a period
 CREATE OR REPLACE FUNCTION public.vc_report(_school uuid, _from date, _to date) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public' AS $f$
 begin
-  if not _vc_manage(_school) then raise exception 'التقرير لمدير المدرسة' using errcode='42501'; end if;
+  if not _vc_manage(_school) then raise exception 'التقرير لم��ير المدرسة' using errcode='42501'; end if;
   return (with s as (select * from adm_meetings m where m.school_id=_school and m.course_id is not null and m.status <> 'draft'
       and (_from is null or (m.starts_at at time zone 'Asia/Riyadh')::date >= _from) and (_to is null or (m.starts_at at time zone 'Asia/Riyadh')::date <= _to))
     select jsonb_build_object(
