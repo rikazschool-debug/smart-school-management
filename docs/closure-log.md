@@ -1562,3 +1562,6 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الدليل: sf-transfer-review-e2e 10/10؛ sf-review-journey (متصفح) 7/7؛ pc3-e2e مع فحص D3b.
 - غير مُجرّب في المتصفح: رفض الحوالة من الشاشة (مختبر من الخادم فقط)، ورفع صورة الحوالة مع المسار الجديد.
 - ملاحظة: مدفوعات الربط الخارجي (API) ما زالت تنتظر اعتماد مدير النظام كما هي.
+
+## 2026-12-02 custody roles
+- topup/adjust/transfer requests: accountant (disburse) only, not holder; holder: purchases + settlement. Server-checked; not browser-tested.
