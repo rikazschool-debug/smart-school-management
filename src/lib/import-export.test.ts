@@ -3,7 +3,7 @@ import * as XLSX from "xlsx";
 import { buildSheet } from "./export";
 import { readSheet, validateRows } from "@/components/import-dialog";
 
-const lk = { sections: new Map([["الأول/أ", "s1"]]), departments: new Map([["العل��م", "d1"]]) };
+const lk = { sections: new Map([["الأول/أ", "s1"]]), departments: new Map([["العلوم", "d1"]]) };
 const none = { ids: new Set<string>(), emails: new Set<string>() };
 const toBuf = (ws: XLSX.WorkSheet) => { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "x"); return XLSX.write(wb, { type: "array", bookType: "xlsx" }) as ArrayBuffer; };
 const reread = (ws: XLSX.WorkSheet) => XLSX.read(toBuf(ws), { type: "array", cellFormula: true }).Sheets["x"]!;

@@ -27,7 +27,7 @@ await a.from('profiles').upsert({{id:u,full_name:'معلم موجود'}});
 await a.from('memberships').insert({{user_id:u,org_id:org,school_id:S[3],role:'teacher'}});
 await a.from('teachers').insert({{school_id:S[3],user_id:u,full_name:'معلم موجود',national_id:'{nid(4)}',phone:'+966{ph(4)[1:]}'}});
 console.log(JSON.stringify(u))""")
-HEAD = ["الرقم الوظيفي", "اسم الموظف", "المسمى الوظيفي", "الفرع", "رقم المسؤول المباشر", "رق�� الجوال", "رقم الهوية"]
+HEAD = ["الرقم الوظيفي", "اسم الموظف", "المسمى الوظيفي", "الفرع", "رقم المسؤول المباشر", "رقم الجوال", "رقم الهوية"]
 ROWS = [["0201", "أحمد معلم الرياضيات", "معلم رياضيات", SCH[0], "", ph(1), nid(1)],
         ["0202", "سارة المرشدة", "مرشد طلابي", SCH[1], "", ph(2), nid(2)],
         ["0203", "خالد الحارس", "حارس بوابة", SCH[2], "", ph(3), nid(3)],

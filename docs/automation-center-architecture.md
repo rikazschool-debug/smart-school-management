@@ -255,7 +255,7 @@
 
 ## 5. الصلاحيات والأدوار
 
-قسم جديد في دليل الصلاحيات `automation` بأ��عال مستقلة:
+قسم جديد في دليل الصلاحيات `automation` بأفعال مستقلة:
 `view`, `create`, `edit_draft`, `simulate`, `approve`, `toggle`, `templates`, `view_runs`, `retry`, `kill_switch`.
 
 - **الاعتماد النهائي `approve` ومفتاح الإيقاف الطارئ الشامل: مدير النظام فقط** (`is_org_owner`)، غير قابلين للتفويض في المرحلة الأولى.

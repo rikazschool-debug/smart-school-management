@@ -80,7 +80,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
             /* ---- Save to WordPress database ---- */
             $post_id = wp_insert_post( array(
                 'post_type'   => 'almalki_registration',
-                'post_title'  => 'طلب تسجيل: ' . $student_name . ' — ' . wp_date( 'd/m/Y H:i' ),
+                'post_title'  => 'طلب ��سج��ل: ' . $student_name . ' — ' . wp_date( 'd/m/Y H:i' ),
                 'post_status' => 'publish',
                 'meta_input'  => array(
                     'reg_parent_name'  => $parent_name,

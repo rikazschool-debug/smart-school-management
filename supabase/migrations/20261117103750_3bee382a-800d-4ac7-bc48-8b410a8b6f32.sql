@@ -47,7 +47,7 @@ begin
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
       {"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
     {"title":"الأهداف","fields":[
-      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقام."}]},
+      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقا��."}]},
     {"title":"الإجراءات والموارد","fields":[
       {"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع."},
       {"key":"resources","label":"الموارد اللازمة","type":"textarea"},
@@ -250,7 +250,7 @@ begin
        "items":[
         {"code":"w1","label":"اتساق العمل مع أهداف التعلم","look_for":"المهام تخدم الهدف المعلن مباشرة."},
         {"code":"w2","label":"وضوح التعليمات للطلاب","look_for":"يفهم الطالب المطلوب دون شرح إضافي."},
-        {"code":"w3","label":"ملاءمة المستوى والتنوع","look_for":"مهام بمستوي��ت مختلفة أو دعم لمن يحتاج."},
+        {"code":"w3","label":"ملاءمة المستوى والتنوع","look_for":"مهام بمستويات مختلفة أو دعم لمن يحتاج."},
         {"code":"w4","label":"التغذية الراجعة للطلاب","look_for":"تعليقات تبين للطالب ما الصحيح وما الخطوة التالية."}]}]},
     {"title":"الملاحظة","fields":[
       {"key":"observation","label":"الملاحظة","type":"textarea","required":true},

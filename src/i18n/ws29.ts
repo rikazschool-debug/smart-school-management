@@ -65,7 +65,7 @@ const en: Dict = {
   "الوقت والمدة": "Time and duration",
   "غير مربوط بمستخدم في ركاز": "Not linked to a Rikaz user",
   "رقم الخدمة": "Service number",
-  "ف��ع المكالمة": "Call branch",
+  "فرع المكالمة": "Call branch",
   "تم تحديد الفرع": "Branch set",
   "— لم يُحدَّد (للمراجعة) —": "— Not set (needs review) —",
   "لم يُحدَّد": "Not set",
