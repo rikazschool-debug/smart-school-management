@@ -22,7 +22,7 @@ async function handle(request: Request, splat: string | undefined): Promise<Resp
   let body: unknown = null;
   if (method === "POST" || method === "PATCH" || method === "PUT") {
     const raw = await request.text();
-    if (raw.length > MAX_BODY) return err(413, "too_large", "جسم الطلب أكبر من المسموح");
+    if (raw.length > MAX_BODY) return err(413, "too_large", "جسم الطلب أكبر من المس��وح");
     try { body = raw ? JSON.parse(raw) : {}; } catch { return err(400, "bad_json", "جسم الطلب ليس JSON صالحًا"); }
   }
   const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;

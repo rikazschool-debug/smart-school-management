@@ -26,7 +26,7 @@ async def no_overflow(pg, name):
     w = await pg.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
     chk(f"{name}: no sideways scroll on phone", w[0] <= w[1] + 1, w)
 async def settled(pg):  # the side panel slides in; shoot only once it has stopped inside the viewport
-    await pg.wait_for_function("() => { const e = document.querySelector('[data-testid=previous-detail]'); if (!e) return false; const r = e.getBoundingClientRect(); return Math.round(r.right) === window.innerWidth && !e.getAnimations().some((a) => a.playState === 'running'); }")
+    await pg.wait_for_function("() => { const e = document.querySelector('[data-testid=previous-detail]'); if (!e) return false; const r = e.getBoundingClientRect(); return Math.round(r.left) === 0 && !e.getAnimations().some((a) => a.playState === 'running'); }")
 async def fail(pg, tag):
     print("FAILED at", pg.url); print((await pg.locator("body").aria_snapshot())[:6000]); await pg.screenshot(path=str(S / f"failure_{tag}.png"))
 

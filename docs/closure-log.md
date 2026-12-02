@@ -925,7 +925,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
-- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاح��ة تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
+- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
@@ -1007,7 +1007,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-11 — تنظيم شجرة الصلاحيات (prompt-337)
 - فحص الكتالوج الفعلي: 14 قسمًا رئيسيًا و86 قسمًا فرعيًا؛ لا مفاتيح مكررة ولا أسماء فرعية مكررة داخل نفس القسم الرئيسي.
-- إزالة قائمة التخصيص المك��رة من شاشة الموظف، واعتماد شجرة مشتركة واحدة ذات تنقل رئيسي وعدّادات وبحث عام وأقسام فرعية قابلة للطي وإلغاء مؤكد؛ لا تغيير لصلاحيات الحسابات أو قواعد الخدمة.
+- إزالة قائمة التخصيص المكررة من شاشة الموظف، واعتماد شجرة مشتركة واحدة ذات تنقل رئيسي وعدّادات وبحث عام وأقسام فرعية قابلة للطي وإلغاء مؤكد؛ لا تغيير لصلاحيات الحسابات أو قواعد الخدمة.
 - الأدلة: 11 اختبارًا ناجحًا للاختيار والإلغاء والتصفية والقواعد؛ فحص معزول للشجرة على الكمبيوتر والجوال دون تجاوز عرض الشاشة. آخر فحص للمعاينة ناجح؛ رحلة الحفظ بحساب فعلي غير متاحة للتحقق في Supabase الخارجي.
 
 ## 2026-11-12 — إعادة تنسيق الموارد البشرية (prompt-339)
@@ -1091,7 +1091,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Protected sections are read only through their own list RPCs, so each person sees only what that section already allows; a refusal shows «لا تملك صلاحية عرض بيانات هذا القسم». No new SQL.
 - Evidence: typecheck clean; report-builder tests 3/3; all direct selects validated against the test DB. Not covered yet: health, HR.
 
-## prompt-391 ��� educational care, menu and examinations (2026-11-16)
+## prompt-391 — educational care, menu and examinations (2026-11-16)
 - Test database only: edu_* confidential guidance/referrals, gifted care, student/teacher remedial plans, supervision visits; append-only follow-ups, numbered goals, revision-based guardian acknowledgement of explicitly shared student plans only.
 - Four shared care pages added; main school administration precedes student/admissions, sidebar leaves no longer add another collapsible layer; admissions/collaboration choose their leaf by URL, not duplicate page tabs. Materials presentation renamed المقررات; staff directory has selection and scoped connection/last-seen status.
 - Shared homework/test lists split by kind. Exam draft authoring supports single/multiple choice, true/false, short/essay/fill/matching/numeric/order prompts; non-choice answers require teacher marking. Printable branded exam and student QR bubble sheet. Only generated single-choice/truefalse sheets up to 35 questions are optically read. Four fiducials and QR verify identity; ambiguous marks are reviewed manually before existing paper/grade RPCs. No external image service or automatic grade submission.
@@ -1218,7 +1218,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - prompt-476: «التكليفات» label everywhere; smooth menu-group animation; library grade list follows the chosen stage (branch grades + standard Saudi grades); attendance + gate/scan + pickup are one menu entry «المواظبة والاستئذان» with an in-page section switcher (AttHubNav), no sub-menu.
 
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
-- prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
+- prompt-479: الكادر — حُذف عمود «��لمسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
 - prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
@@ -1238,7 +1238,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-493: ترتيب أعمدة سجل الكادر من اليمين إلى اليسار، وإضافة مؤشر «أخرى» للخدمات المساندة والفئات غير المطابقة، وخمسة فلاتر متعددة الاختيار بدل محددات العرض القديمة. لا تغييرات في البيانات أو الحسابات أو الصلاحيات، ولا نشر.
 
-- prompt-494: قوائم نوع الوثيقة والخدمة واتجاه عربي، مع إبقاء الأنواع المحفوظة والمرفقات وحقول الشراكة والبيانات الاختيارية دون ت��يير قاعدة البيانات أو صلاحياتها. لم يُنشر التحديث ولم يُتحقق من الحفظ والرفع بحساب مسجّل.
+- prompt-494: قوائم نوع الوثيقة والخدمة واتجاه عربي، مع إبقاء الأنواع المحفوظة والمرفقات وحقول الشراكة والبيانات الاختيارية دون تغيير قاعدة البيانات أو صلاحياتها. لم يُنشر التحديث ولم يُتحقق من الحفظ والرفع بحساب مسجّل.
 
 - prompt-495: محددا المسؤول والمشاركين يبحثان بالاسم أو الرقم الوظيفي ويصفيان بالفئة والمسمى والقسم والمرحلة من الفرع المحدد. النموذج والقائمة والتفاصيل تعرض تاريخ بداية التكليف؛ لم تُعدّل السجلات السابقة. ترحيل البحث على قاعدة الاختبار فقط، دون نشر.
 
@@ -1481,7 +1481,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-30 — Schools & academic years (stage 1–2, partial, test DB only)
 - schools.kind/activity + org_school_set_kind; academic_years.status/approved_at/approved_by + school_year_approve; existing years backfilled by date (no data removed).
-- UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة أو فرع��; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
+- UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة أو فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
 - Evidence: school-years-e2e 12/12 (منفّذ ومختَبَر); typecheck clean. Browser journey not run (no signed-in session available) — منفّذ دون اختبار للواجهة.
 - schools-e2e 12/13: check 7 (staff_total 0 vs role counts) fails in org_schools_overview, untouched by this change.
 
@@ -1541,7 +1541,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-02 — مراجعة تحديث الإنتاج المتراكم
 - جُمّدت المراجعة عند main 9bcfce889db04a18dbd68fad3eed121012215daa مقابل إنتاج c8d700505f4a999d9618b9e3beb75e8b2ee5349e؛ لا إدخال تلقائي لتعديلات لاحقة.
 - ثبت فشل بوابة المصدر applied_migration_modified_or_removed: استُعيدت 81 نسخة SQL تاريخية إلى بايتاتها المنشورة، دون إعادة تطبيقها أو تغيير سجلها. استُعيدت النصوص التالفة من مصدر الإنتاج مع حفظ التعديلات الوظيفية الجديدة؛ صُحح موضعان متبقيان يدويًا. استُعيد خطا Cairo الفارغان بعد التحقق من checksums الجداول في النسخ السليمة.
-- أُعيد عميل Supabase الموافق للإنتاج لاختيار VITE/SUPABASE حسب البيئة بدل عنوان سحابي ثابت؛ بقي تخزين جلسة معاينة Lovable عبر broker كما هو، وبقي مسار SSR الم��يد بمطابقة المفتاح وإزالة bearer للمفاتيح العامة غير JWT. أضيفت اختبارات عزل البيئتين والترميز. ثُبّت SDK على 2.120.0 المطابق للقفل الحالي.
+- أُعيد عميل Supabase الموافق للإنتاج لاختيار VITE/SUPABASE حسب البيئة بدل عنوان سحابي ثابت؛ بقي تخزين جلسة معاينة Lovable عبر broker كما هو، وبقي مسار SSR المقيد بمطابقة المفتاح وإزالة bearer للمفاتيح العامة غير JWT. أضيفت اختبارات عزل البيئتين والترميز. ثُبّت SDK على 2.120.0 المطابق للقفل الحالي.
 - الترحيلات الجديدة الـ19 تخضع لإعادة بناء معزولة ومقارنة السحابة ونسخة إنتاج حديثة مستعادة قبل التطبيق. إلغاء منح الأعوام القائمة على الدور يستهدف صفر صف حاليًا ويعاد فحصه قبل التنفيذ؛ تخصيص الهيكل يضيف روابط مشتقة مع حفظ السجلات والمعرفات القديمة. لا تشغيل مزود رسائل أو مهام أو أجهزة في الاختبارات. نتائج النشر النهائية تحفظ في سجل الإصدار المحمي وتقرير التسليم؛ هذا السطر لا يدعي إتمام النشر.
 
 - الفحص الكامل كشف ثلاثة إخفاقات في تقويم مستندات HR: أسماء الأشهر والأيام والتلميحات أعادت مفاتيح القاموس بدل ترجمتها. صُححت مواضع العرض فقط، وأضيف تحقق الإنجليزية مع إبقاء فحوص العربية؛ لا تغيير لتحويل التاريخ أو التحقق أو الحفظ.
@@ -1557,3 +1557,8 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - التغيير: حذف شرط صلاحية المستلم (pc_holder_check)؛ مالك المنصة بلا حد اعتماد وبلا منع الاعتماد الذاتي في العهد والمشتريات، ومعاملته كمالك في _perm_base و_hr_pf_user_can و_report_reviewer.
 - الدليل: scripts/pc-open-e2e.ts 10/10 (عهدة لموظف بلا صلاحية، الطالب مرفوض، المستلم لا يكتسب وصولًا، مالك المنصة يعتمد ويدفع طلبه ويعتمد عهدة قدّمها، مدير النظام ما زال ممنوعًا من اعتماد طلبه).
 - غير مُراجَع: بقية الأقسام خارج العهد والمشتريات لم تُفحص قسمًا قسمًا لقيود مشابهة على مالك المنصة.
+
+## 2 ديسمبر 2026 — الحوالة البنكية، لوحة الرصيد السابق يسارًا، علامات بنود طلب الصرف (بيئة الاختبار)
+- الدليل: sf-transfer-review-e2e 10/10؛ sf-review-journey (متصفح) 7/7؛ pc3-e2e مع فحص D3b.
+- غير مُجرّب في المتصفح: رفض الحوالة من الشاشة (مختبر من الخادم فقط)، ورفع صورة الحوالة مع المسار الجديد.
+- ملاحظة: مدفوعات الربط الخارجي (API) ما زالت تنتظر اعتماد مدير النظام كما هي.

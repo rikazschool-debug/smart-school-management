@@ -45,7 +45,7 @@
 | course_workspace | المقررات (`course_setup`) | school | مستثنى | — | إعداد؛ الحدث في تكليفات المعلمين |
 | evaluation | النماذج والإعدادات (`ev_forms`) | school | مستثنى | — | إعداد نماذج |
 | evaluation | تقييمات أولياء الأمور (`ev_guardian`) | school | مستثنى | — | تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم |
-| evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
+| evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | ��ل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | evaluation | الملخص والمؤشرات (`ev_summary`) | school | مستثنى | — | مؤشرات قراءة فقط |
 | evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وافق؛ لا تعديل أرصدة |
@@ -157,7 +157,7 @@
 | إنشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المس��لم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر تعميم (`comm.circular.published`) | circulars | `circulars` | trigger | فوري | normal | circular_id+version | إشعار المستلمين قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء تذكرة دعم (`sup.ticket.created`) | support | `support_tickets` | trigger | فوري | normal | ticket_id | support_* يُشعر المعالج | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | guardian_visits | `gv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -194,7 +194,7 @@
 | بريد إلكتروني (`email`) | غير مبني | high | نعم | registered | خارجي؛ يحتاج اعتمادًا |
 | واتساب (`whatsapp`) | message-delivery.server (WATI) | high | نعم | registered | قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة |
 | Webhook (`webhook`) | api_deliveries | high | نعم | registered | الإرسال يدوي حتى اعتماد أول تكامل |
-| تحديث سجل تشغيلي (`update_record`) | RPCs القسم | high | نعم | registered | حالة بحالة |
+| تحديث سجل تشغيلي (`update_record`) | RPCs القسم | high | ن��م | registered | حالة بحالة |
 | تعديل أرصدة أو اعتماد سداد (`finance_write`) | — | critical | نعم | forbidden | ممنوع: لا تعديل أرصدة أو اعتماد سداد |
 | حذف سجلات (`delete_record`) | — | critical | نعم | forbidden | ممنوع |
 | منح صلاحيات (`grant_permission`) | — | critical | نعم | forbidden | ممنوع: الصلاحيات للمالك فقط |

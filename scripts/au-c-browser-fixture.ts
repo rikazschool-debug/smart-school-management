@@ -35,7 +35,7 @@ const c = createClient(URL, PK, { auth: { persistSession: false }, global: { fet
 await c.auth.signInWithPassword({ email: owner.email, password: pw });
 const org = (await c.rpc("create_organization", { _org_name: "مجموعة شاشات C", _school_name: "فرع الشاشات" })).data;
 const school = (await c.from("schools").select("id").eq("org_id", org).single()).data!.id;
-const a = await mk("acc", "سارة المحاسبة"), b = await mk("drv", "خالد مسؤول النقل");
+const a = await mk("acc", "سارة المحاسبة"), b = await mk("drv", "��الد مسؤول النقل");
 for (const u of [a, b]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: school, role: "teacher" });
 await admin.from("org_docs").insert({ org_id: org, school_id: school, kind: "سجل تجاري", name: "السجل التجاري للفرع", expires_on: new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10) });
 await admin.from("mt_buses").insert({ org_id: org, school_id: school, code: "BUS-" + String(run).slice(-4), created_by: owner.id });

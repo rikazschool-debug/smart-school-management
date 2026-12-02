@@ -27,6 +27,7 @@ const en: Record<string, string> = {
   "رصيد دائن": "Credit balance", "مسدد": "Paid", "رصيد مدين": "Debit balance", "العام الأصلي": "Original year", "المبلغ الأصلي": "Original amount", "الخصم": "Discount", "المسدد": "Paid",
   "الرصيد الدائن": "Credit balance", "المتبقي": "Remaining", "السدادات والسندات": "Payments and receipts", "سند القبض": "Receipt voucher", "سند قبض": "Receipt", "ملغى": "Cancelled", "ولي الأمر": "Guardian",
   "الحسابات المالية — ركاز": "Financial accounts — Rikaz", "ملخص رسوم الأسرة ورسوم كل ابن وأرصدته السابقة وسندات القبض.": "Family fee summary, each child's fees, previous balances and receipt vouchers.",
+  "غير معتمد": "Not approved", "عدم اعتماد بند": "Line not approved", "تاريخ الطلب": "Request date", "تاريخ الاعتماد": "Approval date", "عُلّم البند غير معتمد": "Line marked not approved", "اعتمد بندًا واحدًا على الأقل": "Approve at least one line", "البنود غير المعتمدة لا تدخل في المبلغ المعتمد": "Lines that are not approved are left out of the approved amount", "عدم اعتماد البند": "Do not approve line", "عدم اعتماد": "Do not approve",
   "الحسابات المالية": "Financial accounts", "ملخص الأسرة، ثم رسوم كل ابن ورصيده السابق وسنداته.": "Family summary, then each child's fees, previous balance and receipts.", "المالية": "Finance",
 };
 registerDict("en", en);

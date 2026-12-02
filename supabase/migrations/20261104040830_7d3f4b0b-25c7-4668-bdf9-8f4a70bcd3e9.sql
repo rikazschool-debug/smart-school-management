@@ -80,7 +80,7 @@ begin
     ('bus',1,'محرك',false,array['لا يعمل','حرارة','تسريب زيت']),
     ('bus',2,'فرامل',false,array['ضعف الفرامل','صوت','فرامل اليد']),
     ('bus',3,'إطارات',false,array['ثقب','تآكل','ضبط زوايا']),
-    ('bus',4,'كهرباء',false,array['بطارية','إنارة','حساسا��']),
+    ('bus',4,'كهرباء',false,array['بطارية','إنارة','حساسات']),
     ('bus',5,'تكييف',false,array['لا يبرد','تسريب']),
     ('bus',6,'هيكل',false,array['أبواب','زجاج','مقاعد','صدمات']),
     ('bus',7,'صيانة دورية',false,array['تغيير زيت','فحص دوري','فلاتر']),
@@ -506,7 +506,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); r mt_requests; team boolean; follow boolean; exec boolean; own boolean;
 begin
   select * into r from mt_requests where id=_id;
-  if r.id is null or not _mt_can_read(_id, me) then raise exception 'الطلب غير متاح' using errcode='42501'; end if;
+  if r.id is null or not _mt_can_read(_id, me) then raise exception 'الطلب غير ��تاح' using errcode='42501'; end if;
   team := _mt_team(r, me); own := _perm_owner(me, r.org_id);
   follow := own or _mt_ok(me, r.school_id, r.kind, 'follow');
   exec := r.assignee_id = me and _mt_ok(me, r.school_id, r.kind, 'execute');

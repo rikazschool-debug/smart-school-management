@@ -131,7 +131,7 @@ declare o uuid := school_org(_school); yid uuid; n int := 0;
 begin
   if o is null or not is_org_owner(o) then raise exception 'هذا الإجراء لمدير النظام فقط' using errcode='42501'; end if;
   if (_user is null) = (_role is null) then raise exception 'حدد مستخدمًا أو دورًا واحدًا'; end if;
-  if _user is not null and not exists(select 1 from memberships where user_id=_user and org_id=o) then raise exception 'المستخدم ليس من هذه المجموعة'; end if;
+  if _user is not null and not exists(select 1 from memberships where user_id=_user and org_id=o) then raise exception 'المس��خدم ليس من هذه المجموعة'; end if;
   foreach yid in array coalesce(_years,'{}') loop
     if not exists(select 1 from academic_years where id=yid and school_id=_school) then raise exception 'العام لا يتبع هذه المدرسة'; end if;
     if _allow is null then

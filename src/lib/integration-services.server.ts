@@ -17,7 +17,7 @@ export async function watiProbe(env: Record<string, string | undefined>): Promis
   const base = env["WATI_API_BASE_URL"], token = env["WATI_API_TOKEN"];
   if (!base || !token) throw new Error("ربط WATI غير مُعدّ");
   let origin: string;
-  try { origin = new URL(base).origin; } catch { throw new Error("عنوان خادم WATI المحفوظ ليس عنوانًا صالحًا"); }
+  try { origin = new URL(base).origin; } catch { throw new Error("عنوان خادم WATI المحفوظ ل��س عنوانًا صالحًا"); }
   const auth = `Bearer ${token.replace(/^Bearer\s+/i, "")}`;
   let res: Response;
   try {

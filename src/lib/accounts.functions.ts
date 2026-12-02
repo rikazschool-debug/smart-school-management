@@ -75,7 +75,7 @@ async function provisionCore(ctx: Ctx, kind: Kind, ids: string[]): Promise<ProvO
           email = studentLoginEmail(nid);
         } else {
           phone = normPhone(r["phone"]);
-          if (!phone) { out.push({ id, state: "missing_phone", msg: "جوال سعودي صحيح مطلوب لإنشاء الحساب" }); continue; }
+          if (!phone) { out.push({ id, state: "missing_phone", msg: "جوال س��ودي صحيح مطلوب لإنشاء الحساب" }); continue; }
         }
         const { data: found } = await supabaseAdmin.rpc("_auth_user_lookup" as never, { _email: email, _phone: phone } as never);
         const ex = (found as unknown as { user_id: string; phone_confirmed: boolean }[] | null)?.[0];
@@ -313,7 +313,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
         uid = orphan;
       } else {
         const c = await supabaseAdmin.auth.admin.createUser({ email, password: data.password!, email_confirm: true, ban_duration: "876000h", user_metadata: { full_name: data.fullName!.trim() } });
-        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر" : "تعذّر إنشاء الحساب");
+        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المستخدم م��تخدم من قبل؛ اختر اسمًا آخر" : "تعذّر إنشاء الحساب");
         uid = c.data.user.id;
       }
       created = true;
@@ -375,7 +375,7 @@ export const createHrEmployeeLogin = createServerFn({ method: "POST" })
     const { data: allowed } = data.p["school_id"]
       ? await context.supabase.rpc("hr_login_roles" as never, { _org: data.orgId, _school: data.p["school_id"] } as never)
       : await context.supabase.rpc("hr_login_central_roles" as never, { _org: data.orgId } as never);
-    if (!((allowed as string[] | null) ?? []).includes(data.base)) throw new Error("لا يمكنك منح ه��ا الدور");
+    if (!((allowed as string[] | null) ?? []).includes(data.base)) throw new Error("لا يمكنك منح هذا الدور");
     const { data: pre, error: preErr } = await context.supabase.rpc("hr_login_precheck" as never, { _org: data.orgId, _nid: nid, _phone: data.p["phone"] ?? "" } as never);
     if (preErr) throw new Error(preErr.message);
     if (((pre as unknown[]) ?? []).length) return { conflicts: pre as { kind: string; employee_id?: string }[] };

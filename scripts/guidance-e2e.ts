@@ -218,7 +218,7 @@ async function main() {
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k9") as any;
   check("withdrawn summary kept for counselor", k.shares?.[0]?.status === "withdrawn", k.shares);
   // stage 4: programs, annual plan, reports, export, audit
-  const P = { kind: "preventive", domain: "behavioral", title: "برنامج الانضباط المدرسي", target: "طلاب الصف الثاني", objectives: "خفض التأخر الصباحي بنسبة واضحة", activities: "لقاءات توعوية", indicator: "نسبة التأخر الأسبوعية", start_date: today, end_date: tomorrow };
+  const P = { kind: "preventive", domain: "behavioral", title: "برنامج الانضباط المدرسي", target: "طلاب الصف الثاني", objectives: "خفض التأخر ا��صباحي بنسبة واضحة", activities: "لقاءات توعوية", indicator: "نسبة التأخر الأسبوعية", start_date: today, end_date: tomorrow };
   check("teacher cannot create a program", !!(await t1.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: P })).error);
   check("principal cannot create a program", !!(await pr.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: P })).error);
   check("program without objectives refused", !!(await co.c.rpc("edu_prog_save", { _school: S, _id: null, _rev: null, _p: { ...P, objectives: "قصير" } })).error);

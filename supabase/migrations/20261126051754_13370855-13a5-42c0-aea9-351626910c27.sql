@@ -60,7 +60,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('hr.insurance.expiring','قرب انتهاء التأمين',array['hr_officer'],'hr_insurance','school','hr_*','existing_job','يومي','restricted','policy+expiry','hr_in_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.attendance.absent','غياب أو تأخر موظف',array['hr_officer','principal'],'hr_attendance','school','hr_att_days','trigger','عند إقفال اليوم','restricted','employee+day',null,'registered',null),
  ('hr.leave.requested','تقديم طلب إجازة',array['manager','hr_officer'],'hr_leave','school','hr_leave_requests','trigger','فوري','restricted','request_id','مسار الإجازات يُشعر المدير','registered',null),
- ('hr.leave.decided','اعتماد أو رفض إجازة',array['employee'],'hr_leave','school','hr_leave_moves','trigger','فوري','restricted','request_id+stage','إشعار قائم','registered',null),
+ ('hr.leave.decided','اعتماد أو رفض إ��ازة',array['employee'],'hr_leave','school','hr_leave_moves','trigger','فوري','restricted','request_id+stage','إشعار قائم','registered',null),
  ('edu.homework.published','نشر واجب أو اختبار',array['teacher'],'bt_homework','school','homework','trigger','فوري','normal','homework_id','hw_tick يُشعر الطلاب','registered',null),
  ('edu.homework.missed','عدم تنفيذ واجب',array['teacher','counselor'],'bt_homework','school','homework_targets','scan','بعد الموعد','sensitive','homework+student','hw_tick','registered','لا تنبيه للأسرة في هذه المرحلة'),
  ('edu.results.published','نشر النتائج',array['teacher'],'bt_homework','school','homework_grades','trigger','فوري','sensitive','homework_id',null,'registered',null),
@@ -75,7 +75,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('mt.request.late','تأخر تنفيذ الصيانة',array['handler','principal'],'maint_school','school','mt_requests','existing_job','يومي','normal','request_id+day','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('mt.bus.request','طلب صيانة باص',array['handler'],'maint_bus','school','mt_requests','trigger','فوري','normal','request_id','قائم','registered',null),
  ('mt.bus.docs_expiring','قرب انتهاء وثائق المركبة',array['handler'],'maint_bus','school','mt_buses','existing_job','يومي','normal','bus+doc+expiry','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
- ('comm.conversation.new','محادثة جديدة',array['staff'],'bt_chat_direct','school','conversations','trigger','فوري','restricted','conversation_id','��شعار الرسائل القائم','blocked','محتوى المحادثات خاص؛ لا أتمتة'),
+ ('comm.conversation.new','محادثة جديدة',array['staff'],'bt_chat_direct','school','conversations','trigger','فوري','restricted','conversation_id','إشعار الرسائل القائم','blocked','محتوى المحادثات خاص؛ لا أتمتة'),
  ('comm.circular.published','نشر تعميم',array['staff'],'circulars','school','circulars','trigger','فوري','normal','circular_id+version','إشعار المستلمين قائم','registered',null),
  ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('evt.item.upcoming','قرب موعد فعالية',array['organizer'],'evt_general','school','evt_items','scan','يومي','normal','item+day',null,'registered',null),
@@ -158,7 +158,7 @@ create table public.au_trigger_types (code text primary key, label text not null
 insert into public.au_trigger_types values
  ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),
  ('every_5m','كل 5 دقائق',false,'يحتاج مهمة مستقلة (288 تشغيلًا/يوم) — غير معتمد'),('every_15m','كل 15 دقيقة',true,'ضمن rikaz-homework-tick القائمة'),
- ('every_30m','كل 30 دقيقة',false,null),('hourly','كل ساعة',false,null),('daily','يوميًا',false,null),('weekly','أسبوعيًا',false,null),('monthly','شهريًا',false,null),
+ ('every_30m','كل 30 دقيقة',false,null),('hourly','كل ساعة',false,null),('daily','يوميًا',false,null),('weekly','أسبوعيًا',false,null),('monthly','شهر��ًا',false,null),
  ('at','تاريخ ووقت مخصص',false,null),('manual','التشغيل اليدوي',false,null);
 grant all on public.au_recipients, public.au_trigger_types to service_role;
 alter table public.au_recipients enable row level security; alter table public.au_trigger_types enable row level security;

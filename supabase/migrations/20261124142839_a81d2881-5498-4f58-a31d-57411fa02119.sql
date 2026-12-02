@@ -120,7 +120,7 @@ create or replace function public._sf_credit_move(_student uuid,_request_key uui
  return v; end$$;
 create or replace function public.sf_credit_use(_student uuid,_request_key uuid,_source uuid,_target uuid,_amount numeric,_reason text) returns uuid language sql security definer set search_path=public as $$ select _sf_credit_move(_student,_request_key,'apply',_source,_target,_amount,null,_reason) $$;
 create or replace function public.sf_credit_refund(_student uuid,_request_key uuid,_source uuid,_amount numeric,_method text,_reason text) returns uuid language plpgsql security definer set search_path=public as $$begin
- if _method not in ('cash','bank','other') then raise exception 'طريقة الاستردا�� غير صالحة'; end if;
+ if _method not in ('cash','bank','other') then raise exception 'طريقة الاسترداد غير صالحة'; end if;
  return _sf_credit_move(_student,_request_key,'refund',_source,null,_amount,_method,_reason); end$$;
 
 -- Student finance: year view + previous balances carried into it (live balance of the original obligation).

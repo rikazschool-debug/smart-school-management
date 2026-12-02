@@ -256,7 +256,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   if cardinality(types)=0 or exists(select 1 from unnest(types) x where x not in ('text','file','link','paper')) then raise exception 'نوع التسليم غير صالح'; end if;
   avail := coalesce(nullif(_d->>'available_from','')::timestamptz, now());
   due := (_d->>'due_at')::timestamptz;
-  if due is null or due <= avail then raise exception 'موعد التسليم يجب أن يكون بع�� وقت الإتاحة'; end if;
+  if due is null or due <= avail then raise exception 'موعد التسليم يجب أن يكون بعد وقت الإتاحة'; end if;
   lp := coalesce(_d->>'late_policy','none');
   if lp not in ('none','allow','until') then raise exception 'سياسة التأخر غير صالحة'; end if;
   lu := nullif(_d->>'late_until','')::timestamptz;

@@ -208,7 +208,7 @@ declare m sv5_measures; c jsonb; begin m:=private._sv5_get(_measure,true); if m.
 
 create or replace function private.sv5_import_confirm(_measure uuid, _rows jsonb, _replace boolean, _fp text, _file text) returns jsonb language plpgsql security definer set search_path=public as $$
 declare m sv5_measures; c jsonb; x jsonb; imp uuid; ex sv5_results; n_ins int:=0; n_rep int:=0; begin
- m:=private._sv5_get(_measure,true); if m.origin='system' then raise exception 'نتائج الاختبار تُقرأ من النظام ولا تُستورد'; end if;
+ m:=private._sv5_get(_measure,true); if m.origin='system' then raise exception 'نتائج الاختبار تُقرأ ��ن النظام ولا تُستورد'; end if;
  perform 1 from sv5_measures where id=m.id for update;
  if md5(_rows::text||coalesce(_replace,false)::text||m.rev::text) is distinct from _fp then raise exception 'تغيّر الملف أو المقياس بعد المعاينة؛ أعد المعاينة قبل التأكيد'; end if;
  c:=private._sv5_check(m,_rows,coalesce(_replace,false));

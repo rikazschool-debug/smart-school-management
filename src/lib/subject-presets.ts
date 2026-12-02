@@ -9,7 +9,7 @@ const secondaryThird = ["رياضيات", "اللغة الإنجليزية", "ف
 export const SUBJECT_PRESETS: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
   "رياض الأطفال": { KG1: kindergarten, KG2: kindergarten, KG3: kindergarten },
   "الابتدائية": { "أول": primaryLower, "ثاني": primaryLower, "ثالث": primaryLower, "رابع": primaryUpper, "خامس": primaryUpper, "سادس": primaryUpper },
-  "المتوسط��": { "أول": primaryUpper, "ثاني": primaryUpper, "ثالث": [...primaryUpper, "التفكير الناقد"] },
+  "المتوسطة": { "أول": primaryUpper, "ثاني": primaryUpper, "ثالث": [...primaryUpper, "التفكير الناقد"] },
   "الثانوية": { "أول": secondaryFirst, "ثاني": secondarySecond, "ثالث": secondaryThird },
 };
 

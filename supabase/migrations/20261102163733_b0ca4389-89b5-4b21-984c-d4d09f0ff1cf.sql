@@ -189,7 +189,7 @@ declare r text; tt uuid; dw int := extract(dow from _date)::int; begin
   select 'مناوبة: ' || po.name into r from adm_duty_assignments a join adm_duty_posts po on po.id=a.post_id join adm_duty_rosters ro on ro.id=a.roster_id
     where a.school_id=_school and a.user_id=_user and a.date=_date and a.status='assigned' and ro.status='published' and a.start_time < _e and a.end_time > _s limit 1;
   if r is not null then return r; end if;
-  select 'اجتماع آخر في ال��قت نفسه' into r from adm_meetings m
+  select 'اجتماع آخر في الوقت نفسه' into r from adm_meetings m
     where m.school_id=_school and m.id <> _meeting and m.status='scheduled'
       and (m.organizer=_user or exists(select 1 from adm_meeting_members x where x.meeting_id=m.id and x.user_id=_user and x.rsvp <> 'declined'))
       and (m.starts_at at time zone 'Asia/Riyadh')::date=_date

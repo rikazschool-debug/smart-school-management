@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Check, Pencil, Plus, Printer, Trash2, X } from "lucide-react";
+import { Check, CheckCircle2, Pencil, Plus, Printer, Trash2, X, XCircle } from "lucide-react";
 import { ExportButtons } from "@/components/procurement/export-buttons";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
@@ -19,11 +19,11 @@ import { brandHeaderHtml } from "@/lib/export-brand";
 
 export const D_KIND = () => ({ invoice: tl("فاتورة"), quote: tl("عرض سعر"), gov: tl("مدفوعات حكومية"), dues: tl("مستحقات") } as Record<string, string>);
 export const D_STATUS = () => ({ running: tl("جارية"), approved: tl("معتمد"), cancelled: tl("ملغى") } as Record<string, string>);
-const L_STATUS = () => ({ pending: tl("بانتظار المراجعة"), approved: tl("معتمد"), deleted: tl("محذوف") } as Record<string, string>);
+const L_STATUS = () => ({ pending: tl("بانتظار المراجعة"), approved: tl("معتمد"), rejected: tl("غير معتمد"), deleted: tl("محذوف") } as Record<string, string>);
 const TONE: Record<string, "warn" | "ok" | "muted" | "bad"> = { running: "warn", approved: "ok", cancelled: "muted", pending: "warn", deleted: "bad" };
 /** Field names follow the payment route: dues are paid to a bank account, the rest to a biller/invoice. */
 export const fieldNames = (kind: string) => kind === "dues" ? [tl("البنك"), tl("رقم الآيبان")] : kind === "gov" ? [tl("رقم المفوتر"), tl("رقم الفاتورة / السداد")] : [tl("رقم المفوتر"), tl("رقم الفاتورة")];
-const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("الاعتماد النهائي"), paid: tl("تسجيل الدفع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
+const ACTION = () => ({ submit: tl("تقديم الطلب"), line_approve: tl("اعتماد بند"), line_reject: tl("عدم اعتماد بند"), line_edit: tl("تعديل بند"), line_delete: tl("حذف بند"), approve: tl("الاعتماد النهائي"), paid: tl("تسجيل الدفع"), cancel: tl("إلغاء الطلب") } as Record<string, string>);
 
 type Line = { payee: string; ref_no: string; amount: string; description: string; due_date: string };
 const blank = (): Line => ({ payee: "", ref_no: "", amount: "", description: "", due_date: "" });
@@ -101,8 +101,8 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const rows = (q.data ?? []).filter((r) => (!kind || r.kind === kind)
     && (!k || [r.ref, r.creator, r.school].some((x) => String(x ?? "").toLowerCase().includes(k)))
     && (!from || String(r.created_at).slice(0, 10) >= from) && (!to || String(r.created_at).slice(0, 10) <= to));
-  const heads = [tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("التاريخ"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
-  const cells = () => rows.map((r) => [r.ref, D_KIND()[r.kind] ?? r.kind, r.target === "owner" ? tl("المالك") : r.school ?? "", r.creator ?? "", fmt(r.created_at), Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), D_STATUS()[r.status] ?? r.status]);
+  const heads = [tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("تاريخ الطلب"), tl("تاريخ الاعتماد"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
+  const cells = () => rows.map((r) => [r.ref, D_KIND()[r.kind] ?? r.kind, r.target === "owner" ? tl("المالك") : r.school ?? "", r.creator ?? "", fmt(r.created_at), r.approved_at ? fmt(r.approved_at) : "", Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), D_STATUS()[r.status] ?? r.status]);
   const filters = [status && D_STATUS()[status], kind && D_KIND()[kind], term && term, from && `${tl("من")} ${from}`, to && `${tl("إلى")} ${to}`].filter(Boolean) as string[];
   const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   function print() {
@@ -124,10 +124,10 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
       </Toolbar>
     <Panel title={title} count={rows.length} flush>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !rows.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب احتياج جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
-        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{heads.slice(0, 5).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{heads[5]}</th><th className={THN}>{heads[6]}</th><th className={TH}>{heads[7]}</th></tr></thead>
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{heads.slice(0, 6).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{heads[6]}</th><th className={THN}>{heads[7]}</th><th className={TH}>{heads[8]}</th></tr></thead>
           <tbody>{rows.map((r) => (
             <tr key={r.id} className={TRC} onClick={() => open(r.id)}>
-              <td className={`${TD} font-mono text-xs`}>{r.ref}</td><td className={TD}>{D_KIND()[r.kind]}</td><td className={TD}>{r.target === "owner" ? tl("المالك") : r.school}</td><td className={TD}>{r.creator}</td><td className={TD}>{fmt(r.created_at)}</td>
+              <td className={`${TD} font-mono text-xs`}>{r.ref}</td><td className={TD}>{D_KIND()[r.kind]}</td><td className={TD}>{r.target === "owner" ? tl("المالك") : r.school}</td><td className={TD}>{r.creator}</td><td className={TD}>{fmt(r.created_at)}</td><td className={TD}>{r.approved_at ? fmt(r.approved_at) : "—"}</td>
               <td className={TDN}>{sar(r.requested_total)}</td><td className={TDN}>{r.approved_total == null ? "—" : sar(r.approved_total)}</td>
               <td className={TD}><Pill tone={TONE[r.status] ?? "muted"}>{D_STATUS()[r.status]}</Pill>{r.paid_at ? <Pill tone="ok">{tl("مدفوع")}</Pill> : null}</td>
             </tr>))}</tbody></table></div>)}
@@ -147,11 +147,11 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
   const d = q.data;
   const [f1, f2] = fieldNames(d.kind);
   const locked = busy || q.isFetching;
-  async function act(line: Row, action: "approve" | "edit" | "delete", payload: Row = {}) {
+  async function act(line: Row, action: "approve" | "reject" | "edit" | "delete", payload: Row = {}) {
     if (locked) return; setBusy(true);
     const { error } = await db.rpc("pc_disb_line_action", { _line: line.id, _action: action, _d: payload, _rev: d.rev });
     setBusy(false);
-    if (error) toast.error(arabicError(error)); else { toast.success(action === "approve" ? tl("اعتُمد البند") : action === "edit" ? tl("عُدّل البند وأُعيد للمراجعة") : tl("حُذف البند")); setEdit(null); inv(); }
+    if (error) toast.error(arabicError(error)); else { toast.success(action === "approve" ? tl("اعتُمد البند") : action === "reject" ? tl("عُلّم البند غير معتمد") : action === "edit" ? tl("عُدّل البند وأُعيد للمراجعة") : tl("حُذف البند")); setEdit(null); inv(); }
   }
   async function finalize() {
     const ok = d.lines.filter((l: Row) => l.status === "approved");
@@ -174,7 +174,8 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
     return `<div dir="${dir}" style="direction:${dir};text-align:${al}">${brandHeaderHtml()}
 <h2 style="margin:12px 0 4px">${e(tl("طلب صرف"))} ${e(d.ref)} — ${e(D_STATUS()[d.status])}</h2>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0">${fact(tl("نوع الطلب"), D_KIND()[d.kind] ?? d.kind)}${fact(tl("الجهة"), d.target === "owner" ? tl("المالك") : d.school)}${fact(tl("مقدّم الطلب"), d.creator)}
-${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total))}${fact(tl("اعتمده"), d.approved_by ? `${d.approved_by} · ${fmt(d.approved_at)}` : "—")}
+${fact(tl("تاريخ الطلب"), fmt(d.created_at))}${fact(tl("تاريخ الاعتماد"), d.approved_at ? fmt(d.approved_at) : "—")}${fact(tl("اعتمده"), d.approved_by ?? "—")}
+${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total))}
 ${fact(tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد"))}</div>
 <table style="width:100%;border-collapse:collapse;font-size:13px">${head}${live.map(row).join("")}<tr style="font-weight:700"><td style="${cell}" colspan="5">${e(tl("الإجمالي (بدون المحذوف)"))}</td><td style="${cell}" dir="ltr">${e(sar(d.current_total))}</td></tr></table>
 ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (مستبعدة من الإجمالي)"))}</h3><table style="width:100%;border-collapse:collapse;font-size:12px;color:#777">${gone.map(row).join("")}</table>` : ""}
@@ -201,10 +202,10 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
     <div className="space-y-4">
       <BackLink onClick={back} />
       <DetailHeader refText={d.ref} title={`${D_KIND()[d.kind]} — ${d.target === "owner" ? tl("المالك") : d.school}`} status={<Pill tone={TONE[d.status] ?? "muted"}>{D_STATUS()[d.status]}</Pill>}
-        facts={[[tl("مقدّم الطلب"), d.creator], [tl("المبلغ المطلوب"), sar(d.requested_total)], [tl("الإجمالي الحالي"), sar(d.current_total)], [tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total)],
-          ...(d.approved_by ? [[tl("اعتمده"), `${d.approved_by} · ${fmt(d.approved_at)}`] as [string, string]] : []), [tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد")]]}
+        facts={[[tl("مقدّم الطلب"), d.creator], [tl("تاريخ الطلب"), fmt(d.created_at)], [tl("تاريخ الاعتماد"), d.approved_at ? fmt(d.approved_at) : "—"], [tl("المبلغ المطلوب"), sar(d.requested_total)], [tl("الإجمالي الحالي"), sar(d.current_total)], [tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total)],
+          ...(d.approved_by ? [[tl("اعتمده"), String(d.approved_by)] as [string, string]] : []), [tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد")]]}
         actions={<>
-          {d.can.review && <Button disabled={locked || pending > 0 || !d.lines.some((l: Row) => l.status === "approved")} title={pending ? tl("اعتمد أو احذف كل البنود أولًا") : undefined} onClick={() => void finalize()}>{tl("الاعتماد النهائي")}</Button>}
+          {d.can.review && <Button disabled={locked || !d.lines.some((l: Row) => l.status === "approved")} title={!d.lines.some((l: Row) => l.status === "approved") ? tl("اعتمد بندًا واحدًا على الأقل") : pending ? tl("البنود غير المعتمدة لا تدخل في المبلغ المعتمد") : undefined} onClick={() => void finalize()}>{tl("الاعتماد النهائي")}</Button>}
           {d.can.pay && <Button variant="outline" disabled={locked} onClick={() => void pay()}>{tl("تسجيل الدفع")}</Button>}
           {d.can.cancel && <Button variant="outline" onClick={() => void cancel()}>{tl("إلغاء الطلب")}</Button>}
           <Button variant="outline" onClick={() => { try { printPage(docTitle(), docHtml()); } catch (e) { toast.error(arabicError(e)); } }}>{tl("طباعة")}</Button>
@@ -222,9 +223,12 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
         ) : (
           <tr key={l.id} className={TR + (l.status === "deleted" ? " opacity-60 line-through" : "")}>
             <td className={TD}>{l.pos}</td><td className={TD} dir="ltr">{l.payee}</td><td className={TD} dir="ltr">{l.ref_no}</td><td className={TD}>{l.description}</td><td className={TD}>{l.due_date ?? "—"}</td><td className={TDN}>{sar(l.amount)}</td>
-            <td className={TD}><Pill tone={TONE[l.status] ?? "muted"}>{L_STATUS()[l.status]}</Pill>{l.approved_by ? <span className="block text-xs text-muted-foreground">{l.approved_by}</span> : null}</td>
+            <td className={TD}>{l.status === "approved" ? <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700" data-testid={`line-mark-${l.pos}`} data-mark="approved"><CheckCircle2 className="size-5 fill-emerald-600 text-white" aria-hidden />{L_STATUS()[l.status]}</span>
+              : l.status === "rejected" ? <span className="inline-flex items-center gap-1.5 font-medium text-red-700" data-testid={`line-mark-${l.pos}`} data-mark="rejected"><XCircle className="size-5 fill-red-600 text-white" aria-hidden />{L_STATUS()[l.status]}</span>
+              : <Pill tone={TONE[l.status] ?? "muted"}>{L_STATUS()[l.status]}</Pill>}{l.approved_by ? <span className="block text-xs text-muted-foreground">{l.approved_by}</span> : null}</td>
             {d.can.review && <td className={`${TD} whitespace-nowrap`}>{l.status !== "deleted" && <>
-              {l.status === "pending" && <Button size="sm" disabled={locked} onClick={() => void act(l, "approve")}><Check className="size-4" />{tl("اعتماد البند")}</Button>}
+              {l.status !== "approved" && <Button size="sm" disabled={locked} aria-label={`${tl("اعتماد البند")} ${l.pos}`} onClick={() => void act(l, "approve")}><Check className="size-4" />{tl("اعتماد")}</Button>}
+              {l.status !== "rejected" && <Button size="sm" variant="outline" disabled={locked} aria-label={`${tl("عدم اعتماد البند")} ${l.pos}`} onClick={() => void act(l, "reject")}><X className="size-4" />{tl("عدم اعتماد")}</Button>}
               <Button size="icon" variant="ghost" aria-label={`${tl("تعديل البند")} ${l.pos}`} disabled={locked} onClick={() => setEdit({ ...l })}><Pencil className="size-4" /></Button>
               <Button size="icon" variant="ghost" aria-label={`${tl("حذف البند")} ${l.pos}`} disabled={locked} onClick={async () => { const r = await askText(tl("سبب حذف البند"), { required: false, ok: tl("حذف") }); if (r !== null) void act(l, "delete", { reason: r }); }}><Trash2 className="size-4" /></Button></>}</td>}
           </tr>))}</tbody>

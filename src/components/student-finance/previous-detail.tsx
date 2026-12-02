@@ -51,7 +51,7 @@ export function PreviousDetail({ source, target, onClose }: { source: PrevSource
   const who = source.mode === "family" ? tl("الأبناء") : tl("الطلاب");
   return (
     <Sheet open={!!target} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="right" dir="rtl" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-xl" data-testid="previous-detail">
+      <SheetContent side="left" dir="rtl" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-xl" data-testid="previous-detail">
         <SheetHeader className="space-y-1 border-b px-5 py-4 pr-12 text-start sm:text-start">
           <SheetTitle>{tl("تفاصيل الرصيد السابق")}</SheetTitle>
           <SheetDescription>{student ? group?.name ?? target?.name ?? "" : `${tl("تفصيل الإجمالي حسب")} ${who}`}</SheetDescription>
