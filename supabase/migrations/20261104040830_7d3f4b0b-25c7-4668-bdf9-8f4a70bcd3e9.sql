@@ -343,7 +343,7 @@ begin
     perform _mt_note(n, n.requested_by, 'استُلم طلبك', 'accept:'||n.rev);
 
   elsif _action = 'accept' then
-    if not is_exec or r.status <> 'assigned' then raise exception 'لا يم��ن استلام هذا الطلب'; end if;
+    if not is_exec or r.status <> 'assigned' then raise exception 'لا يمكن استلام هذا الطلب'; end if;
     update mt_requests set status='in_progress', accepted_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'accept','public',null,null,null);
     perform _mt_note(n, n.requested_by, 'استُلم طلبك', 'accept:'||n.rev);

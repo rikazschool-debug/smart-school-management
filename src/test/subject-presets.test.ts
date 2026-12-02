@@ -31,7 +31,7 @@ it("maps a school's own stage and grade names to the course presets", () => {
   expect(presetKeys("المرحلة الابتدائية", "اول ابتدائي ")).toEqual({ stage: "الابتدائية", grade: "أول" });
   expect(presetKeys("المتوسطة", "الثالث المتوسط")).toEqual({ stage: "المتوسطة", grade: "ثالث" });
   expect(presetKeys("رياض الأطفال", "KG2")).toEqual({ stage: "رياض الأطفال", grade: "KG2" });
-  expect(subjectPresetsFor("رياض الأطفال", "KG3")).toContain("الحلقة");
+  expect(subjectPresetsFor("رياض ا��أطفال", "KG3")).toContain("الحلقة");
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الفيزياء");
 });
 it("offers no presets for names it cannot place", () => {

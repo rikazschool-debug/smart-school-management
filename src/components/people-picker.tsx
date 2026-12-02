@@ -120,7 +120,7 @@ export function PeoplePicker({ purpose, school, org, post, value, onChange, sing
         )}
         {task && <>
           <select aria-label={tl("المسمى الوظيفي")} className={sm + " max-w-full"} value={title} onChange={(e) => setTitle(e.target.value)}>
-            <option value="">{tl(tl("كل المسميات الوظيفية"))}</option>{jobTitles.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+            <option value="">{tl(tl("كل المسميات الوظي��ية"))}</option>{jobTitles.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
           </select>
           <select aria-label={tl("المرحلة التعليمية")} className={sm + " max-w-full"} value={stage} onChange={(e) => setStage(e.target.value)}>
             <option value="">{tl(tl("كل المراحل التعليمية"))}</option>{stages.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}

@@ -108,7 +108,7 @@ begin
     if tf is null then raise exception 'حدد ساعة الخروج'; end if; tt := null;
   elsif k in ('late_arrival','out_return') then
     if tf is null or tt is null then raise exception 'حدد وقت البداية والنهاية'; end if;
-    if tt <= tf then raise exception '��قت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;
+    if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;
   elsif k = 'mission' then
     if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
     if dt + tt <= df + tf then raise exception 'نهاية المأمورية يجب أن تكون بعد بدايتها'; end if;
@@ -352,7 +352,7 @@ begin
   if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   if length(ttl) < 3 then raise exception 'اكتب عنوان الدفعة'; end if;
-  if length(ref) < 2 then raise exception 'اذكر مرجع المصدر (اسم الملف أو النظام السابق)'; end if;
+  if length(ref) < 2 then raise exception 'اذكر مرجع المصدر (اسم الملف أو النظام ال��اب��)'; end if;
   begin srows := (_p->>'source_rows')::int; stot := round((_p->>'source_total')::numeric,2); exception when others then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end;
   if srows is null or stot is null then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end if;
   c := _hr_open_check(_org,_kind,_p->'rows','prepare');

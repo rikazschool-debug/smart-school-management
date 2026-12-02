@@ -1,6 +1,6 @@
 /**
  * WATI template helpers shared by the server (validation) and the screen (fields/preview). Variables are the WATI parameter
- * names written as {{name}} in body_original, a media header link or a dynamic button URL �� never Meta positions alone.
+ * names written as {{name}} in body_original, a media header link or a dynamic button URL — never Meta positions alone.
  */
 export type WaTplButton = { type: string; text: string; url?: string | undefined };
 export type WaTpl = {

@@ -16,7 +16,7 @@ async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True); (ca, a), (cb, b) = await editor(br), await editor(br)
         await a.locator("#tp-title").fill("تعديل الجهاز الأول"); await b.locator("#tp-title").fill("تعديل الجهاز الثاني")
-        await a.get_by_role("button", name="حفظ ال��عديلات").click(); await a.get_by_text("حُفظت الخطة").first.wait_for(timeout=20000); check("first device saves", True)
+        await a.get_by_role("button", name="حفظ التعديلات").click(); await a.get_by_text("حُفظت الخطة").first.wait_for(timeout=20000); check("first device saves", True)
         await b.get_by_role("button", name="حفظ التعديلات").click(); await b.get_by_text("عدّل شخص آخر").first.wait_for(timeout=20000)
         check("second device gets a clear conflict message and nothing is overwritten", await b.locator("#tp-title").input_value() == "تعديل الجهاز الثاني", await toasts(b)); await b.screenshot(path=SH + "conflict.png")
         await cb.set_offline(True); await b.get_by_role("status").filter(has_text="لا يوجد اتصال").wait_for(timeout=10000); check("offline notice appears", True)

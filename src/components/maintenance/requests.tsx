@@ -171,7 +171,7 @@ export function RequestForm({ orgId, kind, me, onDone, onCancel }: { orgId: stri
         )}
         {kind === "school" ? (<>
           {(props.data?.length ?? 0) > 0 && <Field label="العقار (اختياري)" className="sm:col-span-2"><select className={sel} defaultValue="" onChange={(e) => { const r = props.data!.find((x) => x["id"] === e.target.value); set("building", r ? `${String(r["code"])} — ${String(r["name"])}` : ""); }}>
-            <option value="">— اختر من العقارات الم��جلة —</option>{props.data!.map((r) => <option key={String(r["id"])} value={String(r["id"])}>{String(r["code"])} — {String(r["name"])}</option>)}</select></Field>}
+            <option value="">— اختر من العقارات المسجلة —</option>{props.data!.map((r) => <option key={String(r["id"])} value={String(r["id"])}>{String(r["code"])} — {String(r["name"])}</option>)}</select></Field>}
           <Field label={t("ws22.mt.requests.58")}><Input value={(d["building"] as string) ?? ""} onChange={(e) => set("building", e.target.value)} /></Field>
           <Field label={t("ws22.mt.requests.59")}><Input value={(d["floor"] as string) ?? ""} onChange={(e) => set("floor", e.target.value)} /></Field>
           <Field label={t("ws22.mt.requests.60")}><select className={sel} value={d["place_type"] as string} onChange={(e) => set("place_type", e.target.value)}>{PLACE_TYPES.map((p) => <option key={p} value={p}>{placeLabel(p)}</option>)}</select></Field>

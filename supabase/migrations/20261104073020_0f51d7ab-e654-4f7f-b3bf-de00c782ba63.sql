@@ -272,7 +272,7 @@ create or replace function public.ad_create(_org uuid, _school uuid, _d jsonb, _
 language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); a ad_applications; dflt uuid;
 begin
-  if _school is null or school_org(_school) is distinct from _org then raise exception 'اختر فرعًا من مؤسستك'; end if;
+  if _school is null or school_org(_school) is distinct from _org then raise exception 'اخت�� فرعًا من مؤسستك'; end if;
   if not _ad_ok(me,_school,'create') then raise exception 'لا تملك إضافة طلبات في هذا الفرع' using errcode='42501'; end if;
   if length(trim(coalesce(_d->>'student_name',''))) < 3 then raise exception 'اسم الطالب مطلوب'; end if;
   if length(coalesce(_key,'')) < 8 then raise exception 'مفتاح الطلب مطلوب'; end if;
