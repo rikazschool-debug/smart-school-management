@@ -291,7 +291,7 @@ begin
   if c.id is null or not _hr_rc_ok(v.school_id,'convert') then raise exception 'غير مصرح بتحويل المرشح'; end if;
   if c.employee_id is not null then return c.employee_id; end if;
   if c.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
-  if c.stage <> 'accepted' then raise exception 'التحويل بعد قبول المرشح للعرض المعتمد فقط'; end if;
+  if c.stage <> 'accepted' then raise exception 'التح��يل بعد قبول المرشح للعرض المعتمد فقط'; end if;
   select * into o from hr_rc_offers where candidate_id=_cand and status='accepted' order by version desc limit 1;
   if o.id is null then raise exception 'لا يوجد عرض مقبول'; end if;
   if (select count(*) from hr_rc_candidates where vacancy_id=v.id and stage='converted') >= v.seats then raise exception 'اكتمل عدد شواغر هذا الاحتياج'; end if;

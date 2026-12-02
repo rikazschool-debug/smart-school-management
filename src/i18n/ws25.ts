@@ -335,7 +335,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.desk.4": "التصنيف",
   "ws25.edu.desk.5": "الأولوية",
   "ws25.edu.desk.6": "التاريخ",
-  "ws25.edu.desk.7": "م��عد المراجعة",
+  "ws25.edu.desk.7": "موعد المراجعة",
   "ws25.edu.desk.8": "الحالة",
   "ws25.edu.desk.9": "التقدير",
   "ws25.edu.desk.10": "الإنجاز",

@@ -14,7 +14,7 @@ it.each(["أول", "ثاني", "ثالث"])("middle %s adds critical thinking on
   expect(subjectPresets("المتوسطة", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي", ...(grade === "ثالث" ? ["التفكير الناقد"] : [])]);
 });
 it("first secondary has the fifteen supplied common-year subjects", () => {
-  expect(subjectPresets("الثانوية", "أول")).toEqual(["قرآن وتفسير", "الرياضيات", "اللغة الإنجليزية", "التقنية الرقمية", "الأحياء", "الكيمياء", "الكفايات اللغوية (اللغة العربية)", "التفكير الناقد", "التربية الصحية", "الحديث", "المعرفة المالية", "دراسات اجتماعية", "التربية المهنية", "الفيزياء", "علم البيئة"]);
+  expect(subjectPresets("الثانوية", "أول")).toEqual(["قرآن وتفسير", "الرياضيات", "اللغة الإنجليزية", "التقنية الرقمية", "الأحياء", "الكيمياء", "الكفايات ا��لغ��ية (اللغة العربية)", "التفكير الناقد", "التربية الصحية", "الحديث", "المعرفة المالية", "دراسات اجتماعية", "التربية المهنية", "الفيزياء", "علم البيئة"]);
 });
 it("second secondary has the twelve supplied subjects", () => {
   expect(subjectPresets("الثانوية", "ثاني")).toEqual(["تاريخ", "اللغة الإنجليزية", "نشاط", "احياء", "فيزياء", "كفايات لغوية", "كيمياء", "رياضيات", "تقنية رقمية", "التربية الصحية والبدنية", "فنون", "توحيد"]);
@@ -24,7 +24,7 @@ it("third secondary has the sixteen supplied subjects", () => {
 });
 
 it("returns nothing for invalid grade subjects", () => {
-  expect(subjectPresets("ريا�� الأطفال", "سادس")).toEqual([]);
+  expect(subjectPresets("رياض الأطفال", "سادس")).toEqual([]);
 });
 import { presetKeys, subjectPresetsFor } from "@/lib/subject-presets";
 it("maps a school's own stage and grade names to the course presets", () => {

@@ -32,7 +32,7 @@ try {
   const S2 = (await out.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(S2);
   for (const [u, r] of [[pr, "principal"], [sup, "supervisor"], [vice, "vice_principal"], [t1u, "teacher"]] as const)
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
-  const T = (await admin.from("teachers").insert([{ school_id: S, full_name: "معلم مسند", user_id: t1u.id }, { school_id: S, full_name: "معلم غير مسند" }]).select("id")).data!;
+  const T = (await admin.from("teachers").insert([{ school_id: S, full_name: "معلم مسن��", user_id: t1u.id }, { school_id: S, full_name: "معلم غير مسند" }]).select("id")).data!;
   const Tout = (await admin.from("teachers").insert({ school_id: S2, full_name: "معلم خارجي" }).select("id").single()).data!;
   await admin.from("supervisor_teachers").insert({ school_id: S, supervisor_user_id: sup.id, teacher_id: T[0].id });
   const save = (c: any, p: any) => c.rpc("cv_save", { _id: null, _teacher: T[0].id, _date: today, _lesson: "رياضيات", _scores: full, _notes: {}, _summary: "جيد", _submit: false, ...p });

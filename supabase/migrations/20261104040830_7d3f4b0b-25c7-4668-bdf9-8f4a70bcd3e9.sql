@@ -430,7 +430,7 @@ begin
     end if;
 
   elsif _action = 'return' then
-    if not is_follow or r.status <> 'awaiting_approval' then raise exception 'الإعادة للاستكمال لمسؤول المتابعة' using errcode='42501'; end if;
+    if not is_follow or r.status <> 'awaiting_approval' then raise exception 'ا��إع��دة للاستكمال لمسؤول المتابعة' using errcode='42501'; end if;
     if me = r.completed_by then raise exception 'لا يقرر المنفذ في إنجازه' using errcode='42501'; end if;
     if body is null then raise exception 'ملاحظات الإعادة إلزامية'; end if;
     update mt_requests set status='returned', rev=rev+1, updated_at=now() where id=_id returning * into n;

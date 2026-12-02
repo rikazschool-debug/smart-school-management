@@ -177,7 +177,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
   if sid is not null then select coalesce(display_name,full_name) into nm from students where id=sid; end if;
   if err is null and nullif(trim(r->>'name'),'') is not null and position(split_part(trim(r->>'name'),' ',1) in nm)=0 then warn:='الاسم في الملف لا يطابق اسم الطالب المسجل؛ راجِعه'; end if;
   if err is null then
-   st:=case lower(trim(coalesce(r->>'status',''))) when '' then null when 'present' then 'present' when 'حاضر' then 'present' when 'absent' then 'absent' when 'غائب' then 'absent' when 'exempt' then 'exempt' when 'معفى' then 'exempt' when 'م��في' then 'exempt' else 'bad' end;
+   st:=case lower(trim(coalesce(r->>'status',''))) when '' then null when 'present' then 'present' when 'حاضر' then 'present' when 'absent' then 'absent' when 'غائب' then 'absent' when 'exempt' then 'exempt' when 'معفى' then 'exempt' when 'معفي' then 'exempt' else 'bad' end;
    if st='bad' then err:='حالة غير معروفة (حاضر/غائب/معفى)'; end if; end if;
   if err is null then
    if nullif(trim(r->>'score'),'') is null then if st is null then st:='missing'; elsif st='present' then err:='حاضر بلا درجة'; end if;

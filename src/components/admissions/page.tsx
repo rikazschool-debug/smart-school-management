@@ -306,7 +306,7 @@ function AppDetail({ id, back }: { id: string; back: () => void }) { const tt = 
               {e["after"]?.["status"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{STATUS[e["after"]["status"]]}</span>}
               {e["after"]?.["assignee"] !== undefined && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["assignee"] ?? tt("w28.341")}</span>}
               {e["after"]?.["school"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["school"]}</span>}
-              {e["after"]?.["student"] && <span><i className="not-italic ltr:hidden">�� </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["student"]}</span>}
+              {e["after"]?.["student"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["student"]}</span>}
               {e["after"]?.["next_follow"] && <span>{tt("w28.440")} {e["after"]["next_follow"]}</span>}
               <span className="text-xs text-muted-foreground">{e["actor"] ?? tt("w28.441")} · {fmt(e["at"])}</span></div>
             {e["body"] && <p className="text-muted-foreground">{e["body"]}</p>}

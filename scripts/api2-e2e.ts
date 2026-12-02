@@ -136,7 +136,7 @@ try {
   check("13 DELETE stays unavailable → 405", del.status === 405, del.status);
 
   // per-org resource switch
-  const offPr = await pr.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "اختبار" });
+  const offPr = await pr.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "اخت��ار" });
   const off = await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "إيقاف للاختبار" });
   const offR = await call(k1.secret, "GET", ["students"]);
   const offS = await save({ scope_type: "schools", school_ids: [A], scopes: { students: { read: true } } });

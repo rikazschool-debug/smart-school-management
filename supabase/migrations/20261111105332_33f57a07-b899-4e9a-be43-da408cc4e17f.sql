@@ -4,7 +4,7 @@ revoke all on function public._perm_valid(text,text,text) from public,anon;
 grant execute on function public._perm_valid(text,text,text) to authenticated,service_role;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path=public as $$
 select jsonb_set(b,'{sections}', (select jsonb_agg(case
- when s->>'key'='people_family' then jsonb_set(jsonb_set(s,'{actions}',s->'actions'||'["place"]'::jsonb),'{labels}',(s->'labels')||jsonb_build_object('place','تسكين الطلاب ونقلهم بين الشعب دون تعديل ملفاتهم','edit','إضافة الطلاب وأولياء الأمور والربط وتعديل ملفاتهم (يشمل التسكين ما لم يُمنع)'))
+ when s->>'key'='people_family' then jsonb_set(jsonb_set(s,'{actions}',s->'actions'||'["place"]'::jsonb),'{labels}',(s->'labels')||jsonb_build_object('place','تسكين الطلاب ونقلهم بين الشعب دون تعديل ملفاتهم','edit','إضافة ال��لاب وأولياء الأمور والربط وتعديل ملفاتهم (يشمل التسكين ما لم يُمنع)'))
  when s->>'key'='people' then jsonb_set(s,'{label}',to_jsonb('الوسوم وبطاقات الأشخاص والملاحظات'::text))
  when s->>'key'='school_schedule' then s||jsonb_build_object('children',jsonb_build_array('عرض الجدول المنشور لكل المدرسة — قابل للتفويض','إعدادات الجدول والتوليد وتعديل المسودة والنشر — للمالك ومدير المدرسة فقط'))
  when s->>'key'='bt_schedule' then s||jsonb_build_object('locked_reason','عرض حسب نطاق الدور الأساسي؛ لا يُمنح من قالب، ويمكن إيقافه للموظف.')

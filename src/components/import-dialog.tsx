@@ -160,7 +160,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
     }
     setResults(out); setBusy(false);
     qc.invalidateQueries();
-    toast.success(`اكتمل ��لاستيراد: ${out.filter((x) => x.ok).length} ناجح، ${out.filter((x) => !x.ok).length} مرفوض`);
+    toast.success(`اكتمل الاستيراد: ${out.filter((x) => x.ok).length} ناجح، ${out.filter((x) => !x.ok).length} مرفوض`);
   }
 
   function downloadReport() {
