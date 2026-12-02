@@ -314,7 +314,7 @@ begin
     perform _pc_notify(c.holder_id, c.school_id, 'اعتُمدت عهدتك', c.ref || ' — بانتظار الصرف', 'pc-c-apr:' || _id);
     perform _pc_notify_can(c.org_id, c.school_id, 'disburse', array[c.holder_id], 'عهدة معتمدة بانتظار الصرف', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-dis:' || _id);
   elsif nxt in ('rejected','draft') then
-    perform _pc_notify(c.created_by, c.school_id, case when nxt='rejected' then 'رُفضت العهدة' else 'أُعيدت العهدة للاستكمال' end, c.ref || ' — ' || btrim(_reason), 'pc-c-' || nxt || ':' || _id || ':' || c.rev);
+    perform _pc_notify(c.created_by, c.school_id, case when nxt='rejected' then 'رُفضت العهدة' else 'أُعيدت العهدة للاس��كمال' end, c.ref || ' — ' || btrim(_reason), 'pc-c-' || nxt || ':' || _id || ':' || c.rev);
   end if;
 end $$;
 
@@ -465,7 +465,7 @@ begin
     if not _pc_ok(e.org_id, me, 'review', e.school_id, null, null) then raise exception 'لا تملك صلاحية المراجعة' using errcode='42501'; end if;
     nxt := 'in_review';
   elsif _action in ('return','reject') then
-    if e.status not in ('submitted','in_review') then raise exception 'المصرو�� ليس قيد القرار'; end if;
+    if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القرار'; end if;
     if me in (e.created_by, holder) then raise exception 'لا تبت في مصروفك'; end if;
     if not (_pc_ok(e.org_id, me, 'approve', e.school_id, null, null) or (_action='return' and _pc_ok(e.org_id, me, 'review', e.school_id, null, null))) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;

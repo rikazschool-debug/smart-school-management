@@ -118,7 +118,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب احتياج جديد")}</Button>}
       </>}>
         <SearchBox placeholder={tl("رقم الطلب أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
-        <Field label={tl("الحالة")}><select aria-label={tl("ا��حالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
+        <Field label={tl("الحالة")}><select aria-label={tl("الحالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <Field label={tl("نوع الطلب")}><select aria-label={tl("نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>
@@ -156,7 +156,7 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
   async function finalize() {
     const ok = d.lines.filter((l: Row) => l.status === "approved");
     const sum = ok.reduce((a: number, l: Row) => a + Number(l.amount), 0);
-    const msg = `${tl("الاعتماد النهائي للطلب")} ${d.ref}:\n${ok.map((l: Row) => `• ${tl("البند")} ${l.pos}: ${l.description} — ${sar(l.amount)}`).join("\n")}\n${tl("الإجمالي النهائي")}: ${sar(sum)}`;
+    const msg = `${tl("الاعتماد النهائي للطلب")} ${d.ref}:\n${ok.map((l: Row) => `• ${tl("البند")} ${l.pos}: ${l.description} — ${sar(l.amount)}`).join("\n")}\n${tl("الإج��ال�� النهائي")}: ${sar(sum)}`;
     if (!(await ask(msg, { ok: tl("اعتماد نهائي") })) || busy) return;
     setBusy(true);
     const { error } = await db.rpc("pc_disb_finalize", { _id: id, _rev: d.rev });

@@ -570,7 +570,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.78": "ملاحظة سابقة عن المرفق: {no_attachment_reason}",
   "ws22.pc.expense.79": "سبب القرار: {decision_reason}",
   "ws22.pc.expense.80": "تنبيه: المورد ورقم الفاتورة يطابقان {dup_ref} — لا يُعتمد مكرر.",
-  "ws22.pc.expense.81": "بنود الفاتورة",
+  "ws22.pc.expense.81": "بن��د الفاتورة",
   "ws22.pc.expense.82": "البند",
   "ws22.pc.expense.83": "نعم",
   "ws22.pc.expense.84": "لا",

@@ -17,7 +17,7 @@
 | _owner | الاشتراكات وأقسام المنصة (`_owner_subscriptions`) | central | مستثنى | — | تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت |
 | academic_setup | الأقسام التعليمية (`academic_departments`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | الصفوف (`academic_grades`) | school | مستثنى | — | إعداد أكاديمي ثابت |
-| academic_setup | نطاق الوكلاء والمشرفين (`academic_scopes`) | school | مستثنى | — | نطاقات صلاحيات؛ لا أتمت�� |
+| academic_setup | نطاق الوكلاء والمشرفين (`academic_scopes`) | school | مستثنى | — | نطاقات صلاحيات؛ لا أتمتة |
 | academic_setup | الشعب (`academic_sections`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | المراحل (`academic_stages`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | المواد (`academic_subjects`) | school | مستثنى | — | إعداد أكاديمي ثابت |

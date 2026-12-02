@@ -669,7 +669,7 @@ begin
   if not found or not section_enabled(r.org_id,'hr') then raise exception 'غير موجود أو غير مصرح'; end if;
   mgr := (r.manager_emp is not null and (select user_id from hr_employees where id=r.manager_emp)=auth.uid())
       or exists(select 1 from hr_assignments a join hr_employees m on m.id=a.manager_id where a.employee_id=r.employee_id and m.user_id=auth.uid() and (a.end_date is null or a.end_date >= _hr_today()));
-  if not (_hr_lv_ok(r.employee_id,'view') or _hr_lv_self(r.employee_id) or mgr) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not (_hr_lv_ok(r.employee_id,'view') or _hr_lv_self(r.employee_id) or mgr) then raise exception 'غير موجود أو غير مص��ح'; end if;
   return _hr_lv_row(r,true);
 end $$;
 

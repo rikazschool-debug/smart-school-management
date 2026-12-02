@@ -132,7 +132,7 @@ try {
   // webhooks
   const wBad = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "رابط سيئ", key_id: lid, url: "http://10.0.0.1/x", events: ["student.updated"] } });
   const wLoc = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "داخلي", key_id: lid, url: "https://localhost/x", events: ["student.updated"] } });
-  const wEv = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "حدث غير مصرح", key_id: lid, url: "https://example.com/hook", events: ["attendance.recorded"] } });
+  const wEv = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "حدث غير ��صرح", key_id: lid, url: "https://example.com/hook", events: ["attendance.recorded"] } });
   check("20 webhook URL guard (http/IP/localhost) and event needs key read scope", !!wBad.error && !!wLoc.error && !!wEv.error, [wBad.error?.message, wEv.error?.message]);
   const w = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "استقبال الطلاب", key_id: lid, url: "https://example.com/rikaz-hook", events: ["student.updated"], include_data: true } });
   const wid = (w.data as any)?.webhook?.id;

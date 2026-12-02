@@ -82,7 +82,7 @@ check("27 follower sees no internal notes and no handling rights", fd.notes.leng
 check("28 follower listed separately from the handler", fd.follower_list.some((x: any) => x.user_id === id.a1) && fd.ticket.assignee === id.t1);
 check("29 follower sees the ticket in «أتابعها»", (((await a1.rpc("support_list", { _box: "following" })).data ?? []) as any[]).some((r) => r.id === T));
 check("30 follower cannot reply", !!(await a1.rpc("support_reply", { _ticket: T, _body: "محاولة رد" })).error);
-check("31 follower cannot resolve/change status", !!(await a1.rpc("support_action", { _ticket: T, _action: "resolve", _rev: await rev(T), _reason: "حلها ال��تابع" })).error);
+check("31 follower cannot resolve/change status", !!(await a1.rpc("support_action", { _ticket: T, _action: "resolve", _rev: await rev(T), _reason: "حلها المتابع" })).error);
 check("32 follower cannot attach files", !!(await a1.rpc("create_support_file", { _ticket: T, _name: "a.png", _mime: "image/png", _size: 10 })).error);
 check("33 follower cannot add notes", !!(await a1.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "x" })).error);
 // files: handler attaches, follower downloads

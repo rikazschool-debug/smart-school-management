@@ -12,7 +12,7 @@ export type SheetItem = { employee: SheetEmp; assignments?: SheetAssign[]; profi
 export type SheetRow = { label: string; value: string; ltr?: boolean; masked?: boolean };
 export type SheetSection = { key: string; title: string; rows: SheetRow[] };
 
-export const ACCOUNT_TITLE = "الحس��ب والصلاحيات";
+export const ACCOUNT_TITLE = "الحساب والصلاحيات";
 export const MASKED = "محجوب — يحتاج صلاحية البيانات الحساسة";
 const GENDER: Record<string, string> = { male: "ذكر", female: "أنثى" };
 const STATUS: Record<string, string> = { active: "على رأس العمل", suspended: "موقوف مؤقتًا", ended: "انتهت الخدمة" };

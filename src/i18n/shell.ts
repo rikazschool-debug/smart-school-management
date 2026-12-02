@@ -17,7 +17,7 @@ export const shellEn: Dict = {
   "المحادثات": "Chats", "المجموعات": "Groups", "التعاميم": "Circulars", "إدارة المجموعات": "Manage groups", "الملف الشخصي": "Profile", "الإشعارات": "Notifications",
   "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات الطلاب": "Student accounts",
   "الموارد البشرية": "Human resources", "ملفي الوظيفي": "My employment file", "الأدوار والصلاحيات": "Roles & permissions", "بوابة النقل والصيانة": "Transport & maintenance portal",
-  "المواصلات": "School transport", "إدارة العقارات وصيانة ال��با��ي": "Building maintenance", "إدارة المواصلات وصيانة المركبات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
+  "المواصلات": "School transport", "إدارة العقارات وصيانة المباني": "Building maintenance", "إدارة المواصلات وصيانة المركبات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
   "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
@@ -125,7 +125,7 @@ export const shellEn: Dict = {
   "تعذر فتح الملف أو ليست لديك صلاحية": "Could not open the file or you lack permission", "ك.ب": "KB", "حذف": "Delete", "إرفاق ملف": "Attach a file", "أُلغي الرفع": "Upload cancelled",
   "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "جارٍ رفع": "Uploading", "الرفع وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
   // crud / lists / pickers
-  "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
+  "— اختر —": "— Select —", "حقل": "Field", "م��لوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
   "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
   "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",

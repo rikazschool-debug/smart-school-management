@@ -66,7 +66,7 @@ export const ar: Dict = {
   "auth.accountType": "نوع الحساب",
   "auth.tabStudent": "الطالب",
   "auth.tabGuardian": "ولي الأمر",
-  "auth.tabStaff": "الإدارة والموظفون",
+  "auth.tabStaff": "الإدارة وال��وظفون",
   "auth.titleStudent": "الدخول إلى حساب الطالب",
   "auth.titleGuardian": "الدخول إلى حساب ولي الأمر",
   "auth.titleStaff": "الدخول إلى حساب الإدارة والموظفين",

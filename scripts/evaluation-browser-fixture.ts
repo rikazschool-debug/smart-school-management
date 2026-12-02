@@ -34,7 +34,7 @@ const ins = async (t: string, v: any) => { const r = await acadClient(t, admin, 
 const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
 const stage = await ins("stages", { name: "ثانوي" }); const grade = await ins("grades", { name: "أول", stage_id: stage.id });
 const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
-const sA = await ins("subjects", { name: "رياض��ات" }), sB = await ins("subjects", { name: "علوم" });
+const sA = await ins("subjects", { name: "رياضيات" }), sB = await ins("subjects", { name: "علوم" });
 const te = await ins("teachers", { full_name: "معلم التجربة", user_id: users.t1!.id });
 for (const s of [sA, sB]) { const c = await ins("courses", { year_id: year.id, subject_id: s.id, section_id: sec.id }); await ins("teacher_assignments", { course_id: c.id, teacher_id: te.id, start_date: "2026-08-20", status: "approved" }); }
 const gu = await ins("guardians", { full_name: "ولي أمر التجربة", user_id: users.g!.id });

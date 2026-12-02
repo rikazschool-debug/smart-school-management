@@ -447,7 +447,7 @@ begin
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where key=f.key and org_id=f.org_id and school_id is not distinct from f.school_id and status='published';
     update sv_forms set status='published', published_by=auth.uid(), published_at=now(), rev=rev+1, updated_at=now() where id=_id;
   elsif _action='archive' then
-    if f.status<>'published' or not private._sv_forms_admin(f.org_id) then raise exception 'غير م��رح'; end if;
+    if f.status<>'published' or not private._sv_forms_admin(f.org_id) then raise exception 'غير مصرح'; end if;
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where id=_id;
   else raise exception 'إجراء غير معروف'; end if;
   perform private._sv_ev(f.org_id, f.school_id, 'form', _id, _action, jsonb_build_object('reason', _reason, 'version', f.version));

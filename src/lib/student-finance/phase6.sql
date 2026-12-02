@@ -76,7 +76,7 @@ create or replace function public.sf_carry_preview(_org uuid,_from text,_to text
 create or replace function public.sf_carry_apply(_org uuid,_request_key uuid,_from text,_to text,_schools uuid[],_students uuid[],_dirs text[],_reason text) returns jsonb language plpgsql security definer set search_path=public as $$
  declare p jsonb; old sf_carry_runs; rid uuid; r record; n integer:=0; d numeric:=0; c numeric:=0; x record; begin
  perform _sf_carry_check(_org,_from,_to,_dirs);
- if _request_key is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب الترحيل مطلوب'; end if;
+ if _request_key is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'س��ب الترحيل مطلوب'; end if;
  p:=jsonb_build_object('from',_from,'to',_to,'schools',coalesce(to_jsonb(_schools),'[]'),'students',coalesce(to_jsonb(_students),'[]'),'dirs',to_jsonb(_dirs));
  select * into old from sf_carry_runs where org_id=_org and request_key=_request_key;
  if old.id is not null then if old.scope<>p then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if; return to_jsonb(old); end if;

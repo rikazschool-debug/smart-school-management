@@ -90,7 +90,7 @@ try {
   check("4 after a branch transfer the delay alert goes to the new branch principal, not the old one", late(await notifs(pr2.id, T3)).length === 1 && late(await notifs(pr1.id, T3)).length === 0, [await notifs(pr2.id, T3)]);
 
   // 5 reopen re-arms the resolution alert
-  await pr1.c.rpc("support_reply", { _ticket: T2, _body: "تم الحل", _client_key: null });
+  await pr1.c.rpc("support_reply", { _ticket: T2, _body: "تم الح��", _client_key: null });
   await act(pr1, T2, "resolve", null, "تم الإصلاح");
   await act(tch, T2, "reopen", null, "عادت");
   const t5 = (await get(pr1, T2)).data.ticket;
