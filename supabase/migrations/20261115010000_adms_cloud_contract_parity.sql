@@ -433,7 +433,7 @@ begin
     insert into adms_admin_sites(org_id, name, created_by) values (_org, btrim(_name), auth.uid()) returning id into nid;
   else
     update adms_admin_sites set name = btrim(_name), is_active = coalesce(_active, is_active), updated_at = now() where id = _id and org_id = _org returning id into nid;
-    if nid is null then raise exception 'الموقع غير موجود'; end if;
+    if nid is null then raise exception 'الموقع غير ��وجود'; end if;
   end if;
   perform _adms_log(_org, 'admin_site_save', nid, jsonb_build_object('name', btrim(_name), 'active', _active));
   return nid;

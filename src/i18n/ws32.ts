@@ -4,7 +4,7 @@ import { registerDict } from "./core";
 
 const en: Record<string, string> = {
   "أدخل مبلغ التعزيز": "Enter the top-up amount", "أرصدة العهد المفتوحة": "Open custody balances", "أضف موردًا أو استورد ملف Excel.": "Add a supplier or import an Excel file.",
-  "أُعيد تفعيل المورد": "Supplier reactivated", "أُلغي الطلب": "Request cancelled", "أُوقف المورد عن الاختيار": "Supplier can no longer be selected",
+  "أُعيد تفعيل المورد": "Supplier reactivated", "أ��لغي الطلب": "Request cancelled", "أُوقف المورد عن الاختيار": "Supplier can no longer be selected",
   "إجمالي الطلب": "Request total", "إجمالي المشتريات المعتمدة": "Approved purchases total", "إدارة المدارس والفروع": "Schools and branches",
   "إزالة البند": "Remove line", "إضافة بند آخر": "Add another line", "إضافة مورد": "Add supplier", "إعادة تفعيل": "Reactivate", "إلغاء الطلب": "Cancel request",
   "ابحث بالاسم أو الرقم أو الرقم الضريبي": "Search by name, number or VAT number", "استثنائية": "Exceptional", "استيراد Excel": "Import Excel",
@@ -58,7 +58,7 @@ const en: Record<string, string> = {
   "المورد موقوف": "Supplier is stopped", "بيانات البند ناقصة": "Line details are incomplete", "تغيّر السجل؛ حدّث الصفحة": "The record changed; refresh the page", "تغيّر الطلب؛ حدّث الصفحة": "The request changed; refresh the page",
   "سُجّل الدفع مسبقًا": "Payment already recorded", "صحّح الصفوف غير الصالحة قبل الاعتماد": "Fix invalid rows before confirming", "لا تملك اعتماد هذا الطلب": "You cannot approve this request",
   "لا تملك تسجيل الدفع": "You cannot record payment", "لا تملك تعديل هذه العهدة": "You cannot edit this custody", "لا تملك صلاحية إدارة الموردين": "You cannot manage suppliers",
-  "لا تملك صلاحية تعزيز العهدة": "You cannot top up this custody", "لا تملك مراجعة هذا الطلب": "You cannot review this request", "لا يُلغى الطلب بعد بدء اع��ماده": "A request cannot be cancelled once approval has started",
+  "لا تملك صلاحية تعزيز العهدة": "You cannot top up this custody", "لا تملك مراجعة هذا الطلب": "You cannot review this request", "لا يُلغى الطلب بعد بدء اعتماده": "A request cannot be cancelled once approval has started",
   "لا يمكنك تعزيز عهدتك": "You cannot top up your own custody", "لا يوجد بند معتمد": "No approved line", "مبلغ البند غير صالح": "Invalid line amount", "مبلغ التعزيز غير صالح": "Invalid top-up amount",
   "ملف غير صالح (حتى 2000 صف)": "Invalid file (up to 2000 rows)", "نوع الطلب مطلوب": "Request type is required", "نوع العهدة غير صالح": "Invalid custody type", "نوع العهدة مطلوب": "Custody type is required",
   "يُسجَّل الدفع بعد الاعتماد النهائي فقط": "Payment can be recorded only after final approval",

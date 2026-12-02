@@ -200,7 +200,7 @@ begin
     perform _hr_log(_org,'letter_template',_id,'update',null,jsonb_build_object('name',nm,'version',t.version,'needs_review',coalesce((_p->>'needs_review')::boolean,true),'is_active',coalesce((_p->>'is_active')::boolean,true)),null);
   end if;
   return t.id;
-exception when unique_violation then raise exception 'يوجد قالب بال��سم نفسه';
+exception when unique_violation then raise exception 'يوجد قالب بالاسم نفسه';
 end $$;
 
 create or replace function public.hr_letter_templates(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$

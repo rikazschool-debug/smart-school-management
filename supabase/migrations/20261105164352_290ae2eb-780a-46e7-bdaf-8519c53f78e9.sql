@@ -320,7 +320,7 @@ begin
   sch := _hr_emp_school(e.id);
   if not (_hr_in_ok(sch,'manage') or _hr_in_org(p.org_id,'manage')) then raise exception 'غير مصرح'; end if;
   if s is null then s := greatest(p.start_date,_hr_today()); end if;
-  if s < p.start_date or s > p.end_date or (en is not null and (en > p.end_date or en < s)) then raise exception 'تواريخ التغطية خارج مدة الوثيقة'; end if;
+  if s < p.start_date or s > p.end_date or (en is not null and (en > p.end_date or en < s)) then raise exception 'تواريخ التغطي�� خارج مدة الوثيقة'; end if;
   if k='employee' then
     if e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
     if exists(select 1 from hr_in_members m join hr_in_policies q on q.id=m.policy_id where m.employee_id=_emp and m.kind='employee'

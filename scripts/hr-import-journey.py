@@ -105,7 +105,7 @@ async def main():
         make(SH + "officer.xlsx", [H, ["لمى الحربي", A, "E0200", "0011100003", "", ""], ["فهد العنزي", Bn, "E0201", "", "", ""]])
         await h.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "officer.xlsx"); await h.wait_for_timeout(1500)
         body = await h.locator("table").inner_text()
-        check("13 officer: branch B row refused in preview", "مدرسة غير معروفة أو غير مصرح بها" in body and await h.get_by_role("button", name="حفظ 1 صفً�� صالحًا").count() == 1, body)
+        check("13 officer: branch B row refused in preview", "مدرسة غير معروفة أو غير مصرح بها" in body and await h.get_by_role("button", name="حفظ 1 صفًا صالحًا").count() == 1, body)
         check("14 officer with sensitive permission sees the ID column", await h.get_by_label("عمود رقم الهوية").count() == 1)
         await h.get_by_role("button", name="حفظ 1 صفًا صالحًا").click(); await h.wait_for_timeout(5000)
         await h.screenshot(path=SH + "2_officer_phone.png")
@@ -127,7 +127,7 @@ async def main():
             if i == 0:
                 await d.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "nosens.xlsx"); await d.wait_for_timeout(1500)
                 body = await d.locator("table").inner_text()
-                check("18 no-sensitive account: import open, ID column not offered", await d.get_by_label("عمود رقم الهوية").count() == 0 and await d.get_by_label("عمود الاسم الكامل").count() == 1)
+                check("18 no-sensitive account: import open, ID column not offered", await d.get_by_label("عمو�� رقم الهوية").count() == 0 and await d.get_by_label("عمود الاسم الكامل").count() == 1)
                 check("19 no-sensitive preview hides the ID value from the file", "0077700004" not in body and "هند المطيري" in body, body)
                 await d.get_by_role("button", name="حفظ 1 صفًا صالحًا").click(); await d.wait_for_timeout(5000)
                 r = next((x for x in db("") if x["employee_no"] == "E0300"), None)

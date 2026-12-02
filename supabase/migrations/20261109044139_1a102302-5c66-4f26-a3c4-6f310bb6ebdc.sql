@@ -34,7 +34,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
     jsonb_build_object('key','bt_chat_groups','label','مجموعات الشعب والفصول','parent','base_tools','base_only',true,'actions',jsonb_build_array('use'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('use','الإرسال في مجموعات الشعب والفصول والمقررات')),
     jsonb_build_object('key','bt_my_employment','label','خدمات الموظف الذاتية','parent','base_tools','base_only',true,'actions',jsonb_build_array('view'),'scopes',jsonb_build_array('branch'),
-      'labels',jsonb_build_object('view','ملفي الوظيفي وعقودي ومستنداتي ومسيرات��'))))
+      'labels',jsonb_build_object('view','ملفي الوظيفي وعقودي ومستنداتي ومسيراتي'))))
   from (select _perm_catalog_v9() b) x $$;
 
 create or replace function public._perm_valid(_section text, _action text, _scope text) returns boolean language sql immutable set search_path to 'public' as $$
