@@ -575,7 +575,7 @@ begin
   end if;
   update hr_leave_requests set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id returning * into r;
   perform _hr_log(r.org_id,'leave',_id,'cancel',null,jsonb_build_object('by_employee',self),_reason);
-  if not self then perform _hr_lv_notify_emp(r, 'أُلغيت إجازتك المعتمدة', 'hr-lv-can:' || r.id); end if;
+  if not self then perform _hr_lv_notify_emp(r, 'أُلغيت إجازتك المعت��دة', 'hr-lv-can:' || r.id); end if;
 end $$;
 
 create or replace function public.hr_leave_change(_id uuid, _to date, _reason text) returns uuid language plpgsql security definer set search_path=public as $$

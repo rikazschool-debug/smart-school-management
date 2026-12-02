@@ -45,7 +45,7 @@ create or replace function public._staff_provision(_actor uuid, _org uuid, _uid 
 declare s uuid; mid uuid; mids uuid[] := '{}'; r jsonb; added int := 0; br app_role; begin
   if not exists(select 1 from memberships m where m.user_id=_actor and m.org_id=_org and m.role='org_owner' and m.is_active) then
     raise exception 'إضافة الموظفين لمالك المؤسسة' using errcode='42501'; end if;
-  if _uid = _actor then raise exception 'لا ي��كن تعديل حسابك بنفسك'; end if;
+  if _uid = _actor then raise exception 'لا يمكن تعديل حسابك بنفسك'; end if;
   if _base not in ('principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security') then raise exception 'الدور الأساسي غير صالح'; end if;
   br := _base::app_role;
   if coalesce(array_length(_schools,1),0) = 0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;

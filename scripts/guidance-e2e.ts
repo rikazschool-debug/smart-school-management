@@ -274,7 +274,7 @@ async function main() {
   check("direct case link refused for the guardian", (await g1.c.rpc("edu_detail", { _id: caseId })).error?.code === "42501");
   check("other teacher cannot open the referral link", (await t2.c.rpc("edu_detail", { _id: id })).error?.code === "42501");
   const cur = must(await co.c.rpc("edu_detail", { _id: id }), "cc") as any;
-  const [a1, a2] = await Promise.all([co.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "اجلسه قرب السبورة" } }), owner.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "امنحه ��همة قيادية" } })]);
+  const [a1, a2] = await Promise.all([co.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "اجلسه قرب السبورة" } }), owner.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "امنحه مهمة قيادية" } })]);
   check("two simultaneous edits on the same revision: exactly one saved, the other told to reopen", [a1, a2].filter((x) => !x.error).length === 1 && [a1, a2].some((x) => /عُدل السجل/.test(x.error?.message ?? "")), [a1.error, a2.error]);
   console.log(`\n${ok} passed, ${bad} failed`);
   const fx = { run, pw, org, school: S, referral: id, case: caseId, student: st[0].id, users: Object.fromEntries(Object.entries({ owner, co, t1, t2, g1, pr }).map(([k, v]) => [k, v.email])) };

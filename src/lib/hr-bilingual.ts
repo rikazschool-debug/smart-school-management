@@ -33,7 +33,7 @@ const DICT: Record<string, string> = {
   "ممرض": "Nurse", "ممرضه": "Nurse", "امين مكتبه": "Librarian", "فني": "Technician", "فني صيانه": "Maintenance Technician", "مسؤول صيانه": "Maintenance Officer",
   "مسؤول مشتريات": "Procurement Officer", "مسؤول القبول والتسجيل": "Admissions Officer", "مدير الموارد البشريه": "HR Manager", "مدير اداره الموارد البشريه": "HR Director",
   "موارد بشريه": "Human Resources", "الموارد البشريه": "Human Resources", "رئيس قسم": "Head of Department", "منسق": "Coordinator", "منسقه": "Coordinator",
-  "مدرب": "Trainer", "مدربه": "Trainer", "مالك المجموعه": "Group Owner", "مشرف نقل": "Transport Supervisor", "مسؤول حركه الن��ل": "Transport Officer",
+  "مدرب": "Trainer", "مدربه": "Trainer", "مالك المجموعه": "Group Owner", "مشرف نقل": "Transport Supervisor", "مسؤول حركه النقل": "Transport Officer",
   // marital status
   "اعزب": "Single", "عزباء": "Single", "متزوج": "Married", "متزوجه": "Married", "مطلق": "Divorced", "مطلقه": "Divorced", "ارمل": "Widowed", "ارمله": "Widowed",
   // gender / status

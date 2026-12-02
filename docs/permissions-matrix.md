@@ -730,7 +730,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | «استخدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
 
-### الخريطة المدرسية — prompt-465 (2026-11-17)
+### الخريطة المدر��ية — prompt-465 (2026-11-17)
 - إزالة قسم صورة المبنى من العرض فقط؛ صلاحيات قراءة وتعديل المباني والغرف لم تتغير، ولا حذف للصور المحفوظة.
 2026-11-17 (mobile auth review only): Three bounded public HTTP login routes delegate to the existing service-only `_idl_*` proof and account-token flow shared with the web. No database/RLS/role grants or account creation were added. Staff/guardian portal checks and VPS/cloud delivery namespaces remain intact. Student credentials are national ID plus `students.csmart_no`, not a Supabase password. Nginx exact-route proposals remain unapplied; see docs/integrations/mobile-auth-overlay-20261117.md.
 
@@ -815,7 +815,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|---|---|---|
 | العرض والإدارة (au_view / au_manage) | كامل | بمنح من الشجرة + تفويض نشط فقط | بمنح من الشجرة + تفويض نشط فقط | لا |
 | المراجعة والرفض والإيقاف وإعادة التشغيل | كامل | بمنح + تفويض | بمنح + تفويض | لا |
-| الاعتماد والتفعيل | كامل (والعالية الخطورة له وحده) | ب��نح + تفويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
+| الاعتماد والتفعيل | كامل (والعالية الخطورة له وحده) | بمنح + تفويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
 | الإعدادات والإيقاف الطارئ والتفويض والمصفوفة | فقط | لا | لا | لا |
 
 
@@ -841,7 +841,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | من |
 |---|---|
 | فتح تقرير أتمتة وتنزيله PDF/Excel | من شاركته القاعدة معه وما زال نشطًا ويملك قراءة مصدر التقرير، ومدير النظام |
-| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
+| إنشاء طلب صي��نة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
 
 ### مركز الأتمتة — المرحلة E (اختبار فقط)
 | العملية | من يملكها / القيود |

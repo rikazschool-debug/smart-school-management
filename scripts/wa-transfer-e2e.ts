@@ -55,7 +55,7 @@ try {
   ok("log: actor, from, to, branches, note, result", lg?.[0]?.status === "done" && !!lg[0].by && !!lg[0].from_user && !!lg[0].to_user && lg[0].to_school === S1.name && lg[0].note === "يرجى المتابعة" && lg[0].from_schools?.length === 1);
   const au = await admin.from("access_audit").select("action").eq("actor", A.id).like("action", "wa_transfer_%");
   ok("audit row written", (au.data ?? []).some((x: any) => x.action === "wa_transfer_done"));
-  ok("note saved as internal note", ((await admin.from("wa_notes").select("body").eq("conversation_id", conv)).data ?? []).some((n: any) => n.body.includes("��رج�� المتابعة")));
+  ok("note saved as internal note", ((await admin.from("wa_notes").select("body").eq("conversation_id", conv)).data ?? []).some((n: any) => n.body.includes("يرجى المتابعة")));
 
   // cross-branch: A2 has no transfer perm yet
   ok("receiver without transfer permission cannot transfer on", !!(await begin(A2, S2.id, codes[2]!, `k6-${run}xx`)).error);

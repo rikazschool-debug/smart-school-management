@@ -51,7 +51,7 @@
 | rikaz-admin-reminders | `0 15 * * *` (18:00 الرياض) | `adm_daily_reminders()` — تكليف/مناوبة مستحقة غدًا | 40 ms |
 
 - إجمالي التشغيلات اليومية ≈ **320 تشغيل/يوم، كلها ناجحة** (`cron.job_run_details`).
-- المرجع البرمجي: migrations تحتوي `cron.schedule(...)`؛ تعريف القواعد في `scripts/AGENTS.md` و`src/components/attendance/AGENTS.md`.
+- المرجع البرمج��: migrations تحتوي `cron.schedule(...)`؛ تعريف القواعد في `scripts/AGENTS.md` و`src/components/attendance/AGENTS.md`.
 
 ### 1.3 الإشعارات الداخلية
 
@@ -116,7 +116,7 @@
 
 ### 1.10 الخدمات المركزية والخلفية
 
-- Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق ��� وافق معطل)، `api_deliveries`.
+- Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
 - مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
 - مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).

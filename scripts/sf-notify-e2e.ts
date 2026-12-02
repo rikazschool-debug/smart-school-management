@@ -43,7 +43,7 @@ must(await owner.c.rpc("sf_create_tuition", { _student: P, _year: Y }), "create"
 const titles = async () => (await mine()).map((x) => x.title as string);
 check("one «fees created» notice for both terms", (await titles()).filter((t) => t === "إنشاء المستحقات المالية").length === 1, await titles());
 must(await owner.c.rpc("sf_setup_save", { _school: S, _kind: "price", _p: { id: price, term1: 6000, term2: 4000, status: "approved" } }), "reprice price");
-must(await owner.c.rpc("sf_reprice_apply", { _price: price, _mode: "selected", _students: [P], _reason: "��خت��ار التعديل" }), "reprice");
+must(await owner.c.rpc("sf_reprice_apply", { _price: price, _mode: "selected", _students: [P], _reason: "اختبار التعديل" }), "reprice");
 check("guardian told about the fee change", (await mine()).some((x) => x.title === "تعديل الرسوم الدراسية" && x.body.includes("6,000.00")), await titles());
 must(await owner.c.rpc("sf_price_due_save", { _price: price, _due1: day(-1), _due2: day(3) }), "due2");
 must(await owner.c.rpc("sf_due_apply", { _price: price, _reason: "اختبار الموعد" }), "due apply");

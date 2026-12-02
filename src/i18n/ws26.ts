@@ -650,7 +650,7 @@ const ar: Dict = {
   "ws26.guidance_referral_wizard.632": "مثل: حديث فردي مع الطالب، تغيير مكان جلوسه، تواصل سابق مع ولي الأمر عبر الإدارة…",
   "ws26.guidance_referral_wizard.633": "إرفاق المستندات يُتاح في مرحلة المرفقات القادمة.",
   "ws26.guidance_referral_wizard.634": "تاريخ الملاحظة والسياق",
-  "ws26.guidance_referral_wizard.635": "الملاحظات",
+  "ws26.guidance_referral_wizard.635": "الملاح��ات",
   "ws26.guidance_referral_wizard.636": "قبل الإرسال:",
   "ws26.guidance_referral_wizard.637": "بعد الإرسال لا تعدّل الإحالة إلا إذا طلب الموجّه استكمالها. ستتابع مرحلتها والتوصيات الصفية المسموح بها فقط.",
   "ws26.guidance_referral_wizard.638": "إرسال إلى الموجّه",
