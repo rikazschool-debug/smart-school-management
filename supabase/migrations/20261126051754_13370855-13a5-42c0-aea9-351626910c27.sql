@@ -86,7 +86,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('sup.ticket.late_reply','تأخر الرد على تذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('sup.ticket.late_resolve','تأخر حل التذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('gv.visit.requested','طلب زيارة ولي أمر',array['handler'],'guardian_visits','school','gv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),
- ('health.event.recorded','تسجيل حالة صحية',array['nurse'],'health','school','health_events','trigger','فوري','restricted','event_id',null,'blocked','بيانات ��حية؛ لا أتمتة'),
+ ('health.event.recorded','تسجيل حالة صحية',array['nurse'],'health','school','health_events','trigger','فوري','restricted','event_id',null,'blocked','بيانات صحية؛ لا أتمتة'),
  ('gifted.nomination','ترشيح موهوب',array['counselor'],'gifted_care','school','gt_nominations','trigger','فوري','restricted','nomination_id',null,'registered','لا يظهر للأسرة'),
  ('ev.visit.scheduled','زيارة صفية مجدولة',array['teacher'],'ev_visits','school','cv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),
  ('ev.monthly.due','موعد التقييم الشهري',array['manager'],'ev_monthly','school','ev_monthly','existing_job','شهري','sensitive','form+month','ev_monthly_tick','blocked','مغطى بوظيفة قائمة'),

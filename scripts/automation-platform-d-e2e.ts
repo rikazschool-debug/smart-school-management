@@ -73,7 +73,7 @@ try {
   check("HR letter request needs a human and is high risk", A("hr_letter_request")?.needs_human === true && A("hr_letter_request")?.risk === "high");
 
   const blk = must(await admin.from("au_events").select("code,status,note").eq("status", "blocked"), "blocked") as any[];
-  const alt = blk.filter((b) => (b.note ?? "").includes("أتمتة تشغيلية مشروعة"));
+  const alt = blk.filter((b) => (b.note ?? "").includes("أتمتة تشغيلية م��روعة"));
   check("42 blocked events reviewed: instant notices stay blocked; 29 point to a tested operational source, 13 stay closed with a reason", blk.length === 42 && alt.length === 29
     && blk.every((b) => (b.note ?? "").length > 5) && ["comm.conversation.new", "health.event.recorded", "bc.notice.sent"].every((c) => !alt.some((a) => a.code === c)), { n: blk.length, alt: alt.length });
 

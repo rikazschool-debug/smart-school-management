@@ -243,14 +243,14 @@ begin
   if exists(select 1 from hr_employees where id=c.employee_id and user_id=auth.uid()) then raise exception 'لا يعدّل الموظف عقده بنفسه'; end if;
   if c.status in ('terminated','cancelled') then raise exception 'العقد منتهٍ أو ملغى'; end if;
   ce := _hr_c_ok(c.id,'comp_edit');
-  if nullif(_p->>'school_id','') is not null and (_p->>'school_id')::uuid <> c.school_id then raise exception 'لا يغي��ّر مكان العمل في الإصدار؛ أنشئ عقدًا جديدًا'; end if;
+  if nullif(_p->>'school_id','') is not null and (_p->>'school_id')::uuid <> c.school_id then raise exception 'لا يغيَّر مكان العمل في الإصدار؛ أنشئ عقدًا جديدًا'; end if;
   select * into v from hr_contract_versions where contract_id=c.id and status='draft' for update;
   if found then
     if nullif(_p->>'updated_at','') is not null and (_p->>'updated_at')::timestamptz <> v.updated_at then raise exception 'عدّل شخص آخر المسودة؛ حدّث الصفحة'; end if;
     d := _hr_c_render(_hr_c_data(_p, v.data, ce), c);
     eff := case when c.in_force is null then (d->>'start_date')::date else coalesce(nullif(_p->>'effective_from','')::date, v.effective_from) end;
   else
-    if exists(select 1 from hr_contract_versions where contract_id=c.id and status='issued') then raise exception 'يوجد إصدار بانتظار إقرار الموظف'; end if;
+    if exists(select 1 from hr_contract_versions where contract_id=c.id and status='issued') then raise exception '��وجد إصدار بانتظار إقرار الموظف'; end if;
     select * into prev from hr_contract_versions where contract_id=c.id and version=c.in_force;
     if not found then select * into prev from hr_contract_versions where contract_id=c.id order by version desc limit 1; end if;
     if nullif(btrim(coalesce(_reason,'')),'') is null and c.in_force is not null then raise exception 'اذكر سبب التعديل'; end if;

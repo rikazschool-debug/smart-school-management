@@ -49,7 +49,7 @@ async def main():
         sw = await t.evaluate("document.documentElement.scrollWidth")
         check("9 no horizontal page scroll at 390px", sw <= 392, sw)
         await d.goto(url.replace("?c=", "?edit=")); await d.wait_for_timeout(3500)
-        await d.get_by_label("يسري التعديل م��").fill("2027-01-01"); await d.get_by_label("المبلغ").fill("8200"); await d.get_by_label("سبب التعديل (مطلوب)").fill("زيادة سنوية")
+        await d.get_by_label("يسري التعديل من").fill("2027-01-01"); await d.get_by_label("المبلغ").fill("8200"); await d.get_by_label("سبب التعديل (مطلوب)").fill("زيادة سنوية")
         await d.get_by_role("button", name="حفظ المسودة").click(); await d.wait_for_timeout(3500)
         reg = d.get_by_role("region", name="تفاصيل العقد")
         check("10 amendment = new version 2, version 1 kept", await reg.get_by_text("الإصدار 2", exact=True).count() == 1 and await reg.get_by_text("الإصدار 1", exact=True).count() == 1 and await reg.get_by_text("مقبول (ساري)").count() == 1)

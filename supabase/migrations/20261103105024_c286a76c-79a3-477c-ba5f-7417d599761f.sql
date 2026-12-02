@@ -776,7 +776,7 @@ declare me uuid := auth.uid(); f date := nullif(_d->>'from','')::date; t date :=
   hol uuid := nullif(_d->>'holder','')::uuid; grp text := coalesce(_d->>'group','supplier'); res jsonb; lim int := least(coalesce(_limit,50),5000); off int := coalesce(_offset,0);
 begin
   if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غ��ر مصرح' using errcode='42501'; end if;
+  if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غير مصرح' using errcode='42501'; end if;
   if _kind = 'person' then
     with v as (select c.holder_id, c.status, c.settle_due, b.* from pc_custodies c cross join lateral _pc_bal(c.id) b where c.org_id=_org
         and _pc_ok(_org, me, 'view', c.school_id, c.holder_id, c.created_by) and (sch is null or c.school_id=sch) and (hol is null or c.holder_id=hol)

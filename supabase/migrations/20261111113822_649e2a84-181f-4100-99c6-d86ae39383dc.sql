@@ -24,7 +24,7 @@ do $do$ declare d text; begin
  select pg_get_functiondef(p.oid) into d from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='_people_pool';
  d:=overlay(d placing 'begin
  if _purpose in (''task'',''admin_form_handler'') then
- if _school is null or not (case when _purpose=''task'' then _ws_ok(_school,''admin_tasks'',''create'') else _ws_ok(_school,''admin_forms'',''edit'') end) then raise exception ''غير مصرح باختيار المست��مين'' using errcode=''42501''; end if;
+ if _school is null or not (case when _purpose=''task'' then _ws_ok(_school,''admin_tasks'',''create'') else _ws_ok(_school,''admin_forms'',''edit'') end) then raise exception ''غير مصرح باختيار المستلمين'' using errcode=''42501''; end if;
  return query select m.user_id,m.school_id,m.role::text from memberships m join schools s on s.id=m.school_id where m.school_id=_school and m.is_active and not coalesce(m.branch_suspended,false) and s.is_active and m.role not in (''student'',''guardian'',''org_owner'') and (case when _purpose=''task'' then _task_target_ok(_school,m.user_id) else true end); return;
  end if;' from position('begin' in d) for length('begin')); execute d;
 end $do$;

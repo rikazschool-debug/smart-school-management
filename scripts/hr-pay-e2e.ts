@@ -171,7 +171,7 @@ try {
   mine = (await emp.c.rpc("hr_my_money", { _org: org })).data;
   check("employee sees own published payslip", mine.payslips.length === 1 && Number(mine.payslips[0].net) === 7566.67, mine.payslips);
   const slip = await emp.c.rpc("hr_my_payslip", { _id: mine.payslips[0].id }); check("payslip detail with items", !slip.error && slip.data.items.length >= 4, slip.error);
-  const peek = await mate.c.rpc("hr_my_payslip", { _id: mine.payslips[0].id }); check("colleague cannot open someone else's payslip", has(peek, "غير متاحة"), peek.error);
+  const peek = await mate.c.rpc("hr_my_payslip", { _id: mine.payslips[0].id }); check("colleague cannot open someone else's payslip", has(peek, "غير متا��ة"), peek.error);
   r = (await fin.c.rpc("hr_pay_run_get", { _id: R })).data;
   const noPref = await fin.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "post", _ref: "", _reason: null }); check("posting needs accounting reference", has(noPref, "المرجع"), noPref.error);
   const pst = await fin.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "post", _ref: "JV-TEST-01", _reason: null }); r = (await fin.c.rpc("hr_pay_run_get", { _id: R })).data;

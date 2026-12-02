@@ -31,7 +31,7 @@
 - scripts/closure-e2e.ts: no-login teachers in loads but not in pools/circulars; staff names owner-only. scripts/meet-room3-journey.py: 3-account live room (needs meet-browser-fixture). scripts/accounts-templates-journey.py: blank templates (needs accounts-browser-fixture).
 - scripts/people-e2e.ts: unified people picker (people_pick) pools/gates per purpose, multi-role dedupe, prefix search, filters, id-leak and forged-participant checks (30 checks).
 - scripts/accounts-e2e.ts: automatic accounts (staged access, forced change, phone confirmation, existing-account linking, one guardian for siblings, code-send rules; 20 checks). scripts/accounts-browser-fixture.ts setup|teardown: isolated acb- data + synthetic XLSX in /tmp/browser/acc; always run teardown after.
-- scripts/otp-live-test.ts setup|local|supabase|status|teardown --phone 9665��: live WhatsApp code test on one consenting number via an isolated marked test login (never touches real accounts); run teardown when done.
+- scripts/otp-live-test.ts setup|local|supabase|status|teardown --phone 9665…: live WhatsApp code test on one consenting number via an isolated marked test login (never touches real accounts); run teardown when done.
 - scripts/support-e2e.ts: support tickets phase 1 (scopes, workflow, edits history, guardian child link, platform scope, files, org isolation; 17 checks).
 - scripts/support2-e2e.ts: support phase 2 (assign, cross-branch transfer, info requests partial view, private/team notes, escalation to platform; 17 checks).
 - scripts/support3-e2e.ts: support phase 3 (working-hour targets, overdue filter/alerts once, designated alert person, assignee filter, scoped KPIs; 14 checks).

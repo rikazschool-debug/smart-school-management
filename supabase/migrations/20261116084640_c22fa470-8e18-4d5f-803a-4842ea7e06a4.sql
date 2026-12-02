@@ -35,7 +35,7 @@ BEGIN
  IF pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;
  IF lv<>'' AND (k<>'talent' OR lv NOT IN ('school','district','national','international')) THEN RAISE EXCEPTION 'مستوى غير صالح'; END IF;
  IF rt IS NOT NULL AND (k<>'supervision' OR rt NOT BETWEEN 1 AND 5) THEN RAISE EXCEPTION 'التقدير من 1 إلى 5 للزيارات فقط'; END IF;
- IF dd IS NOT NULL AND dd<rd THEN RAISE EXCEPTION 'موعد المراجعة قبل تاريخ السجل'; END IF;
+ IF dd IS NOT NULL AND dd<rd THEN RAISE EXCEPTION 'موعد المراجعة قبل تاريخ ا��سج��'; END IF;
  IF length(ac)>8000 THEN RAISE EXCEPTION 'الإجراءات طويلة جدًا'; END IF;
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;

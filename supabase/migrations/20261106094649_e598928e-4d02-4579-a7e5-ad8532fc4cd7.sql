@@ -71,7 +71,7 @@ begin
     sc := array(select distinct x::uuid from jsonb_array_elements_text(coalesce(_t->'schools','[]')) x);
     deps := array(select distinct x::uuid from jsonb_array_elements_text(coalesce(_t->'departments','[]')) x);
     us := array(select distinct x::uuid from jsonb_array_elements_text(coalesce(_t->'users','[]')) x);
-  exception when others then raise exception 'معرّف غير صالح في الاستهد��ف'; end;
+  exception when others then raise exception 'معرّف غير صالح في الاستهداف'; end;
   cats := array(select distinct x from jsonb_array_elements_text(coalesce(_t->'categories','[]')) x);
   md := coalesce(_t->>'mode','all');
   if coalesce((_t->>'all_schools')::boolean, false) then sc := allowed; end if;

@@ -140,7 +140,7 @@ GRANT EXECUTE ON FUNCTION public.school_year_structure_remove(uuid,uuid,text,uui
 CREATE OR REPLACE FUNCTION public.subject_save(_school uuid,_year uuid,_stage uuid,_grade uuid,_id uuid,_name text,_code text,_department uuid) RETURNS uuid LANGUAGE plpgsql SET search_path=public AS $$
 DECLARE i uuid; n text:=regexp_replace(trim(coalesce(_name,'')),'\s+',' ','g');
 BEGIN
- IF n='' OR length(n)>150 THEN RAISE EXCEPTION 'اسم المقرر مط��وب'; END IF;
+ IF n='' OR length(n)>150 THEN RAISE EXCEPTION 'اسم المقرر مطلوب'; END IF;
  IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available) OR NOT year_allowed(_year) THEN RAISE EXCEPTION 'العام غير متاح لهذه المدرسة' USING errcode='42501'; END IF;
  IF _id IS NULL AND (_stage IS NULL OR _grade IS NULL) THEN RAISE EXCEPTION 'اختر المرحلة والصف من تهيئة المدرسة والعام'; END IF;
  IF _grade IS NOT NULL AND _stage IS NULL THEN RAISE EXCEPTION 'اختر المرحلة قبل الصف'; END IF;
