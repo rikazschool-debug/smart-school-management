@@ -213,7 +213,7 @@ export function OpeningBalances({ org, kind }: { org: string; kind: "leave" | "a
     onError: (e) => { if ((e as Error).message !== "أُلغي") toast.error(arabicError(e)); qc.invalidateQueries({ queryKey: ["hr-open"] }); },
   });
   const unit = kind === "leave" ? tr("p10.117") : tr("p10.118");
-  const val = (r: PreviewRow) => kind === "leave" ? tr("p10.119", { p: r.type ?? "—", p2: r.year ?? "", p3: r.days ?? "—" }) : tr("p10.120", { p: r.amount ?? "—", p2: r.remaining ?? "—", p3: r.installment_amount ?? "—", p4: r.start_month?.slice(0, 7) ?? "—" });
+  const val = (r: PreviewRow) => kind === "leave" ? tr("p10.119", { p: r.type ?? "—", p2: r.year ?? "", p3: r.days ?? "��" }) : tr("p10.120", { p: r.amount ?? "—", p2: r.remaining ?? "—", p3: r.installment_amount ?? "—", p4: r.start_month?.slice(0, 7) ?? "—" });
   const LBL = { ok: tr("p10.121"), dup: tr("p10.122"), error: tr("p10.123") };
   return (
     <div className="space-y-5">

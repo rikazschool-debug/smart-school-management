@@ -44,7 +44,7 @@ async function loadContexts(): Promise<AppContext[]> {
   if (error) throw error;
   const out: AppContext[] = [];
   if (admin) {
-    out.push({ key: "admin", role: "platform_admin", orgId: null, orgName: "المنصة", schoolId: null, schoolName: "كل المؤسسات", departmentId: null });
+    out.push({ key: "admin", role: "platform_admin", orgId: null, orgName: "المنصة", schoolId: null, schoolName: "كل الم��سس��ت", departmentId: null });
     for (const s of schools ?? [])
       // Platform admin acts with the group owner's full capabilities inside any school (server: is_org_owner/_perm_owner).
       out.push({ key: `admin:${s.id}`, role: "org_owner", orgId: s.org_id, orgName: s.organizations?.name ?? "", schoolId: s.id, schoolName: s.name, departmentId: null });
@@ -142,7 +142,7 @@ export function arabicError(e: unknown): string {
   if (msg.includes("Invalid login credentials")) return tl("بيانات الدخول غير صحيحة.");
   if (/rate limit|too many/i.test(msg)) return tl("محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.");
   if (msg.includes("Email not confirmed")) return tl("لم يتم تأكيد البريد الإلكتروني بعد.");
-  if (/Failed to fetch|NetworkError|Load failed|network request failed/i.test(msg)) return tl("تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفح��؛ أعد المحاولة بعد عودة الاتصال.");
+  if (/Failed to fetch|NetworkError|Load failed|network request failed/i.test(msg)) return tl("تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.");
   if (msg.includes("عُدل السجل")) return tl("عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.");
   return tl(msg);
 }

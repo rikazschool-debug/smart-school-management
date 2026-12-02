@@ -499,7 +499,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | تعيين الوسوم / الإجراءات الجماعية / تصدير المحددين | نعم | مدرسته فقط | بتفويض صريح |
 | تعليق/إعادة الوصول لهذه المدرسة (هذه الصفة فقط) جماعيًا | نعم | لا | لا |
 | إيقاف/إعادة الدخول على مستوى المؤسسة (كل الفروع والصفات؛ الإعادة تفتح ما أوقفه هذا الإجراء فقط) | نعم (لا يشمل مالكي المجموعة ولا حسابه) | لا | لا |
-نافذة التأكيد تعرض الأثر من الخادم (pp_access_preview) والسبب إلزامي؛ السجل الدراسي/الوظيفي لا يتغير. الموقوف كليًا يرى «وصولك موقوف حاليًا».
+نافذة التأكيد تعرض الأثر من الخادم (pp_access_preview) والسبب إلزامي؛ السجل الدراسي/الوظيفي ل�� يتغير. الموقوف كليًا يرى «وصولك موقوف حاليًا».
 الطالب وولي الأمر والمعلم: لا شيء. التصنيف الوظيفي لا يمنح أي صلاحية.
 
 ## HR add employee with login — 2026-11-08
@@ -525,7 +525,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | export (reports + Excel, logged) | yes | granted branches |
 | manage (link, agents, numbers) | owner only | never |
 Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an already issued token.
-- 2026-12-01: «manage» (��بط مقسم، اختبار الاتصال، الموظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفرق واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات الموظفين في المكالمات وواتساب لم تتغير.
+- 2026-12-01: «manage» (ربط مقسم، اختبار الاتصال، الموظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفرق واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات الموظفين في المكالمات وواتساب لم تتغير.
 - 2026-12-01: اعتمد المستخدم «عرض واختبار فقط» لربط واتي؛ لا استبدال للمفتاح من الصفحة، ولا تعديل للقيم السرية ضمن هذا القرار.
 
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.
@@ -826,7 +826,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|
 | الاستعلام عن مصدر (au_query) والقوائم (au_lookup) | مدير النظام؛ أو صاحب au_manage (designer/create/edit/simulate) مع تفويض ساري يغطي المدرسة والقسم، **و** صلاحية عرض القسم الأصلي للمصدر في كل مدرسة ضمن الطلب |
 | الاستعلام على «كل المدارس» أو الوثائق المركزية | مدير النظام، أو تفويض بلا قيد مدارس |
-| قراءة الدليل (au_sources) | ��بر au_registry فقط وبالشروط نفسها؛ لا وصول مباشر للجدول |
+| قراءة الدليل (au_sources) | عبر au_registry فقط وبالشروط نفسها؛ لا وصول مباشر للجدول |
 | الدوال الداخلية _au_ds/_au_srcp/_au_check_params/_sf_balances | لا أحد من المستخدمين (الخادم فقط) |
 | مصادر دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيانات المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
 | الدوال الداخلية _au_ds_api/_au_api_ctx/_au_api_extra/_au_ps_ok/_au_fin_guard | لا أحد من المستخدمين (الخادم فقط) |

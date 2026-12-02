@@ -18,7 +18,7 @@ REVOKE ALL ON FUNCTION public._support_contact_check() FROM PUBLIC,anon,authenti
 
 CREATE FUNCTION public.support_submit(_data jsonb) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE tid uuid; old_id uuid; fids uuid[]; BEGIN
- IF auth.uid() IS NULL THEN RAISE EXCEPTION 'سجّل الدخول أولًا'; END IF;
+ IF auth.uid() IS NULL THEN RAISE EXCEPTION 'سجّل ��لدخول أولًا'; END IF;
  IF jsonb_typeof(_data) IS DISTINCT FROM 'object' OR length(_data::text)>30000 THEN RAISE EXCEPTION 'بيانات غير صالحة'; END IF;
  IF length(trim(coalesce(_data->>'title','')))>200 OR length(trim(coalesce(_data->>'body','')))>8000 OR length(coalesce(_data->>'client_key',''))>100 THEN RAISE EXCEPTION 'البيانات تتجاوز الحد المسموح'; END IF;
  IF nullif(_data->>'client_key','') IS NULL THEN RAISE EXCEPTION 'مفتاح الحفظ مطلوب'; END IF;

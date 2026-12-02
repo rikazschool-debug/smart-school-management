@@ -10,7 +10,7 @@
 | المتطلب | الدليل | الحالة |
 |---|---|---|
 | تبويب «المعلمون والتطوير» وثلاثة أقسام دون مستوى جانبي جديد | hub.tsx/pd.tsx؛ لقطات 1280 و390 | منفذ ومختبر |
-| ملف إشرافي من السجلات (فرع، تخصص، مقررات، زيارات، توصيات، احتياجات، خطط، برامج، شواهد) دون تقييم أو ترتيب | rpc2 profile؛ المعلم يرى ملفه دون الداخلي؛ مشرف بلا إسناد/زميل/فرع آخر مر��وض | منفذ ومختبر |
+| ملف إشرافي من السجلات (فرع، تخصص، مقررات، زيارات، توصيات، احتياجات، خطط، برامج، شواهد) دون تقييم أو ترتيب | rpc2 profile؛ المعلم يرى ملفه دون الداخلي؛ مشرف بلا إسناد/زميل/فرع آخر مرفوض | منفذ ومختبر |
 | احتياج من المعلم أو مقترح مشرف بمصدر ومرجع وأولوية وسبب ونتيجة | rpc: المعلم يُفرض مصدره «طلب المعلم»، مرجع زيارة لا تخصه مرفوض؛ UI: اقتراح واعتماد المدير | منفذ ومختبر |
 | مراجعة ضمن الإسناد دون مراجعة الذات؛ الربط دون تكرار | المشرف/المعلم لا يراجعان احتياجهما؛ رفض بلا سبب مرفوض؛ الحالة «مرتبط» عند الاعتماد/البرنامج | منفذ ومختبر |
 | خطة فردية: احتياجات→أهداف→أنشطة→مراجعة، مسودة ناقصة، إرسال/إعادة/اعتماد بلا اعتماد ذاتي | rpc وUI (معالج 4 خطوات)، مفقودات الإرسال مطابقة للخادم (اختبار وحدوي) | منفذ ومختبر |
@@ -69,5 +69,5 @@
 
 ## Report exports check (prompt 454)
 - Fixes: report dates and period filters use the Riyadh calendar day (was UTC); the status filter applies only to the visible list (needs / plans / programs) instead of every report; each report prints only the filters that shaped its rows, with Arabic status labels; hours totals rounded to 2 decimals; «الجهة» shows the chosen branch or «كل الفروع المتاحة لصلاحيتك».
-- Test /tmp/browser/sv449/reports.py: for owner, supervisor sup3 and teacher t1, each of the 4 reports was downloaded as Excel, PDF and print; Excel rows, the «عدد السجلات» line and program hours equal values computed independently from the sv4_* lists; print rows equal Excel rows with all headers; PDF downloaded (1 page each). Owner with status «مغلق»: programs report 1 row and filter line «حالة البرنامج: مغلق», needs/meetings unaffected. All PASS. Unit tests: src/test/supervision-pd.test.ts (15).
+- Test /tmp/browser/sv449/reports.py: for owner, supervisor sup3 and teacher t1, each of the 4 reports was downloaded as Excel, PDF and print; Excel rows, the «عد�� السجلات» line and program hours equal values computed independently from the sv4_* lists; print rows equal Excel rows with all headers; PDF downloaded (1 page each). Owner with status «مغلق»: programs report 1 row and filter line «حالة البرنامج: مغلق», needs/meetings unaffected. All PASS. Unit tests: src/test/supervision-pd.test.ts (15).
 - Not verified: PDF page contents (pages are images; only page count checked), printing on paper, and long multi-page reports (test data fits one page).

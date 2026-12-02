@@ -47,7 +47,7 @@ async def main():
         c2 = P["tch2"]; await go(c2, f"?t={T}"); cc = await body(c2)
         chk("J4 after reassignment the previous assignee loses access by direct link; the new one opens it without the old private note", TITLE not in bb and TITLE in cc and "سري-ج" not in cc, (bb[:200], cc[:200]))
         await go(p1, f"?t={T}"); await pick(p1, "من تُطلب إفادته", "معلم فرع ب")
-        await p1.get_by_label("السؤال أو الجزء المطلوب الإفادة عنه").fill("هل ظهرت المشكلة نفسها في فرع ب؟"); await p1.get_by_role("button", name="إرسال طلب الإفادة").click(); await p1.wait_for_timeout(3000)
+        await p1.get_by_label("السؤال أو الجزء المطلوب الإفادة عنه").fill("هل ظهرت المشكلة نف��ها في فرع ب؟"); await p1.get_by_role("button", name="إرسال طلب الإفادة").click(); await p1.wait_for_timeout(3000)
         await p1.get_by_label("نوع الملاحظة").select_option("team"); await p1.get_by_label("نص الملاحظة").fill("ملاحظة-فريق-ج"); await p1.get_by_role("button", name="حفظ الملاحظة").click(); await p1.wait_for_timeout(2500)
         await go(b, "?tab=info"); ib = await body(b)
         chk("J5 cross-branch info request: the teacher sees only the question, not the title/description", "فرع ب؟" in ib and BODY not in ib, ib[:300])

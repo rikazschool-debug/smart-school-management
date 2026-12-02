@@ -22,7 +22,7 @@ begin
       if b.next_service_date is not null and b.next_service_date < today then
         perform _notify(u, b.school_id, 'maintenance', 'تجاوز الباص ' || b.code || ' موعد الصيانة الدورية', 'كان الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-od:' || b.id || ':' || b.next_service_date);
       elsif b.next_service_date is not null and b.next_service_date <= today + 7 then
-        perform _notify(u, b.school_id, 'maintenance', 'اقترب موعد صيانة الباص ' || b.code, 'الموع�� ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-due:' || b.id || ':' || b.next_service_date);
+        perform _notify(u, b.school_id, 'maintenance', 'اقترب موعد صيانة الباص ' || b.code, 'الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-due:' || b.id || ':' || b.next_service_date);
       end if;
       if b.next_service_km is not null and b.odometer is not null and b.odometer >= b.next_service_km then
         perform _notify(u, b.school_id, 'maintenance', 'بلغ الباص ' || b.code || ' مسافة الصيانة', 'العداد ' || b.odometer || ' كم — الصيانة عند ' || b.next_service_km || ' كم', '/app/bus-maintenance?tab=buses', 'mt-bus-km:' || b.id || ':' || b.next_service_km);

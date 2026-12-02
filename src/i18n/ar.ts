@@ -19,7 +19,7 @@ export const ar: Dict = {
   "header.menu": "القائمة",
   "header.back": "رجوع",
   "header.backTitle": "رجوع للصفحة السابقة",
-  "header.home": "الشاشة الرئيسية",
+  "header.home": "الشاشة الرئ��سية",
   "header.homeTitle": "الشاشة الرئيسية لحسابك",
   "header.switchContext": "تبديل الدور أو المدرسة",
   "header.accountMenu": "قائمة الحساب",
