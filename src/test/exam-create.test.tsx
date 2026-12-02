@@ -35,7 +35,7 @@ it("saves selected student, presentation mode, questions and models atomically w
 async function openTargeting() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(<QueryClientProvider client={client}><ExamCreate /></QueryClientProvider>);
-  await screen.findByLabelText("اسم الاختبار");
+  await screen.findByLabelText("اسم ا��اختبار");
   fireEvent.click(screen.getByRole("button", { name: /الاستهداف/ }));
   await waitFor(() => expect(screen.getByLabelText("المقرر والشعبة").querySelectorAll("option")).toHaveLength(2));
 }

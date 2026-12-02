@@ -37,7 +37,7 @@ export function useLiveSignals() {
         const t = String((p.new as { topic?: string })?.topic ?? "");
         if (!t) return;
         pending.add(t);
-        if (!timer) timer = setTimeout(flush, 400); // bursts (one change → several signals) refetch once
+        if (!timer) timer = setTimeout(flush, 400); // bursts (one change ��� several signals) refetch once
       })
       .subscribe((status) => {
         // after a dropped connection comes back, refetch what may have been missed

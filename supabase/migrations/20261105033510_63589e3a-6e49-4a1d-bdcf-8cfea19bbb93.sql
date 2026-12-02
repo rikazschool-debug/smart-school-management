@@ -220,7 +220,7 @@ begin
     ce := _hrs_org(_org,'hr_contracts','comp_edit') or _hrs_school(sch,'hr_contracts','comp_edit');
     d := _hr_c_data(_p, '{}'::jsonb, ce);
     if nullif(d->>'assignment_id','') is not null and not exists(select 1 from hr_assignments where id=(d->>'assignment_id')::uuid and employee_id=e.id and school_id=sch) then
-      raise exception '��لتعيين المختار لا يخص هذا الموظف في هذه المدرسة'; end if;
+      raise exception 'التعيين المختار لا يخص هذا الموظف في هذه المدرسة'; end if;
     if nullif(_p->>'parent_id','') is not null and not exists(select 1 from hr_contracts where id=(_p->>'parent_id')::uuid and employee_id=e.id) then raise exception 'العقد الأصلي لا يخص هذا الموظف'; end if;
     no := nullif(btrim(coalesce(_p->>'contract_no','')),'');
     if no is null then
@@ -329,7 +329,7 @@ begin
   select * into e from hr_employees where id=c.employee_id;
   if _paper then
     if not _hr_c_ok(c.id,'approve') or e.user_id is not distinct from auth.uid() then raise exception 'غير مصرح'; end if;
-    if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر مرجع الإقرار الورقي'; end if;
+    if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر مرجع الإقرا�� الورقي'; end if;
   elsif e.user_id is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح';
   end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;

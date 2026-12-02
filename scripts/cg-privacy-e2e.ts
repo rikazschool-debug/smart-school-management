@@ -70,7 +70,7 @@ async function main() {
   console.log("members", JSON.stringify(((await admin.from("conversation_members").select("user_id, reasons").eq("conversation_id", gA).is("left_at", null)).data ?? []).map((m: any) => [m.user_id === st2.id ? "ST2" : m.user_id === st.id ? "ST" : m.user_id.slice(0,4), m.reasons])));
   await pr.c.rpc("set_class_group_settings", { _conv: gA, _post_policy: "all" } as any);
   const mG = await send(g2, "رسالة ولي أمر " + run), mS = await send(st, "رسالة طالب " + run), mT = await send(t1, "رسالة معلم " + run);
-  await send(st2, "رد طالب ثا�� " + run, mG);
+  await send(st2, "رد طالب ثان " + run, mG);
   const view = async (u: any) => { const r = await u.c.rpc("conv_messages", { _conv: gA, _before: null, _limit: 50 }); if (r.error) throw r.error; return r.data as any[]; };
   const by = (l: any[], id: string) => l.find((x) => x.id === id);
   const g1v = await view(g1), st2v = await view(st2), g2v = await view(g2), t1v = await view(t1), prv = await view(pr), stv = await view(st);

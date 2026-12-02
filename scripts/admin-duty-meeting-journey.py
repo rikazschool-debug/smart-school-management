@@ -68,7 +68,7 @@ async def main():
         await pr.screenshot(path=SH + "meeting_pr.png")
         t3 = await login(br, "t3"); await t3.goto(B + "/app/admin/meetings"); await t3.wait_for_timeout(1500); await t3.get_by_role("tab", name="القرارات").click(); await t3.wait_for_timeout(2500)
         body = await t3.locator("main").inner_text()
-        chk("U18 executor sees the decision with masked meeting title", "التواصل م�� ولي الأمر" in body and "اجتماع مقيد" in body and "لجنة متابعة الحالات" not in body, body[:400])
+        chk("U18 executor sees the decision with masked meeting title", "التواصل مع ولي الأمر" in body and "اجتماع مقيد" in body and "لجنة متابعة الحالات" not in body, body[:400])
         await t3.goto(murl); await t3.wait_for_timeout(2500); chk("U19 executor cannot open the restricted meeting", await t3.get_by_text("لا تملك صلاحية").count() > 0)
         await t3.goto(B + "/app/admin/calendar"); await t3.wait_for_timeout(2500); chk("U20 executor's calendar shows the decision", await t3.get_by_text("قرار: التواصل").count() > 0)
         await t2.goto(B + "/app/admin/calendar"); await t2.wait_for_timeout(2500)

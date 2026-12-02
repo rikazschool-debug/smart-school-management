@@ -83,7 +83,7 @@ const en: Dict = {
   "التسجيل": "Recording",
   "استماع": "Listen",
   "تنزيل": "Download",
-  "التسجيل غير متاح له��ه المكالمة": "The recording is not available for this call",
+  "التسجيل غير متاح لهذه المكالمة": "The recording is not available for this call",
   "يُسجَّل كل استماع وتنزيل. الرابط مؤقت وخاص بك.": "Every listen and download is logged. The link is temporary and private to you.",
   "تسجيل المتصل كجهة اتصال": "Save caller as a contact",
   "اسم المتصل": "Caller name",

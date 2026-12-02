@@ -95,7 +95,7 @@ DECLARE g edu_programs; why text:=trim(coalesce(_p->>'reason','')); oc text:=tri
     IF g.start_date>school_today() THEN RAISE EXCEPTION 'لم يحن موعد بدء البرنامج'; END IF;
     UPDATE edu_programs SET status='in_progress',rev=rev+1 WHERE id=_id;
   ELSIF _action='complete' THEN
-    IF g.status NOT IN ('planned','in_progress') THEN RAISE EXCEPTION 'لا يمكن إنهاء البرنامج في حالته الحالية'; END IF;
+    IF g.status NOT IN ('planned','in_progress') THEN RAISE EXCEPTION 'لا يمكن إ��هاء البرنامج في حالته الحالية'; END IF;
     IF g.start_date>school_today() THEN RAISE EXCEPTION 'لا يُسجل تنفيذ برنامج قبل بدايته'; END IF;
     IF length(oc)<10 THEN RAISE EXCEPTION 'اكتب ما تحقق مقارنة بمؤشر النجاح (10 أحرف على الأقل)'; END IF;
     n := nullif(_p->>'participants','')::int; IF n IS NULL OR n<0 OR n>100000 THEN RAISE EXCEPTION 'أدخل عدد المستفيدين'; END IF;

@@ -21,7 +21,7 @@ check("1 health counselor lists all school students", !l.error && (l.data as any
 check("2 teacher cannot list health files", !!(await te.c.rpc("health_students", { _school: S })).error);
 check("3 principal can view files", !(await pr.c.rpc("health_file", { _student: kid })).error);
 check("4 principal cannot record events by default", !!(await pr.c.rpc("health_event_add", { _student: kid, _p: { kind: "visit", summary: "x" } })).error);
-check("5 guardian saves health card for own child", !(await gu.c.rpc("health_profile_save", { _student: kid, _p: { blood_type: "O+", allergies: "فول سودان��" } })).error);
+check("5 guardian saves health card for own child", !(await gu.c.rpc("health_profile_save", { _student: kid, _p: { blood_type: "O+", allergies: "فول سوداني" } })).error);
 check("6 guardian cannot open another student's file", !!(await gu.c.rpc("health_file", { _student: other })).error);
 const gm = await gu.c.rpc("health_med_save", { _student: kid, _id: null, _p: { name: "بخاخ ربو", dose: "بخّتان", times: ["10:00", "bad"], at_school: true } });
 check("7 guardian adds a medication (only valid times kept)", !gm.error && (await admin.from("health_meds").select("times").eq("id", gm.data).single()).data!.times.join() === "10:00", gm.error);

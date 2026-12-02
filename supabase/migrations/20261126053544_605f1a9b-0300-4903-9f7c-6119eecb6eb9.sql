@@ -521,7 +521,7 @@ update public.au_actions set enabled=true, readiness='ready', service=v.svc, not
  ('create_followup_task','adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف','مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار'),
  ('wait','au_jobs.next_at (طابور دائم)','5 دقائق حتى 30 يومًا'),
  ('recheck','_au_eval على بيانات محدّثة','خطوة «إذا» مع فرعين'),
- ('stop','المحرك','ينهي ��لمسار')) v(code,svc,nt) where au_actions.code=v.code;
+ ('stop','المحرك','ينهي المسار')) v(code,svc,nt) where au_actions.code=v.code;
 update public.au_actions set note='غير جاهز: الطلبات الإدارية تتطلب نموذجًا ومقدّم طلب حقيقيًا؛ لا مسار إنشاء آلي دون انتحال مقدّم' where code='request_review';
 update public.au_actions set note='غير جاهز: التقارير تُولَّد عند الطلب في الشاشات ولا يوجد مخزن تقارير معتمد' where code='report';
 insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs_human,readiness,note) values

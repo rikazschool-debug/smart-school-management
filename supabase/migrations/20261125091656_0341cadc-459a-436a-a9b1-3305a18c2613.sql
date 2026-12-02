@@ -196,7 +196,7 @@ end $$;
 
 -- ===== webhooks =====
 create or replace function public._api_hook_view(w public.api_webhooks) returns jsonb language sql stable security definer set search_path = public as $$
-  select (to_jsonb(w) - 'secret') || jsonb_build_object('secret_hint', '…' || right(w.secret, 4), 'key_name', (select name from api_keys where id = w.key_id))
+  select (to_jsonb(w) - 'secret') || jsonb_build_object('secret_hint', '��' || right(w.secret, 4), 'key_name', (select name from api_keys where id = w.key_id))
 $$;
 
 create or replace function public._api_event_res(_event text) returns text language sql immutable set search_path = public as $$

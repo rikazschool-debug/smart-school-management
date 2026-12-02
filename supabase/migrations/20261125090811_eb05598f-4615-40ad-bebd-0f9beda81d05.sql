@@ -148,7 +148,7 @@ begin
     if length(sname) not between 2 and 120 then return _api_err(422, 'invalid_field', 'student_name: من 2 إلى 120 حرفًا'); end if;
     if length(phone) not between 5 and 40 then return _api_err(422, 'invalid_field', 'guardian_phone: من 5 إلى 40 خانة'); end if;
     if length(coalesce(gname, '')) > 120 or length(coalesce(stg, '')) > 60 or length(coalesce(grd, '')) > 60 or length(coalesce(nts, '')) > 2000 then return _api_err(422, 'invalid_field', 'أحد الحقول أطول من المسموح'); end if;
-    if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غير صحيحة'); end if;
+    if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غ��ر صحيحة'); end if;
     if _body ? 'school_id' then
       sch := _api_uuid(_body->>'school_id');
       if sch is null or not sch = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;

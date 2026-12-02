@@ -50,7 +50,7 @@ async def main():
         await o.goto(B + "/app/hr"); await o.wait_for_timeout(4500)
         sec = o.get_by_label("جاهزية الدخول بالهوية")
         check("8 HR shows non-teacher readiness", await sec.count() == 1)
-        await sec.get_by_role("button", name="عرض التفاصيل").click(); await o.wait_for_timeout(500)
+        await sec.get_by_role("button", name="عرض الت��اص��ل").click(); await o.wait_for_timeout(500)
         t = await sec.inner_text()
         check("9 missing ID/phone/account named for the guard", "حارس المتصفح" in t and "رقم الهوية" in t and "حساب الدخول" in t, t)
         await o.screenshot(path=SH + "9_hr.png")
