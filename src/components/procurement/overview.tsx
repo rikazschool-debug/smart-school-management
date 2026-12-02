@@ -15,7 +15,7 @@ export function ProcOverview({ orgId, go }: { orgId: string; go: (tab: "custodie
   const cards: [string, string, string, typeof Wallet, "custodies" | "invoices" | "requests"][] = [
     [tl("أرصدة العهد المفتوحة"), sar(o.custody_balance), `${o.open_custodies} ${tl("عهدة مفتوحة")}`, Wallet, "custodies"],
     [tl("تعزيزات العهد"), sar(o.topups), `${o.topup_count} ${tl("تعزيز")}`, TrendingUp, "custodies"],
-    [tl("إجمالي المشتريات المعتمدة"), sar(o.purchases), `${o.purchase_count} ${tl("فاتورة")}`, ReceiptText, "invoices"],
+    [tl("إجمالي المشتريات المع��مدة"), sar(o.purchases), `${o.purchase_count} ${tl("فاتورة")}`, ReceiptText, "invoices"],
     [tl("طلبات الصرف الجارية"), String(o.disb_running), tl("بانتظار المراجعة والاعتماد"), Inbox, "requests"],
   ];
   return (

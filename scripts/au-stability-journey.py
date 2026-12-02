@@ -26,7 +26,7 @@ async def main():
             await expect(p.get_by_text(f"مفعّل — لا تُنفَّذ أي قاعدة. السبب: {REASON}")).to_be_visible()
             check("emergency stop turned on from the settings screen with a reason", True); await p.screenshot(path=f"{D}/1-stop-on.png")
             await p.goto(f"{B}/app/automation?tab=overview")
-            await expect(p.get_by_text("المحرك المركزي: الإيقاف الطارئ مفعّل لل��جموعة")).to_be_visible(timeout=30_000)
+            await expect(p.get_by_text("المحرك المركزي: الإيقاف الطارئ مفعّل للمجموعة")).to_be_visible(timeout=30_000)
             check("overview shows the engine stopped for the group", True); await p.screenshot(path=f"{D}/2-overview-stopped.png")
             await p.goto(f"{B}/app/automation?tab=audit")
             await expect(p.get_by_text(f"تشغيل — {REASON}")).to_be_visible(timeout=30_000)

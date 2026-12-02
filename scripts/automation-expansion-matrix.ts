@@ -25,7 +25,7 @@ const L = ["# مصفوفة تغطية الأتمتة — الحالة الفعل
   "هذا الملف يصف الحالة الفعلية المسجلة، وليس اقتراح المرحلة A. «مختَبَر» تخص مصدر البيانات؛ لا تعني جاهزية كل إجراء أو قناة، ولا اكتمال المرحلة E. راجع تقرير المرحلة E للفجوات والأدلة.", "",
   `- دليل التكاملات: ${catalog.length} موردًا، في ${groups.size} قسمًا؛ لكل مورد تصنيف واحد.`,
   `- مصادر الأتمتة: ${sources.length}؛ المختبرة ${count(sources, "tested")}، المغطاة ${count(sources, "covered")}، المستبعدة ${count(sources, "excluded")}، تحتاج خدمة ${count(sources, "needs_service")}، المؤجلة ${count(sources, "deferred")}.`,
-  `- الأحداث: ${events.length}؛ المربوطة/المختبرة ${events.filter((e) => ["wired", "tested"].includes(e.status)).length}�� المغلقة ${count(events, "blocked")}.`,
+  `- الأحداث: ${events.length}؛ المربوطة/المختبرة ${events.filter((e) => ["wired", "tested"].includes(e.status)).length}، المغلقة ${count(events, "blocked")}.`,
   `- الإجراءات ${actions.length}؛ الجاهزة في السجل ${actions.filter((x) => x.readiness === "ready").length}؛ واتساب رغم جاهزية محوّله يظل محاكاة فقط.`,
   `- المستلمون ${recipients.length}، المتاحون ${recipients.filter((r) => r.available).length}. الوظائف المسجلة ${jobs.length} (13 قائمة + العامل المركزي السابق؛ لم تتغير مواعيدها في E).`, "",
   "## تصنيف موارد دليل التكاملات حسب القسم", "", "| القسم | الموارد | مربوط ومختبر | مغطى | مستبعد | غير مكتمل |", "|---|---|---|---|---|---|"];

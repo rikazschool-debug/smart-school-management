@@ -518,7 +518,7 @@ begin
     perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'اعتُمد السجل الإشرافي', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ap-'||r.id||'-'||r.rev);
   elsif _action='reopen' then
     if r.status<>'approved' or not private._sv_can_approve(r) then raise exception 'غير مصرح'; end if;
-    if length(btrim(coalesce(_text,'')))<5 then raise exception 'اكتب سبب إعادة فتح السجل المعتمد'; end if;
+    if length(btrim(coalesce(_text,'')))<5 then raise exception 'اكتب سبب ��عادة فتح السجل المعتمد'; end if;
     update sv_records set status='needs_info', needs_reason=_text, approved_by=null, approved_at=null, rev=rev+1, updated_at=now() where id=_id returning * into r;
   elsif _action='ack' then
     if not private._sv_is_teacher(r.teacher_id) or r.status='draft' then raise exception 'الاطلاع للمعلم صاحب السجل بعد إرساله'; end if;

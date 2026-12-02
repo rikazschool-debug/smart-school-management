@@ -191,7 +191,7 @@ end $$;
 create or replace function public.decide_account_request(_id uuid, _approve boolean, _note text default null) returns uuid language plpgsql security definer set search_path=public as $$
 declare r record; iid uuid; rl app_role; begin
   select * into r from account_requests where id=_id for update;
-  if r is null or not is_org_owner(r.org_id) then raise exception 'مراجعة طلبات الحسابات لمالك ��لمؤسسة فقط'; end if;
+  if r is null or not is_org_owner(r.org_id) then raise exception 'مراجعة طلبات الحسابات لمالك المؤسسة فقط'; end if;
   if r.status<>'pending' then raise exception 'تمت مراجعة الطلب مسبقًا'; end if;
   if _approve then
     rl := r.kind::app_role;
@@ -212,7 +212,7 @@ create or replace function public.create_group(_org uuid, _school uuid, _title t
  returns uuid language plpgsql security definer set search_path=public as $$
 declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid := coalesce(_owner, auth.uid()); u uuid; begin
   if _school is not null and _org is not null and school_org(_school)<>_org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
-  if org is null or not _can_create_group(org, _school) then raise exception 'إنشاء المجموعات لمالك المؤسسة أو مدير المدرسة فقط'; end if;
+  if org is null or not _can_create_group(org, _school) then raise exception 'إنشاء المجموعات لمالك ال��ؤسسة أو مدير المدرسة فقط'; end if;
   if coalesce(_group_type,'custom')='class' then raise exception 'مجموعات الفصول ينشئها النظام تلقائيًا'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
   if _membership_mode='derived' and (_department is null or _school is null) then raise exception 'العضوية المشتقة تتطلب قسمًا داخل مدرسة'; end if;

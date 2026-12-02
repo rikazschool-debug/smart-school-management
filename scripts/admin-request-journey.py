@@ -24,7 +24,7 @@ async def main():
         await pr.get_by_role("button", name="نموذج جديد").click()
         await pr.fill("#f-name", "طلب صيانة رحلة"); await pr.select_option("#f-h", value=F["users"]["t1"]["id"])
         await pr.fill("#f-d", "نموذج اختبار الرحلة"); await pr.get_by_label("اسم الحقل 1").fill("وصف العطل")
-        await pr.get_by_role("button", name="ح��ظ").click(); chk("R1a principal saves form draft", await seen(pr, "حُفظ النموذج"))
+        await pr.get_by_role("button", name="حفظ").click(); chk("R1a principal saves form draft", await seen(pr, "حُفظ النموذج"))
         row = pr.locator("li", has_text="طلب صيانة رحلة").first
         chk("R1b form shown as draft (preview before activation)", await row.get_by_text("إصدار 1").count() > 0)
         await row.get_by_role("button", name="تفعيل").click(); chk("R1c principal activates form", await seen(pr, "فُعّل النموذج"))

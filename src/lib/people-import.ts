@@ -28,7 +28,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "phone", label: "الجوال المعتمد", required: true, hint: "مطلوب — 05XXXXXXXX، يُرسل إليه رمز الدخول", syn: ["الجوال المعتمد", "جوال ولي الأمر", "الجوال", "رقم الجوال", "جوال ولي الامر"] },
     { key: "email", label: "البريد (اختياري)", hint: "اختياري", syn: ["البريد (اختياري)", "البريد", "البريد الإلكتروني"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
-    { key: "student_nid", label: "هوية الابن", hint: "هوية الابن أو رق��ه في C‑Smart (أحدهما على الأقل)", syn: ["هوية الابن", "هوية الطالب", "رقم هوية الطالب"] },
+    { key: "student_nid", label: "هوية الابن", hint: "هوية الابن أو رقمه في C‑Smart (أحدهما على الأقل)", syn: ["هوية الابن", "هوية الطالب", "رقم هوية الطالب"] },
     { key: "student_csmart", label: "رقم الابن في C‑Smart", hint: "يُكتب نصًا وتُحفظ الأصفار الأولى", syn: ["رقم الابن في C‑Smart", "رقم الطالب الداخلي", "رقم C-Smart", "C-Smart"] },
     { key: "school", label: "مدرسة الابن", hint: "اسم المدرسة كما في ركاز — يجب أن تطابق المدرسة الحالية", syn: ["مدرسة الابن", "المدرسة", "مدرسة الطالب"] },
   ],
@@ -98,7 +98,7 @@ export const isNationalId = (s: string) => /^[12]\d{9}$/.test(s);
 
 export function strongEnough(p: string): string | null {
   if (p.length < 8) return "كلمة المرور 8 أحرف على الأقل";
-  if (!/[A-Za-z\u0600-\u06FF]/.test(p) || !/\d/.test(p)) return "استخدم حروفًا وأرقامًا معًا";
+  if (!/[A-Za-z\u0600-\u06FF]/.test(p) || !/\d/.test(p)) return "استخ��م حروفًا وأرقامًا معًا";
   return null;
 }
 

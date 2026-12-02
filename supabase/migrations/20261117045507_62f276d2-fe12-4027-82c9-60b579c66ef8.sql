@@ -127,7 +127,7 @@ create function public.sv3_visit_save(_id uuid,_rev int,_p jsonb) returns uuid l
  select section_id into sec from courses where id=course and school_id=sch;
  if sec is null or not exists(select 1 from teacher_assignments ta where ta.teacher_id=teacher and ta.course_id=course and ta.status='approved' and assignment_live(ta.start_date,ta.end_date)) then raise exception 'المقرر ليس من تكليفات المعلم السارية'; end if;
  if exists(select 1 from unnest(peers) x where x=teacher or not exists(select 1 from teachers t where t.id=x and t.school_id=sch and t.user_id is not null) or (a is not null and not private._sv3_assignment(a,sch,x))) then raise exception 'مشارك خارج نطاق الفرع أو الإسناد'; end if;
- if k='peer' and cardinality(peers)=0 then raise exception 'اختر معلمًا مشاركًا للزيارة التبا��لي��'; end if;
+ if k='peer' and cardinality(peers)=0 then raise exception 'اختر معلمًا مشاركًا للزيارة التبادلية'; end if;
  if k='classroom' then peers:='{}'; end if;
  if plan is not null then select * into pr from sv_records where id=plan;
  if pr.school_id is distinct from sch or not private._sv3_record_read(pr) or not exists(select 1 from sv_plan_details where record_id=plan) then raise exception 'الخطة خارج نطاق الزيارة'; end if; end if;

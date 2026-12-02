@@ -42,7 +42,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R21","title":"مفردات الراتب","sec":"hr_payroll","source":"بنود قسائم المسير","filters":["month"],"rule":"الموظف يرى قسيمته من خدماتي؛ لا إرسال خارجي"},
  {"key":"R22","title":"إحصائي الرواتب","sec":"hr_payroll","source":"مسيرات معتمدة","filters":["from","to"],"rule":"مجاميع فقط دون تفصيل فردي"},
  {"key":"R23","title":"إحصائي موظف","sec":"hr_payroll","source":"قسائم معتمدة","filters":["from","to"],"rule":"لكل موظف في الفترة"},
- {"key":"R24","title":"مسير الرواتب","sec":"hr_payroll","source":"بنود المسير","filters":["month"],"rule":"حالة الاعتماد و��لمجاميع والنسخة"},
+ {"key":"R24","title":"مسير الرواتب","sec":"hr_payroll","source":"بنود المسير","filters":["month"],"rule":"حالة الاعتماد والمجاميع والنسخة"},
  {"key":"R25","title":"كشف البنوك","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي وبيانات الحسابات البنكية المعتمدة"},
  {"key":"R26","title":"الصرف النقدي","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي؛ تأكيد الصرف منفصل عن الطباعة"},
  {"key":"R27","title":"المراجعة والاعتماد والتنفيذ","sec":"hr_employees","source":"سجل أحداث الموارد البشرية","filters":["from","to"],"rule":"للمالك ومن يملك عرض الموظفين على مستوى المؤسسة؛ دون القيم الحساسة"},
@@ -158,7 +158,7 @@ begin
         and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t) group by 1,2) z;
     note := 'مجاميع فقط دون تفصيل فردي.';
   when 'R23' then
-    cols := '["الموظف","الرقم","عدد الأشهر","الإجمالي","الاستقطاعات","الصافي"]';
+    cols := '["الموظف","الرقم","عدد الأشهر","الإجمالي","ا��استقطاعات","الصافي"]';
     select coalesce(jsonb_agg(jsonb_build_array(nm,no,n,g,dd,nt) order by nm),'[]'), jsonb_build_object('gross',coalesce(sum(g),0),'deductions',coalesce(sum(dd),0),'net',coalesce(sum(nt),0)) into rows, tot from (
       select e.full_name nm, e.employee_no no, count(*) n, sum(l.gross) g, sum(l.deductions) dd, sum(l.net) nt
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id where r.org_id=_org and r.status='approved' and l.status='included'

@@ -63,7 +63,7 @@ begin
    and (_entity is null or e.id=_entity) and (_entity is not null or e.created_at > now()-interval '7 days') limit _lim;
  elsif _ev='fin.discount.applied' then return query
   select e.id, e.school_id, e.id::text, jsonb_build_object('action',e.action,'amount',coalesce(nullif(e.after_data->>'amount','')::numeric,nullif(e.before_data->>'amount','')::numeric,0),
-    'manual',e.actor is not null,'school',e.school_id,'label',coalesce(st.display_name,st.full_name,'تسوية ما��ية'),'link','/app/finance')
+    'manual',e.actor is not null,'school',e.school_id,'label',coalesce(st.display_name,st.full_name,'تسوية مالية'),'link','/app/finance')
   from sf_events e join schools s on s.id=e.school_id left join students st on st.id=e.student_id
   where e.org_id=_org and s.is_active and e.action in ('discount_apply','discount_edit','discount_remove','credit_apply','credit_refund') and (_schools is null or e.school_id=any(_schools))
    and (_entity is null or e.id=_entity) and (_entity is not null or e.created_at > now()-interval '7 days') limit _lim;
@@ -561,7 +561,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-cleanup-monitor','الملفات','مراقبة صحة التنظيف وتنبيه المسؤول','مالك المنصة (cleanup_alerts)','file_cleanup_config','keep','يراقب وظيفة الحذف نفسها ويجب أن يبقى مستقلًا عنها'),
  ('rikaz-attendance-tick','الحضور والغياب','حصر الغياب التلقائي وإشعار أولياء الأمور','أولياء الأمور والإدارة','attendance_policies, att_daily_settings','keep','يكتب سجلات حضور رسمية — تحديث السجلات ليس من صلاحيات المحرك'),
  ('rikaz-admin-reminders','الإدارة المدرسية','تذكير يومي بالمهام والمناوبات والاجتماعات','المكلَّفون والمنظمون','مدمجة في الدالة','candidate','إشعارات فقط ويمكن نقلها لقواعد adm.task.* بعد اعتمادك'),
- ('rikaz-pc-alerts','المشتريات والعهد','تنبيهات العهد والفواتير المتأخرة','حامل العهدة والمسؤولون','حدود pc_*','later','مرتبطة بأموال العهد — تُنقل فقط بعد اعتماد مالي'),
+ ('rikaz-pc-alerts','المشتريات والعهد','تنبيهات العهد والفواتير المتأخرة','حامل العهدة والمسؤولون','حدود pc_*','later','مرتبطة بأم��ال العهد — تُنقل فقط بعد اعتماد مالي'),
  ('rikaz-mt-alerts','الصيانة','تنبيهات بلاغات الصيانة المتأخرة والفحوص','مسؤولو الصيانة','صلاحيات maint_*','candidate','إشعارات فقط'),
  ('rikaz-ad-alerts','القبول والتسجيل','تنبيهات طلبات القبول المتأخرة','مسؤولو القبول','صلاحية admissions','candidate','إشعارات فقط'),
  ('rikaz-hr-contract-alerts','الموارد البشرية','قرب انتهاء العقود','الموارد البشرية والموظف','hr_settings','candidate','إشعارات فقط لكنها بيانات مقيدة'),

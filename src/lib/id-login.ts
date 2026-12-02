@@ -9,7 +9,7 @@ export function idLoginMessage(key: string): string {
     case "wrong": return "الرمز غير صحيح.";
     case "expired": return "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.";
     case "used": return "هذا الرمز لم يعد صالحًا. اطلب رمزًا جديدًا.";
-    case "conn_wait": return "محاولات كثيرة من هذا الجهاز. ا��تظر 15 دقيقة ثم حاول مرة أخرى.";
+    case "conn_wait": return "محاولات كثيرة من هذا الجهاز. انتظر 15 دقيقة ثم حاول مرة أخرى.";
     case "locked": return "تجاوزت عدد المحاولات. حاول بعد 15 دقيقة.";
     case "send_failed": return "تعذر إرسال الرمز الآن. حاول لاحقًا. " + CONTACT;
     case "student_mismatch": return "تعذر الدخول بالبيانات المدخلة. تأكد من رقم الهوية ورقم الطالب.";

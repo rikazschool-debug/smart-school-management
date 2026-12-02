@@ -664,7 +664,7 @@ end $$;
 create or replace function public.hr_leave_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare r hr_leave_requests; mgr boolean;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل ا��دخ��ل'; end if;
   select * into r from hr_leave_requests where id=_id;
   if not found or not section_enabled(r.org_id,'hr') then raise exception 'غير موجود أو غير مصرح'; end if;
   mgr := (r.manager_emp is not null and (select user_id from hr_employees where id=r.manager_emp)=auth.uid())
