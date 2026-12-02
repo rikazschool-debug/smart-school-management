@@ -271,6 +271,12 @@ body { font-family: "Cairo", system-ui, sans-serif; }
   --destructive: oklch(0.72 0.16 27);
 }
 
+/* Proportional scale on wide screens: the root size grows from 16px at 1440px to 19px at ~2000px,
+   so text, spacing and page widths (all rem-based) grow together instead of stretching. */
+@layer base {
+  html { font-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.0054), 19px); }
+}
+
 @layer base {
   .school-workspace :where(*) { border-color: var(--border); }
 }

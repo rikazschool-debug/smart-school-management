@@ -1,3 +1,4 @@
+import { MtDashboard } from "@/components/maintenance/dashboard";
 import { Bus, Wrench } from "lucide-react";
 import { ErrorState, ForbiddenState, LoadingState, PageHeader } from "@/components/states";
 import { SectionLocked } from "@/components/owner-portal";
@@ -49,6 +50,7 @@ export function MaintenancePage({ kind, sp, go }: { kind: "school" | "bus"; sp: 
           ))}
         </div>
       )}
+      {kind === "school" && !sp.r && !sp.new && <MtDashboard orgId={active.orgId!} go={go} />}
       {body}
     </div>
   );
