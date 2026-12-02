@@ -36,7 +36,7 @@ update public.au_events set section='admin_tasks', source='adm_tasks', source_ki
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,existing,status,note) values
  ('adm.task.created','إنشاء تكليف إداري',array['assigner','assignee'],'admin_tasks','school','adm_tasks','trigger','فوري عند الإدراج','normal','task_id','adm_task_create يُشعر المكلَّف','registered','تكرار مع إشعار قائم'),
  ('adm.task.due_soon','قرب موعد تكليف',array['assignee'],'admin_tasks','school','adm_tasks','scan','يومي','normal','task_id+due_date','adm_daily_reminders (18:00)','blocked','مغطى بالكامل بوظيفة قائمة'),
- ('adm.request.submitted','تقديم طلب إداري',array['requester','handler'],'admin_requests','school','adm_requests','trigger','فوري','normal','request_id','إشعار للمعالج قائم','registered',null),
+ ('adm.request.submitted','تقديم طلب إد��ري',array['requester','handler'],'admin_requests','school','adm_requests','trigger','فوري','normal','request_id','إشعار للمعالج قائم','registered',null),
  ('adm.request.stale','طلب إداري بلا معالجة',array['handler','principal'],'admin_requests','school','adm_requests','scan','كل 15 دقيقة','normal','request_id+day',null,'registered','فرصة جديدة'),
  ('adm.duty.changed','تغيير مناوبة',array['staff'],'duty_rosters','school','adm_duty_changes','trigger','فوري','normal','change_id','إشعار قائم عند الاستبدال','registered',null),
  ('adm.meeting.upcoming','اجتماع قادم',array['organizer','staff'],'meetings','school','adm_meetings','scan','يومي','normal','meeting_id+day','adm_daily_reminders','blocked','مغطى بوظيفة قائمة'),
@@ -153,7 +153,7 @@ insert into public.au_recipients values
  ('counselor','المرشد الطلابي','counselor',false),('supervisor','المشرف التربوي','supervisor_teachers',false),('teacher','المعلم','teacher_assignments',false),
  ('staff','موظف محدد','people_pick',false),('requester','منشئ الطلب','payload.requester',false),('handler','المعالج','payload.handler',false),
  ('organizer','المنظم','payload.organizer',false),('manager','المدير المباشر','hr_assignments',false),('employee','الموظف','payload.employee',false),('nurse','التوجيه الصحي','nurse',false),
- ('guardian','��لي الأمر','student_guardians — إجراءات مصرح بها فقط',false);
+ ('guardian','ولي الأمر','student_guardians — إجراءات مصرح بها فقط',false);
 create table public.au_trigger_types (code text primary key, label text not null, available boolean not null default false, note text);
 insert into public.au_trigger_types values
  ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),

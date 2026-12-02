@@ -5,7 +5,7 @@ export const shellEn: Dict = {
   // roles
   "أدمن المنصة": "Platform admin", "مدير النظام": "System owner", "مدير المدرسة": "Principal", "الوكيل": "Vice principal", "رئيس القسم": "Department head",
   "المشرف التربوي": "Educational supervisor", "شؤون الطلاب والقبول": "Student affairs & admissions", "المعلم": "Teacher", "ولي الأمر": "Guardian", "الطالب": "Student",
-  "المرشد الطلابي": "Student counselor", "التوجيه الصحي": "School nurse", "الأمن والاستقبال": "Security & reception",
+  "المرشد ال��لابي": "Student counselor", "التوجيه الصحي": "School nurse", "الأمن والاستقبال": "Security & reception",
   // nav labels
   "لوحة التحكم المركزية": "Central dashboard", "المجتمع المهني والمكتبة": "Professional community & library", "طلبات ولي الأمر": "Guardian requests", "المجموعات والصلاحيات": "Groups & permissions",
   "طلبات التسجيل": "Sign-up requests", "إشعارات المنصة": "Platform notices", "الاشتراكات والصلاحيات": "Subscriptions & permissions", "المدارس والفروع": "Schools & branches",
@@ -87,7 +87,7 @@ export const shellEn: Dict = {
   "إلغاء": "Cancel", "تأكيد": "Confirm", "طي": "Collapse", "فتح": "Expand", "اضغط لفتح القسم": "Tap to open the section", "إشعار جديد": "new notification", "في": "in",
   "بحث": "Search", "لا توجد سجلات للتصدير": "No records to export", "تعذر التصدير، حاول مرة أخرى": "Export failed, try again", "الكل": "All", "مسح الفلاتر": "Clear filters", "نتيجة": "results",
   "تنزيل PDF": "Download PDF", "تعذر جلب السجلات للتصدير": "Could not fetch records to export", "غير مقروء": "unread", "دعوة": "Invite", "طلب حساب من المالك": "Request account from owner",
-  "أُنشئت الدعوة: يدخل صاحب الحساب ببريده ليرتبط حسابه": "Invitation created: the account holder signs in with their email to link the account", "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة": "The account request was sent to the organization owner for review",
+  "��ُنشئت الدعوة: يدخل صاحب الحساب ببريده ليرتبط حسابه": "Invitation created: the account holder signs in with their email to link the account", "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة": "The account request was sent to the organization owner for review",
   "حساب الدخول": "Login account", "يدخل الطالب برقم هويته أو إقامته ورقمه الداخلي في C‑Smart.": "The student signs in with national ID or iqama and their internal C‑Smart number.",
   "الدخول بالهوية أو الإقامة ثم رمز تحقق يصل إلى الجوال المعتمد.": "Sign in with national ID or iqama, then a verification code sent to the registered mobile.",
   "تعذّر": "Failed", "إنشاء حساب الدخول": "Create login account", "إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟": "Issuing a new initial password blocks the student's current login until they change it. Continue?",
@@ -117,7 +117,7 @@ export const shellEn: Dict = {
   "مالك المؤسسة": "Organization owner", "وكيل": "Vice principal", "رئيس قسم": "Department head", "مشرف تربوي": "Supervisor", "معلم": "Teacher", "طالب": "Student", "ولي أمر": "Guardian", "مرشد": "Counselor", "التوجيه الصحي ": "School nurse", "الأمن": "Security",
   "الأشخاص": "People", "اختر الفرع أولًا.": "Choose a branch first.", "الاسم أو الرقم الوظيفي": "Name or employee number", "اكتب أول أحرف الاسم": "Type the first letters of the name", "بحث في": "Search in",
   "الفئة": "Category", "كل الفئات": "All categories", "القسم التعليمي": "Academic department", "القسم": "Department", "كل الأقسام التعليمية": "All academic departments", "كل الأقسام": "All departments",
-  "المسمى الوظيفي": "Job title", "كل المسميات الوظيفية": "All job titles", "المرحلة التعليمية": "Education stage", "كل المراحل ��لتعليمية": "All stages", "الفرع": "Branch", "كل الفروع": "All branches",
+  "المسمى الوظيفي": "Job title", "كل المسميات الوظيفية": "All job titles", "المرحلة التعليمية": "Education stage", "كل المراحل التعليمية": "All stages", "الفرع": "Branch", "كل الفروع": "All branches",
   "المختارون": "Selected", "غير متاح ضمن النطاق": "Not available in scope", "إزالة": "Remove", "لا يوجد أشخاص مطابقون ضمن صلاحيتك": "No matching people within your permissions",
   "يظهر أول 50 من": "Showing the first 50 of", "ضيّق البحث أو الفلاتر": "narrow the search or filters", "اكتب أحرفًا أكثر لتضييق النتائج": "type more letters to narrow the results", "المختار": "Selected",
   "غير مفعّل لمؤسستك": "Not enabled for your organization", "هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.": "This section is suspended by the platform owner. Its data is kept and access returns when it is re-enabled.",

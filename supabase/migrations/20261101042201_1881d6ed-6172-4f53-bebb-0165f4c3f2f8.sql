@@ -58,7 +58,7 @@ declare cid uuid := _id; c record; org uuid := school_org(_school); sc text := c
   tg := _circ_targets(org, sc, _school, _schools);
   if coalesce(array_length(tg,1),0)=0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   if length(btrim(coalesce(_title,''))) < 3 then raise exception 'عنوان التعميم مطلوب'; end if;
-  if length(coalesce(_body,'')) > 20000 then raise exception 'المحتوى طويل جدًا'; end if;
+  if length(coalesce(_body,'')) > 20000 then raise exception 'المحتوى طويل ج��ًا'; end if;
   if cid is null then
     insert into circulars(org_id, school_id, title, body, publisher_label, priority, requires_ack, ack_due, audience, scope, target_schools, created_by)
       values (org, _school, btrim(_title), coalesce(_body,''), coalesce(nullif(btrim(_publisher),''), case when sc='school' then 'إدارة المدرسة' else 'إدارة المؤسسة' end), coalesce(_priority,'normal'), coalesce(_requires_ack,false), _ack_due, coalesce(_aud,'{}'), sc, tg, auth.uid())

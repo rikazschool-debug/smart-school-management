@@ -244,7 +244,7 @@ const en: Dict = {
   "الميكروفون مستخدم في تطبيق آخر. أغلقه ثم أعد المحاولة.": "The microphone is in use by another app. Close it and try again.",
   "تعذّر تشغيل الميكروفون. أعد المحاولة.": "Could not start the microphone. Try again.",
   "أُغلق الاجتماع للجميع.": "The meeting was closed for everyone.",
-  "أ��قف المضيف أو النظام وصولك إلى الاجتماع.": "The host or the system stopped your access to the meeting.",
+  "أوقف المضيف أو النظام وصولك إلى الاجتماع.": "The host or the system stopped your access to the meeting.",
   "انتهت صلاحية الدخول ولم تُجدّد.": "Your access expired and was not renewed.",
   "كتمك المضيف. انتظر طلبه بتشغيل الميكروفون.": "The host muted you. Wait for their request to turn on the microphone.",
   "لا يسمح لك المضيف بالتحدث الآن": "The host does not allow you to speak right now",

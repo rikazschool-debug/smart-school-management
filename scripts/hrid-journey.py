@@ -56,7 +56,7 @@ async def main():
         check("expiry before issue shown under the field", err == 1)
         await p.get_by_role("button", name="حفظ", exact=True).click(); await p.wait_for_timeout(2000)
         check("save refused while expiry precedes issue", (db(f"console.log(JSON.stringify((await a.from('hr_employee_profile').select('passport_no').eq('employee_id','{eid}')).data))") or [{}])[0].get("passport_no") is None)
-        await p.fill("#hp-passport_expiry", "2035-01-01"); await p.fill("#hp-passport_place", "ال��ياض")
+        await p.fill("#hp-passport_expiry", "2035-01-01"); await p.fill("#hp-passport_place", "الرياض")
         await p.check("#hp-has_licence"); await p.wait_for_timeout(300)
         check("licence fields appear when ticked", await p.locator("#hp-licence_type").count() == 1 and await p.locator("#hp-licence_expiry").count() == 1)
         await p.fill("#hp-licence_type", "خاصة"); await p.fill("#hp-licence_expiry", "2031-06-30")

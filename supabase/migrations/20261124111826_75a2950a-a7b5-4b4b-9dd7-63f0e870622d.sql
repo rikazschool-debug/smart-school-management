@@ -67,7 +67,7 @@ create function public.sf_bulk_preview(_school uuid,_year uuid,_grade uuid defau
 create function public.sf_bulk_apply(_school uuid,_year uuid,_grade uuid default null,_students uuid[] default null) returns jsonb language plpgsql security definer set search_path=public as $$
  declare r record; n integer; created integer:=0; students_n integer:=0; begin
  perform _sf_guard(_school,'setup');
- if not is_org_owner((select org_id from schools where id=_school)) then raise exception 'تهيئة المستحقات جماعيًا لمدير النظام فقط' using errcode='42501'; end if;
+ if not is_org_owner((select org_id from schools where id=_school)) then raise exception 'تهيئة المستحقات جماعيًا لمدير ا��نظام فقط' using errcode='42501'; end if;
  for r in select * from _sf_bulk_rows(_school,_year,_grade,_students) where priced and existing=0 loop
   n:=_sf_create_tuition2(r.student_id,_year,'bulk'); if coalesce(n,0)>0 then created:=created+n; students_n:=students_n+1; end if;
  end loop;

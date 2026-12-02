@@ -38,7 +38,7 @@ CREATE OR REPLACE FUNCTION private._edu_plan_lock(_id uuid, _states text[]) RETU
  LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $f$
 DECLARE r edu_records; BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
- IF r.id IS NULL OR r.kind NOT IN ('student_plan','teacher_plan') OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF r.id IS NULL OR r.kind NOT IN ('student_plan','teacher_plan') OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مص��ح' USING ERRCODE='42501'; END IF;
  IF r.status <> ALL(_states) THEN RAISE EXCEPTION 'غير متاح في حالة الخطة الحالية'; END IF;
  RETURN r;
 END $f$;

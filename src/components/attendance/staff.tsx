@@ -242,7 +242,7 @@ export function PickupsTab({ ctx, canApprove, gate }: { ctx: Ctx; canApprove: bo
           <>{gate && <div className="mb-2"><CallQueueBadge /></div>}<ul className="space-y-2">
             {queue.data.map((r) => (
               <li key={r["id"]} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-3 text-sm">
-                <span className="min-w-0"><b>{r["student_name"]}</b>{gate && <CallButton name={r["student_name"]} section={r["section"]} school={S!} pickup={r["id"]} />} ��� {r["section"]} <Badge variant="outline" className="ms-1">{pickupKindL(r["kind"])}</Badge> <Badge className="ms-1">{pickupStatusL(r["status"])}</Badge>
+                <span className="min-w-0"><b>{r["student_name"]}</b>{gate && <CallButton name={r["student_name"]} section={r["section"]} school={S!} pickup={r["id"]} />} — {r["section"]} <Badge variant="outline" className="ms-1">{pickupKindL(r["kind"])}</Badge> <Badge className="ms-1">{pickupStatusL(r["status"])}</Badge>
                   <span className="block text-muted-foreground">{tr("w27.0573")} {r["pickup_name"]}{r["relationship"] ? ` (${r["relationship"]})` : ""} • {r["delegate_mode"] === "one_time" ? tr("w27.0574", { p0: String(r["phone_hint"] ? tr("w27.0575", { p0: String(r["phone_hint"]) }) : "") }) : r["delegate_mode"] === "authorized" ? tr("w27.0576", { p0: String(r["pickup_national_id"] ? tr("w27.0577", { p0: String(r["pickup_national_id"]) }) : "") }) : tr("w27.0578")}</span></span>
                 <span className="flex flex-wrap gap-1">
                   {gate && r["status"] === "approved" && (r["delegate_mode"] === "one_time" && r["delegate_status"] !== "approved"

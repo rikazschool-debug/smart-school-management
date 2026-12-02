@@ -55,7 +55,7 @@ async def main():
         await p.get_by_label("المسؤول المباشر للصف 2").click()
         await p.get_by_label("بحث المسؤول للصف 2").fill("عبدالرحمن"); await p.wait_for_timeout(300)
         res = await p.get_by_label("نتائج المسؤول للصف 2").inner_text()
-        check("1 search «عبدالرحمن»: owner shown as «عبدالرحمن المالك — مالك المجموعة»", "ع��دالرحمن المالك — مالك المجموعة" in res, res)
+        check("1 search «عبدالرحمن»: owner shown as «عبدالرحمن المالك — مالك المجموعة»", "عبدالرحمن المالك — مالك المجموعة" in res, res)
         check("2 similar name from this batch shown with «ضمن هذه الدفعة», branch and number", "عبدالرحمن السالم — معلم" in res and "ضمن هذه الدفعة" in res and "S-1" in res and "مدارس الروّاد" in res, res)
         await p.get_by_label("بحث المسؤول للصف 2").fill("زياد"); await p.wait_for_timeout(300)
         check("3 a row cannot pick itself", "لا نتائج" in await p.get_by_label("نتائج المسؤول للصف 2").inner_text())
