@@ -274,28 +274,32 @@ function DisburseForm({ c, onDone }: { c: Row; onDone: () => void }) {
   const fs = files(c.files);
   return (
     <ActionBox title={t("ws22.pc.custody.59", { amount: sar(c.amount) })}>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div><Label>{t("ws22.pc.custody.60")}</Label><select className={selectCls()} value={method} onChange={(e) => setMethod(e.target.value)}>{Object.entries(METHOD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-        <div><Label>{t("ws22.pc.custody.61")}{method !== "cash" ? t("ws22.pc.custody.62") : ""}</Label><Input value={ext} onChange={(e) => setExt(e.target.value)} /></div>
-        <div><Label>{t("ws22.pc.custody.63")}</Label><Input type="date" max={todayRiyadh()} value={doc} onChange={(e) => setDoc(e.target.value)} /></div>
-        <div className="sm:col-span-3"><Label>{t("ws22.pc.custody.64")}</Label><Input value={note} onChange={(e) => setNote(e.target.value)} /></div>
-      </div>
-      <div className="space-y-2">
-        <Label>{t("ws22.pc.custody.65")}</Label>
-        <Uploader label={t("ws22.pc.custody.66")} create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "custody", _id: c.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }}
-          release={(id) => db.rpc("pc_file_remove", { _file: id })} onDone={inv} />
-        {fs.length > 0 && (
-          <select className={selectCls()} value={file} onChange={(e) => setFile(e.target.value)} aria-label={t("ws22.pc.custody.67")}>
-            <option value="">{t("ws22.pc.custody.68")}</option>{fs.map((f: Row) => <option key={f.id} value={f.id}>{f.name}</option>)}
-          </select>
-        )}
-      </div>
-      <Button disabled={busy || !file || (method !== "cash" && !ext.trim())} onClick={async () => {
-        if (!(await ask(t("ws22.pc.custody.70", { amount: sar(c.amount), holder: c.holder })))) return;
-        setBusy(true);
-        const ok = await run(db.rpc("pc_disburse", { _id: c.id, _rev: c.rev, _method: method, _external_ref: ext || null, _file: file, _doc_date: doc, _note: note || null, _key: key }), t("ws22.pc.custody.71"));
-        setBusy(false); if (ok) { inv(); onDone(); }
-      }}>{t("ws22.pc.custody.69")}</Button>
+      <p className="text-xs text-muted-foreground">{tl("يُسجَّل الصرف باسمك ووقت العملية في سجل الحركات.")}</p>
+      <FormSection title={tl("بيانات الصرف")} cols={3}>
+        <FField label={t("ws22.pc.custody.60")} required><select className={selectCls()} value={method} onChange={(e) => setMethod(e.target.value)}>{Object.entries(METHOD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></FField>
+        <FField label={t("ws22.pc.custody.61")} required={method !== "cash"} hint={method === "cash" ? tl("اختياري للصرف النقدي") : undefined}><Input value={ext} onChange={(e) => setExt(e.target.value)} /></FField>
+        <FField label={t("ws22.pc.custody.63")} required><Input type="date" max={todayRiyadh()} value={doc} onChange={(e) => setDoc(e.target.value)} /></FField>
+        <FField label={t("ws22.pc.custody.64")} className="sm:col-span-2 lg:col-span-3"><Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} /></FField>
+      </FormSection>
+      <FormSection title={tl("إثبات الصرف")} desc={tl("اختياري")} cols={1}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Uploader label={t("ws22.pc.custody.66")} create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "custody", _id: c.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }}
+            release={(id) => db.rpc("pc_file_remove", { _file: id })} onDone={inv} />
+          {fs.length > 0 && (
+            <select className={selectCls("max-w-sm")} value={file} onChange={(e) => setFile(e.target.value)} aria-label={t("ws22.pc.custody.67")}>
+              <option value="">{tl("— بدون إثبات —")}</option>{fs.map((f: Row) => <option key={f.id} value={f.id}>{f.name}</option>)}
+            </select>
+          )}
+        </div>
+      </FormSection>
+      <FormActions>
+        <Button disabled={busy || (method !== "cash" && !ext.trim())} onClick={async () => {
+          if (!(await ask(t("ws22.pc.custody.70", { amount: sar(c.amount), holder: c.holder })))) return;
+          setBusy(true);
+          const ok = await run(db.rpc("pc_disburse", { _id: c.id, _rev: c.rev, _method: method, _external_ref: ext || null, _file: file || null, _doc_date: doc, _note: note || null, _key: key }), t("ws22.pc.custody.71"));
+          setBusy(false); if (ok) { inv(); onDone(); }
+        }}>{t("ws22.pc.custody.69")}</Button>
+      </FormActions>
     </ActionBox>
   );
 }
