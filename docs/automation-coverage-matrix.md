@@ -217,7 +217,7 @@
 | إنشاء طلب استئذان (`gate.exit.requested`) | قائم في البوابة |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | إشعار قائم |
 | عدم تنفيذ واجب (`edu.homework.missed`) | hw_tick |
-| نشر واجب أو اختبا�� (`edu.homework.published`) | hw_tick يُشعر الطلاب |
+| نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر الطلاب |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | قائم |
 | زيارة صفية مجدولة (`ev.visit.scheduled`) | قائم |
 | نشر الجدول المدرسي (`tt.timetable.published`) | إشعار قائم |

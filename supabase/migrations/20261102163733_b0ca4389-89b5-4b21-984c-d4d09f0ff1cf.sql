@@ -223,7 +223,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   dur := coalesce((_d->>'duration_min')::int, 60);
   if coalesce(_d->>'privacy','normal') not in ('normal','restricted') then raise exception 'مستوى خصوصية غير صالح'; end if;
   select coalesce(array_agg(distinct x::uuid), '{}') into mem from jsonb_array_elements_text(coalesce(_d->'members','[]')) x where x::uuid <> auth.uid();
-  foreach p in array mem loop if not _adm_staff(_school, p) then raise exception 'مشا��ك من خارج المدرسة'; end if; end loop;
+  foreach p in array mem loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
   wr := nullif(_d->>'minutes_writer','')::uuid;
   if wr is not null and wr <> auth.uid() and not (wr = any(mem)) then raise exception 'كاتب المحضر يجب أن يكون من المشاركين'; end if;
   dep := nullif(_d->>'department_id','')::uuid;

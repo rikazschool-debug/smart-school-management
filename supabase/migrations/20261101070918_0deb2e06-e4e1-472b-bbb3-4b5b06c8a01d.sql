@@ -324,7 +324,7 @@ declare h record; n int; begin
     select h.id, e.student_id, h.school_id from enrollments e where e.section_id=h.section_id and e.year_id=h.year_id and e.status='active' and e.student_id = any(h.selected_students) on conflict do nothing;
   end if;
   select count(*) into n from homework_targets where homework_id=h.id;
-  if n = 0 then raise exception 'لا ��وجد طلاب مستهدفون نشطون في الشعبة'; end if;
+  if n = 0 then raise exception 'لا يوجد طلاب مستهدفون نشطون في الشعبة'; end if;
   perform _hw_snapshot(h.id, 'نشر');
   if h.available_from > now() then
     update homework set status='scheduled' where id=h.id;
@@ -375,7 +375,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   end if;
   if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'الدرجة القصوى بين 0 و1000'; end if;
   if jsonb_array_length(crit) > 0 then
-    if mx is null then raise exception 'معايير التصحيح تتطلب درجة قصوى'; end if;
+    if mx is null then raise exception 'معايير التصحيح تتطل�� درجة قصوى'; end if;
     select sum((e->>'max')::numeric) into csum from jsonb_array_elements(crit) e;
     if csum <> mx then raise exception 'مجموع بنود المعايير لا يساوي الدرجة القصوى'; end if;
   end if;

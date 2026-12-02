@@ -308,7 +308,7 @@ function AppDetail({ id, back }: { id: string; back: () => void }) { const tt = 
               {e["after"]?.["school"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["school"]}</span>}
               {e["after"]?.["student"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["student"]}</span>}
               {e["after"]?.["next_follow"] && <span>{tt("w28.440")} {e["after"]["next_follow"]}</span>}
-              <span className="text-xs text-muted-foreground">{e["actor"] ?? tt("w28.441")} · {fmt(e["at"])}</span></div>
+              <span className="text-xs text-muted-foreground">{e["actor"] ?? tt("w28.441")} �� {fmt(e["at"])}</span></div>
             {e["body"] && <p className="text-muted-foreground">{e["body"]}</p>}
             {e["action"] === "edit" && e["before"] && <p className="text-xs text-muted-foreground">{tt("w28.442")} {Object.entries(e["before"] as Row).filter(([k, v]) => v !== (e["after"] as Row)?.[k]).map(([k, v]) => `${k}=${v ?? "—"}`).join(tt("w28.443")) || "—"}</p>}
           </li>))}</ol>

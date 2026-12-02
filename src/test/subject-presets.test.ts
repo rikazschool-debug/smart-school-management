@@ -29,7 +29,7 @@ it("returns nothing for invalid grade subjects", () => {
 import { presetKeys, subjectPresetsFor } from "@/lib/subject-presets";
 it("maps a school's own stage and grade names to the course presets", () => {
   expect(presetKeys("المرحلة الابتدائية", "اول ابتدائي ")).toEqual({ stage: "الابتدائية", grade: "أول" });
-  expect(presetKeys("المتوسطة", "الثالث المتوسط")).toEqual({ stage: "المتوسطة", grade: "ثالث" });
+  expect(presetKeys("المتوسطة", "الثالث ا��متوسط")).toEqual({ stage: "المتوسطة", grade: "ثالث" });
   expect(presetKeys("رياض الأطفال", "KG2")).toEqual({ stage: "رياض الأطفال", grade: "KG2" });
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).toContain("الحلقة");
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الفيزياء");

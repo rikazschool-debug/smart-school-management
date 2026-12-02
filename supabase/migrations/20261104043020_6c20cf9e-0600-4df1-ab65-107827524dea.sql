@@ -44,7 +44,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); r mt_requests; p pc_requests; fin boolean;
 begin
   select * into r from mt_requests where id=_id;
-  if r.id is null or not _mt_can_read(_id, me) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if r.id is null or not _mt_can_read(_id, me) then raise exception 'غير م��رح' using errcode='42501'; end if;
   fin := _perm_owner(me, r.org_id) or has_school_role(r.school_id, array['principal']::app_role[]);
   if r.need_id is not null then select * into p from pc_requests where id=r.need_id; end if;
   return jsonb_build_object('parts', coalesce(r.parts,'[]'::jsonb),

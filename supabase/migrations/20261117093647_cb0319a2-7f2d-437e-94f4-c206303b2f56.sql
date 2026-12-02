@@ -98,7 +98,7 @@ declare r sv5_resources; org uuid; sch uuid; nid uuid; k text:=_p->>'kind'; t te
  perform private._sv5_res_log(r.id,'edit',null); return r.id; end $$;
 
 create or replace function private.sv5_res_submit(_id uuid, _rev int) returns void language plpgsql security definer set search_path=public as $$
-declare r sv5_resources; m text[]; begin r:=private._sv5_res_get(_id); if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
+declare r sv5_resources; m text[]; begin r:=private._sv5_res_get(_id); if r.rev is distinct from _rev then raise exception 'تغيّرت ال��سخة؛ حدّث الصفحة'; end if;
  if r.status<>'draft' or r.created_by<>auth.uid() or not private._sv5_res_writer(r.org_id,r.school_id) then raise exception 'يرسل المسودة كاتبها فقط'; end if;
  m:=private._sv5_res_missing(r); if cardinality(m)>0 then raise exception 'أكمل قبل الإرسال: %', array_to_string(m,'، '); end if;
  update sv5_resources set status='review',review_note=null,submitted_at=now(),rev=rev+1,updated_at=now() where id=r.id; perform private._sv5_res_log(r.id,'submit',null); end $$;

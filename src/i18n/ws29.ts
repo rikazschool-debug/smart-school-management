@@ -149,7 +149,7 @@ const en: Dict = {
   "الاتصال ناجح ({n} موظف في الحساب)": "Connection successful ({n} agents in the account)",
   " — لم يُحفظ بعد": " — not saved yet",
   "فشل الاتصال": "Connection failed",
-  "تم حفظ الربط ��عد نجاح الاختبار": "Link saved after a successful test",
+  "تم حفظ الربط بعد نجاح الاختبار": "Link saved after a successful test",
   "تم حفظ الربط": "Link saved",
   "تعذّر الحفظ": "Could not save",
   "ربط حساب Maqsam": "Link Maqsam account",

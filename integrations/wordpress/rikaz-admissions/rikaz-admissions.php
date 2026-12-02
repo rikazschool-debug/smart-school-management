@@ -88,7 +88,7 @@ function rikaz_adm_send( $post_id ) {
 	if ( $status === 'success' || $status === '' ) { return; }
 	if ( ! rikaz_adm_current( $post_id, $s ) && ! get_post_meta( $post_id, '_rikaz_history_approved', true ) ) {
 		update_post_meta( $post_id, '_rikaz_status', 'held' );
-		update_post_meta( $post_id, '_rikaz_error', 'طلب سابق لح�� التشغيل — محفوظ للمراجعة دون إرسال' ); return;
+		update_post_meta( $post_id, '_rikaz_error', 'طلب سابق لحد التشغيل — محفوظ للمراجعة دون إرسال' ); return;
 	}
 	if ( ! $s['endpoint'] || ! $s['source'] || ! $s['secret'] ) { rikaz_adm_fail( $post_id, 'الإعدادات غير مكتملة', false ); return; }
 	$lock = 'rikaz_adm_lock_' . $post_id;

@@ -525,7 +525,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | export (reports + Excel, logged) | yes | granted branches |
 | manage (link, agents, numbers) | owner only | never |
 Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an already issued token.
-- 2026-12-01: «manage» (ربط مقسم، اختبار الاتصال، ا��موظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفرق واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات الموظفين في المكالمات وواتساب لم تتغير.
+- 2026-12-01: «manage» (ربط مقسم، اختبار الاتصال، الموظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفرق واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات الموظفين في المكالمات وواتساب لم تتغير.
 - 2026-12-01: اعتمد المستخدم «عرض واختبار فقط» لربط واتي؛ لا استبدال للمفتاح من الصفحة، ولا تعديل للقيم السرية ضمن هذا القرار.
 
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.

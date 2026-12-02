@@ -22,7 +22,7 @@ begin
   select org_id into _org from schools where id=_school;
   if _org is null or not is_org_owner(_org) then raise exception 'هذا الإجراء لمدير النظام فقط' using errcode='42501'; end if;
   if not exists(select 1 from academic_years where id=_year and school_id=_school) then raise exception 'العام لا يتبع هذه المدرسة'; end if;
-  if exists(select 1 from unnest(coalesce(_grades,'{}')) g where not exists(select 1 from grades where id=g and school_id=_school)) then raise exception 'صف لا يتبع هذه المدرسة'; end if;
+  if exists(select 1 from unnest(coalesce(_grades,'{}')) g where not exists(select 1 from grades where id=g and school_id=_school)) then raise exception 'صف لا يتبع هذه ��لمدرسة'; end if;
   if exists(select 1 from sections s where s.year_id=_year and s.school_id=_school and coalesce(array_length(_grades,1),0)>0 and not (s.grade_id = any(_grades))) then raise exception 'يوجد شعب في هذا العام لصف غير مختار؛ احذفها أو أبقِ الصف'; end if;
   select coalesce(jsonb_agg(grade_id),'[]') into _before from school_year_grades where year_id=_year;
   delete from school_year_grades where year_id=_year;

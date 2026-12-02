@@ -310,7 +310,7 @@ declare c hr_contracts; v hr_contract_versions;
 begin
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;
   select * into c from hr_contracts where id=_id for update;
-  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود ��و غير مصرح'; end if;
+  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;
   if not found or v.status not in ('issued','draft') then raise exception 'لا يمكن سحب هذا الإصدار'; end if;
   update hr_contract_versions set status='withdrawn' where id=v.id;

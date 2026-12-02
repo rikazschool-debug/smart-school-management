@@ -218,7 +218,7 @@ declare r jsonb; begin
     'avg_duration',(select coalesce(round(avg(duration) filter (where duration>0)),0) from b),
     'followups_open',(select count(*) from mq_followups f where f.call_id in (select id from b) and f.done_at is null),
     'followups_done',(select count(*) from mq_followups f where f.call_id in (select id from b) and f.done_at is not null),
-    'by_school',(select coalesce(jsonb_agg(x order by x->>'name'),'[]') from (select jsonb_build_object('id',school_id,'name',coalesce((select name from schools where id=school_id),'��لا فرع (للمراجعة)'),'total',count(*),
+    'by_school',(select coalesce(jsonb_agg(x order by x->>'name'),'[]') from (select jsonb_build_object('id',school_id,'name',coalesce((select name from schools where id=school_id),'بلا فرع (للمراجعة)'),'total',count(*),
         'inbound',count(*) filter (where direction='inbound'),'outbound',count(*) filter (where direction='outbound'),'missed',count(*) filter (where _mq_missed(direction,state)),'duration',sum(duration)) x from b group by school_id) s),
     'by_agent',(select coalesce(jsonb_agg(x order by x->>'name'),'[]') from (select jsonb_build_object('id',agent_user,'name',coalesce((select full_name from profiles where id=agent_user),'غير مربوط'),'total',count(*),
         'inbound',count(*) filter (where direction='inbound'),'outbound',count(*) filter (where direction='outbound'),'missed',count(*) filter (where _mq_missed(direction,state)),'duration',sum(duration)) x from b group by agent_user) s)) into r;

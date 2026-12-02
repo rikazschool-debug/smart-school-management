@@ -26,7 +26,7 @@ export function MtDashboard({ orgId, go }: { orgId: string; go: (s: MtSearch) =>
         {cards.map((c, i) => { const n = counts[i]?.data; const Icon = c.icon; return (
           <button key={c.key} type="button" onClick={() => c.go && go({ tab: "requests", ...c.go })} className="flex items-center gap-3 rounded-2xl border bg-card p-4 text-start transition-colors hover:bg-muted/40">
             <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${c.tone}`}><Icon className="size-5" /></span>
-            <span className="min-w-0"><span className="block truncate text-xs text-muted-foreground">{c.label}</span><span className="block text-2xl font-bold tabular-nums">{counts[i]?.isLoading ? "���" : counts[i]?.error ? "—" : n}</span></span>
+            <span className="min-w-0"><span className="block truncate text-xs text-muted-foreground">{c.label}</span><span className="block text-2xl font-bold tabular-nums">{counts[i]?.isLoading ? "…" : counts[i]?.error ? "—" : n}</span></span>
           </button>); })}
       </div>
       {p && (

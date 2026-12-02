@@ -75,7 +75,7 @@ try {
   // 9 resolve → requester reopen → resolve → confirm; reply alone never closes
   cur = (await pr1.c.rpc("support_get", { _ticket: T })).data.ticket;
   const noReason = await pr1.c.rpc("support_action", { _ticket: T, _action: "resolve", _rev: cur.rev, _reason: null, _value: null });
-  const res = await pr1.c.rpc("support_action", { _ticket: T, _action: "resolve", _rev: cur.rev, _reason: "أُعيد ضبط الجدول", _value: null });
+  const res = await pr1.c.rpc("support_action", { _ticket: T, _action: "resolve", _rev: cur.rev, _reason: "أُعيد ضبط ا��جدول", _value: null });
   cur = (await tch.c.rpc("support_get", { _ticket: T })).data.ticket;
   const reo = await tch.c.rpc("support_action", { _ticket: T, _action: "reopen", _rev: cur.rev, _reason: "ما زالت المشكلة", _value: null });
   cur = (await tch.c.rpc("support_get", { _ticket: T })).data.ticket;
