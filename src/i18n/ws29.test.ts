@@ -15,7 +15,7 @@ describe("ws29", () => {
     expect(translate("{n} مكالمة", { n: 5 })).toBe("5 مكالمة");
     expect(RES_KIND["bulletin"]).toBe("نشرة إشرافية");
     expect(RES_STATUS["published"]).toBe("منشور");
-    expect(MQ_LABEL.live).toBe("لوحة ال��تصال");
+    expect(MQ_LABEL.live).toBe("لوحة الاتصال");
     expect(resMissing({ summary: "", body: "", files: 0, domain: "", source: "", usage_rights: "", no_personal_data: false })[0]).toBe("الملخص");
   });
   it("English translates labels and params", () => {

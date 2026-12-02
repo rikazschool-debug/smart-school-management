@@ -99,7 +99,7 @@ create or replace function public.health_students(_school uuid, _q text default 
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare r jsonb; t date := school_today();
 begin
-  if not _health_ok(_school,'view') then raise exception 'غير مصرح لك بال��لف��ت الصحية'; end if;
+  if not _health_ok(_school,'view') then raise exception 'غير مصرح لك بالملفات الصحية'; end if;
   select coalesce(jsonb_agg(x order by x->>'name'),'[]') into r from (
     select jsonb_build_object('id',s.id,'name',coalesce(s.display_name,s.full_name),'national_id',s.national_id,'gender',s.gender,
       'section', (select gl.name||' / '||se.name from enrollments e join sections se on se.id=e.section_id left join grade_levels gl on gl.id=se.grade_id where e.student_id=s.id and e.status='active' order by e.start_date desc nulls last limit 1),
@@ -228,7 +228,7 @@ create or replace function public.health_event_add(_student uuid, _p jsonb) retu
 declare s uuid := _health_school(_student); i uuid; k text := coalesce(_p->>'kind',''); sh boolean := coalesce((_p->>'shared')::boolean,true); n text; u uuid;
   lbl text;
 begin
-  if not _health_ok(s,'record') then raise exception 'غير مصرح لك بتسجيل أحداث العيادة'; end if;
+  if not _health_ok(s,'record') then raise exception 'غير مصرح لك بتسجيل أ��داث العيادة'; end if;
   if k not in ('visit','med_given','injury','sent_home','referral','screening','vaccination','guardian_call','note') then raise exception 'نوع الحدث غير معروف'; end if;
   if coalesce(trim(_p->>'summary'),'')='' then raise exception 'اكتب وصف الحدث'; end if;
   if nullif(_p->>'med_id','') is not null and not exists(select 1 from health_meds where id=(_p->>'med_id')::uuid and student_id=_student) then raise exception 'الدواء لا يخص هذا الطالب'; end if;

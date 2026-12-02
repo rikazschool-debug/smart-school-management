@@ -22,7 +22,7 @@ begin
       if dy is null or dy <= 0 or dy > 365 then errs := errs || 'الأيام بين 0.5 و365'::text; end if;
       if e.id is not null and ty is not null and yr is not null then
         k := 'open:' || e.id || ':' || ty || ':' || yr;
-        if k = any(seen) then errs := errs || 'مكرر في ��لملف (الموظف والنوع والسنة)'::text; end if;
+        if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف والنوع والسنة)'::text; end if;
         if exists(select 1 from hr_leave_moves m where m.org_id=_org and m.key=k) then st := 'dup'; end if;
         if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='leave' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'::text; end if;
       end if;

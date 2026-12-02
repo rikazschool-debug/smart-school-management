@@ -446,7 +446,7 @@ begin
   if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود' using errcode='42501'; end if;
   if e.custody_id is not null then select * into c from pc_custodies where id=e.custody_id for update; end if;
   holder := coalesce(c.holder_id, e.created_by);
-  if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
+  if e.rev <> _rev then raise exception 'تغيّر السجل؛ ��دّ�� الصفحة'; end if;
   st := _pc_settings(e.org_id);
   select count(*) into nfiles from files where source_type='pc' and category='expense' and source_id=_id;
   if _action = 'submit' then

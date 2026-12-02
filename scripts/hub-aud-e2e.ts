@@ -80,7 +80,7 @@ try {
   check("13 other-org guardian refused by direct link", !!jx.error);
 
   // platform switch
-  const ns = await owner.c.rpc("platform_set_section", { _org: org, _section: "comm_hub", _enabled: false, _reason: "ت��ربة" });
+  const ns = await owner.c.rpc("platform_set_section", { _org: org, _section: "comm_hub", _enabled: false, _reason: "تجربة" });
   check("14 org owner cannot toggle the section", !!ns.error);
   const off = await plat.c.rpc("platform_set_section", { _org: org, _section: "comm_hub", _enabled: false, _reason: "تعليق تجريبي" });
   const secs = (await owner.c.rpc("org_sections_get", { _org: org })).data as any[];

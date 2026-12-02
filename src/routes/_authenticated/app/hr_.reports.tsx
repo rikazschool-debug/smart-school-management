@@ -66,7 +66,7 @@ function Runner({ org, c, school }: { org: string; c: Cat; school: { id: string;
       // the server re-checks the permission, re-applies the same filters and logs the action
       const r = await rpc<Rep>("hr_report", { _org: org, _key: c.key, _f: applied, _mode: kind === "print" ? "print" : "export" });
       const filters = Object.entries(applied).filter(([, v]) => v).map(([k, v]) => `${t("hr.rep.f." + k)}: ${k === "school" ? school.find((s) => s.id === v)?.name ?? v : t(ST[v] ?? v)}`);
-      const meta = { title: `${c.key} �� ${r.title}`, filters, note: [r.note, totalsLine(t, r)].filter(Boolean).join(" · ") };
+      const meta = { title: `${c.key} — ${r.title}`, filters, note: [r.note, totalsLine(t, r)].filter(Boolean).join(" · ") };
       const rows = r.rows.map((x) => x.map((v) => cell(t, v)));
       if (kind === "export") exportXlsx(meta, r.columns, rows);
       else await exportPdf(meta, r.columns, rows);

@@ -11,7 +11,7 @@ function mount(kind: "stage" | "grade", onSelect: (values: Record<string, unknow
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
   client.setQueryData(["academic-catalog", "org-test"], [
     { id: "kg", kind: "stage", name: "رياض الأطفال", sort_order: 1 },
-    { id: "primary", kind: "stage", name: "الابتدائية", sort_order: 2 },
+    { id: "primary", kind: "stage", name: "ال��بتدائية", sort_order: 2 },
     { id: "kg1", kind: "grade", name: "KG1", stage: "رياض الأطفال", sort_order: 1 },
     { id: "six", kind: "grade", name: "سادس", stage: "الابتدائية", sort_order: 6 },
   ]);

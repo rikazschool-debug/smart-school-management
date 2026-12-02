@@ -96,7 +96,7 @@ async def main():
         check("11 re-import: saved rows marked existing, nothing ready", body.count("موجود — يُتخطى") >= 3 and await o.get_by_role("button", name="حفظ 0 صفًا صالحًا").is_disabled(), body)
         # conflict: employee no of one person + ID of another
         make(SH + "conflict.xlsx", [H, ["تعارض", A, "E0100", "0098700002", "", ""]])
-        await o.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "conflict.xlsx"); await o.wait_for_timeout(1500)
+        await o.set_input_files('input[aria-label="ملف الا��تي��اد"]', SH + "conflict.xlsx"); await o.wait_for_timeout(1500)
         check("12 conflicting employee no / ID flagged", await o.get_by_text("تعارض: الرقم الوظيفي والهوية").count() == 1)
 
         # HR officer (branch A only, sensitive) on phone

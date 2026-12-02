@@ -201,7 +201,7 @@ try {
   check("other staff and another organization's owner are refused", !!teGet.error && !!obGet.error);
   const direct = await te.c.from("au_reports").select("id").eq("org_id", org);
   check("no direct table reading beyond what is shared", !direct.error && (direct.data ?? []).length === 0, direct);
-  check("only the report marked «notify» sent an in-app notice", (await notes(pr.id, "تقرير جاهز")).length === 1 && (await notes(acc.id, "تقرير جاهز")).length === 0);
+  check("only the report marked «notify» sent an in-app notice", (await notes(pr.id, "تق��ير جاهز")).length === 1 && (await notes(acc.id, "تقرير جاهز")).length === 0);
   await admin.from("memberships").update({ is_active: false }).eq("user_id", pr.id).eq("school_id", S);
   const prOff = await pr.c.rpc("au_report_get", { _id: att?.id });
   check("deactivated staff lose access to shared reports", !!prOff.error);

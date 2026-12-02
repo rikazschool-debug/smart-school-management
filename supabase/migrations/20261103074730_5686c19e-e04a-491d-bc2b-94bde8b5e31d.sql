@@ -110,7 +110,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb := '{}'; nu uuid; ns uuid; old_school uuid; begin
   select * into t from support_tickets where id=_ticket for update;
   if t.id is null or not support_can_read(_ticket) then raise exception 'غير مصرح'; end if;
-  if _rev is distinct from t.rev then raise exception 'حُدّثت التذكرة من شخص آخ��؛ حدّث الصفحة ثم أعد المحاولة'; end if;
+  if _rev is distinct from t.rev then raise exception 'حُدّثت التذكرة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   mgr := support_manager(t); me := t.requester=auth.uid();
   to_s := t.status; old_school := t.school_id;
   if _reason is not null then d := jsonb_build_object('reason', left(_reason,1000)); end if;

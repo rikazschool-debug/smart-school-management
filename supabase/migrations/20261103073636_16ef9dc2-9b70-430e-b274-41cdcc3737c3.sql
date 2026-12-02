@@ -140,7 +140,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   if org is null then raise exception 'المدرسة غير متاحة'; end if;
   select m.role::text into r from memberships m where m.user_id=auth.uid() and m.is_active and (m.school_id=_school or (m.org_id=org and m.role='org_owner'))
     order by (m.role='org_owner') desc, (m.role='principal') desc limit 1;
-  if r is null then raise exception 'لس�� عضوًا في هذه المدرسة'; end if;
+  if r is null then raise exception 'لست عضوًا في هذه المدرسة'; end if;
   if _scope not in ('school','platform') then raise exception 'نوع غير صالح'; end if;
   if _scope='platform' and r not in ('org_owner','principal') then raise exception 'دعم المنصة متاح لملاك المؤسسات ومديري المدارس فقط'; end if;
   if _scope='school' and r='org_owner' then raise exception 'مالك المؤسسة يرفع تذاكر الدعم إلى المنصة'; end if;

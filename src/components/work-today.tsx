@@ -31,7 +31,7 @@ export function WorkToday({ schoolId }: { schoolId: string }) {
       { n: m.assigned, label: tw(`طلب ${w} مسند إليّ`), to, search: { mine: "assigned" }, icon },
       { n: m.to_approve, label: tw(`طلب ${w} بانتظار اعتماد الإنجاز`), to, search: { status: "awaiting_approval" }, icon },
       { n: m.unassigned, label: tw(`طلب ${w} بلا مسؤول`), to, search: { status: "awaiting_assign" }, icon },
-      { n: m.mine, label: tw(`طلب ${w} قدّمته قيد المعالجة`), to, search: { mine: "requested" }, icon },
+      { n: m.mine, label: tw(`طلب ${w} قدّمت�� قيد المعالجة`), to, search: { mine: "requested" }, icon },
     ];
   };
   const items: Item[] = [
