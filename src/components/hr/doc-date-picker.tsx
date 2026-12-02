@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { tr } from "@/i18n/ws18";
 import { cn } from "@/lib/utils";
 import { type Cal, parseDate } from "@/lib/hr-fields";
-import { isRtlLang, localeOf, useLang, useT, type Lang } from "@/i18n";
+import { isRtlLang, localeOf, translate, useLang, useT, type Lang } from "@/i18n";
 
 // Calendar for document dates (ID / passport / licence). Hijri uses Umm al-Qura via Intl; the picked value is
 // written as YYYY-MM-DD in the chosen calendar, exactly like a typed value, so the shared validation stays the source.
@@ -41,13 +40,13 @@ function todayIn(cal: Cal): View & { d: number } {
 
 /** أسماء الأشهر وأيام الأسبوع: العربية تبقى كما هي، والإنجليزية من Intl (أم القرى للهجري). */
 function monthName(cal: Cal, m: number, lang: Lang): string {
-  if (lang === "ar") return (cal === "hijri" ? HM : GM)[m - 1]!;
+  if (lang === "ar") return translate((cal === "hijri" ? HM : GM)[m - 1]!, undefined, lang);
   const loc = cal === "hijri" ? "en-US-u-ca-islamic-umalqura-nu-latn" : localeOf(lang, true);
   const at = cal === "hijri" ? hijriMonthStart(1447, m) : Date.UTC(2024, m - 1, 1);
   return new Intl.DateTimeFormat(loc, { month: "long", timeZone: "UTC" }).format(new Date(at));
 }
 const wdName = (lang: Lang, i: number): string =>
-  lang === "ar" ? WD[i]! : new Intl.DateTimeFormat(localeOf(lang, true), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + i)));
+  lang === "ar" ? translate(WD[i]!, undefined, lang) : new Intl.DateTimeFormat(localeOf(lang, true), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + i)));
 
 export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: string; cal: string; disabled?: boolean; label: string; onPick: (v: string, cal: Cal) => void }) {
   const t = useT();
@@ -112,7 +111,7 @@ export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: 
             const isSel = sel === v, isToday = today.y === view.y && today.m === view.m && today.d === d;
             const g = mode === "hijri" ? new Date(cells.start + i * DAY) : null;
             return (
-              <button key={d} type="button" aria-pressed={isSel} title={g ? (lang === "ar" ? `${g.getUTCDate()} ${GM[g.getUTCMonth()]} ${g.getUTCFullYear()}م` : `${g.getUTCDate()} ${monthName("gregorian", g.getUTCMonth() + 1, lang)} ${g.getUTCFullYear()}`) : undefined}
+              <button key={d} type="button" aria-pressed={isSel} title={g ? `${g.getUTCDate()} ${monthName("gregorian", g.getUTCMonth() + 1, lang)} ${g.getUTCFullYear()}${lang === "ar" ? "م" : ""}` : undefined}
                 onClick={() => { onPick(v, mode); setOpen(false); }}
                 className={cn("h-8 rounded-md text-sm tabular-nums transition-colors", isSel ? "bg-primary font-semibold text-primary-foreground" : isToday ? "border border-primary/40 text-primary" : "hover:bg-secondary")}>{d}</button>
             );
