@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// Finance read/write separation per role on the shared test DB (synthetic org «اختبار المالية …», never Al-Malek). In-app only.
+// Finance read/write separation per role on the shared test DB (synthetic org «اختبار ال��الية …», never Al-Malek). In-app only.
 // Run: NODE_PATH=node_modules bun scripts/sf-security-e2e.ts
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "fs";

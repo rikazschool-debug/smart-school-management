@@ -245,7 +245,7 @@ begin
     for u in select distinct m.user_id from memberships m where m.is_active and m.role in ('principal','vice_principal') and m.school_id=coalesce(t.school_id,_hr_emp_school(_emp)) loop
       perform _notify(u, coalesce(t.school_id,_hr_emp_school(_emp)), 'substitution',
         case when added > 0 then 'إجازة معلم معتمدة — تحتاج تعيين بديل' else 'تغيّرت إجازة معلم — راجع البدلاء' end,
-        coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عليه بديل معيّن: ألغِ البديل إن لم ��عد لازمًا' else '' end,
+        coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عليه بديل معيّن: ألغِ البديل إن لم يعد لازمًا' else '' end,
         '/app/schedule?tab=subs', 'hr-lv-abs:' || coalesce(_new,_old) || ':' || coalesce(_from::text,'x') || ':' || coalesce(_to::text,'x'));
     end loop;
   end if;
@@ -583,7 +583,7 @@ declare r hr_leave_requests; c jsonb; mgr uuid; n hr_leave_requests;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not _hr_lv_self(r.employee_id) then raise exception 'غير مو��ود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   if r.status <> 'approved' then raise exception 'التعديل لإجازة معتمدة فقط'; end if;

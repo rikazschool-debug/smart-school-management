@@ -288,7 +288,7 @@ begin
     insert into sv_assignments(org_id, school_id, supervisor_id, teacher_ids, course_ids, subject_ids, starts_at, ends_at, reason, created_by, updated_by)
     values (_org, _school, _sup, _t, _c, _s, _st, _en, _why, auth.uid(), auth.uid()) returning * into a;
     perform private._sv_ev(_org, _school, 'assignment', a.id, 'create', to_jsonb(a));
-    perform _notify(_sup, _school, 'supervision', 'إسن��د إشرافي جديد', null, '/app/supervision?tab=assign', 'sv-asg-'||a.id);
+    perform _notify(_sup, _school, 'supervision', 'إسناد إشرافي جديد', null, '/app/supervision?tab=assign', 'sv-asg-'||a.id);
   else
     before := to_jsonb(a);
     update sv_assignments set teacher_ids=_t, course_ids=_c, subject_ids=_s, starts_at=_st, ends_at=_en, reason=_why, updated_by=auth.uid(), rev=rev+1, updated_at=now() where id=_id returning * into a;
@@ -543,7 +543,7 @@ begin
   if length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب التسليم مطلوب'; end if;
   if not (exists(select 1 from memberships where user_id=_to and school_id=r.school_id and role='principal' and is_active)
        or exists(select 1 from sv_assignments a where a.supervisor_id=_to and a.school_id=r.school_id and a.cancelled_at is null and a.starts_at<=now() and a.ends_at>now()
-                 and (r.teacher_id is null or r.teacher_id = any(a.teacher_ids)))) then raise exception 'المستلم ليس مديرًا ولا مشرفًا مسندًا إليه هذا المعلم الآن'; end if;
+                 and (r.teacher_id is null or r.teacher_id = any(a.teacher_ids)))) then raise exception 'المستلم ليس مديرًا ولا مشرفًا مسندًا ��لي�� هذا المعلم الآن'; end if;
   update sv_records set handled_by=_to, rev=rev+1, updated_at=now() where id=_id;
   perform private._sv_ev(r.org_id, r.school_id, 'record', r.id, 'handover', jsonb_build_object('to', _to, 'reason', _reason));
   perform _notify(_to, r.school_id, 'supervision', 'سُلّم إليك سجل إشرافي للمتابعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ho-'||r.id||'-'||_to);

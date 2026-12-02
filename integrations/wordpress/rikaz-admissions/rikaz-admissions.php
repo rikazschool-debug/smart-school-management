@@ -177,7 +177,7 @@ add_action( 'admin_post_rikaz_adm_save', function () {
 } );
 
 add_action( 'admin_post_rikaz_adm_retry', function () {
-	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'غير مصرح' ); }
+	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'غير مص��ح' ); }
 	check_admin_referer( 'rikaz_adm_retry' );
 	$ids = array_map( 'absint', (array) ( $_POST['ids'] ?? array() ) );
 	$history = ! empty( $_POST['history'] );

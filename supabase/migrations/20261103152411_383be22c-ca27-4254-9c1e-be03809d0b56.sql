@@ -88,7 +88,7 @@ begin
     if school_org(v_school) is distinct from _org then raise exception 'الفرع خارج المؤسسة'; end if;
   end if;
   if not is_school_principal(v_school) or is_platform_admin() and not is_org_owner(_org) and not has_school_role(v_school, array['principal']::app_role[]) then
-    raise exception 'طلب الاحتياج ينشئه مدير المدر��ة لمدرسته' using errcode='42501'; end if;
+    raise exception 'طلب الاحتياج ينشئه مدير المدرسة لمدرسته' using errcode='42501'; end if;
   if length(v_purpose) < 3 or not _pc_safe(v_purpose) then raise exception 'الغرض مطلوب'; end if;
   if jsonb_typeof(_d->'lines') <> 'array' or jsonb_array_length(_d->'lines') = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;
   if jsonb_array_length(_d->'lines') > 50 then raise exception 'الحد 50 بندًا'; end if;

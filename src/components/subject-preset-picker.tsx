@@ -32,7 +32,7 @@ export function SubjectPresetPicker({ onSelect }: { onSelect: (name: string) => 
           <option value="">اختر المرحلة</option>{Object.keys(SUBJECT_PRESETS).map(s => <option key={s}>{s}</option>)}
         </select>
       </div>
-      <div className="space-y-1.5"><Label htmlFor="preset-grade">الصف / المستوى</Label>
+      <div className="space-y-1.5"><Label htmlFor="preset-grade">الصف / المستو��</Label>
         <select id="preset-grade" className={selectCls("w-full")} value={grade} disabled={!stage} onChange={e => { setGrade(e.target.value); setSubject(""); onSelect(""); }}>
           <option value="">اختر الصف / المستوى</option>{grades.map(g => <option key={g} value={g}>{stage === "رياض الأطفال" ? ({ KG1: "مستوى أول", KG2: "مستوى ثاني", KG3: "مستوى ثالث" }[g] ?? g) : g}</option>)}
         </select>

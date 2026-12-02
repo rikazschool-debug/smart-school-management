@@ -303,7 +303,7 @@ declare x record; s record; u uuid; yr uuid; begin
   select * into x from substitutions where id=_id for update;
   if x is null or not can_manage_school(x.school_id) then raise exception 'غير مصرح'; end if;
   if x.status='cancelled' then return; end if;
-  if coalesce(trim(_reason),'')='' then raise exception 'سبب الإلغاء مطلوب'; end if;
+  if coalesce(trim(_reason),'')='' then raise exception 'سب�� الإلغاء مطلوب'; end if;
   update substitutions set status='cancelled', cancel_reason=_reason, cancelled_at=now() where id=_id;
   select * into s from timetable_slots where id=x.slot_id;
   select year_id into yr from timetables where id=s.timetable_id;

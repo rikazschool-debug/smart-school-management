@@ -29,7 +29,7 @@ async def main(kind,path):
         await mm.get_by_role("button",name="حفظ",exact=True).click(); await mm.wait_for_timeout(2000)
         await mm.screenshot(path="tr2.png")
         ok("bus: manager added bus", BUS in await mm.locator("main").inner_text()); await cm.close()
-    req="مدير المدرسة" if kind=="school" else "مسؤول حركة ال��قل"; c,p=await login(b,req); await p.goto(B+path)
+    req="مدير المدرسة" if kind=="school" else "مسؤول حركة النقل"; c,p=await login(b,req); await p.goto(B+path)
     await p.get_by_role("button",name="طلب صيانة جديد").click(); await p.wait_for_timeout(1500)
     f=p.locator("form, main")
     sels=p.locator("main select"); 

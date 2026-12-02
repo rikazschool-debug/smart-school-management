@@ -47,7 +47,7 @@ export function SchoolResponsibilitiesDialog({ school, org, onClose }: { school:
                   {r.user_id && <Button size="sm" variant="ghost" onClick={() => setUser(r.kind, null)}>إزالة</Button>}
                 </div>
                 {edit === r.kind && school && (
-                  <PeoplePicker purpose="resp" school={school.id} org={org} single value={r.user_id ? [r.user_id] : []} onChange={(v) => v[0] && setUser(r.kind, v[0])} label="اختر الموظف" compact />
+                  <PeoplePicker purpose="resp" school={school.id} org={org} single value={r.user_id ? [r.user_id] : []} onChange={(v) => v[0] && setUser(r.kind, v[0])} label="اختر المو��ف" compact />
                 )}
               </li>
             ))}

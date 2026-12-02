@@ -13,7 +13,7 @@ end $$;
 alter table public.hr_assignments alter column school_id drop not null;
 
 select public._b13_patch('public._hr_employee_save_base(uuid,uuid,jsonb,text)'::regprocedure,
-  $o$if sch is null then raise exception 'اختر مدر��ة التعيين الأول'; end if;$o$,
+  $o$if sch is null then raise exception 'اختر مدرسة التعيين الأول'; end if;$o$,
   $n$if sch is null and coalesce(_p->>'central','') <> 'true' then raise exception 'اختر مدرسة التعيين الأول'; end if;
     if sch is null and not _hr_org_ok(_org,'create') then raise exception 'التعيين في الإدارة المركزية يحتاج صلاحية على مستوى المجموعة' using errcode='42501'; end if;$n$);
 select public._b13_patch('public._hr_employee_save_base(uuid,uuid,jsonb,text)'::regprocedure,

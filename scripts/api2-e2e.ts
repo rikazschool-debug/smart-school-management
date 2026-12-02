@@ -136,7 +136,7 @@ try {
   check("13 DELETE stays unavailable → 405", del.status === 405, del.status);
 
   // per-org resource switch
-  const offPr = await pr.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "اخت��ار" });
+  const offPr = await pr.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "اختبار" });
   const off = await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "إيقاف للاختبار" });
   const offR = await call(k1.secret, "GET", ["students"]);
   const offS = await save({ scope_type: "schools", school_ids: [A], scopes: { students: { read: true } } });
@@ -215,7 +215,7 @@ try {
   check("25 field grants are per key: one key sees the name only, the other the ID number only", ra && "full_name" in ra && !("national_id" in ra) && rb && "national_id" in rb && !("full_name" in rb), [ra, rb]);
 
   // platform section switch stops every key on that section's resources
-  await admin.from("org_sections").upsert({ org_id: org, section: "hr", enabled: false, reason: "اختبار" });
+  await admin.from("org_sections").upsert({ org_id: org, section: "hr", enabled: false, reason: "اخ��بار" });
   const sOff = await call(k4.secret, "GET", ["hr_employees"]);
   await admin.from("org_sections").delete().eq("org_id", org).eq("section", "hr");
   const sOn = await call(k4.secret, "GET", ["hr_employees"]);
