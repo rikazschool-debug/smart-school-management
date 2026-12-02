@@ -44,7 +44,7 @@ async def main():
                 await sign_in(p, B, F["users"]["pr"], F["pw"]); await p.wait_for_function("location.pathname.startsWith('/app')", timeout=30000); await p.goto(B + "/app/student-guidance")
                 await expect(p.get_by_role("button", name="البرامج والخطة السنوية")).to_be_visible(timeout=20000)
                 check(f"{tag}: principal has no case or referral tabs", await p.get_by_role("button", name="الحالات ودراسة الحالة").count() == 0)
-                await expect(p.get_by_text(f"برنا��ج مهارات المذاكرة {U}")).to_be_visible(timeout=20000)
+                await expect(p.get_by_text(f"برنامج مهارات المذاكرة {U}")).to_be_visible(timeout=20000)
                 check(f"{tag}: principal sees programs read-only", await p.get_by_role("button", name="برنامج جديد").count() == 0)
                 await p.get_by_role("button", name="التقارير", exact=True).click(); await expect(p.get_by_text("مستفيدو البرامج")).to_be_visible(timeout=20000)
                 body = await p.locator("main").inner_text(); check(f"{tag}: principal statistics show no names or case numbers", "سارة" not in body and "CASE-" not in body and "تقرير تشغيلي" not in body, body[:200])

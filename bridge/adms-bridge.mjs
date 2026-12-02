@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Rikaz ADMS bridge — receives ZKTeco "ADMS / Cloud Server" pushes over plain HTTP and forwards ONLY
+// Rikaz ADMS bridge ��� receives ZKTeco "ADMS / Cloud Server" pushes over plain HTTP and forwards ONLY
 // attendance rows (ATTLOG: user number + time) to Rikaz's signed intake. Fingerprint/face templates,
 // user lists, photos and operation logs are never read or forwarded.
 // No dependencies: Node 18+.  Run:  node adms-bridge.mjs   (settings below via environment variables)

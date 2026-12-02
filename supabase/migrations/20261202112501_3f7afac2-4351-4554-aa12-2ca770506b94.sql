@@ -163,7 +163,7 @@ begin
   select * into s from pc_suppliers where id=_id for update;
   if s.id is null or not _pc_sup_manage(s.org_id, auth.uid()) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if exists(select 1 from pc_custodies where supplier_id=_id) or exists(select 1 from pc_expenses where supplier_id=_id) then
-    raise exception 'المورد مرتبط بعهدة أو فاتورة؛ أوقفه بدل حذفه'; end if;
+    raise exception 'المورد مرتبط بعهدة أو فاتو��ة؛ أوقفه بدل حذفه'; end if;
   perform _pc_log(s.org_id, 'supplier', _id, 'delete', to_jsonb(s), null, null);
   delete from pc_suppliers where id=_id;
 end $$;

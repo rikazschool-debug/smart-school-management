@@ -14,7 +14,7 @@ begin
   if _p ? 'supplier' and length(btrim(coalesce(_p->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
   if _p ? 'description' and length(btrim(coalesce(_p->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if _p ? 'purchase_date' then v_pd := nullif(_p->>'purchase_date','')::date; if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if; end if;
-  if e.tax_invoice and _p ? 'invoice_no' and nullif(btrim(coalesce(_p->>'invoice_no','')),'') is null then raise exception 'رقم الفاتورة مطلوب ��لف��تورة الضريبية'; end if;
+  if e.tax_invoice and _p ? 'invoice_no' and nullif(btrim(coalesce(_p->>'invoice_no','')),'') is null then raise exception 'رقم الفاتورة مطلوب للفاتورة الضريبية'; end if;
   if _p ? 'category_id' and nullif(_p->>'category_id','') is not null and not exists(select 1 from pc_categories where id=(_p->>'category_id')::uuid and org_id=e.org_id) then raise exception 'تصنيف غير صالح'; end if;
   update pc_expenses set
     supplier = case when _p ? 'supplier' then btrim(_p->>'supplier') else supplier end,

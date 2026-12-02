@@ -10,7 +10,7 @@ export const sanadAutomationDraft = createServerFn({ method: "POST" })
   .inputValidator((d: { orgId: string; text: string }) => {
     const text = String(d?.text ?? "").trim();
     if (!UUID.test(String(d?.orgId ?? ""))) throw new Error("مجموعة غير صالحة");
-    if (text.length < 10 || text.length > 1200) throw new Error("اكتب وصفًا م�� 10 إلى 1200 حرف");
+    if (text.length < 10 || text.length > 1200) throw new Error("اكتب وصفًا من 10 إلى 1200 حرف");
     return { orgId: String(d.orgId), text };
   })
   .handler(async ({ data, context }) => {

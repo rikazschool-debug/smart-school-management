@@ -256,7 +256,7 @@ begin
   if c.id is null then return jsonb_build_object('result','rejected','message','بطاقة غير معروفة'); end if;
   select * into s from students where id=c.student_id;
   info := jsonb_build_object('student_id', s.id, 'name', s.full_name, 'section', public._att_section(s.id));
-  if c.school_id <> _school then return jsonb_build_object('result','rejected','message','البطاقة لا تتبع هذه المدرسة'); end if;
+  if c.school_id <> _school then return jsonb_build_object('result','rejected','message','البطاقة ��ا تتبع هذه المدرسة'); end if;
   if c.status <> 'active' then return info || jsonb_build_object('result','rejected','message','البطاقة ملغاة — راجع شؤون الطلاب'); end if;
   if s.status <> 'active' then return info || jsonb_build_object('result','rejected','message','الطالب غير نشط'); end if;
   p := public.attendance_policy(_school, d);

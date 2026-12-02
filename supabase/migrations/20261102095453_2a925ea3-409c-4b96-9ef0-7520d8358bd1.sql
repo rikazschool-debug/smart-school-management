@@ -208,7 +208,7 @@ declare r adm_requests; f adm_forms; nid uuid; begin
   end if;
   select * into r from adm_requests where id=_id for update;
   if r.id is null or r.submitted_by<>auth.uid() then raise exception 'غير مصرح'; end if;
-  if r.status not in ('draft','returned') then raise exception 'لا يمكن تعديل طلب مقدم�� يُعدّل فقط إذا أُعيد للاستكمال'; end if;
+  if r.status not in ('draft','returned') then raise exception 'لا يمكن تعديل طلب مقدم؛ يُعدّل فقط إذا أُعيد للاستكمال'; end if;
   if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد التحميل'; end if;
   update adm_requests set answers=_adm_check_answers(r.fields, _answers, false), rev=rev+1, updated_at=now() where id=_id;
   return jsonb_build_object('id', _id, 'rev', r.rev+1);
@@ -282,7 +282,7 @@ declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   if _client is not null then select id into nid from adm_tasks where assigner=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
   if not _adm_staff(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(distinct x::uuid), '{}') into parts from jsonb_array_elements_text(coalesce(_d->'participants','[]')) x where x::uuid <> (_d->>'assignee')::uuid;
-  foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
+  foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'م��ارك من خارج المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;
   if due is null or due < st then raise exception 'تاريخ الاستحقاق يجب أن يكون بعد البداية'; end if;
   if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم غير صالح'; end if;

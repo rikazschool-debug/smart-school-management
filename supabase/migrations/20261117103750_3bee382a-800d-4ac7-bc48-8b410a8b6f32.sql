@@ -106,7 +106,7 @@ begin
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},
       {"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
-      {"key":"scope","label":"يشمل","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","الفرع"]},
+      {"key":"scope","label":"يشمل","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","��لفرع"]},
       {"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]},
       {"key":"proposed_support","label":"الدعم المقترح","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","مجتمع تعلم مهني","إرشاد فردي"]},
       {"key":"teacher_view","label":"رأي المعلم","type":"textarea","help":"اختياري؛ لا يغيّر حالة الاحتياج."}]}]}},
@@ -146,7 +146,7 @@ begin
       {"key":"same_tool","label":"هل استُخدمت الأداة نفسها قبل وبعد؟","type":"select","required":true,"options":["نعم","لا — أداتان مختلفتان","قياس بعدي فقط"]},
       {"key":"pre","label":"النتيجة قبل","type":"number","when":{"field":"same_tool","eq":"نعم"},"help":"اتركه فارغًا إن لم يُقس؛ الفارغ ليس صفرًا."},
       {"key":"post","label":"النتيجة بعد","type":"number","when":{"field":"same_tool","in":["نعم","قياس بعدي فقط"]}},
-      {"key":"learning_note","label":"ملا��ظة التعلم","type":"textarea","help":"عند اختلاف الأداتين لا تُقارن النتيجتان رقميًا."}]},
+      {"key":"learning_note","label":"ملاحظة التعلم","type":"textarea","help":"عند اختلاف الأداتين لا تُقارن النتيجتان رقميًا."}]},
     {"title":"التطبيق","fields":[
       {"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},
       {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة صفية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","طُبّق جزئيًا"]}},

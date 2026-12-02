@@ -22,7 +22,7 @@ const schemaOf = (fields: SpecField[]) => ({ type: "object", properties: Object.
 
 export function buildOpenApi(cat: SpecRes[], base: string) {
   const paths: Record<string, Record<string, unknown>> = {
-    "/me": { get: { summary: "بيانات المفتاح وصلاحياته", responses: { "200": { description: "نجاح" }, "401": ERR } } },
+    "/me": { get: { summary: "بيانات المفتاح وص��احياته", responses: { "200": { description: "نجاح" }, "401": ERR } } },
   };
   for (const r of cat) {
     const tag = [r.area === "central" ? "الإدارة المركزية" : "المدارس", r.menu].filter(Boolean).join(" — ");
