@@ -108,7 +108,7 @@ begin
   end if;
   if tg_table_name='hr_leave_moves' then
     if new.request_id is distinct from old.request_id and new.request_id is null and new.days=old.days and new.key=old.key then return new; end if;
-    raise exception 'حركات الرصيد لا تُعدل؛ أضف حركة تسو��ة';
+    raise exception 'حركات الرصيد لا تُعدل؛ أضف حركة تسوية';
   end if;
   if tg_table_name='hr_leave_policies' then
     if old.effective_to is null and new.effective_to is not null and (new.id, new.type_id, new.school_id, new.version, new.effective_from, new.uses_balance, new.annual_days, new.count_mode, new.max_days, new.allow_negative)
@@ -483,7 +483,7 @@ declare r hr_leave_requests; c jsonb; mgr uuid;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير م��جود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;

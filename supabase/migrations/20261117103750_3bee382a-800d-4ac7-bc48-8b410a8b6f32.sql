@@ -92,7 +92,7 @@ begin
       {"key":"closed_at","label":"تاريخ الإغلاق","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
 
-  {"key":"pd_need","title":"الاحتياج التدريبي",
+  {"key":"pd_need","title":"��لا��تياج التدريبي",
    "purpose":"توثيق احتياج مهني من مصدر موثّق بدليله، دون اشتراط زيارة.",
    "acceptance":"مصدر ومرجع ودليل ووصف للاحتياج؛ رأي المعلم اختياري ويُحفظ منفصلًا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
@@ -208,7 +208,7 @@ begin
     {"title":"النشرة","fields":[
       {"key":"title","label":"العنوان","type":"text","required":true},
       {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},
-      {"key":"purpose","label":"الهدف من النشرة","type":"textarea","required":true},
+      {"key":"purpose","label":"ا��هدف من النشرة","type":"textarea","required":true},
       {"key":"body","label":"المحتوى","type":"textarea","required":true},
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},
     {"title":"المصدر والحقوق","fields":[

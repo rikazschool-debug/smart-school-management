@@ -63,7 +63,7 @@
 
 ### 1.4 الأحداث الناتجة عن الإنشاء والتعديل والاعتماد
 
-**سجلات أحداث لكل قسم (append-only)** — مصدر جاهز لمحرك الأحداث دون تعديل الأقسام:
+**سجلات أحداث لكل قسم (append-only)** — مصدر جاهز لمحرك الأحدا�� دون تعديل الأقسام:
 `adm_events` (نماذج/طلبات/تكليفات/مناوبات/اجتماعات)، `attendance_events`, `lesson_attendance_events`, `homework_events`, `gradebook_events`, `mt_events`, `mt_bus_events`, `pc_log`, `sf_events`, `hr_events`, `support_events`, `sv_events`, `edu_events`, `edu_program_events`, `gt_events`, `gv_events`, `cv_events`, `ev_log`, `ad_events`, `evt_log`, `health_log`, `perm_log`, `access_audit`, `comm_audit`, `org_section_log`, `wa_webhook_events`.
 
 **Triggers تفاعلية قائمة على الأحداث** (`pg_trigger`):

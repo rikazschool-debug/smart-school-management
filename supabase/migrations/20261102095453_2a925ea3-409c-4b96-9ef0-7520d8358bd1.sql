@@ -252,7 +252,7 @@ end $$;
 create or replace function public.adm_reassign_request(_id uuid, _user uuid, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare r adm_requests; begin
   select * into r from adm_requests where id=_id for update;
-  if r.id is null or not _adm_principal(r.school_id) then raise exception 'تحويل الطلب لمدير المدرسة ��قط'; end if;
+  if r.id is null or not _adm_principal(r.school_id) then raise exception 'تحويل الطلب لمدير المدرسة فقط'; end if;
   if r.status not in ('submitted','in_progress') then raise exception 'لا يُحوّل طلب منتهٍ'; end if;
   if not _adm_staff(r.school_id, _user) then raise exception 'لا يُحوّل الطلب لجهة خارج المدرسة'; end if;
   if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب التحويل'; end if;

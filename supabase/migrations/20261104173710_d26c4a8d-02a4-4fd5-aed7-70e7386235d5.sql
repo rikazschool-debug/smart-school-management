@@ -233,7 +233,7 @@ begin
 
   if _id is null then
     if sch is null then raise exception 'اختر مدرسة التعيين الأول'; end if;
-    if school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع ا��مؤ��سة'; end if;
+    if school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
     if not (_hr_org_ok(_org,'create') or _hr_school_ok(sch,'create')) then raise exception 'غير مصرح بإضافة موظف في هذه المدرسة'; end if;
     sens := _hr_org_ok(_org,'sensitive') or _hr_school_ok(sch,'sensitive');
     if not sens and (nid is not null or nullif(_p->>'birth_date','') is not null or nullif(_p->>'nationality','') is not null) then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;

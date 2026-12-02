@@ -554,7 +554,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
       if sa is null then raise exception 'حدد موعد بداية الجلسة %', n; end if;
       if se is not null and se <= sa then raise exception 'نهاية الجلسة % يجب أن تكون بعد بدايتها', n; end if;
       if nullif(s->>'id','') is not null and exists(select 1 from evt_sessions where id=(s->>'id')::uuid and item_id=i.id) then
-        update evt_sessions set seq=n, title=_evt_clean(s->>'title',120,'عنوان الجلسة'), starts_at=sa, ends_at=se, location=_evt_clean(s->>'location',200,'مكان الجلسة') where id=(s->>'id')::uuid;
+        update evt_sessions set seq=n, title=_evt_clean(s->>'title',120,'��نوان الجلسة'), starts_at=sa, ends_at=se, location=_evt_clean(s->>'location',200,'مكان الجلسة') where id=(s->>'id')::uuid;
         keep := keep || (s->>'id')::uuid;
       else
         insert into evt_sessions(item_id, seq, title, starts_at, ends_at, location) values (i.id, n, _evt_clean(s->>'title',120,'عنوان الجلسة'), sa, se, _evt_clean(s->>'location',200,'مكان الجلسة')) returning id into nsid;

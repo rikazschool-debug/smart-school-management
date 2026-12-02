@@ -239,7 +239,7 @@ begin
   if not _mt_ok(me,b.school_id,'bus','fleet') then raise exception 'تغيير حالة الباص لمسؤول الحركة أو المالك' using errcode='42501'; end if;
   if _status not in ('available','stopped','inspection') then raise exception 'حالة غير معروفة'; end if;
   if b.op_status = _status then return; end if;
-  if length(trim(coalesce(_note,''))) < 3 then raise exception 'اكتب سبب التغيير أو نتيجة ا��فح��'; end if;
+  if length(trim(coalesce(_note,''))) < 3 then raise exception 'اكتب سبب التغيير أو نتيجة الفحص'; end if;
   update mt_buses set op_status=_status, updated_at=now() where id=_bus;
   insert into mt_bus_events(bus_id,actor,action,before,after,note) values (_bus,me,case when _status='available' then 'return_to_service' else 'status' end,
     jsonb_build_object('op_status',b.op_status), jsonb_build_object('op_status',_status), trim(_note));

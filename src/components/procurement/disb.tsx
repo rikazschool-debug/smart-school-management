@@ -165,7 +165,7 @@ ${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("ا�
 ${fact(tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد"))}</div>
 <table style="width:100%;border-collapse:collapse;font-size:13px">${head}${live.map(row).join("")}<tr style="font-weight:700"><td style="${cell}" colspan="5">${e(tl("الإجمالي (بدون المحذوف)"))}</td><td style="${cell}" dir="ltr">${e(sar(d.current_total))}</td></tr></table>
 ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (مستبعدة من الإجمالي)"))}</h3><table style="width:100%;border-collapse:collapse;font-size:12px;color:#777">${gone.map(row).join("")}</table>` : ""}
-<h3 style="margin:16px 0 6px">${e(tl("سجل ا��حركات"))}</h3><ul style="margin:0;padding-inline-start:18px;font-size:12px">${d.log.map((g: Row) => `<li>${e(ACTION()[g.action] ?? g.action)} — ${e(g.actor)} · ${e(fmt(g.at))}</li>`).join("")}</ul></div>`;
+<h3 style="margin:16px 0 6px">${e(tl("سجل الحركات"))}</h3><ul style="margin:0;padding-inline-start:18px;font-size:12px">${d.log.map((g: Row) => `<li>${e(ACTION()[g.action] ?? g.action)} — ${e(g.actor)} · ${e(fmt(g.at))}</li>`).join("")}</ul></div>`;
   }
   const docTitle = () => `${tl("طلب صرف")} ${d.ref}`;
   async function pay() {
