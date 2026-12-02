@@ -721,7 +721,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.1": "تعزيز عهدة",
   "ws22.pc.requests.2": "تسوية عهدة",
   "ws22.pc.requests.3": "شراء مسبق",
-  "ws22.pc.requests.4": "معالجة عجز/زيادة",
+  "ws22.pc.requests.4": "معالجة عجز/ز��ادة",
   "ws22.pc.requests.5": "نقل عهدة لشخص آخر",
   "ws22.pc.requests.6": "منفّذ",
   "ws22.pc.requests.7": "العهدة {custody_amount}",

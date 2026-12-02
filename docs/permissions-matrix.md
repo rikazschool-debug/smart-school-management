@@ -532,7 +532,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجيل أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
 
 | ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
-| مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
+| مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع ف��ط (بلا رواتب/هوية/مستندات/بنك) |
 | الوكيل والأدوار المشابهة | «الكادر التعليمي» و«الطلاب» و«أولياء الأمور» وفق الصلاحيات الحالية؛ لا وصول للدليل الموحّد |
 | مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء الأمور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
 
@@ -731,7 +731,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
 
 ### الخريطة المدرسية — prompt-465 (2026-11-17)
-- إزالة قسم صورة المبنى من العرض فقط؛ صلاحيات قراءة وتعديل المباني والغرف لم تتغير، ولا حذف للصور المحفوظة.
+- إزالة قسم صورة المبنى من العرض فقط؛ صلاحيات قراءة وتعديل المباني والغرف لم تتغير، ولا حذف لل��ور المحفوظة.
 2026-11-17 (mobile auth review only): Three bounded public HTTP login routes delegate to the existing service-only `_idl_*` proof and account-token flow shared with the web. No database/RLS/role grants or account creation were added. Staff/guardian portal checks and VPS/cloud delivery namespaces remain intact. Student credentials are national ID plus `students.csmart_no`, not a Supabase password. Nginx exact-route proposals remain unapplied; see docs/integrations/mobile-auth-overlay-20261117.md.
 
 ### school_map (الخريطة المدرسية) — independent since 2026-11-17
@@ -810,7 +810,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | قراءة جدول مسار الخطوات au_trace مباشرة | لا (عبر au_job_detail فقط) | لا | لا |
 
 
-## مركز الأتمتة — المرحلة الس��دسة (Nov 26 2026)
+## مركز الأتمتة — المرحلة السادسة (Nov 26 2026)
 | الوظيفة | مدير النظام | مدير مدرسة / وكيل | بقية الموظفين | الأسرة والطلاب |
 |---|---|---|---|---|
 | العرض والإدارة (au_view / au_manage) | كامل | بمنح من الشجرة + تفويض نشط فقط | بمنح من الشجرة + تفويض نشط فقط | لا |

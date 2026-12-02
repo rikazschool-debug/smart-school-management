@@ -73,7 +73,7 @@ try {
 
   // assets
   const ga = (a: string) => owner.c.rpc("perm_override_set", { _org: org, _user: mgr.id, _section: "hr_assets", _action: a, _effect: "grant", _scope: "branch", _reason: "اختبار" });
-  const x0 = await mgr.c.rpc("hr_asset_save", { _org: org, _id: null, _school: A, _name: "حاسب", _category: "device", _serial: "SN-" + run, _notes: null }); check("no manage permission → refused", has(x0, "غير مصرح"), x0.error);
+  const x0 = await mgr.c.rpc("hr_asset_save", { _org: org, _id: null, _school: A, _name: "حاسب", _category: "device", _serial: "SN-" + run, _notes: null }); check("no manage permission → refused", has(x0, "غي�� مصرح"), x0.error);
   await ga("view"); await ga("manage");
   const AS = (await mgr.c.rpc("hr_asset_save", { _org: org, _id: null, _school: A, _name: "حاسب محمول", _category: "device", _serial: "SN-" + run, _notes: null })).data;
   check("manager adds asset", !!AS);

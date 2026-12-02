@@ -19,7 +19,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
     cols: [
       { h: "الاسم الكامل", key: "full_name", required: true, hint: "مطلوب" },
       { h: "رقم الهوية", key: "national_id", hint: "اختياري، فريد" },
-      { h: "تاريخ الميلاد", key: "birth_date", hint: "YYYY-MM-DD" },
+      { h: "تاريخ الميل��د", key: "birth_date", hint: "YYYY-MM-DD" },
       { h: "الجنس", key: "gender", hint: "ذكر / أنثى" },
       { h: "البريد", key: "email", hint: "اختياري" },
       { h: "الشعبة", key: "section", hint: "اسم الصف/اسم الشعبة مثل الأول/أ (اختياري)" },

@@ -25,7 +25,7 @@ begin
   reqd := array(select f->>'k' from jsonb_array_elements(_r->'fields') f where coalesce((f->>'r')::boolean, false));
   if jsonb_typeof(_body) <> 'object' then return _api_err(400, 'bad_body', 'جسم الطلب يجب أن يكون كائن JSON'); end if;
   bad := array(select key from jsonb_object_keys(_body) key where not exists (select 1 from jsonb_array_elements(_r->'fields') f where f->>'k' = key));
-  if cardinality(bad) > 0 then return _api_err(422, 'unknown_field', 'حق��ل غير معروفة: ' || array_to_string(bad, '، ')); end if;
+  if cardinality(bad) > 0 then return _api_err(422, 'unknown_field', 'حقول غير معروفة: ' || array_to_string(bad, '، ')); end if;
   bad := array(select key from jsonb_object_keys(_body) key where not key = any(allowed));
   if cardinality(bad) > 0 then return _api_err(403, 'protected_field', 'حقول محمية لا يمكن إرسالها: ' || array_to_string(bad, '، ')); end if;
   bad := array(select key from jsonb_object_keys(_body) key where not key = any(reqd) and not key = any(wf));

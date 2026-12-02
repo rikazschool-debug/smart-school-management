@@ -58,7 +58,7 @@ async def main():
         except Exception as e: await snap(f, "invoices"); chk("C1 invoice once", False, e)
         # D. 3-line request approved at 350 by the accountant (UI path proven in pc3-journey; set up via RPC here)
         r = rpc("employee", "pc_disb_save", {"_org": fx["org"], "_d": {"kind": "invoice", "target": "branch", "school_id": fx["school"], "lines": [
-            {"payee": "300123456700001", "ref_no": "F-1", "amount": 100, "description": "بند أول"}, {"payee": "300123456700002", "ref_no": "F-2", "amount": 200, "description": "بند ثان��"}, {"payee": "300123456700003", "ref_no": "F-3", "amount": 300, "description": "بند ثالث"}]}, "_key": __import__("uuid").uuid4().hex[:8] + fx["org"][8:]})
+            {"payee": "300123456700001", "ref_no": "F-1", "amount": 100, "description": "بند أول"}, {"payee": "300123456700002", "ref_no": "F-2", "amount": 200, "description": "بند ثانٍ"}, {"payee": "300123456700003", "ref_no": "F-3", "amount": 300, "description": "بند ثالث"}]}, "_key": __import__("uuid").uuid4().hex[:8] + fx["org"][8:]})
         did = r.json(); g = lambda tag="accountant": rpc(tag, "pc_disb_get", {"_id": did}).json()
         early = rpc("disburser", "pc_disb_pay", {"_id": did, "_note": None})
         chk("E1 payment before final approval is refused", early.status_code >= 400 and "بعد الاعتماد النهائي" in early.text, early.text)

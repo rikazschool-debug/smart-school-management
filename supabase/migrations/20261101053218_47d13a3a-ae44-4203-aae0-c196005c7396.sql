@@ -92,7 +92,7 @@ begin
   if r.expires_at <= now() then raise exception 'انتهت صلاحية الدعوة'; end if;
   if lower(r.email) <> em then raise exception 'هذه الدعوة موجهة إلى بريد آخر'; end if;
   if conf is null then raise exception 'يجب تأكيد البريد الإلكتروني أولًا'; end if;
-  if not _invite_valid(r) then raise exception 'الدعوة بانتظار مراجعة مالك المؤسسة'; end if;
+  if not _invite_valid(r) then raise exception 'الدعوة بانتظار مراجعة مال�� المؤسسة'; end if;
   perform _apply_invitation(r, auth.uid(), em);
   return r.school_id;
 end $$;

@@ -258,7 +258,7 @@ alter function public.evt_save(jsonb) rename to _evt_save_base;
 revoke all on function public._evt_save_base(jsonb) from public, anon, authenticated;
 create function public.evt_save(_p jsonb) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; eff jsonb; fields jsonb; ans jsonb; r jsonb; isnew boolean := nullif(_p->>'id','') is null; sid uuid; k text; ap jsonb; fid uuid; begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أولً��' using errcode='42501'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولًا' using errcode='42501'; end if;
   if isnew then
     sid := nullif(_p->>'school_id','')::uuid; k := _p->>'kind';
     if k not in ('trip','general','course') then raise exception 'نوع الفعالية غير معروف'; end if;

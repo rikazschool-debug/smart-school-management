@@ -43,7 +43,7 @@ BEGIN
     RETURN NEW;
   END IF;
   IF current_phone IS DISTINCT FROM previous AND current_phone IS DISTINCT FROM target THEN
-    RAISE EXCEPTION 'جوال الحساب لا يطابق السجل؛ ��لزم مراجعة الربط' USING ERRCODE='22023';
+    RAISE EXCEPTION 'جوال الحساب لا يطابق السجل؛ يلزم مراجعة الربط' USING ERRCODE='22023';
   END IF;
   IF EXISTS (SELECT 1 FROM auth.users WHERE id<>uid AND public._idl_phone(phone)=target) THEN
     RAISE EXCEPTION 'الجوال مرتبط بحساب آخر' USING ERRCODE='23505';
