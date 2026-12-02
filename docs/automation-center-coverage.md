@@ -11,7 +11,7 @@
 
 | القسم الرئيسي | القسم | النطاق | الحالة | الأحداث | السبب / ملاحظة |
 |---|---|---|---|---|---|
-| _owner | مركز الأتمتة (`_owner_automation`) | central | مستثنى | — | منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها |
+| _owner | مركز الأتمتة (`_owner_automation`) | central | مستثنى | — | منع الحلقات: الأتمتة لا تُطلق أتمتة من س��لاتها |
 | _owner | التكاملات وواجهات API (`_owner_integrations`) | central | مرتبط | `api.requests.failing` `api.limit.exceeded` `api.key.expiring` `api.webhook.failed` |  |
 | _owner | المدارس والفروع (`_owner_schools`) | central | مستثنى | — | تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط |
 | _owner | الاشتراكات وأقسام المنصة (`_owner_subscriptions`) | central | مستثنى | — | تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت |
@@ -177,7 +177,7 @@
 | فشل إرسال Webhook (`api.webhook.failed`) | _owner_integrations | `api_deliveries` | scan | حسب جدولة القاعدة | sensitive | org+day | — | مرتبط ومختبَر — الإرسال يبقى يدويًا |
 | تسكين الطالب (`people.student.placed`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |
 | موعد نشاط توعوي صحي (`health.awareness.upcoming`) | health | `health_calendar` | scan | حسب جدولة القاعدة | normal | calendar+school | — | مرتبط ومختبَر — تشغيلي فقط؛ لا بيانات صحية للطلاب |
-| انتقال الطا��ب (`people.student.transferred`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |
+| انتقال الطالب (`people.student.transferred`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |
 | انخفاض مستوى التحصيل (`edu.achievement.low`) | bt_homework | `homework_grades (المرئية فقط)` | scan | أسبوعي | sensitive | student+week | — | مرتبط ومختبَر |
 | تكرار الغياب أو التأخر (`att.student.repeated`) | attendance | `attendance_days` | scan | حسب جدولة القاعدة | sensitive | student+ISO week | — | مرتبط ومختبَر — للإدارة والمرشد فقط؛ لا إشعار للأسرة |
 | غياب أو تأخر موظف (`hr.attendance.absent`) | hr_attendance | `hr_att_days` | scan | حسب جدولة القاعدة (اليوم السابق) | restricted | employee+date | — | مرتبط ومختبَر |

@@ -36,7 +36,7 @@ try {
   const te1 = (await admin.from("teachers").insert({ school_id: A, full_name: "معلم أ", user_id: t1.id }).select().single()).data!;
   const te2 = (await admin.from("teachers").insert({ school_id: B, full_name: "معلم ب", user_id: t2.id }).select().single()).data!;
   const teNo = (await admin.from("teachers").insert({ school_id: A, full_name: "معلم بلا حساب" }).select().single()).data!;
-  const grant = (u: string, a: string, scope = "branch") => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: "hr_employees", _action: a, _effect: "grant", _scope: scope, _reason: "اختبار" });
+  const grant = (u: string, a: string, scope = "branch") => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: "hr_employees", _action: a, _effect: "grant", _scope: scope, _reason: "��خت��ار" });
   const setO = (u: string, a: string, effect: string | null) => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: "hr_employees", _action: a, _effect: effect, _scope: null, _reason: effect ? "اختبار" : null });
   const list = async (u: { c: any }, school: string | null = null) => ((await u.c.rpc("hr_employee_list", { _org: org, _school: school })).data as any[]) ?? [];
 

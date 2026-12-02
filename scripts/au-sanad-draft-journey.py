@@ -22,7 +22,7 @@ async def main():
             await box.get_by_label("وصف الأتمتة المطلوبة").fill(TEXT)
             await box.get_by_role("button", name="إعداد المسودة").click()
             print("check 1 ok: request sent to Sanad")
-            ok = box.get_by_text("اجتازت فحص ا��محرك")
+            ok = box.get_by_text("اجتازت فحص المحرك")
             await expect(ok.or_(box.get_by_text("رفضها المحرك")).or_(box.get_by_text("يحتاج سند إلى توضيح")).first).to_be_visible(timeout=120_000)
             await box.screenshot(path=str(D / "1_draft.png"))
             await expect(ok).to_be_visible(timeout=1000)

@@ -29,7 +29,7 @@ create or replace function public.vice_teacher_ids() returns setof uuid language
 create or replace function public.set_staff_scope(_school uuid, _user uuid, _kind text, _departments uuid[], _teachers uuid[]) returns void
 language plpgsql security definer set search_path=public as $$
 declare before jsonb; after jsonb; org uuid := school_org(_school); begin
-  if not is_school_principal(_school) then raise exception 'تحديد نطاق الوكلاء والمش��في�� لمدير المدرسة فقط'; end if;
+  if not is_school_principal(_school) then raise exception 'تحديد نطاق الوكلاء والمشرفين لمدير المدرسة فقط'; end if;
   if _kind not in ('vice','supervisor') then raise exception 'نوع نطاق غير صالح'; end if;
   if not exists(select 1 from memberships m where m.user_id=_user and m.school_id=_school and m.is_active
       and m.role = (case _kind when 'vice' then 'vice_principal' else 'supervisor' end)::app_role) then

@@ -7,7 +7,7 @@ insert into public.au_sections(key,label,parent,area,status,reason)
   select s->>'key', s->>'label', s->>'parent', 'school', 'pending', 'أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة'
   from jsonb_array_elements(public.perm_catalog()->'sections') s on conflict do nothing;
 insert into public.au_sections(key,label,parent,area,status,reason) values
- ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط في المرحلة الرابعة'),
+ ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط في المرحلة الرابع��'),
  ('_owner_subscriptions','الاشتراكات وأقسام المنصة','_owner','central','excluded','تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت'),
  ('_owner_schools','المدارس والفروع','_owner','central','excluded','تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط'),
  ('_owner_automation','مركز الأتمتة','_owner','central','excluded','منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها');

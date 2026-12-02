@@ -231,7 +231,7 @@ const ar: Dict = {
   "hr.atb.importReason": "استيراد {name}",
   "hr.atb.importedToast": "أُضيفت {ok} بصمة",
   "hr.atb.importing": "جارٍ الاستيراد…",
-  "hr.atb.latLbl": "خط ا��عرض",
+  "hr.atb.latLbl": "خط العرض",
   "hr.atb.lateSuffix": " · تأخير {n}د",
   "hr.atb.legacyDesc": "سجلات أجهزة الربط القديم محفوظة كما هي؛ الأجهزة الجديدة تُسجَّل في لوحة الجسر وتظهر أعلاه.",
   "hr.atb.legacyTitle": "أجهزة المسار السابق",

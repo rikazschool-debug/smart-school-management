@@ -68,7 +68,7 @@ BEGIN
  IF _verify NOT IN ('verified','rejected') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
  IF _verify='verified' AND jsonb_array_length(r.links)=0 AND NOT EXISTS(SELECT 1 FROM files WHERE source_type='gt_evidence' AND source_id=_id) THEN RAISE EXCEPTION 'التحقق يحتاج شاهدًا مرفقًا أو رابطًا'; END IF;
  IF _verify='rejected' AND coalesce(trim(_note),'')='' THEN RAISE EXCEPTION 'اكتب السبب'; END IF;
- IF r.created_by=auth.uid() AND NOT _perm_owner(auth.uid(),school_org(r.school_id)) AND EXISTS(SELECT 1 FROM memberships m WHERE m.school_id=r.school_id AND m.is_active AND m.role='counselor' AND m.user_id<>auth.uid()) THEN RAISE EXCEPTION 'يتحقق من السجل منسق آخر غير من وثّقه'; END IF;
+ IF r.created_by=auth.uid() AND NOT _perm_owner(auth.uid(),school_org(r.school_id)) AND EXISTS(SELECT 1 FROM memberships m WHERE m.school_id=r.school_id AND m.is_active AND m.role='counselor' AND m.user_id<>auth.uid()) THEN RAISE EXCEPTION 'يتحقق من السج�� منسق آخر غير من وثّقه'; END IF;
  UPDATE gt_works SET verify=_verify,verify_note=nullif(trim(coalesce(_note,'')),''),verified_by=auth.uid(),verified_at=now(),rev=rev+1,updated_at=now() WHERE id=_id;
  PERFORM private._gt_ev(r.school_id,'work',_id,'verify:'||_verify);
 END $$;

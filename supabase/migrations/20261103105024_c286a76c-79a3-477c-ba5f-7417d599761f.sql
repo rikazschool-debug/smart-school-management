@@ -516,7 +516,7 @@ begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
   select * into c from pc_custodies where id=_custody for update;
   if c.id is null or not section_enabled(c.org_id, 'finance') or not _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null) then raise exception 'استلام المبالغ المعادة لمنفذ الصرف المخوّل' using errcode='42501'; end if;
-  if c.holder_id = me then raise exception 'لا ��ستلم المبلغ المعاد من عهدتك'; end if;
+  if c.holder_id = me then raise exception 'لا تستلم المبلغ المعاد من عهدتك'; end if;
   if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(c.id);
