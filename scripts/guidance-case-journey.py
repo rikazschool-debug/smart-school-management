@@ -27,7 +27,7 @@ async def main():
                 await o.get_by_label("الموعد").fill("2026-12-20"); await o.get_by_label("مؤشر التحقق").fill("تسليم 4 واجبات متتالية")
                 if tag == "desk": await o.screenshot(path=SH + "case_plan_step.png")
                 await o.get_by_role("button", name="اعتماد الحالة").click()
-                await expect(o.get_by_role("button", name="��دء المتابعة")).to_be_visible(timeout=20000); check(f"{tag}: case approved", True)
+                await expect(o.get_by_role("button", name="بدء المتابعة")).to_be_visible(timeout=20000); check(f"{tag}: case approved", True)
                 await o.reload(); await o.get_by_role("button", name="الحالات ودراسة الحالة").click()
                 await o.get_by_role("tab", name="مفتوحة").click(); await expect(o.get_by_role("button", name="ليان").first).to_be_visible(timeout=20000); check(f"{tag}: open case persists after reload", True)
                 bs = o.get_by_role("button", name="ليان"); txt = [await bs.nth(i).inner_text() for i in range(await bs.count())]

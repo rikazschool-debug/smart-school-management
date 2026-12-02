@@ -104,7 +104,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                          . "اسم ولي الأمر : {$parent_name}\n"
                          . "رقم الجوال    : {$phone}\n"
                          . "اسم الطالب    : {$student_name}\n"
-                         . "المرح��ة       : {$grade}\n"
+                         . "المرحلة       : {$grade}\n"
                          . "المدرسة       : {$school}\n"
                          . "البريد        : {$email}\n"
                          . "ملاحظات       : {$notes}\n\n"
@@ -116,7 +116,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                     $c_subject = 'تم استلام طلب التسجيل — ' . get_bloginfo( 'name' );
                     $c_message = "السلام عليكم ورحمة الله وبركاته،\n\n"
                                . "عزيزي/عزيزتي {$parent_name}،\n\n"
-                               . "تم استلام طلب تسجيل {$student_name} في {$school} بنجاح.\n"
+                               . "تم اس��لام طلب تسجيل {$student_name} في {$school} بنجاح.\n"
                                . "سيتواصل معك فريقنا في أقرب وقت.\n\n"
                                . "مجموعة المالكي التعليمية\n" . home_url();
                     wp_mail( $email, $c_subject, $c_message, array( 'Content-Type: text/plain; charset=UTF-8' ) );
@@ -359,7 +359,7 @@ $post_school = $_POST['school'] ?? '';
             </li>
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>
-              إكم��ل متطلبات فحص اللياقة البدنية وإكمال التطعيمات النظامية.
+              إكمال متطلبات فحص اللياقة البدنية وإكمال التطعيمات النظامية.
             </li>
           </ul>
         </div>

@@ -293,7 +293,7 @@ begin
   end if;
 
   if op in ('create', 'update') then
-    if op = 'update' then rid := _api_uuid(_path[2]); if rid is null then return _api_err(404, 'not_found', 'السجل غير موجود'); end if; end if;
+    if op = 'update' then rid := _api_uuid(_path[2]); if rid is null then return _api_err(404, 'not_found', 'الس��ل غير موجود'); end if; end if;
     if not _dry then return _api_write(k, res, r, sc, f, _sch, _all, _stu, rid, op, _body); end if;
     begin
       out := _api_write(k, res, r, sc, f, _sch, _all, _stu, rid, op, _body);

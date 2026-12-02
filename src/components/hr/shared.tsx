@@ -11,7 +11,7 @@ export type HrAssign = { id: string; school_id: string; school: string; job_titl
 export type HrEmp = { id: string; employee_no: string; full_name: string; display_name?: string | null; display_name_manual?: boolean; job_title: string | null; phone?: string | null; email?: string | null; gender?: string | null; hire_date?: string | null; status: string; end_date?: string | null; notes?: string | null; has_login?: boolean; self_access?: boolean; self_linked_at?: string | null; self_access_at?: string | null; self_access_by?: string | null; national_id?: string | null; nationality?: string | null; birth_date?: string | null; sensitive?: boolean; assignments?: HrAssign[] };
 
 /** Login role label: base roles, or «tpl:<template>» = operations staff with that permission template. */
-export const TPL_LABELS: Record<string, string> = lz({ "مسؤول صيانة مدارس": "sh.1", "مسؤول صيانة باصات": "sh.2", "مسؤول متابعة صيانة المدارس": "sh.3", "مسؤول مشتريات": "sh.4", "مسؤول متابعة صيانة الباصات": "sh.5", "مسؤول حركة النقل بالمدرسة": "sh.6", "مسؤول القبول والتسجيل": "sh.7", "م��اعد إداري": "sh.8", "مدير إدارة الموارد البشرية": "sh.9", "مسؤول خدمة العملاء": "sh.10" });
+export const TPL_LABELS: Record<string, string> = lz({ "مسؤول صيانة مدارس": "sh.1", "مسؤول صيانة باصات": "sh.2", "مسؤول متابعة صيانة المدارس": "sh.3", "مسؤول مشتريات": "sh.4", "مسؤول متابعة صيانة الباصات": "sh.5", "مسؤول حركة النقل بالمدرسة": "sh.6", "مسؤول القبول والتسجيل": "sh.7", "مساعد إداري": "sh.8", "مدير إدارة الموارد البشرية": "sh.9", "مسؤول خدمة العملاء": "sh.10" });
 /** HR director may be placed in the central administration (no school); select value for that choice. */
 export const CENTRAL = "@central";
 export const HR_DIRECTOR = "tpl:مدير إدارة الموارد البشرية";

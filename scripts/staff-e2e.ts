@@ -88,7 +88,7 @@ try {
   check("third role added", (await admin.from("perm_assignments").select("role_id").eq("user_id", a.uid!)).data!.length === 3);
 
   // owner reset → locked again, must change
-  const rs = await admin.rpc("_staff_reset", { _actor: owner.id, _org: org, _uid: a.uid, _reason: "نسي ك��مة المرور" });
+  const rs = await admin.rpc("_staff_reset", { _actor: owner.id, _org: org, _uid: a.uid, _reason: "نسي كلمة المرور" });
   await admin.auth.admin.updateUserById(a.uid!, { password: RESET_PW });
   const st = (await admin.from("account_setup").select("need_password,completed_at").eq("user_id", a.uid!).single()).data as any;
   check("reset re-locks with forced change", !rs.error && st.need_password && !st.completed_at, [rs.error, st]);

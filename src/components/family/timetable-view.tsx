@@ -86,7 +86,7 @@ export function TimetableView({ rows }: { rows: Slot[] }) { const tt = useT();
             </tr></thead>
             <tbody>{periods.map((p) => (
               <tr key={p.period}>
-                <th className="text-start align-middle"><p className="font-semibold">{p.period}</p>{p.start && <p dir="ltr" className="text-end text-[11px] font-normal text-muted-foreground">{hm(p.start)}–{hm(p.end)}</p>}</th>
+                <th className="text-start align-middle"><p className="font-semibold">{p.period}</p>{p.start && <p dir="ltr" className="text-end text-[11px] font-normal text-muted-foreground">{hm(p.start)}��{hm(p.end)}</p>}</th>
                 {days.map((d) => <td key={d} className={cn("align-stretch", d === today && "rounded-lg bg-primary/5")}><Cell s={at(d, p.period)} /></td>)}
               </tr>
             ))}</tbody>

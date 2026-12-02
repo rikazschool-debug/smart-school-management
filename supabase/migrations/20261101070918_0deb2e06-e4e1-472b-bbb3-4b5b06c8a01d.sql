@@ -653,7 +653,7 @@ declare s record; h record; g record; sc numeric; begin
   select * into s from homework_submissions where id=_sub for update;
   select * into h from homework where id=s.homework_id;
   if s is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح بالتصحيح'; end if;
-  if s.attempt_count = 0 then raise exception 'لا يوجد تسليم لتصحيحه'; end if;
+  if s.attempt_count = 0 then raise exception 'ل�� يوجد تسليم لتصحيحه'; end if;
   if s.status = 'returned' then raise exception 'التسليم معاد للطالب للاستكمال'; end if;
   sc := _hw_check_score(h, _score, _criteria);
   select * into g from homework_grades where submission_id=_sub for update;

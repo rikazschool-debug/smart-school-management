@@ -30,7 +30,7 @@ DECLARE tid uuid; old_id uuid; fids uuid[]; BEGIN
  tid := support_open((_data->>'school')::uuid,_data->>'title',_data->>'body',coalesce(_data->>'priority','normal'),nullif(_data->>'category','')::uuid,nullif(_data->>'assignee','')::uuid,_data->>'client_key',nullif(_data->>'dept','')::uuid,fids);
  ELSIF _data->>'mode'='own' THEN
  tid := support_create(_data->>'scope',(_data->>'school')::uuid,_data->>'title',_data->>'body',coalesce(_data->>'priority','normal'),nullif(_data->>'category','')::uuid,nullif(_data->>'student','')::uuid,_data->>'client_key');
- ELSE RAISE EXCEPTION 'نوع تذكرة غير صالح'; END IF;
+ ELSE RAISE EXCEPTION 'نوع تذكرة غير ��الح'; END IF;
  UPDATE support_tickets SET contact_name=_data->>'contact_name',contact_phone=_data->>'contact_phone',topic=_data->>'topic',subtopic=_data->>'subtopic' WHERE id=tid AND requester=auth.uid();
  RETURN tid; END $$;
 REVOKE ALL ON FUNCTION public.support_submit(jsonb) FROM PUBLIC,anon;

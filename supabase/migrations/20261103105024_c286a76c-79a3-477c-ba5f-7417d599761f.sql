@@ -113,7 +113,7 @@ begin
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;
     if x->>'type'='date' and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'الحقل «%» يقبل تاريخًا', x->>'label'; end if;
     if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير مسموحة في «%»', x->>'label'; end if;
-    if x->>'type' in ('text','longtext') and not _pc_safe(v) then raise exception 'لا تُقبل الرموز أو الصيغ في «%»', x->>'label'; end if;
+    if x->>'type' in ('text','longtext') and not _pc_safe(v) then raise exception 'لا تُقبل الرموز أو الص��غ في «%»', x->>'label'; end if;
     if x->>'type'='file' and (v !~ '^[0-9a-f-]{36}$' or not exists(select 1 from files f where f.id=v::uuid and f.source_type='pc' and f.category='expense' and f.source_id=_expense)) then
       raise exception 'ارفع ملف «%» ضمن مرفقات المصروف ثم اختره', x->>'label'; end if;
     out := out || jsonb_build_object(x->>'key', left(v, case when x->>'type'='longtext' then 4000 else 300 end));
@@ -545,7 +545,7 @@ begin
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
   if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;
   if a.status not in ('disbursed','settling') then raise exception 'العهدة المرحَّل منها ليست مفتوحة'; end if;
-  if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إل��ها يجب أن تكون معتمدة أو مفتوحة'; end if;
+  if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(a.id);
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;

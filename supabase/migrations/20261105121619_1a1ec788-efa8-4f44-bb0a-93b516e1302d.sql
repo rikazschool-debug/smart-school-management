@@ -215,7 +215,7 @@ declare a hr_assets;
 begin
   select * into a from hr_assets where id=_asset for update; if not found or not _hr_as_ok(a.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if a.status='assigned' then raise exception 'أغلق العهدة أولًا'; end if;
-  if _status not in ('available','retired') then raise exception 'حالة غير صالحة'; end if;
+  if _status not in ('available','retired') then raise exception 'حال�� غير صالحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   update hr_assets set status=_status,updated_at=now() where id=_asset;
   perform _hr_log(a.org_id,'asset',_asset,'status',jsonb_build_object('status',a.status),jsonb_build_object('status',_status),_reason);
