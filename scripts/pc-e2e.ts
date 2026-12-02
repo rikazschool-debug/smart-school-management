@@ -53,7 +53,7 @@ try {
   const apr0 = await owner.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: apr.id, _purpose: "لمعتمد بلا صلاحية إنشاء", _amount: 50, _due: later, _rev: 0, _key: k() });
   const pool = await owner.c.rpc("people_pick", { _purpose: "pc_holder", _school: null, _org: org, _limit: 200 } as any);
   const poolIds = JSON.stringify(pool.data ?? pool.error);
-  check("1b holder must hold procurement «create»: owner cannot open a custody for an approver-only user; picker excludes them", !!apr0.error && !poolIds.includes(apr.id) && poolIds.includes(off.id), [apr0.error, poolIds.slice(0, 300)]);
+  check("1b holder needs no procurement permission (user decision Dec 2 2026): owner opens a custody for an approver-only user", !apr0.error, [apr0.error, poolIds.slice(0, 300)]);
   check("1 officer creates own custody; cannot create for another person; student refused", !c1.error && !!cOther.error && !!stu.error, [c1.error, cOther.error, stu.error]);
   const C1 = c1.data as string;
   const get = async (cl: any, id: string) => (await cl.rpc("pc_custody_get", { _id: id })).data as any;

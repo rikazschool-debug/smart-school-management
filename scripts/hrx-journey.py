@@ -22,7 +22,7 @@ def row(i):
             "SA03800000006080101675%02d" % i, "الراجحي", "SA44200000000123456789%02d" % i if i == 12 else "", "الأهلي" if i == 12 else "", "وسيط تجريبي" if i == 12 else "", "1999999999" if i == 12 else "", "مؤسسة كفيل" if i == 12 else "", "7001234567" if i == 12 else ""]
 ROWS = [row(i) for i in range(14)]
 def make(path, rows, header_row):
-    wb = xlsxwriter.Workbook(path); ws = wb.add_worksheet("البيانات الأس��سية"); ws.right_to_left()
+    wb = xlsxwriter.Workbook(path); ws = wb.add_worksheet("البيانات الأساسية"); ws.right_to_left()
     r0 = header_row - 1
     if r0: ws.write_string(0, 0, "البيانات الأساسية للموظفين"); ws.write_string(1, 0, "مؤسسة تجربة")
     for k, h in enumerate(HEAD): ws.write_string(r0, k, h)

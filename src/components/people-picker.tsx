@@ -133,7 +133,7 @@ export function PeoplePicker({ purpose, school, org, post, value, onChange, sing
         )}
       </div>
       {value.length > 0 && (
-        <div className="flex flex-wrap gap-1" aria-label={tl("ا��مختارون")}>
+        <div className="flex flex-wrap gap-1" aria-label={tl("المختارون")}>
           {value.map((id) => {
             const p = chosen.data?.get(id);
             return (

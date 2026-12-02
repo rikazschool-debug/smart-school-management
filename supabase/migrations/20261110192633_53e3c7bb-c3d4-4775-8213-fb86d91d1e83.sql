@@ -5,7 +5,7 @@ begin
   if not public.can_edit_students(_school) then raise exception 'غير مصرح'; end if;
   org := public.school_org(_school);
   select * into e from hr_employees where id=_emp and org_id=org;
-  if e.id is null then raise exception 'الموظف غير موجو�� في هذه المجموعة'; end if;
+  if e.id is null then raise exception 'الموظف غير موجود في هذه المجموعة'; end if;
   -- already a guardian here (same login or same ID): reuse, never a second record
   select id into gid from guardians where school_id=_school and ((e.user_id is not null and user_id=e.user_id) or (nullif(e.national_id,'') is not null and national_id=e.national_id)) limit 1;
   if gid is not null then return jsonb_build_object('id', gid, 'state', 'exists'); end if;

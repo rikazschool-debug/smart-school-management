@@ -92,7 +92,7 @@ create or replace function public.hr_employee_link_login(_org uuid, _uid uuid, _
 language plpgsql security definer set search_path to 'public' as $$
 declare pl jsonb; rid uuid; n text := _idl_nid(_p->>'national_id');
 begin
-  if auth.uid() is null then raise exception 'يلزم ت��جيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   perform pg_advisory_xact_lock(hashtext('hr_nid:'||coalesce(n,'')));
   pl := _hr_login_plan_one(_org, _p->>'national_id', _p->>'phone');
   if pl->>'action' <> 'link' or (pl->>'user_id')::uuid <> _uid then raise exception 'تغيّر وضع الحساب؛ أعد المعاينة'; end if;

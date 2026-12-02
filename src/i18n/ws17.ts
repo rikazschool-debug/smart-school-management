@@ -1,4 +1,4 @@
-// ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
+// ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر و��حد في dict.ts.
 // العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
@@ -291,7 +291,7 @@ const ar: Dict = {
   "hr.atb.statLine": "حاضر {present} · متأخر {late} · غائب {absent} · ناقص {incomplete} · إجازة {leave} · معذور {excused} · تأخير {lateMin}د · عمل {worked}",
   "hr.atb.suspendedBadge": "موقوفة",
   "hr.atb.tab.corrections": "التصحيحات",
-  "hr.atb.tab.day": "��ليوم",
+  "hr.atb.tab.day": "اليوم",
   "hr.atb.tab.report": "تقرير الفترة",
   "hr.atb.tab.shifts": "الورديات والإعداد",
   "hr.atb.teamLink": "فريقي",
@@ -499,7 +499,7 @@ const ar: Dict = {
   "hr.doc.changeLog": "سجل التغييرات",
   "hr.doc.chkActive": "مفعّل",
   "hr.doc.chkConfidential": "سري (يحتاج صلاحية المستندات السرية)",
-  "hr.doc.chkEmpUpload": "يرفعه الموظف من خدماته",
+  "hr.doc.chkEmpUpload": "يرفعه الموظف م�� خدماته",
   "hr.doc.chkExpiry": "له تاريخ انتهاء",
   "hr.doc.chkNumber": "رقم المستند مطلوب",
   "hr.doc.chkRequiredAll": "مطلوب من كل الموظفين",
@@ -566,7 +566,7 @@ const ar: Dict = {
   "hr.doc.st.missing": "مطلوب — لم يُرفع",
   "hr.doc.st.rejected": "مرفوض — يلزم إعادة الرفع",
   "hr.doc.st.required": "مطلوب",
-  "hr.doc.st.under_review": "تحت الم��اج��ة",
+  "hr.doc.st.under_review": "تحت المراجعة",
   "hr.doc.th.docNo": "رقم المستند",
   "hr.doc.th.employee": "الموظف",
   "hr.doc.th.expiry": "الانتهاء",

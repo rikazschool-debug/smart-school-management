@@ -5,7 +5,7 @@ grant execute on function public._perm_catalog_v20() to service_role;
 create function public.perm_catalog() returns jsonb language sql stable security definer set search_path = public as $$
 with b as (select _perm_catalog_v20() c offset 0),
 info(k, l, p, r, ch) as (values
- ('branches_info','الفروع ولوحة المدرسة','users_admin','للمالك فقط؛ لا تُفوَّض.', jsonb_build_array('إضافة الفروع وتعديل بياناتها','تفعيل الفرع وإيقافه','لوحة المدرسة ومؤشراتها')),
+ ('branches_info','الفروع ولوحة المدرسة','users_admin','للمالك فقط؛ لا تُفوَّض.', jsonb_build_array('إضافة الف��وع وتعديل بياناتها','تفعيل الفرع وإيقافه','لوحة المدرسة ومؤشراتها')),
  ('members_info','المستخدمون والدعوات','users_admin','للمالك فقط؛ لا تُفوَّض.', jsonb_build_array('دعوة مستخدم وإعادة الدعوة وإلغاؤها','تفعيل العضوية وإيقافها','تغيير الدور الأساسي','طلبات الحسابات','إنشاء دخول الموظفين وإعادة كلمة المرور')),
  ('permissions_info','الصلاحيات والأدوار','users_admin','للمالك فقط؛ لا تُفوَّض.', jsonb_build_array('الأدوار المخصصة وقوالبها','تخصيص صلاحيات الأفراد والمنع','نطاق الوكلاء والمشرفين','سجل تغييرات الصلاحيات')),
  ('duties_info','المناوبات','school_admin','حسب الدور والنطاق؛ لا تُمنح من قالب.', jsonb_build_array('مواقع المناوبة','جداول المناوبة ونشرها','تبديل المناوبة','الإعفاءات')),

@@ -77,7 +77,7 @@ begin
       into rows from hr_employees e where e.org_id=_org and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or e.status=st);
   when 'R02' then
     sens := _hr_rep_sec(_org,'hr_employees','sensitive');
-    cols := case when sens then '["الحالة","الجنس","الجن��ية","العدد"]' else '["الحالة","الجنس","العدد"]' end;
+    cols := case when sens then '["الحالة","الجنس","الجنسية","العدد"]' else '["الحالة","الجنس","العدد"]' end;
     select coalesce(jsonb_agg(case when sens then jsonb_build_array(status,gender,nationality,n) else jsonb_build_array(status,gender,n) end order by status,gender),'[]') into rows from (
       select e.status, coalesce(e.gender,'غير محدد') gender, case when sens then coalesce(e.nationality,'غير محدد') end nationality, count(*) n
       from hr_employees e where e.org_id=_org and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) group by 1,2,3) z;

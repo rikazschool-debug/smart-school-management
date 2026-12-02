@@ -10,7 +10,7 @@ DECLARE h homework; q jsonb; total numeric:=0; BEGIN
  FOR q IN SELECT value FROM jsonb_array_elements(_questions) LOOP
  IF q->>'type' NOT IN ('single','multiple','truefalse','short','essay','fill','match','numeric','order') OR length(trim(coalesce(q->>'prompt','')))=0 OR coalesce((q->>'points')::numeric,0)<=0 THEN RAISE EXCEPTION 'سؤال غير صالح'; END IF;
  IF q->>'type' IN ('single','multiple','truefalse') AND (jsonb_typeof(q->'options')<>'array' OR jsonb_array_length(q->'options')<2 OR jsonb_array_length(q->'options')>6 OR jsonb_typeof(q->'correct')<>'array' OR jsonb_array_length(q->'correct')=0) THEN RAISE EXCEPTION 'أدخل الخيارات والإجابة الصحيحة'; END IF;
- IF q->>'type' IN ('single','truefalse') AND jsonb_array_length(q->'correct')<>1 THEN RAISE EXCEPTION 'اختر إجابة صحيحة واحدة'; END IF;
+ IF q->>'type' IN ('single','truefalse') AND jsonb_array_length(q->'correct')<>1 THEN RAISE EXCEPTION 'اختر إجابة صح��حة واحدة'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements_text(coalesce(q->'correct','[]')) x WHERE x::integer<0 OR x::integer>=jsonb_array_length(coalesce(q->'options','[]'))) THEN RAISE EXCEPTION 'مفتاح إجابة غير صالح'; END IF;
  total:=total+(q->>'points')::numeric;
  END LOOP;

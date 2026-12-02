@@ -422,7 +422,7 @@ begin
     end if;
   end if;
   if out is null and res = 'payments' and op = 'create' and _idem is null then
-    out := _api_err(400, 'idempotency_required', 'عمليات السداد تتطلب ترويسة Idempotency-Key');
+    out := _api_err(400, 'idempotency_required', 'ع��لي��ت السداد تتطلب ترويسة Idempotency-Key');
   end if;
   if out is null then
     begin

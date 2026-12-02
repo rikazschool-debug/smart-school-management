@@ -291,7 +291,7 @@ begin
     select count(*) filter (where status='absent') ab, coalesce(sum(late_min),0) lt, count(*) filter (where status='incomplete') inc into att
       from hr_att_days where employee_id=e.id and date between ms and me;
     if att.ab > 0 or att.lt > 0 or att.inc > 0 then
-      notes := notes || jsonb_build_array('مدخل مراجعة من الحضور: غياب '||att.ab||' يوم، تأخر '||att.lt||' دقيقة، ناقص '||att.inc||' — لا أثر مالي إلا بقرار معتمد وفق ال��ياسة');
+      notes := notes || jsonb_build_array('مدخل مراجعة من الحضور: غياب '||att.ab||' يوم، تأخر '||att.lt||' دقيقة، ناقص '||att.inc||' — لا أثر مالي إلا بقرار معتمد وفق السياسة');
     end if;
     gross := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='earning'),0);
     ded := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='deduction'),0);

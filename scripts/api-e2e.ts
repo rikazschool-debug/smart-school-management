@@ -36,7 +36,7 @@ try {
   const B = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع ب", _code: null, _city: null, _stage_type: null })).data as string; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: A, role: "principal", is_active: true });
   const sa = (await admin.from("students").insert({ school_id: A, full_name: "طالب أ تجريبي", national_id: "1000000001" }).select("id").single()).data!.id;
-  const sb = (await admin.from("students").insert({ school_id: B, full_name: "ط��لب ب تجريبي" }).select("id").single()).data!.id;
+  const sb = (await admin.from("students").insert({ school_id: B, full_name: "طالب ب تجريبي" }).select("id").single()).data!.id;
 
   const scopes = { students: { read: true, fields: ["full_name", "school_id"] }, admissions: { read: true, create: true, update: true, fields: ["ref", "student_name", "school_id", "external_id"], write_fields: ["guardian_name", "notes", "school_id", "guardian_phone"] }, payments: { read: true, create: true, fields: ["amount", "student_id"], write_fields: ["ref", "payer", "notes"] }, payment_requests: { read: true, fields: ["status", "amount"] } };
   const p = { name: "مفتاح اختبار", system_name: "نظام خارجي", env: "test", direction: "both", school_ids: [A], scopes, rate_min: 100 };

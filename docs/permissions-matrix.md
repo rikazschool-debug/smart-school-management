@@ -213,7 +213,7 @@ Closure (2026-11-03): info requests may go to any active staff member of the org
 | Partial info request across branches, privacy kept | done, tested | J5–J7; support4 #6 |
 | Private notes: author+recipient only, not inherited, not in notifications/search/export | done, tested | J3–J4, J7; support4 #7–8; export E3 |
 | Team notes hidden from requester | done, tested | J7; support2 #5 |
-| Escalation shares only chosen text; platform admin cannot open the school ticket | done, tested | J9–J10; support2 #14–16 |
+| Escalation shares only chosen text; platform admin cannot open the school ticket | done, tested | J9��J10; support2 #14–16 |
 | Resolve, rate, close, reopen | done, tested | J11–J12 |
 | Direct links / direct requests refused | done, tested | J4, J8, J10; support4 #9–10 |
 | Excel/PDF for lists and reports: complete, filtered, Arabic, scoped, all PDF pages | done, tested | support-export-journey E1–E12 (5-page PDF viewed) |
@@ -513,7 +513,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اخ��يار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -536,8 +536,8 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 | الوكيل والأدوار المشابهة | «الكادر التعليمي» و«الطلاب» و«أولياء الأمور» وفق الصلاحيات الحالية؛ لا وصول للدليل الموحّد |
 | مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء الأمور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
 
-## Nov 10 2026 — التقويم الموحّد داخل الفعاليات
-- أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
+## Nov 10 2026 — التقويم المو��ّد داخل الفعاليات
+- أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) م�� تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
@@ -898,3 +898,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - منح العام المغلق الجديدة لكل مستخدم مسمى (عرض/تعديل)؛ إلغاء المنح المبنية على الدور مدقق، ويشترط فحص عددها وحفظها قبل أي تطبيق. حفظ العقارات للمالك فقط والقراءة عبر maint_school.view؛ الفحص الداخلي للخدمات لحساب الخدمة، والواجهة للمالك فقط. اختبار الاستعادة مع الشبكة مغلقة وcron معطل؛ لا تغيير لدور Push أو MCP أو خدمات التكامل القائمة.
 
 - تقويم مستندات HR: ترجمة أسماء الأشهر والأيام والتلميحات فقط؛ صلاحيات المستندات ومصدر التواريخ والتحقق unchanged.
+
+## 2 ديسمبر 2026 — مستلم العهدة ومالك المنصة (بيئة الاختبار)
+- مستلم العهدة: أي موظف نشط في المؤسسة، دون اشتراط صلاحية «العهد والمشتريات»؛ استلام العهدة لا يمنحه أي صلاحية في القسم. الطالب وولي الأمر لا يستلمان.
+- مالك المنصة: بلا حد اعتماد، ويراجع ويعتمد ويسجّل الدفع حتى على ما قدّمه بنفسه (عهد، مصروفات، طلبات عهد، طلبات صرف)، ويُعامل كمدير النظام في صلاحيات المدارس وتقييم الأداء ومراجعة البلاغات. مدير النظام وبقية الموظفين تبقى عليهم قاعدة عدم اعتماد طلباتهم.

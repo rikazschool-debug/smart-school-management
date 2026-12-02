@@ -794,7 +794,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.74": "لا توجد عهدة معتمدة أو مفتوحة أخرى لـ {holder}. اطلب له عهدة جديدة أولًا.",
   "ws22.pc.requests.75": "العهدة الجديدة",
   "ws22.pc.requests.76": "المبلغ (حتى {available})",
-  "ws22.pc.requests.77": "��عتماد الترحيل",
+  "ws22.pc.requests.77": "اعتماد الترحيل",
   "ws22.pc.requests.78": "ترحيل {amount}؟",
   "ws22.pc.requests.79": "تم الترحيل",
   "ws22.pc.requests.80": "أُغلقت بالنقل لشخص آخر",

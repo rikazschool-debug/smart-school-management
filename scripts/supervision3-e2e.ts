@@ -45,7 +45,7 @@ for (const who of ["t1", "t2"]) {
   if (who === "t1") must(await admin.from("teacher_assignments").insert({ school_id: school, teacher_id: t.id, course_id: course.id, start_date: "2026-08-20", status: "approved" }), "fixture course assignment");
 }
 const teacher = teachers[0], peer = teachers[1]; if (!teacher || !peer) throw Error("teachers missing");
-const assignment = await rpc("owner", "sv_asg_save", { _id: null, _rev: null, _p: { school_id: school, supervisor_id: getUser("sup2").id, teacher_ids: teachers, course_ids: [course.id], subject_ids: [subject.id], starts_at: new Date(Date.now() - 60000).toISOString(), ends_at: new Date(Date.now() + 86400000).toISOString(), reason: "اختبار المرحلة الثالثة فقط" } });
+const assignment = await rpc("owner", "sv_asg_save", { _id: null, _rev: null, _p: { school_id: school, supervisor_id: getUser("sup2").id, teacher_ids: teachers, course_ids: [course.id], subject_ids: [subject.id], starts_at: new Date(Date.now() - 60000).toISOString(), ends_at: new Date(Date.now() + 86400000).toISOString(), reason: "اختبار المرحلة الثال��ة فقط" } });
 const forms = await rpc("owner", "sv_form_list", { _org: org });
 for (const key of ["improvement_plan", "support_visit"]) { const f = forms.find((f: any) => f.key === key && f.is_template); if (!f) throw Error("template missing"); await rpc("owner", "sv_form_adopt", { _org: org, _template: f.id }); }
 const planData = { domain: "التدريس", priority: "تنويع التقويم الصفي", period_from: "2026-11-17", period_to: "2026-12-30", goals: [{ goal: "تنويع أسئلة التقويم", indicator: "شواهد صفية موثقة", owner: "المشرف", due: "2026-12-15" }], actions: [{ action: "زيارة ومتابعة", owner: "المشرف", due: "2026-12-10", evidence: "ملاحظة وصفية" }] };

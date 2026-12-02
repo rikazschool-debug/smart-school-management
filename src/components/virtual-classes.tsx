@@ -126,7 +126,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
       <p className="text-xs text-muted-foreground">{tl("يُدعى طلاب الشعبة المسجّلون تلقائيًا ويصلهم إشعار. الجلسة صوت جماعي ومشاركة شاشة؛ يبدؤها المعلم قبل الموعد بثلاثين دقيقة كحد أقصى.")}</p>
       <div className="flex flex-wrap gap-2">
         <Button disabled={busy} onClick={() => void save(false)}>{tl("جدولة")}</Button>
-        {!canManage || sel?.teachers.some((t: Row) => t.user_id === tch) ? <Button disabled={busy} variant="outline" onClick={() => void save(true)}><Radio className="size-4" />{tl("بدء جلسة فورية الآن")}</Button> : null}
+        {!canManage || sel?.teachers.some((t: Row) => t.user_id === tch) ? <Button disabled={busy} variant="outline" onClick={() => void save(true)}><Radio className="size-4" />{tl("بدء جلسة فوري�� الآن")}</Button> : null}
         <Button variant="ghost" onClick={onDone}>{tl("إغلاق")}</Button>
       </div>
     </div>
