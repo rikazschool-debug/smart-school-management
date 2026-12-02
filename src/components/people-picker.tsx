@@ -148,7 +148,7 @@ export function PeoplePicker({ purpose, school, org, post, value, onChange, sing
       <ul className={`${compact ? "max-h-40" : "max-h-56"} divide-y overflow-y-auto rounded-lg border`}>
         {list.error || (task && facets.error) ? <li className="p-3 text-center text-xs text-destructive">{arabicError(list.error ?? facets.error)}</li>
           : list.isLoading || (task && dq !== q.trim()) ? <li className="p-3 text-center text-xs text-muted-foreground">{tl(tl("جارٍ التحميل…"))}</li>
-          : !rows.length ? <li className="p-3 text-center text-xs text-muted-foreground">{tl(tl("��ا يوجد أشخاص مطابقون ضمن صلاحيتك"))}</li>
+          : !rows.length ? <li className="p-3 text-center text-xs text-muted-foreground">{tl(tl("لا يوجد أشخاص مطابقون ضمن صلاحيتك"))}</li>
           : rows.map((p) => (
             <li key={p.user_id}>
               <label className="flex min-h-10 cursor-pointer items-center gap-2 px-2 text-sm hover:bg-muted">

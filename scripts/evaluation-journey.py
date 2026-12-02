@@ -49,7 +49,7 @@ async def main():
         check("9b teacher file shows independent sources (no numbered order) and score rings", await p.get_by_text("مصادر التقييم — مستقلة").count() == 1 and await p.get_by_text("1. تقييم أولياء الأمور").count() == 0 and await p.get_by_text("متوسط أولياء الأمور (أحدث إصدار)").count() == 1)
         await p.screenshot(path=SH + "3b_teacher_file.png")
         async with p.expect_download() as dl:
-            await p.get_by_role("button", name="→ رجوع").click(); await p.wait_for_timeout(1000); await p.get_by_role("button", name="Excel").click()
+            await p.get_by_role("button", name="→ ر��وع").click(); await p.wait_for_timeout(1000); await p.get_by_role("button", name="Excel").click()
         d = await dl.value; check("10 Excel downloads", d.suggested_filename.endswith(".xlsx"), d.suggested_filename)
         async with p.expect_download(timeout=30000) as dl2:
             await p.get_by_role("button", name="PDF").click()

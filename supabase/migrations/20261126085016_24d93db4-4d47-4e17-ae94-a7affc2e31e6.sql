@@ -159,7 +159,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.admin_tasks','start_date','تاريخ البدء','date',null,'adm_tasks.start_date',null,null,'{}'),
  ('ds.admin_tasks','due','تاريخ الاستحقاق','date',null,'adm_tasks.due_date',null,null,'{}'),
  ('ds.admin_tasks','days_overdue','مدة التأخير (أيام)','number',null,'اليوم - الاستحقاق للمفتوح',null,'days','{agg}'),
- ('ds.admin_tasks','days_left','الأيام المتبقية','number',null,'ال��ست��قاق - اليوم',null,'days','{agg}'),
+ ('ds.admin_tasks','days_left','الأيام المتبقية','number',null,'الاستحقاق - اليوم',null,'days','{agg}'),
  ('ds.admin_tasks','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress',null,null,'{agg}'),
  ('ds.admin_tasks','blocked','متعثر','bool',null,'blocked_at',null,null,'{group}'),
  ('ds.admin_tasks','needs_confirmation','يتطلب تأكيدًا','bool',null,'needs_confirmation',null,null,'{group}'),
@@ -193,7 +193,7 @@ insert into public.au_sources(key,api_key,event_code,menu,sub,label,service,perm
   '[{"key":"record","label":"نوع السجل","type":"choice","options":[{"v":"all","l":"الوثائق والعقود"},{"v":"document","l":"وثائق الموظفين"},{"v":"contract","l":"العقود"}],"default":"all"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ انتهاء"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"الأنواع السرية","why":"hr_doc_types.confidential"},{"f":"national_id/phone/iban/salary","why":"بيانات شخصية ومالية"},{"f":"compensation","why":"الرواتب"}]','wired',null,1000),
  ('admin_tasks','admin_tasks','ds.admin_tasks','إدارة المدرسة','التكليفات الإدارية','التكليفات الإدارية','adm_tasks','{admin_tasks}','school','[{"to":"departments"},{"to":"assigner/assignee","via":"users"}]',
-  '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ استحقاق"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
+  '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ استحقاق"},{"v":"daily","l":"مرة ي��ميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"description","why":"نص حر"},{"f":"proof","why":"مرفقات"}]','wired',null,1000)
 on conflict (key) do nothing;
 

@@ -216,7 +216,7 @@ const en: Dict = {
   "فتح التذكرة": "Open ticket",
   "إغلاق": "Close",
   "تذكرة من المكالمة": "Ticket from the call",
-  "الفرع (حسب موضوع المكالمة)": "Branch (by call topic)",
+  "الفرع (حسب موضوع المكا��مة)": "Branch (by call topic)",
   "أُزيل الموظف المختار؛ اختره من الفرع الجديد": "The selected agent was removed; choose one from the new branch",
   "اختر": "Choose",
   "العنوان": "Title",

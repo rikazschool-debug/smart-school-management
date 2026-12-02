@@ -57,7 +57,7 @@ async def main():
         today = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")
         chk("Q5 submit date in Riyadh time", all(r[5] == today for r in R), {r[5] for r in R})
         await p.locator("select[aria-label='الحالة']").select_option("rejected"); await p.wait_for_timeout(2000)
-        n = len([r for r in rows(await dl(p, "Excel", D + "req-f.xlsx")) if r and r[0] == "نموذج تصدير"])
+        n = len([r for r in rows(await dl(p, "Excel", D + "req-f.xlsx")) if r and r[0] == "نموذج تص��ير"])
         chk("Q7 status filter applied (7 rejected)", n == 7, n)
         await p.locator("select[aria-label='الحالة']").select_option(""); await p.locator("select[aria-label='النطاق']").select_option("mine"); await p.wait_for_timeout(2000)
         try: await dl(p, "Excel", D + "req-m.xlsx"); n = len(rows(D + "req-m.xlsx"))

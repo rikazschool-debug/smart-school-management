@@ -193,7 +193,7 @@ DECLARE r edu_records; sid uuid:=nullif(_p->>'session_id','')::uuid; dt text:=co
   SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
   IF r.id IS NULL OR NOT _edu_read(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF r.kind='case' THEN
-    IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مص��ح' USING ERRCODE='42501'; END IF;
+    IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
     IF r.status='closed' THEN RAISE EXCEPTION 'أعد فتح الحالة قبل إضافة مرفق'; END IF;
   ELSIF r.kind='referral' THEN
     IF r.created_by IS DISTINCT FROM auth.uid() OR NOT is_teacher_of_student(r.student_id) THEN RAISE EXCEPTION 'يرفق مستندات الإحالة معلمها فقط' USING ERRCODE='42501'; END IF;

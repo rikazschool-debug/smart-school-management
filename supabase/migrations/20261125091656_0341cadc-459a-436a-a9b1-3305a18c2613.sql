@@ -244,7 +244,7 @@ create or replace function public.api_webhook_status(_id uuid, _status text) ret
 declare w api_webhooks; ks text;
 begin
   select * into w from api_webhooks where id = _id for update;
-  if w.id is null then raise exception 'الإشعار غي�� موجود'; end if;
+  if w.id is null then raise exception 'الإشعار غير موجود'; end if;
   perform _api_owner(w.org_id);
   if _status not in ('active', 'paused', 'disabled') then raise exception 'حالة غير صالحة'; end if;
   select status into ks from api_keys where id = w.key_id;

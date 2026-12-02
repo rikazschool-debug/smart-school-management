@@ -420,7 +420,7 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.75": "اعتُمدت العهدة",
   "ws22.pc.custody.76": "كشف حساب العهدة {ref}",
   "ws22.pc.custody.77": "المستلم: {holder}",
-  "ws22.pc.custody.78": "الفرع: {school}",
+  "ws22.pc.custody.78": "ا��فرع: {school}",
   "ws22.pc.custody.79": "الرصيد الدفتري: {book} — المعلّق: {pending}",
   "ws22.pc.custody.80": "الحركة",
   "ws22.pc.custody.81": "البيان",

@@ -29,7 +29,7 @@ BEGIN
   SELECT * INTO g FROM guardians WHERE school_id=_school AND national_id=nid ORDER BY created_at LIMIT 1;
   SELECT * INTO b FROM guardians WHERE school_id=_school AND phone=ph ORDER BY created_at LIMIT 1;
   IF b.id IS NOT NULL AND (g.id IS NULL OR b.id <> g.id) AND b.national_id IS NOT NULL AND b.national_id <> nid THEN
-    RETURN jsonb_build_object('action','conflict','reason','الجوال مسجل لولي أمر آ��ر برقم هوية مختلف');
+    RETURN jsonb_build_object('action','conflict','reason','الجوال مسجل لولي أمر آخر برقم هوية مختلف');
   END IF;
   IF g.id IS NOT NULL AND g.phone IS NOT NULL AND g.phone <> ph THEN
     RETURN jsonb_build_object('action','conflict','reason','ولي الأمر مسجل بجوال مختلف — حدّث الجوال من صفحته (يُسجّل التغيير)');

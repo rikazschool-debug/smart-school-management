@@ -62,7 +62,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
   const yOpt = (y: Row) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]]}</option>;
   return <div className="space-y-4">
     <div className="grid gap-3 sm:grid-cols-2">
-      <div className="space-y-1.5"><label htmlFor="pr-from" className="text-sm font-semibold">ا��عام المصدر</label><select id="pr-from" className={selectCls("w-full")} value={fromY} onChange={(e) => { setFrom(e.target.value); setPicks({}); }}>{ys.filter((y) => y["id"] !== toY).map(yOpt)}</select></div>
+      <div className="space-y-1.5"><label htmlFor="pr-from" className="text-sm font-semibold">العام المصدر</label><select id="pr-from" className={selectCls("w-full")} value={fromY} onChange={(e) => { setFrom(e.target.value); setPicks({}); }}>{ys.filter((y) => y["id"] !== toY).map(yOpt)}</select></div>
       <div className="space-y-1.5"><label htmlFor="pr-to" className="text-sm font-semibold">العام الجديد</label><select id="pr-to" className={selectCls("w-full")} value={toY} onChange={(e) => { setTo(e.target.value); setPicks({}); }}>{ys.filter((y) => y["status"] !== "closed").map(yOpt)}</select></div>
     </div>
     {toY && fromY && toY !== fromY && <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm font-semibold">من {formatAcademicYear(ys.find((y) => y["id"] === fromY)?.["name"])} إلى {formatAcademicYear(ys.find((y) => y["id"] === toY)?.["name"])}</p>}

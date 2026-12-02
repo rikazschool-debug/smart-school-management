@@ -158,7 +158,7 @@ declare p sv4_dev_plans; begin select * into p from sv4_dev_plans where id=_id f
 create or replace function private.sv4_activity_update(_plan uuid, _idx int, _state text, _note text) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; act jsonb; me text:=auth.uid()::text; teacher boolean; work boolean; nid uuid; begin select * into p from sv4_dev_plans where id=_plan;
  if p.id is null or not private._sv4_plan_read(p) then raise exception 'الخطة غير متاحة'; end if;
- if p.status<>'approved' then raise exception 'تُتابع ��لأنشطة بعد اعتماد الخطة فقط'; end if;
+ if p.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
  act:=p.data->'activities'->_idx; if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
  teacher:=private._sv_is_teacher(p.teacher_id); work:=private._sv4_plan_work(p) or private._sv4_lead(p.school_id);
  if _state in ('completed','reopened') then if not work or teacher or act->>'owner'=me then raise exception 'التحقق من الإنجاز للمخوّل فقط ولا يتحقق مسؤول النشاط من نشاطه'; end if;
@@ -314,7 +314,7 @@ declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'im
 create or replace function private.sv4_outcome_verify(_id uuid, _rev int, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare o sv4_outcomes; g sv4_programs; begin select * into o from sv4_outcomes where id=_id for update; select * into g from sv4_programs where id=o.program_id;
  if o.id is null or not private._sv4_prog_manage(g.school_id) or o.user_id=auth.uid() then raise exception 'التحقق لإدارة البرنامج ولغير صاحب المتابعة'; end if;
- if o.rev is distinct from _rev or o.state<>'submitted' then raise exception 'يُتحقق من متابعة مقدمة وبنسخة سارية'; end if;
+ if o.rev is distinct from _rev or o.state<>'submitted' then raise exception 'يُتحقق من م��ابعة مقدمة وبنسخة سارية'; end if;
  update sv4_outcomes set state='verified',verified_by=auth.uid(),verified_at=now(),note=coalesce(nullif(trim(_note),''),note),rev=rev+1 where id=_id;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'outcome_verify',jsonb_build_object('outcome',_id)); end $$;
 
