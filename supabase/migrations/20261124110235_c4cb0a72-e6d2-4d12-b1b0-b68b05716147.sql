@@ -103,7 +103,7 @@ create function public._sf_validate() returns trigger language plpgsql set searc
   if new.kind not in ('tuition','transport') or new.status not in ('draft','approved','inactive') or new.term1<0 or new.term2<0 or new.term1='NaN'::numeric or new.term2='NaN'::numeric then raise exception 'تهيئة رسوم غير صالحة'; end if;
   if not exists(select 1 from academic_years where id=new.year_id and school_id=new.school_id) then raise exception 'العام خارج الفرع'; end if;
   if new.kind='tuition' then
-   if new.transport_type<>'' or not exists(select 1 from grades where id=new.grade_id and school_id=new.school_id) then raise exception 'اخ��ر صفاً من الفرع'; end if;
+   if new.transport_type<>'' or not exists(select 1 from grades where id=new.grade_id and school_id=new.school_id) then raise exception 'اختر صفاً من الفرع'; end if;
   elsif new.grade_id is not null or new.transport_type not in ('round_trip','outbound','return') then raise exception 'نوع نقل غير صالح'; end if;
  elsif tg_table_name='sf_discounts' then
   if length(btrim(new.name))=0 or length(new.name)>160 or length(btrim(new.year_key))=0 or new.value_type not in ('percent','fixed') or new.kind not in ('tuition','transport','both') or new.value<0 or new.value='NaN'::numeric or (new.value_type='percent' and new.value>100) or new.starts>new.ends or (new.cap is not null and (new.cap<0 or new.cap='NaN'::numeric)) or new.fixed_scope not in ('per_item','per_term','total') or new.sibling_mode not in ('all','second','tiers') or (new.sibling_min is not null and new.sibling_min<2) or cardinality(new.terms)=0 or not new.terms <@ array[1,2] then raise exception 'تهيئة خصم غير صالحة'; end if;

@@ -407,7 +407,7 @@ function PendingTransfers({ school, studentId, onChange }: { school: string; stu
       <span className={r["status"] === "pending" ? "rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900" : "rounded-full bg-muted px-2 py-0.5 text-xs"}>{r["status"] === "pending" ? "بانتظار الاعتماد" : "مرفوضة"}</span>
       <span className="text-xs text-muted-foreground" dir="ltr">{r["paid_at"]}</span>{r["ref"] && <bdi className="text-xs">{r["ref"]}</bdi>}{r["reason"] && <span className="text-xs text-muted-foreground">{r["reason"]}</span>}
       {r["status"] === "pending" && r["can_decide"] && <span className="ms-auto flex gap-2">
-        <Button size="sm" disabled={!!busy} onClick={() => void decide(r, true)}>اعتماد</Button>
+        <Button size="sm" disabled={!!busy} onClick={() => void decide(r, true)}>ا��تماد</Button>
         <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void decide(r, false)}>رفض</Button></span>}
     </div>))}</Section>;
 }

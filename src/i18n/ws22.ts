@@ -744,7 +744,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.24": "المبلغ (ريال)",
   "ws22.pc.requests.25": "نوع الفرق",
   "ws22.pc.requests.26": "عجز −",
-  "ws22.pc.requests.27": "زيا��ة +",
+  "ws22.pc.requests.27": "زيادة +",
   "ws22.pc.requests.28": "المورد المتوقع",
   "ws22.pc.requests.29": "سبب الفرق",
   "ws22.pc.requests.30": "المستلم الجديد",

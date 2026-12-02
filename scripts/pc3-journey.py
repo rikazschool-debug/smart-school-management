@@ -56,7 +56,7 @@ async def main():
             async with o.expect_file_chooser() as fc:
                 await o.get_by_role("button", name="استيراد Excel").click()
             await (await fc.value).set_files("/tmp/browser/pc3j/import.xlsx")
-            await expect(o.get_by_text("معاينة الاستيراد")).to_be_visible()
+            await expect(o.get_by_text("معاينة ا��اس��يراد")).to_be_visible()
             await expect(o.get_by_text("اسم المورد مسجّل مسبقًا")).to_be_visible()
             await expect(o.get_by_role("button", name="اعتماد الاستيراد")).to_be_disabled()
             await o.screenshot(path=str(S / "2_import_preview.png"))
@@ -139,7 +139,7 @@ async def main():
         except Exception:
             print("FAILED accountant at", a.url); print((await a.locator("body").aria_snapshot())[:3000]); await a.screenshot(path=str(S / "fail_acc.png")); raise
         await e.goto(f"{B}/app/procurement?tab=needs", wait_until="domcontentloaded")
-        row = e.get_by_role("row").filter(has_text=ref); await expect(row).to_contain_text("معتم��"); await expect(row).to_contain_text("350")
+        row = e.get_by_role("row").filter(has_text=ref); await expect(row).to_contain_text("معتمد"); await expect(row).to_contain_text("350")
         chk("10 employee sees «معتمد» and approved 350 for the same number", True)
         # 7 owner alone approves second request
         await o.goto(f"{B}/app/procurement?tab=requests&d={fx['disb2']}", wait_until="domcontentloaded")

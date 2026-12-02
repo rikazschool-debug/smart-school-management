@@ -40,7 +40,7 @@ it("requires a match in every active filter and can select an unassigned value",
   expect(matchesStaffFilters({ ...sample, assignment_note: null, account: "none" }, filters)).toBe(true);
   expect(matchesStaffFilters({ ...sample, assignment_note: null, account: "inactive" }, filters)).toBe(false);
   expect(matchesStaffFilters(sample, filters)).toBe(false);
-  expect(staffFilterOptions([null, "منسق", "منسق"], "بلا مسمى وظيفي")).toEqual([
+  expect(staffFilterOptions([null, "��نسق", "منسق"], "بلا مسمى وظيفي")).toEqual([
     { value: "منسق", label: "منسق" }, { value: null, label: "بلا مسمى وظيفي" },
   ]);
 });

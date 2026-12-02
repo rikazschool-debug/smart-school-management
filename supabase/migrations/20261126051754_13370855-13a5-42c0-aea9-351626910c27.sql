@@ -93,7 +93,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('tt.timetable.published','نشر الجدول المدرسي',array['staff'],'schedule_drafts','school','timetables','trigger','فوري','normal','timetable+version','إشعار قائم','registered',null),
  ('course.assignment.decided','قرار تكليف معلم بمقرر',array['teacher'],'course_assignments','school','teacher_assignments','trigger','فوري','normal','assignment_id','decide_assignment','registered',null),
  ('api.key.expiring','قرب انتهاء صلاحية مفتاح API',array['owner'],'_owner_integrations','central','api_keys','scan','يومي','sensitive','key+expiry','_api_alert جزئيًا','registered',null),
- ('api.requests.failing','تكرار فشل طلبات API',array['owner'],'_owner_integrations','central','api_requests','scan','كل 15 دقيقة','sensitive','key+hour','_api_alert','registered',null),
+ ('api.requests.failing','تكرار فشل طلبات API',array['owner'],'_owner_integrations','central','api_requests','scan','��ل 15 دقيقة','sensitive','key+hour','_api_alert','registered',null),
  ('api.limit.exceeded','تجاوز حدود الاستخدام',array['owner'],'_owner_integrations','central','api_requests','trigger','فوري','sensitive','key+window','_api_alert','registered',null),
  ('api.webhook.failed','فشل إرسال Webhook',array['owner'],'_owner_integrations','central','api_deliveries','trigger','عند الإرسال اليدوي','sensitive','delivery_id',null,'registered','الإرسال يبقى يدويًا');
 
@@ -152,7 +152,7 @@ insert into public.au_recipients values
  ('dept_head','مسؤول القسم','dept_head + department',false),('accountant','المحاسب','perm_allows student_finance',false),('hr_officer','مسؤول الموارد البشرية','perm_allows hr_*',false),
  ('counselor','المرشد الطلابي','counselor',false),('supervisor','المشرف التربوي','supervisor_teachers',false),('teacher','المعلم','teacher_assignments',false),
  ('staff','موظف محدد','people_pick',false),('requester','منشئ الطلب','payload.requester',false),('handler','المعالج','payload.handler',false),
- ('organizer','المنظم','payload.organizer',false),('manager','المدير المباش��','hr_assignments',false),('employee','الموظف','payload.employee',false),('nurse','التوجيه الصحي','nurse',false),
+ ('organizer','المنظم','payload.organizer',false),('manager','المدير المباشر','hr_assignments',false),('employee','الموظف','payload.employee',false),('nurse','التوجيه الصحي','nurse',false),
  ('guardian','ولي الأمر','student_guardians — إجراءات مصرح بها فقط',false);
 create table public.au_trigger_types (code text primary key, label text not null, available boolean not null default false, note text);
 insert into public.au_trigger_types values

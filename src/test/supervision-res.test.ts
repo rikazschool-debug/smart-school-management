@@ -14,7 +14,7 @@ describe("wording and search", () => {
   it("filters by subject, stage and keyword (hamza-insensitive)", () => {
     const list = [r({ id: "a" }), r({ id: "b", subjects: ["رياضيات"], keywords: ["أسئلة"] })];
     expect(filterRes(list, { kind: "", domain: "", subject: "علوم", stage: "", q: "" }).map((x) => x.id)).toEqual(["a"]);
-    expect(filterRes(list, { kind: "", domain: "", subject: "", stage: "��لمتوسطة", q: "اسئلة" }).map((x) => x.id)).toEqual(["b"]);
+    expect(filterRes(list, { kind: "", domain: "", subject: "", stage: "المتوسطة", q: "اسئلة" }).map((x) => x.id)).toEqual(["b"]);
   });
   it("splits Arabic comma lists without duplicates", () => expect(splitList("علوم، رياضيات,علوم")).toEqual(["علوم", "رياضيات"]));
 });
