@@ -76,7 +76,7 @@ create or replace function public.od_caps(_org uuid) returns jsonb language sql 
 create or replace function public.od_list(_org uuid, _what text, _q text default null, _school uuid default null, _status text default null)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare q text := nullif(trim(coalesce(_q,'')),''); begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولً��'; end if;
   if _what = 'docs' then
     return coalesce((select jsonb_agg(jsonb_build_object('id',d.id,'school_id',d.school_id,'school',(select name from schools where id=d.school_id),
       'kind',d.kind,'name',d.name,'doc_no',d.doc_no,'issuer',d.issuer,'issued_on',d.issued_on,'expires_on',d.expires_on,'status',_od_status(d.expires_on),

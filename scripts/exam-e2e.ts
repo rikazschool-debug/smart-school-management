@@ -56,7 +56,7 @@ async function main() {
   const dep = await ins("departments", { name: "العلوم" }); const subj = await ins("subjects", { name: "علوم", department_id: dep.id });
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: secA.id });
   const te1 = await ins("teachers", { full_name: "أ. نورة المعلمة", email: t1.email, department_id: dep.id }), te2 = await ins("teachers", { full_name: "أ. هند", email: t2.email, department_id: dep.id });
-  const st = [await ins("students", { full_name: "سارة المستهدفة", csmart_no: `CS${run}1` }), await ins("students", { full_name: "ليان غير المستهدفة", csmart_no: `CS${run}2` }), await ins("students", { full_name: "جود الشعبة ب" })];
+  const st = [await ins("students", { full_name: "سارة المستهدفة", csmart_no: `CS${run}1` }), await ins("students", { full_name: "ليان غير الم��تهدفة", csmart_no: `CS${run}2` }), await ins("students", { full_name: "جود الشعبة ب" })];
   const gu1 = await ins("guardians", { full_name: "ولي أمر سارة" }), gu2 = await ins("guardians", { full_name: "ولي أمر ليان" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id); await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);
   for (const [i, u] of [s1, s2, s3].entries()) await admin.from("students").update({ user_id: u.id }).eq("id", st[i].id);

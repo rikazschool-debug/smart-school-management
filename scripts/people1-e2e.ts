@@ -59,7 +59,7 @@ try {
   check("different person with same first+last gets a free variant automatically", t1.data?.display_name === "خالد العتيبي 2", t1);
   const t1b = await admin.from("teachers").insert({ school_id: B, full_name: "سعيد الغامدي", display_name: "  خالد   العتيبي " });
   check("typed duplicate refused across branches + suggestion", String(t1b.error?.message).includes("غير متاح") && String((t1b.error as any)?.hint).includes("مقترح"), t1b.error);
-  const same = await admin.from("teachers").insert({ school_id: B, full_name: "خالد عبدالله سعد العتيبي", user_id: multi.id }).select("display_name").single();
+  const same = await admin.from("teachers").insert({ school_id: B, full_name: "خالد عبدالله سعد ا��عتيبي", user_id: multi.id }).select("display_name").single();
   check("same person (same login) as teacher reuses one display name", same.data?.display_name === "خالد العتيبي", same);
   const g1 = await admin.from("guardians").insert({ school_id: A, full_name: "نورة الأحمد", national_id: "1100000001" }).select("id, display_name").single();
   const s1 = await admin.from("students").insert({ school_id: B, full_name: "نوره سالم الأحمد" }).select("id, display_name").single();

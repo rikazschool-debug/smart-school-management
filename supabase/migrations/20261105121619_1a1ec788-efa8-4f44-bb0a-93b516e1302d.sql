@@ -203,7 +203,7 @@ begin
   if _outcome='transferred' then
     insert into hr_asset_custodies(org_id,asset_id,employee_id,handed_by,condition_out) values(a.org_id,a.id,_to_emp,auth.uid(),btrim(_condition)) returning id into nid;
     perform _hr_log(a.org_id,'asset_custody',nid,'hand',null,jsonb_build_object('asset',a.id,'employee',_to_emp,'from',c.id),null);
-    if e.user_id is not null then perform _notify(e.user_id,'عهدة جديدة بانتظار ��قرارك','استلمت: '||a.name,'/app/my-employment','asset:'||nid); end if;
+    if e.user_id is not null then perform _notify(e.user_id,'عهدة جديدة بانتظار إقرارك','استلمت: '||a.name,'/app/my-employment','asset:'||nid); end if;
   else
     update hr_assets set status=case _outcome when 'returned' then 'available' else _outcome end, updated_at=now() where id=a.id;
   end if;

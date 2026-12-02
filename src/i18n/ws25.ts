@@ -1382,7 +1382,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.nominations.21": "المصدر",
   "ws25.gift.nominations.22": "القرار",
   "ws25.gift.nominations.23": "المطلوب استكماله",
-  "ws25.gift.nominations.24": "المؤشرات وال��وا��د (",
+  "ws25.gift.nominations.24": "المؤشرات والشواهد (",
   "ws25.gift.nominations.25": "عام",
   "ws25.gift.nominations.26": " · شاهد إضافي",
   "ws25.gift.nominations.27": "التفاصيل متاحة للمنسق والمرشِّح فقط.",
