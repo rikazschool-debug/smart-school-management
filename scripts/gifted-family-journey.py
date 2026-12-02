@@ -17,7 +17,7 @@ async def main():
         br = await pw.chromium.launch(headless=True)
         for vp, tag in [({"width": 1280, "height": 1800}, "desk"), ({"width": 390, "height": 844}, "phone")]:
             g, ge = await page(br, vp, "g1"); await g.goto(B + f"/app/child/{F['student']}?tab=gifted")
-            await step(f"{tag}: guardian sees care plan", expect(g.get_by_text("خطط ال��عاية", exact=True)).to_be_visible(timeout=30000))
+            await step(f"{tag}: guardian sees care plan", expect(g.get_by_text("خطط الرعاية", exact=True)).to_be_visible(timeout=30000))
             await step(f"{tag}: guardian sees program with statuses", expect(g.get_by_text("التسجيل:").first).to_be_visible())
             await step(f"{tag}: guardian sees verified achievement", expect(g.get_by_text("تحدي الابتكار").first).to_be_visible())
             check(f"{tag}: no measure results shown", await g.get_by_text("المقياس").count() == 0)

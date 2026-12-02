@@ -64,7 +64,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('edu.homework.published','نشر واجب أو اختبار',array['teacher'],'bt_homework','school','homework','trigger','فوري','normal','homework_id','hw_tick يُشعر الطلاب','registered',null),
  ('edu.homework.missed','عدم تنفيذ واجب',array['teacher','counselor'],'bt_homework','school','homework_targets','scan','بعد الموعد','sensitive','homework+student','hw_tick','registered','لا تنبيه للأسرة في هذه المرحلة'),
  ('edu.results.published','نشر النتائج',array['teacher'],'bt_homework','school','homework_grades','trigger','فوري','sensitive','homework_id',null,'registered',null),
- ('edu.achievement.low','انخفاض مستوى التحصيل',array['teacher','counselor'],'bt_homework','school','homework_grades','scan','أسبوعي','sensitive','student+week',null,'registered','تجميعي'),
+ ('edu.achievement.low','انخ��اض مستوى التحصيل',array['teacher','counselor'],'bt_homework','school','homework_grades','scan','أسبوعي','sensitive','student+week',null,'registered','تجميعي'),
  ('edu.remedial.late','تأخر تنفيذ خطة علاجية',array['counselor','principal'],'remedial_plans','school','edu_programs','scan','يومي','sensitive','program+day',null,'registered',null),
  ('att.student.absent','تسجيل غياب طالب',array['counselor','staff'],'attendance','school','attendance_days','trigger','عند الاعتماد','sensitive','student+day','att_tick + إشعار الأسرة القائم','registered','لا تكرار إشعار الأسرة'),
  ('att.student.repeated','تكرار الغياب أو التأخر',array['counselor','principal'],'attendance','school','attendance_days','scan','يومي','sensitive','student+week',null,'registered','فرصة جديدة'),
@@ -144,7 +144,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('update_record','تحديث سجل تشغيلي',false,'data change','RPCs القسم','{}','{}','high',true,null,null,'registered','حالة بحالة'),
  ('finance_write','تعديل أرصدة أو اعتماد سداد',false,'money','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: لا تعديل أرصدة أو اعتماد سداد'),
  ('delete_record','حذف سجلات',false,'delete','—','{}','{}','critical',true,null,null,'forbidden','ممنوع'),
- ('grant_permission','منح صلاحيات',false,'permissions','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: الصلاحي��ت للمالك فقط');
+ ('grant_permission','منح صلاحيات',false,'permissions','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: الصلاحيات للمالك فقط');
 create table public.au_recipients (code text primary key, label text not null, resolver text not null, available boolean not null default false);
 insert into public.au_recipients values
  ('assigner','مُسنِد التكليف','payload.assigner + _adm_staff',true),('assignee','المكلَّف بالمهمة','payload.assignee + _adm_staff',true),

@@ -231,7 +231,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if _value is not null and _value ~ '^[1-5]$' then update support_tickets set rating=_value::int where id=_ticket; d := d || jsonb_build_object('rating', _value::int); end if;
     to_s := 'closed'; update support_tickets set status='closed', closed_at=now() where id=_ticket;
   elsif _action='close' then
-    if not mgr or t.status<>'resolved' then raise exception 'تُغلق التذكرة ��عد حلها'; end if;
+    if not mgr or t.status<>'resolved' then raise exception 'تُغلق التذكرة بعد حلها'; end if;
     to_s := 'closed'; update support_tickets set status='closed', closed_at=now() where id=_ticket;
   elsif _action='reopen' then
     if not (me or mgr) or t.status not in ('resolved','closed') then raise exception 'إجراء غير متاح'; end if;

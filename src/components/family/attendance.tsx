@@ -44,7 +44,7 @@ function Legend() { const tt = useT();
   );
 }
 
-/** Monthly calendar: each day shows the recorded status icon. Empty days are ��لم يُرصد», never counted as absence. */
+/** Monthly calendar: each day shows the recorded status icon. Empty days are «لم يُرصد», never counted as absence. */
 export function AttendanceCalendar({ studentId }: { studentId: string }) { const tt = useT();
   const now = new Date(); const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const from = iso(ym.y, ym.m, 1); const to = iso(ym.y, ym.m, new Date(Date.UTC(ym.y, ym.m + 1, 0)).getUTCDate());

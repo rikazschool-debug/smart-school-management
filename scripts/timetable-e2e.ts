@@ -64,7 +64,7 @@ try {
   const term = await insO("terms", { name: "الفصل الدراسي الأول", year_id: year.id, start_date: addDays(today, -30), end_date: addDays(today, 120) });
   const T: any[] = [];
   for (let i = 0; i < 10; i++) T.push(await ins("teachers", { full_name: `معلم ${i + 1}`, user_id: i === 9 ? null : tu[i].id, status: "active" }));
-  const tNoAsg = await ins("teachers", { full_name: "معلم بلا تكليف", status: "active" });
+  const tNoAsg = await ins("teachers", { full_name: "معلم بلا تك��يف", status: "active" });
   const tNoLogin = T[9]; // no account, but assigned
   const subj: [string, number, number, any?][] = [
     ["رياضيات", 6, 0], ["لغة عربية", 6, 1], ["علوم", 4, 2, { needs_double: true, room_kind: "معمل", daily_max: 2 }], ["إنجليزي", 4, 3], ["دين", 4, 4],

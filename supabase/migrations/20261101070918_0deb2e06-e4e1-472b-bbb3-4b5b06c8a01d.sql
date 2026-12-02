@@ -377,7 +377,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   if jsonb_array_length(crit) > 0 then
     if mx is null then raise exception 'معايير التصحيح تتطلب درجة قصوى'; end if;
     select sum((e->>'max')::numeric) into csum from jsonb_array_elements(crit) e;
-    if csum <> mx then raise exception 'مجم��ع بنود المعايير لا يساوي الدرجة القصوى'; end if;
+    if csum <> mx then raise exception 'مجموع بنود المعايير لا يساوي الدرجة القصوى'; end if;
   end if;
   nd := coalesce(nullif(_d->>'due_at','')::timestamptz, h.due_at);
   if nd <> h.due_at and nd <= now() then raise exception 'لا يمكن تقديم الموعد إلى وقت مضى؛ التسليمات السابقة تبقى محكومة بموعدها الأصلي'; end if;

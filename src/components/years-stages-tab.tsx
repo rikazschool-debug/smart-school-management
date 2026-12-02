@@ -40,7 +40,7 @@ export function YearsStagesTab({ org }: { org: string }) {
       const { error } = await db.rpc("school_year_structure_add", { _school: school, _year: year, _kind: adding.kind, _name: name, _stage: adding.stage?.id ?? null, _order: Number(order) });
       if (error) throw error;
       await Promise.all([qc.invalidateQueries({ queryKey: ["year-structure", school, year] }), qc.invalidateQueries({ queryKey: ["ys-catalog", org] }), qc.invalidateQueries({ queryKey: ["opts"] })]);
-      setAdding(null); toast.success("حُفظت ��لإضافة للمدرسة والعام المحددين");
+      setAdding(null); toast.success("حُفظت الإضافة للمدرسة والعام المحددين");
     } catch (error) { toast.error(arabicError(error)); } finally { setBusy(false); }
   };
   const where = () => `«${selectedSchool?.["name"] ?? ""}» · ${displayAcademicYear(selectedYear?.["name"] ?? "")}`;

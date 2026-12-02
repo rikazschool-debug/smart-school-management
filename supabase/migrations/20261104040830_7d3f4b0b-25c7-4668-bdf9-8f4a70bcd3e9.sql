@@ -353,7 +353,7 @@ begin
     if body is null then raise exception 'سبب الاعتذار مطلوب'; end if;
     update mt_requests set status='awaiting_assign', assignee_id=null, accepted_at=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'decline','public',body,jsonb_build_object('assignee',me),null);
-    perform _mt_notify_follow(n,'اعتذار عن ط��ب — بانتظار إعادة الإسناد','decline:'||n.rev);
+    perform _mt_notify_follow(n,'اعتذار عن طلب — بانتظار إعادة الإسناد','decline:'||n.rev);
 
   elsif _action = 'clarify' then
     if not (is_exec or is_follow) or r.status in ('closed','cancelled','clarify','awaiting_approval') then raise exception 'لا يمكن طلب توضيح الآن'; end if;

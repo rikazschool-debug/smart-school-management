@@ -362,7 +362,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       const gName = (v["guardian_name"] ?? "").trim(), gPhoneRaw = v["guardian_phone"] ?? "", gId = latinDigits(v["guardian_id"]).replace(/\D/g, "");
       if (gName || gPhoneRaw || gId) {
         const gp = normPhone(gPhoneRaw);
-        if (!gName) e.push("اسم ولي الأمر مطلوب");
+        if (!gName) e.push("اسم ولي الأمر ��طلوب");
         // name + ID required; the mobile is optional (without it the guardian's login waits as «بيانات ناقصة»)
         if (gPhoneRaw.trim() && !gp) e.push("جوال ولي الأمر غير صالح (05XXXXXXXX)");
         if (!gId) e.push("هوية ولي الأمر مطلوبة");

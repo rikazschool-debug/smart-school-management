@@ -97,7 +97,7 @@ function AssetCard({ a, onDone }: { a: Asset; onDone: () => void }) {
   return (
     <div className="rounded-xl border bg-card p-3 text-sm" role="region" aria-label={t("hr.asr.itemAria", { name: a.name })}>
       <div className="flex flex-wrap items-center gap-2"><span className="flex-1 font-semibold">{a.name}</span><span className="rounded bg-muted px-1.5 text-xs">{lab(t, "hr.as.cat." + a.category, AS_CAT[a.category])}</span><span className="rounded bg-secondary px-1.5 text-xs">{lab(t, "hr.as.st." + a.status, AS_STATUS[a.status])}</span></div>
-      <p className="text-xs text-muted-foreground">{a.school}{a.serial ? <>{t("hr.asr.serialPrefix")}<bdi dir="ltr">{a.serial}</bdi></> : ""}{a.notes ? ` �� ${a.notes}` : ""}</p>
+      <p className="text-xs text-muted-foreground">{a.school}{a.serial ? <>{t("hr.asr.serialPrefix")}<bdi dir="ltr">{a.serial}</bdi></> : ""}{a.notes ? ` · ${a.notes}` : ""}</p>
       {o && <p className="mt-1 text-xs">{t("hr.asr.with")}<b>{o.employee}</b>{t("hr.asr.since")}{o.handed_at.slice(0, 10)} · {o.ack_at ? t("hr.asr.acked") : t("hr.asr.waitAck")}{t("hr.asr.condAtHand")}{o.condition_out}</p>}
       {a.can_manage && !mode && (
         <div className="mt-2 flex flex-wrap gap-2">

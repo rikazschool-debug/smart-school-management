@@ -32,7 +32,7 @@ async def main():
         p = await login(br, "p1")
         try: await p.get_by_role("link", name="الزيارات", exact=True).first.wait_for(timeout=15000)
         except Exception: pass
-        nav = await p.get_by_role("link", name="الزيارات", exact=True).count()
+        nav = await p.get_by_role("link", name="الزيارا��", exact=True).count()
         check("3 principal has «الزيارات» in the menu", nav >= 1)
         await p.goto(B + "/app/family-visits?tab=school"); await p.wait_for_timeout(3500)
         await p.get_by_role("button").filter(has_text="بانتظار ردك").filter(has_text="سالم الزائر").filter(has_text=picked).first.click(); await p.wait_for_timeout(2500)

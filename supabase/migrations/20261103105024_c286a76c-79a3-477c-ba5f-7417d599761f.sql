@@ -46,7 +46,7 @@ create or replace function public._pc_safe(_t text) returns boolean language sql
 
 create or replace function public._pc_core_default() returns jsonb language sql immutable set search_path=public as $$
   select '[{"key":"description","label":"البيان","help":"","required":true},{"key":"supplier","label":"المورد","help":"","required":true},
-    {"key":"purchase_date","label":"تاريخ الشراء","help":"","required":true},{"key":"tax","label":"فاتورة ضر��بية","help":"","required":false},
+    {"key":"purchase_date","label":"تاريخ الشراء","help":"","required":true},{"key":"tax","label":"فاتورة ضريبية","help":"","required":false},
     {"key":"invoice_no","label":"رقم الفاتورة","help":"","required":false},{"key":"invoice_date","label":"تاريخ الفاتورة","help":"","required":false},
     {"key":"lines","label":"البنود","help":"","required":true},{"key":"category","label":"التصنيف","help":"","required":false},
     {"key":"benefit_school","label":"الفرع المستفيد","help":"","required":false},{"key":"notes","label":"ملاحظات","help":"","required":false}]'::jsonb $$;
@@ -536,7 +536,7 @@ language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); a pc_custodies; t pc_custodies; b record; ref text; mid uuid;
 begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
-  if _from = _to then raise exception 'اختر عهدة أخرى'; end if;
+  if _from = _to then raise exception 'اختر ع��دة أخرى'; end if;
   perform 1 from pc_custodies where id in (_from, _to) order by id for update;
   select * into a from pc_custodies where id=_from;
   select * into t from pc_custodies where id=_to;

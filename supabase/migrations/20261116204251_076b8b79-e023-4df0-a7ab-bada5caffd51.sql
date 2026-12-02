@@ -302,7 +302,7 @@ begin
   select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد غير موجود'; end if;
   if not private._sv_can_assign(a.school_id) then raise exception 'لا تملك صلاحية إدارة الإسناد في هذا الفرع'; end if;
   if a.rev<>_rev then raise exception 'تغيّر هذا الإسناد من مستخدم آخر؛ أعد تحميله'; end if;
-  if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد منتهٍ بالفعل'; end if;
+  if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد ��نتهٍ بالفعل'; end if;
   if length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب الإنهاء مطلوب'; end if;
   if a.starts_at>now() then update sv_assignments set cancelled_at=now(), cancel_reason=_reason, updated_by=auth.uid(), rev=rev+1, updated_at=now() where id=_id;
   else update sv_assignments set ends_at=now(), cancel_reason=_reason, updated_by=auth.uid(), rev=rev+1, updated_at=now() where id=_id; end if;
