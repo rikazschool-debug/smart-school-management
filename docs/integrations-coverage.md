@@ -16,7 +16,7 @@
 | المدارس | إدارة المدرسة | الطلبات والنماذج | الطلبات الإدارية (`admin_requests`) | `/api/public/v1/admin_requests` | قراءة | `id` `school_id` `form_id` `form_name` `form_version` `status` ●`submitted_by` `handler_user` `submitted_at` `closed_at` `updated_at` | school_admin | حالة الطلبات ومواعيدها فقط؛ الإجابات والمرفقات وملاحظات المعالجة لا تظهر، والمسودات لا تظهر |
 | المدارس | إدارة المدرسة | المناوبات | مواقع المناوبة (`duty_posts`) | `/api/public/v1/duty_posts` | قراءة | `id` `school_id` `name` `kind` `days` `start_time` `end_time` `required` `active` `updated_at` | school_admin |  |
 | المدارس | إدارة المدرسة | المناوبات | جداول المناوبة المنشورة (`duty_rosters`) | `/api/public/v1/duty_rosters` | قراءة | `id` `school_id` `week_start` `version` `effective_from` `status` `published_at` `updated_at` | school_admin | الجداول المنشورة والمؤرشفة فقط؛ المسودات وتقرير التوزيع لا تظهر |
-| المدارس | إدارة المدرسة | المناوبات | تكليفات المناوبة (`duty_assignments`) | `/api/public/v1/duty_assignments` | قراءة | `id` `school_id` `roster_id` `post_id` `date` `start_time` `end_time` ●`user_id` `status` `source` `exec_status` `updated_at` | school_admin | تكليفات الجداول المنشورة فقط؛ أسباب الإلغاء وملاحظات التنفيذ لا تظهر |
+| المدارس | إدارة المدرسة | المناوبات | تكليفات المناوبة (`duty_assignments`) | `/api/public/v1/duty_assignments` | قراءة | `id` `school_id` `roster_id` `post_id` `date` `start_time` `end_time` ●`user_id` `status` `source` `exec_status` `updated_at` | school_admin | تكليفات الجداول المنشورة فقط؛ أسباب الإلغ��ء وملاحظات التنفيذ لا تظهر |
 | المدارس | إدارة المدرسة | الاجتماعات | الاجتماعات المدرسية (`admin_meetings`) | `/api/public/v1/admin_meetings` | قراءة | `id` `school_id` `title` `purpose` `starts_at` `duration_min` `location` `mode` `status` `agenda` ●`link` `updated_at` | school_admin | الاجتماعات المقيدة واجتماعات الفصول الافتراضية لا تظهر |
 | المدارس | إدارة المدرسة | الاجتماعات | قرارات الاجتماعات (`admin_decisions`) | `/api/public/v1/admin_decisions` | قراءة | `id` `school_id` `meeting_id` `body` `priority` `due_date` `task_id` `created_at` | school_admin |  |
 | المدارس | إدارة المدرسة | الخريطة المدرسية | المباني (`school_buildings`) | `/api/public/v1/school_buildings` | قراءة | `id` `school_id` `name` `floors` `has_basement` `notes` `updated_at` | — |  |
@@ -47,7 +47,7 @@
 | المدارس | الشؤون التعليمية | الفصول الرقمية | الفصول الرقمية (`classrooms`) | `/api/public/v1/classrooms` | قراءة | `id` `school_id` `course_id` `section_room_id` `title` `status` `updated_at` | — | بيانات تعريفية فقط؛ المنشورات والمواد والمحادثات لا تظهر |
 | المدارس | الشؤون التعليمية | الواجبات والاختبارات | الواجبات والاختبارات المنشورة (`homework`) | `/api/public/v1/homework` | قراءة | `id` `school_id` `section_id` `year_id` `term_id` `kind` `title` `available_from` `due_at` `max_score` `status` `updated_at` | — |  |
 | المدارس | شؤون الطلاب | الحضور والمواظبة | الحضور والغياب (`attendance`) | `/api/public/v1/attendance` | قراءة | `id` `school_id` `student_id` `date` `status` `late_minutes` `first_in_at` `source` `updated_at` | — |  |
-| المدارس | شؤون الطلاب | البوابة والاستئذان | حركة البوابة والاستئذان (`gate_movements`) | `/api/public/v1/gate_movements` | قر��ءة | `id` `school_id` `student_id` `date` `kind` `at` ●`note` | — |  |
+| المدارس | شؤون الطلاب | البوابة والاستئذان | حركة البوابة والاستئذان (`gate_movements`) | `/api/public/v1/gate_movements` | قراءة | `id` `school_id` `student_id` `date` `kind` `at` ●`note` | — |  |
 | المدارس | شؤون الطلاب | التوجيه الطلابي | برامج التوجيه الطلابي (`guidance_programs`) | `/api/public/v1/guidance_programs` | قراءة | `id` `school_id` `kind` `domain` `title` `objectives` `start_date` `end_date` `status` `participants` `updated_at` | — | البرامج العامة فقط؛ ملفات الطلاب والجلسات والفئة المستهدفة والنتائج النصية لا تظهر |
 | المدارس | شؤون الطلاب | رعاية الموهوبين | برامج رعاية الموهوبين (`gifted_programs`) | `/api/public/v1/gifted_programs` | قراءة | `id` `school_id` `kind` `title` `domain` `organizer` `audience` `starts_on` `ends_on` `apply_by` `seats` `needs_consent` `source_url` `status` `updated_at` | — | البرامج المفتوحة والمغلقة فقط؛ الترشيحات والمشاركون والخطط والأعمال لا تظهر |
 | المدارس | شؤون الطلاب | الصحة المدرسية | التقويم الصحي التوعوي (`health_calendar`) | `/api/public/v1/health_calendar` | قراءة | `id` `title` `starts_on` `ends_on` `description` `source_url` `updated_at` | — | تقويم مرجعي موحد لا يحتوي بيانات طلاب |
@@ -145,7 +145,7 @@
 | النتائج (`results_info`) | مغطى | التقارير والإحصائيات |
 | اليوم الدراسي والحصص والفسح (`schedule_day`) | مغطى | حصص الانتظار |
 | الفروع ولوحة المدرسة (`branches_info`) | مغطى | المدارس والفروع |
-| ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | مستبعد | إعدادات داخلية |
+| ضبط المحادثات — الردود المحفوظة والآلية والص��تي��ت (`chat_settings`) | مستبعد | إعدادات داخلية |
 | الحضور والانصراف (`hr_attendance`) | مغطى | حضور الموظفين، الإجازات الرسمية |
 | أولياء الأمور والطلاب (`people_family`) | مغطى | بيانات الطلاب، بيانات أولياء الأمور، التسكين في الشعب |
 | الملف الشخصي والإشعارات (`personal_info`) | مستبعد | بيانات شخصية لصاحب الحساب |

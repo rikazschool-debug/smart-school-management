@@ -8,7 +8,7 @@ begin
   if st is null then raise exception 'الطالب غير موجود'; end if;
   if not can_manage_students(st.school_id) then raise exception 'لا تملك صلاحية إدارة الطلاب'; end if;
   if ph is null and nid is null then raise exception 'أدخل رقم هوية ولي الأمر أو جواله'; end if;
-  if coalesce(trim(_name),'')='' then raise exception 'أ��خل اسم ولي الأمر'; end if;
+  if coalesce(trim(_name),'')='' then raise exception 'أدخل اسم ولي الأمر'; end if;
   select * into g from guardians x where x.school_id=st.school_id
     and ((nid is not null and regexp_replace(coalesce(x.national_id,''),'\D','','g')=nid) or (ph is not null and regexp_replace(coalesce(x.phone,''),'\D','','g')=ph))
     order by (nid is not null and regexp_replace(coalesce(x.national_id,''),'\D','','g')=nid) desc, x.created_at limit 1;

@@ -72,7 +72,7 @@ declare u record; les uuid[]; n int; dn text[] := array['الأحد','الإثن
   for u in select * from teacher_unavailability x where x.teacher_id=_teacher and (x.day is null or x.day=_day) and (not _hard or x.hard)
            and (x.valid_to is null or x.valid_to >= _ref) loop
     if les is null then les := _tt_day_lessons((select school_id from teachers where id=_teacher), _day); n := coalesce(array_length(les,1),0); end if;
-    lbl := case u.kind when 'day' then 'لا يدرّس يوم ' || dn[_day+1] when 'period' then 'غير متاح في هذه الحصة' when 'first' then 'لا يدرّس أول حصة' when 'last' then 'لا يدرّس آخر حصة' else 'لا يدرّس آخر حصتين' end;
+    lbl := case u.kind when 'day' then 'لا يدرّس يوم ' || dn[_day+1] when 'period' then 'غير متاح في هذه الحصة' when 'first' then 'لا يدرّس أول حصة' when 'last' then 'لا يد��ّس آخر حصة' else 'لا يدرّس آخر حصتين' end;
     if u.kind='day' or (u.kind='period' and u.period_id=_period) or (u.kind='first' and n>0 and les[1]=_period)
        or (u.kind='last' and n>0 and les[n]=_period) or (u.kind='last2' and n>0 and (les[n]=_period or (n>1 and les[n-1]=_period))) then
       return lbl || coalesce(' (' || nullif(btrim(u.reason),'') || ')', '');
@@ -198,7 +198,7 @@ declare t record; latest uuid; v int; bad record; u uuid; pr record;
 begin
   select * into t from timetables where id=_id for update;
   if t is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
-  if t.status <> 'draft' then raise exception 'هذا الجدول ليس مسودة (ر��ما نُشر مسبقًا)'; end if;
+  if t.status <> 'draft' then raise exception 'هذا الجدول ليس مسودة (ربما نُشر مسبقًا)'; end if;
   if _effective_from is null then raise exception 'حدد تاريخ السريان'; end if;
   perform pg_advisory_xact_lock(hashtext('tt:' || t.school_id || t.year_id || coalesce(t.term_id::text,'')));
   select id into latest from timetables where school_id=t.school_id and year_id=t.year_id and term_id is not distinct from t.term_id and status='published' order by version desc limit 1;

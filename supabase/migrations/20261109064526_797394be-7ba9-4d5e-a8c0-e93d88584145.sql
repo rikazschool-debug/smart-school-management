@@ -59,7 +59,7 @@ begin
     union select user_id from teachers where _idl_phone(phone)=ph and user_id is not null) q;
   if coalesce(array_length(by_id,1),0) > 1 then return jsonb_build_object('action','review','why','الهوية مرتبطة بأكثر من حساب'); end if;
   if by_id is not null and by_ph is not null and not (by_ph <@ by_id) then return jsonb_build_object('action','review','why','الهوية والجوال يخصان حسابين مختلفين'); end if;
-  if by_id is null and by_ph is not null then return jsonb_build_object('action','review','why','الجوال مسجّل لحساب شخص آخر'); end if;
+  if by_id is null and by_ph is not null then return jsonb_build_object('action','review','why','الجوال مسجّل لحساب شخص ��خر'); end if;
   if by_id is null then return jsonb_build_object('action','create'); end if;
   if exists(select 1 from teachers where _idl_nid(national_id)=n and exists(select 1 from schools s where s.id=teachers.school_id and s.org_id<>_org)) then
     return jsonb_build_object('action','review','why','الهوية لمعلم في مؤسسة أخرى'); end if;

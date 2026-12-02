@@ -13,7 +13,7 @@ export function validateSupervisionFile(bytes: Uint8Array, mime: string, name: s
   if (mime === "image/webp") valid = text.startsWith("RIFF") && text.slice(8,12) === "WEBP" && bytes.length >= 20;
   if (mime === "application/pdf") valid = text.startsWith("%PDF-") && text.slice(-1024).includes("%%EOF") && !/\/(JavaScript|JS|Launch|EmbeddedFile|RichMedia)\b/.test(text);
   // Legacy Word is not accepted on signature alone: CFB containers can carry VBA/executables.
-  if (mime === "application/msword") throw Error("مستند Word القديم غير مدعوم للرفع الآمن؛ احفظه بصيغة DOCX أو PDF");
+  if (mime === "application/msword") throw Error("مستند Word القديم غير مدعوم للرفع الآمن؛ ا��فظ�� بصيغة DOCX أو PDF");
   if (mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
     let expanded = 0;
     for (let i = 0; i + 46 <= bytes.length; i++) if (matches(i, [80,75,1,2])) {

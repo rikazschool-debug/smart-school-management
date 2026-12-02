@@ -75,7 +75,7 @@ try {
   const [pA, pD, pB] = [await hours(A, null), await hours(A, dept), await hours(B, null)];
   check("8 department row wins, then branch row, else general hours",
     pD?.s === "07:00:00" && pD?.days?.length === 5 && pA?.s === "00:00:00" && pA?.days?.length === 7 && pB?.s === "07:00:00" && pB?.days?.length === 5, [pA, pD, pB]);
-  const T = (await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: "طابعة", _body: "الطابعة لا تعمل", _priority: "urgent", _category: null, _student: null, _client_key: null })).data as string;
+  const T = (await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: "طابعة", _body: "��لطابعة لا تعمل", _priority: "urgent", _category: null, _student: null, _client_key: null })).data as string;
   const t = (await get(pr, T)).data.ticket;
   const h = (new Date(t.response_due).getTime() - new Date(t.created_at).getTime()) / 3600e3;
   check("9 branch with all-day hours: urgent response due ≈2 clock hours (unless today is a test holiday)", Math.abs(h - 2) < 0.05, [t.created_at, t.response_due]);

@@ -161,7 +161,7 @@ end $$;
 create or replace function public.health_profile_save(_student uuid, _p jsonb) returns void language plpgsql security definer set search_path to 'public' as $$
 declare ed text := _health_editor(_student); s uuid := _health_school(_student);
 begin
-  if ed is null then raise exception 'غير مصرح لك بتعديل الملف الصحي'; end if;
+  if ed is null then raise exception 'غير مصرح لك بتعديل الملف ��لصحي'; end if;
   insert into health_profiles(student_id, school_id, blood_type, height_cm, weight_kg, allergies, diet, emergency_name, emergency_phone, doctor_name, doctor_phone, insurance, notes, updated_by, updated_source)
   values (_student, s, nullif(_p->>'blood_type',''), nullif(_p->>'height_cm','')::numeric, nullif(_p->>'weight_kg','')::numeric, nullif(left(_p->>'allergies',1000),''), nullif(left(_p->>'diet',500),''),
     nullif(left(_p->>'emergency_name',120),''), nullif(left(_p->>'emergency_phone',30),''), nullif(left(_p->>'doctor_name',120),''), nullif(left(_p->>'doctor_phone',30),''), nullif(left(_p->>'insurance',200),''), nullif(left(_p->>'notes',2000),''), auth.uid(), ed)
@@ -206,7 +206,7 @@ begin
     if not found then raise exception 'لا يمكنك تعديل هذا السجل'; end if;
   end if;
   perform _health_log(s,_student,'med_save',jsonb_build_object('id',i,'by',ed,'p',_p));
-  if ed='guardian' then perform _health_notify_staff(_student,'الأدو��ة'); end if;
+  if ed='guardian' then perform _health_notify_staff(_student,'الأدوية'); end if;
   return i;
 end $$;
 

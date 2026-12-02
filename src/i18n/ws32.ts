@@ -60,7 +60,7 @@ const en: Record<string, string> = {
   "لا تملك تسجيل الدفع": "You cannot record payment", "لا تملك تعديل هذه العهدة": "You cannot edit this custody", "لا تملك صلاحية إدارة الموردين": "You cannot manage suppliers",
   "لا تملك صلاحية تعزيز العهدة": "You cannot top up this custody", "لا تملك مراجعة هذا الطلب": "You cannot review this request", "لا يُلغى الطلب بعد بدء اعتماده": "A request cannot be cancelled once approval has started",
   "لا يمكنك تعزيز عهدتك": "You cannot top up your own custody", "لا يوجد بند معتمد": "No approved line", "مبلغ البند غير صالح": "Invalid line amount", "مبلغ التعزيز غير صالح": "Invalid top-up amount",
-  "ملف غير صالح (حتى 2000 صف)": "Invalid file (up to 2000 rows)", "نوع الطلب مطلوب": "Request type is required", "نوع العهدة غير صالح": "Invalid custody type", "نوع العهدة مطلوب": "Custody type is required",
+  "ملف غير صالح (حتى 2000 صف)": "Invalid file (up to 2000 rows)", "نوع الطلب مطلوب": "Request type is required", "نوع العه��ة غير صالح": "Invalid custody type", "نوع العهدة مطلوب": "Custody type is required",
   "يُسجَّل الدفع بعد الاعتماد النهائي فقط": "Payment can be recorded only after final approval",
 };
 registerDict("en", en);

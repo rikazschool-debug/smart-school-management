@@ -233,7 +233,7 @@ $$;
 CREATE OR REPLACE FUNCTION private.edu_case_share(_id uuid, _p jsonb) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE r edu_records; sid uuid; u uuid; sm text:=trim(coalesce(_p->>'summary','')); rc text:=trim(coalesce(_p->>'recommendations','')); BEGIN
   r := private._edu_case_lock(_id, ARRAY['open','following','closed']);
-  IF length(sm) NOT BETWEEN 20 AND 1500 THEN RAISE EXCEPTION 'اكتب ملخصًا واضحًا لولي الأمر (20 ��رفًا على الأقل)'; END IF;
+  IF length(sm) NOT BETWEEN 20 AND 1500 THEN RAISE EXCEPTION 'اكتب ملخصًا واضحًا لولي الأمر (20 حرفًا على الأقل)'; END IF;
   IF length(rc)>1500 THEN RAISE EXCEPTION 'التوصيات طويلة جدًا'; END IF;
   IF coalesce((_p->>'confirm')::boolean,false) IS NOT TRUE THEN RAISE EXCEPTION 'أكّد أن النص لا يتضمن ملاحظات سرية أو تقارير تخصصية'; END IF;
   INSERT INTO edu_case_shares(record_id,school_id,student_id,summary,recommendations) VALUES(r.id,r.school_id,r.student_id,sm,rc) RETURNING id INTO sid;

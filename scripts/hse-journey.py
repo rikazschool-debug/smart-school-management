@@ -38,7 +38,7 @@ async def main():
         for _ in range(20):
             if any("مديرة المدرسة" in o for o in await card.locator("option").all_inner_texts()): break
             await h.wait_for_timeout(1000)
-        await card.get_by_label("اختر حساب المو��ف").select_option(label=[o for o in await card.locator("option").all_inner_texts() if "مديرة المدرسة" in o][0])
+        await card.get_by_label("اختر حساب الموظف").select_option(label=[o for o in await card.locator("option").all_inner_texts() if "مديرة المدرسة" in o][0])
         await card.get_by_role("button", name="ربط بالحساب").click()
         for _ in range(15):
             if "مرتبط — غير مفعّل" in await card.inner_text(): break

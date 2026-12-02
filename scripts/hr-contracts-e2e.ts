@@ -37,7 +37,7 @@ try {
   await grant(pr, "view", "branch");
   const mk = async (u: any, s: string) => { const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف " + u.id.slice(0, 4), school_id: s, user_id: u.id } })).data; if (id) await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id; };
   const E = await mk(emp, A), O = await mk(other, B);
-  const NL = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "بلا ��ساب", school_id: A } })).data;
+  const NL = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "بلا حساب", school_id: A } })).data;
 
   const tpl = (await owner.c.rpc("hr_template_save", { _org: org, _id: null, _name: "قالب", _body: "عقد {{الاسم}} بوظيفة {{الوظيفة}} من {{البداية}}" })).data;
   const comp = [{ kind: "basic", label: "الراتب الأساسي", amount: "8000", currency: "SAR", period: "monthly" }, { kind: "allowance", label: "سكن", amount: "1500", currency: "SAR", period: "monthly" }];

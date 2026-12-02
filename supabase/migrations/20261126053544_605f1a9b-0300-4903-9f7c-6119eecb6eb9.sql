@@ -476,7 +476,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('hr.leave.pending_long','طلب إجازة متأخر الاعتماد',array['hr_officer'],'hr_leave','school','hr_leave_requests','scan','حسب جدولة القاعدة','restricted','request+requested_at','wired','لا يكرر إشعار تقديم الطلب القائم'),
  ('health.awareness.upcoming','موعد نشاط توعوي صحي',array['nurse','student_affairs'],'health','school','health_calendar','scan','حسب جدولة القاعدة','normal','calendar+school','wired','تشغيلي فقط؛ لا بيانات صحية للطلاب')
  on conflict (code) do nothing;
-update public.au_sections set status='pending', reason='التوعية الصحية التشغيلية فقط؛ الملفات والتشخي��ات مستثناة' where key='health';
+update public.au_sections set status='pending', reason='التوعية الصحية التشغيلية فقط؛ الملفات والتشخيصات مستثناة' where key='health';
 update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار'
  where status='registered' and existing is not null;
 update public.au_events set note=coalesce(note||' — ','')||'بانتظار: '||case
@@ -511,7 +511,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('fin.transport.subscribed','exempt','معفى','bool',null,'sf_transport.exempt'),('fin.transport.subscribed','school','المدرسة','uuid',null,'sf_transport.school_id'),
  ('people.student.created','status','حالة الطالب','text',null,'students.status'),('people.student.created','gender','الجنس','text',null,'students.gender'),
  ('people.student.created','school','المدرسة','uuid',null,'students.school_id'),
- ('api.key.expiring','days_left','الأيام المتبقية','number',null,'expires_at'),('api.key.expiring','env','البيئة','status',array['test','live'],'api_keys.env'),
+ ('api.key.expiring','days_left','الأيام المتب��ية','number',null,'expires_at'),('api.key.expiring','env','البيئة','status',array['test','live'],'api_keys.env'),
  ('api.webhook.failed','failed_24h','فشل خلال 24 ساعة','number',null,'api_deliveries'),('api.webhook.failed','dead_24h','معزول خلال 24 ساعة','number',null,'api_deliveries'),
  ('health.awareness.upcoming','days_left','الأيام المتبقية','number',null,'health_calendar.starts_on'),('health.awareness.upcoming','school','المدرسة','uuid',null,'schools.id');
 

@@ -72,7 +72,7 @@ begin
   if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
   if _school is null or not exists(select 1 from _hr_att_my_schools(emp) m where m.school_id=_school) then raise exception 'لست معيّنًا في هذه المدرسة اليوم'; end if;
   select * into st from hr_att_sites where school_id=_school;
-  if not found then raise exception 'لم يُضبط موقع المدر��ة بعد؛ تواصل مع الموارد البشرية'; end if;
+  if not found then raise exception 'لم يُضبط موقع المدرسة بعد؛ تواصل مع الموارد البشرية'; end if;
   if _lat is null or _lng is null or _accuracy is null or _read_at is null then raise exception 'تعذّر الحصول على موقعك؛ اسمح بالوصول للموقع وأعد المحاولة'; end if;
   if _read_at > t + interval '10 seconds' or _read_at < t - interval '60 seconds' then raise exception 'قراءة الموقع قديمة؛ أعد المحاولة'; end if;
   if _accuracy > st.max_accuracy_m then raise exception 'دقة الموقع ضعيفة (% م، المسموح % م)؛ انتقل لمكان مفتوح وأعد المحاولة', round(_accuracy), st.max_accuracy_m; end if;

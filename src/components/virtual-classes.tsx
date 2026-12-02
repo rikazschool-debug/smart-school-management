@@ -143,7 +143,7 @@ function Attendance({ s, back }: { s: Row; back: () => void }) {
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card">
           <table className="w-full text-sm">
-            <thead className="bg-muted/50 text-xs text-muted-foreground"><tr>{[tl("الاسم"), tl("الصفة"), tl("أول دخول"), tl("آخر ظهور/خروج"), tl("مرات الدخول"), tl("المدة"), tl("الحالة")].map((h) => <th key={h} className="px-3 py-2 text-start font-medium">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-xs text-muted-foreground"><tr>{[tl("الاسم"), tl("الصفة"), tl("أول ��خول"), tl("آخر ظهور/خروج"), tl("مرات الدخول"), tl("المدة"), tl("الحالة")].map((h) => <th key={h} className="px-3 py-2 text-start font-medium">{h}</th>)}</tr></thead>
             <tbody>{(q.data as Row[]).map((r) => (
               <tr key={r.user_id} className="border-t">
                 <td className="px-3 py-2">{r.full_name}</td><td className="px-3 py-2">{r.is_teacher ? tl("المعلم") : tl("طالب")}</td>

@@ -39,7 +39,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','contracts','label','مطابقة العقود — الطلاب','parent','school_admin',
       'actions',jsonb_build_array('match'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('match','رفع ��شف العقود ومطابقته واعتماده'))))
+      'labels',jsonb_build_object('match','رفع كشف العقود ومطابقته واعتماده'))))
   from (select _perm_catalog_v11() b) x $$;
 alter function public._perm_base(uuid,uuid,text,text) rename to _perm_base_v11;
 create or replace function public._perm_base(_school uuid, _uid uuid, _section text, _action text) returns boolean

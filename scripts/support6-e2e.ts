@@ -43,7 +43,7 @@ check("7 pending attachment row created", !df.error && !!rec?.id, df.error);
 check("8 disallowed type refused", !!(await owner.rpc("create_support_draft_file", { _school: S1, _name: "x.exe", _mime: "application/x-msdownload", _size: 10 })).error);
 check("9 oversize refused", !!(await owner.rpc("create_support_draft_file", { _school: S1, _name: "big.pdf", _mime: "application/pdf", _size: 500 * 1048576 })).error);
 check("10 teacher cannot create draft attachments", !!(await t1.rpc("create_support_draft_file", { _school: S1, _name: "a.png", _mime: "image/png", _size: 10 })).error);
-const notUp = await owner.rpc("support_open", { _school: S1, _title: "قب�� الرفع", _body: "الملف لم يُرفع بعد", _files: [rec.id], _client_key: crypto.randomUUID() });
+const notUp = await owner.rpc("support_open", { _school: S1, _title: "قبل الرفع", _body: "الملف لم يُرفع بعد", _files: [rec.id], _client_key: crypto.randomUUID() });
 check("11 create refused while the file is not uploaded", !!notUp.error);
 const up = await owner.storage.from("rikaz-files").upload(rec.storage_path, new Blob([new Uint8Array([137, 80, 78, 71, 1, 2, 3, 4, 5, 6])], { type: "image/png" }), { contentType: "image/png" });
 check("12 file uploaded", !up.error, up.error);
