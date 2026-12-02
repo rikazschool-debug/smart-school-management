@@ -527,7 +527,7 @@ begin
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, file_id, doc_date, note, actor, idem_key)
     values (c.org_id, c.id, 'return', -_amount, _pc_ref(c.org_id, 'move', 'MV'), _method, _file, _doc_date, coalesce(nullif(btrim(coalesce(_note,'')),''), 'إعادة المتبقي للإدارة'), me, _key) returning id into mid;
   perform _pc_log(c.org_id, 'custody', c.id, 'return_cash', null, jsonb_build_object('move', mid, 'amount', _amount), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'استُلم ا��مب��غ المعاد من عهدتك', c.ref || ' — ' || _amount || ' ريال', 'pc-ret:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'استُلم المبلغ المعاد من عهدتك', c.ref || ' — ' || _amount || ' ريال', 'pc-ret:' || mid);
   return mid;
 end $$;
 

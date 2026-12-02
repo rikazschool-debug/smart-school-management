@@ -190,7 +190,7 @@ async def forms(b):
         await flow.scroll_into_view_if_needed(); await o.screenshot(path=str(S / "1b_topup_form.png"))
         await o.get_by_role("button", name="تنفيذ التعزيز").click()
         d = o.get_by_role("alertdialog"); await expect(d).to_be_visible(); await d.get_by_role("button").last.click(); await expect(d).to_be_hidden()
-        row = o.get_by_test_id("custody-history").get_by_role("row").filter(has_text="تعزيز العه��ة")
+        row = o.get_by_test_id("custody-history").get_by_role("row").filter(has_text="تعزيز العهدة")
         await expect(row).to_have_count(1); await expect(row).to_contain_text(amt("770.00")); await expect(row).to_contain_text(amt("1,270.00"))
         chk("top-up executed: history row shows 770.00 → 1,270.00")
         await o.get_by_role("button", name="تعديل العهدة").click()

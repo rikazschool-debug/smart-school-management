@@ -33,7 +33,7 @@
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | النقل المدرسي (`transport`) | `/api/public/v1/transport` | قراءة | `id` `school_id` `student_id` `year_id` `term` `transport_type` `bus_id` `starts` `active` `exempt` `updated_at` | finance |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الأعوام الدراسية (`academic_years`) | `/api/public/v1/academic_years` | قراءة | `id` `school_id` `name` `start_date` `end_date` `is_current` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الفصول الدراسية (`terms`) | `/api/public/v1/terms` | قراءة | `id` `school_id` `year_id` `name` `start_date` `end_date` `available` `updated_at` | — |  |
-| المدارس | ا��شؤون التعليمية | الإعداد الأكاديمي | المراحل (`stages`) | `/api/public/v1/stages` | قراءة | `id` `school_id` `name` `sort_order` `updated_at` | — |  |
+| المدارس | الشؤون التعليمية | الإعداد الأكاديمي | المراحل (`stages`) | `/api/public/v1/stages` | قراءة | `id` `school_id` `name` `sort_order` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الصفوف (`grades`) | `/api/public/v1/grades` | قراءة | `id` `school_id` `stage_id` `name` `sort_order` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الشعب (`sections`) | `/api/public/v1/sections` | قراءة | `id` `school_id` `stage_id` `grade_id` `year_id` `term_id` `name` `capacity` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الأقسام والمواد | الأقسام العلمية (`departments`) | `/api/public/v1/departments` | قراءة | `id` `school_id` `name` `updated_at` | — |  |

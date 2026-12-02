@@ -48,7 +48,7 @@ async def main():
         p = await login(br, "pr")
         await p.goto(B + "/app/hr"); await p.wait_for_timeout(3000)
         await p.screenshot(path=SH + "2_principal.png")
-        await p.get_by_role("button").filter(has_text="معلم الت��ربة").first.click(); await p.wait_for_timeout(2500)
+        await p.get_by_role("button").filter(has_text="معلم التجربة").first.click(); await p.wait_for_timeout(2500)
         check("9 principal sees branch staff with masked ID, no add/export/edit", await p.get_by_text("••••78").count() == 1 and await p.get_by_text("0012345678").count() == 0 and await p.get_by_role("button", name="إضافة موظف").count() == 0 and await p.get_by_role("button", name="Excel").count() == 0 and await p.get_by_role("button", name="تعديل الملف").count() == 0)
         # teacher self-service on phone
         t1 = await login(br, "t1", 390, 844)

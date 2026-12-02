@@ -301,7 +301,7 @@ declare c record; pol record; blk text; fid uuid := gen_random_uuid(); path text
   blk := conv_send_block(_conv);
   if blk is not null then raise exception '%', blk; end if;
   if not c.allow_attachments then raise exception 'المرفقات غير مسموحة في هذه المحادثة'; end if;
-  if c.school_id is null then raise exception 'المرفقات غير متاحة ��ي المجموعات العابرة للفروع حاليًا'; end if;
+  if c.school_id is null then raise exception 'المرفقات غير متاحة في المجموعات العابرة للفروع حاليًا'; end if;
   select * into pol from _file_policy(c.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
@@ -481,7 +481,7 @@ create or replace function public.start_family_conversation(_student uuid, _guar
 declare g record; kind text; st record; cid uuid; key text; begin
   select * into g from guardians where id=_guardian;
   select * into st from students where id=_student;
-  if g is null or st is null then raise exception 'بيانات غير صال��ة'; end if;
+  if g is null or st is null then raise exception 'بيانات غير صالحة'; end if;
   if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
   kind := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
   if kind is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تسمح بهذه المحادثة'; end if;
@@ -655,7 +655,7 @@ declare c record; m record; begin
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if c is null or c.kind<>'group' or m is null then raise exception 'لست عضوًا في هذه المجموعة'; end if;
   if m.role='owner' then raise exception 'انقل الملكية قبل المغادرة'; end if;
-  if m.source='derived' then raise exception 'عضويتك مشتقة من القسم؛ يمكنك كتم المجموعة بدل مغادرتها'; end if;
+  if m.source='derived' then raise exception 'ع��وي��ك مشتقة من القسم؛ يمكنك كتم المجموعة بدل مغادرتها'; end if;
   update conversation_members set left_at=now(), left_reason='غادر', updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'member_leave', '{}');
 end $$;

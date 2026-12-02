@@ -1,6 +1,6 @@
 create or replace function public._staff_title(_school uuid, _uid uuid, _role text) returns text language sql stable security definer set search_path=public as $$
   select case when _role <> 'teacher' or exists(select 1 from teachers t where t.user_id=_uid and t.school_id=_school and t.status='active') then _role
-    else coalesce(nullif(concat_ws(' و', 
+    else coalesce(nullif(concat_ws(' ��', 
       case when _perm_allows_user(_school,_uid,'maint_school','execute') then 'مدير صيانة المدارس' when _perm_allows_user(_school,_uid,'maint_school','follow') then 'مسؤول متابعة صيانة المدارس' end,
       case when _perm_allows_user(_school,_uid,'maint_bus','execute') then 'مدير صيانة الباصات' when _perm_allows_user(_school,_uid,'maint_bus','follow') then 'مسؤول صيانة الباصات' end),''), 'موظف تشغيل') end $$;
 revoke all on function public._staff_title(uuid,uuid,text) from public, anon, authenticated;

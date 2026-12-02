@@ -64,7 +64,7 @@ try {
   // Branch suspension
   const before = await t.c.from("schools").select("id").in("id", [A, B]);
   check("5 teacher reads both branches before", before.data?.length === 2, before.data);
-  const su = await owner.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "��عليق مؤقت" });
+  const su = await owner.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "تعليق مؤقت" });
   const openA = await t.c.from("schools").select("id").eq("id", A);
   const openB = await t.c.from("schools").select("id").eq("id", B);
   check("6 open session: suspended branch blocked at once, other branch link untouched", !su.error && openA.data?.length === 1 && !openB.data?.length, [su.error, openA.data, openB.data]);
