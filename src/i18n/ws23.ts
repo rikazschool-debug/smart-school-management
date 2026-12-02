@@ -176,7 +176,7 @@ const ar: Dict = {
   "ws23.classes.5": "المعلمون:",
   "ws23.classes.6": "لم يُكلَّف بعد",
   "ws23.classes.7": "آخر نشاط:",
-  "ws23.classes.8": "← كل المجموعات",
+  "ws23.classes.8": "← كل ��لمجموعات",
   "ws23.classes.9": "مجموعة الشعبة",
   "ws23.classes.10": " ({p0} جديدة)",
   "ws23.classes.11": "طالب •",

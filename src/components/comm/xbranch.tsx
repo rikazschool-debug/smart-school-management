@@ -25,7 +25,7 @@ export function useXbranch(orgId: string | null | undefined) {
 
 const STAFF_ROLES = ["principal", "vice_principal", "dept_head", "supervisor", "student_affairs", "teacher", "counselor", "nurse", "security"];
 
-/** Org-owner setting «التواصل بين الفروع». */
+/** Org-owner setting «التواصل بين ��لفروع». */
 export function XbranchSettings({ orgId }: { orgId: string }) {
   const t = useT();
   const q = useXbranch(orgId);

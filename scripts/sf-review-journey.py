@@ -23,7 +23,7 @@ async def fail(pg, tag):
     print("FAILED at", pg.url); print((await pg.locator("body").aria_snapshot())[:7000]); await pg.screenshot(path=str(S / f"failure_{tag}.png"))
 
 async def finance(b):
-    fx = json.load(open("/tmp/browser/sfprev/fixture.json")); K1 = "سلطان ناصر العتيبي"
+    fx = json.load(open("/tmp/browser/sfprev/fixture.json")); K1 = "سلطان ��اصر العتيبي"
     c, o = await login(b, fx["users"]["owner"]["email"], fx["pw"])
     try:
         await o.goto(f"{B}/app/finance?v=accounts", wait_until="domcontentloaded")

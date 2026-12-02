@@ -27,7 +27,7 @@ async function decrypt(s: string) {
     return new TextDecoder().decode(p);
   } catch {
     // AES-GCM refuses a different MQ_CRED_KEY than the one the link was saved with (e.g. a copied environment)
-    throw new Error("تعذّر قراءة المفتاح المحفوظ: مفتاح التشفير ��ي هذه البيئة لا يطابق المفتاح الذي حُفظ به الربط — أعد حفظ مفتاح مقسم أو صحّح مفتاح التشفير");
+    throw new Error("تعذّر قراءة المفتاح المحفوظ: مفتاح التشفير في هذه البيئة لا يطابق المفتاح الذي حُفظ به الربط — أعد حفظ مفتاح مقسم أو صحّح مفتاح التشفير");
   }
 }
 

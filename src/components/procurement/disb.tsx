@@ -228,7 +228,7 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
               : <Pill tone={TONE[l.status] ?? "muted"}>{L_STATUS()[l.status]}</Pill>}{l.approved_by ? <span className="block text-xs text-muted-foreground">{l.approved_by}</span> : null}</td>
             {d.can.review && <td className={`${TD} whitespace-nowrap`}>{l.status !== "deleted" && <>
               {l.status !== "approved" && <Button size="sm" disabled={locked} aria-label={`${tl("اعتماد البند")} ${l.pos}`} onClick={() => void act(l, "approve")}><Check className="size-4" />{tl("اعتماد")}</Button>}
-              {l.status !== "rejected" && <Button size="sm" variant="outline" disabled={locked} aria-label={`${tl("عدم اعتماد البن��")} ${l.pos}`} onClick={() => void act(l, "reject")}><X className="size-4" />{tl("عدم اعتماد")}</Button>}
+              {l.status !== "rejected" && <Button size="sm" variant="outline" disabled={locked} aria-label={`${tl("عدم اعتماد البند")} ${l.pos}`} onClick={() => void act(l, "reject")}><X className="size-4" />{tl("عدم اعتماد")}</Button>}
               <Button size="icon" variant="ghost" aria-label={`${tl("تعديل البند")} ${l.pos}`} disabled={locked} onClick={() => setEdit({ ...l })}><Pencil className="size-4" /></Button>
               <Button size="icon" variant="ghost" aria-label={`${tl("حذف البند")} ${l.pos}`} disabled={locked} onClick={async () => { const r = await askText(tl("سبب حذف البند"), { required: false, ok: tl("حذف") }); if (r !== null) void act(l, "delete", { reason: r }); }}><Trash2 className="size-4" /></Button></>}</td>}
           </tr>))}</tbody>

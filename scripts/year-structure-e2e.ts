@@ -33,7 +33,7 @@ try {
     return { c, id: signed.user.id };
   }
   const owner = await user("owner"), principal = await user("principal");
-  org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار المراحل ${run}`, _school_name: "مدرسة الهيكل أ" }), "test org") as string;
+  org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار المراح�� ${run}`, _school_name: "مدرسة الهيكل أ" }), "test org") as string;
   const A = must(await admin.from("schools").select("id").eq("org_id", org).single(), "A").id as string; tr.addSchool(A);
   const B = must(await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة الهيكل ب", _code: null, _city: null, _stage_type: null }), "B") as string; tr.addSchool(B);
   must(await admin.from("memberships").insert({ org_id: org, school_id: A, user_id: principal.id, role: "principal", is_active: true }), "principal membership");

@@ -142,7 +142,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
     end if;
   end loop;
   wr := nullif(_d->>'minutes_writer','')::uuid;
-  if wr is not null and wr <> auth.uid() and not (wr = any(mem)) then raise exception 'كاتب المحضر يجب أن يكو�� من المشاركين'; end if;
+  if wr is not null and wr <> auth.uid() and not (wr = any(mem)) then raise exception 'كاتب المحضر يجب أن يكون من المشاركين'; end if;
   dep := nullif(_d->>'department_id','')::uuid;
   if dep is not null and not exists(select 1 from departments where id=dep and school_id=_school) then raise exception 'قسم غير صالح'; end if;
   reason := nullif(btrim(coalesce(_d->>'change_reason','')),'');

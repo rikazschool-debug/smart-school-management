@@ -154,7 +154,7 @@ declare r hr_pf_reviews; c jsonb; s jsonb := '{}'; ev jsonb := '[]'; src jsonb; 
 begin
   select * into r from hr_pf_reviews where id=_id for update; if not found or r.evaluator<>auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
   if not _hr_ext_on(r.org_id,'performance') or not _hr_pf_user_can(r.school_id,auth.uid(),'evaluate') then raise exception 'صلاحية التقييم غير متاحة'; end if;
-  if r.status not in ('assigned','returned') then raise exception 'التقييم ليس في ��رح��ة التعبئة'; end if;
+  if r.status not in ('assigned','returned') then raise exception 'التقييم ليس في مرحلة التعبئة'; end if;
   for c in select * from jsonb_array_elements(r.criteria) loop
     if (_p->'scores') ? (c->>'key') and nullif(_p->'scores'->>(c->>'key'),'') is not null then
       if (_p->'scores'->>(c->>'key')) !~ '^[0-9]+(\.[0-9]+)?$' or (_p->'scores'->>(c->>'key'))::numeric > (c->>'max')::numeric then raise exception 'درجة «%» بين 0 و%', c->>'label', c->>'max'; end if;

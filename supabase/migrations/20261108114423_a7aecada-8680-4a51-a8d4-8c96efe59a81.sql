@@ -176,7 +176,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare n text := nullif(regexp_replace(btrim(coalesce(_name,'')),'\s+',' ','g'),''); r uuid;
 begin
   if not (is_org_owner(_org) or perm_scope(_org, auth.uid(), 'people', 'tags_manage') = 'org') then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
-  if n is null or length(n) > 40 then raise exception 'اسم الوسم مطل��ب (��تى 40 حرفًا)'; end if;
+  if n is null or length(n) > 40 then raise exception 'اسم الوسم مطلوب (حتى 40 حرفًا)'; end if;
   if _color not in ('slate','red','amber','green','teal','blue','violet','pink') then raise exception 'لون غير معروف'; end if;
   if _kinds is null or cardinality(_kinds)=0 or not (_kinds <@ array['teacher','employee','student','guardian']) then raise exception 'اختر فئة واحدة على الأقل'; end if;
   if exists(select 1 from pp_tags where org_id=_org and lower(name)=lower(n) and id is distinct from _id) then raise exception 'يوجد وسم بالاسم نفسه'; end if;
@@ -280,7 +280,7 @@ begin
       union all select jsonb_build_object('at',l.removed_at,'type','tag','title','إزالة وسم: '||t.name,'by',_pp_name(l.removed_by),'status','أزيل')
         from pp_tag_links l join pp_tags t on t.id=l.tag_id where l.kind=_kind and l.rec_id=_id and l.removed_at is not null) q), '[]');
   -- bulk operations that touched this record
-  ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',o.created_at,'type','bulk','title',case o.action when 'account_on' then 'تنشيط حساب الدخول (إجراء جماعي)' when 'account_off' then 'إيقاف حساب الدخول (إجراء جماعي)' when 'tag_add' then 'إسناد وسم (إجراء جماعي)' else 'إزالة وسم (إجراء جماعي)' end,
+  ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',o.created_at,'type','bulk','title',case o.action when 'account_on' then 'تنشيط حساب الدخول (إجراء جماعي)' when 'account_off' then 'إيقاف حسا�� الدخول (إجراء جماعي)' when 'tag_add' then 'إسناد وسم (إجراء جماعي)' else 'إزالة وسم (إجراء جماعي)' end,
       'by',_pp_name(o.actor),'status',case x->>'status' when 'ok' then 'نجح' when 'refused' then 'رُفض' else 'تعذّر' end))
     from pp_ops o, jsonb_array_elements(o.results) x where o.kind=_kind and o.org_id=r.org and (x->>'id')::uuid=_id and o.action in ('account_on','account_off','tag_add','tag_remove')
       and (own or o.school_id = any(vis))), '[]');

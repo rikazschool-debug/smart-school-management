@@ -19,7 +19,7 @@ const ar: Record<string, string> = {
   "ws22.mt.needpanel.14": "لا يوجد احتياج شراء مرتبط. الصيانة لا تتعامل مع المال؛ الشراء يتم عبر المشتريات بعد اعتماد المدير.",
   "ws22.mt.needpanel.15": "البنود المقترحة من فريق الصيانة",
   "ws22.mt.needpanel.16": "وصف البند {p}",
-  "ws22.mt.needpanel.17": "ا��صن�� أو القطعة",
+  "ws22.mt.needpanel.17": "الصنف أو القطعة",
   "ws22.mt.needpanel.18": "كمية البند {p}",
   "ws22.mt.needpanel.19": "حذف البند",
   "ws22.mt.needpanel.20": "بند",

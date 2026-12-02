@@ -130,7 +130,7 @@ function Balances({ org, k }: { org: string; k: Caps }) {
   });
   const doAdjust = async (r: BalRow) => {
     const n = await askText(t("hr.lv.adjustPrompt", { employee: r.employee, type: r.type }), { required: true }); if (!n) return;
-    const days = Number(n.replace(/[٠-٩]/g, (c) => String("٠١٢٣��٥٦٧٨٩".indexOf(c))));
+    const days = Number(n.replace(/[٠-٩]/g, (c) => String("٠١٢٣٤٥٦٧٨٩".indexOf(c))));
     if (!Number.isFinite(days) || days === 0) { toast.error(t("hr.lv.nonZero")); return; }
     const reason = await askText(t("hr.lv.adjustReason"), { required: true }); if (reason) adjust.mutate({ emp: r.employee_id, type: r.type_id, days, reason });
   };

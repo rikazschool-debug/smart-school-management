@@ -22,7 +22,7 @@ export const uploadSupervisionEvidence = createServerFn({ method: "POST" }).midd
 });
 export const readSupervisionEvidence = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d: { id: string }) => d).handler(async ({ data, context }) => {
   setResponseHeader("Cache-Control", "no-store");
-  const m = await context.supabase.rpc("sv3_file_meta", { _file: data.id, _write: false }); if (m.error) throw Error("الم��ف غير متاح ضمن صلاحيتك الحالية");
+  const m = await context.supabase.rpc("sv3_file_meta", { _file: data.id, _write: false }); if (m.error) throw Error("الملف غير متاح ضمن صلاحيتك الحالية");
   const meta = m.data as unknown as Meta;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const r = await supabaseAdmin.storage.from("rikaz-files").download(meta.path); if (r.error || !r.data) throw Error("تعذر قراءة الملف");
