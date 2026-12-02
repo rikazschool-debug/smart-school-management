@@ -27,7 +27,7 @@ const yr = async (name: string, start: string, end: string, cur: boolean) => mus
 const Y0 = await yr("1447/1448", "2025-08-01", "2026-07-31", false), Y = await yr("1448/1449", "2026-08-01", "2027-07-31", true);
 const STG = must(await owner.c.from("stages").insert({ school_id: S, name: "الثانوية" }).select("id").single(), "stage")!.id;
 const G = must(await owner.c.from("grades").insert({ school_id: S, stage_id: STG, name: "أول" }).select("id").single(), "grade")!.id;
-const term = async (y: string, a: string, b: string, n = "الفصل الدراسي الأول") => must(await owner.c.from("terms").insert({ school_id: S, year_id: y, name: n, start_date: a, end_date: b }).select("id").single(), "term")!.id as string;
+const term = async (y: string, a: string, b: string, n = "الفصل ا��در��سي الأول") => must(await owner.c.from("terms").insert({ school_id: S, year_id: y, name: n, start_date: a, end_date: b }).select("id").single(), "term")!.id as string;
 const sec = async (y: string, t: string, n: string) => must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: y, term_id: t, name: n, capacity: 30 }).select("id").single(), "section")!.id as string;
 const SEC0A = await sec(Y0, await term(Y0, "2025-08-01", "2026-01-15"), "قديم1");
 const SEC0 = await sec(Y0, await term(Y0, "2026-01-16", "2026-07-31", "الفصل الدراسي الثاني"), "قديم"), SEC = await sec(Y, await term(Y, "2026-08-01", "2027-07-31"), "جديد");

@@ -267,7 +267,7 @@ begin
   select * into c from courses where id=_course; select * into per from grade_periods where id=_period;
   if c.id is null or per.id is null or per.school_id <> c.school_id or per.year_id <> c.year_id then raise exception 'المقرر لا يتبع هذه الفترة'; end if;
   select id into gid from gradebooks where course_id=_course and period_id=_period; if gid is not null then return gid; end if;
-  if not (public._gb_teacher(_course) or public._gb_admin(c.school_id)) then raise exception 'فتح سجل ال��رجات لمعلم المقرر بتكليف ساري أو للإدارة'; end if;
+  if not (public._gb_teacher(_course) or public._gb_admin(c.school_id)) then raise exception 'فتح سجل الدرجات لمعلم المقرر بتكليف ساري أو للإدارة'; end if;
   select se.grade_id into gr from sections se where se.id=c.section_id;
   select p.id into pl from grade_plans p where p.school_id=c.school_id and p.year_id=c.year_id and p.status='approved' and p.effective_from <= public.school_today()
     and (p.term_id is null or p.term_id = per.term_id)

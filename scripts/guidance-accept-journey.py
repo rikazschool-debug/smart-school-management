@@ -39,7 +39,7 @@ async def main():
                 await expect(t2.get_by_text("لا يمكن فتح هذه الإحالة").or_(t2.get_by_text("لا توجد صلاحية على التوجيه الطلابي"))).to_be_visible(timeout=20000)
                 check(f"{tag}: other teacher refused, no student name", "سارة" not in await t2.locator("main").inner_text()); await t2.context.close()
                 g = await login(br, vp, "g1"); await g.goto(f"{B}/app/child/{F['student']}?tab=guidance")
-                await expect(g.get_by_role("tab", name="رسائل المتابعة")).to_have_attribute("aria-selected", "true", timeout=20000)
+                await expect(g.get_by_role("tab", name="رسائل ا��متابعة")).to_have_attribute("aria-selected", "true", timeout=20000)
                 check(f"{tag}: guardian notification link opens the follow-up messages tab", True); await g.screenshot(path=SH + f"accept_guardian_{tag}.png"); await g.context.close()
                 if tag == "desk":
                     U = str(int(time.time()) % 100000)

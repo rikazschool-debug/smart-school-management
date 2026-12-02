@@ -113,7 +113,7 @@ begin
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;
     if x->>'type'='date' and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'الحقل «%» يقبل تاريخًا', x->>'label'; end if;
     if x->>'type'='choice' and not (x->'options' ? v) then raise exception 'قيمة غير مسموحة في «%»', x->>'label'; end if;
-    if x->>'type' in ('text','longtext') and not _pc_safe(v) then raise exception 'لا تُقبل الرموز أو الصيغ في «%»', x->>'label'; end if;
+    if x->>'type' in ('text','longtext') and not _pc_safe(v) then raise exception 'لا تُقبل الرم��ز أو الصيغ في «%»', x->>'label'; end if;
     if x->>'type'='file' and (v !~ '^[0-9a-f-]{36}$' or not exists(select 1 from files f where f.id=v::uuid and f.source_type='pc' and f.category='expense' and f.source_id=_expense)) then
       raise exception 'ارفع ملف «%» ضمن مرفقات المصروف ثم اختره', x->>'label'; end if;
     out := out || jsonb_build_object(x->>'key', left(v, case when x->>'type'='longtext' then 4000 else 300 end));

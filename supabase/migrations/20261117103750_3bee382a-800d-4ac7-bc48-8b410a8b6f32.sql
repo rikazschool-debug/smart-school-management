@@ -47,7 +47,7 @@ begin
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
       {"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
     {"title":"الأهداف","fields":[
-      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقا��."}]},
+      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقام."}]},
     {"title":"الإجراءات والموارد","fields":[
       {"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع."},
       {"key":"resources","label":"الموارد اللازمة","type":"textarea"},
@@ -142,7 +142,7 @@ begin
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"قياس التعلم","fields":[
       {"key":"program_ref","label":"البرنامج","type":"text","required":true},
-      {"key":"tool","label":"أداة القياس","type":"text","required":true,"example":"اختبار قصير من 5 أسئلة عن التقويم البنائي"},
+      {"key":"tool","label":"أداة القياس","type":"text","required":true,"example":"��ختبار قصير من 5 أسئلة عن التقويم البنائي"},
       {"key":"same_tool","label":"هل استُخدمت الأداة نفسها قبل وبعد؟","type":"select","required":true,"options":["نعم","لا — أداتان مختلفتان","قياس بعدي فقط"]},
       {"key":"pre","label":"النتيجة قبل","type":"number","when":{"field":"same_tool","eq":"نعم"},"help":"اتركه فارغًا إن لم يُقس؛ الفارغ ليس صفرًا."},
       {"key":"post","label":"النتيجة بعد","type":"number","when":{"field":"same_tool","in":["نعم","قياس بعدي فقط"]}},
@@ -267,7 +267,7 @@ begin
    "spec":{"approve":"none","teacher":true,"create":["teacher","supervisor"],"sections":[
     {"title":"البنود","fields":[
       {"key":"period","label":"الفترة","type":"text"},
-      {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
+      {"key":"items","label":"رو��بط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
       {"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]},
     {"title":"التأمل","fields":[
       {"key":"reflection","label":"ما الذي تعلمته وطبقته؟","type":"textarea"},

@@ -121,7 +121,7 @@ try {
   check("14 external application received with reference + track code", a1.ok && /^EV-/.test(a1.ref) && /^[0-9a-f]{48}$/.test(a1.track), a1);
   const a1b = await sub("ريم الخارجية", "0555000111", kA);
   check("15 same submit retried (double click) returns the same reference", a1b.ok && a1b.dup && a1b.ref === a1.ref, a1b);
-  const a2 = await sub("لمى الخارجية", "0555000111", crypto.randomUUID());
+  const a2 = await sub("لمى ��لخ��رجية", "0555000111", crypto.randomUUID());
   check("16 sibling with the same guardian phone accepted", a2.ok && a2.ref !== a1.ref, a2);
   check("17 same participant again (new key) refused as duplicate", (await sub("ريم  الخارجية", "+966555000111", crypto.randomUUID())).error === "duplicate");
   const vOld = await sub("هند", "0555000222", crypto.randomUUID(), "2014-01-01", 9);

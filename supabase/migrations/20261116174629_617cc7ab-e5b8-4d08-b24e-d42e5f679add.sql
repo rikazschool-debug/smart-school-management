@@ -45,7 +45,7 @@ BEGIN
    IF old NOT IN ('sent','triage','accepted') THEN RAISE EXCEPTION 'لا يمكن فتح حالة من هذه المرحلة'; END IF;
    IF r.plan ? 'case_id' THEN RAISE EXCEPTION 'فُتحت حالة لهذه الإحالة سابقًا'; END IF;
    cat := coalesce(nullif(_p->>'category',''), CASE WHEN r.category = ANY(private.edu_options('case','category')) THEN r.category END);
-   IF cat IS NULL OR cat <> ALL(private.edu_options('case','category')) THEN RAISE EXCEPTION 'اختر تصنيف الحالة'; END IF;
+   IF cat IS NULL OR cat <> ALL(private.edu_options('case','category')) THEN RAISE EXCEPTION 'اختر تصني�� الحالة'; END IF;
    INSERT INTO edu_records(school_id,kind,category,student_id,title,description,record_date,goals,status,priority,created_by,plan)
     VALUES(r.school_id,'case',cat,r.student_id,'دراسة حالة — '||r.ref_no,'',school_today(),'[]','draft',coalesce(pr,r.priority),auth.uid(),jsonb_build_object('referral_id',r.id,'source','referral')) RETURNING * INTO c;
    INSERT INTO edu_events(record_id,action,details) VALUES(c.id,'create',jsonb_build_object('rev',c.rev,'status',c.status,'from_referral',r.ref_no));

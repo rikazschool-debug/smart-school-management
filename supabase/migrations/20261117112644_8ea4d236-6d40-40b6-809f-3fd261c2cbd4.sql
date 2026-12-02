@@ -10,7 +10,7 @@ declare c org_contractors; sc uuid[]; fs uuid[]; f uuid; cp boolean := coalesce(
   if length(trim(coalesce(_p->>'name',''))) < 2 or length(trim(coalesce(_p->>'service',''))) < 2 then raise exception 'اكتب اسم المتعهد ونوع الخدمة'; end if;
   if (_p->>'starts_on') is not null and (_p->>'ends_on') is not null and (_p->>'ends_on')::date < (_p->>'starts_on')::date then raise exception 'تاريخ الانتهاء قبل تاريخ السريان'; end if;
   if nullif(_p->>'id','') is null then
-    if not _od_ok(_org, sc, 'create', true) then raise exception 'لا تملك صلاحية الإضافة لكل المدارس ال��ختارة' using errcode='42501'; end if;
+    if not _od_ok(_org, sc, 'create', true) then raise exception 'لا تملك صلاحية الإضافة لكل المدارس المختارة' using errcode='42501'; end if;
   else
     select * into c from org_contractors where id=(_p->>'id')::uuid and org_id=_org;
     if c.id is null or not _od_ok(_org, c.school_ids, 'edit', true) or not _od_ok(_org, sc, 'edit', true) then raise exception 'لا تملك صلاحية التعديل' using errcode='42501'; end if;

@@ -437,7 +437,7 @@ declare c adm_duty_changes; begin
   if not _accept and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سبب الرفض'; end if;
   update adm_duty_changes set status=case when _accept then 'accepted' else 'declined' end, decided_by=auth.uid(), decided_at=now(), decision_note=nullif(btrim(_note),'') where id=_id;
   perform _adm_log(c.school_id, 'duty', c.assignment_id, case when _accept then 'change_accepted' else 'change_declined' end, jsonb_build_object('note', nullif(btrim(_note),'')));
-  perform _notify(c.user_id, c.school_id, 'admin', case when _accept then 'قُبل طلبك بشأن المناوبة' else 'لم يُقبل طلبك بشأ�� المناوبة' end, coalesce(nullif(btrim(_note),''), ''), '/app/admin/duties', 'adm:duty:chg:' || c.id || ':d');
+  perform _notify(c.user_id, c.school_id, 'admin', case when _accept then 'قُبل طلبك بشأن المناوبة' else 'لم يُقبل طلبك بشأن المناوبة' end, coalesce(nullif(btrim(_note),''), ''), '/app/admin/duties', 'adm:duty:chg:' || c.id || ':d');
 end $$;
 
 create or replace function public.adm_duty_list(_school uuid, _scope text, _q text, _from date, _to date, _status text, _post uuid, _limit int, _offset int)

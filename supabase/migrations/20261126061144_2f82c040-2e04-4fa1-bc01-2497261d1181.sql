@@ -575,7 +575,7 @@ on conflict (job) do update set section=excluded.section, purpose=excluded.purpo
 
 update au_events set delivery = case when source_kind='trigger' then 'captured_instant' else 'scheduled_scan' end;
 update au_events set status='wired', recipients='{accountant,principal,owner}', covered='{owner}', sensitivity='sensitive', source='sf_events (سجل الأحداث المالية المركزي)', source_kind='trigger', delivery='captured_instant',
-  note='مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراج��ة'
+  note='مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة'
  where code in ('fin.payment.cancelled','fin.discount.applied');
 update au_events set status='wired', note=null, recipients='{student_affairs,vice,principal,counselor,teacher,guardian}', source='enrollments (student_place)', source_kind='trigger', delivery='captured_instant'
  where code in ('people.student.placed','people.student.transferred');
@@ -636,7 +636,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('evt.item.upcoming','school','المدرسة','uuid',null,'evt_items.school_id'),
  ('evt.trip.upcoming','days_left','الأيام المتبقية','number',null,'evt_sessions.starts_at'),
  ('evt.trip.upcoming','hours_left','الساعات المتبقية','number',null,'evt_sessions.starts_at'),
- ('evt.trip.upcoming','registered','عدد المسجلين','number',null,'evt_applications'),
+ ('evt.trip.upcoming','registered','ع��د المسجلين','number',null,'evt_applications'),
  ('evt.trip.upcoming','school','المدرسة','uuid',null,'evt_items.school_id'),
  ('evt.course.upcoming','days_left','الأيام المتبقية','number',null,'evt_sessions.starts_at'),
  ('evt.course.upcoming','hours_left','الساعات المتبقية','number',null,'evt_sessions.starts_at'),

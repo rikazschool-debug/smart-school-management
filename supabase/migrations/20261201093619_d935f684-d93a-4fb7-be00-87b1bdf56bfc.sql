@@ -4,7 +4,7 @@ COMMENT ON COLUMN public.school_year_stages.label IS 'Name correction confined t
 COMMENT ON COLUMN public.school_year_grades.label IS 'Name correction confined to this school/year when the grade definition is shared with other years.';
 
 CREATE OR REPLACE FUNCTION public._academic_name_key(_n text) RETURNS text LANGUAGE sql IMMUTABLE SET search_path=public AS $$
- SELECT translate(regexp_replace(trim(regexp_replace(trim(coalesce(_n,'')),'^المرحلة\s+','')),'\s+',' ','g'),'أإآ','ا��ا') $$;
+ SELECT translate(regexp_replace(trim(regexp_replace(trim(coalesce(_n,'')),'^المرحلة\s+','')),'\s+',' ','g'),'أإآ','ااا') $$;
 REVOKE ALL ON FUNCTION public._academic_name_key(text) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public._academic_name_key(text) TO service_role;
 
