@@ -16,7 +16,7 @@ type Tf = ReturnType<typeof useT>;
 /** النصوص العربية التي يبنيها lib/hr-sheet.ts (خارج هذه الدفعة) تُطابَق حرفيًا وتُترجم عبر القاموس. */
 const ROW_KEY: Record<string, string> = {
   "الفرع": "hr.f.school",
-  "المسؤول المباش��": "hr.sheet.manager",
+  "المسؤول المباشر": "hr.sheet.manager",
   "الحالة": "hr.c.status",
   "تاريخ انتهاء الخدمة": "hr.sheet.endDate",
   "حساب الدخول": "hr.sheet.accLogin",

@@ -5,7 +5,7 @@ BEGIN
  IF coalesce(pl->>'track','') NOT IN ('','school','specialist') THEN RAISE EXCEPTION 'نوع المتابعة غير صالح'; END IF;
  IF jsonb_typeof(coalesce(pl->'reports','[]'))<>'array' THEN RAISE EXCEPTION 'التقارير يجب أن تكون قائمة'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(coalesce(pl->'reports','[]')) LOOP
-  IF length(trim(coalesce(d->>'source','')))=0 OR nullif(d->>'date','') IS NULL THEN RAISE EXCEPTION 'التق��ير التخصصي يحتاج الجهة المختصة والتاريخ'; END IF;
+  IF length(trim(coalesce(d->>'source','')))=0 OR nullif(d->>'date','') IS NULL THEN RAISE EXCEPTION 'التقرير التخصصي يحتاج الجهة المختصة والتاريخ'; END IF;
  END LOOP;
  IF _old='closed' AND st<>'closed' AND length(trim(coalesce(pl->>'reopen_reason','')))<3 THEN RAISE EXCEPTION 'اكتب سبب إعادة فتح الحالة'; END IF;
  IF st='draft' THEN RETURN; END IF;

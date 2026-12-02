@@ -7,7 +7,7 @@ import "./lib/user-pool.ts";
 import { createClient } from "@supabase/supabase-js";
 
 const a = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
-const ORG = "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074", USER = "admissions", NAME = "مسؤول ا��قب��ل والتسجيل";
+const ORG = "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074", USER = "admissions", NAME = "مسؤول القبول والتسجيل";
 const chk = (r: any) => { if (r.error) throw r.error; return r.data; };
 let ok = 0, bad = 0; const t = (n: string, c: boolean) => { console.log(c ? "✓" : "✗", n); c ? ok++ : bad++; };
 

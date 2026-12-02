@@ -25,7 +25,7 @@ describe("learning outcomes labels", () => {
     expect(meanText({ present: 3, mean: 0, mean_pct: 0, scale_max: 20 })).toBe("0 من 20 (0٪)");
   });
   it("distinguishes no data from a real zero", () => {
-    expect(countText(0, 0)).toBe("لا ت��جد بيانات");
+    expect(countText(0, 0)).toBe("لا توجد بيانات");
     expect(countText(0, 12)).toBe("0");
   });
   it("never shows a percent change for an incomparable pair", () => {

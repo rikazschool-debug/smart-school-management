@@ -164,7 +164,7 @@ Vice principals and supervisors are scoped individually: same role ≠ same acce
 
 | Capability | Org owner | Principal | Vice principal | Supervisor | Student affairs | Security (gate) | Others |
 |---|---|---|---|---|---|---|---|
-| Set vice scope (departments/teachers) and supervisor teachers (`set_staff_scope`, audited) | ✔ | ✔ own school | ✘ | ✘ | ✘ | �� | ✘ |
+| Set vice scope (departments/teachers) and supervisor teachers (`set_staff_scope`, audited) | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Academic setup writes (years, terms, stages, grades, sections, departments, subjects, courses, teachers, assignments, periods, rooms, loads, availability) | ✔ | ✔ | ✘ read only | ✘ | ✘ | ✘ | ✘ |
 | Timetable setup/generate/edit/publish/revise | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Published timetable view | school | school | scope teachers only | assigned teachers | school | ✘ | own (unchanged) |
@@ -328,7 +328,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | عرض الملفات والتعيينات | الفرع، المؤسسة | المدير لفرعه؛ المالك للمؤسسة |
 | البيانات الحساسة (الهوية، الجنسية، الميلاد) | الفرع، المؤسسة | المالك فقط |
 | إضافة موظف وربطه بحساب أو سجل معلم | الفرع، المؤسسة | المالك فقط |
-| تعديل الملف والتعيينات | ال��رع، المؤسسة | المالك فقط |
+| تعديل الملف والتعيينات | الفرع، المؤسسة | المالك فقط |
 | التصدير | الفرع، المؤسسة | المالك فقط |
 
 الموظف يرى ملفه كاملًا ولا يعدّله. المدير المباشر يرى الاسم والرقم والوظيفة والحالة لفريقه فقط. الطالب وولي الأمر: لا وصول. إنهاء الخدمة لا يغيّر الحساب؛ يُبلَّغ المالك.
@@ -409,7 +409,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 
 | hub_meetings.create / start / attend | org owner; principal (organize via meetings.organize); others only if granted (branch or org scope) | server: _adm_can_organize, _adm_live_role, adm_meeting_attendance |
 
-## school_map (الخريطة ال��درسية)
+## school_map (الخريطة المدرسية)
 - عرض/إضافة/تعديل المباني والغرف بصلاحيات org_docs نفسها لكل فرع (view/create/edit)؛ المالك دائمًا. المسؤول المخوَّل يُختار من منسوبي الفرع النشطين فقط.
 
 ## org_docs (الوثائق والعقود)
@@ -490,7 +490,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | تخصيص نموذج للمدرسة | ✓ | — | customize بنطاق الفرع |
 
 ## إدارة الأشخاص (قسم الصلاحيات `people`) — 2026-11-08
-| الإجراء | المالك | مدير المدرسة | غيره�� |
+| الإجراء | المالك | مدير المدرسة | غيرهم |
 |---|---|---|---|
 | فتح البطاقة الجانبية | كل الفروع | مدرسته فقط | بتفويض صريح |
 | عرض/إضافة ملاحظات داخلية | كل الفروع | مدرسته فقط، لا عن نفسه | بتفويض صريح |
@@ -531,7 +531,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.
 - الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجيل أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
 
-| ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ��دً��/طلبًا مستقلًا |
+| ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
 | مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
 | الوكيل والأدوار المشابهة | «الكادر التعليمي» و«الطلاب» و«أولياء الأمور» وفق الصلاحيات الحالية؛ لا وصول للدليل الموحّد |
 | مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء الأمور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
@@ -660,7 +660,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | المدير / الوكيل | قراءة فقط | لا | نعم، والأعداد الأقل من 3 مخفية في المجال والنتيجة | الإحصائي والخطة (المدير) | لا |
 | المعلم، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
 
-## التوجيه الطلابي — ا��روابط المباشرة (2026-11-16، المرحلة 5)
+## التوجيه الطلابي — الروابط المباشرة (2026-11-16، المرحلة 5)
 | الدور | رابط حالة | رابط إحالة | رابط «رسائل المتابعة» |
 | --- | --- | --- | --- |
 | الموجّه / المالك | يفتح الحالة | يفتح الإحالة | — |
@@ -841,7 +841,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | من |
 |---|---|
 | فتح تقرير أتمتة وتنزيله PDF/Excel | من شاركته القاعدة معه وما زال نشطًا ويملك قراءة مصدر التقرير، ومدير النظام |
-| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة ��قط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
+| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
 
 ### مركز الأتمتة — المرحلة E (اختبار فقط)
 | العملية | من يملكها / القيود |
@@ -859,7 +859,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | من يملكه |
 |---|---|
 | عرض مكتبة القوالب | مدير النظام، أو `au_view.center` مع تفويض ساري؛ تظهر قوالب الأحداث المسموحة له فقط |
-| استخدام قالب أو حفظ مسودة سند | مدير الن��ام، أو `au_manage.designer` مع تفويض ساري (المسار نفسه للمصمم)؛ المسودة غير مفعّلة |
+| استخدام قالب أو حفظ مسودة سند | مدير النظام، أو `au_manage.designer` مع تفويض ساري (المسار نفسه للمصمم)؛ المسودة غير مفعّلة |
 | حفظ قوالب المجموعة وإصدارها واعتمادها وأرشفتها | مدير النظام فقط |
 | قراءة دليل القنوات وجداول المصادر | مدير النظام أو تفويض أتمتة ساري (لم تعد لكل عضو) |
 | سند | يقترح فقط؛ لا يحفظ ولا يعتمد ولا يفعّل ولا يرسل |
@@ -890,3 +890,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 2026-12-01 (stages/grades rename/remove, course save): school_year_structure_rename/_remove are SECURITY DEFINER with live is_org_owner plus open-year checks (anon/PUBLIC revoked; non-owner refused in test). subject_save is SECURITY INVOKER, so subjects RLS (_ws_ok_schools academic_subjects edit) still decides writers; it only adds the school/year stage-grade check.
 
 2026-12-01 (remix compile repair): repaired the case referrals tab's corrupted comparison only; existing counselor access and server authorization are unchanged. Mobile hook verification required no code change.
+
+### 2026-12-02 — مراجعة الإصدار
+- استعادة الترميز وعميل البيئة لا تمنح أذونات جديدة؛ اعتماد العميل العام يبقى خاضعًا لـRLS، وجلسة المستخدم تبقى منفصلة عن اعتماد الخدمة. لا نسخ بيانات أو أسرار بين السحابة وVPS.
+- منح العام المغلق الجديدة لكل مستخدم مسمى (عرض/تعديل)؛ إلغاء المنح المبنية على الدور مدقق، ويشترط فحص عددها وحفظها قبل أي تطبيق. حفظ العقارات للمالك فقط والقراءة عبر maint_school.view؛ الفحص الداخلي للخدمات لحساب الخدمة، والواجهة للمالك فقط. اختبار الاستعادة مع الشبكة مغلقة وcron معطل؛ لا تغيير لدور Push أو MCP أو خدمات التكامل القائمة.

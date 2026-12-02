@@ -54,7 +54,7 @@ async function provisionCore(ctx: Ctx, kind: Kind, ids: string[]): Promise<ProvO
           .is("completed_at", null)
           .limit(2);
         if (stageError || !staged) throw new Error("تعذّر التحقق من الحساب المجهّز");
-        if (staged.length > 1) throw new Error("تعارض في ال��سابات المجهّزة؛ راجع مدير النظام");
+        if (staged.length > 1) throw new Error("تعارض في الحسابات المجهّزة؛ راجع مدير النظام");
         if (staged.length === 1) { out.push({ id, state: "pending_phone" }); continue; }
       }
       let email: string | null = null, phone: string | null = null;

@@ -266,7 +266,7 @@ declare m adm_meetings; p uuid; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'إرسال الدعوة لمنظم الاجتماع فقط'; end if;
   if m.status = 'scheduled' and m.rev = coalesce(_rev,-1) + 1 then return m.rev; end if;
-  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع م�� نافذة أخرى؛ أعد التحميل'; end if;
+  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status <> 'draft' then raise exception 'أُرسلت الدعوة مسبقًا'; end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', rev=rev + 1, updated_at=now() where id=_id;
@@ -450,7 +450,7 @@ $$;
 create or replace function public.adm_daily_reminders() returns jsonb language plpgsql security definer set search_path=public as $$
 declare tmr date := school_today() + 1; n int := 0; r record; begin
   for r in select t.* from adm_tasks t where t.due_date=tmr and t.status in ('new','in_progress','returned') loop
-    perform _notify(r.assignee, r.school_id, 'admin', 'ت��كير: تكليف مستحق غدًا', r.title, '/app/admin/tasks/' || r.id, 'adm:rem:task:' || r.id || ':' || tmr); n := n + 1;
+    perform _notify(r.assignee, r.school_id, 'admin', 'تذكير: تكليف مستحق غدًا', r.title, '/app/admin/tasks/' || r.id, 'adm:rem:task:' || r.id || ':' || tmr); n := n + 1;
   end loop;
   for r in select a.*, po.name pn from adm_duty_assignments a join adm_duty_posts po on po.id=a.post_id join adm_duty_rosters ro on ro.id=a.roster_id
       where a.date=tmr and a.status='assigned' and ro.status='published' loop

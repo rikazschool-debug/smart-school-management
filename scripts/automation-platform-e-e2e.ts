@@ -102,7 +102,7 @@ try {
 
   // ---------- finance fixture ----------
   const Y = must(await owner.c.from("academic_years").insert({ school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id as string;
-  const st = must(await owner.c.from("stages").insert({ school_id: S, name: "المتوسط��" }).select("id").single(), "stage")!.id;
+  const st = must(await owner.c.from("stages").insert({ school_id: S, name: "المتوسطة" }).select("id").single(), "stage")!.id;
   const g = must(await owner.c.from("grades").insert({ school_id: S, stage_id: st, name: "أول" }).select("id").single(), "grade")!.id;
   const t1 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "term")!.id;
   const sec = must(await owner.c.from("sections").insert({ school_id: S, grade_id: g, year_id: Y, term_id: t1, name: "أ", capacity: 40 }).select("id").single(), "sec")!.id;
@@ -177,7 +177,7 @@ try {
   await admin.from("student_guardians").update({ can_follow: true }).eq("student_id", F["A"]).eq("guardian_id", GR["g1"].id);
   must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g1.id, _channel: "whatsapp", _allowed: false, _reason: "سحب الموافقة للاختبار فقط" }), "withdraw consent");
   check("withdrawing consent blocks an already prepared message", (await admin.rpc("_au_msg_guard", { _id: liveMessage.id })).data === "no_consent");
-  must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g1.id, _channel: "whatsapp", _allowed: true, _reason: "إعادة الموافقة الاصطناعي�� للاختبار" }), "restore consent");
+  must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g1.id, _channel: "whatsapp", _allowed: true, _reason: "إعادة الموافقة الاصطناعية للاختبار" }), "restore consent");
   // Provider events are simulated against our own message only: no request goes to WATI.
   await admin.from("au_msgs").update({ status: "sending" }).eq("id", liveMessage.id);
   must(await admin.rpc("_au_msg_status", { _ref: liveMessage.client_ref, _status: "read" }), "read callback");

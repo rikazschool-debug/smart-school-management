@@ -471,7 +471,7 @@ begin
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     nxt := case when _action='return' then 'returned' else 'rejected' end;
   elsif _action = 'approve' then
-    if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القر��ر'; end if;
+    if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القرار'; end if;
     if me in (e.created_by, holder) then raise exception 'لا يمكنك اعتماد مصروفك أو مصروف عهدتك؛ يبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     lim := _pc_limit(e.org_id, me);

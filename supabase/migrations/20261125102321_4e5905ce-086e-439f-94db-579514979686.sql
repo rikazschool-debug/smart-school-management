@@ -90,7 +90,7 @@ begin
   _q := coalesce(_q, '{}'::jsonb); _body := coalesce(_body, '{}'::jsonb);
   if cardinality(_path) > 3 or (cardinality(_path) = 3 and (_method <> 'POST' or _path[2] is null)) then return _api_err(404, 'not_found', 'المسار غير موجود'); end if;
   if res is null or res = '' or res = 'me' then
-    if _method <> 'GET' then return _api_err(405, 'method_not_allowed', 'ال��ملية غير مدعومة'); end if;
+    if _method <> 'GET' then return _api_err(405, 'method_not_allowed', 'العملية غير مدعومة'); end if;
     return jsonb_build_object('status', 200, 'body', jsonb_build_object('data', jsonb_build_object('name', k.name, 'system', k.system_name, 'env', k.env, 'direction', k.direction,
       'scope_type', k.scope_type, 'all_schools', k.all_schools, 'expires_at', k.expires_at, 'rate_limit', jsonb_build_object('per_minute', k.rate_min, 'per_day', k.rate_day),
       'resources', (select coalesce(jsonb_object_agg(e.key, jsonb_build_object('read', coalesce((e.value->>'read')::boolean, false), 'create', coalesce((e.value->>'create')::boolean, false), 'update', coalesce((e.value->>'update')::boolean, false), 'cancel', coalesce((e.value->>'cancel')::boolean, false))), '{}'::jsonb) from jsonb_each(k.scopes) e))));
@@ -109,7 +109,7 @@ begin
   end if;
   if op is null then return _api_err(405, 'method_not_allowed', 'العملية غير مدعومة'); end if;
   if op = 'delete' then return _api_err(405, 'delete_not_supported', 'الحذف غير متاح عبر API؛ الإلغاء والتسويات تتم داخل ركاز بالإجراءات المعتمدة'); end if;
-  if not coalesce((r->'ops'->>op)::boolean, false) then return _api_err(405, 'operation_not_supported', 'هذه العملية غير مد��ومة لهذا المورد'); end if;
+  if not coalesce((r->'ops'->>op)::boolean, false) then return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد'); end if;
   if op = 'create' and _path[2] is not null then return _api_err(405, 'method_not_allowed', 'الإضافة تتم على المورد دون معرّف'); end if;
   if op = 'update' and _path[2] is null then return _api_err(405, 'method_not_allowed', 'التعديل يتطلب معرّف السجل'); end if;
   if op = 'read' and k.direction = 'in' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لاستقبال البيانات في ركاز فقط'); end if;
@@ -211,7 +211,7 @@ begin
   end if;
   filt := array(select x from jsonb_array_elements_text(coalesce(r->'filters', '[]'::jsonb)) x where _q ? x and x not in ('school_id', 'year_id'));
   bad := array(select x from unnest(filt) x where not x = any(f));
-  if cardinality(bad) > 0 then return _api_err(403, 'forbidden_fields', 'لا يمكن الفلت��ة بحقل غير مصرح به: ' || array_to_string(bad, '، ')); end if;
+  if cardinality(bad) > 0 then return _api_err(403, 'forbidden_fields', 'لا يمكن الفلترة بحقل غير مصرح به: ' || array_to_string(bad, '، ')); end if;
 
   select coalesce(jsonb_agg(_api_pick(z.j, f) order by z.rn), '[]'::jsonb), max(z.tot) into items, total from (
     select w.j, row_number() over (order by case when not dsc then w.j->srt end asc nulls last, case when dsc then w.j->srt end desc nulls last, w.j->>'id') rn, count(*) over () tot

@@ -22,7 +22,7 @@ async def main(kind,path):
     BUS=f"T{int(time.time())%100000}"
     if kind=="bus":
         cm,mm=await login(b,"مسؤول حركة النقل"); await mm.goto(B+path); await mm.wait_for_timeout(2500)
-        for t in ["الباصات وحال�� التشغيل"]:
+        for t in ["الباصات وحالة التشغيل"]:
             tb=mm.get_by_text(t,exact=True)
             if await tb.count(): await tb.first.click(); await mm.wait_for_timeout(1000); break
         await mm.get_by_role("button",name="إضافة باص").click(); await mm.get_by_label("رقم الباص").fill(BUS); await mm.get_by_label("اللوحة").fill("ا ب ج 1234")

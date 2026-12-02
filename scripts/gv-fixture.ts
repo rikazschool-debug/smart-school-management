@@ -48,7 +48,7 @@ async function kid(key: string, school: string, name: string, g: string, gid: Re
   const st = await admin.from("students").insert({ school_id: school, full_name: name }).select("id").single(); if (st.error) throw st.error;
   kids[key] = st.data.id;
   if (!gid[g + school]) { const gr = await admin.from("guardians").insert({ school_id: school, user_id: users[g]!.id, full_name: NAMES[g], phone: "0551234567", national_id: "1098765432" }).select("id").single(); if (gr.error) throw gr.error; gid[g + school] = gr.data.id; }
-  const sg = await admin.from("student_guardians").insert({ school_id: school, student_id: st.data.id, guardian_id: gid[g + school], relationship: "��ب", can_follow: true, can_pickup: true, verified: true }); if (sg.error) throw sg.error;
+  const sg = await admin.from("student_guardians").insert({ school_id: school, student_id: st.data.id, guardian_id: gid[g + school], relationship: "أب", can_follow: true, can_pickup: true, verified: true }); if (sg.error) throw sg.error;
 }
 const gid: Record<string, string> = {};
 await kid("k1", S[0]!, "سالم الزائر", "g1", gid);

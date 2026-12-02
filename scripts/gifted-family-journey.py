@@ -19,7 +19,7 @@ async def main():
             g, ge = await page(br, vp, "g1"); await g.goto(B + f"/app/child/{F['student']}?tab=gifted")
             await step(f"{tag}: guardian sees care plan", expect(g.get_by_text("خطط الرعاية", exact=True)).to_be_visible(timeout=30000))
             await step(f"{tag}: guardian sees program with statuses", expect(g.get_by_text("التسجيل:").first).to_be_visible())
-            await step(f"{tag}: guardian sees verified achievement", expect(g.get_by_text("تحدي الاب��كار").first).to_be_visible())
+            await step(f"{tag}: guardian sees verified achievement", expect(g.get_by_text("تحدي الابتكار").first).to_be_visible())
             check(f"{tag}: no measure results shown", await g.get_by_text("المقياس").count() == 0)
             note = f"ملاحظة من ولي الأمر عبر المتصفح {tag}{int(time.time())%10000}"
             await g.get_by_label("الوصف").fill(note)

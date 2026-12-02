@@ -16,7 +16,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare rid uuid; tpl uuid; sch uuid := nullif(_p->>'school_id','')::uuid;
 begin
   if _base not like 'tpl:%' then return _hr_employee_create_login_v1(_org,_uid,_base,_p,_reason); end if;
-  if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكن�� منح هذا الدور' using errcode='42501'; end if;
+  if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
   select id into tpl from perm_roles where org_id is null and archived_at is null and name = substr(_base,5) limit 1;
   if tpl is null then raise exception 'قالب الصلاحيات غير موجود'; end if;
   perform set_config('rikaz.hr_ops','1',true);

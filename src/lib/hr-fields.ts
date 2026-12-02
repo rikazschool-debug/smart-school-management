@@ -50,12 +50,12 @@ export const HR_FIELDS: HrField[] = [
   { key: "national_id", label: "رقم الهوية", group: "docs", kind: "digits", where: "base", sensitive: true, template: true, syn: ["الهوية", "رقم الهوية / الإقامة", "رقم الاقامة", "السجل المدني", "id"] },
   { key: "id_expiry", label: "تاريخ إنتهاء الهوية", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ انتهاء الهوية", "انتهاء الهوية"] },
   { key: "passport_no", label: "رقم جواز السفر", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الجواز", "الجواز", "passport"] },
-  { key: "passport_expiry", label: "تاريخ انتهاء جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ إنت��اء جواز السفر", "انتهاء الجواز"] },
+  { key: "passport_expiry", label: "تاريخ انتهاء جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ إنتهاء جواز السفر", "انتهاء الجواز"] },
   { key: "passport_issue", label: "تاريخ إصدار جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, syn: ["تاريخ اصدار الجواز", "passport issue date"] },
   { key: "passport_place", label: "مكان إصدار جواز السفر", group: "docs", kind: "text", where: "prof", sensitive: true, syn: ["مكان اصدار الجواز", "passport place of issue"] },
   { key: "has_licence", label: "لديه رخصة قيادة", group: "docs", kind: "check", where: "prof", syn: ["رخصة القيادة", "driving licence"] },
   { key: "licence_type", label: "نوع الرخصة", group: "docs", kind: "text", where: "prof", syn: ["licence type"] },
-  { key: "licence_expiry", label: "تاريخ انتهاء الرخصة", group: "docs", kind: "docdate", where: "prof", syn: ["انتهاء الرخص��", "licence expiry date"] },
+  { key: "licence_expiry", label: "تاريخ انتهاء الرخصة", group: "docs", kind: "docdate", where: "prof", syn: ["انتهاء الرخصة", "licence expiry date"] },
   { key: "religion", label: "الديانة", group: "personal", kind: "text", where: "prof", template: true, syn: ["الدين", "religion"] },
   { key: "education", label: "التعليم", group: "qual", kind: "text", where: "prof", template: true, syn: ["المؤهل", "المؤهل العلمي", "education"] },
   { key: "specialization", label: "التخصص", group: "qual", kind: "text", where: "prof", template: true, syn: ["specialization", "major"] },
@@ -152,7 +152,7 @@ export function cleanValue(f: HrField, raw: unknown): { v: string; cal?: Cal | n
       const r = parseDate(typeof raw === "number" ? raw : t, f.kind === "docdate");
       return r.ok ? { v: r.date, cal: r.cal } : { v: t, err: `${f.label}: ${r.err}` };
     }
-    case "phone": { if (!t) return { v: "" }; const p = normPhone(t); return p ? { v: "+" + p } : { v: t, err: "رقم الجوال ��ير صحيح (05 أو 9665 أو ‎+9665)" }; }
+    case "phone": { if (!t) return { v: "" }; const p = normPhone(t); return p ? { v: "+" + p } : { v: t, err: "رقم الجوال غير صحيح (05 أو 9665 أو ‎+9665)" }; }
     case "email": return !t || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t) ? { v: t } : { v: t, err: "بريد غير صحيح" };
     case "gender": { const g = parseGender(t); return g === null ? { v: t, err: "الجنس: ذكر أو أنثى" } : { v: g }; }
     case "iban": { const s = cleanIban(t); return !s || ibanOk(s) ? { v: s } : { v: s, err: `${f.label} غير صحيح` }; }

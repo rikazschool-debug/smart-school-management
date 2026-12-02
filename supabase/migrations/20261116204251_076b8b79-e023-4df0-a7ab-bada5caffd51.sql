@@ -89,7 +89,7 @@ begin
   if old.status in ('published','archived') and (new.spec is distinct from old.spec or new.title is distinct from old.title or new.purpose is distinct from old.purpose
      or new.source is distinct from old.source or new.roles is distinct from old.roles or new.acceptance is distinct from old.acceptance or new.outputs is distinct from old.outputs or new.version<>old.version or new.key<>old.key) then
     raise exception 'الإصدار المنشور لا يُعدَّل؛ أنشئ إصدارًا جديدًا'; end if;
-  if old.status='archived' and new.status<>'archived' then raise exception 'الإصدار المؤرشف لا ��عو��'; end if;
+  if old.status='archived' and new.status<>'archived' then raise exception 'الإصدار المؤرشف لا يعود'; end if;
   return new; end $$;
 create trigger sv_form_guard before update on public.sv_forms for each row execute function private._sv_form_guard();
 
@@ -273,7 +273,7 @@ begin
   if _school is null or not private._sv_can_assign(_school) then raise exception 'لا تملك صلاحية إدارة الإسناد في هذا الفرع'; end if;
   _org := school_org(_school);
   if _sup = auth.uid() and not is_org_owner(_org) then raise exception 'لا يُسند المستخدم نفسه'; end if;
-  if not exists(select 1 from memberships where user_id=_sup and school_id=_school and role='supervisor' and is_active) then raise exception 'المشرف ل��س مشرفًا نشطًا في هذا الفرع'; end if;
+  if not exists(select 1 from memberships where user_id=_sup and school_id=_school and role='supervisor' and is_active) then raise exception 'المشرف ليس مشرفًا نشطًا في هذا الفرع'; end if;
   if cardinality(_t)=0 then raise exception 'اختر معلمًا واحدًا على الأقل'; end if;
   if exists(select 1 from unnest(_t) x where not exists(select 1 from teachers where id=x and school_id=_school)) then raise exception 'معلم خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_s) x where not exists(select 1 from subjects where id=x and school_id=_school)) then raise exception 'تخصص أو مادة خارج نطاق الفرع'; end if;
@@ -418,7 +418,7 @@ begin
   select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
   if f.status<>'draft' then raise exception 'تُعدَّل المسودة فقط'; end if;
   if not (case when f.school_id is null then private._sv_forms_admin(f.org_id) else private._sv_principal(f.school_id) or private._sv_forms_admin(f.org_id) end) then raise exception 'غير مصرح'; end if;
-  if f.rev<>_rev then raise exception 'تغيّرت المسودة من مستخدم آخ��؛ أعد تحميلها'; end if;
+  if f.rev<>_rev then raise exception 'تغيّرت المسودة من مستخدم آخر؛ أعد تحميلها'; end if;
   perform private._sv_spec_ok(coalesce(_p->'spec', f.spec));
   update sv_forms set title=coalesce(nullif(btrim(_p->>'title'),''), title), purpose=coalesce(nullif(btrim(_p->>'purpose'),''), purpose), spec=coalesce(_p->'spec', spec),
     acceptance=coalesce(_p->>'acceptance', acceptance), outputs=coalesce(_p->>'outputs', outputs), source=coalesce(_p->'source', source),

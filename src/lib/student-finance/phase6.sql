@@ -254,7 +254,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'discount_apply' then t:=case when a->>'discount' like '%الإخوة%' then 'تطبيق خصم الإخوة' else 'تطبيق خصم' end;
    m:='طُبّق '||coalesce(a->>'discount','خصم')||' بمبلغ '||_sf_money((a->>'amount')::numeric)||' على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'sibling_ineligible' then t:='إيقاف خصم الإخوة'; m:='توقف خصم الإخوة على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' لعدم استيفاء شروطه.';
-  when 'discount_edit' then t:='تعديل خصم'; m:='عُد��ل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
+  when 'discount_edit' then t:='تعديل خصم'; m:='عُدّل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'discount_remove' then t:='إلغاء خصم'; m:='أُلغي خصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'reprice' then t:='تعديل الرسوم الدراسية'; m:='عُدّلت '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' من '||_sf_money((b->>'amount')::numeric)||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'due_apply' then t:='تعديل تاريخ الاستحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';
@@ -279,7 +279,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   perform _sf_owners_notify(new.school_id,null,'تعذر إنشاء رسوم طالب','تعذر إنشاء رسوم الطالب '||nm||' تلقائيًا عند التسكين. راجع «طلاب بانتظار إنشاء الرسوم».','sf_fail:'||new.student_id||':'||_sf_today());
  elsif new.action in ('collection_reverse','discount_edit','discount_remove','transport_edit','transport_exempt','transport_cancel','credit_apply','credit_refund') then
   perform _sf_owners_notify(new.school_id,new.actor,case when new.action='collection_reverse' then 'إلغاء دفعة' else 'تسوية مالية' end,
-   'عملية «'||case new.action when 'collection_reverse' then 'إلغاء دفعة' when 'discount_edit' then 'تعديل خصم' when 'discount_remove' then 'إلغاء خصم' when 'transport_edit' then 'تعديل رسوم النقل' when 'transport_exempt' then '��عفاء من النقل' when 'credit_apply' then 'استخدام رصيد دائن' when 'credit_refund' then 'استرداد رصيد دائن' else 'إلغاء النقل' end||'» للطالب '||nm||coalesce(' — السبب: '||new.reason,'')||'.','sf_adm:'||new.id);
+   'عملية «'||case new.action when 'collection_reverse' then 'إلغاء دفعة' when 'discount_edit' then 'تعديل خصم' when 'discount_remove' then 'إلغاء خصم' when 'transport_edit' then 'تعديل رسوم النقل' when 'transport_exempt' then 'إعفاء من النقل' when 'credit_apply' then 'استخدام رصيد دائن' when 'credit_refund' then 'استرداد رصيد دائن' else 'إلغاء النقل' end||'» للطالب '||nm||coalesce(' — السبب: '||new.reason,'')||'.','sf_adm:'||new.id);
  end if;
  return null; end$$;
 

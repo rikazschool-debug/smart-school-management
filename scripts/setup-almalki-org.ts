@@ -24,7 +24,7 @@ if (!uid) {
   const pw = crypto.randomUUID() + crypto.randomUUID();
   uid = chk(await a.auth.admin.createUser({ email: EMAIL, password: pw, email_confirm: true, user_metadata: { full_name: "مالك مجموعة المالكي" } })).user.id;
   created = true;
-  await a.from("profiles").upsert({ id: uid, full_name: "مالك مجمو��ة المالكي" });
+  await a.from("profiles").upsert({ id: uid, full_name: "مالك مجموعة المالكي" });
 }
 
 // 2) organization

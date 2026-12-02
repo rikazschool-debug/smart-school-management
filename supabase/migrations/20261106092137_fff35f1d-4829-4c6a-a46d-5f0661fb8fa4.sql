@@ -192,7 +192,7 @@ create or replace function public.hr_perm_decide(_id uuid, _rev int, _decision t
 declare r hr_perm_requests; stg text;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if _decision not in ('approve','reject') then raise exception 'قرار غير ص��يح'; end if;
+  if _decision not in ('approve','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into r from hr_perm_requests where id=_id;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
@@ -205,7 +205,7 @@ begin
     if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
     raise exception 'غير موجود أو غير مصرح';
   end if;
-  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ ��دّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if _decision='reject' and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الرفض'; end if;
   stg := case when r.status='pending_manager' then 'manager:' else 'hr:' end;
   if _decision='reject' then
@@ -373,7 +373,7 @@ begin
   if not found or not _hr_open_gate(b.org_id,b.kind,case b.kind when 'leave' then 'balances' else 'approve' end) then raise exception 'غير موجود أو غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
   if b.status <> 'draft' then raise exception 'الدفعة ليست مسودة'; end if;
-  if b.prepared_by = auth.uid() then raise exception 'ي��تمد الدفعة شخص غير من أعدّها'; end if;
+  if b.prepared_by = auth.uid() then raise exception 'يعتمد الدفعة شخص غير من أعدّها'; end if;
   -- re-validate on the approver's scope; totals must equal the source before anything is posted
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
   if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ألغِ الدفعة وأعد إعدادها', c->>'errors'; end if;

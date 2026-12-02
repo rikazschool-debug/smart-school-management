@@ -15,7 +15,7 @@ create function private._sv_missing(_spec jsonb,_data jsonb) returns text[] lang
  if coalesce((_spec->>'sv3_plan')::boolean,false) then
  goals:=_data->'goals'; if jsonb_typeof(goals) is distinct from 'array' or jsonb_array_length(goals)=0 then miss:=miss||'الأهداف'; else
  for row in select * from jsonb_array_elements(goals) loop i:=i+1;
- if trim(coalesce(row->>'goal',''))='' or trim(coalesce(row->>'indicator',''))='' or trim(coalesce(row->>'owner',''))='' or trim(coalesce(row->>'due',''))='' then miss:=miss||('الأهداف '||i||': الوصف والمؤ��ر والمسؤول والموعد'); end if; end loop; end if;
+ if trim(coalesce(row->>'goal',''))='' or trim(coalesce(row->>'indicator',''))='' or trim(coalesce(row->>'owner',''))='' or trim(coalesce(row->>'due',''))='' then miss:=miss||('الأهداف '||i||': الوصف والمؤشر والمسؤول والموعد'); end if; end loop; end if;
  if nullif(_data->>'period_from','') is not null and nullif(_data->>'period_to','') is not null and (_data->>'period_to')::date<(_data->>'period_from')::date then miss:=miss||'نهاية الخطة قبل بدايتها'; end if;
  end if; return miss; end $$;
 -- Mark only brand-new stage-3 plan snapshots; existing records and published definitions stay intact.

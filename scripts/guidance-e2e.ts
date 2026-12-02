@@ -129,7 +129,7 @@ async function main() {
   let k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k") as any;
   check("opening without need/assessment/goals refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k) })).error);
   const goal = { actions: "جلسة فردية أسبوعية", owner: "الموجّه", due: "2026-12-15", indicator: "حضور منتظم 4 أسابيع" };
-  check("goal missing indicator refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { description: "يحتاج دعمًا في الانضباط ال��باحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, assessment: "تقدير: ظرف نقل مؤقت", goal_details: [{ ...goal, indicator: "" }] } }) })).error);
+  check("goal missing indicator refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, assessment: "تقدير: ظرف نقل مؤقت", goal_details: [{ ...goal, indicator: "" }] } }) })).error);
   check("report without source/date refused", !!(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, { status: "draft", plan: { ...k.plan, reports: [{ source: "", date: "" }] } }) })).error);
   const full = { description: "يحتاج دعمًا في الانضباط الصباحي", goals: ["الانتظام الصباحي"], plan: { ...k.plan, facts: "تأخر 4 مرات", statements: "الطالب: النقل يتأخر", assessment: "تقدير: ظرف نقل مؤقت", track: "school", reports: [{ source: "مستشفى (اصطناعي)", date: "2026-11-01", recommendations: "متابعة" }], goal_details: [goal] } };
   check("complete case is approved (open)", !(await co.c.rpc("edu_save", { _school: S, _id: caseId, _rev: k.rev, _p: C(k, full) })).error);
@@ -274,7 +274,7 @@ async function main() {
   check("direct case link refused for the guardian", (await g1.c.rpc("edu_detail", { _id: caseId })).error?.code === "42501");
   check("other teacher cannot open the referral link", (await t2.c.rpc("edu_detail", { _id: id })).error?.code === "42501");
   const cur = must(await co.c.rpc("edu_detail", { _id: id }), "cc") as any;
-  const [a1, a2] = await Promise.all([co.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "اجلسه قرب السبورة" } }), owner.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "امنحه م��مة قيادية" } })]);
+  const [a1, a2] = await Promise.all([co.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "اجلسه قرب السبورة" } }), owner.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "امنحه مهمة قيادية" } })]);
   check("two simultaneous edits on the same revision: exactly one saved, the other told to reopen", [a1, a2].filter((x) => !x.error).length === 1 && [a1, a2].some((x) => /عُدل السجل/.test(x.error?.message ?? "")), [a1.error, a2.error]);
   console.log(`\n${ok} passed, ${bad} failed`);
   const fx = { run, pw, org, school: S, referral: id, case: caseId, student: st[0].id, users: Object.fromEntries(Object.entries({ owner, co, t1, t2, g1, pr }).map(([k, v]) => [k, v.email])) };
