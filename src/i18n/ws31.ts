@@ -1,4 +1,4 @@
-// Web batch 31: «الخدمات المتصلة» (Maqsam + WATI) inside «التكاملات وو��جهات API». Keys are w31.<name>.
+// Web batch 31: «الخدمات المتصلة» (Maqsam + WATI) inside «التكاملات وواجهات API». Keys are w31.<name>.
 import { registerDict } from "./core";
 
 const ar: Record<string, string> = {

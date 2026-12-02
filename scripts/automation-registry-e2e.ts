@@ -111,7 +111,7 @@ try {
   const g = await V({ var: "priority", op: "eq", value: "high" });
   check("validation still fast with many definitions", g.ok);
   await owner.c.rpc("au_set_kill", { _org: org, _on: true, _reason: "اختبار" });
-  await admin.from("adm_tasks").insert({ school_id: S, title: "بعد الإيقاف", assignee: t1.id, assigner: pr.id, due_date: day(-9), status: "new", priority: "high" });
+  await admin.from("adm_tasks").insert({ school_id: S, title: "بعد الإي��اف", assignee: t1.id, assigner: pr.id, due_date: day(-9), status: "new", priority: "high" });
   await tick(); check("kill switch still blocks", (await auNotes(pr.id)) === 1);
 } catch (e) { bad++; console.error("ERROR", e); }
 finally {

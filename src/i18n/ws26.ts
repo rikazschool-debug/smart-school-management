@@ -1131,7 +1131,7 @@ const ar: Dict = {
   "ws26.homework_exam_create.1113": "النماذج",
   "ws26.homework_exam_create.1114": "أ",
   "ws26.homework_exam_create.1115": "أ، ب",
-  "ws26.homework_exam_create.1116": "أ، ب، ج",
+  "ws26.homework_exam_create.1116": "أ، ب�� ج",
   "ws26.homework_exam_create.1117": "طريقة التقديم",
   "ws26.homework_exam_create.1118": "مجموع الدرجات",
   "ws26.homework_exam_create.1119": "عدد الأسئلة",

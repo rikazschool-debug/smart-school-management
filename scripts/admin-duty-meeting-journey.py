@@ -25,7 +25,7 @@ async def main():
         chk("U1 principal has duty setup tab", await pr.get_by_role("tab", name="الإعداد والسياسة").count() == 1)
         vp = await login(br, "vp"); await vp.goto(B + "/app/admin/duties"); await vp.wait_for_timeout(2500)
         chk("U2 vice principal manages the week but not the policy", await vp.get_by_role("tab", name="جدول الأسبوع").count() == 1 and await vp.get_by_role("tab", name="الإعداد والسياسة").count() == 0)
-        await vp.get_by_role("button", name="إنشاء جدول الأسبوع").click(); await toast(vp, "أُنشئ جدول الأسبوع"); await vp.wait_for_timeout(1500)
+        await vp.get_by_role("button", name="إنش��ء جدول الأسبوع").click(); await toast(vp, "أُنشئ جدول الأسبوع"); await vp.wait_for_timeout(1500)
         await vp.get_by_role("button", name="اقتراح توزيع").click(); chk("U3 suggestion runs", await toast(vp, "اكتمل الاقتراح")); await vp.wait_for_timeout(2500)
         await vp.get_by_text("طريقة الاقتراح").click(); await vp.wait_for_timeout(500)
         body = await vp.locator("main").inner_text(); card = await vp.locator("div.rounded-xl.p-3", has_text=T).first.inner_text()

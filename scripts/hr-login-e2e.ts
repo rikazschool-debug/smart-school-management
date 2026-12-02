@@ -68,7 +68,7 @@ try {
   const idl = (await admin.rpc("_idl_resolve", { _nid: n1 })).data as any[];
   check("ID login resolves to the new account and phone", idl?.[0]?.user_id === U1 && idl[0].phone === "966" + p1.slice(1), idl);
   const n4 = String(nidBase + 4); const U4 = await pending(org, hr.id, n4);
-  const t = await hr.c.rpc("hr_employee_create_login", { _org: org, _uid: U4, _base: "teacher", _p: { full_name: "مع��م تجريبي", school_id: A, national_id: n4, phone: "05" + String(run + 4).slice(-8) } });
+  const t = await hr.c.rpc("hr_employee_create_login", { _org: org, _uid: U4, _base: "teacher", _p: { full_name: "معلم تجريبي", school_id: A, national_id: n4, phone: "05" + String(run + 4).slice(-8) } });
   const trow = (await admin.from("teachers").select("id, school_id").eq("user_id", U4)).data!;
   check("HR creates teacher: linked teacher record", !t.error && trow.length === 1 && trow[0].school_id === A, t.error ?? trow);
   if (B) {

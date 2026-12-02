@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_money',$q$, $q$jsonb_build_object('key','hr_reports','label','طباعة تقارير الموارد البشرية','parent','hr','actions',jsonb_build_array('print'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('print','طباعة التقارير التي يملك عرضها (منفصلة عن التصدي��)')),
+        'labels',jsonb_build_object('print','طباعة التقارير التي يملك عرضها (منفصلة عن التصدير)')),
       jsonb_build_object('key','hr_money',$q$);
   if d not like '%hr_reports%' then raise exception 'catalog patch failed'; end if;
   execute d;
