@@ -13,7 +13,7 @@ export const recordRow = (d: DayRow) => [
   d.late_minutes || "", hm(d.first_in_at), DAY_SOURCE[d.source ?? ""] ?? "مراجعة", d.note ?? "",
 ];
 export const PICKUP_STATUS: Record<string, string> = {
-  submitted: "مقدم", under_review: "تحت المراجعة", approved: "معتمد", rejected: "مرفوض", arrived: "وصل المستلم",
+  submitted: "مقدم", under_review: "تحت المراجعة", approved: "معتمد", rejected: "مرفو��", arrived: "وصل المستلم",
   preparing: "جارٍ التجهيز", ready: "جاهز", handed_over: "تم التسليم", cancelled: "ملغى",
 };
 export const MOVE_KIND: Record<string, string> = { in: "دخول", out: "خروج", return: "عودة" };

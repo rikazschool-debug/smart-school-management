@@ -60,7 +60,7 @@ try {
   // academic structure + two siblings (k1,k2) of g1 and k3 of g2, enrolled in S1
   const oaC = await as("ownerA"); // academic setup rows are owner-only (guard triggers)
   const yr = (await oaC.from("academic_years").insert(await acadRow(oaC, "academic_years", { school_id: S1, name: "1448", start_date: "2026-08-01", end_date: "2027-06-30", is_current: true })).select("id").single()).data!.id;
-  const stg = (await oaC.from("stages").insert(await acadRow(oaC, "stages", { school_id: S1, name: "ابتدائي" })).select("id").single()).data!.id;
+  const stg = (await oaC.from("stages").insert(await acadRow(oaC, "stages", { school_id: S1, name: "ا��تد��ئي" })).select("id").single()).data!.id;
   const gr = (await oaC.from("grades").insert(await acadRow(oaC, "grades", { school_id: S1, stage_id: stg, name: "الرابع" })).select("id").single()).data!.id;
   const sec = (await oaC.from("sections").insert(await acadRow(oaC, "sections", { school_id: S1, grade_id: gr, year_id: yr, name: "4/أ" })).select("id").single()).data!.id;
   const gid: Record<string, string> = {};

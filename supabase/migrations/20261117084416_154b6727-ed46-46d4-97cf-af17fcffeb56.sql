@@ -189,7 +189,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
    else for k, v in select key, value #>> '{}' from jsonb_each(r->'items') loop
      select * into x from sv5_items where measure_id=m.id and code=k; if x.id is null then err:='سؤال غير معرّف: '||k; exit; end if;
      if nullif(trim(coalesce(v,'')),'') is null then continue; end if;
-     if x.mcq then if not trim(v) = any(x.options) then err:='إج��بة غير صحيحة الشكل للسؤال '||k; exit; end if; itm:=itm||jsonb_build_object(k,trim(v));
+     if x.mcq then if not trim(v) = any(x.options) then err:='إجابة غير صحيحة الشكل للسؤال '||k; exit; end if; itm:=itm||jsonb_build_object(k,trim(v));
      elsif trim(v) !~ '^[0-9]+(\.[0-9]+)?$' or trim(v)::numeric>x.max_score then err:='درجة السؤال '||k||' غير صالحة'; exit; else itm:=itm||jsonb_build_object(k,trim(v)::numeric); end if;
     end loop; end if; end if;
   ex:=null; if err is null then select * into ex from sv5_results where measure_id=m.id and student_id=sid; end if;

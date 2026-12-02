@@ -38,7 +38,7 @@ CREATE OR REPLACE FUNCTION private._edu_plan_lock(_id uuid, _states text[]) RETU
  LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $f$
 DECLARE r edu_records; BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
- IF r.id IS NULL OR r.kind NOT IN ('student_plan','teacher_plan') OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مص��ح' USING ERRCODE='42501'; END IF;
+ IF r.id IS NULL OR r.kind NOT IN ('student_plan','teacher_plan') OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF r.status <> ALL(_states) THEN RAISE EXCEPTION 'غير متاح في حالة الخطة الحالية'; END IF;
  RETURN r;
 END $f$;
@@ -66,7 +66,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; ph text:=_p->>'
  IF length(trim(coalesce(_p->>'tool',''))) NOT BETWEEN 2 AND 300 THEN RAISE EXCEPTION 'حدد أداة القياس'; END IF;
  IF smp IS NOT NULL AND smp<1 THEN RAISE EXCEPTION 'حجم العينة غير صالح'; END IF;
  IF sc='count' THEN
-  IF NOT (coalesce(_p->>'score','')~'^\d+(\.\d+)?$' AND coalesce(_p->>'total','')~'^\d+(\.\d+)?$') THEN RAISE EXCEPTION 'أدخل الصحيح والإجمالي'; END IF;
+  IF NOT (coalesce(_p->>'score','')~'^\d+(\.\d+)?$' AND coalesce(_p->>'total','')~'^\d+(\.\d+)?$') THEN RAISE EXCEPTION 'أد��ل الصحيح والإجمالي'; END IF;
   s:=(_p->>'score')::numeric; t:=(_p->>'total')::numeric;
   IF t<=0 OR s>t THEN RAISE EXCEPTION 'الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
  ELSIF sc='scale' THEN

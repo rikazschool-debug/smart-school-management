@@ -807,7 +807,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.87": "إغلاق العهدة",
   "ws22.pc.requests.88": "ملاحظة الإغلاق (المطابقة الفعلية)",
   "ws22.pc.requests.89": "أُغلقت العهدة",
-  "ws22.pc.requests.90": "الإغلاق لمعتمد غير مستلم العهدة ولا مقدّم طلبها.",
+  "ws22.pc.requests.90": "الإغلاق ل��عتمد غير مستلم العهدة ولا مقدّم طلبها.",
   "ws22.pc.requests.91": "طلبات العهدة",
   "ws22.pc.settlementsheet.1": "اعتماد {ref} بمبلغ {total}؟",
   "ws22.pc.settlementsheet.2": "ما المطلوب تعديله في الفاتورة؟",

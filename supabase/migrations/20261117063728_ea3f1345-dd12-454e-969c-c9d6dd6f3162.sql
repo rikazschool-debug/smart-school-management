@@ -8,7 +8,7 @@ begin
  owner_txt := coalesce(act->>'owner','');
  readable := private._sv3_record_read(r);
  if not readable and not (owner_txt = me::text and private._sv3_enabled(r.school_id)) then raise exception 'لا تملك صلاحية على هذه الخطة'; end if;
- if r.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعت��اد الخطة فقط'; end if;
+ if r.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
  if _state not in ('not_started','ongoing','submitted','completed','blocked') then raise exception 'حالة النشاط غير صالحة'; end if;
  if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
  work := readable and private._sv3_record_work(r);

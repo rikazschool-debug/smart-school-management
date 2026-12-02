@@ -27,7 +27,7 @@ const L = ["# مصفوفة تغطية الأتمتة — الحالة الفعل
   `- مصادر الأتمتة: ${sources.length}؛ المختبرة ${count(sources, "tested")}، المغطاة ${count(sources, "covered")}، المستبعدة ${count(sources, "excluded")}، تحتاج خدمة ${count(sources, "needs_service")}، المؤجلة ${count(sources, "deferred")}.`,
   `- الأحداث: ${events.length}؛ المربوطة/المختبرة ${events.filter((e) => ["wired", "tested"].includes(e.status)).length}، المغلقة ${count(events, "blocked")}.`,
   `- الإجراءات ${actions.length}؛ الجاهزة في السجل ${actions.filter((x) => x.readiness === "ready").length}؛ واتساب رغم جاهزية محوّله يظل محاكاة فقط.`,
-  `- المستلمون ${recipients.length}، المتاحون ${recipients.filter((r) => r.available).length}. الوظائف المسجلة ${jobs.length} (13 قائمة + العامل المركزي الس��بق�� لم تتغير مواعيدها في E).`, "",
+  `- المستلمون ${recipients.length}، المتاحون ${recipients.filter((r) => r.available).length}. الوظائف المسجلة ${jobs.length} (13 قائمة + العامل المركزي السابق؛ لم تتغير مواعيدها في E).`, "",
   "## تصنيف موارد دليل التكاملات حسب القسم", "", "| القسم | الموارد | مربوط ومختبر | مغطى | مستبعد | غير مكتمل |", "|---|---|---|---|---|---|"];
 for (const [menu, rows] of groups) {
   const ss = rows.map((c) => byApi.get(c.key));

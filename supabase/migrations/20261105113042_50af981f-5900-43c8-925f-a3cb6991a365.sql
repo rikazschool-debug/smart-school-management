@@ -3,7 +3,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$'actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','export'),'scopes',jsonb_build_array('org'),
         'labels',jsonb_build_object('view','عرض المسيرات والقسائم',$q$, $q$'actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','policies','export'),'scopes',jsonb_build_array('org'),
-        'labels',jsonb_build_object('policies','ضبط سياسات الأجور المؤرخة (التأمينات، نهاية الخدمة، الإضافي، الجزئي، غير المدفوعة)','view','عرض الم��يرات والقسائم',$q$);
+        'labels',jsonb_build_object('policies','ضبط سياسات الأجور المؤرخة (التأمينات، نهاية الخدمة، الإضافي، الجزئي، غير المدفوعة)','view','عرض المسيرات والقسائم',$q$);
   if d not like '%ضبط سياسات الأجور%' then raise exception 'catalog patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);

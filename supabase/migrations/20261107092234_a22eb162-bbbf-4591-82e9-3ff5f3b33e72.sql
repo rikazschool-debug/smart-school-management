@@ -82,7 +82,7 @@ BEGIN
       'national_id', CASE WHEN c.can_id THEN c.nid END,
       'has_id', c.nid IS NOT NULL, 'has_phone', c.ph IS NOT NULL, 'has_account', c.user_id IS NOT NULL,
       'state', CASE WHEN c.other_owner THEN 'conflict' WHEN c.nid IS NULL OR c.ph IS NULL OR c.user_id IS NULL THEN 'missing' ELSE 'ready' END,
-      'problem', CASE WHEN c.other_owner THEN 'الهوي�� مسجلة لحساب شخص آخر'
+      'problem', CASE WHEN c.other_owner THEN 'الهوية مسجلة لحساب شخص آخر'
         ELSE nullif(concat_ws('، ', CASE WHEN c.nid IS NULL THEN 'رقم الهوية' END, CASE WHEN c.ph IS NULL THEN 'الجوال' END, CASE WHEN c.user_id IS NULL THEN 'حساب الدخول' END),'') END
     ) ORDER BY c.full_name) FROM c), '[]'::jsonb);
 END $$;
