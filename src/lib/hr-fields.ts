@@ -159,7 +159,7 @@ export function cleanValue(f: HrField, raw: unknown): { v: string; cal?: Cal | n
     case "idtype": { if (!t) return { v: "" }; const k = ID_TYPES[t] ? t : Object.keys(ID_TYPES).find((x) => norm(ID_TYPES[x]) === norm(t)); return k ? { v: k } : { v: t, err: "نوع الهوية غير معروف" }; }
     case "check": { if (!t) return { v: "" }; return ["yes", "نعم", "1", "true"].includes(norm(t)) ? { v: "yes" } : ["no", "لا", "0", "false"].includes(norm(t)) ? { v: "" } : { v: t, err: `${f.label}: نعم أو لا` }; }
     case "digits": { const s = t.replace(/\s/g, ""); return !s || /^\d{5,20}$/.test(s) ? { v: s } : { v: s, err: `${f.label}: أرقام فقط (5–20)` }; }
-    default: return f.max && t.length > f.max ? { v: t, err: `${f.label}: لا يزيد عن ${f.max} خانة` } : t.length > 300 ? { v: t, err: `${f.label} طويل` } : { v: t };
+    default: return f.max && t.length > f.max ? { v: t, err: `${f.label}: لا يزيد عن ${f.max} خا��ة` } : t.length > 300 ? { v: t, err: `${f.label} طويل` } : { v: t };
   }
 }
 export const ID_TYPES: Record<string, string> = { national: "هوية وطنية", resident: "هوية مقيم", gcc: "هوية خليجية", border: "رقم حدود", none: "لا يوجد" };

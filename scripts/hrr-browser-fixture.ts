@@ -26,7 +26,7 @@ for (const t of ["owner", "rc", "apr", "view"]) {
   users[t] = { id: s.data.user!.id, email, c };
 }
 const o = users.owner!.c;
-const org = (await o.rpc("create_organization", { _org_name: "مؤسسة تجربة التوظيف", _school_name: "فرع التوظيف" })).data as string;
+const org = (await o.rpc("create_organization", { _org_name: "مؤسسة تجربة التوظيف", _school_name: "فرع التوظ��ف" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 for (const t of ["rc", "apr", "view"]) await admin.from("memberships").insert({ user_id: users[t]!.id, org_id: org, school_id: A, role: "teacher" });
 const g = (t: string, a: string) => o.rpc("perm_override_set", { _org: org, _user: users[t]!.id, _section: "hr_recruit", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" });

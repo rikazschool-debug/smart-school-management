@@ -24,7 +24,7 @@ async def main():
         await o.screenshot(path=SH + "1_owner_teachers.png")
         # add
         await o.get_by_role("button", name="إضافة", exact=True).click(); await o.wait_for_timeout(1000)
-        await o.fill("#ps-full_name", "معلم مضاف"); await o.fill("#ps-national_id", F["nidNew"]); await o.fill("#ps-phone", "05" + F["sfx"] + "66")
+        await o.fill("#ps-full_name", "معلم ��ضاف"); await o.fill("#ps-national_id", F["nidNew"]); await o.fill("#ps-phone", "05" + F["sfx"] + "66")
         await o.get_by_role("button", name="حفظ").click(); await o.wait_for_timeout(4000)
         check("2 add teacher with ID saved", await o.get_by_text("أُضيف").count() >= 1, await o.locator("[role=dialog]").inner_text())
         await o.keyboard.press("Escape"); await o.wait_for_timeout(500)

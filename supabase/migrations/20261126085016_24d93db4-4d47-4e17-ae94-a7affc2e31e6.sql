@@ -107,7 +107,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.maintenance','category','تصنيف الطلب','uuid',null,'mt_requests.category_id','mt_categories',null,'{group}'),
  ('ds.maintenance','category_name','اسم التصنيف','text',null,'mt_categories.name',null,null,'{}'),
  ('ds.maintenance','status','حالة الطلب','status','{new,awaiting_assign,assigned,clarify,scheduled,in_progress,waiting_parts,awaiting_approval,closed,returned,cancelled}','mt_requests.status',null,null,'{group}'),
- ('ds.maintenance','open','مفتوح','bool',null,'الحالة ليست مغلقة أو ملغاة',null,null,'{group}'),
+ ('ds.maintenance','open','مفتوح','bool',null,'الحالة ليست م��لق�� أو ملغاة',null,null,'{group}'),
  ('ds.maintenance','priority','الأولوية','status','{low,normal,high,urgent}','mt_requests.priority',null,null,'{group}'),
  ('ds.maintenance','created','تاريخ الإنشاء','date',null,'mt_requests.created_at',null,null,'{}'),
  ('ds.maintenance','expected_done','موعد التنفيذ المتوقع','date',null,'mt_requests.expected_done',null,null,'{}'),
@@ -214,7 +214,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' = 'admin_tasks' then 'مرتبط عبر «التكليفات الإدارية»'
   when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'
-  when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفو��)'
+  when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
   when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'
   when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيًا'
   when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص بالمشاركين'

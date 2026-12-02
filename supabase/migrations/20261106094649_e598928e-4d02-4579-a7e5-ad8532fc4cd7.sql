@@ -237,7 +237,7 @@ declare n bc_notices; nid uuid;
 begin
   select * into n from bc_notices where id=_id;
   if n.id is null or not _bc_visible(n) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if coalesce(array_length(_bc_schools(n.org_id,'draft'),1),0) = 0 then raise exception 'غير ��صرح' using errcode='42501'; end if;
+  if coalesce(array_length(_bc_schools(n.org_id,'draft'),1),0) = 0 then raise exception 'غير مصرح' using errcode='42501'; end if;
   insert into bc_notices(org_id,title,body,target,created_by,copied_from) values (n.org_id,n.title,n.body,n.target,auth.uid(),n.id) returning id into nid;
   insert into bc_notice_log(notice_id,action,actor,details) values (nid,'copy',auth.uid(),jsonb_build_object('from',n.id));
   return nid;

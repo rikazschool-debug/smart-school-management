@@ -49,7 +49,7 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
     const e: Record<string, string> = {};
     if (!kind) e["kind"] = tl("اختر نوع الطلب");
     if (!target) e["target"] = tl("اختر الجهة");
-    if (target === "branch" && !school) e["school"] = tl("اختر ال��رع");
+    if (target === "branch" && !school) e["school"] = tl("اختر الفرع");
     lines.forEach((l, i) => { if (!(num(l.amount) > 0)) e[`amount${i}`] = tl("أدخل مبلغ البند"); });
     setErr(e);
     if (Object.keys(e).length) { toast.error(tl("راجع الحقول المحددة بالأحمر")); return; }

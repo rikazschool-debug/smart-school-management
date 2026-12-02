@@ -508,7 +508,7 @@ begin
     end if;
     if r.teacher_id is not null then perform _notify((select user_id from teachers where id=r.teacher_id), r.school_id, 'supervision', 'سجل إشرافي يخصك', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-t-'||r.id||'-'||r.rev); end if;
   elsif _action='request_info' then
-    if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception 'لا تمل�� صلاحية طلب الاستكمال'; end if;
+    if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception 'لا تملك صلاحية طلب الاستكمال'; end if;
     if length(btrim(coalesce(_text,'')))<5 then raise exception 'اكتب سبب طلب الاستكمال'; end if;
     update sv_records set status='needs_info', needs_reason=_text, rev=rev+1, updated_at=now() where id=_id returning * into r;
     perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'طُلب استكمال سجل إشرافي', _text, '/app/supervision?tab=records&id='||r.id, 'sv-ni-'||r.id||'-'||r.rev);
