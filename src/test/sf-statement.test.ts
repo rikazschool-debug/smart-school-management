@@ -15,7 +15,7 @@ describe("statement with a previous balance", () => {
 
 describe("statement same-day order", () => {
   it("a date-only payment on the fee's day follows the fee, so the balance never dips below zero", () => {
-    const fin = { student: { name: "هي��" }, obligations: [{ id: "o1", kind: "tuition", term: 1, status: "pending", original: 7500, created_at: "2026-11-24T10:00:00Z", balance: { gross: 7500 } }], discounts: [], collections: [{ paid_at: "2026-11-24", created_at: "2026-11-24T12:00:00Z", status: "recorded", allocations: [{ obligation_id: "o1", amount: 500 }] }] };
+    const fin = { student: { name: "هيا" }, obligations: [{ id: "o1", kind: "tuition", term: 1, status: "pending", original: 7500, created_at: "2026-11-24T10:00:00Z", balance: { gross: 7500 } }], discounts: [], collections: [{ paid_at: "2026-11-24", created_at: "2026-11-24T12:00:00Z", status: "recorded", allocations: [{ obligation_id: "o1", amount: 500 }] }] };
     const s = statementLines([fin]);
     expect(s.lines.map((l) => l.balance)).toEqual([7500, 7000]);
   });

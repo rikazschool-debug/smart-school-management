@@ -18,8 +18,8 @@ describe("program hours", () => {
   it("program report sums verified hours once", () => { expect(programRows([prog()])[0]?.[6]).toBe(1); });
 });
 describe("outcomes stay separate and honest", () => {
-  it("learning without a pre-measure makes no comparison", () => { expect(learningLine(out({ post: "4 من 5" }))).toContain("لا مق��رنة"); });
-  it("impact not yet recorded is «لم يُقس»", () => { expect(outcomeLine(out({ kind: "impact", state: "pending" }))).toBe("لم يُقس الأثر بعد"); });
+  it("learning without a pre-measure makes no comparison", () => { expect(learningLine(out({ post: "4 من 5" }))).toContain("لا مقارنة"); });
+  it("impact not yet recorded is «لم يُقس»", () => { expect(outcomeLine(out({ kind: "impact", state: "pending" }))).toBe("لم يُ��س الأثر بعد"); });
 });
 describe("meeting link", () => {
   it("rejects non-https links", () => { expect(validMeetingUrl("http://meet.google.com/x")).toBe(false); });

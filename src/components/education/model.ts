@@ -87,7 +87,7 @@ export function planIssues(p: { description: string; goals: string[]; plan: Plan
   if (status === "closed" && (!p.plan.outcome || !OUTCOMES[p.plan.outcome] || !p.plan.outcome_note?.trim())) out.push(tr("ws25.edu.model.148"));
   return out;
 }
-/** Editable starting points per category — never auto-applied targets or mastery thresholds. */
+/** Editable starting points per category �� never auto-applied targets or mastery thresholds. */
 export const GOAL_TEMPLATES: Record<string, { goal: string; activity: string; verify: string }[]> = {
   reading: [{ get goal() { return tr("ws25.edu.model.149"); }, get activity() { return tr("ws25.edu.model.150"); }, get verify() { return tr("ws25.edu.model.151"); } }],
   writing: [{ get goal() { return tr("ws25.edu.model.152"); }, get activity() { return tr("ws25.edu.model.153"); }, get verify() { return tr("ws25.edu.model.154"); } }],

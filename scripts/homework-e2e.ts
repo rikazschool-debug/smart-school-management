@@ -32,7 +32,7 @@ try {
   const ins = async (t: string, v: any) => { const r = await (t === "teachers" ? admin : owner.c).from(t).insert({ ...v, school_id: S }).select().single(); if (r.error) console.log(t, r.error); return r.data; };
   const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
   // academic setup follows the owner-only central catalog (stage/grade names, a term for every section)
-  const stage = await ins("stages", { name: "الثانوية" }); const grade = await ins("grades", { name: "��ول", stage_id: stage.id });
+  const stage = await ins("stages", { name: "الثانوية" }); const grade = await ins("grades", { name: "أول", stage_id: stage.id });
   const term = await ins("terms", { name: "الفصل الدراسي الأول", year_id: year.id, start_date: "2026-08-20", end_date: "2027-01-15" });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   const sec2 = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });

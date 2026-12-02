@@ -29,7 +29,7 @@ async def main():
         page = await c.new_page(); errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         await sign_in(page, B, F['owner'], F['password'], '/app/automation?tab=channels')
-        await page.get_by_role('heading', name=re.compile('قوالب واتساب المعتمدة')).wait_for(timeout=30000)
+        await page.get_by_role('heading', name=re.compile('قوالب واتس��ب المعتمدة')).wait_for(timeout=30000)
         text = await page.locator('main').inner_text()
         check('channels: live sending off, WhatsApp simulation, email not ready', 'معطّل' in text and 'محاكاة فقط' in text and 'غير جاهزة' in text)
         check('approved fee templates and reserved templates listed', 'payment_reminder_v1' in text and 'payment_no_response_v1' in text and 'مخصص لخدمة قائمة' in text)

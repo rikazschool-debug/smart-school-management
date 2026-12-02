@@ -169,7 +169,7 @@ begin
     emergency_name=excluded.emergency_name, emergency_phone=excluded.emergency_phone, doctor_name=excluded.doctor_name, doctor_phone=excluded.doctor_phone, insurance=excluded.insurance, notes=excluded.notes,
     updated_by=excluded.updated_by, updated_source=excluded.updated_source, updated_at=now();
   perform _health_log(s,_student,'profile_save',jsonb_build_object('by',ed));
-  if ed='guardian' then perform _health_notify_staff(_student,'البطاق�� الصحية'); end if;
+  if ed='guardian' then perform _health_notify_staff(_student,'البطاقة الصحية'); end if;
 end $$;
 
 create or replace function public.health_condition_save(_student uuid, _id uuid, _p jsonb) returns uuid language plpgsql security definer set search_path to 'public' as $$

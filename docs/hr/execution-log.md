@@ -217,7 +217,7 @@ Prepared and tested in isolation; not applied or enabled. See docs/integrations/
 
 Moved the never-applied pending ADMS contract to the VPS-only migration stream; no old migration was edited. Reused the current bridge source and its database. Added independent per-device delivery consent, preserved org/site activation cutoffs, private Unix/HMAC receiver preparation, metadata-only registry worker and authorized paged raw receipt display. Joint isolated test: 57 assertions, including lost ACK, duplicate receipt, cross-org refusal, raw immutability, PIN scope and unchanged mobile punches; existing bridge 54 tests pass. No live device enabled, trial archive preserved, attendance processing remains off and no employees invented. Live installation/acceptance is tracked separately.
 
-- 2026-11-24: قالب Excel للموظفين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين الأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان ف��بقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.
+- 2026-11-24: قالب Excel للموظفين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين الأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان فتبقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.
 
 ## 2026-12-02 — تقويم المستندات في مراجعة إصدار VPS
 فشلت اختبارات أسماء الأشهر والأيام وتلميح التاريخ العربي لأنها عرضت مفاتيح dh/dg/dw. مررت المفاتيح إلى قاموس اللغة الحالية، وحافظت على حساب أم القرى وقيم YYYY-MM-DD وعلى الإنجليزية من Intl. أضيف فحص للإنجليزية؛ التحقق الكامل مسجل في فحص PR16، ولا تعديل بيانات أو صلاحيات.

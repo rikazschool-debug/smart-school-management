@@ -260,7 +260,7 @@ function OpsStep({ kind, data, set, r, ev, org, schools, steps }: { kind: NodeKi
       <Field l={tr("au.d_props.53")}><select className={selectCls("w-full")} value={mk} onChange={(e) => { const d: Record<string, unknown> = { ...data, kind: e.target.value }; delete d["category"]; if (e.target.value === "bus") { delete d["place"]; d["bus"] = ev?.code === "ds.api.buses" ? "record" : ""; } else delete d["bus"]; if (e.target.value === "school") delete d["kind"]; set(d); }}>
         <option value="school">{tr("au.d_props.108")}</option><option value="bus">{tr("au.d_props.109")}</option></select></Field>
       {mk === "bus" && <Field l={tr("au.d_props.54")} hint={tr("au.d_props.55")}><select className={selectCls("w-full")} value={String(data["bus"] ?? "")} onChange={(e) => set({ ...data, bus: e.target.value })}>
-        <option value="">—</option>{ev?.code === "ds.api.buses" && <option value="record">{tr("au.d_props.110")}</option>}
+        <option value="">���</option>{ev?.code === "ds.api.buses" && <option value="record">{tr("au.d_props.110")}</option>}
         {(buses.data ?? []).map((b: Any) => <option key={b.id} value={b.id}>{b.code}{b.plate ? ` — ${b.plate}` : ""}</option>)}</select></Field>}
       {txt("title", tr("au.d_props.56"))}{txt("description", tr("au.d_props.57"), 500, 3)}{mk === "school" && txt("place", tr("au.d_props.58"))}
       <Field l={tr("au.templates.63")}><select className={selectCls("w-full")} value={String(data["category"] ?? "")} onChange={(e) => set({ ...data, category: e.target.value })}><option value="">—</option>{(cats.data ?? []).map((c: Any) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>

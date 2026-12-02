@@ -370,7 +370,7 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.25": "المتأخرة التسوية",
   "ws22.pc.custody.26": "سجل العهد السابقة",
   "ws22.pc.custody.27": "لا توجد عهد",
-  "ws22.pc.custody.28": "اطلب عهدة جديدة لتبدأ.",
+  "ws22.pc.custody.28": "ا��لب عهدة جديدة لتبدأ.",
   "ws22.pc.custody.29": "لا توجد عهد ضمن نطاقك.",
   "ws22.pc.custody.30": "عهدة",
   "ws22.pc.custody.31": "المبالغ في الصفحة {amount}",

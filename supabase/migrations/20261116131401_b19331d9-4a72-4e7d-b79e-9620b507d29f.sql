@@ -68,7 +68,7 @@ END $$;
 
 CREATE OR REPLACE FUNCTION private.edu_prog_save(_school uuid, _id uuid, _rev integer, _p jsonb) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE g edu_programs; nid uuid; BEGIN
-  IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+  IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION '��ير مصرح' USING ERRCODE='42501'; END IF;
   PERFORM private._edu_prog_check(_p);
   IF _id IS NULL THEN
     INSERT INTO edu_programs(school_id,kind,domain,title,target,objectives,activities,indicator,start_date,end_date)
