@@ -25,7 +25,7 @@ begin
     update mt_requests set assignee_id=u, status='assigned', accepted_at=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id, case when r.assignee_id is null then 'assign' else 'reassign' end, 'public', body, jsonb_build_object('assignee',r.assignee_id), jsonb_build_object('assignee',u));
     perform _mt_note(n, u, 'أُسند إليك طلب صيانة باص', 'assign:'||u||':'||n.rev);
-    if r.assignee_id is not null and r.assignee_id <> me then perform _mt_note(n, r.assignee_id, 'أُعيد إس��اد الطلب لغيرك', 'unassign:'||r.assignee_id||':'||n.rev); end if;
+    if r.assignee_id is not null and r.assignee_id <> me then perform _mt_note(n, r.assignee_id, 'أُعيد إسناد الطلب لغيرك', 'unassign:'||r.assignee_id||':'||n.rev); end if;
     return jsonb_build_object('rev', n.rev, 'status', n.status);
   end if;
 
@@ -54,7 +54,7 @@ begin
   if _action = 'reopen' then
     if me <> r.requested_by and not is_owner then raise exception 'طلب إعادة الفتح لمقدم الطلب' using errcode='42501'; end if;
     if r.status <> 'closed' or r.reopen_until is null or now() > r.reopen_until then raise exception 'انتهت مهلة إعادة الفتح'; end if;
-    if r.reopen_pending is not null then raise exception 'يوجد طلب إعادة فتح بانتظار القرار'; end if;
+    if r.reopen_pending is not null then raise exception 'يوجد طل�� إعادة فتح بانتظار القرار'; end if;
     update mt_requests set reopen_pending=jsonb_build_object('by',me,'at',now(),'reason',body), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'reopen_request','public',body,null,null);
     perform _mt_notify_follow(n,'طلب إعادة فتح بانتظار قرارك','reopen-req:'||n.rev);

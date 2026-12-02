@@ -56,14 +56,14 @@
 | المدارس | شؤون الطلاب | البوابة والاستئذان | المفوضون بالاستلام (`authorized_pickups`) | `/api/public/v1/authorized_pickups` | قراءة | `id` `school_id` `student_id` ●`full_name` `relationship` ●`phone` ●`national_id` `active` `created_at` | — |  |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | الأنشطة والفعاليات (`events`) | `/api/public/v1/events` | قراءة | `id` `school_id` `kind` `title` `description` `category` `location` `mode` `audience` `reg_opens` `reg_closes` `capacity` `status` `published_at` `updated_at` | — |  |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | مواعيد جلسات الفعاليات (`event_sessions`) | `/api/public/v1/event_sessions` | قراءة | `id` `school_id` `item_id` `seq` `title` `starts_at` `ends_at` `location` | — | جلسات الفعاليات المنشورة أو المكتملة فقط |
-| المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورا�� | طلبات المشاركة (`event_applications`) | `/api/public/v1/event_applications` | قراءة | `id` `school_id` `item_id` `ref` `category` `student_id` ●`participant_name` ●`phone` ●`email` `status` `created_at` `updated_at` | — | إجابات النماذج والبيانات الصحية لا تُتاح |
+| المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | طلبات المشاركة (`event_applications`) | `/api/public/v1/event_applications` | قراءة | `id` `school_id` `item_id` `ref` `category` `student_id` ●`participant_name` ●`phone` ●`email` `status` `created_at` `updated_at` | — | إجابات النماذج والبيانات الصحية لا تُتاح |
 | المدارس | التواصل والتعاون | التعاميم | التعاميم المنشورة (`circulars`) | `/api/public/v1/circulars` | قراءة | `id` `school_id` `title` `body` `publisher_label` `priority` `requires_ack` `ack_due` `published_at` `updated_at` | — |  |
 | المدارس | التقارير | إحصائيات المدارس | التقارير والإحصائيات (`reports`) | `/api/public/v1/reports` | قراءة | `id` `school_id` `school_name` `students_active` `staff` `sections` `attendance_date` `present` `late` `absent` | — |  |
 | المدارس | التقارير | إحصائيات المدارس | مؤشرات الزيارات الصفية (أعداد) (`class_visit_stats`) | `/api/public/v1/class_visit_stats` | قراءة | `id` `school_id` `month` `visit_type` `status` `visits` | — | عدد الزيارات المرفوعة والمعتمدة فقط؛ المعلم والمقيّم والدرجات والملاحظات لا تظهر |
 | المدارس | التقارير | إحصائيات المدارس | متوسط تقييمات أولياء الأمور لكل مدرسة (`guardian_rating_stats`) | `/api/public/v1/guardian_rating_stats` | قراءة | `id` `school_id` `year_id` `ratings` `avg_score` `suppressed` | evaluation | متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5 |
 | المدارس | الإعدادات | المدارس والفروع | المدارس والفروع (`schools`) | `/api/public/v1/schools` | قراءة | `id` `name` `code` `city` `stage_type` `student_gender` `address` `phone` `is_active` `updated_at` | — |  |
 | الإدارة المركزية | إدارة المدارس | لوحة المجموعة | مؤشرات المجموعة (`org_summary`) | `/api/public/v1/org_summary` | قراءة | `id` `name` `schools` `students_active` `staff` `employees` `open_maintenance` `open_tickets` `pending_admissions` | — |  |
-| الإدارة المركزية | المالية والمحاسبة | حسابات الطلاب | ملخص حسابات الطلاب لكل مدرسة (`fin_summary`) | `/api/public/v1/fin_summary` | قراءة | `id` `school_id` `school_name` ●`obligations` ●`collected` ●`remaining` `students` | finance |  |
+| الإدارة المركزية | المالية والمحاسبة | حسابات الطلاب | ملخص حسابات الطلاب لكل مدرسة (`fin_summary`) | `/api/public/v1/fin_summary` | قراءة | `id` `school_id` `school_name` ●`obligations` ��`collected` ●`remaining` `students` | finance |  |
 | الإدارة المركزية | المالية والمحاسبة | حسابات الطلاب | الخصومات المعتمدة (`discounts`) | `/api/public/v1/discounts` | قراءة | `id` `year_key` `name` `description` `kind` `value_type` `value` `starts` `ends` `automatic` `active` `updated_at` | finance |  |
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | طلبات المشتريات والعهد (`procurement_requests`) | `/api/public/v1/procurement_requests` | قراءة | `id` `school_id` `ref` `kind` ●`amount` `purpose` `supplier` `status` `submitted_at` `decided_at` `updated_at` | finance |  |
 | الإدارة المركزية | إدارة المدارس | الوثائق والعقود | وثائق المجموعة وتواريخ انتهائها (`org_documents`) | `/api/public/v1/org_documents` | قراءة | `id` `school_id` `kind` `name` ●`doc_no` `issuer` `issued_on` `expires_on` `days_left` `updated_at` | — | بيانات الوثيقة وتاريخ انتهائها فقط؛ الملفات والوثائق المؤرشفة لا تظهر |
@@ -125,7 +125,7 @@
 | التكليفات الإدارية (`admin_tasks`) | مغطى | المهام الإدارية |
 | الواجبات والاختبارات (`bt_homework`) | مغطى | الواجبات والاختبارات المنشورة |
 | الجدول المدرسي (`bt_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |
-| تقييمات أولياء الأمور (`ev_guardian`) | مغطى جزئيًا | م��وسط تقييمات أولياء الأمور لكل مدرسة — محجوب: اسم المعلم ومعرّفه وأولياء الأمور والطلاب والتعليقات والإجابات لكل سؤال، وأي مدرسة لديها أقل من 5 تقييمات |
+| تقييمات أولياء الأمور (`ev_guardian`) | مغطى جزئيًا | متوسط تقييمات أولياء الأمور لكل مدرسة — محجوب: اسم المعلم ومعرّفه وأولياء الأمور والطلاب والتعليقات والإجابات لكل سؤال، وأي مدرسة لديها أقل من 5 تقييمات |
 | الفعاليات — الدورات (`evt_courses`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | الفعاليات — الفعاليات العامة (`evt_general`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | رعاية الموهوبين (`gifted_care`) | مغطى جزئيًا | برامج رعاية الموهوبين — محجوب: الترشيحات والمشاركون والخطط والأعمال والملاحظات |
@@ -140,7 +140,7 @@
 | التأمين الطبي (`hr_insurance`) | مستبعد | بيانات التأمين الطبي صحية وشخصية |
 | الاجتماعات (البوابة) (`hub_meetings`) | مستبعد | الاجتماعات المركزية بروابط افتراضية وقوائم مدعوين؛ غير متاحة |
 | صيانة المدارس (`maint_school`) | مغطى | طلبات صيانة المباني، تصنيفات الصيانة |
-| المستخدمون والدعوات (`members_info`) | مستبعد | الحسابات والعضويات لا تُتاح؛ منع رفع الصلاحيات |
+| المستخدمون والدعوات (`members_info`) | م��تب��د | الحسابات والعضويات لا تُتاح؛ منع رفع الصلاحيات |
 | الكادر التعليمي والإداري (`people_staff`) | مغطى | بيانات الموظفين |
 | النتائج (`results_info`) | مغطى | التقارير والإحصائيات |
 | اليوم الدراسي والحصص والفسح (`schedule_day`) | مغطى | حصص الانتظار |

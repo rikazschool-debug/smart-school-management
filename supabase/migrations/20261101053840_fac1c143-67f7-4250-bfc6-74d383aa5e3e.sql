@@ -69,7 +69,7 @@ create or replace function public.check_cleanup_health(_now timestamptz default 
 as $function$
 declare
   last_ok timestamptz; last_run record; conds jsonb; k text; on_ boolean; a record; recips uuid[]; u uuid; opened int := 0; resolved int := 0;
-  titles jsonb := '{"stale":"تنظيف الملفات متأخر","stuck":"تشغيل تنظيف لم ينتهِ","failing":"تنظيف الملفات يفشل"}';
+  titles jsonb := '{"stale":"تنظي�� الملفات متأخر","stuck":"تشغيل تنظيف لم ينتهِ","failing":"تنظيف الملفات يفشل"}';
 begin
   select max(started_at) into last_ok from file_cleanup_runs where channel=_channel and status='ok' and started_at <= _now;
   select * into last_run from file_cleanup_runs where channel=_channel and started_at <= _now and status <> 'running' order by started_at desc limit 1;

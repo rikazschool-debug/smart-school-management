@@ -147,7 +147,7 @@ try {
   const due2 = await keys(`pc-due:${D}`);
   check("C2 due-soon alert once per due date; a new due date alerts again once", due1.length === 1 && due2.length === 2, [due1, due2]);
   const low1 = await keys(`pc-low:${D}`);
-  const ex = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: D, purchase_date: today, description: "أدوات", supplier: "مورد", lines: [{ description: "أدوات", amount: 100, taxable: false }] }, _rev: 0, _key: k() });
+  const ex = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: D, purchase_date: today, description: "أدوات", supplier: "مورد", lines: [{ description: "أد��ات", amount: 100, taxable: false }] }, _rev: 0, _key: k() });
   await file(off.c, "expense", ex.data); await eact(off.c, ex.data, "submit"); await eact(apr.c, ex.data, "approve");
   await tick(); await tick();
   const low2 = await keys(`pc-low:${D}`);

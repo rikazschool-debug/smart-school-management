@@ -1,5 +1,5 @@
 // Web batch 33: English for the regrouped custody / purchases / supplier / payment-request forms, the previous-balance
-// side panel and the guardian «الحسابات المالية» page. Keys are the Arabic text passed to tl().
+// side panel and the guardian «الحسا��ات المالية» page. Keys are the Arabic text passed to tl().
 import { registerDict } from "./core";
 
 const en: Record<string, string> = {

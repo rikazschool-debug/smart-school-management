@@ -21,7 +21,7 @@ async def main():
         b = await pw.chromium.launch(headless=True)
         for who, w, h in [("st2", 390, 844), ("g1", 390, 844)]:
             ctx, p = await open_as(b, who, w, h); t = await p.locator("body").inner_text()
-            check(f"{who} phone: guardian msg labelled «ولي أمر»", "ولي أمر" in t and "رسالة ولي ��مر" in t)
+            check(f"{who} phone: guardian msg labelled «ولي أمر»", "ولي أمر" in t and "رسالة ولي أمر" in t)
             check(f"{who} phone: other guardian's real name never shown", "ولي شعبتين" not in t)
             check(f"{who} phone: teacher shown by name", "معلم مادتين" in t)
             await p.screenshot(path=f"{OUT}/{who}_phone.png")

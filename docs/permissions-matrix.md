@@ -513,7 +513,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن ��لدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -815,9 +815,9 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 ## مركز الأتمتة — المرحلة السادسة (Nov 26 2026)
 | الوظيفة | مدير النظام | مدير مدرسة / وكيل | بقية الموظفين | الأسرة والطلاب |
 |---|---|---|---|---|
-| العرض والإدارة (au_view / au_manage) | كامل | بمنح من الشجرة + تفويض نشط فقط | بمنح من الشجرة + تفو��ض نشط فقط | لا |
+| العرض والإدارة (au_view / au_manage) | كامل | بمنح من الشجرة + تفويض نشط فقط | بمنح من الشجرة + تفويض نشط فقط | لا |
 | المراجعة والرفض والإيقاف وإعادة التشغيل | كامل | بمنح + تفويض | بمنح + تفويض | لا |
-| الاعتماد والتفعيل | كامل (والعالية الخطورة له وحده) | بمنح + تفويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
+| الاعتماد والتفعيل | ك��مل (والعالية الخطورة له وحده) | بمنح + تفويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
 | الإعدادات والإيقاف الطارئ والتفويض والمصفوفة | فقط | لا | لا | لا |
 
 

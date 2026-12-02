@@ -184,7 +184,7 @@ end $$;
 create or replace function public.mt_settings_save(_org uuid, _reopen_days int) returns void
 language plpgsql security definer set search_path=public as $$
 begin
-  if not _perm_owner(auth.uid(),_org) then raise exception 'الإعدادات ل��ال�� المؤسسة' using errcode='42501'; end if;
+  if not _perm_owner(auth.uid(),_org) then raise exception 'الإعدادات لمالك المؤسسة' using errcode='42501'; end if;
   insert into mt_settings(org_id,reopen_days,updated_by) values (_org,_reopen_days,auth.uid())
     on conflict (org_id) do update set reopen_days=excluded.reopen_days, updated_by=excluded.updated_by, updated_at=now();
 end $$;

@@ -1,7 +1,7 @@
 // Supplier Excel import: find the header row, map columns, keep every value as text (leading zeros stay).
 export type SupplierRow = { code?: string; name: string; vat_no?: string; activity?: string; phone1?: string; phone2?: string; phone3?: string; notes?: string };
 
-export const SUPPLIER_HEADERS = ["رقم المورد", "اسم المورد", "الرقم الضريبي", "النشاط", "رقم التواصل ١", "رقم التواصل ٢", "رقم التواصل ٣", "المل��حظات"] as const;
+export const SUPPLIER_HEADERS = ["رقم المورد", "اسم المورد", "الرقم الضريبي", "النشاط", "رقم التواصل ١", "رقم التواصل ٢", "رقم التواصل ٣", "الملاحظات"] as const;
 const KEYS: (keyof SupplierRow)[] = ["code", "name", "vat_no", "activity", "phone1", "phone2", "phone3", "notes"];
 const norm = (s: unknown) => String(s ?? "").replace(/[\u200e\u200f]/g, "").replace(/[1١]/g, "١").replace(/[2٢]/g, "٢").replace(/[3٣]/g, "٣").replace(/\s+/g, " ").trim();
 const digits = (s: string) => s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660));

@@ -62,7 +62,7 @@ it("keeps the scoped roster available after a search finds no students", async (
 it("does not fabricate targets for an empty scoped enrollment", async () => {
   calls.emptyRoster = true;
   await openTargeting();
-  fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
+  fireEvent.change(screen.getByLabelText("��لمقرر والشعبة"), { target: { value: "course" } });
   await waitFor(() => expect(calls.enrollmentQueries).toHaveBeenCalledTimes(1));
   expect(screen.queryByLabelText("تحديد طالب اختبار")).not.toBeInTheDocument();
 });
