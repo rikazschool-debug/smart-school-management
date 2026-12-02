@@ -28,7 +28,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   jsonb_build_object('title','مؤشرات الملاحظة','fields',jsonb_build_array(jsonb_build_object('key','obs','label','المؤشرات','type','indicators','required',true,'levels',(select l from lv),'items',jsonb_build_array(
     jsonb_build_object('code','o1','label','وضوح أهداف الدرس للطلاب'),jsonb_build_object('code','o2','label','تنوع استراتيجيات التدريس'),jsonb_build_object('code','o3','label','إدارة الصف وبيئة التعلم'),
     jsonb_build_object('code','o4','label','التقويم أثناء الدرس'),jsonb_build_object('code','o5','label','مراعاة الفروق الفردية'),jsonb_build_object('code','o6','label','توظيف مصادر التعلم'))))),
-  jsonb_build_object('title','التغذية الراجعة والتوصيات','fields',jsonb_build_array(jsonb_build_object('key','strengths','label','نقاط القوة الملاحظة','type','textarea'),jsonb_build_object('key','feedback','label','التغذية الراجعة','type','textarea','required',true),jsonb_build_object('key','feedback_at','label','وقت تقديم التغذية الراجعة','type','datetime','required',true),jsonb_build_object('key','recs','label','التوصيات','type','recs','required',true,'help','لكل توصية موعد متابعة')))))::text,
+  jsonb_build_object('title','التغذية الراجعة ��التوصيات','fields',jsonb_build_array(jsonb_build_object('key','strengths','label','نقاط القوة الملاحظة','type','textarea'),jsonb_build_object('key','feedback','label','التغذية الراجعة','type','textarea','required',true),jsonb_build_object('key','feedback_at','label','وقت تقديم التغذية الراجعة','type','datetime','required',true),jsonb_build_object('key','recs','label','التوصيات','type','recs','required',true,'help','لكل توصية موعد متابعة')))))::text,
  '{"create":"المشرف المسند إليه المعلم","review":"المعلم يطّلع ويعقّب","approve":"المدير يعتمد التقرير أو يعيده","view":"المعلم والمدير والمالك","export":"المشرف والمدير"}',
  'لا درجة ولا مجموع؛ الوقت المجدول والفعلي منفصلان؛ لكل توصية موعد متابعة؛ اطلاع المعلم لا يعني الاعتماد','تقرير زيارة وصفي'),
 ('teacher_ack','اطلاع المعلم وتعقيبه','تسجيل اطلاع المعلم على السجل وتعقيبه دون أن يعني ذلك موافقة','ack',false,
@@ -101,7 +101,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
 ('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
-  {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
+  {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسند��ن","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
  '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',
  'لا تُنشر قبل الاعتماد','نشرة معتمدة'),
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,

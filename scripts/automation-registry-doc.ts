@@ -16,7 +16,7 @@ for (const s of sec.sort((x, y) => `${x.parent}${x.key}`.localeCompare(`${y.pare
   const es = ev.filter((e) => e.section === s.key).map((e) => `\`${e.code}\``).join(" ");
   L.push(`| ${s.parent ?? ""} | ${s.label} (\`${s.key}\`) | ${s.area} | ${ST[s.status]} | ${es || "—"} | ${s.reason ?? ""} |`);
 }
-L.push("", "## الأحداث", "", "| الحدث | القسم | المصدر | النوع | التوقيت | الحساسي�� | منع التكرار | الأتمتة القائمة | الحالة |", "|---|---|---|---|---|---|---|---|---|");
+L.push("", "## الأحداث", "", "| الحدث | القسم | المصدر | النوع | التوقيت | الحساسية | منع التكرار | الأتمتة القائمة | الحالة |", "|---|---|---|---|---|---|---|---|---|");
 for (const e of ev) L.push(`| ${e.label} (\`${e.code}\`) | ${e.section} | \`${e.source}\` | ${e.source_kind} | ${e.timing ?? ""} | ${e.sensitivity} | ${e.dedupe ?? ""} | ${e.existing ?? "—"} | ${ST[e.status]}${e.note ? " — " + e.note : ""} |`);
 L.push("", "## الإجراءات", "", "| الإجراء | الخدمة | الخطورة | موافقة بشرية | الحالة | ملاحظة |", "|---|---|---|---|---|---|");
 for (const x of acts) L.push(`| ${x.label} (\`${x.code}\`) | ${x.service ?? ""} | ${x.risk} | ${x.needs_human ? "نعم" : "لا"} | ${x.readiness} | ${x.note ?? ""} |`);

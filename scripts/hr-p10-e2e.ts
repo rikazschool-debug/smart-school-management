@@ -42,7 +42,7 @@ try {
   for (const a of ["view", "draft", "approve"]) await g(hr2, "hr_money", a);
   await g(view, "hr_employees", "view", "branch"); await g(view, "hr_leave", "view", "branch");
   const mk = async (u: any, n: string, s: string, no: string) => { const r = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: s, user_id: u?.id ?? null, job_title: "معلم", hire_date: "2024-09-01", employee_no: no } }); if (r.error) throw r.error; if (u) await owner.c.rpc("hr_self_access_set", { _emp: r.data, _active: true }); return r.data as string; };
-  const MG = await mk(mgr, "المدير المباشر", A, "E-100"), E = await mk(emp, "موظف ��لاستئذان", A, "E-101"), EB = await mk(empB, "موظف الفرع ب", B, "E-201"), EX = await mk(null, "موظف بلا حساب", B, "E-202");
+  const MG = await mk(mgr, "المدير المباشر", A, "E-100"), E = await mk(emp, "موظف الاستئذان", A, "E-101"), EB = await mk(empB, "موظف الفرع ب", B, "E-201"), EX = await mk(null, "موظف بلا حساب", B, "E-202");
   const PR = await mk(pr, "مديرة المدرسة", A, "E-102");
   await admin.from("hr_assignments").update({ manager_id: MG }).eq("employee_id", E);
 

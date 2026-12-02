@@ -38,7 +38,7 @@ async def main():
         await p.evaluate("([k,v]) => localStorage.setItem(k,v)", [f"sb-{env['VITE_SUPABASE_PROJECT_ID']}-auth-token", json.dumps(S)])
         check("0 before: teacher has no calls view / WhatsApp mine", eff("calls.view") == 0 and eff("wa_inbox.mine") == 0)
         await open_person(p)
-        for sec in ["الدعم الف��ي — المكالمات (Maqsam)", "واتساب — المحادثات"]:
+        for sec in ["الدعم الفني — المكالمات (Maqsam)", "واتساب — المحادثات"]:
             await p.get_by_text(sec, exact=True).first.click(); await p.wait_for_timeout(800)
         cb = lambda t: p.locator("label", has_text=t).locator("input[type=checkbox]").first
         await cb("عرض مكالمات الفرع ومتابعاتها").check(); await cb("محادثاتي (المسندة إليّ في WATI)").check()
