@@ -359,7 +359,7 @@ begin
   select * into l from hr_letters where id=_id for update;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_l_ok(l.employee_id,'issue') and not _hr_l_self(l.employee_id);
-  if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو ��ير مصرح'; end if;
+  if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإلغاء'; end if;
   if l.status = 'issued' and not staff then raise exception 'إلغاء خطاب صادر يتم من الموارد البشرية'; end if;

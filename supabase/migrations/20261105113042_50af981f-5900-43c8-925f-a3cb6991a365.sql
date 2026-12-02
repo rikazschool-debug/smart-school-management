@@ -236,7 +236,7 @@ begin
     end if;
     if ending then
       if p_eos.id is null then blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','انتهاء خدمة داخل الشهر: التسوية معلقة حتى تُضبط سياسة نهاية الخدمة'));
-      elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: التسوية بقرار مستقل وفق السياسة (الإصدار '||p_eos.version||')');
+      elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: التسوية بقرار مستقل وفق السياسة (ا��إص��ار '||p_eos.version||')');
       end if;
     end if;
     for d in select x.*, i.name item from hr_decisions x join hr_pay_items i on i.id=x.item_id where x.employee_id=e.id and x.status='approved'

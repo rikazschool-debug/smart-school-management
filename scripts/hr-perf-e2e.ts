@@ -54,7 +54,7 @@ try {
   const R = (await hr.c.rpc("hr_pf_assign", { _cycle: CY, _emp: E, _form: F, _evaluator: evu.id })).data as string; check("assigned", !!R);
   check("duplicate in cycle refused", has(await hr.c.rpc("hr_pf_assign", { _cycle: CY, _emp: E, _form: F, _evaluator: evu.id }), "في هذه الدورة"));
   // form edit → new version; assigned review keeps old snapshot
-  await hr.c.rpc("hr_pf_form_save", { _org: org, _id: F, _p: { name: "نموذج المعلمين", category: "teacher", criteria: [{ key: "plan", label: "التخطيط", weight: 50, max: 5 }, { key: "class", label: "إدار�� الصف", weight: 50, max: 5 }, { key: "new", label: "معيار جديد", weight: 10, max: 5 }] } });
+  await hr.c.rpc("hr_pf_form_save", { _org: org, _id: F, _p: { name: "نموذج المعلمين", category: "teacher", criteria: [{ key: "plan", label: "التخطيط", weight: 50, max: 5 }, { key: "class", label: "إدارة الصف", weight: 50, max: 5 }, { key: "new", label: "معيار جديد", weight: 10, max: 5 }] } });
   const st = (await hr.c.rpc("hr_pf_setup", { _org: org })).data as any; check("form edit creates version 2", st.forms[0].version === 2, st.forms);
   let row = (await evu.c.rpc("hr_pf_get", { _id: R })).data as any;
   check("assigned review keeps v1 criteria", row.criteria.length === 2 && row.form.includes("إصدار 1"), row.criteria);

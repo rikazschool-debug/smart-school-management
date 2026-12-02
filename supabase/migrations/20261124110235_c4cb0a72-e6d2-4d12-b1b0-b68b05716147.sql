@@ -144,7 +144,7 @@ create function public.sf_setup_save(_school uuid,_kind text,_p jsonb) returns u
    array(select jsonb_array_elements_text(coalesce(_p->'terms','[1,2]'))::integer),array(select jsonb_array_elements_text(coalesce(_p->'school_ids','[]'))::uuid),array(select jsonb_array_elements_text(coalesce(_p->'stage_ids','[]'))::uuid),array(select jsonb_array_elements_text(coalesce(_p->'grade_ids','[]'))::uuid),
    coalesce((_p->>'automatic')::boolean,false),coalesce((_p->>'stackable')::boolean,false),coalesce((_p->>'priority')::integer,0),nullif(_p->>'cap','')::numeric,coalesce(_p->>'fixed_scope','per_item'),nullif(_p->>'sibling_min','')::integer,coalesce(_p->>'sibling_mode','all'),coalesce(_p->'sibling_tiers','[]'),coalesce((_p->>'active')::boolean,true),_p->>'notes')
    on conflict(id) do update set name=excluded.name,description=excluded.description,value_type=excluded.value_type,value=excluded.value,starts=excluded.starts,ends=excluded.ends,kind=excluded.kind,terms=excluded.terms,school_ids=excluded.school_ids,stage_ids=excluded.stage_ids,grade_ids=excluded.grade_ids,automatic=excluded.automatic,stackable=excluded.stackable,priority=excluded.priority,cap=excluded.cap,fixed_scope=excluded.fixed_scope,sibling_min=excluded.sibling_min,sibling_mode=excluded.sibling_mode,sibling_tiers=excluded.sibling_tiers,active=excluded.active,notes=excluded.notes;
- else raise exception 'نوع تهيئة غي�� صالح'; end if;
+ else raise exception 'نوع تهيئة غير صالح'; end if;
  perform _sf_event(_school,null,'setup_'||_kind,v,old,_p);
  return v; end$$;
 create function public.sf_setup(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$declare o uuid; begin
