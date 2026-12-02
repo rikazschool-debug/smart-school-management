@@ -28,7 +28,7 @@ try {
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدعم", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
-  const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع س" })).data; orgs.push(org2);
+  const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤس��ة أخرى", _school_name: "فرع س" })).data; orgs.push(org2);
   const C = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(C);
   for (const [u, r, s] of [[pr1, "principal", A], [pr2, "principal", B], [tch, "teacher", A], [stu, "student", A], [gua, "guardian", A]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: r });
   const kid = (await admin.from("students").insert({ school_id: A, full_name: "ابن الاختبار", user_id: stu.id }).select().single()).data!;

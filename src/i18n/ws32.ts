@@ -4,7 +4,7 @@ import { registerDict } from "./core";
 
 const en: Record<string, string> = {
   "أدخل مبلغ التعزيز": "Enter the top-up amount", "أرصدة العهد المفتوحة": "Open custody balances", "أضف موردًا أو استورد ملف Excel.": "Add a supplier or import an Excel file.",
-  "أُعيد تفعيل المورد": "Supplier reactivated", "أ��لغي الطلب": "Request cancelled", "أُوقف المورد عن الاختيار": "Supplier can no longer be selected",
+  "أُعيد تفعيل المورد": "Supplier reactivated", "أُلغي الطلب": "Request cancelled", "أُوقف المورد عن الاختيار": "Supplier can no longer be selected",
   "إجمالي الطلب": "Request total", "إجمالي المشتريات المعتمدة": "Approved purchases total", "إدارة المدارس والفروع": "Schools and branches",
   "إزالة البند": "Remove line", "إضافة بند آخر": "Add another line", "إضافة مورد": "Add supplier", "إعادة تفعيل": "Reactivate", "إلغاء الطلب": "Cancel request",
   "ابحث بالاسم أو الرقم أو الرقم الضريبي": "Search by name, number or VAT number", "استثنائية": "Exceptional", "استيراد Excel": "Import Excel",
@@ -14,7 +14,7 @@ const en: Record<string, string> = {
   "الاعتماد النهائي": "Final approval", "الاعتماد النهائي للطلب": "Final approval of request", "البنك": "Bank", "البنود": "Lines", "التاريخ": "Date", "التاريخ والوقت": "Date and time",
   "الحركة": "Movement", "الدفع": "Payment", "الرصيد الحالي": "Current balance", "الرصيد بعد": "Balance after", "الرصيد بعد التعزيز": "Balance after top-up",
   "الرصيد قبل": "Balance before", "الرصيد قبل التعزيز": "Balance before top-up", "الرقم الضريبي": "VAT number", "الغرض": "Purpose", "الفروع": "Branches", "المالك": "Owner",
-  "المبلغ": "Amount", "المبلغ المطلوب": "Requested amount", "المبلغ المعتمد": "Approved amount", "المعتمد": "Approved", "الملاحظات": "Notes",
+  "المبلغ": "Amount", "المبلغ المطلوب": "Requested amount", "المبلغ المعتمد": "Approved amount", "ا��معتمد": "Approved", "الملاحظات": "Notes",
   "الملف لا يحتوي صفوفًا": "The file has no rows", "المنفّذ": "Done by", "المورد": "Supplier",
   "المورد مرتبط بعهدة أو فاتورة ولا يُحذف. إيقافه عن الاختيار مستقبلًا مع حفظ سجلاته؟": "This supplier is linked to a custody or invoice and cannot be deleted. Stop it from being selected while keeping its records?",
   "الموردون": "Suppliers", "النشاط": "Activity", "الوثائق والمستندات": "Documents", "بانتظار المراجعة والاعتماد": "Awaiting review and approval", "بعده": "After",

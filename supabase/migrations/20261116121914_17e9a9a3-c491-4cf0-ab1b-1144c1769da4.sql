@@ -10,7 +10,7 @@ BEGIN
  IF _old='closed' AND st<>'closed' AND length(trim(coalesce(pl->>'reopen_reason','')))<3 THEN RAISE EXCEPTION 'اكتب سبب إعادة فتح الحالة'; END IF;
  IF st='draft' THEN RETURN; END IF;
  IF length(trim(coalesce(_p->>'description','')))<10 THEN RAISE EXCEPTION 'صف الاحتياج قبل اعتماد الحالة'; END IF;
- IF length(trim(coalesce(pl->>'assessment','')))<10 THEN RAISE EXCEPTION 'اكتب التقدير المهني قبل اعتماد الحالة'; END IF;
+ IF length(trim(coalesce(pl->>'assessment','')))<10 THEN RAISE EXCEPTION 'اكتب الت��دير المهني قبل اعتماد الحالة'; END IF;
  IF n=0 OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أضف هدفًا واحدًا على الأقل بتفاصيله'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;

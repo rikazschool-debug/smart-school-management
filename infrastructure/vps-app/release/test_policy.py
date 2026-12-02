@@ -100,7 +100,7 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_sql_string_semicolon_not_a_second_statement(self):
         a=sql_analysis("CREATE TABLE public.x(note text DEFAULT 'DROP TABLE;');");self.assertEqual(a['statement_types'],['CreateStmt'])
     def test_unicode_outer_transaction(self):
-        a=sql_analysis('-- عر��ي\nBEGIN;CREATE TABLE public.x(id int);COMMIT;');self.assertFalse(a['blocked']);self.assertEqual(len(parse_sql(a['execution_sql'])),1)
+        a=sql_analysis('-- عربي\nBEGIN;CREATE TABLE public.x(id int);COMMIT;');self.assertFalse(a['blocked']);self.assertEqual(len(parse_sql(a['execution_sql'])),1)
     def test_embedded_commit_blocked(self):self.assertIn('embedded_transaction_control',sql_analysis('CREATE TABLE x(id int);COMMIT;')['blocked'])
     def test_procedural_body_requires_review(self):self.assertIn('DoStmt',sql_analysis('DO $$ BEGIN PERFORM 1; END $$;')['risks'])
     def test_concurrent_index_requires_separate_plan(self):self.assertIn('non_transactional_concurrent_index',sql_analysis('CREATE INDEX CONCURRENTLY x ON t(id);')['blocked'])

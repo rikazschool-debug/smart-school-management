@@ -19,7 +19,7 @@ begin
  if r.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
  if _state not in ('not_started','ongoing','submitted','completed','blocked') then raise exception 'حالة النشاط غير صالحة'; end if;
  act := r.data->'actions'->_index;
- if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
+ if act is null then raise exception 'النشاط غير موجود في الخط�� المعتمدة'; end if;
  owner_txt := coalesce(act->>'owner','');
  work := private._sv3_record_work(r);
  verifier := work or is_org_owner(r.org_id) or private._sv_principal(r.school_id);

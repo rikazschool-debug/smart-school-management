@@ -67,7 +67,7 @@ declare st record; cid uuid; key text; begin
   perform _bt_guard('bt_chat_direct','use');
   select s.* into st from students s join enrollments e on e.student_id=s.id and e.status='active'
     where s.user_id=auth.uid() and _student_admin_ok(s.id, _staff) limit 1;
-  if st.id is null then raise exception 'لا يمكن�� مراسلة هذه الجهة؛ المتاح إدارة مدرستك والمرشد الطلابي فقط'; end if;
+  if st.id is null then raise exception 'لا يمكنك مراسلة هذه الجهة؛ المتاح إدارة مدرستك والمرشد الطلابي فقط'; end if;
   key := 'student-admin:' || st.id || ':' || _staff;
   insert into conversations(org_id, school_id, kind, student_id, staff_user_id, staff_kind, dedupe_key, created_by)
     values (school_org(st.school_id), st.school_id, 'student', st.id, _staff, 'admin', key, auth.uid())

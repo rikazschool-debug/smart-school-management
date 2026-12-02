@@ -127,7 +127,7 @@ async def main():
             if i == 0:
                 await d.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "nosens.xlsx"); await d.wait_for_timeout(1500)
                 body = await d.locator("table").inner_text()
-                check("18 no-sensitive account: import open, ID column not offered", await d.get_by_label("عمو�� رقم الهوية").count() == 0 and await d.get_by_label("عمود الاسم الكامل").count() == 1)
+                check("18 no-sensitive account: import open, ID column not offered", await d.get_by_label("عمود رقم الهوية").count() == 0 and await d.get_by_label("عمود الاسم الكامل").count() == 1)
                 check("19 no-sensitive preview hides the ID value from the file", "0077700004" not in body and "هند المطيري" in body, body)
                 await d.get_by_role("button", name="حفظ 1 صفًا صالحًا").click(); await d.wait_for_timeout(5000)
                 r = next((x for x in db("") if x["employee_no"] == "E0300"), None)

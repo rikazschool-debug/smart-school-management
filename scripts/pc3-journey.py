@@ -128,7 +128,7 @@ async def main():
             await a.get_by_role("row").filter(has_text="بند ثانٍ").get_by_role("button", name="اعتماد البند").click()
             await expect(a.get_by_role("row").filter(has_text="بند ثانٍ")).to_contain_text("معتمد")
             await expect(a.get_by_role("button", name="اعتماد البند")).to_have_count(1)
-            await a.get_by_role("button", name="حذف البند 3").click(); await ok_dialog(a, "ح��ف")
+            await a.get_by_role("button", name="حذف البند 3").click(); await ok_dialog(a, "حذف")
             await expect(a.get_by_role("button", name="اعتماد البند")).to_have_count(0)
             await a.get_by_role("button", name="الاعتماد النهائي").click()
             d = a.get_by_role("alertdialog"); await expect(d).to_contain_text("350"); await ok_dialog(a, "اعتماد نهائي")

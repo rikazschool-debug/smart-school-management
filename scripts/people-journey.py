@@ -54,7 +54,7 @@ async def main():
         await p.get_by_role("button", name=re.compile("تحديد جميع النتائج")).click(); await p.wait_for_timeout(500)
         check("select all results across pages = 30", await p.get_by_text("جميع النتائج (30)").count() == 1)
         await p.get_by_label("الإجراء الجماعي").select_option(label="إسناد وسم")
-        await p.get_by_role("region", name="التحديد").get_by_label("الوسم").select_option(label="م��اب��ة pbx")
+        await p.get_by_role("region", name="التحديد").get_by_label("الوسم").select_option(label="متابعة pbx")
         await p.get_by_role("button", name="تنفيذ", exact=True).click()
         await p.get_by_role("alertdialog").get_by_role("button", name="تنفيذ").click()
         await p.get_by_text(re.compile("نتيجة: إسناد وسم")).wait_for(timeout=20000)
