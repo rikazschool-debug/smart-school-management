@@ -190,7 +190,7 @@ create or replace function public.support_edit_message(_message uuid, _body text
 returns void language plpgsql security definer set search_path=public as $$
 declare m support_messages; begin
   select * into m from support_messages where id=_message for update;
-  if m.id is null or m.author<>auth.uid() then raise exception 'يعدّل الرد كاتبه فقط'; end if;
+  if m.id is null or m.author<>auth.uid() then raise exception 'يعدّل ��لرد كاتبه فقط'; end if;
   if exists(select 1 from support_tickets t where t.id=m.ticket_id and t.status in ('closed','cancelled')) then raise exception 'التذكرة مغلقة'; end if;
   if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب التصحيح'; end if;
   if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب النص'; end if;

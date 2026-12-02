@@ -174,7 +174,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.118": "قراءة العداد: {odometer}",
   "ws22.mt.requests.119": "مكان المركبة: {bus_location}",
   "ws22.mt.requests.120": "إتاحة المركبة",
-  "ws22.mt.requests.121": "أوقات ��لزيارة",
+  "ws22.mt.requests.121": "أوقات الزيارة",
   "ws22.mt.requests.122": "التواصل: {contact}",
   "ws22.mt.requests.123": "الأعمال المنفذة ({completed_by})",
   "ws22.mt.requests.124": "اعتماد الإنجاز",

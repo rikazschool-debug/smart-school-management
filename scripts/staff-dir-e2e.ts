@@ -27,7 +27,7 @@ try {
   const S2 = must(await admin.from("schools").insert({ org_id: org, name: "فرع آخر" }).select("id").single())!.id; tr.addSchool(S2);
   const mem = (u: string, role: string) => ({ user_id: users[u], org_id: org, school_id: S, role });
   must(await admin.from("memberships").insert([mem("pr", "principal"), mem("vp", "vice_principal"), mem("tc", "teacher"), mem("gd", "guardian"), mem("sa", "student_affairs")]));
-  const tch = must(await admin.from("teachers").insert({ school_id: S, full_name: "معلم الدليل", user_id: users.tc, status: "active" }).select("id").single())!.id;
+  const tch = must(await admin.from("teachers").insert({ school_id: S, full_name: "��علم الدليل", user_id: users.tc, status: "active" }).select("id").single())!.id;
   const cat = must(await admin.from("hr_job_categories").insert({ org_id: org, name: "هيئة تعليمية" }).select("id").single())!.id;
   const emp = async (no: string, name: string, uid: string | null, extra: Record<string, unknown> = {}) =>
     must(await admin.from("hr_employees").insert({ org_id: org, employee_no: no, full_name: name, user_id: uid, national_id: "1" + no.slice(-1) + run.toString().slice(-8), phone: "966500000000", status: "active", ...extra }).select("id").single())!.id as string;

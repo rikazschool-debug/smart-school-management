@@ -97,7 +97,7 @@ async function pullAssign(a: Adm, maxAgeSec: number) {
       .from("wa_conversations" as never)
       .select("wati_conv_id")
       .eq("org_id", policy.org);
-    if (existing.error) throw new Error("تعذّر التحقق من محادثات المؤسسة");
+    if (existing.error) throw new Error("تعذّر التحقق من محادثات ��لمؤسسة");
     known = new Set(
       ((existing.data ?? []) as { wati_conv_id: string }[]).map((c) => c.wati_conv_id),
     );

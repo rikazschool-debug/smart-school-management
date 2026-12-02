@@ -51,7 +51,7 @@ try {
   check("live-call ticket saves at once with branch B assignee and pending call link", !lv.error && (lv.data as any)?.pending === true, lv.error ?? lv.data);
   const tid = (lv.data as any)?.ticket;
   check("ticket shows «بانتظار ربط المكالمة»", (await owner.c.rpc("mq_ticket_call_state", { _ticket: tid })).data === "pending");
-  const lvBad = await owner.c.rpc("mq_live_ticket", { _org: org, _school: B, _title: "استفسار آخر", _body: "إسناد لموظف فرع آخر", _priority: "normal", _category: null, _assignee: ta.id, _call: null, _phone: null, _client_key: randomUUID() });
+  const lvBad = await owner.c.rpc("mq_live_ticket", { _org: org, _school: B, _title: "استفسار آخر", _body: "إسناد ل��وظ�� فرع آخر", _priority: "normal", _category: null, _assignee: ta.id, _call: null, _phone: null, _client_key: randomUUID() });
   check("live-call ticket refuses an assignee outside the chosen branch", !!lvBad.error, lvBad.data);
   const call = (await admin.from("mq_calls").insert({ org_id: org, ext_id: run, direction: "inbound", state: "serviced", other_number: "966551234567", phone_norm: "966551234567", started_at: new Date().toISOString(), duration: 60 }).select("id, phone_norm").single());
   const pend = await owner.c.rpc("mq_pending_tickets", { _org: null, _call: call.data!.id });

@@ -152,7 +152,7 @@ begin
   update hr_hs_stays set next_stay=nid where id=_stay and false; -- closed rows are immutable; link kept in log
   perform _hr_log(s.org_id,'hs_stay',_stay,'move',jsonb_build_object('unit',s.unit_id),jsonb_build_object('unit',_unit,'new_stay',nid,'date',_date),btrim(_reason));
   select * into e from hr_employees where id=s.employee_id;
-  if e.user_id is not null and e.self_access then perform _notify(e.user_id,_hr_emp_school(e.id),'hr','نقل السكن','نُقل سكنك ابتداءً من '||_date||'.','/app/my-employment?tab=housing','hr-hs:'||nid); end if;
+  if e.user_id is not null and e.self_access then perform _notify(e.user_id,_hr_emp_school(e.id),'hr','نقل السكن','نُقل سكنك ابتداء�� من '||_date||'.','/app/my-employment?tab=housing','hr-hs:'||nid); end if;
   return nid;
 end $$;
 

@@ -63,7 +63,7 @@ Status: implemented + server-tested + browser-tested (contracts page). Not publi
 3. «خدماتي الوظيفية» self-service hub (rename/extend my-employment) — not started.
 4. P4 work/leave policies, balance ledger, leave requests (employee→manager→HR), teacher absence link to substitutions, vice view — not started.
 
-## P3 documents center + self-service hub (prompt «إصلاحات العقود موثقة… انتقل إلى البناء») — 2026-11-05
+## P3 documents center + self-service hub (prompt «إصلاحات العقود موثقة… انتقل إ��ى البناء») — 2026-11-05
 Status: implemented · server-tested · browser-tested · NOT operationally accepted · NOT published.
 - Contract follow-ups: alert settings now need their own action `hr_contracts.settings` (approve alone no longer edits org settings); UI states unreviewed days ARE active but not approved policy. Renewal stops alerts once the renewal is accepted (status active + in_force), even if it starts later; list shows «مُجدَّد» vs «دون تجديد».
 - New perm section `hr_documents` (view / sensitive / upload / review / download / export / settings; branch via current assignments or org).
