@@ -198,3 +198,5 @@
 ## Procurement/finance brief (Dec 2 2026) — docs/procurement-brief-20261202.md
 - [x] 1–7 built and tested on test DB (pc3-e2e 12/12, scripts/pc3-journey.py 13 browser checks)
 - [x] Closure items 1–6 (docs/procurement-closure-20261202.md)
+
+- [ ] مراجعة دورة العهدة كاملة وتوزيع الأدوار (المحاسب يصرف/يعزز/يسوي، مسؤول المشتريات يرى ويسجل المشتريات) — بانتظار تأكيد المستخدم لتوزيع الأدوار
