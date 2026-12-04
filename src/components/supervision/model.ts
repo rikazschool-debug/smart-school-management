@@ -3,7 +3,7 @@ import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 // Educational supervision (sv_*) — shared client model. missingFields mirrors private._sv_missing on the server.
 export type FieldType = "text" | "textarea" | "date" | "datetime" | "number" | "select" | "goals" | "actions" | "recs" | "list" | "indicators" | "checks" | "table" | "participation" | "signature";
-export type SvField = { key: string; label: string; type: FieldType; required?: boolean; options?: string[]; when?: { field: string; eq?: string; in?: string[] }; help?: string; example?: string; items?: { code: string; label: string; look_for?: string; group?: string; weight?: number }[]; notes?: boolean; total?: boolean; other?: boolean; other_label?: string; columns?: string[]; rows?: number; cols?: number; levels?: string[]; level_desc?: Record<string, string>; evidence?: "required" | "optional"; private?: boolean };
+export type SvField = { key: string; label: string; type: FieldType; required?: boolean; options?: string[]; when?: { field: string; eq?: string; in?: string[] }; help?: string; example?: string; items?: { code: string; label: string; look_for?: string; group?: string; weight?: number }[]; notes?: boolean; total?: boolean; score_mode?: "points"; other?: boolean; other_label?: string; columns?: string[]; rows?: number; cols?: number; levels?: string[]; level_desc?: Record<string, string>; evidence?: "required" | "optional"; private?: boolean };
 export type SvSpec = { sections: { title: string; fields: SvField[] }[]; teacher?: boolean; ack?: boolean; embedded?: boolean; create?: string[]; approve?: string; autofill?: string[]; sv3_plan?: boolean; steps?: boolean; print?: { section_breaks?: boolean; layout?: string } };
 export type SvRef = { kind: "saudi" | "intl" | "internal"; issuer: string; title: string; version: string; url?: string; checked_on: string; use: string; limits: string };
 export type SvSource = { type: "official" | "internal"; issuer?: string; title?: string; version?: string; url?: string; checked_on?: string; limits?: string; note?: string; refs?: SvRef[] };
@@ -27,7 +27,7 @@ export const NL = "nl", NA = "na";
 export function indicatorTotal(f: SvField, v: unknown): { got: number; max: number; rated: number } {
   const m = (v ?? {}) as Record<string, { level?: string }>; const top = Math.max(0, ...(f.levels ?? []).map(Number).filter((n) => Number.isFinite(n)));
   let got = 0, max = 0, rated = 0;
-  for (const it of f.items ?? []) { const n = Number(m[it.code]?.level); if (!m[it.code]?.level || !Number.isFinite(n)) continue; const w = it.weight ?? 1; got += n * w; max += top * w; rated++; }
+  for (const it of f.items ?? []) { const n = Number(m[it.code]?.level); if (!m[it.code]?.level || !Number.isFinite(n)) continue; const w = it.weight ?? 1; got += f.score_mode === "points" ? n : n * w; max += (f.score_mode === "points" ? 1 : top) * w; rated++; }
   return { got: Math.round(got * 100) / 100, max: Math.round(max * 100) / 100, rated };
 }
 

@@ -73,10 +73,11 @@ async function main() {
   check("card v3 is in the library", card?.version === 3, card);
   if (!card) throw Error("Published card missing");
   if (!process.argv.includes("--availability-browser")) must(await owner.c.rpc("sv_form_adopt", { _org: org, _template: card.id }), "adopt");
-  must(await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: { school_id: A, supervisor_id: sup.id, teacher_ids: [te1.id], course_ids: [course.id], subject_ids: [subj.id], starts_at: iso(-60), ends_at: iso(86400 * 3), reason: "اختبار التوصيات" } }), "assignment");
+  must(await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: { school_id: A, supervisor_id: sup.id, teacher_ids: [te1.id, te2.id], course_ids: [course.id], subject_ids: [subj.id], starts_at: iso(-60), ends_at: iso(86400 * 3), reason: "اختبار التوصيات" } }), "assignment");
 
   // 2. supervisor schedules and executes the visit → card record
-  const start = new Date(Date.now() + 3600000);
+  const nextDay = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  const start = new Date(`${nextDay}T05:00:00.000Z`); // 08:00 Riyadh; never straddles two school days.
   const vp = { school_id: A, teacher_id: te1.id, course_id: course.id, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + 2700000).toISOString(), purpose: "زيارة متابعة", focus: "تنويع التقويم", kind: "classroom" };
   const visit = must(await sup.c.rpc("sv3_visit_save", { _id: null, _rev: null, _p: vp }), "visit") as string;
   if (process.argv.includes("--availability-browser")) {
@@ -151,7 +152,114 @@ async function main() {
   const nw = must(await sup.c.rpc("sv3_weekly_report", { _org: org, _from: nextWeek }), "next week") as any[];
   check("other weeks exclude the visit", !nw.some((x) => x.id === visit));
 
-  if (process.argv.includes("--keep")) { mkdirSync("/tmp/browser/svrec", { recursive: true }); writeFileSync("/tmp/browser/svrec/fixture.json", JSON.stringify({ pw, org, visit, users: { owner: owner.email, sup: sup.email, pr: pr.email, t1: t1.email } })); console.log("kept fixture"); }
+  // 8. Referral follow-up: latest permitted measurement, without widening the principal's plan access.
+  if (opts.length) {
+    await admin.from("edu_records").update({ status: "active", goals: ["تحسين إدارة الصف"], description: "خطة اختبار للمتابعة" }).eq("id", plan.id);
+    must(await sup.c.rpc("edu_measure_add", { _id: plan.id, _p: { phase: "post", goal_index: 0, scale: "count", score: "4", total: "5", tool: "ملاحظة صفية", measured_on: "2026-12-04" } }), "remedial measure");
+    const supLinked = must(await sup.c.rpc("sv3_visit_get", { _id: visit }), "linked visit with measure") as any;
+    const linked = supLinked.recommendations.find((x: any) => x.id === r2);
+    check("assigned supervisor sees linked plan status", linked.remedial_title === "خطة علاجية لإدارة الصف" && linked.remedial_status === "active", linked);
+    check("latest permitted measurement appears without its private note", linked.remedial_measure?.score === 4 && linked.remedial_measure?.total === 5 && linked.remedial_measure?.tool === "ملاحظة صفية" && !("note" in linked.remedial_measure), linked.remedial_measure);
+    const principalLinked = must(await pr.c.rpc("sv3_visit_get", { _id: visit }), "principal referral") as any;
+    const principalRec = principalLinked.recommendations.find((x: any) => x.id === r2);
+    check("principal sees referral state and date within the school", principalRec.state === "referred" && !!principalRec.remedial_linked_at, principalRec);
+    check("principal plan details still follow edu permission", !principalRec.remedial_title && !principalRec.remedial_measure, principalRec);
+  }
+
+  // 9. Reference pages 3–13: peer plan → linked peer visit/card and weighted professional evaluation.
+  const latestForms = must(await owner.c.rpc("sv_form_list", { _org: org }), "new base templates") as any[];
+  for (const key of ["peer_visit_plan", "peer_visit_form", "professional_evaluation"]) {
+    const f = latestForms.find((x) => x.key === key && x.is_template && x.status === "published");
+    check(`${key} published base template exists`, !!f);
+    if (f) must(await owner.c.rpc("sv_form_adopt", { _org: org, _template: f.id }), `adopt ${key}`);
+  }
+  const peerData = { period_from: "2026-12-06", period_to: "2027-02-28", rationale: "نقل الخبرات والتأمل الذاتي وبناء الدعم المتبادل", goals: [{ goal: "تطبيق استراتيجية تعلم نشط", indicator: "شاهد صفّي موثق", owner: sup.id, due: "2026-12-20" }], peer_schedule: [{ c0: "أ. هند", c1: "أ. نورة المعلمة", c2: "علوم", c3: "المتوسطة", c4: "الأسبوع 4", c5: "إدارة الاستقصاء" }], controls: ["التنسيق المسبق", "جلسة تغذية راجعة 10–15 دقيقة", "توثيق الأثر"] };
+  const peerPlan = must(await sup.c.rpc("sv3_plan_save", { _id: null, _rev: null, _p: { school_id: A, kind: "peer", year_id: year.id, term_id: null, parent_id: null, data: peerData } }), "peer plan") as string;
+  let peerPlanRec = must(await sup.c.rpc("sv_rec_get", { _id: peerPlan }), "peer plan get") as any;
+  check("peer plan uses its own frozen form", peerPlanRec.form_key === "peer_visit_plan" && peerPlanRec.form_snapshot.spec.sv3_plan === true);
+  must(await sup.c.rpc("sv_rec_act", { _id: peerPlan, _rev: peerPlanRec.rev, _action: "submit", _text: null }), "peer plan submit");
+  peerPlanRec = must(await pr.c.rpc("sv_rec_get", { _id: peerPlan }), "principal peer plan") as any;
+  must(await pr.c.rpc("sv_rec_act", { _id: peerPlan, _rev: peerPlanRec.rev, _action: "approve", _text: null }), "peer plan approve");
+  const wrongPlan = await sup.c.rpc("sv3_visit_save", { _id: null, _rev: null, _p: { ...vp, kind: "classroom", plan_id: peerPlan, starts_at: iso(10800), ends_at: iso(13500) } });
+  check("classroom visit cannot use a peer-visit plan", !!wrongPlan.error);
+  const peerVisit = must(await sup.c.rpc("sv3_visit_save", { _id: null, _rev: null, _p: { ...vp, kind: "peer", plan_id: peerPlan, participant_ids: [te2.id], purpose: "تبادل إدارة الاستقصاء", starts_at: iso(10800), ends_at: iso(13500) } }), "peer visit") as string;
+  const peerV = must(await sup.c.rpc("sv3_visit_get", { _id: peerVisit }), "peer visit get") as any;
+  const peerRecordId = must(await sup.c.rpc("sv3_visit_act", { _id: peerVisit, _rev: peerV.rev, _action: "execute", _text: null }), "execute peer") as string;
+  const peerRecord = must(await sup.c.rpc("sv_rec_get", { _id: peerRecordId }), "peer record") as any;
+  check("peer execution opens the 17-item linked card", peerRecord.form_key === "peer_visit_form" && peerRecord.form_snapshot.spec.sections[1].fields[0].items.length === 17, peerRecord.form_key);
+  check("visitor, visited teacher and lesson come from the appointment", String(peerRecord.data.teacher_visitor).includes("هند") && String(peerRecord.data.teacher_visited).includes("نورة") && peerRecord.data.lesson_title === "تبادل إدارة الاستقصاء", peerRecord.data);
+  check("peer participant cannot open confidential card", !!(await t2.c.rpc("sv_rec_get", { _id: peerRecordId })).error);
+
+  const professionalId = must(await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "professional_evaluation", teacher_id: te1.id, data: {} } }), "professional record") as string;
+  let professional = must(await sup.c.rpc("sv_rec_get", { _id: professionalId }), "professional get") as any;
+  const professionalField = professional.form_snapshot.spec.sections.flatMap((s: any) => s.fields).find((f: any) => f.key === "professional_score");
+  check("professional evaluation has 18 direct-point indicators totaling 100", professionalField.items.length === 18 && professionalField.items.reduce((a: number, i: any) => a + i.weight, 0) === 100 && professionalField.score_mode === "points");
+  check("every indicator exposes its explanatory practices", professionalField.items.every((i: any) => i.look_for.length > 10));
+  const invalidData = { evaluation_date: "2026-12-04", professional_score: { p01: { level: "6" } } };
+  check("server refuses a score above the indicator maximum", !!(await sup.c.rpc("sv_rec_save", { _id: professionalId, _rev: professional.rev, _p: { data: invalidData } })).error);
+  professional = must(await sup.c.rpc("sv_rec_get", { _id: professionalId }), "professional after refused write") as any;
+  check("refused score leaves the saved record unchanged", Object.keys(professional.data).length === 0, professional.data);
+  const scores = Object.fromEntries(professionalField.items.map((i: any, ix: number) => [i.code, { level: String(ix === 14 ? 12 : 4), note: "شاهد اختبار" }]));
+  must(await sup.c.rpc("sv_rec_save", { _id: professionalId, _rev: professional.rev, _p: { data: { evaluation_date: "2026-12-04", professional_score: scores } } }), "80-point example");
+  professional = must(await sup.c.rpc("sv_rec_get", { _id: professionalId }), "professional saved") as any;
+  check("known 80/100 example is saved item by item", professional.data.professional_score.p15.level === "12" && Object.keys(professional.data.professional_score).length === 18);
+  check("another teacher cannot create a professional evaluation", !!(await t2.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "professional_evaluation", teacher_id: te1.id, data: {} } })).error);
+
+  let pdfFixture: Record<string, unknown> = {};
+  if (process.argv.includes("--pdf")) {
+    const logo = async (school: string, letter: string, color: string) => {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="18" fill="${color}"/><circle cx="48" cy="48" r="31" fill="white"/><text x="48" y="62" text-anchor="middle" font-family="Arial" font-size="42" font-weight="700" fill="${color}">${letter}</text></svg>`;
+      const path = `svr-${run}/${letter}.svg`;
+      must(await admin.storage.from("school-logos").upload(path, Buffer.from(svg), { contentType: "image/svg+xml", upsert: true }) as any, "logo upload");
+      must(await admin.from("schools").update({ logo_path: path }).eq("id", school), "logo school");
+    };
+    await logo(A, "A", "#166534");
+    const B = must(await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة النموذج الثانية" }), "PDF school B") as string;
+    await logo(B, "B", "#1d4ed8");
+    for (const [u, role] of [[sup, "supervisor"], [pr, "principal"], [t1, "teacher"]] as const) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: B, role }) as any, "PDF member B");
+    const insB = async (t: string, v: any) => must(await acadClient(t, t === "teachers" ? admin : owner.c, owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: B })).select().single(), `B ${t}`) as any;
+    const yearB = (await owner.c.from("academic_years").select("*").eq("school_id", B).eq("name", "1448").maybeSingle()).data ?? await insB("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
+    if (!yearB.is_current) must(await owner.c.rpc("school_year_approve", { _school: B, _year: yearB.id }), "B current year");
+    const termB = (await owner.c.from("terms").select("*").eq("school_id", B).eq("year_id", yearB.id).limit(1).maybeSingle()).data ?? await insB("terms", { year_id: yearB.id, name: "الأول", start_date: "2026-08-20", end_date: "2027-01-10" });
+    const stageB = (await owner.c.from("stages").select("*").eq("school_id", B).eq("name", "المتوسطة").maybeSingle()).data ?? await insB("stages", { name: "المتوسطة" });
+    const gradeB = (await owner.c.from("grades").select("*").eq("stage_id", stageB.id).eq("name", "ثاني").maybeSingle()).data ?? await insB("grades", { name: "ثاني", stage_id: stageB.id });
+    must(await owner.c.rpc("school_year_grades_set", { _school: B, _year: yearB.id, _grades: [gradeB.id] }), "B offered grades");
+    const secB = await insB("sections", { name: "ب", grade_id: gradeB.id, year_id: yearB.id, term_id: termB.id, capacity: 30 });
+    const depB = await insB("departments", { name: "العلوم" }); const subjB = await insB("subjects", { name: "علوم", department_id: depB.id });
+    const courseB = await insB("courses", { year_id: yearB.id, subject_id: subjB.id, section_id: secB.id });
+    const teacherB = await insB("teachers", { full_name: "أ. نورة المعلمة", email: t1.email }); await admin.from("teachers").update({ user_id: t1.id }).eq("id", teacherB.id);
+    await admin.from("teacher_assignments").insert({ school_id: B, course_id: courseB.id, teacher_id: teacherB.id, start_date: "2026-08-20", status: "approved" });
+    must(await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: { school_id: B, supervisor_id: sup.id, teacher_ids: [teacherB.id], course_ids: [courseB.id], subject_ids: [subjB.id], starts_at: iso(-60), ends_at: iso(86400 * 3), reason: "اختبار PDF للمدرسة الثانية" } }), "B assignment");
+    const visitB = must(await sup.c.rpc("sv3_visit_save", { _id: null, _rev: null, _p: { school_id: B, teacher_id: teacherB.id, course_id: courseB.id, starts_at: `${nextDay}T06:00:00.000Z`, ends_at: `${nextDay}T06:45:00.000Z`, purpose: "زيارة المدرسة الثانية", focus: "التقويم التكويني", kind: "classroom" } }), "B visit") as string;
+    const visitBFull = must(await sup.c.rpc("sv3_visit_get", { _id: visitB }), "B visit get") as any;
+    const recordB = must(await sup.c.rpc("sv3_visit_act", { _id: visitB, _rev: visitBFull.rev, _action: "execute", _text: null }), "B execute") as string;
+    const fillCard = async (recordId: string, schoolTag: string, withSupport: boolean) => {
+      let rr = must(await sup.c.rpc("sv_rec_get", { _id: recordId }), `card ${schoolTag}`) as any;
+      const data: Record<string, any> = { ...rr.data, visit_day: "الأحد", visit_date: nextDay, class_name: schoolTag === "A" ? "ثاني / أ" : "ثاني / ب", period: "الأولى", subject: "العلوم", lesson_title: schoolTag === "A" ? "الخلية" : "الحركة والقوة", students_count: 30, present: 28, absent: 2, visit_no: schoolTag === "A" ? 1 : 2,
+        results: `نتائج الزيارة ${schoolTag}: تحقق أهداف التعلم`, strengths: "تنويع الأسئلة ومشاركة الطلاب", support: "جلسة مداولة بعد الحصة", recs: [{ text: `التوصية الظاهرة للمعلم ${schoolTag}: تعزيز التقويم التكويني`, follow_due: "2026-12-20" }],
+        participation: { cells: Array.from({ length: 30 }, (_, i) => i % 6 === 0 ? 2 : i % 3 === 0 ? 1 : 0) }, participation_eval: { picked: ["يوزع المشاركات بعدالة بين الطلاب", "يراعي الفروق الفردية بين الطلاب"] }, participation_rec: "تفعيل سجل المهارات لجميع الطلاب",
+        teacher_sign: { name: "أ. نورة المعلمة", date: "2026-12-04" }, supervisor_sign: { name: "أ. سلمى المشرفة", date: "2026-12-04" } };
+      for (const sec of rr.form_snapshot.spec.sections) for (const f of sec.fields) {
+        if (f.type === "indicators") data[f.key] = Object.fromEntries(f.items.map((i: any, ix: number) => [i.code, { level: String(ix % 5 + 1), note: `شاهد البند ${ix + 1}` }]));
+        else if (f.required && (data[f.key] === undefined || data[f.key] === "")) {
+          if (f.type === "checks") data[f.key] = { picked: [f.options[0]] };
+          else if (f.type === "recs") data[f.key] = [{ text: "توصية ظاهرة", follow_due: "2026-12-20" }];
+          else if (f.type === "select") data[f.key] = f.options[0];
+          else if (f.type === "date") data[f.key] = "2026-12-04";
+          else data[f.key] = "بيانات اختبار مكتملة";
+        }
+      }
+      if (withSupport) Object.assign(data, { teacher_request: "طلب المعلم دعمًا في تنويع أسئلة التقويم", focus: "التقويم أثناء التعلم", pre_meeting: "عُقد", improvements: "زيارة تنويع أدوات التقويم", feedback: "التغذية الراجعة الظاهرة للمعلم: واصل تنويع الأسئلة", feedback_at: "2026-12-04T09:00:00.000Z", sup_notes: "ملاحظة المشرف الداخلية: متابعة خاصة لا تظهر للمعلم" });
+      must(await sup.c.rpc("sv_rec_save", { _id: recordId, _rev: rr.rev, _p: { data } }), `save card ${schoolTag}`);
+      rr = must(await sup.c.rpc("sv_rec_get", { _id: recordId }), `card ${schoolTag} latest`);
+      must(await sup.c.rpc("sv_rec_act", { _id: recordId, _rev: rr.rev, _action: "submit", _text: null }), `submit card ${schoolTag}`);
+      check(`PDF card ${schoolTag} saved and submitted`, true);
+    };
+    await fillCard(recId, "A", true); await fillCard(recordB, "B", false);
+    pdfFixture = { schools: { A, B }, records: { A: recId, B: recordB }, professional: professionalId, peer_visit: peerVisit, peer_plan: peerPlan };
+  }
+
+  if (process.argv.includes("--keep")) { mkdirSync("/tmp/browser/svrec", { recursive: true }); writeFileSync("/tmp/browser/svrec/fixture.json", JSON.stringify({ pw, org, visit, users: { owner: owner.email, sup: sup.email, pr: pr.email, t1: t1.email }, ...pdfFixture })); console.log("kept fixture"); }
   else await teardown();
   console.log(`\n${ok} passed, ${bad} failed`); if (bad) process.exitCode = 1;
 }

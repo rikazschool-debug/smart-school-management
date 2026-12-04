@@ -241,3 +241,12 @@
 - [ ] Complete remaining library/migration, referral follow-up, card/PDF, peer/professional forms, PD/improvement and outcomes journeys per attached brief.
 
 - [x] Support-details toggle: preserve values, reopen on saved data, omit empty support section in print; logic tests 22/22, mobile journey passed. Teacher PDF visual verification remains open.
+
+## Supervision attached completion brief — resumed Dec 4 (test only)
+- [ ] Export and inspect follow-up card PDFs for two differently branded test schools; compare pages 1–2, support-details empty/filled states, and teacher/private-note separation.
+- [ ] Verify weekly-report PDF against its screen period, visits, teacher replies and recommendation states.
+- [ ] Verify form fill/review/approve roles and school/assignment enforcement, then surface remedial-plan link/status/latest permitted measurement in the visit for authorized roles.
+- [ ] Build peer-visit plan and linked execution form from reference pages 3–7.
+- [ ] Build weighted professional-evaluation template from reference pages 8–13 and verify a known score.
+- [ ] Complete/test PD-to-impact, school-improvement evidence/result, Nafes, Tahsili, Mawhiba and resource/section links without duplicating existing modules.
+- [ ] Deliver four-role/two-school browser and mobile evidence, reference-mapping table and factual pass/fail/unavailable report; no publish or external sending.

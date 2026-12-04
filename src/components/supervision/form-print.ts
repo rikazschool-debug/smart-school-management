@@ -34,6 +34,11 @@ function value(f: SvField, v: unknown, blank: boolean): string {
 function valueExtra(f: SvField, v: unknown, blank: boolean): string | null {
   if (f.type === "indicators") {
     const m = (blank ? {} : (v ?? {})) as Record<string, { level?: string; state?: string; reason?: string; evidence?: string; note?: string }>;
+    if (f.score_mode === "points") {
+      const rows = (f.items ?? []).map((i, ix) => { const e = m[i.code] ?? {}; const st = e.state === NL ? tr("ws19.form_print.27") : e.state === NA ? tr("ws19.form_print.28", { p: String(e.reason ?? "") }) : ""; const note = [st, e.evidence, e.note].filter(Boolean).map(esc).join(" — "); return `<tr><td style="width:4%">${ix + 1}</td><td>${esc(i.label)}${i.look_for ? `<div class="hint">${esc(i.look_for)}</div>` : ""}</td><td style="text-align:center;width:10%">${blank ? "" : esc(e.level ?? "")}</td><td style="text-align:center;width:10%">${i.weight ?? 1}</td><td style="width:22%">${note}</td></tr>`; }).join("");
+      const t = f.total && !blank ? indicatorTotal(f, m) : null;
+      return `<table><thead><tr><th>${esc(tl("م"))}</th><th>${esc(tl("المؤشر والممارسات الشارحة"))}</th><th>${esc(tl("التقييم الفعلي"))}</th><th>${esc(tl("قيمة المؤشر"))}</th><th>${esc(tl("ملاحظات"))}</th></tr></thead><tbody>${rows}${f.total ? `<tr><td colspan="2"><b>${esc(tl("الإجمالي"))}</b></td><td><b>${t ? t.got : "&nbsp;"}</b></td><td><b>${t ? t.max : "&nbsp;"}</b></td><td></td></tr>` : ""}</tbody></table>`;
+    }
     const lv = f.levels ?? []; let last: string | undefined;
     const rows = (f.items ?? []).map((i, ix) => { const e = m[i.code] ?? {}; const g = i.group && i.group !== last ? `<tr><td colspan="${lv.length + 3}" style="background:#f3f4f6;font-weight:700">${esc(i.group)}</td></tr>` : ""; last = i.group;
       const st = e.state === NL ? tr("ws19.form_print.27") : e.state === NA ? tr("ws19.form_print.28", { p: String(e.reason ?? "") }) : "";

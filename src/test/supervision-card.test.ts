@@ -21,6 +21,13 @@ describe("visit card: 1–5 ratings with weights", () => {
   it("weighted total skips «لم يُلاحظ» and unrated items", () => {
     expect(indicatorTotal(ev, { a: { level: "4" }, b: { level: "3" }, c: { state: "nl" } })).toEqual({ got: 11, max: 15, rated: 2 });
   });
+  it("professional evaluation sums direct points against the 100-point reference", () => {
+    const items = Array.from({ length: 18 }, (_, i) => ({ code: `p${i + 1}`, label: `م${i + 1}`, weight: i === 14 ? 15 : 5 }));
+    const field: SvField = { key: "professional", label: "التقييم المهني", type: "indicators", total: true, score_mode: "points", levels: ["0"], items };
+    const values = Object.fromEntries(items.map((it, i) => [it.code, { level: String(i === 14 ? 12 : 4) }]));
+    expect(indicatorTotal(field, values)).toEqual({ got: 80, max: 100, rated: 18 });
+    expect(indicatorTotal(field, { p1: { level: "5" }, p15: { level: "15" } })).toEqual({ got: 20, max: 20, rated: 2 });
+  });
   it("required new field types are missing until filled", () => {
     expect(missingFields(spec, {})).toEqual(["التقويم: أ", "التقويم: ب", "التقويم: ج", "الغرض", "المشاركات", "المعلم", "جدول"]);
     const full = { ev: { a: { level: "5" }, b: { level: "1" }, c: { state: "nl" } }, ch: { picked: [], other: "زيارة" }, pp: { cells: [0, 2, 0, 0] }, sg: { name: "س" }, tb: [{ c0: "1" }] };
