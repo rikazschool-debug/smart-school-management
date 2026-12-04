@@ -7,7 +7,7 @@
 - [x] School-by-school availability edited from the library screen and read back after reload; a record cannot be opened in a school left out — `supervision-achievement-forms-2026-12-04/screenshots/`
 - [x] Trip report ↔ its trip, remedial card ↔ its plan: server rules + a panel in the record screen — `supervision-record-links-2026-12-04/`
 - [x] `scripts/sv-ach-e2e.ts` now 155/155 (link scope, wrong-form, stale-rev, missing/unreadable target, re-link, teacher privacy, outsider) and `scripts/sv-ach-link-journey.py` 8/8 in the browser — منفّذ ومختَبَر
-- [ ] No link from these forms to the learning-outcomes dashboard/reports yet
+- [~] Learning-outcomes «سجلات التحصيل» view, source links and metadata-only PDF/Excel/print: four-role browser checks, server 155/155, unit 27/27. Persistent measure/action-to-form links and baseline-38 journey remain incomplete; phone visual overflow remains unverified.
 
 # Dec 4 — supervision stages 1–3 (test only; prompt «نفّذ الآن المراحل ١–٣»)
 - [x] User decision: 1–5 ratings and item weights allowed in supervision forms (replaces the old no-scores rule)

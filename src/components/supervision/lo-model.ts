@@ -1,9 +1,9 @@
-import { tr } from "@/i18n";
+import { tr, tl } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 // Stage 5 «نواتج التعلم» — client model. The server (sv5_*) decides scope, checks every row and computes all numbers;
 // this file only maps spreadsheet columns, labels values and keeps «لا توجد بيانات» / «صفر» / «لم يُقس» distinct.
-export type LoView = "measures" | "compare" | "mastery" | "actions";
-export const LO_VIEWS: Record<LoView, string> = lz(() => ({ measures: tr("ws19.lo_model.1"), compare: tr("ws19.lo_model.2"), mastery: tr("ws19.lo_model.3"), actions: tr("ws19.lo_model.4") }));
+export type LoView = "measures" | "compare" | "mastery" | "actions" | "documents";
+export const LO_VIEWS: Record<LoView, string> = lz(() => ({ measures: tr("ws19.lo_model.1"), compare: tr("ws19.lo_model.2"), mastery: tr("ws19.lo_model.3"), actions: tr("ws19.lo_model.4"), documents: tl("سجلات التحصيل") }));
 export const LO_KIND: Record<string, string> = lz(() => ({ school: tr("ws19.lo_model.5"), diagnostic: tr("ws19.lo_model.6"), formative: tr("ws19.lo_model.7"), final: tr("ws19.lo_model.8"), nafes: tr("ws19.lo_model.9"), qudrat: tr("ws19.lo_model.10"), tahsili: tr("ws19.lo_model.11") }));
 export const STANDARD_KINDS = ["nafes", "qudrat", "tahsili"];
 export const ORIGIN: Record<string, string> = lz(() => ({ system: tr("ws19.lo_model.12"), external: tr("ws19.lo_model.13") }));

@@ -18,6 +18,7 @@ import { PrintPreview, StepFiller } from "./form-ui";
 import { recordNo } from "./forms-model";
 import { ACTION_LABEL, canCreate, missingFields, REC_STATUS, riyadhText, type Named, type SvAssignment, type SvForm, type SvMe, type SvRecord, type SvRecordFull } from "./model";
 import { REMEDIAL_STATUS } from "./work-model";
+import { ACHIEVEMENT_KEYS } from "./achievement-model";
 import { useT, tr, tl } from "@/i18n";
 
 const tone: Record<string, string> = { draft: "bg-muted text-foreground", submitted: "bg-primary/10 text-primary", needs_info: "bg-destructive/10 text-destructive", approved: "bg-success/15 text-success" };
@@ -133,6 +134,7 @@ function RecordView({ id, org, onBack }: { id: string; org: string; onBack: () =
   const stages: [string, boolean][] = [[tr("ws19.records.38"), true], [tr("ws19.records.39"), !!r.submitted_at], ...(r.form_snapshot.spec.approve === "none" ? [] : [[r.status === "needs_info" ? tr("ws19.records.40") : tr("ws19.records.41"), r.status === "approved"] as [string, boolean]]), ...(r.teacher_id ? [[tr("ws19.records.42"), !!r.teacher_ack_at] as [string, boolean]] : [])];
   return <div className="space-y-4">
     <Button variant="ghost" size="sm" onClick={back}><ArrowRight className="size-4" />{tr("ws19.records.43")}</Button>
+    {(ACHIEVEMENT_KEYS as readonly string[]).includes(r.form_key) && <Button variant="outline" size="sm" asChild><Link to="/app/supervision" search={{ tab: "outcomes", lo: "documents" }}><Link2 className="size-4" />{tl("سجلات التحصيل في نواتج التعلم")}</Link></Button>}
     <header className="rounded-2xl border bg-card p-4">
       <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-bold">{r.title}</h2><StatusPill s={r.status} /><span className="text-xs text-muted-foreground">{tr("ws19.records.44", { form_version: String(r.form_version) })} <bdi dir="ltr">{recordNo(r.id)}</bdi></span></div>
       <p className="mt-1 text-sm text-muted-foreground">{tr("ws19.records.103", { school: String(r.school), p: String(r.teacher ? tr("ws19.records.46", { teacher: String(r.teacher) }) : ""), author: String(r.author), p2: String(r.handler ? tr("ws19.records.47", { handler: String(r.handler) }) : ""), p3: String(r.approver ? tr("ws19.records.48", { approver: String(r.approver) }) : "") })}</p>

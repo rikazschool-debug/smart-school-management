@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-04 — achievement records in learning outcomes (test only)
+- Added «سجلات التحصيل» under learning outcomes using only the caller-authorized record list, with source links and metadata-only Excel/PDF/print. Free-text document scores are not converted into measurements.
+- Fresh isolated fixture: sv-ach-e2e 155/155. Browser: supervisor, system manager, principal and teacher saw scoped records; school B (outside availability) did not appear; supervisor opened the diagnosis source with pre-score 38 and downloaded one-row Excel and one-page PDF. Unit tests 27/27.
+- Unverified: phone visual overflow; persistent measure/action-to-form linking; and the full baseline-38 → intervention → post-measure → decision journey. No publish or external sending.
+
 ## 2026-12-01 — stages/grades tab redesign: implemented and tested for this attachment
 - Authorized test project only: czoaudsfbinpkwqsmhrd; migrations 20261201081612_07bf2833-3e67-42ca-ac33-b44c437d914c and 20261201082026_f4da4357-ac47-4b34-8de5-01e62a0d01f7. No production, deployment, VPS or real external messages/OTP.
 - Single school/year controls, RTL expandable stage cards, atomic stage/grade additions with automatic parent and immediate counter/list updates. No duplicated catalog/allocation widgets or year creation inside this tab. Native mobile selectors use separate full-width rows.
