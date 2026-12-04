@@ -3,6 +3,8 @@
 import { registerDict } from "./core";
 
 const en: Record<string, string> = {
+  "إظهار تفاصيل الدعم الصفي": "Show classroom support details",
+  "إتاحة النموذج للمدارس": "Form availability for schools", "الإتاحة محفوظة": "Availability saved", "المدارس التي تستخدم النموذج": "Schools using this form", "من يعبّئ النموذج": "Who fills in the form", "تعبئة": "Fill in", "مدير المدرسة": "School principal", "مدير النظام": "System manager", "رئيس القسم": "Department head", "المفوض بالاعتماد": "Approval delegate", "من يراجع النموذج": "Who reviews the form", "من يعتمد النموذج": "Who approves the form", "حفظ الإتاحة": "Save availability", "حُفظت إتاحة النموذج": "Form availability saved",
   "الوزن": "Weight", "ملاحظات": "Notes", "الإجمالي": "Total", "بندًا مقيّمًا": "items rated", "أخرى": "Other", "السبورة": "Board", "مقعد": "Seat", "إنقاص": "Decrease",
   "مجموع المشاركات": "Total participations", "طلاب شاركوا": "Students who took part", "تصفير المخطط": "Clear the chart", "الاسم": "Name", "التاريخ": "Date", "التوقيع": "Signature",
   "التوقيع هنا إقرار مكتوب بالاسم والتاريخ، وليس توقيعًا مرسومًا.": "This signature is a typed acknowledgement with name and date, not a drawn signature.",

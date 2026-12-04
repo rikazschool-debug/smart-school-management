@@ -11,7 +11,9 @@ const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\
 const URL = env.VITE_SUPABASE_URL, PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 if (!URL?.includes("czoaudsfbinpkwqsmhrd")) throw Error("test DB only");
 const shim = (key: string) => (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); };
-const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
+const serviceUrl = process.env["SUPABASE_URL"], serviceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+if (!serviceUrl?.includes("czoaudsfbinpkwqsmhrd") || !serviceKey) throw Error("test service DB only");
+const admin = createClient(serviceUrl, serviceKey, { auth: { persistSession: false } });
 const run = Date.now(), pw = "Svr-" + crypto.randomUUID();
 let ok = 0, bad = 0;
 const check = (n: string, c: boolean, e: unknown = "") => { c ? ok++ : bad++; console.log(c ? "PASS" : "FAIL", n, c ? "" : JSON.stringify(e).slice(0, 300)); };
@@ -42,8 +44,9 @@ async function user(tag: string, name: string) {
   must(await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: name } }) as any, "user " + tag);
   const c = createClient(URL, PK, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(PK) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
-  await admin.from("profiles").upsert({ id: s.data.user!.id, full_name: name });
-  return { c, email, id: s.data.user!.id };
+  if (!s.data.user) throw Error("No test session");
+  await admin.from("profiles").upsert({ id: s.data.user.id, full_name: name });
+  return { c, email, id: s.data.user.id };
 }
 const iso = (sec: number) => new Date(Date.now() + sec * 1000).toISOString();
 
@@ -68,13 +71,20 @@ async function main() {
   const forms = must(await owner.c.rpc("sv_form_list", { _org: org }), "forms") as any[];
   const card = forms.find((f) => f.key === "teacher_followup_card" && f.is_template && f.status === "published");
   check("card v3 is in the library", card?.version === 3, card);
-  must(await owner.c.rpc("sv_form_adopt", { _org: org, _template: card.id }), "adopt");
+  if (!card) throw Error("Published card missing");
+  if (!process.argv.includes("--availability-browser")) must(await owner.c.rpc("sv_form_adopt", { _org: org, _template: card.id }), "adopt");
   must(await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: { school_id: A, supervisor_id: sup.id, teacher_ids: [te1.id], course_ids: [course.id], subject_ids: [subj.id], starts_at: iso(-60), ends_at: iso(86400 * 3), reason: "اختبار التوصيات" } }), "assignment");
 
   // 2. supervisor schedules and executes the visit → card record
   const start = new Date(Date.now() + 3600000);
   const vp = { school_id: A, teacher_id: te1.id, course_id: course.id, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + 2700000).toISOString(), purpose: "زيارة متابعة", focus: "تنويع التقويم", kind: "classroom" };
   const visit = must(await sup.c.rpc("sv3_visit_save", { _id: null, _rev: null, _p: vp }), "visit") as string;
+  if (process.argv.includes("--availability-browser")) {
+    const B = must(await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة خارج الإتاحة" }), "second test school") as string;
+    mkdirSync("/tmp/browser/svaccess", { recursive: true });
+    writeFileSync("/tmp/browser/svaccess/fixture.json", JSON.stringify({ pw, org, visit, school: A, excluded_school: B, teacher: te1.id, template: card.id, users: { owner: owner.email, sup: sup.email, pr: pr.email, t1: t1.email } }));
+    console.log("Availability browser fixture ready; card not adopted, visit not executed"); return;
+  }
   let v = must(await sup.c.rpc("sv3_visit_get", { _id: visit }), "get") as any;
   const recId = must(await sup.c.rpc("sv3_visit_act", { _id: visit, _rev: v.rev, _action: "execute", _text: null }), "execute") as string;
   const rec = must(await sup.c.rpc("sv_rec_get", { _id: recId }), "record") as any;

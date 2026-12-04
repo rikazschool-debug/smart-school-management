@@ -1585,3 +1585,11 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-04 — supervision recommendation journey (test DB)
 - Visit execute → card v3 record; recommendation → teacher reply → independent close; link to remedial plan (state referred, frozen); weekly report. scripts/sv-rec-e2e.ts 19/19, scripts/sv-rec-journey.py 6/6. Fixture removed. Not tested: weekly PDF visual check.
+
+## 2026-12-04 — supervision UI school availability
+- Found teacher_followup_card v3 published and scripts/supervision-e2e.ts. FormLibrary/FormDetail in src/components/supervision/forms.tsx now mounts FormAvailability in form-availability.tsx.
+- Owner adopted v3 from the actual screen, selected one school, supervisor filling, principal review and system-manager approval; saved and reopened. Assigned supervisor executed scheduled visit, filled lesson/subject, saved draft and reloaded. Two screenshots: supervision-school-availability/1_school_availability_saved.png and 2_supervisor_record_reopened.png.
+- sv-access-e2e 16/16, existing supervision-e2e 101/101 and sv-rec-e2e 19/19. Unit regression 22/22. School rejection, stale revisions, no-op retry, snapshots, reviewer return and selected approval checked on server.
+- Optional support toggle tested on mobile: empty hidden, values survive toggling, saved values reopen. Empty support omitted from printed HTML by shared rule; actual teacher PDF visual comparison NOT tested.
+- All synthetic journey data removed. No publish, external email/message or production change.
+- Still open: old-template UI migration, complete library creation/customization, remedial current-state/measurement cross-links, visual PDF comparisons, peer/professional forms, PD/improvement and Nafes/Tahsili/Mawhiba journeys. No claim of complete plan closure.

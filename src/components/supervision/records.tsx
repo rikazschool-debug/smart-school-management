@@ -49,7 +49,7 @@ function NewRecord({ org, me, preset, onDone }: { org: string; me: SvMe; preset?
   const schools = me.schools.filter((s) => s.supervisor || s.principal || s.teacher || s.dept_head);
   const [school, setSchool] = useState(schools[0]?.id ?? ""); const [key, setKey] = useState(preset ?? ""); const [teacher, setTeacher] = useState(""); const [busy, setBusy] = useState(false);
   const sc = me.schools.find((s) => s.id === school);
-  const options = useMemo(() => { const pub = (forms.data ?? []).filter((f) => f.status === "published" && f.org_id && (!f.school_id || f.school_id === school));
+  const options = useMemo(() => { const pub = (forms.data ?? []).filter((f) => f.status === "published" && f.org_id && (!f.school_id || f.school_id === school) && (!f.access_school_ids || f.access_school_ids.includes(school)));
     const best = new Map<string, SvForm>(); for (const f of pub) { const b = best.get(f.key); const rank = (x: SvForm) => (x.school_id ? 2 : x.org_id ? 1 : 0) * 1000 + x.version; if (!b || rank(f) > rank(b)) best.set(f.key, f); }
     return [...best.values()].filter((f) => canCreate(f.spec, sc)); }, [forms.data, school, sc]);
   const form = options.find((f) => f.key === key);
@@ -123,8 +123,8 @@ function RecordView({ id, org, onBack }: { id: string; org: string; onBack: () =
     </section>}
     <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap gap-2 border-t bg-background/95 p-3 backdrop-blur">
       {editing && <><Button variant="outline" disabled={busy || !dirty} onClick={save}><Save className="size-4" />{tr("ws19.records.82")}</Button><Button disabled={busy} onClick={submit}><Send className="size-4" />{tr("ws19.records.83")}</Button></>}
-      {r.can_approve && <><Button variant="outline" disabled={busy} onClick={async () => { const t = await askText(tr("ws19.records.85"), { required: true, long: true, ok: tr("ws19.records.84") }); if (t) act("request_info", t); }}><Info className="size-4" />{tr("ws19.records.84")}</Button>
-        <Button disabled={busy} onClick={async () => { if (await ask(tr("ws19.records.87"), { ok: tr("ws19.records.86") })) act("approve"); }}><CheckCircle2 className="size-4" />{tr("ws19.records.86")}</Button></>}
+      {(r.can_approve || r.can_review) && <Button variant="outline" disabled={busy} onClick={async () => { const t = await askText(tr("ws19.records.85"), { required: true, long: true, ok: tr("ws19.records.84") }); if (!t) return; if (r.can_review) { const x = await db.rpc("sv_rec_review", { _id: r.id, _rev: r.rev, _text: t }); if (x.error) toast.error(arabicError(x.error)); else { toast.success(tr("ws19.records.33")); await refresh(); } } else await act("request_info", t); }}><Info className="size-4" />{tr("ws19.records.84")}</Button>}
+      {r.can_approve && <Button disabled={busy} onClick={async () => { if (await ask(tr("ws19.records.87"), { ok: tr("ws19.records.86") })) act("approve"); }}><CheckCircle2 className="size-4" />{tr("ws19.records.86")}</Button>}
       {r.can_reopen && !spec.sv3_plan && <Button variant="outline" disabled={busy} onClick={async () => { const t = await askText(tr("ws19.records.89"), { required: true, long: true, ok: tr("ws19.records.90") }); if (t) act("reopen", t); }}><RotateCcw className="size-4" />{tr("ws19.records.88")}</Button>}
       {r.needs_handover && <Handover r={r} org={org} onDone={refresh} />}
     </div>

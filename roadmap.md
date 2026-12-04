@@ -217,7 +217,7 @@
 - [x] جدول قرارات القوالب (docs/supervision-templates-decisions-20261204.md)
 - [x] البطاقة إصدار 2: ١–٥ بلا أوزان ولا مجموع
 - [x] دمج زيارة الدعم الصفي في البطاقة (إصدار ٣)
-- [ ] تحويل supervision-e2e من support_visit إلى البطاقة
+- [x] تحويل supervision-e2e من support_visit إلى البطاقة (101/101)
 - [ ] ربط القوالب من الشاشة وترتيب القائمة
 - [ ] تبادل الزيارات (ص٣–٧) والتقييم المهني (ص٨–١٣) ونافس
 - [ ] المنشئ: المدارس ومن يعبّئ/يراجع/يعتمد
@@ -234,3 +234,10 @@
 - [ ] Peer-visit plan + execution form (pp.3–7), professional evaluation with weights (pp.8–13)
 - [ ] PD/school-improvement links, Nafes journey, تحصيلي/موهبة follow-up
 - [ ] Browser + mobile tests with 4 accounts, two schools, two PDFs and comparison table
+
+## Supervision continuation — current attached brief (Dec 4)
+- [x] School availability and fill/review/approval controls from FormLibrary; owner UI adoption/save → assigned supervisor scheduled visit → save/reopen; 2 browser steps + 16 server checks; screenshots delivered.
+- [x] Verify excluded-school rejection and preserve old snapshots across configuration changes (sv-access-e2e 16/16).
+- [ ] Complete remaining library/migration, referral follow-up, card/PDF, peer/professional forms, PD/improvement and outcomes journeys per attached brief.
+
+- [x] Support-details toggle: preserve values, reopen on saved data, omit empty support section in print; logic tests 22/22, mobile journey passed. Teacher PDF visual verification remains open.

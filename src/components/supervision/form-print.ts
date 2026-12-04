@@ -5,6 +5,7 @@ import { indicatorTotal, NA, NL, riyadhText, shown, type SvField, type SvSpec } 
 import { printable, recordNo } from "./forms-model";
 import { tr, tl, isRtlLang, getLang } from "@/i18n";
 import { lz } from "@/i18n/lazy";
+import { isSupportSection, supportHasData } from "./support-details";
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const txt = (v: unknown) => { const t = typeof v === "string" || typeof v === "number" ? String(v) : ""; return t.trim() ? `<div class="v">${esc(t)}</div>` : `<div class="v empty">—</div>`; };
@@ -64,6 +65,7 @@ export function formPrintHtml(spec0: SvSpec, data: Record<string, unknown>, m: P
   const side = [m.recordId ? tr("ws19.form_print.13", { p: String(recordNo(m.recordId)) }) : tr("ws19.form_print.14"), tr("ws19.form_print.15", { version: String(m.version) }), m.period ? tr("ws19.form_print.16", { p: String(esc(m.period)) }) : ""].filter(Boolean).join("<br>");
   const facts: [string, string | null | undefined][] = [[tr("ws19.form_print.17"), m.branch], [tr("ws19.form_print.18"), m.teacher], [tr("ws19.form_print.19"), m.author], [tr("ws19.form_print.20"), m.status]];
   const secs = spec.sections.map((sec, i) => {
+    if (!m.blank && isSupportSection(sec) && !supportHasData(sec, data, !!m.teacherCopy)) return "";
     const fields = sec.fields.filter((f) => m.blank || shown(f, data));
     return `<section class="sec${spec.print?.section_breaks && i > 0 ? " brk" : ""}"><h2>${i + 1}. ${esc(sec.title)}</h2>${fields.map((f) => `<div class="f"><div class="l">${esc(f.label)}${f.required ? " *" : ""}${m.blank && f.when ? tr("ws19.form_print.21", { p: String(esc(f.when.in ? f.when.in.join(tr("ws19.form_print.29")) : f.when.eq)) }) : ""}${m.blank && f.private ? tr("ws19.form_print.22") : ""}</div>${value(f, data[f.key], !!m.blank)}</div>`).join("")}</section>`;
   }).join("");

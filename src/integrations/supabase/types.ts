@@ -24188,6 +24188,51 @@ export type Database = {
           },
         ]
       }
+      sv_form_access: {
+        Row: {
+          approve_role: string
+          create_roles: string[]
+          created_at: string
+          form_id: string
+          rev: number
+          review_role: string
+          school_ids: string[]
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          approve_role: string
+          create_roles: string[]
+          created_at?: string
+          form_id: string
+          rev?: number
+          review_role: string
+          school_ids: string[]
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          approve_role?: string
+          create_roles?: string[]
+          created_at?: string
+          form_id?: string
+          rev?: number
+          review_role?: string
+          school_ids?: string[]
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sv_form_access_form_id_fkey"
+            columns: ["form_id"]
+            isOneToOne: true
+            referencedRelation: "sv_forms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sv_forms: {
         Row: {
           acceptance: string
@@ -38579,6 +38624,18 @@ export type Database = {
         Returns: undefined
       }
       sv_deleg_save: { Args: { _p: Json }; Returns: string }
+      sv_form_access_get: { Args: { _form: string }; Returns: Json }
+      sv_form_access_save: {
+        Args: {
+          _approve: string
+          _create: string[]
+          _form: string
+          _rev: number
+          _review: string
+          _schools: string[]
+        }
+        Returns: undefined
+      }
       sv_form_act: {
         Args: { _action: string; _id: string; _reason: string; _rev: number }
         Returns: undefined
@@ -38608,6 +38665,10 @@ export type Database = {
       }
       sv_rec_get: { Args: { _id: string }; Returns: Json }
       sv_rec_list: { Args: { _org: string }; Returns: Json }
+      sv_rec_review: {
+        Args: { _id: string; _rev: number; _text: string }
+        Returns: undefined
+      }
       sv_rec_save: {
         Args: { _id: string; _p: Json; _rev: number }
         Returns: string

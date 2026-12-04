@@ -11,6 +11,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { Filler } from "./filler";
 import { FormEditor } from "./form-editor";
+import { FormAvailability } from "./form-availability";
 import { formPrintHtml } from "./form-print";
 import { PrintPreview, StepFiller } from "./form-ui";
 import { APPROVAL, canUse, diffSpecs, DOMAINS, filterCards, formCards, formDomain, formPurpose, PURPOSES, type FormFilter } from "./forms-model";
@@ -90,6 +91,7 @@ function FormDetail({ f, all, me, org, go, onBack, onOpen, refresh }: { f: SvFor
         {f.status === "published" && me.forms_admin && f.org_id && <Button size="sm" variant="ghost" disabled={busy} onClick={async () => { if (await ask(tr("ws19.forms.69"), { destructive: true })) run(db.rpc("sv_form_act", { _id: f.id, _rev: f.rev, _action: "archive", _reason: null }), tr("ws19.forms.70")); }}><Archive className="size-4" />{tr("ws19.forms.68")}</Button>}
       </div>
     </header>
+    {me.forms_admin && f.org_id && f.status === "published" && <FormAvailability f={f} me={me} onSaved={refresh} />}
     <nav aria-label={tr("ws19.forms.71")} className="flex gap-1 overflow-x-auto rounded-xl border bg-card p-1 [scrollbar-width:none]">{tabs.filter((t) => t[2]).map(([id, l]) => <button key={id} type="button" aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)} className={`shrink-0 rounded-lg px-3 py-1.5 text-sm ${tab === id ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{l}</button>)}</nav>
     {tab === "edit" && f.can_edit && <FormEditor key={`${f.id}-${f.rev}`} f={f} branch={!!f.school_id} onSaved={refresh} />}
     {tab === "preview" && <section aria-label={tr("ws19.forms.37")}><p className="mb-2 text-xs text-muted-foreground">{tr("ws19.forms.72")}</p>

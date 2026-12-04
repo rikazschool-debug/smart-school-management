@@ -1,4 +1,7 @@
 import { ArrowDown, ArrowUp, Lock, Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { Switch } from "@/components/ui/switch";
+import { isSupportSection, supportHasData } from "./support-details";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,9 +21,13 @@ const COLS: Record<string, { k: string; l: string; t?: string }[]> = lz(() => ({
 
 /** Renders a form spec in short sections. readOnly = preview or view of a sent record. */
 export function Filler({ spec, data, onChange, readOnly, missing = [], people, only, hidePrivate }: { spec: SvSpec; data: Data; onChange?: (d: Data) => void; readOnly?: boolean; missing?: string[]; people?: { id: string; name: string }[] | undefined; only?: number; hidePrivate?: boolean | undefined }) { const tr = useT();
+  const [supportOpen, setSupportOpen] = useState<boolean | null>(null);
+  const support = spec.sections.find(isSupportSection);
+  const open = supportOpen ?? (!!support && supportHasData(support, data, !!hidePrivate));
   const set = (k: string, v: unknown) => onChange?.({ ...data, [k]: v });
   return <div className="space-y-4">
-    {spec.sections.map((sec, si) => (only !== undefined && only !== si) || (hidePrivate && sec.fields.every((f) => f.private)) ? null : <fieldset key={si} className="rounded-2xl border bg-card p-4">
+    {support && !readOnly && (only === undefined || spec.sections[only] === support) && <label className="flex items-center gap-2 text-sm font-medium"><Switch aria-label={tl("إظهار تفاصيل الدعم الصفي")} checked={open} onCheckedChange={setSupportOpen} />{tl("إظهار تفاصيل الدعم الصفي")}</label>}
+    {spec.sections.map((sec, si) => (only !== undefined && only !== si) || (hidePrivate && sec.fields.every((f) => f.private)) || (isSupportSection(sec) && (readOnly ? !supportHasData(sec, data, !!hidePrivate) : !open)) ? null : <fieldset key={si} className="rounded-2xl border bg-card p-4">
       <legend className="px-2 text-sm font-bold">{sec.title}</legend>
       <div className="grid gap-4 md:grid-cols-2">
         {sec.fields.filter((f) => shown(f, data) && !(hidePrivate && f.private)).map((f) => {
