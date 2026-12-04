@@ -2,9 +2,11 @@ import { useUnsaved } from "./use-unsaved";
 import { useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowRight, CheckCircle2, Eye, FilePlus2, Info, MessageSquare, Printer, RotateCcw, Save, Send, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Eye, FilePlus2, Info, Link2, MessageSquare, Printer, RotateCcw, Save, Send, ShieldCheck, UserCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { selectCls } from "@/components/ui/native-select";
 import { ask, askText } from "@/components/confirm";
@@ -15,7 +17,8 @@ import { formPrintHtml } from "./form-print";
 import { PrintPreview, StepFiller } from "./form-ui";
 import { recordNo } from "./forms-model";
 import { ACTION_LABEL, canCreate, missingFields, REC_STATUS, riyadhText, type Named, type SvAssignment, type SvForm, type SvMe, type SvRecord, type SvRecordFull } from "./model";
-import { useT, tr } from "@/i18n";
+import { REMEDIAL_STATUS } from "./work-model";
+import { useT, tr, tl } from "@/i18n";
 
 const tone: Record<string, string> = { draft: "bg-muted text-foreground", submitted: "bg-primary/10 text-primary", needs_info: "bg-destructive/10 text-destructive", approved: "bg-success/15 text-success" };
 export const StatusPill = ({ s }: { s: keyof typeof REC_STATUS }) => <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tone[s] ?? ""}`}>{REC_STATUS[s]}</span>;
@@ -70,6 +73,41 @@ function NewRecord({ org, me, preset, onDone }: { org: string; me: SvMe; preset?
   </div>;
 }
 
+type SvLinks = { linked: boolean; kind: string | null; target: string | null; note: string; title: string | null; status: string | null; at: string | null; by: string | null; can_link: boolean; kinds: string[]; trips: { id: string; title: string }[]; plans: { id: string; title: string }[] };
+
+/** A trip report points at the trip it was written for; a remedial card at the plan it is followed up in. */
+function RecordLink({ id, rev, onDone }: { id: string; rev: number; onDone: () => void }) {
+  const q = useQuery({ queryKey: ["sv-rec-links", id], queryFn: async () => { const r = await db.rpc("sv_record_links", { _record: id }); if (r.error) throw r.error; return r.data as SvLinks; } });
+  const [pick, setPick] = useState(""); const [note, setNote] = useState(""); const [busy, setBusy] = useState(false);
+  if (q.isLoading) return null;
+  if (q.error || !q.data) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
+  const l = q.data;
+  const kind = l.kinds[0] ?? "";
+  if (!kind) return null;
+  const opts = kind === "trip" ? l.trips : l.plans;
+  const to = pick || l.target || "";
+  async function save() { setBusy(true); try { const x = await db.rpc("sv_record_link", { _record: id, _rev: rev, _kind: kind, _target: to, _note: note }); if (x.error) throw x.error; toast.success(tl("رُبط السجل")); setPick(""); setNote(""); await q.refetch(); onDone(); } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); } }
+  return <section className="rounded-2xl border bg-card p-4">
+    <h3 className="mb-1 flex items-center gap-2 font-bold"><Link2 className="size-4" />{kind === "trip" ? tl("ربط بسجل الرحلة") : tl("ربط بالخطة العلاجية")}</h3>
+    <p className="text-xs text-muted-foreground">{kind === "trip" ? tl("اختر الرحلة التي كُتب هذا التقرير عنها؛ لا يظهر إلا ما تملك عرضه من رحلات هذه المدرسة.") : tl("اختر خطة المتابعة العلاجية التي تُنفَّذ في هذه المدرسة؛ لا يظهر إلا ما تملك عرضه من خطط العلاج.")}</p>
+    {l.linked && <div className="mt-2 rounded-lg bg-muted/40 p-2 text-sm">
+      <p>{tl("مرتبط بـ:")} {l.title ?? tl("غير متاحة لك")}</p>
+      {l.note && <p className="mt-1 text-xs">{tl("ملاحظة الربط:")} {l.note}</p>}
+      {l.status && <p className="mt-1 text-xs">{tl("حالة الخطة:")} {REMEDIAL_STATUS[l.status] ?? l.status}</p>}
+      <p className="mt-1 text-xs text-muted-foreground">{l.by} · {l.at ? riyadhText(l.at) : ""}</p>
+      <Link to={kind === "trip" ? "/app/events" : "/app/remedial-plans"} className="mt-1 inline-block text-xs text-primary underline">{kind === "trip" ? tl("فتح قسم الفعاليات والرحلات") : tl("فتح قسم الخطط العلاجية")}</Link>
+    </div>}
+    {l.can_link && <div className="mt-3 grid gap-2 sm:grid-cols-2">
+      <select aria-label={kind === "trip" ? tl("الرحلة") : tl("الخطة العلاجية")} className={selectCls("w-full")} value={to} onChange={(e) => setPick(e.target.value)} disabled={busy}>
+        <option value="">{kind === "trip" ? tl("اختر الرحلة") : tl("اختر الخطة العلاجية")}</option>{opts.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}
+      </select>
+      <Input aria-label={tl("ملاحظة الربط")} placeholder={tl("ملاحظة الربط")} value={note} onChange={(e) => setNote(e.target.value)} />
+      {!opts.length && <p className="text-sm text-muted-foreground sm:col-span-2">{kind === "trip" ? tl("لا توجد رحلات في هذه المدرسة") : tl("لا توجد خطط علاجية في هذه المدرسة")}</p>}
+      <Button disabled={!to || busy} onClick={save}>{tl("حفظ الربط")}</Button>
+    </div>}
+  </section>;
+}
+
 function RecordView({ id, org, onBack }: { id: string; org: string; onBack: () => void }) { const tr = useT();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["sv-rec", id], retry: false, queryFn: async () => { const r = await db.rpc("sv_rec_get", { _id: id }); if (r.error) throw r.error; return r.data as SvRecordFull; } });
@@ -121,6 +159,7 @@ function RecordView({ id, org, onBack }: { id: string; org: string; onBack: () =
         {(r.status !== "approved" || r.form_key === "support_visit") && <><Textarea aria-label={tr("ws19.records.79")} placeholder={tr("ws19.records.80")} value={comment} onChange={(e) => { guard.changed(); setComment(e.target.value); }} rows={2} /><Button size="sm" variant="outline" disabled={busy || comment.trim().length < 3} onClick={() => act("comment", comment)}><MessageSquare className="size-4" />{tr("ws19.records.81")}</Button></>}
       </div>}
     </section>}
+    <RecordLink id={r.id} rev={r.rev} onDone={refresh} />
     <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap gap-2 border-t bg-background/95 p-3 backdrop-blur">
       {editing && <><Button variant="outline" disabled={busy || !dirty} onClick={save}><Save className="size-4" />{tr("ws19.records.82")}</Button><Button disabled={busy} onClick={submit}><Send className="size-4" />{tr("ws19.records.83")}</Button></>}
       {(r.can_approve || r.can_review) && <Button variant="outline" disabled={busy} onClick={async () => { const t = await askText(tr("ws19.records.85"), { required: true, long: true, ok: tr("ws19.records.84") }); if (!t) return; if (r.can_review) { const x = await db.rpc("sv_rec_review", { _id: r.id, _rev: r.rev, _text: t }); if (x.error) toast.error(arabicError(x.error)); else { toast.success(tr("ws19.records.33")); await refresh(); } } else await act("request_info", t); }}><Info className="size-4" />{tr("ws19.records.84")}</Button>}

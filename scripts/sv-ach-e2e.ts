@@ -103,8 +103,11 @@ async function teardown() {
     const { data: ss } = await admin.from("schools").select("id").eq("org_id", o.id); const sids = (ss ?? []).map((x) => x.id); sids.forEach((x) => tr.addSchool(x));
     for (const t of ["sv_events", "sv_scheduled_visits"]) await admin.from(t).delete().eq("org_id", o.id);
     const { data: rs } = await admin.from("sv_records").select("id").eq("org_id", o.id);
-    if (rs?.length) await admin.from("sv_record_versions").delete().in("record_id", rs.map((r) => r.id));
+    if (rs?.length) { await admin.from("sv_record_versions").delete().in("record_id", rs.map((r) => r.id)); await admin.from("sv_record_links").delete().in("record_id", rs.map((r) => r.id)); }
     for (const t of ["sv_records", "sv_delegations", "sv_assignments", "sv_forms"]) await admin.from(t).delete().eq("org_id", o.id);
+    await admin.from("evt_items").delete().eq("org_id", o.id);
+    if (sids.length) { await admin.from("edu_records").delete().in("school_id", sids); await admin.from("supervisor_teachers").delete().in("school_id", sids); }
+    await admin.from("perm_overrides").delete().eq("org_id", o.id);
   }
   await tr.deleteNotifications();
   for (const o of os ?? []) await tr.purgeOrg(o.id);
@@ -143,7 +146,42 @@ async function main() {
     must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: A, role }) as any, "member " + role);
   // the supervisor needs a live assignment covering the teacher and the course before opening any record
   await admin.from("teacher_assignments").insert({ school_id: A, course_id: course.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" }) as any;
+  // ...and the teacher on the supervisor's own list, which is what the remedial section reads
+  await admin.from("supervisor_teachers").insert({ school_id: A, supervisor_user_id: sup.id, teacher_id: te1.id }) as any;
   must(await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: { school_id: A, supervisor_id: sup.id, teacher_ids: [te1.id], course_ids: [course.id], subject_ids: [subj.id], starts_at: new Date(Date.now() - 60000).toISOString(), ends_at: new Date(Date.now() + 86400000 * 3).toISOString(), reason: "اختبار نماذج أثر التحصيل" } }), "assignment");
+
+  // school B lives in the same organization but is deliberately left out of every form's availability.
+  // It gets its own academic rows and a live supervisor assignment, so the only thing keeping these
+  // forms away from it is availability — not a missing assignment or a missing teacher.
+  const B = must(await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة خارج الإتاحة" }), "second school") as string;
+  for (const [u, role] of [[sup, "supervisor"], [pr, "principal"], [t1, "teacher"]] as const)
+    must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: B, role }) as any, "B member " + role);
+  const insB = async (t: string, v: any) => must(await acadClient(t, t === "teachers" ? admin : owner.c, owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: B })).select().single(), `B ${t}`) as any;
+  // some of these rows already exist for a new school (the org's year is offered to every school), so each
+  // one is looked up first and only created when missing.
+  const findOr = async (t: string, match: [string, unknown][], values: any, label: string) => {
+    let q = owner.c.from(t).select("*");
+    for (const [k, v] of match) q = q.eq(k, v);
+    const ex = await q.limit(1).maybeSingle();
+    if (ex.error) throw new Error(label + " lookup: " + JSON.stringify(ex.error));
+    if (ex.data) return ex.data as any;
+    return await insB(t, values);
+  };
+  const yearB = await findOr("academic_years", [["school_id", B], ["name", "1448"]], { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true }, "B year");
+  if (!yearB.is_current) must(await owner.c.rpc("school_year_approve", { _school: B, _year: yearB.id }), "B current year");
+  const termB = await findOr("terms", [["school_id", B], ["year_id", yearB.id]], { year_id: yearB.id, name: "الأول", start_date: "2026-08-20", end_date: "2027-01-10" }, "B term");
+  const stageB = await findOr("stages", [["school_id", B], ["name", "المتوسطة"]], { name: "المتوسطة" }, "B stage");
+  const gradeB = await findOr("grades", [["stage_id", stageB.id], ["name", "ثاني"]], { name: "ثاني", stage_id: stageB.id }, "B grade");
+  must(await owner.c.rpc("school_year_grades_set", { _school: B, _year: yearB.id, _grades: [gradeB.id] }), "B offered grades");
+  const secB = await findOr("sections", [["school_id", B], ["name", "أ"], ["year_id", yearB.id]], { name: "أ", grade_id: gradeB.id, year_id: yearB.id, term_id: termB.id, capacity: 30 }, "B section");
+  const depB = await findOr("departments", [["school_id", B], ["name", "العلوم"]], { name: "العلوم" }, "B department");
+  const subjB = await findOr("subjects", [["school_id", B], ["name", "علوم"]], { name: "علوم", department_id: depB.id }, "B subject");
+  const courseB = await findOr("courses", [["school_id", B], ["year_id", yearB.id], ["subject_id", subjB.id], ["section_id", secB.id]], { year_id: yearB.id, subject_id: subjB.id, section_id: secB.id }, "B course");
+  const teB = (await admin.from("teachers").select("*").eq("school_id", B).eq("email", `svach-b-${run}@rikaz.test`).limit(1).maybeSingle()).data
+    ?? await insB("teachers", { full_name: "أ. نورة المعلمة", email: `svach-b-${run}@rikaz.test` });
+  await admin.from("teachers").update({ user_id: t1.id }).eq("id", teB.id);
+  await admin.from("teacher_assignments").insert({ school_id: B, course_id: courseB.id, teacher_id: teB.id, start_date: "2026-08-20", status: "approved" }) as any;
+  must(await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: { school_id: B, supervisor_id: sup.id, teacher_ids: [teB.id], course_ids: [courseB.id], subject_ids: [subjB.id], starts_at: new Date(Date.now() - 60000).toISOString(), ends_at: new Date(Date.now() + 86400000 * 3).toISOString(), reason: "اختبار إتاحة نماذج أثر التحصيل" } }), "B assignment");
 
   // 1. the eight reference forms are published base templates and the owner adopts them
   const forms = must(await owner.c.rpc("sv_form_list", { _org: org }), "forms") as any[];
@@ -161,12 +199,33 @@ async function main() {
   }
   for (const key of KEYS) if (!adopted[key]) check(`${key}: adopted`, false, "not adopted");
 
+  // 1b. availability from the library screen: school A only, with explicit fill / review / approval roles
+  const access: Record<string, { formId: string; rev: number }> = {};
+  for (const key of KEYS) {
+    const c = (must(await owner.c.rpc("sv_form_list", { _org: org }), "forms for access") as any[])
+      .find((x) => x.key === key && !x.is_template && x.status === "published");
+    if (!c) { check(`${key}: availability needs an adopted copy`, false, "no org copy"); continue; }
+    must(await owner.c.rpc("sv_form_access_save", { _form: c.id, _rev: 0, _schools: [A], _create: ["supervisor", "teacher"], _review: "principal", _approve: NEEDS_APPROVAL.includes(key) ? "org_owner" : "none" }), "access " + key);
+    const a = must(await owner.c.rpc("sv_form_access_get", { _form: c.id }), "access get " + key) as any;
+    check(`${key}: availability stored for school A only`, a.configured === true && (a.school_ids ?? []).length === 1 && a.school_ids[0] === A, a);
+    check(`${key}: fill roles and review/approval read back`, JSON.stringify(a.create_roles) === JSON.stringify(["supervisor", "teacher"]) && a.review_role === "principal" && a.approve_role === (NEEDS_APPROVAL.includes(key) ? "org_owner" : "none"), a);
+    const stale = await owner.c.rpc("sv_form_access_save", { _form: c.id, _rev: 0, _schools: [A, B], _create: ["supervisor"], _review: "principal", _approve: NEEDS_APPROVAL.includes(key) ? "org_owner" : "none" });
+    check(`${key}: a stale availability revision is refused`, !!stale.error, stale.error ?? "overwrote with rev 0");
+    const forced = await owner.c.rpc("sv_form_access_save", { _form: c.id, _rev: a.rev, _schools: [A], _create: ["supervisor", "teacher"], _review: "principal", _approve: NEEDS_APPROVAL.includes(key) ? "none" : "org_owner" });
+    check(`${key}: availability cannot add or remove the approval stage the template declares`, !!forced.error, forced.error ?? "changed the approval stage the template declares");
+    access[key] = { formId: c.id, rev: a.rev };
+  }
+
   // 2. each form: empty record is a draft, submit is refused while required fields are missing,
   //    valid data saves, submits, and is approved where the template asks for it
+  const recs: Record<string, string> = {};
   for (const key of KEYS) {
     const id = must(await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: key, teacher_id: te1.id, data: {} } }), "open " + key) as string;
+    recs[key] = id;
     let r = must(await sup.c.rpc("sv_rec_get", { _id: id }), "get " + key) as any;
     check(`${key}: opens as a draft`, r.status === "draft" && r.form_key === key, { status: r.status, form_key: r.form_key });
+    const outOfScope = await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: B, form_key: key, teacher_id: teB.id, data: {} } });
+    check(`${key}: a school outside the availability cannot open it`, !!outOfScope.error && String(outOfScope.error.message ?? "").includes("لا يوجد إصدار منشور"), outOfScope.error ?? "created in school B");
     const early = await sup.c.rpc("sv_rec_act", { _id: id, _rev: r.rev, _action: "submit", _text: null });
     check(`${key}: submit refused while required fields are missing`, !!early.error, early.error ?? "accepted an empty record");
     must(await sup.c.rpc("sv_rec_save", { _id: id, _rev: r.rev, _p: { data: DATA[key] } }), "fill " + key);
@@ -178,10 +237,14 @@ async function main() {
     if (NEEDS_APPROVAL.includes(key)) {
       const byAuthor = await sup.c.rpc("sv_rec_act", { _id: id, _rev: r.rev, _action: "approve", _text: null });
       check(`${key}: the form author cannot approve their own record`, !!byAuthor.error, byAuthor.error ?? "self-approved");
-      must(await pr.c.rpc("sv_rec_act", { _id: id, _rev: r.rev, _action: "approve", _text: null }), "approve " + key);
-      r = must(await pr.c.rpc("sv_rec_get", { _id: id }), "get approved " + key) as any;
-      check(`${key}: principal approval closes it`, r.status === "approved", r.status);
+      const byPrincipal = await pr.c.rpc("sv_rec_act", { _id: id, _rev: r.rev, _action: "approve", _text: null });
+      check(`${key}: approval follows the role named in availability`, !!byPrincipal.error, byPrincipal.error ?? "the principal approved although availability names the system manager");
+      must(await owner.c.rpc("sv_rec_act", { _id: id, _rev: r.rev, _action: "approve", _text: null }), "approve " + key);
+      r = must(await sup.c.rpc("sv_rec_get", { _id: id }), "get approved " + key) as any;
+      check(`${key}: the named approver closes it`, r.status === "approved", r.status);
     } else {
+      const byAnyone = await owner.c.rpc("sv_rec_act", { _id: id, _rev: r.rev, _action: "approve", _text: null });
+      check(`${key}: a template without an approval stage cannot be closed by anyone`, !!byAnyone.error, byAnyone.error ?? "approved a form whose template declares none");
       check(`${key}: no approval stage in the template`, r.form_snapshot.spec.approve === "none", r.form_snapshot.spec.approve);
     }
     // table rows round-trip with their column keys
@@ -204,8 +267,64 @@ async function main() {
   const stranger = await out.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "achievement_diagnosis", teacher_id: te1.id, data: {} } });
   check("a user outside the organization cannot open it", !!stranger.error, stranger.error ?? "created a record");
 
+  // 4. a record can point at the section it belongs to: the trip report at the trip it describes, the
+  //    remedial card at the plan it is followed up in. The target must be something the caller can
+  //    already see in that section — a link never opens a door the other section's own rules would close.
+  must(await owner.c.rpc("perm_override_set", { _org: org, _user: sup.id, _section: "evt_trips", _action: "view", _effect: "grant", _scope: "branch", _reason: "اختبار ربط تقرير الرحلة" }), "grant trips view");
+  must(await owner.c.rpc("perm_override_set", { _org: org, _user: sup.id, _section: "remedial_plans", _action: "view", _effect: "grant", _scope: "org", _reason: "اختبار ربط الخطة العلاجية" }), "grant plans view");
+  const mkTrip = async (school: string, title: string) => must(await admin.from("evt_items").insert({ org_id: org, school_id: school, kind: "trip", title, status: "published", created_by: owner.id }).select().single(), "trip " + title) as any;
+  const tripA = await mkTrip(A, "رحلة إثراء"), tripA2 = await mkTrip(A, "رحلة مكتبة"), tripB = await mkTrip(B, "رحلة خارج النطاق");
+  const mkPlan = async (kind: string, extra: any, title: string) => must(await admin.from("edu_records").insert({ school_id: A, kind, title, category: kind === "teacher_plan" ? "planning" : "reading", record_date: "2026-12-04", status: "active", created_by: owner.id, ...extra }).select().single(), "plan " + title) as any;
+  const planT = await mkPlan("teacher_plan", { teacher_id: te1.id }, "خطة متابعة المعلمة");
+  const planS = await mkPlan("student_plan", {}, "خطة بلا طالب مسموح");
+
+  const tripRec = recs.trip_report, cardRec = recs.remedial_student_card;
+  const tv = must(await sup.c.rpc("sv_rec_get", { _id: tripRec }), "get trip report") as any;
+  const pv = must(await sup.c.rpc("sv_rec_get", { _id: cardRec }), "get remedial card") as any;
+  const seen = must(await sup.c.rpc("sv_record_links", { _record: tripRec }), "links of the trip report") as any;
+  check("the trip report offers exactly a trip link", JSON.stringify(seen.kinds) === '["trip"]' && seen.can_link === true && seen.linked === false, seen);
+  check("only trips of this school are offered", (seen.trips ?? []).some((t: any) => t.id === tripA.id) && !(seen.trips ?? []).some((t: any) => t.id === tripB.id), seen.trips);
+  const seenCard = must(await sup.c.rpc("sv_record_links", { _record: cardRec }), "links of the card") as any;
+  check("the card offers the plans the caller may read", JSON.stringify(seenCard.kinds) === '["edu_plan"]' && (seenCard.plans ?? []).some((p: any) => p.id === planT.id) && !(seenCard.plans ?? []).some((p: any) => p.id === planS.id), seenCard.plans);
+
+  must(await sup.c.rpc("sv_record_link", { _record: tripRec, _rev: tv.rev, _kind: "trip", _target: tripA.id, _note: "عن رحلة الإثراء" }), "link the trip report");
+  const afterTrip = must(await sup.c.rpc("sv_record_links", { _record: tripRec }), "trip links after") as any;
+  check("the trip report reads back linked to its trip", afterTrip.linked === true && afterTrip.title === tripA.title && afterTrip.note === "عن رحلة الإثراء" && !!afterTrip.by, afterTrip);
+  const ev = must(await sup.c.rpc("sv_rec_get", { _id: tripRec }), "get trip report again") as any;
+  check("the link is written to the record's history", (ev.events ?? []).some((e: any) => e.action === "link"), (ev.events ?? []).slice(-3));
+
+  const otherSchool = await sup.c.rpc("sv_record_link", { _record: tripRec, _rev: tv.rev, _kind: "trip", _target: tripB.id, _note: "خارج المدرسة" });
+  check("a trip of another school cannot be linked", !!otherSchool.error, otherSchool.error ?? "linked a trip of another school");
+  const planFromTrip = await sup.c.rpc("sv_record_link", { _record: tripRec, _rev: tv.rev, _kind: "edu_plan", _target: planT.id, _note: "خطأ" });
+  check("the trip report cannot point at a remedial plan", !!planFromTrip.error, planFromTrip.error ?? "linked a plan from the trip report");
+  const tripFromCard = await sup.c.rpc("sv_record_link", { _record: cardRec, _rev: pv.rev, _kind: "trip", _target: tripA.id, _note: "خطأ" });
+  check("the remedial card cannot point at a trip", !!tripFromCard.error, tripFromCard.error ?? "linked a trip from the card");
+  const stale = await sup.c.rpc("sv_record_link", { _record: cardRec, _rev: pv.rev + 5, _kind: "edu_plan", _target: planT.id, _note: "نسخة قديمة" });
+  check("a stale revision refuses to write", !!stale.error, stale.error ?? "wrote over a newer copy");
+  const gone = await sup.c.rpc("sv_record_link", { _record: cardRec, _rev: pv.rev, _kind: "edu_plan", _target: "00000000-0000-0000-0000-000000000000", _note: "غير موجود" });
+  check("a target that does not exist is refused", !!gone.error, gone.error ?? "linked a missing record");
+  const unreadable = await sup.c.rpc("sv_record_link", { _record: cardRec, _rev: pv.rev, _kind: "edu_plan", _target: planS.id, _note: "خطة لا أراها" });
+  check("a plan the caller cannot read in the section cannot be linked", !!unreadable.error, unreadable.error ?? "linked a hidden plan");
+
+  must(await sup.c.rpc("sv_record_link", { _record: cardRec, _rev: pv.rev, _kind: "edu_plan", _target: planT.id, _note: "خطة المتابعة" }), "link the card");
+  const afterCard = must(await sup.c.rpc("sv_record_links", { _record: cardRec }), "card links after") as any;
+  check("the remedial card reads back linked to its plan", afterCard.linked === true && afterCard.title === planT.title && afterCard.status === planT.status, afterCard);
+
+  must(await sup.c.rpc("sv_record_link", { _record: tripRec, _rev: tv.rev, _kind: "trip", _target: tripA2.id, _note: "تصحيح" }), "re-link the trip report");
+  const relinked = must(await sup.c.rpc("sv_record_links", { _record: tripRec }), "trip links after re-link") as any;
+  const linkRows = await admin.from("sv_record_links").select("target_id").eq("record_id", tripRec);
+  check("re-linking replaces the old target and leaves one row", relinked.title === tripA2.title && (linkRows.data ?? []).length === 1, { title: relinked.title, rows: linkRows.data });
+
+  const asTeacher = await t1.c.rpc("sv_record_links", { _record: tripRec });
+  check("the teacher sees that the record is linked but not the trip itself", !asTeacher.error && (asTeacher.data as any).linked === true && (asTeacher.data as any).can_link === false && (asTeacher.data as any).title === null, asTeacher.error ?? asTeacher.data);
+  const asStranger = await out.c.rpc("sv_record_links", { _record: tripRec });
+  check("a user outside the organization cannot read the link", !!asStranger.error, asStranger.error ?? "read the link");
+
   mkdirSync("/tmp/browser/svach", { recursive: true });
-  writeFileSync("/tmp/browser/svach/fixture.json", JSON.stringify({ pw, org, school: A, users: { owner: owner.email, sup: sup.email, pr: pr.email, t1: t1.email } }));
+  writeFileSync("/tmp/browser/svach/fixture.json", JSON.stringify({
+    pw, org, school: A, school_b: B, teacher_b: teB.id, users: { owner: owner.email, sup: sup.email, pr: pr.email, t1: t1.email },
+    records: recs, access: Object.fromEntries(Object.entries(access).map(([k, v]) => [k, v.formId])),
+  }));
   console.log(`sv-ach-e2e: ${ok} passed, ${bad} failed`);
   if (bad) throw Error(`${bad} failed check(s)`);
 }

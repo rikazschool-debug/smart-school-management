@@ -3,8 +3,10 @@
 - [x] `scripts/sv-ach-e2e.ts` 92/92: adoption + identical org copies, required-field guard, record lifecycle, teacher self-vs-colleague, missing-teacher refusal, outsider refusal
 - [x] Test-DB fix: every one of the eight carries `teacher:true` so the teacher branch is live (trip_report needed a second pass because its earlier version guard blocked the first one)
 - [x] Browser: supervisor opened the diagnosis sheet from the screen, added a row, saved and reopened it with the row and summary intact; owner sees all eight in the library — `1_diagnosis_saved_from_screen.png`, `2_library_eight_forms.png`
-- [ ] Print/PDF for these eight forms not exercised
-- [ ] School-by-school availability not configured for these forms yet
+- [x] Print/PDF for all eight from the record screen — 8 PDFs, page counts recorded: `supervision-achievement-forms-2026-12-04/pdf/`
+- [x] School-by-school availability edited from the library screen and read back after reload; a record cannot be opened in a school left out — `supervision-achievement-forms-2026-12-04/screenshots/`
+- [x] Trip report ↔ its trip, remedial card ↔ its plan: server rules + a panel in the record screen — `supervision-record-links-2026-12-04/`
+- [x] `scripts/sv-ach-e2e.ts` now 155/155 (link scope, wrong-form, stale-rev, missing/unreadable target, re-link, teacher privacy, outsider) and `scripts/sv-ach-link-journey.py` 8/8 in the browser — منفّذ ومختَبَر
 - [ ] No link from these forms to the learning-outcomes dashboard/reports yet
 
 # Dec 4 — supervision stages 1–3 (test only; prompt «نفّذ الآن المراحل ١–٣»)
@@ -268,7 +270,7 @@
 - [ ] بقية الخطة: بقية النماذج والأدوار، التطوير والتحسين، نافس/تحصيلي/موهبة
 
 ## Supervision brief pasted-4 (Dec 4 2026) — open, test DB only
-- [ ] 1. Availability/acceptance + print/PDF of the eight achievement forms; link trip report and remedial plans
+- [x] 1. Availability/acceptance + print/PDF of the eight achievement forms; link trip report and remedial plans — e2e 155/155, browser 16/16 then 8/8; evidence: supervision-achievement-forms-2026-12-04 + supervision-record-links-2026-12-04 — منفّذ ومختَبَر
 - [ ] 2. Learning-outcomes dashboard: baseline 38 → intervention → post-measure → decision
 - [ ] 3. PD journey (visit → need → plan → program → impact) and school self-evaluation/improvement plan
 - [ ] 4. Nafes / Tahsili / Mawhiba plans and journeys

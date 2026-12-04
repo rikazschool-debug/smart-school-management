@@ -24531,6 +24531,45 @@ export type Database = {
           },
         ]
       }
+      sv_record_links: {
+        Row: {
+          created_at: string
+          created_by: string
+          kind: string
+          note: string
+          record_id: string
+          target_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          kind: string
+          note?: string
+          record_id: string
+          target_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          kind?: string
+          note?: string
+          record_id?: string
+          target_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sv_record_links_record_id_fkey"
+            columns: ["record_id"]
+            isOneToOne: true
+            referencedRelation: "sv_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sv_record_versions: {
         Row: {
           actor: string | null
@@ -38674,6 +38713,17 @@ export type Database = {
         Returns: string
       }
       sv_rec_teachers: { Args: { _school: string }; Returns: Json }
+      sv_record_link: {
+        Args: {
+          _kind: string
+          _note: string
+          _record: string
+          _rev: number
+          _target: string
+        }
+        Returns: undefined
+      }
+      sv_record_links: { Args: { _record: string }; Returns: Json }
       sv_staff: { Args: { _org: string }; Returns: Json }
       sv3_available_slots: {
         Args: {
