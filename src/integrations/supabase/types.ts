@@ -24419,6 +24419,7 @@ export type Database = {
           id: string
           no: number
           reason: string | null
+          remedial_id: string | null
           responsible_id: string
           rev: number
           state: string
@@ -24438,6 +24439,7 @@ export type Database = {
           id?: string
           no: number
           reason?: string | null
+          remedial_id?: string | null
           responsible_id: string
           rev?: number
           state?: string
@@ -24456,6 +24458,7 @@ export type Database = {
           id?: string
           no?: number
           reason?: string | null
+          remedial_id?: string | null
           responsible_id?: string
           rev?: number
           state?: string
@@ -24467,6 +24470,13 @@ export type Database = {
           visit_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "sv_recommendations_remedial_id_fkey"
+            columns: ["remedial_id"]
+            isOneToOne: false
+            referencedRelation: "edu_records"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sv_recommendations_visit_id_fkey"
             columns: ["visit_id"]
@@ -38666,6 +38676,10 @@ export type Database = {
         Args: { _id: string; _rev: number; _state: string; _text: string }
         Returns: undefined
       }
+      sv3_recommendation_link: {
+        Args: { _id: string; _note: string; _remedial: string; _rev: number }
+        Returns: undefined
+      }
       sv3_recommendation_save: {
         Args: { _p: Json; _visit: string }
         Returns: string
@@ -38683,6 +38697,10 @@ export type Database = {
       sv3_visit_save: {
         Args: { _id: string; _p: Json; _rev: number }
         Returns: string
+      }
+      sv3_weekly_report: {
+        Args: { _from: string; _org: string }
+        Returns: Json
       }
       sv4_activity_update: {
         Args: { _idx: number; _note: string; _plan: string; _state: string }

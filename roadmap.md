@@ -221,8 +221,8 @@
 - [ ] ربط القوالب من الشاشة وترتيب القائمة
 - [ ] تبادل الزيارات (ص٣–٧) والتقييم المهني (ص٨–١٣) ونافس
 - [ ] المنشئ: المدارس ومن يعبّئ/يراجع/يعتمد
-- [ ] رحلة التوصية ← المعلم ← الإغلاق/الخطة العلاجية
-- [ ] التقرير الأسبوعي
+- [x] رحلة التوصية ← المعلم ← الإغلاق/الخطة العلاجية
+- [x] التقرير الأسبوعي
 - [ ] اختبار المتصفح بأربعة حسابات ومدرستين وPDF
 
 ## Supervision (prompt Dec 4 – full completion brief)
@@ -230,7 +230,7 @@
 - [x] sup_notes hidden from teacher record reads (server, e2e)
 - [ ] Support-details toggle + hide empty section in print; teacher report/PDF browser check
 - [ ] Library: create/copy/edit/preview, target schools and fill/review/approve roles
-- [ ] Visit → recommendation → teacher reply → close / link remedial plan; weekly report (print/PDF)
+- [x] Visit → recommendation → teacher reply → close / link remedial plan; weekly report (Excel/PDF/print) — server 19/19, browser 6/6 (teacher on phone)
 - [ ] Peer-visit plan + execution form (pp.3–7), professional evaluation with weights (pp.8–13)
 - [ ] PD/school-improvement links, Nafes journey, تحصيلي/موهبة follow-up
 - [ ] Browser + mobile tests with 4 accounts, two schools, two PDFs and comparison table

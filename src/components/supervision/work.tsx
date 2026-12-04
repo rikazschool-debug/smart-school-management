@@ -13,6 +13,8 @@ import { REC_STATUS, riyadhText, type SvMe, type SvSearch } from "./model";
 import { calendarDays, EXECUTION, filterWork, PLAN_KIND, riyadhDay, VISIT_STATE, type Plan, type Visit, type WorkPool } from "./work-model";
 import { PlanEditor } from "./work-plan";
 import { VisitEditor, VisitDetail } from "./work-visit";
+import { WeeklyReport } from "./work-weekly";
+import { tl } from "@/i18n";
 import { useT } from "@/i18n";
 
 export function PlansVisits({ org, me, sp, go }: { org: string; me: SvMe; sp: SvSearch; go: (s: SvSearch, replace?: boolean) => void }) { const tr = useT();
@@ -34,12 +36,13 @@ export function PlansVisits({ org, me, sp, go }: { org: string; me: SvMe; sp: Sv
   if (sp.id && view === "plans" && !selected) return <ErrorState message={tr("ws19.work.1")} onRetry={() => plans.refetch()} />;
   if ((creating || sp.id) && view === "plans") return <PlanEditor key={selected?.id ?? "new"} org={org} me={me} plan={selected} plans={plans.data ?? []} onDone={(id) => { refresh(); select(id); }} onDocument={(id) => go({ tab: "records", id }, false)} />;
   if (creating && view === "visits") return <VisitEditor me={me} plans={plans.data ?? []} onDone={(id) => { refresh(); select(id); }} />;
+  if (view === "weekly") return <div className="space-y-4"><nav aria-label={tr("ws19.work.14")} className="flex gap-2 border-b pb-3"><Button variant="ghost" onClick={() => go({ tab: "work", view: "plans" })}><ClipboardList />{tr("ws19.work.15")}</Button><Button variant="ghost" onClick={() => go({ tab: "work", view: "visits" })}><CalendarDays />{tr("ws19.work.16")}</Button><Button variant="default"><FileText />{tl("التقرير الأسبوعي")}</Button></nav><WeeklyReport org={org} today={riyadhDay(me.now)} /></div>;
   const q = view === "plans" ? plans : visits;
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const report = () => ({ meta: { title: view === "plans" ? tr("ws19.work.2") : tr("ws19.work.3"), school: me.schools.find((s) => s.id === school)?.name, filters: [search, state, kind, from, to, pool.data?.years.find((y) => y.id === year)?.name, pool.data?.terms.find((t) => t.id === term)?.name, visits.data?.find((v) => v.teacher_id === teacher)?.teacher, visits.data?.find((v) => v.course_id === course)?.course].filter((v): v is string => !!v) }, headers: [tr("ws19.work.4"), tr("ws19.work.5"), tr("ws19.work.6"), tr("ws19.work.7"), tr("ws19.work.8"), tr("ws19.work.9"), tr("ws19.work.10")], rows: filtered.map((r) => "status" in r ? [r.school, r.title, PLAN_KIND[r.kind], REC_STATUS[r.status], String(r.data["period_from"] ?? "—"), r.author, EXECUTION[r.execution] ?? r.execution] : [r.school, r.purpose, r.kind === "peer" ? tr("ws19.work.11") : tr("ws19.work.12"), VISIT_STATE[r.state], riyadhText(r.starts_at), r.author, r.documentation_status ? REC_STATUS[r.documentation_status as keyof typeof REC_STATUS] : tr("ws19.work.13")]) });
   return <div className="space-y-4">
-    <nav aria-label={tr("ws19.work.14")} className="flex gap-2 border-b pb-3">{(["plans", "visits"] as const).map((v) => <Button key={v} variant={view === v ? "default" : "ghost"} onClick={() => { setState(""); setKind(""); go({ tab: "work", view: v }); }}>{v === "plans" ? <ClipboardList /> : <CalendarDays />}{v === "plans" ? tr("ws19.work.15") : tr("ws19.work.16")}</Button>)}</nav>
+    <nav aria-label={tr("ws19.work.14")} className="flex gap-2 border-b pb-3">{(["plans", "visits"] as const).map((v) => <Button key={v} variant={view === v ? "default" : "ghost"} onClick={() => { setState(""); setKind(""); go({ tab: "work", view: v }); }}>{v === "plans" ? <ClipboardList /> : <CalendarDays />}{v === "plans" ? tr("ws19.work.15") : tr("ws19.work.16")}</Button>)}<Button variant="ghost" onClick={() => go({ tab: "work", view: "weekly" })}><FileText />{tl("التقرير الأسبوعي")}</Button></nav>
     <MyActions org={org} />
     {indicators.data && <div className="flex flex-wrap gap-4 text-sm"><span>{tr("ws19.work.17", { open: String(indicators.data.open) })}</span><span>{tr("ws19.work.18", { overdue: String(indicators.data.overdue) })}</span><span>{tr("ws19.work.19", { submitted: String(indicators.data.submitted) })}</span><span>{tr("ws19.work.20", { verified: String(indicators.data.verified) })}</span></div>}
     <div className="flex flex-wrap gap-2">

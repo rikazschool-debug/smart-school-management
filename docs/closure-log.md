@@ -1582,3 +1582,6 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - _sv_spec_ok: numeric levels, item weight/group, notes, total (numeric levels only); types checks/table/participation/signature. _sv_missing_stage2 covers the new types (empty «checks» null-safety fixed).
 - Base template teacher_followup_card v1 (published, view-only until adopted). scripts/supervision-e2e.ts 100/100 (adds 9 card/weight checks; fixture now allocates the offered grade; fixed a corrupted Arabic literal; teardown limited to its own orgs). src/test/supervision-card.test.ts 2/2.
 - Not verified in a browser; weekly report and remedial-plan link not built yet.
+
+## 2026-12-04 — supervision recommendation journey (test DB)
+- Visit execute → card v3 record; recommendation → teacher reply → independent close; link to remedial plan (state referred, frozen); weekly report. scripts/sv-rec-e2e.ts 19/19, scripts/sv-rec-journey.py 6/6. Fixture removed. Not tested: weekly PDF visual check.

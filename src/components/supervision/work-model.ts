@@ -1,15 +1,15 @@
 import type { SvRecord } from "./model";
-import { tr } from "@/i18n";
+import { tr, tl } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 export type WorkPool = { teachers: { id: string; name: string; user_id: string | null }[]; courses: { id: string; name: string; section_id: string; subject_id: string; teacher_ids: string[] | null }[]; years: { id: string; name: string }[]; terms: { id: string; name: string; year_id: string }[]; periods: { id: string; name: string; start: string; end: string }[] };
 export type Plan = SvRecord & { record_id: string; kind: "annual" | "term" | "weekly"; parent_id: string | null; year_id: string | null; term_id: string | null; execution: string; data: Record<string, unknown> };
 export type Visit = { id: string; school_id: string; school: string; author_id: string; author: string; teacher_id: string; teacher: string; course_id: string; course: string; section_id: string; period_id: string | null; plan_id: string | null; record_id: string | null; kind: "classroom" | "peer"; starts_at: string; ends_at: string; purpose: string; focus: string; participant_ids: string[]; state: "scheduled" | "executed" | "cancelled"; reason: string | null; actual_at: string | null; timetable_verified: boolean; rev: number; can_work: boolean; can_document: boolean; documentation_status: string | null; teacher_ack_at: string | null };
-export type Recommendation = { id: string; no: number; action: string; responsible_id: string; due: string; expected_evidence: string; state: string; update_note: string | null; verification_note: string | null; reason: string | null; rev: number; can_update: boolean; can_verify: boolean; overdue: boolean };
-export type VisitFull = Visit & { recommendations: Recommendation[]; reflections: { teacher_id: string; teacher: string; reflection: string }[]; events: { action: string; actor: string; at: string; details: Record<string, unknown> }[] };
+export type Recommendation = { id: string; no: number; action: string; responsible_id: string; due: string; expected_evidence: string; state: string; update_note: string | null; verification_note: string | null; reason: string | null; rev: number; can_update: boolean; can_verify: boolean; overdue: boolean; remedial_id?: string | null; remedial_title?: string | null };
+export type VisitFull = Visit & { recommendations: Recommendation[]; remedial_options?: { id: string; title: string }[]; reflections: { teacher_id: string; teacher: string; reflection: string }[]; events: { action: string; actor: string; at: string; details: Record<string, unknown> }[] };
 export const PLAN_KIND = lz(() => ({ annual: tr("ws19.work_model.1"), term: tr("ws19.work_model.2"), weekly: tr("ws19.work_model.3") }));
 export const EXECUTION: Record<string, string> = lz(() => ({ not_started: tr("ws19.work_model.4"), ongoing: tr("ws19.work_model.5"), completed: tr("ws19.work_model.6"), blocked: tr("ws19.work_model.7") }));
 export const VISIT_STATE = lz(() => ({ scheduled: tr("ws19.work_model.8"), executed: tr("ws19.work_model.9"), cancelled: tr("ws19.work_model.10") }));
-export const REC_STATE: Record<string, string> = lz(() => ({ ...EXECUTION, submitted: tr("ws19.work_model.11") }));
+export const REC_STATE: Record<string, string> = lz(() => ({ ...EXECUTION, submitted: tr("ws19.work_model.11"), referred: tl("محالة لخطة علاجية") }));
 // Impact is only what the session evidence shows; «لم يقس» is never read as no improvement or as improvement.
 const NOT_MEASURED = () => tr("ws19.work_model.12");
 export const IMPACT: Record<string, string> = lz(() => ({ not_measured: NOT_MEASURED(), not_met: tr("ws19.work_model.13"), partial: tr("ws19.work_model.14"), met: tr("ws19.work_model.15") }));
@@ -45,4 +45,5 @@ export function filterWork(rows: (Plan | Visit)[], plans: Plan[], f: WorkFilters
       && (!f.from || (!!end && end >= f.from)) && (!f.to || (!!start && start <= f.to))
       && (!f.search || JSON.stringify([r.school, "purpose" in r ? r.purpose : r.title, "teacher" in r ? r.teacher : "", "course" in r ? r.course : "", r.author]).includes(f.search));
   });
-}
+}/** Sunday that starts the Riyadh school week containing the given YYYY-MM-DD day. */
+export const weekStart = (day: string) => { const d = new Date(`${day}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.toISOString().slice(0, 10); };
