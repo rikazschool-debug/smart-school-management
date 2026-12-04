@@ -30439,6 +30439,16 @@ export type Database = {
       }
       _group_admin: { Args: { _conv: string }; Returns: boolean }
       _guardian_org_uid: { Args: { _guardian: string }; Returns: string }
+      _guardian_phone_bind: {
+        Args: {
+          _nid: string
+          _phone: string
+          _school: string
+          _self: string
+          _user: string
+        }
+        Returns: string
+      }
       _gv_host_ok: { Args: { _school: string; _uid: string }; Returns: boolean }
       _gv_level: {
         Args: {
