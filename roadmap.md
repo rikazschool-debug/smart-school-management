@@ -1,11 +1,22 @@
+# Dec 4 — achievement-improvement form family (reference pages 14–32; test only)
+- [x] Eight templates added to the supervision library: الخطة الشاملة، سجل التشخيص وتصنيف الطلاب، سجل المتابعة الإثرائي، بطاقة الطالب في البرنامج العلاجي، بطاقة رصد التغير، سجل تفسير النتائج واتخاذ القرار، التقرير الختامي لقياس الأثر، تقرير فني لرحلة — all marked «مقترح — لا يستند إلى وثيقة رسمية متحقق منها»
+- [x] `scripts/sv-ach-e2e.ts` 92/92: adoption + identical org copies, required-field guard, record lifecycle, teacher self-vs-colleague, missing-teacher refusal, outsider refusal
+- [x] Test-DB fix: every one of the eight carries `teacher:true` so the teacher branch is live (trip_report needed a second pass because its earlier version guard blocked the first one)
+- [x] Browser: supervisor opened the diagnosis sheet from the screen, added a row, saved and reopened it with the row and summary intact; owner sees all eight in the library — `1_diagnosis_saved_from_screen.png`, `2_library_eight_forms.png`
+- [ ] Print/PDF for these eight forms not exercised
+- [ ] School-by-school availability not configured for these forms yet
+- [ ] No link from these forms to the learning-outcomes dashboard/reports yet
+
 # Dec 4 — supervision stages 1–3 (test only; prompt «نفّذ الآن المراحل ١–٣»)
 - [x] User decision: 1–5 ratings and item weights allowed in supervision forms (replaces the old no-scores rule)
 - [x] Builder: new field types (multiple choice + «أخرى», table, participation chart, typed signature), item domain/weight, per-item notes, weighted total; server validation + required rules; e2e 100/100, unit 21/21
 - [x] «بطاقة متابعة أداء المعلم» in the library from reference pages 1–2 (25 items in 9 domains, 1–5 scale, methods, results, recs, chart, signatures), source-organisation data removed; owner adopts → supervisor record → submit (server tested)
-- [ ] Weekly supervisor report from saved visits (school, supervisor, period, visits, recs + follow-up status, supervisor comment, branded print/export)
-- [ ] Recommendation → link to existing «الخطط العلاجية» (student/teacher plans) or close a simple recommendation directly
-- [ ] Role-based form settings (who fills/reviews/approves, which schools use it) in the builder UI
-- [ ] Browser journeys with separate accounts, two test schools with different names/logos, exported PDF visual comparison and mapping screenshots — needs a working signed-in browser session (blocked in the last audit)
+- [x] Weekly supervisor report from saved visits — single-school vs consolidated headers, unique-visit vs recommendation-row counters, branded print (commit 8ff781843)
+- [x] Recommendation → link to existing «الخطط العلاجية» or close directly; teacher replies in Rikaz, never closes/links (commits 7c6614cfb, 23e8b1f10)
+- [x] Role-based form settings (who fills/reviews/approves, which schools use it) in the builder UI — `form-availability.tsx` + `sv_form_access` RPCs (commit 23e8b1f10)
+- [x] Browser journeys with separate accounts, two test schools with different names/logos, two-page card PDFs per reference pages 1–2, weekly report PDFs (commit 8ff781843)
+- [ ] PDF visual comparison against the reference pages for the remaining forms (peer pages 3–7, professional pages 8–13) not done
+- [ ] Old-template migration decisions, professional-development and improvement forms, Nafes/Tahsili/Mawhiba links still open
 
 # Dec 2 — procurement forms, previous-balance details, per-child fees (test only)
 - [x] Procurement forms regrouped (custody, top-up, purchases sheet, custody invoice, supplier, payment request, custody requests) — browser 14/14 desktop + 390px (supplier saved, custody saved+approved, top-up executed, custody edit saved)

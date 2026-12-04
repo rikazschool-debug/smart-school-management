@@ -1611,3 +1611,11 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
   خانة ملاحظات، ففُعّل «حفظ مسودة» وحُفظت، وبعد إعادة الفتح بقيت الملاحظة وسطر
   «الإجمالي 80 / 100 (18 بندًا مقيّمًا)». سبب الظن السابق: النص نفسه كان محفوظًا سابقًا، فالحقل
   لم يُحدث تغييرًا ولم يُفعّل الزر (سلوك صحيح). أُزيلت بيانات الاختبار بـ `--teardown`.
+
+## 2026-12-04 — achievement-improvement form family (test DB only, no publish, no external send)
+- Added eight supervision templates from reference pages 14–32 (achievement plan, diagnosis/student classification, enrichment tracking, remedial student card, change-tracking card, results-decision log, final impact report, trip report); each marked «مقترح — لا يستند إلى وثيقة رسمية متحقق منها».
+- `scripts/sv-ach-e2e.ts` 92/92: published templates, identical adopted org copies, required-field guard, record lifecycle, teacher may open only their own sheet, missing-teacher refusal, outsider refusal.
+- Test-DB correction: all eight carry `teacher:true`. The first pass skipped «تقرير فني لرحلة» because its earlier label-fix version already existed and the version guard blocked the update; published version 3 with both corrections and archived version 2.
+- Browser (separate accounts): supervisor created the diagnosis sheet from the screen, expanded all sections, added a table row (name, pre-score 38, unmet skill, level, intervention type), wrote the summary, saved the draft and reopened it with the row and summary intact; the owner sees all eight entries in the forms library (29 forms).
+- Evidence: /mnt/documents/supervision-achievement-2026-12-04/ (2 screenshots + results.md). Fixture accounts/organizations (svach-) removed after the run (12 users, 2 orgs).
+- Not verified: print/PDF for these eight forms, per-school availability for them, and any link to the learning-outcomes dashboard.
