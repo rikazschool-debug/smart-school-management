@@ -127,6 +127,8 @@ import { Route as ApiPublicHrAttendanceRouteImport } from './routes/api/public/h
 import { Route as ApiPublicMaqsamRecordingRouteImport } from './routes/api/public/maqsam/recording'
 import { Route as ApiPublicV1SplatRouteImport } from './routes/api/public/v1/$'
 import { Route as ApiPublicWatiWebhookRouteImport } from './routes/api/public/wati/webhook'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as AuthenticatedAppAdminMeetingsIndexRouteImport } from './routes/_authenticated/app/admin.meetings.index'
 import { Route as AuthenticatedAppAdminMeetingsIdRouteImport } from './routes/_authenticated/app/admin.meetings.$id'
@@ -804,6 +806,16 @@ const ApiPublicWatiWebhookRoute = ApiPublicWatiWebhookRouteImport.update({
   path: '/api/public/wati/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -971,6 +983,8 @@ export interface FileRoutesByFullPath {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/app/admin/': typeof AuthenticatedAppAdminIndexRoute
   '/app/auto-reports/': typeof AuthenticatedAppAutoReportsIndexRoute
@@ -1098,6 +1112,8 @@ export interface FileRoutesByTo {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/app/admin': typeof AuthenticatedAppAdminIndexRoute
   '/app/auto-reports': typeof AuthenticatedAppAutoReportsIndexRoute
@@ -1228,6 +1244,8 @@ export interface FileRoutesById {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/_authenticated/app/admin/': typeof AuthenticatedAppAdminIndexRoute
   '/_authenticated/app/auto-reports/': typeof AuthenticatedAppAutoReportsIndexRoute
@@ -1358,6 +1376,8 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/app/admin/'
     | '/app/auto-reports/'
@@ -1485,6 +1505,8 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/app/admin'
     | '/app/auto-reports'
@@ -1614,6 +1636,8 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/_authenticated/app/admin/'
     | '/_authenticated/app/auto-reports/'
@@ -1656,6 +1680,8 @@ export interface RootRouteChildren {
   ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
   ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
   ApiPublicWatiWebhookRoute: typeof ApiPublicWatiWebhookRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
 }
@@ -2488,6 +2514,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWatiWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -2807,6 +2847,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
   ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
   ApiPublicWatiWebhookRoute: ApiPublicWatiWebhookRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
 }
