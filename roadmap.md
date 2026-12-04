@@ -266,3 +266,11 @@
 - [x] جدولة زيارة تبادلية من الشاشة + بطاقة صفحتان + تقرير أسبوعي بمدرسة/مجمّع + تقييم مهني 80/100 — أدلة: supervision-closure-2026-12-04
 - [x] حفظ مسودة التقييم المهني من الشاشة وإعادة فتحها (ملاحظة جديدة حُفظت وبقيت؛ النص المكرر لا يُفعّل الزر وهو سلوك صحيح)
 - [ ] بقية الخطة: بقية النماذج والأدوار، التطوير والتحسين، نافس/تحصيلي/موهبة
+
+## Supervision brief pasted-4 (Dec 4 2026) — open, test DB only
+- [ ] 1. Availability/acceptance + print/PDF of the eight achievement forms; link trip report and remedial plans
+- [ ] 2. Learning-outcomes dashboard: baseline 38 → intervention → post-measure → decision
+- [ ] 3. PD journey (visit → need → plan → program → impact) and school self-evaluation/improvement plan
+- [ ] 4. Nafes / Tahsili / Mawhiba plans and journeys
+- [ ] 5. Navigation, resources, template decisions table
+- [ ] 6. Acceptance evidence (two schools, mobile, per-item pass/fail table)
