@@ -224,3 +224,12 @@
 - [ ] رحلة التوصية ← المعلم ← الإغلاق/الخطة العلاجية
 - [ ] التقرير الأسبوعي
 - [ ] اختبار المتصفح بأربعة حسابات ومدرستين وPDF
+
+## Supervision (prompt Dec 4 – full completion brief)
+- [x] e2e moved to teacher_followup_card (99/99)
+- [ ] Support-details toggle + hide empty section in print; server-side strip of sup_notes for teachers
+- [ ] Library: create/copy/edit/preview, target schools and fill/review/approve roles
+- [ ] Visit → recommendation → teacher reply → close / link remedial plan; weekly report (print/PDF)
+- [ ] Peer-visit plan + execution form (pp.3–7), professional evaluation with weights (pp.8–13)
+- [ ] PD/school-improvement links, Nafes journey, تحصيلي/موهبة follow-up
+- [ ] Browser + mobile tests with 4 accounts, two schools, two PDFs and comparison table
