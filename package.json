@@ -1,7 +1,9 @@
 {
   "name": "tanstack_start_ts",
   "private": true,
-  "sideEffects": ["./src/i18n/*.ts"],
+  "sideEffects": [
+    "./src/i18n/*.ts"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite dev",
@@ -80,7 +82,11 @@
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^6.0.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "zod": "^3.25.76"
+    "zod": "^3.25.76",
+    "@lovable.dev/email-js": "0.8.0",
+    "@lovable.dev/webhooks-js": "0.0.3",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.0.10"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.16",
@@ -107,5 +113,10 @@
     "typescript-eslint": "^8.56.1",
     "vite": "8.1.5",
     "vitest": "^4.1.10"
+  },
+  "pnpm": {
+    "overrides": {
+      "entities": "4.5.0"
+    }
   }
 }

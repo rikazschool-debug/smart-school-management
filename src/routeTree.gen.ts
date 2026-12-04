@@ -127,6 +127,7 @@ import { Route as ApiPublicHrAttendanceRouteImport } from './routes/api/public/h
 import { Route as ApiPublicMaqsamRecordingRouteImport } from './routes/api/public/maqsam/recording'
 import { Route as ApiPublicV1SplatRouteImport } from './routes/api/public/v1/$'
 import { Route as ApiPublicWatiWebhookRouteImport } from './routes/api/public/wati/webhook'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as AuthenticatedAppAdminMeetingsIndexRouteImport } from './routes/_authenticated/app/admin.meetings.index'
 import { Route as AuthenticatedAppAdminMeetingsIdRouteImport } from './routes/_authenticated/app/admin.meetings.$id'
 import { Route as AuthenticatedAppAdminRequestsIdRouteImport } from './routes/_authenticated/app/admin.requests.$id'
@@ -803,6 +804,12 @@ const ApiPublicWatiWebhookRoute = ApiPublicWatiWebhookRouteImport.update({
   path: '/api/public/wati/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAppAdminMeetingsIndexRoute =
   AuthenticatedAppAdminMeetingsIndexRouteImport.update({
     id: '/admin/meetings/',
@@ -964,6 +971,7 @@ export interface FileRoutesByFullPath {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/app/admin/': typeof AuthenticatedAppAdminIndexRoute
   '/app/auto-reports/': typeof AuthenticatedAppAutoReportsIndexRoute
   '/app/classrooms/': typeof AuthenticatedAppClassroomsIndexRoute
@@ -1090,6 +1098,7 @@ export interface FileRoutesByTo {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/app/admin': typeof AuthenticatedAppAdminIndexRoute
   '/app/auto-reports': typeof AuthenticatedAppAutoReportsIndexRoute
   '/app/classrooms': typeof AuthenticatedAppClassroomsIndexRoute
@@ -1219,6 +1228,7 @@ export interface FileRoutesById {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/_authenticated/app/admin/': typeof AuthenticatedAppAdminIndexRoute
   '/_authenticated/app/auto-reports/': typeof AuthenticatedAppAutoReportsIndexRoute
   '/_authenticated/app/classrooms/': typeof AuthenticatedAppClassroomsIndexRoute
@@ -1348,6 +1358,7 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
+    | '/lovable/email/transactional/preview'
     | '/app/admin/'
     | '/app/auto-reports/'
     | '/app/classrooms/'
@@ -1474,6 +1485,7 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
+    | '/lovable/email/transactional/preview'
     | '/app/admin'
     | '/app/auto-reports'
     | '/app/classrooms'
@@ -1602,6 +1614,7 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
+    | '/lovable/email/transactional/preview'
     | '/_authenticated/app/admin/'
     | '/_authenticated/app/auto-reports/'
     | '/_authenticated/app/classrooms/'
@@ -1643,6 +1656,7 @@ export interface RootRouteChildren {
   ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
   ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
   ApiPublicWatiWebhookRoute: typeof ApiPublicWatiWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
 }
 
@@ -2474,6 +2488,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWatiWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/app/admin/meetings/': {
       id: '/_authenticated/app/admin/meetings/'
       path: '/admin/meetings'
@@ -2786,6 +2807,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
   ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
   ApiPublicWatiWebhookRoute: ApiPublicWatiWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
 }
 export const routeTree = rootRouteImport
