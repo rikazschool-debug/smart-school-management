@@ -178,7 +178,7 @@ async function main() {
   // the current support-visit template also requires an agreed focus, strengths, improvements and the observed evidence per rated practice
   const obsEv = "شاهد ملاحظ في الحصة";
   const fullEv: any = Object.fromEntries(g1.form_snapshot.spec.sections[2].fields[0].items.map((it: any, n: number) => [it.code, n === 1 ? { state: "na", reason: "" } : { level: String((n % 5) + 1) }]));
-  const full: any = { visit_day: "الأحد", visit_date: "2026-12-06", class_name: "2/1", period: "الثالثة", subject: "علوم", lesson_title: "الخلية", visit_purpose: { picked: ["متابعة وتقويم الأداء"] }, visit_mode: "حضوري", evaluation: fullEv, feedback: "تغذية راجعة وصفية", recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
+  const full: any = { visit_day: "الأحد", visit_date: "2026-12-06", class_name: "2/1", period: "الثالثة", subject: "علوم", lesson_title: "الخلية", visit_purpose: { picked: ["متابعة وتقويم الأداء"] }, visit_mode: "حضوري", evaluation: fullEv, feedback: "تغذية راجعة وصفية", sup_notes: "ملاحظة داخلية سرية", recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
   const sv1 = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: full } }); check("draft saved", !sv1.error, sv1.error);
   const sub1 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev + 1, _action: "submit", _text: null }); check("«لا ينطبق» without reason refused", err(sub1, /سبب «لا ينطبق»/), sub1.error);
   full.evaluation[Object.keys(fullEv)[1]].reason = "لا يوجد تقويم في هذه الحصة";
@@ -191,6 +191,8 @@ async function main() {
   // teacher ack + comment, separate from approval
   const t2read = await t2.c.rpc("sv_rec_get", { _id: r1 }); check("another teacher cannot read", err(t2read), t2read.error);
   let g = must(await t1.c.rpc("sv_rec_get", { _id: r1 }), "t") as any;
+  check("teacher copy hides internal supervisor notes but keeps feedback/recs (server)", g.data.sup_notes === undefined && g.private_hidden === true && g.data.feedback && g.data.recs?.length === 1, Object.keys(g.data));
+  const prSee = must(await pr.c.rpc("sv_rec_get", { _id: r1 }), "prs") as any; check("principal still sees internal notes", prSee.data.sup_notes === "ملاحظة داخلية سرية", prSee.data.sup_notes);
   check("teacher acknowledges", !(await t1.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "ack", _text: null })).error);
   check("teacher comments", !(await t1.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev + 1, _action: "comment", _text: "شكرًا، سأطبّق التوصية" })).error);
   g = must(await pr.c.rpc("sv_rec_get", { _id: r1 }), "p") as any;

@@ -227,7 +227,8 @@
 
 ## Supervision (prompt Dec 4 – full completion brief)
 - [x] e2e moved to teacher_followup_card (99/99)
-- [ ] Support-details toggle + hide empty section in print; server-side strip of sup_notes for teachers
+- [x] sup_notes hidden from teacher record reads (server, e2e)
+- [ ] Support-details toggle + hide empty section in print; teacher report/PDF browser check
 - [ ] Library: create/copy/edit/preview, target schools and fill/review/approve roles
 - [ ] Visit → recommendation → teacher reply → close / link remedial plan; weekly report (print/PDF)
 - [ ] Peer-visit plan + execution form (pp.3–7), professional evaluation with weights (pp.8–13)
