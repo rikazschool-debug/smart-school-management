@@ -24,7 +24,7 @@ export function Filler({ spec, data, onChange, readOnly, missing = [], people, o
   const [supportOpen, setSupportOpen] = useState<boolean | null>(null);
   const support = spec.sections.find(isSupportSection);
   const open = supportOpen ?? (!!support && supportHasData(support, data, !!hidePrivate));
-  const set = (k: string, v: unknown) => onChange?.({ ...data, [k]: v });
+  const set = (k: string, v: unknown) => onChange?.({ ...data, [k]: v, ...(k === "visit_date" && typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? { visit_day: arabicWeekday(v) } : {}) });
   return <div className="space-y-4">
     {support && !readOnly && (only === undefined || spec.sections[only] === support) && <label className="flex items-center gap-2 text-sm font-medium"><Switch aria-label={tl("إظهار تفاصيل الدعم الصفي")} checked={open} onCheckedChange={setSupportOpen} />{tl("إظهار تفاصيل الدعم الصفي")}</label>}
     {spec.sections.map((sec, si) => (only !== undefined && only !== si) || (hidePrivate && sec.fields.every((f) => f.private)) || (isSupportSection(sec) && (readOnly ? !supportHasData(sec, data, !!hidePrivate) : !open)) ? null : <fieldset key={si} className="rounded-2xl border bg-card p-4">
@@ -110,3 +110,6 @@ function Rows({ cols, rows, set, ro, label, people }: { cols: { k: string; l: st
 }
 
 function move<T>(a: T[], i: number, d: number): T[] { const b = [...a]; const j = i + d; if (j < 0 || j >= b.length) return b; [b[i], b[j]] = [b[j]!, b[i]!]; return b; }
+
+const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+function arabicWeekday(day: string) { return WEEKDAYS[new Date(`${day}T12:00:00Z`).getUTCDay()]; }
