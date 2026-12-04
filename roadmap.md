@@ -7,7 +7,7 @@
 - [x] School-by-school availability edited from the library screen and read back after reload; a record cannot be opened in a school left out — `supervision-achievement-forms-2026-12-04/screenshots/`
 - [x] Trip report ↔ its trip, remedial card ↔ its plan: server rules + a panel in the record screen — `supervision-record-links-2026-12-04/`
 - [x] `scripts/sv-ach-e2e.ts` now 155/155 (link scope, wrong-form, stale-rev, missing/unreadable target, re-link, teacher privacy, outsider) and `scripts/sv-ach-link-journey.py` 8/8 in the browser — منفّذ ومختَبَر
-- [~] Learning-outcomes «سجلات التحصيل» view, source links and metadata-only PDF/Excel/print: four-role browser checks, server 155/155, unit 27/27. Persistent measure/action-to-form links and baseline-38 journey remain incomplete; phone visual overflow remains unverified.
+- [~] Learning-outcomes «سجلات التحصيل» view, source links and metadata-only PDF/Excel/print: four-role browser checks, server 155/155, unit 27/27. Baseline-38 → 58 impact journey now proven (see brief item 2). Persistent measure/action-to-form links remain incomplete; phone visual overflow remains unverified.
 
 # Dec 4 — supervision stages 1–3 (test only; prompt «نفّذ الآن المراحل ١–٣»)
 - [x] User decision: 1–5 ratings and item weights allowed in supervision forms (replaces the old no-scores rule)
@@ -271,7 +271,7 @@
 
 ## Supervision brief pasted-4 (Dec 4 2026) — open, test DB only
 - [x] 1. Availability/acceptance + print/PDF of the eight achievement forms; link trip report and remedial plans — e2e 155/155, browser 16/16 then 8/8; evidence: supervision-achievement-forms-2026-12-04 + supervision-record-links-2026-12-04 — منفّذ ومختَبَر
-- [ ] 2. Learning-outcomes dashboard: baseline 38 → intervention → post-measure → decision
+- [x] 2. Learning-outcomes dashboard: baseline 38 → intervention → post-measure → decision — e2e 53/53, browser 12/12, unit 26/26; +20 shown once in plan/dashboard/report; drafts and no-later-measure plans excluded; evidence: supervision-outcomes-38-58-2026-12-04 — منفّذ ومختَبَر
 - [ ] 3. PD journey (visit → need → plan → program → impact) and school self-evaluation/improvement plan
 - [ ] 4. Nafes / Tahsili / Mawhiba plans and journeys
 - [ ] 5. Navigation, resources, template decisions table

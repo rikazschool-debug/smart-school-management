@@ -8,7 +8,7 @@ import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx, printReport, type ExportMeta } from "@/lib/export";
 import { riyadhText, type SvSearch } from "./model";
 import { useLo } from "./lo";
-import { DASH_NOTE, detailRows, IND_STATE, indValue, ROW_HEADERS, rowLink, SUMMARY_HEADERS, summaryRows, type Dash, type Indicator } from "./dash-model";
+import { DASH_NOTE, detailRows, IND_STATE, indValue, ROW_HEADERS, rowLink, statusCell, SUMMARY_HEADERS, summaryRows, type Dash, type Indicator } from "./dash-model";
 import { useT, tr, tl } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 
@@ -63,7 +63,7 @@ function IndRows({ i, go, meta }: { i: Indicator; go: Go; meta: (t: string) => E
     {i.truncated && <p className="text-xs text-destructive">{tr("ws19.dash.63")}</p>}
     <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-start">{ROW_HEADERS.map((h) => <th key={h} className="p-1 text-start">{h}</th>)}<th /></tr></thead>
       <tbody>{i.rows.map((r) => { const l = rowLink(i.key, r); return <tr key={r.id} className="border-b">
-        <td className="p-1">{r.title}</td><td className="p-1">{r.school}</td><td className="p-1">{r.date ?? "—"}</td><td className="p-1">{st(r.status)}</td><td className="p-1">{i.unit === "hours" ? tr("ws19.dash.64", { p: String(r.hours ?? 0) }) : r.hit ? tr("ws19.dash.65") : tr("ws19.dash.66")}</td>
+        <td className="p-1">{r.title}</td><td className="p-1">{r.school}</td><td className="p-1">{r.date ?? "—"}</td><td className="p-1">{statusCell(i, r, st)}</td><td className="p-1">{i.unit === "hours" ? tr("ws19.dash.64", { p: String(r.hours ?? 0) }) : r.hit ? tr("ws19.dash.65") : tr("ws19.dash.66")}</td>
         <td className="p-1">{l && <Button size="sm" variant="ghost" aria-label={tr("ws19.dash.67", { title: String(r.title) })} onClick={() => go(l, false)}><ExternalLink /></Button>}</td></tr>; })}</tbody></table></div>
   </section>;
 }

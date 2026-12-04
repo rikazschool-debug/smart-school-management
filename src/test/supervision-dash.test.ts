@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { indValue, rowLink, summaryRows, type Dash } from "@/components/supervision/dash-model";
+import { detailRows, indValue, rowLink, statusCell, summaryRows, type Dash, type Indicator, type IndRow } from "@/components/supervision/dash-model";
 
 describe("supervision dashboard model", () => {
   it("never shows zero for no data or not measured", () => {
@@ -19,5 +19,29 @@ describe("supervision dashboard model", () => {
   });
   it("hours rows link to the program, not to a person", () => {
     expect(rowLink("pd_hours", { id: "att", program_id: "g" })).toEqual({ tab: "pd", pd: "programs", id: "g" });
+  });
+});
+
+describe("the measured effect shown with its status", () => {
+  const ind = (key: string, rows: IndRow[]): Indicator => ({ key, label: "ل", definition: "ت", denominator_def: "م", unit: "ratio", num: 1, den: rows.length, count: rows.length, state: "value", last_update: null, rows, truncated: false });
+  const row = (over: Partial<IndRow>): IndRow => ({ id: "a", title: "خطة", school: "فرع", date: "2026-11-20", status: "met", hit: true, upd: null, ...over });
+  const st = (s: string) => (s === "met" ? "تحقق" : s === "not_measured" ? "لم يٌقس" : s);
+  it("an effect measured at +20 points reads «تحقق (+20 نقطة)»", () => {
+    expect(statusCell(ind("impact", []), row({ diff: 20 }), st)).toBe("تحقق (+20 نقطة)");
+  });
+  it("a negative difference keeps its own sign, and no measurement adds nothing", () => {
+    expect(statusCell(ind("impact", []), row({ diff: -5 }), st)).toBe("تحقق (-5 نقطة)");
+    expect(statusCell(ind("impact", []), row({ diff: null }), st)).toBe("تحقق");
+    expect(statusCell(ind("impact", []), row({}), st)).toBe("تحقق");
+  });
+  it("only the effect indicator shows a point difference", () => {
+    expect(statusCell(ind("actions", []), row({ diff: 20 }), st)).toBe("تحقق");
+  });
+  it("the exported table and the screen cell are the same text", () => {
+    const i = ind("impact", [row({ diff: 20 }), row({ status: "not_measured", hit: false, diff: null })]);
+    expect(detailRows(i, st)).toEqual([
+      ["خطة", "فرع", "2026-11-20", "تحقق (+20 نقطة)", "نعم"],
+      ["خطة", "فرع", "2026-11-20", "لم يٌقس", "لا"],
+    ]);
   });
 });

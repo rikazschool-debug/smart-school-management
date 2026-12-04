@@ -1624,3 +1624,28 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Browser (separate accounts): supervisor created the diagnosis sheet from the screen, expanded all sections, added a table row (name, pre-score 38, unmet skill, level, intervention type), wrote the summary, saved the draft and reopened it with the row and summary intact; the owner sees all eight entries in the forms library (29 forms).
 - Evidence: /mnt/documents/supervision-achievement-2026-12-04/ (2 screenshots + results.md). Fixture accounts/organizations (svach-) removed after the run (12 users, 2 orgs).
 - Not verified: print/PDF for these eight forms, per-school availability for them, and any link to the learning-outcomes dashboard.
+
+## 2026-12-04 — رحلة أثر نواتج التعلم: 38 قبل التدخل و58 بعده (+20) (اختبار فقط، بلا نشر ولا إرسال)
+- الشاشات: `src/components/supervision/dash.tsx` + `dash-model.ts` — عمود الحالة في اللوحة وفي
+  التقرير المنزَّل يستمدّان النص من دالة واحدة `statusCell`، فظهر «تحقق (+20 نقطة)” في الاثنين
+  بنفس الصياغة؛ `src/i18n/ws19.ts` أضاف مفتاح «{p} نقطة”.
+- قاعدة الاختبار: `private.sv5_dash` أعاد `diff` الرقمي لصفوف مؤشر «الأثر” من لقطة المقارنة
+  المحفوظة في الإجراء (`impact_snapshot.compare.point_diff`) — إضافة فقط، بلا تغيير صلاحيات
+  ولا شروط وصول.
+- الرحلة: `scripts/sv-lo-e2e.ts` 53/53 — قياس قبلي 38، خطة تحسين كُتبت من ذلك القياس واعتمدها
+  غير كاتبها، نُفّذت، ثم قياس بعدي 58: الفرق +20 نقطة، والتغير النسبي 52.63% يبقى منفصلًا،
+  والعيّنة الصغيرة تُنبّه. استيراد مكرر لا يضيف نتيجة، وتسجيل الأثر مرة ثانية يبقي قياسًا
+  واحدًا وأثرًا واحدًا. مسودة الخطة لا تُحتسب، والخطة المكتملة بلا قياس لاحق تبقى «لم يُقس”.
+  مقارنة أو أثر لمادة أخرى: مرفوضان.
+- المتصفح بحسابات منفصلة: `scripts/sv-lo-journey.py` 12/12 — القياسان يبدوان من الشاشة، 38 في
+  القياس القبلي، الخطة تعرض +20 و58، اللوحة تعرض «تحقق (+20 نقطة)” لصف واحد و«لم يُقس” للآخر،
+  وتقرير Excel يُنزَّل، والكاتب يرى مسودته وحده.
+- الأدلة: `supervision-outcomes-38-58-2026-12-04/` في الملفات — لقطات القياسات والقياس القبلي
+  38، كتلة «الفرق بالدرجات: 20” في الخطة، جدول الأثر في اللوحة، مسودة الكاتب، وتقرير الأثر.
+- تصحيح بيئة الاختبار (لا يمسّ المستخدم): `_purge_test_org` كان يترك المؤسسة التجريبية لأنه لا
+  يحذف الصفوف المعلّقة بسجلات النتائج (سجل الإجراء، روابط الإجراء، النتائج، الاستيرادات، البنود،
+  إصدارات السجل وروابطه)، و`private._sv5_log_guard` كان يفشل على صفوف الجدول الآخر. الآن الحذف
+  يجري داخل نفس المعاملة وللمؤسسة المطابقة للراية فقط، وكل جلسة حقيقية تبقى ممنوعة من تعديل أو
+  حذف سجل الإجراء.
+- أزيلت بيانات هذه الرحلة كلها: 6 مؤسسات تجريبية، 30 سجل شخص، 15 قياسًا، 16 إجراءً. المؤسسات
+  المحمية الاثنتان وباقي البيانات (23 مدرسة، 283 طالبًا، 58 نموذجًا) لم تتغير.

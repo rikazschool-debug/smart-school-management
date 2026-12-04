@@ -4,7 +4,7 @@ import { tr } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 
 export type IndState = "value" | "zero" | "no_data" | "not_measured";
-export type IndRow = { id: string; title: string; school: string; date: string | null; status: string; hit: boolean; upd: string | null; hours?: number; program_id?: string };
+export type IndRow = { id: string; title: string; school: string; date: string | null; status: string; hit: boolean; upd: string | null; hours?: number; program_id?: string; diff?: number | null };
 export type Indicator = { key: string; label: string; definition: string; denominator_def: string | null; unit: "ratio" | "count" | "hours"; num: number; den: number | null; count: number; state: IndState; last_update: string | null; rows: IndRow[]; truncated: boolean };
 export type Dash = { scope: string; from: string; to: string; generated_at: string; schools: { id: string; name: string; role: string }[]; indicators: Indicator[] };
 
@@ -39,6 +39,13 @@ export function summaryRows(d: Dash, fmt: (iso: string | null) => string): (stri
   return d.indicators.map((i) => [i.label, indValue(i), i.state === "no_data" || i.state === "not_measured" ? "—" : i.num, i.den ?? "—", i.denominator_def ?? tr("ws19.dash_model.15"), IND_STATE[i.state] || tr("ws19.dash_model.16"), i.definition, fmt(i.last_update)]);
 }
 export const ROW_HEADERS = lz(() => ([tr("ws19.dash_model.17"), tr("ws19.dash_model.18"), tr("ws19.dash_model.19"), tr("ws19.dash_model.12"), tr("ws19.dash_model.20")]));
+/** «+20 نقطة» — the measured point difference of a finished action, shown beside its effect status. */
+export function diffText(d: number): string { return tr("ws19.dash_model.24", { p: String(d > 0 ? "+" + d : d) }); }
+/** The status cell, shared by the on-screen table and the exported report so the two can never disagree. */
+export function statusCell(i: Pick<Indicator, "key">, r: IndRow, status: (s: string) => string): string {
+  return status(r.status) + (i.key === "impact" && typeof r.diff === "number" ? ` (${diffText(r.diff)})` : "");
+}
 export function detailRows(i: Indicator, status: (s: string) => string): (string | number)[][] {
-  return i.rows.map((r) => [r.title, r.school, r.date ?? "—", status(r.status), i.unit === "hours" ? tr("ws19.dash_model.21", { p: String(r.hours ?? 0) }) : r.hit ? tr("ws19.dash_model.22") : tr("ws19.dash_model.23")]);
+  return i.rows.map((r) => [r.title, r.school, r.date ?? "—", statusCell(i, r, status),
+    i.unit === "hours" ? tr("ws19.dash_model.21", { p: String(r.hours ?? 0) }) : r.hit ? tr("ws19.dash_model.22") : tr("ws19.dash_model.23")]);
 }
