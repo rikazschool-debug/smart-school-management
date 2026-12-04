@@ -2,9 +2,9 @@ import { tr } from "@/i18n";
 import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 // Educational supervision (sv_*) — shared client model. missingFields mirrors private._sv_missing on the server.
-export type FieldType = "text" | "textarea" | "date" | "datetime" | "number" | "select" | "goals" | "actions" | "recs" | "list" | "indicators";
-export type SvField = { key: string; label: string; type: FieldType; required?: boolean; options?: string[]; when?: { field: string; eq?: string; in?: string[] }; help?: string; example?: string; items?: { code: string; label: string; look_for?: string }[]; levels?: string[]; level_desc?: Record<string, string>; evidence?: "required" | "optional"; private?: boolean };
-export type SvSpec = { sections: { title: string; fields: SvField[] }[]; teacher?: boolean; ack?: boolean; embedded?: boolean; create?: string[]; approve?: string; autofill?: string[]; sv3_plan?: boolean; steps?: boolean; print?: { section_breaks?: boolean } };
+export type FieldType = "text" | "textarea" | "date" | "datetime" | "number" | "select" | "goals" | "actions" | "recs" | "list" | "indicators" | "checks" | "table" | "participation" | "signature";
+export type SvField = { key: string; label: string; type: FieldType; required?: boolean; options?: string[]; when?: { field: string; eq?: string; in?: string[] }; help?: string; example?: string; items?: { code: string; label: string; look_for?: string; group?: string; weight?: number }[]; notes?: boolean; total?: boolean; other?: boolean; other_label?: string; columns?: string[]; rows?: number; cols?: number; levels?: string[]; level_desc?: Record<string, string>; evidence?: "required" | "optional"; private?: boolean };
+export type SvSpec = { sections: { title: string; fields: SvField[] }[]; teacher?: boolean; ack?: boolean; embedded?: boolean; create?: string[]; approve?: string; autofill?: string[]; sv3_plan?: boolean; steps?: boolean; print?: { section_breaks?: boolean; layout?: string } };
 export type SvRef = { kind: "saudi" | "intl" | "internal"; issuer: string; title: string; version: string; url?: string; checked_on: string; use: string; limits: string };
 export type SvSource = { type: "official" | "internal"; issuer?: string; title?: string; version?: string; url?: string; checked_on?: string; limits?: string; note?: string; refs?: SvRef[] };
 export type SvForm = { id: string; org_id: string | null; school_id: string | null; school?: string | null; key: string; version: number; title: string; purpose: string; kind: string; source: SvSource; spec: SvSpec; roles: Record<string, string>; acceptance: string; outputs: string; status: "draft" | "review" | "published" | "archived"; rev: number; creator: string; publisher: string | null; published_at: string | null; return_reason: string | null; can_edit: boolean; can_publish: boolean; created_by: string | null; is_template?: boolean; usable?: boolean; can_adopt?: boolean; adopter?: string | null; adopted_at?: string | null; based_on?: string | null };
@@ -23,6 +23,13 @@ export const FORM_STATUS: Record<SvForm["status"], string> = lz(() => ({ draft: 
 export const DELEG_KIND: Record<SvDelegation["kind"], string> = lz(() => ({ assign: tr("ws19.model.12"), forms: tr("ws19.model.13"), approve: tr("ws19.model.14"), read: tr("ws19.model.15") }));
 export const ACTION_LABEL: Record<string, string> = lz(() => ({ create: tr("ws19.model.16"), save: tr("ws19.model.17"), update: tr("ws19.model.18"), submit: tr("ws19.model.19"), request_info: tr("ws19.model.20"), approve: tr("ws19.model.21"), reopen: tr("ws19.model.22"), ack: tr("ws19.model.23"), comment: tr("ws19.model.24"), handover: tr("ws19.model.25"), end: tr("ws19.model.26"), cancel: tr("ws19.model.27"), grant: tr("ws19.model.28"), revoke: tr("ws19.model.27"), draft: tr("ws19.model.29"), review: tr("ws19.model.30"), return: tr("ws19.model.31"), publish: tr("ws19.model.32"), archive: tr("ws19.model.33"), adopt: tr("ws19.model.34") }));
 export const NL = "nl", NA = "na";
+/** Weighted total of numeric levels (skips «لم يُلاحظ»/«لا ينطبق» and unrated items). Mirrors nothing on the server: display only. */
+export function indicatorTotal(f: SvField, v: unknown): { got: number; max: number; rated: number } {
+  const m = (v ?? {}) as Record<string, { level?: string }>; const top = Math.max(0, ...(f.levels ?? []).map(Number).filter((n) => Number.isFinite(n)));
+  let got = 0, max = 0, rated = 0;
+  for (const it of f.items ?? []) { const n = Number(m[it.code]?.level); if (!m[it.code]?.level || !Number.isFinite(n)) continue; const w = it.weight ?? 1; got += n * w; max += top * w; rated++; }
+  return { got: Math.round(got * 100) / 100, max: Math.round(max * 100) / 100, rated };
+}
 
 const blank = (v: unknown) => v === null || v === undefined || (typeof v === "string" ? v.trim() === "" : typeof v === "object" ? false : String(v).trim() === "");
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : v === null || v === undefined ? "" : String(v));
@@ -45,7 +52,11 @@ export function missingFields(spec: SvSpec, data: Record<string, unknown>): stri
       for (const it of f.items ?? []) { const e = m[it.code];
         if (!e || (!s(e.level) && e.state !== NL && e.state !== NA)) out.push(`${f.label}: ${it.label}`);
         else if (e.state === NA && !s(e.reason)) out.push(tr("ws19.model.39", { label: String(f.label), label2: String(it.label) })); }
-    } else if (blank(v)) out.push(f.label);
+    } else if (f.type === "checks") { const c = (v ?? {}) as { picked?: unknown[]; other?: string }; if (!(Array.isArray(c.picked) && c.picked.length) && !s(c.other)) out.push(f.label); }
+    else if (f.type === "table") { if (!arr?.some((r) => Object.values(r).some((x) => s(x) !== ""))) out.push(f.label); }
+    else if (f.type === "participation") { const c = (v ?? {}) as { cells?: unknown[] }; if (!(Array.isArray(c.cells) && c.cells.some((n) => Number(n) > 0))) out.push(f.label); }
+    else if (f.type === "signature") { if (!s((v as { name?: string } | undefined)?.name)) out.push(f.label); }
+    else if (blank(v)) out.push(f.label);
   }
   // linked observation per indicator item (server: tail of private._sv_missing) — independent of «required»
   for (const sec of spec.sections ?? []) for (const f of sec.fields ?? []) {

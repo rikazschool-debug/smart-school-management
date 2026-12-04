@@ -1,9 +1,9 @@
 // A4 Arabic print of a supervision record or a blank form version. The same HTML feeds the on-screen preview (iframe)
 // and the print / «Save as PDF» dialog, so preview, PDF and print always match. No signatures are generated.
 import { brandHeaderHtml, getExportBrand } from "@/lib/export-brand";
-import { NA, NL, riyadhText, shown, type SvField, type SvSpec } from "./model";
+import { indicatorTotal, NA, NL, riyadhText, shown, type SvField, type SvSpec } from "./model";
 import { printable, recordNo } from "./forms-model";
-import { tr, isRtlLang, getLang } from "@/i18n";
+import { tr, tl, isRtlLang, getLang } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -15,6 +15,7 @@ const COLS: Record<string, [string, string][]> = lz(() => ({
   recs: [["text", tr("ws19.form_print.9")], ["follow_due", tr("ws19.form_print.10")]],
 }));
 function value(f: SvField, v: unknown, blank: boolean): string {
+  const extra = valueExtra(f, v, blank); if (extra !== null) return extra;
   if (blank) {
     if (f.type === "indicators") return tr("ws19.form_print.11", { p: String((f.items ?? []).map((i) => tr("ws19.form_print.26", { p: String(esc(i.label)), p2: String(i.look_for ? `<div class="hint">${esc(i.look_for)}</div>` : ""), p3: String(esc((f.levels ?? []).join(" / "))) })).join("")) });
     if (COLS[f.type]) return `<table><thead><tr>${COLS[f.type]!.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${[1, 2].map(() => `<tr>${COLS[f.type]!.map(() => "<td>&nbsp;</td>").join("")}</tr>`).join("")}</tbody></table>`;
@@ -25,11 +26,34 @@ function value(f: SvField, v: unknown, blank: boolean): string {
   if (f.type === "list") { const a = (Array.isArray(v) ? v : []).filter((x) => String(x).trim()); return a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : txt(""); }
   if (COLS[f.type]) { const rows = (Array.isArray(v) ? v : []) as Row[]; if (!rows.length) return txt("");
     return `<table><thead><tr><th style="width:5%">#</th>${COLS[f.type]!.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td>${COLS[f.type]!.map(([k]) => `<td>${esc(r[k] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`; }
-  if (f.type === "indicators") { const m = (v ?? {}) as Record<string, { level?: string; state?: string; reason?: string; evidence?: string }>;
-    return tr("ws19.form_print.12", { p: String((f.items ?? []).map((i) => { const e = m[i.code] ?? {};
-      const lvl = e.state === NL ? tr("ws19.form_print.27") : e.state === NA ? tr("ws19.form_print.28", { p: String(e.reason ?? "") }) : e.level || "—";
-      return `<tr><td>${esc(i.label)}</td><td><b>${esc(lvl)}</b>${e.level && f.level_desc?.[e.level] ? `<div class="hint">${esc(f.level_desc[e.level])}</div>` : ""}</td><td>${esc(e.evidence ?? "")}</td></tr>`; }).join("")) }); }
   return txt(v);
+}
+
+/** Card-style printing for numeric scales (levels as columns), checks, tables, the participation chart and signatures. */
+function valueExtra(f: SvField, v: unknown, blank: boolean): string | null {
+  if (f.type === "indicators") {
+    const m = (blank ? {} : (v ?? {})) as Record<string, { level?: string; state?: string; reason?: string; evidence?: string; note?: string }>;
+    const lv = f.levels ?? []; let last: string | undefined;
+    const rows = (f.items ?? []).map((i, ix) => { const e = m[i.code] ?? {}; const g = i.group && i.group !== last ? `<tr><td colspan="${lv.length + 3}" style="background:#f3f4f6;font-weight:700">${esc(i.group)}</td></tr>` : ""; last = i.group;
+      const st = e.state === NL ? tr("ws19.form_print.27") : e.state === NA ? tr("ws19.form_print.28", { p: String(e.reason ?? "") }) : "";
+      const note = [st, e.evidence, e.note].filter(Boolean).map(esc).join(" — ");
+      return `${g}<tr><td style="width:4%">${ix + 1}</td><td>${esc(i.label)}${f.total && (i.weight ?? 1) !== 1 ? ` <small>(${esc(tl("الوزن"))} ${i.weight})</small>` : ""}${i.look_for ? `<div class="hint">${esc(i.look_for)}</div>` : ""}</td>${lv.map((l) => `<td style="text-align:center;width:5%">${e.level === l ? "✓" : ""}</td>`).join("")}<td style="width:22%">${note}</td></tr>`; }).join("");
+    const t = f.total && !blank ? indicatorTotal(f, m) : null;
+    const foot = f.total ? `<tr><td colspan="2"><b>${esc(tl("الإجمالي"))}</b></td><td colspan="${lv.length + 1}"><b>${t ? `${t.got} / ${t.max}` : "&nbsp;"}</b></td></tr>` : "";
+    const legend = f.level_desc ? `<div class="hint">${lv.map((l) => `${esc(l)} ${esc(f.level_desc?.[l] ?? "")}`).join(" · ")}</div>` : "";
+    return `<table><thead><tr><th>${esc(tl("م"))}</th><th>${esc(tl("عناصر التقويم"))}</th>${lv.map((l) => `<th>${esc(l)}</th>`).join("")}<th>${esc(tl("ملاحظات"))}</th></tr></thead><tbody>${rows}${foot}</tbody></table>${legend}`;
+  }
+  if (f.type === "checks") { const c = (blank ? {} : (v ?? {})) as { picked?: string[]; other?: string }; const p = c.picked ?? [];
+    return `<div class="v">${(f.options ?? []).map((o) => `<span style="display:inline-block;margin-inline-end:14px">${p.includes(o) ? "☑" : "☐"} ${esc(o)}</span>`).join("")}${f.other ? `<div>${esc(f.other_label ?? tl("أخرى"))}: ${c.other ? esc(c.other) : "........................"}</div>` : ""}</div>`; }
+  if (f.type === "table") { const cols = f.columns ?? []; const rows = (blank ? [{}, {}] : Array.isArray(v) ? v : []) as Record<string, string>[];
+    return `<table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${(rows.length ? rows : [{}]).map((r) => `<tr>${cols.map((_, i) => `<td>${esc(r[`c${i}`] ?? "") || "&nbsp;"}</td>`).join("")}</tr>`).join("")}</tbody></table>`; }
+  if (f.type === "participation") { const R = f.rows ?? 5, C = f.cols ?? 6; const cells = ((blank ? {} : (v ?? {})) as { cells?: number[] }).cells ?? [];
+    const grid = Array.from({ length: R }, (_, r) => `<tr>${Array.from({ length: C }, (_, c) => { const n = Number(cells[r * C + c] ?? 0) || 0; return `<td style="height:28px;text-align:center;width:${Math.floor(100 / C)}%">${n ? "●".repeat(Math.min(n, 6)) + (n > 6 ? ` ${n}` : "") : ""}</td>`; }).join("")}</tr>`).join("");
+    const total = cells.reduce((a, b) => a + (Number(b) || 0), 0);
+    return `<div class="hint" style="text-align:center">${esc(tl("السبورة"))}</div><table>${grid}</table>${blank ? "" : `<div class="hint">${esc(tl("مجموع المشاركات"))}: ${total}</div>`}`; }
+  if (f.type === "signature") { const g = (blank ? {} : (v ?? {})) as { name?: string; date?: string };
+    return `<table><tr><td style="width:40%">${esc(tl("الاسم"))}: ${esc(g.name ?? "")}</td><td style="width:30%">${esc(tl("التوقيع"))}:</td><td>${esc(tl("التاريخ"))}: ${esc(g.date ?? "")}</td></tr></table>`; }
+  return null;
 }
 
 export type PrintMeta = { title: string; version: number; branch: string; recordId?: string; teacher?: string | null; author?: string; status?: string; period?: string; source: string;

@@ -19,7 +19,8 @@ async function teardown() {
   const uids: string[] = [];
   for (let page = 1; ; page++) { const { data } = await admin.auth.admin.listUsers({ page, perPage: 1000 }); const us = data?.users ?? []; us.filter((u) => u.email?.startsWith("svx-")).forEach((u) => uids.push(u.id)); if (us.length < 1000) break; }
   if (!uids.length) return console.log("nothing to clean");
-  const { data: os } = await admin.from("organizations").select("id").in("created_by", uids);
+  // only this script's own orgs: an svx- account may also own another suite's fixture org, which that suite cleans
+  const { data: os } = await admin.from("organizations").select("id").in("created_by", uids).or("name.like.مؤسسة إشراف %,name.like.مؤسسة أخرى %");
   const tr = new TestRun(admin, "supervision-e2e"); uids.forEach((u) => tr.addUser(u));
   for (const o of os ?? []) {
     const { data: ss } = await admin.from("schools").select("id").eq("org_id", o.id); (ss ?? []).forEach((x) => tr.addSchool(x.id));
@@ -53,6 +54,7 @@ async function main() {
     const year = await ins(S, "academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
     const term = await ins(S, "terms", { year_id: year.id, name: "الأول", start_date: "2026-08-20", end_date: "2027-01-10" });
     const stage = await ins(S, "stages", { name: "المتوسطة" }); const grade = await ins(S, "grades", { name: "ثاني", stage_id: stage.id });
+    must(await owner.c.rpc("school_year_grades_set", { _school: S, _year: year.id, _grades: [grade.id] }), "offered grades");
     const sec = await ins(S, "sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
     const dep = await ins(S, "departments", { name: "العلوم" }); const subj = await ins(S, "subjects", { name: "علوم", department_id: dep.id });
     const course = await ins(S, "courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id });
@@ -93,6 +95,24 @@ async function main() {
   const vb = tpl.find((f) => f.key === "support_visit");
   const prAdopt = await pr.c.rpc("sv_form_adopt", { _org: org, _template: vb.id }); check("principal cannot adopt a template", err(prAdopt, /مالك|مدير النظام/), prAdopt.error);
   for (const k of ["support_visit", "work_review", "program", "minutes", "pd_need", "teacher_ack"]) { const t = tpl.find((f) => f.key === k); const a = await owner.c.rpc("sv_form_adopt", { _org: org, _template: t.id }); check("owner adopts " + k, !a.error, a.error); }
+  // ---- 2c. visit card «بطاقة متابعة أداء المعلم»: 1–5 ratings, weights, new field types (Dec 4 2026) ----
+  const card = tpl.find((f) => f.key === "teacher_followup_card"); check("visit card template in library", !!card && card.is_template && !card.usable, card?.status);
+  check("owner adopts visit card", !(await owner.c.rpc("sv_form_adopt", { _org: org, _template: card.id })).error);
+  const cr = must(await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "teacher_followup_card", teacher_id: te1.id, data: { visit_date: "2026-12-06" } } }), "card rec") as string;
+  const cg = must(await sup.c.rpc("sv_rec_get", { _id: cr }), "card get") as any;
+  check("card record keeps its version snapshot", cg.form_snapshot.spec.sections.length === 7 && cg.form_snapshot.spec.sections[2].fields[0].items.length === 25, cg.form_snapshot?.spec?.sections?.length);
+  const cSub = await sup.c.rpc("sv_rec_act", { _id: cr, _rev: cg.rev, _action: "submit", _text: null }); check("incomplete card refused (purpose, chart-free, ratings)", err(cSub, /الغرض من الزيارة/), cSub.error);
+  const cardEv = Object.fromEntries(cg.form_snapshot.spec.sections[2].fields[0].items.map((i: any, n: number) => [i.code, n === 0 ? { state: "nl" } : { level: String((n % 5) + 1) }]));
+  const cardFull = { visit_day: "الأحد", visit_date: "2026-12-06", class_name: "2/1", period: "الثالثة", subject: "علوم", lesson_title: "الخلية", visit_purpose: { picked: ["متابعة وتقويم الأداء"] }, visit_mode: "حضوري", evaluation: cardEv, recs: [{ text: "تفعيل التقويم التكويني", follow_due: "2026-12-20" }], participation: { cells: [1, 0, 2] }, teacher_sign: { name: "معلم" } };
+  check("complete card saved", !(await sup.c.rpc("sv_rec_save", { _id: cr, _rev: cg.rev, _p: { data: cardFull } })).error);
+  const cSub2 = await sup.c.rpc("sv_rec_act", { _id: cr, _rev: cg.rev + 1, _action: "submit", _text: null }); check("complete card submitted", !cSub2.error, cSub2.error);
+  const wDraft = must(await owner.c.rpc("sv_form_draft", { _org: org, _from: card.id, _school: null }), "wdraft") as string;
+  const wd = (must(await owner.c.rpc("sv_form_list", { _org: org }), "wl") as any[]).find((f) => f.id === wDraft);
+  const ws = JSON.parse(JSON.stringify(wd.spec)); ws.sections[2].fields[0].items[0].weight = 3;
+  check("weighted item accepted in a draft", !(await owner.c.rpc("sv_form_save", { _id: wDraft, _rev: wd.rev, _p: { spec: ws } })).error);
+  ws.sections[2].fields[0].items[0].weight = -1; const wNeg = await owner.c.rpc("sv_form_save", { _id: wDraft, _rev: wd.rev + 1, _p: { spec: ws } }); check("negative weight refused", err(wNeg, /وزن/), wNeg.error);
+  ws.sections[2].fields[0].items[0].weight = 1; ws.sections[2].fields[0].levels = ["متمكن", "ناشئ"]; ws.sections[2].fields[0].level_desc = undefined;
+  const wTxt = await owner.c.rpc("sv_form_save", { _id: wDraft, _rev: wd.rev + 1, _p: { spec: ws } }); check("total with text levels refused", err(wTxt, /مستويات رقمية/), wTxt.error);
   const twice = await owner.c.rpc("sv_form_adopt", { _org: org, _template: vb.id }); check("adopting twice refused", err(twice, /إصدار معتمد/), twice.error);
   const ad = (must(await owner.c.rpc("sv_form_list", { _org: org }), "ad") as any[]).find((f) => f.key === "support_visit" && f.org_id === org);
   check("adopted copy is fixed, records adopter and date", ad.status === "published" && ad.version === vb.version + 1 && ad.adopter && ad.adopted_at && ad.based_on === vb.id, ad);
@@ -128,7 +148,7 @@ async function main() {
 
   // ---- 4. form versions ----
   const forms = must(await owner.c.rpc("sv_form_list", { _org: org }), "forms") as any[];
-  check("17 published base definitions", forms.filter((f) => f.status === "published" && !f.org_id).length === 17, forms.length);
+  check("18 published base definitions (17 + visit card)", forms.filter((f) => f.status === "published" && !f.org_id).length === 18, forms.length);
   const visitBase = forms.find((f) => f.key === "support_visit");
   const r1 = must(await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "support_visit", teacher_id: te1.id, data: { lesson: "الخلية" } } }), "visit") as string;
   const draft = must(await owner.c.rpc("sv_form_draft", { _org: org, _from: visitBase.id, _school: null }), "draft") as string;
@@ -179,7 +199,7 @@ async function main() {
   const supApprove = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "approve", _text: null }); check("author cannot approve own visit", err(supApprove, /لا يعتمد/), supApprove.error);
   // ---- 6. request info → resubmit → approve ----
   const ni0 = await pr.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "request_info", _text: "" }); check("request info needs a reason", err(ni0, /سبب/), ni0.error);
-  check("principal requests completion", !(await pr.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "request_info", _text: "��ضف شاهدًا للتوصية" })).error);
+  check("principal requests completion", !(await pr.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "request_info", _text: "أضف شاهدًا للتوصية" })).error);
   g = must(await sup.c.rpc("sv_rec_get", { _id: r1 }), "s") as any; check("returned with reason", g.status === "needs_info" && g.needs_reason === "أضف شاهدًا للتوصية", g.status);
   full.strengths = "تفاعل جيد"; check("supervisor completes", !(await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g.rev, _p: { data: full } })).error);
   check("resubmitted", !(await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev + 1, _action: "submit", _text: null })).error);

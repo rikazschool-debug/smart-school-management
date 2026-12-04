@@ -1,6 +1,6 @@
 // Forms library — pure helpers (filters, version comparison, fill progress). Tested in src/test/supervision-forms.test.ts.
 import { missingFields, shown, type SvField, type SvForm, type SvSpec } from "./model";
-import { tr } from "@/i18n";
+import { tr, tl } from "@/i18n";
 import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 
@@ -50,7 +50,7 @@ export const canUse = (f: SvForm) => !!f.org_id && f.status === "published" && !
 // ---- version comparison -------------------------------------------------
 export type Change = { kind: "added" | "removed" | "changed"; where: string; detail: string };
 const flat = (s: SvSpec) => { const m = new Map<string, { f: SvField; sec: string }>(); for (const sec of s.sections ?? []) for (const f of sec.fields ?? []) m.set(f.key, { f, sec: sec.title }); return m; };
-const TYPE: Record<string, string> = lz(() => ({ text: tr("ws19.forms_model.26"), textarea: tr("ws19.forms_model.27"), date: tr("ws19.forms_model.28"), datetime: tr("ws19.forms_model.29"), number: tr("ws19.forms_model.30"), select: tr("ws19.forms_model.31"), goals: tr("ws19.forms_model.32"), actions: tr("ws19.forms_model.33"), recs: tr("ws19.forms_model.34"), list: tr("ws19.forms_model.35"), indicators: tr("ws19.forms_model.36") }));
+const TYPE: Record<string, string> = lz(() => ({ text: tr("ws19.forms_model.26"), textarea: tr("ws19.forms_model.27"), date: tr("ws19.forms_model.28"), datetime: tr("ws19.forms_model.29"), number: tr("ws19.forms_model.30"), select: tr("ws19.forms_model.31"), goals: tr("ws19.forms_model.32"), actions: tr("ws19.forms_model.33"), recs: tr("ws19.forms_model.34"), list: tr("ws19.forms_model.35"), indicators: tr("ws19.forms_model.36"), checks: tl("اختيارات متعددة"), table: tl("جدول"), participation: tl("مخطط مشاركات الطلاب"), signature: tl("توقيع") }));
 export const fieldType = (t: string) => TYPE[t] ?? t;
 const list = (a?: string[]) => (a ?? []).join(tr("ws19.forms_model.37")) || "—";
 const cond = (f: SvField) => (f.when ? `${f.when.field} = ${f.when.in ? f.when.in.join(tr("ws19.forms_model.38")) : f.when.eq}` : tr("ws19.forms_model.39"));

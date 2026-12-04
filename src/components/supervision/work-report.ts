@@ -1,7 +1,7 @@
-import type { SvRecordFull } from "./model";
-import { ACTION_LABEL, REC_STATUS, riyadhText } from "./model";
+import type { SvField, SvRecordFull } from "./model";
+import { ACTION_LABEL, REC_STATUS, indicatorTotal, riyadhText } from "./model";
 import { EXECUTION, PLAN_KIND, REC_STATE, VISIT_STATE, impactLine, type Plan, type VisitFull } from "./work-model";
-import { tr } from "@/i18n";
+import { tr, tl } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 const labels: Record<string, string> = lz(() => ({ goal: tr("ws19.work_report.1"), indicator: tr("ws19.work_report.2"), baseline: tr("ws19.work_report.3"), target: tr("ws19.work_report.4"), owner: tr("ws19.work_report.5"), due: tr("ws19.work_report.6"), action: tr("ws19.work_report.7"), evidence: tr("ws19.work_report.8"), text: tr("ws19.work_report.9"), follow_due: tr("ws19.work_report.10") }));
 const events: Record<string, string> = lz(() => ({ ...ACTION_LABEL, schedule: tr("ws19.work_report.11"), reschedule: tr("ws19.work_report.12"), execute: tr("ws19.work_report.13"), recommendation: tr("ws19.work_report.14"), recommendation_state: tr("ws19.work_report.15"), attachment: tr("ws19.work_report.16"), followup: tr("ws19.work_report.17"), reflection: tr("ws19.work_report.18") }));
@@ -41,11 +41,23 @@ export function fullVisitReport(v: VisitFull, record: SvRecordFull | null, sessi
           const entry = (value as Record<string, { state?: string; level?: string; reason?: string }>)[item.code];
           report.rows.push([tr("ws19.work_report.52"), item.label, entry?.state === "nl" ? tr("ws19.work_report.53") : entry?.state === "na" ? tr("ws19.work_report.54", { p: String(entry.reason ?? "") }) : entry?.level ?? "—"]);
         }
-      } else if (Array.isArray(value)) for (const [i, row] of value.entries()) report.rows.push([tr("ws19.work_report.52"), `${field.label} ${i+1}`, row && typeof row === "object" ? Object.entries(row).map(([k,v]) => `${labels[k] ?? k}: ${String(v ?? "")}`).join(" · ") : String(row)]);
+        if (field.total) { const t = indicatorTotal(field, value); report.rows.push([tr("ws19.work_report.52"), `${field.label} — ${tl("الإجمالي")}`, `${t.got} / ${t.max}`]); }
+      } else if (field.type === "checks" || field.type === "participation" || field.type === "signature") report.rows.push([tr("ws19.work_report.52"), field.label, plainValue(field, value)]);
+      else if (field.type === "table" && Array.isArray(value)) for (const [i, row] of value.entries()) report.rows.push([tr("ws19.work_report.52"), `${field.label} ${i+1}`, (field.columns ?? []).map((c, ci) => `${c}: ${String((row as Record<string, string>)?.[`c${ci}`] ?? "")}`).join(" · ")]);
+      else if (Array.isArray(value)) for (const [i, row] of value.entries()) report.rows.push([tr("ws19.work_report.52"), `${field.label} ${i+1}`, row && typeof row === "object" ? Object.entries(row).map(([k,v]) => `${labels[k] ?? k}: ${String(v ?? "")}`).join(" · ") : String(row)]);
       else report.rows.push([tr("ws19.work_report.52"), field.label, field.type === "datetime" ? riyadhText(typeof value === "string" ? value : null) : String(value ?? "—")]);
     }
     if (record.teacher_comment) report.rows.push([tr("ws19.work_report.31"), tr("ws19.work_report.55"), record.teacher_comment]);
   }
   for (const s of sessions) report.rows.push([tr("ws19.work_report.17"), `${s.held_on} · ${s.author}`, `${s.notes} · ${impactLine(s.impact, s.evidence)}`]);
   return report;
+}
+
+/** One-line text for checks / participation chart / typed signature values (reports and exports). */
+export function plainValue(f: SvField, v: unknown): string {
+  if (!v || typeof v !== "object") return "—";
+  if (f.type === "checks") { const c = v as { picked?: string[]; other?: string }; const p = [...(c.picked ?? []), ...(c.other ? [`${f.other_label ?? tl("أخرى")}: ${c.other}`] : [])]; return p.join(" · ") || "—"; }
+  if (f.type === "participation") { const cells = ((v as { cells?: number[] }).cells ?? []).map((n) => Number(n) || 0); const total = cells.reduce((a, b) => a + b, 0); return `${tl("مجموع المشاركات")}: ${total} · ${tl("طلاب شاركوا")}: ${cells.filter((n) => n > 0).length} / ${(f.rows ?? 5) * (f.cols ?? 6)}`; }
+  if (f.type === "signature") { const g = v as { name?: string; date?: string }; return g.name ? `${g.name}${g.date ? ` — ${g.date}` : ""}` : "—"; }
+  return "—";
 }

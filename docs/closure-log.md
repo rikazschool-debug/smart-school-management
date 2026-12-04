@@ -1577,3 +1577,8 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - نموذج إضافة العهدة يستخدم عرض الصفحة وعمودين على الشاشة العريضة، وحُفظت عهدة فعلية منه. أُزيل إنشاء العهدة من نموذج الطلبات العام، وأصبحت التعزيز/التسوية/التعديل/النقل داخل صفحة العهدة دون تغيير المسار.
 - إضافة العهد: مدير النظام أو المحاسب/منفذ الصرف المخوّل فقط عبر `_pc_custody_creator`؛ مسؤول المشتريات ممنوع من الإضافة ويستمر في المشتريات والتسوية. لا صلاحية صرف أو اعتماد جديدة للمحاسب.
 - التحقق: متصفح 8/8 للنموذج والمكان والتسوية والصلاحيات؛ pc4-roles-journey 12/12 حتى صرف 1000 وتعزيز 500 ومشتريات 1200 واسترداد 300 وإغلاق صفر وترحيل منفصل؛ pc-e2e 32/32 وpc3-e2e 14/14. حُذفت كل بيانات الاختبار ولا نشر ولا رسائل حقيقية.
+
+## 2026-12-04 — Supervision builder ratings/weights + visit card (test DB only)
+- _sv_spec_ok: numeric levels, item weight/group, notes, total (numeric levels only); types checks/table/participation/signature. _sv_missing_stage2 covers the new types (empty «checks» null-safety fixed).
+- Base template teacher_followup_card v1 (published, view-only until adopted). scripts/supervision-e2e.ts 100/100 (adds 9 card/weight checks; fixture now allocates the offered grade; fixed a corrupted Arabic literal; teardown limited to its own orgs). src/test/supervision-card.test.ts 2/2.
+- Not verified in a browser; weekly report and remedial-plan link not built yet.

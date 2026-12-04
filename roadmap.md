@@ -1,3 +1,12 @@
+# Dec 4 — supervision stages 1–3 (test only; prompt «نفّذ الآن المراحل ١–٣»)
+- [x] User decision: 1–5 ratings and item weights allowed in supervision forms (replaces the old no-scores rule)
+- [x] Builder: new field types (multiple choice + «أخرى», table, participation chart, typed signature), item domain/weight, per-item notes, weighted total; server validation + required rules; e2e 100/100, unit 21/21
+- [x] «بطاقة متابعة أداء المعلم» in the library from reference pages 1–2 (25 items in 9 domains, 1–5 scale, methods, results, recs, chart, signatures), source-organisation data removed; owner adopts → supervisor record → submit (server tested)
+- [ ] Weekly supervisor report from saved visits (school, supervisor, period, visits, recs + follow-up status, supervisor comment, branded print/export)
+- [ ] Recommendation → link to existing «الخطط العلاجية» (student/teacher plans) or close a simple recommendation directly
+- [ ] Role-based form settings (who fills/reviews/approves, which schools use it) in the builder UI
+- [ ] Browser journeys with separate accounts, two test schools with different names/logos, exported PDF visual comparison and mapping screenshots — needs a working signed-in browser session (blocked in the last audit)
+
 # Dec 2 — procurement forms, previous-balance details, per-child fees (test only)
 - [x] Procurement forms regrouped (custody, top-up, purchases sheet, custody invoice, supplier, payment request, custody requests) — browser 14/14 desktop + 390px (supplier saved, custody saved+approved, top-up executed, custody edit saved)
 - [x] Previous-balance side panel from the accounting card and the student row (sf_previous_detail) — sum equals the clicked amount
