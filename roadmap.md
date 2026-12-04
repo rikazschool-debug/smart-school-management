@@ -250,3 +250,8 @@
 - [ ] Build weighted professional-evaluation template from reference pages 8–13 and verify a known score.
 - [ ] Complete/test PD-to-impact, school-improvement evidence/result, Nafes, Tahsili, Mawhiba and resource/section links without duplicating existing modules.
 - [ ] Deliver four-role/two-school browser and mobile evidence, reference-mapping table and factual pass/fail/unavailable report; no publish or external sending.
+
+## 2026-12-04五项 إشراف (مغلقة)
+- [x] جدولة زيارة تبادلية من الشاشة + بطاقة صفحتان + تقرير أسبوعي بمدرسة/مجمّع + تقييم مهني 80/100 — أدلة: supervision-closure-2026-12-04
+- [ ] حفظ مسودة التقييم المهني من الشاشة (زر الحفظ بقي غير مفعّل بعد تعديل ملاحظات)
+- [ ] بقية الخطة: بقية النماذج والأدوار، التطوير والتحسين، نافس/تحصيلي/موهبة

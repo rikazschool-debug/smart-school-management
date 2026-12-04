@@ -1593,3 +1593,17 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Optional support toggle tested on mobile: empty hidden, values survive toggling, saved values reopen. Empty support omitted from printed HTML by shared rule; actual teacher PDF visual comparison NOT tested.
 - All synthetic journey data removed. No publish, external email/message or production change.
 - Still open: old-template UI migration, complete library creation/customization, remedial current-state/measurement cross-links, visual PDF comparisons, peer/professional forms, PD/improvement and Nafes/Tahsili/Mawhiba journeys. No claim of complete plan closure.
+
+## 2026-12-04 — إغلاق五项 الإشراف: جدولة من الشاشة، طباعة البطاقة صفحتين، التقرير الأسبوعي بمدرسة/مجمّع، والتقييم المهني 80/100 (اختبار فقط)
+- الشاشات: `src/components/supervision/work-visit.tsx` (الجدولة), `work.tsx` + `work-weekly.tsx`
+  (التقرير الأسبوعي: مبدّل مدرسة، عدّادات تتبع الاختيار، سطر لكل مدرسة), `form-print.ts` +
+  `src/i18n/ws19.ts` (ملف طباعة «بطاقة»: صفحتان، فاصل قبل التوصيات، حقول قصيرة بعمودين).
+- قاعدة الاختبار: `sv3_weekly_report` صار يعيد `school_id` لكل زيارة (إضافة فقط، بلا تغيير الشرط
+  الخادمي `_sv3_visit_work`) حتى تتطابق التصفية والتصدير مع نفس النطاق.
+- الرحلة: `scripts/sv-close-journey.py` — 6/6: زيارة تبادلية من الشاشة (زائر≠مُزار، اليوم يطابق
+  التاريخ)، بطاقة طباعة صفحتان، تقرير مجمّع 14 زيارة/2 توصيات، مدرسة واحدة 13 من 14،
+  والتقييم المهني «الإجمالي 80 / 100 (18 بندًا مقيّمًا)».
+- بطاقتا مدرستين: صفحتان لكل منهما مع ترويسة باسم مدرستها. غير مختبَر: حفظ مسودة التقييم
+  المهني من الشاشة (بقي زر الحفظ غير مفعّل بعد تعديل خانة ملاحظات).
+- الأدلة: `supervision-closure-2026-12-04/` في الملفات (8 لقطات، 6 PDF، `results.md`).
+- أُزيلت بيانات الاختبار全部 بـ `scripts/sv-rec-e2e.ts --teardown`. لا نشر، لا إرسال خارجي.

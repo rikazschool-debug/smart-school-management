@@ -67,15 +67,23 @@ export type PrintMeta = { title: string; version: number; branch: string; record
 
 export function formPrintHtml(spec0: SvSpec, data: Record<string, unknown>, m: PrintMeta): string {
   const spec = printable(spec0, !!m.teacherCopy); const brand = getExportBrand();
+  // Card profile (بطاقة متابعة أداء المعلم): the reference is two pages — page 1 carries the identification
+  // rows and the observation tables, page 2 starts at the results/recommendations section and carries the
+  // participation chart and the signatures. The break is therefore placed before the section that holds the
+  // recommendations, and short fields sit two per row so page 1 holds the whole observation block.
+  const card = spec.print?.layout === "card";
+  const recsIdx = card ? spec.sections.findIndex((s) => s.fields.some((f) => f.type === "recs")) : -1;
+  const short = (f: SvField) => ["text", "select", "date", "number", "datetime"].includes(f.type);
   const side = [m.recordId ? tr("ws19.form_print.13", { p: String(recordNo(m.recordId)) }) : tr("ws19.form_print.14"), tr("ws19.form_print.15", { version: String(m.version) }), m.period ? tr("ws19.form_print.16", { p: String(esc(m.period)) }) : ""].filter(Boolean).join("<br>");
   const facts: [string, string | null | undefined][] = [[tr("ws19.form_print.17"), m.branch], [tr("ws19.form_print.18"), m.teacher], [tr("ws19.form_print.19"), m.author], [tr("ws19.form_print.20"), m.status]];
   const secs = spec.sections.map((sec, i) => {
     if (!m.blank && isSupportSection(sec) && !supportHasData(sec, data, !!m.teacherCopy)) return "";
     const fields = sec.fields.filter((f) => m.blank || shown(f, data));
-    return `<section class="sec${spec.print?.section_breaks && i > 0 ? " brk" : ""}"><h2>${i + 1}. ${esc(sec.title)}</h2>${fields.map((f) => `<div class="f"><div class="l">${esc(f.label)}${f.required ? " *" : ""}${m.blank && f.when ? tr("ws19.form_print.21", { p: String(esc(f.when.in ? f.when.in.join(tr("ws19.form_print.29")) : f.when.eq)) }) : ""}${m.blank && f.private ? tr("ws19.form_print.22") : ""}</div>${value(f, data[f.key], !!m.blank)}</div>`).join("")}</section>`;
+    const body = fields.map((f) => `<div class="f${card && !short(f) ? " full" : ""}"><div class="l">${esc(f.label)}${f.required ? " *" : ""}${m.blank && f.when ? tr("ws19.form_print.21", { p: String(esc(f.when.in ? f.when.in.join(tr("ws19.form_print.29")) : f.when.eq)) }) : ""}${m.blank && f.private ? tr("ws19.form_print.22") : ""}</div>${value(f, data[f.key], !!m.blank)}</div>`).join("");
+    return `<section class="sec${(spec.print?.section_breaks && i > 0) || i === recsIdx ? " brk" : ""}"><h2>${i + 1}. ${esc(sec.title)}</h2><div class="grid">${body}</div></section>`;
   }).join("");
   const acts = (m.actions ?? []).length ? tr("ws19.form_print.23", { p: String(m.actions!.map((a) => `<tr><td>${esc(a.label)}</td><td>${esc(a.who)}</td><td>${esc(a.at)}</td></tr>`).join("")) }) : "";
-  return tr("ws19.form_print.24", { p: String(esc(m.title)), p2: String(brandHeaderHtml({ fallbackName: brand.name || m.branch, side })), p3: String(esc(m.title)), p4: String(m.teacherCopy ? tr("ws19.form_print.30") : ""), p5: String(facts.filter(([, v]) => v).map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")), secs: String(secs), acts: String(acts), dir: isRtlLang() ? "rtl" : "ltr", lang: getLang(), p6: String(esc(m.source)) });
+  return tr("ws19.form_print.24", { p: String(esc(m.title)), p2: String(brandHeaderHtml({ fallbackName: brand.name || m.branch, side })), p3: String(esc(m.title)), p4: String(m.teacherCopy ? tr("ws19.form_print.30") : ""), p5: String(facts.filter(([, v]) => v).map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")), secs: String(card ? `<div class="card">${secs}</div>` : secs), acts: String(acts), dir: isRtlLang() ? "rtl" : "ltr", lang: getLang(), p6: String(esc(m.source)) });
 }
 
 /** Print the exact HTML shown in the preview frame (the user may choose «Save as PDF»). */
