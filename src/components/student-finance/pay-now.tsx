@@ -9,8 +9,13 @@ import { selectCls } from "@/components/ui/native-select";
 import { startGuardianPayment, verifyGuardianPayment } from "@/lib/payment-gateway.functions";
 import { SF_KEY, type Obligation } from "@/lib/student-finance/labels";
 import { money } from "./sf-i18n";
+import { isConnectionTestClient } from "@/lib/connection-test-policy";
 
 export function PayNow({studentId,obligations}:{studentId:string;obligations:Obligation[]}) {
+  return isConnectionTestClient() ? <TestPayNow studentId={studentId} obligations={obligations} /> : null;
+}
+
+function TestPayNow({studentId,obligations}:{studentId:string;obligations:Obligation[]}) {
   const available=obligations.filter(o=>o.status==="pending"&&Number(o.balance.remaining)>0);
   const [obligation,setObligation]=useState(available[0]?.id??""),[amount,setAmount]=useState(""),[request,setRequest]=useState(""),[busy,setBusy]=useState(false),[result,setResult]=useState("");
   const start=useServerFn(startGuardianPayment),verify=useServerFn(verifyGuardianPayment),qc=useQueryClient();

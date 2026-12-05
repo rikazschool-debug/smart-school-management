@@ -20,6 +20,7 @@ import { WebhooksTab } from "./panels";
 import { Badge, Json, act, fmt, rpc, SecretDialog, useCatalog, useDirectory, type Row } from "./shared";
 import { connectionResources, connectionScope, type ConnectionPurpose } from "./connection-model";
 import { PaymentGatewaySetup } from "./payment-gateway";
+import { isConnectionTestClient } from "@/lib/connection-test-policy";
 
 const PROVIDERS: { key: ServiceKey; name: string; section: string; operation: string; methods: { key: string; name: string }[] }[] = [
   { key: "maqsam", name: "مقسم", section: "الاتصالات", operation: "مزامنة المكالمات", methods: [{ key: "api", name: "واجهة API" }] },
@@ -95,7 +96,7 @@ function CustomConnection({ orgId }: { orgId: string }) {
   const [schools, setSchools] = useState<string[]>([]), [fields, setFields] = useState<string[]>([]);
   const [busy, setBusy] = useState(false), [secret, setSecret] = useState<string | null>(null);
   const [execute, setExecute] = useState(false), [saved, setSaved] = useState(false);
-  const testBackend = import.meta.env["VITE_SUPABASE_PROJECT_ID"] === "czoaudsfbinpkwqsmhrd";
+  const testBackend = isConnectionTestClient();
   const disabled = new Set<string>(((directory.data?.["resources"] ?? []) as Row[]).filter((r) => r["enabled"] === false || r["section_on"] === false).map((r) => String(r["key"])));
   const resources = connectionResources(cat.data ?? [], purpose, disabled);
   const selected = resources.find((r) => r.key === resource);
@@ -191,7 +192,7 @@ function ConnectionActivity({ orgId, connection, testable = false }: { orgId: st
       <Badge>اختبار بيانات دون إرسال خارجي أو كتابة فعلية</Badge>
       {connection["direction"] === "in" && <Textarea aria-label="بيانات الاختبار" dir="ltr" rows={6} value={body} onChange={(e) => { setBody(e.target.value); setIdem(crypto.randomUUID()); }} />}
       <Button size="sm" disabled={busy || !resource} onClick={() => void run()}>اختبار البيانات التجريبية</Button>
-      {import.meta.env["VITE_SUPABASE_PROJECT_ID"] === "czoaudsfbinpkwqsmhrd" && connection["env"] === "live" && resource === "admissions" && <Button size="sm" disabled={busy} onClick={() => void execute()}>تنفيذ طلب قبول على بيانات الاختبار</Button>}
+      {isConnectionTestClient() && connection["env"] === "live" && resource === "admissions" && <Button size="sm" disabled={busy} onClick={() => void execute()}>تنفيذ طلب قبول على بيانات الاختبار</Button>}
       {result && <Json v={result} />}
       <ul className="space-y-1">{logs.data?.map((l) => <li key={l["id"]} className="border-t py-2">{fmt(l["at"])} · {l["resource"]} · HTTP {l["status"]} · {l["code"] ?? l["outcome"]}</li>)}</ul>
     </>}

@@ -1,15 +1,26 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { connectionResources, connectionScope, READY_PROVIDERS } from "@/components/integrations/connection-model";
 import type { CatRes } from "@/components/integrations/shared";
-import { isConnectionTestBackend } from "@/lib/connection-test-policy";
+import { isConnectionTestBackend, isConnectionTestClient } from "@/lib/connection-test-policy";
+afterEach(() => vi.unstubAllEnvs());
 const catalog: CatRes[] = [
   { key: "students", label: "Students", group: "School", ops: { read: true }, fields: [{ k: "id", l: "ID" }], events: ["student.created"] },
   { key: "admissions", label: "Admissions", group: "School", ops: { read: true, create: true }, fields: [{ k: "student_name", l: "Name", c: true, r: true }, { k: "status", l: "Status" }] },
 ];
 describe("new connection capabilities", () => {
+  it.each(["https://czoaudsfbinpkwqsmhrd.supabase.co", "https://czoaudsfbinpkwqsmhrd.supabase.co/"])("retains test tools for the configured preview backend %s", url => {
+    vi.stubEnv("VITE_SUPABASE_URL", url);
+    expect(isConnectionTestClient()).toBe(true);
+    vi.stubEnv("VITE_SUPABASE_URL", "https://api.kalmalki.com");
+    vi.stubEnv("VITE_SUPABASE_PROJECT_ID", "czoaudsfbinpkwqsmhrd");
+    expect(isConnectionTestClient()).toBe(false);
+  });
   it("actual acceptance execution refuses every backend except the authorized test project", () => {
     expect(isConnectionTestBackend("https://czoaudsfbinpkwqsmhrd.supabase.co")).toBe(true);
     expect(isConnectionTestBackend("https://production.supabase.co")).toBe(false);
+    expect(isConnectionTestBackend("https://api.kalmalki.com")).toBe(false);
+    expect(isConnectionTestBackend("http://czoaudsfbinpkwqsmhrd.supabase.co")).toBe(false);
+    expect(isConnectionTestBackend("https://czoaudsfbinpkwqsmhrd.supabase.co.evil.example")).toBe(false);
     expect(isConnectionTestBackend(undefined)).toBe(false);
   });
   it("offers only the three actually supported ready providers, no payment gateway", () => expect([...READY_PROVIDERS]).toEqual(["maqsam", "wati", "fingerprint"]));

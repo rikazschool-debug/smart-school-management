@@ -1,11 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { allowedGatewayUrl, createPaymentBody, fieldValue, gatewaySchema, setField, verifiedPayment, type GatewayConfig } from "./payment-gateway";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { isConnectionTestBackend } from "./connection-test-policy";
 
 type Row = Record<string, unknown>;
 export function testEnvironment() {
-  let hostname="";try{hostname=new URL(process.env["SUPABASE_URL"]??"").hostname;}catch{/* Reject missing configuration. */}
-  if (hostname!=="czoaudsfbinpkwqsmhrd.supabase.co") throw new Error("بوابة الدفع متاحة على بيئة الاختبار فقط");
+  if (!isConnectionTestBackend(process.env["SUPABASE_URL"])) throw new Error("بوابة الدفع متاحة على بيئة الاختبار فقط");
 }
 async function aesKey() {
   const secret = process.env["PAYMENT_GATEWAY_CRED_KEY"]; if (!secret) throw new Error("حفظ أسرار البوابة غير مهيّأ");
