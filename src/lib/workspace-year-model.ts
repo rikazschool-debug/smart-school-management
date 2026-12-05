@@ -7,4 +7,4 @@ export function resolveWorkspaceYear(years: WorkspaceYear[], selected?: string):
 }
 
 export const YEAR_TABLES = new Set(["sections", "courses", "enrollments", "homework", "timetables", "teacher_loads", "terms", "grade_plans", "grade_periods", "conversations", "section_rooms"]);
-export const YEAR_PAGES = new Set(["school-home", "students", "academic", "courses", "classrooms", "schedule", "attendance", "homework", "tests", "grades", "results", "finance", "reports"]);
+export const YEAR_PAGES = new Set(["school-home", "students", "academic", "courses", "classrooms", "schedule", "attendance", "homework", "tests", "grades", "results", "finance", "reports", "uniform"]);

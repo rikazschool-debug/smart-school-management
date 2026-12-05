@@ -21257,6 +21257,154 @@ export type Database = {
           },
         ]
       }
+      school_uniform_grades: {
+        Row: {
+          grade_id: string
+          uniform_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          grade_id: string
+          uniform_id: string
+        }
+        Update: {
+          grade_id?: string
+          uniform_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_uniform_grades_grade_id_fkey"
+            columns: ["grade_id"]
+            isOneToOne: false
+            referencedRelation: "grades"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_uniform_grades_uniform_id_fkey"
+            columns: ["uniform_id"]
+            isOneToOne: false
+            referencedRelation: "school_uniforms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      school_uniform_images: {
+        Row: {
+          created_at: string
+          file_id: string
+          id: string
+          is_primary: boolean
+          position: number
+          uniform_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          file_id: string
+          id?: string
+          is_primary?: boolean
+          position?: number
+          uniform_id: string
+        }
+        Update: {
+          created_at?: string
+          file_id?: string
+          id?: string
+          is_primary?: boolean
+          position?: number
+          uniform_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_uniform_images_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: true
+            referencedRelation: "files"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_uniform_images_uniform_id_fkey"
+            columns: ["uniform_id"]
+            isOneToOne: false
+            referencedRelation: "school_uniforms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      school_uniforms: {
+        Row: {
+          created_at: string
+          created_by: string
+          description: string | null
+          id: string
+          map_url: string | null
+          name: string
+          rev: number
+          school_id: string
+          stage_id: string
+          status: string
+          supplier_address: string | null
+          supplier_name: string | null
+          updated_at: string
+          year_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          id?: string
+          map_url?: string | null
+          name: string
+          rev?: number
+          school_id: string
+          stage_id: string
+          status?: string
+          supplier_address?: string | null
+          supplier_name?: string | null
+          updated_at?: string
+          year_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          id?: string
+          map_url?: string | null
+          name?: string
+          rev?: number
+          school_id?: string
+          stage_id?: string
+          status?: string
+          supplier_address?: string | null
+          supplier_name?: string | null
+          updated_at?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_uniforms_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_uniforms_stage_id_fkey"
+            columns: ["stage_id"]
+            isOneToOne: false
+            referencedRelation: "stages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_uniforms_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       school_year_grades: {
         Row: {
           created_at: string
@@ -39155,6 +39303,35 @@ export type Database = {
           message: string
           slot_id: string
         }[]
+      }
+      uniform_admin_list: {
+        Args: { _school: string; _year: string }
+        Returns: Json
+      }
+      uniform_family: { Args: { _student: string }; Returns: Json }
+      uniform_family_get: {
+        Args: { _student: string; _uniform: string }
+        Returns: Json
+      }
+      uniform_file_add: {
+        Args: { _mime: string; _name: string; _size: number; _uniform: string }
+        Returns: {
+          id: string
+          storage_path: string
+        }[]
+      }
+      uniform_file_delete: { Args: { _file: string }; Returns: undefined }
+      uniform_images_set: {
+        Args: { _order: string[]; _primary: string; _uniform: string }
+        Returns: undefined
+      }
+      uniform_save: {
+        Args: { _id: string; _p: Json; _rev: number }
+        Returns: string
+      }
+      uniform_status: {
+        Args: { _id: string; _rev: number; _status: string }
+        Returns: number
       }
       update_group_settings: {
         Args: {

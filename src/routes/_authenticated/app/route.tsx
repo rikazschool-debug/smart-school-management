@@ -13,7 +13,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ClipboardCheck, Award, Briefcase,
   Bell, MonitorPlay, BookOpen, LifeBuoy, Megaphone, UserCircle, DoorOpen, ScanLine, ClipboardList, MessagesSquare, Building2, CalendarDays, GraduationCap, Home, LogOut, Menu, Network, School, ShieldCheck, UserCog, Users, UsersRound,
-  ReceiptText, Wallet, Phone, Construction, KeyRound, LayoutDashboard, Wrench, Bus,
+  ReceiptText, Wallet, Phone, Construction, KeyRound, LayoutDashboard, Wrench, Bus, Shirt,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { endPresence, usePresenceBeat } from "@/lib/presence";
@@ -131,6 +131,8 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   hub_meetings: { to: "/app/hub", tab: "meetings", label: "الاجتماعات", icon: CalendarDays },
   hub_circulars: { to: "/app/hub", tab: "circulars", label: "التعاميم", icon: Megaphone },
   reports: { to: "/app/reports", label: "منشئ التقارير", icon: FileBarChart },
+  uniform: { to: "/app/uniform", label: "الزي المدرسي", icon: Shirt },
+  family_uniform: { to: "/app/family-uniform", label: "الزي المدرسي", icon: Shirt },
 };
 
 for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty(e, "label", { get: () => tl(raw), enumerable: true }); }

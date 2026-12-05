@@ -1,0 +1,2 @@
+alter table public.files drop constraint if exists files_source_type_check;
+alter table public.files add constraint files_source_type_check check (source_type = any (array['post','message','message_pending','circular','cleanup_due','homework','submission','feedback','pickup','admin','support','support_pending','pc','maint','hr','notice','org_doc','org_doc_pending','evt_item','evt_app','evt_pending','co_material','edu_evidence','gt_evidence','sv_evidence','sv5_resource','sf_transfer','school_uniform']));

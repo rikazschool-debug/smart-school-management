@@ -1,3 +1,8 @@
+# Dec 5 — school uniforms (test only)
+- [x] «شؤون الطلاب ← الزي المدرسي» for the principal/system manager: year/stage/multi-grade form validated on the server, supplier/address/HTTPS map, multiple private images with preview/reorder/primary, draft/edit/publish/hide; guardian entry matches each verified child's current enrollment only.
+- [x] Server `scripts/uniform-e2e.ts` 27/27; real internal transfer `scripts/uniform-transfer-e2e.ts` 6/6 (receiving school/year/grade after approval, old-school direct link refused); browser `scripts/uniform-journey.py` 7/7 (draft→reopen→publish, two images, desktop+390px, zoom/map, unselected grade, second school, hide). Map opened in a new tab; loaded 720px images verified. Fixture and storage objects removed; no publish or external sending.
+- [x] Evidence: `/mnt/documents/uniform-2026-12-05/` (menu, management form, loaded guardian mobile card, results). Model 3/3, RLS 96/96, family-access 16/16, family-readonly 30/30, typecheck/build OK.
+
 # Dec 5 — printing next to every export (test only)
 - [x] «طباعة» added to the selected-requests bar and to every procurement section that exports (custodies, custody statement, purchases, requests workspace, reports); an empty section says «لا بيانات للتصدير» instead of printing a header-only page.
 - [x] scripts/pc-print-sections-journey.py 5/5 + regressions: print-format 5/5, bulk 8/8, stages 6/6, pc3 17/17, pc-open 10/10, vitest 12/12. Fixture removed; no publish.

@@ -32,6 +32,8 @@ try {
   const y = must(await oc.from("academic_years").insert(await acadRow(oc, "academic_years", { school_id: S, name: "1448", start_date: "2026-08-01", end_date: "2027-06-30" })).select("id").single())!.id;
   const st = must(await oc.from("stages").insert(await acadRow(oc, "stages", { school_id: S, name: "ابتدائي" })).select("id").single())!.id;
   const gr = must(await oc.from("grades").insert(await acadRow(oc, "grades", { school_id: S, stage_id: st, name: "الخامس" })).select("id").single())!.id;
+  must(await oc.rpc("school_year_structure_add", { _school: S, _year: y, _kind: "stage", _name: "الابتدائية", _stage: null, _order: 0 }));
+  must(await oc.rpc("school_year_structure_add", { _school: S, _year: y, _kind: "grade", _name: "خامس", _stage: st, _order: 5 }));
   const sec = must(await oc.from("sections").insert(await acadRow(oc, "sections", { school_id: S, grade_id: gr, year_id: y, name: "أ" })).select("id").single())!.id;
   const kid = must(await admin.from("students").insert({ school_id: S, full_name: "ابن القراءة", national_id: "1100000091", csmart_no: "00091", status: "active", user_id: users.s1 }).select("id").single())!.id;
   const other = must(await admin.from("students").insert({ school_id: S, full_name: "طالب آخر", national_id: "1100000092", csmart_no: "00092", status: "active" }).select("id").single())!.id;

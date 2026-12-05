@@ -42,6 +42,7 @@ import { Route as AuthenticatedAppEvaluationRouteImport } from './routes/_authen
 import { Route as AuthenticatedAppEventsRouteImport } from './routes/_authenticated/app/events'
 import { Route as AuthenticatedAppFamilyFinanceRouteImport } from './routes/_authenticated/app/family-finance'
 import { Route as AuthenticatedAppFamilyRequestsRouteImport } from './routes/_authenticated/app/family-requests'
+import { Route as AuthenticatedAppFamilyUniformRouteImport } from './routes/_authenticated/app/family-uniform'
 import { Route as AuthenticatedAppFamilyVisitsRouteImport } from './routes/_authenticated/app/family-visits'
 import { Route as AuthenticatedAppFinanceRouteImport } from './routes/_authenticated/app/finance'
 import { Route as AuthenticatedAppGiftedCareRouteImport } from './routes/_authenticated/app/gifted-care'
@@ -84,6 +85,7 @@ import { Route as AuthenticatedAppTeachersRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAppTeamLeaveRouteImport } from './routes/_authenticated/app/team-leave'
 import { Route as AuthenticatedAppTestsRouteImport } from './routes/_authenticated/app/tests'
 import { Route as AuthenticatedAppTransportRouteImport } from './routes/_authenticated/app/transport'
+import { Route as AuthenticatedAppUniformRouteImport } from './routes/_authenticated/app/uniform'
 import { Route as AuthenticatedAppVisitsRouteImport } from './routes/_authenticated/app/visits'
 import { Route as JoinTrackCodeRouteImport } from './routes/join.track.$code'
 import { Route as AuthenticatedAppAdminIndexRouteImport } from './routes/_authenticated/app/admin.index'
@@ -318,6 +320,12 @@ const AuthenticatedAppFamilyRequestsRoute =
   AuthenticatedAppFamilyRequestsRouteImport.update({
     id: '/family-requests',
     path: '/family-requests',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppFamilyUniformRoute =
+  AuthenticatedAppFamilyUniformRouteImport.update({
+    id: '/family-uniform',
+    path: '/family-uniform',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
 const AuthenticatedAppFamilyVisitsRoute =
@@ -558,6 +566,11 @@ const AuthenticatedAppTransportRoute =
     path: '/transport',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppUniformRoute = AuthenticatedAppUniformRouteImport.update({
+  id: '/uniform',
+  path: '/uniform',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
 const AuthenticatedAppVisitsRoute = AuthenticatedAppVisitsRouteImport.update({
   id: '/visits',
   path: '/visits',
@@ -903,6 +916,7 @@ export interface FileRoutesByFullPath {
   '/app/events': typeof AuthenticatedAppEventsRoute
   '/app/family-finance': typeof AuthenticatedAppFamilyFinanceRoute
   '/app/family-requests': typeof AuthenticatedAppFamilyRequestsRoute
+  '/app/family-uniform': typeof AuthenticatedAppFamilyUniformRoute
   '/app/family-visits': typeof AuthenticatedAppFamilyVisitsRoute
   '/app/finance': typeof AuthenticatedAppFinanceRoute
   '/app/gifted-care': typeof AuthenticatedAppGiftedCareRoute
@@ -945,6 +959,7 @@ export interface FileRoutesByFullPath {
   '/app/team-leave': typeof AuthenticatedAppTeamLeaveRoute
   '/app/tests': typeof AuthenticatedAppTestsRoute
   '/app/transport': typeof AuthenticatedAppTransportRoute
+  '/app/uniform': typeof AuthenticatedAppUniformRoute
   '/app/visits': typeof AuthenticatedAppVisitsRoute
   '/join/track/$code': typeof JoinTrackCodeRoute
   '/app/': typeof AuthenticatedAppIndexRoute
@@ -1032,6 +1047,7 @@ export interface FileRoutesByTo {
   '/app/events': typeof AuthenticatedAppEventsRoute
   '/app/family-finance': typeof AuthenticatedAppFamilyFinanceRoute
   '/app/family-requests': typeof AuthenticatedAppFamilyRequestsRoute
+  '/app/family-uniform': typeof AuthenticatedAppFamilyUniformRoute
   '/app/family-visits': typeof AuthenticatedAppFamilyVisitsRoute
   '/app/finance': typeof AuthenticatedAppFinanceRoute
   '/app/gifted-care': typeof AuthenticatedAppGiftedCareRoute
@@ -1074,6 +1090,7 @@ export interface FileRoutesByTo {
   '/app/team-leave': typeof AuthenticatedAppTeamLeaveRoute
   '/app/tests': typeof AuthenticatedAppTestsRoute
   '/app/transport': typeof AuthenticatedAppTransportRoute
+  '/app/uniform': typeof AuthenticatedAppUniformRoute
   '/app/visits': typeof AuthenticatedAppVisitsRoute
   '/join/track/$code': typeof JoinTrackCodeRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -1164,6 +1181,7 @@ export interface FileRoutesById {
   '/_authenticated/app/events': typeof AuthenticatedAppEventsRoute
   '/_authenticated/app/family-finance': typeof AuthenticatedAppFamilyFinanceRoute
   '/_authenticated/app/family-requests': typeof AuthenticatedAppFamilyRequestsRoute
+  '/_authenticated/app/family-uniform': typeof AuthenticatedAppFamilyUniformRoute
   '/_authenticated/app/family-visits': typeof AuthenticatedAppFamilyVisitsRoute
   '/_authenticated/app/finance': typeof AuthenticatedAppFinanceRoute
   '/_authenticated/app/gifted-care': typeof AuthenticatedAppGiftedCareRoute
@@ -1206,6 +1224,7 @@ export interface FileRoutesById {
   '/_authenticated/app/team-leave': typeof AuthenticatedAppTeamLeaveRoute
   '/_authenticated/app/tests': typeof AuthenticatedAppTestsRoute
   '/_authenticated/app/transport': typeof AuthenticatedAppTransportRoute
+  '/_authenticated/app/uniform': typeof AuthenticatedAppUniformRoute
   '/_authenticated/app/visits': typeof AuthenticatedAppVisitsRoute
   '/join/track/$code': typeof JoinTrackCodeRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
@@ -1296,6 +1315,7 @@ export interface FileRouteTypes {
     | '/app/events'
     | '/app/family-finance'
     | '/app/family-requests'
+    | '/app/family-uniform'
     | '/app/family-visits'
     | '/app/finance'
     | '/app/gifted-care'
@@ -1338,6 +1358,7 @@ export interface FileRouteTypes {
     | '/app/team-leave'
     | '/app/tests'
     | '/app/transport'
+    | '/app/uniform'
     | '/app/visits'
     | '/join/track/$code'
     | '/app/'
@@ -1425,6 +1446,7 @@ export interface FileRouteTypes {
     | '/app/events'
     | '/app/family-finance'
     | '/app/family-requests'
+    | '/app/family-uniform'
     | '/app/family-visits'
     | '/app/finance'
     | '/app/gifted-care'
@@ -1467,6 +1489,7 @@ export interface FileRouteTypes {
     | '/app/team-leave'
     | '/app/tests'
     | '/app/transport'
+    | '/app/uniform'
     | '/app/visits'
     | '/join/track/$code'
     | '/app'
@@ -1556,6 +1579,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/events'
     | '/_authenticated/app/family-finance'
     | '/_authenticated/app/family-requests'
+    | '/_authenticated/app/family-uniform'
     | '/_authenticated/app/family-visits'
     | '/_authenticated/app/finance'
     | '/_authenticated/app/gifted-care'
@@ -1598,6 +1622,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/team-leave'
     | '/_authenticated/app/tests'
     | '/_authenticated/app/transport'
+    | '/_authenticated/app/uniform'
     | '/_authenticated/app/visits'
     | '/join/track/$code'
     | '/_authenticated/app/'
@@ -1919,6 +1944,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppFamilyRequestsRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/family-uniform': {
+      id: '/_authenticated/app/family-uniform'
+      path: '/family-uniform'
+      fullPath: '/app/family-uniform'
+      preLoaderRoute: typeof AuthenticatedAppFamilyUniformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/app/family-visits': {
       id: '/_authenticated/app/family-visits'
       path: '/family-visits'
@@ -2211,6 +2243,13 @@ declare module '@tanstack/react-router' {
       path: '/transport'
       fullPath: '/app/transport'
       preLoaderRoute: typeof AuthenticatedAppTransportRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/uniform': {
+      id: '/_authenticated/app/uniform'
+      path: '/uniform'
+      fullPath: '/app/uniform'
+      preLoaderRoute: typeof AuthenticatedAppUniformRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/visits': {
@@ -2615,6 +2654,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppEventsRoute: typeof AuthenticatedAppEventsRoute
   AuthenticatedAppFamilyFinanceRoute: typeof AuthenticatedAppFamilyFinanceRoute
   AuthenticatedAppFamilyRequestsRoute: typeof AuthenticatedAppFamilyRequestsRoute
+  AuthenticatedAppFamilyUniformRoute: typeof AuthenticatedAppFamilyUniformRoute
   AuthenticatedAppFamilyVisitsRoute: typeof AuthenticatedAppFamilyVisitsRoute
   AuthenticatedAppFinanceRoute: typeof AuthenticatedAppFinanceRoute
   AuthenticatedAppGiftedCareRoute: typeof AuthenticatedAppGiftedCareRoute
@@ -2657,6 +2697,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppTeamLeaveRoute: typeof AuthenticatedAppTeamLeaveRoute
   AuthenticatedAppTestsRoute: typeof AuthenticatedAppTestsRoute
   AuthenticatedAppTransportRoute: typeof AuthenticatedAppTransportRoute
+  AuthenticatedAppUniformRoute: typeof AuthenticatedAppUniformRoute
   AuthenticatedAppVisitsRoute: typeof AuthenticatedAppVisitsRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
   AuthenticatedAppAdminCalendarRoute: typeof AuthenticatedAppAdminCalendarRoute
@@ -2719,6 +2760,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppEventsRoute: AuthenticatedAppEventsRoute,
   AuthenticatedAppFamilyFinanceRoute: AuthenticatedAppFamilyFinanceRoute,
   AuthenticatedAppFamilyRequestsRoute: AuthenticatedAppFamilyRequestsRoute,
+  AuthenticatedAppFamilyUniformRoute: AuthenticatedAppFamilyUniformRoute,
   AuthenticatedAppFamilyVisitsRoute: AuthenticatedAppFamilyVisitsRoute,
   AuthenticatedAppFinanceRoute: AuthenticatedAppFinanceRoute,
   AuthenticatedAppGiftedCareRoute: AuthenticatedAppGiftedCareRoute,
@@ -2762,6 +2804,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppTeamLeaveRoute: AuthenticatedAppTeamLeaveRoute,
   AuthenticatedAppTestsRoute: AuthenticatedAppTestsRoute,
   AuthenticatedAppTransportRoute: AuthenticatedAppTransportRoute,
+  AuthenticatedAppUniformRoute: AuthenticatedAppUniformRoute,
   AuthenticatedAppVisitsRoute: AuthenticatedAppVisitsRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
   AuthenticatedAppAdminCalendarRoute: AuthenticatedAppAdminCalendarRoute,
