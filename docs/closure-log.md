@@ -1679,3 +1679,4 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## Dec 5 2026 — Mawhiba server test
 - gifted-e2e.ts: added school_year_grades_set to the fixture; 125/125 passed on the test DB. No permission changes.
 - gifted-family-journey.py 40/40 (desktop + phone); fixture torn down.
+- Dec 5: scripts/sv-pd-e2e.ts 19/19 (PD needs/plans + resources lifecycle and separation of duties); no permission changes.
