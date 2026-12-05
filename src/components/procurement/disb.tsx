@@ -120,8 +120,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   return (
     <div className="space-y-3">
       <Toolbar actions={<>
-        <ExportButtons meta={{ title, filters }} headers={heads} rows={() => cells()} />
-        <Button size="sm" variant="outline" onClick={() => print()}><Printer className="size-4" />{tl("طباعة")}</Button>
+        <ExportButtons meta={{ title, filters }} headers={heads} rows={() => cells()} print={() => print()} />
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب صرف جديد")}</Button>}
       </>}>
         <SearchBox placeholder={tl("رقم الطلب أو الوصف أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
@@ -131,8 +130,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
       </Toolbar>
       {chosen.length > 0 && <div data-testid="disb-bulk-actions" className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 p-3">
         <span className="me-auto text-sm font-semibold">{tl("تم تحديد")} {chosen.length} {tl("طلب")}</span>
-        <ExportButtons meta={{ title: selectedTitle, filters, note: tl("يشمل الطلبات المحددة فقط") }} headers={heads} rows={() => cells(chosen)} />
-        <Button size="sm" variant="outline" onClick={() => print(chosen, selectedTitle)}><Printer className="size-4" />{tl("طباعة المحدد")}</Button>
+        <ExportButtons meta={{ title: selectedTitle, filters, note: tl("يشمل الطلبات المحددة فقط") }} headers={heads} rows={() => cells(chosen)} print={() => print(chosen, selectedTitle)} printLabel={tl("طباعة المحدد")} />
         <Button size="sm" variant="ghost" onClick={() => setSelected(new Set())}><X className="size-4" />{tl("إلغاء التحديد")}</Button>
       </div>}
     <Panel title={title} count={rows.length} flush>

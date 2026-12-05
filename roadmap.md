@@ -1,3 +1,9 @@
+# Dec 5 — printing next to every export (test only)
+- [x] «طباعة» added to the selected-requests bar and to every procurement section that exports (custodies, custody statement, purchases, requests workspace, reports); an empty section says «لا بيانات للتصدير» instead of printing a header-only page.
+- [x] scripts/pc-print-sections-journey.py 5/5 + regressions: print-format 5/5, bulk 8/8, stages 6/6, pc3 17/17, pc-open 10/10, vitest 12/12. Fixture removed; no publish.
+- [x] Test pool: a claimed pooled account now takes the run's own profile name (and is parked with none), so audit-actor checks stop inheriting an earlier run's name (pc3-e2e was flaky 13/4 → 17/17 twice).
+- [ ] Pre-existing, unrelated to this change: pc2-e2e (custody-creator rule) and people2-e2e (4 tag/bulk checks) fail on current server rules — reproduced with POOL_OFF=1; awaiting a decision on updating those two suites.
+
 # Dec 5 — printed tables and dates (test only)
 - [x] Print window now styles tables itself (shared PRINT_CSS in src/lib/export.ts): the payment-request list print was a bare borderless table at half the page width; selected/full-list prints now show a full-width bordered table with a filled header that repeats across pages.
 - [x] Request summary header moved into <thead> so it repeats; print/PDF of a branch request waits for the school logo to be embedded (was printable logo-less inside the loading gap).

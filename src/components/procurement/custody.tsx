@@ -3,7 +3,7 @@ import { CTYPE, CustodyExtra, saveCustodyMeta } from "@/components/procurement/c
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Download, FileText, Plus } from "lucide-react";
+import { Download, FileText, Plus, Printer } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +17,7 @@ import { Pill } from "@/components/admin/shared";
 import { fmt } from "@/components/procurement/shared";
 import { PeoplePicker } from "@/components/people-picker";
 import { arabicError } from "@/lib/session";
-import { exportPdf, exportXlsx } from "@/lib/export";
+import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { ACTION, C_STATUS, METHOD, MOVE, TONE, canAddCustody, day, sar, todayRiyadh, type PcMe, type Row } from "@/components/procurement/shared";
 import { ActionBox, BackLink, DateRange, DetailHeader, FField, Field, FormActions, FormCard, FormSection, Pager, Panel, SearchBox, Stat, StatGrid, TD, TDN, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
 import { useT } from "@/i18n";
@@ -83,20 +83,21 @@ export function CustodyList({ orgId, me, open, onNew, orgName }: { orgId: string
       return data as { total: number; rows: Row[] };
     },
   });
-  async function exp(kind: "xlsx" | "pdf") {
+  async function exp(kind: "xlsx" | "pdf" | "print") {
     const { data, error } = await db.rpc("pc_custody_list", { ...args, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }
     const rows = (data.rows as Row[]).map((c) => [c.ref, c.holder, c.school, c.purpose, C_STATUS[c.status] ?? c.status, Number(c.amount), Number(c.bal.spent), Number(c.bal.pending), Number(c.bal.book), day(c.settle_due)]);
     const meta = { title: t("ws22.pc.custody.14"), school: orgName, filters: [status && t("ws22.mt.requests.5", { status: C_STATUS[status] ?? status }), q && t("ws22.mt.requests.13", { p: q }), mine ? t("ws22.pc.custody.15") : ""].filter(Boolean) as string[] };
     const h = [t("ws22.mt.requests.20"), t("ws22.pc.archive.2"), t("ws22.mt.requests.22"), t("ws22.pc.archive.8"), t("ws22.mt.requests.26"), t("ws22.pc.archive.3"), t("ws22.pc.custody.16"), t("ws22.pc.custody.17"), t("ws22.pc.custody.18"), t("ws22.pc.custody.19")];
-    if (kind === "xlsx") exportXlsx(meta, h, rows); else await exportPdf(meta, h, rows);
+    if (kind === "xlsx") exportXlsx(meta, h, rows); else if (kind === "pdf") await exportPdf(meta, h, rows);
+    else { if (!rows.length) { toast.error(t("ws22.pc.exportbuttons.1")); return; } try { printReport(meta, h, rows); } catch (e) { toast.error(arabicError(e)); } }
   }
   const total = list.data?.total ?? 0;
   const sums = (list.data?.rows ?? []).reduce((a, c) => ({ amount: a.amount + Number(c.amount), book: a.book + Number(c.bal.book), avail: a.avail + Number(c.bal.available) }), { amount: 0, book: 0, avail: 0 });
   return (
     <div className="space-y-3">
       <Toolbar actions={<>
-        {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button></>}
+        {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button><Button size="sm" variant="outline" onClick={() => void exp("print")}><Printer className="size-4" />{tl("طباعة")}</Button></>}
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{canAddCustody(me) ? t("ws22.pc.custody.20") : t("ws22.pc.custody.21")}</Button>}
       </>}>
         <SearchBox placeholder={t("ws22.pc.custody.22")} value={q} onChange={(v) => { setQ(v); setPage(0); }} />
@@ -335,11 +336,12 @@ export function CustodyDetail({ id, me, orgName, back, openExpense, newExpense, 
     } else if (!(await ask(t("ws22.pc.custody.74", { amount: sar(c.amount), holder: c.holder })))) return;
     await act("approve", t("ws22.pc.custody.75"), false, exc);
   }
-  async function statement(kind: "xlsx" | "pdf") {
+  async function statement(kind: "xlsx" | "pdf" | "print") {
     const rows = (c.moves as Row[]).map((m) => [day(m.at), MOVE[m.kind] ?? m.kind, m.ref, m.note ?? "", Number(m.amount), Number(m.balance)]);
     const meta = { title: t("ws22.pc.custody.76", { ref: c.ref }), school: orgName, filters: [t("ws22.pc.custody.77", { holder: c.holder }), t("ws22.pc.custody.78", { school: c.school })], note: t("ws22.pc.custody.79", { book: sar(c.bal.book), pending: sar(c.bal.pending) }) };
     const h = [t("ws22.mt.requests.29"), t("ws22.pc.custody.80"), t("ws22.mt.requests.20"), t("ws22.pc.custody.81"), t("ws22.pc.archive.3"), t("ws22.pc.custody.18")];
-    if (kind === "xlsx") exportXlsx(meta, h, rows); else await exportPdf(meta, h, rows);
+    if (kind === "xlsx") exportXlsx(meta, h, rows); else if (kind === "pdf") await exportPdf(meta, h, rows);
+    else { try { printReport(meta, h, rows); } catch (e) { toast.error(arabicError(e)); } }
   }
   const ack = (c.moves as Row[]).filter((m) => ["disburse", "topup", "carry_in"].includes(m.kind) && !m.ack_at);
   return (
@@ -376,7 +378,7 @@ export function CustodyDetail({ id, me, orgName, back, openExpense, newExpense, 
       {ops?.(c)}
       {Number(me.settings?.low_balance ?? 0) > 0 && c.status === "disbursed" && Number(c.bal.available) <= Number(me.settings!.low_balance) && <p className="rounded-lg bg-warning/10 px-3 py-2 text-sm">{t("ws22.pc.custody.101", { low_balance: sar(me.settings!.low_balance) })}</p>}
       <Panel title={t("ws22.pc.custody.102")} count={c.moves.length} flush
-        actions={c.moves.length > 0 && me.caps.export ? <><Button size="sm" variant="outline" onClick={() => void statement("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void statement("pdf")}><FileText className="size-4" />PDF</Button></> : undefined}>
+        actions={c.moves.length > 0 && me.caps.export ? <><Button size="sm" variant="outline" onClick={() => void statement("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void statement("pdf")}><FileText className="size-4" />PDF</Button><Button size="sm" variant="outline" onClick={() => void statement("print")}><Printer className="size-4" />{tl("طباعة")}</Button></> : undefined}>
         {!c.moves.length ? <p className="p-4 text-sm text-muted-foreground">{t("ws22.pc.custody.103")}</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Download, FileText, Plus } from "lucide-react";
+import { Download, FileText, Plus, Printer } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,7 @@ import { Pill } from "@/components/admin/shared";
 import { fmt } from "@/components/procurement/shared";
 import { PeoplePicker } from "@/components/people-picker";
 import { arabicError } from "@/lib/session";
-import { exportPdf, exportXlsx } from "@/lib/export";
+import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { METHOD, day, sar, todayRiyadh, type PcMe, type Row } from "@/components/procurement/shared";
 import { LogList, useInvalidate } from "@/components/procurement/custody";
 import { SettlementSheet } from "@/components/procurement/settlement-sheet";
@@ -49,19 +49,20 @@ export function RequestList({ orgId, me, open, onNew, orgName }: { orgId: string
     queryKey: ["pc-requests", args, page],
     queryFn: async () => { const { data, error } = await db.rpc("pc_request_list", { ...args, _limit: PAGE, _offset: page * PAGE }); if (error) throw error; return data as { total: number; rows: Row[] }; },
   });
-  async function exp(kindX: "xlsx" | "pdf") {
+  async function exp(kindX: "xlsx" | "pdf" | "print") {
     const { data, error } = await db.rpc("pc_request_list", { ...args, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }
     const rows = (data.rows as Row[]).map((r) => [r.ref, R_KIND[r.kind] ?? r.kind, r.custody_ref ?? "", r.creator, r.purpose, r.amount == null ? "" : Number(r.amount), R_STATUS[r.status] ?? r.status, day(r.created_at)]);
     const meta = { title: tt("ws22.pc.requests.8"), school: orgName, filters: [kind && R_KIND[kind], status && R_STATUS[status], q && tt("ws22.mt.requests.13", { p: q })].filter(Boolean) as string[] };
     const h = [tt("ws22.mt.requests.20"), tt("ws22.mt.requests.79"), tt("ws22.mt.requests.22"), tt("ws22.pc.expensegrid.12"), tt("ws22.pc.custody.84"), tt("ws22.pc.archive.8"), tt("ws22.pc.archive.3"), tt("ws22.mt.requests.26"), tt("ws22.mt.requests.29")];
-    if (kindX === "xlsx") exportXlsx(meta, h, rows); else await exportPdf(meta, h, rows);
+    if (kindX === "xlsx") exportXlsx(meta, h, rows); else if (kindX === "pdf") await exportPdf(meta, h, rows);
+    else { if (!rows.length) { toast.error(tt("ws22.pc.exportbuttons.1")); return; } try { printReport(meta, h, rows); } catch (e) { toast.error(arabicError(e)); } }
   }
   const total = list.data?.total ?? 0;
   return (
     <div className="space-y-3">
       <Toolbar actions={<>
-        {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button></>}
+        {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button><Button size="sm" variant="outline" onClick={() => void exp("print")}><Printer className="size-4" />{tl("طباعة")}</Button></>}
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tt("ws22.mt.opshome.14")}</Button>}
       </>}>
         <SearchBox placeholder={tt("ws22.pc.requests.9")} value={q} onChange={(v) => { setQ(v); setPage(0); }} />

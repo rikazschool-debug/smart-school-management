@@ -74,7 +74,14 @@ if (!P.__pooled && process.env.POOL_OFF !== "1") {
       // a parallel run may overwrite the same account just after us; wait and confirm we still own it
       await new Promise((res) => setTimeout(res, 400));
       const again = await this.getUserById(id);
-      if (again.data?.user?.app_metadata?.pool_run === RUN && (again.data?.user?.email ?? "").toLowerCase() === email.toLowerCase()) return r; // claimed by this run
+      if (again.data?.user?.app_metadata?.pool_run === RUN && (again.data?.user?.email ?? "").toLowerCase() === email.toLowerCase()) {
+        // updateUserById never refreshes the profile row, so a reused account would otherwise carry
+        // the previous run's name into every audit actor this run writes (and a null one into «—»)
+        const nm = String(attrs?.user_metadata?.full_name ?? "");
+        const { url, h } = rest(this);
+        await fetch(`${url}/rest/v1/profiles`, { method: "POST", headers: { ...h, "content-type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id, full_name: nm }) });
+        return r; // claimed by this run
+      }
     }
     return realCreate.call(this, { ...attrs, app_metadata: { ...(attrs.app_metadata ?? {}), pool: true, pool_run: RUN } });
   };
@@ -92,6 +99,8 @@ if (!P.__pooled && process.env.POOL_OFF !== "1") {
     // unlink people records too, so the next run that reuses this login does not inherit children/classes of an older run
     for (const t of ["guardians", "students", "teachers"])
       await fetch(`${url}/rest/v1/${t}?user_id=eq.${id}`, { method: "PATCH", headers: { ...h, "content-type": "application/json" }, body: JSON.stringify({ user_id: null }) });
+    // park the account with no name, so the next run cannot inherit this run's actor names
+    await fetch(`${url}/rest/v1/profiles?id=eq.${id}`, { method: "PATCH", headers: { ...h, "content-type": "application/json" }, body: JSON.stringify({ full_name: "" }) });
     const r = await this.updateUserById(id, {
       email: `pool-${id.slice(0, 8)}@rikaz.test`, phone: "", password: crypto.randomUUID(),
       user_metadata: {}, app_metadata: { pool: true, pool_run: null },

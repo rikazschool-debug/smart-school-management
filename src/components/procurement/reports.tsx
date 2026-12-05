@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Download, FileText } from "lucide-react";
+import { Download, FileText, Printer } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { fmt } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
-import { exportPdf, exportXlsx } from "@/lib/export";
+import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { C_STATUS, MOVE, day, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { DateRange, Field, Pager, Panel, TD, TDN, TH, THEAD, THN, TR } from "@/components/procurement/ui";
-import { useT, tr } from "@/i18n";
+import { useT, tr, tl } from "@/i18n";
 import { lazyI18n } from "@/i18n/ws22";
 
 type Kind = "purchases" | "person" | "person_moves" | "settlements";
@@ -50,17 +50,18 @@ export function ReportsPanel({ orgId, me, orgName }: { orgId: string; me: PcMe; 
     queryFn: async () => { const { data, error } = await db.rpc("pc_report", { _org: orgId, _kind: kind, _d: d, _limit: 50, _offset: page * 50 }); if (error) throw error; return data as Row; },
   });
   const cols = columns(kind, group);
-  async function exp(type: "xlsx" | "pdf") {
+  async function exp(type: "xlsx" | "pdf" | "print") {
     const { data, error } = await db.rpc("pc_report", { _org: orgId, _kind: kind, _d: d, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }
     const sch = me.schools.find((s) => s.id === school)?.name;
     const meta = { title: t("ws22.pc.reports.17", { kind: KINDS[kind], name: kind === "person_moves" ? ` — ${data.name}` : "" }), school: orgName,
       filters: [kind === "purchases" ? t("ws22.pc.reports.18", { group: GROUPS[group] ?? "" }) : "", from && t("ws22.mt.requests.11", { from }), to && t("ws22.mt.requests.12", { to }), sch ? t("ws22.pc.reports.19", { sch }) : ""].filter(Boolean) as string[],
       note: data.sums ? Object.entries(data.sums as Record<string, unknown>).map(([k, v]) => `${({ net: t("ws22.pc.expense.5"), vat: t("ws22.pc.expensegrid.19"), total: t("ws22.pc.branchoverview.10"), count: t("ws22.pc.reports.20"), disbursed: t("ws22.pc.custody.16"), spent: t("ws22.pc.reports.12"), pending: t("ws22.pc.custody.17"), book: t("ws22.pc.custody.18"), returned: t("ws22.pc.reports.13"), in: t("ws22.pc.reports.21"), out: t("ws22.pc.reports.22") } as Record<string, string>)[k] ?? k}: ${k === "count" ? v : sar(v)}`).join(" · ") : undefined };
-    if (type === "xlsx") exportXlsx(meta, cols.h, (data.rows as Row[]).map(cols.row)); else await exportPdf(meta, cols.h, (data.rows as Row[]).map(cols.row));
+    if (type === "xlsx") exportXlsx(meta, cols.h, (data.rows as Row[]).map(cols.row)); else if (type === "pdf") await exportPdf(meta, cols.h, (data.rows as Row[]).map(cols.row));
+    else { const out = (data.rows as Row[]).map(cols.row); if (!out.length) { toast.error(t("ws22.pc.exportbuttons.1")); return; } try { printReport(meta, cols.h, out); } catch (e) { toast.error(arabicError(e)); } }
   }
   return (
-    <Panel title={t("ws22.pc.reports.23")} actions={me.caps.export && ready ? <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button></> : undefined}>
+    <Panel title={t("ws22.pc.reports.23")} actions={me.caps.export && ready ? <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button><Button size="sm" variant="outline" onClick={() => void exp("print")}><Printer className="size-4" />{tl("طباعة")}</Button></> : undefined}>
       <div className="space-y-3">
       <div className="flex flex-wrap gap-1 rounded-xl bg-muted/60 p-1">{(Object.keys(KINDS) as Kind[]).map((k) => (
         <button key={k} type="button" onClick={() => { setKind(k); setPage(0); }} className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${kind === k ? "bg-card font-semibold text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>{KINDS[k]}</button>

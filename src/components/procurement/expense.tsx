@@ -4,7 +4,7 @@ import { SupplierPick } from "@/components/procurement/suppliers";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Download, FileText, Plus, Trash2 } from "lucide-react";
+import { Download, FileText, Plus, Printer, Trash2 } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +17,7 @@ import { FileList, Uploader } from "@/components/homework/files";
 import { Pill } from "@/components/admin/shared";
 import { fmt } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
-import { exportPdf, exportXlsx } from "@/lib/export";
+import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { E_STATUS, TONE, calcLine, day, num, sar, todayRiyadh, usePcForms, type PcMe, type Row } from "@/components/procurement/shared";
 import { LogList, useInvalidate } from "@/components/procurement/custody";
 import { BackLink, DateRange, DetailHeader, FField, Field, FormActions, FormCard, FormSection, Pager, Panel, SearchBox, TD, TDN, TFOOT, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
@@ -48,20 +48,21 @@ export function ExpenseList({ orgId, me, open, orgName, onNew }: { orgId: string
     queryFn: async () => { const { data, error } = await db.rpc("pc_expense_list", { ...args, _limit: PAGE, _offset: page * PAGE }); if (error) throw error; return data as { total: number; sums: Row; rows: Row[] }; },
   });
   const reset = () => setPage(0);
-  async function exp(kind: "xlsx" | "pdf") {
+  async function exp(kind: "xlsx" | "pdf" | "print") {
     const { data, error } = await db.rpc("pc_expense_list", { ...args, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }
     const rows = (data.rows as Row[]).map((e) => [e.ref, day(e.purchase_date), e.custody_ref ?? t("ws22.pc.expensegrid.11"), e.creator, e.supplier, e.invoice_no ?? "", e.description, e.category ?? "", E_STATUS[e.status] ?? e.status, Number(e.net), Number(e.vat), Number(e.total)]);
     const meta = { title: t("ws22.pc.expense.1"), school: orgName, filters: [status && t("ws22.mt.requests.5", { status: E_STATUS[status] ?? status }), q && t("ws22.mt.requests.13", { p: q }), from && t("ws22.mt.requests.11", { from }), to && t("ws22.mt.requests.12", { to })].filter(Boolean) as string[],
       note: t("ws22.pc.expense.2", { total: sar(data.sums.total), net: sar(data.sums.net), vat: sar(data.sums.vat) }) };
     const h = [t("ws22.mt.requests.20"), t("ws22.pc.expense.3"), t("ws22.pc.expensegrid.12"), t("ws22.pc.expense.4"), t("ws22.pc.expensegrid.16"), t("ws22.pc.expensegrid.17"), t("ws22.pc.custody.81"), t("ws22.mt.requests.23"), t("ws22.mt.requests.26"), t("ws22.pc.expense.5"), t("ws22.pc.expensegrid.19"), t("ws22.pc.branchoverview.10")];
-    if (kind === "xlsx") exportXlsx(meta, h, rows); else await exportPdf(meta, h, rows);
+    if (kind === "xlsx") exportXlsx(meta, h, rows); else if (kind === "pdf") await exportPdf(meta, h, rows);
+    else { if (!rows.length) { toast.error(t("ws22.pc.exportbuttons.1")); return; } try { printReport(meta, h, rows); } catch (e) { toast.error(arabicError(e)); } }
   }
   const total = list.data?.total ?? 0;
   return (
     <div className="space-y-3">
       <Toolbar actions={<>
-        {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button></>}
+        {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button><Button size="sm" variant="outline" onClick={() => void exp("print")}><Printer className="size-4" />{tl("طباعة")}</Button></>}
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{t("ws22.pc.expense.6")}</Button>}
       </>}>
         <SearchBox placeholder={t("ws22.pc.expense.7")} value={q} onChange={(v) => { setQ(v); reset(); }} />
