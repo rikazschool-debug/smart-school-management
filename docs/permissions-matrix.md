@@ -2,6 +2,8 @@
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
+2026-12-05 (internal student transfer, test only): `ad_transfers` and `ad_transfer_events` have no direct anonymous or signed-in table access. A user needs live `can_place_students` authority in the source school to create/cancel and see outgoing requests, and in the destination school to accept/reject and see incoming requests. The receiver alone chooses the offered destination grade/section; execution rechecks both schools, source enrollment, effective date and capacity atomically. Student ID, login and guardian links are preserved. Authenticated SECURITY DEFINER RPC execution is intentional and each function performs these server checks; no role defaults or memberships changed.
+
 2026-12-05 (payment-request selection and branding, test only): bulk Excel/PDF/print reuses the same caller-authorized `pc_disb_list` rows and adds no record or export permission. Only selected visible IDs are exported. Report branding changes presentation only: group logo in group context, school logo in school context and for branch-request details. `org_set_logo` remains owner/platform-admin only and storage reads remain membership-scoped; no role defaults or data-access rules widened.
 
 2026-12-04 (achievement documents in learning outcomes, test only): the new document view and exports consume only the existing authenticated sv_rec_list result; detail links re-enter sv_rec_get. Exported fields are title, school, teacher, status, version, author and updated time only, never comments or record data. No table grants, RPC changes, memberships or role defaults changed. Document scores are not imported into sv5 measurements.

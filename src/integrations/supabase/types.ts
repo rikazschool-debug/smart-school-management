@@ -673,6 +673,195 @@ export type Database = {
           },
         ]
       }
+      ad_transfer_events: {
+        Row: {
+          action: string
+          actor: string | null
+          after: Json | null
+          before: Json | null
+          body: string | null
+          client_key: string | null
+          created_at: string
+          id: string
+          transfer_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          after?: Json | null
+          before?: Json | null
+          body?: string | null
+          client_key?: string | null
+          created_at?: string
+          id?: string
+          transfer_id: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          after?: Json | null
+          before?: Json | null
+          body?: string | null
+          client_key?: string | null
+          created_at?: string
+          id?: string
+          transfer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ad_transfer_events_transfer_id_fkey"
+            columns: ["transfer_id"]
+            isOneToOne: false
+            referencedRelation: "ad_transfers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ad_transfers: {
+        Row: {
+          client_key: string
+          completed_at: string | null
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          effective_date: string
+          from_enrollment_id: string
+          from_school_id: string
+          from_year_id: string
+          id: string
+          org_id: string
+          reason: string
+          ref: string
+          requested_by: string
+          rev: number
+          status: string
+          student_id: string
+          to_enrollment_id: string | null
+          to_school_id: string
+          to_section_id: string | null
+          to_year_id: string | null
+          updated_at: string
+          _ad_transfer_row: Json | null
+        }
+        ComputedFields: "_ad_transfer_row"
+        Insert: {
+          client_key: string
+          completed_at?: string | null
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          effective_date: string
+          from_enrollment_id: string
+          from_school_id: string
+          from_year_id: string
+          id?: string
+          org_id: string
+          reason: string
+          ref: string
+          requested_by: string
+          rev?: number
+          status?: string
+          student_id: string
+          to_enrollment_id?: string | null
+          to_school_id: string
+          to_section_id?: string | null
+          to_year_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          client_key?: string
+          completed_at?: string | null
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          effective_date?: string
+          from_enrollment_id?: string
+          from_school_id?: string
+          from_year_id?: string
+          id?: string
+          org_id?: string
+          reason?: string
+          ref?: string
+          requested_by?: string
+          rev?: number
+          status?: string
+          student_id?: string
+          to_enrollment_id?: string | null
+          to_school_id?: string
+          to_section_id?: string | null
+          to_year_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ad_transfers_from_enrollment_id_fkey"
+            columns: ["from_enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_from_school_id_fkey"
+            columns: ["from_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_from_year_id_fkey"
+            columns: ["from_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_to_enrollment_id_fkey"
+            columns: ["to_enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_to_school_id_fkey"
+            columns: ["to_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_to_section_id_fkey"
+            columns: ["to_section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ad_transfers_to_year_id_fkey"
+            columns: ["to_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       adm_decisions: {
         Row: {
           assignee: string
@@ -28466,6 +28655,37 @@ export type Database = {
         Returns: Json
       }
       _ad_source_auth: { Args: { _id: string; _nonce: string }; Returns: Json }
+      _ad_transfer_event: {
+        Args: {
+          _action: string
+          _after: Json
+          _before: Json
+          _body: string
+          _key?: string
+          _transfer: string
+        }
+        Returns: undefined
+      }
+      _ad_transfer_finalize: { Args: { _id: string }; Returns: undefined }
+      _ad_transfer_read: {
+        Args: {
+          _uid: string
+          t: Omit<
+            Database["public"]["Tables"]["ad_transfers"]["Row"],
+            Database["public"]["Tables"]["ad_transfers"]["ComputedFields"]
+          >
+        }
+        Returns: boolean
+      }
+      _ad_transfer_row: {
+        Args: {
+          t: Omit<
+            Database["public"]["Tables"]["ad_transfers"]["Row"],
+            Database["public"]["Tables"]["ad_transfers"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
       _add_member: {
         Args: {
           _conv: string
@@ -33222,6 +33442,41 @@ export type Database = {
         Returns: Json
       }
       ad_summary: { Args: { _org: string; _school?: string }; Returns: Json }
+      ad_transfer_act: {
+        Args: {
+          _action: string
+          _id: string
+          _key: string
+          _p: Json
+          _rev: number
+        }
+        Returns: Json
+      }
+      ad_transfer_create: {
+        Args: {
+          _effective: string
+          _key: string
+          _reason: string
+          _student: string
+          _to_school: string
+        }
+        Returns: string
+      }
+      ad_transfer_create_options: { Args: { _student: string }; Returns: Json }
+      ad_transfer_get: { Args: { _id: string }; Returns: Json }
+      ad_transfer_list: {
+        Args: {
+          _direction: string
+          _limit?: number
+          _offset?: number
+          _org: string
+          _q?: string
+          _status?: string
+        }
+        Returns: Json
+      }
+      ad_transfer_options: { Args: { _id: string }; Returns: Json }
+      ad_transfer_tick: { Args: Record<PropertyKey, never>; Returns: number }
       add_authorized_pickup: {
         Args: {
           _name: string

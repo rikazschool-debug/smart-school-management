@@ -1,3 +1,8 @@
+# Dec 5 — internal student transfer (test only)
+- [x] «النقل الداخلي» in admissions and «نقل داخلي» from the student file; sender outgoing and receiver incoming views, receiver grade/section acceptance, rejection/cancellation and immutable event history.
+- [x] Server 31/31 and browser 9/9: due acceptance preserves student ID/login/guardian links, ends old enrollment and activates the selected new one; old school absent/new school present, capacity/isolation/stale/retry/direct-write guards. Evidence `/mnt/documents/internal-transfer-2026-12-05/`.
+- [x] Regressions: admissions 18/18, placement 24/24 (stale academic fixture updated), RLS 96/96, typecheck OK. Fixtures removed; no publish or external sending.
+
 # Dec 5 — school uniforms (test only)
 - [x] «شؤون الطلاب ← الزي المدرسي» for the principal/system manager: year/stage/multi-grade form validated on the server, supplier/address/HTTPS map, multiple private images with preview/reorder/primary, draft/edit/publish/hide; guardian entry matches each verified child's current enrollment only.
 - [x] Server `scripts/uniform-e2e.ts` 27/27; real internal transfer `scripts/uniform-transfer-e2e.ts` 6/6 (receiving school/year/grade after approval, old-school direct link refused); browser `scripts/uniform-journey.py` 7/7 (draft→reopen→publish, two images, desktop+390px, zoom/map, unselected grade, second school, hide). Map opened in a new tab; loaded 720px images verified. Fixture and storage objects removed; no publish or external sending.

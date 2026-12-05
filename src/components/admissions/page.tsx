@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { BarChart3, FileDown, Plus, Printer, Settings2, UserPlus, Users } from "lucide-react";
+import { ArrowLeftRight, BarChart3, FileDown, Plus, Printer, Settings2, UserPlus, Users } from "lucide-react";
+import { InternalTransferDetail, InternalTransfers } from "@/components/admissions/internal-transfer";
 import { db, type Row } from "@/components/crud-page";
 import { ErrorState, ForbiddenState, LoadingState, PageHeader, EmptyState } from "@/components/states";
 import { SectionLocked } from "@/components/owner-portal";
@@ -39,15 +40,17 @@ export function AdmissionsPage({ sp, go }: { sp: AdSearch; go: (s: AdSearch) => 
   const canSettings = !!me.data.org_level || c.settings.length > 0;
   // «الطلاب الحاليون» tab removed (prompt-389): without admissions rights there is nothing left to open here
   if (!hasAdmissions(me.data) && !me.data.owner) return <ForbiddenState />;
-  const tabs: [NonNullable<AdSearch["tab"]>, string, typeof Users][] = [["summary", tt("w28.302"), BarChart3], ["apps", tt("w28.303"), UserPlus], ["family_requests", tt("w28.304"), Users],
+  const tabs: [NonNullable<AdSearch["tab"]>, string, typeof Users][] = [["summary", tt("w28.302"), BarChart3], ["apps", tt("w28.303"), UserPlus], ["transfers", "النقل الداخلي", ArrowLeftRight], ["family_requests", tt("w28.304"), Users],
     ...(canSettings ? [["settings", tt("w28.305"), Settings2] as [NonNullable<AdSearch["tab"]>, string, typeof Users]] : [])];
-  const tab = sp.r || sp.new ? "apps" : sp.tab && tabs.some((t) => t[0] === sp.tab) ? sp.tab : "apps";
+  const tab = sp.r || sp.new ? "apps" : sp.tr ? "transfers" : sp.tab && tabs.some((t) => t[0] === sp.tab) ? sp.tab : "apps";
   const orgId = active.orgId!;
   let body: React.ReactNode;
-  if (sp.r) body = <AppDetail id={sp.r} back={() => go({ tab: "apps" })} />;
+  if (sp.tr) body = <InternalTransferDetail id={sp.tr} direction={sp.dir === "incoming" ? "incoming" : "outgoing"} back={() => go({ tab: "transfers", dir: sp.dir === "incoming" ? "incoming" : "outgoing" })} />;
+  else if (sp.r) body = <AppDetail id={sp.r} back={() => go({ tab: "apps" })} />;
   else if (sp.new) body = <NewApp orgId={orgId} schools={c.create} done={(id) => go({ r: id })} cancel={() => go({ tab: "apps" })} />;
   else if (tab === "summary") body = <Summary orgId={orgId} me={me.data} go={go} />;
   else if (tab === "apps") body = <AppList key={JSON.stringify(sp)} orgId={orgId} orgName={active.orgName ?? ""} me={me.data} sp={sp} go={go} />;
+  else if (tab === "transfers") body = <InternalTransfers orgId={orgId} sp={sp} go={go} />;
   else if (tab === "students") body = <Students orgId={orgId} orgName={active.orgName ?? ""} me={me.data} />;
   else if (tab === "family_requests") body = <FamilyRequests staff />;
   else body = <SettingsTab orgId={orgId} />;

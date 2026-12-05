@@ -5,7 +5,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { BadgeCheck, UserMinus, LogOut, MapPin, Users, Wallet, UserRound, ShieldCheck } from "lucide-react";
+import { ArrowLeftRight, BadgeCheck, UserMinus, LogOut, MapPin, Users, Wallet, UserRound, ShieldCheck } from "lucide-react";
+import { InternalTransferDialog } from "@/components/admissions/internal-transfer";
 import { CrudTable, db, RecordForm, type Row } from "@/components/crud-page";
 import { PageHeader } from "@/components/states";
 import { RequireSchool } from "@/components/require-school";
@@ -64,6 +65,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
   const [viewing, setViewing] = useState<Row | null>(null);
   const [payMode, setPayMode] = useState(false);
   const [withdrawing, setWithdrawing] = useState<Row | null>(null);
+  const [transferring, setTransferring] = useState<Row | null>(null);
   const [guarding, setGuarding] = useState<Row | null>(null);
   // contract filters list every value present in this school (+ «لا يوجد» for empty)
   const ctVals = useQuery({ queryKey: ["ct-vals", ctx.schoolId], queryFn: async () => {
@@ -154,6 +156,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
             <Button variant="ghost" size="icon" title={t("w28.2192")} aria-label={t("w28.2192")} onClick={() => { setPayMode(false); setViewing(r); }}><Wallet className="size-4" /></Button>
             {w && (r["enrollments"] as Row[] | undefined)?.some((x) => x["status"] === "active") && <Button variant="ghost" size="icon" title={t("w28.2193")} aria-label={t("w28.2193")} onClick={() => setWithdrawing(r)}><UserMinus className="size-4" /></Button>}
             {placeCan.data && <Button variant="ghost" size="icon" title={t("w28.607")} aria-label={t("w28.607")} onClick={() => setPlacing(r)}><MapPin className="size-4" /></Button>}
+            {placeCan.data && (r["enrollments"] as Row[] | undefined)?.some((x) => x["status"] === "active") && <Button variant="ghost" size="icon" title="نقل داخلي" aria-label="نقل داخلي" onClick={() => setTransferring(r)}><ArrowLeftRight className="size-4" /></Button>}
             {w && <>
             <Button variant="ghost" size="icon" title={t("w28.2194")} aria-label={t("w28.2194")} onClick={() => setLinking(r)}><Users className="size-4" /></Button>
             </>}
@@ -197,7 +200,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
 
       <Dialog open={!!viewing} onOpenChange={(o) => { if (!o) { setViewing(null); setPayMode(false); } }}>
         <DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl">
-          <DialogHeader className="border-b pb-4"><DialogTitle className="flex min-w-0 items-center gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><UserRound className="size-5" /></span><span className="min-w-0 break-words">{viewing?.["full_name"]}</span></DialogTitle></DialogHeader>
+          <DialogHeader className="border-b pb-4"><DialogTitle className="flex min-w-0 flex-wrap items-center gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><UserRound className="size-5" /></span><span className="min-w-0 break-words">{viewing?.["full_name"]}</span>{viewing && placeCan.data && (viewing["enrollments"] as Row[] | undefined)?.some((x) => x["status"] === "active") && <Button size="sm" variant="outline" className="ms-auto" onClick={() => { setTransferring(viewing); setViewing(null); }}><ArrowLeftRight className="size-4" />نقل داخلي</Button>}</DialogTitle></DialogHeader>
           {viewing && <Tabs defaultValue={payMode ? "finance" : "family"} dir="rtl">
             <TabsList className="grid h-auto w-full grid-cols-3 sm:w-fit"><TabsTrigger className="gap-2 py-2.5" value="family"><Users className="size-4 shrink-0" />{t("w28.2198")}</TabsTrigger><TabsTrigger className="gap-2 py-2.5" value="finance"><Wallet className="size-4 shrink-0" />{t("w28.2199")}</TabsTrigger><TabsTrigger className="gap-2 py-2.5" value="withdraw"><LogOut className="size-4 shrink-0" />{t("w28.2200")}</TabsTrigger></TabsList>
             <TabsContent value="family"><StudentLinks studentId={viewing["id"]} schoolId={ctx.schoolId} canWrite={w} email={viewing["email"]} hasAccount={!!viewing["user_id"]} role={ctx.role} /></TabsContent>
@@ -206,6 +209,8 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
           </Tabs>}
         </DialogContent>
       </Dialog>
+
+      {transferring && <InternalTransferDialog student={transferring} onClose={() => setTransferring(null)} />}
     </>
   );
 }

@@ -49,10 +49,12 @@ try {
   const b = must(await admin.from("schools").insert({ org_id: org, name: "فرع خارج التفويض" }).select("id").single()).id;
   tr.addSchool(a); tr.addSchool(b);
   must(await admin.from("memberships").insert([{ org_id: org, school_id: a, user_id: vp.id, role: "vice_principal" }, { org_id: org, school_id: a, user_id: other.id, role: "vice_principal" }, { org_id: org, school_id: a, user_id: teacher.id, role: "teacher" }]));
-  const year = must(await owner.c.from("academic_years").insert({ school_id: a, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single()).id;
-  const stage = must(await owner.c.from("stages").insert({ school_id: a, name: "المتوسطة" }).select("id").single()).id;
-  const grade = must(await owner.c.from("grades").insert({ school_id: a, stage_id: stage, name: "أول" }).select("id").single()).id;
-  const term = must(await owner.c.from("terms").insert({ school_id: a, year_id: year, name: "الفصل الدراسي الأول", available: true }).select("id").single()).id;
+  must(await owner.c.rpc("org_year_save", { _org: org, _old: null, _name: "1448/1449", _start: "2026-08-01", _end: "2027-07-31", _current: null, _terms: [{ name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2026-12-31" }] }));
+  const year = must(await admin.from("academic_years").select("id").eq("school_id", a).single()).id;
+  must(await owner.c.rpc("school_year_approve", { _school: a, _year: year }));
+  const stage = must(await owner.c.rpc("school_year_structure_add", { _school: a, _year: year, _kind: "stage", _name: "المتوسطة", _stage: null, _order: 0 })) as string;
+  const grade = must(await owner.c.rpc("school_year_structure_add", { _school: a, _year: year, _kind: "grade", _name: "أول", _stage: stage, _order: 1 })) as string;
+  const term = must(await owner.c.from("terms").select("id").eq("school_id", a).eq("year_id", year).limit(1).single()).id;
   const sec = async (name: string, capacity: number) => must(await owner.c.from("sections").insert({ school_id: a, year_id: year, term_id: term, grade_id: grade, name, capacity }).select("id").single()).id;
   const s1 = await sec("شعبة أولى", 5), s2 = await sec("شعبة ثانية", 5), full = await sec("شعبة مكتملة", 1);
   const kid = must(await admin.from("students").insert({ school_id: a, full_name: "طالب تفويض التسكين" }).select("id").single()).id;
