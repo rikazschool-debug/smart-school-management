@@ -18761,6 +18761,7 @@ export type Database = {
           created_by: string
           id: string
           is_active: boolean
+          logo_path: string | null
           name: string
           updated_at: string
         }
@@ -18770,6 +18771,7 @@ export type Database = {
           created_by: string
           id?: string
           is_active?: boolean
+          logo_path?: string | null
           name: string
           updated_at?: string
         }
@@ -18778,6 +18780,7 @@ export type Database = {
           created_by?: string
           id?: string
           is_active?: boolean
+          logo_path?: string | null
           name?: string
           updated_at?: string
         }
@@ -36908,6 +36911,10 @@ export type Database = {
         }[]
       }
       org_sections_get: { Args: { _org: string }; Returns: Json }
+      org_set_logo: {
+        Args: { _org: string; _path: string }
+        Returns: undefined
+      }
       org_subscription: { Args: { _org: string }; Returns: Json }
       org_year_list: { Args: { _org: string }; Returns: Json }
       org_year_save: {
