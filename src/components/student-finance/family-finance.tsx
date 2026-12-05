@@ -11,6 +11,7 @@ import { SF_KEY, num, type Obligation } from "@/lib/student-finance/labels";
 import { KIND_LABEL, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, money, paymentState, fmtDateTime, fmtDateShort, fy } from "./sf-i18n";
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
+import { PayNow } from "./pay-now";
 
 type Prev = { carry_id: string; direction: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 type Fin = { student: Row; updated_at: string; year_key: string | null; obligations: Obligation[]; previous: Prev[]; transport: Row[]; discounts: Row[]; summary: Record<string, Row> };
@@ -135,6 +136,7 @@ function ChildTable({ f }: { f: Fin }) { const tx = useT();
   const tot = (key: keyof Obligation["balance"]) => (t: number) => { const xs = os.filter((o) => o.term === t); return xs.length ? sumOf(xs, key) : null; };
   const credit = sumOf(os, "credit");
   return <div className="space-y-2 border-t p-3">
+    <PayNow key={String(f.student["id"])} studentId={String(f.student["id"])} obligations={os} />
     <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
     <p className="text-xs text-muted-foreground">{tx("sf.071")}: {tr ? tx("sf.t08", { p0: TRANSPORT_LABEL[String(tr["transport_type"])] ?? "—" }) : tx("sf.068")} · {tx("sf.519")}: {os.length ? [1, 2].map((t) => `${TERM_LABEL(t)}: ${paymentState(cell("tuition", t))}`).join(" · ") : tx("sf.065")}</p>
     {!os.length ? <p className="text-sm text-muted-foreground">{f.student["placed"] === false ? tx("sf.069") : tx("sf.070")}</p> : <div className="overflow-x-auto"><table className="w-full text-xs"><thead className="bg-muted/50"><tr><th className="p-2 text-start">{tx("sf.094")}</th><th className="p-2 text-start">{tx("sf.095")}</th><th className="p-2 text-start">{tx("sf.096")}</th><th className="p-2 text-start">{tx("sf.097")}</th></tr></thead><tbody>

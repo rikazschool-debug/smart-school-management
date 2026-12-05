@@ -1,0 +1,2 @@
+revoke all on public.pg_gateways,public.pg_school_gateways,public.pg_requests,public.pg_events from public,anon,authenticated;
+grant all on public.pg_gateways,public.pg_school_gateways,public.pg_requests,public.pg_events to service_role;

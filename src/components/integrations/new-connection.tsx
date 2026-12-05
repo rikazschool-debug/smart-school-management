@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useNavigate } from "@tanstack/react-router";
-import { Plus, Settings2, Plug, Code2 } from "lucide-react";
+import { Plus, Settings2, Plug, Code2, CreditCard } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,7 @@ import { useKeys } from "./keys";
 import { WebhooksTab } from "./panels";
 import { Badge, Json, act, fmt, rpc, SecretDialog, useCatalog, useDirectory, type Row } from "./shared";
 import { connectionResources, connectionScope, type ConnectionPurpose } from "./connection-model";
+import { PaymentGatewaySetup } from "./payment-gateway";
 
 const PROVIDERS: { key: ServiceKey; name: string; section: string; operation: string; methods: { key: string; name: string }[] }[] = [
   { key: "maqsam", name: "مقسم", section: "الاتصالات", operation: "مزامنة المكالمات", methods: [{ key: "api", name: "واجهة API" }] },
@@ -34,7 +35,7 @@ type Opt = { id: string; name: string };
 
 export function NewConnection({ orgId, renderReady }: { orgId: string; renderReady: (service: ServiceKey, method: FpMethod) => ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<"ready" | "custom">("ready");
+  const [mode, setMode] = useState<"ready" | "custom" | "payment">("ready");
   const [provider, setProvider] = useState<ServiceKey>("maqsam");
   const [method, setMethod] = useState("api");
   const [manage, setManage] = useState(false);
@@ -44,9 +45,10 @@ export function NewConnection({ orgId, renderReady }: { orgId: string; renderRea
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent dir="rtl" className="max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto">
         <DialogHeader><DialogTitle>إضافة ربط جديد</DialogTitle><DialogDescription>الخدمات المتصلة — ركاز</DialogDescription></DialogHeader>
-        <div role="tablist" aria-label="نوع الربط" className="flex gap-2 border-b pb-3">
+        <div role="tablist" aria-label="نوع الربط" className="flex flex-wrap gap-2 border-b pb-3">
           <Button role="tab" aria-selected={mode === "ready"} variant={mode === "ready" ? "default" : "outline"} onClick={() => { setMode("ready"); setManage(false); }}><Plug className="size-4" /> خدمة جاهزة</Button>
           <Button role="tab" aria-selected={mode === "custom"} variant={mode === "custom" ? "default" : "outline"} onClick={() => { setMode("custom"); setManage(false); }}><Code2 className="size-4" /> ربط مخصص</Button>
+          <Button role="tab" aria-selected={mode === "payment"} variant={mode === "payment" ? "default" : "outline"} onClick={() => { setMode("payment"); setManage(false); }}><CreditCard className="size-4" /> بوابة دفع مخصّصة</Button>
         </div>
         {mode === "ready" ? <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
@@ -56,7 +58,7 @@ export function NewConnection({ orgId, renderReady }: { orgId: string; renderRea
           <dl className="grid gap-2 border-y py-3 text-sm sm:grid-cols-2"><div><dt className="text-muted-foreground">القسم</dt><dd>{p?.section}</dd></div><div><dt className="text-muted-foreground">العملية</dt><dd>{p?.operation}</dd></div></dl>
           {manage ? renderReady(provider, method === "direct_push" ? "legacy_push" : "adms_bridge") : <Button onClick={() => setManage(true)}><Settings2 className="size-4" /> إدارة التكامل الحالي</Button>}
           <ProviderRequest orgId={orgId} />
-        </div> : <CustomConnection orgId={orgId} />}
+        </div> : mode === "payment" ? <><PaymentGatewaySetup orgId={orgId} /><ProviderRequest orgId={orgId} /></> : <CustomConnection orgId={orgId} />}
       </DialogContent>
     </Dialog>
   </>;
@@ -76,7 +78,6 @@ function ProviderRequest({ orgId }: { orgId: string }) {
   return <div className="border-t pt-3">
     <Button size="sm" variant="outline" onClick={() => setShow(!show)}>طلب إضافة مزوّد أو عملية</Button>
     {show && <div className="mt-3 space-y-3">
-      <p className="text-xs text-muted-foreground">بوابات الدفع غير متاحة للتفعيل هنا؛ لا يُعد تسجيل السداد وحده تكامل بوابة دفع.</p>
       {saved ? <Badge cls="bg-success/15 text-success">تم تسجيل الطلب لدى دعم المنصة</Badge> : <>
         <Input aria-label="اسم الخدمة المطلوبة" placeholder="اسم الخدمة أو المزوّد" value={name} onChange={(e) => setName(e.target.value)} />
         <Textarea aria-label="العملية المطلوبة" placeholder="العملية المطلوبة والقسم المقصود" value={operation} onChange={(e) => setOperation(e.target.value)} />

@@ -20477,6 +20477,273 @@ export type Database = {
           },
         ]
       }
+      pg_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          event: string
+          gateway_id: string | null
+          id: string
+          org_id: string
+          request_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          event: string
+          gateway_id?: string | null
+          id?: string
+          org_id: string
+          request_id?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          event?: string
+          gateway_id?: string | null
+          id?: string
+          org_id?: string
+          request_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pg_events_gateway_id_fkey"
+            columns: ["gateway_id"]
+            isOneToOne: false
+            referencedRelation: "pg_gateways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_events_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "pg_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pg_gateways: {
+        Row: {
+          config: NonNullable<Json>
+          configured_by: string
+          created_at: string
+          credential_cipher: string
+          id: string
+          last_error: string | null
+          last_operation_at: string | null
+          last_payment_test_at: string | null
+          last_test_at: string | null
+          last_test_ok: boolean
+          org_id: string
+          revision: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          config: NonNullable<Json>
+          configured_by: string
+          created_at?: string
+          credential_cipher: string
+          id?: string
+          last_error?: string | null
+          last_operation_at?: string | null
+          last_payment_test_at?: string | null
+          last_test_at?: string | null
+          last_test_ok?: boolean
+          org_id: string
+          revision?: number
+          updated_at?: string
+        }
+        Update: {
+          config?: NonNullable<Json>
+          configured_by?: string
+          created_at?: string
+          credential_cipher?: string
+          id?: string
+          last_error?: string | null
+          last_operation_at?: string | null
+          last_payment_test_at?: string | null
+          last_test_at?: string | null
+          last_test_ok?: boolean
+          org_id?: string
+          revision?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pg_gateways_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pg_requests: {
+        Row: {
+          amount: number
+          checkout_url: string | null
+          collection_id: string | null
+          created_at: string
+          currency: string
+          gateway_id: string
+          gateway_revision: number
+          guardian_id: string
+          id: string
+          obligation_id: string
+          org_id: string
+          request_key: string
+          school_id: string
+          status: string
+          student_id: string
+          transaction_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          checkout_url?: string | null
+          collection_id?: string | null
+          created_at?: string
+          currency?: string
+          gateway_id: string
+          gateway_revision: number
+          guardian_id: string
+          id?: string
+          obligation_id: string
+          org_id: string
+          request_key: string
+          school_id: string
+          status?: string
+          student_id: string
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          checkout_url?: string | null
+          collection_id?: string | null
+          created_at?: string
+          currency?: string
+          gateway_id?: string
+          gateway_revision?: number
+          guardian_id?: string
+          id?: string
+          obligation_id?: string
+          org_id?: string
+          request_key?: string
+          school_id?: string
+          status?: string
+          student_id?: string
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pg_requests_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_requests_gateway_id_fkey"
+            columns: ["gateway_id"]
+            isOneToOne: false
+            referencedRelation: "pg_gateways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_requests_obligation_id_fkey"
+            columns: ["obligation_id"]
+            isOneToOne: false
+            referencedRelation: "sf_obligations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_requests_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_requests_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pg_school_gateways: {
+        Row: {
+          created_at: string
+          environment: string
+          gateway_id: string
+          is_default: boolean
+          org_id: string
+          school_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          environment: string
+          gateway_id: string
+          is_default?: boolean
+          org_id: string
+          school_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          gateway_id?: string
+          is_default?: boolean
+          org_id?: string
+          school_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pg_school_gateways_gateway_id_fkey"
+            columns: ["gateway_id"]
+            isOneToOne: false
+            referencedRelation: "pg_gateways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_school_gateways_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pg_school_gateways_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pickup_requests: {
         Row: {
           arrived_at: string | null
@@ -32448,6 +32715,27 @@ export type Database = {
         Args: { _school: string; _uid: string }
         Returns: boolean
       }
+      _pg_confirm: {
+        Args: {
+          _amount: number
+          _currency: string
+          _reference: string
+          _request: string
+          _status: string
+          _transaction: string
+        }
+        Returns: Json
+      }
+      _pg_save: {
+        Args: {
+          _actor: string
+          _cipher: string
+          _config: Json
+          _id: string
+          _org: string
+        }
+        Returns: string
+      }
       _pickup_delegate_set: {
         Args: { _d: Json; _id: string; _mode: string; _person: string }
         Returns: undefined
@@ -37796,6 +38084,26 @@ export type Database = {
       perm_section_people:
         | { Args: { _org: string }; Returns: Json }
         | { Args: { _org: string; _sections: string[] }; Returns: Json }
+      pg_begin: {
+        Args: {
+          _amount: number
+          _key: string
+          _obligation: string
+          _student: string
+        }
+        Returns: Json
+      }
+      pg_list: { Args: { _org: string }; Returns: Json }
+      pg_request_get: { Args: { _request: string }; Returns: Json }
+      pg_school_set: {
+        Args: {
+          _defaults: string[]
+          _gateway: string
+          _org: string
+          _schools: string[]
+        }
+        Returns: undefined
+      }
       pickup_arrived: {
         Args: { _confirmed?: boolean; _id: string; _id_last4?: string }
         Returns: Json

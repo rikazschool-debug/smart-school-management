@@ -1,4 +1,5 @@
 # Student finance UI
+- Guardian PayNow starts an authorized pg_begin obligation intent; a hosted-page return never changes balances. Confirmation uses the verified server flow and invalidates SF_KEY, while existing sf receipt rendering remains the only receipt presentation. Why: no guardian collect grant or separate payment ledger.
 - All amounts come from sf_* RPC results and use existing RTL primitives; edits invalidate the shared student-finance query prefix.
 - Setup is owner-only, ordinary financial actions use independent server-returned caps, and family presentation omits all write controls.
 - FeeSetup derives read-only state from sf_setup years.status through setup-lock.ts, remounting forms per year/lock state; shared-discount edits also obey server setup_locked and school filtering. Why: stale forms and another school's discount must not bypass setup closure.

@@ -1,3 +1,9 @@
+# Dec 5 — custom payment gateway (test only)
+- [x] Test-only configurable gateway setup, AES-GCM server credentials, header/Bearer/Basic support, request/response mappings, query/HMAC verification and school defaults; external hosts require explicit server approval, redirects refused.
+- [x] Guardian simulated hosted payment, verified atomic allocation through sf_collect and deferred internal receipt; replay/failure/currency/school refusals verified.
+- [x] Two simulated providers configured through screens; browser 21/21, server 33/33, units 73/73, RLS regression 96/96; 1000 → 400 paid → 600 remaining and one 400 receipt. Evidence custom-payment-gateway-2026-12-05; no production or real payments.
+- [ ] Real-provider activation remains unavailable: no approved provider host/documentation/credentials or external sandbox transaction. DNS-resolution SSRF enforcement and external sandbox payment-test activation need provider-specific validation before enabling outbound payment use. Production remains hard-disabled.
+
 # Dec 5 — Add new connection (test only)
 - [x] Ready-provider selector and method-specific current settings; existing links reused; unsupported provider request saved via existing platform support.
 - [x] Custom connection direction/catalog/school/field selection, save, cards and persisted operation logs; existing manual Webhooks flow unchanged. Admissions execution can be explicitly enabled only on the authorized test backend; all other wizard keys default dry-run.

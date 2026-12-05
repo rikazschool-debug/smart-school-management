@@ -15,6 +15,7 @@ import { Badge, fmt } from "./shared";
 import { FingerprintCard, FingerprintPanel, useFingerprint } from "./fingerprint";
 import { CustomConnectionCards, NewConnection } from "./new-connection";
 import { tr } from "@/i18n";
+import { PaymentGatewayCards } from "./payment-gateway";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -68,6 +69,7 @@ export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | 
         {(["maqsam", "wati"] as const).map((k) => <ServiceCard key={k} k={k} s={q.data} state={st[k]} onManage={() => open(k)} />)}
         <FingerprintCard st={fq.data} onManage={() => open("fingerprint")} />
         <CustomConnectionCards orgId={orgId} />
+        <PaymentGatewayCards orgId={orgId} />
       </div>
     </div>
   );

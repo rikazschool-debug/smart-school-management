@@ -57,6 +57,7 @@ import { Route as AuthenticatedAppMyEmploymentRouteImport } from './routes/_auth
 import { Route as AuthenticatedAppNotificationsRouteImport } from './routes/_authenticated/app/notifications'
 import { Route as AuthenticatedAppOperationsRouteImport } from './routes/_authenticated/app/operations'
 import { Route as AuthenticatedAppOrgDocsRouteImport } from './routes/_authenticated/app/org-docs'
+import { Route as AuthenticatedAppPaymentTestRouteImport } from './routes/_authenticated/app/payment-test'
 import { Route as AuthenticatedAppPermissionsRouteImport } from './routes/_authenticated/app/permissions'
 import { Route as AuthenticatedAppPickupRouteImport } from './routes/_authenticated/app/pickup'
 import { Route as AuthenticatedAppPlatformRouteImport } from './routes/_authenticated/app/platform'
@@ -127,6 +128,7 @@ import { Route as ApiPublicAuthStudentLoginRouteImport } from './routes/api/publ
 import { Route as ApiPublicAuthVerifyCodeRouteImport } from './routes/api/public/auth/verify-code'
 import { Route as ApiPublicHrAttendanceRouteImport } from './routes/api/public/hr/attendance'
 import { Route as ApiPublicMaqsamRecordingRouteImport } from './routes/api/public/maqsam/recording'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicV1SplatRouteImport } from './routes/api/public/v1/$'
 import { Route as ApiPublicWatiWebhookRouteImport } from './routes/api/public/wati/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -406,6 +408,12 @@ const AuthenticatedAppOrgDocsRoute = AuthenticatedAppOrgDocsRouteImport.update({
   path: '/org-docs',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppPaymentTestRoute =
+  AuthenticatedAppPaymentTestRouteImport.update({
+    id: '/payment-test',
+    path: '/payment-test',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppPermissionsRoute =
   AuthenticatedAppPermissionsRouteImport.update({
     id: '/permissions',
@@ -809,6 +817,12 @@ const ApiPublicMaqsamRecordingRoute =
     path: '/api/public/maqsam/recording',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicV1SplatRoute = ApiPublicV1SplatRouteImport.update({
   id: '/api/public/v1/$',
   path: '/api/public/v1/$',
@@ -931,6 +945,7 @@ export interface FileRoutesByFullPath {
   '/app/notifications': typeof AuthenticatedAppNotificationsRoute
   '/app/operations': typeof AuthenticatedAppOperationsRoute
   '/app/org-docs': typeof AuthenticatedAppOrgDocsRoute
+  '/app/payment-test': typeof AuthenticatedAppPaymentTestRoute
   '/app/permissions': typeof AuthenticatedAppPermissionsRoute
   '/app/pickup': typeof AuthenticatedAppPickupRoute
   '/app/platform': typeof AuthenticatedAppPlatformRoute
@@ -996,6 +1011,7 @@ export interface FileRoutesByFullPath {
   '/api/public/auth/verify-code': typeof ApiPublicAuthVerifyCodeRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1062,6 +1078,7 @@ export interface FileRoutesByTo {
   '/app/notifications': typeof AuthenticatedAppNotificationsRoute
   '/app/operations': typeof AuthenticatedAppOperationsRoute
   '/app/org-docs': typeof AuthenticatedAppOrgDocsRoute
+  '/app/payment-test': typeof AuthenticatedAppPaymentTestRoute
   '/app/permissions': typeof AuthenticatedAppPermissionsRoute
   '/app/pickup': typeof AuthenticatedAppPickupRoute
   '/app/platform': typeof AuthenticatedAppPlatformRoute
@@ -1127,6 +1144,7 @@ export interface FileRoutesByTo {
   '/api/public/auth/verify-code': typeof ApiPublicAuthVerifyCodeRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1196,6 +1214,7 @@ export interface FileRoutesById {
   '/_authenticated/app/notifications': typeof AuthenticatedAppNotificationsRoute
   '/_authenticated/app/operations': typeof AuthenticatedAppOperationsRoute
   '/_authenticated/app/org-docs': typeof AuthenticatedAppOrgDocsRoute
+  '/_authenticated/app/payment-test': typeof AuthenticatedAppPaymentTestRoute
   '/_authenticated/app/permissions': typeof AuthenticatedAppPermissionsRoute
   '/_authenticated/app/pickup': typeof AuthenticatedAppPickupRoute
   '/_authenticated/app/platform': typeof AuthenticatedAppPlatformRoute
@@ -1261,6 +1280,7 @@ export interface FileRoutesById {
   '/api/public/auth/verify-code': typeof ApiPublicAuthVerifyCodeRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -1330,6 +1350,7 @@ export interface FileRouteTypes {
     | '/app/notifications'
     | '/app/operations'
     | '/app/org-docs'
+    | '/app/payment-test'
     | '/app/permissions'
     | '/app/pickup'
     | '/app/platform'
@@ -1395,6 +1416,7 @@ export interface FileRouteTypes {
     | '/api/public/auth/verify-code'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
@@ -1461,6 +1483,7 @@ export interface FileRouteTypes {
     | '/app/notifications'
     | '/app/operations'
     | '/app/org-docs'
+    | '/app/payment-test'
     | '/app/permissions'
     | '/app/pickup'
     | '/app/platform'
@@ -1526,6 +1549,7 @@ export interface FileRouteTypes {
     | '/api/public/auth/verify-code'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
@@ -1594,6 +1618,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/notifications'
     | '/_authenticated/app/operations'
     | '/_authenticated/app/org-docs'
+    | '/_authenticated/app/payment-test'
     | '/_authenticated/app/permissions'
     | '/_authenticated/app/pickup'
     | '/_authenticated/app/platform'
@@ -1659,6 +1684,7 @@ export interface FileRouteTypes {
     | '/api/public/auth/verify-code'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
@@ -1703,6 +1729,7 @@ export interface RootRouteChildren {
   ApiPublicAuthVerifyCodeRoute: typeof ApiPublicAuthVerifyCodeRoute
   ApiPublicHrAttendanceRoute: typeof ApiPublicHrAttendanceRoute
   ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
   ApiPublicWatiWebhookRoute: typeof ApiPublicWatiWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -2047,6 +2074,13 @@ declare module '@tanstack/react-router' {
       path: '/org-docs'
       fullPath: '/app/org-docs'
       preLoaderRoute: typeof AuthenticatedAppOrgDocsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/payment-test': {
+      id: '/_authenticated/app/payment-test'
+      path: '/payment-test'
+      fullPath: '/app/payment-test'
+      preLoaderRoute: typeof AuthenticatedAppPaymentTestRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/permissions': {
@@ -2539,6 +2573,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMaqsamRecordingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/$': {
       id: '/api/public/v1/$'
       path: '/api/public/v1/$'
@@ -2669,6 +2710,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppNotificationsRoute: typeof AuthenticatedAppNotificationsRoute
   AuthenticatedAppOperationsRoute: typeof AuthenticatedAppOperationsRoute
   AuthenticatedAppOrgDocsRoute: typeof AuthenticatedAppOrgDocsRoute
+  AuthenticatedAppPaymentTestRoute: typeof AuthenticatedAppPaymentTestRoute
   AuthenticatedAppPermissionsRoute: typeof AuthenticatedAppPermissionsRoute
   AuthenticatedAppPickupRoute: typeof AuthenticatedAppPickupRoute
   AuthenticatedAppPlatformRoute: typeof AuthenticatedAppPlatformRoute
@@ -2775,6 +2817,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppNotificationsRoute: AuthenticatedAppNotificationsRoute,
   AuthenticatedAppOperationsRoute: AuthenticatedAppOperationsRoute,
   AuthenticatedAppOrgDocsRoute: AuthenticatedAppOrgDocsRoute,
+  AuthenticatedAppPaymentTestRoute: AuthenticatedAppPaymentTestRoute,
   AuthenticatedAppPermissionsRoute: AuthenticatedAppPermissionsRoute,
   AuthenticatedAppPickupRoute: AuthenticatedAppPickupRoute,
   AuthenticatedAppPlatformRoute: AuthenticatedAppPlatformRoute,
@@ -2888,6 +2931,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAuthVerifyCodeRoute: ApiPublicAuthVerifyCodeRoute,
   ApiPublicHrAttendanceRoute: ApiPublicHrAttendanceRoute,
   ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
   ApiPublicWatiWebhookRoute: ApiPublicWatiWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

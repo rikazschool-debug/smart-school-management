@@ -1,0 +1,22 @@
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { CreditCard } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { selectCls } from "@/components/ui/native-select";
+import { startGuardianPayment, verifyGuardianPayment } from "@/lib/payment-gateway.functions";
+import { SF_KEY, type Obligation } from "@/lib/student-finance/labels";
+import { money } from "./sf-i18n";
+
+export function PayNow({studentId,obligations}:{studentId:string;obligations:Obligation[]}) {
+  const available=obligations.filter(o=>o.status==="pending"&&Number(o.balance.remaining)>0);
+  const [obligation,setObligation]=useState(available[0]?.id??""),[amount,setAmount]=useState(""),[request,setRequest]=useState(""),[busy,setBusy]=useState(false),[result,setResult]=useState("");
+  const start=useServerFn(startGuardianPayment),verify=useServerFn(verifyGuardianPayment),qc=useQueryClient();
+  if(!available.length)return null;
+  const selected=available.find(o=>o.id===obligation);
+  const pay=async()=>{setBusy(true);setResult("");try{const r=await start({data:{studentId,obligationId:obligation,amount:Number(amount),key:crypto.randomUUID(),origin:window.location.origin}});setRequest(r.id);window.open(r.url,"_blank","noopener,noreferrer");setResult("طلب الدفع معلّق حتى التحقق من المزوّد");}catch(e){setResult(e instanceof Error?e.message:"تعذّر إنشاء الدفع");}finally{setBusy(false);}};
+  const check=async()=>{setBusy(true);try{const r=await verify({data:{requestId:request}});setResult(r.status==="paid"?"تم التحقق من السداد — حُدّث الرصيد والسند الداخلي":r.status==="failed"?"فشلت عملية الدفع":r.status==="cancelled"?"أُلغيت عملية الدفع":"الدفع معلّق؛ لم يتغيّر الرصيد");await qc.invalidateQueries({queryKey:SF_KEY});}catch(e){setResult(e instanceof Error?e.message:"تعذّر التحقق");}finally{setBusy(false);}};
+  return <section className="space-y-3 border-y py-3" aria-label="سداد الرسوم"><h4 className="font-semibold">سداد الرسوم</h4><div className="flex flex-wrap items-end gap-3"><div className="min-w-44 space-y-1"><Label htmlFor={`due-${studentId}`}>المستحق</Label><select id={`due-${studentId}`} className={selectCls("w-full")} value={obligation} onChange={e=>setObligation(e.target.value)}>{available.map(o=><option key={o.id} value={o.id}>{o.kind==="tuition"?"رسوم دراسية":"رسوم النقل"} — الفصل {o.term} — {money(o.balance.remaining)}</option>)}</select></div><div className="space-y-1"><Label htmlFor={`amount-${studentId}`}>مبلغ الدفع (ريال)</Label><Input id={`amount-${studentId}`} className="w-40" type="number" min="0.01" step="0.01" max={Number(selected?.balance.remaining??0)} value={amount} onChange={e=>setAmount(e.target.value)}/></div><Button disabled={busy||!selected||Number(amount)<=0||Number(amount)>Number(selected.balance.remaining)} onClick={()=>void pay()}><CreditCard className="size-4"/>ادفع الآن</Button>{request&&<Button disabled={busy} variant="outline" onClick={()=>void check()}>تحقق من السداد</Button>}</div>{result&&<p role="status" className="text-sm">{result}</p>}</section>;
+}
