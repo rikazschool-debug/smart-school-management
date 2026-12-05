@@ -22391,6 +22391,7 @@ export type Database = {
           paid_at: string
           payer: string | null
           payload: NonNullable<Json>
+          payment_gateway: Json | null
           ref: string | null
           request_key: string
           school_id: string
@@ -22412,6 +22413,7 @@ export type Database = {
           paid_at: string
           payer?: string | null
           payload: NonNullable<Json>
+          payment_gateway?: Json | null
           ref?: string | null
           request_key: string
           school_id: string
@@ -22432,6 +22434,7 @@ export type Database = {
           paid_at?: string
           payer?: string | null
           payload?: NonNullable<Json>
+          payment_gateway?: Json | null
           ref?: string | null
           request_key?: string
           school_id?: string

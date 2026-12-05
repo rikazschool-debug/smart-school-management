@@ -16,6 +16,7 @@ import { StudentFinance } from "./student-finance";
 import { useStudentSearch } from "./search";
 import { useRowSelect } from "./row-select";
 import { t as tx, useT } from "@/i18n";
+import { gatewayPayment } from "@/lib/student-finance/gateway-payment";
 
 type Cell = string | number;
 type Src = "ob" | "col" | "disc" | "tr" | "bus" | "adj" | "rcpt" | "pend";
@@ -48,9 +49,9 @@ const grouped = (label: string, key: (r: Row) => string, val: (r: Row) => number
   return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, t]) => ({ amount: t.v, cells: [k, t.n, money(t.v)] })).map((x) => ({ ...x, name: label }));
 };
 const G_H = (l: string) => [l, tx("sf.457"), tx("sf.087")];
-const COL_H = lazyList(() => ([tx("sf.031"), tx("sf.085"), tx("sf.000"), tx("sf.124"), tx("sf.348"), tx("sf.271"), tx("sf.088"), tx("sf.458"), tx("sf.087")]));
+const COL_H = lazyList(() => ([tx("sf.031"), tx("sf.085"), tx("sf.000"), tx("sf.124"), tx("sf.348"), tx("sf.271"), tx("sf.088"), tx("sf.458"), "بوابة الدفع", "مرجع المعاملة", tx("sf.087")]));
 const okCol = (d: Row[]) => d.filter((r) => r["status"] !== "reversed");
-const colRec = (r: Row): Rec => ({ ...base(r), date: String(r["paid_at"]), method: String(r["method"]), actor: String(r["actor"]), amount: num(r["amount"]), cells: [String(r["paid_at"]), String(r["receipt"] ?? "—"), String(r["name"]), [cls(r)["grade"], cls(r)["section"]].filter(Boolean).join(" / "), `${KIND_LABEL[String(r["kind"])] ?? ""} — ${TERM_LABEL(num(r["term"]))}`, `${yr(r["year"])}${r["previous"] ? " (" + tx("sf.547") + ")" : ""}`, METHOD_LABEL[String(r["method"])] ?? String(r["method"]), String(r["actor"] || "—"), money(r["amount"])] });
+const colRec = (r: Row): Rec => ({ ...base(r), date: String(r["paid_at"]), method: String(r["method"]), actor: String(r["actor"]), amount: num(r["amount"]), cells: [String(r["paid_at"]), String(r["receipt"] ?? "—"), String(r["name"]), [cls(r)["grade"], cls(r)["section"]].filter(Boolean).join(" / "), `${KIND_LABEL[String(r["kind"])] ?? ""} — ${TERM_LABEL(num(r["term"]))}`, `${yr(r["year"])}${r["previous"] ? " (" + tx("sf.547") + ")" : ""}`, METHOD_LABEL[String(r["method"])] ?? String(r["method"]), String(r["actor"] || "—"), gatewayPayment(r)?.name ?? "—", gatewayPayment(r)?.transaction ?? String(r["ref"] || "—"), money(r["amount"])] });
 const DISC_H = lazyList(() => ([tx("sf.000"), tx("sf.124"), tx("sf.426"), tx("sf.113"), tx("sf.291"), tx("sf.078"), tx("sf.132"), tx("sf.402"), tx("sf.084")]));
 const discRec = (r: Row): Rec => ({ ...base(r), amount: num(r["amount"]), cells: [String(r["name"]), String(cls(r)["grade"] ?? ""), yr(r["year"]), TERM_LABEL(num(r["term"])), String(r["discount"]), KIND_LABEL[String(r["fee_kind"])] ?? "", money(r["amount"]), r["automatic"] ? tx("sf.180") : tx("sf.386"), r["active"] ? tx("sf.388") : r["manual_override"] ? tx("sf.459") : tx("sf.090")] });
 const TR_H = lazyList(() => ([tx("sf.000"), tx("sf.124"), tx("sf.243"), tx("sf.113"), tx("sf.128"), tx("sf.241"), tx("sf.291"), tx("sf.004"), tx("sf.080"), tx("sf.084")]));

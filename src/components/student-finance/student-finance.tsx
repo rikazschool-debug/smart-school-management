@@ -16,6 +16,7 @@ import { arabicError } from "@/lib/session";
 import { SF_KEY, num, validAllocation, type Obligation } from "@/lib/student-finance/labels";
 import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, paymentState, lazyMap, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
+import { GatewayDetails } from "./gateway-details";
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
@@ -94,6 +95,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-2"><div className="flex flex-wrap items-center gap-3"><b className="text-lg tabular-nums">{money(c["amount"])}</b><span className={`rounded-md px-2 py-1 text-xs font-medium ${c["status"] === "reversed" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}>{COLLECTION_STATUS[c["status"]] ?? c["status"]}</span></div>
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span>{METHOD_LABEL[c["method"]]}</span><span className="tabular-nums" dir="ltr">{c["paid_at"]}</span>{c["ref"] && <span>{tx("sf.637")} <bdi>{c["ref"]}</bdi></span>}</div>
+              <GatewayDetails row={c} />
             </div>
             {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"]); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><ReceiptButtons r={r} /></div> : null; })()}
           </div>

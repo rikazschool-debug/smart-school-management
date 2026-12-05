@@ -1,3 +1,9 @@
+# Dec 5 — custom gateway electronic receipts (test only)
+- [x] Freeze gateway name, transaction and confirmation time on verified electronic collections/receipts; preserve manual/historical issuer and existing bank review.
+- [x] Expose authorized payment metadata in family/student records and statements; electronic receipt screen/print/PDF omits issuer.
+- [x] Browser original 21/21 + receipt journey 12/12 + final print/PDF recapture; server original 33/33 + receipts 23/23; units 75/75; RLS 96/96. Both school defaults used by PayNow, one 400 receipt and 600 remaining; manual accountant retained. Evidence gateway-electronic-receipts-2026-12-05.
+- [ ] External provider sandbox remains blocked: no provider account exists; no production/publication/real payments.
+
 # Dec 5 — custom payment gateway (test only)
 - [x] Test-only configurable gateway setup, AES-GCM server credentials, header/Bearer/Basic support, request/response mappings, query/HMAC verification and school defaults; external hosts require explicit server approval, redirects refused.
 - [x] Guardian simulated hosted payment, verified atomic allocation through sf_collect and deferred internal receipt; replay/failure/currency/school refusals verified.

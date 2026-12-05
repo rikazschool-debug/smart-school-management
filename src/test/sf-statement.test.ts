@@ -44,3 +44,12 @@ describe("statement with a reversal after the carry", () => {
     expect(statementLines([fin]).lines.map((l) => l.balance)).toEqual([1500, 500, 1500]);
   });
 });
+
+ describe("verified electronic statement", () => {
+  it("allocates 400 against 1000 once and leaves 600", () => {
+    const f = { ...fin, discounts: [], collections: [{ paid_at: "2026-12-05", status: "recorded", payment_gateway: { name: "Gateway A", transaction: "tx400", confirmed_at: "2026-12-05T21:00:00Z", currency: "SAR", obligation_id: "o1" }, allocations: [{ obligation_id: "o1", amount: 400, kind: "tuition", term: 1 }] }] };
+    const s = statementLines([f]);
+    expect(s.closing).toBe(600);
+    expect(s.lines.filter(l => l.credit > 0).map(l => l.credit)).toEqual([400]);
+  });
+});

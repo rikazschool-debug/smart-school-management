@@ -12,6 +12,7 @@ import { KIND_LABEL, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, money, paymentSt
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
 import { PayNow } from "./pay-now";
+import { GatewayDetails } from "./gateway-details";
 
 type Prev = { carry_id: string; direction: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 type Fin = { student: Row; updated_at: string; year_key: string | null; obligations: Obligation[]; previous: Prev[]; transport: Row[]; discounts: Row[]; summary: Record<string, Row> };
@@ -171,7 +172,7 @@ function FamilyReceipts({ kids, single = false }: { kids: Fin[]; single?: boolea
           return <tr key={String(r["id"])} className="border-t"><td className="p-2 font-mono">{String(r["number"])}</td><td className="p-2">{String((sn["student"] as Row | undefined)?.["name"] ?? "")}</td>
             <td className="p-2">{sn["paid_at"] ? fmtDateShort(String(sn["paid_at"])) : "—"}</td>
             <td className="p-2">{items.map((i) => `${KIND_LABEL[String(i["kind"])] ?? ""} ${i["term"] ? TERM_LABEL(Number(i["term"])) : ""}`).join(tx("sf.011")) || "—"}</td>
-            <td className="p-2">{money(sn["amount"])}</td><td className="p-2">{METHOD_LABEL[String(sn["method"])] ?? "—"}</td>
+            <td className="p-2">{money(sn["amount"])}</td><td className="p-2"><div className="space-y-2"><span>{METHOD_LABEL[String(sn["method"])] ?? "—"}</span><GatewayDetails row={sn} /></div></td>
             <td className="p-2">{r["status"] === "cancelled" ? tx("sf.090") : tx("sf.091")}</td><td className="p-2"><ReceiptButtons r={r} /></td></tr>; })}
       </tbody></table></div>}
   </section>;

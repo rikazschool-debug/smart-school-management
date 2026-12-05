@@ -12,7 +12,8 @@ import { SF_KEY, num } from "@/lib/student-finance/labels";
 import { TRANSPORT_LABEL, TRANSPORT_TYPES, money, lazyMap, fy, fmtStamp } from "./sf-i18n";
 import { amountInWords } from "@/lib/student-finance/words";
 import { exportPagePdf, exportPdf, exportXlsx, printPage, printReport } from "@/lib/export";
-import { brandHeaderHtml } from "@/lib/export-brand";
+import { brandHeaderHtml, getExportBrand, resolveExportBrand, type ExportBrand } from "@/lib/export-brand";
+import { useSchoolLogo } from "@/components/school-logo";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { StudentFinance } from "./student-finance";
@@ -21,6 +22,7 @@ import { useRowSelect } from "./row-select";
 import { Eye } from "lucide-react";
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
+import { gatewayPayment, receiptIssuer } from "@/lib/student-finance/gateway-payment";
 
 const STATE: Record<string, string> = lazyMap(() => ({ new: tx("sf.230"), exists: tx("sf.231"), partial: tx("sf.232"), no_price: tx("sf.233") }));
 
@@ -87,6 +89,11 @@ const METHOD_AR: Record<string, string> = lazyMap(() => ({ cash: tx("sf.251"), b
 const TERM_AR = (t: number) => (t === 1 ? tx("sf.095") : tx("sf.096"));
 const KIND_AR: Record<string, string> = lazyMap(() => ({ tuition: tx("sf.052"), transport: tx("sf.257") }));
 
+const gatewayReceiptRows = (s: Row): [string, string][] => {
+  const p = gatewayPayment(s);
+  return p ? [["بوابة الدفع", p.name], ["مرجع المعاملة", p.transaction], ["تاريخ تأكيد السداد", fmtStamp(p.confirmedAt, "short")], ["العملة", p.currency]] : [];
+};
+
 /** Receipt lines from the snapshot frozen at issue time — later fee changes never alter it. */
 export function receiptLines(r: Row): [string, string][] {
   const s = r["snapshot"] as Row; const after = (s["after"] ?? {}) as Row; const st = (s["student"] ?? {}) as Row;
@@ -98,7 +105,7 @@ export function receiptLines(r: Row): [string, string][] {
     [tx("sf.063"), s["year"] ? fy(s["year"]) : "—"],
     ...allocs(s).map((a) => [a.label, money(a.amount)] as [string, string]),
     [tx("sf.087"), money(s["amount"])], [tx("sf.263"), amountInWords(s["amount"])], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"] || "—"],
-    [tx("sf.265"), s["actor"] || s["payer"] || "—"], [tx("sf.266"), money(after["recorded"])], [tx("sf.267"), money(after["remaining"])],
+    ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)]]), [tx("sf.266"), money(after["recorded"])], [tx("sf.267"), money(after["remaining"])],
     [tx("sf.160"), s["notes"] || "—"], [tx("sf.268"), r["status"] === "cancelled" ? tx("sf.090") : tx("sf.269")],
   ].map(([a, b]) => [String(a), String(b ?? "—")]);
 }
@@ -107,21 +114,24 @@ const allocs = (s: Row) => ((s["allocations"] ?? []) as Row[]).map((a) => ({ lab
 const h = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Printable receipt: letterhead, title band, student / payment sections, a simple items table and totals. Built only from the frozen snapshot. */
-export function receiptHtml(r: Row) {
+export function receiptHtml(r: Row, explicitBrand?: ExportBrand) {
   const s = r["snapshot"] as Row; const after = (s["after"] ?? {}) as Row; const st = (s["student"] ?? {}) as Row;
+  const school = String(s["school"] ?? "");
+  const currentBrand = getExportBrand();
+  const receiptBrand = explicitBrand ?? { name: school, logo: currentBrand.name === school ? currentBrand.logo : null };
   const cancelled = r["status"] === "cancelled"; const G = "#1f5f4f";
   const box = (title: string, rows: [string, unknown][]) => `<div style="flex:1;border:1px solid #d9e2df;border-radius:10px;overflow:hidden">
     <div style="background:#eef4f2;color:${G};font-weight:700;font-size:12px;padding:6px 12px">${h(title)}</div>
     <table style="width:100%;border-collapse:collapse;font-size:12px">${rows.map(([k, v]) => `<tr><td style="padding:5px 12px;color:#667;width:38%;border-top:1px solid #eef1f0">${h(k)}</td><td style="padding:5px 12px;font-weight:700;border-top:1px solid #eef1f0">${h(v || "—")}</td></tr>`).join("")}</table></div>`;
   const items = allocs(s);
   const TH = `padding:7px 10px;text-align:right;font-size:11px;background:${G};color:#fff`, TDc = `padding:7px 10px;border-bottom:1px solid #e5ebe9;font-size:12px`;
-  return `${brandHeaderHtml({ fallbackName: String(s["school"] ?? ""), side: `${tx("sf.e00")}<bdi dir="ltr"><b>${h(r["number"])}</b></bdi><br>${tx("sf.346")}<bdi dir="ltr">${h(s["paid_at"])}</bdi>` })}
+  return `${brandHeaderHtml({ brand: receiptBrand, side: `${tx("sf.e00")}<bdi dir="ltr"><b>${h(r["number"])}</b></bdi><br>${tx("sf.346")}<bdi dir="ltr">${h(s["paid_at"])}</bdi>` })}
   <div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px">
     <div><div style="font-size:22px;font-weight:700;color:#1f2a44">${tx("sf.347")}</div></div>
     <div style="border:2px solid ${cancelled ? "#b42318" : G};color:${cancelled ? "#b42318" : G};border-radius:999px;padding:4px 16px;font-weight:700;font-size:12px">${cancelled ? tx("sf.e01") : tx("sf.269")}</div></div>
   <div style="display:flex;gap:12px;margin-bottom:14px">
     ${box(tx("sf.e02"), [[tx("sf.086"), st["name"]], [tx("sf.260"), st["national_id"]], [tx("sf.261"), st["csmart_no"]], [tx("sf.e03"), [st["stage"], st["grade"]].filter(Boolean).join(" — ")], [tx("sf.239"), st["section"]], [tx("sf.262"), st["guardian"]]])}
-    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? fy(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"]], [tx("sf.259"), issuedAt(r)], [tx("sf.265"), s["actor"] || s["payer"]], [tx("sf.077"), s["school"]]])}
+    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? fy(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"]], [tx("sf.259"), issuedAt(r)], ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)] as [string, unknown]]), [tx("sf.077"), s["school"]]])}
   </div>
   <table style="width:100%;border-collapse:collapse;border:1px solid #d9e2df;border-radius:10px;overflow:hidden">
     <thead><tr><th style="${TH};width:40px">#</th><th style="${TH}">${tx("sf.348")}</th><th style="${TH}">${tx("sf.063")}</th><th style="${TH};text-align:left">${tx("sf.087")}</th></tr></thead>
@@ -134,17 +144,33 @@ export function receiptHtml(r: Row) {
   </div>
   ${s["notes"] ? `<div style="margin-top:12px;font-size:12px"><span style="color:#667">${tx("sf.351")}</span>${h(s["notes"])}</div>` : ""}
   <div style="display:flex;justify-content:space-between;margin-top:36px;font-size:12px">
-    <div style="text-align:center;width:40%"><div style="color:#667">${tx("sf.265")}</div><div style="font-weight:700;margin-top:4px">${h(s["actor"] || s["payer"] || "—")}</div><div style="border-top:1px solid #999;margin-top:28px;padding-top:4px;color:#888;font-size:10px">${tx("sf.352")}</div></div>
+    ${receiptIssuer(s) === null ? "" : `<div style="text-align:center;width:40%"><div style="color:#667">${tx("sf.265")}</div><div style="font-weight:700;margin-top:4px">${h(receiptIssuer(s))}</div><div style="border-top:1px solid #999;margin-top:28px;padding-top:4px;color:#888;font-size:10px">${tx("sf.352")}</div></div>`}
     <div style="text-align:center;width:40%"><div style="color:#667">${tx("sf.353")}</div><div style="border-top:1px solid #999;margin-top:52px;padding-top:4px;color:#888;font-size:10px">${tx("sf.354")}</div></div>
   </div>`;
 }
-export async function receiptPdf(r: Row) { await exportPagePdf(tx("sf.t27", { p0: r["number"] }), receiptHtml(r)); }
+async function receiptBrand(r: Row) {
+  const s = r["snapshot"] as Row;
+  const schoolId = String(r["school_id"] ?? "");
+  const { data } = await db.from("schools").select("logo_path").eq("id", schoolId).maybeSingle();
+  const path = data?.["logo_path"];
+  const logo = path ? (await db.storage.from("school-logos").createSignedUrl(String(path), 60)).data?.signedUrl ?? null : null;
+  return resolveExportBrand(String(s["school"] ?? ""), logo);
+}
+export async function receiptPdf(r: Row) { await exportPagePdf(tx("sf.t27", { p0: r["number"] }), receiptHtml(r, await receiptBrand(r))); }
 export function receiptPrint(r: Row) { printPage(tx("sf.t27", { p0: r["number"] }), receiptHtml(r)); }
 export function ReceiptButtons({ r }: { r: Row }) { const tx = useT();
-  return <span className="flex gap-1">
+  const [open, setOpen] = useState(false);
+  const logo = useSchoolLogo(String(r["school_id"] ?? ""));
+  const snapshot = r["snapshot"] as Row;
+  const brand = { name: String(snapshot["school"] ?? ""), logo: logo.data ?? null };
+  return <><span className="flex gap-1">
+    <Button size="icon" variant="ghost" aria-label="عرض السند" title="عرض السند" onClick={() => setOpen(true)}><Eye className="size-4" /></Button>
     <Button size="sm" variant="ghost" onClick={() => void receiptPdf(r).catch((e) => toast.error(arabicError(e)))}>PDF</Button>
-    <Button size="sm" variant="ghost" onClick={() => receiptPrint(r)}>{tx("sf.045")}</Button>
-  </span>;
+    <Button size="sm" variant="ghost" onClick={() => printPage(tx("sf.t27", { p0: r["number"] }), receiptHtml(r, brand))}>{tx("sf.045")}</Button>
+  </span><Dialog open={open} onOpenChange={setOpen}><DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-4xl overflow-y-auto sm:max-w-4xl"><DialogHeader><DialogTitle>{tx("sf.347")} {String(r["number"])}</DialogTitle></DialogHeader>
+    <div data-testid="receipt-preview" className="overflow-x-auto rounded-lg border bg-background p-3 sm:p-6"><div className="min-w-[640px]" dangerouslySetInnerHTML={{ __html: receiptHtml(r, brand) }} /></div>
+    <div className="flex justify-end gap-2"><Button variant="outline" onClick={() => void receiptPdf(r).catch((e) => toast.error(arabicError(e)))}>PDF</Button><Button variant="outline" onClick={() => printPage(tx("sf.t27", { p0: r["number"] }), receiptHtml(r, brand))}>{tx("sf.045")}</Button></div>
+  </DialogContent></Dialog></>;
 }
 
 /** Receipts register with search by number/reference/name and date/method filters. */

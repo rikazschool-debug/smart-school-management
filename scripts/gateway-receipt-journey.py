@@ -1,0 +1,116 @@
+import asyncio, json, sys
+from pathlib import Path
+sys.path.insert(0, '/dev-server/scripts/lib')
+from session_login import sign_in
+from playwright.async_api import async_playwright
+
+F = json.load(open('/tmp/browser/payment-gateway/fixture.json'))
+B = 'http://localhost:8080'
+OUT = Path('/tmp/browser/gateway-receipts/evidence')
+OUT.mkdir(parents=True, exist_ok=True)
+results = []
+def check(name, value):
+    results.append({'check': name, 'passed': bool(value)})
+    print('PASS' if value else 'FAIL', name)
+async def login(browser, tag, phone=False):
+    c = await browser.new_context(**({'viewport': {'width': 390, 'height': 844}} if phone else {}))
+    p = await c.new_page()
+    u = F['users'][tag]
+    await sign_in(p, B, u['email'], u['password'])
+    return c, p
+async def child(p, name):
+    await p.goto(B + '/app/family-finance')
+    await p.get_by_role('button', name=name, exact=False).wait_for()
+    await p.get_by_role('button', name=name, exact=False).click()
+    await p.get_by_role('button', name='ادفع الآن').wait_for()
+    await p.locator('tr').filter(has_text='RC-').first.wait_for()
+async def download_receipt(p, row, filename):
+    async with p.expect_download(timeout=45000) as d:
+        await row.get_by_role('button', name='PDF', exact=True).click()
+    await (await d.value).save_as(OUT / filename)
+    check(filename + ' downloaded from receipt button', (OUT / filename).stat().st_size > 10000)
+async def main():
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(headless=True)
+        c, p = await login(browser, 'owner')
+        await p.goto(B + '/app/integrations?tab=services')
+        card = p.get_by_role('region', name='بوابة تجربة أ', exact=True)
+        await card.get_by_role('button', name='إدارة بوابة الدفع').click()
+        await p.get_by_role('checkbox', name='مدرسة الدفع أ', exact=True).check()
+        await p.get_by_role('checkbox', name='البوابة الافتراضية', exact=True).nth(0).check()
+        await p.get_by_role('button', name='تفعيل للمدارس المحددة').click()
+        await p.get_by_role('status').filter(has_text='تم حفظ المدارس').wait_for()
+        await p.get_by_role('heading', name='المدارس والبوابة الافتراضية').scroll_into_view_if_needed()
+        await p.screenshot(path=str(OUT / '1_gateway_school.png'))
+        check('school A has its configured default through the screen', True)
+        await c.close()
+
+        c, p = await login(browser, 'guardian')
+        await child(p, 'طالب دفع تجريبي')
+        row = p.locator('tr').filter(has_text='RC-')
+        check('one 400 receipt and 600 remaining', await row.count() == 1 and '٦٠٠' in await p.inner_text('main'))
+        text = await row.inner_text()
+        check('payment record shows electronic method, A name and transaction', 'دفع إلكتروني' in text and 'بوابة تجربة أ' in text and 'مرجع المعاملة' in text)
+        await row.scroll_into_view_if_needed()
+        await p.screenshot(path=str(OUT / '2_payment_record.png'))
+        await download_receipt(p, row, 'electronic-receipt.pdf')
+        await row.get_by_role('button', name='عرض السند', exact=True).click()
+        preview = p.get_by_test_id('receipt-preview')
+        text = await preview.inner_text()
+        check('electronic preview has gateway, SAR and 400 without issuer field', 'بوابة تجربة أ' in text and 'SAR' in text and '٤٠٠' in text and 'الموظف المسدِّد' not in text and 'أُصدر بواسطة' not in text)
+        await p.screenshot(path=str(OUT / '3_electronic_preview.png'))
+        await p.keyboard.press('Escape')
+        await p.get_by_test_id('child-panel').get_by_role('button', name='كشف الحساب').click()
+        await p.get_by_role('dialog').wait_for()
+        check('statement shows A electronic payment and transaction', 'دفع إلكتروني — بوابة تجربة أ' in await p.get_by_role('dialog').inner_text())
+        await p.screenshot(path=str(OUT / '4_statement.png'))
+        await p.keyboard.press('Escape')
+
+        await p.goto(B + '/app/family-finance')
+        await p.get_by_role('button', name='طالب بوابة ب التجريبي', exact=False).click()
+        await p.get_by_label('مبلغ الدفع (ريال)').fill('400')
+        async with c.expect_page() as popup:
+            await p.get_by_role('button', name='ادفع الآن').click()
+        hosted = await popup.value
+        await hosted.get_by_role('button', name='سداد تجريبي ناجح').wait_for(timeout=30000)
+        await hosted.get_by_role('button', name='سداد تجريبي ناجح').click()
+        await hosted.get_by_role('status').filter(has_text='سند داخلي واحد').wait_for(timeout=30000)
+        await hosted.get_by_role('button', name='سداد تجريبي ناجح').click()
+        await hosted.get_by_role('status').filter(has_text='سند داخلي واحد').wait_for()
+        await hosted.close()
+        await p.get_by_role('button', name='تحقق من السداد').click()
+        await p.get_by_role('status').filter(has_text='حُدّث الرصيد').wait_for()
+        await child(p, 'طالب بوابة ب التجريبي')
+        check('school B pay-now uses B mappings and default', 'بوابة تجربة ب' in await p.locator('tr').filter(has_text='RC-').inner_text())
+        check('B replay leaves one 400 receipt and 600 remaining', await p.locator('tr').filter(has_text='RC-').count() == 1 and '٦٠٠' in await p.inner_text('main'))
+        await p.locator('tr').filter(has_text='RC-').scroll_into_view_if_needed()
+        await p.screenshot(path=str(OUT / '5_school_b_payment.png'))
+        await c.close()
+
+        c, p = await login(browser, 'accountant')
+        await p.goto(B + '/app/finance?v=collect')
+        await p.get_by_role('button', name='طالب غير مرتبط', exact=True).click()
+        await p.get_by_role('button', name='سداد الرسوم', exact=True).click()
+        await p.get_by_role('dialog').last.get_by_role('spinbutton').first.fill('100')
+        await p.get_by_label('طريقة السداد', exact=True).select_option('cash')
+        await p.get_by_role('button', name='تسجيل السداد', exact=True).click()
+        await p.get_by_role('button', name='تأكيد', exact=True).click()
+        await p.get_by_role('dialog').last.get_by_text('محاسب السند اليدوي التجريبي', exact=True).wait_for(timeout=30000)
+        check('manual receipt saved by independent branch accountant', True)
+        await p.screenshot(path=str(OUT / '6_manual_receipt.png'))
+        await download_receipt(p, p.get_by_role('dialog').last, 'manual-receipt.pdf')
+        await c.close()
+
+        c, p = await login(browser, 'guardian', True)
+        await child(p, 'طالب دفع تجريبي')
+        row = p.locator('tr').filter(has_text='RC-')
+        await row.get_by_role('button', name='عرض السند').click()
+        check('phone electronic preview omits issuer', 'الموظف المسدِّد' not in await p.get_by_test_id('receipt-preview').inner_text())
+        check('phone page has no horizontal overflow', await p.evaluate('document.documentElement.scrollWidth <= window.innerWidth'))
+        await p.screenshot(path=str(OUT / '7_phone_receipt.png'))
+        await c.close()
+        await browser.close()
+    (OUT / 'browser-results.json').write_text(json.dumps(results, ensure_ascii=False, indent=2))
+    print(f'{sum(r["passed"] for r in results)} passed / {sum(not r["passed"] for r in results)} failed')
+    if any(not r['passed'] for r in results): raise SystemExit(1)
+if __name__ == '__main__': asyncio.run(main())

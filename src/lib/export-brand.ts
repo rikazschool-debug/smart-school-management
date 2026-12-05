@@ -8,6 +8,10 @@ const cache = new Map<string, string | null>();
 let override: ExportBrand | null = null;
 export const getExportBrand = () => override ?? brand;
 
+export async function resolveExportBrand(name: string, logoUrl: string | null): Promise<ExportBrand> {
+  return { name, logo: logoUrl ? await toData(logoUrl) : null };
+}
+
 async function toData(logoUrl: string) {
   const key = logoUrl.split("?")[0]!;
   if (!cache.has(key)) {
@@ -33,8 +37,8 @@ export async function setExportBrandOverride(name: string | null, logoUrl?: stri
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Professional letterhead: logo + school name on the right, optional side block on the left, brand rule below. */
-export function brandHeaderHtml(opts: { fallbackName?: string | undefined; side?: string } = {}) {
-  const b = getExportBrand();
+export function brandHeaderHtml(opts: { fallbackName?: string | undefined; side?: string; brand?: ExportBrand } = {}) {
+  const b = opts.brand ?? getExportBrand();
   const name = b.name || opts.fallbackName || "";
   if (!name && !b.logo && !opts.side) return "";
   const logo = b.logo ? `<img src="${esc(b.logo)}" alt="" style="width:58px;height:58px;object-fit:contain;border-radius:10px;border:1px solid #dde3e1;background:#fff;padding:3px">` : "";

@@ -1,5 +1,6 @@
 /** Account statement lines built only from sf_get results (obligations, applied discounts, collections). No local balance authority. */
 import { num } from "./labels";
+import { gatewayPayment } from "./gateway-payment";
 type R = Record<string, unknown>;
 export type StatementLine = { date: string; student: string; text: string; debit: number; credit: number; balance: number };
 const KIND: Record<string, string> = { tuition: "الرسوم الدراسية", transport: "المواصلات" };
@@ -29,7 +30,8 @@ export function statementLines(fins: R[], f: { term?: number | undefined; kind?:
       const after = (a: R, when: unknown) => ids.has(a["obligation_id"]) || (since.has(a["obligation_id"]) && String(when ?? "") >= String(since.get(a["obligation_id"])));
       const allocs = (c["allocations"] as R[]) ?? [];
       const paid = allocs.filter((a) => after(a, c["created_at"])).reduce((s, a) => s + num(a["amount"]), 0);
-      if (paid) raw.push({ date: String(c["paid_at"] ?? c["created_at"] ?? ""), at: String(c["created_at"] ?? ""), student: name, text: `سداد${c["ref"] ? ` (${String(c["ref"])})` : ""}`, debit: 0, credit: paid });
+      const gateway = gatewayPayment(c);
+      if (paid) raw.push({ date: String(c["paid_at"] ?? c["created_at"] ?? ""), at: String(c["created_at"] ?? ""), student: name, text: gateway ? `دفع إلكتروني — ${gateway.name} — ${gateway.transaction} — ${gateway.currency} — ${allocs.filter((a) => after(a, c["created_at"])).map((a) => { const o = [...obs, ...prev.map(p => p["obligation"] as R)].find(o => o["id"] === a["obligation_id"]); return `${KIND[String(o?.["kind"])] ?? ""} ${TERM(o?.["term"])}`; }).join("، ")}` : `سداد${c["ref"] ? ` (${String(c["ref"])})` : ""}`, debit: 0, credit: paid });
       const back = c["status"] === "reversed" ? allocs.filter((a) => after(a, c["updated_at"] ?? c["created_at"])).reduce((s, a) => s + num(a["amount"]), 0) : 0;
       if (back) raw.push({ date: String(c["updated_at"] ?? c["created_at"] ?? ""), at: String(c["updated_at"] ?? c["created_at"] ?? ""), student: name, text: "إلغاء سداد", debit: back, credit: 0 });
     }
