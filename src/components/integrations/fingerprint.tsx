@@ -68,9 +68,9 @@ export function FingerprintCard({ st, onManage }: { st: FpStatus | undefined; on
 }
 
 /** The management panel: link method, link status, then the tools of the selected method. */
-export function FingerprintPanel({ org }: { org: string }) {
+export function FingerprintPanel({ org, initialMethod = "adms_bridge" }: { org: string; initialMethod?: FpMethod }) {
   const t = useT();
-  const [method, setMethod] = useState<FpMethod>("adms_bridge");
+  const [method, setMethod] = useState<FpMethod>(initialMethod);
   const q = useFingerprint(org);
   if (q.isLoading) return <LoadingState />;
   if (q.error || !q.data) return <ErrorState message={tr("w35.loadError")} onRetry={() => void q.refetch()} />;

@@ -1,3 +1,9 @@
+# Dec 5 — Add new connection (test only)
+- [x] Ready-provider selector and method-specific current settings; existing links reused; unsupported provider request saved via existing platform support.
+- [x] Custom connection direction/catalog/school/field selection, save, cards and persisted operation logs; existing manual Webhooks flow unchanged. Admissions execution can be explicitly enabled only on the authorized test backend; all other wizard keys default dry-run.
+- [x] Browser 15/15 + final checks 4/4, permission/school scope 8/8, units 21/21, fingerprint regressions browser 9/9 + signed receiving 21/21. Actual admissions request reached school A once; no record in school B. Evidence in /mnt/documents/new-connection-2026-12-05/; isolated fixture removed.
+- [ ] Unverified: real Maqsam/WATI connection tests (isolated test group has no provider credentials/binding), physical fingerprint device (ADMS ingest keys/intake not configured); no external send performed. Incoming field remapping is unavailable in the existing supported operation contracts; canonical catalog fields only. No production/deploy.
+
 # Dec 5 — staff payment-request tracking (test only)
 - [x] Include own requests alongside the existing authorized review pool without changing database permissions; deduplicate and retain newest-first order.
 - [x] Unit 16/16, browser 6/6: staff submits 125 SAR, tracks/reopens own request desktop/mobile; unrelated request refused; owner/reviewer lists preserved. Build OK; isolated fixture removed, no publish or external sends.

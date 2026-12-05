@@ -13,6 +13,7 @@ import { intServices, watiTest } from "@/lib/integration-services.functions";
 import { serviceState, type ServiceKey, type SvcState } from "@/lib/integration-services";
 import { Badge, fmt } from "./shared";
 import { FingerprintCard, FingerprintPanel, useFingerprint } from "./fingerprint";
+import { CustomConnectionCards, NewConnection } from "./new-connection";
 import { tr } from "@/i18n";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -61,10 +62,12 @@ export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | 
   );
   return (
     <div className="space-y-4">
+      <div className="flex justify-end"><NewConnection orgId={orgId} renderReady={(service, method) => service === "fingerprint" ? <FingerprintPanel key={method} org={orgId} initialMethod={method} /> : <div className="space-y-4"><ServiceCard k={service} s={q.data} state={st[service]} />{service === "maqsam" ? <MqSettingsPanel orgId={orgId} /> : <WatiPanel orgId={orgId} s={q.data.wati} />}</div>} /></div>
       <p className="text-sm text-muted-foreground">{tr("w31.intro")} {tr("w31.yearNote")}</p>
       <div className="grid gap-4 lg:grid-cols-2">
         {(["maqsam", "wati"] as const).map((k) => <ServiceCard key={k} k={k} s={q.data} state={st[k]} onManage={() => open(k)} />)}
         <FingerprintCard st={fq.data} onManage={() => open("fingerprint")} />
+        <CustomConnectionCards orgId={orgId} />
       </div>
     </div>
   );
