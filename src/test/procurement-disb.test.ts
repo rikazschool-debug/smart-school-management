@@ -1,5 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll } from "@/components/procurement/disb-model";
+import { fmtPrint } from "@/components/procurement/shared";
+
+describe("printed payment-request dates", () => {
+  it("writes one direction-neutral string so an RTL paragraph cannot put the time before the date", () => {
+    const s = fmtPrint("2026-12-05T10:16:00.000Z");
+    expect(s).toBe("2026-12-05 13:16");
+    expect(s).not.toMatch(/[٠-٩]/);
+  });
+
+  it("keeps a missing date as a dash", () => {
+    expect(fmtPrint(null)).toBe("—");
+    expect(fmtPrint(undefined)).toBe("—");
+  });
+});
 
 describe("payment request presentation status", () => {
   it("shows a running request as not approved when every active line is rejected", () => {

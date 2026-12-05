@@ -1,3 +1,10 @@
+# Dec 5 — printed tables and dates (test only)
+- [x] Print window now styles tables itself (shared PRINT_CSS in src/lib/export.ts): the payment-request list print was a bare borderless table at half the page width; selected/full-list prints now show a full-width bordered table with a filled header that repeats across pages.
+- [x] Request summary header moved into <thead> so it repeats; print/PDF of a branch request waits for the school logo to be embedded (was printable logo-less inside the loading gap).
+- [x] Printed documents use direction-neutral dates (fmtPrint, Latin year-first) — an ar-SA date+time renders with the time before the date in RTL; the on-screen list/detail keeps fmt.
+- [x] scripts/pc-print-format-journey.py 5/5 + visual check of the printed pages; regressions: stages 6/6, bulk 8/8, pc3 17/17, pc-open 10/10, vitest 12/12. Fixture removed; no publish or external sending.
+- [ ] Not changed (not reported): the Excel/PDF list export still writes Arabic-Indic date cells, and other sections' print output was not audited screen-by-screen.
+
 # Dec 5 — payment-request bulk actions + report logos (test only)
 - [x] Visible-row selection, select-all/clear, and a selected-only Excel/PDF/print action bar; original full-filtered-list actions retained. Unit 10/10.
 - [x] Group reports use the organization logo (not the profile avatar); school reports and branch-request details use the school logo, with print/PDF held until the school logo is embedded. Group logo can be replaced from the schools page.

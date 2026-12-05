@@ -76,6 +76,20 @@ const CSS = `font-family:Cairo,sans-serif;color:#111;direction:rtl;background:#f
 const TABLE = `width:100%;border-collapse:collapse;font-size:11px`;
 const TD = `border:1px solid #bbb;padding:4px 6px;text-align:right;vertical-align:top;word-break:break-word;white-space:normal`;
 
+/** Shared print stylesheet. The print window used to style only <body>, so a caller that passed a plain
+ *  <table> printed it borderless and at its content width — collapsed into one half of the page.
+ *  Every printed document (a list or a one-page record) now gets the same table, heading and page-break rules;
+ *  a caller's own inline styles still win over these defaults. */
+const PRINT_CSS = `*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+th,td{border:1px solid #bbb;padding:4px 6px;text-align:right;vertical-align:top;word-break:break-word;white-space:normal}
+th{background:#eef3f1;font-weight:700}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+h1{font-size:18px;margin:10px 0 4px}h2{font-size:16px;margin:12px 0 6px}h3{font-size:13px;margin:14px 0 6px}
+p{margin:4px 0;font-size:11px}ul{margin:4px 0;padding-inline-start:18px;font-size:11px}
+img{max-width:100%}`;
+
 function headerHtml(meta: ExportMeta, n: number) {
   return brandHeaderHtml({ fallbackName: meta.school }) + `<div style="font-size:18px;font-weight:700;margin-bottom:4px">${esc(meta.title)}</div>` +
     metaLines(meta, n).map((l) => `<div style="font-size:11px;color:#444">${esc(l)}</div>`).join("");
@@ -185,7 +199,7 @@ export function printReport(meta: ExportMeta, headers: string[], shownRows: Cell
   w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(meta.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>@page{size:A4;margin:14mm 10mm 16mm;@bottom-center{content:"${tl("صفحة")} " counter(page) " ${tl("من")} " counter(pages);font:10px Cairo}}
-body{${CSS};margin:0}thead{display:table-header-group}tr{break-inside:avoid}</style></head><body>
+body{${CSS};margin:0}${PRINT_CSS}</style></head><body>
 ${headerHtml(meta, n)}<table style="${TABLE};margin-top:10px">${theadHtml(headers)}<tbody>${rows.map((r, i) => rowHtml(r, i >= n)).join("")}</tbody></table>
 <script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))</script></body></html>`);
   w.document.close();
@@ -216,7 +230,7 @@ export function printPage(title: string, html: string) {
   if (!w) throw new Error(tl("اسمح بالنوافذ المنبثقة للطباعة"));
   w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<style>@page{size:A4;margin:12mm}body{${CSS};margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>${html}
+<style>@page{size:A4;margin:12mm}body{${CSS};margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}${PRINT_CSS}</style></head><body>${html}
 <script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))</script></body></html>`);
   w.document.close();
 }
