@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-05 — payment-request bulk actions and report branding (test only)
+- Added visible-row checkboxes/select-all and selected-only Excel, PDF and print actions. Stale or filtered-out IDs cannot enter the bulk data; original full-list exports remain unchanged. Pure selection/search/status tests 10/10 and typecheck passed.
+- Corrected group letterheads to use `organizations.logo_path` rather than the signed-in user's avatar. School contexts keep `schools.logo_path`; branch-request details override the consolidated group letterhead with their school. Print/PDF waits for the school logo data URL, closing a fast-click race that initially stamped the group logo. Group logo upload is available on the schools page.
+- Fresh isolated browser journey 8/8: two selected refs in Excel and print, unselected third excluded, PDF downloaded (one A4 landscape page) and rendered visually with the group logo, branch detail and school workspace showed the distinct school logo, and 390px selected actions had no horizontal overflow. Existing two-stage approval/commission/payment journey rerun 6/6. Synthetic organization/users/requests/logo objects removed; no production, publish or external sending.
+
 ## 2026-12-04 — achievement records in learning outcomes (test only)
 - Added «سجلات التحصيل» under learning outcomes using only the caller-authorized record list, with source links and metadata-only Excel/PDF/print. Free-text document scores are not converted into measurements.
 - Fresh isolated fixture: sv-ach-e2e 155/155. Browser: supervisor, system manager, principal and teacher saw scoped records; school B (outside availability) did not appear; supervisor opened the diagnosis source with pre-score 38 and downloaded one-row Excel and one-page PDF. Unit tests 27/27.

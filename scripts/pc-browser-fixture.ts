@@ -18,6 +18,7 @@ if (mode === "teardown") {
   for (const u of fx.userIds) tr.addUser(u);
   for (const s of fx.schools) tr.addSchool(s);
   await tr.deleteNotifications().catch(() => {});
+  for (const [bucket, paths] of Object.entries(fx.logoFiles ?? {})) await admin.storage.from(bucket).remove(paths as string[]);
   await admin.from("perm_log").delete().eq("org_id", fx.org); await admin.from("perm_assignments").delete().eq("org_id", fx.org);
   await tr.purgeOrg(fx.org);
   for (const u of fx.userIds) await admin.auth.admin.deleteUser(u);
@@ -73,7 +74,25 @@ if (process.argv.includes("--carry")) {
   const r = await o.c.rpc("pc_custody_save_approve", { _org: org, _school: A, _school_ids: [], _holder: users.officer!.id, _purpose: "مشتريات الفصل الثاني", _amount: 100, _due: new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10), _key: crypto.randomUUID() });
   if (r.error) throw r.error; carryTarget = r.data as string;
 }
+let bulk: { id: string; ref: string }[] = [];
+const logoFiles: Record<string, string[]> = {};
+if (process.argv.includes("--bulk")) {
+  for (const [i, description] of ["طلب التحديد الأول", "طلب التحديد الثاني", "طلب غير محدد"].entries()) {
+    const r = await users.officer!.c.rpc("pc_disb_save", { _org: org, _d: { target: "branch", school_id: A, other_place: null, lines: [{ kind: "invoice", description, amount: (i + 1) * 100, payee: `B-${i + 1}`, ref_no: `F-${i + 1}`, due_date: null }] }, _key: crypto.randomUUID() });
+    if (r.error) throw r.error;
+    const d = (await users.officer!.c.rpc("pc_disb_get", { _id: r.data })).data;
+    bulk.push({ id: r.data as string, ref: d.ref as string });
+  }
+  const groupPath = `${org}/bulk-group.svg`, schoolPath = `${A}/bulk-school.svg`;
+  const groupSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#c2410c"/><text x="60" y="68" text-anchor="middle" font-size="24" fill="white">GROUP</text></svg>`;
+  const schoolSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#047857"/><text x="60" y="68" text-anchor="middle" font-size="22" fill="white">SCHOOL</text></svg>`;
+  const gu = await admin.storage.from("org-logos").upload(groupPath, groupSvg, { contentType: "image/svg+xml" }); if (gu.error) throw gu.error;
+  const su = await admin.storage.from("school-logos").upload(schoolPath, schoolSvg, { contentType: "image/svg+xml" }); if (su.error) throw su.error;
+  const go = await admin.from("organizations").update({ logo_path: groupPath }).eq("id", org); if (go.error) throw go.error;
+  const so = await admin.from("schools").update({ logo_path: schoolPath }).eq("id", A); if (so.error) throw so.error;
+  logoFiles["org-logos"] = [groupPath]; logoFiles["school-logos"] = [schoolPath];
+}
 mkdirSync("/tmp/browser/pc", { recursive: true });
-writeFileSync(FX, JSON.stringify({ org, custody: openCustody, carryTarget, schools: [A], userIds: Object.values(users).map((u) => u.id), pw, emails: Object.fromEntries(Object.entries(users).map(([k, u]) => [k, u.email])) }, null, 1));
+writeFileSync(FX, JSON.stringify({ org, custody: openCustody, carryTarget, bulk, logoFiles, schools: [A], userIds: Object.values(users).map((u) => u.id), pw, emails: Object.fromEntries(Object.entries(users).map(([k, u]) => [k, u.email])) }, null, 1));
 console.log("fixture ready", FX);
 process.exit(0);

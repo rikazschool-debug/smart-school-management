@@ -2,6 +2,8 @@
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
+2026-12-05 (payment-request selection and branding, test only): bulk Excel/PDF/print reuses the same caller-authorized `pc_disb_list` rows and adds no record or export permission. Only selected visible IDs are exported. Report branding changes presentation only: group logo in group context, school logo in school context and for branch-request details. `org_set_logo` remains owner/platform-admin only and storage reads remain membership-scoped; no role defaults or data-access rules widened.
+
 2026-12-04 (achievement documents in learning outcomes, test only): the new document view and exports consume only the existing authenticated sv_rec_list result; detail links re-enter sv_rec_get. Exported fields are title, school, teacher, status, version, author and updated time only, never comments or record data. No table grants, RPC changes, memberships or role defaults changed. Document scores are not imported into sv5 measurements.
 
 2026-12-01 (closed-year financial setup, test only): sf_prices and sf_discounts setup writes now refuse closed school years even for org_owner, including old/new discount scopes, bulk writes, price due dates, and copy destinations. Closed-year copy sources stay readable. New internal guard/trigger helpers are service-role-only; existing authenticated setup RPC authority remains owner-only. Collection/receipt permissions are unchanged; live rolled-back owner repayment gives 1,000−400=600 with one internal receipt, and an isolated delegated accountant test verifies the same rule. No RLS widening, role changes, production updates or publishing.

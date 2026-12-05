@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Check, CheckCircle2, Clock3, Pencil, Plus, Printer, Trash2, X, XCircle } from "lucide-react";
@@ -10,13 +10,14 @@ import { ask, askText } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
 import { BackLink, DateRange, DetailHeader, FField, Field, FormCard, FormSection, Panel, SearchBox, Stat, StatGrid, Toolbar, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
-import { disbDisplayStatus, disbMatchesSearch } from "@/components/procurement/disb-model";
+import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll } from "@/components/procurement/disb-model";
 import { fmt, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { tl } from "@/i18n";
 import { getLang } from "@/i18n/core";
 import { exportPagePdf, printPage } from "@/lib/export";
-import { brandHeaderHtml } from "@/lib/export-brand";
+import { brandHeaderHtml, setExportBrandOverride } from "@/lib/export-brand";
+import { useSchoolLogo } from "@/components/school-logo";
 
 export const D_KIND = () => ({ invoice: tl("فاتورة"), quote: tl("عرض سعر"), gov: tl("مدفوعات حكومية"), dues: tl("مستحقات") } as Record<string, string>);
 export const D_STATUS = () => ({ running: tl("جارية"), approved: tl("معتمد"), cancelled: tl("ملغى") } as Record<string, string>);
@@ -100,24 +101,27 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const [term, setTerm] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const q = useQuery({ queryKey: ["pc-disb", orgId, mine, status], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_list", { _org: orgId, _mine: mine, _status: status || null }); if (error) throw error; return data as Row[]; } });
   const rows = (q.data ?? []).filter((r) => (!kind || ((r.kinds as string[] | undefined) ?? [r.kind]).includes(kind))
     && disbMatchesSearch(r, term)
     && (!from || String(r.created_at).slice(0, 10) >= from) && (!to || String(r.created_at).slice(0, 10) <= to));
+  const chosen = disbSelectedRows(rows, selected);
   const heads = [tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("تاريخ الطلب"), tl("تاريخ الاعتماد"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
-  const cells = () => rows.map((r) => [r.ref, kindsLabel(r), placeLabel(r), r.creator ?? "", fmt(r.created_at), r.approved_at ? fmt(r.approved_at) : "", Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), statusLabel(r)]);
+  const cells = (source: Row[] = rows) => source.map((r) => [r.ref, kindsLabel(r), placeLabel(r), r.creator ?? "", fmt(r.created_at), r.approved_at ? fmt(r.approved_at) : "", Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), statusLabel(r)]);
   const filters = [status && D_STATUS()[status], kind && D_KIND()[kind], term && term, from && `${tl("من")} ${from}`, to && `${tl("إلى")} ${to}`].filter(Boolean) as string[];
   const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-  function print() {
-    if (!rows.length) { toast.error(tl("لا توجد طلبات")); return; }
-    const html = `${brandHeaderHtml()}<h2>${esc(title)}</h2>${filters.length ? `<p>${filters.map(esc).join(" · ")}</p>` : ""}<table><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${cells().map((c) => `<tr>${c.map((x) => `<td>${esc(typeof x === "number" ? sar(x) : x ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    printPage(title, html);
+  function print(source: Row[] = rows, reportTitle = title) {
+    if (!source.length) { toast.error(tl("لا توجد طلبات")); return; }
+    const html = `${brandHeaderHtml()}<h2>${esc(reportTitle)}</h2>${filters.length ? `<p>${filters.map(esc).join(" · ")}</p>` : ""}<table><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${cells(source).map((c) => `<tr>${c.map((x) => `<td>${esc(typeof x === "number" ? sar(x) : x ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    printPage(reportTitle, html);
   }
+  const selectedTitle = `${title} — ${tl("الطلبات المحددة")}`;
   return (
     <div className="space-y-3">
       <Toolbar actions={<>
-        <ExportButtons meta={{ title, filters }} headers={heads} rows={cells} />
-        <Button size="sm" variant="outline" onClick={print}><Printer className="size-4" />{tl("طباعة")}</Button>
+        <ExportButtons meta={{ title, filters }} headers={heads} rows={() => cells()} />
+        <Button size="sm" variant="outline" onClick={() => print()}><Printer className="size-4" />{tl("طباعة")}</Button>
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب صرف جديد")}</Button>}
       </>}>
         <SearchBox placeholder={tl("رقم الطلب أو الوصف أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
@@ -125,11 +129,18 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
         <Field label={tl("نوع الطلب")}><select aria-label={tl("تصفية حسب نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>
+      {chosen.length > 0 && <div data-testid="disb-bulk-actions" className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 p-3">
+        <span className="me-auto text-sm font-semibold">{tl("تم تحديد")} {chosen.length} {tl("طلب")}</span>
+        <ExportButtons meta={{ title: selectedTitle, filters, note: tl("يشمل الطلبات المحددة فقط") }} headers={heads} rows={() => cells(chosen)} />
+        <Button size="sm" variant="outline" onClick={() => print(chosen, selectedTitle)}><Printer className="size-4" />{tl("طباعة المحدد")}</Button>
+        <Button size="sm" variant="ghost" onClick={() => setSelected(new Set())}><X className="size-4" />{tl("إلغاء التحديد")}</Button>
+      </div>}
     <Panel title={title} count={rows.length} flush>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !rows.length ? <div className="p-4"><EmptyState title={tl("لا توجد طلبات")} hint={mine ? tl("قدّم طلبك من زر «طلب صرف جديد».") : tl("تظهر هنا الطلبات المقدّمة ضمن نطاق صلاحياتك.")} /></div> : (
-        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr>{heads.slice(0, 6).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{heads[6]}</th><th className={THN}>{heads[7]}</th><th className={TH}>{heads[8]}</th></tr></thead>
+        <div className="overflow-x-auto"><table className="w-full text-sm"><thead className={THEAD}><tr><th className={TH}><input data-testid="disb-select-all" aria-label={tl("تحديد كل الطلبات الظاهرة")} type="checkbox" className="size-4 accent-primary" checked={chosen.length === rows.length} ref={(el) => { if (el) el.indeterminate = chosen.length > 0 && chosen.length < rows.length; }} onChange={() => setSelected((old) => disbToggleAll(rows, old))} /></th>{heads.slice(0, 6).map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{heads[6]}</th><th className={THN}>{heads[7]}</th><th className={TH}>{heads[8]}</th></tr></thead>
           <tbody>{rows.map((r) => (
             <tr key={r.id} className={TRC} onClick={() => open(r.id)}>
+              <td className={TD} onClick={(e) => e.stopPropagation()}><input aria-label={`${tl("تحديد الطلب")} ${r.ref}`} type="checkbox" className="size-4 accent-primary" checked={selected.has(String(r.id))} onChange={() => setSelected((old) => { const next = new Set(old); if (next.has(String(r.id))) next.delete(String(r.id)); else next.add(String(r.id)); return next; })} /></td>
               <td className={`${TD} font-mono text-xs`}>{r.ref}</td><td className={TD}>{kindsLabel(r)}</td><td className={TD}>{placeLabel(r)}</td><td className={TD}>{r.creator}</td><td className={TD}>{fmt(r.created_at)}</td><td className={TD}>{r.approved_at ? fmt(r.approved_at) : "—"}</td>
               <td className={TDN}>{sar(r.requested_total)}</td><td className={TDN}>{r.approved_total == null ? "—" : sar(r.approved_total)}</td>
               <td className={TD}><div className="flex flex-wrap items-center gap-1.5"><Pill tone={TONE[disbDisplayStatus(r)] ?? "muted"}>{statusLabel(r)}</Pill>{r.paid_at ? <Pill tone="ok">{tl("مدفوع")}</Pill> : null}</div></td>
@@ -142,6 +153,20 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
 export function DisbDetail({ id, back }: { id: string; back: () => void }) {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["pc-disb-get", id], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_get", { _id: id }); if (error) throw error; return data as Row; } });
+  const detailSchoolId = q.data?.target === "branch" ? q.data.school_id ?? null : null;
+  const detailSchoolName = q.data?.target === "branch" ? q.data.school ?? "" : "";
+  const detailLogo = useSchoolLogo(detailSchoolId);
+  const [brandReady, setBrandReady] = useState(false);
+  // A branch request is a school document even when the owner opens it from the consolidated group view.
+  // Wait for the signed logo to become an embedded data URL before enabling print/PDF, so a fast click cannot stamp the group logo.
+  useEffect(() => {
+    let live = true;
+    setBrandReady(false);
+    if (!q.data) return () => { live = false; };
+    const ready = detailSchoolId ? setExportBrandOverride(detailSchoolName, detailLogo.data ?? null) : setExportBrandOverride(null);
+    void ready.then(() => { if (live) setBrandReady(true); });
+    return () => { live = false; void setExportBrandOverride(null); };
+  }, [q.data, detailSchoolId, detailSchoolName, detailLogo.data]);
   const [edit, setEdit] = useState<Row | null>(null);
   const [busy, setBusy] = useState(false);
   const [payDate, setPayDate] = useState("");
@@ -230,11 +255,11 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
         actions={<>
           {d.can.approve && <label className="flex items-center gap-2 text-sm">{tl("تاريخ الصرف")}<Input aria-label={tl("تاريخ الصرف")} type="date" min={today} className="h-9 w-40" value={payDate} onChange={(e) => setPayDate(e.target.value)} /></label>}
           {d.can.approve && <Button disabled={locked || !approvedLines.length || !payDate} title={!approvedLines.length ? tl("اعتمد بندًا واحدًا على الأقل") : pending ? tl("البنود غير المعتمدة لا تدخل في المبلغ المعتمد") : undefined} onClick={() => void finalize(payDate)}><Check className="size-4" />{tl("موافق")}</Button>}
-          {d.can.commission && <Button disabled={locked} onClick={() => void commission()}><Printer className="size-4" />{tl("تعميد وطباعة الملخص")}</Button>}
+          {d.can.commission && <Button disabled={locked || !brandReady} onClick={() => void commission()}><Printer className="size-4" />{tl("تعميد وطباعة الملخص")}</Button>}
           {d.can.pay && <Button variant="outline" disabled={locked} onClick={() => void pay()}>{tl("تسجيل الدفع")}</Button>}
           {d.can.cancel && <Button variant="outline" onClick={() => void cancel()}>{tl("إلغاء الطلب")}</Button>}
-          <Button variant="outline" onClick={() => { try { printPage(docTitle(), docHtml()); } catch (e) { toast.error(arabicError(e)); } }}>{tl("طباعة")}</Button>
-          <Button variant="outline" onClick={() => void exportPagePdf(docTitle(), docHtml()).catch((e) => toast.error(arabicError(e)))}>PDF</Button>
+          <Button variant="outline" disabled={!brandReady} onClick={() => { try { printPage(docTitle(), docHtml()); } catch (e) { toast.error(arabicError(e)); } }}>{tl("طباعة")}</Button>
+          <Button variant="outline" disabled={!brandReady} onClick={() => void exportPagePdf(docTitle(), docHtml()).catch((e) => toast.error(arabicError(e)))}>PDF</Button>
         </>} />
       <StatGrid cols={3}>
         <Stat label={tl("بنود معتمدة")} value={approvedLines.length} hint={sar(lineSum(approvedLines))} tone="ok" icon={CheckCircle2} />

@@ -20,3 +20,19 @@ export function disbMatchesSearch(row: Record<string, unknown>, term: string): b
   return [row["ref"], row["creator"], row["school"], row["other_place"], row["descriptions"]]
     .some((x) => String(x ?? "").toLowerCase().includes(k));
 }
+
+/** Bulk actions receive only visible rows explicitly selected by the user; stale/hidden IDs never leak into exports. */
+export function disbSelectedRows<T extends { id?: unknown }>(rows: T[], selected: ReadonlySet<string>): T[] {
+  return rows.filter((row) => selected.has(String(row["id"] ?? "")));
+}
+
+/** Select all visible requests, or remove exactly those visible requests when all are already selected. */
+export function disbToggleAll<T extends { id?: unknown }>(rows: T[], selected: ReadonlySet<string>): Set<string> {
+  const next = new Set(selected);
+  const all = rows.length > 0 && disbSelectedRows(rows, selected).length === rows.length;
+  for (const row of rows) {
+    const id = String(row["id"] ?? "");
+    if (all) next.delete(id); else next.add(id);
+  }
+  return next;
+}

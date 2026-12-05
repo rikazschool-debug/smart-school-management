@@ -2,6 +2,7 @@ import { RikazLogo } from "@/components/logo";
 import { createFileRoute, Link, Outlet, useCanGoBack, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { ConfirmHost } from "@/components/confirm";
 import { SchoolLogo } from "@/components/school-logo";
+import { useOrgLogo } from "@/components/org-logo";
 import { ExportBrandSync } from "@/components/export-brand-sync";
 import { NavigationSection } from "@/components/navigation-section";
 import { navigationGroups } from "@/lib/navigation-groups";
@@ -195,6 +196,7 @@ function Shell() {
   const evTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["tab"] ?? "summary") });
   const ownerInSchool = useOwnerInSchool();
   const myAvatar = useMyAvatar(active?.schoolId ?? null, user.id);
+  const orgLogo = useOrgLogo(active?.orgId ?? null);
   // non-educational branch (schools.kind = 'branch'): documents only for now
   const unitKind = useQuery({ queryKey: ["unit-kind", active?.schoolId], enabled: !!active?.schoolId, staleTime: 60_000, queryFn: async () => { const { data } = await supabase.from("schools").select("kind").eq("id", active!.schoolId!).maybeSingle(); return String((data as { kind?: string } | null)?.kind ?? "school"); } });
   const schoolPicked = useRouterState({ select: (r) => !!(r.location.search as Record<string, unknown>)["s"] });
@@ -306,10 +308,10 @@ function Shell() {
   const sidebar = (
     <nav aria-label={tl("القائمة الرئيسية")} className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5">
-        {groupView && myAvatar.data ? <img src={myAvatar.data} alt={active.orgName} className="size-10 shrink-0 rounded-xl border bg-card object-contain" /> : <SchoolLogo schoolId={groupView ? null : active.schoolId} className="size-10 shrink-0 rounded-xl border" fallback={<RikazLogo className="size-10" />} />}
+        {groupView && orgLogo.data ? <img src={orgLogo.data} alt={active.orgName} className="size-10 shrink-0 rounded-xl border bg-card object-contain" /> : <SchoolLogo schoolId={groupView ? null : active.schoolId} className="size-10 shrink-0 rounded-xl border" fallback={<RikazLogo className="size-10" />} />}
         <div className="min-w-0">
           <p className="font-display text-xl leading-none text-foreground">{tl("ركاز")} {!schoolAppearance && <span className="text-sm font-normal text-muted-foreground">| {tl("مدارس تُدار بذكاء")}</span>}</p>
-          <ExportBrandSync name={(groupView ? active.orgName : active.schoolName) ?? ""} schoolId={groupView ? null : active.schoolId} groupLogo={groupView ? myAvatar.data ?? null : null} /><p data-school-name className="mt-1 truncate text-xs text-muted-foreground">{groupView ? active.orgName : active.schoolName}</p>
+          <ExportBrandSync name={(groupView ? active.orgName : active.schoolName) ?? ""} schoolId={groupView ? null : active.schoolId} groupLogo={groupView ? orgLogo.data ?? null : null} /><p data-school-name className="mt-1 truncate text-xs text-muted-foreground">{groupView ? active.orgName : active.schoolName}</p>
         </div>
       </div>
       {owner && section && <p className="mx-3 mb-3 rounded-lg bg-secondary px-3 py-2 text-sm font-bold text-primary">{OWNER_SECTION_LABELS[section]}</p>}

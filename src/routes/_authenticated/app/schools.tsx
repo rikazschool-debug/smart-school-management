@@ -17,6 +17,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ROLE_LABELS, type Role } from "@/lib/roles";
 import { arabicError, useSession } from "@/lib/session";
 import { SchoolLogo } from "@/components/school-logo";
+import { OrgLogoPicker } from "@/components/org-logo";
 import { PlatformSchools } from "@/components/platform/platform-schools";
 import { supabase } from "@/integrations/supabase/client";
 import { SchoolResponsibilitiesDialog } from "@/components/school-responsibilities";
@@ -127,7 +128,7 @@ function SchoolsPage() {
 
   return (
     <>
-      <PageHeader title={tr("ws24.platformhome.551")} desc={tr("ws24.schools.1697", { orgName: active.orgName })} />
+      <PageHeader title={tr("ws24.platformhome.551")} desc={tr("ws24.schools.1697", { orgName: active.orgName })} action={<OrgLogoPicker orgId={orgId} onDone={() => qc.invalidateQueries({ queryKey: ["org-logo", orgId] })} />} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title={tr("ws24.schools.1698")} hint={tr("ws24.schools.1699")} /> : (
         <div className="grid gap-4 md:grid-cols-2">
           {q.data.map((s) => {

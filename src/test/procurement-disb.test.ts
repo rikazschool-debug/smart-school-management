@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { disbDisplayStatus, disbMatchesSearch } from "@/components/procurement/disb-model";
+import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll } from "@/components/procurement/disb-model";
 
 describe("payment request presentation status", () => {
   it("shows a running request as not approved when every active line is rejected", () => {
@@ -31,5 +31,21 @@ describe("payment request list search", () => {
 
   it("an empty term keeps every request", () => {
     expect(disbMatchesSearch({ ref: "DR-2026-0003", descriptions: "صيانة" }, "  ")).toBe(true);
+  });
+});
+
+describe("payment request bulk selection", () => {
+  const rows = [{ id: "a", ref: "DR-1" }, { id: "b", ref: "DR-2" }, { id: "c", ref: "DR-3" }];
+
+  it("exports exactly the selected visible requests, never a stale hidden ID", () => {
+    expect(disbSelectedRows(rows, new Set(["a", "c", "removed"])).map((r) => r.ref)).toEqual(["DR-1", "DR-3"]);
+  });
+
+  it("selects every visible request with one action", () => {
+    expect([...disbToggleAll(rows, new Set(["a"]))].sort()).toEqual(["a", "b", "c"]);
+  });
+
+  it("deselects all visible requests without touching a hidden selection", () => {
+    expect([...disbToggleAll(rows, new Set(["a", "b", "c", "hidden"]))].sort()).toEqual(["hidden"]);
   });
 });

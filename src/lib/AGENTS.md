@@ -12,3 +12,4 @@
 - School years display through formatAcademicYear (src/lib/academic-year.ts); stored academic_years names are never rewritten.
 - WorkspaceYearProvider owns transient school/year selection and rechecks year_allowed; explicit unavailable selections never fall back, and content remounts per school/year to discard stale forms and results. Why: empty or revoked years must not show current-year data.
 - Exports from pages that work on a school picked on the page (not the active context) brand via SchoolExportBrand → setExportBrandOverride, so logo/name match that school; the override is cleared on leave.
+- ExportBrandSync uses the organization logo (`organizations.logo_path` / private `org-logos`) in group view and the school logo in school view; a profile avatar is never a report letterhead. Branch-specific documents opened from group view temporarily override branding with their school and clear it on leave. Why: every report must identify its actual group or school.
