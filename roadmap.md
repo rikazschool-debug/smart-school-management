@@ -311,6 +311,8 @@
 - [ ] 6. Acceptance evidence (two schools, mobile, per-item pass/fail table)
 
 # Dec 5 — remaining supervision plan (test only)
+<!-- Admissions layout is separate from the supervision work below. -->
+- [x] Admissions layout: external/internal requests share one menu entry; outgoing/incoming sub-tabs and section headings verified with both principals on desktop and phone (4/4), transfer regression 9/9; fixture removed, no publish.
 - [x] Mawhiba (gifted program): `scripts/gifted-e2e.ts` fixture fixed (grade must be offered in the year) → 125/125 on the test DB; 1 test org kept as retired protected history
 - [x] Mawhiba browser journey (coordinator board, reports, guardian + student, desktop + 390px) 40/40 — evidence mawhiba-journey-2026-12-05/; test data removed
 - [x] Professional development + resources server journey `scripts/sv-pd-e2e.ts` 19/19 (need→accept by other→plan→no self-approval→principal approves→immutable→teacher reads; resource draft→submit→writer cannot publish→principal publishes→teacher reads→immutable; outsider refused). School improvement actions already proven by sv-lo-e2e (38→58)

@@ -1,4 +1,5 @@
 import { RikazLogo } from "@/components/logo";
+import { admissionsTitle, validateAdSearch } from "@/components/admissions/search";
 import { createFileRoute, Link, Outlet, useCanGoBack, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { ConfirmHost } from "@/components/confirm";
 import { SchoolLogo } from "@/components/school-logo";
@@ -141,7 +142,7 @@ for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty
 const PC_SUB = [["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["requests", "طلبات الصرف"], ["suppliers", "الموردون"], ["reports", "التقارير"], ["settings", "الإعدادات"]] as const;
 
 /** Admissions sub-sections; "settings" (website connection) only for org-level/settings holders — the page and RPCs re-check. */
-const AD_SUB = [["apps", "طلبات القبول"], ["transfers", "النقل الداخلي"], ["family_requests", "طلبات ولي الأمر"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
+const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلبات ولي الأمر"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
 
 /** Evaluation sub-sections (owner/principal/granted platform); class visits is its own page. "forms" needs owner or evaluation.forms — the page and RPCs re-check. */
 /** Events sub-sections (the page shows only tabs the server allows). */
@@ -191,6 +192,7 @@ function Shell() {
   const evCan = (t: string) => { if (evOwner) return true; const c = evMe.data?.caps ?? {}; return t === "summary" ? !!c["ev_summary.view"] : t === "guardians" ? !!c["ev_guardian.view"] : t === "visits" ? !!(c["ev_visits.view"] || c["ev_visits.execute"]) : t === "monthly" ? !!c["ev_monthly.view"] : !!(c["ev_forms.view"] || c["ev_forms.edit"]); };
   const navigate = useNavigate();
   const path = useRouterState({ select: (r) => r.location.pathname });
+  const adSearch = useRouterState({ select: (r) => validateAdSearch(r.location.search as Record<string, unknown>) });
   useEffect(() => { setOpenGroup(null); }, [path]);
   const supTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["tab"] ?? "") });
   const sfView = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["v"] ?? "") });
@@ -305,7 +307,7 @@ function Shell() {
   const curKey = pickNavKey(cleanPath, navEntries, supTab ?? null);
   const navLabel = (k: NavKey) => branchOnly && k === "org_docs" ? tl("الوثائق والمستندات") : k === "schools" && groupView ? tl("إدارة المدارس والفروع") : k === "home" && schoolAppearance ? tl("الرئيسية") : k === "schedule" ? scheduleLabel(active.role) : k === "teachers" ? teachersLabel(active.role) : k === "support" && ops.cs ? tl("خدمة العملاء") : NAV[k].label;
   const curGroup = curKey ? tl(groups.find((g) => g.keys.includes(curKey))?.label ?? "") || (owner && section ? OWNER_SECTION_LABELS[section] : null) : null;
-  const meta: PageMeta = { group: curGroup, label: curKey ? navLabel(curKey) : null, desc: curKey ? NAV_DESC[curKey] ?? null : null, exact: !!curKey && cleanPath === NAV[curKey].to, register, ...(schoolAppearance ? { appearance: "school" as const, visible: nav } : {}) };
+  const meta: PageMeta = { group: curGroup, label: curKey === "admissions" && cleanPath === "/app/admissions" ? tl(admissionsTitle(adSearch)) : curKey ? navLabel(curKey) : null, desc: curKey ? NAV_DESC[curKey] ?? null : null, exact: !!curKey && cleanPath === NAV[curKey].to, register, ...(schoolAppearance ? { appearance: "school" as const, visible: nav } : {}) };
   const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();
   const sidebar = (
     <nav aria-label={tl("القائمة الرئيسية")} className="flex h-full flex-col">

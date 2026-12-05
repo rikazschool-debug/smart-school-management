@@ -7,6 +7,7 @@ import { db, type Row } from "@/components/crud-page";
 import { ErrorState, ForbiddenState, LoadingState, PageHeader, EmptyState } from "@/components/states";
 import { SectionLocked } from "@/components/owner-portal";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { selectCls } from "@/components/ui/native-select";
@@ -54,9 +55,16 @@ export function AdmissionsPage({ sp, go }: { sp: AdSearch; go: (s: AdSearch) => 
   else if (tab === "students") body = <Students orgId={orgId} orgName={active.orgName ?? ""} me={me.data} />;
   else if (tab === "family_requests") body = <FamilyRequests staff />;
   else body = <SettingsTab orgId={orgId} />;
+  const requestTab = tab === "apps" || tab === "transfers";
   return (
     <div className="space-y-5">
       {tab !== "family_requests" && <PageHeader title={tab === "apps" ? tt("w28.306") : tabs.find(([k]) => k === tab)?.[1] ?? tt("w28.301")} />}
+      {requestTab && <Tabs dir="rtl" value={tab} onValueChange={(value) => go(value === "transfers" ? { tab: "transfers", dir: "outgoing" } : { tab: "apps" })}>
+        <TabsList aria-label="طلبات القبول" className="grid h-auto w-full grid-cols-2 gap-1 rounded-lg p-1 sm:w-fit">
+          <TabsTrigger value="apps" className="gap-2 whitespace-normal px-3 py-3 sm:px-6"><UserPlus className="size-4 shrink-0" />طلبات القبول الخارجية</TabsTrigger>
+          <TabsTrigger value="transfers" className="gap-2 whitespace-normal px-3 py-3 sm:px-6"><ArrowLeftRight className="size-4 shrink-0" />طلبات القبول الداخلية</TabsTrigger>
+        </TabsList>
+      </Tabs>}
       {body}
     </div>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowLeftRight, Check, X } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, ArrowLeftRight, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { db, type Row } from "@/components/crud-page";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
@@ -105,9 +105,9 @@ export function InternalTransfers({ orgId, sp, go }: { orgId: string; sp: AdSear
   const changeDirection = (dir: "outgoing" | "incoming") => { setPage(1); go({ tab: "transfers", dir }); };
   return (
     <div className="space-y-4">
-      <div className="flex w-fit rounded-xl border bg-card p-1" role="tablist" aria-label="اتجاه طلبات النقل">
-        <Button role="tab" aria-selected={direction === "outgoing"} variant={direction === "outgoing" ? "default" : "ghost"} size="sm" onClick={() => changeDirection("outgoing")}>صادرة</Button>
-        <Button role="tab" aria-selected={direction === "incoming"} variant={direction === "incoming" ? "default" : "ghost"} size="sm" onClick={() => changeDirection("incoming")}>واردة</Button>
+      <div className="flex flex-wrap gap-2 border-b border-border pb-3" role="tablist" aria-label="اتجاه طلبات النقل">
+        <Button role="tab" aria-selected={direction === "outgoing"} variant={direction === "outgoing" ? "default" : "outline"} className="min-h-10 flex-1 sm:flex-none" onClick={() => changeDirection("outgoing")}><ArrowUpRight className="size-4" />الطلبات الصادرة</Button>
+        <Button role="tab" aria-selected={direction === "incoming"} variant={direction === "incoming" ? "default" : "outline"} className="min-h-10 flex-1 sm:flex-none" onClick={() => changeDirection("incoming")}><ArrowDownLeft className="size-4" />الطلبات الواردة</Button>
       </div>
       <Toolbar>
         <SearchBox value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder="ابحث باسم الطالب أو رقم الطلب" />
@@ -168,7 +168,7 @@ export function InternalTransferDetail({ id, direction, back }: { id: string; di
   };
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border pb-4">
         <Button variant="ghost" size="sm" onClick={back}>رجوع إلى {direction === "outgoing" ? "الصادرة" : "الواردة"}</Button>
         <h2 className="text-lg font-bold">{t["student_name"]}</h2><bdi dir="ltr" className="text-sm text-muted-foreground">{t["ref"]}</bdi><StatusPill status={t["status"]} />
       </div>

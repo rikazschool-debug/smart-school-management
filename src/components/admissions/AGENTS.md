@@ -1,0 +1,1 @@
+- Admissions external/internal request streams share one sidebar entry and validated URL state; admissionsTitle supplies the layout heading while legacy transfer links remain valid. Why: avoid duplicate navigation and the common header masking subsection titles.

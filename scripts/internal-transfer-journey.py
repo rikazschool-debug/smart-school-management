@@ -32,7 +32,7 @@ async def main():
   await transfer.get_by_label('سبب النقل').fill('انتقال الأسرة إلى حي المدرسة المستقبلة')
   await pa.screenshot(path=str(OUT/'0_student_file_transfer.png'))
   await transfer.get_by_role('button',name='إرسال طلب النقل').click(); await pa.wait_for_timeout(4500)
-  check('2 request sent from student file to outgoing detail','/app/admissions' in pa.url and 'طلبات القبول والتسجيل' in await pa.inner_text('body') and F['S1'] in await pa.inner_text('body'),pa.url)
+  check('2 request sent from student file to outgoing detail','/app/admissions' in pa.url and F['S1'] in await pa.inner_text('main'),pa.url)
   await pa.get_by_role('button',name='رجوع إلى الصادرة').click(); await pa.wait_for_timeout(2500)
   outgoing=await pa.inner_text('main')
   check('3 sender outgoing list contains pending request','طالب النقل الرئيسي' in outgoing and 'بانتظار القبول' in outgoing and 'مدرسة النقل ب' in outgoing)
