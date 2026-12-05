@@ -1,3 +1,8 @@
+# Dec 5 — fingerprint-device link in Integrations (test only)
+- [x] «أجهزة البصمة» card in «الخدمات المتصلة»: link method, link status and receiver address; HR attendance keeps «إدارة التكامل» opening the same panel.
+- [x] Tests: unit 13/13, receiving path scripts/adms-e2e.ts 21/21, browser scripts/fp-int-journey.py 9/9 (owner/teacher, desktop + 390px). Fixture removed; no publish.
+- [ ] Open: a real device on this environment — the ADMS v1 intake still needs ADMS_INGEST_KEYS + ADMS_EVENTS_INTAKE.
+
 # Dec 5 — internal student transfer (test only)
 - [x] «النقل الداخلي» in admissions and «نقل داخلي» from the student file; sender outgoing and receiver incoming views, receiver grade/section acceptance, rejection/cancellation and immutable event history.
 - [x] Server 31/31 and browser 9/9: due acceptance preserves student ID/login/guardian links, ends old enrollment and activates the selected new one; old school absent/new school present, capacity/isolation/stale/retry/direct-write guards. Evidence `/mnt/documents/internal-transfer-2026-12-05/`.

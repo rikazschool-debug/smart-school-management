@@ -28,6 +28,6 @@ export function hostOnly(url: string | undefined | null): string | null {
   try { return new URL(url).host || null; } catch { return null; }
 }
 
-export const SERVICES = ["maqsam", "wati"] as const;
+export const SERVICES = ["maqsam", "wati", "fingerprint"] as const;
 export type ServiceKey = (typeof SERVICES)[number];
 export const isService = (v: unknown): v is ServiceKey => SERVICES.includes(v as ServiceKey);

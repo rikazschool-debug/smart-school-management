@@ -207,3 +207,4 @@
 - scripts/sv-pd-e2e.ts: PD need/plan approval + resource publish separation of duties (19 checks).
 - scripts/sv-pd-journey.py: PD plan + resources browser journey (needs sv-pd-e2e.ts --keep, then --teardown; --only-scope reruns direct-link refusals).
 - scripts/sv-menu-journey.py: supervision menu click-through for owner/principal/teacher, desktop+phone (needs sv-pd-e2e --keep + sv-pd-journey parts 1–2; then --teardown).
+- scripts/fp-int-fixture.ts setup|--teardown: isolated group (fpint-) with an owner and a teacher for the fingerprint connected-service journey; scripts/fp-int-journey.py runs it (9 checks: card in the grid, panel method+status+receiver address, direct-push method, HR «إدارة التكامل» dialog opening the same panel, teacher refused on both surfaces, 390px). Always run --teardown after.

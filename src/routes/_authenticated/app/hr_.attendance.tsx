@@ -17,8 +17,8 @@ import { isRtlLang, useLang, useT } from "@/i18n";
 import { lab } from "@/i18n/ws17";
 import { exportPdf, exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
-import { DeviceCard, type Device } from "@/components/hr/att-devices";
-import { AdmsBridge } from "@/components/hr/adms-bridge";
+import { type Device } from "@/components/hr/att-devices";
+import { FingerprintManageLink } from "@/components/integrations/fingerprint";
 import { WEEKDAYS } from "@/components/hr/leave";
 import { AT_STATUS, AttStatus, DayRow, SOURCE, addDays, dtm, mins, riyadhToday, tm, type AttDay, type EmpDays } from "@/components/hr/attendance";
 
@@ -260,10 +260,6 @@ function Shifts({ org, k }: { org: string; k: Caps }) {
   const hol = useMutation({ mutationFn: () => rpc("hr_att_holiday_save", { _org: org, _school: hf.school || null, _date: hf.date, _name: hf.name }), onSuccess: () => { toast.success(t("hr.atb.holidayAdded")); setHf({ date: "", name: "", school: "" }); inv(); }, onError: err });
   const holDel = useMutation({ mutationFn: (id: string) => rpc("hr_att_holiday_delete", { _id: id }), onSuccess: () => { toast.success(t("hr.atb.holidayDeleted")); inv(); }, onError: err });
   const selfSet = useMutation({ mutationFn: (v: { self: boolean; loc: boolean }) => rpc("hr_att_settings_save", { _org: org, _self: v.self, _require_location: v.loc }), onSuccess: () => { toast.success(t("hr.atb.settingsSaved")); inv(); }, onError: err });
-  const [dname, setDname] = useState(""); const [dschool, setDschool] = useState("");
-  const [secret, setSecret] = useState<{ id: string; secret: string } | null>(null);
-  const dev = useMutation({ mutationFn: () => rpc<{ id: string; secret: string }>("hr_att_device_save", { _org: org, _school: dschool || null, _name: dname }), onSuccess: (r) => { setSecret(r); setDname(""); inv(); }, onError: err });
-  const devT = useMutation({ mutationFn: (a: { id: string; on: boolean }) => rpc("hr_att_device_toggle", { _id: a.id, _active: a.on }), onSuccess: inv, onError: err });
   if (setup.isLoading) return <LoadingState />;
   if (setup.error) return <ErrorState message={arabicError(setup.error)} onRetry={() => setup.refetch()} />;
   const d = setup.data!;
@@ -335,16 +331,7 @@ function Shifts({ org, k }: { org: string; k: Caps }) {
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={d.allow_self_punch} disabled={selfSet.isPending} onChange={(e) => selfSet.mutate({ self: e.target.checked, loc: d.require_location })} />{t("hr.atb.selfPunchLbl")}</label>
           <p className="ms-6 text-xs text-muted-foreground">{t("hr.atb.selfPunchNote")}</p>
           <SchoolSites org={org} />
-          <AdmsBridge org={org} />
-          <h3 className="mt-4 text-sm font-bold">{t("hr.atb.legacyTitle")}</h3>
-          <p className="text-xs text-muted-foreground">{t("hr.atb.legacyDesc")}</p>
-          <form className="mt-3 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (dname.trim() && !dev.isPending) dev.mutate(); }}>
-            <Input aria-label={t("hr.atb.deviceNameAria")} placeholder={t("hr.atb.deviceNamePh")} className="w-full sm:w-56" value={dname} onChange={(e) => setDname(e.target.value)} />
-            <select aria-label={t("hr.atb.deviceSchoolAria")} className={selectCls("w-full sm:w-44")} value={dschool} onChange={(e) => setDschool(e.target.value)}><option value="">{t("hr.atb.deviceSchoolOpt")}</option>{d.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-            <Button size="sm" type="submit" disabled={dev.isPending}><Plus className="size-4" />{t("hr.atb.addDevice")}</Button>
-          </form>
-          {secret && <div className="mt-2 rounded-lg border border-warning bg-warning/10 p-2 text-xs"><p>{t("hr.atb.secretNote")}</p><p dir="ltr" className="break-all font-mono">DEVICE_ID={secret.id}<br />DEVICE_SECRET={secret.secret}</p><p>{t("hr.atb.secretInstr")}</p><Button size="sm" variant="ghost" onClick={() => setSecret(null)}>{t("hr.c.done")}</Button></div>}
-          {d.devices.length > 0 && <ul className="mt-2 space-y-2">{d.devices.map((x) => <DeviceCard key={x.id} org={org} d={x} schools={d.schools} onToggle={() => devT.mutate({ id: x.id, on: !x.is_active })} />)}</ul>}
+          <FingerprintManageLink org={org} />
         </Section>
       )}
     </div>

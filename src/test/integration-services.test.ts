@@ -3,6 +3,7 @@ import { hostOnly, isService, safeError, serviceState } from "@/lib/integration-
 import { mqSections } from "@/components/support/calls-caps";
 import { YEAR_PAGES } from "@/lib/workspace-year-model";
 import { watiEnv } from "@/lib/integration-services.server";
+import { EMPTY_FP, fpState } from "@/lib/fingerprint-status";
 
 describe("connected services status", () => {
   it("a saved key alone is «configured», never «verified»", () => {
@@ -45,8 +46,24 @@ describe("where the link is managed", () => {
   it("the integrations page does not follow the selected school year", () => {
     expect(YEAR_PAGES.has("integrations")).toBe(false);
   });
-  it("only the two existing services can be opened", () => {
-    expect(isService("maqsam") && isService("wati")).toBe(true);
+  it("only the existing services can be opened", () => {
+    expect(isService("maqsam") && isService("wati") && isService("fingerprint")).toBe(true);
     expect(isService("other")).toBe(false);
+  });
+});
+
+describe("fingerprint-devices link state", () => {
+  it("a saved registry key alone is «configured», never «verified»", () => {
+    expect(fpState({ ...EMPTY_FP, registry_key_set: true })).toBe("configured");
+  });
+  it("a completed sync is «verified»", () => {
+    expect(fpState({ ...EMPTY_FP, registry_key_set: true, last_sync_at: "2026-12-01T10:00:00Z" })).toBe("verified");
+  });
+  it("an error newer than the last successful sync is «failing»; an older one is not", () => {
+    expect(fpState({ ...EMPTY_FP, registry_key_set: true, last_sync_at: "2026-12-01T10:00:00Z", last_error_at: "2026-12-01T11:00:00Z" })).toBe("failing");
+    expect(fpState({ ...EMPTY_FP, registry_key_set: true, last_sync_at: "2026-12-01T12:00:00Z", last_error_at: "2026-12-01T11:00:00Z" })).toBe("verified");
+  });
+  it("without a registry key nothing is claimed, even with a past sync", () => {
+    expect(fpState({ ...EMPTY_FP, last_sync_at: "2026-12-01T10:00:00Z" })).toBe("not_configured");
   });
 });

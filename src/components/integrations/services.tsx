@@ -12,6 +12,7 @@ import { WaLinks } from "@/components/support/whatsapp";
 import { intServices, watiTest } from "@/lib/integration-services.functions";
 import { serviceState, type ServiceKey, type SvcState } from "@/lib/integration-services";
 import { Badge, fmt } from "./shared";
+import { FingerprintCard, FingerprintPanel, useFingerprint } from "./fingerprint";
 import { tr } from "@/i18n";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -21,7 +22,7 @@ const TONE: Record<SvcState, string> = {
   verified: "bg-success/15 text-success", failing: "bg-destructive/15 text-destructive",
 };
 
-function states(s: Row): Record<ServiceKey, SvcState> {
+function states(s: Row): Record<"maqsam" | "wati", SvcState> {
   const m = s.maqsam ?? {}, w = s.wati ?? {};
   return {
     maqsam: serviceState({ configured: !!(m.has_creds || m.env_fallback) && !!m.linked, lastTestOk: m.last_test_ok, lastTestAt: m.last_test_at, configuredAt: m.creds_updated_at }),
@@ -37,6 +38,7 @@ export function useServices(orgId: string) {
 export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | undefined }) {
   const navigate = useNavigate();
   const q = useServices(orgId);
+  const fq = useFingerprint(orgId);
   const open = (k?: ServiceKey) => navigate({ to: "/app/integrations", search: k ? { tab: "services", svc: k } : { tab: "services" } });
   if (q.isLoading) return <LoadingState />;
   if (q.error || !q.data) return <ErrorState message={tr("w31.loadError")} onRetry={() => void q.refetch()} />;
@@ -44,8 +46,17 @@ export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | 
   if (svc) return (
     <div className="space-y-4">
       <Button variant="outline" size="sm" onClick={() => open()}><ArrowRight className="size-4 rtl:rotate-0 ltr:rotate-180" /> {tr("w31.back")}</Button>
-      <ServiceCard k={svc} s={q.data} state={st[svc]} />
-      {svc === "maqsam" ? <MqSettingsPanel orgId={orgId} /> : <WatiPanel orgId={orgId} s={q.data.wati} />}
+      {svc === "fingerprint" ? (
+        <>
+          <FingerprintCard st={fq.data} />
+          <FingerprintPanel org={orgId} />
+        </>
+      ) : (
+        <>
+          <ServiceCard k={svc} s={q.data} state={st[svc]} />
+          {svc === "maqsam" ? <MqSettingsPanel orgId={orgId} /> : <WatiPanel orgId={orgId} s={q.data.wati} />}
+        </>
+      )}
     </div>
   );
   return (
@@ -53,6 +64,7 @@ export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | 
       <p className="text-sm text-muted-foreground">{tr("w31.intro")} {tr("w31.yearNote")}</p>
       <div className="grid gap-4 lg:grid-cols-2">
         {(["maqsam", "wati"] as const).map((k) => <ServiceCard key={k} k={k} s={q.data} state={st[k]} onManage={() => open(k)} />)}
+        <FingerprintCard st={fq.data} onManage={() => open("fingerprint")} />
       </div>
     </div>
   );
