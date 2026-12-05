@@ -53,7 +53,7 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
     if (!target) e["target"] = tl("اختر الجهة");
     if (target === "branch" && !school) e["school"] = tl("اختر الفرع");
     if (target === "branch" && school === "__other" && otherPlace.trim().length < 2) e["place"] = tl("اكتب المكان");
-    lines.forEach((l, i) => { if (!l.kind) e[`kind${i}`] = tl("اختر نوع البند"); if (!(num(l.amount) > 0)) e[`amount${i}`] = tl("أدخل مبلغ البند"); });
+    lines.forEach((l, i) => { if (!l.kind) e[`kind${i}`] = tl("اختر نوع الطلب"); if (!(num(l.amount) > 0)) e[`amount${i}`] = tl("أدخل مبلغ البند"); });
     setErr(e);
     if (Object.keys(e).length) { toast.error(tl("راجع الحقول المحددة بالأحمر")); return; }
     setBusy(true);
@@ -73,7 +73,7 @@ export function DisbForm({ orgId, me, onDone, onCancel }: { orgId: string; me: P
           <fieldset key={i} className="min-w-0 rounded-xl border bg-card p-3">
             <legend className="flex items-center gap-2 px-1 text-sm font-semibold">{tl("البند")} {i + 1}<span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums" data-testid={`disb-line-${i + 1}`}>{sar(num(l.amount))}</span></legend>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <FField label={tl("نوع البند")} required error={err[`kind${i}`]}><select aria-label={`${tl("نوع البند")} ${i + 1}`} className={sel} value={l.kind} onChange={(e) => { up(i, "kind", e.target.value); clr(`kind${i}`); }}><option value="">{tl("— اختر —")}</option>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></FField>
+              <FField label={tl("نوع الطلب")} required error={err[`kind${i}`]}><select aria-label={`${tl("نوع الطلب")} ${i + 1}`} className={sel} value={l.kind} onChange={(e) => { up(i, "kind", e.target.value); clr(`kind${i}`); }}><option value="">{tl("— اختر —")}</option>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></FField>
               <FField label={tl("الوصف")} className="sm:col-span-2 lg:col-span-2"><Input aria-label={`${tl("الوصف")} ${i + 1}`} value={l.description} onChange={(e) => up(i, "description", e.target.value)} /></FField>
               <FField label={tl("المبلغ")} required error={err[`amount${i}`]}><Input aria-label={`${tl("المبلغ")} ${i + 1}`} inputMode="decimal" dir="ltr" className="text-end" placeholder="0.00" value={l.amount} onChange={(e) => { up(i, "amount", e.target.value); clr(`amount${i}`); }} /></FField>
               <FField label={f1!}><Input aria-label={`${f1} ${i + 1}`} dir="ltr" className="text-end" value={l.payee} onChange={(e) => up(i, "payee", e.target.value)} /></FField>
@@ -105,7 +105,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const rows = (q.data ?? []).filter((r) => (!kind || ((r.kinds as string[] | undefined) ?? [r.kind]).includes(kind))
     && (!k || [r.ref, r.creator, r.school, r.other_place].some((x) => String(x ?? "").toLowerCase().includes(k)))
     && (!from || String(r.created_at).slice(0, 10) >= from) && (!to || String(r.created_at).slice(0, 10) <= to));
-  const heads = [tl("رقم الطلب"), tl("أنواع البنود"), tl("الجهة"), tl("مقدّم الطلب"), tl("تاريخ الطلب"), tl("تاريخ الاعتماد"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
+  const heads = [tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("تاريخ الطلب"), tl("تاريخ الاعتماد"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
   const cells = () => rows.map((r) => [r.ref, kindsLabel(r), placeLabel(r), r.creator ?? "", fmt(r.created_at), r.approved_at ? fmt(r.approved_at) : "", Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), statusLabel(r)]);
   const filters = [status && D_STATUS()[status], kind && D_KIND()[kind], term && term, from && `${tl("من")} ${from}`, to && `${tl("إلى")} ${to}`].filter(Boolean) as string[];
   const esc = (x: unknown) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -123,7 +123,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
       </>}>
         <SearchBox placeholder={tl("رقم الطلب أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
         <Field label={tl("الحالة")}><select aria-label={tl("الحالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
-        <Field label={tl("نوع البند")}><select aria-label={tl("تصفية حسب نوع البند")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
+        <Field label={tl("نوع الطلب")}><select aria-label={tl("تصفية حسب نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>
     <Panel title={title} count={rows.length} flush>
@@ -176,11 +176,11 @@ export function DisbDetail({ id, back }: { id: string; back: () => void }) {
     const cell = `border:1px solid #cfd8d5;padding:6px 8px;text-align:${al}`;
     const live = d.lines.filter((l: Row) => l.status !== "deleted"), gone = d.lines.filter((l: Row) => l.status === "deleted");
     const row = (l: Row) => `<tr><td style="${cell}">${e(l.pos)}</td><td style="${cell}">${e(D_KIND()[l.kind] ?? l.kind)}</td><td style="${cell}" dir="ltr">${e(l.payee)}</td><td style="${cell}" dir="ltr">${e(l.ref_no)}</td><td style="${cell}">${e(l.description)}</td><td style="${cell}">${e(l.due_date ?? "—")}</td><td style="${cell}">${e(L_STATUS()[l.status])}</td><td style="${cell}" dir="ltr">${e(sar(l.amount))}</td></tr>`;
-    const head = `<tr style="background:#eef3f1"><th style="${cell}">#</th><th style="${cell}">${e(tl("نوع البند"))}</th><th style="${cell}">${e(f1)}</th><th style="${cell}">${e(f2)}</th><th style="${cell}">${e(tl("الوصف"))}</th><th style="${cell}">${e(tl("تاريخ الاستحقاق"))}</th><th style="${cell}">${e(tl("الحالة"))}</th><th style="${cell}">${e(tl("المبلغ"))}</th></tr>`;
+    const head = `<tr style="background:#eef3f1"><th style="${cell}">#</th><th style="${cell}">${e(tl("نوع الطلب"))}</th><th style="${cell}">${e(f1)}</th><th style="${cell}">${e(f2)}</th><th style="${cell}">${e(tl("الوصف"))}</th><th style="${cell}">${e(tl("تاريخ الاستحقاق"))}</th><th style="${cell}">${e(tl("الحالة"))}</th><th style="${cell}">${e(tl("المبلغ"))}</th></tr>`;
     const fact = (k: string, v: string) => `<div><div style="color:#667">${e(k)}</div><div style="font-weight:700">${e(v)}</div></div>`;
     return `<div dir="${dir}" style="direction:${dir};text-align:${al}">${brandHeaderHtml()}
 <h2 style="margin:12px 0 4px">${e(tl("طلب صرف"))} ${e(d.ref)} — ${e(statusLabel(d))}</h2>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0">${fact(tl("أنواع البنود"), kindsLabel(d))}${fact(tl("الجهة"), placeLabel(d))}${fact(tl("مقدّم الطلب"), d.creator)}
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0">${fact(tl("نوع الطلب"), kindsLabel(d))}${fact(tl("الجهة"), placeLabel(d))}${fact(tl("مقدّم الطلب"), d.creator)}
 ${fact(tl("تاريخ الطلب"), fmt(d.created_at))}${fact(tl("تاريخ الاعتماد"), d.approved_at ? fmt(d.approved_at) : "—")}${fact(tl("اعتمده"), d.approved_by ?? "—")}
 ${fact(tl("المبلغ المطلوب"), sar(d.requested_total))}${fact(tl("المبلغ المعتمد"), d.approved_total == null ? "—" : sar(d.approved_total))}${fact(tl("تاريخ الصرف المعتمد"), d.pay_date ?? "—")}
 ${fact(tl("تعميد المحاسب"), d.commissioned_at ? `${d.commissioned_by} · ${fmt(d.commissioned_at)}` : tl("لم يُعمَّد بعد"))}${fact(tl("الدفع"), d.paid_at ? `${tl("مدفوع")} · ${d.paid_by} · ${fmt(d.paid_at)}` : tl("لم يُسجَّل بعد"))}</div>
@@ -242,10 +242,10 @@ ${gone.length ? `<h3 style="margin:16px 0 6px">${e(tl("بنود محذوفة (م
         <Stat label={tl("بنود غير معتمدة")} value={rejectedLines.length} hint={sar(lineSum(rejectedLines))} tone="bad" icon={XCircle} />
         <Stat label={tl("بنود بانتظار المراجعة")} value={pending} hint={sar(lineSum(pendingLines))} tone="warn" icon={Clock3} />
       </StatGrid>
-      <TableCard caption={<><span className="font-semibold text-foreground">{tl("البنود")}</span><span>{d.lines.length} {tl("بند")}</span></>}><table className="w-full min-w-[1050px] text-sm"><thead className={THEAD}><tr><th className={TH}>#</th><th className={TH}>{tl("نوع البند")}</th><th className={TH}>{f1}</th><th className={TH}>{f2}</th><th className={TH}>{tl("الوصف")}</th><th className={TH}>{tl("تاريخ الاستحقاق")}</th><th className={THN}>{tl("المبلغ")}</th><th className={TH}>{tl("الحالة")}</th>{d.can.review && <th className={TH} />}</tr></thead>
+      <TableCard caption={<><span className="font-semibold text-foreground">{tl("البنود")}</span><span>{d.lines.length} {tl("بند")}</span></>}><table className="w-full min-w-[1050px] text-sm"><thead className={THEAD}><tr><th className={TH}>#</th><th className={TH}>{tl("نوع الطلب")}</th><th className={TH}>{f1}</th><th className={TH}>{f2}</th><th className={TH}>{tl("الوصف")}</th><th className={TH}>{tl("تاريخ الاستحقاق")}</th><th className={THN}>{tl("المبلغ")}</th><th className={TH}>{tl("الحالة")}</th>{d.can.review && <th className={TH} />}</tr></thead>
         <tbody>{d.lines.map((l: Row) => edit?.id === l.id ? (
           <tr key={l.id} className={TR}><td className={TD}>{l.pos}</td>
-            <td className={TD}><select aria-label={tl("نوع البند")} className={sel} value={edit.kind} onChange={(e) => setEdit({ ...edit, kind: e.target.value })}>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
+            <td className={TD}><select aria-label={tl("نوع الطلب")} className={sel} value={edit.kind} onChange={(e) => setEdit({ ...edit, kind: e.target.value })}>{Object.entries(D_KIND()).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
             <td className={TD}><Input aria-label={f1} dir="ltr" value={edit.payee} onChange={(e) => setEdit({ ...edit, payee: e.target.value })} /></td>
             <td className={TD}><Input aria-label={f2} dir="ltr" value={edit.ref_no} onChange={(e) => setEdit({ ...edit, ref_no: e.target.value })} /></td>
             <td className={TD}><Input aria-label={tl("الوصف")} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} /></td>
