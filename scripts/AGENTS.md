@@ -201,3 +201,4 @@
 - sv-rec-e2e also covers referral measurement visibility, peer plan→linked visit→17-item card, and the 18-indicator professional evaluation (known 80/100, server out-of-range refusal). Why: the reference forms and permission boundaries share one isolated fixture.
 - scripts/sv-pd-e2e.ts: PD need/plan approval + resource publish separation of duties (19 checks).
 - scripts/sv-pd-journey.py: PD plan + resources browser journey (needs sv-pd-e2e.ts --keep, then --teardown; --only-scope reruns direct-link refusals).
+- scripts/sv-menu-journey.py: supervision menu click-through for owner/principal/teacher, desktop+phone (needs sv-pd-e2e --keep + sv-pd-journey parts 1–2; then --teardown).

@@ -1681,3 +1681,6 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - gifted-family-journey.py 40/40 (desktop + phone); fixture torn down.
 - Dec 5: scripts/sv-pd-e2e.ts 19/19 (PD needs/plans + resources lifecycle and separation of duties); no permission changes.
 - Dec 5: sv-pd-journey.py 38/38 browser (two schools, desktop+390px, direct-link refusals). No app code or permission changes.
+
+## 2026-12-05 — Supervision menu navigation (test DB)
+- scripts/sv-menu-journey.py: owner, principal A, teacher A on desktop + 390px phone start at /app/supervision and click visible menu items «المعلمون والتطوير ← خطط التطوير» and «الموارد والتقارير ← النشرات والموارد المنشورة»; plan and bulletin open the correct record (id in URL), teacher has no «المسودات والمراجعة». 68/68. No app change needed. Evidence: /mnt/documents/supervision-menu-nav-2026-12-05/. Fixture torn down.
