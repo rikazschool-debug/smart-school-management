@@ -17,7 +17,7 @@ type Gateway = { id:string;config:GatewayConfig;last_test_ok:boolean;last_test_a
 const key=(org:string)=>["payment-gateways",org];
 function useGateways(org:string){return useQuery({queryKey:key(org),queryFn:()=>rpc<Gateway[]>("pg_list",{_org:org})});}
 export function PaymentGatewaySetup({orgId,initial}:{orgId:string;initial?:Gateway}) {
-  return isConnectionTestClient() ? <TestGatewaySetup orgId={orgId} initial={initial} /> : <div role="status" className="space-y-2"><h3 className="font-bold">بوابة دفع مخصّصة — اختبار فقط</h3><p className="text-sm text-muted-foreground">إعداد بوابة الدفع وتجربتها متاحان في بيئة الاختبار فقط. لم يُفعّل الدفع الإلكتروني على الإنتاج.</p></div>;
+  return isConnectionTestClient() ? <TestGatewaySetup orgId={orgId} {...(initial ? { initial } : {})} /> : <div role="status" className="space-y-2"><h3 className="font-bold">بوابة دفع مخصّصة — اختبار فقط</h3><p className="text-sm text-muted-foreground">إعداد بوابة الدفع وتجربتها متاحان في بيئة الاختبار فقط. لم يُفعّل الدفع الإلكتروني على الإنتاج.</p></div>;
 }
 function TestGatewaySetup({orgId,initial}:{orgId:string;initial?:Gateway}) {
   const qc=useQueryClient(),saveFn=useServerFn(savePaymentGateway),testFn=useServerFn(testPaymentGateway);
