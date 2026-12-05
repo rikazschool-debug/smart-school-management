@@ -1,6 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll } from "@/components/procurement/disb-model";
+import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll, loadDisbRows } from "@/components/procurement/disb-model";
 import { fmtPrint } from "@/components/procurement/shared";
+
+describe("payment request tracking pools", () => {
+  const own = { id: "staff-request", created_at: "2026-12-05T18:00:00Z" };
+  const reviewable = { id: "reviewable-request", created_at: "2026-12-04T18:00:00Z" };
+
+  it("keeps staff's own request when the review pool is empty despite procurement view access", async () => {
+    expect(await loadDisbRows(false, async (mine) => mine ? [own] : [])).toEqual([own]);
+  });
+
+  it("preserves reviewer records and includes own records exactly once, newest first", async () => {
+    expect(await loadDisbRows(false, async (mine) => mine ? [own] : [reviewable, own])).toEqual([own, reviewable]);
+  });
+
+  it("never queries the review pool in own-only mode", async () => {
+    const calls: boolean[] = [];
+    expect(await loadDisbRows(true, async (mine) => { calls.push(mine); return mine ? [own] : [reviewable]; })).toEqual([own]);
+    expect(calls).toEqual([true]);
+  });
+
+  it("surfaces read errors instead of silently displaying a partial list", async () => {
+    await expect(loadDisbRows(false, async (mine) => { if (mine) throw new Error("read denied"); return [reviewable]; })).rejects.toThrow("read denied");
+  });
+});
 
 describe("printed payment-request dates", () => {
   it("writes one direction-neutral string so an RTL paragraph cannot put the time before the date", () => {

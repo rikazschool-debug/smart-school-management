@@ -1,3 +1,7 @@
+# Dec 5 — staff payment-request tracking (test only)
+- [x] Include own requests alongside the existing authorized review pool without changing database permissions; deduplicate and retain newest-first order.
+- [x] Unit 16/16, browser 6/6: staff submits 125 SAR, tracks/reopens own request desktop/mobile; unrelated request refused; owner/reviewer lists preserved. Build OK; isolated fixture removed, no publish or external sends.
+
 # Dec 5 — fingerprint-device link in Integrations (test only)
 - [x] «أجهزة البصمة» card in «الخدمات المتصلة»: link method, link status and receiver address; HR attendance keeps «إدارة التكامل» opening the same panel.
 - [x] Tests: unit 13/13, receiving path scripts/adms-e2e.ts 21/21, browser scripts/fp-int-journey.py 9/9 (owner/teacher, desktop + 390px). Fixture removed; no publish.

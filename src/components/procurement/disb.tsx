@@ -10,7 +10,7 @@ import { ask, askText } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
 import { BackLink, DateRange, DetailHeader, FField, Field, FormCard, FormSection, Panel, SearchBox, Stat, StatGrid, Toolbar, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
-import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll } from "@/components/procurement/disb-model";
+import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll, loadDisbRows } from "@/components/procurement/disb-model";
 import { fmt, fmtPrint, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { tl } from "@/i18n";
@@ -102,7 +102,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
-  const q = useQuery({ queryKey: ["pc-disb", orgId, mine, status], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_list", { _org: orgId, _mine: mine, _status: status || null }); if (error) throw error; return data as Row[]; } });
+  const q = useQuery({ queryKey: ["pc-disb", orgId, mine, status], queryFn: () => loadDisbRows<Row>(mine, async (own) => { const { data, error } = await db.rpc("pc_disb_list", { _org: orgId, _mine: own, _status: status || null }); if (error) throw error; return data as Row[]; }) });
   const rows = (q.data ?? []).filter((r) => (!kind || ((r.kinds as string[] | undefined) ?? [r.kind]).includes(kind))
     && disbMatchesSearch(r, term)
     && (!from || String(r.created_at).slice(0, 10) >= from) && (!to || String(r.created_at).slice(0, 10) <= to));

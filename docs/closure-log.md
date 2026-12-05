@@ -1,5 +1,9 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-05 — staff own payment requests (test only)
+- Fixed the empty-list regression for staff with procurement view but no review/approval rights: the shared DisbList now unions existing own and review RPC pools, deduplicates by ID and sorts newest first. Own-only users still read only their own pool; SQL, role defaults and approval rights are unchanged.
+- `src/test/procurement-disb.test.ts`: 16/16. `scripts/pc-own-requests-journey.py`: 6/6 — officer submits 125 SAR through the form, sees the request once with running status on desktop/390px and reopens the same ID, another officer's request is absent and refused through RPC/direct link; owner and branch reviewer retain both records. Screenshots under `/tmp/browser/pc-own-requests/`; preview build OK. Synthetic fixture removed. No publish or external sending.
+
 ## 2026-12-05 — Internal student transfer (test DB)
 - Verified `/app/admissions` and added the «النقل الداخلي» sub-section plus «نقل داخلي» in the student file. RPC-only `ad_transfers`/`ad_transfer_events` scope outgoing requests to the sending school and incoming requests to the receiving school. Creation needs source placement authority; only the receiver can accept/reject, and only the sender can cancel before execution.
 - Receiver chooses an offered grade/section in its current year. Revision and idempotency checks, active-enrollment and one-open-request guards, reason requirements, same-group/active-school checks and destination capacity are enforced on the server. Due acceptance atomically ends the source enrollment, updates the same student row to the destination school and creates the new active enrollment; login and guardian links are unchanged. A daily 00:05 Riyadh reconciliation handles future effective dates, while authorized detail reads activate due requests.
