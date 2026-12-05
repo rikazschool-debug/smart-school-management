@@ -59,7 +59,7 @@ export function StructureSelect({ id, options, value, set, field, clears, auto =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current, valid, only]);
   return <select id={id} className={selectCls("w-full")} value={valid ? current : ""} disabled={!options.length} onChange={(e) => set({ [field]: e.target.value, ...reset })}>
-    <option value="">{options.length ? placeholder : "لا توجد خيارات مهيّ��ة لهذا العام"}</option>
+    <option value="">{options.length ? placeholder : "لا توجد خيارات مهيّأة لهذا العام"}</option>
     {options.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
   </select>;
 }
