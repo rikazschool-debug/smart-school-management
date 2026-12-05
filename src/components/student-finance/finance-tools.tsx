@@ -22,7 +22,7 @@ import { useRowSelect } from "./row-select";
 import { Eye } from "lucide-react";
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
-import { gatewayPayment, receiptIssuer } from "@/lib/student-finance/gateway-payment";
+import { gatewayPayment, receiptIssuer, receiptReferences } from "@/lib/student-finance/gateway-payment";
 
 const STATE: Record<string, string> = lazyMap(() => ({ new: tx("sf.230"), exists: tx("sf.231"), partial: tx("sf.232"), no_price: tx("sf.233") }));
 
@@ -91,8 +91,12 @@ const KIND_AR: Record<string, string> = lazyMap(() => ({ tuition: tx("sf.052"), 
 
 const gatewayReceiptRows = (s: Row): [string, string][] => {
   const p = gatewayPayment(s);
-  return p ? [["بوابة الدفع", p.name], ["مرجع المعاملة", p.transaction], ["تاريخ تأكيد السداد", fmtStamp(p.confirmedAt, "short")], ["العملة", p.currency]] : [];
+  return p ? [["بوابة الدفع", p.name], ["تاريخ تأكيد السداد", fmtStamp(p.confirmedAt, "short")], ["العملة", p.currency]] : [];
 };
+const receiptReferenceRows = (s: Row): [string, string][] => receiptReferences(s).map((ref) => [
+  ref.source === "gateway" ? "مرجع معاملة بوابة الدفع" : gatewayPayment(s) ? "الرقم المرجعي لسجل السداد" : tx("sf.264"),
+  ref.value,
+]);
 
 /** Receipt lines from the snapshot frozen at issue time — later fee changes never alter it. */
 export function receiptLines(r: Row): [string, string][] {
@@ -104,7 +108,7 @@ export function receiptLines(r: Row): [string, string][] {
     ...(cls ? [[tx("sf.124"), cls]] : []), ...(st["guardian"] ? [[tx("sf.262"), st["guardian"]]] : []),
     [tx("sf.063"), s["year"] ? fy(s["year"]) : "—"],
     ...allocs(s).map((a) => [a.label, money(a.amount)] as [string, string]),
-    [tx("sf.087"), money(s["amount"])], [tx("sf.263"), amountInWords(s["amount"])], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"] || "—"],
+    [tx("sf.087"), money(s["amount"])], [tx("sf.263"), amountInWords(s["amount"])], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], ...receiptReferenceRows(s),
     ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)]]), [tx("sf.266"), money(after["recorded"])], [tx("sf.267"), money(after["remaining"])],
     [tx("sf.160"), s["notes"] || "—"], [tx("sf.268"), r["status"] === "cancelled" ? tx("sf.090") : tx("sf.269")],
   ].map(([a, b]) => [String(a), String(b ?? "—")]);
@@ -131,7 +135,7 @@ export function receiptHtml(r: Row, explicitBrand?: ExportBrand) {
     <div style="border:2px solid ${cancelled ? "#b42318" : G};color:${cancelled ? "#b42318" : G};border-radius:999px;padding:4px 16px;font-weight:700;font-size:12px">${cancelled ? tx("sf.e01") : tx("sf.269")}</div></div>
   <div style="display:flex;gap:12px;margin-bottom:14px">
     ${box(tx("sf.e02"), [[tx("sf.086"), st["name"]], [tx("sf.260"), st["national_id"]], [tx("sf.261"), st["csmart_no"]], [tx("sf.e03"), [st["stage"], st["grade"]].filter(Boolean).join(" — ")], [tx("sf.239"), st["section"]], [tx("sf.262"), st["guardian"]]])}
-    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? fy(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"]], [tx("sf.259"), issuedAt(r)], ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)] as [string, unknown]]), [tx("sf.077"), s["school"]]])}
+    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? fy(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], ...receiptReferenceRows(s), [tx("sf.259"), issuedAt(r)], ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)] as [string, unknown]]), [tx("sf.077"), s["school"]]])}
   </div>
   <table style="width:100%;border-collapse:collapse;border:1px solid #d9e2df;border-radius:10px;overflow:hidden">
     <thead><tr><th style="${TH};width:40px">#</th><th style="${TH}">${tx("sf.348")}</th><th style="${TH}">${tx("sf.063")}</th><th style="${TH};text-align:left">${tx("sf.087")}</th></tr></thead>

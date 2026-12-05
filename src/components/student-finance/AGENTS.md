@@ -1,4 +1,5 @@
 # Student finance UI
+- Receipt detail and HTML use the same receiptReferenceRows projection of frozen references; never independently append ref plus gateway transaction. Why: duplicated source values must render once on screen and PDF.
 - Guardian PayNow starts an authorized pg_begin obligation intent; a hosted-page return never changes balances. Confirmation uses the verified server flow and invalidates SF_KEY, while existing sf receipt rendering remains the only receipt presentation. Why: no guardian collect grant or separate payment ledger.
 - All amounts come from sf_* RPC results and use existing RTL primitives; edits invalidate the shared student-finance query prefix.
 - Setup is owner-only, ordinary financial actions use independent server-returned caps, and family presentation omits all write controls.

@@ -1,3 +1,9 @@
+# Dec 5 — receipt reference and linked-student review (test only)
+- [x] Deduplicate copied gateway reference; distinct sources retain explicit labels, automatic issuer stays hidden. Targeted units 34/34.
+- [x] Independent accountant records 100 SAR cash for the existing verified guardian-linked student; correct student/accountant in screen and PDF. Browser receipts 14/14, saved-row verification 7/7; simulated gateway regression 21/21.
+- [x] Both one-page PDFs visually inspected and delivered under receipt-review-2026-12-05; test accounts removed and protected financial fixture retired through normal teardown. No publish, production change or real payment.
+- [ ] External provider deferred until a provider sandbox account is supplied.
+
 # Dec 5 — custom gateway electronic receipts (test only)
 - [x] Freeze gateway name, transaction and confirmation time on verified electronic collections/receipts; preserve manual/historical issuer and existing bank review.
 - [x] Expose authorized payment metadata in family/student records and statements; electronic receipt screen/print/PDF omits issuer.
