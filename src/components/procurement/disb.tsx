@@ -10,7 +10,7 @@ import { ask, askText } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
 import { BackLink, DateRange, DetailHeader, FField, Field, FormCard, FormSection, Panel, SearchBox, Stat, StatGrid, Toolbar, TableCard, TD, TDN, TH, THEAD, THN, TR, TRC } from "@/components/procurement/ui";
-import { disbDisplayStatus } from "@/components/procurement/disb-model";
+import { disbDisplayStatus, disbMatchesSearch } from "@/components/procurement/disb-model";
 import { fmt, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { tl } from "@/i18n";
@@ -101,9 +101,8 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const q = useQuery({ queryKey: ["pc-disb", orgId, mine, status], queryFn: async () => { const { data, error } = await db.rpc("pc_disb_list", { _org: orgId, _mine: mine, _status: status || null }); if (error) throw error; return data as Row[]; } });
-  const k = term.trim().toLowerCase();
   const rows = (q.data ?? []).filter((r) => (!kind || ((r.kinds as string[] | undefined) ?? [r.kind]).includes(kind))
-    && (!k || [r.ref, r.creator, r.school, r.other_place].some((x) => String(x ?? "").toLowerCase().includes(k)))
+    && disbMatchesSearch(r, term)
     && (!from || String(r.created_at).slice(0, 10) >= from) && (!to || String(r.created_at).slice(0, 10) <= to));
   const heads = [tl("رقم الطلب"), tl("نوع الطلب"), tl("الجهة"), tl("مقدّم الطلب"), tl("تاريخ الطلب"), tl("تاريخ الاعتماد"), tl("المبلغ المطلوب"), tl("المعتمد"), tl("الحالة")];
   const cells = () => rows.map((r) => [r.ref, kindsLabel(r), placeLabel(r), r.creator ?? "", fmt(r.created_at), r.approved_at ? fmt(r.approved_at) : "", Number(r.requested_total), r.approved_total == null ? null : Number(r.approved_total), statusLabel(r)]);
@@ -121,7 +120,7 @@ export function DisbList({ orgId, mine, open, onNew, title }: { orgId: string; m
         <Button size="sm" variant="outline" onClick={print}><Printer className="size-4" />{tl("طباعة")}</Button>
         {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{tl("طلب صرف جديد")}</Button>}
       </>}>
-        <SearchBox placeholder={tl("رقم الطلب أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
+        <SearchBox placeholder={tl("رقم الطلب أو الوصف أو مقدّم الطلب أو الجهة")} value={term} onChange={setTerm} />
         <Field label={tl("الحالة")}><select aria-label={tl("الحالة")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{tl("كل الحالات")}</option>{Object.entries(D_STATUS()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <Field label={tl("نوع الطلب")}><select aria-label={tl("تصفية حسب نوع الطلب")} className="h-9 w-40 rounded-md border bg-background px-2 text-sm" value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tl("كل الأنواع")}</option>{Object.entries(D_KIND()).map(([k2, v]) => <option key={k2} value={k2}>{v}</option>)}</select></Field>
         <DateRange from={from} to={to} setFrom={setFrom} setTo={setTo} />

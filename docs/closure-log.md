@@ -1688,3 +1688,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-05 — Finance sidebar, per-line request type, two-stage payment approval (test DB)
 - Sidebar: «حسابات الطلاب» and «العهد والمشتريات» are main groups with their pages under them; «الموارد والخدمات» no longer wraps them; «الأرشيف» removed (old links open reports).
 - Payment requests: type per line; system manager approves with one payment date; accountant commissions → summary printed + PDF. pc3-e2e 17/17, pc-open-e2e 10/10, vitest 29/29, browser pc-disb-stages-journey 4/4. Fixture torn down.
+
+## 2026-12-05 — Disbursement list search covers line descriptions (test DB)
+- «ضمن خانة الوصف هنا»: the search box in «طلبات الصرف» now matches the line description as well (placeholder «رقم الطلب أو الوصف أو مقدّم الطلب أو الجهة»). _pc_disb_json returns `descriptions` (active lines); disbMatchesSearch is the shared predicate.
+- vitest src/test/procurement-disb.test.ts 7/7; browser journey 5/5 (typed «صيانة»/«نقل» kept only the matching request, unrelated term → empty state, cleared → both). Test org retired via sandbox (protected finance history kept), temp user deleted; real DR-2026-0001..0003 untouched. No publish, no email changes.
