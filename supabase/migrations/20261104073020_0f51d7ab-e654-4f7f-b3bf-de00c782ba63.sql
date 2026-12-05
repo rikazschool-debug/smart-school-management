@@ -185,7 +185,7 @@ create or replace function public._ad_phone(_p text) returns text language sql i
   from (select regexp_replace(translate(coalesce(_p,''),'٠١٢٣٤٥٦٧٨٩','0123456789'),'[^0-9]','','g') d) x $$;
 
 create or replace function public._ad_label(_s text) returns text language sql immutable as $$
-  select case _s when 'new' then 'جديد' when 'received' then 'تم الاستلام' when 'following' then 'جارٍ المتابعة' when 'incomplete' then 'غير مكت��ل'
+  select case _s when 'new' then 'جديد' when 'received' then 'تم الاستلام' when 'following' then 'جارٍ المتابعة' when 'incomplete' then 'غير مكتمل'
     when 'evaluating' then 'قيد التقييم' when 'waitlist' then 'قائمة انتظار' when 'accepted' then 'مقبول' when 'rejected' then 'غير مقبول'
     when 'withdrawn' then 'منسحب' when 'closed' then 'مغلق' else _s end $$;
 

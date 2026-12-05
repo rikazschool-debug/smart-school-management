@@ -402,7 +402,7 @@ const ar: Dict = {
   "hr.c.add": "إضافة",
   "hr.c.all": "الكل",
   "hr.c.apply": "تطبيق",
-  "hr.c.branch": "��لف��ع",
+  "hr.c.branch": "الفرع",
   "hr.c.cancel": "إلغاء",
   "hr.c.cancelReasonLbl": "سبب الإلغاء: ",
   "hr.c.close": "إغلاق",

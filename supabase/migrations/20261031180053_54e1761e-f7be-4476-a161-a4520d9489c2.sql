@@ -290,7 +290,7 @@ begin
      or (has_school_role(_school, array['principal']::app_role[]) and _role <> 'principal')
      or (has_school_role(_school, array['vice_principal']::app_role[]) and _role not in ('principal','vice_principal'))
      or (has_school_role(_school, array['student_affairs']::app_role[]) and _role in ('guardian','student'))) then
-    raise exception 'لي��ت لديك صلاحية دعوة هذا الدور'; end if;
+    raise exception 'ليست لديك صلاحية دعوة هذا الدور'; end if;
   insert into invitations(email, org_id, school_id, department_id, role, invited_by) values (lower(trim(_email)), oid, _school, _department, _role, auth.uid()) returning id into iid;
   select id into uid from auth.users where lower(email)=lower(trim(_email));
   if uid is not null then

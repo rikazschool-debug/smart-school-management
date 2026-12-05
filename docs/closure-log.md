@@ -798,7 +798,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ترى حالة كل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
 - lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
 
-## B3.10 �� التحديث الفوري (prompt-184)
+## B3.10 — التحديث الفوري (prompt-184)
 - live_signals: إشارة «تغيّر شيء» بلا محتوى للطلبات والقرارات وطلبات الاستلام والإشعارات؛ الشاشات تعيد التحميل بصلاحياتها المعتادة.
 - الإشعار لصاحبه فقط؛ إشارات المدرسة لموظفيها والمالك؛ ولي الأمر يتلقى إشارة طلبه فقط؛ مؤسسة أخرى لا شيء.
 - live-signals-e2e 11/11؛ Vitest live-signals 4/4؛ المتصفح: عدّاد الجرس وقائمة الإشعارات تحدّثا خلال ثوانٍ دون إعادة تحميل.
@@ -1537,7 +1537,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Dec 1 2026: fee setup moved to «إدارة الأعوام الدراسية ← الرسوم والخصومات»; academic page shows it read-only. No schema change (server guard sf_setup 'setup' unchanged).
 
 ## 2026-12-01 — تعديل وإزالة المراحل والصفوف، وربط المقررات بالتهيئة
-اختبار ف��ط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغى بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.
+اختبار فقط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغى بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.
 - سبب التكرار في «مدارس الضاحية الأهلية للبنات»: تعريفان مختلفان؛ «الابتدائية» (528b3c3a…) و«المتوسطة» (9ff59038…) أُنشئا في 1 ديسمبر 07:45 بلا صفوف، بجانب «المرحلة الابتدائية» (6 صفوف) و«المرحلة المتوسطة» (3 صفوف، 10 شعب تاريخية). ربطتهما لقطة التخصيص الأولى (08:16) بكل أعوام المدرسة لأنها شملت كل المراحل المتاحة. لم يُدمج أو يُحذف شيء تلقائيًا.
 - الهيكل: 14/14 (رفض إزالة مرحلة تضم 6 صفوف، ورفض صف مرتبط بشعبة واحدة، ورفض التكرار المتشابه، وتصحيح الاسم بنفس المعرّف، وإزالة العناصر الفارغة مع بقاء التعريف، وحصر تصحيح الاسم المشترك في العام المحدد، ونافذة رياض الأطفال في «أجيال المعالي» تعرض KG1–KG3 فقط، ورفض مرحلة أو صف من مدرسة أخرى عند الإضافة والتعديل، ورفض غير مدير النظام).
 - المالية: حُفظت رسوم دراسية ورسوم نقل وخصم تجريبي في مدرستين × عامين (4/4)، وأعاد مصدر العرض المدرسي (sf_setup) القيم نفسها. بعد تغيير سعر مرتبط بـ15 مستحقًا سابقًا لم تتغير المبالغ (2400)، وبقيت 5 سندات قبض بمجموع 6400 كما هي.
@@ -1744,3 +1744,9 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Link methods: the panel shows the method first (ADMS bridge contract v1, then direct device push) and only that method's tools, with the receiver address and a new-tab link to the bridge panel for the authorized user.
 - Tests: src/test/integration-services.test.ts 13/13 (4 new fpState cases + fingerprint accepted as a service); scripts/adms-e2e.ts 21/21 — the receiving path is unchanged (device push accepted, in+out on the correct employee and device, resend adds nothing, wrong serial refused); browser scripts/fp-int-journey.py 9/9 with separate owner/teacher accounts on desktop and 390px. Fixture removed. No publish, no email changes.
 - Not verified: a real device on this environment. The ADMS v1 intake still needs ADMS_INGEST_KEYS and ADMS_EVENTS_INTAKE (a platform decision), so the bridge event receiver was exercised only through the legacy signed path and the isolated contract tests.
+
+## 2026-12-05 — مراجعة تحديث VPS بعد c67769d
+- جُمّد نطاق المراجعة عند main 1bf1b68dcb3d313051994b81b883a10c00ac1bfe: 262 commit و339 ملفًا مقارنة بالإنتاج. إنتاج c67769d سليم وسجله 800، والسحابة ACTIVE_HEALTHY بسجل 867؛ لا مزامنة بيانات بينهما.
+- الفحص الأحمر الأخير يتوقف عند applied_migration_modified_or_removed. أُعيدت 15 نسخة SQL قديمة إلى البايتات المنشورة، واستُعيد ترميز 64 ملفًا كاملًا أو أجزاء مثبتة مع الحفاظ على التعديلات الأحدث. أُعيد خطا Cairo الفارغان إلى النسخ السليمة وأضيف فحص TrueType/checksums للجداول إلى اختبارات الجسر.
+- أُعيد عميل البيئة الموجود مسبقًا بدل عنوان السحابة الثابت الذي أعاده التوليد، مع حفظ broker المعاينة ومحوّل SSR؛ SDK مثبت على 2.120.0 المطابق للقفل. لا تغيير إعداد أو سر على السيرفر بهذا التصحيح.
+- الترحيلات الجديدة الـ68 تخضع لمراجعة الأثر والتوافق وإعادة البناء والمقارنة ونسخة إنتاج حديثة مستعادة قبل النشر. قوالب بريد Lovable لا تعد تفعيلًا لبريد VPS؛ تبقى إعدادات SMTP والتكاملات وأجهزة المدارس وحدود الطوابير كما هي. نتائج التنفيذ النهائية في سجل الإصدار وتقرير التسليم؛ لا تدعي هذه الفقرة اكتمال النشر أو اختبار مزود حقيقي.

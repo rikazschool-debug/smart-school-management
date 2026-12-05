@@ -59,7 +59,7 @@ language plpgsql security definer set search_path=public as $$
 declare it jsonb; s students; e enrollments; act text; sec sections; nxt uuid; target uuid; new_e uuid; fy academic_years;
   n_done int := 0; n_skip int := 0; skipped jsonb := '[]'::jsonb;
 begin
-  if auth.uid() is null or not can_place_students(_school) then raise exception 'ليست لديك صل��حية التسكين' using errcode='42501'; end if;
+  if auth.uid() is null or not can_place_students(_school) then raise exception 'ليست لديك صلاحية التسكين' using errcode='42501'; end if;
   select * into fy from academic_years where id=_from_year and school_id=_school;
   if fy.id is null or not exists(select 1 from academic_years where id=_to_year and school_id=_school and status<>'closed') or _from_year=_to_year then raise exception 'اختر عامًا مصدرًا وعامًا جديدًا صحيحين'; end if;
   if jsonb_typeof(_items) <> 'array' then raise exception 'قائمة الطلاب غير صالحة'; end if;
