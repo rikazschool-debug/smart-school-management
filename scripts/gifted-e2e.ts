@@ -45,6 +45,7 @@ async function main() {
   const year = await ins("academic_years", { name: "1448/1449", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
   const term = await ins("terms", { year_id: year.id, name: "الفصل الأول", start_date: "2026-08-20", end_date: "2027-01-10" });
   const stage = await ins("stages", { name: "المتوسطة" }); const grade = await ins("grades", { name: "ثاني", stage_id: stage.id });
+  must(await owner.c.rpc("school_year_grades_set", { _school: S, _year: year.id, _grades: [grade.id] }), "offered grades");
   const secA = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" }); const subj = await ins("subjects", { name: "علوم", department_id: dep.id });
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: secA.id });

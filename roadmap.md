@@ -281,3 +281,10 @@
 - [ ] 4. Nafes / Tahsili / Mawhiba plans and journeys
 - [ ] 5. Navigation, resources, template decisions table
 - [ ] 6. Acceptance evidence (two schools, mobile, per-item pass/fail table)
+
+# Dec 5 — remaining supervision plan (test only)
+- [x] Mawhiba (gifted program): `scripts/gifted-e2e.ts` fixture fixed (grade must be offered in the year) → 125/125 on the test DB; 1 test org kept as retired protected history
+- [ ] Mawhiba browser journey across roles — not run yet
+- [ ] School development & improvement journey — not started
+- [ ] Navigation & resources review — not started
+- [ ] Role evidence on two schools + phone — not started
