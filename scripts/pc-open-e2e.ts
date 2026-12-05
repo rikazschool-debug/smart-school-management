@@ -49,7 +49,7 @@ try {
   check("5 platform owner sees review on his own payment request", !d1.error && g?.can?.review === true, [d1.error, g?.can]);
   const la = await padm.c.rpc("pc_disb_line_action", { _line: g.lines[0].id, _action: "approve", _d: {}, _rev: g.rev });
   g = (await padm.c.rpc("pc_disb_get", { _id: d1.data })).data as any;
-  const fin = await padm.c.rpc("pc_disb_finalize", { _id: d1.data, _rev: g.rev });
+  const fin = await padm.c.rpc("pc_disb_finalize", { _id: d1.data, _rev: g.rev, _pay_date: "2026-12-20" });
   g = (await padm.c.rpc("pc_disb_get", { _id: d1.data })).data as any;
   check("6 platform owner approves the line and gives final approval (200)", !la.error && !fin.error && g.status === "approved" && Number(g.approved_total) === 200 && g.can.pay === true, [la.error, fin.error, g.status, g.can]);
   const pay = await padm.c.rpc("pc_disb_pay", { _id: d1.data, _note: "اختبار" });

@@ -108,7 +108,7 @@ try {
   const dd = { kind: "invoice", target: "branch", school_id: A, lines: [
     { payee: "300123456700003", ref_no: "F-1", amount: 100, description: "بند أول", due_date: later },
     { payee: "SA0380000000608010167519", ref_no: "SA4420000001234567891234", amount: 200, description: "بند ثانٍ" },
-    { payee: "مورد", ref_no: "F-3", amount: 300, description: "بند ثالث" }] };
+    { kind: "quote", payee: "مورد", ref_no: "F-3", amount: 300, description: "بند ثالث" }] };
   const r1 = await emp.c.rpc("pc_disb_save", { _org: org, _d: dd, _key: dk });
   const r1b = await emp.c.rpc("pc_disb_save", { _org: org, _d: dd, _key: dk });
   const D1 = r1.data as string;
@@ -130,28 +130,43 @@ try {
   d = (await acc.c.rpc("pc_disb_get", { _id: D1 })).data as any;
   await acc.c.rpc("pc_disb_line_action", { _line: d.lines[2].id, _action: "delete", _d: { reason: "مكرر" }, _rev: d.rev });
   d = (await acc.c.rpc("pc_disb_get", { _id: D1 })).data as any;
-  const fin = await acc.c.rpc("pc_disb_finalize", { _id: D1, _rev: d.rev });
-  const fin2 = await owner.c.rpc("pc_disb_finalize", { _id: D1, _rev: d.rev + 1 });
+  const PAY = "2026-12-20";
+  const accFin = await acc.c.rpc("pc_disb_finalize", { _id: D1, _rev: d.rev, _pay_date: PAY });
+  const noDate = await owner.c.rpc("pc_disb_finalize", { _id: D1, _rev: d.rev, _pay_date: null as unknown as string });
+  const fin = await owner.c.rpc("pc_disb_finalize", { _id: D1, _rev: d.rev, _pay_date: PAY });
+  const fin2 = await owner.c.rpc("pc_disb_finalize", { _id: D1, _rev: d.rev + 1, _pay_date: PAY });
   const seen = (await emp.c.rpc("pc_disb_get", { _id: D1 })).data as any;
   const acts = seen.log.map((x: any) => x.action);
   const delLog = seen.log.find((x: any) => x.action === "line_delete");
-  check("D2 edited approved line returns to review; accountant alone gives final approval (350); second approval refused",
-    !empApprove.error === false && !edt.error && backToReview && !fin.error && Number((fin.data as any).total) === 350 && !!fin2.error && /مسبقًا/.test(fin2.error!.message), [empApprove.error, edt.error, fin.error, fin2.error]);
+  check("D2 edited approved line returns to review; accountant cannot approve, system manager approves only with a payment date (350); second approval refused",
+    !empApprove.error === false && !edt.error && backToReview && !!accFin.error && !!noDate.error && /تاريخ الصرف/.test(noDate.error!.message) && !fin.error && Number((fin.data as any).total) === 350 && !!fin2.error && /مسبقًا/.test(fin2.error!.message), [empApprove.error, edt.error, fin.error, fin2.error]);
   check("D3 employee sees «معتمد», approved 350 and approver name; every action logged incl. deleted line details; payment not recorded by approval",
-    seen.status === "approved" && Number(seen.approved_total) === 350 && seen.approved_by === NAME.acc && seen.paid_at === null &&
-    ["submit", "line_approve", "line_edit", "line_delete", "approve"].every((a) => acts.includes(a)) && Number(delLog?.before?.amount) === 300 && delLog?.actor === NAME.acc, [seen.status, seen.approved_total, acts, delLog]);
+    seen.status === "approved" && Number(seen.approved_total) === 350 && seen.approved_by === NAME.owner && seen.pay_date === PAY && seen.paid_at === null &&
+    ["submit", "line_approve", "line_edit", "line_delete", "approve"].every((a) => acts.includes(a)) && Number(delLog?.before?.amount) === 300 && delLog?.before?.kind === "quote" && delLog?.actor === NAME.acc, [seen.status, seen.approved_total, acts, delLog]);
+  // per-line type (user decision Dec 5 2026): each line has its own type; a line without one is refused
+  check("D2b each line keeps its own type; kinds listed on the request", seen.lines.map((l: any) => l.kind).join(",") === "invoice,invoice,quote" && seen.kinds.includes("invoice"), seen.lines.map((l: any) => l.kind));
+  const noKind = await emp.c.rpc("pc_disb_save", { _org: org, _d: { target: "owner", lines: [{ payee: "x", ref_no: "y", amount: 5, description: "بلا نوع" }] }, _key: k() });
+  check("D2c a line without a type is refused", !!noKind.error && /نوع البند/.test(noKind.error!.message), noKind.error);
+  // stage 2: the accountant commissions (prints the summary); the approver and the employee cannot
+  const ownCom = await owner.c.rpc("pc_disb_commission", { _id: D1, _rev: seen.rev });
+  const empCom = await emp.c.rpc("pc_disb_commission", { _id: D1, _rev: seen.rev });
+  const com = await acc.c.rpc("pc_disb_commission", { _id: D1, _rev: seen.rev });
+  const com2 = await acc.c.rpc("pc_disb_commission", { _id: D1, _rev: seen.rev + 1 });
+  const cd = (await emp.c.rpc("pc_disb_get", { _id: D1 })).data as any;
+  check("D2d accountant commissions once after approval; approver and employee refused; logged with the payment date",
+    !!ownCom.error && !!empCom.error && !com.error && !!com2.error && cd.commissioned_by === NAME.acc && cd.log.some((x: any) => x.action === "commission" && x.after?.pay_date === PAY), [ownCom.error, empCom.error, com.error, com2.error, cd.commissioned_by]);
   // line marks (user decision Dec 2 2026): approved / not approved per line; unreviewed or not-approved lines never block the final approval
   const m1 = await emp.c.rpc("pc_disb_save", { _org: org, _d: { ...dd, lines: dd.lines.map((l) => ({ ...l, ref_no: l.ref_no + "-M" })) }, _key: k() });
   const mg = async () => (await acc.c.rpc("pc_disb_get", { _id: m1.data })).data as any;
   let m = await mg();
-  const none = await acc.c.rpc("pc_disb_finalize", { _id: m1.data, _rev: m.rev });
+  const none = await owner.c.rpc("pc_disb_finalize", { _id: m1.data, _rev: m.rev, _pay_date: PAY });
   await acc.c.rpc("pc_disb_line_action", { _line: m.lines[0].id, _action: "approve", _d: {}, _rev: m.rev }); m = await mg();
   const rj = await acc.c.rpc("pc_disb_line_action", { _line: m.lines[1].id, _action: "reject", _d: {}, _rev: m.rev }); m = await mg();
   const rj2 = await acc.c.rpc("pc_disb_line_action", { _line: m.lines[1].id, _action: "reject", _d: {}, _rev: m.rev });
   const marks = m.lines.map((l: any) => l.status).join(",");
   const tog = await acc.c.rpc("pc_disb_line_action", { _line: m.lines[1].id, _action: "approve", _d: {}, _rev: m.rev }); m = await mg();
   const tog2 = await acc.c.rpc("pc_disb_line_action", { _line: m.lines[1].id, _action: "reject", _d: {}, _rev: m.rev }); m = await mg();
-  const mfin = await acc.c.rpc("pc_disb_finalize", { _id: m1.data, _rev: m.rev }); m = await mg();
+  const mfin = await owner.c.rpc("pc_disb_finalize", { _id: m1.data, _rev: m.rev, _pay_date: PAY }); m = await mg();
   check("D3b line marks: approved / not approved / unreviewed (toggle both ways); final approval is not blocked and totals approved lines only (100); no approved line = refused",
     !m1.error && !!none.error && !rj.error && !!rj2.error && marks === "approved,rejected,pending" && !tog.error && !tog2.error && !mfin.error && Number((mfin.data as any)?.total) === 100
       && m.status === "approved" && Number(m.approved_total) === 100 && !!m.approved_at && m.lines.map((l: any) => l.status).join(",") === "approved,rejected,pending" && m.log.some((x: any) => x.action === "line_reject"),
@@ -161,7 +176,7 @@ try {
   let d2 = (await owner.c.rpc("pc_disb_get", { _id: r2.data })).data as any;
   await owner.c.rpc("pc_disb_line_action", { _line: d2.lines[0].id, _action: "approve", _d: {}, _rev: d2.rev });
   d2 = (await owner.c.rpc("pc_disb_get", { _id: r2.data })).data as any;
-  const fo = await owner.c.rpc("pc_disb_finalize", { _id: r2.data, _rev: d2.rev });
+  const fo = await owner.c.rpc("pc_disb_finalize", { _id: r2.data, _rev: d2.rev, _pay_date: PAY });
   const aprOwnerTarget = (await apr.c.rpc("pc_disb_list", { _org: org, _mine: false, _status: null })).data as any[];
   d2 = (await emp.c.rpc("pc_disb_get", { _id: r2.data })).data as any;
   check("D4 system manager alone gives final approval on a separate request; branch approver does not see owner-target requests",

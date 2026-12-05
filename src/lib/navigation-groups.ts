@@ -12,7 +12,10 @@ const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   { label: "التقارير", keys: ["reports", "results", "grades", "visits", "evaluation"] },
   { label: "الإعدادات", keys: ["tags", "chat_settings", "comm_manage", "members", "permissions", "automation"] },
   // Keep additional authorised workspaces; regrouping never drops a role's pages.
-  { label: "الموارد والخدمات", keys: ["hr", "hr_training", "finance", "procurement", "bus_fleet", "bus_maintenance", "transport", "operations", "properties", "maintenance"] },
+  // finance workspaces are main entries of their own, each folding its pages (as «إدارة المدارس» does)
+  { label: "حسابات الطلاب", keys: ["finance"] },
+  { label: "العهد والمشتريات", keys: ["procurement"] },
+  { label: "الموارد والخدمات", keys: ["hr", "hr_training", "bus_fleet", "bus_maintenance", "transport", "operations", "properties", "maintenance"] },
   { label: "إدارة المنصة", keys: ["platform", "platform_subs", "signup_requests", "platform_notices"] },
   { label: "الحساب", keys: ["profile", "my_hr"] },
   { label: "التنبيهات والدعم", keys: ["notifications", "support", "calls"] },

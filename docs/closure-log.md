@@ -1684,3 +1684,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-05 — Supervision menu navigation (test DB)
 - scripts/sv-menu-journey.py: owner, principal A, teacher A on desktop + 390px phone start at /app/supervision and click visible menu items «المعلمون والتطوير ← خطط التطوير» and «الموارد والتقارير ← النشرات والموارد المنشورة»; plan and bulletin open the correct record (id in URL), teacher has no «المسودات والمراجعة». 68/68. No app change needed. Evidence: /mnt/documents/supervision-menu-nav-2026-12-05/. Fixture torn down.
+
+## 2026-12-05 — Finance sidebar, per-line request type, two-stage payment approval (test DB)
+- Sidebar: «حسابات الطلاب» and «العهد والمشتريات» are main groups with their pages under them; «الموارد والخدمات» no longer wraps them; «الأرشيف» removed (old links open reports).
+- Payment requests: type per line; system manager approves with one payment date; accountant commissions → summary printed + PDF. pc3-e2e 17/17, pc-open-e2e 10/10, vitest 29/29, browser pc-disb-stages-journey 4/4. Fixture torn down.

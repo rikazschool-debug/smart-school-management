@@ -19002,6 +19002,8 @@ export type Database = {
           approved_at: string | null
           approved_by: string | null
           approved_total: number | null
+          commissioned_at: string | null
+          commissioned_by: string | null
           created_at: string
           created_by: string
           id: string
@@ -19012,6 +19014,7 @@ export type Database = {
           paid_at: string | null
           paid_by: string | null
           paid_note: string | null
+          pay_date: string | null
           ref: string
           requested_total: number
           rev: number
@@ -19025,6 +19028,8 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           approved_total?: number | null
+          commissioned_at?: string | null
+          commissioned_by?: string | null
           created_at?: string
           created_by: string
           id?: string
@@ -19035,6 +19040,7 @@ export type Database = {
           paid_at?: string | null
           paid_by?: string | null
           paid_note?: string | null
+          pay_date?: string | null
           ref: string
           requested_total?: number
           rev?: number
@@ -19047,6 +19053,8 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           approved_total?: number | null
+          commissioned_at?: string | null
+          commissioned_by?: string | null
           created_at?: string
           created_by?: string
           id?: string
@@ -19057,6 +19065,7 @@ export type Database = {
           paid_at?: string | null
           paid_by?: string | null
           paid_note?: string | null
+          pay_date?: string | null
           ref?: string
           requested_total?: number
           rev?: number
@@ -19094,6 +19103,7 @@ export type Database = {
           disb_id: string
           due_date: string | null
           id: string
+          kind: string
           payee: string
           pos: number
           ref_no: string
@@ -19113,6 +19123,7 @@ export type Database = {
           disb_id: string
           due_date?: string | null
           id?: string
+          kind: string
           payee: string
           pos: number
           ref_no: string
@@ -19131,6 +19142,7 @@ export type Database = {
           disb_id?: string
           due_date?: string | null
           id?: string
+          kind?: string
           payee?: string
           pos?: number
           ref_no?: string
@@ -31717,6 +31729,16 @@ export type Database = {
         }
         Returns: Json
       }
+      _pc_disb_can_commission: {
+        Args: {
+          _uid: string
+          d: Omit<
+            Database["public"]["Tables"]["pc_disb"]["Row"],
+            Database["public"]["Tables"]["pc_disb"]["ComputedFields"]
+          >
+        }
+        Returns: boolean
+      }
       _pc_disb_json: {
         Args: {
           _uid: string
@@ -36988,7 +37010,14 @@ export type Database = {
         Args: { _id: string; _reason: string }
         Returns: undefined
       }
-      pc_disb_finalize: { Args: { _id: string; _rev: number }; Returns: Json }
+      pc_disb_commission: {
+        Args: { _id: string; _rev: number }
+        Returns: undefined
+      }
+      pc_disb_finalize: {
+        Args: { _id: string; _pay_date: string; _rev: number }
+        Returns: Json
+      }
       pc_disb_get: { Args: { _id: string }; Returns: Json }
       pc_disb_line_action: {
         Args: { _action: string; _d: Json; _line: string; _rev: number }

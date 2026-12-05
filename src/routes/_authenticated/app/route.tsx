@@ -135,7 +135,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
 for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty(e, "label", { get: () => tl(raw), enumerable: true }); }
 
 /** Procurement sub-sections shown under its menu entry (the page re-checks each tab). */
-const PC_SUB = [["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["requests", "طلبات الصرف"], ["suppliers", "الموردون"], ["reports", "التقارير"], ["archive", "الأرشيف"], ["settings", "الإعدادات"]] as const;
+const PC_SUB = [["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["requests", "طلبات الصرف"], ["suppliers", "الموردون"], ["reports", "التقارير"], ["settings", "الإعدادات"]] as const;
 
 /** Admissions sub-sections; "settings" (website connection) only for org-level/settings holders — the page and RPCs re-check. */
 const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلبات ولي الأمر"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
@@ -400,6 +400,8 @@ function Shell() {
                 // guardian «الحسابات المالية» keeps its own entry and always lists the children under it
                 const fin = k === "finance" || (k === "procurement" && owner) || k === "family_finance";
                 const unfold = !fin || k === "family_finance" || path.startsWith(k === "finance" ? "/app/finance" : "/app/procurement");
+                // a main entry of its own («حسابات الطلاب», «العهد والمشتريات»): the group header is the entry, its pages sit directly under it
+                if (hasSubmenu && g.keys.length === 1 && g.label === n.label) return <Fragment key={k}>{submenu}</Fragment>;
                 return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{fin && link}{unfold && submenu}</div> : link}</Fragment>;
               })}
             </div>;

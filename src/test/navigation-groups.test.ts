@@ -45,3 +45,12 @@ describe("supervision and school map placement", () => {
     expect(admin).toEqual(["school_map", "org_docs"]);
   });
 });
+
+describe("finance workspaces are main entries", () => {
+  it("puts student accounts and custody & purchases in their own groups, not under «الموارد والخدمات»", () => {
+    const groups = navigationGroups(["finance", "procurement", "hr"]);
+    expect(groups.find((g) => g.label === "حسابات الطلاب")?.keys).toEqual(["finance"]);
+    expect(groups.find((g) => g.label === "العهد والمشتريات")?.keys).toEqual(["procurement"]);
+    expect(navigationGroups(["finance", "procurement"]).some((g) => g.label === "الموارد والخدمات")).toBe(false);
+  });
+});

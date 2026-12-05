@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Truck, Archive, BarChart3, FileSpreadsheet, LayoutDashboard, ReceiptText, Settings, Wallet, Inbox } from "lucide-react";
+import { Truck, BarChart3, FileSpreadsheet, LayoutDashboard, ReceiptText, Settings, Wallet, Inbox } from "lucide-react";
 import { TabIntro } from "@/components/procurement/ui";
 import { ErrorState, ForbiddenState, LoadingState, PageHeader } from "@/components/states";
 import { SectionLocked } from "@/components/owner-portal";
@@ -7,7 +7,6 @@ import { useSession, arabicError } from "@/lib/session";
 import { useState } from "react";
 import { canAddCustody, usePcMe, type Row } from "@/components/procurement/shared";
 import { CustodyOps, RequestDetail, RequestForm, RequestList } from "@/components/procurement/requests";
-import { ArchiveTab } from "@/components/procurement/archive";
 import { BranchOverview } from "@/components/procurement/branch-overview";
 import { ReportsPanel } from "@/components/procurement/reports";
 import { CustodyDetail, CustodyForm, CustodyList } from "@/components/procurement/custody";
@@ -20,7 +19,7 @@ import { SuppliersTab } from "@/components/procurement/suppliers";
 import { ProcOverview } from "@/components/procurement/overview";
 import { lazyI18n } from "@/i18n/ws22";
 
-const TABS = lazyI18n(() => ({ summary: tl("ملخص العهد والمشتريات"), custodies: tr("ws22.pc.custody.82"), expenses: tr("ws22.rt.procurement.2"), invoices: tr("ws22.rt.procurement.3"), requests: tl("طلبات الصرف"), suppliers: tl("الموردون"), reports: tr("ws22.pc.reports.23"), archive: tr("ws22.pc.archive.1"), settings: tr("ws22.rt.procurement.4") } as const));
+const TABS = lazyI18n(() => ({ summary: tl("ملخص العهد والمشتريات"), custodies: tr("ws22.pc.custody.82"), expenses: tr("ws22.rt.procurement.2"), invoices: tr("ws22.rt.procurement.3"), requests: tl("طلبات الصرف"), suppliers: tl("الموردون"), reports: tr("ws22.pc.reports.23"), settings: tr("ws22.rt.procurement.4") } as const));
 type Tab = keyof typeof TABS;
 const INTRO: Record<Tab, [typeof Wallet, string]> = lazyI18n(() => ({
   summary: [LayoutDashboard, tr("ws22.rt.procurement.5")],
@@ -30,14 +29,13 @@ const INTRO: Record<Tab, [typeof Wallet, string]> = lazyI18n(() => ({
   requests: [Inbox, tl("طلبات الصرف المقدّمة من الموظفين: اعتماد كل بند أو تعديله أو حذفه، ثم الموافقة على الطلب. طلبات العهد (التعزيز والتحويل) تحتها.")],
   suppliers: [Truck, tl("سجل الموردين الواحد المستخدم في العهد والمشتريات، مع الاستيراد والتصدير بصيغة Excel.")],
   reports: [BarChart3, tr("ws22.rt.procurement.11")],
-  archive: [Archive, tr("ws22.rt.procurement.12")],
   settings: [Settings, tr("ws22.rt.procurement.13")],
 }));
 type Search = { tab?: Tab; d?: string; disb?: "1"; c?: string; e?: string; r?: string; need?: string; new?: "custody" | "expense"; for?: string; kind?: string };
 
 export const Route = createFileRoute("/_authenticated/app/procurement")({
   validateSearch: (s: Record<string, unknown>): Search => ({
-    ...(s["tab"] === "needs" ? { tab: "requests" as const } : typeof s["tab"] === "string" && s["tab"] in TABS ? { tab: s["tab"] as Tab } : {}),
+    ...(s["tab"] === "needs" ? { tab: "requests" as const } : s["tab"] === "archive" ? { tab: "reports" as const } : typeof s["tab"] === "string" && s["tab"] in TABS ? { tab: s["tab"] as Tab } : {}),
     ...(typeof s["c"] === "string" ? { c: s["c"] } : {}),
     ...(typeof s["d"] === "string" ? { d: s["d"] } : {}),
     ...(s["disb"] === "1" || s["disb"] === 1 ? { disb: "1" as const } : {}),
@@ -100,7 +98,6 @@ function Page() {
   else if (search.e) body = <ExpenseDetail id={search.e} me={me} back={() => go({ tab: "expenses" })} openCustody={openC} openExpense={openE} />;
   else if (tab === "summary") body = <div className="space-y-6"><ProcOverview orgId={orgId} go={(t) => go({ tab: t })} />{(me.caps.view === "org" || me.caps.view === "branch") && <BranchOverview orgId={orgId} />}<TasksTab orgId={orgId} openC={openC} openE={openE} openR={openR} />{<SummaryTab orgId={orgId} me={me} />}</div>;
   else if (tab === "reports") body = <ReportsPanel orgId={orgId} me={me} orgName={active.orgName} />;
-  else if (tab === "archive") body = <ArchiveTab orgId={orgId} me={me} orgName={active.orgName} openExpense={openE} openCustody={openC} />;
   else if (tab === "requests") body = <RequestList orgId={orgId} me={me} orgName={active.orgName} open={openR} />;
   else if (tab === "custodies") body = <CustodyList orgId={orgId} me={me} orgName={active.orgName} open={openC} onNew={canCreateCustody ? () => go({ tab: "custodies", new: "custody" }) : undefined} />;
   else if (tab === "expenses") body = (canCreate && !isOwner ? <ExpenseGrid orgId={orgId} me={me} onDone={() => go({ tab: "invoices" })} /> : <ExpenseList orgId={orgId} me={me} orgName={active.orgName} open={openE} />);

@@ -927,3 +927,4 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - المقياس المعياري يظل `origin='external'` ولا يُبنى من اختبار في النظام (`sv5_measure_from_test` يقبل الأنواع المدرسية وحدها)، ونتائج `origin='system'` لا يقبل الاستيراد استبدالها.
 - اللوحة لا تعرض إلا ما يقرؤه المتصل نفسه: مقياس في مادة خارج إسناد المشرف لا يظهر في لوحته ويظهر في لوحة المالك — القاعدة قائمة ولم تُعدَّل.
 - additions: `scripts/sv-lo-std-e2e.ts` و`scripts/sv-lo-std-journey.py` (اختبار فقط)؛ لا ملفات إنتاج جديدة.
+- 2026-12-05: pc_disb_finalize is system-manager only and needs _pay_date; new pc_disb_commission (accountant: reviewer/payer, not approver/creator).
