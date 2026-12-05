@@ -284,7 +284,7 @@
 
 # Dec 5 — remaining supervision plan (test only)
 - [x] Mawhiba (gifted program): `scripts/gifted-e2e.ts` fixture fixed (grade must be offered in the year) → 125/125 on the test DB; 1 test org kept as retired protected history
-- [ ] Mawhiba browser journey across roles — not run yet
+- [x] Mawhiba browser journey (coordinator board, reports, guardian + student, desktop + 390px) 40/40 — evidence mawhiba-journey-2026-12-05/; test data removed
 - [ ] School development & improvement journey — not started
 - [ ] Navigation & resources review — not started
 - [ ] Role evidence on two schools + phone — not started
