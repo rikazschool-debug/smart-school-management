@@ -44,6 +44,7 @@ async function teardown() {
   console.log(`removed ${uids.length} users, ${os?.length ?? 0} orgs`);
 }
 async function main() {
+  if (process.argv.includes("--teardown")) { await teardown(); process.exit(0); }
   const T = "تطوير مهني تجريبي";
   const owner = await user("owner", "مدير " + T), pr = await user("pr", "مديرة " + T), t1 = await user("t1", "معلمة " + T), out = await user("out", "زائر " + T);
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة ${T} ${run}`, _school_name: "مدرسة التطوير" }), "org") as string;
@@ -52,7 +53,7 @@ async function main() {
   const te = must(await acadClient("teachers", admin, owner.c).from("teachers").insert(await acadRow(owner.c, "teachers", { full_name: "معلمة " + T, email: t1.email, school_id: A })).select().single(), "teacher") as any;
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te.id);
   for (const [u, role] of [[pr, "principal"], [t1, "teacher"]] as const) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: A, role }) as any, "member " + role);
-  const due = "2026-12-31";
+  const rp0 = 0; const due = "2026-12-31";
   // needs
   const need = must(await owner.c.rpc("sv4_need_save", { _id: null, _rev: null, _p: { school_id: A, teacher_id: te.id, source: "visit", source_note: "زيارة صفية ١", domain: "إدارة الصف", description: "ضعف إدارة وقت الحصة", priority: "high", priority_reason: "تكرر في زيارتين", expected_outcome: "حصة منظمة الوقت" } }), "need") as string;
   check("need saved by owner", !!need);
@@ -83,5 +84,21 @@ async function main() {
     await refused(owner.c, "sv5_res_save", { _id: rid, _rev: 3, _p: rp }, "editing published resource");
     const og = await out.c.rpc("sv5_res_get", { _id: rid }); check("outsider cannot read resource", !!og.error || !og.data, og.data);
   }
+  if (process.argv.includes("--keep")) {
+    const B = must(await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة الشمال", _code: null, _city: null, _stage_type: null }), "school B") as string;
+    const t2 = await user("t2", "معلم الشمال " + T), pr2 = await user("pr2", "مدير الشمال " + T);
+    const te2 = must(await acadClient("teachers", admin, owner.c).from("teachers").insert(await acadRow(owner.c, "teachers", { full_name: "معلم الشمال " + T, email: t2.email, school_id: B })).select().single(), "teacher2") as any;
+    await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);
+    for (const [u, role] of [[pr2, "principal"], [t2, "teacher"]] as const) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: B, role }) as any, "memberB " + role);
+    const n2 = must(await owner.c.rpc("sv4_need_save", { _id: null, _rev: null, _p: { school_id: A, teacher_id: te.id, source: "visit", source_note: "زيارة صفية ٢", domain: "التقويم", description: "تنويع أساليب التقويم الصفي", priority: "medium", priority_reason: "ظهر في الزيارة", expected_outcome: "تقويم متنوع" } }), "need2") as string;
+    must(await pr.c.rpc("sv4_need_review", { _id: n2, _rev: 1, _decision: "accepted", _note: "" }) as any, "accept2");
+    const d2 = { need_ids: [n2], goals: [{ goal: "تنويع التقويم الصفي", indicator: "عدد الأساليب", target: "3 أساليب", due, owner: t1.id }], activities: [{ type: "reading", title: "قراءة دليل التقويم", due, owner: t1.id }] };
+    const plan2 = must(await owner.c.rpc("sv4_plan_save", { _id: null, _rev: null, _p: { school_id: A, teacher_id: te.id, data: d2 } }), "plan2") as string;
+    const res2 = must(await owner.c.rpc("sv5_res_save", { _id: null, _rev: null, _p: { ...rp, title: "نشرة التقويم الصفي" } }), "res2") as string;
+    mkdirSync("/tmp/browser/svpd", { recursive: true });
+    writeFileSync("/tmp/browser/svpd/fixture.json", JSON.stringify({ pw, owner: owner.email, pr: pr.email, t1: t1.email, t2: t2.email, pr2: pr2.email, out: out.email, plan2, res2, plan, rid }));
+    console.log("fixture kept");
+  }
 }
-main().catch((e) => { console.error(e); bad++; }).finally(async () => { console.log(`\n${ok} passed, ${bad} failed`); await teardown(); process.exit(bad ? 1 : 0); });
+main().catch((e) => { console.error(e); bad++; }).finally(async () => { console.log(`\n${ok} passed, ${bad} failed`); if (!process.argv.includes("--keep")) await teardown(); process.exit(bad ? 1 : 0); });
+if (process.argv.includes("--teardown")) { /* handled below */ }

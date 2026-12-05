@@ -286,6 +286,6 @@
 - [x] Mawhiba (gifted program): `scripts/gifted-e2e.ts` fixture fixed (grade must be offered in the year) → 125/125 on the test DB; 1 test org kept as retired protected history
 - [x] Mawhiba browser journey (coordinator board, reports, guardian + student, desktop + 390px) 40/40 — evidence mawhiba-journey-2026-12-05/; test data removed
 - [x] Professional development + resources server journey `scripts/sv-pd-e2e.ts` 19/19 (need→accept by other→plan→no self-approval→principal approves→immutable→teacher reads; resource draft→submit→writer cannot publish→principal publishes→teacher reads→immutable; outsider refused). School improvement actions already proven by sv-lo-e2e (38→58)
-- [ ] Development plans + resources browser journey — not run
+- [x] Browser `scripts/sv-pd-journey.py` 38/38: plan submit by creator, principal approves, teacher read-only (desk+phone); bulletin submit, principal publishes, teacher reads in library (desk+phone); school-B teacher/principal and another org refused by direct link (desk+phone). Fixed fixture (target too short). Evidence supervision-pd-resources-2026-12-05/
 - [ ] Navigation & resources review — not started
-- [ ] Role evidence on two schools + phone — not started
+- [~] Role evidence on two schools + phone: done for PD plans + resources; other supervision areas not re-checked

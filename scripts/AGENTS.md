@@ -200,3 +200,4 @@
 - sv-rec-e2e --availability-browser creates two isolated schools with an unadopted card and unexecuted scheduled visit; sv-access-journey.py performs owner adoption/availability and supervisor save/reopen, sv-support-journey.py verifies mobile toggles, sv-access-e2e.ts checks 16 server restrictions. Always finish with sv-rec-e2e --teardown. Why: UI adoption must not be replaced by fixture setup.
 - sv-rec-e2e also covers referral measurement visibility, peer plan→linked visit→17-item card, and the 18-indicator professional evaluation (known 80/100, server out-of-range refusal). Why: the reference forms and permission boundaries share one isolated fixture.
 - scripts/sv-pd-e2e.ts: PD need/plan approval + resource publish separation of duties (19 checks).
+- scripts/sv-pd-journey.py: PD plan + resources browser journey (needs sv-pd-e2e.ts --keep, then --teardown; --only-scope reruns direct-link refusals).
