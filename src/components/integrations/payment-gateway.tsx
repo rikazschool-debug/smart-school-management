@@ -11,11 +11,15 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { defaultGateway, gatewaySchema, type GatewayConfig } from "@/lib/payment-gateway";
 import { savePaymentGateway, testPaymentGateway } from "@/lib/payment-gateway.functions";
 import { rpc, fmt } from "./shared";
+import { isConnectionTestClient } from "@/lib/connection-test-policy";
 
 type Gateway = { id:string;config:GatewayConfig;last_test_ok:boolean;last_test_at:string|null;last_payment_test_at:string|null;last_error:string|null;last_operation_at:string|null;schools:{id:string;is_default:boolean}[] };
 const key=(org:string)=>["payment-gateways",org];
 function useGateways(org:string){return useQuery({queryKey:key(org),queryFn:()=>rpc<Gateway[]>("pg_list",{_org:org})});}
 export function PaymentGatewaySetup({orgId,initial}:{orgId:string;initial?:Gateway}) {
+  return isConnectionTestClient() ? <TestGatewaySetup orgId={orgId} initial={initial} /> : <div role="status" className="space-y-2"><h3 className="font-bold">بوابة دفع مخصّصة — اختبار فقط</h3><p className="text-sm text-muted-foreground">إعداد بوابة الدفع وتجربتها متاحان في بيئة الاختبار فقط. لم يُفعّل الدفع الإلكتروني على الإنتاج.</p></div>;
+}
+function TestGatewaySetup({orgId,initial}:{orgId:string;initial?:Gateway}) {
   const qc=useQueryClient(),saveFn=useServerFn(savePaymentGateway),testFn=useServerFn(testPaymentGateway);
   const [config,setConfig]=useState<GatewayConfig>(initial?.config??defaultGateway),[id,setId]=useState(initial?.id??""),[busy,setBusy]=useState(false),[result,setResult]=useState("");
   const [credentials,setCredentials]=useState({key:"",username:"",password:"",webhook:""});

@@ -969,3 +969,4 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 ### 2026-12-05 — إضافة ربط جديد (الاختبار فقط)
 - زر الخدمات المتصلة يعيد استخدام إعدادات مقسم/واتي/البصمة، ولا ينشئ صلاحية جديدة. الربط المخصص يستخدم api_key_save والكتالوج والنطاق نفسه؛ القراءة والأحداث والاستقبال لا تمنح حقولًا أو مدارس خارج الإعداد.
 - المعلم مرفوض في القائمة والحفظ والتعديل والمستكشف؛ مدرسة ب مرفوضة بمفتاح مدرسة أ. تنفيذ تجربة قبول من البطاقة محصور خادميًا بقاعدة czoaudsfbinpkwqsmhrd، ومالك المفتاح، ومورد admissions وحده؛ _api_call يراجع النطاق والحقول والتكرار. مفاتيح الواجهة لا تعرض قيمة السر إلا مرة واحدة عند إنشائه.
+<!-- Release review 2026-12-06: test-payment UI and custom-admissions acceptance gates use the actual configured Supabase URL, never the public project-id label. Unsupported environments render no guardian payment action, simulator controls or credential-entry form. Existing server/RPC authorization remains unchanged. -->
