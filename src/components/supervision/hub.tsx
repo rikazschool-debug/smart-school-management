@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, BookMarked, ClipboardList, FileStack, GraduationCap, KeyRound, ShieldCheck, Users } from "lucide-react";
+import { BarChart3, LifeBuoy, BookMarked, ClipboardList, FileStack, GraduationCap, KeyRound, ShieldCheck, Users } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/states";
 import { arabicError, useSession } from "@/lib/session";
@@ -11,6 +11,7 @@ import { PlansVisits } from "./work";
 import { TeachersDevelopment } from "./pd";
 import { LearningOutcomes } from "./lo";
 import { Resources } from "./res";
+import { SupervisionHelp } from "./help";
 import type { SvMe, SvSearch, SvTab } from "./model";
 import { useT } from "@/i18n";
 
@@ -29,6 +30,7 @@ export function SupervisionHub({ sp, go }: { sp: SvSearch; go: (s: SvSearch, rep
     { id: "assign", label: tr("ws19.hub.12"), hint: tr("ws19.hub.13"), icon: Users, on: m.owner || anyPrincipal || anySup || m.schools.some((s) => s.can_assign) },
     { id: "forms", label: tr("ws19.hub.14"), hint: tr("ws19.hub.15"), icon: FileStack, on: m.owner || m.forms_admin || anyPrincipal || anySup },
     { id: "deleg", label: tr("ws19.hub.16"), hint: tr("ws19.hub.17"), icon: KeyRound, on: m.owner },
+    { id: "help", label: "المساعدة", hint: "دليل استخدام القسم خطوة بخطوة", icon: LifeBuoy, on: true },
   ];
   const shown = tabs.filter((t) => t.on); const cur = sp.tab && shown.some((t) => t.id === sp.tab) ? sp.tab : "records";
   return <div className="space-y-5">
@@ -48,5 +50,6 @@ export function SupervisionHub({ sp, go }: { sp: SvSearch; go: (s: SvSearch, rep
     {cur === "assign" && <Assignments org={org} me={m} />}
     {cur === "forms" && <FormLibrary org={org} me={m} go={go} />}
     {cur === "deleg" && <Delegations org={org} me={m} />}
+    {cur === "help" && <SupervisionHelp go={go} />}
   </div>;
 }

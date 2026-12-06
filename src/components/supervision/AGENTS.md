@@ -31,3 +31,4 @@
 - Professional evaluation uses `score_mode: points`: each item's integer weight is its maximum direct score (17×5 + 15 = 100), not rating×weight. Server `_sv_values_ok` rejects out-of-range scores; the reference's deduction table is a manual review field and never changes the total automatically.
 - Referral follow-up exposes linked-at to visit readers, but plan title/status/latest measure only when `_edu_read` allows the plan; measurement notes stay excluded. Why: principals see referral state without inheriting confidential plan access.
 - Achievement documents in learning outcomes reuse sv_rec_list and a shared metadata-only filter/export model; they never turn free-text scores into measurements. Why: document visibility stays source-authorized and sv5_* remains the results authority.
+- Help tab (help.tsx) is a static read-only guide; it never decides access — server helpers still do.
