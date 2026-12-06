@@ -331,7 +331,7 @@ function Shell() {
           const content = <div className="space-y-0.5">
               {g.keys.map((k) => {
                 const n = NAV[k];
-                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance", ...(!familyAppearance ? ["family_requests"] : [])].includes(k) ||
+                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance"].includes(k) ||
                   (k === "evaluation" && evStaff) || (k === "support" && inSupport && !platformHelp && (active.role === "platform_admin" || !!sCaps.data)) ||
                   (k === "calls" && (mqSecs.length > 0 || !!mqCaps.data?.owner)) || (k === "classrooms" && path.startsWith("/app/classrooms/section/")) ||
                   (k === "events" && !["guardian", "student"].includes(active.role));
@@ -347,7 +347,6 @@ function Shell() {
                     <SectionBadge n={secCount(k)} label={n.label} />
                   </Link>;
                 const submenu = <>
-                  {k === "family_requests" && !familyAppearance && <div className="me-6 space-y-0.5 border-e border-sidebar-border pe-2">{([ ["requests", "الطلبات"], ["continuation", "رغبات الاستمرار"] ] as const).map(([tab, label]) => <Link key={tab} to="/app/family-requests" search={{ tab }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
                   {k === "family_finance" && <FamilyFinanceNav current={path.startsWith("/app/family-finance") ? famChild || null : undefined} onPick={() => setOpen(false)} />}
@@ -415,7 +414,7 @@ function Shell() {
                 const unfold = !fin || k === "family_finance" || path.startsWith(k === "finance" ? "/app/finance" : "/app/procurement");
                 // a main entry of its own («حسابات الطلاب», «العهد والمشتريات»): the group header is the entry, its pages sit directly under it
                 if (hasSubmenu && g.keys.length === 1 && g.label === n.label) return <Fragment key={k}>{submenu}</Fragment>;
-                return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{(fin || k === "family_requests") && link}{unfold && submenu}</div> : link}{k === settingsAfter && admissionsSettings}</Fragment>;
+                return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{fin && link}{unfold && submenu}</div> : link}{k === settingsAfter && admissionsSettings}</Fragment>;
               })}
             </div>;
           // a group holding one entry of the same name, «الرئيسية» and alerts show their links directly (no second fold)
