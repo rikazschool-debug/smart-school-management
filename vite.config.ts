@@ -7,12 +7,16 @@
 import path from "node:path";
 import { loadEnv } from "vite";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { isConnectionTestBackend } from "./src/lib/connection-test-policy";
 
 // Server-only env for server routes (never added to client defines).
 Object.assign(process.env, loadEnv(process.env["NODE_ENV"] ?? "development", process.cwd(), ""));
 
 export default defineConfig({
   vite: {
+    define: {
+      __RIKAZ_TEST_BACKEND__: JSON.stringify(isConnectionTestBackend(process.env["VITE_SUPABASE_URL"])),
+    },
     resolve: {
       alias: [
         { find: "entities/lib/decode.js", replacement: path.resolve(__dirname, "node_modules/entities/lib/decode.js") },

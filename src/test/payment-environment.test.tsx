@@ -11,10 +11,11 @@ vi.mock("@/lib/payment-gateway.functions", () => ({
   startGuardianPayment: vi.fn(), verifyGuardianPayment: vi.fn(),
 }));
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 describe("production payment surfaces", () => {
   it.each(["https://api.kalmalki.com", undefined, "https://other.supabase.co"])("does not offer a guardian payment or simulation on %s", (url) => {
     vi.stubEnv("VITE_SUPABASE_URL", url);
+    vi.stubGlobal("__RIKAZ_TEST_BACKEND__", false);
     // A leftover public project label must not turn production into the test backend.
     vi.stubEnv("VITE_SUPABASE_PROJECT_ID", "czoaudsfbinpkwqsmhrd");
     expect(renderToStaticMarkup(<PayNow studentId="synthetic-student" obligations={[]} />)).toBe("");
