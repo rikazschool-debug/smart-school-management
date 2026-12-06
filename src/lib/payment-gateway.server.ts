@@ -1,14 +1,23 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { allowedGatewayUrl, createPaymentBody, fieldValue, gatewaySchema, setField, verifiedPayment, type GatewayConfig } from "./payment-gateway";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { isConnectionTestBackend } from "./connection-test-policy";
+import { isConnectionTestBackend, isProductionPaymentBackend } from "./connection-test-policy";
 
 type Row = Record<string, unknown>;
 export function testEnvironment() {
   if (!isConnectionTestBackend(process.env["SUPABASE_URL"])) throw new Error("بوابة الدفع متاحة على بيئة الاختبار فقط");
 }
+export function productionEnvironment() {
+  const url=process.env["SUPABASE_URL"];
+  if(process.env["RIKAZ_PAYMENT_RUNTIME"]!=="production" || !url || isConnectionTestBackend(url))return false;
+  return isProductionPaymentBackend(url) || url===process.env["RIKAZ_PAYMENT_DATABASE_ORIGIN"];
+}
+export function paymentEnvironment() {
+  if (!productionEnvironment()) testEnvironment();
+}
 async function aesKey() {
   const secret = process.env["PAYMENT_GATEWAY_CRED_KEY"]; if (!secret) throw new Error("حفظ أسرار البوابة غير مهيّأ");
+  if(productionEnvironment() && Buffer.byteLength(secret,"utf8")<32)throw new Error("مفتاح تشفير اعتمادات الإنتاج غير صالح");
   const hash = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(secret));
   return crypto.subtle.importKey("raw",hash,"AES-GCM",false,["encrypt","decrypt"]);
 }
@@ -22,9 +31,12 @@ async function decryptCredentials(value: string, gatewayId: string): Promise<Row
   return JSON.parse(new TextDecoder().decode(plain)) as Row;
 }
 export async function gateway(id: string) {
-  testEnvironment(); const r = await supabaseAdmin.from("pg_gateways").select("*").eq("id",id).single();
+  paymentEnvironment(); const r = await supabaseAdmin.from("pg_gateways").select("*").eq("id",id).single();
   if (r.error || !r.data) throw new Error("بوابة غير متاحة");
-  return {row:r.data,config:gatewaySchema.parse(r.data.config),credentials:await decryptCredentials(r.data.credential_cipher,r.data.org_id)};
+  const config= gatewaySchema.parse(r.data.config);
+  if (productionEnvironment() && config.simulated) throw new Error("المحاكاة غير متاحة على الإنتاج");
+  if (!productionEnvironment() && config.environment !== "test") throw new Error("معاينة Lovable لا تستخدم اعتماد بوابة إنتاجية");
+  return {row:r.data,config,credentials:await decryptCredentials(r.data.credential_cipher,r.data.org_id)};
 }
 function hosts() { return (process.env["PAYMENT_GATEWAY_HOSTS"] ?? "").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean); }
 function authHeaders(c: GatewayConfig, secrets: Row) {
@@ -34,10 +46,13 @@ function authHeaders(c: GatewayConfig, secrets: Row) {
   if(c.auth === "header") h.set(c.header,value); else h.set("Authorization",c.auth === "bearer" ? `Bearer ${value}` : `Basic ${btoa(user+":"+pass)}`);
   return h;
 }
-export async function provider(c: GatewayConfig, secrets: Row, path: string, method: "GET"|"POST"|"PUT", body?: Row) {
-  testEnvironment(); const base = new URL(c.baseUrl); const url = new URL(path,c.baseUrl);
-  if (!allowedGatewayUrl(c.baseUrl,hosts(),c.simulated) || url.origin !== base.origin || !allowedGatewayUrl(url.href,hosts(),c.simulated)) throw new Error("عنوان HTTPS غير معتمد؛ لا يمكن اختبار هذه الوجهة أو تفعيلها");
+export async function provider(c: GatewayConfig, secrets: Row, path: string, method: "GET"|"POST"|"PUT", body?: Row, requestKey?: string) {
+  paymentEnvironment(); const base = new URL(c.baseUrl); const url = new URL(path,c.baseUrl);
+  const production=productionEnvironment();
+  if (url.origin !== base.origin || production && c.simulated || !production && (!allowedGatewayUrl(c.baseUrl,hosts(),c.simulated) || !allowedGatewayUrl(url.href,hosts(),c.simulated))) throw new Error("عنوان HTTPS غير معتمد؛ لا يمكن اختبار هذه الوجهة أو تفعيلها");
   const headers = authHeaders(c,secrets);
+  if (requestKey && c.idempotencyHeader) headers.set(c.idempotencyHeader,requestKey);
+  if (production) { const {paymentJson}=await import("./payment-transport.server"); return paymentJson(url.href,[base.hostname.toLowerCase()],method,headers,body); }
   if (c.simulated) {
     if(method==="GET")return { simulated:true, headersReady:headers.has(c.auth === "header" ? c.header : "Authorization") };
     const amount=Number(fieldValue(body,c.amountField)),currency=fieldValue(body,c.currencyField),reference=String(fieldValue(body,c.referenceField)??"");
@@ -63,17 +78,28 @@ export async function paymentRequest(id: string) {
   const r=await supabaseAdmin.from("pg_requests").select("*").eq("id",id).single();if(r.error || !r.data) throw new Error("طلب دفع غير متاح");return r.data;
 }
 export async function confirm(id:string,c:GatewayConfig,body:unknown) {
-  const p=verifiedPayment(c,body);const result=await supabaseAdmin.rpc("_pg_confirm",{_request:id,_status:p.status,_transaction:p.transaction,_reference:p.reference,_amount:p.amount,_currency:p.currency});
+  const p=verifiedPayment(c,body);const result=await supabaseAdmin.rpc((productionEnvironment()?"_pg_confirm_live":"_pg_confirm") as never,{_request:id,_status:p.status,_transaction:p.transaction,_reference:p.reference,_amount:p.amount,_currency:p.currency} as never);
   if(result.error) throw new Error("بيانات التأكيد لا تطابق الطلب أو تعذّر تسجيل السداد");return result.data as {status:string;collection_id?:string;duplicate?:boolean};
 }
 export async function createHosted(id:string,origin:string) {
   const r=await paymentRequest(id); if(r.checkout_url && r.transaction_id) return {id,url:r.checkout_url};
   const g=await gateway(r.gateway_id); const c=g.config;
-  const output=await provider(c,g.credentials,c.createPath,c.createMethod,createPaymentBody(c,Number(r.amount),r.id));
+  const production=productionEnvironment();
+  if (production && (c.environment!=="production" || c.simulated)) throw new Error("بوابة غير مفعّلة للإنتاج");
+  if (production) {
+    const claim=await supabaseAdmin.from("pg_requests").update({creation_state:"creating"} as never).eq("id",id).eq("creation_state" as never,"new").select("id");
+    if(claim.error || !claim.data?.length) throw new Error("طلب إنشاء الدفع قيد التنفيذ أو يحتاج مراجعة؛ لن يُرسل مرة ثانية");
+  }
+  const body=createPaymentBody(c,Number(r.amount),r.id); if(c.returnUrlField)setField(body,c.returnUrlField,origin+"/app/family-finance");
+  let output:Row;
+  try { output=await provider(c,g.credentials,c.createPath,c.createMethod,body,r.id); }
+  catch(e) { if(production)await supabaseAdmin.from("pg_requests").update({creation_state:"unknown"} as never).eq("id",id).eq("creation_state" as never,"creating");throw e; }
   const transaction=String(fieldValue(output,c.transactionField)??"");
   const link=c.simulated?`${origin}/app/payment-test?request=${r.id}`:String(fieldValue(output,c.urlField)??"");
-  if(!transaction || transaction.length>200 || (!c.simulated && !allowedGatewayUrl(link,hosts()))) throw new Error("المزوّد لم يُرجع رابط دفع أو معرّف عملية صالحًا");
+  if(!transaction || transaction.length>200) throw new Error("المزوّد لم يُرجع رابط دفع أو معرّف عملية صالحًا");
+  if(production){const {resolvePaymentUrl}=await import("./payment-transport.server");await resolvePaymentUrl(link,[new URL(c.baseUrl).hostname,...c.checkoutHosts.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean)]);}
+  else if(!c.simulated && !allowedGatewayUrl(link,hosts()))throw new Error("رابط صفحة الدفع خارج النطاقات المعتمدة");
   // Compare-and-set: concurrent creation cannot replace the transaction attached to this request.
-  const saved=await supabaseAdmin.from("pg_requests").update({transaction_id:transaction,checkout_url:link}).eq("id",id).is("transaction_id",null).select("id");
+  const saved=await supabaseAdmin.from("pg_requests").update({transaction_id:transaction,checkout_url:link,...(production?{creation_state:"ready"}: {})} as never).eq("id",id).is("transaction_id",null).select("id");
   if(saved.error) throw new Error("تعذّر حفظ عملية الدفع"); const final=await paymentRequest(id);return {id,url:final.checkout_url??link};
 }
