@@ -999,3 +999,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ## 2026-12-06 — Unified internal section appearance
 - Supervision, admissions, transport, parent requests and integrations use the same section tile control; existing internal tablists and labeled section navigation inherit the same page-scoped styling. All role filtering, selected URL destinations and action permissions remain with their original callers; no database or permission changes.
+
+## 2026-12-06 — Transport add-student placement
+- «إضافة طالب» is displayed only in «الطلاب المسكنون»; existing school scope, capability checks and subscription RPC permissions remain unchanged.

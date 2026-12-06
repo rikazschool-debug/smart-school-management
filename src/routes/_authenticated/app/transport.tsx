@@ -14,10 +14,10 @@ export const Route = createFileRoute("/_authenticated/app/transport")({
   return (
     <>
       <PageHeader title="المواصلات" />
-      <TransportStudentAdd />
       <PageSections label="أقسام المواصلات" value={tab} className="mb-5"
         items={[{ value: "buses", label: "الباصات", icon: Bus }, { value: "students", label: "الطلاب المسكنون", icon: Users }, { value: "requests", label: "طلبات الاشتراك", icon: ClipboardList }]}
         onValueChange={(next) => void navigate({ search: { tab: next } })} />
+      {tab === "students" && <TransportStudentAdd />}
       {tab === "requests" ? <ContinuationTransport /> : <TransportWorkspace tab={tab} />}
     </>
   );
