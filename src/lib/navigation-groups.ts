@@ -3,7 +3,7 @@ import type { NavKey } from "@/lib/roles";
 const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   { label: "الرئيسية", keys: ["home", "school_home", "schools"] },
   { label: "إدارة المدرسة", keys: ["school_map", "teachers", "org_docs", "admin", "duties"] },
-  { label: "الطلاب والقبول", keys: ["admissions", "family_requests", "students", "guardians", "transport"] },
+  { label: "الطلاب والقبول", keys: ["admissions", "family_requests", "transport", "students", "guardians"] },
   { label: "الشؤون التعليمية", keys: ["academic", "courses", "schedule", "classrooms", "virtual", "homework", "tests", "remedial_plans", "supervision"] },
   { label: "شؤون الطلاب", keys: ["attendance", "pickup", "station", "health", "student_guidance", "gifted_care", "family_visits", "uniform", "family_uniform"] },
   { label: "المالية", keys: ["family_finance"] },

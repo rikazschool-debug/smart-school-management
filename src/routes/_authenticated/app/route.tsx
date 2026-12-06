@@ -327,7 +327,7 @@ function Shell() {
           const content = <div className="space-y-0.5">
               {g.keys.map((k) => {
                 const n = NAV[k];
-                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance", ...(!familyAppearance ? ["family_requests", "transport"] : [])].includes(k) ||
+                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance", ...(!familyAppearance ? ["family_requests"] : [])].includes(k) ||
                   (k === "evaluation" && evStaff) || (k === "support" && inSupport && !platformHelp && (active.role === "platform_admin" || !!sCaps.data)) ||
                   (k === "calls" && (mqSecs.length > 0 || !!mqCaps.data?.owner)) || (k === "classrooms" && path.startsWith("/app/classrooms/section/")) ||
                   (k === "events" && !["guardian", "student"].includes(active.role));
@@ -336,15 +336,14 @@ function Shell() {
                     {...(n.tab ? { search: { tab: n.tab } } : k === "support" && owner && section && section !== "support" ? { search: { tab: "mine", p: "1" } } : {})}
                     activeOptions={{ exact: k === "home" || k === "admin" || hasSubmenu, includeSearch: k === "communication" || !!n.tab }}
                     onClick={() => setOpen(false)}
-                    className={k === "family_requests" && !familyAppearance ? SUB_CLS + " group relative me-6 border-e border-sidebar-border pe-2" : "group relative flex min-h-10 items-center gap-3 rounded-md px-3 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary"}
+                    className={(k === "family_requests" || k === "transport") && !familyAppearance ? SUB_CLS + " group relative me-6 border-e border-sidebar-border pe-2" : "group relative flex min-h-10 items-center gap-3 rounded-md px-3 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary"}
                   >
                     <span aria-hidden data-workspace-nav-marker className="absolute inset-y-2 end-0 w-1 rounded-s-full bg-sidebar-primary opacity-0 group-data-[status=active]:opacity-100" />
-                    {!(k === "family_requests" && !familyAppearance) && <n.icon className="size-[18px] shrink-0 opacity-80 group-data-[status=active]:opacity-100" />} <span className="min-w-0 whitespace-normal py-2 leading-5">{navLabel(k)}</span>
+                    {!((k === "family_requests" || k === "transport") && !familyAppearance) && <n.icon className="size-[18px] shrink-0 opacity-80 group-data-[status=active]:opacity-100" />} <span className="min-w-0 whitespace-normal py-2 leading-5">{navLabel(k)}</span>
                     <SectionBadge n={secCount(k)} label={n.label} />
                   </Link>;
                 const submenu = <>
                   {k === "family_requests" && !familyAppearance && <div className="me-6 space-y-0.5 border-e border-sidebar-border pe-2">{([ ["requests", "الطلبات"], ["continuation", "رغبات الاستمرار"] ] as const).map(([tab, label]) => <Link key={tab} to="/app/family-requests" search={{ tab }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
-                  {k === "transport" && !familyAppearance && <div className="me-4 space-y-0.5 border-s ps-3">{([["buses", "الباصات"], ["students", "الطلاب المسكنون"], ["requests", "طلبات الاشتراك"]] as const).map(([tab, label]) => <Link key={tab} to="/app/transport" search={{ tab }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
                   {k === "family_finance" && <FamilyFinanceNav current={path.startsWith("/app/family-finance") ? famChild || null : undefined} onPick={() => setOpen(false)} />}
@@ -412,7 +411,7 @@ function Shell() {
                 const unfold = !fin || k === "family_finance" || path.startsWith(k === "finance" ? "/app/finance" : "/app/procurement");
                 // a main entry of its own («حسابات الطلاب», «العهد والمشتريات»): the group header is the entry, its pages sit directly under it
                 if (hasSubmenu && g.keys.length === 1 && g.label === n.label) return <Fragment key={k}>{submenu}</Fragment>;
-                return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{(fin || k === "family_requests" || k === "transport") && link}{unfold && submenu}</div> : link}</Fragment>;
+                return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{(fin || k === "family_requests") && link}{unfold && submenu}</div> : link}</Fragment>;
               })}
             </div>;
           // a group holding one entry of the same name, «الرئيسية» and alerts show their links directly (no second fold)

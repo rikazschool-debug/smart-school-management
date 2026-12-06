@@ -65,6 +65,6 @@ describe("school requests remain independent authorized workspaces", () => {
     expect(navigationGroups(["family_requests"]).flatMap((g) => g.keys)).toEqual(["family_requests"]);
   });
   it("places parent requests directly after admissions before the student directory", () => {
-    expect(navigationGroups(["students", "guardians", "family_requests", "admissions", "transport"])[0]?.keys).toEqual(["admissions", "family_requests", "students", "guardians", "transport"]);
+    expect(navigationGroups(["students", "guardians", "family_requests", "admissions", "transport"])[0]?.keys).toEqual(["admissions", "family_requests", "transport", "students", "guardians"]);
   });
 });

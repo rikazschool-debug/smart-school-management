@@ -990,3 +990,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ## 2026-12-06 — Parent requests menu alignment (test only)
 - Parent requests now follow admissions directly in the authorized school menu; visual alignment only, with no role, RPC or RLS changes. Guardian navigation remains unchanged.
+
+## 2026-12-06 — Transport menu simplification (test only)
+- Transport follows parent requests with the same subitem styling. Its buses, allocated students and subscription requests remain page tabs only. Existing authorization unchanged.

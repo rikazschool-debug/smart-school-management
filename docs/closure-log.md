@@ -1815,3 +1815,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-06 — Parent requests directly below admissions
 - Reordered the existing school menu entry directly after admissions and reused its 13px subitem style for the parent-request entry and tabs. No database, email, production or permission change.
 - Signed-in browser verification unavailable: the user-managed backend cannot mint a preview session. Navigation unit results and current build checked separately.
+
+## 2026-12-06 — Transport below parent requests
+- Moved transport immediately after parent requests, reused the same menu typography/alignment, and removed transport child links from the sidebar. Existing /app/transport tabs preserved.
+- Signed-in browser checks unavailable on user-managed auth; no publication, database changes or external messages.
