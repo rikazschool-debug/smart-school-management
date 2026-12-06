@@ -972,3 +972,10 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 <!-- Release review 2026-12-06: test-payment UI and custom-admissions acceptance gates use the actual configured Supabase URL, never the public project-id label. Unsupported environments render no guardian payment action, simulator controls or credential-entry form. Existing server/RPC authorization remains unchanged. -->
 - Optional gateway configuration is forwarded only when present; production display gates and all server/RPC permissions remain unchanged by the type correction.
 - Test-tool presentation is a build boolean, not a client URL comparison or authorization input. The exact server URL check, RPC/RLS checks and production-output isolation guard remain mandatory. CI now verifies the production-target build in network-none with a dummy key.
+# بوابات الدفع الإنتاجية — 6 ديسمبر 2026
+
+- إعداد البوابة والمدارس والافتراضية: مالك المجموعة فقط، مع تفعيل قسم integrations ونطاق مدارس المجموعة.
+- إنشاء طلب الدفع وقراءة إتاحته: ولي أمر مرتبط بالطالب فقط؛ لا صلاحية تحصيل.
+- حفظ الاعتماد وفحص الإثبات والتأكيد المالي: دوال الخدمة فقط بعد تحقق الخادم؛ لا امتيازات مباشرة على جداول pg_* للمستخدم أو الزائر.
+- تفعيل المدرسة يحتاج اختبار اتصال وإثبات دفع من المزوّد لنفس revision؛ فتح الرابط أو إدخال حالة نجاح من المتصفح لا يمنحان الإثبات.
+- Lovable يحتفظ بالمحاكاة وSQL الاختبار؛ ترحيلة دعم الإنتاج خاصة بـVPS، ولا أسرار أو بيانات مستخدمين منسوخة بينهما.

@@ -10,7 +10,7 @@ import { money } from "./sf-i18n";
 import { isConnectionTestClient } from "@/lib/connection-test-policy";
 
 export function PaymentTest({requestId}:{requestId:string}) {
-  return isConnectionTestClient() ? <TestPayment requestId={requestId} /> : <main dir="rtl" className="mx-auto max-w-xl space-y-5 py-10"><h1 className="text-2xl font-bold">الدفع التجريبي</h1><p role="status">هذه الصفحة متاحة في بيئة الاختبار فقط. لم يُفعّل الدفع الإلكتروني على الإنتاج.</p></main>;
+  return isConnectionTestClient() ? <TestPayment requestId={requestId} /> : <main dir="rtl" className="mx-auto max-w-xl space-y-5 py-10"><h1 className="text-2xl font-bold">الدفع التجريبي</h1><p role="status">هذه الصفحة للمحاكاة في بيئة الاختبار فقط. للدفع الفعلي استخدم رابط بوابة الدفع في الحسابات المالية.</p></main>;
 }
 
 function TestPayment({requestId}:{requestId:string}) {
