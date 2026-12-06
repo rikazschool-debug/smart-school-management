@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/integrations/supabase/client.server",()=>({supabaseAdmin:{}}));
-import { paymentEnvironment, paymentPublicOrigin, productionEnvironment, testEnvironment } from "@/lib/payment-gateway.server";
+import { paymentEnvironment, paymentPublicOrigin, productionEnvironment, provider, testEnvironment } from "@/lib/payment-gateway.server";
+import { defaultGateway } from "@/lib/payment-gateway";
 afterEach(()=>vi.unstubAllEnvs());
 describe("server production payment boundary",()=>{
  it("does not trust a production-looking URL without the server deployment marker",()=>{vi.stubEnv("SUPABASE_URL","https://api.kalmalki.com");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","");expect(productionEnvironment()).toBe(false);expect(()=>paymentEnvironment()).toThrow();});
@@ -9,4 +10,5 @@ describe("server production payment boundary",()=>{
  it("keeps the cloud test runtime and refuses turning it into production with a marker",()=>{vi.stubEnv("SUPABASE_URL","https://czoaudsfbinpkwqsmhrd.supabase.co");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","production");vi.stubEnv("RIKAZ_PAYMENT_DATABASE_ORIGIN","https://czoaudsfbinpkwqsmhrd.supabase.co");expect(productionEnvironment()).toBe(false);expect(()=>testEnvironment()).not.toThrow();});
  it("uses the fixed HTTPS public origin behind the internal HTTP proxy",()=>{vi.stubEnv("SUPABASE_URL","http://supabase-envoy:8000");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","production");vi.stubEnv("RIKAZ_PAYMENT_DATABASE_ORIGIN","http://supabase-envoy:8000");vi.stubEnv("RIKAZ_PUBLIC_ORIGIN","https://app.kalmalki.com");expect(paymentPublicOrigin("http://app.kalmalki.com/api/payment")).toBe("https://app.kalmalki.com");expect(paymentPublicOrigin("http://spoofed.invalid/api/payment")).toBe("https://app.kalmalki.com");vi.stubEnv("RIKAZ_PUBLIC_ORIGIN","https://spoofed.invalid");expect(()=>paymentPublicOrigin("http://app.kalmalki.com")).toThrow();});
  it("retains the preview request origin in the authorized cloud sandbox",()=>{vi.stubEnv("SUPABASE_URL","https://czoaudsfbinpkwqsmhrd.supabase.co");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","");vi.stubEnv("RIKAZ_PUBLIC_ORIGIN","https://app.kalmalki.com");expect(paymentPublicOrigin("https://preview.example.test/api/payment")).toBe("https://preview.example.test");});
+ it("never exposes a credential rejected by the HTTP header parser",async()=>{vi.stubEnv("SUPABASE_URL","http://supabase-envoy:8000");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","production");vi.stubEnv("RIKAZ_PAYMENT_DATABASE_ORIGIN","http://supabase-envoy:8000");const credential="SYNTHETIC_PRIVATE_KEY\nDO_NOT_ECHO";try{await provider({...defaultGateway,environment:"production",simulated:false,baseUrl:"https://pay.example.org"},{key:credential},"/check","GET");throw new Error("expected_rejection");}catch(e){expect((e as Error).message).toContain("بيانات المصادقة غير صالحة");expect((e as Error).message).not.toContain("SYNTHETIC_PRIVATE_KEY");}});
 });

@@ -50,7 +50,10 @@ function authHeaders(c: GatewayConfig, secrets: Row) {
   const value = String(secrets["key"] ?? ""); const user = String(secrets["username"] ?? ""), pass = String(secrets["password"] ?? "");
   if (c.auth === "basic" ? !user || !pass : !value) throw new Error("بيانات المصادقة مطلوبة");
   const h = new Headers({"Content-Type":"application/json","Accept":"application/json"});
-  if(c.auth === "header") h.set(c.header,value); else h.set("Authorization",c.auth === "bearer" ? `Bearer ${value}` : `Basic ${btoa(user+":"+pass)}`);
+  try {
+    if(c.auth!=="basic" && /[\r\n\0]/.test(value))throw new Error();
+    if(c.auth === "header") h.set(c.header,value); else h.set("Authorization",c.auth === "bearer" ? `Bearer ${value}` : `Basic ${btoa(user+":"+pass)}`);
+  }catch{throw new Error("بيانات المصادقة غير صالحة للترويسة؛ راجع الحقل المحمي دون مشاركته");}
   return h;
 }
 export async function provider(c: GatewayConfig, secrets: Row, path: string, method: "GET"|"POST"|"PUT", body?: Row, requestKey?: string) {
