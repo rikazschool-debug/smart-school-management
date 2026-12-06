@@ -22,6 +22,9 @@ it("searches registered names only in the selected school and loads the same stu
   await waitFor(() => expect(mocks.rpc).toHaveBeenCalledWith("sf_get", { _student: "student-a", _year: "year-a" }));
   expect(mocks.eq).toHaveBeenCalledWith("school_id", "school-a");
   expect(mocks.ilike).toHaveBeenCalledWith("full_name", "%طالب%");
+  await waitFor(() => expect(screen.queryByRole("button", { name: /طالب تجريبي TEST/ })).toBeNull());
+  fireEvent.change(screen.getByRole("textbox", { name: "البحث عن طالب بالاسم" }), { target: { value: "طالب آخر" } });
+  expect(await screen.findByRole("button", { name: /طالب تجريبي TEST/ })).toBeTruthy();
 });
 it("does not allow bus placement when the existing server capability is absent", async () => {
   setup(false);
