@@ -1,0 +1,35 @@
+alter table public.cr_responses add column transport_details jsonb not null default '{}'::jsonb, add column transport_decision text not null default 'pending' check(transport_decision in('pending','accepted','rejected')), add column transport_note text;
+create function public.cr_reply_transport(_campaign uuid,_student uuid,_rev integer,_p jsonb,_details jsonb) returns uuid language plpgsql security definer set search_path=public as $$ declare rid uuid; old jsonb; begin
+if coalesce(_p->>'transport_type','none')<>'none' and _p->>'choice'<>'leave' then
+if coalesce(_details->>'duration','') not in('term1','term2','year') or length(trim(coalesce(_details->>'route','')))=0 or length(trim(coalesce(_details->>'district','')))=0 or length(trim(coalesce(_details->>'address','')))=0 or length(trim(coalesce(_details->>'building','')))=0 then raise exception 'أكمل المسار ومدة الاشتراك والحي والعنوان وتفاصيل المبنى'; end if;
+if length(_details::text)>6000 then raise exception 'تفاصيل الطلب أطول من المسموح'; end if; end if;
+rid:=cr_reply(_campaign,_student,_rev,_p); select to_jsonb(r) into old from cr_responses r where id=rid;
+update cr_responses set transport_details=jsonb_build_object('duration',_details->>'duration','route',trim(_details->>'route'),'district',trim(_details->>'district'),'address',trim(_details->>'address'),'building',trim(_details->>'building')),transport_decision='pending',transport_note=null where id=rid;
+insert into cr_events(campaign_id,response_id,actor,action,before_data,after_data) select campaign_id,id,auth.uid(),'transport_details',old,to_jsonb(r) from cr_responses r where id=rid; return rid; end $$;
+create function public.cr_transport_requests(_org uuid) returns jsonb language sql stable security definer set search_path=public as $$
+select coalesce(jsonb_agg(x.item||jsonb_build_object('stage',cl.stage,'grade',cl.grade,'section',cl.section) order by x.item->>'updated_at' desc),'[]'::jsonb) from jsonb_array_elements(cr_transport_list(_org)) x(item) join students s on s.id=(x.item->>'student_id')::uuid left join lateral (select st.name stage,g.name grade,se.name section from enrollments e join sections se on se.id=e.section_id join grades g on g.id=se.grade_id join stages st on st.id=g.stage_id where e.student_id=s.id and e.status='active' order by e.created_at desc limit 1) cl on true $$;
+create function public.cr_transport_act(_response uuid,_rev integer,_action text,_bus uuid default null,_note text default null) returns void language plpgsql security definer set search_path=public as $$ declare r cr_responses; old jsonb; terms integer[]; term integer; vrev integer; begin
+select * into r from cr_responses where id=_response for update;
+if r.id is null or not _sf_ok(r.transport_school_id,'transport') then raise exception 'غير مصرح بإدارة الطلب' using errcode='42501'; end if;
+if r.rev<>_rev then raise exception 'تم تحديث الطلب؛ أعد فتحه'; end if;
+if _action not in('approve','reject','note') or length(coalesce(_note,''))>2000 then raise exception 'إجراء غير صالح'; end if;
+old:=to_jsonb(r);
+if _action='note' then if length(trim(coalesce(_note,'')))<3 then raise exception 'أدخل ملاحظة'; end if;
+update cr_responses set transport_note=trim(_note),rev=rev+1,updated_at=now() where id=r.id;
+elsif _action='reject' then
+if r.transport_state='confirmed' then raise exception 'الاشتراك مسكّن بالفعل؛ استخدم إجراء إلغاء الاشتراك المعتمد'; end if;
+if length(trim(coalesce(_note,'')))<3 then raise exception 'سبب الرفض مطلوب'; end if;
+update cr_responses set transport_decision='rejected',transport_note=trim(_note),rev=rev+1,updated_at=now() where id=r.id;
+else
+if r.transport_decision<>'pending' or r.transport_state not in('pending','confirmed') then raise exception 'الطلب غير قابل للاعتماد'; end if;
+if coalesce(r.transport_details->>'duration','') not in('term1','term2','year') or length(trim(coalesce(r.transport_details->>'route','')))=0 or length(trim(coalesce(r.transport_details->>'district','')))=0 or length(trim(coalesce(r.transport_details->>'address','')))=0 or length(trim(coalesce(r.transport_details->>'building','')))=0 then raise exception 'تفاصيل الطلب ناقصة؛ يلزم استكمالها من ولي الأمر'; end if;
+terms:=case r.transport_details->>'duration' when 'year' then array[1,2] when 'term2' then array[2] else array[1] end;
+foreach term in array terms loop select rev into vrev from cr_responses where id=r.id; perform cr_transport_confirm(r.id,vrev,_bus,term); end loop;
+update cr_responses set transport_decision='accepted',transport_note=nullif(trim(_note),''),updated_at=now() where id=r.id;
+end if;
+insert into cr_events(campaign_id,response_id,actor,action,before_data,after_data) select campaign_id,id,auth.uid(),'transport_'||_action,old,to_jsonb(x) from cr_responses x where id=r.id;
+end $$;
+create function public.cr_transport_workspace(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$ begin
+return jsonb_build_object('schools',coalesce((select jsonb_agg(jsonb_build_object('id',s.id,'name',s.name)) from schools s where s.org_id=_org and (_sf_ok(s.id,'view') or _sf_ok(s.id,'transport'))),'[]'::jsonb),'buses',coalesce((select jsonb_agg(jsonb_build_object('id',b.id,'school_id',b.school_id,'school',s.name,'code',b.code,'plate',b.plate,'capacity',b.capacity,'status',b.op_status,'active',b.active)) from mt_buses b join schools s on s.id=b.school_id where s.org_id=_org and (_sf_ok(s.id,'view') or _sf_ok(s.id,'transport'))),'[]'::jsonb),'students',coalesce((select jsonb_agg(jsonb_build_object('id',t.id,'student_id',t.student_id,'student',st.full_name,'school_id',t.school_id,'school',s.name,'year',y.name,'term',t.term,'bus',b.code,'bus_id',b.id,'transport_type',t.transport_type,'stage',cl.stage,'grade',cl.grade,'section',cl.section)) from sf_transport t join students st on st.id=t.student_id join schools s on s.id=t.school_id join academic_years y on y.id=t.year_id join mt_buses b on b.id=t.bus_id left join lateral (select sg.name stage,g.name grade,se.name section from enrollments e join sections se on se.id=e.section_id join grades g on g.id=se.grade_id join stages sg on sg.id=g.stage_id where e.student_id=st.id and e.year_id=t.year_id and e.status='active' limit 1) cl on true where s.org_id=_org and t.active and y.is_current and (_sf_ok(s.id,'view') or _sf_ok(s.id,'transport'))),'[]'::jsonb)); end $$;
+revoke all on function public.cr_reply_transport(uuid,uuid,integer,jsonb,jsonb),public.cr_transport_requests(uuid),public.cr_transport_act(uuid,integer,text,uuid,text),public.cr_transport_workspace(uuid) from public,anon;
+grant execute on function public.cr_reply_transport(uuid,uuid,integer,jsonb,jsonb),public.cr_transport_requests(uuid),public.cr_transport_act(uuid,integer,text,uuid,text),public.cr_transport_workspace(uuid) to authenticated,service_role;

@@ -30,6 +30,7 @@ function ChildReply({ child }: { child: Row }) {
   const [reason, setReason] = useState(String(saved?.["reason"] ?? ""));
   const [outbound, setOutbound] = useState(String(saved?.["outbound_point"] ?? ""));
   const [back, setBack] = useState(String(saved?.["return_point"] ?? ""));
+  const [details, setDetails] = useState<Row>(saved?.["transport_details"] ?? { duration: "term1", route: "", district: "", address: "", building: "" });
   const [busy, setBusy] = useState(false);
   const school = choice === "transfer" ? destination : String(child["school_id"]);
   const options = useQuery({ queryKey: [...CR_KEY, "options", child["campaign_id"], child["student_id"], school], enabled: !!school, queryFn: () => crRpc<Row>("cr_options", { _campaign: child["campaign_id"], _student: child["student_id"], _school: school }), retry: false });
@@ -40,7 +41,7 @@ function ChildReply({ child }: { child: Row }) {
   const save = async () => {
     setBusy(true);
     try {
-      await crRpc("cr_reply", { _campaign: child["campaign_id"], _student: child["student_id"], _rev: saved?.["rev"] ?? 0, _p: replyPayload(choice, transport, destination, reason, outbound, back) });
+      await crRpc("cr_reply_transport", { _campaign: child["campaign_id"], _student: child["student_id"], _rev: saved?.["rev"] ?? 0, _p: replyPayload(choice, transport, destination, reason, outbound, back), _details: details });
       toast.success("حُفظ رد هذا الابن");
       await qc.invalidateQueries({ queryKey: CR_KEY });
     } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
@@ -55,6 +56,7 @@ function ChildReply({ child }: { child: Row }) {
       {choice && choice !== "leave" && <div className="space-y-3 border-t pt-3"><h4 className="flex items-center gap-2 text-sm font-bold"><Bus className="size-4" />المواصلات للعام الجديد</h4>
         <select aria-label="رغبة المواصلات" className={selectCls("w-full")} value={transport} onChange={(e) => setTransport(e.target.value)}>{Object.entries(TRANSPORT).map(([k, label]) => <option key={k} value={k}>{label}</option>)}</select>
         {transport !== "none" && <>
+          <div className="grid gap-3 sm:grid-cols-2"><label className="space-y-1 text-sm"><span>مدة الاشتراك</span><select aria-label="مدة الاشتراك" className={selectCls()} value={String(details["duration"] ?? "term1")} onChange={(e) => setDetails({ ...details, duration: e.target.value })}><option value="term1">الفصل الأول</option><option value="term2">الفصل الثاني</option><option value="year">سنة كاملة</option></select></label>{([["route", "المسار المطلوب"], ["district", "الحي"], ["address", "العنوان"], ["building", "تفاصيل المبنى"]] as const).map(([key, label]) => <label key={key} className="space-y-1 text-sm"><span>{label}</span><Input aria-label={label} value={String(details[key] ?? "")} maxLength={500} onChange={(e) => setDetails({ ...details, [key]: e.target.value })} /></label>)}</div>
           <div className="grid gap-3 sm:grid-cols-2">
             {["outbound", "round_trip"].includes(transport) && <label className="space-y-1 text-sm"><span>نقطة تجمع الذهاب</span><Input aria-label="نقطة تجمع الذهاب" value={outbound} maxLength={300} onChange={(e) => setOutbound(e.target.value)} /></label>}
             {["return", "round_trip"].includes(transport) && <label className="space-y-1 text-sm"><span>نقطة نزول العودة</span><Input aria-label="نقطة نزول العودة" value={back} maxLength={300} onChange={(e) => setBack(e.target.value)} /></label>}
@@ -66,6 +68,7 @@ function ChildReply({ child }: { child: Row }) {
       <Button className="w-full sm:w-auto" disabled={busy || !choice || (choice === "transfer" && !destination) || options.isLoading} onClick={() => void save()}><Save className="size-4" />حفظ رد الابن</Button>
     </fieldset>
     {locked && <p className="text-sm text-muted-foreground">{!child["can_reply"] ? "استقبال الردود مغلق" : "الطلب معتمد؛ التعديل من المدرسة"}</p>}
+    {saved?.["transport_note"] && <p className="border-t pt-3 text-sm">{saved["transport_decision"] === "rejected" ? "سبب رفض المواصلات" : "ملاحظة المدرسة"}: {saved["transport_note"]}</p>}
     {saved && saved["transport_type"] !== "none" && saved["transport_state"] !== "confirmed" && (locked || saved["transport_state"] === "reconfirm") && <TransportReconfirm response={saved} prices={(options.data?.["prices"] ?? []) as Row[]} />}
     {transfer && <div className="border-t pt-3 text-sm"><p className="font-semibold">طلب النقل <bdi className="block break-all text-xs">{transfer["ref"]}</bdi></p><p>{transfer["school"]} · {TRANSFER[String(transfer["status"])]}</p>{transfer["grade"] && <p>الصف المعتمد: {transfer["grade"]} · {transfer["section"]}</p>}</div>}
     {enrollment && <p className="border-t pt-3 text-sm">القيد المعتمد: {enrollment["school"]} · {enrollment["grade"]} · {enrollment["section"] || "غير مسكّن"}</p>}

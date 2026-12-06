@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-06 — transport subscription requests (test only)
+- Moved parent requests then transport under «الطلاب والقبول». Transport includes buses, actual allocated students and subscription requests; family request saves duration term1/term2/year, requested route, district, address/building and pickup/drop details. Existing route catalog is absent: route is requested text, not a fabricated configured route.
+- Verified guardian phone save/reopen, school note, refusal/reason visible to guardian, full-year browser approval readback, two actual semester subscriptions in chosen bus and desktop/mobile roster. Server checks 9 before placement + 11 after: missing address, guardian/other-school action denial, before-placement atomic refusal, full year, replay prevention, rejection/no seat and legacy bypass refusal; unit tests 29/29. Existing student placement remains separate; no real payments, external messages or publishing. Protected fixture retired through TestRun.
+- Four new authenticated-definer warnings were reviewed as intentionally callable RPCs with existing authorization checks; unrelated old findings remain deferred. No accounting/Wafeq confirmation claimed.
+
 ## 2026-12-06 — school parent requests and transport navigation (test only)
 - Added standalone «طلبات ولي الأمر» with «الطلبات» and «رغبات الاستمرار» in school navigation; /app/family-requests now distinguishes staff processing from guardian self-service, preserves the chosen tab in its URL, and refresh restores saved choices. Legacy admissions parent-request links remain valid; duplicate sidebar entry removed there.
 - Added standalone «المواصلات ← طلبات المواصلات» pointing to the existing authorized queue, with no new requests, transport fees, seats or permission grants. Owner's opened school includes both sections; group operations remain available separately.

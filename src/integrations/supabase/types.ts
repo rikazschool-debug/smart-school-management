@@ -6477,6 +6477,9 @@ export type Database = {
           student_id: string
           target_year_name: string
           transfer_id: string | null
+          transport_decision: string
+          transport_details: NonNullable<Json>
+          transport_note: string | null
           transport_school_id: string
           transport_state: string
           transport_type: string
@@ -6499,6 +6502,9 @@ export type Database = {
           student_id: string
           target_year_name: string
           transfer_id?: string | null
+          transport_decision?: string
+          transport_details?: NonNullable<Json>
+          transport_note?: string | null
           transport_school_id: string
           transport_state?: string
           transport_type?: string
@@ -6520,6 +6526,9 @@ export type Database = {
           student_id?: string
           target_year_name?: string
           transfer_id?: string | null
+          transport_decision?: string
+          transport_details?: NonNullable<Json>
+          transport_note?: string | null
           transport_school_id?: string
           transport_state?: string
           transport_type?: string
@@ -30785,6 +30794,10 @@ export type Database = {
       _cr_guardian: { Args: { _student: string }; Returns: boolean }
       _cr_manage: { Args: { _school: string }; Returns: boolean }
       _cr_read: { Args: { _school: string }; Returns: boolean }
+      _cr_transport_confirm_checked: {
+        Args: { _bus: string; _response: string; _rev: number; _term: number }
+        Returns: undefined
+      }
       _cs_clean: { Args: { _max: number; _t: string }; Returns: string }
       _cs_contact_ok: {
         Args: { _school: string; _uid: string }
@@ -35460,8 +35473,28 @@ export type Database = {
         Args: { _campaign: string; _p: Json; _rev: number; _student: string }
         Returns: string
       }
+      cr_reply_transport: {
+        Args: {
+          _campaign: string
+          _details: Json
+          _p: Json
+          _rev: number
+          _student: string
+        }
+        Returns: string
+      }
       cr_roster: { Args: { _campaign: string }; Returns: Json }
       cr_staff: { Args: { _school: string }; Returns: Json }
+      cr_transport_act: {
+        Args: {
+          _action: string
+          _bus?: string
+          _note?: string
+          _response: string
+          _rev: number
+        }
+        Returns: undefined
+      }
       cr_transport_confirm: {
         Args: { _bus: string; _response: string; _rev: number; _term: number }
         Returns: undefined
@@ -35471,6 +35504,8 @@ export type Database = {
         Args: { _p: Json; _response: string }
         Returns: undefined
       }
+      cr_transport_requests: { Args: { _org: string }; Returns: Json }
+      cr_transport_workspace: { Args: { _org: string }; Returns: Json }
       create_admin_file: {
         Args: {
           _entity: string
