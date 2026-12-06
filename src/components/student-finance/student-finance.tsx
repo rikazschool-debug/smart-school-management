@@ -19,7 +19,7 @@ import { t as tx, useT } from "@/i18n";
 import { GatewayDetails } from "./gateway-details";
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
-type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
+export type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
 
 const EVENT_LABEL: Record<string, string> = lazyMap(() => ({ transfer_attach: tx("sf.567"), obligation_create: tx("sf.568"), discount_apply: tx("sf.569"), transport_save: tx("sf.570"), collection_record: tx("sf.571"), collection_reverse: tx("sf.572"), discount_edit: tx("sf.144"), discount_remove: tx("sf.573"), exception_clear: tx("sf.417"), transport_edit: tx("sf.418"), transport_exempt: tx("sf.419"), transport_cancel: tx("sf.574"), sibling_ineligible: tx("sf.575"), reprice: tx("sf.576"), auto_no_price: tx("sf.577"), auto_create_failed: tx("sf.287"), carry_apply: tx("sf.578"), credit_apply: tx("sf.422"), credit_refund: tx("sf.423"), due_apply: tx("sf.579"), transfer_pending: "حوالة أُرسلت لمراجعة المحاسب", transfer_approved: "مراجعة حوالة", transfer_rejected: "رفض حوالة" }));
 
@@ -274,7 +274,7 @@ function DiscountDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: 
   );
 }
 
-function TransportDialog({ f, studentId, yearId, onClose, onDone }: { f: Fin; studentId: string; yearId: string; onClose: () => void; onDone: () => void }) { const tx = useT();
+export function TransportDialog({ f, studentId, yearId, onClose, onDone }: { f: Fin; studentId: string; yearId: string; onClose: () => void; onDone: () => void }) { const tx = useT();
   const cur = (t: number) => f.transport.find((x) => x["term"] === t && x["year_id"] === yearId);
   const init = (t: number) => ({ active: !!cur(t)?.["active"], bus_id: String(cur(t)?.["bus_id"] ?? ""), transport_type: String(cur(t)?.["transport_type"] ?? "round_trip") });
   const [subscribed, setSubscribed] = useState(f.transport.some((x) => x["active"] && x["year_id"] === yearId));

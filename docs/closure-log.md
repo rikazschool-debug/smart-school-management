@@ -1819,3 +1819,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-06 — Transport below parent requests
 - Moved transport immediately after parent requests, reused the same menu typography/alignment, and removed transport child links from the sidebar. Existing /app/transport tabs preserved.
 - Signed-in browser checks unavailable on user-managed auth; no publication, database changes or external messages.
+
+## 2026-12-06 — Add registered student from transport
+- Added «إضافة طالب» on /app/transport: school/year selection, school-scoped name search, pick the existing student ID, and reuse the existing bus subscription dialog. No new student/account is created.
+- Unit verification: transport-student-add 2/2, navigation 24/24; preview build OK. Browser save/readback with a real test session remains unverified because this user-managed backend cannot mint a signed-in preview session. No production changes, publication, external sends or actual fee writes performed.

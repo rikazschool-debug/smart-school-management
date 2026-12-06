@@ -993,3 +993,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ## 2026-12-06 — Transport menu simplification (test only)
 - Transport follows parent requests with the same subitem styling. Its buses, allocated students and subscription requests remain page tabs only. Existing authorization unchanged.
+
+## 2026-12-06 — Registered-student bus placement (test UI)
+- Transport adds a registered-student name picker scoped to an authorized school; student reads remain RLS-bound. `sf_get.caps.transport` gates opening the existing subscription dialog, and `sf_transport_save` remains the only existing write authority. No grants or database changes.

@@ -361,3 +361,6 @@
 - [x] Browser `scripts/sv-pd-journey.py` 38/38: plan submit by creator, principal approves, teacher read-only (desk+phone); bulletin submit, principal publishes, teacher reads in library (desk+phone); school-B teacher/principal and another org refused by direct link (desk+phone). Fixed fixture (target too short). Evidence supervision-pd-resources-2026-12-05/
 - [ ] Navigation & resources review — not started
 - [~] Role evidence on two schools + phone: done for PD plans + resources; other supervision areas not re-checked
+
+- [x] Transport: add existing student by name and open the authorized shared bus-placement dialog; unit checks 2/2 and navigation 24/24.
+- [ ] Transport manual-placement signed-in save/readback — blocked: no usable test browser session on the user-managed backend; no actual placement claimed.
