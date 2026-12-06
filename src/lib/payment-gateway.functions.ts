@@ -8,7 +8,7 @@ export const savePaymentGateway=createServerFn({method:"POST"}).middleware([requ
   const own=await context.supabase.rpc("is_org_owner",{_org:data.orgId});if(own.error || own.data!==true) throw new Error("غير مصرح");
   const s=await import("./payment-gateway.server");s.paymentEnvironment();if(!s.productionEnvironment() && data.config.environment!=="test") throw new Error("لا تحفظ اعتمادات إنتاج داخل Lovable");
   if(s.productionEnvironment()) { const {resolvePaymentUrl}=await import("./payment-transport.server");await resolvePaymentUrl(data.config.baseUrl,[new URL(data.config.baseUrl).hostname]); }
-  if(data.config.auth==="basic" ? !data.credentials.username || !data.credentials.password : !data.credentials.key) throw new Error("بيانات المصادقة مطلوبة");
+  if(data.config.auth==="basic" ? !data.credentials.username && !data.credentials.password : !data.credentials.key) throw new Error("بيانات المصادقة مطلوبة");
   if(data.config.verification==="hmac-sha256" && data.credentials.webhook.length<16) throw new Error("سر توقيع الإشعارات مطلوب");
   const {supabaseAdmin}=await import("@/integrations/supabase/client.server");
   const r=await supabaseAdmin.rpc((s.productionEnvironment()?"_pg_save_live":"_pg_save") as never,{_actor:context.userId,_org:data.orgId,_id:data.id,_config:data.config,_cipher:await s.encryptCredentials(data.credentials,data.orgId)} as never);
