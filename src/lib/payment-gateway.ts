@@ -35,7 +35,7 @@ export function extraPaymentBody(raw: string): Record<string, unknown> {
   if(!body || typeof body!=="object" || Array.isArray(body))throw new Error("حقول JSON غير صالحة");
   const queue: {value:unknown;depth:number}[]=[{value:body,depth:0}];
   while(queue.length){const item=queue.pop()!;if(item.depth>8)throw new Error("حقول JSON متداخلة أكثر من الحد");if(item.value&&typeof item.value==="object")for(const [key,value]of Object.entries(item.value)){
-    if(/^(?:__proto__|constructor|prototype|api[_-]?key|token|password|secret|authorization)$/i.test(key))throw new Error("لا تضع الأسرار في الحقول الثابتة");queue.push({value,depth:item.depth+1});
+    if(/^(?:__proto__|constructor|prototype)$/i.test(key)||/(?:api[_-]?key|token|password|secret|authorization|credential|private[_-]?key)/i.test(key))throw new Error("لا تضع الأسرار في الحقول الثابتة");queue.push({value,depth:item.depth+1});
   }}return body as Record<string,unknown>;
 }
 export const defaultGateway: GatewayConfig = {

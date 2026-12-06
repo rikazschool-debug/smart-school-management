@@ -63,8 +63,9 @@ export const verifyGatewayVerification=createServerFn({method:"POST"}).middlewar
   const permitted=await context.supabase.rpc("pg_list",{_org:data.orgId});if(permitted.error || !Array.isArray(permitted.data) || !permitted.data.some(g=>g && typeof g==="object" && "id"in g && g["id"]===data.gatewayId))throw new Error("غير مصرح");
   const p=await import("./payment-production.server"),s=await import("./payment-gateway.server");
   const probe=await p.productionProbe(data.probeId);if(!probe || probe.gateway_id!==data.gatewayId || probe.org_id!==data.orgId)throw new Error("غير مصرح");
+  const g=await s.gateway(data.gatewayId);if(probe.details.revision!==g.row.revision)throw new Error("تغيّر إعداد البوابة؛ يلزم تحقق على النسخة الحالية");
   if(probe.details.status==="verified")return {status:"paid"};
-  const g=await s.gateway(data.gatewayId);if(g.config.verification!=="query")return {status:"pending"};
+  if(g.config.verification!=="query")return {status:"pending"};
   if(probe.details.status!=="ready" || !probe.details.transaction)throw new Error("اختبار الإنشاء لم يكتمل؛ راجع العملية لدى المزوّد");
   return p.completeProductionProbe(probe.id,g.config,await s.provider(g.config,g.credentials,g.config.queryPath.replace("{id}",encodeURIComponent(probe.details.transaction)),"GET"));
 });
