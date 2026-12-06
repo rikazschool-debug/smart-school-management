@@ -73,6 +73,31 @@ it('changing and removing a bus allocation preserves student identity and financ
  const obs=(await inspect<{amount:number;status:string}>('select amount,status from sf_obligations where student_id=$1 and kind=\'transport\'',[id(72)])).rows;
  expect(obs).toHaveLength(1);expect(Number(obs[0]?.amount)).toBe(0);expect(obs[0]?.status).toBe('void');
 });
+for (const paid of [0,400,1000]) it(`transport cancellation with ${paid} recorded of 1000 preserves payment and yields ${paid} credit`,async()=>{
+ await db.exec('begin');
+ try {
+  await user(2);
+  await rpc('sf_transport_save',[id(72),id(30),1,{active:true,bus_id:id(92),transport_type:'round_trip'}]);
+  const ob=(await inspect<{id:string}>('select id from sf_obligations where student_id=$1 and kind=\'transport\' and term=1',[id(72)])).rows[0]?.id;
+  if(!ob)throw Error('Missing transport obligation');
+  let payment: string | null = null;
+  if(paid) payment=await rpc<string>('sf_collect',[id(72),crypto.randomUUID(),{method:'cash',paid_at:'2026-12-06',allocations:[{obligation_id:ob,amount:paid}]}]);
+  await rpc('sf_transport_save',[id(72),id(30),1,{active:false}]);
+  expect(await rpc('sf_bus_roster',[id(92),id(30),1])).toEqual([]);
+  const account=await rpc<{obligations:{id:string;status:string;balance:{gross:number;recorded:number;remaining:number;credit:number}}[]}>('sf_get',[id(72),id(30)]);
+  const item=account.obligations.find(o=>o.id===ob);
+  expect(item?.status).toBe('void');expect(Number(item?.balance.gross)).toBe(0);expect(Number(item?.balance.recorded)).toBe(paid);expect(Number(item?.balance.remaining)).toBe(0);expect(Number(item?.balance.credit)).toBe(paid);
+  if(payment)expect((await inspect<{status:string}>('select status from sf_collections where id=$1',[payment])).rows[0]?.status).toBe('pending_accounting');
+ } finally {await db.exec('rollback');await user();}
+});
+it('accounting-confirmed transport cannot be cancelled even by authorized staff',async()=>{
+ await db.exec('begin');
+ try {
+  await user(2);await rpc('sf_transport_save',[id(72),id(30),1,{active:true,bus_id:id(92),transport_type:'round_trip'}]);
+  await inspect('update sf_obligations set accounting_confirmed=true where student_id=$1 and kind=\'transport\'',[id(72)]);
+  await expect(rpc('sf_transport_save',[id(72),id(30),1,{active:false}])).rejects.toThrow('يتطلب تسوية معتمدة');
+ } finally {await db.exec('rollback');await user();}
+});
 it('percentage discounts are exact, eligibility-checked and cannot repeat',async()=>{discount=await rpc<string>('sf_setup_save',[id(11),'discount',discountInput('QA percent')]);await rpc('sf_discount_apply',[id(70),discount,[ob1]]);expect(Number((await inspect<{amount:number}>('select amount from sf_applied where discount_id=$1',[discount])).rows[0]?.amount)).toBe(100);await expect(rpc('sf_discount_apply',[id(70),discount,[ob1]])).rejects.toThrow('مسبقاً');});
 it('rejects expired scheduled disabled and nonstackable discounts',async()=>{for(const [name,patch] of [['expired',{ends:'2020-12-31'}],['scheduled',{starts:'2098-01-01'}],['disabled',{active:false}],['no-stack',{stackable:false}]] as const){const d=await rpc<string>('sf_setup_save',[id(11),'discount',discountInput(name,patch)]);await expect(rpc('sf_discount_apply',[id(70),d,[ob1]])).rejects.toThrow('غير متاح');}});
 it('fixed total discount is a single budget across terms',async()=>{const d=await rpc<string>('sf_setup_save',[id(11),'discount',discountInput('QA fixed total',{value_type:'fixed',value:'150',fixed_scope:'total'})]);await rpc('sf_discount_apply',[id(70),d,[ob1,ob2]]);const rows=(await inspect<{amount:number}>('select amount from sf_applied where discount_id=$1 order by amount',[d])).rows;expect(rows.reduce((sum,r)=>sum+Number(r.amount),0)).toBe(150);});

@@ -366,6 +366,8 @@
 - [ ] Transport manual-placement signed-in save/readback — blocked: no usable test browser session on the user-managed backend; no actual placement claimed.
 
 ## Internal section design — Dec 6, test only
+- [x] Bus roster: selection and Excel/PDF/print via shared branding; 55 targeted checks verify export selection and unpaid/part-paid/fully-paid cancellation rules, with no financial-policy change.
+- [ ] Bus-roster real-account export/print — blocked: user-managed backend cannot mint a preview session; component export checks do not replace signed-in browser verification.
 - [x] Transport roster: selected-semester bus editing/cancellation through existing sf_transport_save; component and isolated database tests cover charge readback, deduplication and history preservation. No production or publish.
 - [ ] Transport roster signed-in edit/cancel and account readback — blocked: user-managed backend cannot mint a preview session; real-account browser journey remains unverified.
 - [x] Share the supplied supervision tile design across internal section navigation; keep admissions, transport and parent-request state/actions unchanged.
