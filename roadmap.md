@@ -364,3 +364,8 @@
 
 - [x] Transport: add existing student by name and open the authorized shared bus-placement dialog; unit checks 2/2 and navigation 24/24.
 - [ ] Transport manual-placement signed-in save/readback — blocked: no usable test browser session on the user-managed backend; no actual placement claimed.
+
+## Internal section design — Dec 6, test only
+- [x] Share the supplied supervision tile design across internal section navigation; keep admissions, transport and parent-request state/actions unchanged.
+- [x] Shared controls and desktop/mobile static component layout checked; regression tests 41/41, preview build OK.
+- [ ] Signed-in internal-page journeys — blocked: no available preview session for the user-managed backend; visual examples do not replace real account journeys.

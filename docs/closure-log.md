@@ -1823,3 +1823,8 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-06 — Add registered student from transport
 - Added «إضافة طالب» on /app/transport: school/year selection, school-scoped name search, pick the existing student ID, and reuse the existing bus subscription dialog. No new student/account is created.
 - Unit verification: transport-student-add 2/2, navigation 24/24; preview build OK. Browser save/readback with a real test session remains unverified because this user-managed backend cannot mint a signed-in preview session. No production changes, publication, external sends or actual fee writes performed.
+
+## 2026-12-06 — Supervision-reference internal section design
+- Shared icon tiles, Cairo labels, light bordered navigation and teal selection applied to internal page sections. Supervision, external/internal admissions, parent requests, transport and integrations migrated to PageSections; page-scoped legacy navigation styling covers existing tablists and section menus without touching the sidebar/public site or action toolbars.
+- Targeted tests: 41/41 (shared destination callbacks and disabled actions, navigation, admissions, continuation and registered-student transport). Preview build OK. Compiled-style static component examples checked on desktop 1280px and phone 390px with no text/page overflow; these are visual examples, not signed-in application journeys.
+- Signed-in journeys on /app/supervision, /app/admissions, /app/family-requests, /app/transport and /app/integrations remain unverified: user-managed backend cannot mint a preview session. No publication, database changes, external messages or payment actions.

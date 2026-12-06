@@ -14,6 +14,7 @@ import { Resources } from "./res";
 import { SupervisionHelp } from "./help";
 import type { SvMe, SvSearch, SvTab } from "./model";
 import { useT } from "@/i18n";
+import { PageSections } from "@/components/ui/page-sections";
 
 export function SupervisionHub({ sp, go }: { sp: SvSearch; go: (s: SvSearch, replace?: boolean) => void }) { const tr = useT();
   const { active } = useSession(); const org = active?.orgId;
@@ -36,12 +37,9 @@ export function SupervisionHub({ sp, go }: { sp: SvSearch; go: (s: SvSearch, rep
   return <div className="space-y-5">
     <PageHeader title={tr("ws19.hub.18")} desc={tr("ws19.hub.19")} />
     <p className="flex items-start gap-2 text-sm text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0" />{tr("ws19.hub.20")}</p>
-    {shown.length > 1 && <nav aria-label={tr("ws19.hub.21")} className="rounded-2xl border bg-gradient-to-b from-card to-muted/40 p-2 shadow-sm">
-      <div className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-cols-4 lg:overflow-visible">
-        {shown.map((t) => { const on = cur === t.id; return <button key={t.id} type="button" aria-label={t.label} aria-current={on ? "page" : undefined} onClick={() => go({ tab: t.id })} className={`flex min-w-[10rem] shrink-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-start transition-all lg:min-w-0 ${on ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25" : "hover:bg-card hover:shadow-md"}`}>
-          <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${on ? "bg-primary-foreground/15" : "bg-primary/10 text-primary"}`}><t.icon className="size-4" /></span>
-          <span className="min-w-0"><span className="block truncate text-sm font-semibold">{t.label}</span><span className={`block truncate text-[11px] ${on ? "text-primary-foreground/75" : "text-muted-foreground"}`}>{t.hint}</span></span></button>; })}
-      </div></nav>}
+    {shown.length > 1 && <PageSections label={tr("ws19.hub.21")} value={cur}
+      items={shown.map((t) => ({ value: t.id, label: t.label, hint: t.hint, icon: t.icon }))}
+      onValueChange={(tab) => go({ tab })} />}
     {cur === "records" && <Records org={org} me={m} openId={sp.id} use={sp.use} onSel={(id) => go({ tab: "records", ...(id ? { id } : {}) }, false)} />}
     {cur === "pd" && <TeachersDevelopment org={org} me={m} sp={sp} go={go} />}
     {cur === "outcomes" && <LearningOutcomes org={org} me={m} sp={sp} go={go} />}

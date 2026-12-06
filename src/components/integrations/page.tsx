@@ -6,6 +6,7 @@ import { DocsTab, ExplorerTab, InboxTab, LogsTab, OverviewTab, WebhooksTab } fro
 import { ServicesTab } from "./services";
 import type { ServiceKey } from "@/lib/integration-services";
 import { tr } from "@/i18n";
+import { PageSections } from "@/components/ui/page-sections";
 
 export type IntTab = "overview" | "services" | "keys" | "resources" | "logs" | "webhooks" | "inbox" | "explorer" | "docs";
 export const INT_TABS: { k: IntTab; l: string; i: LucideIcon }[] = [
@@ -17,18 +18,9 @@ export function IntegrationsPage({ orgId, tab, svc }: { orgId: string; tab: IntT
   const navigate = useNavigate();
   return (
     <div className="space-y-4">
-      <nav className="flex flex-wrap gap-2">
-        {INT_TABS.map((t) => {
-          const on = tab === t.k;
-          return (
-            <button key={t.k} aria-current={on ? "page" : undefined} onClick={() => navigate({ to: "/app/integrations", search: { tab: t.k } })}
-              className={`group flex min-w-0 grow items-center gap-2.5 rounded-xl border px-3 py-2.5 sm:grow-0 text-start transition-all ${on ? "border-primary bg-primary text-primary-foreground shadow-md" : "bg-card text-foreground hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"}`}>
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${on ? "bg-primary-foreground/15" : "bg-primary/10 text-primary"}`}><t.i className="h-4 w-4" /></span>
-              <span className="min-w-0 whitespace-nowrap text-sm font-semibold">{t.l}</span>
-            </button>
-          );
-        })}
-      </nav>
+      <PageSections label="أقسام التكاملات وواجهات API" value={tab}
+        items={INT_TABS.map((t) => ({ value: t.k, label: t.l, icon: t.i }))}
+        onValueChange={(next) => void navigate({ to: "/app/integrations", search: { tab: next } })} />
       {tab === "overview" && <OverviewTab orgId={orgId} />}
       {tab === "services" && <ServicesTab orgId={orgId} svc={svc} />}
       {tab === "keys" && <KeysTab orgId={orgId} />}

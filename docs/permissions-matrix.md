@@ -996,3 +996,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ## 2026-12-06 — Registered-student bus placement (test UI)
 - Transport adds a registered-student name picker scoped to an authorized school; student reads remain RLS-bound. `sf_get.caps.transport` gates opening the existing subscription dialog, and `sf_transport_save` remains the only existing write authority. No grants or database changes.
+
+## 2026-12-06 — Unified internal section appearance
+- Supervision, admissions, transport, parent requests and integrations use the same section tile control; existing internal tablists and labeled section navigation inherit the same page-scoped styling. All role filtering, selected URL destinations and action permissions remain with their original callers; no database or permission changes.
