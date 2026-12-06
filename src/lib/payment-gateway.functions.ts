@@ -36,7 +36,7 @@ export const testPaymentGateway=createServerFn({method:"POST"}).middleware([requ
 export const startGuardianPayment=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid(),obligationId:z.string().uuid(),amount:z.number().positive(),key:z.string().uuid(),origin:z.string().url()})).handler(async({data,context})=>{
   const s=await import("./payment-gateway.server");s.paymentEnvironment();
   // Origin is used only for the explicitly simulated hosted page, never an external API destination.
-  const {getRequest}=await import("@tanstack/react-start/server");const origin=new URL(getRequest().url).origin;if(new URL(data.origin).origin!==origin) throw new Error("عنوان عودة غير مسموح");
+  const {getRequest}=await import("@tanstack/react-start/server");const origin=s.paymentPublicOrigin(getRequest().url);if(new URL(data.origin).origin!==origin) throw new Error("عنوان عودة غير مسموح");
   const r=await context.supabase.rpc((s.productionEnvironment()?"pg_begin_live":"pg_begin") as never,{_student:data.studentId,_obligation:data.obligationId,_amount:data.amount,_key:data.key} as never);if(r.error) throw new Error(r.error.message);
   const row=r.data as {id?:string}|null;if(!row?.id) throw new Error("تعذّر إنشاء طلب الدفع");return s.createHosted(row.id,origin);
 });
@@ -56,8 +56,8 @@ export const paymentRuntimeStatus=createServerFn({method:"POST"}).middleware([re
 });
 export const beginGatewayVerification=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator(ids).handler(async({data,context})=>{
   const permitted=await context.supabase.rpc("pg_list",{_org:data.orgId});if(permitted.error || !Array.isArray(permitted.data) || !permitted.data.some(g=>g && typeof g==="object" && "id"in g && g["id"]===data.gatewayId))throw new Error("غير مصرح");
-  const {getRequest}=await import("@tanstack/react-start/server"),p=await import("./payment-production.server");
-  return p.createProductionProbe(data.gatewayId,context.userId,new URL(getRequest().url).origin);
+  const {getRequest}=await import("@tanstack/react-start/server"),p=await import("./payment-production.server"),s=await import("./payment-gateway.server");
+  return p.createProductionProbe(data.gatewayId,context.userId,s.paymentPublicOrigin(getRequest().url));
 });
 export const verifyGatewayVerification=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator(ids.extend({probeId:z.string().uuid()})).handler(async({data,context})=>{
   const permitted=await context.supabase.rpc("pg_list",{_org:data.orgId});if(permitted.error || !Array.isArray(permitted.data) || !permitted.data.some(g=>g && typeof g==="object" && "id"in g && g["id"]===data.gatewayId))throw new Error("غير مصرح");

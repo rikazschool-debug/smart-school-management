@@ -15,6 +15,13 @@ export function productionEnvironment() {
 export function paymentEnvironment() {
   if (!productionEnvironment()) testEnvironment();
 }
+export function paymentPublicOrigin(requestUrl:string) {
+  paymentEnvironment();
+  if(!productionEnvironment())return new URL(requestUrl).origin;
+  const origin=process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/,"");
+  if(origin!=="https://app.kalmalki.com")throw new Error("عنوان عودة الدفع الإنتاجي غير مهيّأ على الخادم");
+  return origin;
+}
 async function aesKey() {
   const secret = process.env["PAYMENT_GATEWAY_CRED_KEY"]; if (!secret) throw new Error("حفظ أسرار البوابة غير مهيّأ");
   if(productionEnvironment() && Buffer.byteLength(secret,"utf8")<32)throw new Error("مفتاح تشفير اعتمادات الإنتاج غير صالح");
@@ -43,7 +50,10 @@ function authHeaders(c: GatewayConfig, secrets: Row) {
   const value = String(secrets["key"] ?? ""); const user = String(secrets["username"] ?? ""), pass = String(secrets["password"] ?? "");
   if (c.auth === "basic" ? !user || !pass : !value) throw new Error("بيانات المصادقة مطلوبة");
   const h = new Headers({"Content-Type":"application/json","Accept":"application/json"});
-  if(c.auth === "header") h.set(c.header,value); else h.set("Authorization",c.auth === "bearer" ? `Bearer ${value}` : `Basic ${btoa(user+":"+pass)}`);
+  try {
+    if(c.auth!=="basic" && /[\r\n\0]/.test(value))throw new Error();
+    if(c.auth === "header") h.set(c.header,value); else h.set("Authorization",c.auth === "bearer" ? `Bearer ${value}` : `Basic ${btoa(user+":"+pass)}`);
+  }catch{throw new Error("بيانات المصادقة غير صالحة للترويسة؛ راجع الحقل المحمي دون مشاركته");}
   return h;
 }
 export async function provider(c: GatewayConfig, secrets: Row, path: string, method: "GET"|"POST"|"PUT", body?: Row, requestKey?: string) {
