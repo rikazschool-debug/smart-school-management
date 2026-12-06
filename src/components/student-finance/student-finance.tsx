@@ -274,17 +274,18 @@ function DiscountDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: 
   );
 }
 
-export function TransportDialog({ f, studentId, yearId, onClose, onDone }: { f: Fin; studentId: string; yearId: string; onClose: () => void; onDone: () => void }) { const tx = useT();
+export function TransportDialog({ f, studentId, yearId, initialTerm, onClose, onDone }: { f: Fin; studentId: string; yearId: string; initialTerm?: 1 | 2; onClose: () => void; onDone: () => void }) { const tx = useT();
+  const editableTerms: (1 | 2)[] = initialTerm ? [initialTerm] : [1, 2];
   const cur = (t: number) => f.transport.find((x) => x["term"] === t && x["year_id"] === yearId);
   const init = (t: number) => ({ active: !!cur(t)?.["active"], bus_id: String(cur(t)?.["bus_id"] ?? ""), transport_type: String(cur(t)?.["transport_type"] ?? "round_trip") });
   const [subscribed, setSubscribed] = useState(f.transport.some((x) => x["active"] && x["year_id"] === yearId));
   const [terms, setTerms] = useState({ 1: init(1), 2: init(2) });
-  const [starts, setStarts] = useState(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }));
+  const [starts, setStarts] = useState(String(initialTerm ? cur(initialTerm)?.["starts"] ?? new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }) : new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" })));
   const [busy, setBusy] = useState(false);
   const buses = f.buses.filter((b) => b["op_status"] === "available");
   const save = async () => {
     setBusy(true);
-    for (const t of [1, 2] as const) {
+    for (const t of editableTerms) {
       const v = terms[t]; const active = subscribed && v.active;
       if (!active && !cur(t)?.["active"]) continue;
       const { error } = await db.rpc("sf_transport_save", { _student: studentId, _year: yearId, _term: t, _p: { active, bus_id: active ? v.bus_id : null, transport_type: active ? v.transport_type : null, starts } });
@@ -299,7 +300,7 @@ export function TransportDialog({ f, studentId, yearId, onClose, onDone }: { f: 
         <select aria-label={tx("sf.620")} className={selectCls("w-full")} value={subscribed ? "1" : "0"} onChange={(e) => setSubscribed(e.target.value === "1")}><option value="0">{tx("sf.659")}</option><option value="1">{tx("sf.660")}</option></select>
         {subscribed && <>
           <div className="space-y-1"><Label htmlFor="ts">{tx("sf.661")}</Label><Input id="ts" type="date" value={starts} onChange={(e) => setStarts(e.target.value)} /></div>
-          {([1, 2] as const).map((t) => (
+          {editableTerms.map((t) => (
             <fieldset key={t} className="space-y-2 rounded-lg border p-2"><label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={terms[t].active} onChange={(e) => setTerms({ ...terms, [t]: { ...terms[t], active: e.target.checked } })} />{TERM_LABEL(t)}</label>
               {terms[t].active && <div className="grid grid-cols-2 gap-2">
                 <select aria-label={tx("sf.t52", { p0: TERM_LABEL(t) })} className={selectCls("w-full")} value={terms[t].bus_id} onChange={(e) => setTerms({ ...terms, [t]: { ...terms[t], bus_id: e.target.value } })}><option value="">{tx("sf.662")}</option>{buses.map((b) => <option key={b["id"]} value={b["id"]}>{b["code"]} — {b["plate"]} ({tx("sf.m_cap", { p0: b["capacity"] })})</option>)}</select>
@@ -308,7 +309,7 @@ export function TransportDialog({ f, studentId, yearId, onClose, onDone }: { f: 
           {!buses.length && <p className="text-xs text-destructive">{tx("sf.663")}</p>}
           <p className="text-xs text-muted-foreground">{tx("sf.664")}</p>
         </>}
-        <Button disabled={busy || (subscribed && ([1, 2] as const).some((t) => terms[t].active && !terms[t].bus_id))} onClick={save}>{tx("sf.211")}</Button>
+        <Button disabled={busy || (subscribed && editableTerms.some((t) => terms[t].active && !terms[t].bus_id))} onClick={save}>{tx("sf.211")}</Button>
       </DialogContent>
     </Dialog>
   );

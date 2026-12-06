@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-06 — bus-placement edit and cancellation (test only)
+- Added row actions in «الطلاب المسكنون» to change the bus/subscription or cancel the selected semester. Exact allocation ID is resolved through authorized sf_get; existing caps.transport and sf_transport_save remain the authority. Editing preserves the saved start date; cancelling deactivates the allocation and preserves financial history, with confirmed-accounting settlement guards unchanged.
+- Subscription charges already originate in sf_transport_save from approved school prices. Isolated database tests verify one 1,000 charge in sf_get after repeated placement, bus changes preserving student/allocation IDs, and cancellation removing the roster seat while retaining a void financial obligation. No duplicate charge writer, SQL migration, permission change, actual payment or external message.
+- Signed-in browser save/readback remains **غير متحقق**: the user-managed test backend cannot mint a preview session. Component and isolated database checks do not substitute for a real-account journey; no publication or production data changed.
+
 ## 2026-12-06 — transport subscription requests (test only)
 - Moved parent requests then transport under «الطلاب والقبول». Transport includes buses, actual allocated students and subscription requests; family request saves duration term1/term2/year, requested route, district, address/building and pickup/drop details. Existing route catalog is absent: route is requested text, not a fabricated configured route.
 - Verified guardian phone save/reopen, school note, refusal/reason visible to guardian, full-year browser approval readback, two actual semester subscriptions in chosen bus and desktop/mobile roster. Server checks 9 before placement + 11 after: missing address, guardian/other-school action denial, before-placement atomic refusal, full year, replay prevention, rejection/no seat and legacy bypass refusal; unit tests 29/29. Existing student placement remains separate; no real payments, external messages or publishing. Protected fixture retired through TestRun.

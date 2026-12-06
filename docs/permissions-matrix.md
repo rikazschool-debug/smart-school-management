@@ -2,6 +2,8 @@
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
+2026-12-06 (transport roster edits): edit/remove resolves the exact allocation through sf_get and requires its existing caps.transport before calling unchanged sf_transport_save for that semester only. Cancellation is deactivation, never deletion of financial history; confirmed accounting obligations retain their settlement guard. No grants, SQL changes or new fee writer.
+
 2026-12-06 (transport request details): cr_reply_transport delegates verified-family/eligibility/deadline authority to cr_reply; school note/reject/approve uses existing _sf_ok transport, version checks and attributed cr_events. Annual approval delegates both terms atomically to the existing confirmation authority; legacy confirmation explicitly refuses rejected requests. Workspace buses/rosters read only existing finance view/transport schools. No new role grants; authenticated-definer notices are intentional checked RPC boundaries, private helper service-only.
 
 2026-12-06 (school requests navigation): parent requests/preferences now share their own school menu, and transport intentions have a separate menu using existing cr_transport_list. Staff view is derived from the active non-family role; guardian self-service stays unchanged. Menu entries mirror admissions and student_finance view/transport permissions; no SQL, permission grants or confirmation authority changed. Independent principal, owner and guardian browser checks retain request/student identity and school isolation.

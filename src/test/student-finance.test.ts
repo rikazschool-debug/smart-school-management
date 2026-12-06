@@ -54,6 +54,25 @@ it('approved zero is not missing setup',async()=>{await rpc('sf_setup_save',[id(
 it('non-subscribers receive no transport obligations',async()=>{expect((await inspect("select id from sf_obligations where student_id=$1 and kind='transport'",[id(70)])).rows).toHaveLength(0);});
 it('transport prices come only from approved central configuration',async()=>{await expect(rpc('sf_transport_save',[id(70),id(30),1,{active:true,bus_id:id(90),transport_type:'round_trip'}])).rejects.toThrow('غير مهيأة');transport=await rpc<string>('sf_setup_save',[id(11),'price',price('transport',11,30,50,'round_trip')]);await rpc('sf_transport_save',[id(70),id(30),1,{active:true,bus_id:id(90),transport_type:'round_trip'}]);expect(Number((await inspect<{amount:number}>("select amount from sf_obligations where student_id=$1 and kind='transport'",[id(70)])).rows[0]?.amount)).toBe(1000);});
 it('enforces bus capacity and rejects another-school bus',async()=>{await expect(rpc('sf_transport_save',[id(72),id(30),1,{active:true,bus_id:id(90),transport_type:'round_trip'}])).rejects.toThrow('سعة الباص');await expect(rpc('sf_transport_save',[id(70),id(30),2,{active:true,bus_id:id(91),transport_type:'round_trip'}])).rejects.toThrow('غير متاح');});
+it('bus placement exposes one approved subscription charge in the same student account after retries',async()=>{
+ await rpc('sf_transport_save',[id(70),id(30),1,{active:true,bus_id:id(90),transport_type:'round_trip'}]);
+ const account=await rpc<{obligations:{kind:string;term:number;amount:number}[]}>('sf_get',[id(70),id(30)]);
+ const charges=account.obligations.filter(o=>o.kind==='transport'&&o.term===1);
+ expect(charges).toHaveLength(1);expect(Number(charges[0]?.amount)).toBe(1000);
+});
+it('changing and removing a bus allocation preserves student identity and financial history',async()=>{
+ await inspect('insert into mt_buses(id,school_id,org_id,code,plate,capacity) values($1,$2,$3,$4,$5,10)',[id(92),id(11),id(10),'QA-second','QA-second']);
+ await rpc('sf_transport_save',[id(72),id(30),1,{active:true,bus_id:id(92),transport_type:'round_trip'}]);
+ const before=(await inspect<{id:string}>('select id from sf_transport where student_id=$1',[id(72)])).rows[0]?.id;
+ await inspect('insert into mt_buses(id,school_id,org_id,code,plate,capacity) values($1,$2,$3,$4,$5,10)',[id(93),id(11),id(10),'QA-third','QA-third']);
+ await rpc('sf_transport_save',[id(72),id(30),1,{active:true,bus_id:id(93),transport_type:'round_trip'}]);
+ expect((await inspect<{id:string;student_id:string;bus_id:string}>('select id,student_id,bus_id from sf_transport where student_id=$1',[id(72)])).rows[0]).toEqual({id:before,student_id:id(72),bus_id:id(93)});
+ expect(await rpc('sf_bus_roster',[id(92),id(30),1])).toEqual([]);
+ await rpc('sf_transport_save',[id(72),id(30),1,{active:false}]);
+ expect(await rpc('sf_bus_roster',[id(93),id(30),1])).toEqual([]);
+ const obs=(await inspect<{amount:number;status:string}>('select amount,status from sf_obligations where student_id=$1 and kind=\'transport\'',[id(72)])).rows;
+ expect(obs).toHaveLength(1);expect(Number(obs[0]?.amount)).toBe(0);expect(obs[0]?.status).toBe('void');
+});
 it('percentage discounts are exact, eligibility-checked and cannot repeat',async()=>{discount=await rpc<string>('sf_setup_save',[id(11),'discount',discountInput('QA percent')]);await rpc('sf_discount_apply',[id(70),discount,[ob1]]);expect(Number((await inspect<{amount:number}>('select amount from sf_applied where discount_id=$1',[discount])).rows[0]?.amount)).toBe(100);await expect(rpc('sf_discount_apply',[id(70),discount,[ob1]])).rejects.toThrow('مسبقاً');});
 it('rejects expired scheduled disabled and nonstackable discounts',async()=>{for(const [name,patch] of [['expired',{ends:'2020-12-31'}],['scheduled',{starts:'2098-01-01'}],['disabled',{active:false}],['no-stack',{stackable:false}]] as const){const d=await rpc<string>('sf_setup_save',[id(11),'discount',discountInput(name,patch)]);await expect(rpc('sf_discount_apply',[id(70),d,[ob1]])).rejects.toThrow('غير متاح');}});
 it('fixed total discount is a single budget across terms',async()=>{const d=await rpc<string>('sf_setup_save',[id(11),'discount',discountInput('QA fixed total',{value_type:'fixed',value:'150',fixed_scope:'total'})]);await rpc('sf_discount_apply',[id(70),d,[ob1,ob2]]);const rows=(await inspect<{amount:number}>('select amount from sf_applied where discount_id=$1 order by amount',[d])).rows;expect(rows.reduce((sum,r)=>sum+Number(r.amount),0)).toBe(150);});
