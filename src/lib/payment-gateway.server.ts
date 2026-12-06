@@ -15,6 +15,13 @@ export function productionEnvironment() {
 export function paymentEnvironment() {
   if (!productionEnvironment()) testEnvironment();
 }
+export function paymentPublicOrigin(requestUrl:string) {
+  paymentEnvironment();
+  if(!productionEnvironment())return new URL(requestUrl).origin;
+  const origin=process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/,"");
+  if(origin!=="https://app.kalmalki.com")throw new Error("عنوان عودة الدفع الإنتاجي غير مهيّأ على الخادم");
+  return origin;
+}
 async function aesKey() {
   const secret = process.env["PAYMENT_GATEWAY_CRED_KEY"]; if (!secret) throw new Error("حفظ أسرار البوابة غير مهيّأ");
   if(productionEnvironment() && Buffer.byteLength(secret,"utf8")<32)throw new Error("مفتاح تشفير اعتمادات الإنتاج غير صالح");
