@@ -2,6 +2,8 @@
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
+2026-12-06 (transport address, test only): sf_transport.address is written by the existing guarded sf_transport_save and copied by checked continuation confirmation. Optional address edits retain capacity, school, accounting-settlement and audit checks; omitted address retains history. cr_transport_workspace and sf_get expose an existing accepted/confirmed request address only for the same student, school, year name and semester duration. No grants or role defaults changed; account display means the authorized student financial record and existing guardian view, not new student access to finance.
+
 2026-12-06 (bus-roster selection/export): selected Excel/PDF/print takes only the existing authorized cr_transport_workspace rows, with shared export branding; no new query, grant, financial action or role change. Selection resets when the allocation ID sequence or active school/group changes. Cancellation policy is unchanged and is described from sf_transport_save and sf_get balances, not inferred from a missing roster row.
 
 2026-12-06 (transport roster edits): edit/remove resolves the exact allocation through sf_get and requires its existing caps.transport before calling unchanged sf_transport_save for that semester only. Cancellation is deactivation, never deletion of financial history; confirmed accounting obligations retain their settlement guard. No grants, SQL changes or new fee writer.

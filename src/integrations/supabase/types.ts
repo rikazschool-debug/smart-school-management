@@ -23410,6 +23410,7 @@ export type Database = {
       sf_transport: {
         Row: {
           active: boolean
+          address: string | null
           bus_id: string | null
           created_at: string
           exempt: boolean
@@ -23425,6 +23426,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          address?: string | null
           bus_id?: string | null
           created_at?: string
           exempt?: boolean
@@ -23439,6 +23441,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          address?: string | null
           bus_id?: string | null
           created_at?: string
           exempt?: boolean

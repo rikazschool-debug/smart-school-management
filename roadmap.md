@@ -1,3 +1,9 @@
+# Dec 6 — transport address (test only)
+- [x] Persist manual placement addresses through existing guarded subscription writer and retain approved request addresses for the exact school/year/term; explicit clearing does not restore a historical address.
+- [x] Show address in allocated students, shared Excel/PDF/print and student financial-account transport details; existing subscription request address field preserved.
+- [x] Targeted tests 11/11; preview build OK; no production, publication or external sends.
+- [ ] Authenticated browser save/readback unavailable: user-managed preview session refused; earlier independent fixture sign-in failed. Account display means existing financial-record/guardian access, not a new student finance permission.
+
 # Dec 5 — receipt reference and linked-student review (test only)
 - [x] Deduplicate copied gateway reference; distinct sources retain explicit labels, automatic issuer stays hidden. Targeted units 34/34.
 - [x] Independent accountant records 100 SAR cash for the existing verified guardian-linked student; correct student/accountant in screen and PDF. Browser receipts 14/14, saved-row verification 7/7; simulated gateway regression 21/21.

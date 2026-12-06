@@ -34,5 +34,5 @@ function StudentRoster({ rows }: { rows: Row[] }) {
 }
 
 function rosterData(rows: Row[]): [string[], string[][]] {
-  return [["الطالب", "المدرسة", "المرحلة / الصف / الشعبة", "الباص", "العام", "الفصل", "الاشتراك"], rows.map((r) => [r["student"], r["school"], [r["stage"], r["grade"], r["section"]].filter(Boolean).join(" / "), r["bus"], r["year"], r["term"] === 1 ? "الأول" : "الثاني", TRANSPORT[String(r["transport_type"])]].map((value) => String(value ?? "—")))];
+  return [["الطالب", "المدرسة", "المرحلة / الصف / الشعبة", "الباص", "العام", "الفصل", "الاشتراك", "العنوان"], rows.map((r) => [r["student"], r["school"], [r["stage"], r["grade"], r["section"]].filter(Boolean).join(" / "), r["bus"], r["year"], r["term"] === 1 ? "الأول" : "الثاني", TRANSPORT[String(r["transport_type"])], r["address"] || "—"].map((value) => String(value ?? "—")))];
 }

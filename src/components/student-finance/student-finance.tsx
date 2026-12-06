@@ -74,7 +74,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
       {f.credit_moves?.length > 0 && <Section title={tx("sf.586")}>{f.credit_moves.map((m) => <div key={m["id"]} className="flex flex-wrap gap-2 text-xs"><b>{m["kind"] === "refund" ? tx("sf.587") : tx("sf.588")}</b><span>{money(m["amount"])}</span><span className="text-muted-foreground">{new Date(m["created_at"]).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh" })}</span>{m["reason"] && <span className="text-muted-foreground">— {m["reason"]}</span>}</div>)}</Section>}
 
       <div className="grid gap-x-6 gap-y-2 md:grid-cols-2">
-      <Section title={tx("sf.257")} count={f.transport.length}>{f.transport.length ? f.transport.map((t) => <div key={t["id"]} className="flex flex-wrap gap-2 text-xs"><b>{TERM_LABEL(t["term"])}</b>{t["active"] ? <><span>{TRANSPORT_LABEL[t["transport_type"]]}</span><span>{tx("sf.243")} {t["bus"]?.code ?? "—"} ({t["bus"]?.plate ?? ""})</span><span>{tx("sf.032")} {t["starts"]}</span></> : <span className="text-muted-foreground">{tx("sf.068")}</span>}{t["exempt"] && <span className="rounded bg-muted px-1">{tx("sf.293")}</span>}</div>) : <EmptyDetail text={tx("sf.589")} />}</Section>
+      <Section title={tx("sf.257")} count={f.transport.length}>{f.transport.length ? f.transport.map((t) => <div key={t["id"]} className="flex flex-wrap gap-2 text-xs"><b>{TERM_LABEL(t["term"])}</b>{t["active"] ? <><span>{TRANSPORT_LABEL[t["transport_type"]]}</span><span>{tx("sf.243")} {t["bus"]?.code ?? "—"} ({t["bus"]?.plate ?? ""})</span><span>{tx("sf.032")} {t["starts"]}</span></> : <span className="text-muted-foreground">{tx("sf.068")}</span>}<span className="w-full break-words">العنوان: {t["address"] || "—"}</span>{t["exempt"] && <span className="rounded bg-muted px-1">{tx("sf.293")}</span>}</div>) : <EmptyDetail text={tx("sf.589")} />}</Section>
 
       {yearId && <Siblings studentId={studentId} yearId={yearId} />}
 
@@ -277,7 +277,7 @@ function DiscountDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: 
 export function TransportDialog({ f, studentId, yearId, initialTerm, onClose, onDone }: { f: Fin; studentId: string; yearId: string; initialTerm?: 1 | 2; onClose: () => void; onDone: () => void }) { const tx = useT();
   const editableTerms: (1 | 2)[] = initialTerm ? [initialTerm] : [1, 2];
   const cur = (t: number) => f.transport.find((x) => x["term"] === t && x["year_id"] === yearId);
-  const init = (t: number) => ({ active: !!cur(t)?.["active"], bus_id: String(cur(t)?.["bus_id"] ?? ""), transport_type: String(cur(t)?.["transport_type"] ?? "round_trip") });
+  const init = (t: number) => ({ active: !!cur(t)?.["active"], bus_id: String(cur(t)?.["bus_id"] ?? ""), transport_type: String(cur(t)?.["transport_type"] ?? "round_trip"), address: String(cur(t)?.["address"] ?? "") });
   const [subscribed, setSubscribed] = useState(f.transport.some((x) => x["active"] && x["year_id"] === yearId));
   const [terms, setTerms] = useState({ 1: init(1), 2: init(2) });
   const [starts, setStarts] = useState(String(initialTerm ? cur(initialTerm)?.["starts"] ?? new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }) : new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" })));
@@ -288,7 +288,7 @@ export function TransportDialog({ f, studentId, yearId, initialTerm, onClose, on
     for (const t of editableTerms) {
       const v = terms[t]; const active = subscribed && v.active;
       if (!active && !cur(t)?.["active"]) continue;
-      const { error } = await db.rpc("sf_transport_save", { _student: studentId, _year: yearId, _term: t, _p: { active, bus_id: active ? v.bus_id : null, transport_type: active ? v.transport_type : null, starts } });
+      const { error } = await db.rpc("sf_transport_save", { _student: studentId, _year: yearId, _term: t, _p: { active, bus_id: active ? v.bus_id : null, transport_type: active ? v.transport_type : null, starts, ...(active ? { address: v.address.trim() } : {}) } });
       if (error) { toast.error(`${TERM_LABEL(t)}: ${arabicError(error)}`); setBusy(false); return; }
     }
     setBusy(false); toast.success(tx("sf.619")); onDone();
@@ -305,6 +305,7 @@ export function TransportDialog({ f, studentId, yearId, initialTerm, onClose, on
               {terms[t].active && <div className="grid grid-cols-2 gap-2">
                 <select aria-label={tx("sf.t52", { p0: TERM_LABEL(t) })} className={selectCls("w-full")} value={terms[t].bus_id} onChange={(e) => setTerms({ ...terms, [t]: { ...terms[t], bus_id: e.target.value } })}><option value="">{tx("sf.662")}</option>{buses.map((b) => <option key={b["id"]} value={b["id"]}>{b["code"]} — {b["plate"]} ({tx("sf.m_cap", { p0: b["capacity"] })})</option>)}</select>
                 <select aria-label={tx("sf.t53", { p0: TERM_LABEL(t) })} className={selectCls("w-full")} value={terms[t].transport_type} onChange={(e) => setTerms({ ...terms, [t]: { ...terms[t], transport_type: e.target.value } })}>{TRANSPORT_TYPES.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
+                <label className="col-span-2 space-y-1 text-sm"><span>العنوان</span><Input aria-label={`العنوان ${TERM_LABEL(t)}`} value={terms[t].address} maxLength={500} onChange={(e) => setTerms({ ...terms, [t]: { ...terms[t], address: e.target.value } })} /></label>
               </div>}</fieldset>))}
           {!buses.length && <p className="text-xs text-destructive">{tx("sf.663")}</p>}
           <p className="text-xs text-muted-foreground">{tx("sf.664")}</p>

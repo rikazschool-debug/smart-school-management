@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TransportWorkspace } from "@/components/family/transport-workspace";
 
-const mocks = vi.hoisted(() => ({ rows: [{ id: "allocation-a", student: "طالب أ", school: "مدرسة أ", stage: "الابتدائية", grade: "الأول", section: "أ", bus: "BUS-A", year: "2026", term: 1, transport_type: "round_trip" }, { id: "allocation-b", student: "طالب ب", school: "مدرسة أ", stage: "الابتدائية", grade: "الثاني", section: "ب", bus: "BUS-B", year: "2026", term: 2, transport_type: "outbound" }], xlsx: vi.fn(), pdf: vi.fn().mockResolvedValue(1), print: vi.fn() }));
+const mocks = vi.hoisted(() => ({ rows: [{ id: "allocation-a", student: "طالب أ", school: "مدرسة أ", stage: "الابتدائية", grade: "الأول", section: "أ", bus: "BUS-A", year: "2026", term: 1, transport_type: "round_trip", address: "شارع أ، مبنى ١" }, { id: "allocation-b", student: "طالب ب", school: "مدرسة أ", stage: "الابتدائية", grade: "الثاني", section: "ب", bus: "BUS-B", year: "2026", term: 2, transport_type: "outbound", address: "شارع ب، مبنى ٢" }], xlsx: vi.fn(), pdf: vi.fn().mockResolvedValue(1), print: vi.fn() }));
 vi.mock("@/lib/session", () => ({ useSession: () => ({ active: { orgId: "group-a", schoolId: "school-a" } }), arabicError: () => "Error" }));
 vi.mock("@tanstack/react-query", async (original) => ({ ...await original<typeof import("@tanstack/react-query")>(), useQuery: () => ({ data: { students: mocks.rows, buses: [] }, isLoading: false, error: null }) }));
 vi.mock("@/lib/export", () => ({ exportXlsx: mocks.xlsx, exportPdf: mocks.pdf, printReport: mocks.print }));
@@ -17,7 +17,7 @@ it("exports and prints only the selected authorized allocation, with its school 
   fireEvent.click(screen.getByRole("button", { name: "Excel" }));
   fireEvent.click(screen.getByRole("button", { name: "PDF" }));
   fireEvent.click(screen.getByRole("button", { name: "طباعة" }));
-  const expected = [["طالب ب", "مدرسة أ", "الابتدائية / الثاني / ب", "BUS-B", "2026", "الثاني", "ذهاب فقط"]];
+  const expected = [["طالب ب", "مدرسة أ", "الابتدائية / الثاني / ب", "BUS-B", "2026", "الثاني", "ذهاب فقط", "شارع ب، مبنى ٢"]];
   for (const fn of [mocks.xlsx, mocks.pdf, mocks.print]) expect(fn).toHaveBeenCalledWith(expect.anything(), expect.anything(), expected);
 });
 it("select-all includes both semester allocations, and no selection exports the whole permitted list", () => {

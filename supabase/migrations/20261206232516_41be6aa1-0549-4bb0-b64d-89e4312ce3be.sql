@@ -1,0 +1,1 @@
+do $migration$ declare d text; needle text := 'address=nullif(trim(_p->>''address''),'''')'; begin d:=pg_get_functiondef('public.sf_transport_save(uuid,uuid,integer,jsonb)'::regprocedure); if position(needle in d)=0 then raise exception 'address clearing preflight mismatch'; end if; execute replace(d,needle,'address=trim(coalesce(_p->>''address'',''''))'); end $migration$;
