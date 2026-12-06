@@ -141,8 +141,8 @@ for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty
 /** Procurement sub-sections shown under its menu entry (the page re-checks each tab). */
 const PC_SUB = [["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["requests", "طلبات الصرف"], ["suppliers", "الموردون"], ["reports", "التقارير"], ["settings", "الإعدادات"]] as const;
 
-/** Admissions sub-sections; "settings" (website connection) only for org-level/settings holders — the page and RPCs re-check. */
-const AD_SUB = [["apps", "طلبات القبول"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
+/** Admissions settings retain the same authorization, but follow transport in the school menu. */
+const AD_SUB = [["apps", "طلبات القبول"], ["settings", "الإعداد والربط"]] as const;
 
 /** Evaluation sub-sections (owner/principal/granted platform); class visits is its own page. "forms" needs owner or evaluation.forms — the page and RPCs re-check. */
 /** Events sub-sections (the page shows only tabs the server allows). */
@@ -324,6 +324,10 @@ function Shell() {
       <div className="flex-1 space-y-2 overflow-y-auto px-3 pb-4" data-workspace-nav>
         {schoolAppearance && <p className="px-3 pb-1 text-xs font-bold text-muted-foreground">{ops.title ? tl(ops.title) : ROLE_LABELS[active.role]}</p>}
         {groups.map((g) => {
+          const admissionsSettings = g.keys.includes("admissions") && (owner || !!ad.data?.org_level || !!ad.data?.caps?.settings.length)
+            ? <div className="me-6 space-y-0.5 border-e border-sidebar-border pe-2"><Link to="/app/admissions" search={{ tab: "settings" }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl("الإعداد والربط")}</Link></div>
+            : null;
+          const settingsAfter = g.keys.includes("transport") ? "transport" : g.keys.includes("family_requests") ? "family_requests" : "admissions";
           const content = <div className="space-y-0.5">
               {g.keys.map((k) => {
                 const n = NAV[k];
@@ -398,7 +402,7 @@ function Shell() {
                   )}
                   {k === "admissions" && (
                     <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
-                      {AD_SUB.filter(([t]) => t !== "settings" || owner || !!ad.data?.org_level || !!ad.data?.caps?.settings.length).map(([t, label]) => (
+                      {AD_SUB.filter(([t]) => t !== "settings").map(([t, label]) => (
                         <Link key={t} to="/app/admissions" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)}
                           className="flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary">{tl(label)}</Link>
                       ))}
@@ -411,7 +415,7 @@ function Shell() {
                 const unfold = !fin || k === "family_finance" || path.startsWith(k === "finance" ? "/app/finance" : "/app/procurement");
                 // a main entry of its own («حسابات الطلاب», «العهد والمشتريات»): the group header is the entry, its pages sit directly under it
                 if (hasSubmenu && g.keys.length === 1 && g.label === n.label) return <Fragment key={k}>{submenu}</Fragment>;
-                return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{(fin || k === "family_requests") && link}{unfold && submenu}</div> : link}</Fragment>;
+                return <Fragment key={k}>{hasSubmenu ? <div className="space-y-0.5">{(fin || k === "family_requests") && link}{unfold && submenu}</div> : link}{k === settingsAfter && admissionsSettings}</Fragment>;
               })}
             </div>;
           // a group holding one entry of the same name, «الرئيسية» and alerts show their links directly (no second fold)

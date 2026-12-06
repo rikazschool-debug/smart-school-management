@@ -67,4 +67,7 @@ describe("school requests remain independent authorized workspaces", () => {
   it("places parent requests directly after admissions before the student directory", () => {
     expect(navigationGroups(["students", "guardians", "family_requests", "admissions", "transport"])[0]?.keys).toEqual(["admissions", "family_requests", "transport", "students", "guardians"]);
   });
+  it("keeps the requested school menu order regardless of the supplied role order", () => {
+    expect(navigationGroups(["guardians", "transport", "students", "admissions", "family_requests"])[0]?.keys).toEqual(["admissions", "family_requests", "transport", "students", "guardians"]);
+  });
 });
