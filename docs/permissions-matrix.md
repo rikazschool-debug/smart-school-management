@@ -987,3 +987,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - أصل عودة الدفع إنتاجيًا مثبت في إعداد الخادم RIKAZ_PUBLIC_ORIGIN؛ لا سلطة لمعامل عميل أو ترويسات Forwarded لتغييره.
 - إنشاء طلب المزوّد يطابق revision واعتماد البوابة مع نية الدفع قبل claim أو اتصال خارجي، للحماية من تغيير الإعداد المتزامن.
 - Lovable يحتفظ بالمحاكاة وSQL الاختبار؛ ترحيلة دعم الإنتاج خاصة بـVPS، ولا أسرار أو بيانات مستخدمين منسوخة بينهما.
+
+## 2026-12-06 — Parent requests menu alignment (test only)
+- Parent requests now follow admissions directly in the authorized school menu; visual alignment only, with no role, RPC or RLS changes. Guardian navigation remains unchanged.

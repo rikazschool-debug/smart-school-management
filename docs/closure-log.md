@@ -1811,3 +1811,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 جُهّز الربط العام من واجهة الإنتاج على فرع مستقل. يدعم HTTPS/JSON وHeader/Bearer/Basic واستعلام تحقق أو HMAC SHA-256، مع مسودة واختبار اتصال وإثبات مقيّد بإصدار الإعداد ثم تفعيل صريح للمدارس. إعادة استخدام pg_* وsf_collect والسندات القائمة، دون مدفوعات أو حسابات حقيقية أو نسخ أسرار السحابة. نجحت 85 حالة مستهدفة وTypeScript في حاوية بلا شبكة، تشمل DNS وتثبيت عنوان TLS ورفض الشبكات الخاصة وإعادة التوجيه وصفحة الإعداد الإنتاجية ودوال الإنتاج على قاعدة اصطناعية معزولة. أضيف استرجاع طلب الدفع المعلق بعد تحديث الصفحة دون طلب آخر من المزوّد. فحوص GitHub الكاملة واستعادة النسخة والنشر ما زالت لاحقة لهذه الأدلة؛ لا إعلان لنجاحها مسبقًا.
 آخر فحص معزول للتصحيح النهائي: نجحت 98 حالة مستهدفة وTypeScript، مع بقاء صورة الإنتاج وحالتها دون تغيير. شملت الحالات رفض تبديل إصدار البوابة قبل طلب المزوّد وتوافق Basic؛ ينتظر هذا التصحيح فحوص GitHub الكاملة قبل النشر.
+
+## 2026-12-06 — Parent requests directly below admissions
+- Reordered the existing school menu entry directly after admissions and reused its 13px subitem style for the parent-request entry and tabs. No database, email, production or permission change.
+- Signed-in browser verification unavailable: the user-managed backend cannot mint a preview session. Navigation unit results and current build checked separately.
