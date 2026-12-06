@@ -58,10 +58,10 @@ jobs:
         run: python infrastructure/vps-app/release/integration_qa.py --root . --output release-artifacts/integration-qa --verify-image rikaz-release-verify --php-image php@sha256:e7699f91d3b46283a49bde02379266dd98d87844e08aed1ff7ea6a7d1f031268
       - name: VPS build and isolated runtime
         run: |
-          docker build -f infrastructure/vps-app/Dockerfile --build-arg VITE_SUPABASE_URL=http://127.0.0.1:43219 --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_RIKAZ_ISOLATED_REVIEW_ONLY -t rikaz-release-node .
-          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges --mount type=bind,src="$PWD/infrastructure/vps-app/isolated-smoke.mjs",dst=/verify/smoke.mjs,readonly --entrypoint node rikaz-release-node /verify/smoke.mjs
+          docker build -f infrastructure/vps-app/Dockerfile --build-arg VITE_SUPABASE_URL=https://api.kalmalki.com --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_RIKAZ_ISOLATED_REVIEW_ONLY -t rikaz-release-node .
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges -e RIKAZ_SMOKE_EXPECTED_PUBLIC_BACKEND=https://api.kalmalki.com --mount type=bind,src="$PWD/infrastructure/vps-app/isolated-smoke.mjs",dst=/verify/smoke.mjs,readonly --entrypoint node rikaz-release-node /verify/smoke.mjs
       - name: Preserve Lovable Cloudflare build
-        run: docker run --rm --network none --memory 3g --cpus 2 -e LOVABLE_SANDBOX=1 -e LOVABLE_NITRO_PRESET=cloudflare-module -e NITRO_PRESET=node-server rikaz-release-verify /bin/sh -ec 'node node_modules/vite/bin/vite.js build; test -s dist/server/index.mjs; test -d dist/client'
+        run: docker run --rm --network none --memory 3g --cpus 2 -e VITE_SUPABASE_URL=https://czoaudsfbinpkwqsmhrd.supabase.co -e LOVABLE_SANDBOX=1 -e LOVABLE_NITRO_PRESET=cloudflare-module -e NITRO_PRESET=node-server rikaz-release-verify /bin/sh -ec 'node node_modules/vite/bin/vite.js build; test -s dist/server/index.mjs; test -d dist/client'
       - name: Publish review summary
         if: always()
         run: |

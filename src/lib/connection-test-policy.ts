@@ -2,9 +2,8 @@ export function isConnectionTestBackend(url: string | undefined) {
   return url?.replace(/\/$/, "") === "https://czoaudsfbinpkwqsmhrd.supabase.co";
 }
 
-// Vite folds these build-time comparisons, so a VPS bundle has no test target.
+// Vite supplies only a boolean; the test URL belongs to build/server configuration.
 // This controls presentation only; server and database authorization remain authoritative.
 export function isConnectionTestClient() {
-  return import.meta.env["VITE_SUPABASE_URL"] === "https://czoaudsfbinpkwqsmhrd.supabase.co" ||
-    import.meta.env["VITE_SUPABASE_URL"] === "https://czoaudsfbinpkwqsmhrd.supabase.co/";
+  return typeof __RIKAZ_TEST_BACKEND__ === "boolean" && __RIKAZ_TEST_BACKEND__;
 }

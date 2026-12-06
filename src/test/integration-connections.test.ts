@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { connectionResources, connectionScope, READY_PROVIDERS } from "@/components/integrations/connection-model";
 import type { CatRes } from "@/components/integrations/shared";
 import { isConnectionTestBackend, isConnectionTestClient } from "@/lib/connection-test-policy";
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 const catalog: CatRes[] = [
   { key: "students", label: "Students", group: "School", ops: { read: true }, fields: [{ k: "id", l: "ID" }], events: ["student.created"] },
   { key: "admissions", label: "Admissions", group: "School", ops: { read: true, create: true }, fields: [{ k: "student_name", l: "Name", c: true, r: true }, { k: "status", l: "Status" }] },
@@ -10,8 +10,10 @@ const catalog: CatRes[] = [
 describe("new connection capabilities", () => {
   it.each(["https://czoaudsfbinpkwqsmhrd.supabase.co", "https://czoaudsfbinpkwqsmhrd.supabase.co/"])("retains test tools for the configured preview backend %s", url => {
     vi.stubEnv("VITE_SUPABASE_URL", url);
+    vi.stubGlobal("__RIKAZ_TEST_BACKEND__", isConnectionTestBackend(url));
     expect(isConnectionTestClient()).toBe(true);
     vi.stubEnv("VITE_SUPABASE_URL", "https://api.kalmalki.com");
+    vi.stubGlobal("__RIKAZ_TEST_BACKEND__", isConnectionTestBackend("https://api.kalmalki.com"));
     vi.stubEnv("VITE_SUPABASE_PROJECT_ID", "czoaudsfbinpkwqsmhrd");
     expect(isConnectionTestClient()).toBe(false);
   });
