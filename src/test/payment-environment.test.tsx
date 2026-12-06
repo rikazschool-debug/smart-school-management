@@ -24,7 +24,7 @@ describe("production payment surfaces", () => {
     vi.stubEnv("VITE_SUPABASE_PROJECT_ID", "czoaudsfbinpkwqsmhrd");
     expect(renderToStaticMarkup(<PayNow studentId="synthetic-student" obligations={[]} />)).toBe("");
     const page = renderToStaticMarkup(<PaymentTest requestId="synthetic-request" />);
-    expect(page).toContain("لم يُفعّل الدفع الإلكتروني على الإنتاج");
+    expect(page).toContain("هذه الصفحة للمحاكاة في بيئة الاختبار فقط");
     expect(page).not.toContain("سداد تجريبي ناجح");
     const setup = renderToStaticMarkup(<PaymentGatewaySetup orgId="synthetic-org" />);
     expect(setup).toContain("بيئة قاعدة البيانات غير معتمدة");
