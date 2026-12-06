@@ -46,13 +46,13 @@ export async function gateway(id: string) {
   return {row:r.data,config,credentials:await decryptCredentials(r.data.credential_cipher,r.data.org_id)};
 }
 function hosts() { return (process.env["PAYMENT_GATEWAY_HOSTS"] ?? "").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean); }
-function authHeaders(c: GatewayConfig, secrets: Row) {
+export function authHeaders(c: GatewayConfig, secrets: Row) {
   const value = String(secrets["key"] ?? ""); const user = String(secrets["username"] ?? ""), pass = String(secrets["password"] ?? "");
-  if (c.auth === "basic" ? !user || !pass : !value) throw new Error("بيانات المصادقة مطلوبة");
+  if (c.auth === "basic" ? !user && !pass : !value) throw new Error("بيانات المصادقة مطلوبة");
   const h = new Headers({"Content-Type":"application/json","Accept":"application/json"});
   try {
     if(c.auth!=="basic" && /[\r\n\0]/.test(value))throw new Error();
-    if(c.auth === "header") h.set(c.header,value); else h.set("Authorization",c.auth === "bearer" ? `Bearer ${value}` : `Basic ${btoa(user+":"+pass)}`);
+    if(c.auth === "header") h.set(c.header,value); else h.set("Authorization",c.auth === "bearer" ? `Bearer ${value}` : `Basic ${Buffer.from(user+":"+pass,"utf8").toString("base64")}`);
   }catch{throw new Error("بيانات المصادقة غير صالحة للترويسة؛ راجع الحقل المحمي دون مشاركته");}
   return h;
 }
@@ -96,6 +96,7 @@ export async function createHosted(id:string,origin:string) {
   const g=await gateway(r.gateway_id); const c=g.config;
   const production=productionEnvironment();
   if (production && (c.environment!=="production" || c.simulated)) throw new Error("بوابة غير مفعّلة للإنتاج");
+  if(production && (g.row.revision!==r.gateway_revision || !g.row.last_test_ok || !g.row.last_payment_test_at))throw new Error("تغيّر اعتماد البوابة أو إصدار إعدادها؛ لم يُرسل طلب للمزوّد");
   if (production) {
     const claim=await supabaseAdmin.from("pg_requests").update({creation_state:"creating"} as never).eq("id",id).eq("creation_state" as never,"new").select("id");
     if(claim.error || !claim.data?.length) throw new Error("طلب إنشاء الدفع قيد التنفيذ أو يحتاج مراجعة؛ لن يُرسل مرة ثانية");
