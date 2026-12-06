@@ -1,0 +1,9 @@
+do $$ declare def text; old text; begin
+ def:=pg_get_functiondef('public._cr_eligible(uuid,uuid)'::regprocedure); old:='where c.id=_campaign and sc.is_active'; if position(old in def)=0 then raise exception 'Unexpected eligibility definition'; end if; execute replace(def,old,'where c.id=_campaign and exists(select 1 from academic_years sy where sy.id=c.source_year_id and sy.status=''current'' and sy.is_current) and sc.is_active');
+ def:=pg_get_functiondef('public.cr_reply(uuid,uuid,integer,jsonb)'::regprocedure); old:='select * into st from students where id=_student for update;'; if position(old in def)=0 then raise exception 'Unexpected reply definition'; end if; execute replace(def,old,old||' if exists(select 1 from promo_items where student_id=_student and to_year_id=c.target_year_id and action in(''promote'',''repeat'')) then raise exception ''القيد الجديد معتمد؛ راجع المدرسة قبل تعديل الرغبة''; end if;');
+ def:=pg_get_functiondef('public.cr_family()'::regprocedure); old:='c.opened and c.deadline>now() and _cr_eligible(c.id,s.id)'; if position(old in def)=0 then raise exception 'Unexpected family readback definition'; end if; execute replace(def,old,old||' and not exists(select 1 from promo_items pp where pp.student_id=s.id and pp.to_year_id=c.target_year_id and pp.action in(''promote'',''repeat''))'); end $$;
+create function public._cr_stamp() returns trigger language plpgsql set search_path=public as $$ begin new.updated_at=now(); return new; end $$;
+revoke all on function public._cr_stamp() from public,anon,authenticated; grant execute on function public._cr_stamp() to service_role;
+create trigger cr_campaign_stamp before update on public.cr_campaigns for each row execute function public._cr_stamp();
+create trigger cr_response_stamp before update on public.cr_responses for each row execute function public._cr_stamp();
+create trigger cr_event_stamp before update on public.cr_events for each row execute function public._cr_stamp();

@@ -1,0 +1,4 @@
+do $$ declare def text; old text; begin
+ def:=pg_get_functiondef('public.cr_reply(uuid,uuid,integer,jsonb)'::regprocedure); old:='''TRF-''||counter_year||''-''||lpad(n::text,5,''0'')'; if position(old in def)=0 then raise exception 'Unexpected guardian transfer reference'; end if; execute replace(def,old,'''TRF-''||counter_year||''-''||c.org_id::text||''-''||lpad(n::text,5,''0'')');
+ def:=pg_get_functiondef('public.ad_transfer_create(uuid,uuid,date,text,text)'::regprocedure); old:='''TRF-''||y||''-''||lpad(n::text,5,''0'')'; if position(old in def)=0 then raise exception 'Unexpected staff transfer reference'; end if; execute replace(def,old,'''TRF-''||y||''-''||o::text||''-''||lpad(n::text,5,''0'')');
+ end $$;

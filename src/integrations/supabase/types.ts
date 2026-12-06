@@ -6336,6 +6336,240 @@ export type Database = {
           },
         ]
       }
+      cr_campaigns: {
+        Row: {
+          created_at: string
+          created_by: string
+          deadline: string
+          grade_ids: string[]
+          id: string
+          opened: boolean
+          org_id: string
+          school_id: string
+          source_year_id: string
+          target_year_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          deadline: string
+          grade_ids: string[]
+          id?: string
+          opened?: boolean
+          org_id: string
+          school_id: string
+          source_year_id: string
+          target_year_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          deadline?: string
+          grade_ids?: string[]
+          id?: string
+          opened?: boolean
+          org_id?: string
+          school_id?: string
+          source_year_id?: string
+          target_year_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cr_campaigns_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_campaigns_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_campaigns_source_year_id_fkey"
+            columns: ["source_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_campaigns_target_year_id_fkey"
+            columns: ["target_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cr_events: {
+        Row: {
+          action: string
+          actor: string
+          after_data: Json | null
+          before_data: Json | null
+          campaign_id: string
+          created_at: string
+          id: string
+          response_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor: string
+          after_data?: Json | null
+          before_data?: Json | null
+          campaign_id: string
+          created_at?: string
+          id?: string
+          response_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          action?: string
+          actor?: string
+          after_data?: Json | null
+          before_data?: Json | null
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          response_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cr_events_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "cr_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_events_response_id_fkey"
+            columns: ["response_id"]
+            isOneToOne: false
+            referencedRelation: "cr_responses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cr_responses: {
+        Row: {
+          campaign_id: string
+          choice: string
+          created_at: string
+          destination_school_id: string | null
+          id: string
+          org_id: string
+          outbound_point: string | null
+          price_snapshot: Json | null
+          reason: string | null
+          responded_by: string
+          return_point: string | null
+          rev: number
+          student_id: string
+          target_year_name: string
+          transfer_id: string | null
+          transport_school_id: string
+          transport_state: string
+          transport_type: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign_id: string
+          choice: string
+          created_at?: string
+          destination_school_id?: string | null
+          id?: string
+          org_id: string
+          outbound_point?: string | null
+          price_snapshot?: Json | null
+          reason?: string | null
+          responded_by: string
+          return_point?: string | null
+          rev?: number
+          student_id: string
+          target_year_name: string
+          transfer_id?: string | null
+          transport_school_id: string
+          transport_state?: string
+          transport_type?: string
+          updated_at?: string
+        }
+        Update: {
+          campaign_id?: string
+          choice?: string
+          created_at?: string
+          destination_school_id?: string | null
+          id?: string
+          org_id?: string
+          outbound_point?: string | null
+          price_snapshot?: Json | null
+          reason?: string | null
+          responded_by?: string
+          return_point?: string | null
+          rev?: number
+          student_id?: string
+          target_year_name?: string
+          transfer_id?: string | null
+          transport_school_id?: string
+          transport_state?: string
+          transport_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cr_responses_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "cr_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_responses_destination_school_id_fkey"
+            columns: ["destination_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_responses_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_responses_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_responses_transfer_id_fkey"
+            columns: ["transfer_id"]
+            isOneToOne: false
+            referencedRelation: "ad_transfers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cr_responses_transport_school_id_fkey"
+            columns: ["transport_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cs_auto_rules: {
         Row: {
           activated_at: string | null
@@ -30544,6 +30778,13 @@ export type Database = {
         }[]
       }
       _course_title: { Args: { _course: string }; Returns: string }
+      _cr_eligible: {
+        Args: { _campaign: string; _student: string }
+        Returns: boolean
+      }
+      _cr_guardian: { Args: { _student: string }; Returns: boolean }
+      _cr_manage: { Args: { _school: string }; Returns: boolean }
+      _cr_read: { Args: { _school: string }; Returns: boolean }
       _cs_clean: { Args: { _max: number; _t: string }; Returns: string }
       _cs_contact_ok: {
         Args: { _school: string; _uid: string }
@@ -35198,6 +35439,37 @@ export type Database = {
           student_id: string
           unread: number
         }[]
+      }
+      cr_campaign_save: {
+        Args: {
+          _deadline: string
+          _grades: string[]
+          _opened: boolean
+          _school: string
+          _year: string
+        }
+        Returns: string
+      }
+      cr_family: { Args: Record<PropertyKey, never>; Returns: Json }
+      cr_options: {
+        Args: { _campaign: string; _school: string; _student: string }
+        Returns: Json
+      }
+      cr_promotion: { Args: { _school: string; _year: string }; Returns: Json }
+      cr_reply: {
+        Args: { _campaign: string; _p: Json; _rev: number; _student: string }
+        Returns: string
+      }
+      cr_roster: { Args: { _campaign: string }; Returns: Json }
+      cr_staff: { Args: { _school: string }; Returns: Json }
+      cr_transport_confirm: {
+        Args: { _bus: string; _response: string; _rev: number; _term: number }
+        Returns: undefined
+      }
+      cr_transport_list: { Args: { _org: string }; Returns: Json }
+      cr_transport_reconfirm: {
+        Args: { _p: Json; _response: string }
+        Returns: undefined
       }
       create_admin_file: {
         Args: {

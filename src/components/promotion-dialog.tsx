@@ -11,6 +11,7 @@ import { arabicError } from "@/lib/session";
 import { formatAcademicYear } from "@/lib/academic-year";
 import { useSchoolYears, YEAR_STATUS } from "@/components/school-years";
 import { useWorkspaceYear } from "@/lib/workspace-year";
+import { CHOICE, CR_KEY, crRpc, TRANSPORT } from "@/lib/continuation";
 
 const ACT: Record<string, string> = { promote: "ترقية", repeat: "بقاء في نفس الصف", graduate: "تخرج", exclude: "استبعاد من الدفعة" };
 type Pick = { action: string; section: string; receiving?: string };
@@ -38,6 +39,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
   const fromY = from || String(ys.find((y) => y["is_current"] && y["id"] !== toY)?.["id"] ?? ys.find((y) => y["id"] !== toY)?.["id"] ?? "");
   const pv = useQuery({ queryKey: ["promo-preview", schoolId, fromY, toY], enabled: !!fromY && !!toY && fromY !== toY, queryFn: async () => { const { data, error } = await db.rpc("promo_preview" as never, { _school: schoolId, _from_year: fromY, _to_year: toY } as never); if (error) throw error; return data as unknown as Row[]; } });
   const secs = useQuery({ queryKey: ["promo-sections", toY], enabled: !!toY, queryFn: async () => { const { data, error } = await db.from("sections").select("id,name,grade_id,capacity,enrollments(count)").eq("year_id", toY).eq("enrollments.status", "active").order("name"); if (error) throw error; return data as Row[]; } });
+  const continuation = useQuery({ queryKey: [...CR_KEY, "promotion", schoolId, toY], enabled: !!toY, queryFn: () => crRpc<Row[]>("cr_promotion", { _school: schoolId, _year: toY }), retry: false });
   const receiving = useQuery({ queryKey: ["promo-receiving", schoolId, fromY, toY], enabled: !!fromY && !!toY && fromY !== toY, queryFn: async () => { const { data, error } = await db.rpc("promo_receiving_options" as never, { _school: schoolId, _from_year: fromY, _to_year: toY } as never); if (error) throw error; return data as unknown as Row[]; } });
   const [picks, setPicks] = useState<Record<string, Pick>>({});
   const [busy, setBusy] = useState(false);
@@ -73,7 +75,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
         const options = (receiving.data ?? []).filter((o) => o["source_grade_id"] === r["grade_id"]);
         const sections = dest ? (dest["sections"] ?? []) as Row[] : secFor(g);
         return <tr key={r["student"]} className="border-t align-top">
-          <td className="p-2"><div className="font-semibold">{r["name"]}</div><div className="text-xs text-muted-foreground" dir="ltr">{r["national_id"] ?? ""}</div></td>
+          <td className="p-2"><div className="font-semibold">{r["name"]}</div><div className="text-xs text-muted-foreground" dir="ltr">{r["national_id"] ?? ""}</div><div className="mt-1 text-xs text-primary">رغبة ولي الأمر: {continuation.error ? "تعذر قراءة الرد" : CHOICE[String(continuation.data?.find((c) => c["student_id"] === r["student"])?.["choice"] ?? "unanswered")]}</div>{continuation.data?.find((c) => c["student_id"] === r["student"]) && <div className="text-xs text-muted-foreground">{TRANSPORT[String(continuation.data.find((c) => c["student_id"] === r["student"])?.["transport_type"])]}</div>}</td>
           <td className="p-2">{r["grade"]} / {r["section"]}</td>
           <td className="p-2">{dest?.["grade_name"] ?? r["next_grade"] ?? <span className="text-destructive">الصف التالي غير متاح في المدرسة</span>}
             {!done && !r["next_grade_id"] && options.length > 0 && <select aria-label={`المدرسة المستقبلة ${r["name"]}`} className={selectCls("mt-2 w-full")} value={p.receiving ?? ""} onChange={(e) => setPicks({ ...picks, [r["student"]]: { action: e.target.value ? "promote" : "graduate", section: "", ...(e.target.value ? { receiving: e.target.value } : {}) } })}><option value="">اختيار المدرسة المستقبلة…</option>{options.map((o) => <option key={o["school"]} value={o["school"]}>{o["school_name"]} — {o["grade_name"]}</option>)}</select>}

@@ -343,6 +343,13 @@
 - [ ] 5. Navigation, resources, template decisions table
 - [ ] 6. Acceptance evidence (two schools, mobile, per-item pass/fail table)
 
+# Dec 6 — child continuation and transport intentions (test only)
+- [x] School campaign inside parent requests: group-created preparing target year, grades, Riyadh deadline, eligible roster including nonrespondents and filters. Selecting an already-current target would close the source year, so current year remains unchanged.
+- [x] Verified guardian independent child responses, edit/history/idempotency; existing internal transfer bridge and promotion preview/readback.
+- [x] Pending transport intentions, independent pickup/drop points, configured prices, authorized confirmation through existing subscription authority; no seats/fees before confirmation.
+- [x] Independent two-school desktop/phone browser evidence: 21 checks; server 29/29, existing transfers 31/31, permissions 96/96, units 48/48. Fixtures retired through TestRun, no publish/messages.
+- [ ] Catalog-backed independent direction routes: existing subscription stores one bus per child/term, no route/stop catalog exists. Points are saved as intentions; two different buses cannot be confirmed without an approved extension of that existing contract.
+
 # Dec 5 — remaining supervision plan (test only)
 <!-- Admissions layout is separate from the supervision work below. -->
 - [x] Admissions layout: external/internal requests share one menu entry; outgoing/incoming sub-tabs and section headings verified with both principals on desktop and phone (4/4), transfer regression 9/9; fixture removed, no publish.

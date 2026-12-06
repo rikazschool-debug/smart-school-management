@@ -1,4 +1,5 @@
 # family rules
+- Continuation campaigns/replies use cr_* RPCs; verified guardian preferences never write enrollment or subscribe transport. Transfers reuse ad_transfers and school acceptance; transport confirms via sf_transport_save only after current-year placement, capacity and approved price checks. Why: intent is not academic placement or a seat/fee.
 - Parent requests are separate RLS-scoped rows with append-only trigger history; acceptance is a decision only and never provisions accounts, alters students or verifies guardian links, to preserve dedicated checks.
 - Guardian/student home reads only via family_children/family_child RPCs (server checks the link).
 - fin_* tables are RPC-only; fin_pay_save is owner-only and logged; balances/payments are written only by the future financial link.

@@ -15,6 +15,7 @@ import { StudentFinance } from "./student-finance";
 import { useStudentSearch } from "./search";
 import { useRowSelect } from "./row-select";
 import { t as tx, useT } from "@/i18n";
+import { ContinuationTransport } from "@/components/family/continuation-transport";
 
 type Cell = string | number;
 const useRpc = (name: string, schoolId: string, yearId: string) => useQuery({ queryKey: [...SF_KEY, name, schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc(name, { _school: schoolId, _year: yearId || null }); if (error) throw error; return data as Row[]; }, retry: false });
@@ -89,7 +90,7 @@ export function TransportAccounts({ schoolId, yearId }: { schoolId: string; year
   const H = [tx("sf.000"), tx("sf.124"), tx("sf.243"), tx("sf.063"), tx("sf.113"), tx("sf.128"), tx("sf.241"), tx("sf.116"), tx("sf.004"), tx("sf.080"), tx("sf.084")];
   const data = rows.map((r) => { const b = (r["balance"] ?? {}) as Row; return [String(r["name"]), clsText(r["cls"]), String(r["bus"] ?? "—"), fy(String(r["year"])), TERM_LABEL(Number(r["term"])), r["active"] ? TRANSPORT_LABEL[String(r["transport_type"])] ?? "—" : tx("sf.068"), money(b["gross"]), money(b["discount"]), money(b["recorded"]), money(b["remaining"]), `${state(r)}${r["overdue"] ? " · " + tx("sf.299") : ""}${r["previous"] ? " · " + tx("sf.547") : ""}`]; });
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
-  return <ListPage title={tx("sf.224")} note={tx("sf.405")}
+  return <><ContinuationTransport /><ListPage title={tx("sf.224")} note={tx("sf.405")}
     kpis={<Kpis items={[[tx("sf.406"), String(new Set(on.map((r) => r["student_id"])).size)], [tx("sf.245"), String(on.filter((r) => r["transport_type"] === "round_trip").length)], [tx("sf.246"), String(on.filter((r) => r["transport_type"] === "outbound").length)], [tx("sf.247"), String(on.filter((r) => r["transport_type"] === "return").length)],
       [tx("sf.407"), money(bal("gross"))], [tx("sf.394"), money(bal("discount"))], [tx("sf.408"), money(net)], [tx("sf.004"), money(rec), "good"], [tx("sf.080"), money(bal("remaining")), "bad"],
       [tx("sf.409"), money(rows.filter((r) => r["overdue"]).reduce((a, r) => a + num((r["balance"] as Row)["remaining"]), 0)), "bad"], [tx("sf.410"), String(new Set(rows.filter((r) => r["previous"]).map((r) => r["student_id"])).size)], [tx("sf.411"), String(rows.filter((r) => r["exempt"]).length)], [tx("sf.379"), net > 0 ? `${((rec / net) * 100).toFixed(1)}%` : "—"]]} />}
@@ -103,7 +104,7 @@ export function TransportAccounts({ schoolId, yearId }: { schoolId: string; year
       <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={!!f.ex} onChange={(e) => set("ex")(e.target.checked ? "1" : "")} />{tx("sf.411")}</label>
       <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={!!f.late} onChange={(e) => set("late")(e.target.checked ? "1" : "")} />{tx("sf.447")}</label>
       <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={!!f.prev} onChange={(e) => set("prev")(e.target.checked ? "1" : "")} />{tx("sf.448")}</label></>}
-    headers={H} rows={data} ids={rows.map((r) => String(r["student_id"]))} names={rows.map((r) => String(r["name"]))} empty={tx("sf.414")} count={[s, f.bus].filter(Boolean)} />;
+    headers={H} rows={data} ids={rows.map((r) => String(r["student_id"]))} names={rows.map((r) => String(r["name"]))} empty={tx("sf.414")} count={[s, f.bus].filter(Boolean)} /></>;
 }
 
 const ADJ_LABEL: Record<string, string> = lazyMap(() => ({ reprice: tx("sf.415"), discount_edit: tx("sf.144"), discount_remove: tx("sf.416"), exception_clear: tx("sf.417"), transport_edit: tx("sf.418"), transport_exempt: tx("sf.419"), transport_cancel: tx("sf.420"), collection_reverse: tx("sf.421"), credit_apply: tx("sf.422"), credit_refund: tx("sf.423"), carry_apply: tx("sf.424") }));
