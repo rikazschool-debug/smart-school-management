@@ -344,6 +344,7 @@
 - [ ] 6. Acceptance evidence (two schools, mobile, per-item pass/fail table)
 
 # Dec 6 — child continuation and transport intentions (test only)
+- [x] Organize school parent requests/preferences as one standalone section and transport requests as another; real principal/owner/guardian desktop/mobile navigation 21/21, continuation browser 14/14, server 19/19, navigation tests 24/24; permissions unchanged, fixture retired.
 - [x] School campaign inside parent requests: group-created preparing target year, grades, Riyadh deadline, eligible roster including nonrespondents and filters. Selecting an already-current target would close the source year, so current year remains unchanged.
 - [x] Verified guardian independent child responses, edit/history/idempotency; existing internal transfer bridge and promotion preview/readback.
 - [x] Pending transport intentions, independent pickup/drop points, configured prices, authorized confirmation through existing subscription authority; no seats/fees before confirmation.

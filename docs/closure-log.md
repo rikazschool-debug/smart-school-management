@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-06 — school parent requests and transport navigation (test only)
+- Added standalone «طلبات ولي الأمر» with «الطلبات» and «رغبات الاستمرار» in school navigation; /app/family-requests now distinguishes staff processing from guardian self-service, preserves the chosen tab in its URL, and refresh restores saved choices. Legacy admissions parent-request links remain valid; duplicate sidebar entry removed there.
+- Added standalone «المواصلات ← طلبات المواصلات» pointing to the existing authorized queue, with no new requests, transport fees, seats or permission grants. Owner's opened school includes both sections; group operations remain available separately.
+- Verified 21 browser checks with independent principal, owner and guardian on desktop/390px, actual guardian request and saved continuation/transport replies; existing continuation browser 14/14 and server scope/identity 19/19; navigation tests 24/24; preview build OK. TestRun retired fixture/protected history and removed test accounts; no publish or external sends. Screenshots: /mnt/documents/school-requests-navigation-2026-12-06/.
+
 ## 2026-12-06 — child continuation and transport (test only)
 - Verified existing guardian /app/family-requests and staff /app/admissions?tab=family_requests before edits. Added one nested continuation tab, no new sidebar entry; school campaigns use next group-created preparing year without switching the current enrollment. School controls grades, opening and Riyadh deadline; full eligible roster includes nonrespondents and stage/grade/choice/transport filters.
 - Independent child replies preserve stay/transfer/leave choices, optional leave reason, separate outbound/return points and approved per-term prices (missing is not zero). One student+org+target-year reply, revisions and attributed history; approved placement/closed source year lock continuation. Actual promotion stays in existing school flow and appears in family readback.

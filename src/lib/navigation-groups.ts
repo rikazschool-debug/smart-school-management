@@ -3,7 +3,9 @@ import type { NavKey } from "@/lib/roles";
 const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   { label: "الرئيسية", keys: ["home", "school_home", "schools"] },
   { label: "إدارة المدرسة", keys: ["school_map", "teachers", "org_docs", "admin", "duties"] },
-  { label: "الطلاب والقبول", keys: ["admissions", "students", "guardians", "family_requests"] },
+  { label: "الطلاب والقبول", keys: ["admissions", "students", "guardians"] },
+  { label: "طلبات ولي الأمر", keys: ["family_requests"] },
+  { label: "المواصلات", keys: ["transport"] },
   { label: "الشؤون التعليمية", keys: ["academic", "courses", "schedule", "classrooms", "virtual", "homework", "tests", "remedial_plans", "supervision"] },
   { label: "شؤون الطلاب", keys: ["attendance", "pickup", "station", "health", "student_guidance", "gifted_care", "family_visits", "uniform", "family_uniform"] },
   { label: "المالية", keys: ["family_finance"] },
@@ -15,7 +17,7 @@ const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   // finance workspaces are main entries of their own, each folding its pages (as «إدارة المدارس» does)
   { label: "حسابات الطلاب", keys: ["finance"] },
   { label: "العهد والمشتريات", keys: ["procurement"] },
-  { label: "الموارد والخدمات", keys: ["hr", "hr_training", "bus_fleet", "bus_maintenance", "transport", "operations", "properties", "maintenance"] },
+  { label: "الموارد والخدمات", keys: ["hr", "hr_training", "bus_fleet", "bus_maintenance", "operations", "properties", "maintenance"] },
   { label: "إدارة المنصة", keys: ["platform", "platform_subs", "signup_requests", "platform_notices"] },
   { label: "الحساب", keys: ["profile", "my_hr"] },
   { label: "التنبيهات والدعم", keys: ["notifications", "support", "calls"] },

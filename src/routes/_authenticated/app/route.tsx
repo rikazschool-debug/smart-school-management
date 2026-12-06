@@ -14,7 +14,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ClipboardCheck, Award, Briefcase,
   Bell, MonitorPlay, BookOpen, LifeBuoy, Megaphone, UserCircle, DoorOpen, ScanLine, ClipboardList, MessagesSquare, Building2, CalendarDays, GraduationCap, Home, LogOut, Menu, Network, School, ShieldCheck, UserCog, Users, UsersRound,
-  ReceiptText, Wallet, Phone, Construction, KeyRound, LayoutDashboard, Wrench, Bus, Shirt,
+  ReceiptText, Wallet, Phone, KeyRound, LayoutDashboard, Wrench, Bus, Shirt,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { endPresence, usePresenceBeat } from "@/lib/presence";
@@ -112,7 +112,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   my_hr: { to: "/app/my-employment", label: "ملفي الوظيفي", icon: IdCard },
   permissions: { to: "/app/permissions", label: "الأدوار والصلاحيات", icon: KeyRound },
   operations: { to: "/app/bus-maintenance", label: "إدارة المواصلات وصيانة المركبات", icon: Bus },
-  transport: { to: "/app/transport", label: "المواصلات", icon: Construction },
+  transport: { to: "/app/transport", label: "المواصلات", icon: Bus },
   maintenance: { to: "/app/maintenance", label: "إدارة العقارات وصيانة المباني", icon: Wrench },
   properties: { to: "/app/properties", label: "العقارات", icon: Building },
   bus_fleet: { to: "/app/bus-maintenance", tab: "buses", label: "المركبات وحالة التشغيل", icon: Bus },
@@ -142,7 +142,7 @@ for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty
 const PC_SUB = [["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["requests", "طلبات الصرف"], ["suppliers", "الموردون"], ["reports", "التقارير"], ["settings", "الإعدادات"]] as const;
 
 /** Admissions sub-sections; "settings" (website connection) only for org-level/settings holders — the page and RPCs re-check. */
-const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلبات ولي الأمر"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
+const AD_SUB = [["apps", "طلبات القبول"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
 
 /** Evaluation sub-sections (owner/principal/granted platform); class visits is its own page. "forms" needs owner or evaluation.forms — the page and RPCs re-check. */
 /** Events sub-sections (the page shows only tabs the server allows). */
@@ -248,7 +248,7 @@ function Shell() {
   const owner = active.role === "org_owner";
   const schoolAppearance = usesSchoolAppearance(active.role);
   const familyAppearance = schoolAppearance && (active.role === "student" || active.role === "guardian");
-  const section = owner ? (inSupport && platformHelp ? lastSection.current : ownerSection(path, lastSection.current)) : null;
+  const section = owner ? (ownerInSchool && path === "/app/transport" ? "school_admin" : inSupport && platformHelp ? lastSection.current : ownerSection(path, lastSection.current)) : null;
   lastSection.current = section;
   const cleanPath = path.replace(/\/+$/, "") || "/";
   // owner group account vs inside one school: /app and the branch list are the group; opening a branch enters it; shared pages keep the last state
@@ -259,6 +259,8 @@ function Shell() {
     // owner-granted school permissions (perm_my_school) add their pages; the server re-checks every action
     ...(sp?.["gate.operate"] || sp?.["attendance.approve"] || sp?.["attendance.follow"] || sp?.["attendance.view"] || sp?.["attendance.record"] ? ["attendance"] : []), ...(sp?.["gate.operate"] ? ["station"] : []), ...(!owner && (sp?.["notices.view"] || sp?.["notices.send"]) ? ["hub_notices"] : []), ...(owner || sp?.["org_docs.view"] ? ["org_docs"] : []), ...(owner || sp?.["school_map.view"] ? ["school_map"] : []), ...(sp?.["health.view"] || sp?.["health.record"] || sp?.["health.manage"] ? ["health"] : []), ...(owner || sp?.["people.view"] ? ["tags"] : []), ...(owner || ["view", "replies", "autoreply", "media"].some((a) => sp?.[`chat_settings.${a}`]) ? ["chat_settings"] : []), ...(sp?.["groups.create"] ? ["comm_manage"] : []), ...(evGranted && active.role !== "guardian" ? ["evaluation"] : []), ...(hrGranted ? ["hr", "hr_training"] : []), ...(myHr.data && !(myHr.data as { pending?: boolean }).pending ? ["my_hr"] : []), ...(hasEvents(evt.data) ? ["events"] : []), ...(!owner && sp?.["student_finance.view"] ? ["finance"] : [])] as NavKey[];
   // base-role tools the owner stopped for this person (perm_my_school bt_*; the server blocks them too)
+  if (owner || (pcRole && hasAdmissions(ad.data))) baseNav.push("family_requests");
+  if (owner || sp?.["student_finance.view"] || sp?.["student_finance.transport"]) baseNav.push("transport");
   if (peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"]) baseNav.push("students", "guardians");
   const delegatedPages = workspacePages(sp);
   baseNav.push(...delegatedPages);
@@ -269,7 +271,7 @@ function Shell() {
   }
   const opsOnly = ops.opsOnly;
   if (ops.central) baseNav.push("hr");
-  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "profile", "support", "notifications", "communication", "procurement", "maintenance", "properties", "bus_fleet", "bus_maintenance", "admissions", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
+  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "profile", "support", "notifications", "communication", "procurement", "maintenance", "properties", "bus_fleet", "bus_maintenance", "admissions", "family_requests", "transport", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
   if (ops.asst && !sp?.["school_schedule.view"] && !delegatedPages.includes("schedule")) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "schedule"));
   if (ops.asst && !(sp?.["attendance.view"] || sp?.["attendance.record"])) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "attendance"));
   if (mqSecs.length || mqCaps.data?.owner) baseNav.push("calls");
@@ -297,7 +299,7 @@ function Shell() {
   const navActive = (k: NavKey) => {
     const n = NAV[k];
     if (k === "home") return cleanPath === n.to;
-    if (k === "admissions" && ["/app/students", "/app/guardians", "/app/family-requests"].includes(cleanPath)) return true;
+    if (k === "admissions" && ["/app/students", "/app/guardians"].includes(cleanPath)) return true;
     if (k === "evaluation" && cleanPath === "/app/visits") return true;
     if (k === "attendance" && (cleanPath === "/app/attendance-station" || cleanPath === "/app/attendance-scan")) return true;
     if (k === "attendance" && attSubs.some((x) => x !== "attendance" && (cleanPath === NAV[x].to || cleanPath.startsWith(NAV[x].to + "/")))) return true;
@@ -325,7 +327,7 @@ function Shell() {
           const content = <div className="space-y-0.5">
               {g.keys.map((k) => {
                 const n = NAV[k];
-                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance"].includes(k) ||
+                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance", ...(!familyAppearance ? ["family_requests", "transport"] : [])].includes(k) ||
                   (k === "evaluation" && evStaff) || (k === "support" && inSupport && !platformHelp && (active.role === "platform_admin" || !!sCaps.data)) ||
                   (k === "calls" && (mqSecs.length > 0 || !!mqCaps.data?.owner)) || (k === "classrooms" && path.startsWith("/app/classrooms/section/")) ||
                   (k === "events" && !["guardian", "student"].includes(active.role));
@@ -341,6 +343,8 @@ function Shell() {
                     <SectionBadge n={secCount(k)} label={n.label} />
                   </Link>;
                 const submenu = <>
+                  {k === "family_requests" && !familyAppearance && <div className="space-y-0.5">{([ ["requests", "الطلبات"], ["continuation", "رغبات الاستمرار"] ] as const).map(([tab, label]) => <Link key={tab} to="/app/family-requests" search={{ tab }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
+                  {k === "transport" && !familyAppearance && <Link to="/app/transport" onClick={() => setOpen(false)} className={SUB_CLS}>{tl("طلبات المواصلات")}</Link>}
                   {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
                   {k === "family_finance" && <FamilyFinanceNav current={path.startsWith("/app/family-finance") ? famChild || null : undefined} onPick={() => setOpen(false)} />}

@@ -54,3 +54,15 @@ describe("finance workspaces are main entries", () => {
     expect(navigationGroups(["finance", "procurement"]).some((g) => g.label === "الموارد والخدمات")).toBe(false);
   });
 });
+
+describe("school requests remain independent authorized workspaces", () => {
+  it("keeps parent requests and transport separate from admissions without duplication", () => {
+    const groups = navigationGroups(["admissions", "family_requests", "transport", "bus_fleet"]);
+    expect(groups.find((g) => g.keys.includes("family_requests"))?.keys).toEqual(["family_requests"]);
+    expect(groups.find((g) => g.keys.includes("transport"))?.keys).toEqual(["transport"]);
+    expect(groups.flatMap((g) => g.keys).sort()).toEqual(["admissions", "bus_fleet", "family_requests", "transport"]);
+  });
+  it("never adds transport to an account authorized only for parent requests", () => {
+    expect(navigationGroups(["family_requests"]).flatMap((g) => g.keys)).toEqual(["family_requests"]);
+  });
+});
