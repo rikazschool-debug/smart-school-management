@@ -1,5 +1,9 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-07 — parent-request continuation form removed (test only)
+- Removed the child-continuation form and school responses tab from /app/family-requests for guardians and staff. Ordinary guardian requests, staff processing and the independent transport workspace remain unchanged; existing continuation data and RPC permissions were not deleted or altered.
+- Legacy continuation query links now open the ordinary parent-request page. Component tests prove guardian self-service and staff processing remain while neither continuation component renders; navigation/continuation regression 35/35 and preview build OK. Signed-in browser verification remains **غير متحقق** because this user-managed backend cannot mint a preview session. No database, permission, production or published change.
+
 ## 2026-12-06 — transport address (test only)
 - Added an optional per-semester address to manual placement/edit; the existing guarded subscription RPC stores it and audits the supplied payload. Request confirmation copies the saved address; historical accepted/confirmed requests are resolved for the exact student/school/year/semester without rewriting history. Charges, cancellation and permissions are unchanged.
 - Allocated students and shared selected/full Excel/PDF/print use one address column; authorized student-account subscription details and guardian child account show the same address. Subscription request cards and the guardian request form already display the saved address and remain intact.

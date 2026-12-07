@@ -379,3 +379,4 @@
 - [x] Share the supplied supervision tile design across internal section navigation; keep admissions, transport and parent-request state/actions unchanged.
 - [x] Shared controls and desktop/mobile static component layout checked; regression tests 41/41, preview build OK.
 - [ ] Signed-in internal-page journeys — blocked: no available preview session for the user-managed backend; visual examples do not replace real account journeys.
+- [x] Remove the child-continuation form from school parent requests and the guardian dashboard; ordinary parent requests and transport unchanged. Component/navigation regression 35/35 and preview build OK; signed-in browser verification unavailable on the user-managed backend. Test only, no publish.
