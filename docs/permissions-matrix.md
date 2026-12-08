@@ -1010,3 +1010,4 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ## 2026-12-06 — Transport add-student placement
 - «إضافة طالب» is displayed only in «الطلاب المسكنون»; existing school scope, capability checks and subscription RPC permissions remain unchanged.
+- Release review 2026-12-08: `cr_campaigns`, `cr_responses` and `cr_events` are RPC-only at both the ACL and RLS layers. Migration `20261208052710` removes inherited PUBLIC/anon/authenticated table grants, including TRUNCATE/REFERENCES/TRIGGER. Existing scoped RPC grants and service_role access remain unchanged; no other tables, roles, policies or rows are modified.
