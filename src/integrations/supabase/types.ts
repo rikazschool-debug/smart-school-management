@@ -6525,17 +6525,20 @@ export type Database = {
           amount: number
           claim_id: string
           student_id: string
+          version: number
         }
         ComputedFields: never
         Insert: {
           amount: number
           claim_id: string
           student_id: string
+          version?: number
         }
         Update: {
           amount?: number
           claim_id?: string
           student_id?: string
+          version?: number
         }
         Relationships: [
           {
@@ -36974,10 +36977,6 @@ export type Database = {
         Returns: Json
       }
       bank_claim_finish: {
-        Args: { _draft: string; _paths: Json }
-        Returns: Json
-      }
-      bank_claim_finish_debug: {
         Args: { _draft: string; _paths: Json }
         Returns: Json
       }

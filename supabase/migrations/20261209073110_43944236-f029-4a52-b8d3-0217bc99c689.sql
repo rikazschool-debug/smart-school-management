@@ -1,0 +1,1 @@
+alter function public.bank_claim_begin_debug(jsonb,jsonb) security invoker;

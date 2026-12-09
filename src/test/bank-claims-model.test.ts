@@ -7,6 +7,7 @@ const payload = (): ClaimPayload => ({
 });
 describe("phase 05 proposed transfer allocation", () => {
   it("keeps exact halalas without floating point", () => expect(claimDecimal(claimMinor("10000.01"))).toBe("10000.01"));
+  it("accepts numeric PostgREST values at the UI boundary", () => expect(claimDecimal(claimMinor(125.75))).toBe("125.75"));
   it("accepts one transfer for several children", () => expect(allocationSummary("10000.00", payload().allocations).students).toBe(3));
   it("rejects exceeding the transfer by one halala", () => expect(() => allocationSummary("10000.00", [{ student_id: "s", kind: "tuition", amount: "10000.01" }])).toThrow("يتجاوز"));
   it("rejects more than two decimal places", () => expect(() => claimMinor("1.001")).toThrow());

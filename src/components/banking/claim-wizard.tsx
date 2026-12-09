@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, Check, FileUp, Send, X } from "lucide-react";
@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, LoadingState } from "@/components/states";
 import { completeBankTransferClaim, submitBankTransferClaim } from "@/lib/banking/claims.functions";
-import { ALLOCATION_KINDS, allocationSummary, claimDecimal, validateClaimPayload, type ClaimAllocation, type ClaimPayload } from "@/lib/banking/claims-model";
+import { ALLOCATION_KINDS, allocationSummary, claimDecimal, claimMinor, validateClaimPayload, type ClaimAllocation, type ClaimPayload } from "@/lib/banking/claims-model";
 import { money } from "@/components/student-finance/sf-i18n";
 
 export interface FamilyAccount {
@@ -39,6 +39,7 @@ export interface ClaimCompletion {
 }
 export function ClaimWizard({ accounts, initialAccount, completion, onClose, onDone }: { accounts: FamilyAccount[]; initialAccount?: string | undefined; completion?: ClaimCompletion; onClose: () => void; onDone: () => void }) {
   const submit = useServerFn(submitBankTransferClaim), complete = useServerFn(completeBankTransferClaim);
+  const sending = useRef(false);
   const [step, setStep] = useState(1), [account, setAccount] = useState(initialAccount ?? completion?.account_id ?? ""), [requestKey] = useState(crypto.randomUUID());
   const [amount, setAmount] = useState(completion?.amount ?? ""), [date, setDate] = useState(completion?.transfer_date ?? ""), [time, setTime] = useState(completion?.transfer_time ?? "");
   const [senderBank, setSenderBank] = useState(completion?.sender_bank ?? ""), [payer, setPayer] = useState(completion?.payer_name ?? ""), [ref, setRef] = useState(completion?.claimed_ref ?? "");
@@ -73,11 +74,12 @@ export function ClaimWizard({ accounts, initialAccount, completion, onClose, onD
   }
   function next() { const message = validate(step); if (message) { setError(message); return; } setError(""); setStep(s => Math.min(5, s + 1)); }
   async function send() {
+    if (sending.current) return;
     const base = payloadFrom(account, requestKey, lines, remainderStudent || undefined);
     const payload: ClaimPayload & { claim_id?: string; base_revision?: number } = { ...base, amount, transfer_date: date, ...(time ? { transfer_time: time } : {}), ...(senderBank.trim() ? { sender_bank: senderBank.trim() } : {}), ...(payer.trim() ? { payer_name: payer.trim() } : {}), ...(ref.trim() ? { claimed_ref: ref.trim() } : {}), ...(payerAccount.trim() ? { payer_account: payerAccount.trim() } : {}), ...(note.trim() ? { guardian_note: note.trim() } : {}), remainder_kind: remainder, ...(remainderStudent ? { remainder_student_id: remainderStudent } : {}), ...(completion ? { claim_id: completion.id, base_revision: completion.revision } : {}) };
     try { validateClaimPayload(payload, today); } catch (e) { setError((e as Error).message); setStep(2); return; }
-    setBusy(true); setError("");
-    try { const form = new FormData(); form.set("payload", JSON.stringify(payload)); files.forEach(f => form.append("files", f)); const fn = completion ? complete : submit; const value = await fn({ data: form }) as { claim_no?: string }; setResult(value); setStep(6); onDone(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+    sending.current = true; setBusy(true); setError("");
+    try { const form = new FormData(); form.set("payload", JSON.stringify(payload)); files.forEach(f => form.append("files", f)); const fn = completion ? complete : submit; const value = await fn({ data: form }) as { claim_no?: string }; setResult(value); setStep(6); onDone(); } catch (e) { setError((e as Error).message); } finally { sending.current = false; setBusy(false); }
   }
   const steps = ["المدرسة والحساب", "بيانات الحوالة", "الأبناء والتوزيع", "إثبات التحويل", "المراجعة", "النتيجة"];
   return <Dialog open onOpenChange={open => !open && !busy && onClose()}><DialogContent dir="rtl" className="max-h-[94vh] max-w-5xl overflow-y-auto"><DialogHeader><DialogTitle>{completion ? "استكمال بيانات إثبات الحوالة" : "إرسال إثبات حوالة بنكية"}</DialogTitle></DialogHeader>
@@ -96,5 +98,5 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Fact({ k, v, ltr = false }: { k: string; v?: string | null | undefined; ltr?: boolean }) { return <div><dt className="text-xs text-muted-foreground">{k}</dt><dd className="break-words" dir={ltr ? "ltr" : undefined}>{v || "—"}</dd></div>; }
 function fileWithUrl(file: File) { return { file, url: URL.createObjectURL(file) }; }
 function AttachmentPreview({ file }: { file: { file: File; url: string } }) { const isPdf = file.file.type === "application/pdf"; return <div className="space-y-2 rounded-lg border p-3"><FileUp className="size-5" />{isPdf ? <a className="text-sm text-primary underline" href={file.url} target="_blank" rel="noreferrer">معاينة PDF</a> : <img src={file.url} alt={`معاينة ${file.file.name}`} className="h-32 w-full rounded-md object-contain" />}<p className="break-words text-xs">{file.file.name}</p><p className="text-xs text-muted-foreground">{Math.ceil(file.file.size / 1024)} KB</p></div>; }
-function claimMinorForSuggest(value: string): bigint { const [w, f = ""] = value.split("."); if (!w || !/^\d+$/.test(w) || !/^\d{0,2}$/.test(f)) throw new Error("amount"); return BigInt(w) * 100n + BigInt(f.padEnd(2, "0")); }
+function claimMinorForSuggest(value: string | number): bigint { return claimMinor(String(value)); }
 function decimalForSuggest(value: bigint) { return `${value / 100n}.${String(value % 100n).padStart(2, "0")}`; }

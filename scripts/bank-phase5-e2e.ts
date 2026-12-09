@@ -79,25 +79,31 @@ try {
   const hash1 = await digest(png), file1 = { name: "proof.png", size: png.length, sha256: hash1, mime: "image/png" };
   const base = (key: string, amount = "1000.00", ref = "REF-001", allocations = [{ student_id: st1, kind: "tuition", amount: "600.00" }, { student_id: st2, kind: "transport", amount: "300.00" }]) => ({ account_id: account, request_key: key, amount, transfer_date: today, transfer_time: "10:30", sender_bank: "بنك اصطناعي", payer_name: "محول اصطناعي", payer_account: "123456789012", claimed_ref: ref, guardian_note: "إثبات اختباري", remainder_kind: "unassigned", allocations });
   const key1 = crypto.randomUUID();
-  const begin1 = must(await guardian.c.rpc("bank_claim_begin", { _p: base(key1), _files: [file1] }), "begin1") as any;
+  const guardianDevice2 = client(); must(await guardianDevice2.auth.signInWithPassword({ email: users.guardian.email, password: pw }), "second guardian device");
+  const beginAttempts = await Promise.all([guardian.c, guardianDevice2, guardian.c, guardianDevice2, guardian.c, guardianDevice2].map(c => c.rpc("bank_claim_begin", { _p: base(key1), _files: [file1] })));
+  const firstBegin = beginAttempts[0]; if (!firstBegin || firstBegin.error) throw new Error(`begin1: ${firstBegin?.error?.message ?? "missing response"}`);
+  const begin1 = firstBegin.data as any;
   const draftRaw = must(await admin.from("bank_claim_drafts").select("payload").eq("id", begin1.draft_id).single(), "draft")!.payload as any;
   check("09 draft stores payer account encrypted, never raw", !JSON.stringify(draftRaw).includes("123456789012") && !!draftRaw.payer_account_enc && draftRaw.payer_account_masked === "****9012", draftRaw);
   const path1 = `${org}/${S}/${begin1.draft_id}/${crypto.randomUUID()}.png`;
   must(await admin.storage.from("bank-claim-proofs").upload(path1, png, { contentType: "image/png" }), "upload1");
-  const finish1 = must(await guardian.c.rpc("bank_claim_finish_debug", { _draft: begin1.draft_id, _paths: [{ ...file1, path: path1 }] }), "finish1") as any; claim1 = finish1.id;
+  const finishAttempts = await Promise.all([guardian.c, guardianDevice2, guardian.c, guardianDevice2, guardian.c, guardianDevice2].map(c => c.rpc("bank_claim_finish", { _draft: begin1.draft_id, _paths: [{ ...file1, path: path1 }] })));
+  const firstFinish = finishAttempts[0]; if (!firstFinish || firstFinish.error) throw new Error(`finish1: ${firstFinish?.error?.message ?? "missing response"}`);
+  const finish1 = firstFinish.data as any; claim1 = finish1.id;
   check("10 valid submission receives readable BC number and submitted status", /^BC-\d{4}-\d{8}$/.test(finish1.claim_no) && finish1.status === "submitted", finish1);
   const stored1 = must(await admin.from("bank_transfer_claims").select("amount,claimed_ref,payer_account_masked,status").eq("id", claim1).single(), "claim1") as any;
   check("11 amount, reference and masked payer are stored without changing status", Number(stored1.amount) === 1000 && stored1.claimed_ref === "REF-001" && stored1.payer_account_masked === "****9012" && stored1.status === "submitted", stored1);
   const repeatBegin = must(await guardian.c.rpc("bank_claim_begin", { _p: base(key1), _files: [file1] }), "repeat begin") as any;
   const repeatFinish = must(await guardian.c.rpc("bank_claim_finish", { _draft: begin1.draft_id, _paths: [{ ...file1, path: path1 }] }), "repeat finish") as any;
-  check("12 retrying begin and finish is idempotent", repeatBegin.complete && repeatBegin.claim.id === claim1 && repeatFinish.id === claim1);
+  check("12 concurrent devices and retries share one idempotent result", repeatBegin.complete && repeatBegin.claim.id === claim1 && repeatFinish.id === claim1 && beginAttempts.every(r => !r.error && r.data?.draft_id === begin1.draft_id) && finishAttempts.every(r => !r.error && r.data?.id === claim1), { begins: beginAttempts.map(r => r.error ?? r.data), finishes: finishAttempts.map(r => r.error ?? r.data) });
   check("13 idempotent retries create exactly one claim", (await admin.from("bank_transfer_claims").select("id", { count: "exact", head: true }).eq("org_id", org)).count === 1);
   check("14 request key cannot be reused with different content", !!err(await guardian.c.rpc("bank_claim_begin", { _p: base(key1, "999.00"), _files: [file1] })));
   check("15 attachment path and metadata token are bound to the draft", !!err(await guardian.c.rpc("bank_claim_finish", { _draft: crypto.randomUUID(), _paths: [{ ...file1, path: path1 }] })));
   const alloc1 = (await admin.from("bank_transfer_claim_allocations").select("*").eq("claim_id", claim1)).data ?? [];
   const att1 = (await admin.from("bank_transfer_claim_attachments").select("*").eq("claim_id", claim1)).data ?? [];
   check("16 proposed allocations and versioned attachment are saved", alloc1.length === 2 && att1.length === 1 && att1[0].version === 1);
-  check("17 original financial tables receive no actual allocation", (await admin.from("sf_allocations").select("id", { count: "exact", head: true }).in("obligation_id", [crypto.randomUUID()])).count === 0);
+  const noActualAllocation = await admin.from("sf_allocations").select("collection_id", { count: "exact", head: true }).in("obligation_id", [crypto.randomUUID()]);
+  check("17 original financial tables receive no actual allocation", !noActualAllocation.error && noActualAllocation.count === 0, noActualAllocation);
   const badPayloads: [string, any, any][] = [
     ["18 cross-school child is refused", base(crypto.randomUUID(), "100.00", "X", [{ student_id: st3, kind: "tuition", amount: "100.00" }]), [file1]],
     ["19 unlinked child is refused", base(crypto.randomUUID(), "100.00", "X", [{ student_id: unlinked, kind: "tuition", amount: "100.00" }]), [file1]],
@@ -151,8 +157,9 @@ try {
   check("41 approve, match and financial allocation actions are refused", !!err(await accountant.c.rpc("bank_claim_action", { _school: S, _id: claim1, _action: "approve", _revision: rejected.claim.revision })) && !!err(await admin.from("bank_transfer_claims").update({ status: "approved" }).eq("id", claim1)));
   const keyCancel = crypto.randomUUID(), beginCancel = must(await guardian.c.rpc("bank_claim_begin", { _p: base(keyCancel, "200.00", "CANCEL-1", [{ student_id: st1, kind: "tuition", amount: "200.00" }]), _files: [file1] }), "begin cancel") as any;
   const pathCancel = `${org}/${S}/${beginCancel.draft_id}/${crypto.randomUUID()}.png`; must(await admin.storage.from("bank-claim-proofs").upload(pathCancel, png, { contentType: "image/png" }), "upload cancel");
-  const cancelledId = (must(await guardian.c.rpc("bank_claim_finish", { _draft: beginCancel.draft_id, _paths: [{ ...file1, path: pathCancel }] }), "finish cancel") as any).id;
-  check("42 guardian cancels a submitted claim with the current revision", !(await guardian.c.rpc("bank_family_claim_cancel", { _id: cancelledId, _revision: 1 })).error && (await admin.from("bank_transfer_claims").select("status").eq("id", cancelledId).single()).data?.status === "cancelled");
+  const cancelledFinish = must(await guardian.c.rpc("bank_claim_finish", { _draft: beginCancel.draft_id, _paths: [{ ...file1, path: pathCancel }] }), "finish cancel") as any;
+  const cancelledId = cancelledFinish.id;
+  check("42 guardian cancels a submitted claim with the current revision", !(await guardian.c.rpc("bank_family_claim_cancel", { _id: cancelledId, _revision: cancelledFinish.revision })).error && (await admin.from("bank_transfer_claims").select("status").eq("id", cancelledId).single()).data?.status === "cancelled");
   const resubmit = must(await guardian.c.rpc("bank_claim_begin", { _p: base(crypto.randomUUID(), "200.00", "CANCEL-1", [{ student_id: st1, kind: "tuition", amount: "200.00" }]), _files: [file1] }), "resubmit draft") as any;
   check("43 rejected or cancelled transfer can be resubmitted with a new key", !!resubmit.draft_id && resubmit.draft_id !== beginCancel.draft_id);
   const simPayload = { source: "mock", file_sha256: await digest(new TextEncoder().encode("sim" + stamp)), scenarios: ["single"], rows: [{ row_no: 1, bank_txn_id: `SIM-${stamp}`, bank_ref: `SIM-${stamp}`, amount: "100.00", direction: "in", currency: "SAR", occurred_at: today, raw: { synthetic: true } }] };
@@ -170,7 +177,13 @@ try {
   check("49 financial fingerprints remain unchanged: no payment, receipt, obligation or credit movement", JSON.stringify(before) === JSON.stringify(after), { before, after });
   const actual = await admin.from("bank_accounts").select("school_id,beneficiary_name,iban,visible_to_guardian,connection_status,is_synthetic").eq("org_id", "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074");
   const expected = ["SA7280000365608011077772", "SA8110000001400005331307", "SA1510000001400003450210", "SA1210000017900000149402"];
-  check("50 four approved accounts exist once, visible, pending connection and non-synthetic", expected.every(x => actual.data?.filter(a => a.iban === x).length === 1) && actual.data?.every(a => a.visible_to_guardian && a.connection_status === "not_connected" && !a.is_synthetic) === true, actual.data);
+  const approvedAccounts = expected.every(x => actual.data?.filter(a => a.iban === x).length === 1) && actual.data?.every(a => a.visible_to_guardian && a.connection_status === "not_connected" && !a.is_synthetic) === true;
+  await admin.from("organizations").update({ is_active: false }).eq("id", org);
+  const retiredOverview = await owner.c.rpc("bank_overview", { _org: org, _f: {} });
+  const retiredFamily = await guardian.c.rpc("bank_family_accounts");
+  const retiredSimulator = await admin.rpc("_bank_simulator_run", { _account: mockAccount, _p: simPayload, _actor: owner.id });
+  await admin.from("organizations").update({ is_active: true }).eq("id", org);
+  check("50 approved accounts are exact and retired organizations vanish from operational access", approvedAccounts && !!retiredOverview.error && !retiredFamily.error && retiredFamily.data?.length === 0 && !!retiredSimulator.error, { actual, retiredOverview: retiredOverview.error, retiredFamily, retiredSimulator: retiredSimulator.error });
   if (process.argv[2] === "--keep") {
     mkdirSync("/tmp/browser/bank-phase5", { recursive: true });
     writeFileSync(F, JSON.stringify({ org, schools: [S, S2], users, pw, accounts: { account, account2, mockAccount }, students: { st1, st2, st3, stX }, claims: { claim1, claim2, claimOther }, stamp }));

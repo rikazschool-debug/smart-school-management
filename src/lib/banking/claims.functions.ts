@@ -54,9 +54,9 @@ async function saveWithContext(form: FormData, supabase: unknown) {
   const paths: string[] = [];
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
-    for (const file of prepared) {
-      const path = `${draft.org_id}/${draft.school_id}/${draft.draft_id}/${crypto.randomUUID()}.${file.extension}`;
-      const uploaded = await supabaseAdmin.storage.from("bank-claim-proofs").upload(path, file.file, { contentType: file.mime, upsert: false });
+    for (const [index, file] of prepared.entries()) {
+      const path = `${draft.org_id}/${draft.school_id}/${draft.draft_id}/${String(index + 1).padStart(2, "0")}-${file.sha256}.${file.extension}`;
+      const uploaded = await supabaseAdmin.storage.from("bank-claim-proofs").upload(path, file.file, { contentType: file.mime, upsert: true });
       if (uploaded.error) throw new Error(uploaded.error.message);
       paths.push(path);
     }

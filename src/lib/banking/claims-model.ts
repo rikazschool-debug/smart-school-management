@@ -35,9 +35,10 @@ export interface ClaimPayload {
   remainder_student_id?: string | undefined;
   allocations: ClaimAllocation[];
 }
-export function claimMinor(value: string): bigint {
-  if (!/^\d+(\.\d{1,2})?$/.test(value)) throw new Error("أدخل المبلغ بالريال حتى منزلتين عشريتين");
-  const [whole, fraction = ""] = value.split(".");
+export function claimMinor(value: string | number): bigint {
+  const text = String(value);
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) throw new Error("أدخل المبلغ بالريال حتى منزلتين عشريتين");
+  const [whole, fraction = ""] = text.split(".");
   return BigInt(whole!) * 100n + BigInt(fraction.padEnd(2, "0"));
 }
 export function claimDecimal(value: bigint): string {
