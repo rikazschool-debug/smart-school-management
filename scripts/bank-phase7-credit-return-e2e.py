@@ -109,7 +109,7 @@ def partial_returns():
         before = f.counts()
         result = json.loads(f.run(sql, user=f.ACCOUNTANT))
         operations.append((result, sql))
-        record([97, 104], f'Partial return {amount} preserves net collection and reopens the same obligation', [amount, 1000 - sum((400, 200, 400)[:index]), sum((400, 200, 400)[:index])],
+        record([97, 104], f'Partial return {amount} preserves net collection and reopens the same obligation', [amount, sum((400, 200, 400)[:index]), sum((400, 200, 400)[:index])],
                [result['amount'], balance(obligation)['remaining'], result['returned_total']])
         record([96, 97], 'Partial return never rewrites the original receipt or creates another one', [receipt, before['receipts']], [f.run(f"SELECT to_jsonb(r) FROM sf_receipts r WHERE collection_id='{collection}';"), f.counts()['receipts']])
     record([97], 'Three returns of 400, 200 and 400 fully consume the original 1,000', ['reversed', 0, 1000],
