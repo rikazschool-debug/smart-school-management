@@ -1,3 +1,10 @@
+## Dec 9 — banking phase 06 closure (test only)
+- [x] Move central bank administration under owner-only integrations with breadcrumb/back and desktop/mobile evidence; retain school reconciliation route (browser 14/14).
+- [x] Close six unverified acceptance items and the partial reference/completion/simulator/reversal/notes/notification/audit items (closure 20/20 prepared; previous-payment/manual-cycle rollback assertions all passed).
+- [ ] Finish measured 1,000×1,000 resumable-batch performance run and clean its registered fixture.
+- [ ] Re-run phase-06 browser + Excel content and all affected regression suites after the last SQL/UI edits.
+- [ ] Update the 100-row acceptance matrix, final/security reports, backup/cleanup evidence and commit; stop before phase 07.
+
 ## Dec 9 — banking phase 06: matching engine (test only)
 - [x] Fresh backup 526 tables/34,295 rows, isolated restore VERIFIED (976 FKs) → /mnt/documents/rikaz2027-backup-20261209-phase06
 - [x] Ajyal legacy Rajhi: full IBAN equals Dahia girls approved account → hidden from guardians (bank_iban_conflicts, audited, owner notified); same-IBAN-two-schools guard

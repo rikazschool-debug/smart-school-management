@@ -35,7 +35,16 @@ export function MatchingCenter({ schoolId }: { schoolId: string }) {
   const list = useQuery({ queryKey: ["bank-match", schoolId, "list", f], queryFn: () => rpc<{ total: number; rows: J[] }>("bank_match_list", { _school: schoolId, _f: f }) });
   const refresh = () => void qc.invalidateQueries({ queryKey: ["bank-match", schoolId] });
   async function run(scope: Record<string, string> = {}) {
-    setRunning(true); try { const r = await rpc<J>("bank_match_run", { _school: schoolId, _scope: scope }); toast.success(`فُحصت ${r.txns} حركة و${r.claims} طلبًا: ${r.new_suggestions} اقتراح جديد، ${r.strong} قوي، ${r.conflicts} تعارض، ${r.unmatched} غير مطابقة (${r.duration_ms} مللي ثانية)`); refresh(); } catch (e) { toast.error(errText(e)); } finally { setRunning(false); }
+    setRunning(true); try {
+      let cursor = "", total = { txns: 0, claims: 0, new_suggestions: 0, strong: 0, conflicts: 0, unmatched: 0, duration_ms: 0 }, batches = 0;
+      do {
+        const r = await rpc<J>("bank_match_run", { _school: schoolId, _scope: { ...scope, batch_size: 10, ...(cursor ? { after_txn: cursor } : {}) } });
+        for (const k of ["txns", "new_suggestions", "strong", "conflicts", "unmatched", "duration_ms"] as const) total[k] += Number(r[k] ?? 0);
+        total.claims = Number(r.claims ?? 0); cursor = r.has_more ? r.next_txn : ""; batches++;
+        if (batches > 1000) throw new Error("تعذر إكمال دفعات المطابقة؛ أعد التشغيل للاستئناف");
+      } while (cursor);
+      toast.success(`فُحصت ${total.txns} حركة و${total.claims} طلبًا على ${batches} دفعة: ${total.new_suggestions} اقتراح جديد، ${total.strong} قوي، ${total.conflicts} تعارض، ${total.unmatched} غير مطابقة (${total.duration_ms} مللي ثانية)`); refresh();
+    } catch (e) { toast.error(errText(e)); } finally { setRunning(false); }
   }
   async function exportRows() {
     const all = await rpc<{ rows: J[] }>("bank_match_list", { _school: schoolId, _f: { ...f, limit: 200, offset: 0 } }); const xlsx = await import("xlsx");
@@ -108,7 +117,7 @@ function MatchReview({ id, onClose, onDone }: { id: string | null; onClose: () =
       <div className="grid gap-3 lg:grid-cols-3">
         <Side title="الحركة البنكية" rows={[["البنك", m.txn.account?.bank], ["الحساب المستفيد", <span dir="ltr">•••• {m.txn.account?.iban_last4}</span>], ["المبلغ", `${money(m.txn.amount)} ${m.txn.currency}`], ["التاريخ والوقت", m.txn.occurred_at ? when(m.txn.occurred_at) : m.txn.date], ["المرجع البنكي", <span dir="ltr">{m.txn.bank_ref ?? "—"}</span>], ["اسم المحول", m.txn.payer_name], ["حساب المحول", <span dir="ltr">{m.txn.payer_masked ?? "—"}</span>], ["الوصف", m.txn.description], ["المصدر", m.txn.source], ["الحالة", label(TXN_MATCH_LABELS, m.txn.match_status)]]} />
         {m.claim ? <Side title="طلب إثبات الحوالة" rows={[["رقم الطلب", m.claim.claim_no], ["ولي الأمر", m.claim.guardian], ["الأبناء", (m.claim.students ?? []).join("، ")], ["مبلغ الحوالة", money(m.claim.amount)], ["المرجع المدخل", <span dir="ltr">{m.claim.claimed_ref ?? "—"}</span>], ["تاريخ التحويل", m.claim.transfer_date], ["اسم المحول المدخل", m.claim.payer_name], ["التوزيع المقترح", (m.allocations ?? []).map((a: J) => `${money(a.amount)}`).join(" + ") || "—"], ["سجل الطلب", `${(m.claim_events ?? []).length} حدث`]]} />
-          : <Side title="سداد يدوي مسجل سابقًا" rows={[["الطالب", m.collection?.student], ["المبلغ", money(m.collection?.amount)], ["تاريخ السداد", m.collection?.paid_at], ["المرجع", m.collection?.ref], ["المسدد", m.collection?.payer], ["الحالة", m.collection?.status]]} />}
+          : <Side title="سداد يدوي مسجل سابقًا" rows={[["الطالب", m.collection?.student], ["المبلغ", money(m.collection?.amount)], ["تاريخ السداد", m.collection?.paid_at], ["المرجع", m.collection?.ref], ["المسدد", m.collection?.payer], ["حالة السداد", m.collection?.status], ["حالة اعتماد الحوالة", m.collection?.review_status === "pending" ? "بانتظار اعتماد المحاسب" : m.collection?.review_status === "approved" ? "معتمد" : m.collection?.review_status === "rejected" ? "مرفوض" : "لا توجد مراجعة حوالة"], ["سند القبض القائم", m.collection?.receipt_number ?? "لا يوجد"]]} />}
         <Panel title={<>نتيجة المقارنة <Badge variant={classVariant(m.classification)}>{m.confidence}/100 — {label(CLASS_LABELS, m.classification)}</Badge></>}>
           <div className="space-y-2 text-sm">
             <p><b>متطابق:</b> {(ev.matched ?? []).map((k: string) => FACTOR_LABELS[k] ?? k).join("، ") || "—"}</p>

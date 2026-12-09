@@ -109,6 +109,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   school_home: { to: "/app/school-home", label: "لوحة المدرسة", icon: LayoutDashboard },
   finance: { to: "/app/finance", label: "حسابات الطلاب", icon: Wallet },
   bank_reconciliation: { to: "/app/bank-reconciliation", label: "المطابقة البنكية", icon: Landmark },
+  integrations: { to: "/app/integrations", label: "التكاملات وواجهات API", icon: Network },
   hr: { to: "/app/hr", label: "الموارد البشرية", icon: IdCard },
   my_hr: { to: "/app/my-employment", label: "ملفي الوظيفي", icon: IdCard },
   permissions: { to: "/app/permissions", label: "الأدوار والصلاحيات", icon: KeyRound },
@@ -266,6 +267,7 @@ function Shell() {
   const delegatedPages = workspacePages(sp);
   baseNav.push(...delegatedPages);
   if (pcRole && au.data?.perms?.["au_view.center"]) baseNav.push("automation");
+  if (owner) baseNav.push("integrations");
   const btOff: [string, NavKey][] = [["bt_schedule.view", "schedule"], ["bt_classroom.view", "classrooms"], ["bt_homework.view", "homework"]];
   for (const [k, n] of btOff) if (sp && sp[k] === false && !(n === "schedule" && delegatedPages.includes("schedule")) && baseNav.includes(n)) {
     for (let i = baseNav.length - 1; i >= 0; i--) if (baseNav[i] === n || (n === "homework" && baseNav[i] === "tests")) baseNav.splice(i, 1);
@@ -302,6 +304,7 @@ function Shell() {
     if (k === "home") return cleanPath === n.to;
     if (k === "admissions" && ["/app/students", "/app/guardians"].includes(cleanPath)) return true;
     if (k === "evaluation" && cleanPath === "/app/visits") return true;
+    if (k === "integrations" && cleanPath === "/app/banking") return true;
     if (k === "attendance" && (cleanPath === "/app/attendance-station" || cleanPath === "/app/attendance-scan")) return true;
     if (k === "attendance" && attSubs.some((x) => x !== "attendance" && (cleanPath === NAV[x].to || cleanPath.startsWith(NAV[x].to + "/")))) return true;
     return cleanPath === n.to || cleanPath.startsWith(n.to + "/");
@@ -340,6 +343,8 @@ function Shell() {
                     to={n.to}
                     {...(n.tab ? { search: { tab: n.tab } } : k === "support" && owner && section && section !== "support" ? { search: { tab: "mine", p: "1" } } : {})}
                     activeOptions={{ exact: k === "home" || k === "admin" || hasSubmenu, includeSearch: k === "communication" || !!n.tab }}
+                    data-status={k === "integrations" && cleanPath === "/app/banking" ? "active" : undefined}
+                    aria-current={k === "integrations" && cleanPath === "/app/banking" ? "page" : undefined}
                     onClick={() => setOpen(false)}
                     className={(k === "family_requests" || k === "transport") && !familyAppearance ? SUB_CLS + " group relative me-6 border-e border-sidebar-border pe-2" : "group relative flex min-h-10 items-center gap-3 rounded-md px-3 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary"}
                   >

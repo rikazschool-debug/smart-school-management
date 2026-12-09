@@ -150,15 +150,7 @@ const CARDS: Card[] = [
       { icon: Plug, get label() { return tr("ws24.page.113"); }, to: "/app/integrations", search: { tab: "logs" } },
       { icon: Plug, get label() { return tr("ws24.page.114"); }, to: "/app/integrations", search: { tab: "webhooks" } },
       { icon: Wallet, get label() { return tr("ws24.page.115"); }, to: "/app/integrations", search: { tab: "inbox" } },
-    ],
-  },
-  {
-    key: "banking", get title() { return "إدارة الربط البنكي"; }, icon: Landmark, to: "/app/banking", get open() { return "فتح إدارة الربط البنكي"; },
-    get desc() { return "البنوك والحسابات البنكية للمدارس وإعدادات الاتصال وسجل التدقيق."; },
-    features: [
-      { icon: Landmark, get label() { return "الحسابات البنكية"; }, to: "/app/banking", search: { tab: "accounts" } },
-      { icon: Plug, get label() { return "إعدادات الاتصال"; }, to: "/app/banking", search: { tab: "connections" } },
-      { icon: ShieldCheck, get label() { return "سجل التدقيق"; }, to: "/app/banking", search: { tab: "audit" } },
+      { icon: Landmark, label: "إدارة الربط البنكي", to: "/app/banking" },
     ],
   },
   {

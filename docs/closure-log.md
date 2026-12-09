@@ -1,5 +1,12 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-09 — Banking phase 06 closure (test only)
+- Moved central bank administration navigation under owner-only «التكاملات وواجهات API», with direct-link breadcrumb/back and desktop/mobile sidebar state; school reconciliation and its URL remain unchanged. Browser navigation journey passed 14/14.
+- Closed multi-child 10,000 = 5,000+3,000+2,000, claim-without-transaction, MOCK auto-trigger, explicit principal grant/revocation, private matching notes, notification dedupe and sealed audit checks in bank-phase6-closure-e2e (20/20 after adding trusted/non-unique reference evidence).
+- Tested three previous payments for one transfer, pending review status, full reversal to special handling and the existing manual bank/cash/approval/rejection cycle in one rolled-back SQL transaction; every assertion passed and no finance rows persisted. Fixed full reversal from previous_payment to special handling.
+- Added resumable bank_match_run batches, deterministic next_txn pagination and supporting indexes; the UI runs batches sequentially and reports total time/batches. Final 1,000×1,000 measurements and remaining regression results are recorded in the delivered phase-06 report.
+- Financial SHA-256 fingerprints remained unchanged; no production, publication, real bank/Wafeq connection, collection, receipt or student-balance change.
+
 ## 2026-12-09 — Banking phase 05: guardian transfer-proof claims (test only)
 - Fresh public-data backup before migration: 520 tables, 28,700 rows, 965 foreign keys; isolated restore matched. Auth users, Storage binaries, Vault keys and database logic remain outside full public-data restore verification; Auth/Storage inventories and checksums recorded separately.
 - Added structured guardian school accounts and legacy fallback, six-step claim submission with private PNG/JPG/WebP/PDF evidence, proposed child allocations, tracking/detail/completion/cancellation, and explicitly granted staff review. No payment, receipt, actual allocation, approval, matching, accounting entry or student-balance change exists.

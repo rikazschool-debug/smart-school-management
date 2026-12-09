@@ -1,5 +1,5 @@
-import { useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, Plug, KeyRound, Boxes, ScrollText, Webhook, Inbox, Compass, BookOpen, type LucideIcon } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { LayoutDashboard, Plug, KeyRound, Boxes, ScrollText, Webhook, Inbox, Compass, BookOpen, Landmark, ArrowLeft, type LucideIcon } from "lucide-react";
 import { KeysTab } from "./keys";
 import { ResourcesTab } from "./resources";
 import { DocsTab, ExplorerTab, InboxTab, LogsTab, OverviewTab, WebhooksTab } from "./panels";
@@ -21,7 +21,14 @@ export function IntegrationsPage({ orgId, tab, svc }: { orgId: string; tab: IntT
       <PageSections label="أقسام التكاملات وواجهات API" value={tab}
         items={INT_TABS.map((t) => ({ value: t.k, label: t.l, icon: t.i }))}
         onValueChange={(next) => void navigate({ to: "/app/integrations", search: { tab: next } })} />
-      {tab === "overview" && <OverviewTab orgId={orgId} />}
+      {tab === "overview" && <>
+        <Link to="/app/banking" data-testid="integrations-banking-entry" className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"><Landmark className="size-5" /></span>
+          <span className="min-w-0 flex-1"><span className="block font-display font-bold">إدارة الربط البنكي</span><span className="mt-1 block text-xs text-muted-foreground">البنوك والحسابات وإعدادات الاتصال وسجلا المزامنة والتدقيق، ضمن صلاحيات الإدارة المركزية الحالية.</span></span>
+          <ArrowLeft className="size-4 shrink-0 text-primary" />
+        </Link>
+        <OverviewTab orgId={orgId} />
+      </>}
       {tab === "services" && <ServicesTab orgId={orgId} svc={svc} />}
       {tab === "keys" && <KeysTab orgId={orgId} />}
       {tab === "resources" && <ResourcesTab orgId={orgId} />}
