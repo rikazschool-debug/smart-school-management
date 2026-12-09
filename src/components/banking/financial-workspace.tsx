@@ -31,6 +31,7 @@ export function useFinancialCapabilities(schoolId: string) {
 }
 const money = (v: unknown) => v == null ? "—" : Number(v).toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const states: Record<string, string> = { pending: "بانتظار الاعتماد", approved: "معتمد", partial: "معتمد جزئيًا", rejected: "مرفوض", review: "إعادة مراجعة", needs_info: "استكمال معلومات", suspended: "موقوف", reversed: "معكوس" };
+const settlementKinds: Record<string, string> = { posted: "مطابق ومحصل", difference: "فرق مبلغ", unmatched: "حركة دون سداد", manual_unlinked: "سداد دون حركة", unallocated: "مبلغ غير موزع", possible_duplicate: "تكرار محتمل", reversal_pending: "ارتجاع غير معالج", reversed: "معكوس ومعالج", bank_fee: "رسوم بنكية", not_student: "غير متعلق بالطلاب", outgoing: "حركة صادرة" };
 const errorMessage = (error: unknown) => (error as Error).message.includes("changed") ? "تغيرت البيانات؛ أعد تحميل المستحقات" : (error as Error).message.includes("permission") ? "لا تملك الصلاحية الحالية لهذا الإجراء" : (error as Error).message;
 
 async function spreadsheet(name: string, headers: string[], rows: unknown[][]) {
@@ -68,19 +69,78 @@ function ApprovalDetail({ id, onClose, onDone }: { id: string; onClose: () => vo
   return <Dialog open onOpenChange={open => !open && onClose()}><DialogContent dir="rtl" className="max-h-[90vh] max-w-4xl overflow-y-auto"><DialogHeader><DialogTitle>مراجعة الاعتماد المالي</DialogTitle></DialogHeader>
     {detail.isPending ? <LoadingState /> : detail.error ? <ErrorState message={errorMessage(detail.error)} /> : d && <div className="space-y-4"><dl className="grid grid-cols-2 gap-3 text-sm"><div><dt className="text-muted-foreground">المرجع</dt><dd>{d["transaction"]["bank_ref"]}</dd></div><div><dt className="text-muted-foreground">المبلغ المطابق</dt><dd>{money(d["match"]["matched_amount"])} ر.س</dd></div></dl>
       {(d["students"] ?? []).map((s: J) => <section key={s["id"]} className="space-y-2 border-t pt-3"><h3 className="font-semibold">{s["name"]}</h3>{(s["obligations"] ?? []).map((b: J) => <div key={b["id"]} className="grid grid-cols-[minmax(0,1fr)_8rem] items-end gap-3"><div className="text-sm">{b["kind"] === "transport" ? "النقل" : "الرسوم الدراسية"} — الفصل {b["term"]}<p className="text-muted-foreground">المتبقي: {money(b["balance"]?.remaining)} ر.س</p></div><Input aria-label={`تخصيص ${s["name"]} ${b["kind"]}`} dir="ltr" type="number" min="0" step="0.01" value={amounts[b["id"]] ?? ""} onChange={e => setAmounts(v => ({ ...v, [b["id"]]: e.target.value }))} /></div>)}</section>)}
+      <CreditControls d={d} onDone={() => { onDone(); void detail.refetch(); }} />
+      <ReturnControls d={d} onDone={() => { onDone(); void detail.refetch(); }} />
       <div className="flex flex-wrap gap-2 border-t pt-3"><Button disabled={busy || !d["can_approve"]} onClick={() => void approve()}><ShieldCheck className="size-4" />اعتماد وإصدار السندات</Button><Button variant="outline" disabled={busy} onClick={() => void decide("rejected")}>رفض</Button><Button variant="outline" disabled={busy} onClick={() => void decide("review")}>إعادة للمراجعة</Button></div></div>}
   </DialogContent></Dialog>;
 }
 
+function CreditControls({ d, onDone }: { d: J; onDone: () => void }) {
+  const group = d["groups"]?.[0];
+  const [studentId, setStudentId] = useState(""); const [amount, setAmount] = useState(""); const [target, setTarget] = useState(""); const [useAmount, setUseAmount] = useState("");
+  const [busy, setBusy] = useState(false); const [creditKey, setCreditKey] = useState(() => crypto.randomUUID()); const [useKey, setUseKey] = useState(() => crypto.randomUUID());
+  const student = (d["students"] ?? []).find((s: J) => s["id"] === studentId) ?? d["students"]?.[0];
+  const holding = student?.["obligations"]?.find((b: J) => b["kind"] === "credit" && Number(b["balance"]?.credit) > 0);
+  const targets = (student?.["obligations"] ?? []).filter((b: J) => b["kind"] !== "credit" && Number(b["balance"]?.remaining) > 0);
+  if (!group || !d["can_approve"]) return null;
+  async function createCredit() {
+    const sid = student?.["id"] ?? studentId;
+    if (!sid || Number(amount) <= 0 || !(await ask("اعتماد المبلغ المتبقي رصيدًا دائنًا ممولًا من الحوالة؟"))) return;
+    setBusy(true);
+    try {
+      await financialRpc("bank_finance_credit", { _group: group["id"], _key: creditKey, _p: { student_id: sid, claim_id: d["match"]["claim_id"], amount: Number(amount), reason: "اعتماد فائض الحوالة كرصيد دائن" } });
+      toast.success("أُنشئ الرصيد الدائن وسنده دون تحصيل مكرر"); setAmount(""); setCreditKey(crypto.randomUUID()); onDone();
+    } catch (error) { toast.error(errorMessage(error)); } finally { setBusy(false); }
+  }
+  async function useCredit() {
+    if (!holding || !target || Number(useAmount) <= 0 || !(await ask("استخدام الرصيد الدائن على المستحق المحدد؟"))) return;
+    setBusy(true);
+    try {
+      await financialRpc("bank_credit_use", { _group: group["id"], _key: useKey, _p: { source_obligation_id: holding["id"], target_obligation_id: target, amount: Number(useAmount), reason: "استخدام رصيد دائن على مستحق الطالب" } });
+      toast.success("استُخدم الرصيد دون إنشاء سداد أو سند جديد"); setUseAmount(""); setUseKey(crypto.randomUUID()); onDone();
+    } catch (error) { toast.error(errorMessage(error)); } finally { setBusy(false); }
+  }
+  return <section className="space-y-3 border-t pt-3"><h3 className="font-semibold">الرصيد الدائن</h3>
+    {Number(group["unallocated_amount"]) > 0 && d["match"]["claim_id"] && <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_8rem_auto]"><select aria-label="طالب الرصيد الدائن" className={selectCls()} value={student?.["id"] ?? ""} onChange={e => setStudentId(e.target.value)}><option value="">اختر الطالب</option>{d["students"]?.map((s: J) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select><Input aria-label="مبلغ الرصيد الدائن" type="number" dir="ltr" min="0" step="0.01" max={group["unallocated_amount"]} value={amount} onChange={e => setAmount(e.target.value)} placeholder={String(group["unallocated_amount"])} /><Button variant="outline" disabled={busy || !student} onClick={() => void createCredit()}>اعتماد كرصيد دائن</Button></div>}
+    {holding && <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_8rem_auto]"><select aria-label="مستحق استخدام الرصيد" className={selectCls()} value={target} onChange={e => setTarget(e.target.value)}><option value="">اختر المستحق — المتاح {money(holding["balance"]?.credit)}</option>{targets.map((b: J) => <option key={b["id"]} value={b["id"]}>{b["kind"] === "transport" ? "النقل" : "الرسوم"} — الفصل {b["term"]} — المتبقي {money(b["balance"]?.remaining)}</option>)}</select><Input aria-label="مبلغ استخدام الرصيد" type="number" dir="ltr" min="0" step="0.01" value={useAmount} onChange={e => setUseAmount(e.target.value)} /><Button variant="outline" disabled={busy || !target} onClick={() => void useCredit()}>استخدام الرصيد</Button></div>}
+  </section>;
+}
+
+function ReturnControls({ d, onDone }: { d: J; onDone: () => void }) {
+  const group = d["groups"]?.[0]; const evidence = d["return_evidence"] ?? [];
+  const [evidenceId, setEvidenceId] = useState(""); const [amounts, setAmounts] = useState<Record<string, string>>({}); const [unwinds, setUnwinds] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false); const [key, setKey] = useState(() => crypto.randomUUID());
+  if (!group || !evidence.length || !d["can_reverse"] || !["approved", "partially_cancelled"].includes(group["status"])) return null;
+  const moves = (d["students"] ?? []).flatMap((s: J) => (s["credit_moves"] ?? []).filter((m: J) => m["kind"] === "apply" && Number(m["amount"]) - Number(m["unwound"] ?? 0) > 0));
+  async function submit() {
+    if (!evidenceId) return;
+    const reason = await askText("سبب معالجة الارتجاع البنكي", { required: true }); if (!reason) return;
+    const lines = (group["allocations"] ?? []).filter((a: J) => Number(amounts[a["id"]]) > 0).map((a: J) => ({ obligation_id: a["obligation_id"], amount: Number(amounts[a["id"]]) }));
+    const credit_unwinds = moves.filter((m: J) => Number(unwinds[m["id"]]) > 0).map((m: J) => ({ move_id: m["id"], amount: Number(unwinds[m["id"]]) }));
+    if (!lines.length) { toast.error("أدخل مبلغ الارتجاع على تخصيص أصلي واحد على الأقل"); return; }
+    setBusy(true);
+    try {
+      await financialRpc("bank_finance_return", { _group: group["id"], _key: key, _p: { reason, evidence_ids: [evidenceId], lines, credit_unwinds } });
+      toast.success("عولج الارتجاع وحُفظ السند الأصلي والتسلسل الرقابي"); setAmounts({}); setUnwinds({}); setKey(crypto.randomUUID()); onDone();
+    } catch (error) { toast.error(errorMessage(error)); } finally { setBusy(false); }
+  }
+  return <section className="space-y-3 border-t pt-3"><h3 className="font-semibold">معالجة ارتجاع بنكي</h3><select aria-label="دليل الارتجاع البنكي" className={selectCls()} value={evidenceId} onChange={e => setEvidenceId(e.target.value)}><option value="">اختر حركة الارتجاع المؤكدة</option>{evidence.map((e: J) => <option key={e["id"]} value={e["id"]}>{e["bank_ref"]} — {money(e["amount"])} ر.س</option>)}</select>
+    {group["allocations"]?.map((a: J) => <div key={a["id"]} className="grid grid-cols-[minmax(0,1fr)_8rem] items-center gap-3 text-sm"><span>{a["student"]} — {a["kind"] === "credit" ? "رصيد دائن" : "تخصيص أصلي"} — المتاح للعكس {money(Number(a["amount"]) - Number(a["returned"] ?? 0))}</span><Input aria-label={`ارتجاع تخصيص ${a["student"]}`} type="number" dir="ltr" min="0" step="0.01" value={amounts[a["id"]] ?? ""} onChange={e => setAmounts(v => ({ ...v, [a["id"]]: e.target.value }))} /></div>)}
+    {!!moves.length && <div className="space-y-2 border-s-2 ps-3"><p className="text-sm text-warning">استُخدم جزء من الرصيد؛ حدد صراحة ما يجب فكه عند الحاجة. لن يعالجه النظام تلقائيًا.</p>{moves.map((m: J) => <div key={m["id"]} className="grid grid-cols-[minmax(0,1fr)_8rem] items-center gap-3 text-sm"><span>فك استخدام الرصيد — المتاح {money(Number(m["amount"]) - Number(m["unwound"] ?? 0))}</span><Input aria-label="مبلغ فك استخدام الرصيد" type="number" dir="ltr" min="0" step="0.01" value={unwinds[m["id"]] ?? ""} onChange={e => setUnwinds(v => ({ ...v, [m["id"]]: e.target.value }))} /></div>)}</div>}
+    <Button variant="outline" disabled={busy || !evidenceId} onClick={() => void submit()}>اعتماد معالجة الارتجاع</Button>
+  </section>;
+}
+
 export function OperationTracker({ orgId, schoolId }: { orgId: string; schoolId?: string }) {
   const [q, setQ] = useState(""); const [page, setPage] = useState(0); const [selected, setSelected] = useState<string | null>(null);
-  const query = useQuery({ queryKey: ["bank-operations", orgId, schoolId, q, page], queryFn: () => financialRpc<{ total: number; rows: J[] }>("bank_operation_list", { _org: orgId, _school: schoolId ?? null, _f: { q, limit: 25, offset: page * 25 } }), retry: false });
+  const [filters, setFilters] = useState({ from: "", to: "", min: "", max: "", direction: "", bank: "" });
+  const query = useQuery({ queryKey: ["bank-operations", orgId, schoolId, q, filters, page], queryFn: () => financialRpc<{ total: number; rows: J[] }>("bank_operation_list", { _org: orgId, _school: schoolId ?? null, _f: { q, ...filters, limit: 25, offset: page * 25 } }), retry: false });
   const detail = useQuery({ queryKey: ["bank-operation", selected], enabled: !!selected, queryFn: () => financialRpc<J>("bank_operation_detail", { _txn: selected }) });
   const headers = ["المرجع", "المدرسة", "البنك", "الحركة", "تحصيل الطلاب", "الحالة"];
   const rows = (query.data?.rows ?? []).map(r => [r["bank_ref"], r["school"], r["bank"], r["amount"], r["collected"], r["match_status"]]);
   const d = detail.data;
   if ((query.error as { code?: string } | null)?.code === "PGRST202") return null;
-  return <section className="space-y-4" dir="rtl"><Toolbar actions={<><Button variant="outline" disabled={!rows.length} onClick={() => void spreadsheet("bank-operations", headers, rows)}><Download className="size-4" />Excel</Button><Button variant="outline" disabled={!rows.length} onClick={() => printReport({ title: "سجل العمليات البنكية", filters: [] }, headers, rows)}><Printer className="size-4" />طباعة</Button></>}><Field label="بحث"><Input aria-label="بحث بالمرجع أو سند القبض" value={q} onChange={e => { setQ(e.target.value); setPage(0); }} placeholder="مرجع، طلب إثبات، سند قبض" /></Field></Toolbar>
+  return <section className="space-y-4" dir="rtl"><Toolbar actions={<><Button variant="outline" disabled={!rows.length} onClick={() => void spreadsheet("bank-operations", headers, rows)}><Download className="size-4" />Excel</Button><Button variant="outline" disabled={!rows.length} onClick={() => printReport({ title: "سجل العمليات البنكية", filters: [] }, headers, rows)}><Printer className="size-4" />طباعة</Button></>}><Field label="بحث"><Input aria-label="بحث بالمرجع أو سند القبض" value={q} onChange={e => { setQ(e.target.value); setPage(0); }} placeholder="مرجع، سند، طالب، ولي أمر، محاسب" /></Field><Field label="من تاريخ"><Input aria-label="عمليات من تاريخ" type="date" value={filters.from} onChange={e => { setFilters(v => ({ ...v, from: e.target.value })); setPage(0); }} /></Field><Field label="إلى تاريخ"><Input aria-label="عمليات إلى تاريخ" type="date" value={filters.to} onChange={e => { setFilters(v => ({ ...v, to: e.target.value })); setPage(0); }} /></Field><Field label="أقل مبلغ"><Input aria-label="أقل مبلغ للعمليات" type="number" dir="ltr" value={filters.min} onChange={e => { setFilters(v => ({ ...v, min: e.target.value })); setPage(0); }} /></Field><Field label="أعلى مبلغ"><Input aria-label="أعلى مبلغ للعمليات" type="number" dir="ltr" value={filters.max} onChange={e => { setFilters(v => ({ ...v, max: e.target.value })); setPage(0); }} /></Field><Field label="نوع الحركة"><select aria-label="نوع حركة العمليات" className={selectCls()} value={filters.direction} onChange={e => { setFilters(v => ({ ...v, direction: e.target.value })); setPage(0); }}><option value="">الكل</option><option value="in">وارد</option><option value="out">صادر</option><option value="return">ارتجاع</option><option value="reversal">عكس</option></select></Field><Field label="البنك"><Input aria-label="رمز بنك العمليات" value={filters.bank} onChange={e => { setFilters(v => ({ ...v, bank: e.target.value })); setPage(0); }} placeholder="مثل MOCK" /></Field></Toolbar>
     {query.isPending ? <LoadingState /> : query.error ? <ErrorState message={errorMessage(query.error)} /> : !rows.length ? <EmptyState title="لا توجد عمليات مطابقة للبحث" /> : <TableCard><div className="overflow-x-auto"><table className="w-full min-w-[750px] text-sm"><thead><tr>{[...headers, ""].map(h => <th key={h} className={TH}>{h}</th>)}</tr></thead><tbody>{query.data?.rows.map((r, index) => <tr key={r["id"]}>{rows[index]?.map((cell, i) => <td key={i} className={TD}>{typeof cell === "number" ? money(cell) : String(cell ?? "—")}</td>)}<td className={TD}><Button size="sm" variant="ghost" onClick={() => setSelected(r["id"])}><ScrollText className="size-4" />ملف الحوالة</Button></td></tr>)}</tbody></table></div></TableCard>}
     <div className="flex justify-end gap-2"><Button variant="outline" disabled={page === 0} onClick={() => setPage(p => p - 1)}>السابق</Button><Button variant="outline" disabled={!query.data || (page + 1) * 25 >= query.data.total} onClick={() => setPage(p => p + 1)}>التالي</Button></div>
     <Dialog open={!!selected} onOpenChange={open => !open && setSelected(null)}><DialogContent dir="rtl" className="max-h-[90vh] max-w-5xl overflow-y-auto"><DialogHeader><DialogTitle>ملف الحوالة والتسلسل الزمني</DialogTitle></DialogHeader>{detail.isPending ? <LoadingState /> : detail.error ? <ErrorState message={errorMessage(detail.error)} /> : d && <div className="space-y-4"><h3 className="text-lg font-semibold">{d["transaction"]["bank_ref"]} — {money(d["transaction"]["amount"])} ر.س</h3><p>{d["account"]?.school} — {d["account"]?.bank} — <bdi>{d["account"]?.account}</bdi></p>
@@ -93,8 +153,8 @@ export function OperationTracker({ orgId, schoolId }: { orgId: string; schoolId?
 export function BankSettlement({ schoolId }: { schoolId: string }) {
   const [account, setAccount] = useState(""); const [from, setFrom] = useState(""); const [to, setTo] = useState(""); const [result, setResult] = useState<J | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState("");
   const accounts = useQuery({ queryKey: ["bank-recon", schoolId, "accounts"], queryFn: () => financialRpc<J[]>("bank_recon_accounts", { _school: schoolId }) });
-  const headers = ["المرجع", "نوع الحركة", "المبلغ البنكي", "تحصيل الطلاب"];
-  const rows = (result?.["lines"] ?? []).map((r: J) => [r["bank_ref"], r["kind"], r["amount"], r["collected"]]);
+  const headers = ["المرجع", "التصنيف", "المبلغ البنكي", "تحصيل الطلاب", "سبب المراجعة"];
+  const rows = (result?.["lines"] ?? []).map((r: J) => [r["bank_ref"], settlementKinds[r["kind"]] ?? r["kind"], r["amount"], r["collected"], r["special_note"] ?? "—"]);
   async function preview() { setBusy(true); setError(""); try { setResult(await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to })); } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); } }
   async function save() { setBusy(true); setError(""); try { await financialRpc("bank_settlement_save", { _account: account, _from: from, _to: to }); setResult(await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to })); toast.success("حُفظ إصدار التسوية دون اعتماد"); } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); } }
   async function decide(action: "approve" | "reopen") {

@@ -37,7 +37,7 @@ def engine(database):
 
 
 def output(database):
-    query="""SELECT coalesce(jsonb_agg(jsonb_build_object('txn',t.bank_txn_id,'claim',c.claim_no,'score',m.confidence,'class',m.classification,'status',m.status,'amount',m.matched_amount,'evidence',m.evidence-'scored_at') ORDER BY t.bank_txn_id,c.claim_no),'[]') FROM bank_transaction_matches m JOIN bank_transactions t ON t.id=m.transaction_id JOIN bank_transfer_claims c ON c.id=m.claim_id;"""
+    query="""SELECT coalesce(jsonb_agg(jsonb_build_object('txn',t.bank_txn_id,'claim',c.claim_no,'collection',col.ref,'kind',m.kind,'score',m.confidence,'class',m.classification,'status',m.status,'amount',m.matched_amount,'rules',m.rules_version,'evidence',m.evidence-'scored_at') ORDER BY t.bank_txn_id,c.claim_no,col.ref,m.kind),'[]') FROM bank_transaction_matches m JOIN bank_transactions t ON t.id=m.transaction_id LEFT JOIN bank_transfer_claims c ON c.id=m.claim_id LEFT JOIN sf_collections col ON col.id=m.collection_id;"""
     values=json.loads(r.execute(query,database).stdout.strip())
     return {'count':len(values),'sha256':hashlib.sha256(json.dumps(values,sort_keys=True).encode()).hexdigest(),'conflicts':sum(v['class']=='conflict' for v in values)}
 
@@ -61,7 +61,7 @@ def main():
                 ANALYZE bank_transactions; ANALYZE bank_transfer_claims;"""
                 r.execute(seed,database)
                 if mode=='new':
-                    sql=(ROOT/'db/banking-phase7-performance.sql').read_text()
+                    sql=(ROOT/'db/banking-phase7-performance-availability.sql').read_text()
                     sql=sql.replace("current_database()<>'p7_synthetic'",f"current_database()<>'{database}'")
                     r.execute(sql,database)
                 plan=r.execute("EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) SELECT c.* FROM bank_transfer_claims c WHERE account_id='"+ACCOUNT+"' AND school_id='"+SCHOOL+"' AND public._bank_norm_ref(claimed_ref)='PERF0';",database).stdout

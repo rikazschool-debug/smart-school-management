@@ -30,8 +30,11 @@ DECLARE manifest jsonb; sid uuid; BEGIN
  OR _from IS NULL OR _to IS NULL OR _from>_to OR nullif(btrim(_source),'') IS NULL OR _opening IS NULL OR _closing IS NULL OR _complete IS NULL
  THEN RAISE EXCEPTION 'Invalid MOCK statement contract'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended('bank-coverage:'||_account,0));
+ -- A late statement for the SAME exact period is a new immutable source version.
+ -- Different overlapping periods remain invalid; no historical coverage row is changed.
  IF EXISTS(SELECT 1 FROM private.bank_mock_statement_coverage WHERE account_id=_account AND complete
- AND daterange(period_start,period_end,'[]') && daterange(_from,_to,'[]')) THEN RAISE EXCEPTION 'Overlapping complete statement'; END IF;
+ AND daterange(period_start,period_end,'[]') && daterange(_from,_to,'[]')
+ AND (period_start,period_end) IS DISTINCT FROM (_from,_to)) THEN RAISE EXCEPTION 'Overlapping complete statement'; END IF;
  manifest:=private.bank_statement_manifest(_account,_from,_to);
  IF EXISTS(SELECT 1 FROM bank_transactions WHERE account_id=_account AND _bank_txn_date(bank_transactions) BETWEEN _from AND _to
  AND (source<>'mock' OR currency<>'SAR')) THEN RAISE EXCEPTION 'Non-MOCK source rejected'; END IF;

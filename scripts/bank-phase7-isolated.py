@@ -79,9 +79,10 @@ def execute(text, database='p7_synthetic', strict=True):
     return result
 
 
-def restore(inventory):
+def restore(inventory, fullstack=False, existing=False):
     OUT.mkdir(parents=True, exist_ok=True)
-    execute('CREATE DATABASE p7_synthetic;', 'postgres')
+    if not existing:
+        execute('CREATE DATABASE p7_synthetic;', 'postgres')
     schema = json.loads(Path(inventory).read_text())
     apply_catalog_types(schema, json.loads((ROOT / 'scripts/bank-phase7-catalog.json').read_text()))
     setup = """
@@ -90,13 +91,12 @@ DO $$ BEGIN
  IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
  IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='service_role') THEN CREATE ROLE service_role NOLOGIN; END IF;
 END $$;
-CREATE SCHEMA auth; CREATE SCHEMA private; CREATE SCHEMA extensions; CREATE SCHEMA vault;
+CREATE SCHEMA IF NOT EXISTS auth; CREATE SCHEMA private; CREATE SCHEMA extensions; CREATE SCHEMA vault;
 CREATE EXTENSION pgcrypto WITH SCHEMA extensions;
 GRANT USAGE ON SCHEMA public,auth,private,extensions TO authenticated,service_role;
-CREATE TABLE auth.users(id uuid PRIMARY KEY,email text NOT NULL);
-CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
  SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
-CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
+CREATE OR REPLACE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
  SELECT coalesce(nullif(current_setting('request.jwt.claim.role',true),''),'authenticated') $$;
 CREATE TABLE vault.decrypted_secrets(name text PRIMARY KEY,decrypted_secret text NOT NULL);
 INSERT INTO vault.decrypted_secrets VALUES
@@ -104,6 +104,8 @@ INSERT INTO vault.decrypted_secrets VALUES
  ('bank_hmac_key_v1',encode(extensions.gen_random_bytes(32),'hex'));
 """
     execute(setup)
+    if not fullstack:
+        execute('CREATE TABLE auth.users(id uuid PRIMARY KEY,email text NOT NULL);')
     sources = []
     for file in sorted((ROOT / 'supabase/migrations').glob('*.sql')):
         for stmt in statements(file.read_text()):
@@ -210,6 +212,7 @@ GRANT EXECUTE ON FUNCTION auth.uid(),auth.role() TO authenticated,service_role;
 -- Match the source catalog ACL for these existing caller-facing entry points.
 GRANT EXECUTE ON FUNCTION public.perm_allows(uuid,text,text),public.sf_collect(uuid,uuid,jsonb),public.sf_transfer_submit(uuid,uuid,jsonb) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.sf_transfer_decide(uuid,boolean,text),public.sf_reverse(uuid,uuid,text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.sf_get(uuid,uuid),public.sf_family(text),public.sf_student_receipts(uuid),public.sf_dashboard(uuid,uuid),public.sf_report(uuid,uuid) TO authenticated;
 """)
     evidence = {'scope': 'empty public typed schema and repository finance/banking logic slice',
                 'originalRowsImported': 0, 'remoteConnections': 0, 'tables': len(schema['tables']),
@@ -223,5 +226,7 @@ GRANT EXECUTE ON FUNCTION public.sf_transfer_decide(uuid,boolean,text),public.sf
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('inventory')
+    parser.add_argument('--fullstack', action='store_true')
+    parser.add_argument('--existing', action='store_true')
     args = parser.parse_args()
-    restore(args.inventory)
+    restore(args.inventory, fullstack=args.fullstack, existing=args.existing)

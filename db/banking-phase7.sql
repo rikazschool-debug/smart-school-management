@@ -97,10 +97,17 @@ BEGIN
  RETURN jsonb_build_object('match',to_jsonb(m),'transaction',to_jsonb(t)-'raw'-'payer_account_enc'-'payer_account_hash',
  'claim',(SELECT to_jsonb(c)-'payer_account_enc'-'payer_account_hash'-'accountant_note' FROM bank_transfer_claims c WHERE c.id=m.claim_id),
  'students',(SELECT jsonb_agg(jsonb_build_object('id',s.id,'name',s.full_name,'obligations',
-  (SELECT coalesce(jsonb_agg(to_jsonb(b)||jsonb_build_object('balance',_sf_balance(b.id)) ORDER BY b.year_id,b.term,b.kind),'[]') FROM sf_obligations b WHERE b.student_id=s.id AND b.school_id=t.school_id AND b.status<>'void')) ORDER BY s.id)
+   (SELECT coalesce(jsonb_agg(to_jsonb(b)||jsonb_build_object('balance',_sf_balance(b.id)) ORDER BY b.year_id,b.term,b.kind),'[]') FROM sf_obligations b WHERE b.student_id=s.id AND b.school_id=t.school_id AND b.status<>'void'),
+   'credit_moves',(SELECT coalesce(jsonb_agg(to_jsonb(cm)||jsonb_build_object('unwound',(SELECT coalesce(sum(x.amount),0) FROM sf_credit_compensations x WHERE x.move_id=cm.id)) ORDER BY cm.created_at),'[]') FROM sf_credit_moves cm WHERE cm.student_id=s.id)) ORDER BY s.id)
   FROM students s WHERE s.id IN(SELECT student_id FROM bank_transfer_claim_students WHERE claim_id=m.claim_id) OR s.id=(SELECT student_id FROM sf_collections WHERE id=m.collection_id)),
- 'revision',_bank_fin_revision(_match),'can_approve',_bank_fin_ok(t.school_id,'financial_approve'),
- 'groups',(SELECT coalesce(jsonb_agg(to_jsonb(g)),'[]') FROM bank_receipt_groups g WHERE g.transaction_id=t.id));
+ 'revision',_bank_fin_revision(_match),'can_approve',_bank_fin_ok(t.school_id,'financial_approve'),'can_reverse',_bank_fin_ok(t.school_id,'financial_reverse'),
+ 'return_evidence',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',r.id,'amount',r.amount,'bank_ref',r.bank_ref,'value_date',r.value_date,'direction',r.direction) ORDER BY r.created_at),'[]')
+  FROM bank_transactions r WHERE r.reversal_of=t.id AND r.status='confirmed' AND r.source='mock' AND NOT EXISTS(SELECT 1 FROM bank_return_evidence e WHERE e.transaction_id=r.id)),
+ 'groups',(SELECT coalesce(jsonb_agg(to_jsonb(g)||jsonb_build_object('returned',(SELECT coalesce(sum(e.amount),0) FROM bank_return_evidence e WHERE e.group_id=g.id),
+  'allocations',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',a.id,'student_id',a.student_id,'student',(SELECT full_name FROM students WHERE id=a.student_id),
+   'obligation_id',a.obligation_id,'kind',a.kind,'amount',a.amount,'collection_id',a.collection_id,
+   'returned',(SELECT coalesce(sum(l.amount),0) FROM sf_collection_return_lines l WHERE l.bank_allocation_id=a.id)) ORDER BY a.created_at),'[]')
+   FROM bank_receipt_allocations a WHERE a.group_id=g.id AND a.status='posted'))),'[]') FROM bank_receipt_groups g WHERE g.transaction_id=t.id));
 END $$;
 
 CREATE FUNCTION public.bank_finance_approve(_match uuid,_key uuid,_p jsonb) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
@@ -226,8 +233,7 @@ BEGIN
  IF reversal_amount<=0 THEN RAISE EXCEPTION 'Bank reversal evidence required'; END IF;
  IF reversal_amount>original_transaction.amount THEN RAISE EXCEPTION 'Reversal exceeds original transaction'; END IF;
  IF reversal_amount<original_transaction.amount THEN RAISE EXCEPTION 'Partial return requires separately approved partial processing'; END IF;
- IF EXISTS(SELECT 1 FROM bank_receipt_allocations a JOIN sf_credit_moves cm ON cm.source_obligation_id=a.obligation_id WHERE a.group_id=g.id)
-  THEN RAISE EXCEPTION 'Credit already used or refunded: special review required'; END IF;
+ -- The collection-scoped core rejects credit-backed or partially returned collections.
  -- Cancel the bank allocation while its original collection is still live;
  -- the existing allocation trigger correctly refuses linking reversed collections.
  -- All following reversals share this transaction, so any failure rolls back cancellation.
@@ -235,7 +241,7 @@ BEGIN
  FOR collection_row IN SELECT c.* FROM sf_collections c JOIN bank_collection_links l ON l.collection_id=c.id WHERE l.transaction_id=g.transaction_id ORDER BY c.id FOR UPDATE OF c LOOP
   IF collection_row.accounting_confirmed THEN RAISE EXCEPTION 'Official accounting reversal requires Wafeq confirmation'; END IF;
   -- Keep original receipt/allocations intact; use the CURRENT full reversal service.
-  PERFORM sf_reverse(collection_row.student_id,collection_row.id,_reason);
+  PERFORM _sf_reverse_core(collection_row.student_id,collection_row.id,_reason);
  END LOOP;
  UPDATE bank_receipt_groups SET status='reversed',cancel_refs=cancel_refs||jsonb_build_array(jsonb_build_object('key',_key,'reason',_reason,'at',now(),'actor',auth.uid())) WHERE id=g.id;
  UPDATE bank_transfer_claims SET financial_status='reversed',revision=revision+1 WHERE transaction_id=g.transaction_id;

@@ -68,17 +68,26 @@ def start(pg_ctl):
 
 def retire(database):
     digest_query = "SELECT count(*)||':'||encode(extensions.digest(convert_to(coalesce(string_agg(to_jsonb(e)::text,'' ORDER BY id),''),'UTF8'),'sha256'),'hex') FROM bank_events e;"
-    before = r.execute(digest_query, database).stdout.strip()
-    r.execute('UPDATE private.bank_test_environment SET ready=false; UPDATE organizations SET is_active=false; UPDATE schools SET is_active=false; UPDATE memberships SET is_active=false;', database)
-    after = r.execute(digest_query, database).stdout.strip()
+    has_audit = r.execute("SELECT to_regclass('public.bank_events') IS NOT NULL;", database).stdout.strip() == 't'
+    before = r.execute(digest_query, database).stdout.strip() if has_audit else 'not-created'
+    statements = []
+    if r.execute("SELECT to_regclass('private.bank_test_environment') IS NOT NULL;", database).stdout.strip() == 't':
+        statements.append('UPDATE private.bank_test_environment SET ready=false;')
+    for table in ('organizations', 'schools', 'memberships'):
+        if r.execute(f"SELECT to_regclass('public.{table}') IS NOT NULL;", database).stdout.strip() == 't':
+            statements.append(f'UPDATE {table} SET is_active=false;')
+    if statements:
+        r.execute(' '.join(statements), database)
+    after = r.execute(digest_query, database).stdout.strip() if has_audit else 'not-created'
     if before != after:
         raise AssertionError('Sealed audit changed during retirement')
-    return {'database': database, 'auditBefore': before, 'auditAfter': after, 'same': True, 'ready': False}
+    return {'database': database, 'auditBefore': before, 'auditAfter': after, 'same': True, 'ready': False, 'partialRestore': not has_audit}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--inventory', type=Path, default=ROOT / 'docs/banking-phase7-evidence/empty-schema-inventory.json.gz')
+    parser.add_argument('--performance', nargs='*', type=int)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     stamp = str(time.time_ns())
@@ -102,7 +111,7 @@ def main():
                 retired.append(retire(name))
                 r.execute(f'ALTER DATABASE {name} RENAME TO {name}_history_{stamp};', 'postgres')
         command([sys.executable, 'scripts/bank-phase7-isolated.py', str(inventory)], OUT / 'completion-restore.log')
-        for filename in ('banking-phase7.sql', 'banking-phase7-observability.sql', 'banking-phase7-statement-coverage.sql'):
+        for filename in ('banking-phase7.sql', 'banking-phase7-credit-returns.sql', 'banking-phase7-observability.sql', 'banking-phase7-statement-coverage.sql'):
             r.execute((ROOT / 'db' / filename).read_text())
         command([sys.executable, 'scripts/bank-phase7-preflight.py'], OUT / 'completion-preflight.log')
         dump = OUT / 'synthetic-recovery.dump'
@@ -110,9 +119,11 @@ def main():
             subprocess.run(['pg_dump', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-Fc', 'p7_synthetic'], check=True, stdout=stream)
         r.execute('CREATE DATABASE p7_recovered;', 'postgres')
         command(['pg_restore', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-d', 'p7_recovered', '--exit-on-error', str(dump)])
-        for file in ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py'):
+        for file in ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py', 'bank-phase7-credit-return-e2e.py', 'bank-phase7-settlement-e2e.py', 'bank-phase7-audit-e2e.py'):
             command([sys.executable, 'scripts/' + file], OUT / ('completion-' + file + '.log'))
         print('Reference, affected financial regressions and completion scenarios passed.')
+        if args.performance is not None:
+            command([sys.executable, 'scripts/bank-phase7-performance.py', *(str(size) for size in args.performance)], OUT / 'completion-performance.log')
     finally:
         if (DATA / 'postmaster.pid').exists():
             for name in ('p7_synthetic', 'p7_recovered'):

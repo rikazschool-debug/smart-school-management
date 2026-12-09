@@ -4,13 +4,16 @@
 // For user-authenticated queries (with RLS), use the auth middleware instead.
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
+import { assertIsolatedRequestUrl, assertIsolatedSupabaseUrl, isolatedFetchInit } from './isolated-guard';
 
 function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith('sb_publishable_') || value.startsWith('sb_secret_');
 }
 
-function createSupabaseFetch(supabaseKey: string): typeof fetch {
+function createSupabaseFetch(supabaseKey: string, isolated: boolean): typeof fetch {
   return (input, init) => {
+    assertIsolatedRequestUrl(input, isolated);
+    init = isolatedFetchInit(init, isolated);
     const headers = new Headers(
       typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined,
     );
@@ -43,9 +46,11 @@ function createSupabaseAdminClient() {
     throw new Error(message);
   }
 
+  const isolated = process.env['RIKAZ_ISOLATED_STACK'] === '1';
+  assertIsolatedSupabaseUrl(SUPABASE_URL, isolated);
   return createClient<Database>(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
     global: {
-      fetch: createSupabaseFetch(SUPABASE_SERVICE_ROLE_KEY),
+      fetch: createSupabaseFetch(SUPABASE_SERVICE_ROLE_KEY, isolated),
     },
     auth: {
       storage: undefined,

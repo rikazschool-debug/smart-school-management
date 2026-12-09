@@ -2,6 +2,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
+import { assertIsolatedRequestUrl, assertIsolatedSupabaseUrl, isolatedFetchInit } from './isolated-guard';
 
 function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith('sb_publishable_') || value.startsWith('sb_secret_');
@@ -15,10 +16,14 @@ function serverSupabaseUrl(publicUrl: string, supabaseKey: string): string | und
   return serverUrl;
 }
 
-function createSupabaseFetch(supabaseUrl: string, supabaseKey: string): typeof fetch {
+function createSupabaseFetch(supabaseUrl: string, supabaseKey: string, isolated: boolean): typeof fetch {
   const publicUrl = supabaseUrl.replace(/\/+$/, '');
   const serverUrl = serverSupabaseUrl(publicUrl, supabaseKey);
+  assertIsolatedSupabaseUrl(publicUrl, isolated);
+  if (serverUrl) assertIsolatedSupabaseUrl(serverUrl, isolated);
   return (input, init) => {
+    assertIsolatedRequestUrl(input, isolated);
+    init = isolatedFetchInit(init, isolated);
     const headers = new Headers(
       typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined,
     );
@@ -62,9 +67,11 @@ function createSupabaseClient() {
     throw new Error(message);
   }
 
+  const isolated = import.meta.env['VITE_RIKAZ_ISOLATED_STACK'] === '1' || process.env['RIKAZ_ISOLATED_STACK'] === '1';
+  assertIsolatedSupabaseUrl(SUPABASE_URL, isolated);
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     global: {
-      fetch: createSupabaseFetch(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY),
+      fetch: createSupabaseFetch(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, isolated),
     },
     auth: {
       storage: brokeredPreviewStorage(),

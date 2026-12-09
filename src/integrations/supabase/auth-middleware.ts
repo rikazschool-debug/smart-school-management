@@ -3,6 +3,7 @@ import { createMiddleware } from '@tanstack/react-start'
 import { getRequest } from '@tanstack/react-start/server'
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from './types'
+import { assertIsolatedRequestUrl, assertIsolatedSupabaseUrl, isolatedFetchInit } from './isolated-guard'
 
 
 
@@ -11,8 +12,10 @@ function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith('sb_publishable_') || value.startsWith('sb_secret_');
 }
 
-function createSupabaseFetch(supabaseKey: string): typeof fetch {
+function createSupabaseFetch(supabaseKey: string, isolated: boolean): typeof fetch {
   return (input, init) => {
+    assertIsolatedRequestUrl(input, isolated);
+    init = isolatedFetchInit(init, isolated);
     const headers = new Headers(
       typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined,
     );
@@ -73,12 +76,14 @@ export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server
       throw new Response('Unauthorized', { status: 401, headers: { 'Cache-Control': 'no-store' } });
     }
 
+    const isolated = process.env['RIKAZ_ISOLATED_STACK'] === '1';
+    assertIsolatedSupabaseUrl(SUPABASE_URL, isolated);
     const supabase = createClient<Database>(
       SUPABASE_URL!,
       SUPABASE_PUBLISHABLE_KEY!,
       {
         global: {
-          fetch: createSupabaseFetch(SUPABASE_PUBLISHABLE_KEY!),
+          fetch: createSupabaseFetch(SUPABASE_PUBLISHABLE_KEY!, isolated),
           headers: {
             Authorization: `Bearer ${token}`,
           },
