@@ -5527,6 +5527,68 @@ export type Database = {
         }
         Relationships: []
       }
+      bank_iban_conflicts: {
+        Row: {
+          conflicting_account: string | null
+          created_at: string
+          iban_last4: string
+          id: string
+          legacy_index: number | null
+          org_id: string
+          reason: string
+          school_id: string
+          source: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          conflicting_account?: string | null
+          created_at?: string
+          iban_last4: string
+          id?: string
+          legacy_index?: number | null
+          org_id: string
+          reason: string
+          school_id: string
+          source: string
+          status?: string
+        }
+        Update: {
+          conflicting_account?: string | null
+          created_at?: string
+          iban_last4?: string
+          id?: string
+          legacy_index?: number | null
+          org_id?: string
+          reason?: string
+          school_id?: string
+          source?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_iban_conflicts_conflicting_account_fkey"
+            columns: ["conflicting_account"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_iban_conflicts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_iban_conflicts_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_import_batches: {
         Row: {
           account_id: string
@@ -32338,6 +32400,7 @@ export type Database = {
         Returns: string
       }
       _bank_hmac: { Args: { _v: string }; Returns: string }
+      _bank_iban_norm: { Args: { _i: string }; Returns: string }
       _bank_iban_ok: { Args: { _iban: string }; Returns: boolean }
       _bank_import_check: {
         Args: { _account: string; _p: Json; _token: string }
@@ -32350,6 +32413,10 @@ export type Database = {
       _bank_import_validate: {
         Args: { _account: string; _p: Json }
         Returns: Json
+      }
+      _bank_legacy_conflict: {
+        Args: { _iban: string; _org: string; _school: string }
+        Returns: boolean
       }
       _bank_mask: { Args: { _v: string }; Returns: string }
       _bank_norm: { Args: { _v: string }; Returns: string }
