@@ -180,7 +180,7 @@ function AccountDialog({ orgId, acc, onClose }: { orgId: string; acc: J; onClose
       <div className="flex items-center justify-between gap-2 rounded-md border p-3"><Label htmlFor="ac-vis">إظهار الحساب لولي الأمر</Label><Switch id="ac-vis" checked={v.visible_to_guardian} onCheckedChange={(c) => setV({ ...v, visible_to_guardian: c })} /></div>
       <div className="flex items-center justify-between gap-2 rounded-md border p-3"><Label htmlFor="ac-act">الحساب نشط</Label><Switch id="ac-act" checked={v.active} onCheckedChange={(c) => setV({ ...v, active: c })} /></div>
       <div className="space-y-1 sm:col-span-2"><Label htmlFor="ac-notes">ملاحظات إدارية</Label><Textarea id="ac-notes" value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} /></div>
-      <p className="text-xs text-muted-foreground sm:col-span-2">حالة الربط الإلكتروني تُحدَّد عند إعداد الاتصال مع البنك، ولا تُعدَّل يدويًا. عرض الحسابات لولي الأمر لم يتغير في هذه المرحلة.</p>
+      <p className="text-xs text-muted-foreground sm:col-span-2">حالة الربط الإلكتروني تُحدَّد عند إعداد الاتصال مع البنك، ولا تُعدَّل يدويًا. إظهار الحساب لولي الأمر مستقل عن حالة الاتصال الإلكتروني بالبنك.</p>
     </div>
     {err && <p className="text-sm text-destructive">{err}</p>}
     <DialogFooter><Button variant="outline" onClick={onClose}>إلغاء</Button><Button disabled={!!err || save.isPending} onClick={() => save.mutate()}>حفظ</Button></DialogFooter>

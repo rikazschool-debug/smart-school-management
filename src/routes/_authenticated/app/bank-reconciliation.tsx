@@ -16,7 +16,8 @@ export const Route = createFileRoute("/_authenticated/app/bank-reconciliation")(
     const schools = useQuery({ queryKey: ["bank-recon-schools", active?.orgId], enabled: !!owner && !!active?.orgId, queryFn: async () => { const { data, error } = await supabase.from("schools").select("id,name").eq("org_id", active!.orgId!).order("name"); if (error) throw error; return data; } });
     if (!active) return <LoadingState />;
     if (!owner && !perms) return <LoadingState />;
-    if (!owner && !perms?.["bank_reconciliation.view"]) return <ForbiddenState />;
+    if (!owner && !perms?.["bank_reconciliation.view"] && !perms?.["bank_reconciliation.claim_view"]) return <ForbiddenState />;
+    if (!owner && (search.tab ?? "overview") !== "claims" && !perms?.["bank_reconciliation.view"]) return <ForbiddenState />;
     if (owner && schools.isPending) return <LoadingState />;
     if (owner && schools.isError) return <p role="alert">تعذر تحميل المدارس؛ أعد المحاولة.</p>;
     const sid = owner ? schools.data?.find(s => s.id === (search.b ?? active.schoolId))?.id ?? null : active.schoolId;

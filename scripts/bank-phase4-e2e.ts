@@ -27,7 +27,7 @@ const baseRows = [
 ];
 const payload = (rows: any[], key: string, source = "xlsx") => ({ source, file_name: `synthetic.${source}`, file_sha256: createHash("sha256").update(key).digest("hex"), rows, sheet_name: "الحركات", mapping: { bank_ref: 0 }, date_format: "YMD", encoding: "utf-8" });
 const signed = (p: any, preview: any) => ({ ...p, expires_at: preview.expires_at });
-function iban(n: number) { const bban = `99${String(stamp).slice(-13)}${String(n).padStart(5, "0")}`; const rearranged = `${bban}281000`; let rem = 0; for (const d of rearranged) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
+function iban(n: number, bank = "99") { const bban = `${bank}${String(stamp).slice(-13)}${String(n).padStart(5, "0")}`; const rearranged = `${bban}281000`; let rem = 0; for (const d of rearranged) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
 const orgs: string[] = [];
 try {
   const before = await fingerprints(), auditBefore = (await admin.from("bank_events").select("id", { count: "exact", head: true })).count ?? 0;
@@ -39,9 +39,9 @@ try {
   const SX = must(await admin.from("schools").select("id").eq("org_id", org2).single(), "SX")!.id as string; run.addSchool(SX);
   for (const u of [acc, teacher]) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" }), "membership");
   must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { overrides: [{ section: "bank_reconciliation", action: "view", effect: "grant", scope: "branch" }] }, _reason: "اختبار المرحلة الرابعة" }), "view grant");
-  const a1 = must(await owner.c.rpc("bank_account_save", { _p: { school_id: S, bank: "SNB", iban: iban(1), beneficiary: "مستفيد أ", account_number: "1234567890" } }), "a1") as string;
-  const a2 = must(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "RJHI", iban: iban(2), beneficiary: "مستفيد ب" } }), "a2") as string;
-  const ax = must(await outsider.c.rpc("bank_account_save", { _p: { school_id: SX, bank: "SNB", iban: iban(3), beneficiary: "خارجي" } }), "ax") as string;
+  const a1 = must(await owner.c.rpc("bank_account_save", { _p: { school_id: S, bank: "SNB", iban: iban(1, "10"), beneficiary: "مستفيد أ", account_number: "1234567890" } }), "a1") as string;
+  const a2 = must(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "RJHI", iban: iban(2, "80"), beneficiary: "مستفيد ب" } }), "a2") as string;
+  const ax = must(await outsider.c.rpc("bank_account_save", { _p: { school_id: SX, bank: "SNB", iban: iban(3, "10"), beneficiary: "خارجي" } }), "ax") as string;
   const caps = (await acc.c.rpc("bank_recon_caps", { _school: S })).data as any;
   check("1 accountant has independent view but no import by default", caps?.view === true && caps?.import === false, caps);
   check("2 teacher and guardian-like outsider have no section access", !!(await teacher.c.rpc("bank_recon_accounts", { _school: S })).error && !!(await outsider.c.rpc("bank_recon_accounts", { _school: S })).error);

@@ -13,6 +13,7 @@ import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
 import { PayNow } from "./pay-now";
 import { GatewayDetails } from "./gateway-details";
+import { FamilyBanking } from "@/components/banking/family-banking";
 
 type Prev = { carry_id: string; direction: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 type Fin = { student: Row; updated_at: string; year_key: string | null; obligations: Obligation[]; previous: Prev[]; transport: Row[]; discounts: Row[]; summary: Record<string, Row> };
@@ -78,6 +79,7 @@ export function FamilyFinance({ child, onChild }: { child?: string | null; onChi
           <p className="text-xs text-muted-foreground">{tx("sf.m02", { p0: latest ? fmtDateTime(latest) : "—" })}</p>
         </>}
       </section>
+      <FamilyBanking />
       {kids.length > 0 && <section className="space-y-3" data-testid="family-children">
         <h3 className="font-bold">{tl("الأبناء")} <span className="text-xs font-normal text-muted-foreground">· {tl("اختر ابنًا لعرض رسومه وسنداته")}</span></h3>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{kids.map((f) => {

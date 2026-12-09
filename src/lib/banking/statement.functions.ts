@@ -168,7 +168,7 @@ const SCENARIOS: Record<string, { description: string; rows: Record<string, unkn
 };
 export const runBankSimulator = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { account_id: string; scenarios: string[] }) => data)
+  .inputValidator((data: { account_id: string; scenarios: string[]; save?: boolean }) => data)
   .handler(async ({ data, context }) => {
     if (!isConnectionTestBackend(process.env["SUPABASE_URL"])) throw new Error("not allowed");
     const unique = [...new Set(data.scenarios)].filter(k => SCENARIOS[k]);
@@ -183,5 +183,5 @@ export const runBankSimulator = createServerFn({ method: "POST" })
     // Preview with the caller first: this enforces bank_reconciliation.import and account scope before the service-only dry-run writer.
     await call(clientOf(context.supabase), "bank_import_preview", { _account: data.account_id, _p: payload });
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    return call(clientOf(supabaseAdmin), "_bank_simulator_run", { _account: data.account_id, _p: payload, _actor: context.userId });
+    return call(clientOf(supabaseAdmin), data.save ? "_bank_simulator_save" : "_bank_simulator_run", { _account: data.account_id, _p: payload, _actor: context.userId });
   });

@@ -21,7 +21,7 @@ async function user(tag: string) {
   const c = client(); const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   return { c, id: s.data.user!.id };
 }
-function iban(n: number) { const bban = `99${String(stamp).slice(-13)}${String(n).padStart(5, "0")}`; const rearranged = `${bban}281000`; let rem = 0; for (const d of rearranged) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
+function iban(n: number, bank = "99") { const bban = `${bank}${String(stamp).slice(-13)}${String(n).padStart(5, "0")}`; const rearranged = `${bban}281000`; let rem = 0; for (const d of rearranged) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), acc = await user("accountant"), teacher = await user("teacher"), outsider = await user("outsider");
@@ -33,7 +33,7 @@ try {
   for (const u of [acc, teacher]) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" }), "membership");
   must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { overrides: [{ section: "student_finance", action: "view", effect: "grant", scope: "branch" }] }, _reason: "اختبار بنكي" }), "grant");
   const save = (c: any, school: string, bank: string, iban: string) => c.rpc("bank_account_save", { _p: { school_id: school, bank, iban, beneficiary: "مستفيد تجريبي" } });
-  const a1 = await save(owner.c, S, "SNB", iban(1)), a2 = await save(owner.c, S, "RJHI", iban(2)), a3 = await save(owner.c, S2, "SNB", iban(3));
+  const a1 = await save(owner.c, S, "SNB", iban(1, "10")), a2 = await save(owner.c, S, "RJHI", iban(2, "80")), a3 = await save(owner.c, S2, "SNB", iban(3, "10"));
   check("owner adds SNB + RJHI accounts to one school and an account to a second school", !a1.error && !a2.error && !a3.error, [a1.error?.message, a2.error?.message, a3.error?.message]);
   check("owner cannot save an invalid IBAN", !!(await save(owner.c, S, "SNB", "SA0099000000000000009999")).error);
   check("accountant cannot add accounts", !!(await save(acc.c, S, "SNB", "SA5599000000000000009003")).error);
@@ -67,7 +67,7 @@ try {
   const ed = await owner.c.rpc("bank_account_save", { _p: { id: a4.data, school_id: S2, beneficiary: "مستفيد معدل", visible_to_guardian: true } });
   check("owner edits account", !ed.error && ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { q: "معدل" } })).data as any[]).length === 1, ed.error);
   check("account cannot move to another school", err(await owner.c.rpc("bank_account_save", { _p: { id: a4.data, school_id: S, beneficiary: "x" } })) === "bank: account not found in this school");
-  const de1 = err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: iban(1), beneficiary: "مكرر" } })); check("duplicate IBAN refused with reason", /bank_accounts_(iban_uq|bank_id_iban_key)/.test(de1), de1);
+  const de1 = err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: iban(1, "10"), beneficiary: "مكرر" } })); check("duplicate IBAN refused with reason", /bank_accounts_(iban_uq|bank_id_iban_key)/.test(de1), de1);
   check("invalid IBAN refused with reason", err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: "SA0099000000000000009999", beneficiary: "x" } })) === "bank: invalid IBAN");
   const ov = (await owner.c.rpc("bank_overview", { ...A, _f: {} })).data as any;
   const ovS = (await owner.c.rpc("bank_overview", { ...A, _f: { school: S } })).data as any;
@@ -82,7 +82,7 @@ try {
   check("owner saves a connection: disabled, awaiting bank, secrets shown as not set only", !cs.error && cl.length === 1 && cl[0].status === "awaiting_bank" && cl[0].enabled === false && cl[0].client_secret_set === false && !JSON.stringify(cl).match(/secret_ref|client_id_ref/), cs.error ?? cl);
   check("production connection refused", /production connections/.test(err(await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "إنتاج", environment: "production" } }))));
   check("connection cannot link another bank's account", /another bank or group/.test(err(await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "خطأ", accounts: [a2.data] } }))));
-  must(await admin.from("fin_branch_pay").upsert({ school_id: S, org_id: org, banks: [{ bank: "مصرف الراجحي", holder: "مدرسة تجريبية", iban: iban(5) }, { bank: "بنك غير معروف", holder: "", iban: "" }], links: [] }), "legacy");
+  must(await admin.from("fin_branch_pay").upsert({ school_id: S, org_id: org, banks: [{ bank: "مصرف الراجحي", holder: "مدرسة تجريبية", iban: iban(5, "80") }, { bank: "بنك غير معروف", holder: "", iban: "" }], links: [] }), "legacy");
   const pv = (await owner.c.rpc("bank_legacy_preview", A)).data as any[];
   check("legacy preview: ready row guessed RJHI, incomplete row flagged", pv.length === 2 && pv[0].status === "ready" && pv[0].bank_guess && pv[1].status === "incomplete", pv);
   const m1 = (await owner.c.rpc("bank_legacy_migrate", { ...A, _items: [{ school_id: S, index: 0, bank_id: pv[0].bank_guess }] })).data as any;

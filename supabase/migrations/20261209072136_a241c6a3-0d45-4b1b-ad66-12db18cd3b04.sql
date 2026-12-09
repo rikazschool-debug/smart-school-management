@@ -1,0 +1,12 @@
+create or replace function public.bank_family_accounts() returns table(
+  account_id uuid, org_id uuid, school_id uuid, school_name text, bank_id uuid, bank_code text, bank_name text, bank_name_en text,
+  beneficiary text, iban text, account_number_masked text, logo_path text, notes text, currency text, structured boolean, proof_enabled boolean,
+  legacy boolean, legacy_index int, review_required boolean
+) language plpgsql stable security definer set search_path=public as $$ begin
+  if public._bank_family_guardian() is null then raise exception 'not allowed' using errcode='42501'; end if;
+  return query with eligible as(select distinct st.school_id from students st join student_guardians sg on sg.student_id=st.id and sg.verified and sg.can_follow join guardians g on g.id=sg.guardian_id and g.user_id=auth.uid() where st.status='active' or exists(select 1 from sf_obligations b where b.student_id=st.id and b.status<>'void')),
+  structured_rows as(select a.id,a.org_id,a.school_id,s.name school_name,b.id bank_id,b.code bank_code,b.name_ar,b.name_en,a.beneficiary_name,a.iban,a.account_number_masked,b.logo_path,a.notes,a.currency from bank_accounts a join schools s on s.id=a.school_id and s.is_active join organizations o on o.id=a.org_id and o.is_active join banks b on b.id=a.bank_id where a.is_active and a.visible_to_guardian and not a.is_synthetic and a.school_id in(select school_id from eligible)),
+  legacy_rows as(select fp.org_id,fp.school_id,s.name school_name,j.ordinality-1 legacy_index,j.value from fin_branch_pay fp join schools s on s.id=fp.school_id and s.is_active join organizations o on o.id=fp.org_id and o.is_active cross join lateral jsonb_array_elements(fp.banks) with ordinality j where fp.school_id in(select school_id from eligible))
+  select a.id,a.org_id,a.school_id,a.school_name,a.bank_id,a.bank_code,a.name_ar,a.name_en,a.beneficiary_name,a.iban,a.account_number_masked,a.logo_path,a.notes,a.currency,true,true,false,null::int,false from structured_rows a
+  union all select null,l.org_id,l.school_id,l.school_name,null,null,coalesce(nullif(l.value->>'bank',''),'حساب بنكي'),null,nullif(l.value->>'holder',''),nullif(l.value->>'iban',''),null,null,null,'SAR',false,false,true,l.legacy_index::int,true from legacy_rows l where coalesce(l.value->>'iban','')<>'' and not exists(select 1 from structured_rows a where a.school_id=l.school_id and a.iban=l.value->>'iban') order by school_name,bank_name,legacy;
+end $$;

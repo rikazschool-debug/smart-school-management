@@ -1,3 +1,13 @@
+# Dec 9 — banking phase 05: parent transfer claims (test only)
+- [ ] Verify the test backend, preserve prior backups, take and independently restore a fresh backup, and record Auth/Storage/Vault/provider-backup limits before schema changes.
+- [ ] Close phase-04 gaps: isolated simulator save mode, retired-org exclusion, and evidence-based duplicate-reference review without rewriting sealed history.
+- [ ] Validate and add the four approved school bank accounts without duplicates; compare legacy text accounts and leave Ajyal's old Rajhi account awaiting explicit confirmation.
+- [ ] Extend the existing guardian finance page with structured school accounts, legacy fallback, a six-step transfer-proof wizard, private attachments, proposed allocations, tracking, detail, completion and cancellation.
+- [ ] Add explicitly granted accountant/principal claim review inside bank reconciliation, with internal/public notes, allowed states only, duplicate warnings, safe exports and internal notifications.
+- [ ] Enforce RPC-only access, guardian/student/school isolation, encrypted payer data, idempotency, attachment limits, sealed audit and rate limits; never record payment, receipt, matching, approval or balance changes.
+- [ ] Run the 50-item acceptance matrix, previous-phase regressions, financial fingerprints, desktop/mobile browser journeys and synthetic-data cleanup.
+- [ ] Deliver `RIKAZ-BANKING-PHASE-05-PARENT-CLAIMS.md` with actual screenshots and evidence; stop before phase 06. No production, publish, bank/Wafeq connection or external messages.
+
 # Dec 9 — email infrastructure and banking phase 04 (test only)
 - [x] Activate `notify.lzb2455502.lastzone.games`, scaffold managed app-email templates and install required packages; no message sent.
 - [x] Preserve the verified phase-02 backup, take and independently restore a fresh public-data backup before any phase-04 migration; document Auth/Storage/Vault recovery limits.

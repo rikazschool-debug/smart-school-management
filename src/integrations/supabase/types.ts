@@ -5172,6 +5172,7 @@ export type Database = {
           iban: string
           id: string
           is_active: boolean
+          is_synthetic: boolean
           key_version: number
           legacy_fin_pay_index: number | null
           notes: string | null
@@ -5196,6 +5197,7 @@ export type Database = {
           iban: string
           id?: string
           is_active?: boolean
+          is_synthetic?: boolean
           key_version?: number
           legacy_fin_pay_index?: number | null
           notes?: string | null
@@ -5219,6 +5221,7 @@ export type Database = {
           iban?: string
           id?: string
           is_active?: boolean
+          is_synthetic?: boolean
           key_version?: number
           legacy_fin_pay_index?: number | null
           notes?: string | null
@@ -5250,6 +5253,74 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      bank_claim_drafts: {
+        Row: {
+          claim_id: string | null
+          created_at: string
+          expires_at: string
+          files: NonNullable<Json>
+          guardian_id: string
+          id: string
+          payload: NonNullable<Json>
+          request_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          claim_id?: string | null
+          created_at?: string
+          expires_at: string
+          files?: NonNullable<Json>
+          guardian_id: string
+          id?: string
+          payload: NonNullable<Json>
+          request_key: string
+        }
+        Update: {
+          claim_id?: string | null
+          created_at?: string
+          expires_at?: string
+          files?: NonNullable<Json>
+          guardian_id?: string
+          id?: string
+          payload?: NonNullable<Json>
+          request_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_claim_drafts_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_claim_drafts_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_claim_rate: {
+        Row: {
+          attempts: number
+          user_id: string
+          window_started: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          user_id: string
+          window_started: string
+        }
+        Update: {
+          attempts?: number
+          user_id?: string
+          window_started?: string
+        }
+        Relationships: []
       }
       bank_collection_links: {
         Row: {
@@ -6275,6 +6346,180 @@ export type Database = {
           },
         ]
       }
+      bank_transfer_claim_allocations: {
+        Row: {
+          amount: number
+          claim_id: string
+          created_at: string
+          id: string
+          kind: string
+          obligation_id: string | null
+          org_id: string
+          school_id: string
+          student_id: string
+          version: number
+          year_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          claim_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          obligation_id?: string | null
+          org_id: string
+          school_id: string
+          student_id: string
+          version?: number
+          year_id?: string | null
+        }
+        Update: {
+          amount?: number
+          claim_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          obligation_id?: string | null
+          org_id?: string
+          school_id?: string
+          student_id?: string
+          version?: number
+          year_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transfer_claim_allocations_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claim_allocations_obligation_id_fkey"
+            columns: ["obligation_id"]
+            isOneToOne: false
+            referencedRelation: "sf_obligations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claim_allocations_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claim_allocations_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transfer_claim_attachments: {
+        Row: {
+          claim_id: string
+          created_at: string
+          created_by: string | null
+          file_name: string
+          id: string
+          mime: string
+          org_id: string
+          school_id: string
+          sha256: string
+          size: number
+          storage_path: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          claim_id: string
+          created_at?: string
+          created_by?: string | null
+          file_name: string
+          id?: string
+          mime: string
+          org_id: string
+          school_id: string
+          sha256: string
+          size: number
+          storage_path: string
+          version: number
+        }
+        Update: {
+          claim_id?: string
+          created_at?: string
+          created_by?: string | null
+          file_name?: string
+          id?: string
+          mime?: string
+          org_id?: string
+          school_id?: string
+          sha256?: string
+          size?: number
+          storage_path?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transfer_claim_attachments_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transfer_claim_events: {
+        Row: {
+          action: string
+          actor: string | null
+          claim_id: string
+          created_at: string
+          from_status: string | null
+          id: string
+          note: string | null
+          revision: number
+          to_status: string | null
+          visibility: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          claim_id: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          revision: number
+          to_status?: string | null
+          visibility: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          claim_id?: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          revision?: number
+          to_status?: string | null
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transfer_claim_events_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_transfer_claim_students: {
         Row: {
           amount: number
@@ -6309,6 +6554,42 @@ export type Database = {
           },
         ]
       }
+      bank_transfer_claim_versions: {
+        Row: {
+          claim_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          revision: number
+          snapshot: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          claim_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          revision: number
+          snapshot: NonNullable<Json>
+        }
+        Update: {
+          claim_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          revision?: number
+          snapshot?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transfer_claim_versions_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_transfer_claims: {
         Row: {
           account_id: string
@@ -6316,24 +6597,35 @@ export type Database = {
           amount: number
           approved_at: string | null
           approved_by: string | null
+          claim_no: string | null
           claimed_ref: string | null
+          completion_request_key: string | null
           created_at: string
+          data_version: number
+          duplicate_suspected: boolean
           file_id: string | null
           guardian_id: string
           guardian_note: string | null
           id: string
+          key_version: number
           org_id: string
           payer_account_enc: string | null
           payer_account_hash: string | null
           payer_account_masked: string | null
           payer_name: string | null
+          related_claim_id: string | null
+          remainder_kind: string
+          remainder_student_id: string | null
           request_key: string
           reviewed_at: string | null
           reviewed_by: string | null
+          revision: number
           school_id: string
+          sender_bank: string | null
           status: string
           transaction_id: string | null
           transfer_date: string
+          transfer_time: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -6343,24 +6635,35 @@ export type Database = {
           amount: number
           approved_at?: string | null
           approved_by?: string | null
+          claim_no?: string | null
           claimed_ref?: string | null
+          completion_request_key?: string | null
           created_at?: string
+          data_version?: number
+          duplicate_suspected?: boolean
           file_id?: string | null
           guardian_id: string
           guardian_note?: string | null
           id?: string
+          key_version?: number
           org_id: string
           payer_account_enc?: string | null
           payer_account_hash?: string | null
           payer_account_masked?: string | null
           payer_name?: string | null
+          related_claim_id?: string | null
+          remainder_kind?: string
+          remainder_student_id?: string | null
           request_key: string
           reviewed_at?: string | null
           reviewed_by?: string | null
+          revision?: number
           school_id: string
+          sender_bank?: string | null
           status?: string
           transaction_id?: string | null
           transfer_date: string
+          transfer_time?: string | null
           updated_at?: string
         }
         Update: {
@@ -6369,24 +6672,35 @@ export type Database = {
           amount?: number
           approved_at?: string | null
           approved_by?: string | null
+          claim_no?: string | null
           claimed_ref?: string | null
+          completion_request_key?: string | null
           created_at?: string
+          data_version?: number
+          duplicate_suspected?: boolean
           file_id?: string | null
           guardian_id?: string
           guardian_note?: string | null
           id?: string
+          key_version?: number
           org_id?: string
           payer_account_enc?: string | null
           payer_account_hash?: string | null
           payer_account_masked?: string | null
           payer_name?: string | null
+          related_claim_id?: string | null
+          remainder_kind?: string
+          remainder_student_id?: string | null
           request_key?: string
           reviewed_at?: string | null
           reviewed_by?: string | null
+          revision?: number
           school_id?: string
+          sender_bank?: string | null
           status?: string
           transaction_id?: string | null
           transfer_date?: string
+          transfer_time?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -6409,6 +6723,20 @@ export type Database = {
             columns: ["guardian_id"]
             isOneToOne: false
             referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claims_related_claim_id_fkey"
+            columns: ["related_claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claims_remainder_student_id_fkey"
+            columns: ["remainder_student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
             referencedColumns: ["id"]
           },
           {
@@ -6439,6 +6767,7 @@ export type Database = {
           name_en: string
           notes: string | null
           org_id: string | null
+          reference_unique: boolean
           supported_integrations: string[]
           updated_at: string
         }
@@ -6454,6 +6783,7 @@ export type Database = {
           name_en: string
           notes?: string | null
           org_id?: string | null
+          reference_unique?: boolean
           supported_integrations?: string[]
           updated_at?: string
         }
@@ -6468,6 +6798,7 @@ export type Database = {
           name_en?: string
           notes?: string | null
           org_id?: string | null
+          reference_unique?: boolean
           supported_integrations?: string[]
           updated_at?: string
         }
@@ -31978,8 +32309,31 @@ export type Database = {
         Args: { _bank: string; _org: string }
         Returns: boolean
       }
+      _bank_claim_guard: {
+        Args: { _action: string; _school: string }
+        Returns: undefined
+      }
+      _bank_claim_notify_staff: {
+        Args: { _action: string; _claim: string }
+        Returns: undefined
+      }
+      _bank_claim_ok: {
+        Args: { _action: string; _school: string }
+        Returns: boolean
+      }
+      _bank_claim_rate_guard: { Args: { _user: string }; Returns: undefined }
+      _bank_claim_validate: { Args: { _p: Json }; Returns: Json }
       _bank_dec: { Args: { _b: string; _ver?: number }; Returns: string }
       _bank_enc: { Args: { _v: string; _ver?: number }; Returns: string }
+      _bank_family_account_ok: { Args: { _account: string }; Returns: boolean }
+      _bank_family_child_ok: {
+        Args: { _account: string; _student: string }
+        Returns: boolean
+      }
+      _bank_family_guardian: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       _bank_hmac: { Args: { _v: string }; Returns: string }
       _bank_iban_ok: { Args: { _iban: string }; Returns: boolean }
       _bank_import_check: {
@@ -32010,7 +32364,15 @@ export type Database = {
         Args: { _account: string; _actor: string; _p: Json }
         Returns: Json
       }
+      _bank_simulator_save: {
+        Args: { _account: string; _actor: string; _p: Json }
+        Returns: Json
+      }
       _bank_step_ok: {
+        Args: { _from: string; _kind: string; _to: string }
+        Returns: boolean
+      }
+      _bank_step_ok_pre05: {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
       }
@@ -34338,6 +34700,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      _perm_catalog_v_bank05: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       _perm_catalog_v_sf: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v11: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v12: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -34392,6 +34758,10 @@ export type Database = {
         Returns: boolean
       }
       _perm_valid_pre_bank04: {
+        Args: { _action: string; _scope: string; _section: string }
+        Returns: boolean
+      }
+      _perm_valid_pre_bank05: {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
       }
@@ -36582,11 +36952,108 @@ export type Database = {
       }
       bank_bank_save: { Args: { _org: string; _p: Json }; Returns: string }
       bank_banks_list: { Args: { _org: string }; Returns: Json }
+      bank_claim_abort: { Args: { _draft: string }; Returns: Json }
+      bank_claim_action: {
+        Args: {
+          _action: string
+          _id: string
+          _note?: string
+          _revision?: number
+          _school: string
+        }
+        Returns: Json
+      }
+      bank_claim_attachment_read: {
+        Args: { _attachment: string; _claim: string }
+        Returns: string
+      }
+      bank_claim_begin: { Args: { _files: Json; _p: Json }; Returns: Json }
+      bank_claim_caps: { Args: { _school: string }; Returns: Json }
+      bank_claim_detail: {
+        Args: { _id: string; _school: string }
+        Returns: Json
+      }
+      bank_claim_finish: {
+        Args: { _draft: string; _paths: Json }
+        Returns: Json
+      }
+      bank_claim_finish_debug: {
+        Args: { _draft: string; _paths: Json }
+        Returns: Json
+      }
+      bank_claim_list: {
+        Args: { _f?: Json; _school: string }
+        Returns: {
+          amount: number
+          bank_name: string
+          children: string
+          claim_no: string
+          claimed_ref: string
+          created_at: string
+          duplicate_suspected: boolean
+          guardian_name: string
+          id: string
+          reviewer: string
+          revision: number
+          status: string
+          transfer_date: string
+          waiting: string
+        }[]
+      }
+      bank_claim_overview: { Args: { _school: string }; Returns: Json }
       bank_connection_save: {
         Args: { _org: string; _p: Json }
         Returns: string
       }
       bank_connections_list: { Args: { _org: string }; Returns: Json }
+      bank_family_accounts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          account_id: string
+          account_number_masked: string
+          bank_code: string
+          bank_id: string
+          bank_name: string
+          bank_name_en: string
+          beneficiary: string
+          currency: string
+          iban: string
+          legacy: boolean
+          legacy_index: number
+          logo_path: string
+          notes: string
+          org_id: string
+          proof_enabled: boolean
+          review_required: boolean
+          school_id: string
+          school_name: string
+          structured: boolean
+        }[]
+      }
+      bank_family_claim: { Args: { _id: string }; Returns: Json }
+      bank_family_claim_cancel: {
+        Args: { _id: string; _revision: number }
+        Returns: boolean
+      }
+      bank_family_claim_options: { Args: { _account: string }; Returns: Json }
+      bank_family_claims: {
+        Args: { _f?: Json }
+        Returns: {
+          amount: number
+          bank_name: string
+          children_count: number
+          claim_no: string
+          created_at: string
+          duplicate_suspected: boolean
+          id: string
+          revision: number
+          school_id: string
+          school_name: string
+          status: string
+          transfer_date: string
+          updated_at: string
+        }[]
+      }
       bank_import_begin: {
         Args: { _account: string; _p: Json; _token: string }
         Returns: Json
@@ -36623,7 +37090,9 @@ export type Database = {
         Args: { _bank: string; _org: string; _path: string }
         Returns: undefined
       }
-      bank_logo_read: { Args: { _bank: string; _org: string }; Returns: string }
+      bank_logo_read:
+        | { Args: { _account: string }; Returns: string }
+        | { Args: { _bank: string; _org: string }; Returns: string }
       bank_overview: { Args: { _f?: Json; _org: string }; Returns: Json }
       bank_recon_accounts: { Args: { _school: string }; Returns: Json }
       bank_recon_caps: { Args: { _school: string }; Returns: Json }

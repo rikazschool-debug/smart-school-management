@@ -11,7 +11,7 @@ const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVI
 const client = () => createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(env.VITE_SUPABASE_PUBLISHABLE_KEY) as any } });
 const F = "/tmp/browser/bank/fixture.json";
 const must = <T,>(r: { data: T; error: any }, w: string) => { if (r.error) throw new Error(`${w}: ${r.error.message}`); return r.data; };
-function iban(stamp: number, n: number) { const bban = `99${String(stamp).slice(-13)}${String(n).padStart(5, "0")}`; const rearranged = `${bban}281000`; let rem = 0; for (const d of rearranged) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
+function iban(stamp: number, n: number, bank = "99") { const bban = `${bank}${String(stamp).slice(-13)}${String(n).padStart(5, "0")}`; const rearranged = `${bban}281000`; let rem = 0; for (const d of rearranged) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
 async function removeTree(bucket: string, prefix: string) { const listed = await admin.storage.from(bucket).list(prefix, { limit: 1000 }); if (listed.error) throw listed.error; const files = (listed.data ?? []).filter(x => x.id).map(x => `${prefix}/${x.name}`); if (files.length) must(await admin.storage.from(bucket).remove(files), `storage ${bucket}`); for (const folder of (listed.data ?? []).filter(x => !x.id)) await removeTree(bucket, `${prefix}/${folder.name}`); }
 if (process.argv[2] === "setup") {
   const stamp = Date.now(), pw = "Test-" + crypto.randomUUID(); const IB = Array.from({ length: 8 }, (_, i) => iban(stamp, i + 1)); const users: Record<string, { id: string; email: string }> = {};
@@ -32,9 +32,10 @@ if (process.argv[2] === "setup") {
     { section: "bank_reconciliation", action: "import", effect: "grant", scope: "branch" },
   ] }, _reason: "اختبار واجهة المطابقة" }), "perm");
   for (let i = 0; i < 3; i++) {
-    must(await oc.rpc("bank_account_save", { _p: { school_id: schools[i], bank: "SNB", iban: IB[i * 2], beneficiary: "مستفيد تجريبي " + (i + 1), account_number: "100200300" + i } }), "acc");
-    must(await oc.rpc("bank_account_save", { _p: { school_id: schools[i], bank: "RJHI", iban: IB[i * 2 + 1], beneficiary: "مستفيد تجريبي " + (i + 1) } }), "acc");
+    must(await oc.rpc("bank_account_save", { _p: { school_id: schools[i], bank: "SNB", iban: iban(stamp, i * 2 + 1, "10"), beneficiary: "مستفيد تجريبي " + (i + 1), account_number: "100200300" + i } }), "acc");
+    must(await oc.rpc("bank_account_save", { _p: { school_id: schools[i], bank: "RJHI", iban: iban(stamp, i * 2 + 2, "80"), beneficiary: "مستفيد تجريبي " + (i + 1) } }), "acc");
   }
+  must(await oc.rpc("bank_account_save", { _p: { school_id: schools[0], bank: "MOCK", iban: iban(stamp, 8), beneficiary: "حساب محاكاة اصطناعي", synthetic: true } }), "mock account");
   must(await admin.from("fin_branch_pay").upsert({ school_id: schools[3], org_id: org, banks: [{ bank: "البنك الأهلي", holder: "أجيال المعالي (تجريبي)", iban: IB[6] }, { bank: "مصرف الراجحي", holder: "", iban: "" }], links: [] }), "legacy");
   mkdirSync("/tmp/browser/bank", { recursive: true });
   writeFileSync(F, JSON.stringify({ org, schools, users, pw, stamp, ibans: IB }));
