@@ -81,13 +81,15 @@ try {
   const race = await Promise.all([acc.c, acc2.c, acc.c, acc2.c].map((c, i) => c.rpc("bank_match_action", { _match: m1.id, _action: "confirm", _p: { idem_key: i % 2 ? crypto.randomUUID() : key, expected_updated_at: before1.updated_at } })));
   const okRace = race.filter(r => !r.error && !(r.data as any)?.replayed).length;
   check("18 concurrent confirm by two accountants: exactly one decision", okRace === 1, race.map(r => r.error?.message ?? r.data));
-  const after1 = (await admin.from("bank_transaction_matches").select("status,matched_amount,reviewed_by,decided_at").eq("id", m1.id).single()).data as any;
+  const after1 = (await admin.from("bank_transaction_matches").select("status,matched_amount,reviewed_by,decided_at,idem_key").eq("id", m1.id).single()).data as any;
   const c1 = (await admin.from("bank_transfer_claims").select("status,transaction_id").eq("id", C1.id).single()).data as any;
   const t1 = (await admin.from("bank_transactions").select("status,match_status").eq("id", T1).single()).data as any;
   check("19 confirmation: match pending_approval, claim pending_financial, txn pending_approval, decider recorded", after1.status === "pending_approval" && Number(after1.matched_amount) === 1000 && !!after1.reviewed_by && !!after1.decided_at && c1.status === "pending_financial" && c1.transaction_id === T1 && t1.match_status === "pending_approval" && t1.status === "received", { after1, c1, t1 });
-  const replay = must(await acc.c.rpc("bank_match_action", { _match: m1.id, _action: "confirm", _p: { idem_key: key } }), "replay") as any;
+  const winningKey = after1.idem_key;
+  if (!winningKey) throw new Error("winning confirmation did not save its idempotency key");
+  const replay = must(await acc.c.rpc("bank_match_action", { _match: m1.id, _action: "confirm", _p: { idem_key: winningKey } }), "replay") as any;
   check("20 idempotency key replays the same result", replay.replayed === true && replay.id === m1.id);
-  check("21 key reused for another match is refused", !!err(await acc.c.rpc("bank_match_action", { _match: crypto.randomUUID(), _action: "confirm", _p: { idem_key: key } })));
+  check("21 key reused for another match is refused", !!err(await acc.c.rpc("bank_match_action", { _match: crypto.randomUUID(), _action: "confirm", _p: { idem_key: winningKey } })));
   const C1b = await claim({ amount: 1000, claimed_ref: "REF-0001", payer_account_hash: H1 });
   const sx = (await sugg(T1)).filter(x => x.claim_id === C1b.id && x.status === "possible");
   check("22 fully used transaction receives no new suggestions", sx.length === 0);

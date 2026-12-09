@@ -30,6 +30,17 @@ async function setup() {
 }
 if (mode === "--run-existing") { if (!existsSync(F)) throw new Error("no existing performance fixture"); const f = JSON.parse(readFileSync(F, "utf8")); org = f.org; S = f.S; A = f.A; ids.push(...f.users); runner = admin; }
 else await setup();
+async function matchCounts() {
+  let total = 0, conflicts = 0;
+  for (let offset = 0; ; offset += 1000) {
+    const r = await admin.from("bank_transaction_matches").select("id,classification,bank_transactions!inner(org_id)").eq("bank_transactions.org_id", org).order("id").range(offset, offset + 999);
+    if (r.error) throw new Error(`match counts: ${r.error.message}`);
+    total += r.data.length;
+    conflicts += r.data.filter((m) => m.classification === "conflict").length;
+    if (r.data.length < 1000) return { total, conflicts };
+  }
+}
+const existingMatches = (await matchCounts()).total;
 const call = (scope: any) => runner === admin
   ? admin.rpc("_bank_match_engine", { _org: org, _school: S, _scope: scope, _trigger: "manual", _actor: null })
   : runner.rpc("bank_match_run", { _school: S, _scope: scope });
@@ -43,16 +54,15 @@ try {
   // Resume from the cursor returned before the interruption; no batch is replayed.
   while (cursor) { const { r, ms } = await batch(cursor); if (!r.next_txn || r.errors?.length) throw new Error("resume batch failed"); processed += r.txns; suggestions += r.new_suggestions; batches.push({ txns: r.txns, ms, run_id: r.id, new: r.new_suggestions }); cursor = r.has_more ? r.next_txn : ""; }
   const totalMs = wall() - started;
-  const txnIds = (await admin.from("bank_transactions").select("id").eq("org_id", org)).data!.map(x => x.id);
-  const count1 = (await admin.from("bank_transaction_matches").select("id", { count: "exact", head: true }).in("transaction_id", txnIds)).count;
-  const conflicts = (await admin.from("bank_transaction_matches").select("id", { count: "exact", head: true }).eq("status", "conflict").in("transaction_id", txnIds)).count;
+  const counts = await matchCounts();
+  const count1 = counts.total, conflicts = counts.conflicts;
   const unfinished = (await admin.from("bank_match_runs").select("id", { count: "exact", head: true }).eq("org_id", org).is("finished_at", null)).count;
   console.log("FULL_BATCHED", JSON.stringify({ transactions: 1000, claims: 1000, stopped_after: 400, processed, batch_count: batches.length, batches, total_wall_ms: totalMs, suggestions, conflicts, unfinishedAfterStop, unfinished }));
-  if (processed !== 1000 || batches.length !== 100 || suggestions !== 2000 || count1 !== 2000 || conflicts !== 2000 || unfinishedAfterStop !== 0 || unfinished !== 0) throw new Error("performance/resume assertion failed");
+  if (processed !== 1000 || batches.length !== 100 || existingMatches + suggestions !== 2000 || count1 !== 2000 || conflicts !== 2000 || unfinishedAfterStop !== 0 || unfinished !== 0) throw new Error("performance/resume assertion failed");
   cursor = ""; let rerunSuggestions = 0, rerunBatches = 0; const rerunStart = wall();
   do { const { r } = await batch(cursor); rerunSuggestions += r.new_suggestions; rerunBatches++; cursor = r.has_more ? r.next_txn : ""; } while (cursor);
   const rerunMs = wall() - rerunStart;
-  const finalCount = (await admin.from("bank_transaction_matches").select("id", { count: "exact", head: true }).in("transaction_id", txnIds)).count;
+  const finalCount = (await matchCounts()).total;
   console.log("RERUN_BATCHED", JSON.stringify({ batches: rerunBatches, total_wall_ms: rerunMs, new_suggestions: rerunSuggestions, finalCount }));
   if (rerunBatches !== 100 || rerunSuggestions !== 0 || finalCount !== 2000) throw new Error("idempotent rerun assertion failed");
   console.log("PASS performance 1000x1000 with competing candidates, measured batched total, idempotent rerun, interruption/resume and no pending operations");

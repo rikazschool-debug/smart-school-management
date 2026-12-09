@@ -56,7 +56,12 @@ try {
   const tm = await txn("CLOSE-MULTI", 10000); const mm = (await matches(multi.id)).find(x => x.transaction_id === tm && x.status === "possible");
   check("46a one transaction + one claim + three proposed allocations (5000/3000/2000)", !!mm && (await admin.from("bank_transfer_claims").select("id", { count: "exact", head: true }).eq("id", multi.id)).count === 1 && (await admin.from("bank_transfer_claim_students").select("student_id,amount").eq("claim_id", multi.id)).data?.length === 3, await matches(multi.id));
   check("46b no financial rows created before confirmation", fp() === before);
-  must(await acc.c.rpc("bank_match_action", { _match: mm!.id, _action: "confirm", _p: { idem_key: crypto.randomUUID() } }), "confirm multi");
+  const multiKey = crypto.randomUUID();
+  must(await acc.c.rpc("bank_match_action", { _match: mm!.id, _action: "confirm", _p: { idem_key: multiKey } }), "confirm multi");
+  check("77f idempotent replay still refuses principal without confirm permission", !!err(await pn.c.rpc("bank_match_action", { _match: mm!.id, _action: "confirm", _p: { idem_key: multiKey } })));
+  check("77g idempotent replay still refuses a guardian", !!err(await guardian.c.rpc("bank_match_action", { _match: mm!.id, _action: "confirm", _p: { idem_key: multiKey } })));
+  const replay = await acc.c.rpc("bank_match_action", { _match: mm!.id, _action: "confirm", _p: { idem_key: multiKey } });
+  check("77h authorized confirm replay returns the same match", !replay.error && (replay.data as any)?.id === mm!.id && (replay.data as any)?.replayed === true, replay.error);
   const queue = must(await acc.c.rpc("bank_financial_queue", { _school: S }), "queue") as any[]; const qm = queue.find(x => x.id === mm!.id);
   const md = must(await acc.c.rpc("bank_match_detail", { _match: mm!.id }), "multi detail") as any;
   check("46c one bank confirmation puts all three children in the financial waiting queue", qm?.claim?.students?.length === 3 && ["الطالب الأول 5000", "الطالب الثاني 3000", "الطالب الثالث 2000"].every(n => qm.claim.students.includes(n)) && md.special_case === "multi_child" && md.allocations.map((a: any) => Number(a.amount)).sort((a: number, b: number) => a - b).join(",") === "2000,3000,5000", { qm, md });

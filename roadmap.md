@@ -1,3 +1,12 @@
+## Dec 9 — banking phase 07 (test only)
+- [ ] Close all phase-six matrix evidence; replay safety fixed (23/23), security delta identified (14 guarded RPCs), full measured rerun 339.516s/2000 conflicts/zero new suggestions verified; original first-run acceptance still incomplete.
+- [ ] Full recovery blocked: fresh public restore 530 tables/59,660 rows/986 FKs passed; account metadata 1034 and 395 attachment copies verified; Auth passwords, Vault, full logic restore and provider automatic backups unverified. Original finance SHA-256 unchanged.
+- [x] Replace independent banking strip with an equal main integrations tab; expose dashboard-card shortcut; desktop/mobile/deep-link/non-owner/school-path browser 12/12, targeted units 80/80.
+- [ ] Integrate guarded atomic financial approval, existing collections/receipts, allocations, prior-payment links and idempotency after safety gates pass.
+- [ ] Implement guarded financial reversal, versioned bank reconciliation, family updates, internal notifications and reports without external sending.
+- [ ] Run 160 evidence-linked acceptance checks plus previous-phase regressions, verify original records and clean isolated fixtures with sealed audit retained.
+- [ ] Issue final phase-seven report after recovery gate; progress report delivered with 160 explicit rows (7 verified, 10 partial, 143 unverified). No financial activation, publication, real accounts/payments, banks/Wafeq connection or phase eight.
+
 ## Dec 9 — banking phase 06 closure (test only)
 - [x] Move central bank administration under owner-only integrations with breadcrumb/back and desktop/mobile evidence; retain school reconciliation route (browser 14/14).
 - [x] Close six unverified acceptance items and the partial reference/completion/simulator/reversal/notes/notification/audit items (closure 20/20 prepared; previous-payment/manual-cycle rollback assertions all passed).

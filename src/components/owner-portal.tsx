@@ -146,11 +146,11 @@ const CARDS: Card[] = [
     key: "integrations", get title() { return tr("ws24.ownerportal.411"); }, icon: Plug, to: "/app/integrations", get open() { return tr("ws24.ownerportal.412"); },
     get desc() { return tr("ws24.ownerportal.413"); },
     features: [
+      { icon: Landmark, label: "إدارة الربط البنكي", to: "/app/banking" },
       { icon: KeyRound, get label() { return tr("ws24.page.111"); }, to: "/app/integrations", search: { tab: "keys" } },
       { icon: Plug, get label() { return tr("ws24.page.113"); }, to: "/app/integrations", search: { tab: "logs" } },
       { icon: Plug, get label() { return tr("ws24.page.114"); }, to: "/app/integrations", search: { tab: "webhooks" } },
       { icon: Wallet, get label() { return tr("ws24.page.115"); }, to: "/app/integrations", search: { tab: "inbox" } },
-      { icon: Landmark, label: "إدارة الربط البنكي", to: "/app/banking" },
     ],
   },
   {

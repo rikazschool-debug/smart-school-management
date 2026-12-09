@@ -1,5 +1,12 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-09 — Banking phase 07 started (test only)
+- Replaced the separate integrations banking strip with a shared main tab and visible central-card shortcut; named banking route function fixed stale page navigation. Signed-in browser 12/12 (desktop/mobile/deep links/back/non-owner/school route), units 80/80.
+- Fresh public-data backup/isolated restore verified 530 tables, 59,660 rows and 986 FKs; account metadata 1034 and 395 Storage binaries checksum-verified. Auth password/Vault/full logic restoration/provider automatic backup coverage remains unverified and blocks financial activation.
+- Fixed a real bank_match_action replay authorization bypass (permission before prior-result return); closure tests 23/23. Engine 55/55, IBAN 17/17, phase5 50/50, phase4 32/32, access 40/40. Security delta is fourteen guarded authenticated banking RPCs (1592 vs 1578), not fourteen proven vulnerabilities.
+- Existing 1000×1000 full rerun: 339.516s, 100 batches, 2000 suggestions/conflicts, zero new suggestions and unfinished runs; first-run acceptance not retrospectively declared passed. Fixture retired and audit retained. Original five-table financial SHA-256 unchanged; no financial writes, publish, bank/Wafeq connection or phase8.
+- Progress report carries 160 explicit rows: 7 verified, 10 partial, 143 unverified. Phase7 is not closed; full recovery coverage is the external blocker.
+
 ## 2026-12-09 — Banking phase 06 closure (test only)
 - Moved central bank administration navigation under owner-only «التكاملات وواجهات API», with direct-link breadcrumb/back and desktop/mobile sidebar state; school reconciliation and its URL remain unchanged. Browser navigation journey passed 14/14.
 - Closed multi-child 10,000 = 5,000+3,000+2,000, claim-without-transaction, MOCK auto-trigger, explicit principal grant/revocation, private matching notes, notification dedupe and sealed audit checks in bank-phase6-closure-e2e (20/20 after adding trusted/non-unique reference evidence).
