@@ -5156,6 +5156,1041 @@ export type Database = {
           },
         ]
       }
+      bank_accounts: {
+        Row: {
+          account_name: string | null
+          account_number: string | null
+          bank_id: string
+          beneficiary_name: string
+          connection_status: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          iban: string
+          id: string
+          is_active: boolean
+          legacy_fin_pay_index: number | null
+          org_id: string
+          school_id: string
+          updated_at: string
+          visible_to_guardian: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          account_name?: string | null
+          account_number?: string | null
+          bank_id: string
+          beneficiary_name: string
+          connection_status?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          iban: string
+          id?: string
+          is_active?: boolean
+          legacy_fin_pay_index?: number | null
+          org_id: string
+          school_id: string
+          updated_at?: string
+          visible_to_guardian?: boolean
+        }
+        Update: {
+          account_name?: string | null
+          account_number?: string | null
+          bank_id?: string
+          beneficiary_name?: string
+          connection_status?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          iban?: string
+          id?: string
+          is_active?: boolean
+          legacy_fin_pay_index?: number | null
+          org_id?: string
+          school_id?: string
+          updated_at?: string
+          visible_to_guardian?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_accounts_bank_id_fkey"
+            columns: ["bank_id"]
+            isOneToOne: false
+            referencedRelation: "banks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_accounts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_accounts_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_collection_links: {
+        Row: {
+          collection_id: string
+          created_at: string
+          transaction_id: string
+          via: string
+        }
+        ComputedFields: never
+        Insert: {
+          collection_id: string
+          created_at?: string
+          transaction_id: string
+          via: string
+        }
+        Update: {
+          collection_id?: string
+          created_at?: string
+          transaction_id?: string
+          via?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_collection_links_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: true
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_collection_links_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_connection_accounts: {
+        Row: {
+          account_id: string
+          connection_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          connection_id: string
+        }
+        Update: {
+          account_id?: string
+          connection_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_connection_accounts_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_connection_accounts_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_connections: {
+        Row: {
+          bank_id: string
+          created_at: string
+          enabled: boolean
+          environment: string
+          id: string
+          kind: string
+          last_attempt_at: string | null
+          last_error_code: string | null
+          last_success_at: string | null
+          org_id: string
+          secret_ref: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bank_id: string
+          created_at?: string
+          enabled?: boolean
+          environment?: string
+          id?: string
+          kind: string
+          last_attempt_at?: string | null
+          last_error_code?: string | null
+          last_success_at?: string | null
+          org_id: string
+          secret_ref?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          bank_id?: string
+          created_at?: string
+          enabled?: boolean
+          environment?: string
+          id?: string
+          kind?: string
+          last_attempt_at?: string | null
+          last_error_code?: string | null
+          last_success_at?: string | null
+          org_id?: string
+          secret_ref?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_connections_bank_id_fkey"
+            columns: ["bank_id"]
+            isOneToOne: false
+            referencedRelation: "banks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_connections_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_events: {
+        Row: {
+          action: string
+          actor: string | null
+          after_data: Json | null
+          attempt: number | null
+          before_data: Json | null
+          created_at: string
+          entity: string
+          entity_id: string | null
+          error_code: string | null
+          id: number
+          org_id: string | null
+          school_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          after_data?: Json | null
+          attempt?: number | null
+          before_data?: Json | null
+          created_at?: string
+          entity: string
+          entity_id?: string | null
+          error_code?: string | null
+          id?: never
+          org_id?: string | null
+          school_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          after_data?: Json | null
+          attempt?: number | null
+          before_data?: Json | null
+          created_at?: string
+          entity?: string
+          entity_id?: string | null
+          error_code?: string | null
+          id?: never
+          org_id?: string | null
+          school_id?: string | null
+        }
+        Relationships: []
+      }
+      bank_import_batches: {
+        Row: {
+          account_id: string
+          error_summary: NonNullable<Json>
+          file_name: string | null
+          file_sha256: string
+          id: string
+          imported_at: string
+          imported_by: string | null
+          org_id: string
+          rows_duplicate: number
+          rows_new: number
+          rows_rejected: number
+          rows_total: number
+          school_id: string
+          source: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          error_summary?: NonNullable<Json>
+          file_name?: string | null
+          file_sha256: string
+          id?: string
+          imported_at?: string
+          imported_by?: string | null
+          org_id: string
+          rows_duplicate?: number
+          rows_new?: number
+          rows_rejected?: number
+          rows_total?: number
+          school_id: string
+          source: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          error_summary?: NonNullable<Json>
+          file_name?: string | null
+          file_sha256?: string
+          id?: string
+          imported_at?: string
+          imported_by?: string | null
+          org_id?: string
+          rows_duplicate?: number
+          rows_new?: number
+          rows_rejected?: number
+          rows_total?: number
+          school_id?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_import_batches_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_receipt_allocations: {
+        Row: {
+          amount: number
+          collection_id: string | null
+          created_at: string
+          group_id: string
+          id: string
+          kind: string
+          obligation_id: string | null
+          receipt_id: string | null
+          status: string
+          student_id: string
+          updated_at: string
+          year_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          collection_id?: string | null
+          created_at?: string
+          group_id: string
+          id?: string
+          kind: string
+          obligation_id?: string | null
+          receipt_id?: string | null
+          status?: string
+          student_id: string
+          updated_at?: string
+          year_id?: string | null
+        }
+        Update: {
+          amount?: number
+          collection_id?: string | null
+          created_at?: string
+          group_id?: string
+          id?: string
+          kind?: string
+          obligation_id?: string | null
+          receipt_id?: string | null
+          status?: string
+          student_id?: string
+          updated_at?: string
+          year_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_receipt_allocations_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: true
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_receipt_allocations_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "bank_receipt_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_receipt_allocations_obligation_id_fkey"
+            columns: ["obligation_id"]
+            isOneToOne: false
+            referencedRelation: "sf_obligations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_receipt_allocations_receipt_id_fkey"
+            columns: ["receipt_id"]
+            isOneToOne: false
+            referencedRelation: "sf_receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_receipt_allocations_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_receipt_allocations_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_receipt_groups: {
+        Row: {
+          allocated_amount: number
+          approved_at: string | null
+          approved_by: string | null
+          cancel_refs: NonNullable<Json>
+          created_at: string
+          currency: string
+          guardian_id: string | null
+          id: string
+          internal_ref: string
+          org_id: string
+          school_id: string
+          status: string
+          total_amount: number
+          transaction_id: string
+          unallocated_amount: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          allocated_amount?: number
+          approved_at?: string | null
+          approved_by?: string | null
+          cancel_refs?: NonNullable<Json>
+          created_at?: string
+          currency?: string
+          guardian_id?: string | null
+          id?: string
+          internal_ref?: string
+          org_id: string
+          school_id: string
+          status?: string
+          total_amount: number
+          transaction_id: string
+          unallocated_amount?: never
+          updated_at?: string
+        }
+        Update: {
+          allocated_amount?: number
+          approved_at?: string | null
+          approved_by?: string | null
+          cancel_refs?: NonNullable<Json>
+          created_at?: string
+          currency?: string
+          guardian_id?: string | null
+          id?: string
+          internal_ref?: string
+          org_id?: string
+          school_id?: string
+          status?: string
+          total_amount?: number
+          transaction_id?: string
+          unallocated_amount?: never
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_receipt_groups_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_receipt_groups_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_reconciliation_items: {
+        Row: {
+          amount: number
+          collection_id: string | null
+          id: string
+          kind: string
+          reconciliation_id: string
+          transaction_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          collection_id?: string | null
+          id?: string
+          kind: string
+          reconciliation_id: string
+          transaction_id?: string | null
+        }
+        Update: {
+          amount?: number
+          collection_id?: string | null
+          id?: string
+          kind?: string
+          reconciliation_id?: string
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_reconciliation_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_reconciliation_items_reconciliation_id_fkey"
+            columns: ["reconciliation_id"]
+            isOneToOne: false
+            referencedRelation: "bank_reconciliations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_reconciliation_items_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_reconciliations: {
+        Row: {
+          account_id: string
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          day: string
+          difference: number
+          id: string
+          matched_total: number
+          org_id: string
+          posted_total: number
+          reversed_total: number
+          school_id: string
+          status: string
+          total_in: number
+          unlinked_manual_total: number
+          unmatched_total: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          day: string
+          difference?: number
+          id?: string
+          matched_total?: number
+          org_id: string
+          posted_total?: number
+          reversed_total?: number
+          school_id: string
+          status?: string
+          total_in?: number
+          unlinked_manual_total?: number
+          unmatched_total?: number
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          day?: string
+          difference?: number
+          id?: string
+          matched_total?: number
+          org_id?: string
+          posted_total?: number
+          reversed_total?: number
+          school_id?: string
+          status?: string
+          total_in?: number
+          unlinked_manual_total?: number
+          unmatched_total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_reconciliations_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transaction_matches: {
+        Row: {
+          claim_id: string | null
+          collection_id: string | null
+          confidence: number | null
+          created_at: string
+          decided_at: string | null
+          evidence: NonNullable<Json>
+          guardian_id: string | null
+          id: string
+          kind: string
+          reject_reason: string | null
+          reviewed_by: string | null
+          status: string
+          transaction_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          claim_id?: string | null
+          collection_id?: string | null
+          confidence?: number | null
+          created_at?: string
+          decided_at?: string | null
+          evidence?: NonNullable<Json>
+          guardian_id?: string | null
+          id?: string
+          kind: string
+          reject_reason?: string | null
+          reviewed_by?: string | null
+          status?: string
+          transaction_id: string
+          updated_at?: string
+        }
+        Update: {
+          claim_id?: string | null
+          collection_id?: string | null
+          confidence?: number | null
+          created_at?: string
+          decided_at?: string | null
+          evidence?: NonNullable<Json>
+          guardian_id?: string | null
+          id?: string
+          kind?: string
+          reject_reason?: string | null
+          reviewed_by?: string | null
+          status?: string
+          transaction_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transaction_matches_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transaction_matches_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transaction_matches_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transaction_matches_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transaction_sources: {
+        Row: {
+          account_id: string
+          id: string
+          import_id: string | null
+          received_at: string
+          source: string
+          source_key: string
+          transaction_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          id?: string
+          import_id?: string | null
+          received_at?: string
+          source: string
+          source_key: string
+          transaction_id: string
+        }
+        Update: {
+          account_id?: string
+          id?: string
+          import_id?: string | null
+          received_at?: string
+          source?: string
+          source_key?: string
+          transaction_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transaction_sources_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transaction_sources_import_id_fkey"
+            columns: ["import_id"]
+            isOneToOne: false
+            referencedRelation: "bank_import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transaction_sources_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transactions: {
+        Row: {
+          account_id: string
+          amount: number
+          bank_ref: string | null
+          bank_txn_id: string | null
+          booking_date: string | null
+          created_at: string
+          currency: string
+          description: string | null
+          direction: string
+          extra_refs: NonNullable<Json>
+          id: string
+          import_id: string | null
+          match_status: string
+          needs_review: boolean
+          occurred_at: string | null
+          org_id: string
+          payer_account_hash: string | null
+          payer_account_masked: string | null
+          payer_name: string | null
+          raw: NonNullable<Json>
+          received_at: string
+          reversal_of: string | null
+          school_id: string
+          source: string
+          status: string
+          updated_at: string
+          value_date: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          amount: number
+          bank_ref?: string | null
+          bank_txn_id?: string | null
+          booking_date?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          direction: string
+          extra_refs?: NonNullable<Json>
+          id?: string
+          import_id?: string | null
+          match_status?: string
+          needs_review?: boolean
+          occurred_at?: string | null
+          org_id: string
+          payer_account_hash?: string | null
+          payer_account_masked?: string | null
+          payer_name?: string | null
+          raw?: NonNullable<Json>
+          received_at?: string
+          reversal_of?: string | null
+          school_id: string
+          source: string
+          status?: string
+          updated_at?: string
+          value_date?: string | null
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          bank_ref?: string | null
+          bank_txn_id?: string | null
+          booking_date?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          direction?: string
+          extra_refs?: NonNullable<Json>
+          id?: string
+          import_id?: string | null
+          match_status?: string
+          needs_review?: boolean
+          occurred_at?: string | null
+          org_id?: string
+          payer_account_hash?: string | null
+          payer_account_masked?: string | null
+          payer_name?: string | null
+          raw?: NonNullable<Json>
+          received_at?: string
+          reversal_of?: string | null
+          school_id?: string
+          source?: string
+          status?: string
+          updated_at?: string
+          value_date?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transactions_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transactions_import_id_fkey"
+            columns: ["import_id"]
+            isOneToOne: false
+            referencedRelation: "bank_import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transactions_reversal_of_fkey"
+            columns: ["reversal_of"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transfer_claim_students: {
+        Row: {
+          amount: number
+          claim_id: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          claim_id: string
+          student_id: string
+        }
+        Update: {
+          amount?: number
+          claim_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transfer_claim_students_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claim_students_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_transfer_claims: {
+        Row: {
+          account_id: string
+          accountant_note: string | null
+          amount: number
+          approved_at: string | null
+          approved_by: string | null
+          claimed_ref: string | null
+          created_at: string
+          file_id: string | null
+          guardian_id: string
+          guardian_note: string | null
+          id: string
+          org_id: string
+          payer_account_masked: string | null
+          payer_name: string | null
+          request_key: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          school_id: string
+          status: string
+          transaction_id: string | null
+          transfer_date: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          accountant_note?: string | null
+          amount: number
+          approved_at?: string | null
+          approved_by?: string | null
+          claimed_ref?: string | null
+          created_at?: string
+          file_id?: string | null
+          guardian_id: string
+          guardian_note?: string | null
+          id?: string
+          org_id: string
+          payer_account_masked?: string | null
+          payer_name?: string | null
+          request_key: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          school_id: string
+          status?: string
+          transaction_id?: string | null
+          transfer_date: string
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          accountant_note?: string | null
+          amount?: number
+          approved_at?: string | null
+          approved_by?: string | null
+          claimed_ref?: string | null
+          created_at?: string
+          file_id?: string | null
+          guardian_id?: string
+          guardian_note?: string | null
+          id?: string
+          org_id?: string
+          payer_account_masked?: string | null
+          payer_name?: string | null
+          request_key?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          school_id?: string
+          status?: string
+          transaction_id?: string | null
+          transfer_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_transfer_claims_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claims_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "files"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claims_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claims_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_transfer_claims_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      banks: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          integration: string
+          is_active: boolean
+          logo_path: string | null
+          name_ar: string
+          name_en: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          integration?: string
+          is_active?: boolean
+          logo_path?: string | null
+          name_ar: string
+          name_en: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          integration?: string
+          is_active?: boolean
+          logo_path?: string | null
+          name_ar?: string
+          name_en?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       bc_notice_log: {
         Row: {
           action: string
@@ -28163,6 +29198,64 @@ export type Database = {
         }
         Relationships: []
       }
+      verified_payer_accounts: {
+        Row: {
+          guardian_id: string
+          id: string
+          org_id: string
+          payer_account_hash: string
+          payer_account_masked: string
+          payer_name: string | null
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          verified_at: string
+          verified_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          guardian_id: string
+          id?: string
+          org_id: string
+          payer_account_hash: string
+          payer_account_masked: string
+          payer_name?: string | null
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          verified_at?: string
+          verified_by: string
+        }
+        Update: {
+          guardian_id?: string
+          id?: string
+          org_id?: string
+          payer_account_hash?: string
+          payer_account_masked?: string
+          payer_name?: string | null
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          verified_at?: string
+          verified_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verified_payer_accounts_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "verified_payer_accounts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vice_scopes: {
         Row: {
           created_at: string
@@ -30587,6 +31680,13 @@ export type Database = {
         }[]
       }
       _auto_card: { Args: { _student: string }; Returns: undefined }
+      _bank_iban_ok: { Args: { _iban: string }; Returns: boolean }
+      _bank_mask: { Args: { _v: string }; Returns: string }
+      _bank_step_ok: {
+        Args: { _from: string; _kind: string; _to: string }
+        Returns: boolean
+      }
+      _bank_txn_ingest: { Args: { _account: string; _p: Json }; Returns: Json }
       _bc_audience: {
         Args: { _t: Json }
         Returns: {
@@ -35127,6 +36227,8 @@ export type Database = {
           teacher_id: string
         }[]
       }
+      bank_account_save: { Args: { _p: Json }; Returns: string }
+      bank_accounts_list: { Args: { _school: string }; Returns: Json }
       bc_add_file: {
         Args: { _id: string; _mime: string; _name: string; _size: number }
         Returns: {

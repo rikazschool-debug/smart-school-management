@@ -69,3 +69,4 @@
 - Cleanup preflight is read-only; destructive attempts use an approved administrative transaction that rolls back on failure. Public-data backup verification restores every typed row and public FK in isolated PostgreSQL, explicitly excluding Auth, Storage binaries, Vault and application schema logic; partial restore must never authorize deletion.
 - Years: group-created; per-school status via school_year_approve only; schools.kind via org_school_set_kind. Explicit year structure and shared school views: src/components/AGENTS.md. Why: retain historical IDs.
 - Properties (pr_*): src/components/properties/AGENTS.md.
+- Banking (bank_*): RPC-only; see src/lib/banking/AGENTS.md.
