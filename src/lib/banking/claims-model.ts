@@ -10,7 +10,7 @@ export const CLAIM_STATUSES = {
   cancelled: "ملغى",
 } as const;
 export type ClaimStatus = keyof typeof CLAIM_STATUSES;
-export const LIVE_CLAIM_STATUSES = ["submitted", "under_review", "awaiting_txn", "needs_info", "rejected", "cancelled"] as const;
+export const LIVE_CLAIM_STATUSES = ["submitted", "under_review", "awaiting_txn", "needs_info", "matched", "pending_financial", "rejected", "cancelled"] as const;
 export const ALLOCATION_KINDS = { tuition: "الرسوم الدراسية", transport: "النقل المدرسي", previous: "الأرصدة السابقة", credit: "رصيد دائن مقترح" } as const;
 export type AllocationKind = keyof typeof ALLOCATION_KINDS;
 export interface ClaimAllocation {

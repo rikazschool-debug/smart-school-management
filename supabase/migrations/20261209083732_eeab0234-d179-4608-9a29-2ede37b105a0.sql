@@ -1,0 +1,2 @@
+revoke execute on function public._bank_match_ok(uuid,text), public._perm_catalog_v_bank06() from public, anon, authenticated;
+grant execute on function public._bank_match_ok(uuid,text), public._perm_catalog_v_bank06() to service_role;

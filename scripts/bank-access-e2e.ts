@@ -67,7 +67,7 @@ try {
   const ed = await owner.c.rpc("bank_account_save", { _p: { id: a4.data, school_id: S2, beneficiary: "مستفيد معدل", visible_to_guardian: true } });
   check("owner edits account", !ed.error && ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { q: "معدل" } })).data as any[]).length === 1, ed.error);
   check("account cannot move to another school", err(await owner.c.rpc("bank_account_save", { _p: { id: a4.data, school_id: S, beneficiary: "x" } })) === "bank: account not found in this school");
-  const de1 = err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: iban(1, "10"), beneficiary: "مكرر" } })); check("duplicate IBAN refused with reason", /bank_accounts_(iban_uq|bank_id_iban_key)/.test(de1), de1);
+  const de1 = err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: iban(1, "10"), beneficiary: "مكرر" } })); check("duplicate IBAN refused with reason", /bank_accounts_(iban_uq|bank_id_iban_key)|iban already approved for another school/.test(de1), de1);
   check("invalid IBAN refused with reason", err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: "SA0099000000000000009999", beneficiary: "x" } })) === "bank: invalid IBAN");
   const ov = (await owner.c.rpc("bank_overview", { ...A, _f: {} })).data as any;
   const ovS = (await owner.c.rpc("bank_overview", { ...A, _f: { school: S } })).data as any;

@@ -1,4 +1,4 @@
-export const TABS = ["overview", "transactions", "import", "imports", "claims"] as const;
+export const TABS = ["overview", "transactions", "import", "imports", "claims", "matching", "payers", "settings"] as const;
 export type Tab = typeof TABS[number];
 export const SORTS = ["received_at", "occurred_at", "amount", "bank", "status", "bank_ref"] as const;
 export const CLASSIFICATIONS = { new: "حركة جديدة صالحة", duplicate: "مكررة مؤكدة", possible: "تكرار محتمل", review: "تحتاج مراجعة", invalid: "سجل غير صالح" } as const;

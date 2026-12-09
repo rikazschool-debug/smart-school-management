@@ -13,6 +13,7 @@ import { Panel, Toolbar, TableCard, Field, TH, TD, TR } from "@/components/procu
 import { bankLogoUrl } from "@/lib/banking/statement.functions";
 import { ImportWizard } from "./import-wizard";
 import { ClaimsReview } from "./claims-review";
+import { MatchingCenter, PayerAccounts, MatchingSettings } from "./matching";
 import { collectPages, serializeFilters, TRANSACTION_COLUMNS, SORTS, TABS, DIRECTION_LABELS, STATUS_LABELS, type Tab, type Filters, type Account, type Page, type Transaction, type Overview, type ImportBatch, type TransactionDetail } from "./reconciliation-model";
 
 export async function reconciliationRpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
@@ -25,10 +26,10 @@ function BankLogo({ orgId, bankId, path, name }: { orgId: string; bankId: string
   const q = useQuery({ queryKey: ["bank-logo", orgId, bankId, path], enabled: !!path, staleTime: 45_000, queryFn: () => fn({ data: { org_id: orgId, bank_id: bankId } }) });
   return q.data?.url ? <img src={q.data.url} alt={`شعار ${name}`} className="size-8 rounded-md border bg-card object-contain" /> : <span className="grid size-8 place-items-center rounded-md border bg-muted"><Landmark className="size-4" /></span>;
 }
-export function Reconciliation({ orgId, schoolId, tab, onTab, canImport }: { orgId: string; schoolId: string; tab: Tab; onTab: (t: Tab) => void; canImport: boolean }) {
+export function Reconciliation({ orgId, schoolId, tab, onTab, canImport, owner = false }: { orgId: string; schoolId: string; tab: Tab; onTab: (t: Tab) => void; canImport: boolean; owner?: boolean }) {
   const qc = useQueryClient(); const [filters, setFilters] = useState<Filters>({}); const [selected, setSelected] = useState<{ kind: "transaction" | "import"; id: string } | null>(null); const [exporting, setExporting] = useState(false); const [actionError, setActionError] = useState("");
   let serialized: Record<string, string | number> = {}, filterError = ""; try { serialized = serializeFilters(filters); } catch (e) { filterError = (e as Error).message; }
-  const accounts = useQuery({ queryKey: ["bank-recon", schoolId, "accounts"], enabled: tab !== "claims", queryFn: () => reconciliationRpc<Account[]>("bank_recon_accounts", { _school: schoolId }) });
+  const accounts = useQuery({ queryKey: ["bank-recon", schoolId, "accounts"], enabled: !["claims", "matching", "payers", "settings"].includes(tab), queryFn: () => reconciliationRpc<Account[]>("bank_recon_accounts", { _school: schoolId }) });
   const overview = useQuery({ queryKey: ["bank-recon", schoolId, "overview", serialized], enabled: tab === "overview" && !filterError, queryFn: () => reconciliationRpc<Overview>("bank_recon_overview", { _school: schoolId, _f: serialized }) });
   const rows = useQuery({ queryKey: ["bank-recon", schoolId, "transactions", serialized], enabled: tab === "transactions" && !filterError, queryFn: () => reconciliationRpc<Page<Transaction>>("bank_recon_transactions", { _school: schoolId, _f: serialized }) });
   const imports = useQuery({ queryKey: ["bank-recon", schoolId, "imports", serialized], enabled: tab === "imports" && !filterError, queryFn: () => reconciliationRpc<ImportBatch[]>("bank_recon_imports", { _school: schoolId, _f: serialized }) });
@@ -42,11 +43,11 @@ export function Reconciliation({ orgId, schoolId, tab, onTab, canImport }: { org
       const book = xlsx.utils.book_new(); xlsx.utils.book_append_sheet(book, sheet, "الحركات البنكية"); xlsx.writeFile(book, "bank-transactions.xlsx");
     } catch (e) { setActionError((e as Error).message); } finally { setExporting(false); }
   }
-  const items = [{ value: "overview" as const, label: "نظرة عامة" }, { value: "transactions" as const, label: "الحركات البنكية" }, { value: "import" as const, label: "استيراد كشوف الحسابات" }, { value: "imports" as const, label: "سجل الاستيراد" }, { value: "claims" as const, label: "طلبات إثبات الحوالات" }];
+  const items = [{ value: "overview" as const, label: "نظرة عامة" }, { value: "transactions" as const, label: "الحركات البنكية" }, { value: "import" as const, label: "استيراد كشوف الحسابات" }, { value: "imports" as const, label: "سجل الاستيراد" }, { value: "claims" as const, label: "طلبات إثبات الحوالات" }, { value: "matching" as const, label: "المطابقة والتعارضات" }, { value: "payers" as const, label: "حسابات المحولين الموثقة" }, ...(owner ? [{ value: "settings" as const, label: "إعدادات المطابقة" }] : [])];
   return <div dir="rtl" className="space-y-4">
     <PageSections label="أقسام المطابقة البنكية" value={tab} items={items} onValueChange={t => { setSelected(null); onTab(t); }} />
     <p className="rounded-xl border bg-muted/40 p-3 text-sm">هذه الحركات مستقلة عن العام الدراسي، ولا تُعد تحصيلًا ماليًا ولا تنشئ سدادًا أو سند قبض.</p>
-    {tab !== "import" && tab !== "claims" && <Toolbar actions={tab === "transactions" ? <Button disabled={exporting || !!filterError} onClick={() => void exportAll()}>{exporting ? "جارٍ تجهيز الملف…" : "تصدير Excel"}</Button> : undefined}>
+    {!["import", "claims", "matching", "payers", "settings"].includes(tab) && <Toolbar actions={tab === "transactions" ? <Button disabled={exporting || !!filterError} onClick={() => void exportAll()}>{exporting ? "جارٍ تجهيز الملف…" : "تصدير Excel"}</Button> : undefined}>
       <Field label="البنك"><select aria-label="تصفية حسب البنك" className={selectCls()} value={filters.bank ?? ""} onChange={e => update("bank", e.target.value)}><option value="">الكل</option>{Array.from(new Map((accounts.data ?? []).map(a => [a.bank_id, a.bank_name]))).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></Field>
       <Field label="الحساب"><select aria-label="تصفية حسب الحساب" className={selectCls()} value={filters.account ?? ""} onChange={e => update("account", e.target.value)}><option value="">الكل</option>{accounts.data?.filter(a => !filters.bank || a.bank_id === filters.bank).map(a => <option key={a.id} value={a.id}>{a.beneficiary} — {a.iban}</option>)}</select></Field>
       <Field label="من تاريخ"><Input aria-label="من تاريخ" type="date" value={filters.from ?? ""} onChange={e => update("from", e.target.value)} /></Field>
@@ -67,6 +68,9 @@ export function Reconciliation({ orgId, schoolId, tab, onTab, canImport }: { org
     </>)}
     {tab === "import" && (canImport ? accounts.isPending ? <LoadingState /> : <ImportWizard orgId={orgId} accounts={accounts.data ?? []} onSuccess={() => void qc.invalidateQueries({ queryKey: ["bank-recon", schoolId] })} /> : <EmptyState title="لا تملك صلاحية استيراد كشوف الحسابات" />)}
     {tab === "claims" && <ClaimsReview schoolId={schoolId} />}
+    {tab === "matching" && <MatchingCenter schoolId={schoolId} />}
+    {tab === "payers" && <PayerAccounts schoolId={schoolId} />}
+    {tab === "settings" && (owner ? <MatchingSettings orgId={orgId} /> : <EmptyState title="إعدادات المطابقة لمدير النظام فقط" />)}
     {tab === "imports" && (imports.isPending ? <LoadingState /> : imports.error ? <ErrorState message="تعذر تحميل سجل الاستيراد" onRetry={() => imports.refetch()} /> : !imports.data?.length ? <EmptyState title="لا توجد عمليات استيراد" /> : <TableCard><div className="overflow-x-auto"><table className="w-full min-w-[1000px] text-sm"><thead><tr>{["العملية", "الملف", "البنك والحساب", "المستخدم", "الوقت", "الصفوف", "جديدة", "مكررة", "مرفوضة", "الحالة", "القالب", ""].map(l => <th className={TH} key={l}>{l}</th>)}</tr></thead><tbody>{imports.data.map(i => <tr key={i.id} className={TR}><td className={TD} dir="ltr">{i.id.slice(0, 8)}</td><td className={TD}>{i.file_name}</td><td className={TD}>{i.bank}<br /><span dir="ltr">{i.account}</span></td><td className={TD}>{i.user ?? "—"}</td><td className={TD}>{day(i.at)}</td><td className={TD}>{i.rows_total}</td><td className={TD}>{i.rows_new}</td><td className={TD}>{i.rows_duplicate}</td><td className={TD}>{i.rows_rejected}</td><td className={TD}><Badge variant={i.status === "completed" ? "default" : "outline"}>{STATUS_LABELS[i.status] ?? i.status}</Badge></td><td className={TD}>{i.template ? `${i.template} — إصدار ${i.template_version}` : "—"}</td><td className={TD}><Button size="sm" variant="ghost" onClick={() => setSelected({ kind: "import", id: i.id })}>التفاصيل</Button></td></tr>)}</tbody></table></div></TableCard>)}
     {selected && <Panel title="تفاصيل للقراءة فقط" actions={<Button variant="ghost" onClick={() => setSelected(null)}>إغلاق</Button>}>{detail.isPending ? <LoadingState /> : detail.error ? <ErrorState message="تعذر تحميل التفاصيل" /> : detail.data && (selected.kind === "transaction" ? <TransactionFacts data={detail.data as TransactionDetail} /> : <div className="space-y-2">{(detail.data as { rows: Record<string, unknown>[] }).rows.map((r, i) => <Facts key={i} value={r} />)}</div>)}</Panel>}
   </div>;

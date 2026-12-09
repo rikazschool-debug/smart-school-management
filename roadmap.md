@@ -1,10 +1,10 @@
 ## Dec 9 — banking phase 06: matching engine (test only)
 - [x] Fresh backup 526 tables/34,295 rows, isolated restore VERIFIED (976 FKs) → /mnt/documents/rikaz2027-backup-20261209-phase06
 - [x] Ajyal legacy Rajhi: full IBAN equals Dahia girls approved account → hidden from guardians (bank_iban_conflicts, audited, owner notified); same-IBAN-two-schools guard
-- [ ] Security findings classification report (1,578)
-- [ ] SHA-256 content fingerprints for sf_* tables
-- [ ] Matching engine, review UI, special cases, payer accounts, reversals, settings, guardian view, notifications, reports, phase-7 queue
-- [ ] Acceptance matrix, browser tests, final report RIKAZ-BANKING-PHASE-06
+- [x] Security findings classification report (1,578) → RIKAZ-PHASE-06-SECURITY-FINDINGS.md
+- [x] SHA-256 content fingerprints for sf_* tables (scripts/fin-sha-fingerprints.ts, selftest 10/10, unchanged before/after)
+- [x] Matching engine, review UI, special cases, payer accounts, reversals, settings, guardian view, notifications, reports, phase-7 queue
+- [x] Acceptance matrix, browser tests, final report RIKAZ-BANKING-PHASE-06-MATCHING-ENGINE.md; stopped before phase 07
 
 # Dec 9 — banking phase 05: parent transfer claims (test only)
 - [x] Verified test backend `czoaudsfbinpkwqsmhrd`; fresh backup 520 tables / 28,700 rows, isolated restore matched 965 relationships; Auth/Storage/Vault/provider-backup limits documented.

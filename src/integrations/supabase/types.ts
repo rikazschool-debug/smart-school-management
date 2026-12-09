@@ -5832,6 +5832,235 @@ export type Database = {
           },
         ]
       }
+      bank_match_runs: {
+        Row: {
+          actor: string | null
+          claims: number
+          conflicts: number
+          duration_ms: number | null
+          errors: NonNullable<Json>
+          finished_at: string | null
+          id: string
+          new_suggestions: number
+          org_id: string
+          previous: number
+          rules_version: string
+          school_id: string | null
+          scope: NonNullable<Json>
+          started_at: string
+          strong: number
+          trigger: string
+          txns: number
+          unmatched: number
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string | null
+          claims?: number
+          conflicts?: number
+          duration_ms?: number | null
+          errors?: NonNullable<Json>
+          finished_at?: string | null
+          id?: string
+          new_suggestions?: number
+          org_id: string
+          previous?: number
+          rules_version: string
+          school_id?: string | null
+          scope?: NonNullable<Json>
+          started_at?: string
+          strong?: number
+          trigger: string
+          txns?: number
+          unmatched?: number
+        }
+        Update: {
+          actor?: string | null
+          claims?: number
+          conflicts?: number
+          duration_ms?: number | null
+          errors?: NonNullable<Json>
+          finished_at?: string | null
+          id?: string
+          new_suggestions?: number
+          org_id?: string
+          previous?: number
+          rules_version?: string
+          school_id?: string | null
+          scope?: NonNullable<Json>
+          started_at?: string
+          strong?: number
+          trigger?: string
+          txns?: number
+          unmatched?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_match_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_match_runs_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_match_settings: {
+        Row: {
+          auto_run: boolean
+          conflict_gap: number
+          date_window_days: number
+          org_id: string
+          possible_min: number
+          rules_version: string
+          strong_min: number
+          updated_at: string
+          updated_by: string | null
+          w_amount: number
+          w_bank: number
+          w_date: number
+          w_name: number
+          w_payer: number
+          w_ref: number
+          weak_min: number
+        }
+        ComputedFields: never
+        Insert: {
+          auto_run?: boolean
+          conflict_gap?: number
+          date_window_days?: number
+          org_id: string
+          possible_min?: number
+          rules_version?: string
+          strong_min?: number
+          updated_at?: string
+          updated_by?: string | null
+          w_amount?: number
+          w_bank?: number
+          w_date?: number
+          w_name?: number
+          w_payer?: number
+          w_ref?: number
+          weak_min?: number
+        }
+        Update: {
+          auto_run?: boolean
+          conflict_gap?: number
+          date_window_days?: number
+          org_id?: string
+          possible_min?: number
+          rules_version?: string
+          strong_min?: number
+          updated_at?: string
+          updated_by?: string | null
+          w_amount?: number
+          w_bank?: number
+          w_date?: number
+          w_name?: number
+          w_payer?: number
+          w_ref?: number
+          weak_min?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_match_settings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_payer_accounts: {
+        Row: {
+          evidence_match: string | null
+          guardian_id: string
+          id: string
+          org_id: string
+          payer_account_hash: string
+          payer_account_masked: string | null
+          payer_name: string | null
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          school_id: string
+          shared: boolean
+          status: string
+          verified_at: string
+          verified_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          evidence_match?: string | null
+          guardian_id: string
+          id?: string
+          org_id: string
+          payer_account_hash: string
+          payer_account_masked?: string | null
+          payer_name?: string | null
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          school_id: string
+          shared?: boolean
+          status?: string
+          verified_at?: string
+          verified_by: string
+        }
+        Update: {
+          evidence_match?: string | null
+          guardian_id?: string
+          id?: string
+          org_id?: string
+          payer_account_hash?: string
+          payer_account_masked?: string | null
+          payer_name?: string | null
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          school_id?: string
+          shared?: boolean
+          status?: string
+          verified_at?: string
+          verified_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_payer_accounts_evidence_match_fkey"
+            columns: ["evidence_match"]
+            isOneToOne: false
+            referencedRelation: "bank_transaction_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_payer_accounts_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_payer_accounts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_payer_accounts_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_receipt_allocations: {
         Row: {
           amount: number
@@ -6157,7 +6386,9 @@ export type Database = {
       }
       bank_transaction_matches: {
         Row: {
+          cancel_reason: string | null
           claim_id: string | null
+          classification: string | null
           collection_id: string | null
           confidence: number | null
           created_at: string
@@ -6165,16 +6396,24 @@ export type Database = {
           evidence: NonNullable<Json>
           guardian_id: string | null
           id: string
+          idem_key: string | null
           kind: string
+          matched_amount: number | null
           reject_reason: string | null
           reviewed_by: string | null
+          rules_version: string | null
+          run_id: string | null
+          special_case: string | null
           status: string
           transaction_id: string
           updated_at: string
+          _bank_match_row: Json | null
         }
-        ComputedFields: never
+        ComputedFields: "_bank_match_row"
         Insert: {
+          cancel_reason?: string | null
           claim_id?: string | null
+          classification?: string | null
           collection_id?: string | null
           confidence?: number | null
           created_at?: string
@@ -6182,15 +6421,22 @@ export type Database = {
           evidence?: NonNullable<Json>
           guardian_id?: string | null
           id?: string
+          idem_key?: string | null
           kind: string
+          matched_amount?: number | null
           reject_reason?: string | null
           reviewed_by?: string | null
+          rules_version?: string | null
+          run_id?: string | null
+          special_case?: string | null
           status?: string
           transaction_id: string
           updated_at?: string
         }
         Update: {
+          cancel_reason?: string | null
           claim_id?: string | null
+          classification?: string | null
           collection_id?: string | null
           confidence?: number | null
           created_at?: string
@@ -6198,9 +6444,14 @@ export type Database = {
           evidence?: NonNullable<Json>
           guardian_id?: string | null
           id?: string
+          idem_key?: string | null
           kind?: string
+          matched_amount?: number | null
           reject_reason?: string | null
           reviewed_by?: string | null
+          rules_version?: string | null
+          run_id?: string | null
+          special_case?: string | null
           status?: string
           transaction_id?: string
           updated_at?: string
@@ -6317,11 +6568,13 @@ export type Database = {
           reversal_of: string | null
           school_id: string
           source: string
+          special_note: string | null
           status: string
           updated_at: string
           value_date: string | null
+          _bank_txn_date: string | null
         }
-        ComputedFields: never
+        ComputedFields: "_bank_txn_date"
         Insert: {
           account_id: string
           amount: number
@@ -6349,6 +6602,7 @@ export type Database = {
           reversal_of?: string | null
           school_id: string
           source: string
+          special_note?: string | null
           status?: string
           updated_at?: string
           value_date?: string | null
@@ -6380,6 +6634,7 @@ export type Database = {
           reversal_of?: string | null
           school_id?: string
           source?: string
+          special_note?: string | null
           status?: string
           updated_at?: string
           value_date?: string | null
@@ -32374,6 +32629,7 @@ export type Database = {
         Args: { _bank: string; _org: string }
         Returns: boolean
       }
+      _bank_claim_available: { Args: { _claim: string }; Returns: number }
       _bank_claim_guard: {
         Args: { _action: string; _school: string }
         Returns: undefined
@@ -32419,7 +32675,32 @@ export type Database = {
         Returns: boolean
       }
       _bank_mask: { Args: { _v: string }; Returns: string }
+      _bank_match_engine: {
+        Args: {
+          _actor: string
+          _org: string
+          _school: string
+          _scope: Json
+          _trigger: string
+        }
+        Returns: Json
+      }
+      _bank_match_ok: {
+        Args: { _action: string; _school: string }
+        Returns: boolean
+      }
+      _bank_match_row: {
+        Args: {
+          m: Omit<
+            Database["public"]["Tables"]["bank_transaction_matches"]["Row"],
+            Database["public"]["Tables"]["bank_transaction_matches"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
       _bank_norm: { Args: { _v: string }; Returns: string }
+      _bank_norm_name: { Args: { _s: string }; Returns: string }
+      _bank_norm_ref: { Args: { _s: string }; Returns: string }
       _bank_owner_guard: { Args: { _org: string }; Returns: undefined }
       _bank_recon_guard: {
         Args: { _action: string; _school: string }
@@ -32429,7 +32710,68 @@ export type Database = {
         Args: { _action: string; _school: string }
         Returns: boolean
       }
+      _bank_score_claim: {
+        Args: {
+          c: Omit<
+            Database["public"]["Tables"]["bank_transfer_claims"]["Row"],
+            Database["public"]["Tables"]["bank_transfer_claims"]["ComputedFields"]
+          >
+          s: Omit<
+            Database["public"]["Tables"]["bank_match_settings"]["Row"],
+            Database["public"]["Tables"]["bank_match_settings"]["ComputedFields"]
+          >
+          t: Omit<
+            Database["public"]["Tables"]["bank_transactions"]["Row"],
+            Database["public"]["Tables"]["bank_transactions"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      _bank_score_previous: {
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["sf_collections"]["Row"],
+            Database["public"]["Tables"]["sf_collections"]["ComputedFields"]
+          >
+          s: Omit<
+            Database["public"]["Tables"]["bank_match_settings"]["Row"],
+            Database["public"]["Tables"]["bank_match_settings"]["ComputedFields"]
+          >
+          t: Omit<
+            Database["public"]["Tables"]["bank_transactions"]["Row"],
+            Database["public"]["Tables"]["bank_transactions"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
       _bank_secret: { Args: { _name: string }; Returns: string }
+      _bank_settings: {
+        Args: { _org: string }
+        Returns: {
+          auto_run: boolean
+          conflict_gap: number
+          date_window_days: number
+          org_id: string
+          possible_min: number
+          rules_version: string
+          strong_min: number
+          updated_at: string
+          updated_by: string | null
+          w_amount: number
+          w_bank: number
+          w_date: number
+          w_name: number
+          w_payer: number
+          w_ref: number
+          weak_min: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "bank_match_settings"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       _bank_simulator_run: {
         Args: { _account: string; _actor: string; _p: Json }
         Returns: Json
@@ -32445,6 +32787,16 @@ export type Database = {
       _bank_step_ok_pre05: {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
+      }
+      _bank_txn_available: { Args: { _txn: string }; Returns: number }
+      _bank_txn_date: {
+        Args: {
+          t: Omit<
+            Database["public"]["Tables"]["bank_transactions"]["Row"],
+            Database["public"]["Tables"]["bank_transactions"]["ComputedFields"]
+          >
+        }
+        Returns: string
       }
       _bank_txn_ingest: { Args: { _account: string; _p: Json }; Returns: Json }
       _bank_verified_payer: {
@@ -34774,6 +35126,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      _perm_catalog_v_bank06: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       _perm_catalog_v_sf: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v11: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v12: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -34832,6 +35188,10 @@ export type Database = {
         Returns: boolean
       }
       _perm_valid_pre_bank05: {
+        Args: { _action: string; _scope: string; _section: string }
+        Returns: boolean
+      }
+      _perm_valid_pre_bank06: {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
       }
@@ -37120,6 +37480,7 @@ export type Database = {
           updated_at: string
         }[]
       }
+      bank_financial_queue: { Args: { _school: string }; Returns: Json }
       bank_import_begin: {
         Args: { _account: string; _p: Json; _token: string }
         Returns: Json
@@ -37159,7 +37520,37 @@ export type Database = {
       bank_logo_read:
         | { Args: { _account: string }; Returns: string }
         | { Args: { _bank: string; _org: string }; Returns: string }
+      bank_match_action: {
+        Args: { _action: string; _match: string; _p?: Json }
+        Returns: Json
+      }
+      bank_match_detail: { Args: { _match: string }; Returns: Json }
+      bank_match_list: { Args: { _f?: Json; _school: string }; Returns: Json }
+      bank_match_manual: {
+        Args: { _claim: string; _p: Json; _txn: string }
+        Returns: Json
+      }
+      bank_match_overview: { Args: { _school: string }; Returns: Json }
+      bank_match_run: {
+        Args: { _school: string; _scope?: Json }
+        Returns: Json
+      }
+      bank_match_runs_list: { Args: { _school: string }; Returns: Json }
+      bank_match_settings_get: { Args: { _org: string }; Returns: Json }
+      bank_match_settings_save: {
+        Args: { _org: string; _p: Json }
+        Returns: Json
+      }
       bank_overview: { Args: { _f?: Json; _org: string }; Returns: Json }
+      bank_payer_list: { Args: { _school: string }; Returns: Json }
+      bank_payer_revoke: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      bank_payer_verify: {
+        Args: { _match: string; _reason: string; _shared: boolean }
+        Returns: string
+      }
       bank_recon_accounts: { Args: { _school: string }; Returns: Json }
       bank_recon_caps: { Args: { _school: string }; Returns: Json }
       bank_recon_import_detail: {
@@ -37183,6 +37574,10 @@ export type Database = {
         Returns: Json
       }
       bank_sync_log: { Args: { _org: string }; Returns: Json }
+      bank_txn_classify: {
+        Args: { _action: string; _reason: string; _txn: string }
+        Returns: Json
+      }
       bc_add_file: {
         Args: { _id: string; _mime: string; _name: string; _size: number }
         Returns: {
