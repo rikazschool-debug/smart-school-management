@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { LayoutDashboard, Landmark, CreditCard, PlugZap, RefreshCw, ScrollText, Plus, Pencil, Power, Trash2, Search, ArrowLeftRight, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Landmark, CreditCard, PlugZap, RefreshCw, ScrollText, Plus, Pencil, Power, Trash2, Search, ArrowLeftRight, FlaskConical, type LucideIcon } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { PageSections } from "@/components/ui/page-sections";
 import { Button } from "@/components/ui/button";
@@ -16,12 +16,16 @@ import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState, Section } from "@/components/states";
 import { ask } from "@/components/confirm";
 import { ibanValid } from "@/lib/banking/normalize";
+import { BankLogo, BankLogoEditor } from "./bank-logo";
+import { BankSimulator } from "./simulator";
+import { isConnectionTestClient } from "@/lib/connection-test-policy";
 import { ACCOUNT_STATUS, ACTIONS, CONN_STATUS, ENTITIES, INTEGRATIONS, KINDS, LEGACY_STATUS, SETUP_STATUS, bankError, fmtDate } from "./labels";
 
-export type BankTab = "overview" | "banks" | "accounts" | "connections" | "sync" | "audit";
+export type BankTab = "overview" | "banks" | "accounts" | "connections" | "sync" | "audit" | "simulator";
 export const BANK_TABS: { k: BankTab; l: string; i: LucideIcon }[] = [
   { k: "overview", l: "نظرة عامة", i: LayoutDashboard }, { k: "banks", l: "إدارة البنوك", i: Landmark }, { k: "accounts", l: "الحسابات البنكية", i: CreditCard },
   { k: "connections", l: "إعدادات الاتصال", i: PlugZap }, { k: "sync", l: "سجل المزامنة", i: RefreshCw }, { k: "audit", l: "سجل العمليات والتدقيق", i: ScrollText },
+  ...(isConnectionTestClient() ? [{ k: "simulator" as const, l: "محاكي الاختبار", i: FlaskConical }] : []),
 ];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- RPC rows are untyped jsonb
 type J = any;
@@ -40,6 +44,7 @@ export function BankingPage({ orgId, tab }: { orgId: string; tab: BankTab }) {
       {tab === "connections" && <Connections orgId={orgId} />}
       {tab === "sync" && <SyncLog orgId={orgId} />}
       {tab === "audit" && <Audit orgId={orgId} />}
+      {tab === "simulator" && (isConnectionTestClient() ? <BankSimulator orgId={orgId} /> : <EmptyState title="المحاكي غير متاح خارج بيئة الاختبار" />)}
     </div>
   );
 }
@@ -90,7 +95,7 @@ function Banks({ orgId }: { orgId: string }) {
     {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={bankError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد بنوك" /> :
       <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50 text-right"><tr><th className="p-3">البنك</th><th className="p-3">الرمز</th><th className="p-3">طرق التكامل</th><th className="p-3">الحسابات</th><th className="p-3">الحالة</th><th className="p-3">الإجراءات</th></tr></thead>
         <tbody>{q.data.map((b) => <tr key={b.id} className="border-t">
-          <td className="p-3"><div className="font-medium">{b.name_ar}</div><div className="text-xs text-muted-foreground" dir="ltr">{b.name_en}</div>{b.scope === "global" && <Badge variant="secondary" className="mt-1">على مستوى المنصة</Badge>}</td>
+          <td className="p-3"><div className="flex items-center gap-2"><BankLogo orgId={orgId} bankId={b.id} path={b.logo_path} name={b.name_ar} /><div><div className="font-medium">{b.name_ar}</div><div className="text-xs text-muted-foreground" dir="ltr">{b.name_en}</div></div></div>{b.scope === "global" && <Badge variant="secondary" className="mt-1">على مستوى المنصة</Badge>}</td>
           <td className="p-3 font-mono" dir="ltr">{b.code}</td>
           <td className="p-3">{(b.integrations as string[]).length ? (b.integrations as string[]).map((i) => INTEGRATIONS[i] ?? i).join("، ") : "بانتظار بيانات البنك"}</td>
           <td className="p-3 tabular-nums">{b.accounts}</td>
@@ -116,7 +121,7 @@ function BankDialog({ orgId, bank, onClose }: { orgId: string; bank: J; onClose:
       <div className="space-y-1"><Label>طرق التكامل المدعومة</Label><div className="flex flex-wrap gap-3 pt-1">{Object.entries(INTEGRATIONS).map(([k, l]) => <label key={k} className="flex items-center gap-1 text-sm">
         <input type="checkbox" checked={v.integrations.includes(k)} onChange={(e) => setV({ ...v, integrations: e.target.checked ? [...v.integrations, k] : v.integrations.filter((x: string) => x !== k) })} />{l}</label>)}</div></div>
       <div className="space-y-1 sm:col-span-2"><Label htmlFor="bk-notes">ملاحظات</Label><Textarea id="bk-notes" value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} /></div>
-      <p className="text-xs text-muted-foreground sm:col-span-2">رفع شعار البنك غير متاح بعد في هذه المرحلة.</p>
+      {v.id ? <BankLogoEditor orgId={orgId} bank={bank} /> : <p className="text-xs text-muted-foreground sm:col-span-2">احفظ البنك أولًا، ثم يمكنك إضافة شعاره من شاشة التعديل.</p>}
     </div>
     {err && <p className="text-sm text-destructive">{err}</p>}
     <DialogFooter><Button variant="outline" onClick={onClose}>إلغاء</Button><Button disabled={!!err || save.isPending} onClick={() => save.mutate()}>حفظ</Button></DialogFooter>
@@ -124,7 +129,7 @@ function BankDialog({ orgId, bank, onClose }: { orgId: string; bank: J; onClose:
 }
 
 function Accounts({ orgId }: { orgId: string }) {
-  const qc = useQueryClient(); const [f, setF] = useState<J>({}); const [qtext, setQ] = useState(""); const [edit, setEdit] = useState<J | null>(null); const [view, setView] = useState<J | null>(null);
+  const qc = useQueryClient(); const banks = useBanks(orgId).data ?? []; const [f, setF] = useState<J>({}); const [qtext, setQ] = useState(""); const [edit, setEdit] = useState<J | null>(null); const [view, setView] = useState<J | null>(null);
   const filt = useMemo(() => ({ ...f, ...(qtext.trim() ? { q: qtext.trim() } : {}) }), [f, qtext]);
   const q = useQuery({ queryKey: [KEY, "accounts", orgId, filt], queryFn: () => rpc<J[]>("bank_admin_accounts", { _org: orgId, _f: filt }) });
   const toggle = useMutation({ mutationFn: (a: J) => rpc("bank_account_set_active", { _id: a.id, _active: !a.active }), onSuccess: () => void qc.invalidateQueries({ queryKey: [KEY] }), onError: (e) => toast.error(bankError(e)) });
@@ -137,7 +142,7 @@ function Accounts({ orgId }: { orgId: string }) {
         {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={bankError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد حسابات بنكية" hint="أضف حسابًا أو راجع البيانات القديمة أدناه." /> :
           <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm" data-testid="bank-accounts"><thead className="bg-muted/50 text-right"><tr><th className="p-3">المدرسة</th><th className="p-3">البنك</th><th className="p-3">المستفيد</th><th className="p-3">الآيبان</th><th className="p-3">رقم الحساب</th><th className="p-3">الربط</th><th className="p-3">لولي الأمر</th><th className="p-3">الحالة</th><th className="p-3">الإجراءات</th></tr></thead>
             <tbody>{q.data.map((a) => <tr key={a.id} className="border-t">
-              <td className="p-3">{a.school_name}</td><td className="p-3">{a.bank_name}</td><td className="p-3">{a.beneficiary}{a.account_name && <div className="text-xs text-muted-foreground">{a.account_name}</div>}</td>
+              <td className="p-3">{a.school_name}</td><td className="p-3"><div className="flex items-center gap-2"><BankLogo orgId={orgId} bankId={a.bank_id} path={banks.find((b) => b.id === a.bank_id)?.logo_path} name={a.bank_name} className="size-8" />{a.bank_name}</div></td><td className="p-3">{a.beneficiary}{a.account_name && <div className="text-xs text-muted-foreground">{a.account_name}</div>}</td>
               <td className="p-3 font-mono text-xs" dir="ltr">{a.iban}</td><td className="p-3 font-mono text-xs" dir="ltr">{a.account_number ?? "—"}</td>
               <td className="p-3">{ACCOUNT_STATUS[a.connection] ?? a.connection}</td><td className="p-3">{a.visible_to_guardian ? "ظاهر" : "مخفي"}</td>
               <td className="p-3"><Badge variant={a.active ? "default" : "outline"}>{a.active ? "نشط" : "موقوف"}</Badge></td>
@@ -250,7 +255,7 @@ function SyncLog({ orgId }: { orgId: string }) {
   return <Section title="سجل المزامنة" desc="عمليات الاستلام والاستيراد الفعلية فقط.">
     {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={bankError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد عمليات مزامنة بعد" hint="ستظهر هنا عمليات الاستيراد والمزامنة عند بدء الربط الفعلي." /> :
       <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50 text-right"><tr><th className="p-3">البنك</th><th className="p-3">الحساب</th><th className="p-3">المصدر</th><th className="p-3">الوقت</th><th className="p-3">المستلمة</th><th className="p-3">الجديدة</th><th className="p-3">المكررة</th><th className="p-3">الأخطاء</th><th className="p-3">الحالة</th></tr></thead>
-        <tbody>{q.data.map((s) => <tr key={s.id} className="border-t"><td className="p-3">{s.bank}</td><td className="p-3 font-mono text-xs" dir="ltr">{s.account}</td><td className="p-3">{s.source}</td><td className="p-3" dir="ltr">{fmtDate(s.at)}</td><td className="p-3">{s.received}</td><td className="p-3">{s.new}</td><td className="p-3">{s.duplicate}</td><td className="p-3">{s.errors}</td><td className="p-3">{s.status}</td></tr>)}</tbody></table></div>}
+        <tbody>{q.data.map((s) => <tr key={s.id} className="border-t"><td className="p-3">{s.bank}</td><td className="p-3 font-mono text-xs" dir="ltr">{s.account}</td><td className="p-3">{s.kind === "simulator" ? "محاكي الاختبار" : s.source === "xlsx" ? "استيراد Excel" : s.source === "csv" ? "استيراد CSV" : s.source === "api" ? "API" : s.source}</td><td className="p-3" dir="ltr">{fmtDate(s.at)}</td><td className="p-3">{s.received}</td><td className="p-3">{s.new}</td><td className="p-3">{s.duplicate}</td><td className="p-3">{s.errors}</td><td className="p-3">{s.status === "dry_run" ? "معاينة دون حفظ" : s.status === "completed" ? "مكتملة" : s.status === "failed" ? "فاشلة" : s.status}</td></tr>)}</tbody></table></div>}
   </Section>;
 }
 

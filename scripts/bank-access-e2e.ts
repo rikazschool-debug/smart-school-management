@@ -21,6 +21,7 @@ async function user(tag: string) {
   const c = client(); const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   return { c, id: s.data.user!.id };
 }
+function iban(n: number) { const bban = `99${String(stamp).slice(-13)}${String(n).padStart(5, "0")}`; const rearranged = `${bban}281000`; let rem = 0; for (const d of rearranged) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), acc = await user("accountant"), teacher = await user("teacher"), outsider = await user("outsider");
@@ -32,7 +33,7 @@ try {
   for (const u of [acc, teacher]) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" }), "membership");
   must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { overrides: [{ section: "student_finance", action: "view", effect: "grant", scope: "branch" }] }, _reason: "اختبار بنكي" }), "grant");
   const save = (c: any, school: string, bank: string, iban: string) => c.rpc("bank_account_save", { _p: { school_id: school, bank, iban, beneficiary: "مستفيد تجريبي" } });
-  const a1 = await save(owner.c, S, "SNB", "SA3999000000000000009000"), a2 = await save(owner.c, S, "RJHI", "SA1299000000000000009001"), a3 = await save(owner.c, S2, "SNB", "SA8299000000000000009002");
+  const a1 = await save(owner.c, S, "SNB", iban(1)), a2 = await save(owner.c, S, "RJHI", iban(2)), a3 = await save(owner.c, S2, "SNB", iban(3));
   check("owner adds SNB + RJHI accounts to one school and an account to a second school", !a1.error && !a2.error && !a3.error, [a1.error?.message, a2.error?.message, a3.error?.message]);
   check("owner cannot save an invalid IBAN", !!(await save(owner.c, S, "SNB", "SA0099000000000000009999")).error);
   check("accountant cannot add accounts", !!(await save(acc.c, S, "SNB", "SA5599000000000000009003")).error);
@@ -59,14 +60,14 @@ try {
   check("owner edits own bank; global SNB/RJHI listed but not editable", !eb.error && banks.some((b) => b.id === nb.data && b.name_ar === "بنك تجريبي معدل") && banks.filter((b) => b.scope === "global" && !b.editable).length >= 2, eb.error ?? banks);
   const snb = banks.find((b) => b.code === "SNB");
   const se = err(await owner.c.rpc("bank_bank_save", { ...A, _p: { id: snb.id, name_ar: "x", name_en: "x" } })); check("owner cannot edit the platform-wide SNB bank", se === "not allowed", se);
-  const a4 = await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: nb.data, iban: "SA4499000000000000009007", beneficiary: "مستفيد", account_number: "55443322110", notes: "ملاحظة" } });
+  const a4 = await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: nb.data, iban: iban(4), beneficiary: "مستفيد", account_number: "55443322110", notes: "ملاحظة" } });
   const all = (await owner.c.rpc("bank_admin_accounts", { ...A, _f: {} })).data as any[];
   const r4 = all.find((x) => x.id === a4.data);
-  check("account number shown masked to owner, IBAN full, notes kept", !a4.error && r4?.account_number === "5544***2110" && r4?.iban === "SA4499000000000000009007" && r4?.notes === "ملاحظة", a4.error ?? r4);
+  check("account number shown masked to owner, IBAN full, notes kept", !a4.error && r4?.account_number === "5544***2110" && r4?.iban === iban(4) && r4?.notes === "ملاحظة", a4.error ?? r4);
   const ed = await owner.c.rpc("bank_account_save", { _p: { id: a4.data, school_id: S2, beneficiary: "مستفيد معدل", visible_to_guardian: true } });
   check("owner edits account", !ed.error && ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { q: "معدل" } })).data as any[]).length === 1, ed.error);
   check("account cannot move to another school", err(await owner.c.rpc("bank_account_save", { _p: { id: a4.data, school_id: S, beneficiary: "x" } })) === "bank: account not found in this school");
-  const de1 = err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: "SA3999000000000000009000", beneficiary: "مكرر" } })); check("duplicate IBAN refused with reason", /bank_accounts_(iban_uq|bank_id_iban_key)/.test(de1), de1);
+  const de1 = err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: iban(1), beneficiary: "مكرر" } })); check("duplicate IBAN refused with reason", /bank_accounts_(iban_uq|bank_id_iban_key)/.test(de1), de1);
   check("invalid IBAN refused with reason", err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: "SA0099000000000000009999", beneficiary: "x" } })) === "bank: invalid IBAN");
   const ov = (await owner.c.rpc("bank_overview", { ...A, _f: {} })).data as any;
   const ovS = (await owner.c.rpc("bank_overview", { ...A, _f: { school: S } })).data as any;
@@ -75,13 +76,13 @@ try {
   const ovI = (await owner.c.rpc("bank_overview", { ...A, _f: { status: "inactive" } })).data as any;
   check("deactivate account reflected in overview filter", ovI.accounts === 1 && ovI.inactive === 1, ovI);
   check("bank linked to an account cannot be deleted", err(await owner.c.rpc("bank_bank_delete", { ...A, _id: nb.data })) === "bank: bank has linked accounts or connections");
-  check("filters: by bank and search", ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { bank: nb.data } })).data as any[]).length === 1 && ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { q: "9001" } })).data as any[]).length === 1);
+  check("filters: by bank and search", ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { bank: nb.data } })).data as any[]).length === 1 && ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { q: iban(2).slice(-4) } })).data as any[]).length === 1);
   const cs = await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "اتصال الأهلي", kind: "api", accounts: [a1.data] } });
   const cl = (await owner.c.rpc("bank_connections_list", A)).data as any[];
   check("owner saves a connection: disabled, awaiting bank, secrets shown as not set only", !cs.error && cl.length === 1 && cl[0].status === "awaiting_bank" && cl[0].enabled === false && cl[0].client_secret_set === false && !JSON.stringify(cl).match(/secret_ref|client_id_ref/), cs.error ?? cl);
   check("production connection refused", /production connections/.test(err(await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "إنتاج", environment: "production" } }))));
   check("connection cannot link another bank's account", /another bank or group/.test(err(await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "خطأ", accounts: [a2.data] } }))));
-  must(await admin.from("fin_branch_pay").upsert({ school_id: S, org_id: org, banks: [{ bank: "مصرف الراجحي", holder: "مدرسة تجريبية", iban: "SA9899000000000000009005" }, { bank: "بنك غير معروف", holder: "", iban: "" }], links: [] }), "legacy");
+  must(await admin.from("fin_branch_pay").upsert({ school_id: S, org_id: org, banks: [{ bank: "مصرف الراجحي", holder: "مدرسة تجريبية", iban: iban(5) }, { bank: "بنك غير معروف", holder: "", iban: "" }], links: [] }), "legacy");
   const pv = (await owner.c.rpc("bank_legacy_preview", A)).data as any[];
   check("legacy preview: ready row guessed RJHI, incomplete row flagged", pv.length === 2 && pv[0].status === "ready" && pv[0].bank_guess && pv[1].status === "incomplete", pv);
   const m1 = (await owner.c.rpc("bank_legacy_migrate", { ...A, _items: [{ school_id: S, index: 0, bank_id: pv[0].bank_guess }] })).data as any;
@@ -89,7 +90,7 @@ try {
   const legacyRow = must(await admin.from("fin_branch_pay").select("banks").eq("school_id", S).single(), "legacy row") as any;
   check("legacy migrate once, second run skipped, old text untouched", m1?.migrated === 1 && m2?.migrated === 0 && m2?.skipped === 1 && legacyRow.banks.length === 2 && (((await owner.c.rpc("bank_legacy_preview", A)).data as any[])[0].status === "migrated"), { m1, m2 });
   const au = (await owner.c.rpc("bank_audit_list", { ...A, _f: {} })).data as any[];
-  check("audit lists changes with actor, masked IBAN, no account number", au.length >= 8 && au.some((e) => e.action === "account_save" && e.actor) && au.some((e) => e.action === "legacy_migrate") && !JSON.stringify(au).match(/55443322110|SA4499000000000000009007|SA9899000000000000009005/), au.slice(0, 3));
+  check("audit lists changes with actor, masked IBAN, no account number", au.length >= 8 && au.some((e) => e.action === "account_save" && e.actor) && au.some((e) => e.action === "legacy_migrate") && !JSON.stringify(au).includes("55443322110") && !JSON.stringify(au).includes(iban(4)) && !JSON.stringify(au).includes(iban(5)), au.slice(0, 3));
   check("audit filter by action", ((await owner.c.rpc("bank_audit_list", { ...A, _f: { action: "connection_save" } })).data as any[]).every((e) => e.action === "connection_save"));
   check("sync log empty without fake rows", ((await owner.c.rpc("bank_sync_log", A)).data as any[]).length === 0);
   const adminRpcs = [["bank_overview", { ...A, _f: {} }], ["bank_banks_list", A], ["bank_admin_accounts", { ...A, _f: {} }], ["bank_connections_list", A], ["bank_sync_log", A], ["bank_audit_list", { ...A, _f: {} }], ["bank_legacy_preview", A], ["bank_bank_save", { ...A, _p: { code: "ZZ", name_ar: "x", name_en: "x" } }], ["bank_account_set_active", { _id: a1.data, _active: false }], ["bank_account_delete", { _id: a1.data }], ["bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "xx" } }], ["bank_legacy_migrate", { ...A, _items: [] }]] as const;
@@ -114,3 +115,4 @@ try {
   for (const o of orgs) await run.purgeOrg(o).catch((e) => console.log("purge", o, e.message));
   for (const u of run.users) await admin.auth.admin.deleteUser(u).catch(() => undefined);
 }
+if (bad) process.exitCode = 1;

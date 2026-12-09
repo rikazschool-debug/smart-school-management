@@ -8,6 +8,7 @@ export const LEGACY_STATUS: Record<string, string> = { ready: "جاهز للتر
 export const ACTIONS: Record<string, string> = {
   insert: "إضافة", update: "تعديل", bank_save: "حفظ بنك", bank_delete: "حذف بنك", account_save: "حفظ حساب", account_activate: "تفعيل حساب", account_deactivate: "إيقاف حساب",
   account_delete: "حذف حساب", connection_save: "حفظ إعدادات اتصال", legacy_migrate: "ترحيل حساب قديم", legacy_migrate_result: "نتيجة الترحيل", conflict: "تعارض حركة",
+  logo_update: "تحديث شعار البنك", import_begin: "بدء استيراد", import_complete: "اكتمال استيراد", import_failed: "فشل استيراد", template_save: "حفظ قالب استيراد",
 };
 export const ENTITIES: Record<string, string> = { banks: "البنوك", bank_accounts: "الحسابات", bank_connections: "الاتصالات", legacy: "الترحيل", bank_transactions: "الحركات" };
 
@@ -25,6 +26,9 @@ const ERRORS: [RegExp, string][] = [
   [/IBAN of a used account/i, "لا يمكن تغيير آيبان حساب مرتبط بحركات."],
   [/activation is disabled|production connections|marked active/i, "تفعيل الاتصال وبيئة الإنتاج غير متاحين في هذه المرحلة."],
   [/another bank or group/i, "أحد الحسابات المحددة لا يتبع هذا البنك أو المجموعة."],
+  [/file already imported/i, "سبق استيراد هذا الملف للحساب المختار؛ راجع سجل الاستيراد."],
+  [/preview expired or changed/i, "انتهت المعاينة أو تغيّر الملف أو الربط؛ أعد المعاينة قبل التأكيد."],
+  [/simulator is preview-only/i, "المحاكي للمعاينة فقط ولا يحفظ حركات."],
   [/not allowed|42501/i, "لا تملك صلاحية هذا الإجراء."],
 ];
 export function bankError(e: unknown): string {

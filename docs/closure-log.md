@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-09 — Banking phase 04: transactions, statement import, logos and simulator (test only)
+- Fresh public-data backup before migration: 517 tables, 28,295 rows, 959 foreign keys; isolated restore matched all counts. Auth users, Storage binaries, Vault keys and database logic remain outside that public-data verification.
+- Added year-independent school reconciliation overview, transactions, six-step XLSX/CSV import, mapping templates, import/error log, read-only source/detail, private bank logos and test-only dry-run simulator. Strong duplicate identities link additional sources; missing/ambiguous identities stay in review; reversals link their original and change only its lifecycle status.
+- New explicit bank_reconciliation view/import grants have no principal/accountant default. No payment, receipt, allocation, approval, student-balance, Wafeq, production, real-bank or publish action was added. Existing sealed bank audit history is retained; protected synthetic organizations are retired rather than force-deleted.
+- Evidence: bank-phase4-e2e 32/32; parser/model units 26/26; phase-02/03 access regression and real-browser journey results recorded in the delivered phase-04 report. Financial fingerprints for collections, receipts, obligations and credit moves were identical before/after. Existing unrelated advisor findings remain deferred.
+
 ## 2026-12-07 — parent-request continuation form removed (test only)
 - Removed the child-continuation form and school responses tab from /app/family-requests for guardians and staff. Ordinary guardian requests, staff processing and the independent transport workspace remain unchanged; existing continuation data and RPC permissions were not deleted or altered.
 - Legacy continuation query links now open the ordinary parent-request page. Component tests prove guardian self-service and staff processing remain while neither continuation component renders; navigation/continuation regression 35/35 and preview build OK. Signed-in browser verification remains **غير متحقق** because this user-managed backend cannot mint a preview session. No database, permission, production or published change.

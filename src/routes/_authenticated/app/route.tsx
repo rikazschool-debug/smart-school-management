@@ -14,7 +14,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ClipboardCheck, Award, Briefcase,
   Bell, MonitorPlay, BookOpen, LifeBuoy, Megaphone, UserCircle, DoorOpen, ScanLine, ClipboardList, MessagesSquare, Building2, CalendarDays, GraduationCap, Home, LogOut, Menu, Network, School, ShieldCheck, UserCog, Users, UsersRound,
-  ReceiptText, Wallet, Phone, KeyRound, LayoutDashboard, Wrench, Bus, Shirt,
+  ReceiptText, Wallet, Phone, KeyRound, LayoutDashboard, Wrench, Bus, Shirt, Landmark,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { endPresence, usePresenceBeat } from "@/lib/presence";
@@ -108,6 +108,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   procurement: { to: "/app/procurement", label: "العهد والمشتريات", icon: ReceiptText },
   school_home: { to: "/app/school-home", label: "لوحة المدرسة", icon: LayoutDashboard },
   finance: { to: "/app/finance", label: "حسابات الطلاب", icon: Wallet },
+  bank_reconciliation: { to: "/app/bank-reconciliation", label: "المطابقة البنكية", icon: Landmark },
   hr: { to: "/app/hr", label: "الموارد البشرية", icon: IdCard },
   my_hr: { to: "/app/my-employment", label: "ملفي الوظيفي", icon: IdCard },
   permissions: { to: "/app/permissions", label: "الأدوار والصلاحيات", icon: KeyRound },
@@ -257,7 +258,7 @@ function Shell() {
   const noSidebar = owner && section === null;
   const baseNav = [...NAV_BY_ROLE[active.role], "profile", "support", ...(ct.includes("circulars") ? ["circulars"] : []), ...(ct.includes("groups") ? ["comm_groups"] : []), ...(ct.includes("manage") ? ["comm_manage"] : []), ...(pcRole && pc.data?.enabled ? ["procurement"] : []), ...(pcRole && hasKind(mt.data, "school") ? ["maintenance", "properties"] : []), ...(pcRole && (hasKind(mt.data, "bus") || canFleet(mt.data)) ? ["bus_fleet"] : []), ...(pcRole && hasKind(mt.data, "bus") ? ["bus_maintenance"] : []), ...(pcRole && hasAdmissions(ad.data) ? ["admissions"] : []),
     // owner-granted school permissions (perm_my_school) add their pages; the server re-checks every action
-    ...(sp?.["gate.operate"] || sp?.["attendance.approve"] || sp?.["attendance.follow"] || sp?.["attendance.view"] || sp?.["attendance.record"] ? ["attendance"] : []), ...(sp?.["gate.operate"] ? ["station"] : []), ...(!owner && (sp?.["notices.view"] || sp?.["notices.send"]) ? ["hub_notices"] : []), ...(owner || sp?.["org_docs.view"] ? ["org_docs"] : []), ...(owner || sp?.["school_map.view"] ? ["school_map"] : []), ...(sp?.["health.view"] || sp?.["health.record"] || sp?.["health.manage"] ? ["health"] : []), ...(owner || sp?.["people.view"] ? ["tags"] : []), ...(owner || ["view", "replies", "autoreply", "media"].some((a) => sp?.[`chat_settings.${a}`]) ? ["chat_settings"] : []), ...(sp?.["groups.create"] ? ["comm_manage"] : []), ...(evGranted && active.role !== "guardian" ? ["evaluation"] : []), ...(hrGranted ? ["hr", "hr_training"] : []), ...(myHr.data && !(myHr.data as { pending?: boolean }).pending ? ["my_hr"] : []), ...(hasEvents(evt.data) ? ["events"] : []), ...(!owner && sp?.["student_finance.view"] ? ["finance"] : [])] as NavKey[];
+    ...(sp?.["gate.operate"] || sp?.["attendance.approve"] || sp?.["attendance.follow"] || sp?.["attendance.view"] || sp?.["attendance.record"] ? ["attendance"] : []), ...(sp?.["gate.operate"] ? ["station"] : []), ...(!owner && (sp?.["notices.view"] || sp?.["notices.send"]) ? ["hub_notices"] : []), ...(owner || sp?.["org_docs.view"] ? ["org_docs"] : []), ...(owner || sp?.["school_map.view"] ? ["school_map"] : []), ...(sp?.["health.view"] || sp?.["health.record"] || sp?.["health.manage"] ? ["health"] : []), ...(owner || sp?.["people.view"] ? ["tags"] : []), ...(owner || ["view", "replies", "autoreply", "media"].some((a) => sp?.[`chat_settings.${a}`]) ? ["chat_settings"] : []), ...(sp?.["groups.create"] ? ["comm_manage"] : []), ...(evGranted && active.role !== "guardian" ? ["evaluation"] : []), ...(hrGranted ? ["hr", "hr_training"] : []), ...(myHr.data && !(myHr.data as { pending?: boolean }).pending ? ["my_hr"] : []), ...(hasEvents(evt.data) ? ["events"] : []), ...(!owner && sp?.["student_finance.view"] ? ["finance"] : []), ...((owner || sp?.["bank_reconciliation.view"]) ? ["bank_reconciliation"] : [])] as NavKey[];
   // base-role tools the owner stopped for this person (perm_my_school bt_*; the server blocks them too)
   if (owner || (pcRole && hasAdmissions(ad.data))) baseNav.push("family_requests");
   if (owner || sp?.["student_finance.view"] || sp?.["student_finance.transport"]) baseNav.push("transport");
@@ -271,7 +272,7 @@ function Shell() {
   }
   const opsOnly = ops.opsOnly;
   if (ops.central) baseNav.push("hr");
-  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "profile", "support", "notifications", "communication", "procurement", "maintenance", "properties", "bus_fleet", "bus_maintenance", "admissions", "family_requests", "transport", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
+  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "bank_reconciliation", "profile", "support", "notifications", "communication", "procurement", "maintenance", "properties", "bus_fleet", "bus_maintenance", "admissions", "family_requests", "transport", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
   if (ops.asst && !sp?.["school_schedule.view"] && !delegatedPages.includes("schedule")) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "schedule"));
   if (ops.asst && !(sp?.["attendance.view"] || sp?.["attendance.record"])) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "attendance"));
   if (mqSecs.length || mqCaps.data?.owner) baseNav.push("calls");

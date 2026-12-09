@@ -78,6 +78,7 @@ export type NavKey =
   | "procurement"
   | "school_home"
   | "finance"
+  | "bank_reconciliation"
   | "hr"
   | "my_hr"
   | "operations"
@@ -111,7 +112,7 @@ const OWNER_SECTION_KEYS: Record<OwnerSection, NavKey[]> = {
   evaluation: ["evaluation"],
   admissions: ["admissions", "students", "guardians"],
   // «المالية والمحاسبة»: student accounts first (default), then custody & procurement — one section, side-menu navigation
-  finance: ["finance", "procurement"],
+  finance: ["finance", "bank_reconciliation", "procurement"],
   student_accounts: ["finance"],
   operations: ["bus_fleet", "bus_maintenance", "transport"],
   maintenance: ["properties", "maintenance"],
@@ -137,7 +138,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
   if (p === "/app/integrations") return null; // integrations: own tab bar, no section side menu
   if (p === "/app/banking") return null; // banking admin: own tab bar, no section side menu, not year-scoped
   if (p === "/app/accounting") return null; // finance landing: section cards only, like the owner home
-  if (p.startsWith("/app/finance")) return "finance";
+  if (p.startsWith("/app/finance") || p.startsWith("/app/bank-reconciliation")) return "finance";
   if (p.startsWith("/app/procurement")) return "finance";
   if (p.startsWith("/app/hr")) return "hr";
   if (p === "/app/hub" || p.startsWith("/app/notice/")) return "hub";
@@ -153,7 +154,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
 
 /** Side-menu keys an owner sees inside a section (filtered further by what the role may open). */
 export function ownerSectionNav(section: OwnerSection, allowed: NavKey[]): NavKey[] {
-  const own = OWNER_SECTION_KEYS[section].filter((k) => allowed.includes(k) || k === "school_home" || k === "finance" || k === "hr" || k === "permissions" || k === "procurement" || k === "operations" || k === "transport" || k === "maintenance" || k === "properties" || k === "bus_maintenance" || k === "bus_fleet" || k === "admissions" || k === "org_docs" || k === "school_map" || k === "family_visits" || k === "health" || k === "tags" || k === "chat_settings" || k === "events" || k === "evaluation" || k === "hr_training" || section === "hub");
+  const own = OWNER_SECTION_KEYS[section].filter((k) => allowed.includes(k) || k === "school_home" || k === "finance" || k === "bank_reconciliation" || k === "hr" || k === "permissions" || k === "procurement" || k === "operations" || k === "transport" || k === "maintenance" || k === "properties" || k === "bus_maintenance" || k === "bus_fleet" || k === "admissions" || k === "org_docs" || k === "school_map" || k === "family_visits" || k === "health" || k === "tags" || k === "chat_settings" || k === "events" || k === "evaluation" || k === "hr_training" || section === "hub");
   // "calls" is added to `allowed` only when mq_caps grants a section
   return [...new Set([...own, ...(section === "hub" ? OWNER_COMMON : OWNER_COMMON.filter((k) => k !== "notifications" && k !== "support"))])];
 }
@@ -232,7 +233,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",
   attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
-  procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة العقارات وصيانة المباني", properties: "العقارات", bus_maintenance: "إدارة المواصلات وصيانة المركبات", admissions: "القبول والتسجيل",
+  procurement: "المشتريات والعهد", bank_reconciliation: "المطابقة البنكية", school_home: "لوحة المدرسة", maintenance: "إدارة العقارات وصيانة المباني", properties: "العقارات", bus_maintenance: "إدارة المواصلات وصيانة المركبات", admissions: "القبول والتسجيل",
 });
 
 /** Shared menu label; it does not grant directory access. Teachers keep the teaching-only label. */

@@ -14,6 +14,7 @@ const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   // Keep additional authorised workspaces; regrouping never drops a role's pages.
   // finance workspaces are main entries of their own, each folding its pages (as «إدارة المدارس» does)
   { label: "حسابات الطلاب", keys: ["finance"] },
+  { label: "المطابقة البنكية", keys: ["bank_reconciliation"] },
   { label: "العهد والمشتريات", keys: ["procurement"] },
   { label: "الموارد والخدمات", keys: ["hr", "hr_training", "bus_fleet", "bus_maintenance", "operations", "properties", "maintenance"] },
   { label: "إدارة المنصة", keys: ["platform", "platform_subs", "signup_requests", "platform_notices"] },

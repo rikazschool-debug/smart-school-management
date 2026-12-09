@@ -45,7 +45,7 @@ async def main():
             dlg = p.get_by_role("dialog"); await dlg.get_by_label("المدرسة").select_option(F["schools"][3]); await dlg.get_by_label("البنك").select_option(label="مصرف الراجحي")
             await dlg.get_by_label("اسم المستفيد").fill("مستفيد جديد"); await dlg.get_by_label("الآيبان").fill("SA0099000000000000009999")
             await expect(dlg.get_by_text("الآيبان غير صالح")).to_be_visible(); await expect(dlg.get_by_role("button", name="حفظ")).to_be_disabled()
-            await dlg.get_by_label("الآيبان").fill("SA1799000000000000009008"); await dlg.get_by_role("button", name="حفظ").click()
+            await dlg.get_by_label("الآيبان").fill("" + F["ibans"][7] + ""); await dlg.get_by_role("button", name="حفظ").click()
             await expect(tbl.locator("tbody tr")).to_have_count(8); await p.screenshot(path=str(D / "4-eight-accounts.png")); print("check 8 ok: invalid IBAN blocked, 8th account added (4 schools x 2 banks)")
             await p.get_by_role("button", name="إعدادات الاتصال").first.click()
             await p.get_by_role("button", name="إضافة اتصال").click(); dlg = p.get_by_role("dialog")

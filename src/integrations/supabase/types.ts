@@ -5459,57 +5459,90 @@ export type Database = {
       bank_import_batches: {
         Row: {
           account_id: string
+          amount_in: number
+          amount_out: number
+          completed_at: string | null
+          date_format: string | null
+          encoding: string | null
           error_summary: NonNullable<Json>
           file_name: string | null
           file_sha256: string
           id: string
           imported_at: string
           imported_by: string | null
+          mapping: NonNullable<Json>
           org_id: string
           rows_duplicate: number
           rows_new: number
           rows_rejected: number
+          rows_review: number
           rows_total: number
           school_id: string
+          sheet_name: string | null
           source: string
+          sources_linked: number
           status: string
+          storage_path: string | null
+          template_id: string | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           account_id: string
+          amount_in?: number
+          amount_out?: number
+          completed_at?: string | null
+          date_format?: string | null
+          encoding?: string | null
           error_summary?: NonNullable<Json>
           file_name?: string | null
           file_sha256: string
           id?: string
           imported_at?: string
           imported_by?: string | null
+          mapping?: NonNullable<Json>
           org_id: string
           rows_duplicate?: number
           rows_new?: number
           rows_rejected?: number
+          rows_review?: number
           rows_total?: number
           school_id: string
+          sheet_name?: string | null
           source: string
+          sources_linked?: number
           status?: string
+          storage_path?: string | null
+          template_id?: string | null
           updated_at?: string
         }
         Update: {
           account_id?: string
+          amount_in?: number
+          amount_out?: number
+          completed_at?: string | null
+          date_format?: string | null
+          encoding?: string | null
           error_summary?: NonNullable<Json>
           file_name?: string | null
           file_sha256?: string
           id?: string
           imported_at?: string
           imported_by?: string | null
+          mapping?: NonNullable<Json>
           org_id?: string
           rows_duplicate?: number
           rows_new?: number
           rows_rejected?: number
+          rows_review?: number
           rows_total?: number
           school_id?: string
+          sheet_name?: string | null
           source?: string
+          sources_linked?: number
           status?: string
+          storage_path?: string | null
+          template_id?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -5518,6 +5551,150 @@ export type Database = {
             columns: ["account_id"]
             isOneToOne: false
             referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_import_batches_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "bank_import_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_import_rows: {
+        Row: {
+          amount: number | null
+          bank_ref: string | null
+          bank_txn_id: string | null
+          classification: string
+          created_at: string
+          direction: string | null
+          id: number
+          import_id: string
+          reason: string | null
+          reason_code: string | null
+          row_no: number
+          transaction_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          bank_ref?: string | null
+          bank_txn_id?: string | null
+          classification: string
+          created_at?: string
+          direction?: string | null
+          id?: never
+          import_id: string
+          reason?: string | null
+          reason_code?: string | null
+          row_no: number
+          transaction_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          bank_ref?: string | null
+          bank_txn_id?: string | null
+          classification?: string
+          created_at?: string
+          direction?: string | null
+          id?: never
+          import_id?: string
+          reason?: string | null
+          reason_code?: string | null
+          row_no?: number
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_import_rows_import_id_fkey"
+            columns: ["import_id"]
+            isOneToOne: false
+            referencedRelation: "bank_import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_import_rows_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_import_templates: {
+        Row: {
+          amount_format: string
+          bank_id: string
+          created_at: string
+          created_by: string | null
+          data_start_row: number
+          date_format: string
+          direction_mode: string
+          encoding: string
+          file_kind: string
+          header_row: number
+          id: string
+          is_active: boolean
+          mapping: NonNullable<Json>
+          name: string
+          org_id: string | null
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          amount_format?: string
+          bank_id: string
+          created_at?: string
+          created_by?: string | null
+          data_start_row?: number
+          date_format?: string
+          direction_mode?: string
+          encoding?: string
+          file_kind: string
+          header_row?: number
+          id?: string
+          is_active?: boolean
+          mapping?: NonNullable<Json>
+          name: string
+          org_id?: string | null
+          updated_at?: string
+          version: number
+        }
+        Update: {
+          amount_format?: string
+          bank_id?: string
+          created_at?: string
+          created_by?: string | null
+          data_start_row?: number
+          date_format?: string
+          direction_mode?: string
+          encoding?: string
+          file_kind?: string
+          header_row?: number
+          id?: string
+          is_active?: boolean
+          mapping?: NonNullable<Json>
+          name?: string
+          org_id?: string | null
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_import_templates_bank_id_fkey"
+            columns: ["bank_id"]
+            isOneToOne: false
+            referencedRelation: "banks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_import_templates_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -5796,6 +5973,48 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "bank_reconciliations_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_simulator_runs: {
+        Row: {
+          account_id: string
+          actor: string | null
+          created_at: string
+          id: string
+          org_id: string
+          result: NonNullable<Json>
+          scenarios: NonNullable<Json>
+          school_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          actor?: string | null
+          created_at?: string
+          id?: string
+          org_id: string
+          result?: NonNullable<Json>
+          scenarios?: NonNullable<Json>
+          school_id: string
+        }
+        Update: {
+          account_id?: string
+          actor?: string | null
+          created_at?: string
+          id?: string
+          org_id?: string
+          result?: NonNullable<Json>
+          scenarios?: NonNullable<Json>
+          school_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_simulator_runs_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
             referencedRelation: "bank_accounts"
@@ -31763,10 +31982,34 @@ export type Database = {
       _bank_enc: { Args: { _v: string; _ver?: number }; Returns: string }
       _bank_hmac: { Args: { _v: string }; Returns: string }
       _bank_iban_ok: { Args: { _iban: string }; Returns: boolean }
+      _bank_import_check: {
+        Args: { _account: string; _p: Json; _token: string }
+        Returns: Json
+      }
+      _bank_import_token: {
+        Args: { _account: string; _expires: string; _uid: string; _v: Json }
+        Returns: string
+      }
+      _bank_import_validate: {
+        Args: { _account: string; _p: Json }
+        Returns: Json
+      }
       _bank_mask: { Args: { _v: string }; Returns: string }
       _bank_norm: { Args: { _v: string }; Returns: string }
       _bank_owner_guard: { Args: { _org: string }; Returns: undefined }
+      _bank_recon_guard: {
+        Args: { _action: string; _school: string }
+        Returns: undefined
+      }
+      _bank_recon_ok: {
+        Args: { _action: string; _school: string }
+        Returns: boolean
+      }
       _bank_secret: { Args: { _name: string }; Returns: string }
+      _bank_simulator_run: {
+        Args: { _account: string; _actor: string; _p: Json }
+        Returns: Json
+      }
       _bank_step_ok: {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
@@ -34091,6 +34334,10 @@ export type Database = {
       }
       _perm_catalog_base: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_pre334: { Args: Record<PropertyKey, never>; Returns: Json }
+      _perm_catalog_v_bank04: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       _perm_catalog_v_sf: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v11: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v12: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -34141,6 +34388,10 @@ export type Database = {
         Returns: boolean
       }
       _perm_valid_pre_au: {
+        Args: { _action: string; _scope: string; _section: string }
+        Returns: boolean
+      }
+      _perm_valid_pre_bank04: {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
       }
@@ -36336,12 +36587,66 @@ export type Database = {
         Returns: string
       }
       bank_connections_list: { Args: { _org: string }; Returns: Json }
+      bank_import_begin: {
+        Args: { _account: string; _p: Json; _token: string }
+        Returns: Json
+      }
+      bank_import_fail: {
+        Args: { _errors: Json; _id: string }
+        Returns: undefined
+      }
+      bank_import_finish: {
+        Args: {
+          _account: string
+          _id: string
+          _p: Json
+          _storage: string
+          _token: string
+        }
+        Returns: Json
+      }
+      bank_import_preview: {
+        Args: { _account: string; _p: Json }
+        Returns: Json
+      }
+      bank_import_template_save: {
+        Args: { _account: string; _p: Json }
+        Returns: string
+      }
+      bank_import_templates: { Args: { _account: string }; Returns: Json }
       bank_legacy_migrate: {
         Args: { _items: Json; _org: string }
         Returns: Json
       }
       bank_legacy_preview: { Args: { _org: string }; Returns: Json }
+      bank_logo_commit: {
+        Args: { _bank: string; _org: string; _path: string }
+        Returns: undefined
+      }
+      bank_logo_read: { Args: { _bank: string; _org: string }; Returns: string }
       bank_overview: { Args: { _f?: Json; _org: string }; Returns: Json }
+      bank_recon_accounts: { Args: { _school: string }; Returns: Json }
+      bank_recon_caps: { Args: { _school: string }; Returns: Json }
+      bank_recon_import_detail: {
+        Args: { _id: string; _school: string }
+        Returns: Json
+      }
+      bank_recon_imports: {
+        Args: { _f?: Json; _school: string }
+        Returns: Json
+      }
+      bank_recon_overview: {
+        Args: { _f?: Json; _school: string }
+        Returns: Json
+      }
+      bank_recon_transaction: {
+        Args: { _id: string; _school: string }
+        Returns: Json
+      }
+      bank_recon_transactions: {
+        Args: { _f?: Json; _school: string }
+        Returns: Json
+      }
       bank_sync_log: { Args: { _org: string }; Returns: Json }
       bc_add_file: {
         Args: { _id: string; _mime: string; _name: string; _size: number }
