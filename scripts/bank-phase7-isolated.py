@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from bank_phase7_dependencies import apply_catalog_types, dependency_manifest, function_key
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path('/tmp/p7/isolated')
@@ -82,6 +83,7 @@ def restore(inventory):
     OUT.mkdir(parents=True, exist_ok=True)
     execute('CREATE DATABASE p7_synthetic;', 'postgres')
     schema = json.loads(Path(inventory).read_text())
+    apply_catalog_types(schema, json.loads((ROOT / 'scripts/bank-phase7-catalog.json').read_text()))
     setup = """
 DO $$ BEGIN
  IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='anon') THEN CREATE ROLE anon NOLOGIN; END IF;
@@ -115,18 +117,25 @@ INSERT INTO vault.decrypted_secrets VALUES
             tables.setdefault(match[1], (path, stmt))
         match = re.match(r'create\s+(?:or\s+replace\s+)?function\s+((?:public|private)\.\w+)\s*\(', stmt, re.I)
         if match:
-            # This slice does not rely on overloaded names; SQL return types stay current.
-            functions[match[1]] = (path, re.sub(r'^create\s+(?:or\s+replace\s+)?function', 'CREATE OR REPLACE FUNCTION', stmt, flags=re.I))
+            key = function_key(stmt)
+            if key:
+                functions[key] = (path, re.sub(r'^create\s+(?:or\s+replace\s+)?function', 'CREATE OR REPLACE FUNCTION', stmt, flags=re.I))
         rename = re.match(r'alter\s+function\s+((?:public|private)\.\w+)\s*\(.*?\)\s+rename\s+to\s+(\w+)', stmt, re.I | re.S)
-        if rename and rename[1] in functions:
-            old_path, old_definition = functions.pop(rename[1])
+        if rename:
+            candidates = [key for key in functions if key.split('(')[0] == rename[1]]
+            if len(candidates) != 1:
+                continue
+            old_path, old_definition = functions.pop(candidates[0])
             alias = rename[1].split('.')[0] + '.' + rename[2]
-            functions[alias] = (old_path, old_definition.replace('FUNCTION ' + rename[1] + '(', 'FUNCTION ' + alias + '(', 1))
+            definition = re.sub(r'(FUNCTION\s+)' + re.escape(rename[1]) + r'\s*\(', r'\g<1>' + alias + '(', old_definition, count=1, flags=re.I)
+            functions[function_key(definition)] = (old_path, definition)
         # Educational permission wrappers preserve the earlier base inside private.
         for original, alias in [('public._perm_base', 'private.edu_perm_base'), ('public.perm_catalog', 'private.edu_catalog_base')]:
-            if 'FUNCTION ' + alias + '(' in stmt and original in functions:
-                old_path, old_definition = functions[original]
-                functions[alias] = (old_path, old_definition.replace('FUNCTION ' + original + '(', 'FUNCTION ' + alias + '(', 1))
+            candidates = [key for key in functions if key.split('(')[0] == original]
+            if 'FUNCTION ' + alias + '(' in stmt and len(candidates) == 1:
+                old_path, old_definition = functions[candidates[0]]
+                definition = re.sub(r'(FUNCTION\s+)' + re.escape(original) + r'\s*\(', r'\g<1>' + alias + '(', old_definition, count=1, flags=re.I)
+                functions[function_key(definition)] = (old_path, definition)
     for name, labels in schema['enums'].items():
         execute('CREATE TYPE public."' + name + '" AS ENUM (' + ','.join("'" + x.replace("'", "''") + "'" for x in labels) + ');')
     for name, table in schema['tables'].items():
@@ -137,7 +146,7 @@ INSERT INTO vault.decrypted_secrets VALUES
             columns.append('PRIMARY KEY (' + ','.join('"' + x + '"' for x in table['pk']) + ')')
         execute(f'CREATE TABLE public."{name}" (' + ','.join(columns) + ');')
     # Table order follows original migrations; only banking/finance rows are synthesized later.
-    early = [functions[x][1] for x in ('public._bank_iban_ok', 'public._bank_mask', 'public._bank_norm_ref') if x in functions]
+    early = [value[1] for key, value in functions.items() if key.split('(')[0] in ('public._bank_iban_ok', 'public._bank_mask', 'public._bank_norm_ref')]
     execute('SET check_function_bodies=off; SET search_path=public,extensions;\n' + '\n'.join(early))
     for path, stmt in tables.values():
         execute('SET search_path=public,extensions;\n' + stmt)
@@ -152,7 +161,7 @@ INSERT INTO vault.decrypted_secrets VALUES
     # Install latest functions without evaluating bodies against empty data.
     for name, (path, stmt) in functions.items():
         result = execute('SET check_function_bodies=off; SET search_path=public,private,extensions;\n' + stmt, strict=False)
-        if result.returncode and (name.split('.')[-1].startswith(('_sf_', 'sf_', '_bank_', 'bank_'))):
+        if result.returncode and (name.split('.')[-1].startswith(('_sf_', 'sf_', '_bank_', 'bank_', '_perm_', 'perm_', 'edu_perm_'))):
             errors.append({'source': path, 'kind': 'function', 'name': name, 'error': result.stderr[-900:]})
     for path, stmt in sources:
         # Restore the actual finance bank-insert gate and collection-school patch.
@@ -164,6 +173,12 @@ INSERT INTO vault.decrypted_secrets VALUES
     # Keep latest trigger/index/policy/grant statements for tables in the financial slice.
     recorded = {}
     for path, stmt in sources:
+        dropped = re.match(r'drop\s+index\s+(?:if\s+exists\s+)?(?:public\.)?(\w+)', stmt, re.I)
+        if dropped:
+            recorded.pop('index:' + dropped[1], None)
+        dropped = re.match(r'drop\s+trigger\s+(?:if\s+exists\s+)?(\w+)\s+on\s+public\.(\w+)', stmt, re.I)
+        if dropped:
+            recorded.pop('trigger:' + dropped[2] + ':' + dropped[1], None)
         match = re.match(r'create\s+(?:constraint\s+)?trigger\s+(\w+).*?on\s+public\.(\w+)', stmt, re.I | re.S)
         if match and match[2] in tables:
             recorded['trigger:' + match[2] + ':' + match[1]] = (path, stmt)
@@ -192,12 +207,15 @@ INSERT INTO vault.decrypted_secrets VALUES
 REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM public,anon,authenticated;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
 GRANT EXECUTE ON FUNCTION auth.uid(),auth.role() TO authenticated,service_role;
+-- Match the source catalog ACL for these existing caller-facing entry points.
+GRANT EXECUTE ON FUNCTION public.perm_allows(uuid,text,text),public.sf_collect(uuid,uuid,jsonb),public.sf_transfer_submit(uuid,uuid,jsonb) TO authenticated;
 """)
     evidence = {'scope': 'empty public typed schema and repository finance/banking logic slice',
                 'originalRowsImported': 0, 'remoteConnections': 0, 'tables': len(schema['tables']),
                 'financialTables': len(tables), 'sourceSha256': hashlib.sha256(Path(inventory).read_bytes()).hexdigest(),
                 'errors': errors, 'financialWriteGate': 'closed until required logic and isolation checks pass'}
     (OUT / 'restore-logic.json').write_text(json.dumps(evidence, indent=2))
+    (OUT / 'dependency-manifest.json').write_text(json.dumps(dependency_manifest(functions), indent=2))
     print(json.dumps({'tables': evidence['tables'], 'financialTables': len(tables), 'errors': len(errors)}))
 
 

@@ -71,7 +71,7 @@ def approve(match, key, payload):
     return f'SELECT bank_finance_approve({lit(match)},{lit(key)},{lit(json.dumps(payload))}::jsonb);'
 
 
-def fixture(amount=100, n=1, status='confirmed', classification='strong', match_status='pending_approval'):
+def fixture(amount=100, n=1, status='confirmed', classification='strong', match_status='pending_approval', student_ids=None):
     txn, claim, match = str(uuid.uuid4()), str(uuid.uuid4()), str(uuid.uuid4())
     run(f"SET request.jwt.claim.sub={lit(OWNER)}; SET rikaz.bank_action='claim_submit'; "
         f"INSERT INTO bank_transactions(id,account_id,direction,source,currency,bank_txn_id,bank_ref,amount,value_date,status) "
@@ -82,7 +82,7 @@ def fixture(amount=100, n=1, status='confirmed', classification='strong', match_
         f"VALUES({lit(match)},{lit(txn)},{lit(claim)},{lit(PARENT)},'auto',100,'{{}}',{lit(match_status)},{amount},{lit(classification)},{lit(OWNER)},now());")
     students = []
     for i in range(1, n + 1):
-        student = f'75000000-0000-0000-0000-{i:012}'
+        student = student_ids[i-1] if student_ids else f'75000000-0000-0000-0000-{i:012}'
         obligation = str(uuid.uuid4())
         run(f"SET request.jwt.claim.sub={lit(OWNER)}; INSERT INTO sf_obligations(id,student_id,school_id,year_id,term,kind,price_snapshot,original,amount) "
             f"VALUES({lit(obligation)},{lit(student)},{lit(SCHOOL)},{lit(YEAR)},1,'tuition','{{}}',5000,5000); "
@@ -113,7 +113,7 @@ def verify_recovery():
     evidence = {'originalRowsImported': 0, 'logicRestoreIdentical': before == restored, 'namespaceSeparated': separated,
                 'outboundBlocked': probe.returncode == 0, 'serverTcpListening': run("SHOW listen_addresses;") != '',
                 'restoreDumpSha256': hashlib.sha256((OUT / 'synthetic-recovery.dump').read_bytes()).hexdigest(),
-                'testIdentities': 6, 'providerRecoveryVerified': False, 'markerInitiallyClosed': True}
+                'testIdentities': 9, 'providerRecoveryVerified': False, 'markerInitiallyClosed': True}
     (OUT / 'isolation-evidence.json').write_text(json.dumps(evidence, indent=2))
     # Only the local superuser can set this marker, after all assertions above passed.
     run('INSERT INTO private.bank_test_environment(id,ready) VALUES(true,true);')
@@ -124,9 +124,9 @@ def main():
     verify_recovery()
     refuse(18, 'Unauthorised principal cannot approve', "SELECT bank_finance_approve(gen_random_uuid(),gen_random_uuid(),'{}');", PRINCIPAL, 'permission')
     txn, claim, match, students = fixture(10000, 3)
-    students[0]['allocations'][0]['amount'] = 4000
+    students[0]['allocations'][0]['amount'] = 5000
     students[1]['allocations'][0]['amount'] = 3000
-    students[2]['allocations'][0]['amount'] = 3000
+    students[2]['allocations'][0]['amount'] = 2000
     payload = {'revision': revision(match), 'students': students}
     key = str(uuid.uuid4())
     before = counts()
@@ -134,6 +134,7 @@ def main():
     after = counts()
     check(31, '10,000 transfer allocated to three children', result['linked_amount'] == 10000)
     check(32, 'Exactly three collections and three receipts', after['collections']-before['collections'] == 3 and after['receipts']-before['receipts'] == 3)
+    check(34, 'Reference split is exactly 5,000 / 3,000 / 2,000', scalar(f"SELECT jsonb_agg(amount ORDER BY student_id) amounts FROM sf_collections WHERE id IN(SELECT collection_id FROM bank_collection_links WHERE transaction_id={lit(txn)})")['amounts'] == [5000,3000,2000])
     check(22, 'One bank collection group', after['groups']-before['groups'] == 1)
     check(25, 'Three unique collection links', after['links']-before['links'] == 3)
     check(33, 'Unified group amount not duplicated', scalar(f'SELECT total_amount,allocated_amount FROM bank_receipt_groups WHERE id={lit(result["group_id"])}') == {'total_amount': 10000, 'allocated_amount': 10000})

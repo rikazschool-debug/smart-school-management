@@ -1,0 +1,123 @@
+{
+  "transaction": "466ebb0c-3aa8-4155-a487-c78694f25c66",
+  "claim": "0fd5d821-a8e7-4a72-aea9-169791e3cef8",
+  "match": "149cde5d-002e-4c21-a5ff-a9c93fdb325c",
+  "result": {
+    "group_id": "f0645241-ef5d-4c83-83ab-b572595d464b",
+    "new_amount": 10000,
+    "collections": [
+      "9d22e97b-3b3e-4bbf-a6f7-e12b40328ad3",
+      "7cf93ac8-3524-4a16-8831-5540f7276943",
+      "55c9d93d-b8a4-478e-b4f0-68d11ee899a9"
+    ],
+    "unallocated": 0.0,
+    "linked_amount": 10000
+  },
+  "checks": [
+    {
+      "number": 2,
+      "rule": "Restore executable functions, constraints, triggers, policies, test identities and independent test keys",
+      "passed": true
+    },
+    {
+      "number": 148,
+      "rule": "No original financial rows imported",
+      "passed": true
+    },
+    {
+      "number": 143,
+      "rule": "Network namespace blocks outbound traffic, including external notifications",
+      "passed": true
+    },
+    {
+      "number": 18,
+      "rule": "Unauthorised principal cannot approve",
+      "passed": true
+    },
+    {
+      "number": 31,
+      "rule": "10,000 transfer allocated to three children",
+      "passed": true
+    },
+    {
+      "number": 32,
+      "rule": "Exactly three collections and three receipts",
+      "passed": true
+    },
+    {
+      "number": 34,
+      "rule": "Reference split is exactly 5,000 / 3,000 / 2,000",
+      "passed": true
+    },
+    {
+      "number": 22,
+      "rule": "One bank collection group",
+      "passed": true
+    },
+    {
+      "number": 25,
+      "rule": "Three unique collection links",
+      "passed": true
+    },
+    {
+      "number": 33,
+      "rule": "Unified group amount not duplicated",
+      "passed": true
+    },
+    {
+      "number": 27,
+      "rule": "Transaction financially approved",
+      "passed": true
+    },
+    {
+      "number": 28,
+      "rule": "Claim financially approved",
+      "passed": true
+    },
+    {
+      "number": 53,
+      "rule": "Same idempotency key returns exact previous result",
+      "passed": true
+    },
+    {
+      "number": 54,
+      "rule": "Same key with changed payload refused",
+      "passed": true
+    },
+    {
+      "number": 135,
+      "rule": "Guardian cannot invoke financial approval RPC",
+      "passed": true
+    },
+    {
+      "number": 136,
+      "rule": "Authenticated cannot write finance directly",
+      "passed": true
+    },
+    {
+      "number": 137,
+      "rule": "Authenticated cannot edit sealed audit",
+      "passed": true
+    },
+    {
+      "number": 126,
+      "rule": "Replay checks revoked accountant permission",
+      "passed": true
+    },
+    {
+      "number": 142,
+      "rule": "Replay creates no additional notifications",
+      "passed": true
+    },
+    {
+      "number": 76,
+      "rule": "Receipts freeze bank reference and student amounts",
+      "passed": true
+    },
+    {
+      "number": 49,
+      "rule": "Existing finance outstanding balance is preserved",
+      "passed": true
+    }
+  ]
+}

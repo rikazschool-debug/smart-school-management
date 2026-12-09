@@ -18,6 +18,7 @@ import { ask } from "@/components/confirm";
 import { ibanValid } from "@/lib/banking/normalize";
 import { BankLogo, BankLogoEditor } from "./bank-logo";
 import { BankSimulator } from "./simulator";
+import { OperationTracker } from "./financial-workspace";
 import { isConnectionTestClient } from "@/lib/connection-test-policy";
 import { ACCOUNT_STATUS, ACTIONS, CONN_STATUS, ENTITIES, INTEGRATIONS, KINDS, LEGACY_STATUS, SETUP_STATUS, bankError, fmtDate } from "./labels";
 
@@ -43,7 +44,7 @@ export function BankingPage({ orgId, tab }: { orgId: string; tab: BankTab }) {
       {tab === "accounts" && <Accounts orgId={orgId} />}
       {tab === "connections" && <Connections orgId={orgId} />}
       {tab === "sync" && <SyncLog orgId={orgId} />}
-      {tab === "audit" && <Audit orgId={orgId} />}
+      {tab === "audit" && <><OperationTracker orgId={orgId} /><Audit orgId={orgId} /></>}
       {tab === "simulator" && (isConnectionTestClient() ? <BankSimulator orgId={orgId} /> : <EmptyState title="المحاكي غير متاح خارج بيئة الاختبار" />)}
     </div>
   );

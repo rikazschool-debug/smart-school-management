@@ -13,12 +13,13 @@ export const Route = createFileRoute("/_authenticated/app/bank-reconciliation")(
   component: function Page() {
     const { active } = useSession(); const search = Route.useSearch(); const navigate = Route.useNavigate(); const owner = active?.role === "org_owner";
     const perms = useSchoolPerms(!owner ? active?.schoolId : null) as Record<string, boolean> | undefined;
-    const schools = useQuery({ queryKey: ["bank-recon-schools", active?.orgId], enabled: !!owner && !!active?.orgId, queryFn: async () => { const { data, error } = await supabase.from("schools").select("id,name").eq("org_id", active!.orgId!).order("name"); if (error) throw error; return data; } });
+    const schools = useQuery({ queryKey: ["bank-recon-schools", active?.orgId], enabled: !!owner && !!active?.orgId, queryFn: async () => { if (!active?.orgId) return []; const { data, error } = await supabase.from("schools").select("id,name").eq("org_id", active.orgId).order("name"); if (error) throw error; return data; } });
     if (!active) return <LoadingState />;
     if (!owner && !perms) return <LoadingState />;
-    if (!owner && !perms?.["bank_reconciliation.view"] && !perms?.["bank_reconciliation.claim_view"] && !perms?.["bank_reconciliation.match_view"] && !perms?.["bank_reconciliation.payer_view"]) return <ForbiddenState />;
+    if (!active.orgId) return <ForbiddenState />;
+    if (!owner && !["view", "claim_view", "match_view", "payer_view", "financial_view", "settlement_view"].some(key => perms?.[`bank_reconciliation.${key}`])) return <ForbiddenState />;
     const t = search.tab ?? "overview";
-    if (!owner && (t === "claims" ? !perms?.["bank_reconciliation.claim_view"] : t === "matching" ? !perms?.["bank_reconciliation.match_view"] : t === "payers" ? !perms?.["bank_reconciliation.payer_view"] : t === "settings" || !perms?.["bank_reconciliation.view"])) return <ForbiddenState />;
+    if (!owner && (t === "claims" ? !perms?.["bank_reconciliation.claim_view"] : t === "matching" ? !perms?.["bank_reconciliation.match_view"] : t === "payers" ? !perms?.["bank_reconciliation.payer_view"] : t === "financial" || t === "operations" ? !perms?.["bank_reconciliation.financial_view"] : t === "settlement" ? !perms?.["bank_reconciliation.settlement_view"] : t === "settings" || !perms?.["bank_reconciliation.view"])) return <ForbiddenState />;
     if (owner && schools.isPending) return <LoadingState />;
     if (owner && schools.isError) return <p role="alert">تعذر تحميل المدارس؛ أعد المحاولة.</p>;
     const sid = owner ? schools.data?.find(s => s.id === (search.b ?? active.schoolId))?.id ?? null : active.schoolId;

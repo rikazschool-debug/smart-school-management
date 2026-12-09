@@ -1,6 +1,6 @@
 -- Synthetic identities only; this file must NEVER be executed against a remote database.
 DO $$ BEGIN IF current_database()<>'p7_synthetic' THEN RAISE EXCEPTION 'Local synthetic database required'; END IF; END $$;
-INSERT INTO auth.users(id,email) SELECT ('71000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,'user-'||n||'@phase7.invalid' FROM generate_series(1,6) n;
+INSERT INTO auth.users(id,email) SELECT ('71000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,'user-'||n||'@phase7.invalid' FROM generate_series(1,9) n;
 INSERT INTO public.organizations(id,name,created_by,is_active,created_at,updated_at) VALUES
  ('72000000-0000-0000-0000-000000000001','مجموعة اصطناعية معزولة','71000000-0000-0000-0000-000000000001',true,now(),now()),
  ('72000000-0000-0000-0000-000000000002','مجموعة أخرى اصطناعية','71000000-0000-0000-0000-000000000006',true,now(),now());
@@ -13,12 +13,17 @@ INSERT INTO public.memberships(id,user_id,org_id,school_id,role,is_active,create
  CASE WHEN n=1 THEN null ELSE '73000000-0000-0000-0000-000000000001'::uuid END,
  (CASE n WHEN 1 THEN 'org_owner' WHEN 4 THEN 'principal' WHEN 5 THEN 'guardian' ELSE 'teacher' END)::public.app_role,true,now(),now(),false
  FROM generate_series(1,5) n;
+INSERT INTO public.memberships(id,user_id,org_id,school_id,role,is_active,created_at,updated_at,branch_suspended)
+ SELECT gen_random_uuid(),('71000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,
+ CASE WHEN n=6 THEN '72000000-0000-0000-0000-000000000002'::uuid ELSE '72000000-0000-0000-0000-000000000001'::uuid END,
+ CASE WHEN n=6 THEN '73000000-0000-0000-0000-000000000003'::uuid WHEN n=8 THEN '73000000-0000-0000-0000-000000000002'::uuid ELSE '73000000-0000-0000-0000-000000000001'::uuid END,
+ CASE WHEN n=7 THEN 'principal'::app_role ELSE 'teacher'::app_role END,true,now(),now(),false FROM generate_series(6,9) n;
 INSERT INTO public.perm_roles(id,org_id,name,created_at,updated_at) VALUES
  ('74000000-0000-0000-0000-000000000001','72000000-0000-0000-0000-000000000001','صلاحيات محاسب الاختبار',now(),now());
 INSERT INTO public.perm_assignments(id,org_id,user_id,role_id,school_ids,created_by,created_at)
  SELECT gen_random_uuid(),'72000000-0000-0000-0000-000000000001',('71000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,
  '74000000-0000-0000-0000-000000000001',ARRAY['73000000-0000-0000-0000-000000000001'::uuid],
- '71000000-0000-0000-0000-000000000001',now() FROM generate_series(2,3) n;
+ '71000000-0000-0000-0000-000000000001',now() FROM unnest(ARRAY[2,3,7]) n;
 INSERT INTO public.perm_role_grants(role_id,section,action,scope)
  SELECT '74000000-0000-0000-0000-000000000001','bank_reconciliation',x,'school'
  FROM unnest(ARRAY['financial_view','financial_approve','financial_reject','financial_reverse','settlement_view','settlement_approve','settlement_reopen','match_view','match_run','match_confirm']) x;

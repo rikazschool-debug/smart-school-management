@@ -17,6 +17,21 @@ CREATE FUNCTION public._bank_fin_ok(_school uuid,_action text) RETURNS boolean L
 CREATE FUNCTION public._bank_fin_guard(_school uuid,_action text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 BEGIN PERFORM _bank_fin_gate(); IF NOT coalesce(_bank_fin_ok(_school,_action),false) THEN
  RAISE EXCEPTION 'Financial permission required' USING ERRCODE='42501'; END IF; END $$;
+-- Replace only the previous stage's blanket prohibition. All identity, original
+-- evidence and revision checks remain in the original trigger definition.
+DO $patch$ DECLARE original text; needle text := 'if new.status=''approved'' or old.status=''approved'' then raise exception ''bank: financial approval is disabled until phase 07'' using errcode=''42501''; end if;'; BEGIN
+ SELECT pg_get_functiondef('public._bank_claim_phase05_guard()'::regprocedure) INTO original;
+ IF position(needle in original)=0 THEN RAISE EXCEPTION 'Unexpected phase-six claim guard'; END IF;
+ EXECUTE replace(original,needle,'if new.status=''approved'' or old.status=''approved'' then perform public._bank_fin_guard(new.school_id,''financial_approve''); if current_setting(''rikaz.bank_financial_rpc'',true) is distinct from ''on'' then raise exception ''Financial RPC required'' using errcode=''42501''; end if; end if;');
+END $patch$;
+CREATE OR REPLACE FUNCTION public._bank_match_phase06_guard() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN
+ IF new.status='approved' THEN
+  PERFORM public._bank_fin_guard((SELECT school_id FROM bank_transactions WHERE id=new.transaction_id),'financial_approve');
+  IF current_setting('rikaz.bank_financial_rpc',true) IS DISTINCT FROM 'on' THEN RAISE EXCEPTION 'Financial RPC required' USING ERRCODE='42501'; END IF;
+ END IF;
+ IF tg_op='UPDATE' AND row(new.transaction_id,new.claim_id,new.collection_id,new.kind) IS DISTINCT FROM row(old.transaction_id,old.claim_id,old.collection_id,old.kind) THEN RAISE EXCEPTION 'bank: match identity is immutable' USING ERRCODE='42501'; END IF;
+ RETURN new;
+END $$;
 
 CREATE TABLE public.bank_financial_operations(
  org_id uuid NOT NULL REFERENCES organizations(id), request_key uuid NOT NULL,
@@ -88,11 +103,14 @@ BEGIN
 END $$;
 
 CREATE FUNCTION public.bank_finance_approve(_match uuid,_key uuid,_p jsonb) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
-DECLARE m bank_transaction_matches;t bank_transactions;g bank_receipt_groups; old bank_financial_operations;item jsonb;line jsonb;b sf_obligations;
- cid uuid;rid uuid;stid uuid;amt numeric;total numeric:=0; ids uuid[]:='{}'; payload jsonb; result jsonb; pt sf_pending_transfers; prev sf_collections;
+DECLARE m bank_transaction_matches;t bank_transactions;g bank_receipt_groups; old bank_financial_operations;item jsonb;line jsonb;obligation_row sf_obligations;
+ cid uuid;rid uuid;stid uuid;amt numeric;total numeric:=0;initial_claim_allocated numeric:=0; ids uuid[]:='{}'; payload jsonb; result jsonb; pt sf_pending_transfers; prev sf_collections;
 BEGIN
  SELECT * INTO m FROM bank_transaction_matches WHERE id=_match; SELECT * INTO t FROM bank_transactions WHERE id=m.transaction_id;
  PERFORM _bank_fin_guard(t.school_id,'financial_approve');
+ PERFORM set_config('rikaz.bank_financial_rpc','on',true);
+ PERFORM set_config('rikaz.bank_claim_rpc','on',true);
+ PERFORM set_config('rikaz.bank_match_rpc','on',true);
  IF _key IS NULL OR jsonb_typeof(_p) IS DISTINCT FROM 'object' THEN RAISE EXCEPTION 'Idempotency key and payload required'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended('bank-fin:'||t.id,0));
  SELECT * INTO t FROM bank_transactions WHERE id=t.id FOR UPDATE; SELECT * INTO m FROM bank_transaction_matches WHERE id=_match FOR UPDATE;
@@ -131,19 +149,20 @@ BEGIN
   IF EXISTS(SELECT 1 FROM jsonb_array_elements(_p->'students') x GROUP BY x->>'student_id' HAVING count(*)>1) THEN RAISE EXCEPTION 'Student repeated'; END IF;
   PERFORM 1 FROM students WHERE id IN(SELECT (x->>'student_id')::uuid FROM jsonb_array_elements(_p->'students') x) ORDER BY id FOR UPDATE;
   PERFORM 1 FROM sf_obligations WHERE id IN(SELECT (a->>'obligation_id')::uuid FROM jsonb_array_elements(_p->'students') x CROSS JOIN LATERAL jsonb_array_elements(x->'allocations') a) ORDER BY id FOR UPDATE;
+  SELECT coalesce(sum(a.amount),0) INTO initial_claim_allocated FROM bank_receipt_allocations a JOIN sf_collections c ON c.id=a.collection_id
+   WHERE a.group_id=g.id AND c.payload->>'bank_claim_id'=m.claim_id::text AND a.status='posted';
   FOR item IN SELECT x FROM jsonb_array_elements(_p->'students') x ORDER BY x->>'student_id' LOOP
    stid:=(item->>'student_id')::uuid; amt:=0;
    IF NOT EXISTS(SELECT 1 FROM bank_transfer_claim_students cs JOIN student_guardians sg ON sg.student_id=cs.student_id AND sg.guardian_id=m.guardian_id AND sg.verified AND sg.can_follow
     WHERE cs.claim_id=m.claim_id AND cs.student_id=stid) THEN RAISE EXCEPTION 'Student is not a verified claim child'; END IF;
    IF jsonb_typeof(item->'allocations') IS DISTINCT FROM 'array' OR jsonb_array_length(item->'allocations') NOT BETWEEN 1 AND 4 THEN RAISE EXCEPTION 'One to four obligation allocations required'; END IF;
    FOR line IN SELECT x FROM jsonb_array_elements(item->'allocations') x LOOP
-    SELECT * INTO b FROM sf_obligations WHERE id=(line->>'obligation_id')::uuid;
-    IF b.student_id IS DISTINCT FROM stid OR b.school_id IS DISTINCT FROM t.school_id THEN RAISE EXCEPTION 'Obligation outside student or school'; END IF;
+    SELECT * INTO obligation_row FROM sf_obligations WHERE id=(line->>'obligation_id')::uuid;
+    IF obligation_row.student_id IS DISTINCT FROM stid OR obligation_row.school_id IS DISTINCT FROM t.school_id THEN RAISE EXCEPTION 'Obligation outside student or school'; END IF;
     amt:=amt+(line->>'amount')::numeric;
    END LOOP;
    total:=total+amt;
-   IF total+g.allocated_amount>t.amount OR total>(m.matched_amount-coalesce((SELECT sum(a.amount) FROM bank_receipt_allocations a JOIN sf_collections c ON c.id=a.collection_id
-    WHERE a.group_id=g.id AND c.payload->>'bank_claim_id'=m.claim_id::text AND a.status='posted'),0)) THEN RAISE EXCEPTION 'Allocations exceed available matched amount'; END IF;
+   IF total+g.allocated_amount>t.amount OR total>m.matched_amount-initial_claim_allocated THEN RAISE EXCEPTION 'Allocations exceed available matched amount'; END IF;
    cid:=sf_transfer_submit(stid,gen_random_uuid(),jsonb_build_object('method','bank','paid_at',coalesce(t.value_date,t.booking_date,_sf_today()),'ref',t.bank_ref,
     'bank_claim_id',m.claim_id,'bank_transaction_id',t.id,'notes',coalesce(_p->>'reason',''),'allocations',item->'allocations'));
    -- The existing submission records ONE collection. Mark its review only; never collect again.
@@ -160,7 +179,7 @@ BEGIN
    reviewed_by=auth.uid(),decided_at=now() WHERE id=m.id;
   UPDATE bank_transfer_claims SET financial_status=(SELECT financial_decision FROM bank_transaction_matches WHERE id=m.id),
    status=CASE WHEN (SELECT financial_decision FROM bank_transaction_matches WHERE id=m.id)='approved' THEN 'approved' ELSE 'pending_financial' END,
-   transaction_id=t.id,approved_by=auth.uid(),approved_at=now() WHERE id=m.claim_id;
+   transaction_id=t.id,approved_by=auth.uid(),approved_at=now(),revision=revision+1 WHERE id=m.claim_id;
  END IF;
  IF total<=0 THEN RAISE EXCEPTION 'Empty approval'; END IF;
  UPDATE bank_transactions SET match_status='pending_approval' WHERE id=t.id AND match_status<>'pending_approval';

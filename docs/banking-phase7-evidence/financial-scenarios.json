@@ -1,0 +1,517 @@
+{
+  "seconds": 1.438206562997948,
+  "checks": [
+    {
+      "number": 21,
+      "requirement": "Single-student transfer posts exactly 100 SAR",
+      "expected": 100,
+      "actual": 100.0,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 23,
+      "requirement": "Single collection created",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 24,
+      "requirement": "Single receipt created",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 26,
+      "requirement": "Collection retains claim identity",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 77,
+      "requirement": "Receipt retains exact transfer reference",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 12,
+      "requirement": "Unsafe transaction approval refused",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-12",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 13,
+      "requirement": "Unsafe transaction approval refused",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-13",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 14,
+      "requirement": "Unsafe transaction approval refused",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-14",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 15,
+      "requirement": "Unsafe transaction approval refused",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-15",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 18,
+      "requirement": "Valid target refused to principal without grant",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-18",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 17,
+      "requirement": "Valid target refused to another group",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-17",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 16,
+      "requirement": "Valid target refused to another school",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-16",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 20,
+      "requirement": "Stale obligation revision refused",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 49,
+      "requirement": "Cannot exceed live obligation balance",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-49",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 48,
+      "requirement": "Cannot exceed transfer value",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ATOMIC-48",
+      "requirement": "Rejected approval leaves finance/links/notifications unchanged",
+      "expected": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "actual": {
+        "links": 7,
+        "groups": 5,
+        "receipts": 7,
+        "allocations": 7,
+        "collections": 7,
+        "notifications": 12
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 29,
+      "requirement": "Financial decision with reason retained",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 30,
+      "requirement": "Financial decision with reason retained",
+      "expected": "review",
+      "actual": "review",
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 43,
+      "requirement": "Partial payment is exactly 40 SAR",
+      "expected": 40,
+      "actual": 40,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 47,
+      "requirement": "Unallocated 60 remains outside student collection",
+      "expected": 60,
+      "actual": 60.0,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 89,
+      "requirement": "Claim reports partial financial approval",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 56,
+      "requirement": "Financial write failure reaches sf_collections",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ROLLBACK-56",
+      "requirement": "Entire failed transaction rolls back",
+      "expected": {
+        "links": 8,
+        "groups": 6,
+        "receipts": 8,
+        "allocations": 8,
+        "collections": 8,
+        "notifications": 14
+      },
+      "actual": {
+        "links": 8,
+        "groups": 6,
+        "receipts": 8,
+        "allocations": 8,
+        "collections": 8,
+        "notifications": 14
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 60,
+      "requirement": "No success notification after failure",
+      "expected": 14,
+      "actual": 14,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 57,
+      "requirement": "Financial write failure reaches sf_allocations",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ROLLBACK-57",
+      "requirement": "Entire failed transaction rolls back",
+      "expected": {
+        "links": 8,
+        "groups": 6,
+        "receipts": 8,
+        "allocations": 8,
+        "collections": 8,
+        "notifications": 14
+      },
+      "actual": {
+        "links": 8,
+        "groups": 6,
+        "receipts": 8,
+        "allocations": 8,
+        "collections": 8,
+        "notifications": 14
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 60,
+      "requirement": "No success notification after failure",
+      "expected": 14,
+      "actual": 14,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 58,
+      "requirement": "Financial write failure reaches sf_receipts",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "ROLLBACK-58",
+      "requirement": "Entire failed transaction rolls back",
+      "expected": {
+        "links": 8,
+        "groups": 6,
+        "receipts": 8,
+        "allocations": 8,
+        "collections": 8,
+        "notifications": 14
+      },
+      "actual": {
+        "links": 8,
+        "groups": 6,
+        "receipts": 8,
+        "allocations": 8,
+        "collections": 8,
+        "notifications": 14
+      },
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 60,
+      "requirement": "No success notification after failure",
+      "expected": 14,
+      "actual": 14,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 55,
+      "requirement": "Two authorised accountants return one result",
+      "expected": "{\"group_id\": \"1292d5cf-3790-4fbc-84fc-630693a2c48e\", \"new_amount\": 100.0, \"collections\": [\"5038496e-3f40-46ce-ac9b-94b9d75c87b8\"], \"unallocated\": 0.00, \"linked_amount\": 100.0}",
+      "actual": "{\"group_id\": \"1292d5cf-3790-4fbc-84fc-630693a2c48e\", \"new_amount\": 100.0, \"collections\": [\"5038496e-3f40-46ce-ac9b-94b9d75c87b8\"], \"unallocated\": 0.00, \"linked_amount\": 100.0}",
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": "CONCURRENCY-count",
+      "requirement": "Concurrent approval creates only one receipt",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 51,
+      "requirement": "Repeated approval returns stored result",
+      "expected": "{\"group_id\": \"1292d5cf-3790-4fbc-84fc-630693a2c48e\", \"new_amount\": 100.0, \"collections\": [\"5038496e-3f40-46ce-ac9b-94b9d75c87b8\"], \"unallocated\": 0.00, \"linked_amount\": 100.0}",
+      "actual": "{\"group_id\": \"1292d5cf-3790-4fbc-84fc-630693a2c48e\", \"new_amount\": 100.0, \"collections\": [\"5038496e-3f40-46ce-ac9b-94b9d75c87b8\"], \"unallocated\": 0.00, \"linked_amount\": 100.0}",
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 59,
+      "requirement": "Failure injection never left orphan groups",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    },
+    {
+      "number": 105,
+      "requirement": "Financial events append and remain sealed",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "evidence": "actual local PostgreSQL"
+    }
+  ]
+}

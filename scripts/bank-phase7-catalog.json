@@ -1,0 +1,13 @@
+{
+  "source": "czoaudsfbinpkwqsmhrd read-only pg_catalog query, 2026-12-09",
+  "scope": "All public enum and enum-array columns; not a full catalog backup",
+  "columns": [
+    {"table_name":"attendance_policies","column_name":"approver_roles","sql_type":"public.app_role[]"},
+    {"table_name":"comm_settings","column_name":"family_admin_roles","sql_type":"public.app_role[]"},
+    {"table_name":"comm_settings","column_name":"report_reviewer_roles","sql_type":"public.app_role[]"},
+    {"table_name":"invitations","column_name":"role","sql_type":"public.app_role"},
+    {"table_name":"memberships","column_name":"role","sql_type":"public.app_role"},
+    {"table_name":"perm_roles","column_name":"base_role","sql_type":"public.app_role"},
+    {"table_name":"year_access","column_name":"role","sql_type":"public.app_role"}
+  ]
+}

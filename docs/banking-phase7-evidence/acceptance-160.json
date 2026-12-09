@@ -1,0 +1,969 @@
+{
+  "counts": {
+    "VERIFIED": 66,
+    "PARTIAL": 11,
+    "UNVERIFIED": 83
+  },
+  "rows": [
+    {
+      "number": 1,
+      "originalRequirement": "التحقق من هوية بيئة الاختبار.",
+      "status": "VERIFIED",
+      "evidence": "original-integrity.json"
+    },
+    {
+      "number": 2,
+      "originalRequirement": "النسخة الاحتياطية والاستعادة المعزولة.",
+      "status": "PARTIAL",
+      "evidence": "Local recovery copy and operational approval pass; full source catalog/ACL/trigger comparison remains incomplete."
+    },
+    {
+      "number": 3,
+      "originalRequirement": "تحديث مصفوفة قبول المرحلة السادسة.",
+      "status": "PARTIAL",
+      "evidence": "Previous phase-six 100-row matrix preserved, not rerun in full."
+    },
+    {
+      "number": 4,
+      "originalRequirement": "إغلاق البنود الحرجة المتبقية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 5,
+      "originalRequirement": "اختبار 1,000 حركة و1,000 طلب.",
+      "status": "VERIFIED",
+      "evidence": "performance.log (original engine, not optimized)"
+    },
+    {
+      "number": 6,
+      "originalRequirement": "اختبار إعادة تشغيل المحرك دون تكرار.",
+      "status": "VERIFIED",
+      "evidence": "performance.log (original engine replay)"
+    },
+    {
+      "number": 7,
+      "originalRequirement": "اختبار صلاحيات مدير المدرسة.",
+      "status": "VERIFIED",
+      "evidence": "preflight.json"
+    },
+    {
+      "number": 8,
+      "originalRequirement": "حسم مصدر روابط السدادات السابقة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 9,
+      "originalRequirement": "مراجعة الملاحظات الأمنية الإضافية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 10,
+      "originalRequirement": "التحقق من موقع إدارة الربط البنكي داخل التكاملات.",
+      "status": "PARTIAL",
+      "evidence": "Existing navigation preserved; new UI compiles, authenticated navigation not rerun."
+    },
+    {
+      "number": 11,
+      "originalRequirement": "عرض المطابقات المؤكدة فقط.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 12,
+      "originalRequirement": "منع اعتماد حركة غير مطابقة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 13,
+      "originalRequirement": "منع اعتماد حركة متعارضة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 14,
+      "originalRequirement": "منع اعتماد حركة معكوسة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 15,
+      "originalRequirement": "منع اعتماد حركة مرتجعة بصورة غير صحيحة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 16,
+      "originalRequirement": "منع اعتماد حركة من مدرسة أخرى.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 17,
+      "originalRequirement": "منع اعتماد حركة من مجموعة أخرى.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 18,
+      "originalRequirement": "منع الاعتماد دون صلاحية.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 19,
+      "originalRequirement": "إعادة التحقق من المستحقات قبل الاعتماد.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 20,
+      "originalRequirement": "منع اعتماد اقتراح قديم تغيرت بياناته.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 21,
+      "originalRequirement": "اعتماد حوالة لطالب واحد.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 22,
+      "originalRequirement": "إنشاء مجموعة تحصيل واحدة.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 23,
+      "originalRequirement": "إنشاء سداد مالي صحيح.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 24,
+      "originalRequirement": "إصدار سند قبض صحيح.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 25,
+      "originalRequirement": "ربط الحركة بالسداد.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 26,
+      "originalRequirement": "ربط السداد بطلب الإثبات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 27,
+      "originalRequirement": "تحديث حالة الحركة.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 28,
+      "originalRequirement": "تحديث حالة الطلب.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 29,
+      "originalRequirement": "رفض الاعتماد مع السبب.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 30,
+      "originalRequirement": "إعادة الطلب للمراجعة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 31,
+      "originalRequirement": "حوالة واحدة لثلاثة أبناء.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 32,
+      "originalRequirement": "إنشاء ثلاثة سدادات وثلاثة سندات.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 33,
+      "originalRequirement": "عدم تكرار مبلغ مجموعة التحصيل.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 34,
+      "originalRequirement": "توزيع السداد على الرسوم الدراسية.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 35,
+      "originalRequirement": "توزيع السداد على النقل.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 36,
+      "originalRequirement": "توزيع السداد على الفصلين.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 37,
+      "originalRequirement": "مراعاة الخصومات.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 38,
+      "originalRequirement": "تخصيص السداد على رصيد سابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 39,
+      "originalRequirement": "منع تكرار الرصيد السابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 40,
+      "originalRequirement": "تحصيل رصيد سابق لطالب مرقّى.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 41,
+      "originalRequirement": "تحصيل رصيد سابق لطالب متخرج.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 42,
+      "originalRequirement": "تحصيل مستحقات طالب منسحب وفق القواعد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 43,
+      "originalRequirement": "السداد الجزئي.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 44,
+      "originalRequirement": "الحوالة الزائدة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 45,
+      "originalRequirement": "إنشاء رصيد دائن بعد الموافقة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 46,
+      "originalRequirement": "منع تكرار الرصيد الدائن.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 47,
+      "originalRequirement": "معالجة المبلغ غير الموزع.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 48,
+      "originalRequirement": "منع تجاوز مبلغ الحوالة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 49,
+      "originalRequirement": "منع تجاوز المستحق.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 50,
+      "originalRequirement": "منع تخصيص طالب من مدرسة أخرى.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 51,
+      "originalRequirement": "الضغط المتكرر على الاعتماد.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 52,
+      "originalRequirement": "إعادة إرسال الطلب بعد انقطاع الاتصال.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 53,
+      "originalRequirement": "استخدام Idempotency Key نفسه.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 54,
+      "originalRequirement": "رفض تغيير البيانات مع مفتاح العملية نفسه.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 55,
+      "originalRequirement": "اعتماد متزامن من محاسبين.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 56,
+      "originalRequirement": "فشل إنشاء أحد السدادات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 57,
+      "originalRequirement": "فشل إنشاء أحد التخصيصات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 58,
+      "originalRequirement": "فشل إصدار أحد السندات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 59,
+      "originalRequirement": "إلغاء المعاملة كاملة عند الفشل.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 60,
+      "originalRequirement": "عدم إرسال إشعار نجاح عند الفشل.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 61,
+      "originalRequirement": "عدة حوالات لطلب واحد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 62,
+      "originalRequirement": "اعتماد جزئي لطلب مركب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 63,
+      "originalRequirement": "حوالة واحدة لعدة طلبات بعد حسم التعارض.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 64,
+      "originalRequirement": "اختلاف مبلغ الطلب والحركة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 65,
+      "originalRequirement": "حركة مرتبطة بسداد سابق معتمد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 66,
+      "originalRequirement": "عدم إصدار سند إضافي لسداد سابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 67,
+      "originalRequirement": "عدم تغيير الرصيد عند الربط بسداد سابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 68,
+      "originalRequirement": "حركة مرتبطة بسداد سابق بانتظار الاعتماد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 69,
+      "originalRequirement": "اعتماد السداد السابق من مساره الحالي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 70,
+      "originalRequirement": "عدة سدادات سابقة لحوالة واحدة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 71,
+      "originalRequirement": "رفض تجميع سدادات غير مرتبطة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 72,
+      "originalRequirement": "التعامل مع سداد سابق ملغى.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 73,
+      "originalRequirement": "منع ربط السداد نفسه بحركتين متعارضتين.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 74,
+      "originalRequirement": "سلامة دورة السداد اليدوي بالحوالة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 75,
+      "originalRequirement": "سلامة دورة السداد النقدي والأنواع الأخرى.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 76,
+      "originalRequirement": "صحة بيانات سند القبض البنكي.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 77,
+      "originalRequirement": "صحة المرجع البنكي.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 78,
+      "originalRequirement": "إنشاء الملخص الموحد.",
+      "status": "VERIFIED",
+      "evidence": "observability-checks.json"
+    },
+    {
+      "number": 79,
+      "originalRequirement": "عدم احتساب الملخص كسند إضافي.",
+      "status": "VERIFIED",
+      "evidence": "reference-approval.json"
+    },
+    {
+      "number": 80,
+      "originalRequirement": "تنزيل سند القبض PDF.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 81,
+      "originalRequirement": "طباعة سند القبض.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 82,
+      "originalRequirement": "تنزيل الملخص الموحد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 83,
+      "originalRequirement": "تحديث المسدد لدى ولي الأمر.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 84,
+      "originalRequirement": "تحديث المتبقي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 85,
+      "originalRequirement": "تحديث نسبة السداد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 86,
+      "originalRequirement": "تحديث الرصيد السابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 87,
+      "originalRequirement": "تحديث الرصيد الدائن.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 88,
+      "originalRequirement": "تحديث كشف الحساب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 89,
+      "originalRequirement": "ظهور حالة الاعتماد الجزئي.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 90,
+      "originalRequirement": "منع الوصول إلى سندات أسرة أخرى.",
+      "status": "VERIFIED",
+      "evidence": "observability-checks.json"
+    },
+    {
+      "number": 91,
+      "originalRequirement": "عكس حركة قبل الاعتماد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 92,
+      "originalRequirement": "عكس حركة بعد الاعتماد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 93,
+      "originalRequirement": "منع العكس المالي التلقائي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 94,
+      "originalRequirement": "اعتماد المعالجة المالية للعكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 95,
+      "originalRequirement": "صحة إعادة المستحقات.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 96,
+      "originalRequirement": "الحفاظ على السند الأصلي وتاريخه.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 97,
+      "originalRequirement": "العكس الجزئي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 98,
+      "originalRequirement": "منع تجاوز المبلغ القابل للعكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 99,
+      "originalRequirement": "منع تكرار معالجة العكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 100,
+      "originalRequirement": "معالجة حوالة نتج عنها رصيد دائن.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 101,
+      "originalRequirement": "اكتشاف استخدام الرصيد الدائن قبل العكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 102,
+      "originalRequirement": "عكس حركة مرتبطة بسداد سابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 103,
+      "originalRequirement": "تحديث حالة الطلب بعد العكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 104,
+      "originalRequirement": "صحة مؤشرات التحصيل بعد العكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 105,
+      "originalRequirement": "سلامة سجل التدقيق.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 106,
+      "originalRequirement": "إنشاء تسوية يومية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 107,
+      "originalRequirement": "إنشاء تسوية لفترة محددة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 108,
+      "originalRequirement": "التسوية حسب الحساب البنكي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 109,
+      "originalRequirement": "صحة الرصيد الافتتاحي والختامي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 110,
+      "originalRequirement": "عدم اختلاق رصيد غير متوفر.",
+      "status": "VERIFIED",
+      "evidence": "observability-checks.json"
+    },
+    {
+      "number": 111,
+      "originalRequirement": "اكتشاف كشف حساب غير مكتمل.",
+      "status": "VERIFIED",
+      "evidence": "observability-checks.json"
+    },
+    {
+      "number": 112,
+      "originalRequirement": "اكتشاف حركة دون سداد.",
+      "status": "VERIFIED",
+      "evidence": "observability-checks.json"
+    },
+    {
+      "number": 113,
+      "originalRequirement": "اكتشاف سداد دون حركة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 114,
+      "originalRequirement": "اكتشاف فرق مبلغ.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 115,
+      "originalRequirement": "اكتشاف سداد مكرر محتمل.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 116,
+      "originalRequirement": "اكتشاف حركة معكوسة غير معالجة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 117,
+      "originalRequirement": "تصنيف الرسوم البنكية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 118,
+      "originalRequirement": "تصنيف الحركات غير المتعلقة بالطلاب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 119,
+      "originalRequirement": "منع تكرار التحصيل في التسوية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 120,
+      "originalRequirement": "منع اعتماد تسوية بفروقات غير محسومة.",
+      "status": "PARTIAL",
+      "evidence": "Coverage/unresolved guard refused approval; trusted complete-statement positive case unavailable."
+    },
+    {
+      "number": 121,
+      "originalRequirement": "اعتماد تسوية صحيحة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 122,
+      "originalRequirement": "حفظ نسخة التسوية المعتمدة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 123,
+      "originalRequirement": "إعادة فتح التسوية بصلاحية مستقلة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 124,
+      "originalRequirement": "معالجة حركة متأخرة بعد اعتماد التسوية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 125,
+      "originalRequirement": "الحفاظ على إصدارات التسوية السابقة.",
+      "status": "PARTIAL",
+      "evidence": "Two immutable snapshot versions verified; approved/reopened history not verified."
+    },
+    {
+      "number": 126,
+      "originalRequirement": "صلاحيات المحاسب.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 127,
+      "originalRequirement": "صلاحيات مدير المدرسة.",
+      "status": "VERIFIED",
+      "evidence": "preflight.json"
+    },
+    {
+      "number": 128,
+      "originalRequirement": "صلاحيات مدير النظام.",
+      "status": "VERIFIED",
+      "evidence": "preflight.json"
+    },
+    {
+      "number": 129,
+      "originalRequirement": "الفصل بين صلاحية المطابقة والاعتماد المالي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 130,
+      "originalRequirement": "صلاحية اعتماد العكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 131,
+      "originalRequirement": "صلاحية اعتماد التسوية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 132,
+      "originalRequirement": "منع الوصول بين المدارس.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 133,
+      "originalRequirement": "منع الوصول بين المجموعات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json"
+    },
+    {
+      "number": 134,
+      "originalRequirement": "استبعاد المجموعات المؤرشفة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 135,
+      "originalRequirement": "منع تجاوز الصلاحيات عبر RPC.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 136,
+      "originalRequirement": "منع الكتابة المالية المباشرة.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 137,
+      "originalRequirement": "حماية سجل التدقيق.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 138,
+      "originalRequirement": "صحة مؤشرات الإدارة المركزية.",
+      "status": "PARTIAL",
+      "evidence": "Operation list/detail DB verified; central UI metrics not verified."
+    },
+    {
+      "number": 139,
+      "originalRequirement": "صحة التقارير المالية البنكية.",
+      "status": "PARTIAL",
+      "evidence": "Operation/settlement DB results verified; exported reports not verified."
+    },
+    {
+      "number": 140,
+      "originalRequirement": "فحص محتوى Excel فعليًا.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 141,
+      "originalRequirement": "حماية Excel من الصيغ الضارة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 142,
+      "originalRequirement": "منع تكرار الإشعارات.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 143,
+      "originalRequirement": "منع الإشعارات الخارجية.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 144,
+      "originalRequirement": "منع الاتصال بـ Wafeq.",
+      "status": "VERIFIED",
+      "evidence": "isolation.json"
+    },
+    {
+      "number": 145,
+      "originalRequirement": "منع الاتصال بالبنوك.",
+      "status": "VERIFIED",
+      "evidence": "isolation.json"
+    },
+    {
+      "number": 146,
+      "originalRequirement": "صحة البصمات المالية قبل الاختبار.",
+      "status": "VERIFIED",
+      "evidence": "original-integrity.json"
+    },
+    {
+      "number": 147,
+      "originalRequirement": "مطابقة التغييرات المالية المتوقعة لكل سيناريو.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 148,
+      "originalRequirement": "عدم تغيير السجلات المالية الأصلية.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json"
+    },
+    {
+      "number": 149,
+      "originalRequirement": "سلامة المؤشرات المالية الحالية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 150,
+      "originalRequirement": "سلامة تقارير حسابات الطلاب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 151,
+      "originalRequirement": "سلامة كشف حساب الأسرة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 152,
+      "originalRequirement": "سلامة الأرصدة السابقة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 153,
+      "originalRequirement": "سلامة الأعوام الدراسية المغلقة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 154,
+      "originalRequirement": "اختبار الكمبيوتر.",
+      "status": "PARTIAL",
+      "evidence": "Live app loads and modules compile; signed-in financial browser flow unverified."
+    },
+    {
+      "number": 155,
+      "originalRequirement": "اختبار الجوال.",
+      "status": "PARTIAL",
+      "evidence": "New views built with existing mobile controls; mobile financial flow unverified."
+    },
+    {
+      "number": 156,
+      "originalRequirement": "اختبار الأداء تحت الضغط.",
+      "status": "PARTIAL",
+      "evidence": "100/500 comparisons completed and original 1,000 run measured; optimized 1,000 cancelled, no accepted speed gain."
+    },
+    {
+      "number": 157,
+      "originalRequirement": "اختبار اعتماد عدة عمليات اصطناعية متزامنة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation."
+    },
+    {
+      "number": 158,
+      "originalRequirement": "إعادة تشغيل اختبارات المراحل السابقة.",
+      "status": "PARTIAL",
+      "evidence": "56 existing banking units rerun; all 100 phase-six acceptance rows not rerun."
+    },
+    {
+      "number": 159,
+      "originalRequirement": "تنظيف بيانات الاختبار والحفاظ على التدقيق.",
+      "status": "VERIFIED",
+      "evidence": "cleanup.json"
+    },
+    {
+      "number": 160,
+      "originalRequirement": "إثبات عدم النشر أو استخدام حسابات فعلية أو الاتصال الخارجي.",
+      "status": "VERIFIED",
+      "evidence": "isolation.json + cleanup.json"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "number": 78,
+    "passed": true,
+    "actual": {
+      "groups": 1,
+      "receipts": 3
+    }
+  },
+  {
+    "number": 90,
+    "passed": true
+  },
+  {
+    "number": "TRACE-01",
+    "passed": true,
+    "actual": {
+      "collections": 3,
+      "events": 12
+    }
+  },
+  {
+    "number": 110,
+    "passed": true
+  },
+  {
+    "number": 111,
+    "passed": true
+  },
+  {
+    "number": 112,
+    "passed": true
+  },
+  {
+    "number": 120,
+    "passed": true
+  },
+  {
+    "number": 125,
+    "passed": true
+  }
+]
