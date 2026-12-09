@@ -5160,6 +5160,9 @@ export type Database = {
         Row: {
           account_name: string | null
           account_number: string | null
+          account_number_enc: string | null
+          account_number_hmac: string | null
+          account_number_masked: string | null
           bank_id: string
           beneficiary_name: string
           connection_status: string
@@ -5169,7 +5172,9 @@ export type Database = {
           iban: string
           id: string
           is_active: boolean
+          key_version: number
           legacy_fin_pay_index: number | null
+          notes: string | null
           org_id: string
           school_id: string
           updated_at: string
@@ -5179,6 +5184,9 @@ export type Database = {
         Insert: {
           account_name?: string | null
           account_number?: string | null
+          account_number_enc?: string | null
+          account_number_hmac?: string | null
+          account_number_masked?: string | null
           bank_id: string
           beneficiary_name: string
           connection_status?: string
@@ -5188,7 +5196,9 @@ export type Database = {
           iban: string
           id?: string
           is_active?: boolean
+          key_version?: number
           legacy_fin_pay_index?: number | null
+          notes?: string | null
           org_id: string
           school_id: string
           updated_at?: string
@@ -5197,6 +5207,9 @@ export type Database = {
         Update: {
           account_name?: string | null
           account_number?: string | null
+          account_number_enc?: string | null
+          account_number_hmac?: string | null
+          account_number_masked?: string | null
           bank_id?: string
           beneficiary_name?: string
           connection_status?: string
@@ -5206,7 +5219,9 @@ export type Database = {
           iban?: string
           id?: string
           is_active?: boolean
+          key_version?: number
           legacy_fin_pay_index?: number | null
+          notes?: string | null
           org_id?: string
           school_id?: string
           updated_at?: string
@@ -5306,15 +5321,24 @@ export type Database = {
       }
       bank_connections: {
         Row: {
+          api_url: string | null
           bank_id: string
+          cert_expires_at: string | null
+          cert_ref: string | null
+          client_id_ref: string | null
+          client_secret_ref: string | null
           created_at: string
           enabled: boolean
           environment: string
           id: string
+          ip_allowlist_status: string
           kind: string
           last_attempt_at: string | null
           last_error_code: string | null
           last_success_at: string | null
+          mtls_status: string
+          name: string | null
+          notify_url: string | null
           org_id: string
           secret_ref: string | null
           status: string
@@ -5322,30 +5346,48 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          api_url?: string | null
           bank_id: string
+          cert_expires_at?: string | null
+          cert_ref?: string | null
+          client_id_ref?: string | null
+          client_secret_ref?: string | null
           created_at?: string
           enabled?: boolean
           environment?: string
           id?: string
+          ip_allowlist_status?: string
           kind: string
           last_attempt_at?: string | null
           last_error_code?: string | null
           last_success_at?: string | null
+          mtls_status?: string
+          name?: string | null
+          notify_url?: string | null
           org_id: string
           secret_ref?: string | null
           status?: string
           updated_at?: string
         }
         Update: {
+          api_url?: string | null
           bank_id?: string
+          cert_expires_at?: string | null
+          cert_ref?: string | null
+          client_id_ref?: string | null
+          client_secret_ref?: string | null
           created_at?: string
           enabled?: boolean
           environment?: string
           id?: string
+          ip_allowlist_status?: string
           kind?: string
           last_attempt_at?: string | null
           last_error_code?: string | null
           last_success_at?: string | null
+          mtls_status?: string
+          name?: string | null
+          notify_url?: string | null
           org_id?: string
           secret_ref?: string | null
           status?: string
@@ -5909,10 +5951,12 @@ export type Database = {
           extra_refs: NonNullable<Json>
           id: string
           import_id: string | null
+          key_version: number
           match_status: string
           needs_review: boolean
           occurred_at: string | null
           org_id: string
+          payer_account_enc: string | null
           payer_account_hash: string | null
           payer_account_masked: string | null
           payer_name: string | null
@@ -5939,10 +5983,12 @@ export type Database = {
           extra_refs?: NonNullable<Json>
           id?: string
           import_id?: string | null
+          key_version?: number
           match_status?: string
           needs_review?: boolean
           occurred_at?: string | null
           org_id: string
+          payer_account_enc?: string | null
           payer_account_hash?: string | null
           payer_account_masked?: string | null
           payer_name?: string | null
@@ -5968,10 +6014,12 @@ export type Database = {
           extra_refs?: NonNullable<Json>
           id?: string
           import_id?: string | null
+          key_version?: number
           match_status?: string
           needs_review?: boolean
           occurred_at?: string | null
           org_id?: string
+          payer_account_enc?: string | null
           payer_account_hash?: string | null
           payer_account_masked?: string | null
           payer_name?: string | null
@@ -6056,6 +6104,8 @@ export type Database = {
           guardian_note: string | null
           id: string
           org_id: string
+          payer_account_enc: string | null
+          payer_account_hash: string | null
           payer_account_masked: string | null
           payer_name: string | null
           request_key: string
@@ -6081,6 +6131,8 @@ export type Database = {
           guardian_note?: string | null
           id?: string
           org_id: string
+          payer_account_enc?: string | null
+          payer_account_hash?: string | null
           payer_account_masked?: string | null
           payer_name?: string | null
           request_key: string
@@ -6105,6 +6157,8 @@ export type Database = {
           guardian_note?: string | null
           id?: string
           org_id?: string
+          payer_account_enc?: string | null
+          payer_account_hash?: string | null
           payer_account_masked?: string | null
           payer_name?: string | null
           request_key?: string
@@ -6164,6 +6218,9 @@ export type Database = {
           logo_path: string | null
           name_ar: string
           name_en: string
+          notes: string | null
+          org_id: string | null
+          supported_integrations: string[]
           updated_at: string
         }
         ComputedFields: never
@@ -6176,6 +6233,9 @@ export type Database = {
           logo_path?: string | null
           name_ar: string
           name_en: string
+          notes?: string | null
+          org_id?: string | null
+          supported_integrations?: string[]
           updated_at?: string
         }
         Update: {
@@ -6187,9 +6247,20 @@ export type Database = {
           logo_path?: string | null
           name_ar?: string
           name_en?: string
+          notes?: string | null
+          org_id?: string | null
+          supported_integrations?: string[]
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "banks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       bc_notice_log: {
         Row: {
@@ -29203,6 +29274,7 @@ export type Database = {
           guardian_id: string
           id: string
           org_id: string
+          payer_account_enc: string | null
           payer_account_hash: string
           payer_account_masked: string
           payer_name: string | null
@@ -29217,6 +29289,7 @@ export type Database = {
           guardian_id: string
           id?: string
           org_id: string
+          payer_account_enc?: string | null
           payer_account_hash: string
           payer_account_masked: string
           payer_name?: string | null
@@ -29230,6 +29303,7 @@ export type Database = {
           guardian_id?: string
           id?: string
           org_id?: string
+          payer_account_enc?: string | null
           payer_account_hash?: string
           payer_account_masked?: string
           payer_name?: string | null
@@ -31680,13 +31754,28 @@ export type Database = {
         }[]
       }
       _auto_card: { Args: { _student: string }; Returns: undefined }
+      _bank_audit_clean: { Args: { _j: Json }; Returns: Json }
+      _bank_can_edit_bank: {
+        Args: { _bank: string; _org: string }
+        Returns: boolean
+      }
+      _bank_dec: { Args: { _b: string; _ver?: number }; Returns: string }
+      _bank_enc: { Args: { _v: string; _ver?: number }; Returns: string }
+      _bank_hmac: { Args: { _v: string }; Returns: string }
       _bank_iban_ok: { Args: { _iban: string }; Returns: boolean }
       _bank_mask: { Args: { _v: string }; Returns: string }
+      _bank_norm: { Args: { _v: string }; Returns: string }
+      _bank_owner_guard: { Args: { _org: string }; Returns: undefined }
+      _bank_secret: { Args: { _name: string }; Returns: string }
       _bank_step_ok: {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
       }
       _bank_txn_ingest: { Args: { _account: string; _p: Json }; Returns: Json }
+      _bank_verified_payer: {
+        Args: { _account: string; _org: string }
+        Returns: string
+      }
       _bc_audience: {
         Args: { _t: Json }
         Returns: {
@@ -36227,8 +36316,33 @@ export type Database = {
           teacher_id: string
         }[]
       }
+      bank_account_delete: { Args: { _id: string }; Returns: undefined }
       bank_account_save: { Args: { _p: Json }; Returns: string }
+      bank_account_set_active: {
+        Args: { _active: boolean; _id: string }
+        Returns: undefined
+      }
       bank_accounts_list: { Args: { _school: string }; Returns: Json }
+      bank_admin_accounts: { Args: { _f?: Json; _org: string }; Returns: Json }
+      bank_audit_list: { Args: { _f?: Json; _org: string }; Returns: Json }
+      bank_bank_delete: {
+        Args: { _id: string; _org: string }
+        Returns: undefined
+      }
+      bank_bank_save: { Args: { _org: string; _p: Json }; Returns: string }
+      bank_banks_list: { Args: { _org: string }; Returns: Json }
+      bank_connection_save: {
+        Args: { _org: string; _p: Json }
+        Returns: string
+      }
+      bank_connections_list: { Args: { _org: string }; Returns: Json }
+      bank_legacy_migrate: {
+        Args: { _items: Json; _org: string }
+        Returns: Json
+      }
+      bank_legacy_preview: { Args: { _org: string }; Returns: Json }
+      bank_overview: { Args: { _f?: Json; _org: string }; Returns: Json }
+      bank_sync_log: { Args: { _org: string }; Returns: Json }
       bc_add_file: {
         Args: { _id: string; _mime: string; _name: string; _size: number }
         Returns: {

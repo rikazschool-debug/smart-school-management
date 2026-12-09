@@ -2,7 +2,7 @@ import { tl } from "@/i18n";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, MessagesSquare, UsersRound, Star, ArrowLeft, Building2, Construction, IdCard, KeyRound, Link2, Lock, PauseCircle, PencilLine, Plus, ShieldCheck, Wallet, Wrench, Bus, UserPlus, Megaphone, CalendarDays, type LucideIcon, LifeBuoy, Phone, Plug, Zap } from "lucide-react";
+import { BookOpen, MessagesSquare, UsersRound, Star, ArrowLeft, Building2, Construction, IdCard, KeyRound, Link2, Lock, PauseCircle, PencilLine, Plus, ShieldCheck, Wallet, Wrench, Bus, UserPlus, Megaphone, CalendarDays, type LucideIcon, LifeBuoy, Phone, Plug, Zap, Landmark } from "lucide-react";
 import { db, type Row } from "@/components/crud-page";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
@@ -150,6 +150,15 @@ const CARDS: Card[] = [
       { icon: Plug, get label() { return tr("ws24.page.113"); }, to: "/app/integrations", search: { tab: "logs" } },
       { icon: Plug, get label() { return tr("ws24.page.114"); }, to: "/app/integrations", search: { tab: "webhooks" } },
       { icon: Wallet, get label() { return tr("ws24.page.115"); }, to: "/app/integrations", search: { tab: "inbox" } },
+    ],
+  },
+  {
+    key: "banking", get title() { return "إدارة الربط البنكي"; }, icon: Landmark, to: "/app/banking", get open() { return "فتح إدارة الربط البنكي"; },
+    get desc() { return "البنوك والحسابات البنكية للمدارس وإعدادات الاتصال وسجل التدقيق."; },
+    features: [
+      { icon: Landmark, get label() { return "الحسابات البنكية"; }, to: "/app/banking", search: { tab: "accounts" } },
+      { icon: Plug, get label() { return "إعدادات الاتصال"; }, to: "/app/banking", search: { tab: "connections" } },
+      { icon: ShieldCheck, get label() { return "سجل التدقيق"; }, to: "/app/banking", search: { tab: "audit" } },
     ],
   },
   {

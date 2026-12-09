@@ -1013,3 +1013,4 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - Release review 2026-12-08: `cr_campaigns`, `cr_responses` and `cr_events` are RPC-only at both the ACL and RLS layers. Migration `20261208052710` removes inherited PUBLIC/anon/authenticated table grants, including TRUNCATE/REFERENCES/TRIGGER. Existing scoped RPC grants and service_role access remain unchanged; no other tables, roles, policies or rows are modified.
 
 - Banking accounts (phase 02): org owner adds/edits via bank_account_save; finance viewers (student_finance.view) read masked accounts of their branch via bank_accounts_list; nobody reads bank_* tables directly; ingest service-only.
+- Banking admin (phase 03): /app/banking for org owner only (overview, banks, accounts, legacy migration, connections, sync, audit); global SNB/RJHI editable only by platform admins; accountant keeps masked read via bank_accounts_list; guardians unchanged.

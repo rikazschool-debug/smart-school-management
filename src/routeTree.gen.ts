@@ -30,6 +30,7 @@ import { Route as AuthenticatedAppAttendanceRouteImport } from './routes/_authen
 import { Route as AuthenticatedAppAttendanceScanRouteImport } from './routes/_authenticated/app/attendance-scan'
 import { Route as AuthenticatedAppAttendanceStationRouteImport } from './routes/_authenticated/app/attendance-station'
 import { Route as AuthenticatedAppAutomationRouteImport } from './routes/_authenticated/app/automation'
+import { Route as AuthenticatedAppBankingRouteImport } from './routes/_authenticated/app/banking'
 import { Route as AuthenticatedAppBusMaintenanceRouteImport } from './routes/_authenticated/app/bus-maintenance'
 import { Route as AuthenticatedAppCallsRouteImport } from './routes/_authenticated/app/calls'
 import { Route as AuthenticatedAppChatSettingsRouteImport } from './routes/_authenticated/app/chat-settings'
@@ -255,6 +256,11 @@ const AuthenticatedAppAutomationRoute =
     path: '/automation',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppBankingRoute = AuthenticatedAppBankingRouteImport.update({
+  id: '/banking',
+  path: '/banking',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
 const AuthenticatedAppBusMaintenanceRoute =
   AuthenticatedAppBusMaintenanceRouteImport.update({
     id: '/bus-maintenance',
@@ -918,6 +924,7 @@ export interface FileRoutesByFullPath {
   '/app/attendance-scan': typeof AuthenticatedAppAttendanceScanRoute
   '/app/attendance-station': typeof AuthenticatedAppAttendanceStationRoute
   '/app/automation': typeof AuthenticatedAppAutomationRoute
+  '/app/banking': typeof AuthenticatedAppBankingRoute
   '/app/bus-maintenance': typeof AuthenticatedAppBusMaintenanceRoute
   '/app/calls': typeof AuthenticatedAppCallsRoute
   '/app/chat-settings': typeof AuthenticatedAppChatSettingsRoute
@@ -1051,6 +1058,7 @@ export interface FileRoutesByTo {
   '/app/attendance-scan': typeof AuthenticatedAppAttendanceScanRoute
   '/app/attendance-station': typeof AuthenticatedAppAttendanceStationRoute
   '/app/automation': typeof AuthenticatedAppAutomationRoute
+  '/app/banking': typeof AuthenticatedAppBankingRoute
   '/app/bus-maintenance': typeof AuthenticatedAppBusMaintenanceRoute
   '/app/calls': typeof AuthenticatedAppCallsRoute
   '/app/chat-settings': typeof AuthenticatedAppChatSettingsRoute
@@ -1187,6 +1195,7 @@ export interface FileRoutesById {
   '/_authenticated/app/attendance-scan': typeof AuthenticatedAppAttendanceScanRoute
   '/_authenticated/app/attendance-station': typeof AuthenticatedAppAttendanceStationRoute
   '/_authenticated/app/automation': typeof AuthenticatedAppAutomationRoute
+  '/_authenticated/app/banking': typeof AuthenticatedAppBankingRoute
   '/_authenticated/app/bus-maintenance': typeof AuthenticatedAppBusMaintenanceRoute
   '/_authenticated/app/calls': typeof AuthenticatedAppCallsRoute
   '/_authenticated/app/chat-settings': typeof AuthenticatedAppChatSettingsRoute
@@ -1323,6 +1332,7 @@ export interface FileRouteTypes {
     | '/app/attendance-scan'
     | '/app/attendance-station'
     | '/app/automation'
+    | '/app/banking'
     | '/app/bus-maintenance'
     | '/app/calls'
     | '/app/chat-settings'
@@ -1456,6 +1466,7 @@ export interface FileRouteTypes {
     | '/app/attendance-scan'
     | '/app/attendance-station'
     | '/app/automation'
+    | '/app/banking'
     | '/app/bus-maintenance'
     | '/app/calls'
     | '/app/chat-settings'
@@ -1591,6 +1602,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/attendance-scan'
     | '/_authenticated/app/attendance-station'
     | '/_authenticated/app/automation'
+    | '/_authenticated/app/banking'
     | '/_authenticated/app/bus-maintenance'
     | '/_authenticated/app/calls'
     | '/_authenticated/app/chat-settings'
@@ -1885,6 +1897,13 @@ declare module '@tanstack/react-router' {
       path: '/automation'
       fullPath: '/app/automation'
       preLoaderRoute: typeof AuthenticatedAppAutomationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/banking': {
+      id: '/_authenticated/app/banking'
+      path: '/banking'
+      fullPath: '/app/banking'
+      preLoaderRoute: typeof AuthenticatedAppBankingRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/bus-maintenance': {
@@ -2683,6 +2702,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppAttendanceScanRoute: typeof AuthenticatedAppAttendanceScanRoute
   AuthenticatedAppAttendanceStationRoute: typeof AuthenticatedAppAttendanceStationRoute
   AuthenticatedAppAutomationRoute: typeof AuthenticatedAppAutomationRoute
+  AuthenticatedAppBankingRoute: typeof AuthenticatedAppBankingRoute
   AuthenticatedAppBusMaintenanceRoute: typeof AuthenticatedAppBusMaintenanceRoute
   AuthenticatedAppCallsRoute: typeof AuthenticatedAppCallsRoute
   AuthenticatedAppChatSettingsRoute: typeof AuthenticatedAppChatSettingsRoute
@@ -2790,6 +2810,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppAttendanceStationRoute:
     AuthenticatedAppAttendanceStationRoute,
   AuthenticatedAppAutomationRoute: AuthenticatedAppAutomationRoute,
+  AuthenticatedAppBankingRoute: AuthenticatedAppBankingRoute,
   AuthenticatedAppBusMaintenanceRoute: AuthenticatedAppBusMaintenanceRoute,
   AuthenticatedAppCallsRoute: AuthenticatedAppCallsRoute,
   AuthenticatedAppChatSettingsRoute: AuthenticatedAppChatSettingsRoute,

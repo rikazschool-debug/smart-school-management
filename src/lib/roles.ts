@@ -135,6 +135,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
   if (OWNER_SHARED.some((s) => p === s || p.startsWith(s + "/"))) return prev;
   if (p === "/app/automation") return null; // automation center: own tab bar
   if (p === "/app/integrations") return null; // integrations: own tab bar, no section side menu
+  if (p === "/app/banking") return null; // banking admin: own tab bar, no section side menu, not year-scoped
   if (p === "/app/accounting") return null; // finance landing: section cards only, like the owner home
   if (p.startsWith("/app/finance")) return "finance";
   if (p.startsWith("/app/procurement")) return "finance";

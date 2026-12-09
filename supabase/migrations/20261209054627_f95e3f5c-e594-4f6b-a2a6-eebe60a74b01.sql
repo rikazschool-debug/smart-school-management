@@ -1,0 +1,1 @@
+revoke execute on function public._bank_owner_guard(uuid) from authenticated;
