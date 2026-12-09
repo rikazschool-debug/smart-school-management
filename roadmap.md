@@ -1,11 +1,11 @@
 # Dec 9 — email infrastructure and banking phase 04 (test only)
 - [x] Activate `notify.lzb2455502.lastzone.games`, scaffold managed app-email templates and install required packages; no message sent.
-- [ ] Preserve the verified phase-02 backup, take and independently restore a fresh public-data backup before any phase-04 migration; document Auth/Storage/Vault recovery limits.
-- [ ] Complete bank-logo upload/replace/remove with content validation, private storage and platform/group scope; preserve the 74 sealed audit rows.
-- [ ] Add school-scoped «المطابقة البنكية» with real overview, transactions, statement import and import log only; no payment, receipt, matching, approval or reconciliation action.
-- [ ] Implement validated XLSX/CSV import wizard, mapping templates, duplicate/source rules, test-only simulator and central sync-log linkage without touching student balances.
-- [ ] Run phase-02/03 regressions plus role, isolation, desktop/mobile and financial-fingerprint checks; clean synthetic fixtures without deleting sealed audit history.
-- [ ] Deliver `RIKAZ-BANKING-PHASE-04-TRANSACTIONS-IMPORT.md` with screenshots, evidence and remaining blockers; stop before phase 05. No production, publish, bank/Wafeq connection or real financial documents.
+- [x] Preserve the verified phase-02 backup, take and independently restore a fresh public-data backup before any phase-04 migration; document Auth/Storage/Vault recovery limits.
+- [x] Complete bank-logo upload/replace/remove with content validation, private storage and platform/group scope; preserve the 74 sealed audit rows.
+- [x] Add school-scoped «المطابقة البنكية» with real overview, transactions, statement import and import log only; no payment, receipt, matching, approval or reconciliation action.
+- [x] Implement validated XLSX/CSV import wizard, mapping templates, duplicate/source rules, test-only simulator and central sync-log linkage without touching student balances.
+- [x] Run phase-02/03 regressions plus role, isolation, desktop/mobile and financial-fingerprint checks; clean synthetic fixtures without deleting sealed audit history.
+- [x] Deliver `RIKAZ-BANKING-PHASE-04-TRANSACTIONS-IMPORT.md` with screenshots, evidence and remaining blockers; stop before phase 05. No production, publish, bank/Wafeq connection or real financial documents.
 
 # Dec 6 — transport address (test only)
 - [x] Persist manual placement addresses through existing guarded subscription writer and retain approved request addresses for the exact school/year/term; explicit clearing does not restore a historical address.
