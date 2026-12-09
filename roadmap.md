@@ -1,12 +1,12 @@
 # Dec 9 — banking phase 05: parent transfer claims (test only)
-- [ ] Verify the test backend, preserve prior backups, take and independently restore a fresh backup, and record Auth/Storage/Vault/provider-backup limits before schema changes.
-- [ ] Close phase-04 gaps: isolated simulator save mode, retired-org exclusion, and evidence-based duplicate-reference review without rewriting sealed history.
-- [ ] Validate and add the four approved school bank accounts without duplicates; compare legacy text accounts and leave Ajyal's old Rajhi account awaiting explicit confirmation.
-- [ ] Extend the existing guardian finance page with structured school accounts, legacy fallback, a six-step transfer-proof wizard, private attachments, proposed allocations, tracking, detail, completion and cancellation.
-- [ ] Add explicitly granted accountant/principal claim review inside bank reconciliation, with internal/public notes, allowed states only, duplicate warnings, safe exports and internal notifications.
-- [ ] Enforce RPC-only access, guardian/student/school isolation, encrypted payer data, idempotency, attachment limits, sealed audit and rate limits; never record payment, receipt, matching, approval or balance changes.
-- [ ] Run the 50-item acceptance matrix, previous-phase regressions, financial fingerprints, desktop/mobile browser journeys and synthetic-data cleanup.
-- [ ] Deliver `RIKAZ-BANKING-PHASE-05-PARENT-CLAIMS.md` with actual screenshots and evidence; stop before phase 06. No production, publish, bank/Wafeq connection or external messages.
+- [x] Verified test backend `czoaudsfbinpkwqsmhrd`; fresh backup 520 tables / 28,700 rows, isolated restore matched 965 relationships; Auth/Storage/Vault/provider-backup limits documented.
+- [x] Closed phase-04 gaps: isolated simulator save, complete retired-org exclusion across operational surfaces, and evidence-based duplicate-reference review without rewriting sealed history.
+- [x] Added exactly four approved accounts to the correct schools with MOD-97/bank-code/audit checks; documented all eight target cells and left Ajyal's old Rajhi account awaiting explicit confirmation.
+- [x] Extended guardian finance with structured accounts, legacy fallback, six-step claim wizard, private PNG/PDF evidence, proposed allocations, tracking, detail, completion and cancellation.
+- [x] Added explicitly granted accountant/principal review with internal/public notes, guarded states, duplicate warnings, verified Excel export and internal notifications only.
+- [x] RPC-only access, guardian/student/school isolation, encrypted payer data, concurrent idempotency, attachment limits, sealed audit and rate limits; no payment, receipt, matching, approval or balance changes.
+- [x] Final evidence: phase-05 server 50/50; browser 9/9 desktop/mobile + PNG/PDF + Excel content; phase-04 server 32/32; access 40/40; phase-04 browser 10/10; units 50/50; financial counts and sums unchanged; synthetic fixtures retired and proofs removed while sealed audit retained.
+- [x] Deliver `RIKAZ-BANKING-PHASE-05-PARENT-CLAIMS.md` with ten actual screenshots and evidence; stopped before phase 06. No production, publish, bank/Wafeq connection or external messages.
 
 # Dec 9 — email infrastructure and banking phase 04 (test only)
 - [x] Activate `notify.lzb2455502.lastzone.games`, scaffold managed app-email templates and install required packages; no message sent.

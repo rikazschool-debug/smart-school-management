@@ -36,9 +36,11 @@ async function user(tag: string) {
   return { id: u.user.id as string, c };
 }
 async function fingerprints() {
-  const out: Record<string, unknown> = {};
-  for (const t of ["sf_collections", "sf_receipts", "sf_obligations", "sf_credit_moves"]) {
-    const { count, error } = await admin.from(t).select("id", { count: "exact", head: true }); if (error) throw error; out[t] = count;
+  const out: Record<string, { count: number | null; amount: string | null }> = {};
+  for (const t of ["sf_collections", "sf_receipts", "sf_obligations", "sf_credit_moves", "sf_allocations"]) {
+    const columns = t === "sf_receipts" ? "id" : t === "sf_allocations" ? "collection_id,obligation_id,amount" : "id,amount";
+    const { data, count, error } = await admin.from(t).select(columns, { count: "exact" }); if (error) throw error;
+    out[t] = { count, amount: t === "sf_receipts" ? null : (data ?? []).reduce((sum, row) => sum + Number((row as any).amount ?? 0), 0).toFixed(2) };
   }
   return out;
 }
@@ -102,8 +104,8 @@ try {
   const alloc1 = (await admin.from("bank_transfer_claim_allocations").select("*").eq("claim_id", claim1)).data ?? [];
   const att1 = (await admin.from("bank_transfer_claim_attachments").select("*").eq("claim_id", claim1)).data ?? [];
   check("16 proposed allocations and versioned attachment are saved", alloc1.length === 2 && att1.length === 1 && att1[0].version === 1);
-  const noActualAllocation = await admin.from("sf_allocations").select("collection_id", { count: "exact", head: true }).in("obligation_id", [crypto.randomUUID()]);
-  check("17 original financial tables receive no actual allocation", !noActualAllocation.error && noActualAllocation.count === 0, noActualAllocation);
+  const noActualAllocation = await admin.from("sf_allocations").select("collection_id", { count: "exact", head: true });
+  check("17 original financial tables receive no actual allocation", !noActualAllocation.error && noActualAllocation.count === before.sf_allocations?.count, { expected: before.sf_allocations, actual: noActualAllocation });
   const badPayloads: [string, any, any][] = [
     ["18 cross-school child is refused", base(crypto.randomUUID(), "100.00", "X", [{ student_id: st3, kind: "tuition", amount: "100.00" }]), [file1]],
     ["19 unlinked child is refused", base(crypto.randomUUID(), "100.00", "X", [{ student_id: unlinked, kind: "tuition", amount: "100.00" }]), [file1]],
@@ -175,15 +177,45 @@ try {
   check("48 all claim tables are RPC-only and sealed history cannot be deleted", directTables.every(r => !!r.error) && !!err(await admin.from("bank_transfer_claim_events").delete().eq("claim_id", claim1)) && !!err(await admin.from("bank_transfer_claim_allocations").delete().eq("claim_id", claim1)));
   const after = await fingerprints();
   check("49 financial fingerprints remain unchanged: no payment, receipt, obligation or credit movement", JSON.stringify(before) === JSON.stringify(after), { before, after });
-  const actual = await admin.from("bank_accounts").select("school_id,beneficiary_name,iban,visible_to_guardian,connection_status,is_synthetic").eq("org_id", "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074");
-  const expected = ["SA7280000365608011077772", "SA8110000001400005331307", "SA1510000001400003450210", "SA1210000017900000149402"];
-  const approvedAccounts = expected.every(x => actual.data?.filter(a => a.iban === x).length === 1) && actual.data?.every(a => a.visible_to_guardian && a.connection_status === "not_connected" && !a.is_synthetic) === true;
+  const actual = await admin.from("bank_accounts").select("school_id,beneficiary_name,iban,currency,is_active,visible_to_guardian,connection_status,is_synthetic,legacy_fin_pay_index,banks!inner(code)").eq("org_id", "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074");
+  const expected = [
+    { school_id: "aa99cfdf-4a4f-40a9-9eee-7f3d57e7e427", iban: "SA7280000365608011077772", code: "RJHI", beneficiary_name: "مدرسة الضاحية الأهلية للبنات" },
+    { school_id: "94274676-8c78-497b-8ea5-b762403c0e48", iban: "SA8110000001400005331307", code: "SNB", beneficiary_name: "مدرسة الضاحية الأهلية" },
+    { school_id: "cea2f42d-1d29-4218-9200-4d0ff11fc6ef", iban: "SA1510000001400003450210", code: "SNB", beneficiary_name: "مدرسة قناديل الشرق الأهلية" },
+    { school_id: "de63e722-3005-4897-8f89-f13c47d94378", iban: "SA1210000017900000149402", code: "SNB", beneficiary_name: "مدرسة أجيال المعالي الأهلية" },
+  ];
+  const legacy = await admin.from("fin_branch_pay").select("school_id,banks").in("school_id", [expected[0]!.school_id, expected[3]!.school_id]);
+  const legacyRows = (legacy.data ?? []).flatMap(r => (r.banks as any[]).map(b => ({ ...b, school_id: r.school_id })));
+  const girlsLegacy = legacyRows.find(r => r.school_id === expected[0]!.school_id && r.iban === expected[0]!.iban);
+  const ajyalLegacy = legacyRows.find(r => r.school_id === expected[3]!.school_id && r.iban === expected[0]!.iban);
+  const approvedAccounts = actual.data?.length === 4 && expected.every(x => actual.data?.filter(a => a.school_id === x.school_id && a.iban === x.iban && a.beneficiary_name === x.beneficiary_name && (a.banks as any)?.code === x.code).length === 1) && actual.data?.every(a => a.is_active && a.visible_to_guardian && a.connection_status === "not_connected" && !a.is_synthetic && a.currency === "SAR") === true && !!girlsLegacy && !!ajyalLegacy && actual.data?.find(a => a.iban === expected[0]!.iban && a.school_id === expected[0]!.school_id)?.legacy_fin_pay_index === 0 && actual.data?.find(a => a.school_id === expected[3]!.school_id)?.legacy_fin_pay_index === null;
+  const simTransaction = must(await admin.from("bank_transactions").select("id").eq("account_id", mockAccount).single(), "sim transaction")!.id as string;
+  const simImport = must(await admin.from("bank_import_batches").select("id").eq("account_id", mockAccount).single(), "sim import")!.id as string;
   await admin.from("organizations").update({ is_active: false }).eq("id", org);
   const retiredOverview = await owner.c.rpc("bank_overview", { _org: org, _f: {} });
-  const retiredFamily = await guardian.c.rpc("bank_family_accounts");
+  const retiredAdminAccounts = await owner.c.rpc("bank_admin_accounts", { _org: org, _f: {} });
+  const retiredSync = await owner.c.rpc("bank_sync_log", { _org: org });
+  const retiredAudit = await owner.c.rpc("bank_audit_list", { _org: org, _f: {} });
+  const retiredRecon = await Promise.all([
+    owner.c.rpc("bank_recon_accounts", { _school: S }), owner.c.rpc("bank_recon_overview", { _school: S, _f: {} }),
+    owner.c.rpc("bank_recon_transactions", { _school: S, _f: {} }), owner.c.rpc("bank_recon_imports", { _school: S, _f: {} }),
+    owner.c.rpc("bank_recon_transaction", { _school: S, _id: simTransaction }), owner.c.rpc("bank_recon_import_detail", { _school: S, _id: simImport }),
+  ]);
+  const retiredStaffClaims = await Promise.all([
+    owner.c.rpc("bank_claim_overview", { _school: S }), owner.c.rpc("bank_claim_list", { _school: S, _f: {} }), owner.c.rpc("bank_claim_detail", { _school: S, _id: claim1 }),
+  ]);
+  const retiredFamilyAccounts = await guardian.c.rpc("bank_family_accounts");
+  const retiredFamilyClaims = await guardian.c.rpc("bank_family_claims", { _f: {} });
+  const retiredFamilyDetail = await guardian.c.rpc("bank_family_claim", { _id: claim1 });
+  const retiredFamilyCancel = await guardian.c.rpc("bank_family_claim_cancel", { _id: claim2, _revision: 1 });
+  const retiredFamilyAttachment = await guardian.c.rpc("bank_claim_attachment_read", { _claim: claim1, _attachment: att1[0].id });
+  const retiredFamilyOptions = await guardian.c.rpc("bank_family_claim_options", { _account: account });
+  const retiredFamilyBegin = await guardian.c.rpc("bank_claim_begin", { _p: base(crypto.randomUUID()), _files: [file1] });
   const retiredSimulator = await admin.rpc("_bank_simulator_run", { _account: mockAccount, _p: simPayload, _actor: owner.id });
   await admin.from("organizations").update({ is_active: true }).eq("id", org);
-  check("50 approved accounts are exact and retired organizations vanish from operational access", approvedAccounts && !!retiredOverview.error && !retiredFamily.error && retiredFamily.data?.length === 0 && !!retiredSimulator.error, { actual, retiredOverview: retiredOverview.error, retiredFamily, retiredSimulator: retiredSimulator.error });
+  const restoredFamilyClaim = await guardian.c.rpc("bank_family_claim", { _id: claim2 });
+  const zeroOverview = retiredOverview.data && ["banks", "accounts", "schools", "active", "inactive", "connected", "pending", "conn_ok", "conn_stopped", "errors", "schools_without_accounts"].every(k => retiredOverview.data[k] === 0) && retiredOverview.data.last_sync === null;
+  check("50 exact target accounts and retired exclusion across every operational surface", approvedAccounts && !retiredOverview.error && zeroOverview && !retiredAdminAccounts.error && retiredAdminAccounts.data?.length === 0 && !retiredSync.error && retiredSync.data?.length === 0 && !retiredAudit.error && retiredAudit.data?.length > 0 && retiredRecon.every(r => !!r.error) && retiredStaffClaims.every(r => !!r.error) && !retiredFamilyAccounts.error && retiredFamilyAccounts.data?.length === 0 && !retiredFamilyClaims.error && retiredFamilyClaims.data?.length === 0 && !!retiredFamilyDetail.error && !!retiredFamilyCancel.error && !!retiredFamilyAttachment.error && !!retiredFamilyOptions.error && !!retiredFamilyBegin.error && !!retiredSimulator.error && !restoredFamilyClaim.error && restoredFamilyClaim.data?.claim?.status === "submitted", { actual, legacyRows, retiredOverview, retiredAdminAccounts, retiredSync, retiredRecon: retiredRecon.map(r => r.error ?? r.data), retiredStaffClaims: retiredStaffClaims.map(r => r.error ?? r.data), retiredFamilyAccounts, retiredFamilyClaims, retiredFamilyDetail: retiredFamilyDetail.error, retiredFamilyCancel: retiredFamilyCancel.error, retiredFamilyAttachment: retiredFamilyAttachment.error, retiredFamilyOptions: retiredFamilyOptions.error, retiredFamilyBegin: retiredFamilyBegin.error, retiredSimulator: retiredSimulator.error, restoredFamilyClaim: restoredFamilyClaim.error });
   if (process.argv[2] === "--keep") {
     mkdirSync("/tmp/browser/bank-phase5", { recursive: true });
     writeFileSync(F, JSON.stringify({ org, schools: [S, S2], users, pw, accounts: { account, account2, mockAccount }, students: { st1, st2, st3, stX }, claims: { claim1, claim2, claimOther }, stamp }));
