@@ -71,13 +71,13 @@ def approve(match, key, payload):
     return f'SELECT bank_finance_approve({lit(match)},{lit(key)},{lit(json.dumps(payload))}::jsonb);'
 
 
-def fixture(amount=100, n=1, status='confirmed', classification='strong', match_status='pending_approval', student_ids=None):
+def fixture(amount=100, n=1, status='confirmed', classification='strong', match_status='pending_approval', student_ids=None, value_date='2026-12-09'):
     txn, claim, match = str(uuid.uuid4()), str(uuid.uuid4()), str(uuid.uuid4())
     run(f"SET request.jwt.claim.sub={lit(OWNER)}; SET rikaz.bank_action='claim_submit'; "
         f"INSERT INTO bank_transactions(id,account_id,direction,source,currency,bank_txn_id,bank_ref,amount,value_date,status) "
-        f"VALUES({lit(txn)},{lit(ACCOUNT)},'in','mock','SAR',{lit('T-'+txn)},{lit('R-'+txn)},{amount},'2026-12-09',{lit(status)}); "
+        f"VALUES({lit(txn)},{lit(ACCOUNT)},'in','mock','SAR',{lit('T-'+txn)},{lit('R-'+txn)},{amount},{lit(value_date)},{lit(status)}); "
         f"INSERT INTO bank_transfer_claims(id,guardian_id,school_id,account_id,amount,transfer_date,request_key,status,claim_no) "
-        f"VALUES({lit(claim)},{lit(PARENT)},{lit(SCHOOL)},{lit(ACCOUNT)},{amount},'2026-12-09',gen_random_uuid(),'pending_financial',{lit('TEST-'+claim[:8])}); "
+        f"VALUES({lit(claim)},{lit(PARENT)},{lit(SCHOOL)},{lit(ACCOUNT)},{amount},{lit(value_date)},gen_random_uuid(),'pending_financial',{lit('TEST-'+claim[:8])}); "
         f"INSERT INTO bank_transaction_matches(id,transaction_id,claim_id,guardian_id,kind,confidence,evidence,status,matched_amount,classification,reviewed_by,decided_at) "
         f"VALUES({lit(match)},{lit(txn)},{lit(claim)},{lit(PARENT)},'auto',100,'{{}}',{lit(match_status)},{amount},{lit(classification)},{lit(OWNER)},now());")
     students = []

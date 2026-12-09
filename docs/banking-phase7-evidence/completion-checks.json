@@ -1,0 +1,940 @@
+[
+  {
+    "rows": [
+      65,
+      66
+    ],
+    "rule": "Approved previous payment creates no collection or receipt",
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "actual": [
+      0,
+      0,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      67
+    ],
+    "rule": "Previous payment linking leaves live obligation balance unchanged",
+    "expected": "{\"net\": 5000.00, \"cash\": 100.00, \"gross\": 5000.00, \"credit\": 0, \"discount\": 0, \"recorded\": 100.00, \"credit_in\": 0, \"remaining\": 4900.00, \"credit_out\": 0}",
+    "actual": "{\"net\": 5000.00, \"cash\": 100.00, \"gross\": 5000.00, \"credit\": 0, \"discount\": 0, \"recorded\": 100.00, \"credit_in\": 0, \"remaining\": 4900.00, \"credit_out\": 0}",
+    "passed": true
+  },
+  {
+    "rows": [
+      8,
+      65
+    ],
+    "rule": "Final link uses bank_collection_links without replacing matching decision",
+    "expected": 1,
+    "actual": 1,
+    "passed": true
+  },
+  {
+    "rows": [
+      66
+    ],
+    "rule": "Prior-link replay creates no receipt",
+    "expected": {
+      "group_id": "9391b9c2-243d-41a3-86a3-32378359a335",
+      "new_amount": 0,
+      "collections": [
+        "fd71b5ae-d8b3-4fac-9c70-42caf7e5637c"
+      ],
+      "unallocated": 0.0,
+      "linked_amount": 100.0
+    },
+    "actual": {
+      "group_id": "9391b9c2-243d-41a3-86a3-32378359a335",
+      "new_amount": 0,
+      "collections": [
+        "fd71b5ae-d8b3-4fac-9c70-42caf7e5637c"
+      ],
+      "unallocated": 0.0,
+      "linked_amount": 100.0
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      73
+    ],
+    "rule": "Existing matching trigger prevents a conflicting second link",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Conflicting link leaves finance untouched",
+    "expected": {
+      "links": 7,
+      "groups": 5,
+      "receipts": 7,
+      "allocations": 7,
+      "collections": 7,
+      "notifications": 11
+    },
+    "actual": {
+      "links": 7,
+      "groups": 5,
+      "receipts": 7,
+      "allocations": 7,
+      "collections": 7,
+      "notifications": 11
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      68
+    ],
+    "rule": "Pending prior transfer cannot bypass its current review path",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Pending prior transfer cannot bypass its current review path: atomic refusal",
+    "expected": {
+      "links": 7,
+      "groups": 5,
+      "receipts": 8,
+      "allocations": 8,
+      "collections": 8,
+      "notifications": 12
+    },
+    "actual": {
+      "links": 7,
+      "groups": 5,
+      "receipts": 8,
+      "allocations": 8,
+      "collections": 8,
+      "notifications": 12
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      69,
+      74
+    ],
+    "rule": "Current transfer approval reuses existing collection and receipt",
+    "expected": {
+      "links": 7,
+      "groups": 5,
+      "receipts": 8,
+      "allocations": 8,
+      "collections": 8,
+      "notifications": 12
+    },
+    "actual": {
+      "links": 7,
+      "groups": 5,
+      "receipts": 8,
+      "allocations": 8,
+      "collections": 8,
+      "notifications": 12
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      68,
+      69
+    ],
+    "rule": "Reviewed prior transfer can now link with zero new collection",
+    "expected": 0,
+    "actual": 0,
+    "passed": true
+  },
+  {
+    "rows": [
+      70
+    ],
+    "rule": "Two independently reviewed prior payments link to one transfer",
+    "expected": [
+      100,
+      2,
+      0
+    ],
+    "actual": [
+      100.0,
+      2,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      72
+    ],
+    "rule": "Unsafe prior payment never creates financial records",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Unsafe prior payment never creates financial records: atomic refusal",
+    "expected": {
+      "links": 10,
+      "groups": 7,
+      "receipts": 14,
+      "allocations": 14,
+      "collections": 14,
+      "notifications": 19
+    },
+    "actual": {
+      "links": 10,
+      "groups": 7,
+      "receipts": 14,
+      "allocations": 14,
+      "collections": 14,
+      "notifications": 19
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      75
+    ],
+    "rule": "Unsafe prior payment never creates financial records",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Unsafe prior payment never creates financial records: atomic refusal",
+    "expected": {
+      "links": 10,
+      "groups": 7,
+      "receipts": 14,
+      "allocations": 14,
+      "collections": 14,
+      "notifications": 19
+    },
+    "actual": {
+      "links": 10,
+      "groups": 7,
+      "receipts": 14,
+      "allocations": 14,
+      "collections": 14,
+      "notifications": 19
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      71
+    ],
+    "rule": "Unsafe prior payment never creates financial records",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Unsafe prior payment never creates financial records: atomic refusal",
+    "expected": {
+      "links": 10,
+      "groups": 7,
+      "receipts": 14,
+      "allocations": 14,
+      "collections": 14,
+      "notifications": 19
+    },
+    "actual": {
+      "links": 10,
+      "groups": 7,
+      "receipts": 14,
+      "allocations": 14,
+      "collections": 14,
+      "notifications": 19
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      64
+    ],
+    "rule": "Existing matching cap rejects previous-payment amount mismatch",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      35,
+      36
+    ],
+    "rule": "One collection allocates 200/300 tuition and 100/400 transport to both terms",
+    "expected": [
+      {
+        "term": 1,
+        "kind": "transport",
+        "amount": 100
+      },
+      {
+        "term": 1,
+        "kind": "tuition",
+        "amount": 200
+      },
+      {
+        "term": 2,
+        "kind": "transport",
+        "amount": 400
+      },
+      {
+        "term": 2,
+        "kind": "tuition",
+        "amount": 300
+      }
+    ],
+    "actual": [
+      {
+        "kind": "transport",
+        "term": 1,
+        "amount": 100.0
+      },
+      {
+        "kind": "tuition",
+        "term": 1,
+        "amount": 200.0
+      },
+      {
+        "kind": "transport",
+        "term": 2,
+        "amount": 400.0
+      },
+      {
+        "kind": "tuition",
+        "term": 2,
+        "amount": 300.0
+      }
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      37
+    ],
+    "rule": "Saved discounted 4,500 tuition remains unchanged; 200 collection leaves 4,300",
+    "expected": {
+      "amount": 4500,
+      "remaining": 4300
+    },
+    "actual": {
+      "amount": 4500.0,
+      "remaining": 4300.0
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      38
+    ],
+    "rule": "Closed-year collection retains original obligation and year",
+    "expected": {
+      "obligation_id": "f11c2063-da60-4ea9-bbae-44860fdb44c2",
+      "year_id": "77000000-0000-0000-0000-000000000002",
+      "kind": "previous",
+      "amount": 100
+    },
+    "actual": {
+      "kind": "previous",
+      "amount": 100.0,
+      "year_id": "77000000-0000-0000-0000-000000000002",
+      "obligation_id": "f11c2063-da60-4ea9-bbae-44860fdb44c2"
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      39
+    ],
+    "rule": "Repayment of an original historical obligation creates no duplicated debt",
+    "expected": 2,
+    "actual": 2,
+    "passed": true
+  },
+  {
+    "rows": [
+      153
+    ],
+    "rule": "Closed-year original fee snapshot remains byte-identical after repayment",
+    "expected": "{\"id\": \"f11c2063-da60-4ea9-bbae-44860fdb44c2\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-09T12:17:58.764789+00:00\", \"student_id\": \"7cb3b3e1-61f4-40a3-acb1-7f53b5476372\", \"updated_at\": \"2026-12-09T12:17:58.764789+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+    "actual": "{\"id\": \"f11c2063-da60-4ea9-bbae-44860fdb44c2\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-09T12:17:58.764789+00:00\", \"student_id\": \"7cb3b3e1-61f4-40a3-acb1-7f53b5476372\", \"updated_at\": \"2026-12-09T12:17:58.764789+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+    "passed": true
+  },
+  {
+    "rows": [
+      98
+    ],
+    "rule": "A 40-SAR partial return cannot silently reverse a 100-SAR collection",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "A 40-SAR partial return cannot silently reverse a 100-SAR collection: atomic refusal",
+    "expected": {
+      "links": 13,
+      "groups": 10,
+      "receipts": 17,
+      "allocations": 20,
+      "collections": 17,
+      "notifications": 25
+    },
+    "actual": {
+      "links": 13,
+      "groups": 10,
+      "receipts": 17,
+      "allocations": 20,
+      "collections": 17,
+      "notifications": 25
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      98
+    ],
+    "rule": "101-SAR reversal evidence cannot reverse an original 100-SAR movement",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "101-SAR reversal evidence cannot reverse an original 100-SAR movement: atomic refusal",
+    "expected": {
+      "links": 14,
+      "groups": 11,
+      "receipts": 18,
+      "allocations": 21,
+      "collections": 18,
+      "notifications": 27
+    },
+    "actual": {
+      "links": 14,
+      "groups": 11,
+      "receipts": 18,
+      "allocations": 21,
+      "collections": 18,
+      "notifications": 27
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      93
+    ],
+    "rule": "No automatic financial reversal without bank evidence",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "No automatic financial reversal without bank evidence: atomic refusal",
+    "expected": {
+      "links": 15,
+      "groups": 12,
+      "receipts": 19,
+      "allocations": 22,
+      "collections": 19,
+      "notifications": 29
+    },
+    "actual": {
+      "links": 15,
+      "groups": 12,
+      "receipts": 19,
+      "allocations": 22,
+      "collections": 19,
+      "notifications": 29
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      93
+    ],
+    "rule": "Receiving reversal evidence leaves the internal collection unchanged",
+    "expected": "pending_accounting",
+    "actual": "pending_accounting",
+    "passed": true
+  },
+  {
+    "rows": [
+      130
+    ],
+    "rule": "Financial reverse needs independent permission",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Financial reverse needs independent permission: atomic refusal",
+    "expected": {
+      "links": 15,
+      "groups": 12,
+      "receipts": 19,
+      "allocations": 22,
+      "collections": 19,
+      "notifications": 29
+    },
+    "actual": {
+      "links": 15,
+      "groups": 12,
+      "receipts": 19,
+      "allocations": 22,
+      "collections": 19,
+      "notifications": 29
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      92,
+      94
+    ],
+    "rule": "Explicit authorised full reversal succeeds",
+    "expected": "reversed",
+    "actual": "reversed",
+    "passed": true
+  },
+  {
+    "rows": [
+      95
+    ],
+    "rule": "Current ledger restores exactly 100 SAR remaining",
+    "expected": 5000,
+    "actual": 5000.0,
+    "passed": true
+  },
+  {
+    "rows": [
+      96
+    ],
+    "rule": "Original receipt content and issue date preserved",
+    "expected": "{\"id\": \"9130e678-c821-4d89-a458-0cfe70e29e72\", \"number\": \"RC-000019\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-e8362a5e-9bff-4195-8269-084175350dd6\", \"year\": \"2026-2027\", \"actor\": \"—\", \"after\": {\"net\": \"5000.00\", \"gross\": \"5000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"100.00\", \"remaining\": \"4900.00\", \"collection_percent\": \"2.00\"}, \"notes\": \"\", \"payer\": \"—\", \"amount\": \"100.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-09T12:17:59.182247+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"100.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-09T12:17:59.182247+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"6f1b0c87-9857-4193-8836-50015cf39d09\", \"collection_id\": \"1aca45fd-f95a-4128-8140-7c6f98f76b23\"}",
+    "actual": "{\"id\": \"9130e678-c821-4d89-a458-0cfe70e29e72\", \"number\": \"RC-000019\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-e8362a5e-9bff-4195-8269-084175350dd6\", \"year\": \"2026-2027\", \"actor\": \"—\", \"after\": {\"net\": \"5000.00\", \"gross\": \"5000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"100.00\", \"remaining\": \"4900.00\", \"collection_percent\": \"2.00\"}, \"notes\": \"\", \"payer\": \"—\", \"amount\": \"100.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-09T12:17:59.182247+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"100.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-09T12:17:59.182247+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"6f1b0c87-9857-4193-8836-50015cf39d09\", \"collection_id\": \"1aca45fd-f95a-4128-8140-7c6f98f76b23\"}",
+    "passed": true
+  },
+  {
+    "rows": [
+      99
+    ],
+    "rule": "Reverse replay returns exact result",
+    "expected": {
+      "status": "reversed",
+      "group_id": "f9ab3a73-10a9-4002-b0b9-97c183e5c91b"
+    },
+    "actual": {
+      "status": "reversed",
+      "group_id": "f9ab3a73-10a9-4002-b0b9-97c183e5c91b"
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      103
+    ],
+    "rule": "Claim reflects financial reversal",
+    "expected": "reversed",
+    "actual": "reversed",
+    "passed": true
+  },
+  {
+    "rows": [
+      110,
+      111
+    ],
+    "rule": "No source never invents opening or closing balance",
+    "expected": [
+      false,
+      null,
+      null
+    ],
+    "actual": [
+      false,
+      null,
+      null
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      131
+    ],
+    "rule": "Application cannot self-certify statement balances",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Application cannot self-certify statement balances: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      111
+    ],
+    "rule": "Incomplete statement cannot approve",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Incomplete statement cannot approve: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      108,
+      109
+    ],
+    "rule": "Trusted MOCK contract provides exact opening/closing and account",
+    "expected": [
+      true,
+      500,
+      600,
+      "78000000-0000-0000-0000-000000000001"
+    ],
+    "actual": [
+      true,
+      500.0,
+      600.0,
+      "78000000-0000-0000-0000-000000000001"
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      119
+    ],
+    "rule": "Settlement observes posted collections without recollecting",
+    "expected": [
+      100,
+      0
+    ],
+    "actual": [
+      100.0,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      131
+    ],
+    "rule": "Guardian cannot approve a valid complete settlement",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Guardian cannot approve a valid complete settlement: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      106,
+      121
+    ],
+    "rule": "Complete reconciled daily statement actually approves",
+    "expected": "approved",
+    "actual": "approved",
+    "passed": true
+  },
+  {
+    "rows": [
+      119
+    ],
+    "rule": "Settlement approval never creates additional collection",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      112,
+      124
+    ],
+    "rule": "Late unmatched movement invalidates coverage",
+    "expected": [
+      false,
+      "late_or_missing_movements",
+      1
+    ],
+    "actual": [
+      false,
+      "late_or_missing_movements",
+      1
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      123
+    ],
+    "rule": "Guardian cannot reopen an approved settlement",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Guardian cannot reopen an approved settlement: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      123
+    ],
+    "rule": "Revoking only settlement_reopen preserves read/approve but refuses reopen",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Revoking only settlement_reopen preserves read/approve but refuses reopen: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      123,
+      124
+    ],
+    "rule": "Authorised explicit reopen succeeds",
+    "expected": "open",
+    "actual": "open",
+    "passed": true
+  },
+  {
+    "rows": [
+      122,
+      125
+    ],
+    "rule": "Previous approved snapshot remains byte-identical",
+    "expected": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}",
+    "actual": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}",
+    "passed": true
+  },
+  {
+    "rows": [
+      120
+    ],
+    "rule": "Reopened settlement with unresolved differences cannot approve",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Reopened settlement with unresolved differences cannot approve: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      137
+    ],
+    "rule": "Owner cannot modify sealed reconciliation versions",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Owner cannot modify sealed reconciliation versions: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      120
+    ],
+    "rule": "Complete coverage alone does not resolve an unmatched 100-SAR movement",
+    "expected": [
+      true,
+      1,
+      false
+    ],
+    "actual": [
+      true,
+      1,
+      false
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      120
+    ],
+    "rule": "A trusted complete statement with unresolved differences cannot approve",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "A trusted complete statement with unresolved differences cannot approve: atomic refusal",
+    "expected": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "actual": {
+      "links": 16,
+      "groups": 13,
+      "receipts": 20,
+      "allocations": 23,
+      "collections": 20,
+      "notifications": 32
+    },
+    "passed": true
+  }
+]

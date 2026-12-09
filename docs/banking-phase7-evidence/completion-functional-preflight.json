@@ -1,0 +1,100 @@
+[
+  {
+    "id": "PF01-enum-array",
+    "expected": "app_role[]",
+    "actual": "app_role[]",
+    "passed": true,
+    "seconds": 0.006297903000813676
+  },
+  {
+    "id": "PF02-original-signature",
+    "expected": "t",
+    "actual": "t",
+    "passed": true,
+    "seconds": 0.004697877000580775
+  },
+  {
+    "id": "PF03-permission-helper-not-public",
+    "expected": "f",
+    "actual": "f",
+    "passed": true,
+    "seconds": 0.004455733000213513
+  },
+  {
+    "id": "PF14-retired-unique-index",
+    "expected": "t",
+    "actual": "t",
+    "passed": true,
+    "seconds": 0.004510978000325849
+  },
+  {
+    "id": "PF04-owner",
+    "expected": "true",
+    "actual": "true",
+    "passed": true,
+    "seconds": 0.0063853219980956055
+  },
+  {
+    "id": "PF05-accountant",
+    "expected": "true",
+    "actual": "true",
+    "passed": true,
+    "seconds": 0.009351789998618187
+  },
+  {
+    "id": "PF06-unauthorised-accountant",
+    "expected": "false",
+    "actual": "false",
+    "passed": true,
+    "seconds": 0.008636391001346055
+  },
+  {
+    "id": "PF07-principal-no-grant",
+    "expected": "false",
+    "actual": "false",
+    "passed": true,
+    "seconds": 0.008351602999027818
+  },
+  {
+    "id": "PF08-principal-granted",
+    "expected": "true",
+    "actual": "true",
+    "passed": true,
+    "seconds": 0.008188601001165807
+  },
+  {
+    "id": "PF09-guardian",
+    "expected": "false",
+    "actual": "false",
+    "passed": true,
+    "seconds": 0.00867504499910865
+  },
+  {
+    "id": "PF10-other-school",
+    "expected": "false",
+    "actual": "false",
+    "passed": true,
+    "seconds": 0.008080528998107184
+  },
+  {
+    "id": "PF11-other-group",
+    "expected": "false",
+    "actual": "false",
+    "passed": true,
+    "seconds": 0.008287183998618275
+  },
+  {
+    "id": "PF12-current-revocation",
+    "expected": "false",
+    "actual": "false",
+    "passed": true,
+    "seconds": 0.008524494001903804
+  },
+  {
+    "id": "PF13-finance-collect-chain",
+    "expected": "true",
+    "actual": "true",
+    "passed": true,
+    "seconds": 0.008522567000909476
+  }
+]

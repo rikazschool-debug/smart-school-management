@@ -1,0 +1,12 @@
+test_default_does_not_change_signature (scripts.test_bank_phase7_dependencies.RecoveryTests.test_default_does_not_change_signature) ... ok
+test_enum_array_preserved (scripts.test_bank_phase7_dependencies.RecoveryTests.test_enum_array_preserved) ... ok
+test_missing_column_fails_closed (scripts.test_bank_phase7_dependencies.RecoveryTests.test_missing_column_fails_closed) ... ok
+test_named_parameters_without_underscore (scripts.test_bank_phase7_dependencies.RecoveryTests.test_named_parameters_without_underscore) ... ok
+test_nested_default_commas (scripts.test_bank_phase7_dependencies.RecoveryTests.test_nested_default_commas) ... ok
+test_overloads_do_not_replace_each_other (scripts.test_bank_phase7_dependencies.RecoveryTests.test_overloads_do_not_replace_each_other) ... ok
+test_typmod_and_multiword_types (scripts.test_bank_phase7_dependencies.RecoveryTests.test_typmod_and_multiword_types) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

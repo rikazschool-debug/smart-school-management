@@ -1,0 +1,35 @@
+{
+  "retired": [
+    {
+      "database": "p7_synthetic",
+      "auditBefore": "234:72f19b196bc69d1e949d6dafdacb1d3c8565880cb6e169b27faecd36faeb8c02",
+      "auditAfter": "234:72f19b196bc69d1e949d6dafdacb1d3c8565880cb6e169b27faecd36faeb8c02",
+      "same": true,
+      "ready": false
+    },
+    {
+      "database": "p7_recovered",
+      "auditBefore": "2:51b542b7fed6c95603cbd9285e080b1c905df32efed3b6deb1f07910eaa54c3b",
+      "auditAfter": "2:51b542b7fed6c95603cbd9285e080b1c905df32efed3b6deb1f07910eaa54c3b",
+      "same": true,
+      "ready": false
+    },
+    {
+      "database": "p7_synthetic",
+      "auditBefore": "253:40ec31f01f988c73643c40f41e54a0f65e27cccc1570137649f3d1be448e206a",
+      "auditAfter": "253:40ec31f01f988c73643c40f41e54a0f65e27cccc1570137649f3d1be448e206a",
+      "same": true,
+      "ready": false
+    },
+    {
+      "database": "p7_recovered",
+      "auditBefore": "2:654a40cb56c9f4db41e0ae46999bf74f260d956763e05cf2107fef3988b7808e",
+      "auditAfter": "2:654a40cb56c9f4db41e0ae46999bf74f260d956763e05cf2107fef3988b7808e",
+      "same": true,
+      "ready": false
+    }
+  ],
+  "serverStopped": true,
+  "inventorySha256": "74231866d39f52198f11f5957d76c5459795e05f3617c7b20a97d41acc0edcb4",
+  "originalRowsImported": 0
+}

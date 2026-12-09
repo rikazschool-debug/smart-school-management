@@ -1,0 +1,45 @@
+PASS [65, 66] Approved previous payment creates no collection or receipt
+PASS [67] Previous payment linking leaves live obligation balance unchanged
+PASS [8, 65] Final link uses bank_collection_links without replacing matching decision
+PASS [66] Prior-link replay creates no receipt
+PASS [73] Existing matching trigger prevents a conflicting second link
+PASS [] Conflicting link leaves finance untouched
+PASS [68] Pending prior transfer cannot bypass its current review path
+PASS [] Pending prior transfer cannot bypass its current review path: atomic refusal
+PASS [69, 74] Current transfer approval reuses existing collection and receipt
+PASS [68, 69] Reviewed prior transfer can now link with zero new collection
+PASS [70] Two independently reviewed prior payments link to one transfer
+PASS [72] Unsafe prior payment never creates financial records
+PASS [] Unsafe prior payment never creates financial records: atomic refusal
+PASS [75] Unsafe prior payment never creates financial records
+PASS [] Unsafe prior payment never creates financial records: atomic refusal
+PASS [71] Unsafe prior payment never creates financial records
+PASS [] Unsafe prior payment never creates financial records: atomic refusal
+PASS [64] Existing matching cap rejects previous-payment amount mismatch
+PASS [93] No automatic financial reversal without bank evidence
+PASS [] No automatic financial reversal without bank evidence: atomic refusal
+PASS [93] Receiving reversal evidence leaves the internal collection unchanged
+PASS [130] Financial reverse needs independent permission
+PASS [] Financial reverse needs independent permission: atomic refusal
+Traceback (most recent call last):
+  File "/dev-server/scripts/bank-phase7-completion-e2e.py", line 196, in <module>
+    main()
+    ~~~~^^
+  File "/dev-server/scripts/bank-phase7-completion-e2e.py", line 190, in main
+    reversal()
+    ~~~~~~~~^^
+  File "/dev-server/scripts/bank-phase7-completion-e2e.py", line 135, in reversal
+    reversed_result = json.loads(f.run(sql, user=f.OWNER))
+                                 ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/dev-server/scripts/bank-phase7-finance-e2e.py", line 37, in run
+    raise RuntimeError(p.stderr[:800] + '\n' + p.stderr[-1600:])
+RuntimeError: ERROR:  bank: claim revision conflict
+CONTEXT:  PL/pgSQL function _bank_claim_phase05_guard() line 5 at RAISE
+SQL statement "UPDATE bank_transfer_claims SET financial_status='reversed' WHERE transaction_id=g.transaction_id"
+PL/pgSQL function bank_finance_reverse(uuid,uuid,text) line 25 at SQL statement
+
+ERROR:  bank: claim revision conflict
+CONTEXT:  PL/pgSQL function _bank_claim_phase05_guard() line 5 at RAISE
+SQL statement "UPDATE bank_transfer_claims SET financial_status='reversed' WHERE transaction_id=g.transaction_id"
+PL/pgSQL function bank_finance_reverse(uuid,uuid,text) line 25 at SQL statement
+

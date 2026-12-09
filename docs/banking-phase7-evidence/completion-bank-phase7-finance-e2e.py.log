@@ -1,0 +1,22 @@
+PASS 2 Restore executable functions, constraints, triggers, policies, test identities and independent test keys
+PASS 148 No original financial rows imported
+PASS 143 Network namespace blocks outbound traffic, including external notifications
+PASS 18 Unauthorised principal cannot approve
+PASS 31 10,000 transfer allocated to three children
+PASS 32 Exactly three collections and three receipts
+PASS 34 Reference split is exactly 5,000 / 3,000 / 2,000
+PASS 22 One bank collection group
+PASS 25 Three unique collection links
+PASS 33 Unified group amount not duplicated
+PASS 27 Transaction financially approved
+PASS 28 Claim financially approved
+PASS 53 Same idempotency key returns exact previous result
+PASS 54 Same key with changed payload refused
+PASS 135 Guardian cannot invoke financial approval RPC
+PASS 136 Authenticated cannot write finance directly
+PASS 137 Authenticated cannot edit sealed audit
+PASS 126 Replay checks revoked accountant permission
+PASS 142 Replay creates no additional notifications
+PASS 76 Receipts freeze bank reference and student amounts
+PASS 49 Existing finance outstanding balance is preserved
+RESULT 21 actual database checks passed

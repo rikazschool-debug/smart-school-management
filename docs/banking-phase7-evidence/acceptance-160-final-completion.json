@@ -1,0 +1,2511 @@
+{
+  "counts": {
+    "VERIFIED": 97,
+    "PARTIAL": 17,
+    "UNVERIFIED": 46
+  },
+  "rows": [
+    {
+      "number": 1,
+      "originalRequirement": "التحقق من هوية بيئة الاختبار.",
+      "status": "VERIFIED",
+      "evidence": "original-integrity.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "التحقق من هوية بيئة الاختبار.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 2,
+      "originalRequirement": "النسخة الاحتياطية والاستعادة المعزولة.",
+      "status": "PARTIAL",
+      "evidence": "Local recovery copy and operational approval pass; full source catalog/ACL/trigger comparison remains incomplete.",
+      "previousStatus": "PARTIAL",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "النسخة الاحتياطية والاستعادة المعزولة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 3,
+      "originalRequirement": "تحديث مصفوفة قبول المرحلة السادسة.",
+      "status": "PARTIAL",
+      "evidence": "Previous phase-six 100-row matrix preserved, not rerun in full.",
+      "previousStatus": "PARTIAL",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "تحديث مصفوفة قبول المرحلة السادسة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 4,
+      "originalRequirement": "إغلاق البنود الحرجة المتبقية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "إغلاق البنود الحرجة المتبقية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 5,
+      "originalRequirement": "اختبار 1,000 حركة و1,000 طلب.",
+      "status": "VERIFIED",
+      "evidence": "performance.log (original engine, not optimized)",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "اختبار 1,000 حركة و1,000 طلب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 6,
+      "originalRequirement": "اختبار إعادة تشغيل المحرك دون تكرار.",
+      "status": "VERIFIED",
+      "evidence": "performance.log (original engine replay)",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "اختبار إعادة تشغيل المحرك دون تكرار.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 7,
+      "originalRequirement": "اختبار صلاحيات مدير المدرسة.",
+      "status": "VERIFIED",
+      "evidence": "preflight.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "اختبار صلاحيات مدير المدرسة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 8,
+      "originalRequirement": "حسم مصدر روابط السدادات السابقة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "حسم مصدر روابط السدادات السابقة.",
+      "work": "Final link uses bank_collection_links without replacing matching decision",
+      "actual": [
+        {
+          "rule": "Final link uses bank_collection_links without replacing matching decision",
+          "expected": 1,
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "originalRequirement": "مراجعة الملاحظات الأمنية الإضافية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "مراجعة الملاحظات الأمنية الإضافية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 10,
+      "originalRequirement": "التحقق من موقع إدارة الربط البنكي داخل التكاملات.",
+      "status": "PARTIAL",
+      "evidence": "Existing navigation preserved; new UI compiles, authenticated navigation not rerun.",
+      "previousStatus": "PARTIAL",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "التحقق من موقع إدارة الربط البنكي داخل التكاملات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 11,
+      "originalRequirement": "عرض المطابقات المؤكدة فقط.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عرض المطابقات المؤكدة فقط.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 12,
+      "originalRequirement": "منع اعتماد حركة غير مطابقة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد حركة غير مطابقة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 13,
+      "originalRequirement": "منع اعتماد حركة متعارضة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد حركة متعارضة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 14,
+      "originalRequirement": "منع اعتماد حركة معكوسة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد حركة معكوسة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 15,
+      "originalRequirement": "منع اعتماد حركة مرتجعة بصورة غير صحيحة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد حركة مرتجعة بصورة غير صحيحة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 16,
+      "originalRequirement": "منع اعتماد حركة من مدرسة أخرى.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد حركة من مدرسة أخرى.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 17,
+      "originalRequirement": "منع اعتماد حركة من مجموعة أخرى.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد حركة من مجموعة أخرى.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 18,
+      "originalRequirement": "منع الاعتماد دون صلاحية.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع الاعتماد دون صلاحية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 19,
+      "originalRequirement": "إعادة التحقق من المستحقات قبل الاعتماد.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إعادة التحقق من المستحقات قبل الاعتماد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 20,
+      "originalRequirement": "منع اعتماد اقتراح قديم تغيرت بياناته.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد اقتراح قديم تغيرت بياناته.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 21,
+      "originalRequirement": "اعتماد حوالة لطالب واحد.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اعتماد حوالة لطالب واحد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 22,
+      "originalRequirement": "إنشاء مجموعة تحصيل واحدة.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إنشاء مجموعة تحصيل واحدة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 23,
+      "originalRequirement": "إنشاء سداد مالي صحيح.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إنشاء سداد مالي صحيح.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 24,
+      "originalRequirement": "إصدار سند قبض صحيح.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إصدار سند قبض صحيح.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 25,
+      "originalRequirement": "ربط الحركة بالسداد.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "ربط الحركة بالسداد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 26,
+      "originalRequirement": "ربط السداد بطلب الإثبات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "ربط السداد بطلب الإثبات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 27,
+      "originalRequirement": "تحديث حالة الحركة.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تحديث حالة الحركة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 28,
+      "originalRequirement": "تحديث حالة الطلب.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تحديث حالة الطلب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 29,
+      "originalRequirement": "رفض الاعتماد مع السبب.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "رفض الاعتماد مع السبب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 30,
+      "originalRequirement": "إعادة الطلب للمراجعة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إعادة الطلب للمراجعة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 31,
+      "originalRequirement": "حوالة واحدة لثلاثة أبناء.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "حوالة واحدة لثلاثة أبناء.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 32,
+      "originalRequirement": "إنشاء ثلاثة سدادات وثلاثة سندات.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إنشاء ثلاثة سدادات وثلاثة سندات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 33,
+      "originalRequirement": "عدم تكرار مبلغ مجموعة التحصيل.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عدم تكرار مبلغ مجموعة التحصيل.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 34,
+      "originalRequirement": "توزيع السداد على الرسوم الدراسية.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "توزيع السداد على الرسوم الدراسية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 35,
+      "originalRequirement": "توزيع السداد على النقل.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "توزيع السداد على النقل.",
+      "work": "One collection allocates 200/300 tuition and 100/400 transport to both terms",
+      "actual": [
+        {
+          "rule": "One collection allocates 200/300 tuition and 100/400 transport to both terms",
+          "expected": [
+            {
+              "term": 1,
+              "kind": "transport",
+              "amount": 100
+            },
+            {
+              "term": 1,
+              "kind": "tuition",
+              "amount": 200
+            },
+            {
+              "term": 2,
+              "kind": "transport",
+              "amount": 400
+            },
+            {
+              "term": 2,
+              "kind": "tuition",
+              "amount": 300
+            }
+          ],
+          "actual": [
+            {
+              "kind": "transport",
+              "term": 1,
+              "amount": 100.0
+            },
+            {
+              "kind": "tuition",
+              "term": 1,
+              "amount": 200.0
+            },
+            {
+              "kind": "transport",
+              "term": 2,
+              "amount": 400.0
+            },
+            {
+              "kind": "tuition",
+              "term": 2,
+              "amount": 300.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "originalRequirement": "توزيع السداد على الفصلين.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "توزيع السداد على الفصلين.",
+      "work": "One collection allocates 200/300 tuition and 100/400 transport to both terms",
+      "actual": [
+        {
+          "rule": "One collection allocates 200/300 tuition and 100/400 transport to both terms",
+          "expected": [
+            {
+              "term": 1,
+              "kind": "transport",
+              "amount": 100
+            },
+            {
+              "term": 1,
+              "kind": "tuition",
+              "amount": 200
+            },
+            {
+              "term": 2,
+              "kind": "transport",
+              "amount": 400
+            },
+            {
+              "term": 2,
+              "kind": "tuition",
+              "amount": 300
+            }
+          ],
+          "actual": [
+            {
+              "kind": "transport",
+              "term": 1,
+              "amount": 100.0
+            },
+            {
+              "kind": "tuition",
+              "term": 1,
+              "amount": 200.0
+            },
+            {
+              "kind": "transport",
+              "term": 2,
+              "amount": 400.0
+            },
+            {
+              "kind": "tuition",
+              "term": 2,
+              "amount": 300.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "originalRequirement": "مراعاة الخصومات.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "مراعاة الخصومات.",
+      "work": "Saved discounted 4,500 tuition remains unchanged; 200 collection leaves 4,300",
+      "actual": [
+        {
+          "rule": "Saved discounted 4,500 tuition remains unchanged; 200 collection leaves 4,300",
+          "expected": {
+            "amount": 4500,
+            "remaining": 4300
+          },
+          "actual": {
+            "amount": 4500.0,
+            "remaining": 4300.0
+          }
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "originalRequirement": "تخصيص السداد على رصيد سابق.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تخصيص السداد على رصيد سابق.",
+      "work": "Closed-year collection retains original obligation and year",
+      "actual": [
+        {
+          "rule": "Closed-year collection retains original obligation and year",
+          "expected": {
+            "obligation_id": "f11c2063-da60-4ea9-bbae-44860fdb44c2",
+            "year_id": "77000000-0000-0000-0000-000000000002",
+            "kind": "previous",
+            "amount": 100
+          },
+          "actual": {
+            "kind": "previous",
+            "amount": 100.0,
+            "year_id": "77000000-0000-0000-0000-000000000002",
+            "obligation_id": "f11c2063-da60-4ea9-bbae-44860fdb44c2"
+          }
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "originalRequirement": "منع تكرار الرصيد السابق.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تكرار الرصيد السابق.",
+      "work": "Repayment of an original historical obligation creates no duplicated debt",
+      "actual": [
+        {
+          "rule": "Repayment of an original historical obligation creates no duplicated debt",
+          "expected": 2,
+          "actual": 2
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "originalRequirement": "تحصيل رصيد سابق لطالب مرقّى.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تحصيل رصيد سابق لطالب مرقّى.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 41,
+      "originalRequirement": "تحصيل رصيد سابق لطالب متخرج.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تحصيل رصيد سابق لطالب متخرج.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 42,
+      "originalRequirement": "تحصيل مستحقات طالب منسحب وفق القواعد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تحصيل مستحقات طالب منسحب وفق القواعد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 43,
+      "originalRequirement": "السداد الجزئي.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "السداد الجزئي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 44,
+      "originalRequirement": "الحوالة الزائدة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "الحوالة الزائدة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 45,
+      "originalRequirement": "إنشاء رصيد دائن بعد الموافقة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إنشاء رصيد دائن بعد الموافقة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 46,
+      "originalRequirement": "منع تكرار الرصيد الدائن.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تكرار الرصيد الدائن.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 47,
+      "originalRequirement": "معالجة المبلغ غير الموزع.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "معالجة المبلغ غير الموزع.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 48,
+      "originalRequirement": "منع تجاوز مبلغ الحوالة.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تجاوز مبلغ الحوالة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 49,
+      "originalRequirement": "منع تجاوز المستحق.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تجاوز المستحق.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 50,
+      "originalRequirement": "منع تخصيص طالب من مدرسة أخرى.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تخصيص طالب من مدرسة أخرى.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 51,
+      "originalRequirement": "الضغط المتكرر على الاعتماد.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "الضغط المتكرر على الاعتماد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 52,
+      "originalRequirement": "إعادة إرسال الطلب بعد انقطاع الاتصال.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إعادة إرسال الطلب بعد انقطاع الاتصال.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 53,
+      "originalRequirement": "استخدام Idempotency Key نفسه.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "استخدام Idempotency Key نفسه.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 54,
+      "originalRequirement": "رفض تغيير البيانات مع مفتاح العملية نفسه.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "رفض تغيير البيانات مع مفتاح العملية نفسه.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 55,
+      "originalRequirement": "اعتماد متزامن من محاسبين.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اعتماد متزامن من محاسبين.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 56,
+      "originalRequirement": "فشل إنشاء أحد السدادات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "فشل إنشاء أحد السدادات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 57,
+      "originalRequirement": "فشل إنشاء أحد التخصيصات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "فشل إنشاء أحد التخصيصات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 58,
+      "originalRequirement": "فشل إصدار أحد السندات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "فشل إصدار أحد السندات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 59,
+      "originalRequirement": "إلغاء المعاملة كاملة عند الفشل.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إلغاء المعاملة كاملة عند الفشل.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 60,
+      "originalRequirement": "عدم إرسال إشعار نجاح عند الفشل.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عدم إرسال إشعار نجاح عند الفشل.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 61,
+      "originalRequirement": "عدة حوالات لطلب واحد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عدة حوالات لطلب واحد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 62,
+      "originalRequirement": "اعتماد جزئي لطلب مركب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اعتماد جزئي لطلب مركب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 63,
+      "originalRequirement": "حوالة واحدة لعدة طلبات بعد حسم التعارض.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "حوالة واحدة لعدة طلبات بعد حسم التعارض.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 64,
+      "originalRequirement": "اختلاف مبلغ الطلب والحركة.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اختلاف مبلغ الطلب والحركة.",
+      "work": "Existing matching cap rejects previous-payment amount mismatch",
+      "actual": [
+        {
+          "rule": "Existing matching cap rejects previous-payment amount mismatch",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "originalRequirement": "حركة مرتبطة بسداد سابق معتمد.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "حركة مرتبطة بسداد سابق معتمد.",
+      "work": "Approved previous payment creates no collection or receipt; Final link uses bank_collection_links without replacing matching decision",
+      "actual": [
+        {
+          "rule": "Approved previous payment creates no collection or receipt",
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "rule": "Final link uses bank_collection_links without replacing matching decision",
+          "expected": 1,
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "originalRequirement": "عدم إصدار سند إضافي لسداد سابق.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عدم إصدار سند إضافي لسداد سابق.",
+      "work": "Approved previous payment creates no collection or receipt; Prior-link replay creates no receipt",
+      "actual": [
+        {
+          "rule": "Approved previous payment creates no collection or receipt",
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "rule": "Prior-link replay creates no receipt",
+          "expected": {
+            "group_id": "9391b9c2-243d-41a3-86a3-32378359a335",
+            "new_amount": 0,
+            "collections": [
+              "fd71b5ae-d8b3-4fac-9c70-42caf7e5637c"
+            ],
+            "unallocated": 0.0,
+            "linked_amount": 100.0
+          },
+          "actual": {
+            "group_id": "9391b9c2-243d-41a3-86a3-32378359a335",
+            "new_amount": 0,
+            "collections": [
+              "fd71b5ae-d8b3-4fac-9c70-42caf7e5637c"
+            ],
+            "unallocated": 0.0,
+            "linked_amount": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "originalRequirement": "عدم تغيير الرصيد عند الربط بسداد سابق.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عدم تغيير الرصيد عند الربط بسداد سابق.",
+      "work": "Previous payment linking leaves live obligation balance unchanged",
+      "actual": [
+        {
+          "rule": "Previous payment linking leaves live obligation balance unchanged",
+          "expected": "{\"net\": 5000.00, \"cash\": 100.00, \"gross\": 5000.00, \"credit\": 0, \"discount\": 0, \"recorded\": 100.00, \"credit_in\": 0, \"remaining\": 4900.00, \"credit_out\": 0}",
+          "actual": "{\"net\": 5000.00, \"cash\": 100.00, \"gross\": 5000.00, \"credit\": 0, \"discount\": 0, \"recorded\": 100.00, \"credit_in\": 0, \"remaining\": 4900.00, \"credit_out\": 0}"
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "originalRequirement": "حركة مرتبطة بسداد سابق بانتظار الاعتماد.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "حركة مرتبطة بسداد سابق بانتظار الاعتماد.",
+      "work": "Pending prior transfer cannot bypass its current review path; Reviewed prior transfer can now link with zero new collection",
+      "actual": [
+        {
+          "rule": "Pending prior transfer cannot bypass its current review path",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Reviewed prior transfer can now link with zero new collection",
+          "expected": 0,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "originalRequirement": "اعتماد السداد السابق من مساره الحالي.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اعتماد السداد السابق من مساره الحالي.",
+      "work": "Current transfer approval reuses existing collection and receipt; Reviewed prior transfer can now link with zero new collection",
+      "actual": [
+        {
+          "rule": "Current transfer approval reuses existing collection and receipt",
+          "expected": {
+            "links": 7,
+            "groups": 5,
+            "receipts": 8,
+            "allocations": 8,
+            "collections": 8,
+            "notifications": 12
+          },
+          "actual": {
+            "links": 7,
+            "groups": 5,
+            "receipts": 8,
+            "allocations": 8,
+            "collections": 8,
+            "notifications": 12
+          }
+        },
+        {
+          "rule": "Reviewed prior transfer can now link with zero new collection",
+          "expected": 0,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "originalRequirement": "عدة سدادات سابقة لحوالة واحدة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عدة سدادات سابقة لحوالة واحدة.",
+      "work": "Two independently reviewed prior payments link to one transfer",
+      "actual": [
+        {
+          "rule": "Two independently reviewed prior payments link to one transfer",
+          "expected": [
+            100,
+            2,
+            0
+          ],
+          "actual": [
+            100.0,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "number": 71,
+      "originalRequirement": "رفض تجميع سدادات غير مرتبطة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "رفض تجميع سدادات غير مرتبطة.",
+      "work": "Unsafe prior payment never creates financial records",
+      "actual": [
+        {
+          "rule": "Unsafe prior payment never creates financial records",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "originalRequirement": "التعامل مع سداد سابق ملغى.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "التعامل مع سداد سابق ملغى.",
+      "work": "Unsafe prior payment never creates financial records",
+      "actual": [
+        {
+          "rule": "Unsafe prior payment never creates financial records",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 73,
+      "originalRequirement": "منع ربط السداد نفسه بحركتين متعارضتين.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع ربط السداد نفسه بحركتين متعارضتين.",
+      "work": "Existing matching trigger prevents a conflicting second link",
+      "actual": [
+        {
+          "rule": "Existing matching trigger prevents a conflicting second link",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 74,
+      "originalRequirement": "سلامة دورة السداد اليدوي بالحوالة.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "سلامة دورة السداد اليدوي بالحوالة.",
+      "work": "Current transfer approval reuses existing collection and receipt",
+      "actual": [
+        {
+          "rule": "Current transfer approval reuses existing collection and receipt",
+          "expected": {
+            "links": 7,
+            "groups": 5,
+            "receipts": 8,
+            "allocations": 8,
+            "collections": 8,
+            "notifications": 12
+          },
+          "actual": {
+            "links": 7,
+            "groups": 5,
+            "receipts": 8,
+            "allocations": 8,
+            "collections": 8,
+            "notifications": 12
+          }
+        }
+      ]
+    },
+    {
+      "number": 75,
+      "originalRequirement": "سلامة دورة السداد النقدي والأنواع الأخرى.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "سلامة دورة السداد النقدي والأنواع الأخرى.",
+      "work": "Unsafe prior payment never creates financial records",
+      "actual": [
+        {
+          "rule": "Unsafe prior payment never creates financial records",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 76,
+      "originalRequirement": "صحة بيانات سند القبض البنكي.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "صحة بيانات سند القبض البنكي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 77,
+      "originalRequirement": "صحة المرجع البنكي.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "صحة المرجع البنكي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 78,
+      "originalRequirement": "إنشاء الملخص الموحد.",
+      "status": "VERIFIED",
+      "evidence": "observability-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "إنشاء الملخص الموحد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 79,
+      "originalRequirement": "عدم احتساب الملخص كسند إضافي.",
+      "status": "VERIFIED",
+      "evidence": "reference-approval.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "عدم احتساب الملخص كسند إضافي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 80,
+      "originalRequirement": "تنزيل سند القبض PDF.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تنزيل سند القبض PDF.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 81,
+      "originalRequirement": "طباعة سند القبض.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "طباعة سند القبض.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 82,
+      "originalRequirement": "تنزيل الملخص الموحد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تنزيل الملخص الموحد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 83,
+      "originalRequirement": "تحديث المسدد لدى ولي الأمر.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تحديث المسدد لدى ولي الأمر.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 84,
+      "originalRequirement": "تحديث المتبقي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تحديث المتبقي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 85,
+      "originalRequirement": "تحديث نسبة السداد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تحديث نسبة السداد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 86,
+      "originalRequirement": "تحديث الرصيد السابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تحديث الرصيد السابق.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 87,
+      "originalRequirement": "تحديث الرصيد الدائن.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تحديث الرصيد الدائن.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 88,
+      "originalRequirement": "تحديث كشف الحساب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "تحديث كشف الحساب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 89,
+      "originalRequirement": "ظهور حالة الاعتماد الجزئي.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "ظهور حالة الاعتماد الجزئي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 90,
+      "originalRequirement": "منع الوصول إلى سندات أسرة أخرى.",
+      "status": "VERIFIED",
+      "evidence": "observability-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "منع الوصول إلى سندات أسرة أخرى.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 91,
+      "originalRequirement": "عكس حركة قبل الاعتماد.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عكس حركة قبل الاعتماد.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 92,
+      "originalRequirement": "عكس حركة بعد الاعتماد.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عكس حركة بعد الاعتماد.",
+      "work": "Explicit authorised full reversal succeeds",
+      "actual": [
+        {
+          "rule": "Explicit authorised full reversal succeeds",
+          "expected": "reversed",
+          "actual": "reversed"
+        }
+      ]
+    },
+    {
+      "number": 93,
+      "originalRequirement": "منع العكس المالي التلقائي.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع العكس المالي التلقائي.",
+      "work": "No automatic financial reversal without bank evidence; Receiving reversal evidence leaves the internal collection unchanged",
+      "actual": [
+        {
+          "rule": "No automatic financial reversal without bank evidence",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Receiving reversal evidence leaves the internal collection unchanged",
+          "expected": "pending_accounting",
+          "actual": "pending_accounting"
+        }
+      ]
+    },
+    {
+      "number": 94,
+      "originalRequirement": "اعتماد المعالجة المالية للعكس.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اعتماد المعالجة المالية للعكس.",
+      "work": "Explicit authorised full reversal succeeds",
+      "actual": [
+        {
+          "rule": "Explicit authorised full reversal succeeds",
+          "expected": "reversed",
+          "actual": "reversed"
+        }
+      ]
+    },
+    {
+      "number": 95,
+      "originalRequirement": "صحة إعادة المستحقات.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "صحة إعادة المستحقات.",
+      "work": "Current ledger restores exactly 100 SAR remaining",
+      "actual": [
+        {
+          "rule": "Current ledger restores exactly 100 SAR remaining",
+          "expected": 5000,
+          "actual": 5000.0
+        }
+      ]
+    },
+    {
+      "number": 96,
+      "originalRequirement": "الحفاظ على السند الأصلي وتاريخه.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "الحفاظ على السند الأصلي وتاريخه.",
+      "work": "Original receipt content and issue date preserved",
+      "actual": [
+        {
+          "rule": "Original receipt content and issue date preserved",
+          "expected": "{\"id\": \"9130e678-c821-4d89-a458-0cfe70e29e72\", \"number\": \"RC-000019\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-e8362a5e-9bff-4195-8269-084175350dd6\", \"year\": \"2026-2027\", \"actor\": \"—\", \"after\": {\"net\": \"5000.00\", \"gross\": \"5000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"100.00\", \"remaining\": \"4900.00\", \"collection_percent\": \"2.00\"}, \"notes\": \"\", \"payer\": \"—\", \"amount\": \"100.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-09T12:17:59.182247+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"100.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-09T12:17:59.182247+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"6f1b0c87-9857-4193-8836-50015cf39d09\", \"collection_id\": \"1aca45fd-f95a-4128-8140-7c6f98f76b23\"}",
+          "actual": "{\"id\": \"9130e678-c821-4d89-a458-0cfe70e29e72\", \"number\": \"RC-000019\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-e8362a5e-9bff-4195-8269-084175350dd6\", \"year\": \"2026-2027\", \"actor\": \"—\", \"after\": {\"net\": \"5000.00\", \"gross\": \"5000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"100.00\", \"remaining\": \"4900.00\", \"collection_percent\": \"2.00\"}, \"notes\": \"\", \"payer\": \"—\", \"amount\": \"100.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-09T12:17:59.182247+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"100.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-09T12:17:59.182247+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"6f1b0c87-9857-4193-8836-50015cf39d09\", \"collection_id\": \"1aca45fd-f95a-4128-8140-7c6f98f76b23\"}"
+        }
+      ]
+    },
+    {
+      "number": 97,
+      "originalRequirement": "العكس الجزئي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "العكس الجزئي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 98,
+      "originalRequirement": "منع تجاوز المبلغ القابل للعكس.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تجاوز المبلغ القابل للعكس.",
+      "work": "A 40-SAR partial return cannot silently reverse a 100-SAR collection; 101-SAR reversal evidence cannot reverse an original 100-SAR movement",
+      "actual": [
+        {
+          "rule": "A 40-SAR partial return cannot silently reverse a 100-SAR collection",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "101-SAR reversal evidence cannot reverse an original 100-SAR movement",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 99,
+      "originalRequirement": "منع تكرار معالجة العكس.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تكرار معالجة العكس.",
+      "work": "Reverse replay returns exact result",
+      "actual": [
+        {
+          "rule": "Reverse replay returns exact result",
+          "expected": {
+            "status": "reversed",
+            "group_id": "f9ab3a73-10a9-4002-b0b9-97c183e5c91b"
+          },
+          "actual": {
+            "status": "reversed",
+            "group_id": "f9ab3a73-10a9-4002-b0b9-97c183e5c91b"
+          }
+        }
+      ]
+    },
+    {
+      "number": 100,
+      "originalRequirement": "معالجة حوالة نتج عنها رصيد دائن.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "معالجة حوالة نتج عنها رصيد دائن.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 101,
+      "originalRequirement": "اكتشاف استخدام الرصيد الدائن قبل العكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اكتشاف استخدام الرصيد الدائن قبل العكس.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 102,
+      "originalRequirement": "عكس حركة مرتبطة بسداد سابق.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عكس حركة مرتبطة بسداد سابق.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 103,
+      "originalRequirement": "تحديث حالة الطلب بعد العكس.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تحديث حالة الطلب بعد العكس.",
+      "work": "Claim reflects financial reversal",
+      "actual": [
+        {
+          "rule": "Claim reflects financial reversal",
+          "expected": "reversed",
+          "actual": "reversed"
+        }
+      ]
+    },
+    {
+      "number": 104,
+      "originalRequirement": "صحة مؤشرات التحصيل بعد العكس.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "صحة مؤشرات التحصيل بعد العكس.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 105,
+      "originalRequirement": "سلامة سجل التدقيق.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "سلامة سجل التدقيق.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 106,
+      "originalRequirement": "إنشاء تسوية يومية.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إنشاء تسوية يومية.",
+      "work": "Complete reconciled daily statement actually approves",
+      "actual": [
+        {
+          "rule": "Complete reconciled daily statement actually approves",
+          "expected": "approved",
+          "actual": "approved"
+        }
+      ]
+    },
+    {
+      "number": 107,
+      "originalRequirement": "إنشاء تسوية لفترة محددة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إنشاء تسوية لفترة محددة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 108,
+      "originalRequirement": "التسوية حسب الحساب البنكي.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "التسوية حسب الحساب البنكي.",
+      "work": "Trusted MOCK contract provides exact opening/closing and account",
+      "actual": [
+        {
+          "rule": "Trusted MOCK contract provides exact opening/closing and account",
+          "expected": [
+            true,
+            500,
+            600,
+            "78000000-0000-0000-0000-000000000001"
+          ],
+          "actual": [
+            true,
+            500.0,
+            600.0,
+            "78000000-0000-0000-0000-000000000001"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 109,
+      "originalRequirement": "صحة الرصيد الافتتاحي والختامي.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "صحة الرصيد الافتتاحي والختامي.",
+      "work": "Trusted MOCK contract provides exact opening/closing and account",
+      "actual": [
+        {
+          "rule": "Trusted MOCK contract provides exact opening/closing and account",
+          "expected": [
+            true,
+            500,
+            600,
+            "78000000-0000-0000-0000-000000000001"
+          ],
+          "actual": [
+            true,
+            500.0,
+            600.0,
+            "78000000-0000-0000-0000-000000000001"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "originalRequirement": "عدم اختلاق رصيد غير متوفر.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "عدم اختلاق رصيد غير متوفر.",
+      "work": "No source never invents opening or closing balance",
+      "actual": [
+        {
+          "rule": "No source never invents opening or closing balance",
+          "expected": [
+            false,
+            null,
+            null
+          ],
+          "actual": [
+            false,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "number": 111,
+      "originalRequirement": "اكتشاف كشف حساب غير مكتمل.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اكتشاف كشف حساب غير مكتمل.",
+      "work": "No source never invents opening or closing balance; Incomplete statement cannot approve",
+      "actual": [
+        {
+          "rule": "No source never invents opening or closing balance",
+          "expected": [
+            false,
+            null,
+            null
+          ],
+          "actual": [
+            false,
+            null,
+            null
+          ]
+        },
+        {
+          "rule": "Incomplete statement cannot approve",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 112,
+      "originalRequirement": "اكتشاف حركة دون سداد.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اكتشاف حركة دون سداد.",
+      "work": "Late unmatched movement invalidates coverage",
+      "actual": [
+        {
+          "rule": "Late unmatched movement invalidates coverage",
+          "expected": [
+            false,
+            "late_or_missing_movements",
+            1
+          ],
+          "actual": [
+            false,
+            "late_or_missing_movements",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "number": 113,
+      "originalRequirement": "اكتشاف سداد دون حركة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اكتشاف سداد دون حركة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 114,
+      "originalRequirement": "اكتشاف فرق مبلغ.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اكتشاف فرق مبلغ.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 115,
+      "originalRequirement": "اكتشاف سداد مكرر محتمل.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اكتشاف سداد مكرر محتمل.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 116,
+      "originalRequirement": "اكتشاف حركة معكوسة غير معالجة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اكتشاف حركة معكوسة غير معالجة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 117,
+      "originalRequirement": "تصنيف الرسوم البنكية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تصنيف الرسوم البنكية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 118,
+      "originalRequirement": "تصنيف الحركات غير المتعلقة بالطلاب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "تصنيف الحركات غير المتعلقة بالطلاب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 119,
+      "originalRequirement": "منع تكرار التحصيل في التسوية.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تكرار التحصيل في التسوية.",
+      "work": "Settlement observes posted collections without recollecting; Settlement approval never creates additional collection",
+      "actual": [
+        {
+          "rule": "Settlement observes posted collections without recollecting",
+          "expected": [
+            100,
+            0
+          ],
+          "actual": [
+            100.0,
+            0
+          ]
+        },
+        {
+          "rule": "Settlement approval never creates additional collection",
+          "expected": {
+            "links": 16,
+            "groups": 13,
+            "receipts": 20,
+            "allocations": 23,
+            "collections": 20,
+            "notifications": 32
+          },
+          "actual": {
+            "links": 16,
+            "groups": 13,
+            "receipts": 20,
+            "allocations": 23,
+            "collections": 20,
+            "notifications": 32
+          }
+        }
+      ]
+    },
+    {
+      "number": 120,
+      "originalRequirement": "منع اعتماد تسوية بفروقات غير محسومة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "PARTIAL",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع اعتماد تسوية بفروقات غير محسومة.",
+      "work": "Reopened settlement with unresolved differences cannot approve; Complete coverage alone does not resolve an unmatched 100-SAR movement; A trusted complete statement with unresolved differences cannot approve",
+      "actual": [
+        {
+          "rule": "Reopened settlement with unresolved differences cannot approve",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Complete coverage alone does not resolve an unmatched 100-SAR movement",
+          "expected": [
+            true,
+            1,
+            false
+          ],
+          "actual": [
+            true,
+            1,
+            false
+          ]
+        },
+        {
+          "rule": "A trusted complete statement with unresolved differences cannot approve",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 121,
+      "originalRequirement": "اعتماد تسوية صحيحة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "اعتماد تسوية صحيحة.",
+      "work": "Complete reconciled daily statement actually approves",
+      "actual": [
+        {
+          "rule": "Complete reconciled daily statement actually approves",
+          "expected": "approved",
+          "actual": "approved"
+        }
+      ]
+    },
+    {
+      "number": 122,
+      "originalRequirement": "حفظ نسخة التسوية المعتمدة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "حفظ نسخة التسوية المعتمدة.",
+      "work": "Previous approved snapshot remains byte-identical",
+      "actual": [
+        {
+          "rule": "Previous approved snapshot remains byte-identical",
+          "expected": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}",
+          "actual": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}"
+        }
+      ]
+    },
+    {
+      "number": 123,
+      "originalRequirement": "إعادة فتح التسوية بصلاحية مستقلة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "إعادة فتح التسوية بصلاحية مستقلة.",
+      "work": "Guardian cannot reopen an approved settlement; Revoking only settlement_reopen preserves read/approve but refuses reopen; Authorised explicit reopen succeeds",
+      "actual": [
+        {
+          "rule": "Guardian cannot reopen an approved settlement",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Revoking only settlement_reopen preserves read/approve but refuses reopen",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Authorised explicit reopen succeeds",
+          "expected": "open",
+          "actual": "open"
+        }
+      ]
+    },
+    {
+      "number": 124,
+      "originalRequirement": "معالجة حركة متأخرة بعد اعتماد التسوية.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "معالجة حركة متأخرة بعد اعتماد التسوية.",
+      "work": "Late unmatched movement invalidates coverage; Authorised explicit reopen succeeds",
+      "actual": [
+        {
+          "rule": "Late unmatched movement invalidates coverage",
+          "expected": [
+            false,
+            "late_or_missing_movements",
+            1
+          ],
+          "actual": [
+            false,
+            "late_or_missing_movements",
+            1
+          ]
+        },
+        {
+          "rule": "Authorised explicit reopen succeeds",
+          "expected": "open",
+          "actual": "open"
+        }
+      ]
+    },
+    {
+      "number": 125,
+      "originalRequirement": "الحفاظ على إصدارات التسوية السابقة.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "PARTIAL",
+      "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-completion-e2e.py",
+      "expected": "الحفاظ على إصدارات التسوية السابقة.",
+      "work": "Previous approved snapshot remains byte-identical",
+      "actual": [
+        {
+          "rule": "Previous approved snapshot remains byte-identical",
+          "expected": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}",
+          "actual": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}"
+        }
+      ]
+    },
+    {
+      "number": 126,
+      "originalRequirement": "صلاحيات المحاسب.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "صلاحيات المحاسب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 127,
+      "originalRequirement": "صلاحيات مدير المدرسة.",
+      "status": "VERIFIED",
+      "evidence": "preflight.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "صلاحيات مدير المدرسة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 128,
+      "originalRequirement": "صلاحيات مدير النظام.",
+      "status": "VERIFIED",
+      "evidence": "preflight.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "صلاحيات مدير النظام.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 129,
+      "originalRequirement": "الفصل بين صلاحية المطابقة والاعتماد المالي.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "الفصل بين صلاحية المطابقة والاعتماد المالي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 130,
+      "originalRequirement": "صلاحية اعتماد العكس.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "صلاحية اعتماد العكس.",
+      "work": "Financial reverse needs independent permission",
+      "actual": [
+        {
+          "rule": "Financial reverse needs independent permission",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 131,
+      "originalRequirement": "صلاحية اعتماد التسوية.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "صلاحية اعتماد التسوية.",
+      "work": "Application cannot self-certify statement balances; Guardian cannot approve a valid complete settlement",
+      "actual": [
+        {
+          "rule": "Application cannot self-certify statement balances",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Guardian cannot approve a valid complete settlement",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 132,
+      "originalRequirement": "منع الوصول بين المدارس.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع الوصول بين المدارس.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 133,
+      "originalRequirement": "منع الوصول بين المجموعات.",
+      "status": "VERIFIED",
+      "evidence": "financial-scenarios.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع الوصول بين المجموعات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 134,
+      "originalRequirement": "استبعاد المجموعات المؤرشفة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "استبعاد المجموعات المؤرشفة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 135,
+      "originalRequirement": "منع تجاوز الصلاحيات عبر RPC.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تجاوز الصلاحيات عبر RPC.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 136,
+      "originalRequirement": "منع الكتابة المالية المباشرة.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع الكتابة المالية المباشرة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 137,
+      "originalRequirement": "حماية سجل التدقيق.",
+      "status": "VERIFIED",
+      "evidence": "completion-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "حماية سجل التدقيق.",
+      "work": "Owner cannot modify sealed reconciliation versions",
+      "actual": [
+        {
+          "rule": "Owner cannot modify sealed reconciliation versions",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "number": 138,
+      "originalRequirement": "صحة مؤشرات الإدارة المركزية.",
+      "status": "PARTIAL",
+      "evidence": "Operation list/detail DB verified; central UI metrics not verified.",
+      "previousStatus": "PARTIAL",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "صحة مؤشرات الإدارة المركزية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 139,
+      "originalRequirement": "صحة التقارير المالية البنكية.",
+      "status": "PARTIAL",
+      "evidence": "Operation/settlement DB results verified; exported reports not verified.",
+      "previousStatus": "PARTIAL",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "صحة التقارير المالية البنكية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 140,
+      "originalRequirement": "فحص محتوى Excel فعليًا.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "فحص محتوى Excel فعليًا.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 141,
+      "originalRequirement": "حماية Excel من الصيغ الضارة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "حماية Excel من الصيغ الضارة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 142,
+      "originalRequirement": "منع تكرار الإشعارات.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع تكرار الإشعارات.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 143,
+      "originalRequirement": "منع الإشعارات الخارجية.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع الإشعارات الخارجية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 144,
+      "originalRequirement": "منع الاتصال بـ Wafeq.",
+      "status": "VERIFIED",
+      "evidence": "isolation.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع الاتصال بـ Wafeq.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 145,
+      "originalRequirement": "منع الاتصال بالبنوك.",
+      "status": "VERIFIED",
+      "evidence": "isolation.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "expected": "منع الاتصال بالبنوك.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 146,
+      "originalRequirement": "صحة البصمات المالية قبل الاختبار.",
+      "status": "VERIFIED",
+      "evidence": "original-integrity.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "صحة البصمات المالية قبل الاختبار.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 147,
+      "originalRequirement": "مطابقة التغييرات المالية المتوقعة لكل سيناريو.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "scripts/bank-phase7-scenarios.py",
+      "test": "Remaining financial/regression acceptance still required",
+      "expected": "مطابقة التغييرات المالية المتوقعة لكل سيناريو.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 148,
+      "originalRequirement": "عدم تغيير السجلات المالية الأصلية.",
+      "status": "VERIFIED",
+      "evidence": "reference-checks.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "عدم تغيير السجلات المالية الأصلية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 149,
+      "originalRequirement": "سلامة المؤشرات المالية الحالية.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "سلامة المؤشرات المالية الحالية.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 150,
+      "originalRequirement": "سلامة تقارير حسابات الطلاب.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "سلامة تقارير حسابات الطلاب.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 151,
+      "originalRequirement": "سلامة كشف حساب الأسرة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "سلامة كشف حساب الأسرة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 152,
+      "originalRequirement": "سلامة الأرصدة السابقة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "scripts/bank-phase7-scenarios.py",
+      "test": "Remaining financial/regression acceptance still required",
+      "expected": "سلامة الأرصدة السابقة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 153,
+      "originalRequirement": "سلامة الأعوام الدراسية المغلقة.",
+      "status": "PARTIAL",
+      "evidence": "completion-checks.json",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "scripts/bank-phase7-scenarios.py",
+      "test": "Remaining financial/regression acceptance still required",
+      "expected": "سلامة الأعوام الدراسية المغلقة.",
+      "work": "Closed-year original fee snapshot remains byte-identical after repayment",
+      "actual": [
+        {
+          "rule": "Closed-year original fee snapshot remains byte-identical after repayment",
+          "expected": "{\"id\": \"f11c2063-da60-4ea9-bbae-44860fdb44c2\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-09T12:17:58.764789+00:00\", \"student_id\": \"7cb3b3e1-61f4-40a3-acb1-7f53b5476372\", \"updated_at\": \"2026-12-09T12:17:58.764789+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+          "actual": "{\"id\": \"f11c2063-da60-4ea9-bbae-44860fdb44c2\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-09T12:17:58.764789+00:00\", \"student_id\": \"7cb3b3e1-61f4-40a3-acb1-7f53b5476372\", \"updated_at\": \"2026-12-09T12:17:58.764789+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+        }
+      ]
+    },
+    {
+      "number": 154,
+      "originalRequirement": "اختبار الكمبيوتر.",
+      "status": "PARTIAL",
+      "evidence": "Live app loads and modules compile; signed-in financial browser flow unverified.",
+      "previousStatus": "PARTIAL",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "اختبار الكمبيوتر.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 155,
+      "originalRequirement": "اختبار الجوال.",
+      "status": "PARTIAL",
+      "evidence": "New views built with existing mobile controls; mobile financial flow unverified.",
+      "previousStatus": "PARTIAL",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "Authenticated isolated browser/document journey still required",
+      "expected": "اختبار الجوال.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 156,
+      "originalRequirement": "اختبار الأداء تحت الضغط.",
+      "status": "PARTIAL",
+      "evidence": "100/500 comparisons completed and original 1,000 run measured; optimized 1,000 cancelled, no accepted speed gain.",
+      "previousStatus": "PARTIAL",
+      "implementation": "scripts/bank-phase7-performance.py",
+      "test": "New faster candidate and identical-output comparison still required",
+      "expected": "اختبار الأداء تحت الضغط.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 157,
+      "originalRequirement": "اختبار اعتماد عدة عمليات اصطناعية متزامنة.",
+      "status": "UNVERIFIED",
+      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "previousStatus": "UNVERIFIED",
+      "implementation": "scripts/bank-phase7-scenarios.py",
+      "test": "Remaining financial/regression acceptance still required",
+      "expected": "اختبار اعتماد عدة عمليات اصطناعية متزامنة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 158,
+      "originalRequirement": "إعادة تشغيل اختبارات المراحل السابقة.",
+      "status": "PARTIAL",
+      "evidence": "56 existing banking units rerun; all 100 phase-six acceptance rows not rerun.",
+      "previousStatus": "PARTIAL",
+      "implementation": "scripts/bank-phase7-scenarios.py",
+      "test": "Remaining financial/regression acceptance still required",
+      "expected": "إعادة تشغيل اختبارات المراحل السابقة.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 159,
+      "originalRequirement": "تنظيف بيانات الاختبار والحفاظ على التدقيق.",
+      "status": "VERIFIED",
+      "evidence": "cleanup.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "تنظيف بيانات الاختبار والحفاظ على التدقيق.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    },
+    {
+      "number": 160,
+      "originalRequirement": "إثبات عدم النشر أو استخدام حسابات فعلية أو الاتصال الخارجي.",
+      "status": "VERIFIED",
+      "evidence": "isolation.json + cleanup.json",
+      "previousStatus": "VERIFIED",
+      "implementation": "scripts/bank-phase7-run-local.py",
+      "test": "scripts/bank-phase7-preflight.py",
+      "expected": "إثبات عدم النشر أو استخدام حسابات فعلية أو الاتصال الخارجي.",
+      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
+      "actual": []
+    }
+  ]
+}

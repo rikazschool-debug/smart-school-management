@@ -2,6 +2,8 @@
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
+2026-12-09 (phase-seven final-completion continuation, LOCAL ONLY): private MOCK coverage has no public/anon/authenticated/service_role read or execution grant; only the isolated fixture operator can register independent source balances. Session-bound settlement approval/reopen require separate live bank_reconciliation grants; revoking only settlement_reopen refuses reopening while other rights remain. Full reversal retains financial_reverse and the existing sf_reverse setup check; no broader accountant grant was invented. Previous-payment linking requires a bank method, reviewed independent matching evidence, exact previous matched amount, approved current review and an existing receipt. No connected database grant, migration, bank/Wafeq call or production activation occurred.
+
 2026-12-09 (phase-seven navigation): central banking is an equal main integrations tab using the same existing /app/banking owner guard and a visible card shortcut. School reconciliation remains unchanged; no financial approval grant, role default, RPC or table privilege has changed.
 
 2026-12-09 (phase-seven safety preflight): bank_match_action checks the current school/action authority before returning an idempotent result; unauthorized principal and guardian replay refusals plus authorized replay passed (closure 23/23). bank_match_manual also retains explicit current authority before replay. No financial approval authority or table grant was added; financial activation stays disabled pending full recovery evidence.

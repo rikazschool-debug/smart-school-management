@@ -1,0 +1,29 @@
+PASS [65, 66] Approved previous payment creates no collection or receipt
+PASS [67] Previous payment linking leaves live obligation balance unchanged
+PASS [8, 65] Final link uses bank_collection_links without replacing matching decision
+PASS [66] Prior-link replay creates no receipt
+Traceback (most recent call last):
+  File "/dev-server/scripts/bank-phase7-completion-e2e.py", line 185, in <module>
+    main()
+    ~~~~^^
+  File "/dev-server/scripts/bank-phase7-completion-e2e.py", line 178, in main
+    prior_payments()
+    ~~~~~~~~~~~~~~^^
+  File "/dev-server/scripts/bank-phase7-completion-e2e.py", line 82, in prior_payments
+    tx2, m2 = previous_match([p], 100)
+              ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/dev-server/scripts/bank-phase7-completion-e2e.py", line 59, in previous_match
+    f.run(f"SET request.jwt.claim.sub='{f.OWNER}'; SET rikaz.bank_action='match_manual'; "
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          f"INSERT INTO bank_transaction_matches(id,transaction_id,collection_id,kind,confidence,evidence,status,matched_amount,classification,reviewed_by,decided_at) "
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          f"VALUES('{match}','{tx}','{collection}','previous',100,'{ev}','confirmed',{amount_c},'strong','{f.OWNER}',now());")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev-server/scripts/bank-phase7-finance-e2e.py", line 37, in run
+    raise RuntimeError(p.stderr[:800] + '\n' + p.stderr[-1600:])
+RuntimeError: ERROR:  bank: payment already linked to another transaction
+CONTEXT:  PL/pgSQL function _bank_match_cap_trg() line 16 at RAISE
+
+ERROR:  bank: payment already linked to another transaction
+CONTEXT:  PL/pgSQL function _bank_match_cap_trg() line 16 at RAISE
+

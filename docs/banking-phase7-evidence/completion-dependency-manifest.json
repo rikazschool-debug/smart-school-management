@@ -1,0 +1,4933 @@
+[
+  {
+    "signature": "private._sf_cls(uuid)",
+    "source": "supabase/migrations/20261124163719_d97d2cbd-c46a-44b9-b7de-7fce7a60033d.sql",
+    "dependencies": [
+      "private._sf_cls"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ab5054016430081804d7954c4fb66842f8b6f334a43986707ae699fb734ef3f5",
+    "dependencySignatures": [
+      "private._sf_cls(uuid)"
+    ]
+  },
+  {
+    "signature": "private._sf_transfer_file_ok(uuid)",
+    "source": "supabase/migrations/20261124151934_4af05fff-0bc5-4dbf-b078-f87c5a566265.sql",
+    "dependencies": [
+      "private._sf_transfer_file_ok",
+      "public._sf_ok"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "13ae5ed451c349a15505236e327907345a3494a9ab3c16b45d1942f74e250e97",
+    "dependencySignatures": [
+      "private._sf_transfer_file_ok(uuid)",
+      "public._sf_ok(uuid,text)"
+    ]
+  },
+  {
+    "signature": "private.edu_perm_base(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261115161433_c26b2eea-58d1-48fc-adaf-419758e75352.sql",
+    "dependencies": [
+      "private.edu_perm_base",
+      "public._perm_base_pre334",
+      "public._perm_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ea185103b50dc4362ab2bc4f5cf2f64629de636910ecaafa0cd9188bae2e4339",
+    "dependencySignatures": [
+      "private.edu_perm_base(uuid,uuid,text,text)",
+      "public._perm_base_pre334(uuid,uuid,text,text)",
+      "public._perm_owner(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_account_secure_trg()",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_account_secure_trg",
+      "public._bank_enc",
+      "public._bank_hmac",
+      "public._bank_mask",
+      "public._bank_norm"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "562f70d7adb8f616f506be34c00aed54a9289ecdf1f6f0c762731807fe348b45",
+    "dependencySignatures": [
+      "public._bank_account_secure_trg()",
+      "public._bank_enc(text,int)",
+      "public._bank_hmac(text)",
+      "public._bank_mask(text)",
+      "public._bank_norm(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_alloc_trg()",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_alloc_trg",
+      "public.school_org"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f0be6948461784d089ec501134ebb38ac17bdaad5eb3c38ca6d93fd11a606041",
+    "dependencySignatures": [
+      "public._bank_alloc_trg()",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_audit_clean(jsonb)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_audit_clean",
+      "public._bank_mask"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "354e99a62263447977f4cb9892c82cfc2796731aa89fbe8b126130a63e72b41d",
+    "dependencySignatures": [
+      "public._bank_audit_clean(jsonb)",
+      "public._bank_mask(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_audit_trg()",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_audit_clean",
+      "public._bank_audit_trg"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "315796eef2f3d455bb5d1d1c704aa7c0e86787ea8d4383d2a1708053ae01e782",
+    "dependencySignatures": [
+      "public._bank_audit_clean(jsonb)",
+      "public._bank_audit_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_can_edit_bank(uuid,uuid)",
+    "source": "supabase/migrations/20261209055252_b1a52b66-5363-4401-927a-c69881cb96e1.sql",
+    "dependencies": [
+      "public._bank_can_edit_bank",
+      "public.is_platform_admin"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "fe527794bf3a38769fb0f817cb2810e97788bae239c57ea3d4b9ec28c19fe5f0",
+    "dependencySignatures": [
+      "public._bank_can_edit_bank(uuid,uuid)",
+      "public.is_platform_admin()"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_append_only()",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_claim_append_only"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "bd614973b6144c026b6d5e32cf03ff5ad536e68100fac00c78b6803f06445c69",
+    "dependencySignatures": [
+      "public._bank_claim_append_only()"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_available(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_claim_available"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "7031c5a258ef03d5a01d27bbae1cff7d5dcf6bddd689793adc73890764d156e5",
+    "dependencySignatures": [
+      "public._bank_claim_available(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_guard(uuid,text)",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_claim_guard",
+      "public._bank_claim_ok"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f6456ee5a48c5e6e794ffd68f7c29c44a85acbb5b83fc0a8f4d2b638cda70c9c",
+    "dependencySignatures": [
+      "public._bank_claim_guard(uuid,text)",
+      "public._bank_claim_ok(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_notify_staff(uuid,text)",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_claim_notify_staff",
+      "public._notify",
+      "public._perm_allows_user",
+      "public._perm_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9edea019efa1ff4a6fe8b7372fcf7337092ac655f0494f73e77a410f395bb92f",
+    "dependencySignatures": [
+      "public._bank_claim_notify_staff(uuid,text)",
+      "public._notify(uuid,uuid,text,text,text,text,text)",
+      "public._perm_allows_user(uuid,uuid,text,text)",
+      "public._perm_owner(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_ok(uuid,text)",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_claim_ok",
+      "public.is_org_owner",
+      "public.perm_allows",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "595e3874d871010d34a2ca15b1ab0e2e21c0e9bfaa7e84bfead05a4a8b2dadf4",
+    "dependencySignatures": [
+      "public._bank_claim_ok(uuid,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_allows(uuid,text,text)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_phase05_guard()",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_claim_phase05_guard"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e3b7316498a8a7430cc844a38302be2e10d01238b6f83763e942dc6e298f6527",
+    "dependencySignatures": [
+      "public._bank_claim_phase05_guard()"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_rate_guard(uuid)",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_claim_rate_guard"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b09ef90a84f052799b6802740f43c70bc36b2603ac7c6b0e4d6d0c27238cd8ad",
+    "dependencySignatures": [
+      "public._bank_claim_rate_guard(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_scope_trg()",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_claim_scope_trg",
+      "public.school_org"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "85297a4532a1b51f56b0392d7f7fd507ad4e41d914b62cb9c65208aed5f149c3",
+    "dependencySignatures": [
+      "public._bank_claim_scope_trg()",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_student_trg()",
+    "source": "supabase/migrations/20261209073355_870b09e9-b002-4052-bb1e-3502a92358b2.sql",
+    "dependencies": [
+      "public._bank_claim_student_trg"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d7e1a06dff3eb0629fc62eaa031cf3ad8c9c6754972bde88dc5982900af543a8",
+    "dependencySignatures": [
+      "public._bank_claim_student_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_claim_validate(jsonb)",
+    "source": "supabase/migrations/20261209071858_2034f3a9-2cf7-4512-98c2-23cfbbfc25c9.sql",
+    "dependencies": [
+      "public._bank_claim_validate",
+      "public._bank_enc",
+      "public._bank_family_account_ok",
+      "public._bank_family_child_ok",
+      "public._bank_hmac",
+      "public.school_today"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "61f76109e2e6e69089d2e2158d02f78985ad0a9d2798ae535e50704736f48ae5",
+    "dependencySignatures": [
+      "public._bank_claim_validate(jsonb)",
+      "public._bank_enc(text,int)",
+      "public._bank_family_account_ok(uuid)",
+      "public._bank_family_child_ok(uuid,uuid)",
+      "public._bank_hmac(text)",
+      "public.school_today()"
+    ]
+  },
+  {
+    "signature": "public._bank_connection_lock_trg()",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_connection_lock_trg"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "29de5e9d28b6fe4edbe24fcb0635943ad025abcb0f79aee2a34f5a998eadebcc",
+    "dependencySignatures": [
+      "public._bank_connection_lock_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_dec(bytea,int)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_dec",
+      "public._bank_secret"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "25b92fbfb4192badb62c46802e9a9f7050aabfa9a08cc412e4a37aef22432fdd",
+    "dependencySignatures": [
+      "public._bank_dec(bytea,int)",
+      "public._bank_secret(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_enc(text,int)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_enc",
+      "public._bank_norm",
+      "public._bank_secret"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ccd519595277fe98c524db5c66fac5165902ce937d1b91cb37f578fa69c84d97",
+    "dependencySignatures": [
+      "public._bank_enc(text,int)",
+      "public._bank_norm(text)",
+      "public._bank_secret(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_events_ro_trg()",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_events_ro_trg"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "49a116784469748d0d9c8a9b39ef3db300c320788371835a7a232eeedba4ac02",
+    "dependencySignatures": [
+      "public._bank_events_ro_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_family_account_ok(uuid)",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_family_account_ok"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f0ff9efbcc14661e87dfff89c644356d31a5bcd061faa88992304cf497915e0b",
+    "dependencySignatures": [
+      "public._bank_family_account_ok(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_family_child_ok(uuid,uuid)",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_family_account_ok",
+      "public._bank_family_child_ok"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "029492c4b1bb68c3d0a37114a3e59894999f50501d8c29a90abc9661a53e79c0",
+    "dependencySignatures": [
+      "public._bank_family_account_ok(uuid)",
+      "public._bank_family_child_ok(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_family_guardian()",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_family_guardian"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d0b103f0f81671e27203d24fcb1305a00247b2d2f010afdc5c224abefa367d18",
+    "dependencySignatures": [
+      "public._bank_family_guardian()"
+    ]
+  },
+  {
+    "signature": "public._bank_hmac(text)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_hmac",
+      "public._bank_norm",
+      "public._bank_secret"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a795b27f38299d262aed39ade220f5692e572121cdd0cad48d9faf98f0d95908",
+    "dependencySignatures": [
+      "public._bank_hmac(text)",
+      "public._bank_norm(text)",
+      "public._bank_secret(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_iban_norm(text)",
+    "source": "supabase/migrations/20261209081703_b21c6f33-73e1-4096-bec6-87bec89d0ba6.sql",
+    "dependencies": [
+      "public._bank_iban_norm"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b925fbd7420617e73a1d2a59a98ee6071ae9e9bdc90949e4b81f33d3374c159a",
+    "dependencySignatures": [
+      "public._bank_iban_norm(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_iban_ok(text)",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_iban_ok"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "eebbf0057af2e095d290659042de72f855bf79f037ab5dc434956b4febeef23d",
+    "dependencySignatures": [
+      "public._bank_iban_ok(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_iban_school_guard()",
+    "source": "supabase/migrations/20261209082351_42871360-4a8e-40af-864e-e9f284321720.sql",
+    "dependencies": [
+      "public._bank_iban_norm",
+      "public._bank_iban_school_guard"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c5bb071194bdb762f23363c040f7a8334d58414eae31f1609546c2730de1ff9b",
+    "dependencySignatures": [
+      "public._bank_iban_norm(text)",
+      "public._bank_iban_school_guard()"
+    ]
+  },
+  {
+    "signature": "public._bank_import_check(uuid,jsonb,text)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_import_check",
+      "public._bank_import_token",
+      "public._bank_import_validate"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "57ac7c0ff0baf799c0c4408dd68bbd5c0ac3c1496ac8a429505ddd777e7859e8",
+    "dependencySignatures": [
+      "public._bank_import_check(uuid,jsonb,text)",
+      "public._bank_import_token(uuid,jsonb,timestamptz,uuid)",
+      "public._bank_import_validate(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public._bank_import_token(uuid,jsonb,timestamptz,uuid)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_import_token",
+      "public._bank_secret"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "130d36644a12b97ea3b0d7a65f20af50fcd8802ea53fb67262c1bc1979a2b435",
+    "dependencySignatures": [
+      "public._bank_import_token(uuid,jsonb,timestamptz,uuid)",
+      "public._bank_secret(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_import_validate(uuid,jsonb)",
+    "source": "supabase/migrations/20261209073604_5326d164-9169-4b33-a8c0-12c628fb6c19.sql",
+    "dependencies": [
+      "public._bank_dec",
+      "public._bank_import_validate",
+      "public._bank_norm"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "17878e049e2ece2eee73fbbf7ef5b347a713920f27fb92d7ea4ce90085844000",
+    "dependencySignatures": [
+      "public._bank_dec(bytea,int)",
+      "public._bank_import_validate(uuid,jsonb)",
+      "public._bank_norm(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_import_validate_probe(uuid,jsonb)",
+    "source": "supabase/migrations/20261209074028_3e72da3b-3f74-40a5-adea-5033c0992397.sql",
+    "dependencies": [
+      "public._bank_import_validate",
+      "public._bank_import_validate_probe"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "81371fdb5d473022c3fe15182976c123ec219429e0ecff66ea09e527f9acd6e8",
+    "dependencySignatures": [
+      "public._bank_import_validate(uuid,jsonb)",
+      "public._bank_import_validate_probe(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public._bank_legacy_conflict(uuid,uuid,text)",
+    "source": "supabase/migrations/20261209081703_b21c6f33-73e1-4096-bec6-87bec89d0ba6.sql",
+    "dependencies": [
+      "public._bank_iban_norm",
+      "public._bank_legacy_conflict"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c4c127c3645b7b91ecc6ba7a7c58f431753bec2f81084e2d9e163928523872ee",
+    "dependencySignatures": [
+      "public._bank_iban_norm(text)",
+      "public._bank_legacy_conflict(uuid,uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._bank_link_trg()",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_link_trg"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "148bdc6b04ab61f841ae8f613a1779ae1fe2aa6315e076c27c1a9b77f29e3544",
+    "dependencySignatures": [
+      "public._bank_link_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_mask(text)",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_mask"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "166977767e91c9e483b208bb8115b76651b0d15b5e8ed41ae160c485cbd6ccb0",
+    "dependencySignatures": [
+      "public._bank_mask(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_match_auto_trg()",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_auto_trg",
+      "public._bank_match_engine",
+      "public._bank_settings"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f5c3c620f56246578577f316a52a13dfba08c5ba4922bf6e3d24ede2de2b6fcb",
+    "dependencySignatures": [
+      "public._bank_match_auto_trg()",
+      "public._bank_match_engine(uuid,uuid,jsonb,text,uuid)",
+      "public._bank_settings(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_match_cap_trg()",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_cap_trg"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8995cb8350e7cec3c67a1ac5ad271d296434939d187d6493d6e94c151917d710",
+    "dependencySignatures": [
+      "public._bank_match_cap_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_match_engine(uuid,uuid,jsonb,text,uuid)",
+    "source": "supabase/migrations/20261209085833_75df5a87-06a6-48cf-aca6-fc878f248ad2.sql",
+    "dependencies": [
+      "public._bank_claim_available",
+      "public._bank_match_engine",
+      "public._bank_norm_ref",
+      "public._bank_score_claim",
+      "public._bank_score_previous",
+      "public._bank_settings",
+      "public._bank_txn_available",
+      "public._bank_txn_date"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0c094bf4fc62d6effb9853c9fc1241cb2cce8d6ddee9dda0db16f3f05c3694c2",
+    "dependencySignatures": [
+      "public._bank_claim_available(uuid)",
+      "public._bank_match_engine(uuid,uuid,jsonb,text,uuid)",
+      "public._bank_norm_ref(text)",
+      "public._bank_score_claim(bank_transactions,bank_transfer_claims,bank_match_settings)",
+      "public._bank_score_previous(bank_transactions,sf_collections,bank_match_settings)",
+      "public._bank_settings(uuid)",
+      "public._bank_txn_available(uuid)",
+      "public._bank_txn_date(bank_transactions)"
+    ]
+  },
+  {
+    "signature": "public._bank_match_ok(uuid,text)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public.is_org_owner",
+      "public.perm_allows",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a244da2bf902d43a0fb55492e2a7be67f3dc3771caee6f59b2e2e6d698410e92",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_allows(uuid,text,text)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_match_phase06_guard()",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_phase06_guard"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "857a58cd8137b7af7f7ca9b484e115ee895a5935f23682e8d489b8ebf45d4de6",
+    "dependencySignatures": [
+      "public._bank_match_phase06_guard()"
+    ]
+  },
+  {
+    "signature": "public._bank_match_rejected_trg()",
+    "source": "supabase/migrations/20261209085833_75df5a87-06a6-48cf-aca6-fc878f248ad2.sql",
+    "dependencies": [
+      "public._bank_match_engine",
+      "public._bank_match_rejected_trg"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e3a168fbedfaf807514131ebf8dc30f6b12725951cbbdae16439983319209d18",
+    "dependencySignatures": [
+      "public._bank_match_engine(uuid,uuid,jsonb,text,uuid)",
+      "public._bank_match_rejected_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_match_row(bank_transaction_matches)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._bank_match_row",
+      "public._bank_txn_date"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f3bd88480e25bb42ff16e400ea2cdbf4d12a2fe09d3f6fe96eb67cf9ef139328",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._bank_match_row(bank_transaction_matches)",
+      "public._bank_txn_date(bank_transactions)"
+    ]
+  },
+  {
+    "signature": "public._bank_nodelete_trg()",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_nodelete_trg"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2c635b3cc46ab4f9c1cd403390cc9336b9a910cfc300cd08d38e823b219e1475",
+    "dependencySignatures": [
+      "public._bank_nodelete_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_norm(text)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_norm"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "65f7e184bef045bb2aee1f6ea204e6532e9b9ea8071f91d80297f843ed2a95ee",
+    "dependencySignatures": [
+      "public._bank_norm(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_norm_name(text)",
+    "source": "supabase/migrations/20261209084037_76a8e96c-56f2-49c2-b5e5-2c35d63c7df1.sql",
+    "dependencies": [
+      "public._bank_norm_name"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "442ec31334dfc880901f91ab2e3b834c5e1114d9a8a6f1ddb0ffe1b02548dbc3",
+    "dependencySignatures": [
+      "public._bank_norm_name(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_norm_ref(text)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_norm_ref"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "7454e00edd052bfe599f2e67c876d567eeb32ae95de64fd2634cb567dd2bf3e5",
+    "dependencySignatures": [
+      "public._bank_norm_ref(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_owner_guard(uuid)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_owner_guard",
+      "public.is_org_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "20202c27ab483ff39052ce0c31e37ce3be85a365ff9dbbf9d59b6b5db2d68807",
+    "dependencySignatures": [
+      "public._bank_owner_guard(uuid)",
+      "public.is_org_owner(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_recon_guard(uuid,text)",
+    "source": "supabase/migrations/20261209071300_11bb50d3-fb9d-4cb3-b645-967e05375bf5.sql",
+    "dependencies": [
+      "public._bank_recon_guard",
+      "public._bank_recon_ok"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ddeda2e6ad3667a0d958de10447d7d98ce311c823c255e4d8ab5407bb4e04fab",
+    "dependencySignatures": [
+      "public._bank_recon_guard(uuid,text)",
+      "public._bank_recon_ok(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._bank_recon_ok(uuid,text)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_recon_ok",
+      "public.is_org_owner",
+      "public.perm_allows",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "55d1212120674cd2782ead4c56eeabeec5a868802831152354ea00d7a2061cd2",
+    "dependencySignatures": [
+      "public._bank_recon_ok(uuid,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_allows(uuid,text,text)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_scope_trg()",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_scope_trg",
+      "public.school_org"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "981cde8e28ac83a05023037c7a3747259a90f26dfff090b09ba7c477841444c2",
+    "dependencySignatures": [
+      "public._bank_scope_trg()",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_score_claim(bank_transactions,bank_transfer_claims,bank_match_settings)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_claim_available",
+      "public._bank_norm_name",
+      "public._bank_norm_ref",
+      "public._bank_score_claim",
+      "public._bank_txn_available",
+      "public._bank_txn_date"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "10ef7833716b850fb2e5356bfa081145f4f9b49449e75d221aed76aa05802107",
+    "dependencySignatures": [
+      "public._bank_claim_available(uuid)",
+      "public._bank_norm_name(text)",
+      "public._bank_norm_ref(text)",
+      "public._bank_score_claim(bank_transactions,bank_transfer_claims,bank_match_settings)",
+      "public._bank_txn_available(uuid)",
+      "public._bank_txn_date(bank_transactions)"
+    ]
+  },
+  {
+    "signature": "public._bank_score_previous(bank_transactions,sf_collections,bank_match_settings)",
+    "source": "supabase/migrations/20261209093455_e1f61c47-91e0-462d-b792-cd30c1808b77.sql",
+    "dependencies": [
+      "public._bank_norm_name",
+      "public._bank_norm_ref",
+      "public._bank_score_previous",
+      "public._bank_txn_date"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8d1aeb4a57a160247bf3f0148466d587d30d5cb26c6dc9704010e4da0febaddb",
+    "dependencySignatures": [
+      "public._bank_norm_name(text)",
+      "public._bank_norm_ref(text)",
+      "public._bank_score_previous(bank_transactions,sf_collections,bank_match_settings)",
+      "public._bank_txn_date(bank_transactions)"
+    ]
+  },
+  {
+    "signature": "public._bank_secret(text)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_secret"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e1d8e9a39766e2759100b230c4195621a49fe21358ed055e65d64296136588cd",
+    "dependencySignatures": [
+      "public._bank_secret(text)"
+    ]
+  },
+  {
+    "signature": "public._bank_settings(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_settings"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d1d47f6b861d69fdb3820e71faa853c0bae7b511c24159536bf74357fc3a8231",
+    "dependencySignatures": [
+      "public._bank_settings(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_simulator_run(uuid,jsonb,uuid)",
+    "source": "supabase/migrations/20261209075131_6775aaf1-f100-4ca8-a20f-b8d30dd8d76d.sql",
+    "dependencies": [
+      "public._bank_import_validate",
+      "public._bank_simulator_run"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c1e82a80adfb533bc81f6e737691c2d66c7d5108ba70e26e48c642abc77c777c",
+    "dependencySignatures": [
+      "public._bank_import_validate(uuid,jsonb)",
+      "public._bank_simulator_run(uuid,jsonb,uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_simulator_save(uuid,jsonb,uuid)",
+    "source": "supabase/migrations/20261209073435_dd9d4c37-518f-43cc-bea2-7e2821ebf5fa.sql",
+    "dependencies": [
+      "public._bank_import_validate",
+      "public._bank_simulator_save",
+      "public._bank_txn_ingest"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d2e2cf933f76d12df93b1537b9c9c9c2666ed55e9b056014b771af72f05cbe0d",
+    "dependencySignatures": [
+      "public._bank_import_validate(uuid,jsonb)",
+      "public._bank_simulator_save(uuid,jsonb,uuid)",
+      "public._bank_txn_ingest(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public._bank_simulator_save_debug(uuid,jsonb,uuid)",
+    "source": "supabase/migrations/20261209073811_b30d6aa6-86fe-43b2-b496-5b52e58e882d.sql",
+    "dependencies": [
+      "public._bank_simulator_save",
+      "public._bank_simulator_save_debug"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f80694a774059fe3239efc7fc64f3182b71e8691de45be385fd27f890a56874d",
+    "dependencySignatures": [
+      "public._bank_simulator_save(uuid,jsonb,uuid)",
+      "public._bank_simulator_save_debug(uuid,jsonb,uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_status_trg()",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_status_trg",
+      "public._bank_step_ok"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8346a20ca1e3da3473f514240b3ed34dbe882c78b79c65337435dcd116720387",
+    "dependencySignatures": [
+      "public._bank_status_trg()",
+      "public._bank_step_ok(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._bank_step_ok(text,text,text)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_step_ok",
+      "public._bank_step_ok_pre05"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c775f0d07c112fd2cbf0ca81cf6e5e76b6c325c70c6a0ab3d19abfe619c508c1",
+    "dependencySignatures": [
+      "public._bank_step_ok(text,text,text)",
+      "public._bank_step_ok_pre05(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._bank_step_ok_pre05(text,text,text)",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_step_ok_pre05"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "59b4a38f985f17da80bbdc503618320fa7e94b666050f3e170f59da734fcb961",
+    "dependencySignatures": [
+      "public._bank_step_ok_pre05(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._bank_txn_available(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_txn_available"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c9595503d68b068825856a974e11924271fac9e704dc0632cff969f3788477da",
+    "dependencySignatures": [
+      "public._bank_txn_available(uuid)"
+    ]
+  },
+  {
+    "signature": "public._bank_txn_date(bank_transactions)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_txn_date"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b2c3f87589f99b7dbabce1df00a5ce8c431899e4826c096de82de51e37ef2f6d",
+    "dependencySignatures": [
+      "public._bank_txn_date(bank_transactions)"
+    ]
+  },
+  {
+    "signature": "public._bank_txn_guard_trg()",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_step_ok",
+      "public._bank_txn_guard_trg"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4b3d5e2f265a3bbaacd3486c1f65e4d31a3c231d330aad2c0e606c00b3bf5a07",
+    "dependencySignatures": [
+      "public._bank_step_ok(text,text,text)",
+      "public._bank_txn_guard_trg()"
+    ]
+  },
+  {
+    "signature": "public._bank_txn_ingest(uuid,jsonb)",
+    "source": "supabase/migrations/20261209071813_c6c60349-e11e-4b35-9e29-0befd2a2046f.sql",
+    "dependencies": [
+      "public._bank_enc",
+      "public._bank_hmac",
+      "public._bank_mask",
+      "public._bank_norm",
+      "public._bank_txn_ingest"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2922209b395f4a9596792a362456672eda3ddc36abc46030bc0418ca57b9deeb",
+    "dependencySignatures": [
+      "public._bank_enc(text,int)",
+      "public._bank_hmac(text)",
+      "public._bank_mask(text)",
+      "public._bank_norm(text)",
+      "public._bank_txn_ingest(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public._bank_verified_payer(uuid,text)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_hmac",
+      "public._bank_verified_payer"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "de1bb96b46de67e9ef7138c9f25abca5f37c4d6898fc0b93abcb90ac9c4f8682",
+    "dependencySignatures": [
+      "public._bank_hmac(text)",
+      "public._bank_verified_payer(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_allows_user(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261106103418_144e0d3e-77ce-487a-82b1-22010f2504c8.sql",
+    "dependencies": [
+      "public._perm_allows_user",
+      "public._perm_area",
+      "public._perm_base",
+      "public._perm_denied",
+      "public._perm_granted",
+      "public.school_org",
+      "public.section_enabled"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "1677c4a87827a62f8a1d4174fcba6ea34d50945e9363e8fdc60e2d6664fd6cf7",
+    "dependencySignatures": [
+      "public._perm_allows_user(uuid,uuid,text,text)",
+      "public._perm_area(text)",
+      "public._perm_base(uuid,uuid,text,text)",
+      "public._perm_denied(uuid,uuid,text,text)",
+      "public._perm_granted(uuid,uuid,text,text)",
+      "public.school_org(uuid)",
+      "public.section_enabled(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_area(text)",
+    "source": "supabase/migrations/20261106094649_e598928e-4d02-4579-a7e5-ad8532fc4cd7.sql",
+    "dependencies": [
+      "public._perm_area"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "38576bfad5bb0ade9f332674f9877f63686dcfad509fa696f00d6bb02d0f0042",
+    "dependencySignatures": [
+      "public._perm_area(text)"
+    ]
+  },
+  {
+    "signature": "public._perm_base(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261117204608_6338a6e9-ae54-43c4-9e7f-2127df42e95f.sql",
+    "dependencies": [
+      "private.edu_perm_base",
+      "public._perm_base",
+      "public._perm_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "29a4c37cd9eee3afdeb0726bf60d77761608f4f48c124c1ce76709915495c2ce",
+    "dependencySignatures": [
+      "private.edu_perm_base(uuid,uuid,text,text)",
+      "public._perm_base(uuid,uuid,text,text)",
+      "public._perm_owner(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_base_pre332(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261110201654_539af56d-c151-4a1e-9a88-96d8851ac9f1.sql",
+    "dependencies": [
+      "public._perm_base_pre332",
+      "public._perm_base_v11",
+      "public._perm_has_role",
+      "public._perm_owner",
+      "public._perm_vice_only",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "608b36255a9833e18f785d7660003701f018b28a91fe22913101e19d58b553e6",
+    "dependencySignatures": [
+      "public._perm_base_pre332(uuid,uuid,text,text)",
+      "public._perm_base_v11(uuid,uuid,text,text)",
+      "public._perm_has_role(uuid,uuid,app_role[])",
+      "public._perm_owner(uuid,uuid)",
+      "public._perm_vice_only(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_base_pre334(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261111105934_d59dec64-41db-486d-814f-79e113228076.sql",
+    "dependencies": [
+      "public._perm_base_pre332",
+      "public._perm_base_pre334",
+      "public._perm_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9c926eb114cb50683fee6e30c640b26ba2ae882b63c1834ad94dcc392d653db6",
+    "dependencySignatures": [
+      "public._perm_base_pre332(uuid,uuid,text,text)",
+      "public._perm_base_pre334(uuid,uuid,text,text)",
+      "public._perm_owner(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_base_v11(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261109044139_1a102302-5c66-4f26-a3c4-6f310bb6ebdc.sql",
+    "dependencies": [
+      "public._bt_base",
+      "public._perm_base_v11",
+      "public._perm_base_v9",
+      "public._perm_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a4f97731204a8f2618a0c8a479bf079c9000325ff2dfb185cdd6014d55b878cc",
+    "dependencySignatures": [
+      "public._bt_base(uuid,uuid,text,text)",
+      "public._perm_base_v11(uuid,uuid,text,text)",
+      "public._perm_base_v9(uuid,uuid,text,text)",
+      "public._perm_owner(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_base_v2(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261104155545_6e3e3f33-6856-4a13-8915-18d9c5b7f0c4.sql",
+    "dependencies": [
+      "public._att_default_policy",
+      "public._perm_base_v2",
+      "public._perm_has_role",
+      "public._perm_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": true,
+    "definitionSha256": "f5b1a194f4082ae5e8693e7b6a4ad52cf84486363ce822701e2c94be712d4dac",
+    "dependencySignatures": [
+      "public._att_default_policy(uuid)",
+      "public._perm_base_v2(uuid,uuid,text,text)",
+      "public._perm_has_role(uuid,uuid,app_role[])",
+      "public._perm_owner(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_base_v7(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261108095343_a7e8a3de-122e-445c-8aa9-60f5a6cd5cac.sql",
+    "dependencies": [
+      "public._perm_base_v2",
+      "public._perm_base_v7",
+      "public._perm_has_role",
+      "public._perm_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "7b55307b621f686e8f874a940ca553bc4312fb245b1d74ac2e51ae4717abf4b6",
+    "dependencySignatures": [
+      "public._perm_base_v2(uuid,uuid,text,text)",
+      "public._perm_base_v7(uuid,uuid,text,text)",
+      "public._perm_has_role(uuid,uuid,app_role[])",
+      "public._perm_owner(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_base_v9(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261108114423_a7aecada-8680-4a51-a8d4-8c96efe59a81.sql",
+    "dependencies": [
+      "public._perm_base_v7",
+      "public._perm_base_v9",
+      "public._perm_has_role",
+      "public._perm_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "dd56dfeb449f202b9993edc31045d9389ebd7cb50b6f9638b98a5724e63c6235",
+    "dependencySignatures": [
+      "public._perm_base_v7(uuid,uuid,text,text)",
+      "public._perm_base_v9(uuid,uuid,text,text)",
+      "public._perm_has_role(uuid,uuid,app_role[])",
+      "public._perm_owner(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_base()",
+    "source": "supabase/migrations/20261104155545_6e3e3f33-6856-4a13-8915-18d9c5b7f0c4.sql",
+    "dependencies": [
+      "public._perm_catalog_base"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": true,
+    "definitionSha256": "d27e479d8dc9347575ab93c2eeeb88892c42b8eb1698aaeee47ce9258d88d926",
+    "dependencySignatures": [
+      "public._perm_catalog_base()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_pre334()",
+    "source": "supabase/migrations/20261111112552_c94613dd-f4e1-48a2-b419-b60dce46160e.sql",
+    "dependencies": [
+      "public._perm_catalog_pre334",
+      "public._perm_catalog_v20"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8e756d25f07a8e35e1adb2a51e4b043d4483404e0b0e2640a20c4fc611f7aaf7",
+    "dependencySignatures": [
+      "public._perm_catalog_pre334()",
+      "public._perm_catalog_v20()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v11()",
+    "source": "supabase/migrations/20261109044139_1a102302-5c66-4f26-a3c4-6f310bb6ebdc.sql",
+    "dependencies": [
+      "public._perm_catalog_v11",
+      "public._perm_catalog_v9"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d631678a3d3611de66665cd43cf29a3fc30c211ee9c15e24e99e15eaeecf628a",
+    "dependencySignatures": [
+      "public._perm_catalog_v11()",
+      "public._perm_catalog_v9()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v12()",
+    "source": "supabase/migrations/20261109073434_58adab4d-a850-4245-9fdd-1f7109b4c18b.sql",
+    "dependencies": [
+      "public._perm_catalog_v11",
+      "public._perm_catalog_v12"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c33bf7df31a5e494bff82369eebed5e5fa32b8871f6ca5650661aeaee7594884",
+    "dependencySignatures": [
+      "public._perm_catalog_v11()",
+      "public._perm_catalog_v12()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v13()",
+    "source": "supabase/migrations/20261109094724_0fc35182-81e9-4295-a7c5-82caa25ae0f7.sql",
+    "dependencies": [
+      "public._perm_catalog_v12",
+      "public._perm_catalog_v13"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "232cb4dbfcf1d22d006418c85e0e8c1896e9cad48b87cda08cc461be3563508f",
+    "dependencySignatures": [
+      "public._perm_catalog_v12()",
+      "public._perm_catalog_v13()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v14()",
+    "source": "supabase/migrations/20261110092355_a602a802-a901-4a6d-aa4f-d2df875917ba.sql",
+    "dependencies": [
+      "public._perm_catalog_v13",
+      "public._perm_catalog_v14"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a08068cc04d82d77f3277fc51d812b717b16ce038417290e4c5459d1a15802fe",
+    "dependencySignatures": [
+      "public._perm_catalog_v13()",
+      "public._perm_catalog_v14()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v16()",
+    "source": "supabase/migrations/20261110201654_539af56d-c151-4a1e-9a88-96d8851ac9f1.sql",
+    "dependencies": [
+      "public._perm_catalog_v16"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ca3d137a6b646163f222610886718ee10713b672aaacad34359c93061f1543e5",
+    "dependencySignatures": [
+      "public._perm_catalog_v16()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v17()",
+    "source": "supabase/migrations/20261110203241_244a1756-36e5-4a2a-a545-e8538a10f424.sql",
+    "dependencies": [
+      "public._perm_catalog_v16",
+      "public._perm_catalog_v17"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "5ef31eebc28491e9caedb6e8a7a257c69fdab7bfb7a7316f791d22ce20f2175e",
+    "dependencySignatures": [
+      "public._perm_catalog_v16()",
+      "public._perm_catalog_v17()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v18()",
+    "source": "supabase/migrations/20261111085700_d7e3d0eb-59ca-489f-afa0-48cb582f0202.sql",
+    "dependencies": [
+      "public._perm_catalog_v17",
+      "public._perm_catalog_v18"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "197d4abedba8f586062e198726b40ae03f4e8d254023c8e9326842826435f859",
+    "dependencySignatures": [
+      "public._perm_catalog_v17()",
+      "public._perm_catalog_v18()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v19()",
+    "source": "supabase/migrations/20261111101904_541f7567-4d74-49d7-b3fe-a31d36fcb09f.sql",
+    "dependencies": [
+      "public._perm_catalog_v18",
+      "public._perm_catalog_v19"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a5a630c22d5791a56fb13e8006801b67ff221b2f4efb80d9ce269f241974db8d",
+    "dependencySignatures": [
+      "public._perm_catalog_v18()",
+      "public._perm_catalog_v19()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v2()",
+    "source": "supabase/migrations/20261106094649_e598928e-4d02-4579-a7e5-ad8532fc4cd7.sql",
+    "dependencies": [
+      "public._perm_catalog_base",
+      "public._perm_catalog_v2"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0ac360494f153260161abf09a3dde03b4ec9f0eca37ce6a455228b4e7cc7f143",
+    "dependencySignatures": [
+      "public._perm_catalog_base()",
+      "public._perm_catalog_v2()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v20()",
+    "source": "supabase/migrations/20261111105332_33f57a07-b899-4e9a-be43-da408cc4e17f.sql",
+    "dependencies": [
+      "public._perm_catalog_v19",
+      "public._perm_catalog_v20"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d16ab9e976ea800bd7603c715712044ee011b18087d42f22cc065ccf35e8d489",
+    "dependencySignatures": [
+      "public._perm_catalog_v19()",
+      "public._perm_catalog_v20()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v21()",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._perm_catalog_v21",
+      "public._perm_catalog_v_sf"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b252d0582326ca76970777b45615386521be283d85ca80962efb5fcc067228fd",
+    "dependencySignatures": [
+      "public._perm_catalog_v21()",
+      "public._perm_catalog_v_sf()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v3()",
+    "source": "supabase/migrations/20261106164158_2319219f-24e4-4f00-941b-79f4ccc6aea2.sql",
+    "dependencies": [
+      "public._perm_catalog_v2",
+      "public._perm_catalog_v3"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "43333efd3f30643f8856ed77f7712b95d8dc983ef53b57c1cdf8ff34dbd4dcac",
+    "dependencySignatures": [
+      "public._perm_catalog_v2()",
+      "public._perm_catalog_v3()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v4()",
+    "source": "supabase/migrations/20261107045325_f9f90657-28ff-4781-817c-e60e4441a8ff.sql",
+    "dependencies": [
+      "public._perm_catalog_v3",
+      "public._perm_catalog_v4"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0333b3181e9d69ac6d67b1d4dd590318a22f88678f17838768e11d6d769c757d",
+    "dependencySignatures": [
+      "public._perm_catalog_v3()",
+      "public._perm_catalog_v4()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v6()",
+    "source": "supabase/migrations/20261108095343_a7e8a3de-122e-445c-8aa9-60f5a6cd5cac.sql",
+    "dependencies": [
+      "public._perm_catalog_v4",
+      "public._perm_catalog_v6"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "04c1e5e59cab0d8e948337a0cd384ae3145ca15175ead820df57fdd02f8369e9",
+    "dependencySignatures": [
+      "public._perm_catalog_v4()",
+      "public._perm_catalog_v6()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v8()",
+    "source": "supabase/migrations/20261108114423_a7aecada-8680-4a51-a8d4-8c96efe59a81.sql",
+    "dependencies": [
+      "public._perm_catalog_v6",
+      "public._perm_catalog_v8"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e306c0fccb16cd9bb66b213e50651b0bb0303f61fcd1e47540ae7e4f1c22b338",
+    "dependencySignatures": [
+      "public._perm_catalog_v6()",
+      "public._perm_catalog_v8()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v9()",
+    "source": "supabase/migrations/20261109044139_1a102302-5c66-4f26-a3c4-6f310bb6ebdc.sql",
+    "dependencies": [
+      "public._perm_catalog_v8",
+      "public._perm_catalog_v9"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9665113f39511057485659fff749021fb89be623563cb83c8467920fcd028015",
+    "dependencySignatures": [
+      "public._perm_catalog_v8()",
+      "public._perm_catalog_v9()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v_bank04()",
+    "source": "supabase/migrations/20261126080147_fa61da35-56b8-460a-8a91-b92e86c70d21.sql",
+    "dependencies": [
+      "public._au_perm_list",
+      "public._perm_catalog_v21",
+      "public._perm_catalog_v_bank04"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "51d239129227e09c6342f109374688decf6a46ecfd056fccd8f65fa43d0ab1fe",
+    "dependencySignatures": [
+      "public._au_perm_list()",
+      "public._perm_catalog_v21()",
+      "public._perm_catalog_v_bank04()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v_bank05()",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._perm_catalog_v_bank04",
+      "public._perm_catalog_v_bank05"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6727f9ec59c528f3c11f8ebccd48635e32387a476f0ac83179c3b2bc47e1e752",
+    "dependencySignatures": [
+      "public._perm_catalog_v_bank04()",
+      "public._perm_catalog_v_bank05()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v_bank06()",
+    "source": "supabase/migrations/20261209071620_daacc104-f88f-492f-825b-1eb84173c4b1.sql",
+    "dependencies": [
+      "public._perm_catalog_v_bank05",
+      "public._perm_catalog_v_bank06"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0eebc72aa5a1776377384cc62fbbfb24ed60822c888bbd9138744826060ed799",
+    "dependencySignatures": [
+      "public._perm_catalog_v_bank05()",
+      "public._perm_catalog_v_bank06()"
+    ]
+  },
+  {
+    "signature": "public._perm_catalog_v_sf()",
+    "source": "supabase/migrations/20261117204608_6338a6e9-ae54-43c4-9e7f-2127df42e95f.sql",
+    "dependencies": [
+      "private.edu_catalog_base",
+      "public._perm_catalog_v_sf"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "98e1f4e2ddd4f03988627c3e48dcaadbd62c90f3ebce02d1a5d4e414c680a043",
+    "dependencySignatures": [
+      "private.edu_catalog_base()",
+      "public._perm_catalog_v_sf()"
+    ]
+  },
+  {
+    "signature": "public._perm_denied(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261103144438_dac05d43-39dc-476e-aae8-8b6f39ab1596.sql",
+    "dependencies": [
+      "public._perm_denied",
+      "public._perm_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c9cd97b946a80f66e0d7b48d611101a58872dcc3b38ce4b20044f3074698d266",
+    "dependencySignatures": [
+      "public._perm_denied(uuid,uuid,text,text)",
+      "public._perm_owner(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_granted(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261103144438_dac05d43-39dc-476e-aae8-8b6f39ab1596.sql",
+    "dependencies": [
+      "public._adm_staff",
+      "public._perm_granted",
+      "public._perm_staff",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "31611c7370597a14d3c3c03736128e1079ae535462f70071c817ab99afbeb792",
+    "dependencySignatures": [
+      "public._adm_staff(uuid,uuid)",
+      "public._perm_granted(uuid,uuid,text,text)",
+      "public._perm_staff(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_has_role(uuid,uuid,app_role[])",
+    "source": "supabase/migrations/20261103144438_dac05d43-39dc-476e-aae8-8b6f39ab1596.sql",
+    "dependencies": [
+      "public._perm_has_role"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e7102806ad41da313c8f236ddfc2190fa7d555dc270d4b52a93b1b8eb54287d9",
+    "dependencySignatures": [
+      "public._perm_has_role(uuid,uuid,app_role[])"
+    ]
+  },
+  {
+    "signature": "public._perm_owner(uuid,uuid)",
+    "source": "supabase/migrations/20261108103516_60fce660-2cde-46d0-a445-e1a83870b4d8.sql",
+    "dependencies": [
+      "public._perm_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "47c52064bdb271e576d9118eebfcee0bc85313ff11d89e592567ec1d554a5293",
+    "dependencySignatures": [
+      "public._perm_owner(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_staff(uuid,uuid)",
+    "source": "supabase/migrations/20261104060704_69a405fd-637b-4dd9-9b71-e33aa1fb79e9.sql",
+    "dependencies": [
+      "public._perm_staff"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "52ad14da8eb506a729a36709056d639c5a6c60ceeddca142edd35c0cf7c79691",
+    "dependencySignatures": [
+      "public._perm_staff(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid(text,text,text)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._perm_valid",
+      "public._perm_valid_pre_bank06"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d8ad7e66b6a59630bbae25721a4ad81b5f611c75fb75791df4abadffd52dd329",
+    "dependencySignatures": [
+      "public._perm_valid(text,text,text)",
+      "public._perm_valid_pre_bank06(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_base(text,text,text)",
+    "source": "supabase/migrations/20261104155545_6e3e3f33-6856-4a13-8915-18d9c5b7f0c4.sql",
+    "dependencies": [
+      "public._perm_valid_base"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": true,
+    "definitionSha256": "877af7e744fff629d06bf64826589acc362ddfbdd33126e5e6126e32116e9aa1",
+    "dependencySignatures": [
+      "public._perm_valid_base(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_pre332(text,text,text)",
+    "source": "supabase/migrations/20261110203352_6088a360-060f-4624-af57-c58b33873376.sql",
+    "dependencies": [
+      "public._perm_valid_pre332",
+      "public._perm_valid_v7"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "bf96ff1f60e2a1d4f7d241bb0aa8cd0e24c6d4e185acde7536c6c422f4a69b0d",
+    "dependencySignatures": [
+      "public._perm_valid_pre332(text,text,text)",
+      "public._perm_valid_v7(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_pre334(text,text,text)",
+    "source": "supabase/migrations/20261111105600_fb5a32d8-22ad-4f6d-bd3e-70f9f2598e57.sql",
+    "dependencies": [
+      "public._perm_valid_pre332",
+      "public._perm_valid_pre334"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "33b62064f0b203495a27e8356b02d57471050da9bfc96d27bce092a117b3129e",
+    "dependencySignatures": [
+      "public._perm_valid_pre332(text,text,text)",
+      "public._perm_valid_pre334(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_pre_au(text,text,text)",
+    "source": "supabase/migrations/20261125065040_637a8242-832c-4b26-9e69-25884b194d9c.sql",
+    "dependencies": [
+      "public._perm_valid_pre_au",
+      "public._perm_valid_pre_sf"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9b6a30e0196e6e95a231f7b3df8d79105fc78ab5339047926d5fe22020589f52",
+    "dependencySignatures": [
+      "public._perm_valid_pre_au(text,text,text)",
+      "public._perm_valid_pre_sf(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_pre_bank04(text,text,text)",
+    "source": "supabase/migrations/20261209062036_e547829a-2514-4e6f-a189-d197daa80579.sql",
+    "dependencies": [
+      "public._au_perm_list",
+      "public._perm_valid_pre_au",
+      "public._perm_valid_pre_bank04"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b700cae96493a4cf298947c1365f4974b48ec92471128d09c0cd526b02d090a4",
+    "dependencySignatures": [
+      "public._au_perm_list()",
+      "public._perm_valid_pre_au(text,text,text)",
+      "public._perm_valid_pre_bank04(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_pre_bank05(text,text,text)",
+    "source": "supabase/migrations/20261209062036_e547829a-2514-4e6f-a189-d197daa80579.sql",
+    "dependencies": [
+      "public._perm_valid_pre_bank04",
+      "public._perm_valid_pre_bank05"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "7092b32f963f09422292de2956ed97ac40ac5c10101aab12c87d03bc318fe28d",
+    "dependencySignatures": [
+      "public._perm_valid_pre_bank04(text,text,text)",
+      "public._perm_valid_pre_bank05(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_pre_bank06(text,text,text)",
+    "source": "supabase/migrations/20261209071620_daacc104-f88f-492f-825b-1eb84173c4b1.sql",
+    "dependencies": [
+      "public._perm_valid_pre_bank05",
+      "public._perm_valid_pre_bank06"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d0ee2e42b2ded3a2f1a8336b7148140504dc2452c713d1314f4d751a36e0cbb6",
+    "dependencySignatures": [
+      "public._perm_valid_pre_bank05(text,text,text)",
+      "public._perm_valid_pre_bank06(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_pre_sf(text,text,text)",
+    "source": "supabase/migrations/20261117204608_6338a6e9-ae54-43c4-9e7f-2127df42e95f.sql",
+    "dependencies": [
+      "public._perm_valid_pre334",
+      "public._perm_valid_pre_sf",
+      "public._ws_sections"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0e0696c72e87223f3b579e5dd46e54119e4173969404d550546b624d4279f418",
+    "dependencySignatures": [
+      "public._perm_valid_pre334(text,text,text)",
+      "public._perm_valid_pre_sf(text,text,text)",
+      "public._ws_sections()"
+    ]
+  },
+  {
+    "signature": "public._perm_valid_v7(text,text,text)",
+    "source": "supabase/migrations/20261108095343_a7e8a3de-122e-445c-8aa9-60f5a6cd5cac.sql",
+    "dependencies": [
+      "public._perm_valid_base",
+      "public._perm_valid_v7"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "3e9ddf500b35756fb72772373d1fa05631abdeb9d261ea351634ecbd63da278f",
+    "dependencySignatures": [
+      "public._perm_valid_base(text,text,text)",
+      "public._perm_valid_v7(text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._perm_vice_only(uuid,uuid)",
+    "source": "supabase/migrations/20261110085714_cebe87eb-a5c8-4e9f-8dc6-b1ed93a54e40.sql",
+    "dependencies": [
+      "public._perm_has_role",
+      "public._perm_owner",
+      "public._perm_vice_only",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "1130ecafff0a63dc89d352cd24b89bad20897f90ecfde09e99346673dbd9e105",
+    "dependencySignatures": [
+      "public._perm_has_role(uuid,uuid,app_role[])",
+      "public._perm_owner(uuid,uuid)",
+      "public._perm_vice_only(uuid,uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_apply(uuid,uuid)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_apply",
+      "public._sf_discount_amount",
+      "public._sf_event",
+      "public._sf_today"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6b420710518dd9a215a4647d754faa436c1e0564725df041078ff1295fedd7fd",
+    "dependencySignatures": [
+      "public._sf_apply(uuid,uuid)",
+      "public._sf_discount_amount(uuid,uuid)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_today()"
+    ]
+  },
+  {
+    "signature": "public._sf_balance(uuid)",
+    "source": "supabase/migrations/20261126092209_9f930973-b59e-4d7f-b7c7-a99d4541e89e.sql",
+    "dependencies": [
+      "public._sf_balance"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "04953635e8c885883f51a372b75edd1f6df6c371dfb3303b82da62766103b608",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_balances(uuid[])",
+    "source": "supabase/migrations/20261126090705_33324817-7967-433c-b893-79908c60c21e.sql",
+    "dependencies": [
+      "public._sf_balances"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4129083213596c01f855cc6139d9bc6f7cbc21865bfdc2ab29cf2f5a0a6c0eed",
+    "dependencySignatures": [
+      "public._sf_balances(uuid[])"
+    ]
+  },
+  {
+    "signature": "public._sf_bank_gate_trg()",
+    "source": "supabase/migrations/20261202140650_cbcf23b5-066b-4184-a6ba-4549f32f511e.sql",
+    "dependencies": [
+      "public._sf_bank_gate_trg"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e19770ed028c1e6f591358a67e045477db81f2f95445499aa426d7712c537997",
+    "dependencySignatures": [
+      "public._sf_bank_gate_trg()"
+    ]
+  },
+  {
+    "signature": "public._sf_bulk_rows(uuid,uuid,uuid,uuid[])",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._sf_bulk_rows",
+      "public._sf_terms"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b4c0bd69677b3d55f8e5bb051ac6b9945830e402853cb73e627e25c04961d342",
+    "dependencySignatures": [
+      "public._sf_bulk_rows(uuid,uuid,uuid,uuid[])",
+      "public._sf_terms(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_carry_check(uuid,text,text,text[])",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_carry_check",
+      "public._sf_year_start",
+      "public.is_org_owner",
+      "public.section_enabled"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "dec39a4e3ed6edff69c553d1a7cd6a4a2bdc48182897fa305c62d593863af6df",
+    "dependencySignatures": [
+      "public._sf_carry_check(uuid,text,text,text[])",
+      "public._sf_year_start(uuid,text)",
+      "public.is_org_owner(uuid)",
+      "public.section_enabled(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_carry_rows(uuid,text,text,uuid[],uuid[],text[])",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_carry_rows"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "83b226d4b51f6925308472ed5ba84c92bfd22830558e6c0e1c8e84adb1612063",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_carry_rows(uuid,text,text,uuid[],uuid[],text[])"
+    ]
+  },
+  {
+    "signature": "public._sf_collect_payer_trg()",
+    "source": "supabase/migrations/20261124152713_0ed95c1d-6067-4ee9-ae12-d7b2133d2090.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._sf_collect_payer_trg"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "53a14c8567499b5adcb7df31b5a51dede56501dabe924d908023b9299436d60f",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._sf_collect_payer_trg()"
+    ]
+  },
+  {
+    "signature": "public._sf_create_tuition(uuid,uuid)",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._sf_create_tuition",
+      "public._sf_create_tuition2"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6edb71c364ed0b5f465bbe8fd3a042320a358ad7d9d38bd354a16d60be33e18e",
+    "dependencySignatures": [
+      "public._sf_create_tuition(uuid,uuid)",
+      "public._sf_create_tuition2(uuid,uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_create_tuition2(uuid,uuid,text)",
+    "source": "supabase/migrations/20261124193657_432e47e7-f27b-4174-ae12-51a195cc5bc1.sql",
+    "dependencies": [
+      "public._sf_create_tuition2",
+      "public._sf_event",
+      "public._sf_refresh",
+      "public._sf_siblings",
+      "public._sf_terms"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "fb4142dd8667963f92ea0de9d282bcff3638c4e9c4ffba6a8a7df17aa854ee9a",
+    "dependencySignatures": [
+      "public._sf_create_tuition2(uuid,uuid,text)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_refresh(uuid)",
+      "public._sf_siblings(uuid,uuid,integer)",
+      "public._sf_terms(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_credit_move(uuid,uuid,text,uuid,uuid,numeric,text,text)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_credit_move",
+      "public._sf_event",
+      "public._sf_guard"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "08b81414b43c4856476821ccea22d0980f7ff716222deb260e8a3df92d1bcc97",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_credit_move(uuid,uuid,text,uuid,uuid,numeric,text,text)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_dirs(text)",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._sf_dirs"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c3cde48a6162d4f369fc6a3f53c98bd69e4d6cd153052e3aa5c1e0c6e33f50f7",
+    "dependencySignatures": [
+      "public._sf_dirs(text)"
+    ]
+  },
+  {
+    "signature": "public._sf_discount_amount(uuid,uuid)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_discount_amount",
+      "public._sf_siblings",
+      "public._sf_today"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9cc7869d437876269e0d6b619bce4c1d4338116b69d5cefb1dbfa2f6da3d1e80",
+    "dependencySignatures": [
+      "public._sf_discount_amount(uuid,uuid)",
+      "public._sf_siblings(uuid,uuid,integer)",
+      "public._sf_today()"
+    ]
+  },
+  {
+    "signature": "public._sf_discount_setup_guard(sf_discounts)",
+    "source": "supabase/migrations/20261201104121_01ab8e05-c74b-4b64-a813-0fe997f8bfbd.sql",
+    "dependencies": [
+      "public._sf_discount_setup_guard"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e420177f543a481056aaec7aed5300b2b9a295682626c274d9405043f3d7450a",
+    "dependencySignatures": [
+      "public._sf_discount_setup_guard(sf_discounts)"
+    ]
+  },
+  {
+    "signature": "public._sf_discount_setup_locked(sf_discounts)",
+    "source": "supabase/migrations/20261201103838_997f617a-d430-4036-baae-b07921158f30.sql",
+    "dependencies": [
+      "public._sf_discount_setup_locked"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ea2209fb39a1ba1a6a7ec7d5ea56b83556390be10a9cdf368b0bc59610e7cd84",
+    "dependencySignatures": [
+      "public._sf_discount_setup_locked(sf_discounts)"
+    ]
+  },
+  {
+    "signature": "public._sf_due_default()",
+    "source": "supabase/migrations/20261124115338_800db884-705a-4dcf-a40c-efaaa967c7ed.sql",
+    "dependencies": [
+      "public._sf_due_default"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a4acacd9929dc3e17b63820530e1a54029ba79d8e2feb0fbd9f1f902f2b65c8f",
+    "dependencySignatures": [
+      "public._sf_due_default()"
+    ]
+  },
+  {
+    "signature": "public._sf_due_reactivate()",
+    "source": "supabase/migrations/20261124115513_288390eb-8c0d-4790-9ba3-694f52bfb20e.sql",
+    "dependencies": [
+      "public._sf_due_reactivate"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6f11a4383a1ddcf57cd4aa15a3e2538ad168968d0fd091b68378c9d03f49e114",
+    "dependencySignatures": [
+      "public._sf_due_reactivate()"
+    ]
+  },
+  {
+    "signature": "public._sf_enroll_trg()",
+    "source": "supabase/migrations/20261124112905_3fb11bc4-8bec-4f44-953d-abed52946512.sql",
+    "dependencies": [
+      "public._notify",
+      "public._sf_create_tuition2",
+      "public._sf_enroll_trg",
+      "public._sf_event",
+      "public.section_enabled"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a395bcd7b86f6240d410f5e76d52992615630b84347497ec11dba1c6fc59e360",
+    "dependencySignatures": [
+      "public._notify(uuid,uuid,text,text,text,text,text)",
+      "public._sf_create_tuition2(uuid,uuid,text)",
+      "public._sf_enroll_trg()",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public.section_enabled(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_event"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c81eaa7c79519d7e2cd8e7ff11d88674657f53a26e6e286a692cd545765f347e",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_event_notify_trg()",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_event_notify_trg",
+      "public._sf_lbl",
+      "public._sf_money",
+      "public._sf_notify_guardians",
+      "public._sf_owners_notify",
+      "public._sf_today"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "84141982330b57604db246f9862e0c075ae817453b527451faf061e9c820ce7a",
+    "dependencySignatures": [
+      "public._sf_event_notify_trg()",
+      "public._sf_lbl(text,int)",
+      "public._sf_money(numeric)",
+      "public._sf_notify_guardians(uuid,uuid,text,text,text)",
+      "public._sf_owners_notify(uuid,uuid,text,text,text)",
+      "public._sf_today()"
+    ]
+  },
+  {
+    "signature": "public._sf_family(uuid)",
+    "source": "supabase/migrations/20261124120202_9d824275-9e2a-4e94-b0b9-d0d230032ff6.sql",
+    "dependencies": [
+      "public._sf_family"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "5b046986cd6748dc9bdb1352f06e5c807c48b19aebed768b7c78a2000538aa8c",
+    "dependencySignatures": [
+      "public._sf_family(uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_guard(uuid,text)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_guard",
+      "public._sf_ok"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "37742fa376fc00fd47ec3aab82af489f85cbe58fce89d0ded40293c4793a133b",
+    "dependencySignatures": [
+      "public._sf_guard(uuid,text)",
+      "public._sf_ok(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_immutable()",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_immutable"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e20827b03db52dae076c6e05925b43f48ac4ce7d4730c1ece0d7099257135463",
+    "dependencySignatures": [
+      "public._sf_immutable()"
+    ]
+  },
+  {
+    "signature": "public._sf_lbl(text,int)",
+    "source": "supabase/migrations/20261124134816_1ae912d3-6a79-4821-a553-8a5f6c20fc81.sql",
+    "dependencies": [
+      "public._sf_lbl"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "cf470c6a91cc669db129b72ec9a2f0db6d149cc3e19fd435d143cf44d92c94e4",
+    "dependencySignatures": [
+      "public._sf_lbl(text,int)"
+    ]
+  },
+  {
+    "signature": "public._sf_money(numeric)",
+    "source": "supabase/migrations/20261124134343_16cf89d6-a027-407d-b66d-b4c5cc32abe2.sql",
+    "dependencies": [
+      "public._sf_money"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "3ecd3e1b8b0fe4fdf34eb3fbd0a0de02834ac558b346d7ec20d908bdc888683a",
+    "dependencySignatures": [
+      "public._sf_money(numeric)"
+    ]
+  },
+  {
+    "signature": "public._sf_notify_guardians(uuid,uuid,text,text,text)",
+    "source": "supabase/migrations/20261124134343_16cf89d6-a027-407d-b66d-b4c5cc32abe2.sql",
+    "dependencies": [
+      "public._sf_notify_guardians"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b4a217ff57398b24962db5001b40bf341fef98f4e0945bc99b103daa33ef5e34",
+    "dependencySignatures": [
+      "public._sf_notify_guardians(uuid,uuid,text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_ok(uuid,text)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_ok",
+      "public.is_org_owner",
+      "public.perm_allows",
+      "public.section_enabled"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "30610e5c798943be98da10e3978f6b02062ef6aa2c0ed9e44c35c68e41c17594",
+    "dependencySignatures": [
+      "public._sf_ok(uuid,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_allows(uuid,text,text)",
+      "public.section_enabled(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_owners_notify(uuid,uuid,text,text,text)",
+    "source": "supabase/migrations/20261124134816_1ae912d3-6a79-4821-a553-8a5f6c20fc81.sql",
+    "dependencies": [
+      "public._notify",
+      "public._sf_owners_notify"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "411bb20b94c7ecae530c44c908a58fb32152144cac553f4293d772bc59665f8b",
+    "dependencySignatures": [
+      "public._notify(uuid,uuid,text,text,text,text,text)",
+      "public._sf_owners_notify(uuid,uuid,text,text,text)"
+    ]
+  },
+  {
+    "signature": "public._sf_prev_rows(uuid[],text,uuid)",
+    "source": "supabase/migrations/20261202131307_a3a99d31-6245-44c9-a6d8-3e87cc5be3fc.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_prev_rows",
+      "public._sf_receipt_json"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "66cae2d768a60e2ad27b18923af77384348663a4fad1e638ca5657d57a435397",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_prev_rows(uuid[],text,uuid)",
+      "public._sf_receipt_json(sf_receipts)"
+    ]
+  },
+  {
+    "signature": "public._sf_price_version_trg()",
+    "source": "supabase/migrations/20261124112905_3fb11bc4-8bec-4f44-953d-abed52946512.sql",
+    "dependencies": [
+      "public._sf_price_version_trg"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "07e1e2fa429dd8fcfa1757cf05e9d96ae04b6b4c2c4ca72d41499f8065891694",
+    "dependencySignatures": [
+      "public._sf_price_version_trg()"
+    ]
+  },
+  {
+    "signature": "public._sf_receipt_json(sf_receipts)",
+    "source": "supabase/migrations/20261124112905_3fb11bc4-8bec-4f44-953d-abed52946512.sql",
+    "dependencies": [
+      "public._sf_receipt_json"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e1105bb0b2ba5733a8c8357815fff1b9103b12ad5510b2e0b1a2be7ef276803c",
+    "dependencySignatures": [
+      "public._sf_receipt_json(sf_receipts)"
+    ]
+  },
+  {
+    "signature": "public._sf_receipt_notify_trg()",
+    "source": "supabase/migrations/20261124134343_16cf89d6-a027-407d-b66d-b4c5cc32abe2.sql",
+    "dependencies": [
+      "public._sf_money",
+      "public._sf_notify_guardians",
+      "public._sf_receipt_notify_trg"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "90514cccd480c04f07a803a6445e31fbb0d4940f17799effcdf14262b2e90e59",
+    "dependencySignatures": [
+      "public._sf_money(numeric)",
+      "public._sf_notify_guardians(uuid,uuid,text,text,text)",
+      "public._sf_receipt_notify_trg()"
+    ]
+  },
+  {
+    "signature": "public._sf_receipt_trg()",
+    "source": "supabase/migrations/20261124152713_0ed95c1d-6067-4ee9-ae12-d7b2133d2090.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._sf_receipt_trg",
+      "public._sf_summary",
+      "public.sf_receipts"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ef2630f259b61ffae41e7dd6b1a61bd471a3792c12d9bc0d470f70fd5213eade",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._sf_receipt_trg()",
+      "public._sf_summary(uuid,uuid)",
+      "public.sf_receipts(uuid,text,date,date,text)",
+      "public.sf_receipts(uuid,text,date,date,text,uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_refresh(uuid)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_apply",
+      "public._sf_refresh"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4ff974a0ccdc12ac632d021040ccdf736e3d607dbdf9200fb018f6c505b14fd3",
+    "dependencySignatures": [
+      "public._sf_apply(uuid,uuid)",
+      "public._sf_refresh(uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_reprice_rows(uuid,text,uuid[])",
+    "source": "supabase/migrations/20261124112905_3fb11bc4-8bec-4f44-953d-abed52946512.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_reprice_rows"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6539eedf2081776b4a7ece3e21650c34a2b0dbc4c7ade80d2b779882d2284e8d",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_reprice_rows(uuid,text,uuid[])"
+    ]
+  },
+  {
+    "signature": "public._sf_reverse_notify_trg()",
+    "source": "supabase/migrations/20261124134343_16cf89d6-a027-407d-b66d-b4c5cc32abe2.sql",
+    "dependencies": [
+      "public._sf_money",
+      "public._sf_notify_guardians",
+      "public._sf_reverse_notify_trg"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "da28cf148d2ef61bebdab71d72b996ebabacd78a7c104a407af8d5e22a82b473",
+    "dependencySignatures": [
+      "public._sf_money(numeric)",
+      "public._sf_notify_guardians(uuid,uuid,text,text,text)",
+      "public._sf_reverse_notify_trg()"
+    ]
+  },
+  {
+    "signature": "public._sf_setup_closed_trg()",
+    "source": "supabase/migrations/20261201103838_997f617a-d430-4036-baae-b07921158f30.sql",
+    "dependencies": [
+      "public._sf_discount_setup_guard",
+      "public._sf_setup_closed_trg",
+      "public._sf_setup_year_guard"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "72462096fd62685db86baff92f8eecd75d40719dc1abf96aa8f78a32a53e5ca5",
+    "dependencySignatures": [
+      "public._sf_discount_setup_guard(sf_discounts)",
+      "public._sf_setup_closed_trg()",
+      "public._sf_setup_year_guard(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_setup_year_guard(uuid,uuid)",
+    "source": "supabase/migrations/20261201103838_997f617a-d430-4036-baae-b07921158f30.sql",
+    "dependencies": [
+      "public._sf_setup_year_guard"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b66dad0950268db4def6377810933729d70803e57aed1167bb6c592ca8174d58",
+    "dependencySignatures": [
+      "public._sf_setup_year_guard(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_siblings(uuid,uuid,integer)",
+    "source": "supabase/migrations/20261124193657_432e47e7-f27b-4174-ae12-51a195cc5bc1.sql",
+    "dependencies": [
+      "public._sf_siblings"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2d752aa45bb7a91159ac3411c138209a49d699166782b2ea5367c66c65e796a1",
+    "dependencySignatures": [
+      "public._sf_siblings(uuid,uuid,integer)"
+    ]
+  },
+  {
+    "signature": "public._sf_summary(uuid,uuid)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_summary"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "206a24494d3ef985ad3e44ae831aa06e498e4da3fcf11a8fec47b2b8c5b2f10e",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_summary(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_terms(uuid,uuid)",
+    "source": "supabase/migrations/20261124111928_c92eeb8d-eecb-4767-85cd-381bc31bf609.sql",
+    "dependencies": [
+      "public._sf_terms"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8fe059cf9f2fcfe12e335093e764f74a54ca35f973a597c92cf294583437bb92",
+    "dependencySignatures": [
+      "public._sf_terms(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public._sf_today()",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_today"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d0a87d37914f802a334f19aa6fa8c619b734bb8b1bc8ca4405a0fa8d7274d153",
+    "dependencySignatures": [
+      "public._sf_today()"
+    ]
+  },
+  {
+    "signature": "public._sf_validate()",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_validate"
+    ],
+    "securityDefiner": false,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0fc919eaef4b43103dadf93c7b04c1439cbbe034fad89941b2dd14cbd2a0e7f4",
+    "dependencySignatures": [
+      "public._sf_validate()"
+    ]
+  },
+  {
+    "signature": "public._sf_year_start(uuid,text)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_year_start"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e109fa09604e400bcf1888ac5e62495663a65a29effadc28dc5f16a4773f935e",
+    "dependencySignatures": [
+      "public._sf_year_start(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.bank_account_delete(uuid)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_mask",
+      "public._bank_owner_guard",
+      "public.bank_account_delete"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9f522d799d2fb6b08960312e3ca24cbbe2b2af54bf1d52e337e85007eba4e2d3",
+    "dependencySignatures": [
+      "public._bank_mask(text)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_account_delete(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_account_save(jsonb)",
+    "source": "supabase/migrations/20261209071813_c6c60349-e11e-4b35-9e29-0befd2a2046f.sql",
+    "dependencies": [
+      "public._bank_enc",
+      "public._bank_hmac",
+      "public._bank_iban_ok",
+      "public._bank_mask",
+      "public._bank_norm",
+      "public.bank_account_save",
+      "public.is_org_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c9970cf7e466c576a646751830473395e0fd28a64672289c537458f74f2db69d",
+    "dependencySignatures": [
+      "public._bank_enc(text,int)",
+      "public._bank_hmac(text)",
+      "public._bank_iban_ok(text)",
+      "public._bank_mask(text)",
+      "public._bank_norm(text)",
+      "public.bank_account_save(jsonb)",
+      "public.is_org_owner(uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_account_set_active(uuid,boolean)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_owner_guard",
+      "public.bank_account_set_active"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a0f2c585dc0cf824f114766053af1d06287d4099e012937289e5f01ea6c7c355",
+    "dependencySignatures": [
+      "public._bank_owner_guard(uuid)",
+      "public.bank_account_set_active(uuid,boolean)"
+    ]
+  },
+  {
+    "signature": "public.bank_accounts_list(uuid)",
+    "source": "supabase/migrations/20261209052718_4cc3c60b-10fb-46f6-9201-e25ffb87ee94.sql",
+    "dependencies": [
+      "public._bank_mask",
+      "public._sf_ok",
+      "public.bank_accounts_list",
+      "public.is_org_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9f645cb8425dd4e82828139e989dbdb1657042b7c74e8e6cc263bb7058191732",
+    "dependencySignatures": [
+      "public._bank_mask(text)",
+      "public._sf_ok(uuid,text)",
+      "public.bank_accounts_list(uuid)",
+      "public.is_org_owner(uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_admin_accounts(uuid,jsonb)",
+    "source": "supabase/migrations/20261209075701_27611094-8eb0-4288-b110-d1f93e4499b8.sql",
+    "dependencies": [
+      "public._bank_owner_guard",
+      "public.bank_admin_accounts"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "83676e1bfbaf027d93c18608f8acad5a9041c4bf46cdb3476ca004155ba7baa9",
+    "dependencySignatures": [
+      "public._bank_owner_guard(uuid)",
+      "public.bank_admin_accounts(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_audit_list(uuid,jsonb)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_owner_guard",
+      "public.bank_audit_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9dc1165b4def594774ff5dbbeabfcb84f180bd0fec7b3302ad00d81a0c24531a",
+    "dependencySignatures": [
+      "public._bank_owner_guard(uuid)",
+      "public.bank_audit_list(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_bank_delete(uuid,uuid)",
+    "source": "supabase/migrations/20261209055252_b1a52b66-5363-4401-927a-c69881cb96e1.sql",
+    "dependencies": [
+      "public._bank_can_edit_bank",
+      "public._bank_owner_guard",
+      "public.bank_bank_delete"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "d20c08238663fb9a1c33771ae7a321909a6ae04e6e4772cb749efef6358a15bc",
+    "dependencySignatures": [
+      "public._bank_can_edit_bank(uuid,uuid)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_bank_delete(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_bank_save(uuid,jsonb)",
+    "source": "supabase/migrations/20261209055252_b1a52b66-5363-4401-927a-c69881cb96e1.sql",
+    "dependencies": [
+      "public._bank_can_edit_bank",
+      "public._bank_owner_guard",
+      "public.bank_bank_save"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "08e99acb8cc475ccdd2bc91ad0d755c4645518eb4e6872f055cc8d7bebdfd977",
+    "dependencySignatures": [
+      "public._bank_can_edit_bank(uuid,uuid)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_bank_save(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_banks_list(uuid)",
+    "source": "supabase/migrations/20261209055252_b1a52b66-5363-4401-927a-c69881cb96e1.sql",
+    "dependencies": [
+      "public._bank_can_edit_bank",
+      "public._bank_owner_guard",
+      "public.bank_banks_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f5f3e4e6c11443b842035b4b524f03b345670170a01ea4fa079ecb32fc625623",
+    "dependencySignatures": [
+      "public._bank_can_edit_bank(uuid,uuid)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_banks_list(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_abort(uuid)",
+    "source": "supabase/migrations/20261209072112_c58bc8e9-a0b7-4d83-9837-8e0fb2ea9d1e.sql",
+    "dependencies": [
+      "public._bank_family_guardian",
+      "public.bank_claim_abort"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "3db37b6c9e21ee4dde1809381157b43b741e8ced473cbe6113d5f2fb967c2d2f",
+    "dependencySignatures": [
+      "public._bank_family_guardian()",
+      "public.bank_claim_abort(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_action(uuid,uuid,text,text,int)",
+    "source": "supabase/migrations/20261209071620_daacc104-f88f-492f-825b-1eb84173c4b1.sql",
+    "dependencies": [
+      "public._bank_claim_guard",
+      "public._bank_step_ok",
+      "public._notify",
+      "public.bank_claim_action",
+      "public.bank_claim_detail"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c96d2af55e90a39945b57f5d85b2d85efb27f22fce47ba6a426da97622c0bc82",
+    "dependencySignatures": [
+      "public._bank_claim_guard(uuid,text)",
+      "public._bank_step_ok(text,text,text)",
+      "public._notify(uuid,uuid,text,text,text,text,text)",
+      "public.bank_claim_action(uuid,uuid,text,text,int)",
+      "public.bank_claim_detail(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_attachment_read(uuid)",
+    "source": "supabase/migrations/20261209071358_ae556338-5565-4087-83e4-6cc0f97dea80.sql",
+    "dependencies": [
+      "public._bank_claim_ok",
+      "public.bank_claim_attachment_read"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "04e92c2765c2e0cabc505251fe649ac43445b2949751d1f7f00b3da8caa4bbca",
+    "dependencySignatures": [
+      "public._bank_claim_ok(uuid,text)",
+      "public.bank_claim_attachment_read(uuid)",
+      "public.bank_claim_attachment_read(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_attachment_read(uuid,uuid)",
+    "source": "supabase/migrations/20261209075701_27611094-8eb0-4288-b110-d1f93e4499b8.sql",
+    "dependencies": [
+      "public._bank_claim_ok",
+      "public.bank_claim_attachment_read"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "92e2b2559f2be99d390f759072bb4e6f3e0015ab689457be3ae8a7354d279e49",
+    "dependencySignatures": [
+      "public._bank_claim_ok(uuid,text)",
+      "public.bank_claim_attachment_read(uuid)",
+      "public.bank_claim_attachment_read(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_begin(jsonb)",
+    "source": "supabase/migrations/20261209071358_ae556338-5565-4087-83e4-6cc0f97dea80.sql",
+    "dependencies": [
+      "public._bank_claim_rate_guard",
+      "public._bank_claim_validate",
+      "public._bank_family_guardian",
+      "public.bank_claim_begin"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "3ccd1a85b946139d4181f5c4e4690ac76ccf7e431b43a06271a523cc9b67e18f",
+    "dependencySignatures": [
+      "public._bank_claim_rate_guard(uuid)",
+      "public._bank_claim_validate(jsonb)",
+      "public._bank_family_guardian()",
+      "public.bank_claim_begin(jsonb)",
+      "public.bank_claim_begin(jsonb,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_begin(jsonb,jsonb)",
+    "source": "supabase/migrations/20261209073201_2e4763f5-9d8d-4fb9-916e-5f25403daf15.sql",
+    "dependencies": [
+      "public._bank_claim_rate_guard",
+      "public._bank_claim_validate",
+      "public._bank_family_guardian",
+      "public.bank_claim_begin"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "74cb00283b612240f5aad80a8bc8fe06e7825d8eb7e1a5c26b2844cd54cc2af4",
+    "dependencySignatures": [
+      "public._bank_claim_rate_guard(uuid)",
+      "public._bank_claim_validate(jsonb)",
+      "public._bank_family_guardian()",
+      "public.bank_claim_begin(jsonb)",
+      "public.bank_claim_begin(jsonb,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_begin_debug(jsonb,jsonb)",
+    "source": "supabase/migrations/20261209073053_a7dba98a-cc32-466c-b44c-c486a740e0f9.sql",
+    "dependencies": [
+      "public.bank_claim_begin",
+      "public.bank_claim_begin_debug"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "adfef689ef4b48148f92ce1f48297e522ab60a38db1a4aeb9f2acc95f928c06d",
+    "dependencySignatures": [
+      "public.bank_claim_begin(jsonb)",
+      "public.bank_claim_begin(jsonb,jsonb)",
+      "public.bank_claim_begin_debug(jsonb,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_caps(uuid)",
+    "source": "supabase/migrations/20261209071620_daacc104-f88f-492f-825b-1eb84173c4b1.sql",
+    "dependencies": [
+      "public._bank_claim_ok",
+      "public.bank_claim_caps"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "97b3b6b159f7d693c8386ec21cdf77d05090af83dbde024de23c83d23121c82f",
+    "dependencySignatures": [
+      "public._bank_claim_ok(uuid,text)",
+      "public.bank_claim_caps(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_detail(uuid,uuid)",
+    "source": "supabase/migrations/20261209071858_2034f3a9-2cf7-4512-98c2-23cfbbfc25c9.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._bank_claim_guard",
+      "public._sf_balance",
+      "public._sf_summary",
+      "public.bank_claim_detail"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "3e817da9e42d31a283fe39f99133b65d1a54d2ddde982ce6609f8d2d6cee360a",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._bank_claim_guard(uuid,text)",
+      "public._sf_balance(uuid)",
+      "public._sf_summary(uuid,uuid)",
+      "public.bank_claim_detail(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_finish(uuid,jsonb)",
+    "source": "supabase/migrations/20261209073302_7627d280-23a1-4b8a-a18d-4e171e01665d.sql",
+    "dependencies": [
+      "public._bank_claim_notify_staff",
+      "public._bank_family_guardian",
+      "public.bank_claim_finish",
+      "public.school_today"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "1805ad1307310bb67f6d6310c44dfdd716422f806f74d83604d66c51f5d557ad",
+    "dependencySignatures": [
+      "public._bank_claim_notify_staff(uuid,text)",
+      "public._bank_family_guardian()",
+      "public.bank_claim_finish(uuid,jsonb)",
+      "public.school_today()"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_finish_debug(uuid,jsonb)",
+    "source": "supabase/migrations/20261209072347_8e9d70ca-483b-49b8-adb5-2fa53e07347e.sql",
+    "dependencies": [
+      "public.bank_claim_finish",
+      "public.bank_claim_finish_debug"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ee233dc3813c9cac0f4609022104c2b58d7df39fb22f86b53cd58bfcb9e3fd37",
+    "dependencySignatures": [
+      "public.bank_claim_finish(uuid,jsonb)",
+      "public.bank_claim_finish_debug(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_list(uuid,jsonb)",
+    "source": "supabase/migrations/20261209071620_daacc104-f88f-492f-825b-1eb84173c4b1.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._bank_claim_guard",
+      "public.bank_claim_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "72967ef9d56e14a32308618a6a7791f9c73166577216787c3503b3e9ca16da3f",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._bank_claim_guard(uuid,text)",
+      "public.bank_claim_list(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_claim_overview(uuid)",
+    "source": "supabase/migrations/20261209071620_daacc104-f88f-492f-825b-1eb84173c4b1.sql",
+    "dependencies": [
+      "public._bank_claim_guard",
+      "public.bank_claim_overview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2b3e8ce4d0e56236397b26fc3a0f1685b1d21ab45424a8ccc54c4bf3e0d6797d",
+    "dependencySignatures": [
+      "public._bank_claim_guard(uuid,text)",
+      "public.bank_claim_overview(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_connection_save(uuid,jsonb)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_owner_guard",
+      "public.bank_connection_save"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "01596aac6b95c99378ab4d75696185f15f2716661125dc04915f04a1564c07a4",
+    "dependencySignatures": [
+      "public._bank_owner_guard(uuid)",
+      "public.bank_connection_save(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_connections_list(uuid)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_owner_guard",
+      "public._bank_secret",
+      "public.bank_connections_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "23b85c9665dc834755a3d92512cd7e311240532305f045f6fb5e74a9d628253a",
+    "dependencySignatures": [
+      "public._bank_owner_guard(uuid)",
+      "public._bank_secret(text)",
+      "public.bank_connections_list(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_family_accounts()",
+    "source": "supabase/migrations/20261209082752_0cefe42e-9b9f-4a0b-be39-6105c6687893.sql",
+    "dependencies": [
+      "public._bank_family_guardian",
+      "public._bank_legacy_conflict",
+      "public.bank_family_accounts"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "894c7feaaac7357ad673be69ed17aff7b845b53b7e4c5baedf236dbbba5605bc",
+    "dependencySignatures": [
+      "public._bank_family_guardian()",
+      "public._bank_legacy_conflict(uuid,uuid,text)",
+      "public.bank_family_accounts()"
+    ]
+  },
+  {
+    "signature": "public.bank_family_claim(uuid)",
+    "source": "supabase/migrations/20261209075701_27611094-8eb0-4288-b110-d1f93e4499b8.sql",
+    "dependencies": [
+      "public.bank_family_claim"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ead7a35d719bfdffb4d633d09493603686f289830a90a0f240ba34021569847e",
+    "dependencySignatures": [
+      "public.bank_family_claim(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_family_claim_cancel(uuid)",
+    "source": "supabase/migrations/20261209071358_ae556338-5565-4087-83e4-6cc0f97dea80.sql",
+    "dependencies": [
+      "public.bank_family_claim_cancel"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8c5f2aea9758b8c530d54b7bb9b971c685c81affd4d9443bd98832ed484f05b5",
+    "dependencySignatures": [
+      "public.bank_family_claim_cancel(uuid)",
+      "public.bank_family_claim_cancel(uuid,int)",
+      "public.bank_family_claim_cancel(uuid,integer)"
+    ]
+  },
+  {
+    "signature": "public.bank_family_claim_cancel(uuid,int)",
+    "source": "supabase/migrations/20261209071858_2034f3a9-2cf7-4512-98c2-23cfbbfc25c9.sql",
+    "dependencies": [
+      "public._bank_claim_notify_staff",
+      "public.bank_family_claim_cancel"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "17a80fea799473a320ce5b3ecd8f322fee23b9990e778e9f2ee5e863b966e564",
+    "dependencySignatures": [
+      "public._bank_claim_notify_staff(uuid,text)",
+      "public.bank_family_claim_cancel(uuid)",
+      "public.bank_family_claim_cancel(uuid,int)",
+      "public.bank_family_claim_cancel(uuid,integer)"
+    ]
+  },
+  {
+    "signature": "public.bank_family_claim_cancel(uuid,integer)",
+    "source": "supabase/migrations/20261209075701_27611094-8eb0-4288-b110-d1f93e4499b8.sql",
+    "dependencies": [
+      "public._bank_claim_notify_staff",
+      "public.bank_family_claim_cancel"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f0e00246cc282a3b5ae97808619c89b25501272e437a5c19461f31ef73f265bb",
+    "dependencySignatures": [
+      "public._bank_claim_notify_staff(uuid,text)",
+      "public.bank_family_claim_cancel(uuid)",
+      "public.bank_family_claim_cancel(uuid,int)",
+      "public.bank_family_claim_cancel(uuid,integer)"
+    ]
+  },
+  {
+    "signature": "public.bank_family_claim_options()",
+    "source": "supabase/migrations/20261209071358_ae556338-5565-4087-83e4-6cc0f97dea80.sql",
+    "dependencies": [
+      "public._bank_family_guardian",
+      "public.bank_family_claim_options",
+      "public.section_enabled",
+      "public.sf_family"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "dab5094ec32374bcaae5bbb47cc9c5cb01fd1b0227e7636f06bde45e6c55ff3c",
+    "dependencySignatures": [
+      "public._bank_family_guardian()",
+      "public.bank_family_claim_options()",
+      "public.bank_family_claim_options(uuid)",
+      "public.section_enabled(uuid,text)",
+      "public.sf_family(text)"
+    ]
+  },
+  {
+    "signature": "public.bank_family_claim_options(uuid)",
+    "source": "supabase/migrations/20261209071531_638773c1-d0f5-4208-b6c6-942d2c8626a2.sql",
+    "dependencies": [
+      "public._bank_family_account_ok",
+      "public._bank_family_guardian",
+      "public.bank_family_accounts",
+      "public.bank_family_claim_options",
+      "public.sf_family"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2e32abf9148927bfd69ca3a91e645e550183b688c8203c81298cdf586848cf63",
+    "dependencySignatures": [
+      "public._bank_family_account_ok(uuid)",
+      "public._bank_family_guardian()",
+      "public.bank_family_accounts()",
+      "public.bank_family_claim_options()",
+      "public.bank_family_claim_options(uuid)",
+      "public.sf_family(text)"
+    ]
+  },
+  {
+    "signature": "public.bank_family_claims(jsonb)",
+    "source": "supabase/migrations/20261209075701_27611094-8eb0-4288-b110-d1f93e4499b8.sql",
+    "dependencies": [
+      "public._bank_family_guardian",
+      "public.bank_family_claims"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "5d27fea4035a30a7d726dee20bddc8ab551c49fab93d95dbabd9113f5e606a08",
+    "dependencySignatures": [
+      "public._bank_family_guardian()",
+      "public.bank_family_claims(jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_financial_queue(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public._bank_match_row",
+      "public.bank_financial_queue"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f4e7d21f8bb3b4833ee7ea79e02ff1573bf7667e3f3c1ca9a41384333bc0835b",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public._bank_match_row(bank_transaction_matches)",
+      "public.bank_financial_queue(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_import_begin(uuid,jsonb,text)",
+    "source": "supabase/migrations/20261209062109_5122f05b-4fbd-44e0-b3ef-e437d37a875b.sql",
+    "dependencies": [
+      "public._bank_import_check",
+      "public._bank_recon_guard",
+      "public.bank_import_begin"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "82e4e4d8ab04f35d1914ba06fcc04949a9ed36db03eb8fcb0447c94ba4433bb0",
+    "dependencySignatures": [
+      "public._bank_import_check(uuid,jsonb,text)",
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_import_begin(uuid,jsonb,text)"
+    ]
+  },
+  {
+    "signature": "public.bank_import_fail(uuid,jsonb)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_recon_guard",
+      "public.bank_import_fail"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4afe97faaf10874eb3a5c53600ed71fde8a0f0e3c6e62e9562cf68ec658c4533",
+    "dependencySignatures": [
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_import_fail(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_import_finish(uuid,uuid,jsonb,text,text)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_import_check",
+      "public._bank_recon_guard",
+      "public._bank_txn_ingest",
+      "public.bank_import_finish"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "90631d5c3468c8eb8829e8ab9b91777388822353dbdf520e3f458a9ef9479bd2",
+    "dependencySignatures": [
+      "public._bank_import_check(uuid,jsonb,text)",
+      "public._bank_recon_guard(uuid,text)",
+      "public._bank_txn_ingest(uuid,jsonb)",
+      "public.bank_import_finish(uuid,uuid,jsonb,text,text)"
+    ]
+  },
+  {
+    "signature": "public.bank_import_preview(uuid,jsonb)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_import_token",
+      "public._bank_import_validate",
+      "public._bank_recon_guard",
+      "public.bank_import_preview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "bce0224453ecafb1fd29d5204e071793c128d2d29385f62783bdfbf86b756ef7",
+    "dependencySignatures": [
+      "public._bank_import_token(uuid,jsonb,timestamptz,uuid)",
+      "public._bank_import_validate(uuid,jsonb)",
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_import_preview(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_import_template_save(uuid,jsonb)",
+    "source": "supabase/migrations/20261209062109_5122f05b-4fbd-44e0-b3ef-e437d37a875b.sql",
+    "dependencies": [
+      "public._bank_recon_guard",
+      "public.bank_import_template_save",
+      "public.bank_import_templates",
+      "public.is_platform_admin"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "30f8a3fb2362dc0e10569f338c2a2a2875cb8638ff341cbf959f430f1bb6ead1",
+    "dependencySignatures": [
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_import_template_save(uuid,jsonb)",
+      "public.bank_import_templates(uuid)",
+      "public.is_platform_admin()"
+    ]
+  },
+  {
+    "signature": "public.bank_import_templates(uuid)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_recon_guard",
+      "public.bank_import_templates"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "04102c64fd71dad64bb02229350c21801c58af4d4ce2dba9abf09da901b9cd12",
+    "dependencySignatures": [
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_import_templates(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_legacy_migrate(uuid,jsonb)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_iban_ok",
+      "public._bank_owner_guard",
+      "public.bank_legacy_migrate"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9980346091bdb9104c2b53c698f697ca1f0978ee70f3a8868f470ee1fe14d0d4",
+    "dependencySignatures": [
+      "public._bank_iban_ok(text)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_legacy_migrate(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_legacy_preview(uuid)",
+    "source": "supabase/migrations/20261209054600_99516974-9aa4-4e7b-a8ba-415c294ad2e1.sql",
+    "dependencies": [
+      "public._bank_iban_ok",
+      "public._bank_owner_guard",
+      "public.bank_legacy_preview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "cab2117bbd975a6bee57b20c91e7cb853a1f57555a77636f30d3ffcf89931066",
+    "dependencySignatures": [
+      "public._bank_iban_ok(text)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_legacy_preview(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_logo_commit(uuid,uuid,text)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_can_edit_bank",
+      "public._bank_owner_guard",
+      "public.bank_logo_commit"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "bee34ee2c892299144846a168cdb77ee49ea73b89a03f7fdb3d2837e949d7c0b",
+    "dependencySignatures": [
+      "public._bank_can_edit_bank(uuid,uuid)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_logo_commit(uuid,uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.bank_logo_read(uuid)",
+    "source": "supabase/migrations/20261209071358_ae556338-5565-4087-83e4-6cc0f97dea80.sql",
+    "dependencies": [
+      "public._bank_family_account_ok",
+      "public._bank_recon_ok",
+      "public.bank_logo_read"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c16d473a58a35240a4cb399d719cf70c4b8b4a88d4c432e93b4b41148f78f15d",
+    "dependencySignatures": [
+      "public._bank_family_account_ok(uuid)",
+      "public._bank_recon_ok(uuid,text)",
+      "public.bank_logo_read(uuid)",
+      "public.bank_logo_read(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_logo_read(uuid,uuid)",
+    "source": "supabase/migrations/20261209071927_90af52ff-043c-47e5-ad48-fbf987f625fd.sql",
+    "dependencies": [
+      "public._bank_family_account_ok",
+      "public._bank_recon_ok",
+      "public.bank_logo_read",
+      "public.is_org_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "20fb39b32435e40b051fcb1eae6262fde18c8c3a8625e6af33b7bb5e7b789474",
+    "dependencySignatures": [
+      "public._bank_family_account_ok(uuid)",
+      "public._bank_recon_ok(uuid,text)",
+      "public.bank_logo_read(uuid)",
+      "public.bank_logo_read(uuid,uuid)",
+      "public.is_org_owner(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_action(uuid,text,jsonb)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_claim_available",
+      "public._bank_match_engine",
+      "public._bank_match_ok",
+      "public._bank_score_claim",
+      "public._bank_settings",
+      "public._bank_txn_available",
+      "public._notify",
+      "public.bank_match_action"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4108944f32b9cf882735b493ad79009e55c496b7d058fcf7e1dd6db2c724ba3a",
+    "dependencySignatures": [
+      "public._bank_claim_available(uuid)",
+      "public._bank_match_engine(uuid,uuid,jsonb,text,uuid)",
+      "public._bank_match_ok(uuid,text)",
+      "public._bank_score_claim(bank_transactions,bank_transfer_claims,bank_match_settings)",
+      "public._bank_settings(uuid)",
+      "public._bank_txn_available(uuid)",
+      "public._notify(uuid,uuid,text,text,text,text,text)",
+      "public.bank_match_action(uuid,text,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_detail(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._bank_match_ok",
+      "public._bank_match_row",
+      "public.bank_match_detail"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2cb06cb62725d0344c4f5d0299b76d477d52e7b399a6a1ca5ae37b75d8f13335",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._bank_match_ok(uuid,text)",
+      "public._bank_match_row(bank_transaction_matches)",
+      "public.bank_match_detail(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_list(uuid,jsonb)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public._bank_match_row",
+      "public.bank_match_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "16460ed416c7c9cf70d7f850c4f7bf359d9f210631a0bffde77106586df40fc0",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public._bank_match_row(bank_transaction_matches)",
+      "public.bank_match_list(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_manual(uuid,uuid,jsonb)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public._bank_score_claim",
+      "public._bank_settings",
+      "public.bank_match_action",
+      "public.bank_match_manual"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "91553af7f587be26b1e8ccdef92c36c070be3bb30c215401d2d4276211f330d9",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public._bank_score_claim(bank_transactions,bank_transfer_claims,bank_match_settings)",
+      "public._bank_settings(uuid)",
+      "public.bank_match_action(uuid,text,jsonb)",
+      "public.bank_match_manual(uuid,uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_overview(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public.bank_match_overview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "71587dbad1f41be1c7b0bcac5b7b9d38a6fe2d13814b2c6a34e7afbebe66de36",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public.bank_match_overview(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_run(uuid,jsonb)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_engine",
+      "public._bank_match_ok",
+      "public.bank_match_run",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "002e5412df822fa77f3b3810aa870496532c289f97aceb67f136e8d0e2ca1fa1",
+    "dependencySignatures": [
+      "public._bank_match_engine(uuid,uuid,jsonb,text,uuid)",
+      "public._bank_match_ok(uuid,text)",
+      "public.bank_match_run(uuid,jsonb)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_runs_list(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public.bank_match_runs_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "915d3e4e66ed20e085dd042ec1defd9a644a949530d01fc009f13e5632152b21",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public.bank_match_runs_list(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_settings_get(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_settings",
+      "public.bank_match_settings_get",
+      "public.is_org_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2536f55b4a33486bfbe2f066f780b871a4d4ea8384a04b12c9a3283a729bbc0a",
+    "dependencySignatures": [
+      "public._bank_settings(uuid)",
+      "public.bank_match_settings_get(uuid)",
+      "public.is_org_owner(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_match_settings_save(uuid,jsonb)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_settings",
+      "public.bank_match_settings_save",
+      "public.is_org_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4b03b42642e938c6e6aed8b5c7973e5c4da2afaa4addbe175ed0552533faad6d",
+    "dependencySignatures": [
+      "public._bank_settings(uuid)",
+      "public.bank_match_settings_save(uuid,jsonb)",
+      "public.is_org_owner(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_overview(uuid,jsonb)",
+    "source": "supabase/migrations/20261209071813_c6c60349-e11e-4b35-9e29-0befd2a2046f.sql",
+    "dependencies": [
+      "public._bank_owner_guard",
+      "public.bank_overview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8ee5f914379fc749a670e6776c3c6b56f238fa6fd1bfdae041492c27c1e70e6e",
+    "dependencySignatures": [
+      "public._bank_owner_guard(uuid)",
+      "public.bank_overview(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_payer_list(uuid)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._bank_match_ok",
+      "public.bank_payer_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "db87bd3156bb7fef83098e808ca7fd3d6c909470e7151e30b94d25940613e4e7",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._bank_match_ok(uuid,text)",
+      "public.bank_payer_list(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_payer_revoke(uuid,text)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public.bank_payer_revoke"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "108c34ec9e73dcd656413c4a2e8e5362223d32d79b268725772169accfd2886d",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public.bank_payer_revoke(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.bank_payer_verify(uuid,boolean,text)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_ok",
+      "public.bank_payer_verify"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "14eb513a4689f9f2945dbea4e1bf9d06083634a4963eb02cf0c5c6a8afc0bc87",
+    "dependencySignatures": [
+      "public._bank_match_ok(uuid,text)",
+      "public.bank_payer_verify(uuid,boolean,text)"
+    ]
+  },
+  {
+    "signature": "public.bank_recon_accounts(uuid)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_mask",
+      "public._bank_recon_guard",
+      "public.bank_recon_accounts",
+      "public.is_org_owner"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "641300690db98ed2929dc14962aaa72301affb076a743b7b09778e92ef8b97a6",
+    "dependencySignatures": [
+      "public._bank_mask(text)",
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_recon_accounts(uuid)",
+      "public.is_org_owner(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_recon_caps(uuid)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_recon_ok",
+      "public.bank_recon_caps",
+      "public.is_org_owner",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "1bee0e7e42d7b7493fe64c3a439a8bb0a960894c9773a2118ced18802956ecfa",
+    "dependencySignatures": [
+      "public._bank_recon_ok(uuid,text)",
+      "public.bank_recon_caps(uuid)",
+      "public.is_org_owner(uuid)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_recon_import_detail(uuid,uuid)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_recon_guard",
+      "public.bank_recon_import_detail"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c9e5f39961df129120f6fe8633281fa7b6cf05b5b09dd01e24a68befd53b8a3f",
+    "dependencySignatures": [
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_recon_import_detail(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_recon_imports(uuid,jsonb)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_mask",
+      "public._bank_recon_guard",
+      "public.bank_recon_imports"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "3966723c62dde11db98f1a967785295b7f007726496f08e604b3040cb510edbe",
+    "dependencySignatures": [
+      "public._bank_mask(text)",
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_recon_imports(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_recon_overview(uuid,jsonb)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_recon_guard",
+      "public.bank_recon_overview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6f4439c655763c973113de81804bef4eb3af487075b9a08b44d114f1c559cc86",
+    "dependencySignatures": [
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_recon_overview(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_recon_transaction(uuid,uuid)",
+    "source": "supabase/migrations/20261209061349_7344b796-c50e-4ed3-ab68-9ee7dd130a00.sql",
+    "dependencies": [
+      "public._bank_mask",
+      "public._bank_recon_guard",
+      "public.bank_recon_transaction"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "127c34fe327e23911713b58148a630cf6955e1b60864a4ff77a2f09a27a81427",
+    "dependencySignatures": [
+      "public._bank_mask(text)",
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_recon_transaction(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_recon_transactions(uuid,jsonb)",
+    "source": "supabase/migrations/20261209062219_2ec25ffa-1858-4d6f-9f0e-1314a2b479e7.sql",
+    "dependencies": [
+      "public._bank_mask",
+      "public._bank_recon_guard",
+      "public.bank_recon_transactions"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2284f3e74e71e2ae5734bf2e0eb36fccc95640f8eb3ac48f80486d2efcb2a048",
+    "dependencySignatures": [
+      "public._bank_mask(text)",
+      "public._bank_recon_guard(uuid,text)",
+      "public.bank_recon_transactions(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.bank_sync_log(uuid)",
+    "source": "supabase/migrations/20261209075701_27611094-8eb0-4288-b110-d1f93e4499b8.sql",
+    "dependencies": [
+      "public._bank_mask",
+      "public._bank_owner_guard",
+      "public.bank_sync_log"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "99a4d82e43c8f32f81d780be16542a15316ef92bd2423078a32d4baae710b273",
+    "dependencySignatures": [
+      "public._bank_mask(text)",
+      "public._bank_owner_guard(uuid)",
+      "public.bank_sync_log(uuid)"
+    ]
+  },
+  {
+    "signature": "public.bank_txn_classify(uuid,text,text)",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._bank_match_engine",
+      "public._bank_match_ok",
+      "public.bank_txn_classify"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0efb475e9c772deb7e6c5241b11687d49b8bf5093c276db5d7cc478a5a685552",
+    "dependencySignatures": [
+      "public._bank_match_engine(uuid,uuid,jsonb,text,uuid)",
+      "public._bank_match_ok(uuid,text)",
+      "public.bank_txn_classify(uuid,text,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_allows(uuid,text,text)",
+    "source": "supabase/migrations/20261103144438_dac05d43-39dc-476e-aae8-8b6f39ab1596.sql",
+    "dependencies": [
+      "public._perm_allows_user",
+      "public.perm_allows"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6b3bec7f39cfcb0a5773b6644fd89ac424b593f9e9781320dd332f1d2dfd579a",
+    "dependencySignatures": [
+      "public._perm_allows_user(uuid,uuid,text,text)",
+      "public.perm_allows(uuid,text,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_apply(uuid,uuid,jsonb,text)",
+    "source": "supabase/migrations/20261104055805_0cfa82ca-2a26-45d5-8bad-cf3e8d83e88f.sql",
+    "dependencies": [
+      "public.is_org_owner",
+      "public.perm_apply",
+      "public.perm_assign",
+      "public.perm_override_set"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a32578a5347c3e7970b3527fa4f561e92662dbc76009b2fe283809ad6b4ed8a9",
+    "dependencySignatures": [
+      "public.is_org_owner(uuid)",
+      "public.perm_apply(uuid,uuid,jsonb,text)",
+      "public.perm_assign(uuid,uuid,uuid,boolean,uuid[],numeric,text)",
+      "public.perm_override_set(uuid,uuid,text,text,text,text,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_assign(uuid,uuid,uuid,boolean,uuid[],numeric,text)",
+    "source": "supabase/migrations/20261103095117_db078759-a1e2-4fe6-bbb4-72ffe2e1162a.sql",
+    "dependencies": [
+      "public._perm_staff",
+      "public.is_org_owner",
+      "public.perm_assign",
+      "public.school_org"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9607ebfb423c1e8d9d41389c6dee2bf31d3b0dd2afd672e39e1c67bea055d0b6",
+    "dependencySignatures": [
+      "public._perm_staff(uuid,uuid)",
+      "public.is_org_owner(uuid)",
+      "public.perm_assign(uuid,uuid,uuid,boolean,uuid[],numeric,text)",
+      "public.school_org(uuid)"
+    ]
+  },
+  {
+    "signature": "public.perm_catalog()",
+    "source": "supabase/migrations/20261209083713_09c9103b-7def-42b8-a2a6-e835c2b2b448.sql",
+    "dependencies": [
+      "public._perm_catalog_v_bank06",
+      "public.perm_catalog"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "67f4ddaf583fe21a4390863223a23f1ea3fd2843bfdc74067f8eb808fec68065",
+    "dependencySignatures": [
+      "public._perm_catalog_v_bank06()",
+      "public.perm_catalog()"
+    ]
+  },
+  {
+    "signature": "public.perm_disabled_areas(uuid)",
+    "source": "supabase/migrations/20261104155545_6e3e3f33-6856-4a13-8915-18d9c5b7f0c4.sql",
+    "dependencies": [
+      "public.is_org_owner",
+      "public.perm_disabled_areas",
+      "public.section_enabled"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "cbed35226c6d6bb4036344097f208d881bea55d32bfda3ffd88c20895f96f9cc",
+    "dependencySignatures": [
+      "public.is_org_owner(uuid)",
+      "public.perm_disabled_areas(uuid)",
+      "public.section_enabled(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_effective(uuid,uuid)",
+    "source": "supabase/migrations/20261117212830_236c41b1-2152-42d9-8bcb-4de97df68e57.sql",
+    "dependencies": [
+      "public._perm_area",
+      "public._perm_base",
+      "public._perm_denied",
+      "public._perm_granted",
+      "public._perm_owner",
+      "public._perm_staff",
+      "public.is_org_owner",
+      "public.perm_catalog",
+      "public.perm_effective",
+      "public.perm_scope",
+      "public.section_enabled"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9922c2f3b60632ac2e2306b8cb272dfc66706fde43e0ed65ed47342738022446",
+    "dependencySignatures": [
+      "public._perm_area(text)",
+      "public._perm_base(uuid,uuid,text,text)",
+      "public._perm_denied(uuid,uuid,text,text)",
+      "public._perm_granted(uuid,uuid,text,text)",
+      "public._perm_owner(uuid,uuid)",
+      "public._perm_staff(uuid,uuid)",
+      "public.is_org_owner(uuid)",
+      "public.perm_catalog()",
+      "public.perm_effective(uuid,uuid)",
+      "public.perm_scope(uuid,uuid,text,text)",
+      "public.section_enabled(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_log_list(uuid)",
+    "source": "supabase/migrations/20261103095117_db078759-a1e2-4fe6-bbb4-72ffe2e1162a.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public.is_org_owner",
+      "public.perm_log_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "aba37a1633edad6ffc12b515dac2120a0284d8a8e9ca078843e962023ceca3ab",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public.is_org_owner(uuid)",
+      "public.perm_log_list(uuid)"
+    ]
+  },
+  {
+    "signature": "public.perm_my_school(uuid)",
+    "source": "supabase/migrations/20261103144438_dac05d43-39dc-476e-aae8-8b6f39ab1596.sql",
+    "dependencies": [
+      "public.perm_allows",
+      "public.perm_catalog",
+      "public.perm_my_school"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2c3387ca78ad560218d34d9573311076fbcbae99fa8012274d5881252d1b9226",
+    "dependencySignatures": [
+      "public.perm_allows(uuid,text,text)",
+      "public.perm_catalog()",
+      "public.perm_my_school(uuid)"
+    ]
+  },
+  {
+    "signature": "public.perm_override_set(uuid,uuid,text,text,text,text,text)",
+    "source": "supabase/migrations/20261103144438_dac05d43-39dc-476e-aae8-8b6f39ab1596.sql",
+    "dependencies": [
+      "public._perm_owner",
+      "public._perm_staff",
+      "public._perm_valid",
+      "public.is_org_owner",
+      "public.perm_override_set"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "7f3544d2a1a315ff30a4bfb9fe67e02c2a127a766388da064495d9e7d2ca3dcf",
+    "dependencySignatures": [
+      "public._perm_owner(uuid,uuid)",
+      "public._perm_staff(uuid,uuid)",
+      "public._perm_valid(text,text,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_override_set(uuid,uuid,text,text,text,text,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_people(uuid)",
+    "source": "supabase/migrations/20261103151021_e0a4e864-efd0-4583-9604-64a14fb44831.sql",
+    "dependencies": [
+      "public.is_org_owner",
+      "public.perm_people"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b48204aa5485fa06e0dd37cd6d6bbbe121226a13017e5137ef2f85810e28b3d6",
+    "dependencySignatures": [
+      "public.is_org_owner(uuid)",
+      "public.perm_people(uuid)"
+    ]
+  },
+  {
+    "signature": "public.perm_preview(uuid,uuid,jsonb)",
+    "source": "supabase/migrations/20261104061826_4594b8c1-eca1-4940-87a2-edb3cfc2661a.sql",
+    "dependencies": [
+      "public.is_org_owner",
+      "public.perm_apply",
+      "public.perm_effective",
+      "public.perm_preview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "87a3df99f2f7e1204ad21d43708b1c15122e01f39270a6d81428d58a5400ede3",
+    "dependencySignatures": [
+      "public.is_org_owner(uuid)",
+      "public.perm_apply(uuid,uuid,jsonb,text)",
+      "public.perm_effective(uuid,uuid)",
+      "public.perm_preview(uuid,uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.perm_preview_staff(uuid,uuid,text,uuid[],jsonb,jsonb)",
+    "source": "supabase/migrations/20261104061826_4594b8c1-eca1-4940-87a2-edb3cfc2661a.sql",
+    "dependencies": [
+      "public._staff_provision",
+      "public.is_org_owner",
+      "public.perm_effective",
+      "public.perm_preview_staff"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ac92fa2c69f3ff8497d88ea483cec04dd14c8c91aea4918a486c4cd7448b8489",
+    "dependencySignatures": [
+      "public._staff_provision(uuid,uuid,uuid,boolean,text,text,text,uuid[],jsonb,text)",
+      "public._staff_provision(uuid,uuid,uuid,boolean,text,text,text,uuid[],jsonb,text,jsonb)",
+      "public.is_org_owner(uuid)",
+      "public.perm_effective(uuid,uuid)",
+      "public.perm_preview_staff(uuid,uuid,text,uuid[],jsonb,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.perm_role_archive(uuid,uuid,boolean,text)",
+    "source": "supabase/migrations/20261103095117_db078759-a1e2-4fe6-bbb4-72ffe2e1162a.sql",
+    "dependencies": [
+      "public.is_org_owner",
+      "public.perm_role_archive"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "fd7220864943dd3c6850b9e8883d442de387be0654d5dfe5ef6608d2ac9a927c",
+    "dependencySignatures": [
+      "public.is_org_owner(uuid)",
+      "public.perm_role_archive(uuid,uuid,boolean,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_role_save(uuid,uuid,text,text,jsonb,text)",
+    "source": "supabase/migrations/20261103095117_db078759-a1e2-4fe6-bbb4-72ffe2e1162a.sql",
+    "dependencies": [
+      "public._perm_valid",
+      "public.is_org_owner",
+      "public.perm_role_save"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f05e7071e620eade837fa9292e608420918a890ec24838d67d21902840279aa5",
+    "dependencySignatures": [
+      "public._perm_valid(text,text,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_role_save(uuid,uuid,text,text,jsonb,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_roles_list(uuid)",
+    "source": "supabase/migrations/20261103144438_dac05d43-39dc-476e-aae8-8b6f39ab1596.sql",
+    "dependencies": [
+      "public.is_org_owner",
+      "public.perm_roles_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "230f65ff9c09c4ae2e45afbf09a6c862dab5d50f0035906a4885f43fa89490d9",
+    "dependencySignatures": [
+      "public.is_org_owner(uuid)",
+      "public.perm_roles_list(uuid)"
+    ]
+  },
+  {
+    "signature": "public.perm_scope(uuid,uuid,text,text)",
+    "source": "supabase/migrations/20261108103516_60fce660-2cde-46d0-a445-e1a83870b4d8.sql",
+    "dependencies": [
+      "public._perm_area",
+      "public._perm_owner",
+      "public._perm_staff",
+      "public._scope_rank",
+      "public.perm_scope",
+      "public.section_enabled"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "865439c55748d8f038aaa186ad0fb415e8783406985faf3c46ed9676a491f0a3",
+    "dependencySignatures": [
+      "public._perm_area(text)",
+      "public._perm_owner(uuid,uuid)",
+      "public._perm_staff(uuid,uuid)",
+      "public._scope_rank(text)",
+      "public.perm_scope(uuid,uuid,text,text)",
+      "public.section_enabled(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.perm_section_people(uuid)",
+    "source": "supabase/migrations/20261106165625_e38895cb-42aa-45dd-95b0-31227b521bfa.sql",
+    "dependencies": [
+      "public._perm_allows_user",
+      "public._perm_denied",
+      "public.is_org_owner",
+      "public.perm_catalog",
+      "public.perm_scope",
+      "public.perm_section_people"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "19318d1c2b6670ed2fbae39351f60be89d6645df0f43145a4e30a642562d5b48",
+    "dependencySignatures": [
+      "public._perm_allows_user(uuid,uuid,text,text)",
+      "public._perm_denied(uuid,uuid,text,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_catalog()",
+      "public.perm_scope(uuid,uuid,text,text)",
+      "public.perm_section_people(uuid)",
+      "public.perm_section_people(uuid,text)",
+      "public.perm_section_people(uuid,text[])"
+    ]
+  },
+  {
+    "signature": "public.perm_section_people(uuid,text)",
+    "source": "supabase/migrations/20261109090302_59cad53e-158f-4a66-9d9b-36b63f450531.sql",
+    "dependencies": [
+      "public._perm_allows_user",
+      "public._perm_denied",
+      "public.is_org_owner",
+      "public.perm_catalog",
+      "public.perm_scope",
+      "public.perm_section_people"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "35193eac3b2eae4d6e6ad2e89efe865a27d7a8e9bf0fb6527286bddd43f1bf18",
+    "dependencySignatures": [
+      "public._perm_allows_user(uuid,uuid,text,text)",
+      "public._perm_denied(uuid,uuid,text,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_catalog()",
+      "public.perm_scope(uuid,uuid,text,text)",
+      "public.perm_section_people(uuid)",
+      "public.perm_section_people(uuid,text)",
+      "public.perm_section_people(uuid,text[])"
+    ]
+  },
+  {
+    "signature": "public.perm_section_people(uuid,text[])",
+    "source": "supabase/migrations/20261109090402_6b6c41a5-b346-45f9-8703-1cb5d31856d9.sql",
+    "dependencies": [
+      "public._perm_allows_user",
+      "public._perm_denied",
+      "public.is_org_owner",
+      "public.perm_catalog",
+      "public.perm_scope",
+      "public.perm_section_people"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "fea7e10a45ac37e3143c5adec25a7d7030be1aa49be1029c021db5efa8c020ab",
+    "dependencySignatures": [
+      "public._perm_allows_user(uuid,uuid,text,text)",
+      "public._perm_denied(uuid,uuid,text,text)",
+      "public.is_org_owner(uuid)",
+      "public.perm_catalog()",
+      "public.perm_scope(uuid,uuid,text,text)",
+      "public.perm_section_people(uuid)",
+      "public.perm_section_people(uuid,text)",
+      "public.perm_section_people(uuid,text[])"
+    ]
+  },
+  {
+    "signature": "public.sf_adjustments(uuid,uuid)",
+    "source": "supabase/migrations/20261124192753_cfbb6ea6-545c-4748-a610-cbdac8e399eb.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public._sf_balance",
+      "public._sf_guard",
+      "public.sf_adjustments"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "08829716493f37d708b9d22f41fb70d607cd0337e7c1c7170dbeb0375c0dad22",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_adjustments(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_arrears(uuid,uuid)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_guard",
+      "public._sf_today",
+      "public.sf_arrears"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6b3d6eb32f6ec8bf60ce157532b028fce0dc39eccd718fe9df1e184f31f20e4c",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_today()",
+      "public.sf_arrears(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_bulk_apply(uuid,uuid,uuid,uuid[])",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._sf_bulk_rows",
+      "public._sf_create_tuition2",
+      "public._sf_event",
+      "public._sf_guard",
+      "public.is_org_owner",
+      "public.sf_bulk_apply"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4232e505cbb2500e7174b21c37256a0353eaf90ed37927932cd0006aca721106",
+    "dependencySignatures": [
+      "public._sf_bulk_rows(uuid,uuid,uuid,uuid[])",
+      "public._sf_create_tuition2(uuid,uuid,text)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.is_org_owner(uuid)",
+      "public.sf_bulk_apply(uuid,uuid,uuid,uuid[])"
+    ]
+  },
+  {
+    "signature": "public.sf_bulk_preview(uuid,uuid,uuid,uuid[])",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._sf_bulk_rows",
+      "public._sf_guard",
+      "public.sf_bulk_preview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4204ec3f79affbd86a33f78f62358b055a792c72f1ac74c6a5ebd03d19e775c4",
+    "dependencySignatures": [
+      "public._sf_bulk_rows(uuid,uuid,uuid,uuid[])",
+      "public._sf_guard(uuid,text)",
+      "public.sf_bulk_preview(uuid,uuid,uuid,uuid[])"
+    ]
+  },
+  {
+    "signature": "public.sf_bus_occupancy(uuid,uuid,integer)",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._sf_guard",
+      "public.sf_bus_occupancy"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "98a17d7e6a7eb0a6dcb9454c87a1da7bf1019d9b218c4f39a37ae33a7a79c7e1",
+    "dependencySignatures": [
+      "public._sf_guard(uuid,text)",
+      "public.sf_bus_occupancy(uuid,uuid,integer)"
+    ]
+  },
+  {
+    "signature": "public.sf_bus_roster(uuid,uuid,integer)",
+    "source": "supabase/migrations/20261124151004_1114bbb9-374a-4193-b653-77d40544c7e1.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_guard",
+      "public.sf_bus_roster"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6d51d5b261fad304b2f554be869641280a10aa1ea022a89820bd233a96a0cad9",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_bus_roster(uuid,uuid,integer)"
+    ]
+  },
+  {
+    "signature": "public.sf_can(uuid,text)",
+    "source": "supabase/migrations/20261124140545_96bba905-dcfe-4ff3-bc4f-cb88a2017cf3.sql",
+    "dependencies": [
+      "public._sf_ok",
+      "public.sf_can"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e86487248db962bc05d0c22443b1c02f9bb7258708fe2d6b32a627fb9f39ab88",
+    "dependencySignatures": [
+      "public._sf_ok(uuid,text)",
+      "public.sf_can(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.sf_carry_apply(uuid,uuid,text,text,uuid[],uuid[],text[],text)",
+    "source": "supabase/migrations/20261124143041_5c36ddda-e823-49c2-98b6-bbe4945173ce.sql",
+    "dependencies": [
+      "public._sf_carry_check",
+      "public._sf_carry_rows",
+      "public._sf_event",
+      "public.sf_carry_apply"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "06d1bc830ba3479945290b006277d298d0e569e27c297a16371d6f862d7b40d0",
+    "dependencySignatures": [
+      "public._sf_carry_check(uuid,text,text,text[])",
+      "public._sf_carry_rows(uuid,text,text,uuid[],uuid[],text[])",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public.sf_carry_apply(uuid,uuid,text,text,uuid[],uuid[],text[],text)"
+    ]
+  },
+  {
+    "signature": "public.sf_carry_preview(uuid,text,text,uuid[],uuid[],text[])",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_carry_check",
+      "public._sf_carry_rows",
+      "public.sf_carry_preview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "1c9c0dff6ce11a82e6371bd909c72be92112a5f64ed26ccd62493e113198a310",
+    "dependencySignatures": [
+      "public._sf_carry_check(uuid,text,text,text[])",
+      "public._sf_carry_rows(uuid,text,text,uuid[],uuid[],text[])",
+      "public.sf_carry_preview(uuid,text,text,uuid[],uuid[],text[])"
+    ]
+  },
+  {
+    "signature": "public.sf_carry_runs_list(uuid)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._adm_name",
+      "public.is_org_owner",
+      "public.sf_carry_runs_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "7a5100a7af4ab92602a92863aa3a5c889375250b94e644bbd06a74e03d517054",
+    "dependencySignatures": [
+      "public._adm_name(uuid)",
+      "public.is_org_owner(uuid)",
+      "public.sf_carry_runs_list(uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_children()",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public.sf_children",
+      "public.sf_get"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "1478836f8d8962c5cc63a10587db7883a590945a96cadd80b2fbf4b13f5c5a37",
+    "dependencySignatures": [
+      "public.sf_children()",
+      "public.sf_get(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_collect(uuid,uuid,jsonb)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_collect"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c7ca45fef1fefe41d8fa28fe7caf6f75bb0d087773997570857dce69c5bca685",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_collect(uuid,uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.sf_collection_lines(uuid,uuid)",
+    "source": "supabase/migrations/20261205213923_1d6525d3-8a69-4a4a-945a-0f93fe18f8d6.sql",
+    "dependencies": [
+      "private._sf_cls",
+      "public._adm_name",
+      "public._sf_guard",
+      "public.sf_collection_lines"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a49fa6510845f34a656f2490358f1f04cdc1fab2e0b4b24e17990a6a206d89c4",
+    "dependencySignatures": [
+      "private._sf_cls(uuid)",
+      "public._adm_name(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_collection_lines(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_copy_prices(uuid,uuid,uuid)",
+    "source": "supabase/migrations/20261201103838_997f617a-d430-4036-baae-b07921158f30.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public._sf_setup_year_guard",
+      "public.sf_copy_prices"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2128884ff5e50fc7605678b7a0ddc5783d001d8b58690e52442f8668899c2c1b",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_setup_year_guard(uuid,uuid)",
+      "public.sf_copy_prices(uuid,uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_create_tuition(uuid,uuid)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_create_tuition",
+      "public._sf_guard",
+      "public.sf_create_tuition"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "1b9fc94225b9e5cfe73cc7a8b5fa1fbe1a07ccbeed583a386c8b8b68490a988b",
+    "dependencySignatures": [
+      "public._sf_create_tuition(uuid,uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_create_tuition(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_credit_refund(uuid,uuid,uuid,numeric,text,text)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_credit_move",
+      "public.sf_credit_refund"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "66401f94bb05c7820f408d24468fca53d979fd9794a754e929680ad111b45d42",
+    "dependencySignatures": [
+      "public._sf_credit_move(uuid,uuid,text,uuid,uuid,numeric,text,text)",
+      "public.sf_credit_refund(uuid,uuid,uuid,numeric,text,text)"
+    ]
+  },
+  {
+    "signature": "public.sf_credit_use(uuid,uuid,uuid,uuid,numeric,text)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_credit_move",
+      "public.sf_credit_use"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "26dfe8cea72f6b63ae9d56524c88a8f740361c2ba2af645ad86d8a2acd1d9fe8",
+    "dependencySignatures": [
+      "public._sf_credit_move(uuid,uuid,text,uuid,uuid,numeric,text,text)",
+      "public.sf_credit_use(uuid,uuid,uuid,uuid,numeric,text)"
+    ]
+  },
+  {
+    "signature": "public.sf_dashboard(uuid,uuid)",
+    "source": "supabase/migrations/20261124182908_4810f833-a03f-409f-b7ab-2800fcc844e3.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_guard",
+      "public._sf_today",
+      "public.sf_dashboard"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "9b5db94e948e91a85a99af9b3c1b1cea64eafda11473c52962d3beedc0837786",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_today()",
+      "public.sf_dashboard(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_discount_apply(uuid,uuid,uuid[])",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_apply",
+      "public._sf_discount_amount",
+      "public._sf_guard",
+      "public.sf_discount_apply"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a8640102830f1c4d011cd288c2e3b282060acf11f674989d443e2f52355e6323",
+    "dependencySignatures": [
+      "public._sf_apply(uuid,uuid)",
+      "public._sf_discount_amount(uuid,uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_discount_apply(uuid,uuid,uuid[])"
+    ]
+  },
+  {
+    "signature": "public.sf_discount_list(uuid,uuid)",
+    "source": "supabase/migrations/20261124163719_d97d2cbd-c46a-44b9-b7de-7fce7a60033d.sql",
+    "dependencies": [
+      "private._sf_cls",
+      "public._sf_guard",
+      "public.sf_discount_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "910d6dee59bd7d769e4bc923d3ed5fba17295d24b3150a49d17fef08c11fc82e",
+    "dependencySignatures": [
+      "private._sf_cls(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_discount_list(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_discount_preview(uuid,uuid,uuid[])",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public.sf_discount_apply",
+      "public.sf_discount_preview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "0f118a9c390937465e8314e1d4d2ee91a7ebe900e7414ee9896be051f63d1fcd",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public.sf_discount_apply(uuid,uuid,uuid[])",
+      "public.sf_discount_preview(uuid,uuid,uuid[])"
+    ]
+  },
+  {
+    "signature": "public.sf_due_apply(uuid,text)",
+    "source": "supabase/migrations/20261124115338_800db884-705a-4dcf-a40c-efaaa967c7ed.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_due_apply"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "6bba04e3afc6630dd4ba4a7b6cab1c1249ea297549c7c746392f52a905c8ca64",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_due_apply(uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.sf_due_tick()",
+    "source": "supabase/migrations/20261124134816_1ae912d3-6a79-4821-a553-8a5f6c20fc81.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_lbl",
+      "public._sf_money",
+      "public._sf_notify_guardians",
+      "public._sf_owners_notify",
+      "public._sf_today",
+      "public.section_enabled",
+      "public.sf_due_tick"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "b3693535486415892ecf59f769354beb789213170910686a92507b0c1cd06af6",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_lbl(text,int)",
+      "public._sf_money(numeric)",
+      "public._sf_notify_guardians(uuid,uuid,text,text,text)",
+      "public._sf_owners_notify(uuid,uuid,text,text,text)",
+      "public._sf_today()",
+      "public.section_enabled(uuid,text)",
+      "public.sf_due_tick()"
+    ]
+  },
+  {
+    "signature": "public.sf_family(text)",
+    "source": "supabase/migrations/20261124170805_2d969cb1-2adf-4d8c-88f7-b7835299e297.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public.section_enabled",
+      "public.sf_family",
+      "public.sf_get"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "e14f0fb21fbaa34396c632be178d3fb4151755e8c997d71ce251f45f0f03554b",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public.section_enabled(uuid,text)",
+      "public.sf_family(text)",
+      "public.sf_get(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_family_previous(text,uuid)",
+    "source": "supabase/migrations/20261202131307_a3a99d31-6245-44c9-a6d8-3e87cc5be3fc.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_prev_rows",
+      "public.is_guardian_of",
+      "public.section_enabled",
+      "public.sf_family_previous"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f72f91b43a39952f7f1caea12c64f1fc3a801d6c46c515e0360ef582f703e8ca",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_prev_rows(uuid[],text,uuid)",
+      "public.is_guardian_of(uuid)",
+      "public.section_enabled(uuid,text)",
+      "public.sf_family_previous(text,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_get(uuid,uuid)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_ok",
+      "public._sf_summary",
+      "public._sf_today",
+      "public.is_guardian_of",
+      "public.section_enabled",
+      "public.sf_get"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "79c83df1b462116ff04eadb92eccafe8543e13b73e16e7abad7795c856c031d0",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_ok(uuid,text)",
+      "public._sf_summary(uuid,uuid)",
+      "public._sf_today()",
+      "public.is_guardian_of(uuid)",
+      "public.section_enabled(uuid,text)",
+      "public.sf_get(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_mapping_save(uuid,jsonb)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_mapping_save"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a5e6734ed4291a6dd60cc473ffa711f02ecd06defa8f5eb8524038042098f170",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_mapping_save(uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.sf_obligation_lines(uuid,uuid)",
+    "source": "supabase/migrations/20261124164038_0e00d8a5-2e11-40c7-82f7-2ba231a992a1.sql",
+    "dependencies": [
+      "private._sf_cls",
+      "public._sf_balance",
+      "public._sf_guard",
+      "public.school_today",
+      "public.sf_obligation_lines"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4ef6a70ac71fc69acae1a40e101b81231e8573284bacf1227957b8e3e672f85b",
+    "dependencySignatures": [
+      "private._sf_cls(uuid)",
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.school_today()",
+      "public.sf_obligation_lines(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_org_years(uuid)",
+    "source": "supabase/migrations/20261124142839_a81d2881-5498-4f58-a31d-57411fa02119.sql",
+    "dependencies": [
+      "public._sf_ok",
+      "public.is_org_owner",
+      "public.sf_org_years"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8502b43523b18539c2e52d5c2bef72c8b3db1af26fe79cb8fda24d88b1192bce",
+    "dependencySignatures": [
+      "public._sf_ok(uuid,text)",
+      "public.is_org_owner(uuid)",
+      "public.sf_org_years(uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_override(uuid,text,uuid,numeric,text)",
+    "source": "supabase/migrations/20261124182326_bc219acb-6f05-4411-9ee3-a312a6848257.sql",
+    "dependencies": [
+      "public._sf_apply",
+      "public._sf_event",
+      "public._sf_guard",
+      "public._sf_refresh",
+      "public.sf_override"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "eed3d43087e16742288f0477767fd6f68f9e8f81baf2a3101763e4aa4d83da24",
+    "dependencySignatures": [
+      "public._sf_apply(uuid,uuid)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_refresh(uuid)",
+      "public.sf_override(uuid,text,uuid,numeric,text)"
+    ]
+  },
+  {
+    "signature": "public.sf_pending_creation(uuid,uuid)",
+    "source": "supabase/migrations/20261124112905_3fb11bc4-8bec-4f44-953d-abed52946512.sql",
+    "dependencies": [
+      "public._sf_bulk_rows",
+      "public._sf_guard",
+      "public.sf_pending_creation"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "4a8c15daeaae3558539adbbd6bd3190bd226c59df12b25402a9c05b3eb3c80af",
+    "dependencySignatures": [
+      "public._sf_bulk_rows(uuid,uuid,uuid,uuid[])",
+      "public._sf_guard(uuid,text)",
+      "public.sf_pending_creation(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_previous_detail(uuid,uuid,uuid)",
+    "source": "supabase/migrations/20261202131307_a3a99d31-6245-44c9-a6d8-3e87cc5be3fc.sql",
+    "dependencies": [
+      "public._sf_guard",
+      "public._sf_prev_rows",
+      "public.sf_previous_detail"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "170f97abcbf728b42e0f1e0022d0862f6c33c67704c150cfc04e865c83d8923d",
+    "dependencySignatures": [
+      "public._sf_guard(uuid,text)",
+      "public._sf_prev_rows(uuid[],text,uuid)",
+      "public.sf_previous_detail(uuid,uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_price_due_save(uuid,date,date)",
+    "source": "supabase/migrations/20261124115338_800db884-705a-4dcf-a40c-efaaa967c7ed.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_price_due_save"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2e6ea9a164cde2623dc3b342847365f264f5251e3cc6c07974d17cf2281cc983",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_price_due_save(uuid,date,date)"
+    ]
+  },
+  {
+    "signature": "public.sf_receipts(uuid,text,date,date,text)",
+    "source": "supabase/migrations/20261124112905_3fb11bc4-8bec-4f44-953d-abed52946512.sql",
+    "dependencies": [
+      "public._sf_guard",
+      "public._sf_receipt_json",
+      "public.sf_receipts"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "974fc39aef3ade382124b353de64a7bca28dcfee68bbc3b0cdb7f3f2b214e240",
+    "dependencySignatures": [
+      "public._sf_guard(uuid,text)",
+      "public._sf_receipt_json(sf_receipts)",
+      "public.sf_receipts(uuid,text,date,date,text)",
+      "public.sf_receipts(uuid,text,date,date,text,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_receipts(uuid,text,date,date,text,uuid)",
+    "source": "supabase/migrations/20261124195858_da7836f8-f64e-4fa0-bf57-d4ed403e0e65.sql",
+    "dependencies": [
+      "public._sf_guard",
+      "public._sf_receipt_json",
+      "public.sf_receipts"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8f4ab8de7a290914d0ae97a14c08a636c979fbf46ffecf6858283ca2b379327a",
+    "dependencySignatures": [
+      "public._sf_guard(uuid,text)",
+      "public._sf_receipt_json(sf_receipts)",
+      "public.sf_receipts(uuid,text,date,date,text)",
+      "public.sf_receipts(uuid,text,date,date,text,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_remind(uuid,uuid[])",
+    "source": "supabase/migrations/20261124134343_16cf89d6-a027-407d-b66d-b4c5cc32abe2.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_guard",
+      "public._sf_money",
+      "public._sf_notify_guardians",
+      "public._sf_today",
+      "public.sf_remind"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "41b31e7ef5530f886b82b180c101c8cd658f636203ab5b3e0c98d544fff3bd8d",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_money(numeric)",
+      "public._sf_notify_guardians(uuid,uuid,text,text,text)",
+      "public._sf_today()",
+      "public.sf_remind(uuid,uuid[])"
+    ]
+  },
+  {
+    "signature": "public.sf_report(uuid,uuid)",
+    "source": "supabase/migrations/20261201063324_27fa5a96-82ea-4e35-a354-22f9a6b5029c.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_guard",
+      "public._sf_ok",
+      "public._sf_today",
+      "public.sf_report"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "64dfa6ab12f330fd146b862973980ea3b78d1e2469efa64ded814f2a0007c9cf",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_ok(uuid,text)",
+      "public._sf_today()",
+      "public.sf_report(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_reprice_apply(uuid,text,uuid[],text)",
+    "source": "supabase/migrations/20261124182253_81d48495-8059-4421-ae73-41aee1f9a839.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public._sf_refresh",
+      "public._sf_reprice_rows",
+      "public.is_org_owner",
+      "public.sf_reprice_apply"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "a51f5d5bad2a0a9efb35733bb75be73f6aed1a4b6bce55596fd6d6e5720d2c19",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_refresh(uuid)",
+      "public._sf_reprice_rows(uuid,text,uuid[])",
+      "public.is_org_owner(uuid)",
+      "public.sf_reprice_apply(uuid,text,uuid[],text)"
+    ]
+  },
+  {
+    "signature": "public.sf_reprice_preview(uuid,text,uuid[])",
+    "source": "supabase/migrations/20261124182253_81d48495-8059-4421-ae73-41aee1f9a839.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_guard",
+      "public._sf_refresh",
+      "public._sf_reprice_rows",
+      "public.sf_reprice_preview"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "2997d52fde1f176fb9ce8898953b7d0e495e53aa2dfc20f45c27a1ee67362042",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_refresh(uuid)",
+      "public._sf_reprice_rows(uuid,text,uuid[])",
+      "public.sf_reprice_preview(uuid,text,uuid[])"
+    ]
+  },
+  {
+    "signature": "public.sf_reverse(uuid,uuid,text)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_reverse"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "422829ab36f4efd90463fd574b0b6f8ab46561475c69e792974412612795c1ad",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_reverse(uuid,uuid,text)"
+    ]
+  },
+  {
+    "signature": "public.sf_search_index(uuid)",
+    "source": "supabase/migrations/20261124153202_ff057ab6-0a1a-4389-aa39-9ad0f91d17cb.sql",
+    "dependencies": [
+      "public._sf_guard",
+      "public.sf_search_index"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "7c866bbfd45f3f0ac76d1f0dfce0a68b26f820f0584b290e884c07e729a288a3",
+    "dependencySignatures": [
+      "public._sf_guard(uuid,text)",
+      "public.sf_search_index(uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_setup(uuid)",
+    "source": "supabase/migrations/20261201103838_997f617a-d430-4036-baae-b07921158f30.sql",
+    "dependencies": [
+      "public._sf_discount_setup_locked",
+      "public._sf_guard",
+      "public._sf_today",
+      "public.sf_setup"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "8617a8ce07975bb3d2271c4544d4d6738bc6fcc0b4cda559f08cf42a1634263e",
+    "dependencySignatures": [
+      "public._sf_discount_setup_locked(sf_discounts)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_today()",
+      "public.sf_setup(uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_setup_save(uuid,text,jsonb)",
+    "source": "supabase/migrations/20261124110235_c4cb0a72-e6d2-4d12-b1b0-b68b05716147.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_setup_save"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "69a478c4f130a704500e882b8476b6901226a8dbe992434ef8ff8087a701b5fe",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_setup_save(uuid,text,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.sf_siblings(uuid,uuid)",
+    "source": "supabase/migrations/20261124120202_9d824275-9e2a-4e94-b0b9-d0d230032ff6.sql",
+    "dependencies": [
+      "public._sf_family",
+      "public._sf_guard",
+      "public._sf_siblings",
+      "public.sf_siblings"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "fd88d744c7d1cedda1f55f5e7727214630b4964a517656613a34321934a9cb2e",
+    "dependencySignatures": [
+      "public._sf_family(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_siblings(uuid,uuid,integer)",
+      "public.sf_siblings(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_student_receipts(uuid)",
+    "source": "supabase/migrations/20261124112905_3fb11bc4-8bec-4f44-953d-abed52946512.sql",
+    "dependencies": [
+      "public._sf_ok",
+      "public._sf_receipt_json",
+      "public.is_guardian_of",
+      "public.sf_student_receipts"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f3d28b180543aab9c30352282c727c7747ec43120ed246cce7f6bcc123e2c691",
+    "dependencySignatures": [
+      "public._sf_ok(uuid,text)",
+      "public._sf_receipt_json(sf_receipts)",
+      "public.is_guardian_of(uuid)",
+      "public.sf_student_receipts(uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_transfer_attach(uuid,text,text,bigint)",
+    "source": "supabase/migrations/20261124151934_4af05fff-0bc5-4dbf-b078-f87c5a566265.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_transfer_attach"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "f8849df9864d8455678e4d469e17cd96cac5acc3cfd7ea979a9b7ff98644a3b7",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_transfer_attach(uuid,text,text,bigint)"
+    ]
+  },
+  {
+    "signature": "public.sf_transfer_decide(uuid,boolean,text)",
+    "source": "supabase/migrations/20261202135920_67707983-f311-43c2-80b3-1e0c5dc835a4.sql",
+    "dependencies": [
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_collect",
+      "public.sf_transfer_decide"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "5d89ee15f5d8c6874a57d2d94eeb923ea5d3c8de6c6c576663d4d05e3a602806",
+    "dependencySignatures": [
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_collect(uuid,uuid,jsonb)",
+      "public.sf_transfer_decide(uuid,boolean,text)"
+    ]
+  },
+  {
+    "signature": "public.sf_transfer_files(uuid)",
+    "source": "supabase/migrations/20261124151934_4af05fff-0bc5-4dbf-b078-f87c5a566265.sql",
+    "dependencies": [
+      "private._sf_transfer_file_ok",
+      "public._sf_guard",
+      "public.sf_transfer_files"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "062be31c7bc3357aef299a5b7c451f25e99d8277eab83a2023e62ded66c52c70",
+    "dependencySignatures": [
+      "private._sf_transfer_file_ok(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_transfer_files(uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_transfer_submit(uuid,uuid,jsonb)",
+    "source": "supabase/migrations/20261202135920_67707983-f311-43c2-80b3-1e0c5dc835a4.sql",
+    "dependencies": [
+      "public._sf_balance",
+      "public._sf_event",
+      "public._sf_guard",
+      "public.sf_collect",
+      "public.sf_transfer_submit"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "64477b2aeeb3c05f3040ac04114af2ce7cc6da81c4ad8b69d0363931d368d260",
+    "dependencySignatures": [
+      "public._sf_balance(uuid)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public.sf_collect(uuid,uuid,jsonb)",
+      "public.sf_transfer_submit(uuid,uuid,jsonb)"
+    ]
+  },
+  {
+    "signature": "public.sf_transfers_list(uuid,uuid)",
+    "source": "supabase/migrations/20261201074249_19185254-cafe-47f2-8423-7579c79536b4.sql",
+    "dependencies": [
+      "public._sf_guard",
+      "public._sf_ok",
+      "public.sf_transfers_list"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "ea0244204536b160f0828703f05355cc935ca7a87ef69229908dc17daff1cd75",
+    "dependencySignatures": [
+      "public._sf_guard(uuid,text)",
+      "public._sf_ok(uuid,text)",
+      "public.sf_transfers_list(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_transport_accounts(uuid,uuid)",
+    "source": "supabase/migrations/20261124163719_d97d2cbd-c46a-44b9-b7de-7fce7a60033d.sql",
+    "dependencies": [
+      "private._sf_cls",
+      "public._sf_balance",
+      "public._sf_guard",
+      "public.school_today",
+      "public.sf_transport_accounts"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c28d0ea9ee8e774948d722ecaef673d7b036f22ace5e4d42dcd348f55146d0e5",
+    "dependencySignatures": [
+      "private._sf_cls(uuid)",
+      "public._sf_balance(uuid)",
+      "public._sf_guard(uuid,text)",
+      "public.school_today()",
+      "public.sf_transport_accounts(uuid,uuid)"
+    ]
+  },
+  {
+    "signature": "public.sf_transport_save(uuid,uuid,integer,jsonb)",
+    "source": "supabase/migrations/20261124111826_75a2950a-a7b5-4b4b-9dd7-63f0e870622d.sql",
+    "dependencies": [
+      "public._sf_dirs",
+      "public._sf_event",
+      "public._sf_guard",
+      "public._sf_refresh",
+      "public._sf_today",
+      "public.sf_transport_save"
+    ],
+    "securityDefiner": true,
+    "dynamicSqlNeedsReview": false,
+    "definitionSha256": "c8919adbafd7afaae156bd6680dbf9a5135c6fce88c0f3be03597569d582e10b",
+    "dependencySignatures": [
+      "public._sf_dirs(text)",
+      "public._sf_event(uuid,uuid,text,uuid,jsonb,jsonb,text)",
+      "public._sf_guard(uuid,text)",
+      "public._sf_refresh(uuid)",
+      "public._sf_today()",
+      "public.sf_transport_save(uuid,uuid,integer,jsonb)"
+    ]
+  }
+]

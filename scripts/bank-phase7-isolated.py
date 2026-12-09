@@ -209,6 +209,7 @@ GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
 GRANT EXECUTE ON FUNCTION auth.uid(),auth.role() TO authenticated,service_role;
 -- Match the source catalog ACL for these existing caller-facing entry points.
 GRANT EXECUTE ON FUNCTION public.perm_allows(uuid,text,text),public.sf_collect(uuid,uuid,jsonb),public.sf_transfer_submit(uuid,uuid,jsonb) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.sf_transfer_decide(uuid,boolean,text),public.sf_reverse(uuid,uuid,text) TO authenticated;
 """)
     evidence = {'scope': 'empty public typed schema and repository finance/banking logic slice',
                 'originalRowsImported': 0, 'remoteConnections': 0, 'tables': len(schema['tables']),

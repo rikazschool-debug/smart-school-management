@@ -1,0 +1,62 @@
+PASS [65, 66] Approved previous payment creates no collection or receipt
+PASS [67] Previous payment linking leaves live obligation balance unchanged
+PASS [8, 65] Final link uses bank_collection_links without replacing matching decision
+PASS [66] Prior-link replay creates no receipt
+PASS [73] Existing matching trigger prevents a conflicting second link
+PASS [] Conflicting link leaves finance untouched
+PASS [68] Pending prior transfer cannot bypass its current review path
+PASS [] Pending prior transfer cannot bypass its current review path: atomic refusal
+PASS [69, 74] Current transfer approval reuses existing collection and receipt
+PASS [68, 69] Reviewed prior transfer can now link with zero new collection
+PASS [70] Two independently reviewed prior payments link to one transfer
+PASS [72] Unsafe prior payment never creates financial records
+PASS [] Unsafe prior payment never creates financial records: atomic refusal
+PASS [75] Unsafe prior payment never creates financial records
+PASS [] Unsafe prior payment never creates financial records: atomic refusal
+PASS [71] Unsafe prior payment never creates financial records
+PASS [] Unsafe prior payment never creates financial records: atomic refusal
+PASS [64] Existing matching cap rejects previous-payment amount mismatch
+PASS [35, 36] One collection allocates 200/300 tuition and 100/400 transport to both terms
+PASS [37] Saved discounted 4,500 tuition remains unchanged; 200 collection leaves 4,300
+PASS [38] Closed-year collection retains original obligation and year
+PASS [39] Repayment of an original historical obligation creates no duplicated debt
+PASS [153] Closed-year original fee snapshot remains byte-identical after repayment
+PASS [98] A 40-SAR partial return cannot silently reverse a 100-SAR collection
+PASS [] A 40-SAR partial return cannot silently reverse a 100-SAR collection: atomic refusal
+PASS [98] 101-SAR reversal evidence cannot reverse an original 100-SAR movement
+PASS [] 101-SAR reversal evidence cannot reverse an original 100-SAR movement: atomic refusal
+PASS [93] No automatic financial reversal without bank evidence
+PASS [] No automatic financial reversal without bank evidence: atomic refusal
+PASS [93] Receiving reversal evidence leaves the internal collection unchanged
+PASS [130] Financial reverse needs independent permission
+PASS [] Financial reverse needs independent permission: atomic refusal
+PASS [92, 94] Explicit authorised full reversal succeeds
+PASS [95] Current ledger restores exactly 100 SAR remaining
+PASS [96] Original receipt content and issue date preserved
+PASS [99] Reverse replay returns exact result
+PASS [103] Claim reflects financial reversal
+PASS [110, 111] No source never invents opening or closing balance
+PASS [131] Application cannot self-certify statement balances
+PASS [] Application cannot self-certify statement balances: atomic refusal
+PASS [111] Incomplete statement cannot approve
+PASS [] Incomplete statement cannot approve: atomic refusal
+PASS [108, 109] Trusted MOCK contract provides exact opening/closing and account
+PASS [119] Settlement observes posted collections without recollecting
+PASS [131] Guardian cannot approve a valid complete settlement
+PASS [] Guardian cannot approve a valid complete settlement: atomic refusal
+PASS [106, 121] Complete reconciled daily statement actually approves
+PASS [119] Settlement approval never creates additional collection
+PASS [112, 124] Late unmatched movement invalidates coverage
+PASS [123] Guardian cannot reopen an approved settlement
+PASS [] Guardian cannot reopen an approved settlement: atomic refusal
+PASS [123] Revoking only settlement_reopen preserves read/approve but refuses reopen
+PASS [] Revoking only settlement_reopen preserves read/approve but refuses reopen: atomic refusal
+PASS [123, 124] Authorised explicit reopen succeeds
+PASS [122, 125] Previous approved snapshot remains byte-identical
+PASS [120] Reopened settlement with unresolved differences cannot approve
+PASS [] Reopened settlement with unresolved differences cannot approve: atomic refusal
+PASS [137] Owner cannot modify sealed reconciliation versions
+PASS [] Owner cannot modify sealed reconciliation versions: atomic refusal
+PASS [120] Complete coverage alone does not resolve an unmatched 100-SAR movement
+PASS [120] A trusted complete statement with unresolved differences cannot approve
+PASS [] A trusted complete statement with unresolved differences cannot approve: atomic refusal

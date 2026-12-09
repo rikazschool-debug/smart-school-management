@@ -22,6 +22,15 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply_catalog_types({'tables': {}}, {'columns': [{'table_name': 'missing', 'column_name': 'role', 'sql_type': 'app_role'}]})
 
+    def test_named_parameters_without_underscore(self):
+        self.assertEqual(function_key('CREATE FUNCTION public.check(student uuid, roles public.app_role[]) RETURNS boolean LANGUAGE sql AS $$ SELECT false $$;'), 'public.check(uuid,app_role[])')
+
+    def test_nested_default_commas(self):
+        self.assertEqual(function_key("CREATE FUNCTION public.check(_id uuid, _p jsonb DEFAULT jsonb_build_object('a', 1)) RETURNS jsonb LANGUAGE sql AS $$ SELECT _p $$;"), 'public.check(uuid,jsonb)')
+
+    def test_typmod_and_multiword_types(self):
+        self.assertEqual(function_key('CREATE FUNCTION public.check(_amount numeric(14,2), _at timestamp with time zone) RETURNS boolean LANGUAGE sql AS $$ SELECT true $$;'), 'public.check(numeric(14,2),timestamp with time zone)')
+
 
 if __name__ == '__main__':
     unittest.main()

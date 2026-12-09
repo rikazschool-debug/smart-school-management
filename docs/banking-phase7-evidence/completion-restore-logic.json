@@ -1,0 +1,10 @@
+{
+  "scope": "empty public typed schema and repository finance/banking logic slice",
+  "originalRowsImported": 0,
+  "remoteConnections": 0,
+  "tables": 530,
+  "financialTables": 50,
+  "sourceSha256": "74231866d39f52198f11f5957d76c5459795e05f3617c7b20a97d41acc0edcb4",
+  "errors": [],
+  "financialWriteGate": "closed until required logic and isolation checks pass"
+}

@@ -22,7 +22,7 @@ BEGIN PERFORM _bank_fin_gate(); IF NOT coalesce(_bank_fin_ok(_school,_action),fa
 DO $patch$ DECLARE original text; needle text := 'if new.status=''approved'' or old.status=''approved'' then raise exception ''bank: financial approval is disabled until phase 07'' using errcode=''42501''; end if;'; BEGIN
  SELECT pg_get_functiondef('public._bank_claim_phase05_guard()'::regprocedure) INTO original;
  IF position(needle in original)=0 THEN RAISE EXCEPTION 'Unexpected phase-six claim guard'; END IF;
- EXECUTE replace(original,needle,'if new.status=''approved'' or old.status=''approved'' then perform public._bank_fin_guard(new.school_id,''financial_approve''); if current_setting(''rikaz.bank_financial_rpc'',true) is distinct from ''on'' then raise exception ''Financial RPC required'' using errcode=''42501''; end if; end if;');
+ EXECUTE replace(original,needle,'if new.status=''approved'' or old.status=''approved'' then perform public._bank_fin_guard(new.school_id,case when current_setting(''rikaz.bank_financial_action'',true)=''reverse'' then ''financial_reverse'' else ''financial_approve'' end); if current_setting(''rikaz.bank_financial_rpc'',true) is distinct from ''on'' then raise exception ''Financial RPC required'' using errcode=''42501''; end if; end if;');
 END $patch$;
 CREATE OR REPLACE FUNCTION public._bank_match_phase06_guard() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN
  IF new.status='approved' THEN
@@ -66,7 +66,8 @@ ALTER FUNCTION public._bank_step_ok(text,text,text) RENAME TO _bank_step_phase6;
 CREATE FUNCTION public._bank_step_ok(_kind text,_from text,_to text) RETURNS boolean LANGUAGE sql STABLE SET search_path=public AS $$
  SELECT _bank_step_phase6(_kind,_from,_to) OR (_kind,_from,_to) IN
  (('group','approved','pending_approval'),('match','approved','pending_approval'),('match','pending_approval','approved'),('match','confirmed','approved'),('claim','pending_financial','approved'),
-  ('claim','approved','pending_financial'),('txn_match','approved','pending_approval'),('txn_match','pending_approval','approved'),('txn_match','previous_payment','pending_approval')) $$;
+  ('claim','approved','pending_financial'),('txn_match','approved','pending_approval'),('txn_match','pending_approval','approved'),('txn_match','previous_payment','pending_approval'))
+ OR (_kind='recon' AND _from='approved' AND _to='open' AND current_setting('rikaz.bank_settlement_reopen',true)='on') $$;
 
 CREATE FUNCTION public._bank_fin_revision(_match uuid) RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$
  SELECT encode(extensions.digest(convert_to(jsonb_build_object('match',to_jsonb(m),'txn',to_jsonb(t),'balances',
@@ -109,6 +110,7 @@ BEGIN
  SELECT * INTO m FROM bank_transaction_matches WHERE id=_match; SELECT * INTO t FROM bank_transactions WHERE id=m.transaction_id;
  PERFORM _bank_fin_guard(t.school_id,'financial_approve');
  PERFORM set_config('rikaz.bank_financial_rpc','on',true);
+ PERFORM set_config('rikaz.bank_financial_action','approve',true);
  PERFORM set_config('rikaz.bank_claim_rpc','on',true);
  PERFORM set_config('rikaz.bank_match_rpc','on',true);
  IF _key IS NULL OR jsonb_typeof(_p) IS DISTINCT FROM 'object' THEN RAISE EXCEPTION 'Idempotency key and payload required'; END IF;
@@ -131,7 +133,7 @@ BEGIN
   IF jsonb_typeof(_p->'previous_ids') IS DISTINCT FROM 'array' OR jsonb_array_length(_p->'previous_ids')=0 THEN RAISE EXCEPTION 'Explicit previous collections required'; END IF;
   IF EXISTS(SELECT 1 FROM jsonb_array_elements_text(_p->'previous_ids') x GROUP BY x HAVING count(*)>1) THEN RAISE EXCEPTION 'Duplicate previous collection'; END IF;
   FOR prev IN SELECT c.* FROM sf_collections c WHERE c.id IN(SELECT x::uuid FROM jsonb_array_elements_text(_p->'previous_ids') x) ORDER BY c.id FOR UPDATE LOOP
-   IF prev.school_id<>t.school_id OR prev.status='reversed' OR NOT EXISTS(SELECT 1 FROM bank_transaction_matches pm WHERE pm.transaction_id=t.id AND pm.collection_id=prev.id AND pm.kind='previous' AND pm.status IN('confirmed','pending_approval')) THEN RAISE EXCEPTION 'Previous collection is not independently matched'; END IF;
+   IF prev.school_id<>t.school_id OR prev.status='reversed' OR prev.method<>'bank' OR NOT EXISTS(SELECT 1 FROM bank_transaction_matches pm WHERE pm.transaction_id=t.id AND pm.collection_id=prev.id AND pm.kind='previous' AND pm.status IN('confirmed','pending_approval') AND pm.matched_amount=prev.amount AND pm.evidence<>'{}'::jsonb AND pm.reviewed_by IS NOT NULL AND pm.decided_at IS NOT NULL AND pm.classification IS DISTINCT FROM 'conflict') THEN RAISE EXCEPTION 'Previous collection is not independently matched'; END IF;
    SELECT * INTO pt FROM sf_pending_transfers WHERE collection_id=prev.id ORDER BY created_at DESC LIMIT 1 FOR UPDATE;
    IF pt.id IS NOT NULL AND pt.status<>'approved' THEN RAISE EXCEPTION 'Previous transfer must be approved through its existing path'; END IF;
    IF EXISTS(SELECT 1 FROM bank_collection_links WHERE collection_id=prev.id) THEN RAISE EXCEPTION 'Collection already financially linked'; END IF;
@@ -207,24 +209,36 @@ BEGIN
 END $$;
 
 CREATE FUNCTION public.bank_finance_reverse(_group uuid,_key uuid,_reason text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
-DECLARE g bank_receipt_groups;c sf_collections;old bank_financial_operations;result jsonb;payload jsonb:=jsonb_build_object('group',_group,'reason',_reason);
+DECLARE g bank_receipt_groups;collection_row sf_collections;old bank_financial_operations;result jsonb;payload jsonb:=jsonb_build_object('group',_group,'reason',_reason); reversal_amount numeric; original_transaction bank_transactions;
 BEGIN
  SELECT * INTO g FROM bank_receipt_groups WHERE id=_group; PERFORM _bank_fin_guard(g.school_id,'financial_reverse');
+ PERFORM set_config('rikaz.bank_financial_rpc','on',true);
+ PERFORM set_config('rikaz.bank_financial_action','reverse',true);
+ PERFORM set_config('rikaz.bank_claim_rpc','on',true);
  PERFORM pg_advisory_xact_lock(hashtextextended('bank-fin:'||g.transaction_id,0)); SELECT * INTO g FROM bank_receipt_groups WHERE id=_group FOR UPDATE;
  SELECT * INTO old FROM bank_financial_operations WHERE org_id=g.org_id AND request_key=_key;
  IF old.request_key IS NOT NULL THEN IF old.payload<>payload OR old.kind<>'reverse' THEN RAISE EXCEPTION 'Idempotency payload changed'; END IF; RETURN old.result; END IF;
  IF _key IS NULL OR length(btrim(coalesce(_reason,'')))<3 OR g.status NOT IN('approved','partially_cancelled') THEN RAISE EXCEPTION 'Reversal request invalid'; END IF;
- IF NOT EXISTS(SELECT 1 FROM bank_transactions WHERE reversal_of=g.transaction_id OR (id=g.transaction_id AND status IN('reversed','returned'))) THEN RAISE EXCEPTION 'Bank reversal evidence required'; END IF;
+ SELECT * INTO original_transaction FROM bank_transactions WHERE id=g.transaction_id FOR UPDATE;
+ SELECT coalesce(sum(amount),0) INTO reversal_amount FROM bank_transactions WHERE reversal_of=g.transaction_id
+ AND account_id=original_transaction.account_id AND currency=original_transaction.currency AND source='mock'
+ AND direction IN('reversal','return') AND status='confirmed';
+ IF reversal_amount<=0 THEN RAISE EXCEPTION 'Bank reversal evidence required'; END IF;
+ IF reversal_amount>original_transaction.amount THEN RAISE EXCEPTION 'Reversal exceeds original transaction'; END IF;
+ IF reversal_amount<original_transaction.amount THEN RAISE EXCEPTION 'Partial return requires separately approved partial processing'; END IF;
  IF EXISTS(SELECT 1 FROM bank_receipt_allocations a JOIN sf_credit_moves cm ON cm.source_obligation_id=a.obligation_id WHERE a.group_id=g.id)
   THEN RAISE EXCEPTION 'Credit already used or refunded: special review required'; END IF;
- FOR c IN SELECT c.* FROM sf_collections c JOIN bank_collection_links l ON l.collection_id=c.id WHERE l.transaction_id=g.transaction_id ORDER BY c.id FOR UPDATE OF c LOOP
-  IF c.accounting_confirmed THEN RAISE EXCEPTION 'Official accounting reversal requires Wafeq confirmation'; END IF;
-  -- Keep original receipt/allocations intact; use the CURRENT full reversal service.
-  PERFORM sf_reverse(c.student_id,c.id,_reason);
- END LOOP;
+ -- Cancel the bank allocation while its original collection is still live;
+ -- the existing allocation trigger correctly refuses linking reversed collections.
+ -- All following reversals share this transaction, so any failure rolls back cancellation.
  UPDATE bank_receipt_allocations SET status='cancelled' WHERE group_id=g.id;
+ FOR collection_row IN SELECT c.* FROM sf_collections c JOIN bank_collection_links l ON l.collection_id=c.id WHERE l.transaction_id=g.transaction_id ORDER BY c.id FOR UPDATE OF c LOOP
+  IF collection_row.accounting_confirmed THEN RAISE EXCEPTION 'Official accounting reversal requires Wafeq confirmation'; END IF;
+  -- Keep original receipt/allocations intact; use the CURRENT full reversal service.
+  PERFORM sf_reverse(collection_row.student_id,collection_row.id,_reason);
+ END LOOP;
  UPDATE bank_receipt_groups SET status='reversed',cancel_refs=cancel_refs||jsonb_build_array(jsonb_build_object('key',_key,'reason',_reason,'at',now(),'actor',auth.uid())) WHERE id=g.id;
- UPDATE bank_transfer_claims SET financial_status='reversed' WHERE transaction_id=g.transaction_id;
+ UPDATE bank_transfer_claims SET financial_status='reversed',revision=revision+1 WHERE transaction_id=g.transaction_id;
  result:=jsonb_build_object('group_id',g.id,'status','reversed');
  INSERT INTO bank_events(org_id,school_id,entity,entity_id,action,before_data,after_data) VALUES(g.org_id,g.school_id,'bank_receipt_groups',g.id,'financial_reverse',to_jsonb(g),result);
  INSERT INTO bank_financial_operations(org_id,request_key,transaction_id,kind,payload,result) VALUES(g.org_id,_key,g.transaction_id,'reverse',payload,result);

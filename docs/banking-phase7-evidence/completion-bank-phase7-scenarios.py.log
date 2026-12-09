@@ -1,0 +1,43 @@
+PASS 21 Single-student transfer posts exactly 100 SAR
+PASS 23 Single collection created
+PASS 24 Single receipt created
+PASS 26 Collection retains claim identity
+PASS 77 Receipt retains exact transfer reference
+PASS 12 Unsafe transaction approval refused
+PASS ATOMIC-12 Rejected approval leaves finance/links/notifications unchanged
+PASS 13 Unsafe transaction approval refused
+PASS ATOMIC-13 Rejected approval leaves finance/links/notifications unchanged
+PASS 14 Unsafe transaction approval refused
+PASS ATOMIC-14 Rejected approval leaves finance/links/notifications unchanged
+PASS 15 Unsafe transaction approval refused
+PASS ATOMIC-15 Rejected approval leaves finance/links/notifications unchanged
+PASS 18 Valid target refused to principal without grant
+PASS ATOMIC-18 Rejected approval leaves finance/links/notifications unchanged
+PASS 17 Valid target refused to another group
+PASS ATOMIC-17 Rejected approval leaves finance/links/notifications unchanged
+PASS 16 Valid target refused to another school
+PASS ATOMIC-16 Rejected approval leaves finance/links/notifications unchanged
+PASS 20 Stale obligation revision refused
+PASS 49 Cannot exceed live obligation balance
+PASS ATOMIC-49 Rejected approval leaves finance/links/notifications unchanged
+PASS 48 Cannot exceed transfer value
+PASS ATOMIC-48 Rejected approval leaves finance/links/notifications unchanged
+PASS 29 Financial decision with reason retained
+PASS 30 Financial decision with reason retained
+PASS 43 Partial payment is exactly 40 SAR
+PASS 47 Unallocated 60 remains outside student collection
+PASS 89 Claim reports partial financial approval
+PASS 56 Financial write failure reaches sf_collections
+PASS ROLLBACK-56 Entire failed transaction rolls back
+PASS 60 No success notification after failure
+PASS 57 Financial write failure reaches sf_allocations
+PASS ROLLBACK-57 Entire failed transaction rolls back
+PASS 60 No success notification after failure
+PASS 58 Financial write failure reaches sf_receipts
+PASS ROLLBACK-58 Entire failed transaction rolls back
+PASS 60 No success notification after failure
+PASS 55 Two authorised accountants return one result
+PASS CONCURRENCY-count Concurrent approval creates only one receipt
+PASS 51 Repeated approval returns stored result
+PASS 59 Failure injection never left orphan groups
+PASS 105 Financial events append and remain sealed

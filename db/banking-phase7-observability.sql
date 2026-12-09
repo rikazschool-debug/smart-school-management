@@ -117,14 +117,23 @@ DECLARE snapshot jsonb;r bank_reconciliations; BEGIN
 END $$;
 CREATE FUNCTION public.bank_settlement_decide(_id uuid,_action text,_reason text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE r bank_reconciliations;snapshot jsonb; BEGIN
- SELECT * INTO r FROM bank_reconciliations WHERE id=_id FOR UPDATE;
+ SELECT * INTO r FROM bank_reconciliations WHERE id=_id;
  PERFORM _bank_fin_guard(r.school_id,CASE WHEN _action='reopen' THEN 'settlement_reopen' ELSE 'settlement_approve' END);
+ PERFORM pg_advisory_xact_lock(hashtextextended('bank-settlement:'||r.account_id||':'||r.day,0));
+ SELECT * INTO r FROM bank_reconciliations WHERE id=_id FOR UPDATE;
  IF _action NOT IN('approve','reopen') OR length(btrim(coalesce(_reason,'')))<3 THEN RAISE EXCEPTION 'Action and reason required'; END IF;
- IF _action='approve' THEN snapshot:=bank_settlement_preview(r.account_id,r.day,r.period_end);
+ IF _action='approve' THEN
+  -- Freeze the two sources during this short final comparison; a later import
+  -- invalidates coverage and requires a separately authorized reopen.
+  LOCK TABLE bank_transactions,sf_collections,bank_collection_links IN SHARE MODE;
+  snapshot:=bank_settlement_preview(r.account_id,r.day,r.period_end);
+  IF r.status='approved' THEN RAISE EXCEPTION 'Settlement already approved'; END IF;
   IF NOT (snapshot->>'coverage_verified')::boolean OR (snapshot->>'unresolved')::integer>0 THEN RAISE EXCEPTION 'Statement coverage unverified or unresolved differences'; END IF;
+  UPDATE bank_reconciliations SET status='submitted' WHERE id=r.id AND status='open';
   UPDATE bank_reconciliations SET status='approved',approved_by=auth.uid(),approved_at=now(),version=version+1 WHERE id=r.id RETURNING * INTO r;
  ELSE
   IF r.status<>'approved' THEN RAISE EXCEPTION 'Only approved settlements can reopen'; END IF;
+  PERFORM set_config('rikaz.bank_settlement_reopen','on',true);
   UPDATE bank_reconciliations SET status='open',approved_by=NULL,approved_at=NULL,version=version+1 WHERE id=r.id RETURNING * INTO r;
   snapshot:=bank_settlement_preview(r.account_id,r.day,r.period_end);
  END IF;
