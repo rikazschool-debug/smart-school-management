@@ -83,7 +83,7 @@ def main():
         local_sql("CREATE SCHEMA extensions; CREATE EXTENSION pgcrypto WITH SCHEMA extensions; CREATE SCHEMA vault; CREATE EXTENSION supabase_vault WITH SCHEMA vault;")
         entries = []
         for name, variable in MAPPING.items():
-            value = os.environ.get(variable)
+            value = os.environ.get(variable) or os.environ.get(name)
             if not value:
                 entries.append({"name": name, "input_secret": variable, "provided": False, "match": False})
                 continue

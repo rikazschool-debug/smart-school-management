@@ -8,26 +8,30 @@
   {
    "name": "bank_enc_key_v1",
    "input_secret": "P8_RECOVERY_BANK_ENC_KEY",
-   "provided": false,
-   "match": false
+   "provided": true,
+   "encrypted": true,
+   "match": true
   },
   {
    "name": "bank_hmac_key_v1",
    "input_secret": "P8_RECOVERY_BANK_HMAC_KEY",
-   "provided": false,
-   "match": false
+   "provided": true,
+   "encrypted": true,
+   "match": true
   },
   {
    "name": "rikaz_au_worker_secret",
    "input_secret": "P8_RECOVERY_AU_WORKER_SECRET",
-   "provided": false,
-   "match": false
+   "provided": true,
+   "encrypted": true,
+   "match": true
   },
   {
    "name": "rikaz_au_worker_url",
    "input_secret": "P8_RECOVERY_AU_WORKER_URL",
-   "provided": false,
-   "match": false
+   "provided": true,
+   "encrypted": true,
+   "match": true
   },
   {
    "name": "rikaz_service_key",
@@ -44,15 +48,10 @@
    "match": true
   }
  ],
- "matched": 2,
- "missing_owner_inputs": [
-  "P8_RECOVERY_BANK_ENC_KEY",
-  "P8_RECOVERY_BANK_HMAC_KEY",
-  "P8_RECOVERY_AU_WORKER_SECRET",
-  "P8_RECOVERY_AU_WORKER_URL"
- ],
- "complete": false,
- "status": "BLOCKED_OWNER_INPUT",
+ "matched": 6,
+ "missing_owner_inputs": [],
+ "complete": true,
+ "status": "VERIFIED",
  "cleanup": true,
- "run_at": "2026-12-10T10:19:15Z"
+ "run_at": "2026-12-10T10:30:45Z"
 }
