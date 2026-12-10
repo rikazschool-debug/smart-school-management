@@ -1,0 +1,598 @@
+{
+ "source_project_ref": "czoaudsfbinpkwqsmhrd",
+ "source_access": "pg_dump serializable deferrable read-only; catalog SELECT in BEGIN READ ONLY",
+ "target": "independent offline PostgreSQL project",
+ "provider_project_created": false,
+ "backup_seconds": null,
+ "restore_seconds": 3.88,
+ "catalog": {
+  "relations": {
+   "source_count": 626,
+   "restored_count": 626,
+   "source_sha256": "b2c2b3f3949588127e0ee13a66d70c2661c782673c24536a089c1a4625118574",
+   "restored_sha256": "b2c2b3f3949588127e0ee13a66d70c2661c782673c24536a089c1a4625118574",
+   "match": true
+  },
+  "columns": {
+   "source_count": 6702,
+   "restored_count": 6702,
+   "source_sha256": "2a1b60731d611ffb26bc9f2a3c419af3cebd85859c4701bf1e26a9da3ce74a24",
+   "restored_sha256": "2a1b60731d611ffb26bc9f2a3c419af3cebd85859c4701bf1e26a9da3ce74a24",
+   "match": true
+  },
+  "functions": {
+   "source_count": 3056,
+   "restored_count": 3056,
+   "source_sha256": "c62475ec0d391d9956b8e3a8e3804367be1c029d0bd8250158b7e04404f92169",
+   "restored_sha256": "c62475ec0d391d9956b8e3a8e3804367be1c029d0bd8250158b7e04404f92169",
+   "match": true
+  },
+  "policies": {
+   "source_count": 361,
+   "restored_count": 361,
+   "source_sha256": "7d48a4bc404d9e6e7c169dd71ee8972c748fa1759ecc2c9562dc5c83031cc187",
+   "restored_sha256": "7d48a4bc404d9e6e7c169dd71ee8972c748fa1759ecc2c9562dc5c83031cc187",
+   "match": true
+  },
+  "triggers": {
+   "source_count": 412,
+   "restored_count": 412,
+   "source_sha256": "87d981a0e45d81eaaaa8da24be3400b52033f498243a65ccbea6715d9412ffd3",
+   "restored_sha256": "87d981a0e45d81eaaaa8da24be3400b52033f498243a65ccbea6715d9412ffd3",
+   "match": true
+  },
+  "constraints": {
+   "source_count": 2445,
+   "restored_count": 2445,
+   "source_sha256": "560b5705275da021b462aee964fe9404a76266b6e5fb829835331e54993311c0",
+   "restored_sha256": "560b5705275da021b462aee964fe9404a76266b6e5fb829835331e54993311c0",
+   "match": true
+  },
+  "indexes": {
+   "source_count": 1367,
+   "restored_count": 1367,
+   "source_sha256": "79f2294be5cbb88dc3550b44f57bd5f0b0cabe0ef30396821ee62e04ca53893a",
+   "restored_sha256": "79f2294be5cbb88dc3550b44f57bd5f0b0cabe0ef30396821ee62e04ca53893a",
+   "match": true
+  },
+  "sequences": {
+   "source_count": 40,
+   "restored_count": 40,
+   "source_sha256": "17cf4bca1c51b45c7b29c9e48dc848c7f1d7f79c30f7f99f54a7078f6fd14478",
+   "restored_sha256": "17cf4bca1c51b45c7b29c9e48dc848c7f1d7f79c30f7f99f54a7078f6fd14478",
+   "match": true
+  },
+  "table_grants": {
+   "source_count": 20220,
+   "restored_count": 20220,
+   "source_sha256": "5e9a10c7a9e44bdecaf641c2dbe5856992935515152de8022bcf9e2df2aec743",
+   "restored_sha256": "5e9a10c7a9e44bdecaf641c2dbe5856992935515152de8022bcf9e2df2aec743",
+   "match": true
+  },
+  "routine_grants": {
+   "source_count": 13659,
+   "restored_count": 13659,
+   "source_sha256": "9a1d3f54231eec6bfe93fddc5ab8f6fd995723aaa109c28402eb2b6bbbffd61a",
+   "restored_sha256": "9a1d3f54231eec6bfe93fddc5ab8f6fd995723aaa109c28402eb2b6bbbffd61a",
+   "match": true
+  },
+  "schema_grants": {
+   "source_count": 128,
+   "restored_count": 128,
+   "source_sha256": "f7b2f8a06896d2c63c5ce57c4df483c5dafda341c6b4720de225e61fdc6dbe1b",
+   "restored_sha256": "f7b2f8a06896d2c63c5ce57c4df483c5dafda341c6b4720de225e61fdc6dbe1b",
+   "match": true
+  },
+  "schemas": {
+   "source_count": 13,
+   "restored_count": 13,
+   "source_sha256": "e9febd80c50660986420da5063574722da07089de6e9cdd8b09c753e8dd9d4c9",
+   "restored_sha256": "e9febd80c50660986420da5063574722da07089de6e9cdd8b09c753e8dd9d4c9",
+   "match": true
+  },
+  "roles": {
+   "source_count": 16,
+   "restored_count": 16,
+   "source_sha256": "a4be75027fcd810bfd87ef554974a2f0950adfa727d8bfc56e200abddfb229b4",
+   "restored_sha256": "a4be75027fcd810bfd87ef554974a2f0950adfa727d8bfc56e200abddfb229b4",
+   "match": true
+  },
+  "role_memberships": {
+   "source_count": 24,
+   "restored_count": 24,
+   "source_sha256": "c610f189e3143bcac669a321b4a1a4301d9683055b71dcdca144799a52d2e1b9",
+   "restored_sha256": "c610f189e3143bcac669a321b4a1a4301d9683055b71dcdca144799a52d2e1b9",
+   "match": true
+  },
+  "default_grants": {
+   "source_count": 304,
+   "restored_count": 304,
+   "source_sha256": "03ba45a15cd99ae50343f2189168108b92e0891e3b41815b23ef87dafcb46f77",
+   "restored_sha256": "03ba45a15cd99ae50343f2189168108b92e0891e3b41815b23ef87dafcb46f77",
+   "match": true
+  },
+  "types": {
+   "source_count": 606,
+   "restored_count": 606,
+   "source_sha256": "20beaa8dfd43ea63ac8560be96649732a9316df6daa524732c897cc98f3696c6",
+   "restored_sha256": "20beaa8dfd43ea63ac8560be96649732a9316df6daa524732c897cc98f3696c6",
+   "match": true
+  },
+  "enums": {
+   "source_count": 14,
+   "restored_count": 14,
+   "source_sha256": "af536f51a94fa7a202d9833a109bcf417d0b4a6a07a25fc002c6567816257c52",
+   "restored_sha256": "af536f51a94fa7a202d9833a109bcf417d0b4a6a07a25fc002c6567816257c52",
+   "match": true
+  },
+  "migrations": {
+   "source_count": 952,
+   "restored_count": 952,
+   "source_sha256": "285075d34286a737352c6108765d066c1d27d585a9513127cecec39af705323f",
+   "restored_sha256": "285075d34286a737352c6108765d066c1d27d585a9513127cecec39af705323f",
+   "match": true
+  },
+  "cron_jobs": {
+   "source_count": 15,
+   "restored_count": 15,
+   "source_sha256": "3c4e83488c65e97580b1fd59d59d34b185fa51a7e801ef1be38984d1b70b4ddd",
+   "restored_sha256": "3c4e83488c65e97580b1fd59d59d34b185fa51a7e801ef1be38984d1b70b4ddd",
+   "match": true
+  },
+  "extensions": {
+   "source": [
+    {
+     "name": "pg_cron",
+     "schema": "pg_catalog",
+     "version": "1.6.4"
+    },
+    {
+     "name": "pg_net",
+     "schema": "public",
+     "version": "0.20.4"
+    },
+    {
+     "name": "pg_stat_statements",
+     "schema": "extensions",
+     "version": "1.11"
+    },
+    {
+     "name": "pgcrypto",
+     "schema": "extensions",
+     "version": "1.3"
+    },
+    {
+     "name": "supabase_vault",
+     "schema": "vault",
+     "version": "0.3.1"
+    },
+    {
+     "name": "uuid-ossp",
+     "schema": "extensions",
+     "version": "1.1"
+    }
+   ],
+   "restored": [
+    {
+     "name": "pg_cron",
+     "schema": "pg_catalog",
+     "version": "1.6.4"
+    },
+    {
+     "name": "pg_net",
+     "schema": "public",
+     "version": "0.20.4"
+    },
+    {
+     "name": "pg_stat_statements",
+     "schema": "extensions",
+     "version": "1.11"
+    },
+    {
+     "name": "pgcrypto",
+     "schema": "extensions",
+     "version": "1.3"
+    },
+    {
+     "name": "supabase_vault",
+     "schema": "vault",
+     "version": "0.3.1"
+    },
+    {
+     "name": "uuid-ossp",
+     "schema": "extensions",
+     "version": "1.1"
+    }
+   ],
+   "name_schema_match": true,
+   "exact_match": true
+  },
+  "financial_table_counts": {
+   "source": {
+    "sf_collections": 73,
+    "sf_receipts": 73,
+    "sf_obligations": 222,
+    "sf_credit_moves": 4,
+    "sf_allocations": 94
+   },
+   "restored": {
+    "sf_collections": 73,
+    "sf_receipts": 73,
+    "sf_obligations": 222,
+    "sf_credit_moves": 4,
+    "sf_allocations": 94
+   },
+   "match": true
+  }
+ },
+ "complete_catalog_match": true,
+ "total_seconds": 11.55,
+ "checks": [
+  {
+   "check": "Full source dump reused from this recovery run",
+   "pass": true,
+   "detail": {
+    "bytes": 15684703
+   }
+  },
+  {
+   "check": "Independent project is socket-only in a separate network namespace without internet egress",
+   "pass": true
+  },
+  {
+   "check": "Source roles, security attributes and role memberships recreated without passwords",
+   "pass": true,
+   "detail": {
+    "roles": 16,
+    "memberships": 24
+   }
+  },
+  {
+   "check": "Complete data/schema archive restored into the empty independent project",
+   "pass": true,
+   "detail": {
+    "seconds": 3.88
+   }
+  },
+  {
+   "check": "Extension-created ownership, effective privileges and grant options aligned with the source catalog",
+   "pass": true,
+   "detail": {
+    "schemas": 13,
+    "acl_entries": 73,
+    "extension_relations": 11,
+    "extension_functions": 76,
+    "types": 606,
+    "grant_adjustments": 26
+   }
+  },
+  {
+   "check": "Catalog fidelity: relations",
+   "pass": true,
+   "detail": {
+    "source_count": 626,
+    "restored_count": 626,
+    "source_sha256": "b2c2b3f3949588127e0ee13a66d70c2661c782673c24536a089c1a4625118574",
+    "restored_sha256": "b2c2b3f3949588127e0ee13a66d70c2661c782673c24536a089c1a4625118574",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: columns",
+   "pass": true,
+   "detail": {
+    "source_count": 6702,
+    "restored_count": 6702,
+    "source_sha256": "2a1b60731d611ffb26bc9f2a3c419af3cebd85859c4701bf1e26a9da3ce74a24",
+    "restored_sha256": "2a1b60731d611ffb26bc9f2a3c419af3cebd85859c4701bf1e26a9da3ce74a24",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: functions",
+   "pass": true,
+   "detail": {
+    "source_count": 3056,
+    "restored_count": 3056,
+    "source_sha256": "c62475ec0d391d9956b8e3a8e3804367be1c029d0bd8250158b7e04404f92169",
+    "restored_sha256": "c62475ec0d391d9956b8e3a8e3804367be1c029d0bd8250158b7e04404f92169",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: policies",
+   "pass": true,
+   "detail": {
+    "source_count": 361,
+    "restored_count": 361,
+    "source_sha256": "7d48a4bc404d9e6e7c169dd71ee8972c748fa1759ecc2c9562dc5c83031cc187",
+    "restored_sha256": "7d48a4bc404d9e6e7c169dd71ee8972c748fa1759ecc2c9562dc5c83031cc187",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: triggers",
+   "pass": true,
+   "detail": {
+    "source_count": 412,
+    "restored_count": 412,
+    "source_sha256": "87d981a0e45d81eaaaa8da24be3400b52033f498243a65ccbea6715d9412ffd3",
+    "restored_sha256": "87d981a0e45d81eaaaa8da24be3400b52033f498243a65ccbea6715d9412ffd3",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: constraints",
+   "pass": true,
+   "detail": {
+    "source_count": 2445,
+    "restored_count": 2445,
+    "source_sha256": "560b5705275da021b462aee964fe9404a76266b6e5fb829835331e54993311c0",
+    "restored_sha256": "560b5705275da021b462aee964fe9404a76266b6e5fb829835331e54993311c0",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: indexes",
+   "pass": true,
+   "detail": {
+    "source_count": 1367,
+    "restored_count": 1367,
+    "source_sha256": "79f2294be5cbb88dc3550b44f57bd5f0b0cabe0ef30396821ee62e04ca53893a",
+    "restored_sha256": "79f2294be5cbb88dc3550b44f57bd5f0b0cabe0ef30396821ee62e04ca53893a",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: sequences",
+   "pass": true,
+   "detail": {
+    "source_count": 40,
+    "restored_count": 40,
+    "source_sha256": "17cf4bca1c51b45c7b29c9e48dc848c7f1d7f79c30f7f99f54a7078f6fd14478",
+    "restored_sha256": "17cf4bca1c51b45c7b29c9e48dc848c7f1d7f79c30f7f99f54a7078f6fd14478",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: table_grants",
+   "pass": true,
+   "detail": {
+    "source_count": 20220,
+    "restored_count": 20220,
+    "source_sha256": "5e9a10c7a9e44bdecaf641c2dbe5856992935515152de8022bcf9e2df2aec743",
+    "restored_sha256": "5e9a10c7a9e44bdecaf641c2dbe5856992935515152de8022bcf9e2df2aec743",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: routine_grants",
+   "pass": true,
+   "detail": {
+    "source_count": 13659,
+    "restored_count": 13659,
+    "source_sha256": "9a1d3f54231eec6bfe93fddc5ab8f6fd995723aaa109c28402eb2b6bbbffd61a",
+    "restored_sha256": "9a1d3f54231eec6bfe93fddc5ab8f6fd995723aaa109c28402eb2b6bbbffd61a",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: schema_grants",
+   "pass": true,
+   "detail": {
+    "source_count": 128,
+    "restored_count": 128,
+    "source_sha256": "f7b2f8a06896d2c63c5ce57c4df483c5dafda341c6b4720de225e61fdc6dbe1b",
+    "restored_sha256": "f7b2f8a06896d2c63c5ce57c4df483c5dafda341c6b4720de225e61fdc6dbe1b",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: schemas",
+   "pass": true,
+   "detail": {
+    "source_count": 13,
+    "restored_count": 13,
+    "source_sha256": "e9febd80c50660986420da5063574722da07089de6e9cdd8b09c753e8dd9d4c9",
+    "restored_sha256": "e9febd80c50660986420da5063574722da07089de6e9cdd8b09c753e8dd9d4c9",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: roles",
+   "pass": true,
+   "detail": {
+    "source_count": 16,
+    "restored_count": 16,
+    "source_sha256": "a4be75027fcd810bfd87ef554974a2f0950adfa727d8bfc56e200abddfb229b4",
+    "restored_sha256": "a4be75027fcd810bfd87ef554974a2f0950adfa727d8bfc56e200abddfb229b4",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: role_memberships",
+   "pass": true,
+   "detail": {
+    "source_count": 24,
+    "restored_count": 24,
+    "source_sha256": "c610f189e3143bcac669a321b4a1a4301d9683055b71dcdca144799a52d2e1b9",
+    "restored_sha256": "c610f189e3143bcac669a321b4a1a4301d9683055b71dcdca144799a52d2e1b9",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: default_grants",
+   "pass": true,
+   "detail": {
+    "source_count": 304,
+    "restored_count": 304,
+    "source_sha256": "03ba45a15cd99ae50343f2189168108b92e0891e3b41815b23ef87dafcb46f77",
+    "restored_sha256": "03ba45a15cd99ae50343f2189168108b92e0891e3b41815b23ef87dafcb46f77",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: types",
+   "pass": true,
+   "detail": {
+    "source_count": 606,
+    "restored_count": 606,
+    "source_sha256": "20beaa8dfd43ea63ac8560be96649732a9316df6daa524732c897cc98f3696c6",
+    "restored_sha256": "20beaa8dfd43ea63ac8560be96649732a9316df6daa524732c897cc98f3696c6",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: enums",
+   "pass": true,
+   "detail": {
+    "source_count": 14,
+    "restored_count": 14,
+    "source_sha256": "af536f51a94fa7a202d9833a109bcf417d0b4a6a07a25fc002c6567816257c52",
+    "restored_sha256": "af536f51a94fa7a202d9833a109bcf417d0b4a6a07a25fc002c6567816257c52",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: migrations",
+   "pass": true,
+   "detail": {
+    "source_count": 952,
+    "restored_count": 952,
+    "source_sha256": "285075d34286a737352c6108765d066c1d27d585a9513127cecec39af705323f",
+    "restored_sha256": "285075d34286a737352c6108765d066c1d27d585a9513127cecec39af705323f",
+    "match": true
+   }
+  },
+  {
+   "check": "Catalog fidelity: cron_jobs",
+   "pass": true,
+   "detail": {
+    "source_count": 15,
+    "restored_count": 15,
+    "source_sha256": "3c4e83488c65e97580b1fd59d59d34b185fa51a7e801ef1be38984d1b70b4ddd",
+    "restored_sha256": "3c4e83488c65e97580b1fd59d59d34b185fa51a7e801ef1be38984d1b70b4ddd",
+    "match": true
+   }
+  },
+  {
+   "check": "Required extensions restored in the same schemas with exact versions",
+   "pass": true,
+   "detail": {
+    "source": [
+     {
+      "name": "pg_cron",
+      "schema": "pg_catalog",
+      "version": "1.6.4"
+     },
+     {
+      "name": "pg_net",
+      "schema": "public",
+      "version": "0.20.4"
+     },
+     {
+      "name": "pg_stat_statements",
+      "schema": "extensions",
+      "version": "1.11"
+     },
+     {
+      "name": "pgcrypto",
+      "schema": "extensions",
+      "version": "1.3"
+     },
+     {
+      "name": "supabase_vault",
+      "schema": "vault",
+      "version": "0.3.1"
+     },
+     {
+      "name": "uuid-ossp",
+      "schema": "extensions",
+      "version": "1.1"
+     }
+    ],
+    "restored": [
+     {
+      "name": "pg_cron",
+      "schema": "pg_catalog",
+      "version": "1.6.4"
+     },
+     {
+      "name": "pg_net",
+      "schema": "public",
+      "version": "0.20.4"
+     },
+     {
+      "name": "pg_stat_statements",
+      "schema": "extensions",
+      "version": "1.11"
+     },
+     {
+      "name": "pgcrypto",
+      "schema": "extensions",
+      "version": "1.3"
+     },
+     {
+      "name": "supabase_vault",
+      "schema": "vault",
+      "version": "0.3.1"
+     },
+     {
+      "name": "uuid-ossp",
+      "schema": "extensions",
+      "version": "1.1"
+     }
+    ],
+    "name_schema_match": true,
+    "exact_match": true
+   }
+  },
+  {
+   "check": "All five financial tables restored with identical raw row counts",
+   "pass": true,
+   "detail": {
+    "source": {
+     "sf_collections": 73,
+     "sf_receipts": 73,
+     "sf_obligations": 222,
+     "sf_credit_moves": 4,
+     "sf_allocations": 94
+    },
+    "restored": {
+     "sf_collections": 73,
+     "sf_receipts": 73,
+     "sf_obligations": 222,
+     "sf_credit_moves": 4,
+     "sf_allocations": 94
+    },
+    "match": true
+   }
+  },
+  {
+   "check": "Restored RLS/privileges expose no financial rows to an unrelated authenticated identity",
+   "pass": true,
+   "detail": "zero rows"
+  },
+  {
+   "check": "Restored anonymous privileges refuse direct financial-table access",
+   "pass": true
+  },
+  {
+   "check": "Vault secret names and encrypted ciphertext rows restored (decryption requires separate key custody)",
+   "pass": true,
+   "detail": {
+    "secrets": 6
+   }
+  },
+  {
+   "check": "Cleanup: isolated project and local Vault key removed; sensitive dump removed unless explicitly retained for a failed-run retry",
+   "pass": true,
+   "detail": {
+    "dump_retained_for_failed_run": false
+   }
+  }
+ ],
+ "passed": 30,
+ "failed": 0,
+ "run_at": "2026-12-10T10:18:36Z"
+}

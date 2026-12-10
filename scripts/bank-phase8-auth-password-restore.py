@@ -73,7 +73,7 @@ URL, USER, PROJECT_REF = source_parts()
 def source_psql(sql):
     return subprocess.run(
         ["psql", "-XqAt", "-h", URL.hostname, "-p", str(URL.port or 5432), "-U", USER,
-         "-d", URL.path.lstrip("/"), "-v", "ON_ERROR_STOP=1", "-c", sql],
+         "-d", URL.path.lstrip("/"), "-v", "ON_ERROR_STOP=1", "-c", "BEGIN READ ONLY; " + sql + " ROLLBACK;"],
         env=source_env, text=True, capture_output=True, timeout=60, check=True).stdout.strip()
 
 
@@ -98,7 +98,7 @@ def take_backup():
     os.chmod(WORK, 0o700)
     started = time.monotonic()
     result = subprocess.run(
-        ["pg_dump", "--data-only", "--no-owner", "--no-privileges", "--table=auth.users",
+        ["pg_dump", "--data-only", "--serializable-deferrable", "--no-owner", "--no-privileges", "--table=auth.users",
          "--table=auth.identities", "--file", str(DUMP), "-h", URL.hostname,
          "-p", str(URL.port or 5432), "-U", USER, "-d", URL.path.lstrip("/")],
         env=source_env, text=True, capture_output=True, timeout=120)

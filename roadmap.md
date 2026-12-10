@@ -435,8 +435,9 @@
 
 ## Phase 8 — production readiness (approved Dec 10 2026; phase 9 NCB needs explicit approval)
 - [ ] Re-verify phase-6 rows 56/58/68/93 in isolated env
-- [~] Full restore: public data, Storage and all 1,031 Auth password hashes/1,033 identities restored and matched in isolation; provider-backup restore, full schema/logic restore and actual Vault re-entry remain publication blockers
+- [~] Full restore: complete data/schema restored into an independent offline project with 30/30 catalog fidelity (all logic, RLS, grants, triggers, constraints, indexes, roles, extensions); provider-backup-to-new-cloud-project remains untested to avoid an unapproved paid resource. Actual Vault re-entry verified 2/6; four owner-managed inputs remain publication blockers
 - [x] Final 8.2/8.3 verification: test DB identity/read-only access, Auth password-hash restore 8/8, leaked-password rejection, RPO≤24h with daily backups, isolated-component RTO≈1 minute, original financial fingerprints unchanged
+- [x] Final recovery drill: full local restore 3.88s / verification+cleanup 11.55s, exact extension versions, 30/30, original financial fingerprints FP_SAME before/after; PITR deferred to VPS readiness and phase 8.4 not started
 - [ ] Security review, RLS/RPC/isolation, retries/concurrency/idempotency
 - [ ] Ops/financial review phases 2–7 + regression of existing Rikaz finance
 - [ ] Performance 1k/5k/10k, stress, resume

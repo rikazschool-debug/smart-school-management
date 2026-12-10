@@ -1,0 +1,58 @@
+{
+ "source_project_ref": "czoaudsfbinpkwqsmhrd",
+ "source_access": "READ ONLY; SHA-256 computed server-side",
+ "target": "new isolated Vault root key",
+ "values_logged": false,
+ "offline_isolation": true,
+ "entries": [
+  {
+   "name": "bank_enc_key_v1",
+   "input_secret": "P8_RECOVERY_BANK_ENC_KEY",
+   "provided": false,
+   "match": false
+  },
+  {
+   "name": "bank_hmac_key_v1",
+   "input_secret": "P8_RECOVERY_BANK_HMAC_KEY",
+   "provided": false,
+   "match": false
+  },
+  {
+   "name": "rikaz_au_worker_secret",
+   "input_secret": "P8_RECOVERY_AU_WORKER_SECRET",
+   "provided": false,
+   "match": false
+  },
+  {
+   "name": "rikaz_au_worker_url",
+   "input_secret": "P8_RECOVERY_AU_WORKER_URL",
+   "provided": false,
+   "match": false
+  },
+  {
+   "name": "rikaz_service_key",
+   "input_secret": "SUPABASE_SERVICE_ROLE_KEY",
+   "provided": true,
+   "encrypted": true,
+   "match": true
+  },
+  {
+   "name": "rikaz_storage_url",
+   "input_secret": "SUPABASE_URL",
+   "provided": true,
+   "encrypted": true,
+   "match": true
+  }
+ ],
+ "matched": 2,
+ "missing_owner_inputs": [
+  "P8_RECOVERY_BANK_ENC_KEY",
+  "P8_RECOVERY_BANK_HMAC_KEY",
+  "P8_RECOVERY_AU_WORKER_SECRET",
+  "P8_RECOVERY_AU_WORKER_URL"
+ ],
+ "complete": false,
+ "status": "BLOCKED_OWNER_INPUT",
+ "cleanup": true,
+ "run_at": "2026-12-10T10:19:15Z"
+}
