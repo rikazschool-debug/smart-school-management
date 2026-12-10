@@ -432,3 +432,14 @@
 - [x] Shared controls and desktop/mobile static component layout checked; regression tests 41/41, preview build OK.
 - [ ] Signed-in internal-page journeys — blocked: no available preview session for the user-managed backend; visual examples do not replace real account journeys.
 - [x] Remove the child-continuation form from school parent requests and the guardian dashboard; ordinary parent requests and transport unchanged. Component/navigation regression 35/35 and preview build OK; signed-in browser verification unavailable on the user-managed backend. Test only, no publish.
+
+## Phase 8 — production readiness (approved Dec 10 2026; phase 9 NCB needs explicit approval)
+- [ ] Re-verify phase-6 rows 56/58/68/93 in isolated env
+- [ ] Full restore: DB schema/functions/policies/grants, Auth, Storage, Vault, provider backups (blocks publish if unproven)
+- [ ] Security review, RLS/RPC/isolation, retries/concurrency/idempotency
+- [ ] Ops/financial review phases 2–7 + regression of existing Rikaz finance
+- [ ] Performance 1k/5k/10k, stress, resume
+- [ ] Offline bank readiness: NCB/Rajhi adapters, webhook verification, certs, dedupe, retries, bank requirements list, UAT plan (no invented specs)
+- [ ] Deployment + rollback plan, feature flags, kill switch (no publish)
+- [ ] Phase-8 acceptance matrix ≥100 rows, build/typecheck, SHA-256 before/after/cleanup
+- [ ] Report docs/RIKAZ-BANKING-PHASE-08-PRODUCTION-READINESS.md
