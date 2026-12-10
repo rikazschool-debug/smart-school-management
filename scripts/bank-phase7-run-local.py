@@ -112,7 +112,7 @@ def main():
                 retired.append(retire(name))
                 r.execute(f'ALTER DATABASE {name} RENAME TO {name}_history_{stamp};', 'postgres')
         command([sys.executable, 'scripts/bank-phase7-isolated.py', str(inventory)], OUT / 'completion-restore.log')
-        for filename in ('banking-phase7.sql', 'banking-phase7-credit-returns.sql', 'banking-phase7-observability.sql', 'banking-phase7-statement-coverage.sql'):
+        for filename in ('banking-phase7.sql', 'banking-phase7-credit-returns.sql', 'banking-phase7-observability.sql', 'banking-phase7-statement-coverage.sql', 'banking-phase8-hardening.sql'):
             r.execute((ROOT / 'db' / filename).read_text())
         # Original phase-six authenticated interface; its internal school/action
         # checks remain authoritative. This restores, rather than widens, access.
