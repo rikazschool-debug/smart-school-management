@@ -1,0 +1,233 @@
+{
+ "project": "rikaz2027 (czoaudsfbinpkwqsmhrd)",
+ "tables": 530,
+ "rows": 91406,
+ "errors": [],
+ "financialTables": {
+  "bank_collection_links": {
+   "rows": 0,
+   "expected": 0,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  "bank_transfer_claim_allocations": {
+   "rows": 292,
+   "expected": 292,
+   "sha256": "77b49fb87995ce35c233e03aa19e1561986a17dbe8d68d3aec254db13ccadd54"
+  },
+  "bank_transfer_claim_students": {
+   "rows": 292,
+   "expected": 292,
+   "sha256": "0dff33e4cf290157f913a269b6e186254af9e38476bf4cdd58d4f8f3c6e429ea"
+  },
+  "sf_price_versions": {
+   "rows": 1,
+   "expected": 1,
+   "sha256": "badbf3506adcb05798be5189c30e3055f6c5782e38ff1c75e9f38c1083cfcb86"
+  },
+  "bank_reconciliations": {
+   "rows": 0,
+   "expected": 0,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  "sf_credit_moves": {
+   "rows": 2,
+   "expected": 2,
+   "sha256": "08bf53e0f5d45f9bb5161c723fd030cc70730075a44cedad2afb482371ebcdff"
+  },
+  "bank_transfer_claims": {
+   "rows": 6334,
+   "expected": 6334,
+   "sha256": "b6ca662103b8d8a7f22b314225850b9c7d6b08f08a1336712e08967d1dacb25c"
+  },
+  "sf_receipts": {
+   "rows": 65,
+   "expected": 65,
+   "sha256": "d2749232bad15997e982b06836700a68e8305ede02762f3e84e67e08902ebad3"
+  },
+  "bank_connections": {
+   "rows": 1,
+   "expected": 1,
+   "sha256": "d6c25a20a67f633fa9f0b665c4be4c546b6660dc7bced1d73b127423c85fe059"
+  },
+  "bank_match_settings": {
+   "rows": 15,
+   "expected": 15,
+   "sha256": "2bfa73f64301eff37b17375424a0416f9a105801c06050758e525467fe5b3b4e"
+  },
+  "sf_carries": {
+   "rows": 147,
+   "expected": 147,
+   "sha256": "9088ba73c167309699396250fa08c1d11b116d01f75ead7fd815eeb6c4a358eb"
+  },
+  "bank_import_batches": {
+   "rows": 65,
+   "expected": 65,
+   "sha256": "75b3bd5f528ce91b0cc14de2e7d5fc717e8fc0dd69fa49b3b2b44089efaadf9c"
+  },
+  "bank_transfer_claim_attachments": {
+   "rows": 211,
+   "expected": 211,
+   "sha256": "2143d0e479806a4c6d8b7a75e8b50d86ea5497cb388b68d57e4a906a3a077445"
+  },
+  "sf_applied": {
+   "rows": 18,
+   "expected": 18,
+   "sha256": "06266a6d1434becf807905fae3beef6da779826ef32782a17f6cbb2bfffdee17"
+  },
+  "sf_carry_runs": {
+   "rows": 12,
+   "expected": 12,
+   "sha256": "9600f4ffb5c22293ef98029fedff02f3879578ae37ae136f226cbd8b955ed2c4"
+  },
+  "bank_receipt_groups": {
+   "rows": 0,
+   "expected": 0,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  "bank_receipt_allocations": {
+   "rows": 0,
+   "expected": 0,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  "bank_match_runs": {
+   "rows": 1166,
+   "expected": 1166,
+   "sha256": "dc08246ccd109f4d883e9d85ccf3de0f9a9cde1af5c704e64ea7093e79c17fd2"
+  },
+  "bank_connection_accounts": {
+   "rows": 0,
+   "expected": 0,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  "bank_transfer_claim_events": {
+   "rows": 712,
+   "expected": 712,
+   "sha256": "a52a815166a2e49bc3d67750d73663895f3b402104514ec0b33b89015f97fb1e"
+  },
+  "bank_claim_rate": {
+   "rows": 73,
+   "expected": 73,
+   "sha256": "4a88b9bd7ffeba213eb052352460c7a168cd50fae113de1e6d624cd8d60b8619"
+  },
+  "bank_payer_accounts": {
+   "rows": 9,
+   "expected": 9,
+   "sha256": "37b59da3f450b4dcfd2e0f306446e7df8e9a85600721fde68693f6750e339753"
+  },
+  "sf_outbox": {
+   "rows": 491,
+   "expected": 491,
+   "sha256": "f144b3c5b6ae2af529938cbcb1c715e95da4c09daf049aa2f069d400e2854841"
+  },
+  "sf_obligations": {
+   "rows": 202,
+   "expected": 202,
+   "sha256": "4ec0b36fae302147277df242b34b0e512ceabcc1c23f117e2df4b8b9df150ea2"
+  },
+  "bank_transfer_claim_versions": {
+   "rows": 211,
+   "expected": 211,
+   "sha256": "4d3b4a81508c3e9699a7a632e6d68c98e29f41b6bc43d5cd5cdccb4efdce0b94"
+  },
+  "bank_claim_drafts": {
+   "rows": 248,
+   "expected": 248,
+   "sha256": "6e16db0fb7b3983cc491884dbb699d34972b1dcd2e8530aba99d04a0f089e24e"
+  },
+  "bank_import_templates": {
+   "rows": 20,
+   "expected": 20,
+   "sha256": "fddf51865528c36d11e4fbb6d122b1081f7088576bc7e535ab42ba89f506e8ed"
+  },
+  "bank_transaction_matches": {
+   "rows": 6159,
+   "expected": 6159,
+   "sha256": "8b0b6f2c1bb4a0408ec5ff47947a72aa0c938bbbb7f36e4f552bc209c4f54628"
+  },
+  "sf_transport": {
+   "rows": 2,
+   "expected": 2,
+   "sha256": "8e6da4c29d5badc2e36b63618ad58a76c7ca45002e6ed21a13cb8325d1c7dd23"
+  },
+  "sf_discounts": {
+   "rows": 1,
+   "expected": 1,
+   "sha256": "1e4fd6dce0eee8b17e15cc47fdd8681bb909e2bab74ea53a7cab9f8c950b1136"
+  },
+  "sf_pending_transfers": {
+   "rows": 9,
+   "expected": 9,
+   "sha256": "9105cac36d3a93d1271cfa21afdddf1bd29877f0cec7ff706431696cad1b4654"
+  },
+  "bank_events": {
+   "rows": 35731,
+   "expected": 35731,
+   "sha256": "4cf8d98f5f626b504c6cb013b8cdb2de69b3487edc6163d66dd271388c2faa8e"
+  },
+  "sf_collections": {
+   "rows": 65,
+   "expected": 65,
+   "sha256": "32d2578ecd95cc6d36154875147d4537b664b99a3bba78b41474b45d3ee1a539"
+  },
+  "bank_iban_conflicts": {
+   "rows": 1,
+   "expected": 1,
+   "sha256": "09ce4bdc2213168f9105a0f3d2dd6508b5f655cf4c3abb70e1a5e13756257f1b"
+  },
+  "sf_counters": {
+   "rows": 5,
+   "expected": 5,
+   "sha256": "57d30cfc291356825bb72dd1ba7aa1f975ffef9b31ebb98a1a659da4506e1539"
+  },
+  "sf_prices": {
+   "rows": 40,
+   "expected": 40,
+   "sha256": "5800e09d52d4c3315f39261ea1209c786700fe822fbd360bb05e354c4afaa3f4"
+  },
+  "sf_allocations": {
+   "rows": 82,
+   "expected": 82,
+   "sha256": "d0e317f4ef60b816f844c10004fcc1e4aed273d1c735ac4e5014acf09e3a1283"
+  },
+  "bank_transactions": {
+   "rows": 6285,
+   "expected": 6285,
+   "sha256": "0d132ca962ab2dabb20f87700e3b3420e454a1dcafc15e4d818e0bec6406e5f7"
+  },
+  "bank_import_rows": {
+   "rows": 171,
+   "expected": 171,
+   "sha256": "b21c046d47ca87dc68024a14ee6fe9ce05c212f75fddc07ff39d5ef1d02f74cb"
+  },
+  "sf_events": {
+   "rows": 491,
+   "expected": 491,
+   "sha256": "8e2c6018c4c3e09ba6197133a65b1a10012891889a91cde8393364d243ede6c9"
+  },
+  "bank_simulator_runs": {
+   "rows": 24,
+   "expected": 24,
+   "sha256": "e73d47042728d32c9cd7bc313175698a2f187ef6b833861c706f386e2673b9de"
+  },
+  "sf_settings": {
+   "rows": 0,
+   "expected": 0,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  "bank_reconciliation_items": {
+   "rows": 0,
+   "expected": 0,
+   "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2"
+  },
+  "bank_transaction_sources": {
+   "rows": 140,
+   "expected": 140,
+   "sha256": "6abc5168ab967324f61d7af7f4d27d64bd5ec077349e1cad7948cf1edb352bf1"
+  },
+  "bank_accounts": {
+   "rows": 256,
+   "expected": 256,
+   "sha256": "0d3e9f8e1f6fde587ada47a084a4812c2ba164a75b8235d19d00d89062ba7116"
+  }
+ }
+}

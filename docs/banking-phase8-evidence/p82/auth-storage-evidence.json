@@ -1,0 +1,13 @@
+{
+ "project": "czoaudsfbinpkwqsmhrd",
+ "taken_at": "2026-12-10T08:38:48.177Z",
+ "auth_users": 1031,
+ "auth_users_reread": 1031,
+ "identities": 0,
+ "auth_sha256": "687110bc32f1be51b9ecfe68746aef6c2868923124bc2506f85f62ef3c783194",
+ "password_hashes": "not available via Auth admin API",
+ "storage_objects": 395,
+ "storage_bytes": 44010567,
+ "storage_md5_checked": 395,
+ "storage_bad": 0
+}
