@@ -201,6 +201,24 @@ def main():
       AND instance_id='00000000-0000-0000-0000-000000000000' AND aud='authenticated' AND NOT is_sso_user
       AND email_confirmed_at IS NOT NULL AND encrypted_password=extensions.crypt(current_setting('p7.password'),encrypted_password))<>2
       THEN RAISE EXCEPTION 'Synthetic password or email confirmation mismatch'; END IF; END $$;""")
+    # Restore only the original session-context read ACL/RLS. Financial tables stay RPC-only.
+    sql("""
+      GRANT SELECT ON public.profiles,public.platform_admins,public.organizations,public.schools,public.memberships,public.account_setup,public.academic_years TO authenticated;
+      ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+      ALTER TABLE public.platform_admins ENABLE ROW LEVEL SECURITY;
+      ALTER TABLE public.organizations ENABLE ROW LEVEL SECURITY;
+      ALTER TABLE public.schools ENABLE ROW LEVEL SECURITY;
+      ALTER TABLE public.memberships ENABLE ROW LEVEL SECURITY;
+      ALTER TABLE public.account_setup ENABLE ROW LEVEL SECURITY;
+      ALTER TABLE public.academic_years ENABLE ROW LEVEL SECURITY;
+      CREATE POLICY "profiles self" ON public.profiles FOR SELECT TO authenticated USING(id=auth.uid());
+      CREATE POLICY "self read" ON public.platform_admins FOR SELECT TO authenticated USING(user_id=auth.uid());
+      CREATE POLICY "org read" ON public.organizations FOR SELECT TO authenticated USING(public.is_platform_admin() OR EXISTS(SELECT 1 FROM memberships m WHERE m.org_id=organizations.id AND m.user_id=auth.uid() AND m.is_active));
+      CREATE POLICY "school read" ON public.schools FOR SELECT TO authenticated USING(public.is_platform_admin() OR public.is_org_owner(org_id) OR EXISTS(SELECT 1 FROM memberships m WHERE m.school_id=schools.id AND m.user_id=auth.uid() AND m.is_active));
+      CREATE POLICY "membership read" ON public.memberships FOR SELECT TO authenticated USING(user_id=auth.uid() OR public.is_platform_admin() OR public.is_org_owner(org_id) OR (school_id IS NOT NULL AND public.can_manage_school(school_id)));
+      CREATE POLICY account_setup_own ON public.account_setup FOR SELECT TO authenticated USING(user_id=auth.uid());
+      CREATE POLICY "member read" ON public.academic_years FOR SELECT TO authenticated USING(public.is_school_member(school_id));
+    """)
     sql('INSERT INTO private.bank_test_environment(id,ready) VALUES(true,true) ON CONFLICT(id) DO UPDATE SET ready=true;')
     os.environ['P7_PG_SOCKET'] = str(SOCKET)
     os.environ['P7_PG_PORT'] = PORT
@@ -287,6 +305,44 @@ def main():
         raise AssertionError('Downloaded proof differs from uploaded proof')
     for role_number in (1, 2, 5, 6):
         sign_in(role_number, existing=True)
+    sql("""CREATE OR REPLACE FUNCTION public.p7_jwt_debug() RETURNS json LANGUAGE sql STABLE AS $$
+      SELECT json_build_object('current_user',current_user,'uid',auth.uid(),'sub_setting',current_setting('request.jwt.claim.sub',true),'claims_setting',current_setting('request.jwt.claims',true)); $$;
+      GRANT EXECUTE ON FUNCTION public.p7_jwt_debug() TO authenticated; NOTIFY pgrst,'reload schema';""")
+    time.sleep(1)
+    jwt_debug = curl(['-X', 'POST', GATEWAY + '/rest/v1/rpc/p7_jwt_debug',
+                      '-H', 'Authorization: Bearer ' + sessions['1']['access_token'],
+                      '-H', 'apikey: ' + jwt('anon', jwt_secret), '-H', 'Content-Type: application/json', '--data', '{}'])
+    membership_debug = curl([GATEWAY + '/rest/v1/memberships?select=id,role,user_id,org_id,school_id&user_id=eq.' + finance.OWNER,
+                             '-H', 'Authorization: Bearer ' + sessions['1']['access_token'],
+                             '-H', 'apikey: ' + jwt('anon', jwt_secret)])
+    (BASE / 'membership-debug.json').write_text(json.dumps({'jwt': json.loads(jwt_debug.stdout), 'memberships': json.loads(membership_debug.stdout)}, indent=2))
+    if finance.OWNER not in membership_debug.stdout:
+        policies = sql("SELECT coalesce(json_agg(json_build_object('policy',policyname,'roles',roles,'qual',qual)),'[]') FROM pg_policies WHERE schemaname='public' AND tablename='memberships';")
+        raise AssertionError('Synthetic membership API mismatch: ' + jwt_debug.stdout + ' ' + membership_debug.stdout + ' policies=' + policies)
+    embedded = curl([GATEWAY + '/rest/v1/memberships?select=id,role,org_id,school_id,department_id,organizations(name),schools(name)&user_id=eq.' + finance.OWNER + '&is_active=eq.true',
+                     '-H', 'Authorization: Bearer ' + sessions['1']['access_token'], '-H', 'apikey: ' + jwt('anon', jwt_secret)])
+    schools_embedded = curl([GATEWAY + '/rest/v1/schools?select=id,name,org_id,organizations(name)&order=name',
+                             '-H', 'Authorization: Bearer ' + sessions['1']['access_token'], '-H', 'apikey: ' + jwt('anon', jwt_secret)])
+    if 'code' in embedded.stdout or 'code' in schools_embedded.stdout:
+        raise AssertionError('Session relationship query failed: memberships=' + embedded.stdout + ' schools=' + schools_embedded.stdout)
+    sql("""CREATE OR REPLACE FUNCTION public.p7_perm_probe(_school uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
+      DECLARE sec jsonb; action text; failures jsonb := '[]'::jsonb; BEGIN
+        FOR sec IN SELECT value FROM jsonb_array_elements(perm_catalog()->'sections') LOOP
+          FOR action IN SELECT value FROM jsonb_array_elements_text(sec->'actions') LOOP
+            BEGIN PERFORM perm_allows(_school,sec->>'key',action);
+            EXCEPTION WHEN OTHERS THEN failures := failures || jsonb_build_object('section',sec->>'key','action',action,'error',SQLERRM); END;
+          END LOOP;
+        END LOOP; RETURN failures; END; $$;""")
+    perm_failures = sql(f"SET ROLE authenticated; SET request.jwt.claim.sub='{finance.ACCOUNTANT}'; SELECT p7_perm_probe('{finance.SCHOOL}');")
+    if perm_failures != '[]':
+        raise AssertionError('Recursive permission catalog entries: ' + perm_failures[:5000])
+    perm_debug = curl(['-X', 'POST', GATEWAY + '/rest/v1/rpc/perm_my_school',
+                       '-H', 'Authorization: Bearer ' + sessions['2']['access_token'], '-H', 'apikey: ' + jwt('anon', jwt_secret),
+                       '-H', 'Content-Type: application/json', '--data', json.dumps({'_school': finance.SCHOOL})])
+    year_debug = curl([GATEWAY + '/rest/v1/academic_years?select=id,name,status,is_current,start_date,end_date&school_id=eq.' + finance.SCHOOL + '&available=eq.true',
+                       '-H', 'Authorization: Bearer ' + sessions['2']['access_token'], '-H', 'apikey: ' + jwt('anon', jwt_secret)])
+    if 'bank_reconciliation.financial_view' not in perm_debug.stdout or 'code' in year_debug.stdout:
+        raise AssertionError('Accountant context query failed: perms=' + perm_debug.stdout + ' years=' + year_debug.stdout)
     other_claim = run(ns(['curl', '-sS', '-o', str(BASE / 'other-claim-response.json'), '-w', '%{http_code}',
                           '-X', 'POST', GATEWAY + '/rest/v1/rpc/bank_family_claim',
                           '-H', 'Authorization: Bearer ' + sessions['6']['access_token'],

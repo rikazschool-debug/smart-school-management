@@ -136,10 +136,14 @@ INSERT INTO vault.decrypted_secrets VALUES
             alias = rename[1].split('.')[0] + '.' + rename[2]
             definition = re.sub(r'(FUNCTION\s+)' + re.escape(rename[1]) + r'\s*\(', r'\g<1>' + alias + '(', old_definition, count=1, flags=re.I)
             functions[function_key(definition)] = (old_path, definition)
-        # Educational permission wrappers preserve the earlier base inside private.
-        for original, alias in [('public._perm_base', 'private.edu_perm_base'), ('public.perm_catalog', 'private.edu_catalog_base')]:
+        # Preserve versioned permission catalogs exactly when a migration snapshots pg_get_functiondef.
+        # Direct later CREATE statements for the alias must never be replaced by a self-referential copy.
+        preserved = [('public._perm_base', 'private.edu_perm_base')]
+        preserved += [('public.perm_catalog', match[1]) for match in re.finditer(
+            r"FUNCTION\s+public\.perm_catalog\(\)['\"]\s*,\s*['\"]FUNCTION\s+((?:public|private)\.\w+)\(\)", stmt, re.I)]
+        for original, alias in preserved:
             candidates = [key for key in functions if key.split('(')[0] == original]
-            if 'FUNCTION ' + alias + '(' in stmt and len(candidates) == 1:
+            if 'pg_get_functiondef' in stmt and 'FUNCTION ' + alias + '(' in stmt and len(candidates) == 1:
                 old_path, old_definition = functions[candidates[0]]
                 definition = re.sub(r'(FUNCTION\s+)' + re.escape(original) + r'\s*\(', r'\g<1>' + alias + '(', old_definition, count=1, flags=re.I)
                 functions[function_key(definition)] = (old_path, definition)
@@ -165,6 +169,15 @@ INSERT INTO vault.decrypted_secrets VALUES
             result = execute('SET search_path=public,extensions;\n' + stmt, strict=False)
             if result.returncode:
                 errors.append({'source': path, 'kind': 'alter', 'error': result.stderr[-900:]})
+    # Inventory-created tables need their original foreign keys for PostgREST relationships.
+    # Financial tables keep their migration-defined constraints and are not duplicated here.
+    for fk in schema.get('foreign_keys', []):
+        if fk['table'] in tables:
+            continue
+        statement = f'ALTER TABLE public."{fk["table"]}" ADD CONSTRAINT "{fk["name"]}" {fk["sql"]};'
+        result = execute(statement, strict=False)
+        if result.returncode:
+            errors.append({'source': 'empty-schema-inventory', 'kind': 'foreign_key', 'name': fk['name'], 'error': result.stderr[-900:]})
     # Install latest functions without evaluating bodies against empty data.
     for name, (path, stmt) in functions.items():
         result = execute('SET check_function_bodies=off; SET search_path=public,private,extensions;\n' + stmt, strict=False)

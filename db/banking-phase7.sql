@@ -255,4 +255,20 @@ REVOKE EXECUTE ON FUNCTION public._bank_fin_gate(),public._bank_fin_ok(uuid,text
 GRANT EXECUTE ON FUNCTION public._bank_fin_gate(),public._bank_fin_ok(uuid,text),public._bank_fin_guard(uuid,text),public._bank_fin_revision(uuid),public._bank_step_ok(text,text,text),public._bank_step_phase6(text,text,text) TO service_role;
 REVOKE EXECUTE ON FUNCTION public.bank_finance_queue(uuid,jsonb),public.bank_finance_detail(uuid),public.bank_finance_approve(uuid,uuid,jsonb),public.bank_finance_decide(uuid,text,text),public.bank_finance_reverse(uuid,uuid,text) FROM public,anon;
 GRANT EXECUTE ON FUNCTION public.bank_finance_queue(uuid,jsonb),public.bank_finance_detail(uuid),public.bank_finance_approve(uuid,uuid,jsonb),public.bank_finance_decide(uuid,text,text),public.bank_finance_reverse(uuid,uuid,text) TO authenticated,service_role;
+
+-- Expose the new server-enforced actions to the existing UI permission mirror.
+ALTER FUNCTION public.perm_catalog() RENAME TO _perm_catalog_v_bank07_finance;
+CREATE FUNCTION public.perm_catalog() RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$
+ WITH b AS(SELECT public._perm_catalog_v_bank07_finance() c), s AS(
+ SELECT jsonb_agg(CASE WHEN x.value->>'key'='bank_reconciliation' THEN jsonb_set(jsonb_set(x.value,'{actions}',coalesce(x.value->'actions','[]')||
+ '["financial_view","financial_approve","financial_reject","financial_reverse","settlement_view","settlement_approve","settlement_reopen"]'::jsonb),
+ '{labels}',coalesce(x.value->'labels','{}')||jsonb_build_object(
+ 'financial_view','عرض الاعتماد المالي وسجل العمليات','financial_approve','اعتماد الحوالة وإصدار السندات','financial_reject','رفض الاعتماد المالي',
+ 'financial_reverse','عكس الاعتماد المالي','settlement_view','عرض التسوية البنكية','settlement_approve','اعتماد التسوية البنكية','settlement_reopen','إعادة فتح التسوية'))
+ ELSE x.value END) sections FROM b,jsonb_array_elements(b.c->'sections') x)
+ SELECT jsonb_set(b.c,'{sections}',s.sections) FROM b,s $$;
+REVOKE ALL ON FUNCTION public._perm_catalog_v_bank07_finance() FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public._perm_catalog_v_bank07_finance() TO service_role;
+REVOKE ALL ON FUNCTION public.perm_catalog() FROM public,anon;
+GRANT EXECUTE ON FUNCTION public.perm_catalog() TO authenticated,service_role;
 COMMIT;

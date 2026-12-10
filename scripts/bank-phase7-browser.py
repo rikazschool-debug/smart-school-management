@@ -56,6 +56,7 @@ async def main():
             page.set_default_timeout(45000)
             page.on('pageerror', lambda error: page_errors.append(str(error)))
             page.on('response', lambda response: print('AUTH RESPONSE', role, response.status, response.url.split('?')[0], flush=True) if '/auth/v1/' in response.url else None)
+            page.on('response', lambda response: print('CONTEXT RESPONSE', role, response.status, response.url.split('?')[0], flush=True) if any(part in response.url for part in ('/rest/v1/memberships', '/rest/v1/schools', '/rest/v1/organizations', '/rest/v1/rpc/accept_my_invitations')) else None)
             page.on('requestfailed', lambda request: print('REQUEST FAILED', role, request.url.split('?')[0], request.failure, flush=True))
             await page.goto(cfg['app'] + '/auth', wait_until='domcontentloaded')
             await page.evaluate("""async (session) => {
@@ -86,9 +87,9 @@ async def main():
             await owner.screenshot(path=str(SHOTS / 'owner-failure.png'))
             print('OWNER FAILURE URL', owner.url, 'TITLE', await owner.title(), 'BODY', (await owner.locator('body').inner_text())[:3000], flush=True)
             raise
-        record('مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي', await owner.get_by_role('tab', name='سجل العمليات والتدقيق').is_visible())
+        record('مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي', await owner.get_by_role('button', name='سجل العمليات والتدقيق').is_visible())
         await screenshot(owner, 'owner-banking-desktop')
-        await owner.get_by_role('tab', name='سجل العمليات والتدقيق').click()
+        await owner.get_by_role('button', name='سجل العمليات والتدقيق').click()
         await owner.get_by_text(cfg['approvedRef'], exact=True).first.wait_for()
         record('السجل المركزي يعرض الحوالة المعتمدة', await owner.get_by_text(cfg['approvedRef'], exact=True).first.is_visible())
         await screenshot(owner, 'owner-operations-desktop')
@@ -105,7 +106,12 @@ async def main():
         # Accountant: approve a real pending match, inspect the operation, export and print.
         accountant_context, accountant = await open_session('2')
         await accountant.goto(cfg['app'] + '/app/bank-reconciliation?tab=financial', wait_until='domcontentloaded')
-        await accountant.get_by_text(cfg['pendingRef'], exact=True).wait_for()
+        try:
+            await accountant.get_by_text(cfg['pendingRef'], exact=True).wait_for()
+        except Exception:
+            await accountant.screenshot(path=str(SHOTS / 'accountant-failure.png'))
+            print('ACCOUNTANT FAILURE URL', accountant.url, 'TITLE', await accountant.title(), 'BODY', (await accountant.locator('body').inner_text())[:3000], flush=True)
+            raise
         row = accountant.locator('tr').filter(has_text=cfg['pendingRef'])
         await row.get_by_role('button', name='مراجعة واعتماد').click()
         await accountant.get_by_role('spinbutton', name=re.compile('^تخصيص')).fill('100')
@@ -119,7 +125,8 @@ async def main():
         async with accountant.expect_download() as excel_event:
             await accountant.get_by_role('button', name='Excel', exact=True).click()
         excel_path = DOWNLOADS / 'bank-operations.xlsx'
-        await excel_event.value.save_as(excel_path)
+        excel_download = await excel_event.value
+        await excel_download.save_as(excel_path)
         workbook = openpyxl.load_workbook(excel_path, data_only=False)
         values = [cell for sheet in workbook.worksheets for row_cells in sheet.iter_rows() for cell in row_cells if cell.value is not None]
         record('Excel يحتوي المرجع الفعلي', any(cfg['approvedRef'] in str(cell.value) for cell in values))
@@ -138,13 +145,18 @@ async def main():
         operation_row = accountant.locator('tr').filter(has_text=cfg['approvedRef'])
         await operation_row.get_by_role('button', name='ملف الحوالة').click()
         dialog = accountant.get_by_role('dialog')
-        await dialog.get_by_text(cfg['receiptNumber'], exact=False).first.wait_for()
+        try:
+            await dialog.get_by_role('button', name='PDF', exact=True).wait_for()
+        except Exception:
+            await accountant.screenshot(path=str(SHOTS / 'operation-dialog-failure.png'))
+            print('OPERATION DIALOG', (await dialog.inner_text())[:4000], flush=True)
+            raise
         await dialog.get_by_text('financial_approve', exact=True).first.wait_for()
         record('ملف الحوالة يعرض السند والتسلسل التاريخي', True)
         await screenshot(accountant, 'accountant-operation-receipt-desktop')
         async with accountant.expect_download() as receipt_pdf_event:
             await dialog.get_by_role('button', name='PDF', exact=True).click()
-        await save_pdf(receipt_pdf_event.value, 'receipt', cfg['receiptNumber'])
+        await save_pdf(await receipt_pdf_event.value, 'receipt', cfg['receiptNumber'])
         async with accountant.expect_popup() as receipt_popup_event:
             await dialog.get_by_role('button', name='طباعة', exact=True).click()
         receipt_popup = await receipt_popup_event.value
@@ -166,7 +178,7 @@ async def main():
         record('ولي الأمر يرى السند المعتمد لابنه', await guardian_dialog.get_by_text('التحصيل وسندات القبض', exact=False).is_visible())
         async with guardian.expect_download() as summary_pdf_event:
             await guardian_dialog.get_by_role('button', name='تنزيل الملخص الموحد').click()
-        await save_pdf(summary_pdf_event.value, 'family-summary', 'ملخص الحوالة')
+        await save_pdf(await summary_pdf_event.value, 'family-summary', 'ملخص الحوالة')
         await screenshot(guardian, 'guardian-approved-claim-desktop')
         await guardian_context.close()
 

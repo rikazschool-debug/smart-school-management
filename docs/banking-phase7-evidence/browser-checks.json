@@ -1,6 +1,71 @@
 {
   "passed": false,
-  "checks": [],
-  "count": 0,
+  "checks": [
+    {
+      "rule": "مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي",
+      "passed": true
+    },
+    {
+      "rule": "لقطة owner-banking-desktop",
+      "passed": true
+    },
+    {
+      "rule": "السجل المركزي يعرض الحوالة المعتمدة",
+      "passed": true
+    },
+    {
+      "rule": "لقطة owner-operations-desktop",
+      "passed": true
+    },
+    {
+      "rule": "صفحة مدير النظام على الجوال بلا تجاوز أفقي للصفحة",
+      "passed": true
+    },
+    {
+      "rule": "لقطة owner-banking-mobile",
+      "passed": true
+    },
+    {
+      "rule": "المحاسب يعتمد الحوالة ويصدر السند من الواجهة",
+      "passed": true
+    },
+    {
+      "rule": "Excel يحتوي المرجع الفعلي",
+      "passed": true
+    },
+    {
+      "rule": "Excel يحتوي الحالة والمبلغ",
+      "passed": true
+    },
+    {
+      "rule": "Excel يحمي المرجع الشبيه بالصيغة",
+      "passed": true
+    },
+    {
+      "rule": "Excel لا يحتوي أي صيغة",
+      "passed": true
+    },
+    {
+      "rule": "طباعة سجل العمليات تعرض المرجع الفعلي",
+      "passed": true
+    },
+    {
+      "rule": "ملف الحوالة يعرض السند والتسلسل التاريخي",
+      "passed": true
+    },
+    {
+      "rule": "لقطة accountant-operation-receipt-desktop",
+      "passed": true
+    },
+    {
+      "rule": "PDF صالح: receipt",
+      "passed": true
+    },
+    {
+      "rule": "طباعة سند القبض تعرض رقمه الفعلي",
+      "passed": true
+    }
+  ],
+  "count": 16,
   "pageErrors": []
 }
