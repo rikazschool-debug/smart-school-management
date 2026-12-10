@@ -47,8 +47,8 @@ END $$;
 
 CREATE FUNCTION public.bank_operation_detail(_txn uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 DECLARE t bank_transactions; BEGIN
- SELECT t.* INTO t FROM bank_transactions t JOIN schools s ON s.id=t.school_id AND s.is_active
- JOIN organizations o ON o.id=t.org_id AND o.is_active WHERE t.id=_txn;
+ SELECT bt.* INTO t FROM bank_transactions bt JOIN schools s ON s.id=bt.school_id AND s.is_active
+ JOIN organizations o ON o.id=bt.org_id AND o.is_active WHERE bt.id=_txn;
  IF t.id IS NULL THEN RAISE EXCEPTION 'Operation unavailable' USING ERRCODE='42501'; END IF;
  IF NOT is_org_owner(t.org_id) THEN PERFORM _bank_fin_guard(t.school_id,'financial_view'); END IF;
  RETURN (WITH related_collections AS (SELECT collection_id id FROM bank_collection_links WHERE transaction_id=t.id),

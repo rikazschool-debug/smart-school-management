@@ -1,0 +1,649 @@
+[
+  {
+    "rows": [
+      44,
+      47
+    ],
+    "rule": "5,000 transfer with 4,000 obligations leaves exactly 1,000 unallocated and no automatic credit",
+    "expected": [
+      1000,
+      0
+    ],
+    "actual": [
+      1000.0,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      45
+    ],
+    "rule": "Explicit accountant approval creates one funded 1,000 credit collection and receipt",
+    "expected": [
+      1000,
+      1,
+      1,
+      0,
+      1000
+    ],
+    "actual": [
+      1000,
+      1,
+      1,
+      0.0,
+      1000.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      46
+    ],
+    "rule": "Credit creation replay returns the identical result without new financial rows",
+    "expected": [
+      {
+        "amount": 1000,
+        "group_id": "2e78bf16-6c9c-4c1f-98a3-358cfdc0b3d4",
+        "receipt_id": "2ccacbde-5e1c-4a98-8604-267357a546c3",
+        "unallocated": 0.0,
+        "collection_id": "e2bf687b-2008-4b5a-8d4c-56d0ff6e5bb6",
+        "obligation_id": "3a475a0e-8318-494f-9a01-34703c625be3"
+      },
+      {
+        "links": 18,
+        "groups": 14,
+        "receipts": 22,
+        "allocations": 25,
+        "collections": 22,
+        "notifications": 35
+      }
+    ],
+    "actual": [
+      {
+        "amount": 1000,
+        "group_id": "2e78bf16-6c9c-4c1f-98a3-358cfdc0b3d4",
+        "receipt_id": "2ccacbde-5e1c-4a98-8604-267357a546c3",
+        "unallocated": 0.0,
+        "collection_id": "e2bf687b-2008-4b5a-8d4c-56d0ff6e5bb6",
+        "obligation_id": "3a475a0e-8318-494f-9a01-34703c625be3"
+      },
+      {
+        "links": 18,
+        "groups": 14,
+        "receipts": 22,
+        "allocations": 25,
+        "collections": 22,
+        "notifications": 35
+      }
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      46
+    ],
+    "rule": "A second credit allocation for the same student and group cannot duplicate funding",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "A second credit allocation for the same student and group cannot duplicate funding: atomic refusal",
+    "expected": {
+      "links": 18,
+      "groups": 14,
+      "receipts": 22,
+      "allocations": 25,
+      "collections": 22,
+      "notifications": 35
+    },
+    "actual": {
+      "links": 18,
+      "groups": 14,
+      "receipts": 22,
+      "allocations": 25,
+      "collections": 22,
+      "notifications": 35
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      45,
+      87
+    ],
+    "rule": "Using 400 of credit leaves 600 and reduces the 1,000 target to 600",
+    "expected": [
+      600,
+      600,
+      0,
+      0
+    ],
+    "actual": [
+      600.0,
+      600.0,
+      0,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      45,
+      88
+    ],
+    "rule": "Second partial use leaves 400 credit and 400 target remaining",
+    "expected": [
+      400,
+      400
+    ],
+    "actual": [
+      400.0,
+      400.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      46
+    ],
+    "rule": "Credit-use replay does not create another move",
+    "expected": {
+      "amount": 400,
+      "move_id": "bf661704-f1bf-4928-b1f3-2f17800845f6",
+      "source_credit": 600.0,
+      "target_remaining": 600.0
+    },
+    "actual": {
+      "amount": 400,
+      "move_id": "bf661704-f1bf-4928-b1f3-2f17800845f6",
+      "source_credit": 600.0,
+      "target_remaining": 600.0
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      46
+    ],
+    "rule": "Using 400.01 against 400 available credit is refused",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Using 400.01 against 400 available credit is refused: atomic refusal",
+    "expected": {
+      "links": 18,
+      "groups": 14,
+      "receipts": 22,
+      "allocations": 25,
+      "collections": 22,
+      "notifications": 39
+    },
+    "actual": {
+      "links": 18,
+      "groups": 14,
+      "receipts": 22,
+      "allocations": 25,
+      "collections": 22,
+      "notifications": 39
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      83,
+      84,
+      85,
+      87,
+      88
+    ],
+    "rule": "Family account reads live credit, remaining balances and immutable receipts",
+    "expected": [
+      400,
+      2,
+      true
+    ],
+    "actual": [
+      400.0,
+      2,
+      true
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      45
+    ],
+    "rule": "Guardian cannot create credit through the accountant RPC",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Guardian cannot create credit through the accountant RPC: atomic refusal",
+    "expected": {
+      "links": 18,
+      "groups": 14,
+      "receipts": 22,
+      "allocations": 25,
+      "collections": 22,
+      "notifications": 39
+    },
+    "actual": {
+      "links": 18,
+      "groups": 14,
+      "receipts": 22,
+      "allocations": 25,
+      "collections": 22,
+      "notifications": 39
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      97
+    ],
+    "rule": "Guardian cannot approve a partial return",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Guardian cannot approve a partial return: atomic refusal",
+    "expected": {
+      "links": 19,
+      "groups": 15,
+      "receipts": 23,
+      "allocations": 26,
+      "collections": 23,
+      "notifications": 41
+    },
+    "actual": {
+      "links": 19,
+      "groups": 15,
+      "receipts": 23,
+      "allocations": 26,
+      "collections": 23,
+      "notifications": 41
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      97,
+      104
+    ],
+    "rule": "Partial return 400 preserves net collection and reopens the same obligation",
+    "expected": [
+      400,
+      400,
+      400
+    ],
+    "actual": [
+      400,
+      400.0,
+      400.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      96,
+      97
+    ],
+    "rule": "Partial return never rewrites the original receipt or creates another one",
+    "expected": [
+      "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+      23
+    ],
+    "actual": [
+      "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+      23
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      97,
+      104
+    ],
+    "rule": "Partial return 200 preserves net collection and reopens the same obligation",
+    "expected": [
+      200,
+      600,
+      600
+    ],
+    "actual": [
+      200,
+      600.0,
+      600.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      96,
+      97
+    ],
+    "rule": "Partial return never rewrites the original receipt or creates another one",
+    "expected": [
+      "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+      23
+    ],
+    "actual": [
+      "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+      23
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      97,
+      104
+    ],
+    "rule": "Partial return 400 preserves net collection and reopens the same obligation",
+    "expected": [
+      400,
+      1000,
+      1000
+    ],
+    "actual": [
+      400,
+      1000.0,
+      1000.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      96,
+      97
+    ],
+    "rule": "Partial return never rewrites the original receipt or creates another one",
+    "expected": [
+      "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+      23
+    ],
+    "actual": [
+      "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+      23
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      97
+    ],
+    "rule": "Three returns of 400, 200 and 400 fully consume the original 1,000",
+    "expected": [
+      "reversed",
+      0,
+      1000
+    ],
+    "actual": [
+      "reversed",
+      0.0,
+      1000.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      52,
+      97
+    ],
+    "rule": "Reconnecting and replaying a committed return returns its exact stored result",
+    "expected": {
+      "amount": 400,
+      "status": "partially_cancelled",
+      "group_id": "5eddca7c-f51b-4388-bc51-e353c6a3c9c4",
+      "return_id": "c0ad4c4f-927d-45eb-b3ad-ccc73409f570",
+      "net_collected": 600.0,
+      "returned_total": 400.0
+    },
+    "actual": {
+      "amount": 400,
+      "status": "partially_cancelled",
+      "group_id": "5eddca7c-f51b-4388-bc51-e353c6a3c9c4",
+      "return_id": "c0ad4c4f-927d-45eb-b3ad-ccc73409f570",
+      "net_collected": 600.0,
+      "returned_total": 400.0
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      97
+    ],
+    "rule": "One further halalah cannot exceed the original bank allocation",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "One further halalah cannot exceed the original bank allocation: atomic refusal",
+    "expected": {
+      "links": 19,
+      "groups": 15,
+      "receipts": 23,
+      "allocations": 26,
+      "collections": 23,
+      "notifications": 41
+    },
+    "actual": {
+      "links": 19,
+      "groups": 15,
+      "receipts": 23,
+      "allocations": 26,
+      "collections": 23,
+      "notifications": 41
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      130
+    ],
+    "rule": "Replay checks current reversal permission after revocation",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Replay checks current reversal permission after revocation: atomic refusal",
+    "expected": {
+      "links": 19,
+      "groups": 15,
+      "receipts": 23,
+      "allocations": 26,
+      "collections": 23,
+      "notifications": 41
+    },
+    "actual": {
+      "links": 19,
+      "groups": 15,
+      "receipts": 23,
+      "allocations": 26,
+      "collections": 23,
+      "notifications": 41
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      100,
+      101
+    ],
+    "rule": "Used credit is detected and a return without sufficient unwind fails closed",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "Used credit is detected and a return without sufficient unwind fails closed: atomic refusal",
+    "expected": {
+      "links": 21,
+      "groups": 16,
+      "receipts": 25,
+      "allocations": 28,
+      "collections": 25,
+      "notifications": 46
+    },
+    "actual": {
+      "links": 21,
+      "groups": 16,
+      "receipts": 25,
+      "allocations": 28,
+      "collections": 25,
+      "notifications": 46
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      97,
+      100,
+      101
+    ],
+    "rule": "300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind",
+    "expected": [
+      300,
+      700,
+      "partially_cancelled"
+    ],
+    "actual": [
+      300,
+      700.0,
+      "partially_cancelled"
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      100,
+      101,
+      104
+    ],
+    "rule": "Unwind reopens the target while the credit holding and original allocation reconcile without negative funding",
+    "expected": [
+      100,
+      0,
+      1000,
+      0
+    ],
+    "actual": [
+      100.0,
+      0.0,
+      1000.0,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      101
+    ],
+    "rule": "Compensation is append-only and attributable to the original credit move",
+    "expected": 1,
+    "actual": 1,
+    "passed": true
+  },
+  {
+    "rows": [
+      44,
+      97
+    ],
+    "rule": "Returning 60 from unallocated funds changes no student obligation",
+    "expected": [
+      60,
+      {
+        "net": 5000.0,
+        "cash": 40.0,
+        "gross": 5000.0,
+        "credit": 0,
+        "discount": 0,
+        "recorded": 40.0,
+        "returned": 0,
+        "credit_in": 0,
+        "remaining": 4960.0,
+        "credit_out": 0
+      },
+      940
+    ],
+    "actual": [
+      60,
+      {
+        "net": 5000.0,
+        "cash": 40.0,
+        "gross": 5000.0,
+        "credit": 0,
+        "discount": 0,
+        "recorded": 40.0,
+        "returned": 0,
+        "credit_in": 0,
+        "remaining": 4960.0,
+        "credit_out": 0
+      },
+      940.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      102
+    ],
+    "rule": "A previous manually approved collection can be returned once through its linked bank allocation",
+    "expected": "reversed",
+    "actual": "reversed",
+    "passed": true
+  },
+  {
+    "rows": [
+      102
+    ],
+    "rule": "The same previous collection cannot be reversed again through the legacy path",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [],
+    "rule": "The same previous collection cannot be reversed again through the legacy path: atomic refusal",
+    "expected": {
+      "links": 23,
+      "groups": 18,
+      "receipts": 27,
+      "allocations": 30,
+      "collections": 27,
+      "notifications": 49
+    },
+    "actual": {
+      "links": 23,
+      "groups": 18,
+      "receipts": 27,
+      "allocations": 30,
+      "collections": 27,
+      "notifications": 49
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      130
+    ],
+    "rule": "Accountant with reverse but no finance-setup permission performs a manual reversal",
+    "expected": "reversed",
+    "actual": "reversed",
+    "passed": true
+  }
+]

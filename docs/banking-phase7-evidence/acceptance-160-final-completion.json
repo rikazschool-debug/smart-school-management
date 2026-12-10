@@ -1,8 +1,8 @@
 {
   "counts": {
-    "VERIFIED": 97,
-    "PARTIAL": 17,
-    "UNVERIFIED": 46
+    "VERIFIED": 115,
+    "PARTIAL": 21,
+    "UNVERIFIED": 24
   },
   "rows": [
     {
@@ -660,50 +660,234 @@
     {
       "number": 44,
       "originalRequirement": "الحوالة الزائدة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "الحوالة الزائدة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "5,000 transfer with 4,000 obligations leaves exactly 1,000 unallocated and no automatic credit; Returning 60 from unallocated funds changes no student obligation; Unallocated 60 SAR remains explicit rather than becoming student collection",
+      "actual": [
+        {
+          "rule": "5,000 transfer with 4,000 obligations leaves exactly 1,000 unallocated and no automatic credit",
+          "expected": [
+            1000,
+            0
+          ],
+          "actual": [
+            1000.0,
+            0
+          ]
+        },
+        {
+          "rule": "Returning 60 from unallocated funds changes no student obligation",
+          "expected": [
+            60,
+            {
+              "net": 5000.0,
+              "cash": 40.0,
+              "gross": 5000.0,
+              "credit": 0,
+              "discount": 0,
+              "recorded": 40.0,
+              "returned": 0,
+              "credit_in": 0,
+              "remaining": 4960.0,
+              "credit_out": 0
+            },
+            940
+          ],
+          "actual": [
+            60,
+            {
+              "net": 5000.0,
+              "cash": 40.0,
+              "gross": 5000.0,
+              "credit": 0,
+              "discount": 0,
+              "recorded": 40.0,
+              "returned": 0,
+              "credit_in": 0,
+              "remaining": 4960.0,
+              "credit_out": 0
+            },
+            940.0
+          ]
+        },
+        {
+          "rule": "Unallocated 60 SAR remains explicit rather than becoming student collection",
+          "expected": [
+            60,
+            40
+          ],
+          "actual": [
+            60.0,
+            40.0
+          ]
+        }
+      ]
     },
     {
       "number": 45,
       "originalRequirement": "إنشاء رصيد دائن بعد الموافقة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "إنشاء رصيد دائن بعد الموافقة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Explicit accountant approval creates one funded 1,000 credit collection and receipt; Using 400 of credit leaves 600 and reduces the 1,000 target to 600; Second partial use leaves 400 credit and 400 target remaining; Guardian cannot create credit through the accountant RPC",
+      "actual": [
+        {
+          "rule": "Explicit accountant approval creates one funded 1,000 credit collection and receipt",
+          "expected": [
+            1000,
+            1,
+            1,
+            0,
+            1000
+          ],
+          "actual": [
+            1000,
+            1,
+            1,
+            0.0,
+            1000.0
+          ]
+        },
+        {
+          "rule": "Using 400 of credit leaves 600 and reduces the 1,000 target to 600",
+          "expected": [
+            600,
+            600,
+            0,
+            0
+          ],
+          "actual": [
+            600.0,
+            600.0,
+            0,
+            0
+          ]
+        },
+        {
+          "rule": "Second partial use leaves 400 credit and 400 target remaining",
+          "expected": [
+            400,
+            400
+          ],
+          "actual": [
+            400.0,
+            400.0
+          ]
+        },
+        {
+          "rule": "Guardian cannot create credit through the accountant RPC",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 46,
       "originalRequirement": "منع تكرار الرصيد الدائن.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "منع تكرار الرصيد الدائن.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Credit creation replay returns the identical result without new financial rows; A second credit allocation for the same student and group cannot duplicate funding; Credit-use replay does not create another move; Using 400.01 against 400 available credit is refused",
+      "actual": [
+        {
+          "rule": "Credit creation replay returns the identical result without new financial rows",
+          "expected": [
+            {
+              "amount": 1000,
+              "group_id": "2e78bf16-6c9c-4c1f-98a3-358cfdc0b3d4",
+              "receipt_id": "2ccacbde-5e1c-4a98-8604-267357a546c3",
+              "unallocated": 0.0,
+              "collection_id": "e2bf687b-2008-4b5a-8d4c-56d0ff6e5bb6",
+              "obligation_id": "3a475a0e-8318-494f-9a01-34703c625be3"
+            },
+            {
+              "links": 18,
+              "groups": 14,
+              "receipts": 22,
+              "allocations": 25,
+              "collections": 22,
+              "notifications": 35
+            }
+          ],
+          "actual": [
+            {
+              "amount": 1000,
+              "group_id": "2e78bf16-6c9c-4c1f-98a3-358cfdc0b3d4",
+              "receipt_id": "2ccacbde-5e1c-4a98-8604-267357a546c3",
+              "unallocated": 0.0,
+              "collection_id": "e2bf687b-2008-4b5a-8d4c-56d0ff6e5bb6",
+              "obligation_id": "3a475a0e-8318-494f-9a01-34703c625be3"
+            },
+            {
+              "links": 18,
+              "groups": 14,
+              "receipts": 22,
+              "allocations": 25,
+              "collections": 22,
+              "notifications": 35
+            }
+          ]
+        },
+        {
+          "rule": "A second credit allocation for the same student and group cannot duplicate funding",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Credit-use replay does not create another move",
+          "expected": {
+            "amount": 400,
+            "move_id": "bf661704-f1bf-4928-b1f3-2f17800845f6",
+            "source_credit": 600.0,
+            "target_remaining": 600.0
+          },
+          "actual": {
+            "amount": 400,
+            "move_id": "bf661704-f1bf-4928-b1f3-2f17800845f6",
+            "source_credit": 600.0,
+            "target_remaining": 600.0
+          }
+        },
+        {
+          "rule": "Using 400.01 against 400 available credit is refused",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 47,
       "originalRequirement": "معالجة المبلغ غير الموزع.",
       "status": "VERIFIED",
-      "evidence": "financial-scenarios.json",
+      "evidence": "completion-checks.json",
       "previousStatus": "VERIFIED",
       "implementation": "db/banking-phase7.sql",
       "test": "scripts/bank-phase7-completion-e2e.py",
       "expected": "معالجة المبلغ غير الموزع.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "5,000 transfer with 4,000 obligations leaves exactly 1,000 unallocated and no automatic credit",
+      "actual": [
+        {
+          "rule": "5,000 transfer with 4,000 obligations leaves exactly 1,000 unallocated and no automatic credit",
+          "expected": [
+            1000,
+            0
+          ],
+          "actual": [
+            1000.0,
+            0
+          ]
+        }
+      ]
     },
     {
       "number": 48,
@@ -756,14 +940,34 @@
     {
       "number": 52,
       "originalRequirement": "إعادة إرسال الطلب بعد انقطاع الاتصال.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "إعادة إرسال الطلب بعد انقطاع الاتصال.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Reconnecting and replaying a committed return returns its exact stored result",
+      "actual": [
+        {
+          "rule": "Reconnecting and replaying a committed return returns its exact stored result",
+          "expected": {
+            "amount": 400,
+            "status": "partially_cancelled",
+            "group_id": "5eddca7c-f51b-4388-bc51-e353c6a3c9c4",
+            "return_id": "c0ad4c4f-927d-45eb-b3ad-ccc73409f570",
+            "net_collected": 600.0,
+            "returned_total": 400.0
+          },
+          "actual": {
+            "amount": 400,
+            "status": "partially_cancelled",
+            "group_id": "5eddca7c-f51b-4388-bc51-e353c6a3c9c4",
+            "return_id": "c0ad4c4f-927d-45eb-b3ad-ccc73409f570",
+            "net_collected": 600.0,
+            "returned_total": 400.0
+          }
+        }
+      ]
     },
     {
       "number": 53,
@@ -1288,38 +1492,80 @@
     {
       "number": 83,
       "originalRequirement": "تحديث المسدد لدى ولي الأمر.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "PARTIAL",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث المسدد لدى ولي الأمر.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Family account reads live credit, remaining balances and immutable receipts",
+      "actual": [
+        {
+          "rule": "Family account reads live credit, remaining balances and immutable receipts",
+          "expected": [
+            400,
+            2,
+            true
+          ],
+          "actual": [
+            400.0,
+            2,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 84,
       "originalRequirement": "تحديث المتبقي.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "PARTIAL",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث المتبقي.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Family account reads live credit, remaining balances and immutable receipts",
+      "actual": [
+        {
+          "rule": "Family account reads live credit, remaining balances and immutable receipts",
+          "expected": [
+            400,
+            2,
+            true
+          ],
+          "actual": [
+            400.0,
+            2,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 85,
       "originalRequirement": "تحديث نسبة السداد.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "PARTIAL",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث نسبة السداد.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Family account reads live credit, remaining balances and immutable receipts",
+      "actual": [
+        {
+          "rule": "Family account reads live credit, remaining balances and immutable receipts",
+          "expected": [
+            400,
+            2,
+            true
+          ],
+          "actual": [
+            400.0,
+            2,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 86,
@@ -1327,8 +1573,8 @@
       "status": "UNVERIFIED",
       "evidence": "Not executed successfully end-to-end in this continuation.",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث الرصيد السابق.",
       "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
       "actual": []
@@ -1336,26 +1582,80 @@
     {
       "number": 87,
       "originalRequirement": "تحديث الرصيد الدائن.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "PARTIAL",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث الرصيد الدائن.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Using 400 of credit leaves 600 and reduces the 1,000 target to 600; Family account reads live credit, remaining balances and immutable receipts",
+      "actual": [
+        {
+          "rule": "Using 400 of credit leaves 600 and reduces the 1,000 target to 600",
+          "expected": [
+            600,
+            600,
+            0,
+            0
+          ],
+          "actual": [
+            600.0,
+            600.0,
+            0,
+            0
+          ]
+        },
+        {
+          "rule": "Family account reads live credit, remaining balances and immutable receipts",
+          "expected": [
+            400,
+            2,
+            true
+          ],
+          "actual": [
+            400.0,
+            2,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 88,
       "originalRequirement": "تحديث كشف الحساب.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "PARTIAL",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث كشف الحساب.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Second partial use leaves 400 credit and 400 target remaining; Family account reads live credit, remaining balances and immutable receipts",
+      "actual": [
+        {
+          "rule": "Second partial use leaves 400 credit and 400 target remaining",
+          "expected": [
+            400,
+            400
+          ],
+          "actual": [
+            400.0,
+            400.0
+          ]
+        },
+        {
+          "rule": "Family account reads live credit, remaining balances and immutable receipts",
+          "expected": [
+            400,
+            2,
+            true
+          ],
+          "actual": [
+            400.0,
+            2,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 89,
@@ -1479,26 +1779,235 @@
       "implementation": "db/banking-phase7.sql",
       "test": "scripts/bank-phase7-completion-e2e.py",
       "expected": "الحفاظ على السند الأصلي وتاريخه.",
-      "work": "Original receipt content and issue date preserved",
+      "work": "Original receipt content and issue date preserved; Partial return never rewrites the original receipt or creates another one; Partial return never rewrites the original receipt or creates another one; Partial return never rewrites the original receipt or creates another one",
       "actual": [
         {
           "rule": "Original receipt content and issue date preserved",
           "expected": "{\"id\": \"9130e678-c821-4d89-a458-0cfe70e29e72\", \"number\": \"RC-000019\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-e8362a5e-9bff-4195-8269-084175350dd6\", \"year\": \"2026-2027\", \"actor\": \"—\", \"after\": {\"net\": \"5000.00\", \"gross\": \"5000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"100.00\", \"remaining\": \"4900.00\", \"collection_percent\": \"2.00\"}, \"notes\": \"\", \"payer\": \"—\", \"amount\": \"100.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-09T12:17:59.182247+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"100.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-09T12:17:59.182247+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"6f1b0c87-9857-4193-8836-50015cf39d09\", \"collection_id\": \"1aca45fd-f95a-4128-8140-7c6f98f76b23\"}",
           "actual": "{\"id\": \"9130e678-c821-4d89-a458-0cfe70e29e72\", \"number\": \"RC-000019\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-e8362a5e-9bff-4195-8269-084175350dd6\", \"year\": \"2026-2027\", \"actor\": \"—\", \"after\": {\"net\": \"5000.00\", \"gross\": \"5000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"100.00\", \"remaining\": \"4900.00\", \"collection_percent\": \"2.00\"}, \"notes\": \"\", \"payer\": \"—\", \"amount\": \"100.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-09T12:17:59.182247+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"100.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-09T12:17:59.182247+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"6f1b0c87-9857-4193-8836-50015cf39d09\", \"collection_id\": \"1aca45fd-f95a-4128-8140-7c6f98f76b23\"}"
+        },
+        {
+          "rule": "Partial return never rewrites the original receipt or creates another one",
+          "expected": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ],
+          "actual": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ]
+        },
+        {
+          "rule": "Partial return never rewrites the original receipt or creates another one",
+          "expected": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ],
+          "actual": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ]
+        },
+        {
+          "rule": "Partial return never rewrites the original receipt or creates another one",
+          "expected": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ],
+          "actual": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ]
         }
       ]
     },
     {
       "number": 97,
       "originalRequirement": "العكس الجزئي.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "العكس الجزئي.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Guardian cannot approve a partial return; Partial return 400 preserves net collection and reopens the same obligation; Partial return never rewrites the original receipt or creates another one; Partial return 200 preserves net collection and reopens the same obligation; Partial return never rewrites the original receipt or creates another one; Partial return 400 preserves net collection and reopens the same obligation; Partial return never rewrites the original receipt or creates another one; Three returns of 400, 200 and 400 fully consume the original 1,000; Reconnecting and replaying a committed return returns its exact stored result; One further halalah cannot exceed the original bank allocation; 300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind; Returning 60 from unallocated funds changes no student obligation; Receipt search readback includes the 40-SAR return and its finance timeline event",
+      "actual": [
+        {
+          "rule": "Guardian cannot approve a partial return",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Partial return 400 preserves net collection and reopens the same obligation",
+          "expected": [
+            400,
+            400,
+            400
+          ],
+          "actual": [
+            400,
+            400.0,
+            400.0
+          ]
+        },
+        {
+          "rule": "Partial return never rewrites the original receipt or creates another one",
+          "expected": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ],
+          "actual": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ]
+        },
+        {
+          "rule": "Partial return 200 preserves net collection and reopens the same obligation",
+          "expected": [
+            200,
+            600,
+            600
+          ],
+          "actual": [
+            200,
+            600.0,
+            600.0
+          ]
+        },
+        {
+          "rule": "Partial return never rewrites the original receipt or creates another one",
+          "expected": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ],
+          "actual": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ]
+        },
+        {
+          "rule": "Partial return 400 preserves net collection and reopens the same obligation",
+          "expected": [
+            400,
+            1000,
+            1000
+          ],
+          "actual": [
+            400,
+            1000.0,
+            1000.0
+          ]
+        },
+        {
+          "rule": "Partial return never rewrites the original receipt or creates another one",
+          "expected": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ],
+          "actual": [
+            "{\"id\": \"55a32828-45ae-4719-8f49-da46f9ba7e42\", \"number\": \"RC-000023\", \"org_id\": \"72000000-0000-0000-0000-000000000001\", \"snapshot\": {\"ref\": \"R-a3be639b-ce92-44cd-a13e-e84cc58e869f\", \"year\": \"2026-2027\", \"actor\": \"محاسب اصطناعي\", \"after\": {\"net\": \"1000.00\", \"gross\": \"1000.00\", \"credit\": \"0\", \"discount\": \"0\", \"original\": \"5000.00\", \"recorded\": \"1000.00\", \"remaining\": \"0\", \"collection_percent\": \"100.00\"}, \"notes\": \"\", \"payer\": \"محاسب اصطناعي\", \"amount\": \"1000.00\", \"method\": \"bank\", \"school\": \"مدرسة الاختبار الأولى\", \"paid_at\": \"2026-12-09\", \"student\": {\"name\": \"طالب اختبار مستقل\", \"grade\": null, \"stage\": null, \"section\": null, \"guardian\": \"ولي أمر اصطناعي\", \"csmart_no\": null, \"national_id\": null}, \"created_at\": \"2026-12-10T05:03:54.264183+00:00\", \"allocations\": [{\"kind\": \"tuition\", \"term\": 1, \"year\": \"2026-2027\", \"amount\": \"1000.00\", \"school\": \"مدرسة الاختبار الأولى\"}]}, \"issued_at\": \"2026-12-10T05:03:54.264183+00:00\", \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"student_id\": \"17d58d3e-a9e2-4f75-b655-347b832fcf98\", \"collection_id\": \"8f40d924-9589-4937-8edc-9f65db24d927\"}",
+            23
+          ]
+        },
+        {
+          "rule": "Three returns of 400, 200 and 400 fully consume the original 1,000",
+          "expected": [
+            "reversed",
+            0,
+            1000
+          ],
+          "actual": [
+            "reversed",
+            0.0,
+            1000.0
+          ]
+        },
+        {
+          "rule": "Reconnecting and replaying a committed return returns its exact stored result",
+          "expected": {
+            "amount": 400,
+            "status": "partially_cancelled",
+            "group_id": "5eddca7c-f51b-4388-bc51-e353c6a3c9c4",
+            "return_id": "c0ad4c4f-927d-45eb-b3ad-ccc73409f570",
+            "net_collected": 600.0,
+            "returned_total": 400.0
+          },
+          "actual": {
+            "amount": 400,
+            "status": "partially_cancelled",
+            "group_id": "5eddca7c-f51b-4388-bc51-e353c6a3c9c4",
+            "return_id": "c0ad4c4f-927d-45eb-b3ad-ccc73409f570",
+            "net_collected": 600.0,
+            "returned_total": 400.0
+          }
+        },
+        {
+          "rule": "One further halalah cannot exceed the original bank allocation",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind",
+          "expected": [
+            300,
+            700,
+            "partially_cancelled"
+          ],
+          "actual": [
+            300,
+            700.0,
+            "partially_cancelled"
+          ]
+        },
+        {
+          "rule": "Returning 60 from unallocated funds changes no student obligation",
+          "expected": [
+            60,
+            {
+              "net": 5000.0,
+              "cash": 40.0,
+              "gross": 5000.0,
+              "credit": 0,
+              "discount": 0,
+              "recorded": 40.0,
+              "returned": 0,
+              "credit_in": 0,
+              "remaining": 4960.0,
+              "credit_out": 0
+            },
+            940
+          ],
+          "actual": [
+            60,
+            {
+              "net": 5000.0,
+              "cash": 40.0,
+              "gross": 5000.0,
+              "credit": 0,
+              "discount": 0,
+              "recorded": 40.0,
+              "returned": 0,
+              "credit_in": 0,
+              "remaining": 4960.0,
+              "credit_out": 0
+            },
+            940.0
+          ]
+        },
+        {
+          "rule": "Receipt search readback includes the 40-SAR return and its finance timeline event",
+          "expected": [
+            40,
+            60,
+            true
+          ],
+          "actual": [
+            40.0,
+            60.0,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 98,
@@ -1550,38 +2059,122 @@
     {
       "number": 100,
       "originalRequirement": "معالجة حوالة نتج عنها رصيد دائن.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "معالجة حوالة نتج عنها رصيد دائن.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Used credit is detected and a return without sufficient unwind fails closed; 300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind; Unwind reopens the target while the credit holding and original allocation reconcile without negative funding",
+      "actual": [
+        {
+          "rule": "Used credit is detected and a return without sufficient unwind fails closed",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind",
+          "expected": [
+            300,
+            700,
+            "partially_cancelled"
+          ],
+          "actual": [
+            300,
+            700.0,
+            "partially_cancelled"
+          ]
+        },
+        {
+          "rule": "Unwind reopens the target while the credit holding and original allocation reconcile without negative funding",
+          "expected": [
+            100,
+            0,
+            1000,
+            0
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            1000.0,
+            0
+          ]
+        }
+      ]
     },
     {
       "number": 101,
       "originalRequirement": "اكتشاف استخدام الرصيد الدائن قبل العكس.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "اكتشاف استخدام الرصيد الدائن قبل العكس.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Used credit is detected and a return without sufficient unwind fails closed; 300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind; Unwind reopens the target while the credit holding and original allocation reconcile without negative funding; Compensation is append-only and attributable to the original credit move",
+      "actual": [
+        {
+          "rule": "Used credit is detected and a return without sufficient unwind fails closed",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind",
+          "expected": [
+            300,
+            700,
+            "partially_cancelled"
+          ],
+          "actual": [
+            300,
+            700.0,
+            "partially_cancelled"
+          ]
+        },
+        {
+          "rule": "Unwind reopens the target while the credit holding and original allocation reconcile without negative funding",
+          "expected": [
+            100,
+            0,
+            1000,
+            0
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            1000.0,
+            0
+          ]
+        },
+        {
+          "rule": "Compensation is append-only and attributable to the original credit move",
+          "expected": 1,
+          "actual": 1
+        }
+      ]
     },
     {
       "number": 102,
       "originalRequirement": "عكس حركة مرتبطة بسداد سابق.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "عكس حركة مرتبطة بسداد سابق.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "A previous manually approved collection can be returned once through its linked bank allocation; The same previous collection cannot be reversed again through the legacy path",
+      "actual": [
+        {
+          "rule": "A previous manually approved collection can be returned once through its linked bank allocation",
+          "expected": "reversed",
+          "actual": "reversed"
+        },
+        {
+          "rule": "The same previous collection cannot be reversed again through the legacy path",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 103,
@@ -1604,14 +2197,106 @@
     {
       "number": 104,
       "originalRequirement": "صحة مؤشرات التحصيل بعد العكس.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "PARTIAL",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "صحة مؤشرات التحصيل بعد العكس.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Partial return 400 preserves net collection and reopens the same obligation; Partial return 200 preserves net collection and reopens the same obligation; Partial return 400 preserves net collection and reopens the same obligation; Unwind reopens the target while the credit holding and original allocation reconcile without negative funding; Reapproval creates no additional collection, receipt or link; Receipt search readback includes the 40-SAR return and its finance timeline event; Central operation total subtracts the partial return without duplicating collection",
+      "actual": [
+        {
+          "rule": "Partial return 400 preserves net collection and reopens the same obligation",
+          "expected": [
+            400,
+            400,
+            400
+          ],
+          "actual": [
+            400,
+            400.0,
+            400.0
+          ]
+        },
+        {
+          "rule": "Partial return 200 preserves net collection and reopens the same obligation",
+          "expected": [
+            200,
+            600,
+            600
+          ],
+          "actual": [
+            200,
+            600.0,
+            600.0
+          ]
+        },
+        {
+          "rule": "Partial return 400 preserves net collection and reopens the same obligation",
+          "expected": [
+            400,
+            1000,
+            1000
+          ],
+          "actual": [
+            400,
+            1000.0,
+            1000.0
+          ]
+        },
+        {
+          "rule": "Unwind reopens the target while the credit holding and original allocation reconcile without negative funding",
+          "expected": [
+            100,
+            0,
+            1000,
+            0
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            1000.0,
+            0
+          ]
+        },
+        {
+          "rule": "Reapproval creates no additional collection, receipt or link",
+          "expected": {
+            "links": 26,
+            "groups": 21,
+            "receipts": 32,
+            "allocations": 35,
+            "collections": 32,
+            "notifications": 59
+          },
+          "actual": {
+            "links": 26,
+            "groups": 21,
+            "receipts": 32,
+            "allocations": 35,
+            "collections": 32,
+            "notifications": 59
+          }
+        },
+        {
+          "rule": "Receipt search readback includes the 40-SAR return and its finance timeline event",
+          "expected": [
+            40,
+            60,
+            true
+          ],
+          "actual": [
+            40.0,
+            60.0,
+            true
+          ]
+        },
+        {
+          "rule": "Central operation total subtracts the partial return without duplicating collection",
+          "expected": 60,
+          "actual": 60.0
+        }
+      ]
     },
     {
       "number": 105,
@@ -1632,7 +2317,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "إنشاء تسوية يومية.",
       "work": "Complete reconciled daily statement actually approves",
       "actual": [
@@ -1646,14 +2331,46 @@
     {
       "number": 107,
       "originalRequirement": "إنشاء تسوية لفترة محددة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "إنشاء تسوية لفترة محددة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Only the unresolved duplicate blocks approval among classified lines; New exact-period MOCK version and explicit classification resolve the late difference; Monthly and custom-period preview use the same actual settlement engine",
+      "actual": [
+        {
+          "rule": "Only the unresolved duplicate blocks approval among classified lines",
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "rule": "New exact-period MOCK version and explicit classification resolve the late difference",
+          "expected": [
+            true,
+            0,
+            true
+          ],
+          "actual": [
+            true,
+            0,
+            true
+          ]
+        },
+        {
+          "rule": "Monthly and custom-period preview use the same actual settlement engine",
+          "expected": [
+            "2026-12-01",
+            "2026-12-31",
+            true
+          ],
+          "actual": [
+            "2026-12-01",
+            "2026-12-31",
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 108,
@@ -1662,7 +2379,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "التسوية حسب الحساب البنكي.",
       "work": "Trusted MOCK contract provides exact opening/closing and account",
       "actual": [
@@ -1690,7 +2407,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "صحة الرصيد الافتتاحي والختامي.",
       "work": "Trusted MOCK contract provides exact opening/closing and account",
       "actual": [
@@ -1718,7 +2435,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "VERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "عدم اختلاق رصيد غير متوفر.",
       "work": "No source never invents opening or closing balance",
       "actual": [
@@ -1744,7 +2461,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "VERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "اكتشاف كشف حساب غير مكتمل.",
       "work": "No source never invents opening or closing balance; Incomplete statement cannot approve",
       "actual": [
@@ -1775,7 +2492,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "VERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "اكتشاف حركة دون سداد.",
       "work": "Late unmatched movement invalidates coverage",
       "actual": [
@@ -1797,74 +2514,196 @@
     {
       "number": 113,
       "originalRequirement": "اكتشاف سداد دون حركة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "اكتشاف سداد دون حركة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Approved manual bank collection without a movement is detected",
+      "actual": [
+        {
+          "rule": "Approved manual bank collection without a movement is detected",
+          "expected": [
+            1,
+            "manual_unlinked",
+            100
+          ],
+          "actual": [
+            1,
+            "manual_unlinked",
+            100.0
+          ]
+        }
+      ]
     },
     {
       "number": 114,
       "originalRequirement": "اكتشاف فرق مبلغ.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "اكتشاف فرق مبلغ.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Forty posted against a 100-SAR movement is an amount difference",
+      "actual": [
+        {
+          "rule": "Forty posted against a 100-SAR movement is an amount difference",
+          "expected": [
+            "difference",
+            100,
+            40,
+            60
+          ],
+          "actual": [
+            "difference",
+            100.0,
+            40.0,
+            60.0
+          ]
+        }
+      ]
     },
     {
       "number": 115,
       "originalRequirement": "اكتشاف سداد مكرر محتمل.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "اكتشاف سداد مكرر محتمل.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Duplicate-suspect transaction stays visible and unresolved; Only the unresolved duplicate blocks approval among classified lines",
+      "actual": [
+        {
+          "rule": "Duplicate-suspect transaction stays visible and unresolved",
+          "expected": [
+            "possible_duplicate",
+            true
+          ],
+          "actual": [
+            "possible_duplicate",
+            true
+          ]
+        },
+        {
+          "rule": "Only the unresolved duplicate blocks approval among classified lines",
+          "expected": 1,
+          "actual": 1
+        }
+      ]
     },
     {
       "number": 116,
       "originalRequirement": "اكتشاف حركة معكوسة غير معالجة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "اكتشاف حركة معكوسة غير معالجة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "A 40-SAR return remains an unprocessed reversal until financial treatment",
+      "actual": [
+        {
+          "rule": "A 40-SAR return remains an unprocessed reversal until financial treatment",
+          "expected": [
+            "reversal_pending",
+            1,
+            1
+          ],
+          "actual": [
+            "reversal_pending",
+            1,
+            1
+          ]
+        }
+      ]
     },
     {
       "number": 117,
       "originalRequirement": "تصنيف الرسوم البنكية.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "تصنيف الرسوم البنكية.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Explicitly reviewed outgoing fee is classified as a bank fee; Only the unresolved duplicate blocks approval among classified lines; Settlement totals expose fee and non-student classifications",
+      "actual": [
+        {
+          "rule": "Explicitly reviewed outgoing fee is classified as a bank fee",
+          "expected": "bank_fee",
+          "actual": "bank_fee"
+        },
+        {
+          "rule": "Only the unresolved duplicate blocks approval among classified lines",
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "rule": "Settlement totals expose fee and non-student classifications",
+          "expected": [
+            7,
+            25,
+            1
+          ],
+          "actual": [
+            7.0,
+            25.0,
+            1
+          ]
+        }
+      ]
     },
     {
       "number": 118,
       "originalRequirement": "تصنيف الحركات غير المتعلقة بالطلاب.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "تصنيف الحركات غير المتعلقة بالطلاب.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Reviewed non-student transfer is separately classified; Only the unresolved duplicate blocks approval among classified lines; Settlement totals expose fee and non-student classifications; New exact-period MOCK version and explicit classification resolve the late difference",
+      "actual": [
+        {
+          "rule": "Reviewed non-student transfer is separately classified",
+          "expected": "not_student",
+          "actual": "not_student"
+        },
+        {
+          "rule": "Only the unresolved duplicate blocks approval among classified lines",
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "rule": "Settlement totals expose fee and non-student classifications",
+          "expected": [
+            7,
+            25,
+            1
+          ],
+          "actual": [
+            7.0,
+            25.0,
+            1
+          ]
+        },
+        {
+          "rule": "New exact-period MOCK version and explicit classification resolve the late difference",
+          "expected": [
+            true,
+            0,
+            true
+          ],
+          "actual": [
+            true,
+            0,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 119,
@@ -1873,9 +2712,9 @@
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "منع تكرار التحصيل في التسوية.",
-      "work": "Settlement observes posted collections without recollecting; Settlement approval never creates additional collection",
+      "work": "Settlement observes posted collections without recollecting; Settlement approval never creates additional collection; Reapproval creates no additional collection, receipt or link",
       "actual": [
         {
           "rule": "Settlement observes posted collections without recollecting",
@@ -1906,6 +2745,25 @@
             "collections": 20,
             "notifications": 32
           }
+        },
+        {
+          "rule": "Reapproval creates no additional collection, receipt or link",
+          "expected": {
+            "links": 26,
+            "groups": 21,
+            "receipts": 32,
+            "allocations": 35,
+            "collections": 32,
+            "notifications": 59
+          },
+          "actual": {
+            "links": 26,
+            "groups": 21,
+            "receipts": 32,
+            "allocations": 35,
+            "collections": 32,
+            "notifications": 59
+          }
         }
       ]
     },
@@ -1916,7 +2774,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "PARTIAL",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "منع اعتماد تسوية بفروقات غير محسومة.",
       "work": "Reopened settlement with unresolved differences cannot approve; Complete coverage alone does not resolve an unmatched 100-SAR movement; A trusted complete statement with unresolved differences cannot approve",
       "actual": [
@@ -1952,7 +2810,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "اعتماد تسوية صحيحة.",
       "work": "Complete reconciled daily statement actually approves",
       "actual": [
@@ -1970,14 +2828,19 @@
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "حفظ نسخة التسوية المعتمدة.",
-      "work": "Previous approved snapshot remains byte-identical",
+      "work": "Previous approved snapshot remains byte-identical; Original approved snapshot remains byte-identical after reapproval",
       "actual": [
         {
           "rule": "Previous approved snapshot remains byte-identical",
           "expected": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}",
           "actual": "{\"to\": \"2026-12-11\", \"from\": \"2026-12-11\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3a68d28d-052c-4af3-8e23-1970a341fa25\", \"collected\": 100.00, \"collection_id\": null, \"transaction_id\": \"3a68d28d-052c-4af3-8e23-1970a341fa25\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-09T12:17:59.61176+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 2, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}, {\"at\": \"2026-12-09T12:17:59.533791+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 600.0000000000000000, \"opening_balance\": 500.0000000000000000, \"student_collected\": 100.00}], \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"COMPLETE-MOCK\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"be6276ae-2bfe-48d0-b657-a49bb2ce4766\", \"status\": \"open\", \"version\": 2, \"period_end\": \"2026-12-11\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-09T12:17:59.585597+00:00\", \"statement_id\": \"5cdb673e-5d88-4809-b54c-e645ca23e1e5\", \"source_sha256\": \"587df5f80be08a49a331ba71f96ada1dcb21adc1b85b4049f56a512d33a4c13d\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 600.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 500.0000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"student_collected\": 100.00}"
+        },
+        {
+          "rule": "Original approved snapshot remains byte-identical after reapproval",
+          "expected": "{\"to\": \"2026-12-20\", \"from\": \"2026-12-20\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3badc208-1424-4abd-92e3-a2b027043905\", \"collected\": 100.00, \"direction\": \"in\", \"reversal_of\": null, \"match_status\": \"approved\", \"special_note\": null, \"collection_id\": null, \"transaction_id\": \"3badc208-1424-4abd-92e3-a2b027043905\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-10T05:03:55.993946+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 100.0000000000000000, \"opening_balance\": 0.00000000000000000000, \"student_collected\": 100.00}], \"bank_fees\": 0, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"LATE-TEST-V1\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"7f31f20b-6168-4ca3-a644-dbbbe5f6b0d8\", \"status\": \"open\", \"version\": 1, \"period_end\": \"2026-12-20\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-10T05:03:55.985676+00:00\", \"unallocated\": 0.00, \"statement_id\": \"4d092b00-9006-421e-8409-ab0fff69f8d7\", \"source_sha256\": \"64d6fbf357aa686e98aa54e5987c1f0e4c9127a16d70d7af9478c19ae57a4df7\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 100.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 0.00000000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"not_student_total\": 0, \"reversals_pending\": 0, \"student_collected\": 100.00, \"possible_duplicates\": 0}",
+          "actual": "{\"to\": \"2026-12-20\", \"from\": \"2026-12-20\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3badc208-1424-4abd-92e3-a2b027043905\", \"collected\": 100.00, \"direction\": \"in\", \"reversal_of\": null, \"match_status\": \"approved\", \"special_note\": null, \"collection_id\": null, \"transaction_id\": \"3badc208-1424-4abd-92e3-a2b027043905\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-10T05:03:55.993946+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 100.0000000000000000, \"opening_balance\": 0.00000000000000000000, \"student_collected\": 100.00}], \"bank_fees\": 0, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"LATE-TEST-V1\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"7f31f20b-6168-4ca3-a644-dbbbe5f6b0d8\", \"status\": \"open\", \"version\": 1, \"period_end\": \"2026-12-20\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-10T05:03:55.985676+00:00\", \"unallocated\": 0.00, \"statement_id\": \"4d092b00-9006-421e-8409-ab0fff69f8d7\", \"source_sha256\": \"64d6fbf357aa686e98aa54e5987c1f0e4c9127a16d70d7af9478c19ae57a4df7\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 100.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 0.00000000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"not_student_total\": 0, \"reversals_pending\": 0, \"student_collected\": 100.00, \"possible_duplicates\": 0}"
         }
       ]
     },
@@ -1988,7 +2851,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "إعادة فتح التسوية بصلاحية مستقلة.",
       "work": "Guardian cannot reopen an approved settlement; Revoking only settlement_reopen preserves read/approve but refuses reopen; Authorised explicit reopen succeeds",
       "actual": [
@@ -2012,13 +2875,13 @@
     {
       "number": 124,
       "originalRequirement": "معالجة حركة متأخرة بعد اعتماد التسوية.",
-      "status": "PARTIAL",
-      "evidence": "completion-checks.json",
+      "status": "VERIFIED",
+      "evidence": "settlement-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "معالجة حركة متأخرة بعد اعتماد التسوية.",
-      "work": "Late unmatched movement invalidates coverage; Authorised explicit reopen succeeds",
+      "work": "Late unmatched movement invalidates coverage; Authorised explicit reopen succeeds; Late movement invalidates the prior manifest without changing approved history; New exact-period MOCK version and explicit classification resolve the late difference; Late-movement cycle reaches a newly approved version; Original approved snapshot remains byte-identical after reapproval; Reapproval creates no additional collection, receipt or link; Two independent approved versions are preserved",
       "actual": [
         {
           "rule": "Late unmatched movement invalidates coverage",
@@ -2037,6 +2900,72 @@
           "rule": "Authorised explicit reopen succeeds",
           "expected": "open",
           "actual": "open"
+        },
+        {
+          "rule": "Late movement invalidates the prior manifest without changing approved history",
+          "expected": [
+            false,
+            "late_or_missing_movements"
+          ],
+          "actual": [
+            false,
+            "late_or_missing_movements"
+          ]
+        },
+        {
+          "rule": "New exact-period MOCK version and explicit classification resolve the late difference",
+          "expected": [
+            true,
+            0,
+            true
+          ],
+          "actual": [
+            true,
+            0,
+            true
+          ]
+        },
+        {
+          "rule": "Late-movement cycle reaches a newly approved version",
+          "expected": [
+            "approved",
+            5,
+            true
+          ],
+          "actual": [
+            "approved",
+            5,
+            true
+          ]
+        },
+        {
+          "rule": "Original approved snapshot remains byte-identical after reapproval",
+          "expected": "{\"to\": \"2026-12-20\", \"from\": \"2026-12-20\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3badc208-1424-4abd-92e3-a2b027043905\", \"collected\": 100.00, \"direction\": \"in\", \"reversal_of\": null, \"match_status\": \"approved\", \"special_note\": null, \"collection_id\": null, \"transaction_id\": \"3badc208-1424-4abd-92e3-a2b027043905\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-10T05:03:55.993946+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 100.0000000000000000, \"opening_balance\": 0.00000000000000000000, \"student_collected\": 100.00}], \"bank_fees\": 0, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"LATE-TEST-V1\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"7f31f20b-6168-4ca3-a644-dbbbe5f6b0d8\", \"status\": \"open\", \"version\": 1, \"period_end\": \"2026-12-20\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-10T05:03:55.985676+00:00\", \"unallocated\": 0.00, \"statement_id\": \"4d092b00-9006-421e-8409-ab0fff69f8d7\", \"source_sha256\": \"64d6fbf357aa686e98aa54e5987c1f0e4c9127a16d70d7af9478c19ae57a4df7\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 100.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 0.00000000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"not_student_total\": 0, \"reversals_pending\": 0, \"student_collected\": 100.00, \"possible_duplicates\": 0}",
+          "actual": "{\"to\": \"2026-12-20\", \"from\": \"2026-12-20\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-3badc208-1424-4abd-92e3-a2b027043905\", \"collected\": 100.00, \"direction\": \"in\", \"reversal_of\": null, \"match_status\": \"approved\", \"special_note\": null, \"collection_id\": null, \"transaction_id\": \"3badc208-1424-4abd-92e3-a2b027043905\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-10T05:03:55.993946+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 100.0000000000000000, \"opening_balance\": 0.00000000000000000000, \"student_collected\": 100.00}], \"bank_fees\": 0, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"LATE-TEST-V1\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"7f31f20b-6168-4ca3-a644-dbbbe5f6b0d8\", \"status\": \"open\", \"version\": 1, \"period_end\": \"2026-12-20\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-10T05:03:55.985676+00:00\", \"unallocated\": 0.00, \"statement_id\": \"4d092b00-9006-421e-8409-ab0fff69f8d7\", \"source_sha256\": \"64d6fbf357aa686e98aa54e5987c1f0e4c9127a16d70d7af9478c19ae57a4df7\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 100.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 0.00000000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"not_student_total\": 0, \"reversals_pending\": 0, \"student_collected\": 100.00, \"possible_duplicates\": 0}"
+        },
+        {
+          "rule": "Reapproval creates no additional collection, receipt or link",
+          "expected": {
+            "links": 26,
+            "groups": 21,
+            "receipts": 32,
+            "allocations": 35,
+            "collections": 32,
+            "notifications": 59
+          },
+          "actual": {
+            "links": 26,
+            "groups": 21,
+            "receipts": 32,
+            "allocations": 35,
+            "collections": 32,
+            "notifications": 59
+          }
+        },
+        {
+          "rule": "Two independent approved versions are preserved",
+          "expected": 2,
+          "actual": 2
         }
       ]
     },
@@ -2047,7 +2976,7 @@
       "evidence": "completion-checks.json",
       "previousStatus": "PARTIAL",
       "implementation": "db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-settlement-e2e.py",
       "expected": "الحفاظ على إصدارات التسوية السابقة.",
       "work": "Previous approved snapshot remains byte-identical",
       "actual": [
@@ -2109,18 +3038,28 @@
     {
       "number": 130,
       "originalRequirement": "صلاحية اعتماد العكس.",
-      "status": "PARTIAL",
-      "evidence": "completion-checks.json",
+      "status": "VERIFIED",
+      "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "صلاحية اعتماد العكس.",
-      "work": "Financial reverse needs independent permission",
+      "work": "Financial reverse needs independent permission; Replay checks current reversal permission after revocation; Accountant with reverse but no finance-setup permission performs a manual reversal",
       "actual": [
         {
           "rule": "Financial reverse needs independent permission",
           "expected": true,
           "actual": true
+        },
+        {
+          "rule": "Replay checks current reversal permission after revocation",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Accountant with reverse but no finance-setup permission performs a manual reversal",
+          "expected": "reversed",
+          "actual": "reversed"
         }
       ]
     },
@@ -2174,14 +3113,26 @@
     {
       "number": 134,
       "originalRequirement": "استبعاد المجموعات المؤرشفة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "audit-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-audit-e2e.py",
       "expected": "استبعاد المجموعات المؤرشفة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Retired organization disappears from operational central search while audit rows remain sealed",
+      "actual": [
+        {
+          "rule": "Retired organization disappears from operational central search while audit rows remain sealed",
+          "expected": [
+            0,
+            true
+          ],
+          "actual": [
+            0,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 135,
@@ -2229,25 +3180,115 @@
       "number": 138,
       "originalRequirement": "صحة مؤشرات الإدارة المركزية.",
       "status": "PARTIAL",
-      "evidence": "Operation list/detail DB verified; central UI metrics not verified.",
+      "evidence": "audit-checks.json",
       "previousStatus": "PARTIAL",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-audit-e2e.py",
       "expected": "صحة مؤشرات الإدارة المركزية.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Historical search finds the operation by RC-000033; Historical search finds the operation by طالب اختبار مستقل; Historical search finds the operation by ولي أمر اصطناعي; Historical search finds the operation by محاسب اصطناعي; Date, exact amount, bank and direction filters identify the same operation; Unified file contains the claim child, collection, receipt and match reviewer; Timeline combines bank approval and original finance events; Unified operation file never exposes raw or encrypted payer fields; Receipt search readback includes the 40-SAR return and its finance timeline event",
+      "actual": [
+        {
+          "rule": "Historical search finds the operation by RC-000033",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Historical search finds the operation by طالب اختبار مستقل",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Historical search finds the operation by ولي أمر اصطناعي",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Historical search finds the operation by محاسب اصطناعي",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Date, exact amount, bank and direction filters identify the same operation",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Unified file contains the claim child, collection, receipt and match reviewer",
+          "expected": [
+            1,
+            "76b9d270-e86b-4a00-b357-3a13bdf6995e",
+            "RC-000033",
+            "محاسب اصطناعي"
+          ],
+          "actual": [
+            1,
+            "76b9d270-e86b-4a00-b357-3a13bdf6995e",
+            "RC-000033",
+            "محاسب اصطناعي"
+          ]
+        },
+        {
+          "rule": "Timeline combines bank approval and original finance events",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Unified operation file never exposes raw or encrypted payer fields",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "rule": "Receipt search readback includes the 40-SAR return and its finance timeline event",
+          "expected": [
+            40,
+            60,
+            true
+          ],
+          "actual": [
+            40.0,
+            60.0,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 139,
       "originalRequirement": "صحة التقارير المالية البنكية.",
       "status": "PARTIAL",
-      "evidence": "Operation/settlement DB results verified; exported reports not verified.",
+      "evidence": "audit-checks.json",
       "previousStatus": "PARTIAL",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7-observability.sql",
+      "test": "scripts/bank-phase7-audit-e2e.py",
       "expected": "صحة التقارير المالية البنكية.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Historical search finds the operation by RC-000033; Historical search finds the operation by طالب اختبار مستقل; Historical search finds the operation by ولي أمر اصطناعي; Historical search finds the operation by محاسب اصطناعي; Central operation total subtracts the partial return without duplicating collection",
+      "actual": [
+        {
+          "rule": "Historical search finds the operation by RC-000033",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Historical search finds the operation by طالب اختبار مستقل",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Historical search finds the operation by ولي أمر اصطناعي",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Historical search finds the operation by محاسب اصطناعي",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Central operation total subtracts the partial return without duplicating collection",
+          "expected": 60,
+          "actual": 60.0
+        }
+      ]
     },
     {
       "number": 140,
@@ -2265,13 +3306,19 @@
       "number": 141,
       "originalRequirement": "حماية Excel من الصيغ الضارة.",
       "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "src/components/banking/financial-workspace.tsx",
       "test": "Authenticated isolated browser/document journey still required",
       "expected": "حماية Excel من الصيغ الضارة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Unified operation file never exposes raw or encrypted payer fields",
+      "actual": [
+        {
+          "rule": "Unified operation file never exposes raw or encrypted payer fields",
+          "expected": false,
+          "actual": false
+        }
+      ]
     },
     {
       "number": 142,

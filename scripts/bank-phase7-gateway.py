@@ -9,17 +9,19 @@ HOP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", 
 
 class Handler(BaseHTTPRequestHandler):
     def proxy(self):
-        port = next((port for prefix, port in ROUTES if self.path.startswith(prefix)), None)
-        if port is None:
+        route = next(((prefix, port) for prefix, port in ROUTES if self.path.startswith(prefix)), None)
+        if route is None:
             self.send_error(404, "Unknown isolated API path")
             return
+        prefix, port = route
+        forwarded_path = self.path[len(prefix):] or "/"
         length = int(self.headers.get("Content-Length", "0"))
         body = self.rfile.read(length) if length else None
         headers = {key: value for key, value in self.headers.items() if key.lower() not in HOP and key.lower() != "host"}
         headers["Host"] = f"127.0.0.1:{port}"
         try:
             connection = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
-            connection.request(self.command, self.path, body=body, headers=headers)
+            connection.request(self.command, forwarded_path, body=body, headers=headers)
             response = connection.getresponse()
             payload = response.read()
             self.send_response(response.status)

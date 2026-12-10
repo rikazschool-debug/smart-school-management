@@ -137,10 +137,11 @@ def mixed_credit_return():
           f"VALUES('{target}','{child['student_id']}','{f.SCHOOL}','{f.YEAR}',2,'tuition','{{}}',1000,1000);")
     use_payload = {'source_obligation_id': holding, 'target_obligation_id': target, 'amount': 200, 'reason': 'استخدام الرصيد قبل الارتجاع'}
     move = json.loads(f.run(f"SELECT bank_credit_use('{group}',gen_random_uuid(),'{json.dumps(use_payload)}'::jsonb);", user=f.ACCOUNTANT))
-    ev = evidence(tx, 300)
-    no_unwind = {'reason': 'محاولة دون فك الاستخدام', 'evidence_ids': [ev], 'lines': [{'obligation_id': holding, 'amount': 50}]}
+    insufficient_evidence = evidence(tx, 50)
+    no_unwind = {'reason': 'محاولة دون فك الاستخدام', 'evidence_ids': [insufficient_evidence], 'lines': [{'obligation_id': holding, 'amount': 50}]}
     refused([100, 101], 'Used credit is detected and a return without sufficient unwind fails closed',
             f"SELECT bank_finance_return('{group}',gen_random_uuid(),'{json.dumps(no_unwind)}'::jsonb);", contains='explicit sufficient unwind')
+    ev = evidence(tx, 300)
     payload = {'reason': 'ارتجاع مع فك استخدام الرصيد', 'evidence_ids': [ev],
                'lines': [{'obligation_id': normal, 'amount': 100}, {'obligation_id': holding, 'amount': 200}],
                'credit_unwinds': [{'move_id': move['move_id'], 'amount': 200}]}

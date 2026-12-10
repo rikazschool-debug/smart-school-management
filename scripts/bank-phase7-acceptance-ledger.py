@@ -12,20 +12,22 @@ BASELINE = EVIDENCE / 'acceptance-160.json'
 FULL = {8, 35, 36, 38, 44, 45, 46, 52, 65, 66, 67, 68, 69, 70, 71, 72, 73,
         92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 106, 107, 108, 109,
         113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 130, 131, 134}
-PARTIAL = {37, 39, 64, 74, 75, 83, 84, 85, 86, 87, 88, 104, 138, 139, 153}
+PARTIAL = {37, 39, 64, 74, 75, 83, 84, 85, 87, 88, 104, 138, 139, 153}
 
 
 def implementation(number):
+    if number in (44, 45, 46, 52, 83, 84, 85, 86, 87, 88, 97, 100, 101, 102, 104, 130):
+        return 'db/banking-phase7-credit-returns.sql', 'scripts/bank-phase7-credit-return-e2e.py'
+    if number in (134, 138, 139):
+        return 'db/banking-phase7-observability.sql', 'scripts/bank-phase7-audit-e2e.py'
+    if number in (107, 113, 114, 115, 116, 117, 118, 124):
+        return 'db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql', 'scripts/bank-phase7-settlement-e2e.py'
     if number <= 10 or number in (146, 148, 159, 160):
         return 'scripts/bank-phase7-run-local.py', 'scripts/bank-phase7-preflight.py'
     if number <= 75:
         return 'db/banking-phase7.sql', 'scripts/bank-phase7-completion-e2e.py'
-    if number <= 90 or number in (138, 139, 140, 141, 149, 150, 151, 154, 155):
+    if number <= 90 or number in (140, 141, 149, 150, 151, 154, 155):
         return 'src/components/banking/financial-workspace.tsx', 'Authenticated isolated browser/document journey still required'
-    if number in (44, 45, 46, 52, 97, 100, 101, 102, 130):
-        return 'db/banking-phase7-credit-returns.sql', 'scripts/bank-phase7-credit-return-e2e.py'
-    if number == 134:
-        return 'db/banking-phase7-observability.sql', 'scripts/bank-phase7-audit-e2e.py'
     if number <= 105:
         return 'db/banking-phase7.sql', 'scripts/bank-phase7-completion-e2e.py'
     if number <= 125:

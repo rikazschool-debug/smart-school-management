@@ -1,0 +1,133 @@
+[
+  {
+    "rows": [
+      138,
+      139
+    ],
+    "rule": "Historical search finds the operation by RC-000033",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      138,
+      139
+    ],
+    "rule": "Historical search finds the operation by طالب اختبار مستقل",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      138,
+      139
+    ],
+    "rule": "Historical search finds the operation by ولي أمر اصطناعي",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      138,
+      139
+    ],
+    "rule": "Historical search finds the operation by محاسب اصطناعي",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      138
+    ],
+    "rule": "Date, exact amount, bank and direction filters identify the same operation",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      138
+    ],
+    "rule": "Unified file contains the claim child, collection, receipt and match reviewer",
+    "expected": [
+      1,
+      "76b9d270-e86b-4a00-b357-3a13bdf6995e",
+      "RC-000033",
+      "محاسب اصطناعي"
+    ],
+    "actual": [
+      1,
+      "76b9d270-e86b-4a00-b357-3a13bdf6995e",
+      "RC-000033",
+      "محاسب اصطناعي"
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      138
+    ],
+    "rule": "Timeline combines bank approval and original finance events",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      138,
+      141
+    ],
+    "rule": "Unified operation file never exposes raw or encrypted payer fields",
+    "expected": false,
+    "actual": false,
+    "passed": true
+  },
+  {
+    "rows": [
+      97,
+      104,
+      138
+    ],
+    "rule": "Receipt search readback includes the 40-SAR return and its finance timeline event",
+    "expected": [
+      40,
+      60,
+      true
+    ],
+    "actual": [
+      40.0,
+      60.0,
+      true
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      104,
+      139
+    ],
+    "rule": "Central operation total subtracts the partial return without duplicating collection",
+    "expected": 60,
+    "actual": 60.0,
+    "passed": true
+  },
+  {
+    "rows": [
+      134
+    ],
+    "rule": "Retired organization disappears from operational central search while audit rows remain sealed",
+    "expected": [
+      0,
+      true
+    ],
+    "actual": [
+      0,
+      true
+    ],
+    "passed": true
+  }
+]

@@ -36,7 +36,7 @@ def main():
     approved = json.loads(f.run(f.approve(match, str(uuid.uuid4()), scenarios.payload(match, children)), user=f.ACCOUNTANT))
     collection = approved['collections'][0]
     receipt_number = f.run(f"SELECT number FROM sf_receipts WHERE collection_id='{collection}';")
-    for query in (receipt_number, 'طالب اصطناعي 1', 'ولي أمر اصطناعي', 'محاسب اصطناعي'):
+    for query in (receipt_number, 'طالب اختبار مستقل', 'ولي أمر اصطناعي', 'محاسب اصطناعي'):
         result = search({'q': query})
         record([138, 139], f'Historical search finds the operation by {query}', True,
                any(row['id'] == tx for row in result['rows']))

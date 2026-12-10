@@ -270,7 +270,7 @@ DECLARE g bank_receipt_groups;t bank_transactions;et bank_transactions;old bank_
   v:=(uw->>'amount')::numeric;
   SELECT * INTO m FROM sf_credit_moves WHERE id=(uw->>'move_id')::uuid FOR UPDATE;
   IF m.id IS NULL OR m.kind<>'apply' OR v IS NULL OR v<=0 OR v='NaN' OR v<>round(v,2)
-   OR NOT EXISTS(SELECT 1 FROM bank_receipt_allocations a WHERE a.group_id=g.id AND a.obligation_id=m.source_obligation_id AND a.kind='credit' AND a.status='posted') THEN
+   OR NOT EXISTS(SELECT 1 FROM bank_receipt_allocations ba WHERE ba.group_id=g.id AND ba.obligation_id=m.source_obligation_id AND ba.kind='credit' AND ba.status='posted') THEN
    RAISE EXCEPTION 'Credit unwind has no provenance in this bank group';
   END IF;
   SELECT m.amount-coalesce(sum(x.amount),0) INTO cap FROM sf_credit_compensations x WHERE x.move_id=m.id;

@@ -4,8 +4,10 @@ Never reads credentials, connects remotely, imports original rows, or changes ap
 The input is the public type inventory, not the original data backup. Outputs stay in /tmp.
 """
 import argparse
+import gzip
 import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -13,8 +15,8 @@ from bank_phase7_dependencies import apply_catalog_types, dependency_manifest, f
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path('/tmp/p7/isolated')
-SOCKET = '/tmp/p7/local-socket'
-PORT = '55437'
+SOCKET = os.environ.get('P7_PG_SOCKET', '/tmp/p7/local-socket')
+PORT = os.environ.get('P7_PG_PORT', '55437')
 
 
 def statements(text):
@@ -83,7 +85,10 @@ def restore(inventory, fullstack=False, existing=False):
     OUT.mkdir(parents=True, exist_ok=True)
     if not existing:
         execute('CREATE DATABASE p7_synthetic;', 'postgres')
-    schema = json.loads(Path(inventory).read_text())
+    inventory_bytes = Path(inventory).read_bytes()
+    if Path(inventory).suffix == '.gz':
+        inventory_bytes = gzip.decompress(inventory_bytes)
+    schema = json.loads(inventory_bytes)
     apply_catalog_types(schema, json.loads((ROOT / 'scripts/bank-phase7-catalog.json').read_text()))
     setup = """
 DO $$ BEGIN
@@ -213,6 +218,7 @@ GRANT EXECUTE ON FUNCTION auth.uid(),auth.role() TO authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.perm_allows(uuid,text,text),public.sf_collect(uuid,uuid,jsonb),public.sf_transfer_submit(uuid,uuid,jsonb) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.sf_transfer_decide(uuid,boolean,text),public.sf_reverse(uuid,uuid,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.sf_get(uuid,uuid),public.sf_family(text),public.sf_student_receipts(uuid),public.sf_dashboard(uuid,uuid),public.sf_report(uuid,uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.bank_txn_classify(uuid,text,text) TO authenticated;
 """)
     evidence = {'scope': 'empty public typed schema and repository finance/banking logic slice',
                 'originalRowsImported': 0, 'remoteConnections': 0, 'tables': len(schema['tables']),
