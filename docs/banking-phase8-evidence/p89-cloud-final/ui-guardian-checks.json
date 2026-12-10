@@ -1,0 +1,13 @@
+{
+  "realAuth": true,
+  "results": [
+    {
+      "id": "GUARDIAN_RECEIPTS_PDF_1280",
+      "passed": true
+    },
+    {
+      "id": "GUARDIAN_RECEIPTS_PDF_390",
+      "passed": true
+    }
+  ]
+}

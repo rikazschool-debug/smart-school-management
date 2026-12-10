@@ -1,0 +1,45 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS DESKTOP_NO_PROOF_PERSISTED
+PASS DESKTOP_LATE_PROOF_NO_DUPLICATE
+PASS MOBILE_VERIFY
+PASS MOBILE_WITH_PROOF_APPROVAL
+PASS CLOUD_EXCEL
+PASS CLOUD_PDF
+Traceback (most recent call last):
+  File "/tmp/browser/p89-cloud-final/finance_journey.py", line 57, in <module>
+    try:asyncio.run(main())
+        ~~~~~~~~~~~^^^^^^^^
+  File "/nix/store/xkrg05fi47a9jzm1nly5fb5p1fcryrlg-python3-3.13.18/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/nix/store/xkrg05fi47a9jzm1nly5fb5p1fcryrlg-python3-3.13.18/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/xkrg05fi47a9jzm1nly5fb5p1fcryrlg-python3-3.13.18/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/tmp/browser/p89-cloud-final/finance_journey.py", line 53, in main
+    await page.get_by_text('متابعة الحوالات البنكية',exact=True).click();await page.get_by_label('بحث في الحوالات').fill('FINAL-LATE');await page.get_by_role('button',name='التفاصيل',exact=True).click();await page.get_by_role('button',name='تنزيل الملخص الموحد',exact=True).wait_for()
+                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/v6wa7z225c7dxc5kg8ysg6f1y48qa5z8-sandbox-python-env/lib/python3.13/site-packages/playwright/async_api/_generated.py", line 18631, in wait_for
+    await self._impl_obj.wait_for(timeout=timeout, state=state)
+  File "/nix/store/v6wa7z225c7dxc5kg8ysg6f1y48qa5z8-sandbox-python-env/lib/python3.13/site-packages/playwright/_impl/_locator.py", line 723, in wait_for
+    await self._frame.wait_for_selector(
+        self._selector, strict=True, timeout=timeout, state=state
+    )
+  File "/nix/store/v6wa7z225c7dxc5kg8ysg6f1y48qa5z8-sandbox-python-env/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 369, in wait_for_selector
+    await self._channel.send(
+        "waitForSelector", self._timeout, locals_to_params(locals())
+    )
+  File "/nix/store/v6wa7z225c7dxc5kg8ysg6f1y48qa5z8-sandbox-python-env/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/nix/store/v6wa7z225c7dxc5kg8ysg6f1y48qa5z8-sandbox-python-env/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.
+Call log:
+  - waiting for get_by_role("button", name="تنزيل الملخص الموحد", exact=True) to be visible
+

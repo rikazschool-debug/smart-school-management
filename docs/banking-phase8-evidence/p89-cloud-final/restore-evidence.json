@@ -1,0 +1,17 @@
+{
+  "project": "czoaudsfbinpkwqsmhrd",
+  "manifestSha256": "0d42427ba3acc6ce9880fee00e6fd789b1adaff993b9d4da11859a1ff4c604ef",
+  "schemaSha256": "fd8abfb84e428452b8bd5c149a0406a1822fa3a31318c4a3fa70076e440412ee",
+  "tables": 549,
+  "rows": 176922,
+  "publicForeignKeys": 1019,
+  "verified": true,
+  "scope": "public-data-only",
+  "verifiedAt": "2026-12-10T16:12:10.392Z",
+  "excluded": [
+    "auth",
+    "storage binaries",
+    "Vault",
+    "functions/triggers/RLS"
+  ]
+}

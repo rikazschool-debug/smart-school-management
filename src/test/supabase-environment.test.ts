@@ -32,3 +32,14 @@ it("preserves user authorization and rewrites SSR calls only for the same config
   await opts.global.fetch("https://production.invalid/auth/v1/health", { headers: { Authorization: "Bearer sb_publishable_QA_ONLY" } });
   expect(((fetchSpy.mock.calls[1] as unknown as [string, RequestInit])[1].headers as Headers).has("Authorization")).toBe(false);
 });
+
+it("starts in a browser without a Node process global", async () => {
+  vi.stubEnv("VITE_SUPABASE_URL", "https://preview.invalid");
+  vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_QA_ONLY");
+  vi.stubGlobal("window", {});
+  const { supabase } = await import("@/integrations/supabase/client");
+  const originalProcess = globalThis.process;
+  try { vi.stubGlobal("process", undefined); void supabase.auth; }
+  finally { vi.stubGlobal("process", originalProcess); }
+  expect(createClient.mock.calls[0]?.slice(0, 2)).toEqual(["https://preview.invalid", "sb_publishable_QA_ONLY"]);
+});

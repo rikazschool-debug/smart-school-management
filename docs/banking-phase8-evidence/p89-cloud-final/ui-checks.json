@@ -1,0 +1,99 @@
+{
+  "environment": "rikaz2027 real Auth and Storage",
+  "realAuth": true,
+  "realStorage": true,
+  "checks": [
+    {
+      "id": "STORAGE_BYTES_FINAL-CREDIT-1796918509716",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_PRIVATE_FINAL-CREDIT-1796918509716",
+      "passed": true
+    },
+    {
+      "id": "CREDIT_NOT_AUTOMATIC",
+      "passed": true
+    },
+    {
+      "id": "CREDIT_EXACT_FUNDING",
+      "passed": true
+    },
+    {
+      "id": "CREDIT_REPLAY",
+      "passed": true
+    },
+    {
+      "id": "CREDIT_USE_ZERO_CASH",
+      "passed": true
+    },
+    {
+      "id": "CREDIT_USE_REPLAY",
+      "passed": true
+    },
+    {
+      "id": "CREDIT_OVERUSE_DENIED",
+      "passed": true
+    },
+    {
+      "id": "GUARDIAN_CREDIT_DENIED",
+      "passed": true
+    },
+    {
+      "id": "GUARDIAN_LIVE_CREDIT",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_BYTES_FINAL-LATE",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_PRIVATE_FINAL-LATE",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_BYTES_FINAL-PROOF",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_PRIVATE_FINAL-PROOF",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_GUARDIAN_VERIFY_DENIED",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_OTHER_FAMILY_DENIED",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_SCHOOL_REPORT_DENIED",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_DIRECT_DENIED_bank_financial_operations",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_DIRECT_DENIED_bank_finance_selected_students",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_DIRECT_DENIED_bank_claim_collection_evidence",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_DIRECT_DENIED_sf_collection_returns",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_PRIVATE_SECRET_HELPER_DENIED",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_ORIGINAL_BALANCE_DISPATCH",
+      "passed": true
+    }
+  ]
+}

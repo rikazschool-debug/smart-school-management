@@ -1,0 +1,30 @@
+{
+  "realAuth": true,
+  "realStorage": true,
+  "results": [
+    {
+      "id": "DESKTOP_NO_PROOF_PERSISTED",
+      "passed": true
+    },
+    {
+      "id": "DESKTOP_LATE_PROOF_NO_DUPLICATE",
+      "passed": true
+    },
+    {
+      "id": "MOBILE_VERIFY",
+      "passed": true
+    },
+    {
+      "id": "MOBILE_WITH_PROOF_APPROVAL",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_EXCEL",
+      "passed": true
+    },
+    {
+      "id": "CLOUD_PDF",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "realCloud": true,
+  "testOnly": true,
+  "checks": [
+    {
+      "id": "RETURN_PARTIAL",
+      "passed": true,
+      "assertions": [
+        "100 returned",
+        "partially_cancelled",
+        "replay exact",
+        "consumed evidence refused",
+        "receipt count preserved"
+      ],
+      "execution": "Supabase run_sql BEGIN/DO/ROLLBACK"
+    },
+    {
+      "id": "RETURN_FULL",
+      "passed": true,
+      "assertions": [
+        "1000 returned",
+        "reversed",
+        "60 credit-use unwound",
+        "receipt count preserved"
+      ],
+      "execution": "Supabase run_sql BEGIN/DO/ROLLBACK"
+    },
+    {
+      "id": "PREVIOUS_PAYMENT",
+      "passed": true,
+      "assertions": [
+        "existing sf_transfer_submit/decide",
+        "deferred receipt flushed",
+        "linked existing collection",
+        "zero new collection/receipt"
+      ],
+      "execution": "Supabase run_sql BEGIN/DO/ROLLBACK; synthetic match seeded, not UI matching acceptance"
+    },
+    {
+      "id": "VAULT_REFERENCES",
+      "passed": true,
+      "assertions": [
+        "actual Vault roundtrip SHA256",
+        "foreign reference 42501",
+        "runtime 42501",
+        "clear 42501",
+        "missing UUID 42501"
+      ],
+      "execution": "Supabase run_sql BEGIN/DO/ROLLBACK; synthetic secret values generated internally, not disclosed"
+    }
+  ]
+}

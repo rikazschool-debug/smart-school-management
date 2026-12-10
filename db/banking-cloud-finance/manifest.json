@@ -35,6 +35,10 @@
     {
       "file": "supabase/migrations/20261210154804_782ccefe-7746-4fdf-9e52-046a15dd28e3.sql",
       "sha256": "7a46c035120f3af6ce944e568fd94cb000e96e8611f3f998c99add3f1f3b0123"
+    },
+    {
+      "file": "supabase/migrations/20261210160804_9c804500-bed9-4f99-9b1b-ceecaaadf3ac.sql",
+      "sha256": "0a2f69b40a152dc30fe95d7b2efe8dea5cf03dd3ded3608e1a175a4cbf3f3d72"
     }
   ],
   "activationClosedAfterTest": true

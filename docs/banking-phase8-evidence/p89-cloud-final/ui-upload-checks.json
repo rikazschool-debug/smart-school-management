@@ -1,0 +1,14 @@
+{
+  "realAuth": true,
+  "realStorage": true,
+  "results": [
+    {
+      "id": "GUARDIAN_ACTUAL_UPLOAD_1280",
+      "passed": true
+    },
+    {
+      "id": "GUARDIAN_ACTUAL_UPLOAD_390",
+      "passed": true
+    }
+  ]
+}

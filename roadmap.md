@@ -469,3 +469,9 @@
 - [x] Verified identity/read-only pg_dump/archive decode; reviewed seven local files and applied eight guarded official schema-only forward migrations.
 - [x] Applied on rikaz2027 only, no local data; real Auth/Storage29 unique checks passed for proofless/proof/late attachment, receipts/balances/settlement and RPC isolation; gate closed and fixture retired without financial deletion.
 - [~] Affected units13/13, VPS build/types and original fingerprints verified; report/runbook/package updated. Cloud UI/exports, credit-return regression, independent post-migration restore, full regression/application types remain incomplete; no final cloud closure or phase nine.
+
+## Dec 10 — banking 8.9 final cloud acceptance continuation
+- [x] Accountant verification and real Auth/Storage desktop/phone approval, late proof, exports, guardian upload/receipts.
+- [x] Cloud credit/partial+full returns/previous payment/Vault isolation,9 official migrations parity; public-data restore549/176922/1019.
+- [ ] Full new project recovery blocked: exact local pg_net/pg_cron/supabase_vault unavailable; cloud recovery/PITR require separate authorization.
+- [x] Regression1248/0/8, automatic app validation, package113 build/types, FP_SAME; final report/runbook and guarded future-activation package. No publish or phase nine.

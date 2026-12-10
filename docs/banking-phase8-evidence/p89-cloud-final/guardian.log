@@ -1,0 +1,3 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS GUARDIAN_RECEIPTS_PDF_1280
+PASS GUARDIAN_RECEIPTS_PDF_390

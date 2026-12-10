@@ -1,0 +1,18 @@
+{
+  "versions": [
+    "20261210153333",
+    "20261210153446",
+    "20261210153801",
+    "20261210153920",
+    "20261210154105",
+    "20261210154152",
+    "20261210154450",
+    "20261210154804",
+    "20261210160804"
+  ],
+  "gateReady": true,
+  "returnStates": true,
+  "verifyExists": true,
+  "officialHashesMatch": true,
+  "schemaDecoded": true
+}
