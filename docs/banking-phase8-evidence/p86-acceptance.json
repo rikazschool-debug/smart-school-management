@@ -1,0 +1,132 @@
+{
+  "at": "2026-12-10T12:19:13.961Z",
+  "passed": 25,
+  "failed": 0,
+  "results": [
+    {
+      "id": "A016",
+      "name": "real HTTP route answers for a specific connection token; a malformed token is refused",
+      "pass": true
+    },
+    {
+      "id": "A017",
+      "name": "signed MOCK notification → one bank transaction (exact amount 1250.50, SAR, in, org/school from the account) + source link",
+      "pass": true
+    },
+    {
+      "id": "A018",
+      "name": "wrong key and tampered body refused 401, nothing saved, refusal logged without content",
+      "pass": true
+    },
+    {
+      "id": "A019",
+      "name": "unsigned notification refused; a bank without an official adapter fails closed (no format accepted) even with a key",
+      "pass": true
+    },
+    {
+      "id": "A020",
+      "name": "unknown token 401; another group's token with this key 401; suspended and centrally halted → 503 Retry-After (nothing saved, bank retries) then the same delivery is accepted after resume",
+      "pass": true
+    },
+    {
+      "id": "A021",
+      "name": "account of another group (by IBAN) and an unknown account refused 422; nothing reaches either account; account number lookup works only inside the group",
+      "pass": true
+    },
+    {
+      "id": "A022",
+      "name": "over 256KB 413; wrong content type 415; non-JSON 422; bad amount 422; currency not the account's 422; one bad transaction rejects the whole delivery (first not saved)",
+      "pass": true
+    },
+    {
+      "id": "A023",
+      "name": "XML with DTD/external entity refused 400 before parsing; plain XML refused 415 (MOCK accepts JSON only)",
+      "pass": true
+    },
+    {
+      "id": "A024",
+      "name": "same delivery re-sent (fresh signature) → 200 duplicate; same delivery id with another body → 422; a new delivery repeating the transaction → linked duplicate; captured old signature refused; one transaction",
+      "pass": true
+    },
+    {
+      "id": "A025",
+      "name": "12 parallel copies of one delivery → all 200, one accepted, one delivery row, one transaction; 8 parallel deliveries of the same bank id → one transaction",
+      "pass": true
+    },
+    {
+      "id": "A026",
+      "name": "notification then statement, and statement then notification, end on the same transaction with both sources linked",
+      "pass": true
+    },
+    {
+      "id": "A027",
+      "name": "same amount/date without bank id or ref → two separate transactions held for review, never merged; same bank id with a different amount → isolated for review, original untouched",
+      "pass": true
+    },
+    {
+      "id": "A028",
+      "name": "a transaction from 70 days ago in a freshly signed delivery is accepted (banks send late); a delivery signed more than 300s ago is refused per the MOCK contract",
+      "pass": true
+    },
+    {
+      "id": "A029",
+      "name": "reversal recorded and linked to its original (original → reversed); reversal of an unknown transaction refused; no collection, receipt, refund or bank-collection link created",
+      "pass": true
+    },
+    {
+      "id": "A030",
+      "name": "a delivery that fails mid-batch is answered non-2xx with nothing saved (no delivery row), so the bank re-sends and the same delivery id then succeeds; under a held lock the 200 comes only after commit and the row is visible at once",
+      "pass": true
+    },
+    {
+      "id": "MATCH",
+      "name": "accepted transactions entered the existing matching engine automatically (auto_txn runs) and stayed unmatched/review — no allocation",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "signed-in owner cannot call service-only _bank_notify_ingest",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "signed-in owner cannot call service-only _bank_notify_reject",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "signed-in owner cannot call service-only _bank_conn_secret_peer",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "signed-in owner cannot call service-only _bank_notify_lookup",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "owner cannot read refusal log or deliveries directly",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "refusal log is append-only",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "refusal log stores reason/hash/size/ip only — no body, headers or key",
+      "pass": true
+    },
+    {
+      "id": "SEC",
+      "name": "audit events carry counts only — no key, IBAN or payer name",
+      "pass": true
+    },
+    {
+      "id": "CERT",
+      "name": "server reads the stored certificate for a private-key ticket (ticket not consumed) and the right key matches, another key does not",
+      "pass": true
+    }
+  ]
+}

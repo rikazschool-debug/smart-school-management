@@ -35,6 +35,16 @@ export const bankConnectionSecretSave = createServerFn({ method: "POST" })
     const s = await import("./connections.server");
     const prepared = await prepare(data.kind, data.value);
     const t = await s.userRpc<Ticket>(context.supabase, "bank_connection_ticket", { _conn: data.connection_id, _purpose: "secret", _kind: data.kind });
+    if (data.kind === "certificate" || data.kind === "private_key") {
+      // A certificate and its private key must belong together: checked on the server against the stored counterpart before saving.
+      const peer = await s.adminRpc<string | null>("_bank_conn_secret_peer", { _ticket: t.ticket });
+      if (peer) {
+        const c = await import("./connection-crypto");
+        const verdict = data.kind === "certificate" ? await c.certificateMatchesKey(prepared.value, peer) : await c.certificateMatchesKey(peer, prepared.value);
+        if (verdict === "mismatch") throw new Error("المفتاح الخاص لا يطابق الشهادة المحفوظة؛ لم يُحفظ شيء");
+        if (verdict === "unsupported") throw new Error("تعذر التحقق من تطابق الشهادة والمفتاح؛ استخدم مفتاح RSA أو EC بصيغة PKCS#8");
+      }
+    }
     const r = await s.adminRpc<{ kind: string; version: number }>("_bank_conn_secret_put", { _ticket: t.ticket, _value: prepared.value, _meta: prepared.meta });
     return { kind: r.kind, version: r.version, meta: data.kind === "certificate" ? prepared.meta : {} };
   });

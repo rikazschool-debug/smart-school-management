@@ -10,9 +10,23 @@ import { hmacSha256Hex, safeEqual } from "./connection-crypto";
 export const MOCK_SIGNATURE_WINDOW_SECONDS = 300;
 export async function mockSignature(key: string, timestamp: number, body: string) { return `sha256=${await hmacSha256Hex(key, `${timestamp}.${body}`)}`; }
 
+const str = (v: unknown, max: number) => (typeof v === "string" && v.trim() && v.length <= max ? v.trim() : undefined);
+/** MOCK notification transaction → bank-neutral shape. Only listed fields are read; anything else in the body is ignored. */
+function mockTxn(x: unknown): NormalizedTxn {
+  if (!x || typeof x !== "object") throw new BankAdapterError("invalid_payload", false, "transaction is not an object");
+  const o = x as Record<string, unknown>; const acc = (o["account"] ?? {}) as Record<string, unknown>;
+  const amount = typeof o["amount"] === "string" ? o["amount"] : "";
+  const t = {
+    source: "mock", bankTxnId: str(o["bankTxnId"], 120), bankRef: str(o["bankRef"], 120), direction: o["direction"] as NormalizedTxn["direction"], amount, currency: String(o["currency"] ?? ""),
+    occurredAt: str(o["occurredAt"], 40), valueDate: str(o["valueDate"], 10), bookingDate: str(o["bookingDate"], 10), payerName: str(o["payerName"], 200), description: str(o["description"], 1000),
+    reversalOfBankTxnId: str(o["reversalOfBankTxnId"], 120), account: { iban: str(acc["iban"], 34), accountNumber: str(acc["accountNumber"], 34) }, raw: {},
+  };
+  // Drop absent optional fields (exactOptionalPropertyTypes): an unknown field is left out, never guessed.
+  return validateTxn(Object.fromEntries(Object.entries(t).filter(([, v]) => v !== undefined)) as unknown as NormalizedTxn);
+}
 /** In-memory mock bank for tests and the simulator: never makes network calls. */
 export class MockBankAdapter implements ConnectionAdapter {
-  readonly bank = "MOCK"; readonly kind = "mock" as const;
+  readonly bank = "MOCK"; readonly kind = "mock" as const; readonly notificationFormats = ["json"] as const;
   constructor(private txns: NormalizedTxn[] = []) {}
   async fetchTransactions(w: FetchWindow): Promise<FetchResult> {
     return { txns: this.txns.filter((t) => !t.valueDate || (t.valueDate >= w.from && t.valueDate <= w.to)).map(validateTxn) };
@@ -34,8 +48,10 @@ export class MockBankAdapter implements ConnectionAdapter {
     if (Math.abs(input.now / 1000 - ts) > MOCK_SIGNATURE_WINDOW_SECONDS) throw new BankAdapterError("auth_failed", false, "stale notification");
     if (!safeEqual(sig, await mockSignature(input.key, ts, input.raw))) throw new BankAdapterError("auth_failed", false, "bad signature");
     let body: unknown; try { body = JSON.parse(input.raw); } catch { throw new BankAdapterError("invalid_payload", false, "body is not JSON"); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new BankAdapterError("invalid_payload", false, "body is not an object");
     const list = (body as { transactions?: unknown }).transactions;
-    const txns = Array.isArray(list) ? list.map((t) => validateTxn({ ...(t as NormalizedTxn), source: "mock", raw: {} })) : [];
+    if (!Array.isArray(list) || list.length > 500) throw new BankAdapterError("invalid_payload", false, "transactions must be an array of at most 500");
+    const txns = list.map((x) => mockTxn(x));
     return { deliveryId: delivery, txns };
   }
 }
@@ -43,6 +59,7 @@ export class MockBankAdapter implements ConnectionAdapter {
 /** Any bank without an adapter built from its official documents: configuration is allowed, every live action refuses without calling out. */
 export class PendingSpecAdapter implements ConnectionAdapter {
   readonly kind = "api" as const;
+  readonly notificationFormats = [] as const;
   constructor(readonly bank: BankCode) {}
   async fetchTransactions(): Promise<FetchResult> { throw new BankAdapterError("not_configured", false, `${this.bank}: awaiting official bank specification`); }
   async testConnection(): Promise<ConnectionTestResult> { return { ok: false, code: "adapter_pending", detail: `${this.bank}: awaiting official bank specification` }; }

@@ -27,6 +27,8 @@ export interface NormalizedTxn {
   payerAccountHash?: string;
   description?: string;
   reversalOfBankTxnId?: string;
+  /** Account the bank says the transaction belongs to; resolved on the server inside the connection's own group only. */
+  account?: { iban?: string | undefined; accountNumber?: string | undefined };
   raw: Record<string, unknown>;
 }
 
@@ -75,8 +77,11 @@ export interface ConnectionTestOptions { scenario?: "ok" | "auth_failed" | "unav
 export interface ConnectionTestResult { ok: boolean; code: string; detail: string }
 export interface NotificationInput { headers: Headers; raw: string; key: string; now: number }
 export interface VerifiedNotification { deliveryId: string; txns: NormalizedTxn[] }
+export type NotificationFormat = "json" | "xml";
 
 export interface ConnectionAdapter extends BankAdapter {
   testConnection(rt: ConnectionRuntime, opts?: ConnectionTestOptions): Promise<ConnectionTestResult>;
+  /** Body formats this adapter accepts; anything else is refused before verification. Empty = notifications unsupported (fail closed). */
+  readonly notificationFormats: readonly NotificationFormat[];
   verifyNotification(input: NotificationInput): Promise<VerifiedNotification>;
 }

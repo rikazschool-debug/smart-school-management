@@ -110,7 +110,10 @@ try {
   c = await one(nid); check("notifications on → verification key required, no address yet", c.missing.includes("secret:notify_key") && !c.notify_token);
   must(await put(nid, "notify_key", SECRET_VALUES[2]!, { source: "generated" }), "nkey"); c = await one(nid);
   check("verification key set → notification address token issued", !!c.notify_token && c.notify_key_source === "generated" && c.missing.length === 0);
-  const body = JSON.stringify({ transactions: [{ direction: "in", amount: "100.00", currency: "SAR", bankTxnId: `N-${stamp}`, valueDate: "2026-12-10" }] });
+  // 8.6: a notification transaction must name an account of this group; a synthetic MOCK account receives it.
+  const bban = `99${String(stamp).slice(-13)}00001`; let rem = 0; for (const d of `${bban}281000`) rem = (rem * 10 + Number(d)) % 97; const IBAN = `SA${String(98 - rem).padStart(2, "0")}${bban}`;
+  must(await owner.c.rpc("bank_account_save", { _p: { school_id: S, bank: "MOCK", iban: IBAN, beneficiary: "حساب محاكاة", synthetic: true } }), "mock account");
+  const body = JSON.stringify({ transactions: [{ direction: "in", amount: "100.00", currency: "SAR", bankTxnId: `N-${stamp}`, valueDate: "2026-12-10", account: { iban: IBAN } }] });
   const post = async (token: string, opts: { key?: string; ts?: number; delivery?: string; raw?: string } = {}) => {
     const ts = opts.ts ?? Math.floor(Date.now() / 1000); const raw = opts.raw ?? body;
     const r = await fetch(`${APP}/api/public/bank/notify/${token}`, { method: "POST", headers: { "Content-Type": "application/json", "X-Rikaz-Delivery": opts.delivery ?? `d-${stamp}`, "X-Rikaz-Timestamp": String(ts), "X-Rikaz-Signature": await mockSignature(opts.key ?? SECRET_VALUES[2]!, ts, body) }, body: raw });
@@ -131,13 +134,13 @@ try {
   // 10. emergency stops
   check("suspension needs a reason", /suspension reason/.test(err(await owner.c.rpc("bank_connection_suspend", { _conn: nid, _on: true, _reason: "" }))));
   must(await owner.c.rpc("bank_connection_suspend", { _conn: nid, _on: true, _reason: "اختبار إيقاف طارئ" }), "suspend");
-  check("suspended: status suspended, notifications refused, test ticket refused", (await one(nid)).status === "suspended" && (await post(c.notify_token, { delivery: `d6-${stamp}` })).status === 401 && /halted/.test(err(await ticket(owner.c, nid, "test"))));
+  check("suspended: status suspended, notifications deferred with 503 (bank retries, nothing lost), test ticket refused", (await one(nid)).status === "suspended" && (await post(c.notify_token, { delivery: `d6-${stamp}` })).status === 503 && /halted/.test(err(await ticket(owner.c, nid, "test"))));
   must(await owner.c.rpc("bank_connection_suspend", { _conn: nid, _on: false }), "resume");
   check("resumed: notifications accepted again", (await post(c.notify_token, { delivery: `d7-${stamp}` })).body?.status === "accepted");
   check("only a platform admin can halt all connections", /not allowed/.test(err(await owner.c.rpc("bank_platform_halt", { _on: true }))));
   must(await admin.from("bank_runtime").insert({ key: "connections_halted", value: true }), "halt on");
   try {
-    check("platform halt: notifications refused and test tickets refused", (await post(c.notify_token, { delivery: `d8-${stamp}` })).status === 401 && /halted/.test(err(await ticket(owner.c, id, "test"))));
+    check("platform halt: notifications deferred with 503 and test tickets refused", (await post(c.notify_token, { delivery: `d8-${stamp}` })).status === 503 && /halted/.test(err(await ticket(owner.c, id, "test"))));
   } finally { await admin.from("bank_runtime").delete().eq("key", "connections_halted"); }
   // 11. clearing a secret removes it from the secret store
   const before = (must(await admin.from("bank_connection_secrets").select("vault_id").eq("connection_id", id).eq("kind", "client_secret").single(), "vid") as any).vault_id;

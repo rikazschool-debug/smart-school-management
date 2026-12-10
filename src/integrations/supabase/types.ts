@@ -6125,6 +6125,7 @@ export type Database = {
           id: number
           payload_sha256: string
           received_at: string
+          result: NonNullable<Json>
           source_ip: unknown
           txn_count: number
         }
@@ -6136,6 +6137,7 @@ export type Database = {
           id?: never
           payload_sha256: string
           received_at?: string
+          result?: NonNullable<Json>
           source_ip?: unknown
           txn_count?: number
         }
@@ -6146,12 +6148,52 @@ export type Database = {
           id?: never
           payload_sha256?: string
           received_at?: string
+          result?: NonNullable<Json>
           source_ip?: unknown
           txn_count?: number
         }
         Relationships: [
           {
             foreignKeyName: "bank_notification_deliveries_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_notification_rejections: {
+        Row: {
+          body_bytes: number | null
+          connection_id: string | null
+          id: number
+          payload_sha256: string | null
+          reason: string
+          received_at: string
+          source_ip: unknown
+        }
+        ComputedFields: never
+        Insert: {
+          body_bytes?: number | null
+          connection_id?: string | null
+          id?: number
+          payload_sha256?: string | null
+          reason: string
+          received_at?: string
+          source_ip?: unknown
+        }
+        Update: {
+          body_bytes?: number | null
+          connection_id?: string | null
+          id?: number
+          payload_sha256?: string | null
+          reason?: string
+          received_at?: string
+          source_ip?: unknown
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_notification_rejections_connection_id_fkey"
             columns: ["connection_id"]
             isOneToOne: false
             referencedRelation: "bank_connections"
@@ -32914,6 +32956,7 @@ export type Database = {
         Returns: string[]
       }
       _bank_conn_runtime: { Args: { _ticket: string }; Returns: Json }
+      _bank_conn_secret_peer: { Args: { _ticket: string }; Returns: string }
       _bank_conn_secret_put: {
         Args: { _meta?: Json; _ticket: string; _value: string }
         Returns: Json
@@ -32987,17 +33030,27 @@ export type Database = {
       _bank_norm: { Args: { _v: string }; Returns: string }
       _bank_norm_name: { Args: { _s: string }; Returns: string }
       _bank_norm_ref: { Args: { _s: string }; Returns: string }
-      _bank_notify_lookup: { Args: { _token: string }; Returns: Json }
-      _bank_notify_record: {
+      _bank_notify_ingest: {
         Args: {
           _bytes: number
           _conn: string
           _delivery: string
           _ip: unknown
           _sha: string
-          _txns: number
+          _txns: Json
         }
-        Returns: string
+        Returns: Json
+      }
+      _bank_notify_lookup: { Args: { _token: string }; Returns: Json }
+      _bank_notify_reject: {
+        Args: {
+          _bytes: number
+          _conn: string
+          _ip: unknown
+          _reason: string
+          _sha: string
+        }
+        Returns: undefined
       }
       _bank_owner_guard: { Args: { _org: string }; Returns: undefined }
       _bank_production_allowed: {
