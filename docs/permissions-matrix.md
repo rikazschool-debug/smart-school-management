@@ -1053,3 +1053,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - SNB ISD continuation: exact documented decoders and client-header/signing helpers remain behind internal isolated factory only, not a public protocol selector or live adapter registry. No new permissions, RLS/RPC grants or account activation; account scope checked explicitly, virtual IBAN is not substituted and sensitive personal XML fields are not persisted in normalized raw. Existing accountant-only financial approval and guardian entitlement remain unchanged.
 
 - Phase ten RJHI: the default registry adapter rejects production and all unconfigured services; a private isolated contract accepts only labeled Rikaz fixture data and cannot be selected through public request input. No new permissions, tables, RLS/RPC grants or account activation; account/currency checks precede shared ingest and no finance RPC is called from notification/sync. Owner configuration, one-time Vault tickets, accountant-only approval and guardian entitlement remain unchanged. Synthetic ACK/coverage is not bank acceptance or settlement authority.
+# مراجعة الربط البنكي المعزولة — 2026-12-10
+
+`bank_*` و`verified_payer_accounts` تبقى RPC-only. تصحيح ACL المحدود يزيل الوصول المباشر للأربع جداول والتسلسلات البنكية دون توسيع صلاحيات أي دور. عامل الاختبار يحصل فقط على هوية مستقلة بعضوية `rikaz_bank_worker`؛ التشغيل المالي واتصالات الإنتاج يظلان مغلقين.
+

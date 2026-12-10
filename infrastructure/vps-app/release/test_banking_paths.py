@@ -1,10 +1,16 @@
 """Bank fixes must keep ordinary migrations, cloud history and production gates strict."""
 import copy,json,pathlib,tempfile,unittest
-from policy import make_manifest,target_migrations,sql_analysis,ReleaseError,read_sql,digest
+from policy import make_manifest,target_migrations,sql_analysis,ReleaseError,read_sql,digest,migration_transaction
+from pglast import parse_sql
 from banking_paths import configure,FINANCE_VERSIONS,ADMIN_VERSIONS,INSTALL_GUARD,CLOSED_GUARD
 
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 class BankingPathsTests(unittest.TestCase):
+    def test_existing_outer_transaction_body_is_terminated_before_boundary_guard(self):
+        source=next((ROOT/'supabase/migrations').glob('20261210115423_*.sql'))
+        wrapped=migration_transaction({'version':'20261210115423','name':'existing'},read_sql(source),[])
+        self.assertTrue(parse_sql(wrapped))
+        self.assertTrue(parse_sql(migration_transaction({'version':'20270101000000','name':'comment'},'BEGIN;SELECT 1;-- last comment\nCOMMIT;',[])))
     def test_role_sql_still_forbidden_outside_explicit_historical_path(self):
         for sql in ['CREATE ROLE rikaz_bank_worker;','GRANT rikaz_bank_worker TO postgres;','ALTER ROLE anon SUPERUSER;']:
             self.assertTrue(sql_analysis(sql)['blocked'])

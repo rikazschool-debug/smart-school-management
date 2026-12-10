@@ -8,6 +8,7 @@ Group=rikaz-bank
 WorkingDirectory=/opt/rikaz-bank/current
 EnvironmentFile=/etc/rikaz-bank/runtime.env
 LoadCredentialEncrypted=bank-database:/etc/rikaz-bank/secrets/bank-database.cred
+LoadCredentialEncrypted=bank-database-ca:/etc/rikaz-bank/secrets/bank-database-ca.cred
 ExecStart=/usr/local/bin/bun ops/banking-vps/gateway.mjs
 Restart=on-failure
 RestartSec=10

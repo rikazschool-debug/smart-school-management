@@ -8,7 +8,7 @@ export function readCredential(path) {
  if (!s.isFile() || (s.mode & 0o077) !== 0) throw new Error('credential_permissions_refused');
  return readFileSync(path,'utf8').trim();
 }
-/** @returns {{url:string,key:string,database:string,environment:'test',enabled:boolean,isolated:boolean}} */
+/** @returns {{url:string,key:string,database:string,databaseCa?:string,stopFile?:string,environment:'test',enabled:boolean,isolated:boolean}} */
 export function configuration(env = process.env) {
  if (env.BANK_ENVIRONMENT !== 'test') throw new Error('production_disabled');
  const url = new URL(env.SUPABASE_URL ?? '');
@@ -18,11 +18,14 @@ export function configuration(env = process.env) {
  const dir = env.CREDENTIALS_DIRECTORY;
  if (!dir) throw new Error('credentials_required');
  const database=isolated?'':validateDatabaseTarget(readCredential(`${dir}/bank-database`));
- return { url: url.origin, key: isolated?readCredential(`${dir}/supabase-key`):'', database, environment: 'test', enabled: env.BANK_ENABLED === '1', isolated };
+ const databaseCa=isolated?undefined:readCredential(`${dir}/bank-database-ca`);
+ const stopFile=env.BANK_STOP_FILE??'/etc/rikaz-bank/STOP';
+ if(!/^\/etc\/rikaz-bank(?:-test)?\/STOP$/.test(stopFile))throw new Error('stop_file_refused');
+ return { url: url.origin, key: isolated?readCredential(`${dir}/supabase-key`):'', database, databaseCa, stopFile, environment: 'test', enabled: env.BANK_ENABLED === '1', isolated };
 }
 /** @param {ReturnType<typeof configuration>} config @returns {import('../../src/lib/banking/sync.server').SyncRpc} */
 export function rpcClient(config) {
- if(!config.isolated)return databaseRpc(config.database);
+ if(!config.isolated)return databaseRpc(config.database,config.databaseCa);
  return async (name,args) => {
   if (!allowed.has(name)) throw new Error('rpc_refused');
   const headers = new Headers({ apikey: config.key, 'Content-Type':'application/json' });

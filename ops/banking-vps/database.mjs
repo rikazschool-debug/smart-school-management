@@ -18,9 +18,10 @@ export function validateDatabaseTarget(connection) {
  if (u.hostname.endsWith('.pooler.supabase.com') && !decodeURIComponent(u.username).endsWith('.czoaudsfbinpkwqsmhrd')) throw new Error('database_target_refused');
  return connection;
 }
-/** @param {string} connection @returns {import('../../src/lib/banking/sync.server').SyncRpc} */
-export function databaseRpc(connection) {
- const sql=postgres(validateDatabaseTarget(connection),{ssl:{rejectUnauthorized:true},max:1,connect_timeout:10,idle_timeout:2,prepare:false});
+/** @param {string} connection @param {string | undefined} [ca] @returns {import('../../src/lib/banking/sync.server').SyncRpc} */
+export function databaseRpc(connection,ca) {
+ const target=validateDatabaseTarget(connection);
+ const sql=postgres(target,{ssl:{rejectUnauthorized:true,servername:new URL(target).hostname,...(ca?{ca}:{})},max:1,connect_timeout:10,idle_timeout:2,prepare:false});
  return async(name,args)=>{
   const fields=Object.hasOwn(specs,name)?specs[name]:undefined; if(!fields || Object.keys(args).some(k=>!fields.some(([key])=>key===k)))throw new Error('rpc_refused');
   try {
