@@ -2,13 +2,13 @@ import "./lib/user-pool.ts";
 // Phase 06 performance/resume acceptance on the TEST project. Synthetic non-financial fixture only.
 // A deliberately interrupted two-batch run resumes by cursor; all runs are measured, including competing candidates.
 import { createClient } from "@supabase/supabase-js";
-import { readFileSync, writeFileSync, existsSync } from "fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\n").filter(l => l.includes("=")).map(l => { const i = l.indexOf("="); return [l.slice(0, i), l.slice(i + 1).replace(/^"|"$/g, "")]; }));
 if (env.VITE_SUPABASE_PROJECT_ID !== "czoaudsfbinpkwqsmhrd" || !String(process.env.SUPABASE_URL).includes("czoaudsfbinpkwqsmhrd")) throw new Error("refusing: not the Rikaz test project");
 const shim = (key: string) => (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); };
 const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
 const client = () => createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(env.VITE_SUPABASE_PUBLISHABLE_KEY) as any } });
-const F = "/tmp/p6/closure/perf-fixture.json";
+const F = "/tmp/p7/phase6-performance/fixture.json";
 const must = <T,>(r: { data: T; error: any }, w: string) => { if (r.error) throw new Error(`${w}: ${r.error.message}`); return r.data; };
 function iban(stamp: number) { const bban = `10${String(stamp).slice(-13)}00088`; let rem = 0; for (const d of `${bban}281000`) rem = (rem * 10 + Number(d)) % 97; return `SA${String(98 - rem).padStart(2, "0")}${bban}`; }
 async function retire(f: any) { await admin.from("organizations").update({ is_active: false }).eq("id", f.org); await admin.from("schools").update({ is_active: false }).eq("org_id", f.org); for (const id of f.users) await admin.auth.admin.deleteUser(id).catch(() => undefined); }
@@ -26,10 +26,14 @@ async function setup() {
   must(await admin.from("bank_transfer_claims").insert(claims), "1000 claims");
   const txns = Array.from({ length: 1000 }, (_, i) => ({ account_id: A, direction: "in", source: "statement", currency: "SAR", bank_txn_id: `PERF-${stamp}-${i}`, bank_ref: `PERF-${Math.floor(i / 2)}`, amount: 100, value_date: today, payer_name: "محول الأداء" }));
   must(await admin.from("bank_transactions").insert(txns), "1000 txns");
+  mkdirSync("/tmp/p7/phase6-performance", { recursive: true });
   writeFileSync(F, JSON.stringify({ org, S, A, users: ids }));
 }
 if (mode === "--run-existing") { if (!existsSync(F)) throw new Error("no existing performance fixture"); const f = JSON.parse(readFileSync(F, "utf8")); org = f.org; S = f.S; A = f.A; ids.push(...f.users); runner = admin; }
-else await setup();
+else {
+  try { await setup(); }
+  catch (error) { if (org) await retire({ org, users: ids }); throw error; }
+}
 async function matchCounts() {
   let total = 0, conflicts = 0;
   for (let offset = 0; ; offset += 1000) {

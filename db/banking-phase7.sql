@@ -184,8 +184,9 @@ BEGIN
     FROM sf_allocations a JOIN sf_obligations b ON b.id=a.obligation_id JOIN academic_years y ON y.id=b.year_id WHERE a.collection_id=cid;
    ids:=array_append(ids,cid);
   END LOOP;
-  UPDATE bank_transaction_matches SET status='approved',financial_decision=CASE WHEN total+coalesce((SELECT sum(a.amount) FROM bank_receipt_allocations a JOIN sf_collections c ON c.id=a.collection_id
-    WHERE a.group_id=g.id AND c.payload->>'bank_claim_id'=m.claim_id::text AND NOT(c.id=ANY(ids)) AND a.status='posted'),0)>=m.matched_amount THEN 'approved' ELSE 'partial' END,
+  -- Completion belongs to the whole claim across every transfer, not only this match.
+  UPDATE bank_transaction_matches SET status='approved',financial_decision=CASE WHEN coalesce((SELECT sum(a.amount) FROM bank_receipt_allocations a JOIN sf_collections c ON c.id=a.collection_id
+    WHERE c.payload->>'bank_claim_id'=m.claim_id::text AND a.status='posted'),0)>=(SELECT amount FROM bank_transfer_claims WHERE id=m.claim_id) THEN 'approved' ELSE 'partial' END,
    reviewed_by=auth.uid(),decided_at=now() WHERE id=m.id;
   UPDATE bank_transfer_claims SET financial_status=(SELECT financial_decision FROM bank_transaction_matches WHERE id=m.id),
    status=CASE WHEN (SELECT financial_decision FROM bank_transaction_matches WHERE id=m.id)='approved' THEN 'approved' ELSE 'pending_financial' END,

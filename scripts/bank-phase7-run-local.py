@@ -113,13 +113,16 @@ def main():
         command([sys.executable, 'scripts/bank-phase7-isolated.py', str(inventory)], OUT / 'completion-restore.log')
         for filename in ('banking-phase7.sql', 'banking-phase7-credit-returns.sql', 'banking-phase7-observability.sql', 'banking-phase7-statement-coverage.sql'):
             r.execute((ROOT / 'db' / filename).read_text())
+        # Original phase-six authenticated interface; its internal school/action
+        # checks remain authoritative. This restores, rather than widens, access.
+        r.execute('GRANT EXECUTE ON FUNCTION public.bank_match_action(uuid,text,jsonb) TO authenticated;')
         command([sys.executable, 'scripts/bank-phase7-preflight.py'], OUT / 'completion-preflight.log')
         dump = OUT / 'synthetic-recovery.dump'
         with dump.open('wb') as stream:
             subprocess.run(['pg_dump', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-Fc', 'p7_synthetic'], check=True, stdout=stream)
         r.execute('CREATE DATABASE p7_recovered;', 'postgres')
         command(['pg_restore', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-d', 'p7_recovered', '--exit-on-error', str(dump)])
-        for file in ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py', 'bank-phase7-credit-return-e2e.py', 'bank-phase7-settlement-e2e.py', 'bank-phase7-audit-e2e.py', 'bank-phase7-final-e2e.py'):
+        for file in ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py', 'bank-phase7-credit-return-e2e.py', 'bank-phase7-settlement-e2e.py', 'bank-phase7-audit-e2e.py', 'bank-phase7-final-e2e.py', 'bank-phase7-compound-e2e.py'):
             command([sys.executable, 'scripts/' + file], OUT / ('completion-' + file + '.log'))
         print('Reference, affected financial regressions and completion scenarios passed.')
         if args.performance is not None:

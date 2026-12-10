@@ -384,6 +384,34 @@ def main():
                             '--data', json.dumps({'_claim': proof['claim_id'], '_attachment': proof['attachment_id']})])
     if '42501' not in forbidden_proof.stdout or 'storage_path' in forbidden_proof.stdout:
         raise AssertionError('Another family obtained the real guardian proof path')
+
+    # Complete the exact uploaded claim through the real matcher, confirmation,
+    # financial approval and guardian receipt readback. The transaction is MOCK.
+    uploaded = json.loads(sql(f"SELECT to_jsonb(c) FROM bank_transfer_claims c WHERE id='{proof['claim_id']}';"))
+    uploaded_tx = str(uuid.uuid4())
+    sql(f"SET request.jwt.claim.sub='{finance.OWNER}'; INSERT INTO bank_transactions(id,account_id,direction,source,currency,bank_txn_id,bank_ref,amount,value_date,status) "
+        f"VALUES('{uploaded_tx}','{finance.ACCOUNT}','in','mock','SAR','UPLOAD-{uploaded_tx}','{uploaded['claimed_ref']}',{uploaded['amount']},'{uploaded['transfer_date']}','confirmed');")
+    sql(f"SET request.jwt.claim.sub='{finance.ACCOUNTANT}'; SET ROLE authenticated; SELECT bank_match_run('{finance.SCHOOL}','{json.dumps({'txn': uploaded_tx})}'::jsonb);")
+    uploaded_match = sql(f"SELECT id FROM bank_transaction_matches WHERE transaction_id='{uploaded_tx}' AND claim_id='{proof['claim_id']}' AND status='possible' ORDER BY confidence DESC LIMIT 1;")
+    if not uploaded_match:
+        raise AssertionError('The real guardian upload did not produce a synthetic match')
+    sql(f"SET request.jwt.claim.sub='{finance.ACCOUNTANT}'; SET ROLE authenticated; SELECT bank_match_action('{uploaded_match}','confirm','{json.dumps({'idem_key': str(uuid.uuid4())})}'::jsonb);")
+    uploaded_detail = json.loads(sql(f"SET request.jwt.claim.sub='{finance.ACCOUNTANT}'; SET ROLE authenticated; SELECT bank_finance_detail('{uploaded_match}');"))
+    uploaded_students = json.loads(sql(f"SELECT jsonb_agg(jsonb_build_object('student_id',a.student_id,'allocations',jsonb_build_array(jsonb_build_object('obligation_id',a.obligation_id,'amount',a.amount)))) FROM bank_transfer_claim_allocations a WHERE a.claim_id='{proof['claim_id']}' AND a.obligation_id IS NOT NULL AND a.version=(SELECT max(v.version) FROM bank_transfer_claim_allocations v WHERE v.claim_id=a.claim_id) GROUP BY a.student_id;"))
+    uploaded_approval = json.loads(finance.run(finance.approve(uploaded_match, str(uuid.uuid4()), {'revision': uploaded_detail['revision'], 'students': uploaded_students}), user=finance.ACCOUNTANT))
+    uploaded_receipt = finance.scalar(f"SELECT number FROM sf_receipts WHERE collection_id='{uploaded_approval['collections'][0]}';")['number']
+    uploaded_status = sql(f"SELECT status FROM bank_transfer_claims WHERE id='{proof['claim_id']}';")
+    if uploaded_status != 'approved':
+        raise AssertionError('Uploaded claim did not reach approved status')
+    readback_config = BASE / 'upload-readback-input.json'
+    readback_config.write_text(json.dumps({'app': f'http://127.0.0.1:{APP_PORT}', 'sessions': {'5': sessions['5']},
+        'uploadedClaimNo': uploaded['claim_no'], 'uploadedReceipt': uploaded_receipt}))
+    readback_config.chmod(0o600)
+    run(ns([sys.executable, 'scripts/bank-phase7-upload-readback.py', str(readback_config)]))
+    upload_readback = json.loads((OUT / 'upload-cycle-browser.json').read_text())
+    if not upload_readback.get('passed'):
+        raise AssertionError('Uploaded claim receipt was not visible to its guardian')
+
     evidence = {'realAuth': True, 'realPostgrest': True, 'realStorage': True, 'realApplication': True,
                 'outboundBlocked': True, 'socketOnlyPostgres': sql('SHOW listen_addresses;') == '',
                  'syntheticUsers': int(sql('SELECT count(*) FROM auth.users;')), 'originalRowsImported': 0, 'uploadStatus': 200, 'ownDownloadStatus': 200,
@@ -391,7 +419,9 @@ def main():
                 'proofSha256': hashlib.sha256(sample.read_bytes()).hexdigest(), 'browserChecks': browser_evidence['count'],
                 'desktopJourneys': True, 'mobileJourneys': True, 'pdfAndExcelInspected': True,
                 'sourceExecuteAclReplayed': True, 'guardianRealProofUploaded': True, 'guardianRealProofSha256': proof['sha256'],
-                'otherFamilyProofRefused': True, 'remoteFallback': False, 'servicesStopped': False}
+                'otherFamilyProofRefused': True, 'uploadedClaimMatched': True, 'uploadedClaimApproved': uploaded_status == 'approved',
+                'uploadedClaimReceiptReadback': upload_readback['passed'], 'uploadedClaimReceipt': uploaded_receipt,
+                'remoteFallback': False, 'servicesStopped': False}
     (OUT / 'fullstack-checks.json').write_text(json.dumps(evidence, indent=2))
     print(json.dumps(evidence))
 

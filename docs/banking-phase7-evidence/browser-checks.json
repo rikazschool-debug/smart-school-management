@@ -1,5 +1,5 @@
 {
-  "passed": false,
+  "passed": true,
   "checks": [
     {
       "rule": "مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي",
@@ -68,8 +68,76 @@
     {
       "rule": "ولي الأمر يرفع إثباتًا فعليًا عبر نموذج ركاز المحمي",
       "passed": true
+    },
+    {
+      "rule": "تنزيل الإثبات الفعلي يطابق بصمة الملف المرفوع",
+      "passed": true
+    },
+    {
+      "rule": "لقطة guardian-real-upload-desktop",
+      "passed": true
+    },
+    {
+      "rule": "ولي الأمر يرى السند المعتمد لابنه",
+      "passed": true
+    },
+    {
+      "rule": "PDF صالح: family-summary",
+      "passed": true
+    },
+    {
+      "rule": "لقطة guardian-approved-claim-desktop",
+      "passed": true
+    },
+    {
+      "rule": "رحلة ولي الأمر على الجوال بلا تجاوز أفقي للصفحة",
+      "passed": true
+    },
+    {
+      "rule": "لقطة guardian-approved-claim-mobile",
+      "passed": true
+    },
+    {
+      "rule": "المحاسب على الجوال يسترجع السند المعتمد",
+      "passed": true
+    },
+    {
+      "rule": "صفحة المحاسب على الجوال بلا تجاوز أفقي",
+      "passed": true
+    },
+    {
+      "rule": "لقطة accountant-operation-mobile",
+      "passed": true
+    },
+    {
+      "rule": "لا توجد أخطاء JavaScript غير متوقعة في الرحلات",
+      "passed": true
     }
   ],
-  "count": 17,
+  "count": 28,
+  "desktop": true,
+  "mobile": true,
+  "screenshots": [
+    "accountant-operation-mobile.png",
+    "accountant-operation-receipt-desktop.png",
+    "guardian-approved-claim-desktop.png",
+    "guardian-approved-claim-mobile.png",
+    "guardian-real-upload-desktop.png",
+    "owner-banking-desktop.png",
+    "owner-banking-mobile.png",
+    "owner-operations-desktop.png"
+  ],
+  "downloads": [
+    "bank-operations.xlsx",
+    "family-summary.pdf",
+    "receipt.pdf"
+  ],
+  "guardianProof": {
+    "claim_id": "8bc8843a-d27a-43df-ba4c-115ba2a72fd0",
+    "attachment_id": "5b3eb8b0-0b09-4572-ab4e-e496c9680be1",
+    "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460"
+  },
+  "originalRowsImported": 0,
+  "externalNetwork": false,
   "pageErrors": []
 }

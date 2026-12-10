@@ -83,7 +83,7 @@
     "vite-tsconfig-paths": "^6.0.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zod": "^3.25.76",
-    "@lovable.dev/email-js": "0.14.0",
+    "@lovable.dev/email-js": "0.15.0",
     "@lovable.dev/webhooks-js": "0.0.3",
     "@react-email/components": "^1.0.12",
     "@react-email/render": "^2.0.10"

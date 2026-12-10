@@ -196,6 +196,7 @@ async def main():
         async with guardian.expect_popup() as proof_event:
             await proof_dialog.get_by_role('button', name='proof.png', exact=True).click()
         proof_popup = await proof_event.value
+        await proof_popup.wait_for_url(re.compile(r'/storage/v1/object/sign/'))
         await proof_popup.wait_for_load_state('domcontentloaded')
         downloaded_proof = await guardian_context.request.get(proof_popup.url)
         proof_bytes = await downloaded_proof.body()
