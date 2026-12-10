@@ -1,0 +1,31 @@
+{
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "id": "RETRY-CAP",
+      "name": "five transient attempts maximum; final failure is not claimed again",
+      "pass": true
+    },
+    {
+      "id": "STOP-IN-FLIGHT",
+      "name": "individual stop while actual worker is running fences its result; page and cursor remain untouched",
+      "pass": true
+    },
+    {
+      "id": "UNLINKED-ACCOUNT",
+      "name": "same bank and same group do not authorize pulling an account absent from this connection",
+      "pass": true
+    },
+    {
+      "id": "CROSS-CONNECTION-LOCK",
+      "name": "two different active connections cannot hold the same account/environment job",
+      "pass": true
+    },
+    {
+      "id": "CENTRAL-LOG",
+      "name": "central synchronization tab reads worker jobs alongside existing import history",
+      "pass": true
+    }
+  ]
+}

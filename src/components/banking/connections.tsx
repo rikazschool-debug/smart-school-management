@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Plus, Pencil, KeyRound, PlugZap, Power, ShieldAlert, Copy, Trash2 } from "lucide-react";
+import { Plus, Pencil, KeyRound, PlugZap, Power, ShieldAlert, Copy, Trash2, RefreshCw } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,7 @@ import { EmptyState, ErrorState, LoadingState, Section } from "@/components/stat
 import { ask, askText } from "@/components/confirm";
 import { bankConnectionSecretSave, bankConnectionTest, bankNotifyKeyGenerate } from "@/lib/banking/connections.functions";
 import { AUTH_BY_KIND, AUTH_METHODS, CONN_STATUS, KINDS, PEM_SECRETS, SECRET_LABELS, SETUP_STATUS, TEST_CODES, bankError, fmtDate, requirementLabel } from "./labels";
+import { SyncPanel } from "./sync-panel";
 
 type J = any;
 const KEY = "banking";
@@ -40,7 +41,7 @@ export function Connections({ orgId }: { orgId: string }) {
         <h3 className="font-semibold">{env === "test" ? "بيئة الاختبار" : "بيئة الإنتاج"}</h3>
         {env === "production" && !data?.production_allowed && <p className="text-xs text-muted-foreground">اتصالات الإنتاج تُنشأ وتُختبر على خادم الإنتاج (VPS) فقط، ولا يمكن إنشاؤها من بيئة الاختبار.</p>}
         {!items.length ? (env === "test" ? <EmptyState title="لا توجد إعدادات اتصال" hint="أضف اتصالًا لكل بنك؛ القيم تُؤخذ من وثائق البنك الرسمية." /> : null) :
-          <div className="grid gap-3 lg:grid-cols-2">{items.map((c) => <ConnectionCard key={c.id} c={c} onEdit={() => setEdit(c)} onSecrets={() => setSecrets(c.id)} refresh={refresh} halted={!!data?.halted} />)}</div>}
+          <div className="grid gap-3 lg:grid-cols-2">{items.map((c) => <ConnectionCard key={c.id} c={c} orgId={orgId} onEdit={() => setEdit(c)} onSecrets={() => setSecrets(c.id)} refresh={refresh} halted={!!data?.halted} />)}</div>}
       </div>; })}
     </div>}
     {edit && <ConnectionDialog orgId={orgId} conn={edit} productionAllowed={!!data?.production_allowed} onClose={() => setEdit(null)} />}
@@ -48,8 +49,9 @@ export function Connections({ orgId }: { orgId: string }) {
   </Section>;
 }
 
-function ConnectionCard({ c, onEdit, onSecrets, refresh, halted }: { c: J; onEdit: () => void; onSecrets: () => void; refresh: () => void; halted: boolean }) {
+function ConnectionCard({ c, orgId, onEdit, onSecrets, refresh, halted }: { c: J; orgId: string; onEdit: () => void; onSecrets: () => void; refresh: () => void; halted: boolean }) {
   const test = useServerFn(bankConnectionTest); const [scenario, setScenario] = useState("ok"); const [busy, setBusy] = useState(false);
+  const [syncOpen, setSyncOpen] = useState(false);
   const enable = useMutation({ mutationFn: (on: boolean) => rpc("bank_connection_set_enabled", { _conn: c.id, _on: on }), onSuccess: refresh, onError: (e) => toast.error(bankError(e)) });
   const suspend = useMutation({ mutationFn: (p: { on: boolean; reason?: string }) => rpc("bank_connection_suspend", { _conn: c.id, _on: p.on, _reason: p.reason ?? null }), onSuccess: refresh, onError: (e) => toast.error(bankError(e)) });
   const set = new Set((c.secrets as J[]).map((s) => s.kind)); const missing: string[] = c.missing ?? [];
@@ -76,11 +78,13 @@ function ConnectionCard({ c, onEdit, onSecrets, refresh, halted }: { c: J; onEdi
     <div className="flex flex-wrap items-center gap-2">
       <Button size="sm" variant="outline" onClick={onEdit}><Pencil className="size-4" />تعديل</Button>
       <Button size="sm" variant="outline" onClick={onSecrets}><KeyRound className="size-4" />الأسرار والشهادات</Button>
+      <Button size="sm" variant="outline" onClick={() => setSyncOpen(true)}><RefreshCw className="size-4" />المزامنة والمراقبة</Button>
       {c.bank_code === "MOCK" && <select aria-label="سيناريو المحاكاة" className={selectCls()} value={scenario} onChange={(e) => setScenario(e.target.value)}><option value="ok">محاكاة: نجاح</option><option value="auth_failed">محاكاة: فشل المصادقة</option><option value="unavailable">محاكاة: البنك غير متاح</option><option value="certificate_rejected">محاكاة: رفض الشهادة</option></select>}
       <Button size="sm" disabled={busy || halted || !!c.suspended_at || missing.length > 0} title={missing.length ? "أكمل الإعدادات أولًا" : undefined} onClick={() => void runTest()}><PlugZap className="size-4" />اختبار الاتصال</Button>
       {(c.status === "verified" || c.status === "active") && <Button size="sm" variant="outline" disabled={enable.isPending} onClick={async () => { if (await ask(c.enabled ? "إيقاف هذا الاتصال؟" : "تفعيل هذا الاتصال؟")) enable.mutate(!c.enabled); }}><Power className="size-4" />{c.enabled ? "إيقاف" : "تفعيل"}</Button>}
       <Button size="sm" variant="ghost" onClick={async () => { if (c.suspended_at) { if (await ask("استئناف هذا الاتصال؟ سيبقى غير مفعّل حتى تفعّله.")) suspend.mutate({ on: false }); } else { const reason = await askText("سبب الإيقاف الطارئ (مثال: اشتباه تسرب مفتاح)", { required: true }); if (reason) suspend.mutate({ on: true, reason }); } }}><ShieldAlert className="size-4" />{c.suspended_at ? "استئناف" : "إيقاف طارئ"}</Button>
     </div>
+    {syncOpen && <SyncPanel conn={c} orgId={orgId} halted={halted} onClose={() => setSyncOpen(false)} />}
   </div>;
 }
 

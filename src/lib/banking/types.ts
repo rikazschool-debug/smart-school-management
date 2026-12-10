@@ -32,7 +32,7 @@ export interface NormalizedTxn {
   raw: Record<string, unknown>;
 }
 
-export interface FetchWindow { accountRef: string; from: string; to: string; cursor?: string }
+export interface FetchWindow { accountRef: string; from: string; to: string; cursor?: string; signal?: AbortSignal }
 export interface FetchResult { txns: NormalizedTxn[]; nextCursor?: string }
 export type AdapterErrorCode = "not_configured" | "auth_failed" | "unavailable" | "rate_limited" | "invalid_payload" | "unsupported";
 export class BankAdapterError extends Error {
@@ -43,7 +43,7 @@ export class BankAdapterError extends Error {
 export interface BankAdapter {
   readonly bank: BankCode;
   readonly kind: "api" | "file" | "mock";
-  fetchTransactions(window: FetchWindow): Promise<FetchResult>;
+  fetchTransactions(window: FetchWindow, runtime?: ConnectionRuntime): Promise<FetchResult>;
   /** Parses a bank notification body after signature verification by the caller's transport. */
   parseNotification?(body: unknown): NormalizedTxn[];
 }

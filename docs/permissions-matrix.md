@@ -1033,3 +1033,5 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - Bank connections (8.5): connection settings, secrets, certificates, IP lists, tests, enable and suspend — group owner (مدير النظام) only; platform-wide bank halt — platform admin only; no other role sees connection data.
 - Bank notifications (8.6): no user role receives or reads deliveries or refusals; only the server route saves them for the connection's own group, and accepted transactions follow the existing reconciliation/matching permissions.
+
+- Bank synchronization (8.7, test only): group owner requests pulls, manages schedules and explicitly resumes jobs, reads paged safe jobs/events/accepted/refused/alerts via RPCs; platform halt stays platform-admin only. All worker tables and internal sync functions are service-only (no inherited user TRUNCATE/REFERENCES/TRIGGER). Accountant/guardian permissions and all payment/receipt authorities are unchanged.

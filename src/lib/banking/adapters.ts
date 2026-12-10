@@ -27,9 +27,14 @@ function mockTxn(x: unknown): NormalizedTxn {
 /** In-memory mock bank for tests and the simulator: never makes network calls. */
 export class MockBankAdapter implements ConnectionAdapter {
   readonly bank = "MOCK"; readonly kind = "mock" as const; readonly notificationFormats = ["json"] as const;
-  constructor(private txns: NormalizedTxn[] = []) {}
+  constructor(private txns: NormalizedTxn[] = [], private pageSize = 500) {}
   async fetchTransactions(w: FetchWindow): Promise<FetchResult> {
-    return { txns: this.txns.filter((t) => !t.valueDate || (t.valueDate >= w.from && t.valueDate <= w.to)).map(validateTxn) };
+    if (w.signal?.aborted) throw new BankAdapterError("unavailable", true);
+    const offset = Number(w.cursor ?? "0");
+    if (!Number.isSafeInteger(offset) || offset < 0) throw new BankAdapterError("invalid_payload", false);
+    const list = this.txns.filter((t) => (!t.account?.iban || t.account.iban === w.accountRef) && (!t.valueDate || (t.valueDate >= w.from && t.valueDate <= w.to)));
+    const next = offset + this.pageSize;
+    return { txns: list.slice(offset, next).map(validateTxn), ...(next < list.length ? { nextCursor: String(next) } : {}) };
   }
   async testConnection(rt: ConnectionRuntime, opts: ConnectionTestOptions = {}): Promise<ConnectionTestResult> {
     if (rt.environment !== "test") return { ok: false, code: "environment_refused", detail: "MOCK runs only in the test environment" };
