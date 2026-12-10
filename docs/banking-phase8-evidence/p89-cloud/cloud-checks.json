@@ -1,0 +1,126 @@
+{
+  "project": "czoaudsfbinpkwqsmhrd",
+  "environment": "rikaz2027 cloud test",
+  "realAuth": true,
+  "realStorage": true,
+  "uniqueChecks": [
+    {
+      "id": "AUTH_REAL_SESSIONS",
+      "passed": true
+    },
+    {
+      "id": "ORIGINAL_SCOPE_CLOSED",
+      "passed": true
+    },
+    {
+      "id": "GUARDIAN_CANNOT_APPROVE",
+      "passed": true
+    },
+    {
+      "id": "CROSS_SCHOOL_STUDENT_DENIED",
+      "passed": true
+    },
+    {
+      "id": "CROSS_SCHOOL_REPORT_DENIED",
+      "passed": true
+    },
+    {
+      "id": "DIRECT_TABLE_DENIED_bank_financial_operations",
+      "passed": true
+    },
+    {
+      "id": "DIRECT_TABLE_DENIED_bank_finance_selected_students",
+      "passed": true
+    },
+    {
+      "id": "DIRECT_TABLE_DENIED_bank_claim_collection_evidence",
+      "passed": true
+    },
+    {
+      "id": "DIRECT_TABLE_DENIED_sf_collection_returns",
+      "passed": true
+    },
+    {
+      "id": "GUARDIAN_VERIFY_DENIED",
+      "passed": true
+    },
+    {
+      "id": "PREPARE_ZERO_MONEY",
+      "passed": true
+    },
+    {
+      "id": "PROOFLESS_TWO_COLLECTIONS_TWO_RECEIPTS",
+      "passed": true
+    },
+    {
+      "id": "APPROVAL_REPLAY",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_BYTES_CLOUD-LATE",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_PRIVATE_CLOUD-LATE",
+      "passed": true
+    },
+    {
+      "id": "LATE_PROOF_ZERO_MONEY",
+      "passed": true
+    },
+    {
+      "id": "LATE_PROOF_REPLAY",
+      "passed": true
+    },
+    {
+      "id": "FAMILY_RECEIPT_READBACK",
+      "passed": true
+    },
+    {
+      "id": "OTHER_GUARDIAN_DENIED",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_BYTES_CLOUD-WITH-PROOF",
+      "passed": true
+    },
+    {
+      "id": "STORAGE_PRIVATE_CLOUD-WITH-PROOF",
+      "passed": true
+    },
+    {
+      "id": "WITH_PROOF_TWO_MORE_RECEIPTS",
+      "passed": true
+    },
+    {
+      "id": "BALANCE_READBACK",
+      "passed": true
+    },
+    {
+      "id": "REPORT_SCOPE_READBACK",
+      "passed": true
+    },
+    {
+      "id": "UNCOVERED_SETTLEMENT_BLOCKED",
+      "passed": true
+    },
+    {
+      "id": "UNCOVERED_APPROVAL_DENIED",
+      "passed": true
+    },
+    {
+      "id": "COVERED_SETTLEMENT_READY",
+      "passed": true
+    },
+    {
+      "id": "SETTLEMENT_APPROVED",
+      "passed": true
+    },
+    {
+      "id": "SETTLEMENT_VERSIONS_PRESERVED",
+      "passed": true
+    }
+  ],
+  "uniquePassed": 29,
+  "priorAttemptsNotCounted": true
+}

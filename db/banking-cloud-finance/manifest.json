@@ -1,0 +1,41 @@
+{
+  "project": "czoaudsfbinpkwqsmhrd",
+  "environment": "test",
+  "dataIncluded": false,
+  "sourceFilesReviewed": 7,
+  "appliedMigrations": [
+    {
+      "file": "supabase/migrations/20261210153333_876e7fa9-ea03-411b-b4df-a51b3fdd7ada.sql",
+      "sha256": "18037af12f6ecde74988a475936479f3960391e588f6d3ac1279181e9d700954"
+    },
+    {
+      "file": "supabase/migrations/20261210153446_27d75785-598d-4d81-85e0-be7819b10777.sql",
+      "sha256": "afa205079ca367cfd9e32cb3e0b003a5747daf23e7875ddc2345842b994aec76"
+    },
+    {
+      "file": "supabase/migrations/20261210153801_5dcd481b-e037-48f7-81ad-7da78cc8156a.sql",
+      "sha256": "61b6fe226d8aa2ec77d4964b5bfb1073522ae12d9eff3096a6268b14d12c3263"
+    },
+    {
+      "file": "supabase/migrations/20261210153920_dd041412-1ddd-455b-9e7d-52255b8b7a5a.sql",
+      "sha256": "5ff1a5fc31ef26ddf10818cf78dcb01be09f17cfa198ef7e0914332217fea57c"
+    },
+    {
+      "file": "supabase/migrations/20261210154105_2be378e3-15a1-483d-b30f-7501cf1d54b7.sql",
+      "sha256": "1e8f86255adef35891985aec905a45a5bded015b654eb39f850056e5d4137df6"
+    },
+    {
+      "file": "supabase/migrations/20261210154152_de5d1077-c810-4b3d-8d34-09b74b4174d1.sql",
+      "sha256": "55f8c7e78b5aa622bf9e6b72d310ae22887fdf37f11268b8d70cfc777876230a"
+    },
+    {
+      "file": "supabase/migrations/20261210154450_5fa2dcc6-488e-43b0-babf-daa5bfa15c8f.sql",
+      "sha256": "a6ff70d1a7a4b817b666610e062308bfb75b6498f97d55c49a78d0c5c369efc4"
+    },
+    {
+      "file": "supabase/migrations/20261210154804_782ccefe-7746-4fdf-9e52-046a15dd28e3.sql",
+      "sha256": "7a46c035120f3af6ce944e568fd94cb000e96e8611f3f998c99add3f1f3b0123"
+    }
+  ],
+  "activationClosedAfterTest": true
+}

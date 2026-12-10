@@ -5254,6 +5254,53 @@ export type Database = {
           },
         ]
       }
+      bank_claim_collection_evidence: {
+        Row: {
+          actor: string
+          claim_id: string
+          collection_id: string
+          created_at: string
+          transaction_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string
+          claim_id: string
+          collection_id: string
+          created_at?: string
+          transaction_id: string
+        }
+        Update: {
+          actor?: string
+          claim_id?: string
+          collection_id?: string
+          created_at?: string
+          transaction_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_claim_collection_evidence_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transfer_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_claim_collection_evidence_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: true
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_claim_collection_evidence_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_claim_drafts: {
         Row: {
           claim_id: string | null
@@ -5666,6 +5713,92 @@ export type Database = {
           school_id?: string | null
         }
         Relationships: []
+      }
+      bank_finance_selected_students: {
+        Row: {
+          actor: string
+          created_at: string
+          match_id: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string
+          created_at?: string
+          match_id: string
+          student_id: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          match_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_finance_selected_students_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transaction_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_finance_selected_students_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_financial_operations: {
+        Row: {
+          actor: string
+          created_at: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          request_key: string
+          result: NonNullable<Json>
+          transaction_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string
+          created_at?: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          request_key: string
+          result: NonNullable<Json>
+          transaction_id: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          kind?: string
+          org_id?: string
+          payload?: NonNullable<Json>
+          request_key?: string
+          result?: NonNullable<Json>
+          transaction_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_financial_operations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_financial_operations_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       bank_iban_conflicts: {
         Row: {
@@ -6333,7 +6466,7 @@ export type Database = {
           {
             foreignKeyName: "bank_receipt_allocations_collection_id_fkey"
             columns: ["collection_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "sf_collections"
             referencedColumns: ["id"]
           },
@@ -6497,6 +6630,48 @@ export type Database = {
           },
         ]
       }
+      bank_reconciliation_versions: {
+        Row: {
+          action: string
+          actor: string
+          created_at: string
+          id: string
+          reason: string | null
+          reconciliation_id: string
+          snapshot: NonNullable<Json>
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string
+          created_at?: string
+          id?: string
+          reason?: string | null
+          reconciliation_id: string
+          snapshot: NonNullable<Json>
+          version: number
+        }
+        Update: {
+          action?: string
+          actor?: string
+          created_at?: string
+          id?: string
+          reason?: string | null
+          reconciliation_id?: string
+          snapshot?: NonNullable<Json>
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_reconciliation_versions_reconciliation_id_fkey"
+            columns: ["reconciliation_id"]
+            isOneToOne: false
+            referencedRelation: "bank_reconciliations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_reconciliations: {
         Row: {
           account_id: string
@@ -6508,6 +6683,7 @@ export type Database = {
           id: string
           matched_total: number
           org_id: string
+          period_end: string | null
           posted_total: number
           reversed_total: number
           school_id: string
@@ -6516,6 +6692,7 @@ export type Database = {
           unlinked_manual_total: number
           unmatched_total: number
           updated_at: string
+          version: number
         }
         ComputedFields: never
         Insert: {
@@ -6528,6 +6705,7 @@ export type Database = {
           id?: string
           matched_total?: number
           org_id: string
+          period_end?: string | null
           posted_total?: number
           reversed_total?: number
           school_id: string
@@ -6536,6 +6714,7 @@ export type Database = {
           unlinked_manual_total?: number
           unmatched_total?: number
           updated_at?: string
+          version?: number
         }
         Update: {
           account_id?: string
@@ -6547,6 +6726,7 @@ export type Database = {
           id?: string
           matched_total?: number
           org_id?: string
+          period_end?: string | null
           posted_total?: number
           reversed_total?: number
           school_id?: string
@@ -6555,6 +6735,7 @@ export type Database = {
           unlinked_manual_total?: number
           unmatched_total?: number
           updated_at?: string
+          version?: number
         }
         Relationships: [
           {
@@ -6562,6 +6743,56 @@ export type Database = {
             columns: ["account_id"]
             isOneToOne: false
             referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_return_evidence: {
+        Row: {
+          amount: number
+          created_at: string
+          group_id: string
+          id: string
+          return_id: string
+          transaction_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          group_id: string
+          id?: string
+          return_id: string
+          transaction_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          group_id?: string
+          id?: string
+          return_id?: string
+          transaction_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_return_evidence_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "bank_receipt_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_return_evidence_return_id_fkey"
+            columns: ["return_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collection_returns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_return_evidence_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: true
+            referencedRelation: "bank_transactions"
             referencedColumns: ["id"]
           },
         ]
@@ -6955,6 +7186,7 @@ export type Database = {
           created_at: string
           decided_at: string | null
           evidence: NonNullable<Json>
+          financial_decision: string
           guardian_id: string | null
           id: string
           idem_key: string | null
@@ -6980,6 +7212,7 @@ export type Database = {
           created_at?: string
           decided_at?: string | null
           evidence?: NonNullable<Json>
+          financial_decision?: string
           guardian_id?: string | null
           id?: string
           idem_key?: string | null
@@ -7003,6 +7236,7 @@ export type Database = {
           created_at?: string
           decided_at?: string | null
           evidence?: NonNullable<Json>
+          financial_decision?: string
           guardian_id?: string | null
           id?: string
           idem_key?: string | null
@@ -7485,6 +7719,7 @@ export type Database = {
           data_version: number
           duplicate_suspected: boolean
           file_id: string | null
+          financial_status: string
           guardian_id: string
           guardian_note: string | null
           id: string
@@ -7523,6 +7758,7 @@ export type Database = {
           data_version?: number
           duplicate_suspected?: boolean
           file_id?: string | null
+          financial_status?: string
           guardian_id: string
           guardian_note?: string | null
           id?: string
@@ -7560,6 +7796,7 @@ export type Database = {
           data_version?: number
           duplicate_suspected?: boolean
           file_id?: string | null
+          financial_status?: string
           guardian_id?: string
           guardian_note?: string | null
           id?: string
@@ -25158,6 +25395,128 @@ export type Database = {
           },
         ]
       }
+      sf_collection_return_lines: {
+        Row: {
+          amount: number
+          bank_allocation_id: string | null
+          collection_id: string | null
+          created_at: string
+          id: string
+          obligation_id: string | null
+          return_id: string
+          student_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          bank_allocation_id?: string | null
+          collection_id?: string | null
+          created_at?: string
+          id?: string
+          obligation_id?: string | null
+          return_id: string
+          student_id?: string | null
+        }
+        Update: {
+          amount?: number
+          bank_allocation_id?: string | null
+          collection_id?: string | null
+          created_at?: string
+          id?: string
+          obligation_id?: string | null
+          return_id?: string
+          student_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_collection_return_lines_bank_allocation_id_fkey"
+            columns: ["bank_allocation_id"]
+            isOneToOne: false
+            referencedRelation: "bank_receipt_allocations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_collection_return_lines_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_collection_return_lines_obligation_id_fkey"
+            columns: ["obligation_id"]
+            isOneToOne: false
+            referencedRelation: "sf_obligations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_collection_return_lines_return_id_fkey"
+            columns: ["return_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collection_returns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_collection_return_lines_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_collection_returns: {
+        Row: {
+          actor: string
+          amount: number
+          created_at: string
+          id: string
+          org_id: string
+          payload: NonNullable<Json>
+          reason: string
+          request_key: string
+          school_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string
+          amount: number
+          created_at?: string
+          id?: string
+          org_id: string
+          payload: NonNullable<Json>
+          reason: string
+          request_key: string
+          school_id: string
+        }
+        Update: {
+          actor?: string
+          amount?: number
+          created_at?: string
+          id?: string
+          org_id?: string
+          payload?: NonNullable<Json>
+          reason?: string
+          request_key?: string
+          school_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_collection_returns_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_collection_returns_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_collections: {
         Row: {
           accounting_confirmed: boolean
@@ -25270,6 +25629,46 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_credit_compensations: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          move_id: string
+          return_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          move_id: string
+          return_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          move_id?: string
+          return_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_credit_compensations_move_id_fkey"
+            columns: ["move_id"]
+            isOneToOne: false
+            referencedRelation: "sf_credit_moves"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_credit_compensations_return_id_fkey"
+            columns: ["return_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collection_returns"
             referencedColumns: ["id"]
           },
         ]
@@ -33231,6 +33630,7 @@ export type Database = {
         Args: { _meta?: Json; _ticket: string; _value: string }
         Returns: Json
       }
+      _bank_conn_secret_values: { Args: { _conn: string }; Returns: Json }
       _bank_conn_test_record: {
         Args: {
           _actor: string
@@ -33252,6 +33652,18 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      _bank_fin_account_ok: { Args: { _account: string }; Returns: boolean }
+      _bank_fin_gate: { Args: Record<PropertyKey, never>; Returns: undefined }
+      _bank_fin_guard: {
+        Args: { _action: string; _school: string }
+        Returns: undefined
+      }
+      _bank_fin_ok: {
+        Args: { _action: string; _school: string }
+        Returns: boolean
+      }
+      _bank_fin_revision: { Args: { _match: string }; Returns: string }
+      _bank_fin_scope_school: { Args: { _school: string }; Returns: boolean }
       _bank_halted: { Args: Record<PropertyKey, never>; Returns: boolean }
       _bank_hmac: { Args: { _v: string }; Returns: string }
       _bank_iban_norm: { Args: { _i: string }; Returns: string }
@@ -33397,6 +33809,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      _bank_settlement_uncovered_preview: {
+        Args: { _account: string; _from: string; _to: string }
+        Returns: Json
+      }
       _bank_simulator_run: {
         Args: { _account: string; _actor: string; _p: Json }
         Returns: Json
@@ -33410,6 +33826,10 @@ export type Database = {
         Returns: boolean
       }
       _bank_step_ok_pre05: {
+        Args: { _from: string; _kind: string; _to: string }
+        Returns: boolean
+      }
+      _bank_step_phase6: {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
       }
@@ -35807,6 +36227,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      _perm_catalog_v_bank07_finance: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       _perm_catalog_v_sf: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v11: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v12: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -35869,6 +36293,10 @@ export type Database = {
         Returns: boolean
       }
       _perm_valid_pre_bank06: {
+        Args: { _action: string; _scope: string; _section: string }
+        Returns: boolean
+      }
+      _perm_valid_pre_bank89_cloud: {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
       }
@@ -36069,6 +36497,20 @@ export type Database = {
           obligation_id: string
         }[]
       }
+      _sf_balances_bank89: {
+        Args: { _ids: string[] }
+        Returns: {
+          bal: Json
+          obligation_id: string
+        }[]
+      }
+      _sf_balances_pre_bank89: {
+        Args: { _ids: string[] }
+        Returns: {
+          bal: Json
+          obligation_id: string
+        }[]
+      }
       _sf_bulk_rows: {
         Args: {
           _grade: string
@@ -36128,6 +36570,19 @@ export type Database = {
         Returns: number
       }
       _sf_credit_move: {
+        Args: {
+          _amount: number
+          _kind: string
+          _method: string
+          _reason: string
+          _request_key: string
+          _source: string
+          _student: string
+          _target: string
+        }
+        Returns: string
+      }
+      _sf_credit_move_core: {
         Args: {
           _amount: number
           _kind: string
@@ -36240,6 +36695,14 @@ export type Database = {
           student_id: string
           term: number
         }[]
+      }
+      _sf_reverse_core: {
+        Args: { _collection: string; _reason: string; _student: string }
+        Returns: undefined
+      }
+      _sf_reverse_pre_bank89: {
+        Args: { _collection: string; _reason: string; _student: string }
+        Returns: undefined
       }
       _sf_setup_year_guard: {
         Args: { _school: string; _year: string }
@@ -38070,6 +38533,10 @@ export type Database = {
         }
         Returns: Json
       }
+      bank_claim_attach: {
+        Args: { _claim: string; _key: string; _txn: string }
+        Returns: Json
+      }
       bank_claim_attachment_read: {
         Args: { _attachment: string; _claim: string }
         Returns: string
@@ -38125,6 +38592,10 @@ export type Database = {
         Returns: Json
       }
       bank_connections_list: { Args: { _org: string }; Returns: Json }
+      bank_credit_use: {
+        Args: { _group: string; _key: string; _p: Json }
+        Returns: Json
+      }
       bank_family_accounts: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -38173,6 +38644,50 @@ export type Database = {
           updated_at: string
         }[]
       }
+      bank_family_collection_summary: {
+        Args: { _claim: string }
+        Returns: Json
+      }
+      bank_finance_approve: {
+        Args: { _key: string; _match: string; _p: Json }
+        Returns: Json
+      }
+      bank_finance_candidates: {
+        Args: { _q?: string; _txn: string }
+        Returns: Json
+      }
+      bank_finance_credit: {
+        Args: { _group: string; _key: string; _p: Json }
+        Returns: Json
+      }
+      bank_finance_decide: {
+        Args: { _action: string; _match: string; _reason: string }
+        Returns: undefined
+      }
+      bank_finance_detail: { Args: { _match: string }; Returns: Json }
+      bank_finance_late_claims: { Args: { _txn: string }; Returns: Json }
+      bank_finance_prepare: {
+        Args: { _reason: string; _students: string[]; _txn: string }
+        Returns: string
+      }
+      bank_finance_queue: {
+        Args: { _f?: Json; _school: string }
+        Returns: Json
+      }
+      bank_finance_return: {
+        Args: { _group: string; _key: string; _p: Json }
+        Returns: Json
+      }
+      bank_finance_reverse: {
+        Args: { _group: string; _key: string; _reason: string }
+        Returns: Json
+      }
+      bank_finance_unmatched: { Args: { _school: string }; Returns: Json }
+      bank_finance_verify: {
+        Args: { _reason: string; _txn: string }
+        Returns: undefined
+      }
+      bank_financial_capabilities: { Args: { _school: string }; Returns: Json }
       bank_financial_queue: { Args: { _school: string }; Returns: Json }
       bank_import_begin: {
         Args: { _account: string; _p: Json; _token: string }
@@ -38234,6 +38749,11 @@ export type Database = {
         Args: { _org: string; _p: Json }
         Returns: Json
       }
+      bank_operation_detail: { Args: { _txn: string }; Returns: Json }
+      bank_operation_list: {
+        Args: { _f?: Json; _org: string; _school?: string }
+        Returns: Json
+      }
       bank_overview: { Args: { _f?: Json; _org: string }; Returns: Json }
       bank_payer_list: { Args: { _school: string }; Returns: Json }
       bank_payer_revoke: {
@@ -38266,6 +38786,19 @@ export type Database = {
       bank_recon_transactions: {
         Args: { _f?: Json; _school: string }
         Returns: Json
+      }
+      bank_settlement_accounts: { Args: { _school: string }; Returns: Json }
+      bank_settlement_decide: {
+        Args: { _action: string; _id: string; _reason: string }
+        Returns: undefined
+      }
+      bank_settlement_preview: {
+        Args: { _account: string; _from: string; _to: string }
+        Returns: Json
+      }
+      bank_settlement_save: {
+        Args: { _account: string; _from: string; _to: string }
+        Returns: string
       }
       bank_sync_job: { Args: { _conn: string; _job: string }; Returns: Json }
       bank_sync_log: { Args: { _org: string }; Returns: Json }

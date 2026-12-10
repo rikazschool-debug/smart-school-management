@@ -464,3 +464,8 @@
 - [x] Replace broad VPS service-key path with limited TLS PostgreSQL role (8 functions/no table grants); SQL refusals, 20/20 sync, 3/3 parallel role execution, 7/7 identity refusals. Real login provisioning remains blocked.
 - [x] Full regression; independent package build/types; automatic app validation; 1k/5k/10k actual committed pages and zero replay new rows; raw financial SHA-256 before/after/cleanup identical.
 - [x] Issued A001–A100 evidence (79 passed/17 partial/4 blocked), final readiness report and updated runbook; no production/cloud/PITR/bank activation; stopped before phase nine.
+
+## Dec 10 — banking 8.9 cloud parity (rikaz2027 test only)
+- [x] Verified identity/read-only pg_dump/archive decode; reviewed seven local files and applied eight guarded official schema-only forward migrations.
+- [x] Applied on rikaz2027 only, no local data; real Auth/Storage29 unique checks passed for proofless/proof/late attachment, receipts/balances/settlement and RPC isolation; gate closed and fixture retired without financial deletion.
+- [~] Affected units13/13, VPS build/types and original fingerprints verified; report/runbook/package updated. Cloud UI/exports, credit-return regression, independent post-migration restore, full regression/application types remain incomplete; no final cloud closure or phase nine.

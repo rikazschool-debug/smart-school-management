@@ -1,0 +1,5 @@
+BEGIN;
+ALTER FUNCTION public._perm_valid(text,text,text) RENAME TO _perm_valid_pre_bank89_cloud;
+CREATE FUNCTION public._perm_valid(_section text,_action text,_scope text) RETURNS boolean LANGUAGE sql STABLE SET search_path=public AS $$ SELECT CASE WHEN _section='bank_reconciliation' AND _action IN('financial_view','financial_approve','financial_reject','financial_reverse','settlement_view','settlement_approve','settlement_reopen') THEN _scope IS NULL OR _scope IN('branch','org') ELSE public._perm_valid_pre_bank89_cloud(_section,_action,_scope) END $$;
+REVOKE ALL ON FUNCTION public._perm_valid(text,text,text),public._perm_valid_pre_bank89_cloud(text,text,text) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public._perm_valid(text,text,text),public._perm_valid_pre_bank89_cloud(text,text,text) TO service_role;
+COMMIT;
