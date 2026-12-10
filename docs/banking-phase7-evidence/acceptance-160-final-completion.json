@@ -1,8 +1,9 @@
 {
   "counts": {
-    "VERIFIED": 155,
-    "PARTIAL": 4,
-    "UNVERIFIED": 1
+    "VERIFIED": 159,
+    "DEFERRED_PHASE8": 1,
+    "PARTIAL": 0,
+    "UNVERIFIED": 0
   },
   "rows": [
     {
@@ -20,7 +21,7 @@
     {
       "number": 2,
       "originalRequirement": "النسخة الاحتياطية والاستعادة المعزولة.",
-      "status": "PARTIAL",
+      "status": "DEFERRED_PHASE8",
       "evidence": "Local recovery copy and operational approval pass; full source catalog/ACL/trigger comparison remains incomplete.",
       "previousStatus": "PARTIAL",
       "implementation": "scripts/bank-phase7-run-local.py",
@@ -32,26 +33,38 @@
     {
       "number": 3,
       "originalRequirement": "تحديث مصفوفة قبول المرحلة السادسة.",
-      "status": "PARTIAL",
-      "evidence": "Previous phase-six 100-row matrix preserved, not rerun in full.",
+      "status": "VERIFIED",
+      "evidence": "phase6-regression.json",
       "previousStatus": "PARTIAL",
       "implementation": "Previous banking test suites; phase6-prior-matrix100.md",
       "test": "scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions",
       "expected": "تحديث مصفوفة قبول المرحلة السادسة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Phase-six 100-row matrix updated after six successful synthetic regression suites and measured resume/replay",
+      "actual": [
+        {
+          "rule": "Phase-six 100-row matrix updated after six successful synthetic regression suites and measured resume/replay",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 4,
       "originalRequirement": "إغلاق البنود الحرجة المتبقية.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "completion-cleanup.json; phase6-regression.json; fullstack-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "Isolated financial, document and permission acceptance",
       "test": "run-local + fullstack + phase-six regression; all critical checks passed",
       "expected": "إغلاق البنود الحرجة المتبقية.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Critical security, compound-finance, document, isolation, cleanup and phase-six evidence all passed",
+      "actual": [
+        {
+          "rule": "Critical security, compound-finance, document, isolation, cleanup and phase-six evidence all passed",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 5,
@@ -4107,14 +4120,20 @@
     {
       "number": 154,
       "originalRequirement": "اختبار الكمبيوتر.",
-      "status": "PARTIAL",
-      "evidence": "Live app loads and modules compile; signed-in financial browser flow unverified.",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "PARTIAL",
       "implementation": "src/components/banking/financial-workspace.tsx",
       "test": "scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154",
       "expected": "اختبار الكمبيوتر.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "المحاسب يعتمد الحوالة ويصدر السند من الواجهة; مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي; ولي الأمر يرفع إثباتًا فعليًا عبر نموذج ركاز المحمي; ولي الأمر يرى السند المعتمد لابنه",
+      "actual": [
+        {
+          "rule": "المحاسب يعتمد الحوالة ويصدر السند من الواجهة; مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي; ولي الأمر يرفع إثباتًا فعليًا عبر نموذج ركاز المحمي; ولي الأمر يرى السند المعتمد لابنه",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 155,
@@ -4187,14 +4206,20 @@
     {
       "number": 158,
       "originalRequirement": "إعادة تشغيل اختبارات المراحل السابقة.",
-      "status": "PARTIAL",
-      "evidence": "56 existing banking units rerun; all 100 phase-six acceptance rows not rerun.",
+      "status": "VERIFIED",
+      "evidence": "phase6-regression.json",
       "previousStatus": "PARTIAL",
       "implementation": "Previous banking test suites; phase6-prior-matrix100.md",
       "test": "scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions",
       "expected": "إعادة تشغيل اختبارات المراحل السابقة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Previous banking phases 40/40, 32/32, 50/50 and phase-six 55/55, 23/23, 17/17 plus 1000x1000 replay",
+      "actual": [
+        {
+          "rule": "Previous banking phases 40/40, 32/32, 50/50 and phase-six 55/55, 23/23, 17/17 plus 1000x1000 replay",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 159,

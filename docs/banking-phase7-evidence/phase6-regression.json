@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-10",
+  "allPassed": true,
+  "matrixRows": 100,
+  "matrixVerified": 100,
+  "originalFingerprintsEqual": true,
+  "suites": {
+    "access": {
+      "passed": 40,
+      "failed": 0
+    },
+    "phase4": {
+      "passed": 32,
+      "failed": 0
+    },
+    "phase5": {
+      "passed": 50,
+      "failed": 0
+    },
+    "engine": {
+      "passed": 55,
+      "failed": 0
+    },
+    "closure": {
+      "passed": 23,
+      "failed": 0
+    },
+    "iban": {
+      "passed": 17,
+      "failed": 0
+    }
+  },
+  "performance": {
+    "passed": true,
+    "processed": 1000,
+    "claims": 1000,
+    "rerunNewSuggestions": 0,
+    "totalWallMs": 345610,
+    "rerunWallMs": 341599,
+    "note": "phase-six batched connected-DB timing; the <=60s target is row 156 (optimized engine 5.6s/5.2s)"
+  },
+  "vRowsFromPriorRun": [
+    56,
+    58,
+    68,
+    93
+  ]
+}

@@ -397,9 +397,21 @@ def main():
         raise AssertionError('The real guardian upload did not produce a synthetic match')
     sql(f"SET request.jwt.claim.sub='{finance.ACCOUNTANT}'; SET ROLE authenticated; SELECT bank_match_action('{uploaded_match}','confirm','{json.dumps({'idem_key': str(uuid.uuid4())})}'::jsonb);")
     uploaded_detail = json.loads(sql(f"SET request.jwt.claim.sub='{finance.ACCOUNTANT}'; SET ROLE authenticated; SELECT bank_finance_detail('{uploaded_match}');"))
-    uploaded_students = json.loads(sql(f"SELECT jsonb_agg(jsonb_build_object('student_id',a.student_id,'allocations',jsonb_build_array(jsonb_build_object('obligation_id',a.obligation_id,'amount',a.amount)))) FROM bank_transfer_claim_allocations a WHERE a.claim_id='{proof['claim_id']}' AND a.obligation_id IS NOT NULL AND a.version=(SELECT max(v.version) FROM bank_transfer_claim_allocations v WHERE v.claim_id=a.claim_id) GROUP BY a.student_id;"))
+    # The guardian upload stores per-student amounts; finance allocates each to
+    # one of that student's obligations (created synthetically when none exists).
+    claim_rows = json.loads(sql(f"SELECT coalesce(jsonb_agg(jsonb_build_object('student_id',student_id,'amount',amount)),'[]') FROM bank_transfer_claim_students WHERE claim_id='{proof['claim_id']}';"))
+    if not claim_rows:
+        raise AssertionError('Uploaded claim has no student amounts')
+    uploaded_students = []
+    for row in claim_rows:
+        obligation = sql(f"SELECT id FROM sf_obligations WHERE student_id='{row['student_id']}' AND school_id='{finance.SCHOOL}' ORDER BY amount DESC LIMIT 1;")
+        if not obligation:
+            obligation = str(uuid.uuid4())
+            sql(f"SET request.jwt.claim.sub='{finance.OWNER}'; INSERT INTO sf_obligations(id,student_id,school_id,year_id,term,kind,price_snapshot,original,amount) "
+                f"VALUES('{obligation}','{row['student_id']}','{finance.SCHOOL}','{finance.YEAR}',1,'tuition','{{}}',5000,5000);")
+        uploaded_students.append({'student_id': row['student_id'], 'allocations': [{'obligation_id': obligation, 'amount': row['amount']}]})
     uploaded_approval = json.loads(finance.run(finance.approve(uploaded_match, str(uuid.uuid4()), {'revision': uploaded_detail['revision'], 'students': uploaded_students}), user=finance.ACCOUNTANT))
-    uploaded_receipt = finance.scalar(f"SELECT number FROM sf_receipts WHERE collection_id='{uploaded_approval['collections'][0]}';")['number']
+    uploaded_receipt = finance.scalar(f"SELECT number FROM sf_receipts WHERE collection_id='{uploaded_approval['collections'][0]}'")['number']
     uploaded_status = sql(f"SELECT status FROM bank_transfer_claims WHERE id='{proof['claim_id']}';")
     if uploaded_status != 'approved':
         raise AssertionError('Uploaded claim did not reach approved status')

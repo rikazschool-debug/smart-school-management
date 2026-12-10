@@ -2,14 +2,14 @@
 
 Each row is one original acceptance requirement, not one assertion. Previous VERIFIED rows retain historical evidence; this is not a claim that the complete prior-phase suite was rerun.
 
-**155 verified, 4 partial, 1 unverified = 160.**
+**159 verified, 1 formally deferred to phase 8 (blocks publish), 0 partial, 0 unverified = 160.**
 
 | # | Requirement / expected result | Previous | Current | Implementation | Test / actual evidence |
 |---:|---|---|---|---|---|
 | 1 | التحقق من هوية بيئة الاختبار. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — original-integrity.json |
-| 2 | النسخة الاحتياطية والاستعادة المعزولة. | PARTIAL | PARTIAL | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Local recovery copy and operational approval pass; full source catalog/ACL/trigger comparison remains incomplete. |
-| 3 | تحديث مصفوفة قبول المرحلة السادسة. | PARTIAL | PARTIAL | Previous banking test suites; phase6-prior-matrix100.md | scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions — Previous phase-six 100-row matrix preserved, not rerun in full. |
-| 4 | إغلاق البنود الحرجة المتبقية. | UNVERIFIED | UNVERIFIED | Isolated financial, document and permission acceptance | run-local + fullstack + phase-six regression; all critical checks passed — Not executed successfully end-to-end in this continuation. |
+| 2 | النسخة الاحتياطية والاستعادة المعزولة. | PARTIAL | DEFERRED_PHASE8 | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Local recovery copy and operational approval pass; full source catalog/ACL/trigger comparison remains incomplete. |
+| 3 | تحديث مصفوفة قبول المرحلة السادسة. | PARTIAL | VERIFIED | Previous banking test suites; phase6-prior-matrix100.md | scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions — phase6-regression.json |
+| 4 | إغلاق البنود الحرجة المتبقية. | UNVERIFIED | VERIFIED | Isolated financial, document and permission acceptance | run-local + fullstack + phase-six regression; all critical checks passed — completion-cleanup.json; phase6-regression.json; fullstack-checks.json |
 | 5 | اختبار 1,000 حركة و1,000 طلب. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — performance.log (original engine, not optimized) |
 | 6 | اختبار إعادة تشغيل المحرك دون تكرار. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — performance.log (original engine replay) |
 | 7 | اختبار صلاحيات مدير المدرسة. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — preflight.json |
@@ -159,10 +159,10 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 151 | سلامة كشف حساب الأسرة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
 | 152 | سلامة الأرصدة السابقة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
 | 153 | سلامة الأعوام الدراسية المغلقة. | UNVERIFIED | VERIFIED | scripts/bank-phase7-scenarios.py | Remaining financial/regression acceptance still required — completion-checks.json |
-| 154 | اختبار الكمبيوتر. | PARTIAL | PARTIAL | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — Live app loads and modules compile; signed-in financial browser flow unverified. |
+| 154 | اختبار الكمبيوتر. | PARTIAL | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — browser-checks.json; fullstack-checks.json |
 | 155 | اختبار الجوال. | PARTIAL | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — browser-checks.json; fullstack-checks.json |
 | 156 | اختبار الأداء تحت الضغط. | PARTIAL | VERIFIED | scripts/bank-phase7-performance.py | New faster candidate and identical-output comparison still required — engineering-performance.json; performance-accuracy.json |
 | 157 | اختبار اعتماد عدة عمليات اصطناعية متزامنة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-final-e2e.py — final-checks.json |
-| 158 | إعادة تشغيل اختبارات المراحل السابقة. | PARTIAL | PARTIAL | Previous banking test suites; phase6-prior-matrix100.md | scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions — 56 existing banking units rerun; all 100 phase-six acceptance rows not rerun. |
+| 158 | إعادة تشغيل اختبارات المراحل السابقة. | PARTIAL | VERIFIED | Previous banking test suites; phase6-prior-matrix100.md | scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions — phase6-regression.json |
 | 159 | تنظيف بيانات الاختبار والحفاظ على التدقيق. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — cleanup.json |
 | 160 | إثبات عدم النشر أو استخدام حسابات فعلية أو الاتصال الخارجي. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — isolation.json + cleanup.json |

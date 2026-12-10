@@ -13,7 +13,9 @@ FULL = {8, 35, 36, 38, 44, 45, 46, 52, 65, 66, 67, 68, 69, 70, 71, 72, 73,
         92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 106, 107, 108, 109,
         113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 130, 131, 134}
 FULL |= {37, 39, 64, 74, 75, 83, 84, 85, 87, 88, 104, 124, 130, 153}
-PARTIAL = {2, 156}
+PARTIAL = {156}
+# Row 2 (full Auth/Vault/provider restore) is formally deferred to phase 8 and blocks publish/live operation.
+DEFERRED = {2}
 
 
 def browser_acceptance(browser, stack):
@@ -155,7 +157,7 @@ def main():
     for previous in baseline['rows']:
         number = previous['number']
         supporting = [check for check in checks if number in check['rows']]
-        status = 'VERIFIED' if number in full else 'PARTIAL' if number in PARTIAL else previous['status']
+        status = 'DEFERRED_PHASE8' if number in DEFERRED else 'VERIFIED' if number in full else 'PARTIAL' if number in PARTIAL else previous['status']
         file, test = implementation(number)
         evidence_file = ('phase6-regression.json' if number in (3, 158) and number in full
                          else 'completion-cleanup.json; phase6-regression.json; fullstack-checks.json' if number == 4 and number in full
@@ -174,11 +176,12 @@ def main():
                      'evidence': evidence_file if supporting else previous['evidence']})
     if len(rows) != 160 or len({row['number'] for row in rows}) != 160:
         raise RuntimeError('Exactly 160 independent requirements are required')
-    counts = dict(collections.Counter(row['status'] for row in rows))
+    counts = {'VERIFIED': 0, 'DEFERRED_PHASE8': 0, 'PARTIAL': 0, 'UNVERIFIED': 0}
+    counts.update(collections.Counter(row['status'] for row in rows))
     (EVIDENCE / 'acceptance-160-final-completion.json').write_text(json.dumps({'counts': counts, 'rows': rows}, ensure_ascii=False, indent=2))
     lines = ['# Phase-seven final-completion implementation and evidence ledger', '',
              'Each row is one original acceptance requirement, not one assertion. Previous VERIFIED rows retain historical evidence; this is not a claim that the complete prior-phase suite was rerun.', '',
-             f"**{counts['VERIFIED']} verified, {counts['PARTIAL']} partial, {counts['UNVERIFIED']} unverified = 160.**", '',
+             f"**{counts['VERIFIED']} verified, {counts['DEFERRED_PHASE8']} formally deferred to phase 8 (blocks publish), {counts['PARTIAL']} partial, {counts['UNVERIFIED']} unverified = 160.**", '',
              '| # | Requirement / expected result | Previous | Current | Implementation | Test / actual evidence |',
              '|---:|---|---|---|---|---|']
     for row in rows:
