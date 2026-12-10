@@ -87,7 +87,8 @@ def retire(database):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--inventory', type=Path, default=ROOT / 'docs/banking-phase7-evidence/empty-schema-inventory.json.gz')
-    parser.add_argument('--performance', nargs='*', type=int)
+    parser.add_argument('--performance', nargs='*')
+    parser.add_argument('--performance-only', action='store_true', help='resume: skip suites that already passed')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     stamp = str(time.time_ns())
@@ -122,12 +123,14 @@ def main():
             subprocess.run(['pg_dump', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-Fc', 'p7_synthetic'], check=True, stdout=stream)
         r.execute('CREATE DATABASE p7_recovered;', 'postgres')
         command(['pg_restore', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-d', 'p7_recovered', '--exit-on-error', str(dump)])
-        for file in ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py', 'bank-phase7-credit-return-e2e.py', 'bank-phase7-settlement-e2e.py', 'bank-phase7-audit-e2e.py', 'bank-phase7-final-e2e.py', 'bank-phase7-compound-e2e.py', 'bank-phase7-access-e2e.py'):
+        for file in () if args.performance_only else ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py', 'bank-phase7-credit-return-e2e.py', 'bank-phase7-settlement-e2e.py', 'bank-phase7-audit-e2e.py', 'bank-phase7-final-e2e.py', 'bank-phase7-compound-e2e.py', 'bank-phase7-access-e2e.py'):
             command([sys.executable, 'scripts/' + file], OUT / ('completion-' + file + '.log'))
         print('Reference, affected financial regressions and completion scenarios passed.')
         if args.performance is not None:
-            command([sys.executable, 'scripts/bank-phase7-performance-accuracy.py'], OUT / 'completion-performance-accuracy.log')
-            command([sys.executable, 'scripts/bank-phase7-performance.py', *(str(size) for size in args.performance)], OUT / 'completion-performance.log')
+            if not args.performance_only:
+                command([sys.executable, 'scripts/bank-phase7-performance-accuracy.py'], OUT / 'completion-performance-accuracy.log')
+            command([sys.executable, 'scripts/bank-phase7-performance.py', *args.performance], OUT / 'completion-performance.log')
+            command([sys.executable, 'scripts/bank-phase8-concurrency.py'], OUT / 'completion-concurrency.log')
     finally:
         if (DATA / 'postmaster.pid').exists():
             for name in ('p7_synthetic', 'p7_recovered'):
