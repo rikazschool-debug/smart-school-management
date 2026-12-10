@@ -25,6 +25,7 @@ must(await admin.from("memberships").insert({ user_id: teacher.id, org_id: org, 
 const Y = must(await owner.c.from("academic_years").insert({ school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id;
 const ST = must(await owner.c.from("stages").insert({ school_id: S, name: "الثانوية" }).select("id").single(), "stage")!.id;
 const G = must(await owner.c.from("grades").insert({ school_id: S, stage_id: ST, name: "أول" }).select("id").single(), "grade")!.id;
+must(await owner.c.rpc("school_year_grades_set", { _school: S, _year: Y, _grades: [G] }), "offer grade"); // years list offered grades explicitly
 const T1 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "term")!.id;
 const SEC = must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: Y, term_id: T1, name: "أ", capacity: 30 }).select("id").single(), "section")!.id;
 const P = must(await owner.c.from("students").insert({ school_id: S, full_name: `طالب إشعارات ${run}`, status: "active" }).select("id").single(), "student")!.id;

@@ -13,15 +13,21 @@ export function fp(rows: any[], pk: string[]) {
   return { rows: s.length, sha256: createHash("sha256").update(s.map(canon).join("\n")).digest("hex") };
 }
 const fromBackup = (dir: string, t: string) => gunzipSync(readFileSync(`${dir}/${t}.ndjson.gz`)).toString().split("\n").filter(Boolean).map((l) => JSON.parse(l));
-async function live() {
+async function live(excludeOrgs: string[] = []) {
   const URL = process.env["SUPABASE_URL"]; assertTestUrl(URL);
   const a: any = createClient(URL!, process.env["SUPABASE_SERVICE_ROLE_KEY"]!, { auth: { persistSession: false } });
   const out: any = {};
-  for (const [t, pk] of Object.entries(TABLES)) { const rows: any[] = []; for (let f = 0; ; f += 1000) { let q = a.from(t).select("*"); for (const k of pk) q = q.order(k); const r = await q.range(f, f + 999); if (r.error) throw r.error; rows.push(...r.data); if (r.data.length < 1000) break; } out[t] = fp(rows, pk); }
+  // excludeOrgs: synthetic test orgs whose append-only finance rows must not count as changes to the original rows
+  const xs = new Set<string>(); for (const o of excludeOrgs) { const r = await a.from("schools").select("id").eq("org_id", o); if (r.error) throw r.error; r.data.forEach((x: any) => xs.add(x.id)); }
+  const xcol = new Set<string>();
+  for (const [t, pk] of Object.entries(TABLES)) { let rows: any[] = []; for (let f = 0; ; f += 1000) { let q = a.from(t).select("*"); for (const k of pk) q = q.order(k); const r = await q.range(f, f + 999); if (r.error) throw r.error; rows.push(...r.data); if (r.data.length < 1000) break; }
+    if (xs.size) { if (t === "sf_allocations") rows = rows.filter((x) => !xcol.has(x.collection_id)); else if (t === "sf_credit_moves") rows = rows.filter((x) => !excludeOrgs.includes(x.org_id)); else { const drop = rows.filter((x) => xs.has(x.school_id)); if (t === "sf_collections") drop.forEach((x) => xcol.add(x.id)); rows = rows.filter((x) => !xs.has(x.school_id)); } }
+    out[t] = fp(rows, pk); }
   return out;
 }
 const [mode, dir] = process.argv.slice(2);
 if (mode === "live") console.log(JSON.stringify(await live(), null, 1));
+else if (mode === "live-excluding") console.log(JSON.stringify(await live(dir!.split(",")), null, 1));
 else if (mode === "backup") console.log(JSON.stringify(Object.fromEntries(Object.entries(TABLES).map(([t, pk]) => [t, fp(fromBackup(dir!, t), pk)])), null, 1));
 else if (mode === "selftest") {
   let pass = 0, fail = 0; const ok = (n: string, c: boolean) => { console.log(`${c ? "PASS" : "FAIL"} ${n}`); c ? pass++ : fail++; };
