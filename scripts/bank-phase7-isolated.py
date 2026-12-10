@@ -234,7 +234,7 @@ GRANT EXECUTE ON FUNCTION auth.uid(),auth.role() TO authenticated,service_role;
 -- Match the source catalog ACL for these existing caller-facing entry points.
 GRANT EXECUTE ON FUNCTION public.perm_allows(uuid,text,text),public.sf_collect(uuid,uuid,jsonb),public.sf_transfer_submit(uuid,uuid,jsonb) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.sf_transfer_decide(uuid,boolean,text),public.sf_reverse(uuid,uuid,text) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.sf_get(uuid,uuid),public.sf_family(text),public.sf_student_receipts(uuid),public.sf_dashboard(uuid,uuid),public.sf_report(uuid,uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.sf_get(uuid,uuid),public.sf_family(text),public.sf_student_receipts(uuid),public.sf_dashboard(uuid,uuid),public.sf_report(uuid,uuid),public.sf_previous_detail(uuid,uuid,uuid),public.sf_family_previous(text,uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.bank_txn_classify(uuid,text,text) TO authenticated;
 """)
     evidence = {'scope': 'empty public typed schema and repository finance/banking logic slice',
