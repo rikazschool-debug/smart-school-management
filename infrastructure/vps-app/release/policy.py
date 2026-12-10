@@ -216,6 +216,8 @@ def make_manifest(root,sha):
     frozen={m['version']for m in base['common_migrations']};last=max(frozen)
     operational=operational_cloud_overlays(root,files,frozen)
     data_operations=reviewed_cloud_data_operations(root,files,frozen)
+    from banking_paths import configure as banking_paths
+    banking, lineage=banking_paths(root,files,frozen)
     additions=[m for m in files if m['version']not in frozen]
     order_path=root/'infrastructure/vps-app/migration-prerequisites.json'
     prerequisites=[]
@@ -235,7 +237,11 @@ def make_manifest(root,sha):
             raise ReleaseError('backdated_or_reserved_migration')
         analysis=sql_analysis(read_sql(root/item['path']))
         item['analysis']={k:v for k,v in analysis.items()if k!='execution_sql'}
-        if analysis['blocked']:raise ReleaseError('forbidden_migration:'+','.join(analysis['blocked']))
+        if analysis['blocked']:
+            # Exact, cloud-only historical administration is never an app migration.
+            # Its isolated replay is SELECT 1; the standalone admin operator owns role setup.
+            if item.get('banking_path_kind')!='legacy_cloud_worker_administration':
+                raise ReleaseError('forbidden_migration:'+','.join(analysis['blocked']))
     protected={}
     for relative in base['protected_runtime_files']:
         path=root/relative
@@ -249,6 +255,7 @@ def make_manifest(root,sha):
               'migration_prerequisites':prerequisites,
               'operational_cloud_migrations':operational,
               'cloud_data_operations':data_operations,
+              'banking_migration_paths':banking,'migration_lineage':lineage,
               'preserved_vps_runtime':preserved_vps_runtime(root),
               'risks':{m['version']:m['analysis']['risks']for m in additions if m['analysis']['risks']},
               'protected_runtime_files':protected,'database_rollback':'forward_only',
@@ -281,7 +288,8 @@ def validate_history(manifest,base,history,target):
         if version in optional and row.get('source_md5')!=optional[version]['source_md5']:
             raise ReleaseError('optional_bootstrap_source_mismatch')
         if version not in baseline and version not in extras:
-            if row.get('source_md5')!=common[version]['source_md5']:
+            lineage_ok=any(x['version']==version and x['target']==target and x['source_sha256']==common[version]['sha256']and x['historical_source_md5']==row.get('source_md5')for x in manifest.get('migration_lineage',[]))
+            if row.get('source_md5')!=common[version]['source_md5']and not lineage_ok:
                 raise ReleaseError('applied_migration_source_mismatch')
     pending=[m for m in target_migrations(manifest,target)if m['version']not in actual]
     # Shared and VPS-only ledgers advance independently. Neither stream may hide a hole,
@@ -343,6 +351,10 @@ def registry_prerequisite_codes(root,manifest,versions):
         if set(value)=={'A_ArrayExpr'}:return all(constant(x)for x in value['A_ArrayExpr'].get('elements',[]))
         return False
     for version in versions:
+        if version=='20261210200219':
+            # Schema foundation is a separate, reviewed dependency, never an event seed.
+            if not any(r['migration']==version and r['after']=='20261210115423'and r['before']=='20261210142347'for r in manifest.get('migration_prerequisites',[])):raise ReleaseError('bank_sync_foundation_order_changed')
+            continue
         if version not in declared or version not in items:raise ReleaseError('cloud_history_not_represented_in_git')
         stmts=json.loads(parser.parse_sql_json(read_sql(root/items[version]['path'])))['stmts']
         if len(stmts)!=1 or set(stmts[0]['stmt'])!={'InsertStmt'}:raise ReleaseError('cloud_missing_migration_is_not_registry_seed')

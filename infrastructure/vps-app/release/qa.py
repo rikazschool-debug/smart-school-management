@@ -137,6 +137,9 @@ def replay(root,manifest,target='vps',output=None,applied_versions=None,integrat
                     if target!='cloud'or not db.container.startswith('rk-release-qa-'):raise ReleaseError('operational_overlay_requires_isolated_cloud')
                     execution={**item,'path':item['qa_replay_path']}
                     if digest(read_sql(root/execution['path']))!=item['qa_replay_sha256']:raise ReleaseError('operational_overlay_changed')
+                    if item.get('banking_path_kind')=='legacy_cloud_worker_administration'and item['version']=='20261210142533':
+                        from bank_admin import isolated_worker_role
+                        isolated_worker_role(db,root)
                 db.apply(execution,root,versions)
             versions.append(item['version']);versions.sort()
             if baseline_versions.issubset(versions):

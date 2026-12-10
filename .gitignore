@@ -18,6 +18,7 @@ dist-ssr
 __pycache__/
 *.pyc
 /release-artifacts/
+/supabase/.temp/
 
 # VPS credentials belong outside the checkout. Only blank examples are tracked.
 /infrastructure/vps-app/*.env
