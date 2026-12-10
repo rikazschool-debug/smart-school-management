@@ -1,4 +1,6 @@
 # Banking gateway rules
+- Local 8.9 proofless finance retains claim entitlement checks and adds a separate accountant-selected student set to revision/approval; late proof only associates existing collections and family summaries filter them. Why: no guardian claim is invented and no second collection or receipt may arise.
+- Bank reports remount by scope and fence asynchronous previews; exports exclude internal notes. Why: a failed or stale read must not retain another school's exportable data.
 - bank_*, banks, verified_payer_accounts are RPC-only: no browser table grants. Why: bank data and approval states must not be readable or writable from the UI.
 - A bank transaction is never a payment; payments come only from the existing sf_collect flow after accountant approval. Why: one finance ledger, Wafeq stays the accounting authority.
 - bank_collection_links is the single authority for one payment ↔ one bank transaction. Why: prevents double collection across allocation and manual-match paths.

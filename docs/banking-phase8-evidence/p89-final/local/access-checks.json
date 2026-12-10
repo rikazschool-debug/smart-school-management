@@ -1,0 +1,257 @@
+[
+  {
+    "number": 9,
+    "rule": "guest cannot read public.bank_financial_operations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot read public.bank_financial_operations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot delete public.bank_financial_operations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot read public.bank_financial_operations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot delete public.bank_financial_operations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot read public.bank_financial_operations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot delete public.bank_financial_operations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "guest cannot read public.sf_collection_returns",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot read public.sf_collection_returns",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot delete public.sf_collection_returns",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot read public.sf_collection_returns",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot delete public.sf_collection_returns",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot read public.sf_collection_returns",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot delete public.sf_collection_returns",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "guest cannot read public.sf_collection_return_lines",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot read public.sf_collection_return_lines",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot delete public.sf_collection_return_lines",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot read public.sf_collection_return_lines",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot delete public.sf_collection_return_lines",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot read public.sf_collection_return_lines",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot delete public.sf_collection_return_lines",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "guest cannot read public.sf_credit_compensations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot read public.sf_credit_compensations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot delete public.sf_credit_compensations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot read public.sf_credit_compensations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot delete public.sf_credit_compensations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot read public.sf_credit_compensations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot delete public.sf_credit_compensations",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "guest cannot read public.bank_return_evidence",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot read public.bank_return_evidence",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot delete public.bank_return_evidence",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot read public.bank_return_evidence",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot delete public.bank_return_evidence",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot read public.bank_return_evidence",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot delete public.bank_return_evidence",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "guest cannot read private.bank_mock_statement_coverage",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot read private.bank_mock_statement_coverage",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 cannot delete private.bank_mock_statement_coverage",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot read private.bank_mock_statement_coverage",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 cannot delete private.bank_mock_statement_coverage",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot read private.bank_mock_statement_coverage",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 cannot delete private.bank_mock_statement_coverage",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "guest cannot call finance queue",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 refused finance queue of school 1 by permission",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "6 refused operation list of group 1 by permission",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 refused finance queue of school 1 by permission",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "8 refused operation list of group 1 by permission",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 refused finance queue of school 1 by permission",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "5 refused operation list of group 1 by permission",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "owner still reads the finance queue",
+    "passed": true
+  },
+  {
+    "number": 9,
+    "rule": "no operation rows changed by refused attempts",
+    "passed": true
+  }
+]

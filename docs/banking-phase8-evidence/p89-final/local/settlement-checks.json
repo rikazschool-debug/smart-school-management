@@ -1,0 +1,245 @@
+[
+  {
+    "rows": [
+      113
+    ],
+    "rule": "Approved manual bank collection without a movement is detected",
+    "expected": [
+      1,
+      "manual_unlinked",
+      100
+    ],
+    "actual": [
+      1,
+      "manual_unlinked",
+      100.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      114
+    ],
+    "rule": "Forty posted against a 100-SAR movement is an amount difference",
+    "expected": [
+      "difference",
+      100,
+      40,
+      60
+    ],
+    "actual": [
+      "difference",
+      100.0,
+      40.0,
+      60.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      44
+    ],
+    "rule": "Unallocated 60 SAR remains explicit rather than becoming student collection",
+    "expected": [
+      60,
+      40
+    ],
+    "actual": [
+      60.0,
+      40.0
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      117
+    ],
+    "rule": "Explicitly reviewed outgoing fee is classified as a bank fee",
+    "expected": "bank_fee",
+    "actual": "bank_fee",
+    "passed": true
+  },
+  {
+    "rows": [
+      118
+    ],
+    "rule": "Reviewed non-student transfer is separately classified",
+    "expected": "not_student",
+    "actual": "not_student",
+    "passed": true
+  },
+  {
+    "rows": [
+      115
+    ],
+    "rule": "Duplicate-suspect transaction stays visible and unresolved",
+    "expected": [
+      "possible_duplicate",
+      true
+    ],
+    "actual": [
+      "possible_duplicate",
+      true
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      107,
+      115,
+      117,
+      118
+    ],
+    "rule": "Only the unresolved duplicate blocks approval among classified lines",
+    "expected": 1,
+    "actual": 1,
+    "passed": true
+  },
+  {
+    "rows": [
+      117,
+      118
+    ],
+    "rule": "Settlement totals expose fee and non-student classifications",
+    "expected": [
+      7,
+      25,
+      1
+    ],
+    "actual": [
+      7.0,
+      25.0,
+      1
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      116
+    ],
+    "rule": "A 40-SAR return remains an unprocessed reversal until financial treatment",
+    "expected": [
+      "reversal_pending",
+      1,
+      1
+    ],
+    "actual": [
+      "reversal_pending",
+      1,
+      1
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      124
+    ],
+    "rule": "Late movement invalidates the prior manifest without changing approved history",
+    "expected": [
+      false,
+      "late_or_missing_movements"
+    ],
+    "actual": [
+      false,
+      "late_or_missing_movements"
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      107,
+      118,
+      124
+    ],
+    "rule": "New exact-period MOCK version and explicit classification resolve the late difference",
+    "expected": [
+      true,
+      0,
+      true
+    ],
+    "actual": [
+      true,
+      0,
+      true
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      124
+    ],
+    "rule": "Late-movement cycle reaches a newly approved version",
+    "expected": [
+      "approved",
+      5,
+      true
+    ],
+    "actual": [
+      "approved",
+      5,
+      true
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      122,
+      124
+    ],
+    "rule": "Original approved snapshot remains byte-identical after reapproval",
+    "expected": "{\"to\": \"2026-12-20\", \"from\": \"2026-12-20\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-472879ed-9ef3-4f92-86b4-e25478fe6154\", \"collected\": 100.00, \"direction\": \"in\", \"reversal_of\": null, \"match_status\": \"approved\", \"special_note\": null, \"collection_id\": null, \"transaction_id\": \"472879ed-9ef3-4f92-86b4-e25478fe6154\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-10T15:05:52.32559+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 100.0000000000000000, \"opening_balance\": 0.00000000000000000000, \"student_collected\": 100.00}], \"bank_fees\": 0, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"LATE-TEST-V1\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"4d957cb4-f5a2-4cd7-ab10-224fd98e3cb9\", \"status\": \"open\", \"version\": 1, \"period_end\": \"2026-12-20\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-10T15:05:52.314764+00:00\", \"unallocated\": 0.00, \"statement_id\": \"a5000c03-bd2d-4e7e-a08f-a3aea097907c\", \"source_sha256\": \"5131ce5d10ba1a0d46acdb9ee40bb4022cc9e836add82d2fdb8af553ee50fbc2\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 100.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 0.00000000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"not_student_total\": 0, \"reversals_pending\": 0, \"student_collected\": 100.00, \"possible_duplicates\": 0}",
+    "actual": "{\"to\": \"2026-12-20\", \"from\": \"2026-12-20\", \"lines\": [{\"kind\": \"posted\", \"amount\": 100.00, \"bank_ref\": \"R-472879ed-9ef3-4f92-86b4-e25478fe6154\", \"collected\": 100.00, \"direction\": \"in\", \"reversal_of\": null, \"match_status\": \"approved\", \"special_note\": null, \"collection_id\": null, \"transaction_id\": \"472879ed-9ef3-4f92-86b4-e25478fe6154\"}], \"bank_in\": 100.00, \"bank_out\": 0, \"currency\": \"SAR\", \"versions\": [{\"at\": \"2026-12-10T15:05:52.32559+00:00\", \"action\": \"snapshot\", \"reason\": null, \"bank_in\": 100.00, \"version\": 1, \"difference\": 0, \"closing_balance\": 100.0000000000000000, \"opening_balance\": 0.00000000000000000000, \"student_collected\": 100.00}], \"bank_fees\": 0, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"source_id\": \"LATE-TEST-V1\", \"account_id\": \"78000000-0000-0000-0000-000000000001\", \"can_reopen\": false, \"difference\": 0, \"settlement\": {\"id\": \"4d957cb4-f5a2-4cd7-ab10-224fd98e3cb9\", \"status\": \"open\", \"version\": 1, \"period_end\": \"2026-12-20\"}, \"unresolved\": 0, \"can_approve\": true, \"received_at\": \"2026-12-10T15:05:52.314764+00:00\", \"unallocated\": 0.00, \"statement_id\": \"a5000c03-bd2d-4e7e-a08f-a3aea097907c\", \"source_sha256\": \"5131ce5d10ba1a0d46acdb9ee40bb4022cc9e836add82d2fdb8af553ee50fbc2\", \"balance_source\": \"isolated_mock_fixture\", \"closing_balance\": 100.0000000000000000, \"coverage_status\": \"complete\", \"opening_balance\": 0.00000000000000000000, \"unlinked_manual\": 0, \"coverage_verified\": true, \"not_student_total\": 0, \"reversals_pending\": 0, \"student_collected\": 100.00, \"possible_duplicates\": 0}",
+    "passed": true
+  },
+  {
+    "rows": [
+      104,
+      119,
+      124
+    ],
+    "rule": "Reapproval creates no additional collection, receipt or link",
+    "expected": {
+      "links": 20,
+      "groups": 15,
+      "receipts": 26,
+      "allocations": 26,
+      "collections": 26,
+      "notifications": 47
+    },
+    "actual": {
+      "links": 20,
+      "groups": 15,
+      "receipts": 26,
+      "allocations": 26,
+      "collections": 26,
+      "notifications": 47
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      124
+    ],
+    "rule": "Two independent approved versions are preserved",
+    "expected": 2,
+    "actual": 2,
+    "passed": true
+  },
+  {
+    "rows": [
+      107
+    ],
+    "rule": "Monthly and custom-period preview use the same actual settlement engine",
+    "expected": [
+      "2026-12-01",
+      "2026-12-31",
+      true
+    ],
+    "actual": [
+      "2026-12-01",
+      "2026-12-31",
+      true
+    ],
+    "passed": true
+  }
+]

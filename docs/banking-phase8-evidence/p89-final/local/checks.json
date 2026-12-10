@@ -1,0 +1,47 @@
+[
+  {
+    "number": 2,
+    "rule": "Restore executable functions, constraints, triggers, policies, test identities and independent test keys",
+    "passed": true
+  },
+  {
+    "number": 148,
+    "rule": "No original financial rows imported",
+    "passed": true
+  },
+  {
+    "number": 143,
+    "rule": "Network namespace blocks outbound traffic, including external notifications",
+    "passed": true
+  },
+  {
+    "id": "A069",
+    "rule": "Accountant posts through existing finance engine",
+    "passed": true
+  },
+  {
+    "id": "A070",
+    "rule": "One immutable receipt per student collection, one main group",
+    "passed": true
+  },
+  {
+    "id": "A071",
+    "rule": "Exact replay has no new finance rows",
+    "passed": true
+  },
+  {
+    "id": "bank-phase7-credit-return-e2e.py",
+    "passed": true,
+    "assertions": 37
+  },
+  {
+    "id": "bank-phase7-settlement-e2e.py",
+    "passed": true,
+    "assertions": 16
+  },
+  {
+    "id": "bank-phase7-access-e2e.py",
+    "passed": true,
+    "assertions": 51
+  }
+]

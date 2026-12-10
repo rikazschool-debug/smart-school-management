@@ -1,0 +1,29 @@
+{
+  "retired": [
+    {
+      "database": "p7_synthetic",
+      "auditBefore": "22:1f74bd12c4ecc6bd32615bd9f6a15fd305946ab31a8ec549f46b6f8077fa6f58",
+      "auditAfter": "22:1f74bd12c4ecc6bd32615bd9f6a15fd305946ab31a8ec549f46b6f8077fa6f58",
+      "same": true,
+      "ready": false,
+      "partialRestore": false
+    },
+    {
+      "database": "p7_synthetic",
+      "auditBefore": "22:9ca487c7e5ddce32b8595d5eafe89e67ce0feea2002f704d187b3992b569a836",
+      "auditAfter": "22:9ca487c7e5ddce32b8595d5eafe89e67ce0feea2002f704d187b3992b569a836",
+      "same": true,
+      "ready": false,
+      "partialRestore": false
+    },
+    {
+      "database": "p7_recovered",
+      "auditBefore": "22:9ca487c7e5ddce32b8595d5eafe89e67ce0feea2002f704d187b3992b569a836",
+      "auditAfter": "22:9ca487c7e5ddce32b8595d5eafe89e67ce0feea2002f704d187b3992b569a836",
+      "same": true,
+      "ready": false,
+      "partialRestore": false
+    }
+  ],
+  "serverStopped": true
+}

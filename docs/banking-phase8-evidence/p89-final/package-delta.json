@@ -1,0 +1,49 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "environment": "isolated local compiled Bun processes",
+  "results": [
+    {
+      "id": "PACKAGE_GATEWAY",
+      "rule": "Updated actual gateway starts on a Unix socket",
+      "passed": true
+    },
+    {
+      "id": "PACKAGE_HEALTH",
+      "rule": "Updated gateway reads ready health",
+      "passed": true
+    },
+    {
+      "id": "A083_INPUT",
+      "rule": "Chunked over-limit body is refused by updated compiled gateway",
+      "passed": true
+    },
+    {
+      "id": "A083_GATEWAY_RSS",
+      "rule": "Local gateway RSS remains below its systemd 256MiB cap",
+      "passed": true,
+      "beforeBytes": 38043648,
+      "afterBytes": 41410560,
+      "capBytes": 268435456,
+      "realVps": false
+    },
+    {
+      "id": "A083_WORKER_RSS",
+      "rule": "Actual paused daemon heartbeat and RSS below 256MiB",
+      "passed": true,
+      "rssBytes": 36929536,
+      "capBytes": 268435456,
+      "realVps": false
+    },
+    {
+      "id": "A089",
+      "rule": "Rollback accepts exact current limited-identity bundle and preserves finance",
+      "passed": true
+    },
+    {
+      "id": "A088",
+      "rule": "Rolled-back approved bundle restarts paused, not active",
+      "passed": true
+    }
+  ]
+}

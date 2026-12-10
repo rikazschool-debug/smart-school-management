@@ -1,0 +1,11 @@
+{
+  "originalRowsImported": 0,
+  "logicRestoreIdentical": true,
+  "namespaceSeparated": true,
+  "outboundBlocked": true,
+  "serverTcpListening": false,
+  "restoreDumpSha256": "10cb7df866e5bcef01dc8ad3450d096948a81d3ac0774bbcc3330ed46daadb00",
+  "testIdentities": 9,
+  "providerRecoveryVerified": false,
+  "markerInitiallyClosed": true
+}

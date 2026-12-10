@@ -1,0 +1,220 @@
+{
+  "counts": {
+    "ناجح": 94,
+    "جزئي": 2,
+    "محجوب": 4
+  },
+  "historicalEvidencePreserved": true,
+  "files": [
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/acceptance-A001-A100.json",
+      "sha256": "c0d6ee460bdfba058b35e118dea18998bcb8d0ed8326ebf9787c1364f696461e",
+      "bytes": 64167
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/acceptance-A001-A100.md",
+      "sha256": "01b97688b301d0b76935416717698943c93c63a059489c1e49cbbc5b20172f1f",
+      "bytes": 41893
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/affected-unit.log",
+      "sha256": "eb57dfa693c4a1e413d1d3c02ce876a1198869e8febde9a5143e0935a613c0c5",
+      "bytes": 682
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/app-build.log",
+      "sha256": "e0acc31a30bcb17e6bbc57609d5ca8710342edb5a88331014baffaccec3dd9c4",
+      "bytes": 54
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/comparison.json",
+      "sha256": "8eec19805f994bee6b4fd2a917ade6e9b8879ced00984c9709efdd055acac399",
+      "bytes": 2162
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/delta/checks.json",
+      "sha256": "d930e71a44446c8e3620c6bbb6d825903f53127a19f2c45cb018dcd19a33a940",
+      "bytes": 2874
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/delta/cleanup.json",
+      "sha256": "ee81938194b975459820cbf0bc9bfdae6d109098e1d0cc73bb7ee4080549c596",
+      "bytes": 952
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/delta/migrations.json",
+      "sha256": "c5dc1ac3ff1b540918f7fd46d87c894bc9f645e4ead701cf84a7ed1fb90c019a",
+      "bytes": 327
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/delta/restore.json",
+      "sha256": "0316f0234b669bfe80ea95d0c107698e17771e9cdd776fe55eb3bec03498a2ed",
+      "bytes": 163
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/0-initial.png",
+      "sha256": "4fc263e7f85f67f6f11eead49f33e3110d94df510fc20e6f7d2e6a719028b308",
+      "bytes": 35665
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/1-selected.png",
+      "sha256": "bc3b73814e95d4dd491b9a19240aac8b5fd8a9a64f3c697d11ffeaf97f500c87",
+      "bytes": 48195
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/2-approved.png",
+      "sha256": "394281a178e52e59868ba079e31a4c0b8425022909925f007037a67d559d18ab",
+      "bytes": 35678
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/3-late-proof.png",
+      "sha256": "7565a0e3e9453606de26d903a54444a6f7c185b2f2f3f34d2f0ae61757bc0d00",
+      "bytes": 184833
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/4-print.png",
+      "sha256": "f320b22f17e629065eeeaf4299b53a5f05d93b4be5afd8edde80e9900147accc",
+      "bytes": 32653
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/5-family.png",
+      "sha256": "a5075c55a0b7a9a616b2a766f2e6adbe010db76ffc455f75b9d334ac2f824d68",
+      "bytes": 27219
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/6-mobile.png",
+      "sha256": "9dd247732418ac483185bac616a821470fb2b1f1640a428cea8b098056649b3b",
+      "bytes": 18375
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/family-summary.pdf",
+      "sha256": "272b73eb545cf3483a291926152f3aedca5dffd6ad1ed32e1f3d1db0d88f050b",
+      "bytes": 59534
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/settlement.pdf",
+      "sha256": "45422dcb8e93d41121245782f7744cffb0856bb5e866bee26af716f337c0b525",
+      "bytes": 83487
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-artifacts/settlement.xlsx",
+      "sha256": "a9878123b3898f539fea4dac7f1934c51f5927e59ff9b6eb5af6cd59ba1baa47",
+      "bytes": 17339
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-browser-cleanup.json",
+      "sha256": "83364ee4c2ca48008406f0bf4a089d89cdeff897695cef6e5be65326d1be61e8",
+      "bytes": 650
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-browser.json",
+      "sha256": "e14066b6c7b8280292914e469bedade66af3089550cb44d513fbeb497df0447d",
+      "bytes": 1533
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/finance-browser.log",
+      "sha256": "bdbf3982eac5a698afed132056e02fb772520b75f7e5c09635dba165d0d7e57a",
+      "bytes": 1451
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/fp-after.json",
+      "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13",
+      "bytes": 591
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/fp-before.json",
+      "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13",
+      "bytes": 591
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/fp-cleanup.json",
+      "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13",
+      "bytes": 591
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/access-checks.json",
+      "sha256": "0ef5e5b1322fa4d0cb114565e18e35b10c78e977684210e6ff3317e85a049e25",
+      "bytes": 5468
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/bank-phase7-access-e2e.py.log",
+      "sha256": "9e5032b4d453d5871e6e80321a0e0136f2073b5b20bd279a00917a5abf5f0a76",
+      "bytes": 2763
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/bank-phase7-credit-return-e2e.py.log",
+      "sha256": "0665a3c32ca89de0994d83cdee9c98b64680017c80411d25b654c7d54e41a632",
+      "bytes": 3224
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/bank-phase7-settlement-e2e.py.log",
+      "sha256": "fd8b5692bad7870931bcc56ba8e737b2284a19eca9c83a38eee796e804eb3421",
+      "bytes": 1268
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/checks.json",
+      "sha256": "b96270d8b3eb7db88244fd5dd693a2733e4470af9b5618986918b0c02b3d4cb5",
+      "bytes": 1011
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/cleanup.json",
+      "sha256": "f9d7471af893a7012e12722637a71ca0ee306e331356dcf65c90bc62a3323166",
+      "bytes": 679
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/credit-return-checks.json",
+      "sha256": "f45bd7a7698dbb2c6292bdc7512c6dedd847ee5a2fd14215fe317614383f4e54",
+      "bytes": 20657
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/migrations.json",
+      "sha256": "5c5e57e131fecc6b8de1039835254b3909c4d72d5774cff97e43c7e7b311fd9c",
+      "bytes": 800
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/preflight.log",
+      "sha256": "ef067e22e47368965e9c6fde7dae86c6f3afac96c982a596a6217943992214d6",
+      "bytes": 21
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/previous-full-return.json",
+      "sha256": "6d83c9326fb113c7926d9de5dabc3c0198517292827596be4b6fdd7dd1677ec5",
+      "bytes": 12073
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/recovery.json",
+      "sha256": "8109c93ab3771f7c70af0e84c2b58a0fe229312a90bf695ea96897a9fe1f2b7c",
+      "bytes": 336
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/local/settlement-checks.json",
+      "sha256": "80b918dac4c24c0fc7cf91718c1fe8aecfb36f01c009cff2ddf4c05f2d3d82a3",
+      "bytes": 7492
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/package-build.log",
+      "sha256": "6663beb4e920c6a3395b97ca4dc7faa452351056e2653ee7679384f4cdf008a0",
+      "bytes": 108
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/package-delta.json",
+      "sha256": "bc5dbcfc9bd9e09753b19bf7f9ab2421ad5bc5130c33519fbe75e9f6fa812d5d",
+      "bytes": 1237
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/package-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-final/prior-readiness-report.md",
+      "sha256": "a2ba79c755bd893a724ea70d98689a798d845826099a697a2c1a65a3d0c85e50",
+      "bytes": 72947
+    }
+  ],
+  "visualInspection": {
+    "financeScreenshots": 6,
+    "pdfPages": 2,
+    "verified": true
+  }
+}

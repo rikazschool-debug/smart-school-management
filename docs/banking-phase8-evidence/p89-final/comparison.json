@@ -1,0 +1,82 @@
+{
+  "id": "A079",
+  "passed": true,
+  "testRerun": false,
+  "comparable1000Matching": {
+    "oldSeconds": 80.86319354599982,
+    "newSeconds": 5.560042500999771,
+    "sameOutput": true,
+    "canonicalSha256": "dac1c3c5e94c121594416ec91bd297e65638db8854690745ba27aeb6d0677b5c",
+    "replayNew": 0
+  },
+  "phase89Ingestion": [
+    {
+      "size": 1000,
+      "replay": false,
+      "new": 1000,
+      "duplicate": 0,
+      "pages": 2,
+      "seconds": 4.495997615
+    },
+    {
+      "size": 1000,
+      "replay": true,
+      "new": 0,
+      "duplicate": 1000,
+      "pages": 2,
+      "seconds": 0.5833646349999999
+    },
+    {
+      "size": 5000,
+      "replay": false,
+      "new": 5000,
+      "duplicate": 0,
+      "pages": 10,
+      "seconds": 22.416349991
+    },
+    {
+      "size": 5000,
+      "replay": true,
+      "new": 0,
+      "duplicate": 5000,
+      "pages": 10,
+      "seconds": 2.326591139
+    },
+    {
+      "size": 10000,
+      "replay": false,
+      "new": 10000,
+      "duplicate": 0,
+      "pages": 20,
+      "seconds": 48.393518693000004
+    },
+    {
+      "size": 10000,
+      "replay": true,
+      "new": 0,
+      "duplicate": 10000,
+      "pages": 20,
+      "seconds": 4.958431724999988
+    }
+  ],
+  "crossWorkloadComparison": false,
+  "limits": "Matching 1k×1k and page ingestion are different workloads. No cross-workload speedup is claimed. Old 5k run timed out; 10k matching is new-only, not an old/new comparison.",
+  "evidence": [
+    {
+      "path": "docs/banking-phase7-evidence/engineering-performance.json",
+      "sha256": "4789cd91ad06f2c761993ba92f39f78622c2f4a71017d58be6eac6ff84afaf1c"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/performance-paged.json",
+      "sha256": "18da52ae59ad34c44f92d3e9c37ef183a6ea3c98c2b516be4aeebdd3232a5f1d"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/engineering-performance-p8-5000.json",
+      "sha256": "282bd0ec2a6be4f3d3f3b00ba3045fd4f6d53f8cd5907e31e432262f47ab1fc0"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/engineering-performance-p8-10000.json",
+      "sha256": "eead567842123d8fc3144d70a1604067c5916683eb9b4d2000fd7aa359126467"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download, Printer, RefreshCw, ShieldCheck, ScrollText } from "lucide-react";
 import { toast } from "sonner";
@@ -13,8 +13,10 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Field, TableCard, Toolbar, TH, TD } from "@/components/procurement/ui";
 import { ReceiptButtons } from "@/components/student-finance/finance-tools";
 import { safeSpreadsheetCell } from "@/lib/banking/claims-model";
-import { printReport, exportPagePdf } from "@/lib/export";
+import { printReport, exportPagePdf, exportXlsx } from "@/lib/export";
 import { brandHeaderHtml, getExportBrand } from "@/lib/export-brand";
+import { ReportRequestFence, settlementExportRows } from "@/lib/banking/report-scope";
+import { TransactionPreparation, LateProofAttachment } from "./proofless-controls";
 
 type J = Row;
 export async function financialRpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
@@ -35,26 +37,27 @@ const settlementKinds: Record<string, string> = { posted: "مطابق ومحصل
 const errorMessage = (error: unknown) => (error as Error).message.includes("changed") ? "تغيرت البيانات؛ أعد تحميل المستحقات" : (error as Error).message.includes("permission") ? "لا تملك الصلاحية الحالية لهذا الإجراء" : (error as Error).message;
 
 async function spreadsheet(name: string, headers: string[], rows: unknown[][]) {
-  const xlsx = await import("xlsx");
-  const book = xlsx.utils.book_new();
-  xlsx.utils.book_append_sheet(book, xlsx.utils.aoa_to_sheet([headers, ...rows.map(row => row.map(safeSpreadsheetCell))]), "السجل");
-  xlsx.writeFile(book, name + ".xlsx");
+  exportXlsx({ title: name, school: getExportBrand().name, filters: [], note: "الصفحة الحالية" }, headers, rows.map(row => row.map(safeSpreadsheetCell)));
 }
 
 export function FinancialApproval({ schoolId }: { schoolId: string }) {
+  return <FinancialApprovalScope key={schoolId} schoolId={schoolId} />;
+}
+function FinancialApprovalScope({ schoolId }: { schoolId: string }) {
   const qc = useQueryClient(); const [q, setQ] = useState(""); const [page, setPage] = useState(0); const [selected, setSelected] = useState<string | null>(null);
   const query = useQuery({ queryKey: ["bank-financial", schoolId, "queue", q, page], queryFn: () => financialRpc<{ total: number; rows: J[] }>("bank_finance_queue", { _school: schoolId, _f: { q, offset: page * 25, limit: 25 } }) });
   const refresh = () => { void qc.invalidateQueries({ queryKey: ["bank-financial", schoolId] }); void qc.invalidateQueries({ queryKey: ["sf"] }); void qc.invalidateQueries({ queryKey: ["bank-match", schoolId] }); };
   return <div className="space-y-4" dir="rtl"><Toolbar actions={<Button variant="outline" onClick={refresh}><RefreshCw className="size-4" />تحديث</Button>}><Field label="بحث"><Input aria-label="بحث في الاعتماد المالي" value={q} onChange={e => { setQ(e.target.value); setPage(0); }} placeholder="المرجع البنكي" /></Field></Toolbar>
     {query.isPending ? <LoadingState /> : query.error ? <ErrorState message={errorMessage(query.error)} onRetry={() => query.refetch()} /> : !query.data.rows.length ? <EmptyState title="لا توجد مطابقات جاهزة للاعتماد المالي" /> : <><TableCard><div className="overflow-x-auto"><table className="w-full min-w-[650px] text-sm"><thead><tr>{["المرجع", "طلب الإثبات", "مبلغ الحركة", "المبلغ المطابق", "الحالة", ""].map(h => <th key={h} className={TH}>{h}</th>)}</tr></thead><tbody>{query.data.rows.map(row => <tr key={row["id"]}><td className={TD}>{row["bank_ref"]}</td><td className={TD}>{row["claim_no"] ?? "سداد سابق"}</td><td className={TD}>{money(row["amount"])}</td><td className={TD}>{money(row["matched_amount"])}</td><td className={TD}><Badge variant="outline">{states[row["financial_decision"]] ?? row["financial_decision"]}</Badge></td><td className={TD}><Button size="sm" variant="outline" onClick={() => setSelected(row["id"])}>مراجعة واعتماد</Button></td></tr>)}</tbody></table></div></TableCard><div className="flex justify-between gap-2"><span>{query.data.total} نتيجة</span><div className="flex gap-2"><Button variant="outline" disabled={page === 0} onClick={() => setPage(p => p - 1)}>السابق</Button><Button variant="outline" disabled={(page + 1) * 25 >= query.data.total} onClick={() => setPage(p => p + 1)}>التالي</Button></div></div></>}
-    {selected && <ApprovalDetail id={selected} onClose={() => setSelected(null)} onDone={refresh} />}
+    <TransactionPreparation schoolId={schoolId} onPrepared={id => { setSelected(id); refresh(); }} />
+    {selected && <ApprovalDetail key={selected} schoolId={schoolId} id={selected} onClose={() => setSelected(null)} onDone={refresh} />}
   </div>;
 }
 
-function ApprovalDetail({ id, onClose, onDone }: { id: string; onClose: () => void; onDone: () => void }) {
-  const detail = useQuery({ queryKey: ["bank-financial", "detail", id], queryFn: () => financialRpc<J>("bank_finance_detail", { _match: id }) });
+function ApprovalDetail({ id, schoolId, onClose, onDone }: { id: string; schoolId: string; onClose: () => void; onDone: () => void }) {
+  const detail = useQuery({ queryKey: ["bank-financial", schoolId, "detail", id], queryFn: () => financialRpc<J>("bank_finance_detail", { _match: id }) });
   const [amounts, setAmounts] = useState<Record<string, string>>({}); const [key] = useState(() => crypto.randomUUID()); const [busy, setBusy] = useState(false);
-  const d = detail.data;
+  const d = detail.data?.["transaction"]?.school_id === schoolId ? detail.data : undefined;
   async function approve() {
     if (!d || !(await ask("اعتماد التوزيع وإصدار سندات القبض؟"))) return;
     const students = (d["students"] ?? []).map((s: J) => ({ student_id: s["id"], allocations: (s["obligations"] ?? []).filter((b: J) => Number(amounts[b["id"]]) > 0).map((b: J) => ({ obligation_id: b["id"], amount: Number(amounts[b["id"]]) })) })).filter((s: { allocations: unknown[] }) => s.allocations.length);
@@ -132,50 +135,61 @@ function ReturnControls({ d, onDone }: { d: J; onDone: () => void }) {
 }
 
 export function OperationTracker({ orgId, schoolId }: { orgId: string; schoolId?: string }) {
+  return <OperationTrackerScope key={`${orgId}:${schoolId ?? "group"}`} orgId={orgId} {...(schoolId ? { schoolId } : {})} />;
+}
+function OperationTrackerScope({ orgId, schoolId }: { orgId: string; schoolId?: string }) {
   const [q, setQ] = useState(""); const [page, setPage] = useState(0); const [selected, setSelected] = useState<string | null>(null);
   const [filters, setFilters] = useState({ from: "", to: "", min: "", max: "", direction: "", bank: "" });
   const query = useQuery({ queryKey: ["bank-operations", orgId, schoolId, q, filters, page], queryFn: () => financialRpc<{ total: number; rows: J[] }>("bank_operation_list", { _org: orgId, _school: schoolId ?? null, _f: { q, ...filters, limit: 25, offset: page * 25 } }), retry: false });
-  const detail = useQuery({ queryKey: ["bank-operation", selected], enabled: !!selected, queryFn: () => financialRpc<J>("bank_operation_detail", { _txn: selected }) });
+  const detail = useQuery({ queryKey: ["bank-operation", orgId, schoolId, selected], enabled: !!selected, queryFn: () => financialRpc<J>("bank_operation_detail", { _txn: selected }) });
   const headers = ["المرجع", "المدرسة", "البنك", "الحركة", "تحصيل الطلاب", "الحالة"];
   const rows = (query.data?.rows ?? []).map(r => [r["bank_ref"], r["school"], r["bank"], r["amount"], r["collected"], r["match_status"]]);
-  const d = detail.data;
+  const d = detail.data?.["transaction"]?.org_id === orgId && (!schoolId || detail.data?.["transaction"]?.school_id === schoolId) ? detail.data : undefined;
   if ((query.error as { code?: string } | null)?.code === "PGRST202") return null;
   return <section className="space-y-4" dir="rtl"><Toolbar actions={<><Button variant="outline" disabled={!rows.length} onClick={() => void spreadsheet("bank-operations", headers, rows)}><Download className="size-4" />Excel</Button><Button variant="outline" disabled={!rows.length} onClick={() => printReport({ title: "سجل العمليات البنكية", filters: [] }, headers, rows)}><Printer className="size-4" />طباعة</Button></>}><Field label="بحث"><Input aria-label="بحث بالمرجع أو سند القبض" value={q} onChange={e => { setQ(e.target.value); setPage(0); }} placeholder="مرجع، سند، طالب، ولي أمر، محاسب" /></Field><Field label="من تاريخ"><Input aria-label="عمليات من تاريخ" type="date" value={filters.from} onChange={e => { setFilters(v => ({ ...v, from: e.target.value })); setPage(0); }} /></Field><Field label="إلى تاريخ"><Input aria-label="عمليات إلى تاريخ" type="date" value={filters.to} onChange={e => { setFilters(v => ({ ...v, to: e.target.value })); setPage(0); }} /></Field><Field label="أقل مبلغ"><Input aria-label="أقل مبلغ للعمليات" type="number" dir="ltr" value={filters.min} onChange={e => { setFilters(v => ({ ...v, min: e.target.value })); setPage(0); }} /></Field><Field label="أعلى مبلغ"><Input aria-label="أعلى مبلغ للعمليات" type="number" dir="ltr" value={filters.max} onChange={e => { setFilters(v => ({ ...v, max: e.target.value })); setPage(0); }} /></Field><Field label="نوع الحركة"><select aria-label="نوع حركة العمليات" className={selectCls()} value={filters.direction} onChange={e => { setFilters(v => ({ ...v, direction: e.target.value })); setPage(0); }}><option value="">الكل</option><option value="in">وارد</option><option value="out">صادر</option><option value="return">ارتجاع</option><option value="reversal">عكس</option></select></Field><Field label="البنك"><Input aria-label="رمز بنك العمليات" value={filters.bank} onChange={e => { setFilters(v => ({ ...v, bank: e.target.value })); setPage(0); }} placeholder="مثل MOCK" /></Field></Toolbar>
     {query.isPending ? <LoadingState /> : query.error ? <ErrorState message={errorMessage(query.error)} /> : !rows.length ? <EmptyState title="لا توجد عمليات مطابقة للبحث" /> : <TableCard><div className="overflow-x-auto"><table className="w-full min-w-[750px] text-sm"><thead><tr>{[...headers, ""].map(h => <th key={h} className={TH}>{h}</th>)}</tr></thead><tbody>{query.data?.rows.map((r, index) => <tr key={r["id"]}>{rows[index]?.map((cell, i) => <td key={i} className={TD}>{typeof cell === "number" ? money(cell) : String(cell ?? "—")}</td>)}<td className={TD}><Button size="sm" variant="ghost" onClick={() => setSelected(r["id"])}><ScrollText className="size-4" />ملف الحوالة</Button></td></tr>)}</tbody></table></div></TableCard>}
     <div className="flex justify-end gap-2"><Button variant="outline" disabled={page === 0} onClick={() => setPage(p => p - 1)}>السابق</Button><Button variant="outline" disabled={!query.data || (page + 1) * 25 >= query.data.total} onClick={() => setPage(p => p + 1)}>التالي</Button></div>
     <Dialog open={!!selected} onOpenChange={open => !open && setSelected(null)}><DialogContent dir="rtl" className="max-h-[90vh] max-w-5xl overflow-y-auto"><DialogHeader><DialogTitle>ملف الحوالة والتسلسل الزمني</DialogTitle></DialogHeader>{detail.isPending ? <LoadingState /> : detail.error ? <ErrorState message={errorMessage(detail.error)} /> : d && <div className="space-y-4"><h3 className="text-lg font-semibold">{d["transaction"]["bank_ref"]} — {money(d["transaction"]["amount"])} ر.س</h3><p>{d["account"]?.school} — {d["account"]?.bank} — <bdi>{d["account"]?.account}</bdi></p>
-      <section><h3 className="mb-2 font-semibold">طلبات إثبات الحوالة</h3>{d["claims"]?.map((c: J) => <p key={c["id"]}>{c["claim_no"]} — {c["guardian"]} — {states[c["status"]] ?? c["status"]}</p>)}</section>
+      <section><h3 className="mb-2 font-semibold">طلبات إثبات الحوالة</h3>{d["claims"]?.map((c: J) => <p key={c["id"]}>{c["claim_no"]} — {c["guardian"]} — {states[c["status"]] ?? c["status"]}</p>)}<LateProofAttachment key={d["transaction"]["id"]} transactionId={d["transaction"]["id"]} onDone={() => { void detail.refetch(); }} /></section>
       <section><h3 className="mb-2 font-semibold">السدادات وسندات القبض</h3>{d["collections"]?.map((c: J) => <div key={c["id"]} className="flex flex-wrap items-center justify-between gap-3 border-b py-2"><span>{c["student"]} — {money(c["amount"])} ر.س</span>{c["receipt"] && <ReceiptButtons r={c["receipt"]} />}</div>)}</section>
       <section><h3 className="mb-2 font-semibold">التسلسل الزمني</h3><ol className="space-y-3 border-s-2 ps-4">{d["timeline"]?.map((e: J) => <li key={e["id"]} className="text-sm"><b>{e["action"]}</b><p className="text-xs text-muted-foreground">{new Date(e["at"]).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" })} — {e["actor"] ?? "النظام"}</p><p className="break-all text-xs text-muted-foreground" dir="ltr">{e["correlation_id"]}</p></li>)}</ol></section></div>}</DialogContent></Dialog>
   </section>;
 }
 
 export function BankSettlement({ schoolId }: { schoolId: string }) {
+  return <BankSettlementScope key={schoolId} schoolId={schoolId} />;
+}
+function BankSettlementScope({ schoolId }: { schoolId: string }) {
   const [account, setAccount] = useState(""); const [from, setFrom] = useState(""); const [to, setTo] = useState(""); const [result, setResult] = useState<J | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState("");
-  const accounts = useQuery({ queryKey: ["bank-recon", schoolId, "accounts"], queryFn: () => financialRpc<J[]>("bank_recon_accounts", { _school: schoolId }) });
-  const headers = ["المرجع", "التصنيف", "المبلغ البنكي", "تحصيل الطلاب", "سبب المراجعة"];
-  const rows = (result?.["lines"] ?? []).map((r: J) => [r["bank_ref"], settlementKinds[r["kind"]] ?? r["kind"], r["amount"], r["collected"], r["special_note"] ?? "—"]);
-  async function preview() { setBusy(true); setError(""); try { setResult(await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to })); } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); } }
-  async function save() { setBusy(true); setError(""); try { await financialRpc("bank_settlement_save", { _account: account, _from: from, _to: to }); setResult(await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to })); toast.success("حُفظ إصدار التسوية دون اعتماد"); } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); } }
+  const accounts = useQuery({ queryKey: ["bank-financial", schoolId, "settlement-accounts"], queryFn: () => financialRpc<J[]>("bank_settlement_accounts", { _school: schoolId }) });
+  const fence = useRef(new ReportRequestFence());
+  const invalidate = () => { fence.current.invalidate(); setResult(null); setError(""); setBusy(false); };
+  const headers = ["المرجع", "التصنيف", "المبلغ البنكي", "تحصيل الطلاب"];
+  const rows = settlementExportRows(result?.["lines"] ?? [], settlementKinds);
+  async function preview() { const token = fence.current.begin(); setResult(null); setBusy(true); setError(""); try { const next = await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to }); if (fence.current.current(token)) setResult(next); } catch (e) { if (fence.current.current(token)) setError(errorMessage(e)); } finally { if (fence.current.current(token)) setBusy(false); } }
+  async function save() { const token = fence.current.begin(); setResult(null); setBusy(true); setError(""); try { await financialRpc("bank_settlement_save", { _account: account, _from: from, _to: to }); const next = await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to }); if (fence.current.current(token)) { setResult(next); toast.success("حُفظ إصدار التسوية دون اعتماد"); } } catch (e) { if (fence.current.current(token)) setError(errorMessage(e)); } finally { if (fence.current.current(token)) setBusy(false); } }
   async function decide(action: "approve" | "reopen") {
     const reason = await askText(action === "approve" ? "سبب اعتماد التسوية" : "سبب إعادة فتح التسوية", { required: true });
     if (!reason) return;
-    setBusy(true); setError("");
+    const priorId = result?.["settlement"]?.id; const token = fence.current.begin(); setResult(null); setBusy(true); setError("");
     try {
-      const id = action === "approve" ? await financialRpc<string>("bank_settlement_save", { _account: account, _from: from, _to: to }) : result?.["settlement"]?.id;
+      const id = action === "approve" ? await financialRpc<string>("bank_settlement_save", { _account: account, _from: from, _to: to }) : priorId;
       if (!id) throw new Error("احفظ إصدار التسوية أولًا");
       await financialRpc("bank_settlement_decide", { _id: id, _action: action, _reason: reason });
-      setResult(await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to }));
-      toast.success(action === "approve" ? "اعتمدت التسوية" : "أعيد فتح التسوية للمراجعة");
-    } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); }
+      const next = await financialRpc<J>("bank_settlement_preview", { _account: account, _from: from, _to: to });
+      if (fence.current.current(token)) { setResult(next); toast.success(action === "approve" ? "اعتمدت التسوية" : "أعيد فتح التسوية للمراجعة"); }
+    } catch (e) { if (fence.current.current(token)) setError(errorMessage(e)); } finally { if (fence.current.current(token)) setBusy(false); }
   }
-  return <div className="space-y-4" dir="rtl"><Toolbar actions={<Button disabled={busy || !account || !from || !to} onClick={() => void preview()}>عرض التسوية</Button>}><Field label="الحساب البنكي"><select aria-label="حساب التسوية" className={selectCls()} value={account} onChange={e => { setAccount(e.target.value); setResult(null); }}><option value="">اختر الحساب</option>{accounts.data?.map(a => <option key={a["id"]} value={a["id"]}>{a["bank_name"]} — {a["beneficiary"]}</option>)}</select></Field><Field label="من تاريخ"><Input aria-label="بداية التسوية" type="date" value={from} onChange={e => { setFrom(e.target.value); setResult(null); }} /></Field><Field label="إلى تاريخ"><Input aria-label="نهاية التسوية" type="date" value={to} onChange={e => { setTo(e.target.value); setResult(null); }} /></Field></Toolbar>
+  return <div className="space-y-4" dir="rtl"><Toolbar actions={<Button disabled={busy || !account || !from || !to} onClick={() => void preview()}>عرض التسوية</Button>}><Field label="الحساب البنكي"><select aria-label="حساب التسوية" className={selectCls()} value={account} onChange={e => { invalidate(); setAccount(e.target.value); }}><option value="">اختر الحساب</option>{accounts.data?.map(a => <option key={a["id"]} value={a["id"]}>{a["bank_name"]} — {a["beneficiary"]}</option>)}</select></Field><Field label="من تاريخ"><Input aria-label="بداية التسوية" type="date" value={from} onChange={e => { invalidate(); setFrom(e.target.value); }} /></Field><Field label="إلى تاريخ"><Input aria-label="نهاية التسوية" type="date" value={to} onChange={e => { invalidate(); setTo(e.target.value); }} /></Field></Toolbar>
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     {result && <><dl className="grid grid-cols-2 gap-4 border-y py-4 sm:grid-cols-3">{[["إجمالي الوارد", "bank_in"], ["تحصيل الطلاب", "student_collected"], ["الفروقات", "difference"], ["الرصيد الافتتاحي", "opening_balance"], ["الرصيد الختامي", "closing_balance"]].map(([title, key]) => <div key={key}><dt className="text-sm text-muted-foreground">{title}</dt><dd className="text-xl font-bold">{money(result[key ?? ""])}</dd></div>)}</dl><p className="text-sm text-warning">{result["coverage_verified"] ? `${result["unresolved"]} فرق غير محسوم` : "اكتمال كشف الحساب غير متحقق؛ لا يمكن اعتماد التسوية"}</p>{result["settlement"] && <Badge variant="outline">{result["settlement"].status === "approved" ? "معتمدة" : "قيد المراجعة"} — الإصدار {result["settlement"].version}</Badge>}<TableCard><div className="overflow-x-auto"><table className="w-full min-w-[600px] text-sm"><thead><tr>{headers.map(h => <th key={h} className={TH}>{h}</th>)}</tr></thead><tbody>{rows.map((row: unknown[], i: number) => <tr key={i}>{row.map((cell, j) => <td className={TD} key={j}>{String(cell ?? "—")}</td>)}</tr>)}</tbody></table></div></TableCard><div className="flex flex-wrap gap-2"><Button variant="outline" disabled={busy || result["settlement"]?.status === "approved"} onClick={() => void save()}>حفظ إصدار التسوية</Button><Button disabled={busy || !result["can_approve"]} onClick={() => void decide("approve")}><ShieldCheck className="size-4" />اعتماد التسوية</Button>{result["can_reopen"] && <Button variant="outline" disabled={busy} onClick={() => void decide("reopen")}><RefreshCw className="size-4" />إعادة فتح التسوية</Button>}<Button variant="outline" onClick={() => void spreadsheet("bank-settlement", headers, rows)}><Download className="size-4" />Excel</Button><Button variant="outline" onClick={() => printReport({ title: "التسوية البنكية", filters: [] }, headers, rows)}><Printer className="size-4" />طباعة</Button></div>{!!result["versions"]?.length && <section className="space-y-2 border-t pt-4"><h3 className="font-semibold">إصدارات التسوية</h3>{result["versions"].map((v: J) => <div key={v["version"]} className="flex flex-wrap justify-between gap-2 border-b py-2 text-sm"><span>الإصدار {v["version"]} — {v["action"] === "approve" ? "اعتماد" : v["action"] === "reopen" ? "إعادة فتح" : "حفظ"}</span><span>التحصيل {money(v["student_collected"])} — الفروقات {money(v["difference"])}</span>{v["reason"] && <p className="w-full text-muted-foreground">{v["reason"]}</p>}</div>)}</section>}</>}
   </div>;
 }
 
 export function FamilyCollectionSummary({ claimId }: { claimId: string }) {
+  return <FamilyCollectionSummaryScope key={claimId} claimId={claimId} />;
+}
+function FamilyCollectionSummaryScope({ claimId }: { claimId: string }) {
   const query = useQuery({ queryKey: ["bank-family-financial", claimId], retry: false, queryFn: async () => { try { return await financialRpc<J>("bank_family_collection_summary", { _claim: claimId }); } catch (e) { if ((e as { code?: string }).code === "PGRST202") return null; throw e; } } });
   if (query.isPending) return <LoadingState />;
   if (query.error) return <ErrorState message="تعذر تحميل سندات الحوالة" />;

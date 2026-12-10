@@ -1,0 +1,27 @@
+[
+  {
+    "file": "db/banking-phase7.sql",
+    "sha256": "0da1fb99f9cbb9576c6a6027a9f8065a2c90642afa638888cc6badf7ef15e4b2",
+    "applied": true
+  },
+  {
+    "file": "db/banking-phase7-credit-returns.sql",
+    "sha256": "f543653f9402d8139783ed99166c1d5013dafb94fb32dbd26adcd4e67d93ed4f",
+    "applied": true
+  },
+  {
+    "file": "db/banking-phase7-observability.sql",
+    "sha256": "99ff6a1dcde6fdb84ce7a4f67ecb9d2cd1a488218914f5ea55743ead66b6f011",
+    "applied": true
+  },
+  {
+    "file": "db/banking-phase7-statement-coverage.sql",
+    "sha256": "138e3b0cf6e4399592ad419c1cff61fa490e93d5230c1c48390785e62943eeca",
+    "applied": true
+  },
+  {
+    "file": "db/banking-phase8-hardening.sql",
+    "sha256": "e87049db81b8fcb5577f2485089baa6d85090e829a7dda55150328d817c07ad9",
+    "applied": true
+  }
+]

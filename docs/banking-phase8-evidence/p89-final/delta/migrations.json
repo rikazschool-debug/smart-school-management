@@ -1,0 +1,12 @@
+[
+  {
+    "file": "db/banking-phase89-proofless.sql",
+    "sha256": "6be4826e39c2087f22b854935e7e519ad4465b407af9690f7b78f0132718c40c",
+    "applied": true
+  },
+  {
+    "file": "db/banking-phase89-secret-integrity.sql",
+    "sha256": "5448a2e82f72202f50cbadb35ce6bda79f5cadf3d1a975a230c14659666934c8",
+    "applied": true
+  }
+]

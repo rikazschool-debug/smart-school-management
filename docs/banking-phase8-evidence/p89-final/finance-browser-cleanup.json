@@ -1,0 +1,21 @@
+{
+  "retired": [
+    {
+      "database": "p7_synthetic",
+      "auditBefore": "38:308b4a4665dc100d65df6707616150f678cfe3a9bbd527b451a133a4b58243a9",
+      "auditAfter": "38:308b4a4665dc100d65df6707616150f678cfe3a9bbd527b451a133a4b58243a9",
+      "same": true,
+      "ready": false,
+      "partialRestore": false
+    },
+    {
+      "database": "p7_synthetic",
+      "auditBefore": "38:317e1bd0fb20d0a95a91c8c6e53be30674bf69d6b8a1407f33fc760e715eaa3a",
+      "auditAfter": "38:317e1bd0fb20d0a95a91c8c6e53be30674bf69d6b8a1407f33fc760e715eaa3a",
+      "same": true,
+      "ready": false,
+      "partialRestore": false
+    }
+  ],
+  "serverStopped": true
+}

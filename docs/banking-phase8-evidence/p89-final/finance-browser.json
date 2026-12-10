@@ -1,0 +1,58 @@
+{
+  "environment": "actual React components bridged to authenticated local PostgreSQL roles",
+  "realAuth": false,
+  "realSQL": true,
+  "remoteEgress": false,
+  "results": [
+    {
+      "id": "UI_NO_PROOF",
+      "rule": "Actual student selection and accountant approval produce exactly two collections and receipts",
+      "passed": true
+    },
+    {
+      "id": "UI_LATE_PROOF",
+      "rule": "Actual late-proof control creates zero financial rows",
+      "passed": true
+    },
+    {
+      "id": "A100_EXCEL",
+      "rule": "Actual workbook contains school branding and no private note or formula cells",
+      "passed": true
+    },
+    {
+      "id": "A100_PDF",
+      "rule": "Actual print report excludes private review text",
+      "passed": true
+    },
+    {
+      "id": "A100_FAILED_REFRESH",
+      "rule": "A failed refresh cannot export the prior report",
+      "passed": true
+    },
+    {
+      "id": "A100_STALE",
+      "rule": "Late response for old dates cannot revive exports",
+      "passed": true
+    },
+    {
+      "id": "A100_SCOPE_SWITCH",
+      "rule": "School switch clears selected account and all exports",
+      "passed": true
+    },
+    {
+      "id": "A100_FAMILY_PDF",
+      "rule": "Guardian reads the newly attached receipt and downloads its actual PDF",
+      "passed": true
+    },
+    {
+      "id": "UI_MOBILE",
+      "rule": "Family summary has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "id": "UI_RUNTIME",
+      "rule": "No runtime page errors",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "NO_PROOF_PERMISSION",
+    "rule": "Guardian cannot select students for financial approval",
+    "passed": true
+  },
+  {
+    "id": "NO_PROOF_PREPARE",
+    "rule": "Student selection is non-financial and creates no claim",
+    "passed": true
+  },
+  {
+    "id": "NO_PROOF_DETAIL",
+    "rule": "Selected three students and live obligations returned",
+    "passed": true
+  },
+  {
+    "id": "A069",
+    "rule": "Proofless accountant approval reuses existing collection engine",
+    "passed": true
+  },
+  {
+    "id": "A070",
+    "rule": "Exactly one group and three student receipts",
+    "passed": true
+  },
+  {
+    "id": "A071",
+    "rule": "Proofless committed replay creates no rows",
+    "passed": true
+  },
+  {
+    "id": "NO_PROOF_REPEAT",
+    "rule": "A second preparation cannot fund the same transfer",
+    "passed": true
+  },
+  {
+    "id": "LATE_PROOF_ZERO_FINANCE",
+    "rule": "Late proof associates only the entitled 5,000 collection, zero new payment",
+    "passed": true
+  },
+  {
+    "id": "LATE_PROOF_REPLAY",
+    "rule": "Identical attachment replay creates no rows",
+    "passed": true
+  },
+  {
+    "id": "LATE_PROOF_CHANGED",
+    "rule": "Changed claim with the same key is refused",
+    "passed": true
+  },
+  {
+    "id": "LATE_PROOF_PERMISSION",
+    "rule": "Guardian cannot attach evidence through accountant RPC",
+    "passed": true
+  },
+  {
+    "id": "A100_FAMILY_SCOPE",
+    "rule": "Family summary has exactly 5,000 and one receipt, never whole 10,000 transfer",
+    "passed": true
+  },
+  {
+    "id": "A100_OTHER_FAMILY",
+    "rule": "Another group cannot read family receipt summary",
+    "passed": true
+  },
+  {
+    "id": "A100_REPORT_SCOPE",
+    "rule": "Other-school user cannot read bank_operation_list",
+    "passed": true
+  },
+  {
+    "id": "A100_REPORT_SCOPE",
+    "rule": "Other-school user cannot read bank_finance_queue",
+    "passed": true
+  },
+  {
+    "id": "A009",
+    "rule": "Missing Vault UUID rejected by actual SQL helper",
+    "passed": true
+  },
+  {
+    "id": "A010",
+    "rule": "Foreign connection reference refused even with an existing secret",
+    "passed": true
+  },
+  {
+    "id": "A010_RUNTIME",
+    "rule": "Actual runtime refuses foreign secret before returning values",
+    "passed": true
+  },
+  {
+    "id": "A010_CLEAR",
+    "rule": "Clear refuses foreign secret instead of deleting it",
+    "passed": true
+  },
+  {
+    "id": "A009_VALID",
+    "rule": "Correct connection-owned reference succeeds",
+    "passed": true
+  },
+  {
+    "id": "A010_AUTH",
+    "rule": "Authenticated caller cannot call secret helper directly",
+    "passed": true
+  },
+  {
+    "id": "POST_MIGRATION_RESTORE",
+    "rule": "New finance rows and association restored identically",
+    "passed": true
+  },
+  {
+    "id": "POST_MIGRATION_FUNCTIONAL",
+    "rule": "Restored family receipt readback remains exact",
+    "passed": true
+  }
+]
