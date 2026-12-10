@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "rule": "مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي",
+      "passed": true
+    },
+    {
+      "rule": "لقطة owner-banking-desktop",
+      "passed": true
+    },
+    {
+      "rule": "السجل المركزي يعرض الحوالة المعتمدة",
+      "passed": true
+    },
+    {
+      "rule": "لقطة owner-operations-desktop",
+      "passed": true
+    },
+    {
+      "rule": "صفحة مدير النظام على الجوال بلا تجاوز أفقي للصفحة",
+      "passed": true
+    },
+    {
+      "rule": "لقطة owner-banking-mobile",
+      "passed": true
+    },
+    {
+      "rule": "المحاسب يعتمد الحوالة ويصدر السند من الواجهة",
+      "passed": true
+    },
+    {
+      "rule": "Excel يحتوي المرجع الفعلي",
+      "passed": true
+    },
+    {
+      "rule": "Excel يحتوي الحالة والمبلغ",
+      "passed": true
+    },
+    {
+      "rule": "Excel يحمي المرجع الشبيه بالصيغة",
+      "passed": true
+    },
+    {
+      "rule": "Excel لا يحتوي أي صيغة",
+      "passed": true
+    },
+    {
+      "rule": "طباعة سجل العمليات تعرض المرجع الفعلي",
+      "passed": true
+    },
+    {
+      "rule": "ملف الحوالة يعرض السند والتسلسل التاريخي",
+      "passed": true
+    },
+    {
+      "rule": "لقطة accountant-operation-receipt-desktop",
+      "passed": true
+    },
+    {
+      "rule": "PDF صالح: receipt",
+      "passed": true
+    },
+    {
+      "rule": "طباعة سند القبض تعرض رقمه الفعلي",
+      "passed": true
+    },
+    {
+      "rule": "ولي الأمر يرفع إثباتًا فعليًا عبر نموذج ركاز المحمي",
+      "passed": true
+    },
+    {
+      "rule": "تنزيل الإثبات الفعلي يطابق بصمة الملف المرفوع",
+      "passed": true
+    },
+    {
+      "rule": "لقطة guardian-real-upload-desktop",
+      "passed": true
+    },
+    {
+      "rule": "ولي الأمر يرى السند المعتمد لابنه",
+      "passed": true
+    },
+    {
+      "rule": "PDF صالح: family-summary",
+      "passed": true
+    },
+    {
+      "rule": "لقطة guardian-approved-claim-desktop",
+      "passed": true
+    },
+    {
+      "rule": "رحلة ولي الأمر على الجوال بلا تجاوز أفقي للصفحة",
+      "passed": true
+    },
+    {
+      "rule": "لقطة guardian-approved-claim-mobile",
+      "passed": true
+    },
+    {
+      "rule": "المحاسب على الجوال يسترجع السند المعتمد",
+      "passed": true
+    },
+    {
+      "rule": "صفحة المحاسب على الجوال بلا تجاوز أفقي",
+      "passed": true
+    },
+    {
+      "rule": "لقطة accountant-operation-mobile",
+      "passed": true
+    },
+    {
+      "rule": "لا توجد أخطاء JavaScript غير متوقعة في الرحلات",
+      "passed": true
+    }
+  ],
+  "count": 28,
+  "desktop": true,
+  "mobile": true,
+  "screenshots": [
+    "accountant-operation-mobile.png",
+    "accountant-operation-receipt-desktop.png",
+    "guardian-approved-claim-desktop.png",
+    "guardian-approved-claim-mobile.png",
+    "guardian-real-upload-desktop.png",
+    "owner-banking-desktop.png",
+    "owner-banking-mobile.png",
+    "owner-operations-desktop.png"
+  ],
+  "downloads": [
+    "bank-operations.xlsx",
+    "family-summary.pdf",
+    "receipt.pdf"
+  ],
+  "guardianProof": {
+    "claim_id": "76749c49-4a6e-44a7-8315-f2d31da0454c",
+    "attachment_id": "28c4d94c-bd0d-445e-8b5d-0adafca446f2",
+    "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460"
+  },
+  "originalRowsImported": 0,
+  "externalNetwork": false,
+  "pageErrors": []
+}

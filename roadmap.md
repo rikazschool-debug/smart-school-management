@@ -445,3 +445,4 @@
 - [ ] Deployment + rollback plan, feature flags, kill switch (no publish)
 - [ ] Phase-8 acceptance matrix ≥100 rows, build/typecheck, SHA-256 before/after/cleanup
 - [ ] Report docs/RIKAZ-BANKING-PHASE-08-PRODUCTION-READINESS.md
+- [x] Phase 8.4: phase-6 rows 56/58/68/93 re-verified 16/16 in offline restored copy; ledgers reconciled (160/160, history kept); bank suites 217/217 and role journeys 28/28 after 8.3 grant revoke; fingerprints FP_SAME. Cloud restore + PITR still block publish
