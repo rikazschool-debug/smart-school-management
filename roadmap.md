@@ -490,3 +490,9 @@
 - [x] Test affected XML/SWIFT, signing, errors and shared ingest/sync paths; no previous-stage reruns or bank/database connections.
 - [x] Issue updated acceptance report, Codex runbook and inspected VPS package; separate bank data and Codex prerequisites, no publication or phase ten.
 - Final evidence: targeted112/112, Regression1340/0/8, package176 modules/types exit0/smoke5/5, app build OK; matrix7 isolated verified/23 partial/5 blocked. Bank contract/UAT and Codex real VPS/recovery prerequisites remain blocked externally; no database writes or stage ten.
+
+## Dec 10 — phase ten RJHI (authorized isolated development)
+- [x] Implement independent fail-closed RJHI registry adapter and explicit synthetic notification/read/detail/connection contracts; no invented B2B/Open Banking wire protocol.
+- [x] Exercise shared ingest/sync/dedupe and financial boundary with synthetic inputs; preserve SNB and test only affected paths.
+- [x] Issue phase-ten acceptance, Codex runbook and inspected execution package/checksums; name bank/Codex prerequisites without opening gates.
+- Final: new RJHI72/72, affected202/202, package190/types exit0, bundled RJHI6/6 and SNB2/2, source preservation32/32, app build OK. Bank B2B/UAT and Codex real environment remain external dependencies; no database writes, protection bypass or publication.

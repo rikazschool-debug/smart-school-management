@@ -1,4 +1,5 @@
 # VPS package rules
+- The RJHI lab is a memory-only fixture library, not a daemon or bank transport; it never enters the live gateway. Why: absent official B2B specifications cannot be replaced by Open Banking or synthetic contracts.
 - The package imports the existing notification handler and sync engine; no alternate transaction/payment path. Why: one atomic banking authority.
 - SNB TLS lab transport is loopback-only and never imported by the live gateway; protocol injection is for isolated acceptance, not bank activation. Why: synthetic signing/XML tests cannot authorize an external bank endpoint.
 - Hosted routes never import VPS modules; standalone Bun processes alone use OS files and systemd credentials. Why: Worker runtime boundaries.

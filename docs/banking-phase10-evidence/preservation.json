@@ -1,0 +1,168 @@
+{
+  "files": [
+    {
+      "file": "src/lib/banking/snb.ts",
+      "sha256": "1972737452ce07dae93fd5a5d18419d8e24bb31e42799d020ef35d31d832ae67",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/snb-isd.ts",
+      "sha256": "d076eb62ba97cef09523e085626b2623832dece9877610a1672143d88b7e7205",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/snb-requests.ts",
+      "sha256": "de41ecb322a524994dceadafb2883870aa5c782c3d32ca06638d4ed89a9940ac",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/snb-protocol.ts",
+      "sha256": "37f3afcdadcf4e2bd40eca48772cf54e59f23630ba3350631349492bd272cd68",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/snb-swift.ts",
+      "sha256": "32e87f7c36da457c4dd3c52c7958d11c26fc9b32152c8527b42f0c694a61683c",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/snb-services.ts",
+      "sha256": "9dad387ff695ed04c6e660f5b64a85d59d0412b274ecf14f3377278d169b429f",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/snb-xml.ts",
+      "sha256": "8de3ffa98d045db4376a35cce543422ab457dd981bc4a46d69bcc64a30e16a44",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/snb-signature.ts",
+      "sha256": "6d089c3d7fbeabf9bd544eb1f939cfaa42c21b6bc1913f326a650180edd6b132",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/normalize.ts",
+      "sha256": "3b30f4d5eb5ee4df30cc7712fe5d268b4eefa0343ef4feb023431c8613cf4d67",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/notification-handler.server.ts",
+      "sha256": "d3fc8131b11767df169f155a8c4b6c059f1d77a92466ceed39cf7c8f7ec6be86",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/lib/banking/sync.server.ts",
+      "sha256": "a9ae4e90ee087ec647b4f1450bde2bc2d4f2fb3de034ad71ee75dd7c2b1e2023",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/components/banking/financial-workspace.tsx",
+      "sha256": "aaa5a97b2008e66291fa180f8a1b8002bb159746b91e24915c3b4247d187c634",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "src/components/banking/transaction-verification.tsx",
+      "sha256": "ac7586f0ffd3e5dfb9838f647c8a33a9c40e47e46633f20cf7447fde27acbdff",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210084358_dd9cb679-fd4b-4d29-af93-736976136b1a.sql",
+      "sha256": "f5e79f9669be2a9a934fee065d5a8e2825954a04421b59edf557e406524e2d59",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210111156_77c5ebdf-71ee-48b0-9401-a4a7b0cfada2.sql",
+      "sha256": "988d3973b558d1f0a9ce8cfccc79b72cc424d05e6c34c9d405900f43ef803c7f",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210111220_287e52de-8bae-45a4-b3ff-bed7dcbffa04.sql",
+      "sha256": "19b7da0f31017fcb1ed4e4ccebd3f852b51f622e0f157522cb296ba5967177fc",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210112017_d01c0325-27a3-4148-b064-6294d4d514e0.sql",
+      "sha256": "e4e1fa7a20c9e8189b697cb5299d2c0a49bfd95964176a6fd51fe510485f4f6a",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210112135_7e07359e-9f5c-477f-8c96-8543a2fd796e.sql",
+      "sha256": "954effe3aa086dafe99f8836b5a6439417ae3196699f8187eebf21cd5ccbefc2",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210114043_35cf36d5-7db1-4a1d-a01f-8f29f3aaaad2.sql",
+      "sha256": "38cb5de5d56a51626bd0db65adf31c34c350f6abd24e8661fa6ef0677e492333",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210115423_1a8a684c-9b18-46aa-bf39-dc0d3a18cd57.sql",
+      "sha256": "bd62a95a99e6bb6d6b24f005e1ada59add9e51758ba2d09ad9999b04f0cdcf53",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210142347_9650c58f-de21-4b59-9025-b07818633f87.sql",
+      "sha256": "d318b89444fe8805cb55d2e3c91f2aad3b906fe911f17e833dc3dc924c7c628a",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210142533_e042f3a0-afc3-4009-bb53-357ccffa0318.sql",
+      "sha256": "1e2b38843859fa22d9761a9641daa2ed99e14c2c0c6c733f392fe00cdc4329be",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210142706_94048210-38c8-408d-9ccb-acf46b9b8b67.sql",
+      "sha256": "b7c442e7efb3af92dadb2479fdab016ff5341d697c939276c18eb93719e7428e",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210153333_876e7fa9-ea03-411b-b4df-a51b3fdd7ada.sql",
+      "sha256": "18037af12f6ecde74988a475936479f3960391e588f6d3ac1279181e9d700954",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210153446_27d75785-598d-4d81-85e0-be7819b10777.sql",
+      "sha256": "afa205079ca367cfd9e32cb3e0b003a5747daf23e7875ddc2345842b994aec76",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210153801_5dcd481b-e037-48f7-81ad-7da78cc8156a.sql",
+      "sha256": "61b6fe226d8aa2ec77d4964b5bfb1073522ae12d9eff3096a6268b14d12c3263",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210153920_dd041412-1ddd-455b-9e7d-52255b8b7a5a.sql",
+      "sha256": "5ff1a5fc31ef26ddf10818cf78dcb01be09f17cfa198ef7e0914332217fea57c",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210154105_2be378e3-15a1-483d-b30f-7501cf1d54b7.sql",
+      "sha256": "1e8f86255adef35891985aec905a45a5bded015b654eb39f850056e5d4137df6",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210154152_de5d1077-c810-4b3d-8d34-09b74b4174d1.sql",
+      "sha256": "55f8c7e78b5aa622bf9e6b72d310ae22887fdf37f11268b8d70cfc777876230a",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210154450_5fa2dcc6-488e-43b0-babf-daa5bfa15c8f.sql",
+      "sha256": "a6ff70d1a7a4b817b666610e062308bfb75b6498f97d55c49a78d0c5c369efc4",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210154804_782ccefe-7746-4fdf-9e52-046a15dd28e3.sql",
+      "sha256": "7a46c035120f3af6ce944e568fd94cb000e96e8611f3f998c99add3f1f3b0123",
+      "unchanged_from_pre_phase10": true
+    },
+    {
+      "file": "supabase/migrations/20261210160804_9c804500-bed9-4f99-9b1b-ceecaaadf3ac.sql",
+      "sha256": "0a2f69b40a152dc30fe95d7b2efe8dea5cf03dd3ded3608e1a175a4cbf3f3d72",
+      "unchanged_from_pre_phase10": true
+    }
+  ],
+  "financial_data_fingerprint": "not remeasured; no database calls or writes",
+  "bank_network_calls": 0,
+  "database_calls": 0,
+  "new_migrations": 0
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "RJHI-01",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "محول مستقل وتسجيل RJHI؛ SNB/MOCK/unknown محفوظة",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-02",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "الإنتاج والخدمات غير المهيأة مغلقة، ولا network من المحول الافتراضي",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-03",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "لا API/OAuth/صيغة B2B مفترضة، رفض الوسم الغائب وOpen Banking وXML غير المتفق عليه",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-04",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "عقد خاص وموسوم؛ لا حقن بروتوكول من المستخدم أو المتصفح",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-05",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "الحساب والعملة والمبلغ والتاريخ والحقول وحدود الدفعة متحققة",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-06",
+    "status": "جزئي",
+    "evidence_or_blocker": "التحقق الاصطناعي ورفض العبث ناجحان؛ مصادقة البنك/timestamp/replay محجوبة بالمواصفات",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-07",
+    "status": "جزئي",
+    "evidence_or_blocker": "شهادات حقيقية مولدة ومطابقة مفتاح ناجحة؛ ثقة ومصادقة mTLS للبنك غير معلومتين",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-08",
+    "status": "جزئي",
+    "evidence_or_blocker": "مراجع/أسماء الأسرار ونتائج منزوعة القيم؛ لا إعادة اختبار Vault/تذاكر سحابية لـRJHI",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-09",
+    "status": "جزئي",
+    "evidence_or_blocker": "ACK بعد ingest وفشل بلا ACK؛ صيغة ACK البنك تحتاج العقد",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-10",
+    "status": "جزئي",
+    "evidence_or_blocker": "بند غير صالح يرفض الدفعة، تعارض/فشل يُرفضان؛ ذرية Postgres لـRJHI لم تختبر",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-11",
+    "status": "جزئي",
+    "evidence_or_blocker": "هوية من المصدر بلا مبلغ/اسم/تاريخ، duplicate result بلا دفع؛ تفرد المراجع عبر مصادر البنك يحتاجه",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-12",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "حساب/عملة غير مرتبطين مرفوضان، والتفاصيل تتطلب حسابًا ومعرفًا مطابقين",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-13",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "سحب كشوف وحركات فارغة ومتعددة الصفحات؛ لا دمج حركات مختلفة متشابهة",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-14",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "تفاصيل حركة مطابقة أو فارغة بلا حركة/سداد مخترع",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-15",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "فترة ومؤشر وإلغاء وحدود استجابة وفشل آمن قبل تقدم العامل",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-16",
+    "status": "جزئي",
+    "evidence_or_blocker": "مسار العامل والـlease/commit/fail الحالي مثبت بالبديل؛ تنافس/استئناف Postgres للبنك محجوب بالعقد والبوابة",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-17",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "auth failure غير قابل للإعادة في المختبر، unavailable/rate_limited قابلان؛ أخطاء منزوعة الأسرار",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-18",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "لا دفع أو سند أو ارتجاع تلقائي من الإشعار أو السحب أو العكسية",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-19",
+    "status": "جزئي",
+    "evidence_or_blocker": "اعتماد المحاسب والتقارير والهوية محفوظة؛ رحلة تحصيل/سند RJHI الفعلية تحتاج تفعيلًا معتمدًا",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-20",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "توازن BigInt لا يمنح trustedCoverage أو اعتماد تسوية",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-21",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "جميع خدمات الأهلي ومصادره محفوظة؛ اختبارات الأثر والأدلة وبصمات الملفات ناجحة",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-22",
+    "status": "ناجح معزولًا",
+    "evidence_or_blocker": "الحزمة المجمعة والأنواع والأدلة وبصمات الملفات والتحقق التلقائي ناجحة",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-23",
+    "status": "محجوب",
+    "evidence_or_blocker": "B2B الرسمي والخدمات والحسابات والمسارات والمصادقة والرسائل والحدود غير متاحة من البنك",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  },
+  {
+    "id": "RJHI-24",
+    "status": "محجوب",
+    "evidence_or_blocker": "تجهيز Codex وUAT الحقيقي ومحضر القبول والتفعيل/الإنتاج يحتاج إذنًا وأدلة مستقلة",
+    "scope": "Rikaz isolated fixtures, not bank B2B/UAT"
+  }
+]

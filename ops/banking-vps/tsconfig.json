@@ -1,4 +1,4 @@
 {
  "compilerOptions": { "allowJs":true,"checkJs":true,"noEmit":true,"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","skipLibCheck":true,"allowImportingTsExtensions":true,"types":["node"],"paths":{"@/*":["../../src/*"]} },
- "files":["runtime.mjs","gateway.mjs","worker.mjs","snb-transport.ts","snb-lab.ts","runtime-types.d.ts","../../src/types/build-flags.d.ts"]
+ "files":["runtime.mjs","gateway.mjs","worker.mjs","snb-transport.ts","snb-lab.ts","rjhi-lab.ts","runtime-types.d.ts","../../src/types/build-flags.d.ts"]
 }

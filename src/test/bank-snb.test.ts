@@ -2,6 +2,7 @@ import { webcrypto } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { adapterFor, MockBankAdapter, PendingSpecAdapter } from "@/lib/banking/adapters";
 import { assessSnbActivation, SnbBankAdapter, SNB_REQUIRED_EVIDENCE } from "@/lib/banking/snb";
+import { RjhiBankAdapter } from "@/lib/banking/rjhi";
 import { signSnbBytes, verifySnbBytes } from "@/lib/banking/snb-signature";
 import type { ConnectionRuntime } from "@/lib/banking/types";
 
@@ -12,7 +13,7 @@ describe("SNB isolated preparation", () => {
   it("registers only SNB and preserves other adapters", () => {
     expect(adapterFor("SNB")).toBeInstanceOf(SnbBankAdapter);
     expect(adapterFor("MOCK")).toBeInstanceOf(MockBankAdapter);
-    expect(adapterFor("RJHI")).toBeInstanceOf(PendingSpecAdapter);
+    expect(adapterFor("RJHI")).toBeInstanceOf(RjhiBankAdapter);
     expect(adapterFor("UNKNOWN")).toBeInstanceOf(PendingSpecAdapter);
   });
   it("refuses production without network", async () => {

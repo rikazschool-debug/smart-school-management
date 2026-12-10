@@ -1,0 +1,17 @@
+{
+  "archive_entries": 111,
+  "checksums": "all match",
+  "compatible_marker": "all match",
+  "official_migrations": 9,
+  "new_migrations": 0,
+  "no_dumps_or_secrets": true,
+  "rjhi_tests_passed": 72,
+  "affected_tests_passed": 202,
+  "affected_tests_failed": 0,
+  "affected_tests_skipped": 0,
+  "package_modules": 190,
+  "package_types_exit": 0,
+  "bundled_rjhi_passed": 6,
+  "bundled_snb_preserved": 2,
+  "zip_sha256": "26be297a0b117bd906f751ff44aa8cee43e28638ea45b473a69eebcf1588804b"
+}
