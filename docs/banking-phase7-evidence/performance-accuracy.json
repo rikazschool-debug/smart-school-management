@@ -1,0 +1,50 @@
+[
+  {
+    "weakMin": 35,
+    "cases": 16,
+    "old": {
+      "count": 89,
+      "sha256": "cbabf14c3c93c837e2c5df890e9a63749c1b35f2943c03be8a10bb5819780997",
+      "conflicts": 84
+    },
+    "new": {
+      "count": 89,
+      "sha256": "cbabf14c3c93c837e2c5df890e9a63749c1b35f2943c03be8a10bb5819780997",
+      "conflicts": 84
+    },
+    "passed": true,
+    "stableReplay": true
+  },
+  {
+    "weakMin": 40,
+    "cases": 16,
+    "old": {
+      "count": 15,
+      "sha256": "dae9cd47de5b84e6e2f7fe49a4d157688c929a649fc5c45f7a8f8bef20e22776",
+      "conflicts": 8
+    },
+    "new": {
+      "count": 15,
+      "sha256": "dae9cd47de5b84e6e2f7fe49a4d157688c929a649fc5c45f7a8f8bef20e22776",
+      "conflicts": 8
+    },
+    "passed": true,
+    "stableReplay": true
+  },
+  {
+    "weakMin": 90,
+    "cases": 16,
+    "old": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "conflicts": 0
+    },
+    "new": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "conflicts": 0
+    },
+    "passed": true,
+    "stableReplay": true
+  }
+]

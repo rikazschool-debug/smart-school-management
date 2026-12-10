@@ -1,0 +1,213 @@
+[
+  {
+    "rows": [
+      11
+    ],
+    "rule": "Filtered confirmed queue counts exactly its one returned match",
+    "expected": [
+      1,
+      [
+        "c4694a06-68cc-4479-be2c-4228ad2f7e8e"
+      ]
+    ],
+    "actual": [
+      1,
+      [
+        "c4694a06-68cc-4479-be2c-4228ad2f7e8e"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      11
+    ],
+    "rule": "Queue excludes conflict, possible and returned candidates: {'classification': 'conflict'}",
+    "expected": [
+      0,
+      []
+    ],
+    "actual": [
+      0,
+      []
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      11
+    ],
+    "rule": "Queue excludes conflict, possible and returned candidates: {'match_status': 'possible'}",
+    "expected": [
+      0,
+      []
+    ],
+    "actual": [
+      0,
+      []
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      11
+    ],
+    "rule": "Queue excludes conflict, possible and returned candidates: {'status': 'returned'}",
+    "expected": [
+      0,
+      []
+    ],
+    "actual": [
+      0,
+      []
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      50
+    ],
+    "rule": "Foreign-school obligation cannot be allocated to a verified first-school child",
+    "expected": true,
+    "actual": true,
+    "passed": true
+  },
+  {
+    "rows": [
+      50
+    ],
+    "rule": "Cross-school refusal creates no financial record",
+    "expected": {
+      "links": 27,
+      "groups": 22,
+      "receipts": 33,
+      "allocations": 36,
+      "collections": 33,
+      "notifications": 61
+    },
+    "actual": {
+      "links": 27,
+      "groups": 22,
+      "receipts": 33,
+      "allocations": 36,
+      "collections": 33,
+      "notifications": 61
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      129
+    ],
+    "rule": "Matching grant remains true while financial approval is independently refused",
+    "expected": [
+      "t",
+      true
+    ],
+    "actual": [
+      "t",
+      true
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      129
+    ],
+    "rule": "Denied approval preserves every collection, receipt and link",
+    "expected": {
+      "links": 27,
+      "groups": 22,
+      "receipts": 33,
+      "allocations": 36,
+      "collections": 33,
+      "notifications": 61
+    },
+    "actual": {
+      "links": 27,
+      "groups": 22,
+      "receipts": 33,
+      "allocations": 36,
+      "collections": 33,
+      "notifications": 61
+    },
+    "passed": true
+  },
+  {
+    "rows": [
+      41
+    ],
+    "rule": "graduated student repays exactly 100 of the original 700 historical debt",
+    "expected": [
+      100,
+      600,
+      1,
+      1
+    ],
+    "actual": [
+      100,
+      600.0,
+      1,
+      1
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      41,
+      153
+    ],
+    "rule": "graduated repayment preserves original debt snapshot and closed year",
+    "expected": "{\"id\": \"89a0dfb1-2b9d-47fc-a586-f8ba24b31dcb\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:54.963703+00:00\", \"student_id\": \"c69c38ab-89c4-4193-8b20-30bf58f88b16\", \"updated_at\": \"2026-12-10T07:52:54.963703+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+    "actual": "{\"id\": \"89a0dfb1-2b9d-47fc-a586-f8ba24b31dcb\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:54.963703+00:00\", \"student_id\": \"c69c38ab-89c4-4193-8b20-30bf58f88b16\", \"updated_at\": \"2026-12-10T07:52:54.963703+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+    "passed": true
+  },
+  {
+    "rows": [
+      42
+    ],
+    "rule": "withdrawn student repays exactly 100 of the original 700 historical debt",
+    "expected": [
+      100,
+      600,
+      1,
+      1
+    ],
+    "actual": [
+      100,
+      600.0,
+      1,
+      1
+    ],
+    "passed": true
+  },
+  {
+    "rows": [
+      42,
+      153
+    ],
+    "rule": "withdrawn repayment preserves original debt snapshot and closed year",
+    "expected": "{\"id\": \"43614058-5169-45c4-8bca-3ebf746fcf2c\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:55.137525+00:00\", \"student_id\": \"2659f6bc-1447-46b3-a780-bc60fc69045c\", \"updated_at\": \"2026-12-10T07:52:55.137525+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+    "actual": "{\"id\": \"43614058-5169-45c4-8bca-3ebf746fcf2c\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:55.137525+00:00\", \"student_id\": \"2659f6bc-1447-46b3-a780-bc60fc69045c\", \"updated_at\": \"2026-12-10T07:52:55.137525+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+    "passed": true
+  },
+  {
+    "rows": [
+      157
+    ],
+    "rule": "Four independently keyed concurrent financial approvals create four exact payments and receipts",
+    "expected": [
+      400,
+      4,
+      4,
+      4
+    ],
+    "actual": [
+      400.0,
+      4,
+      4,
+      4
+    ],
+    "passed": true
+  }
+]

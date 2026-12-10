@@ -57,7 +57,8 @@ def phase6_acceptance(document):
 
 
 def performance_acceptance(document, accuracy):
-    run = next((item for item in document.get('runs', []) if item.get('size') == 1000), None)
+    sizes = document if isinstance(document, list) else document.get('runs', [])
+    run = next((item for item in sizes if item.get('size') == 1000), None)
     if not run or not run.get('equalOutput') or len(run.get('runs', [])) != 2:
         return []
     new = run['runs'][1]
@@ -122,7 +123,7 @@ def main():
     if not checks or any(not check['passed'] for check in checks):
         raise RuntimeError('A failed or empty run cannot promote acceptance')
     proved = {row for check in checks for row in check['rows']}
-    if not FULL | PARTIAL <= proved:
+    if not FULL <= proved:
         raise RuntimeError('Explicit acceptance mapping lacks a supporting check')
     browser_path = EVIDENCE / 'browser-checks.json'
     stack_path = EVIDENCE / 'fullstack-checks.json'

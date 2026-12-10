@@ -1,0 +1,52 @@
+[
+  {
+    "size": 1000,
+    "runs": [
+      {
+        "mode": "old",
+        "size": 1000,
+        "first": {
+          "seconds": 80.86319354599982,
+          "batches": 10,
+          "new": 2000,
+          "processed": 1000
+        },
+        "replay": {
+          "seconds": 82.26314304900006,
+          "batches": 10,
+          "new": 0,
+          "processed": 1000
+        },
+        "output": {
+          "count": 2000,
+          "sha256": "dac1c3c5e94c121594416ec91bd297e65638db8854690745ba27aeb6d0677b5c",
+          "conflicts": 2000
+        },
+        "stableReplay": true
+      },
+      {
+        "mode": "new",
+        "size": 1000,
+        "first": {
+          "seconds": 5.560042500999771,
+          "batches": 10,
+          "new": 2000,
+          "processed": 1000
+        },
+        "replay": {
+          "seconds": 5.218334972001685,
+          "batches": 10,
+          "new": 0,
+          "processed": 1000
+        },
+        "output": {
+          "count": 2000,
+          "sha256": "dac1c3c5e94c121594416ec91bd297e65638db8854690745ba27aeb6d0677b5c",
+          "conflicts": 2000
+        },
+        "stableReplay": true
+      }
+    ],
+    "equalOutput": true
+  }
+]

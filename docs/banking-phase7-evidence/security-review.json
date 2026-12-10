@@ -1,0 +1,126 @@
+{
+  "publicRpc": [
+    {
+      "signature": "bank_credit_use(uuid,uuid,jsonb)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_finance_approve(uuid,uuid,jsonb)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_finance_credit(uuid,uuid,jsonb)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_finance_decide(uuid,text,text)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_finance_detail(uuid)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_finance_queue(uuid,jsonb)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_finance_return(uuid,uuid,jsonb)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_finance_reverse(uuid,uuid,text)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_operation_detail(uuid)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_operation_list(uuid,uuid,jsonb)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_settlement_decide(uuid,text,text)",
+      "fixed_path": true,
+      "authenticated": true
+    },
+    {
+      "signature": "bank_settlement_save(uuid,date,date)",
+      "fixed_path": true,
+      "authenticated": true
+    }
+  ],
+  "internalHelpers": [
+    {
+      "signature": "_bank_fin_ok(uuid,text)",
+      "authenticated": false
+    },
+    {
+      "signature": "_bank_fin_guard(uuid,text)",
+      "authenticated": false
+    },
+    {
+      "signature": "_bank_fin_gate()",
+      "authenticated": false
+    },
+    {
+      "signature": "_bank_fin_revision(uuid)",
+      "authenticated": false
+    },
+    {
+      "signature": "_sf_reverse_core(uuid,uuid,text)",
+      "authenticated": false
+    },
+    {
+      "signature": "_sf_credit_move_core(uuid,uuid,text,uuid,uuid,numeric,text,text)",
+      "authenticated": false
+    },
+    {
+      "signature": "private.bank_mock_statement_register(uuid,date,date,bigint,bigint,text,boolean)",
+      "authenticated": false
+    }
+  ],
+  "tables": [
+    {
+      "rls": true,
+      "table": "bank_financial_operations",
+      "write": false
+    },
+    {
+      "rls": true,
+      "table": "sf_collection_returns",
+      "write": false
+    },
+    {
+      "rls": true,
+      "table": "sf_collection_return_lines",
+      "write": false
+    },
+    {
+      "rls": true,
+      "table": "sf_credit_compensations",
+      "write": false
+    },
+    {
+      "rls": true,
+      "table": "bank_return_evidence",
+      "write": false
+    },
+    {
+      "rls": true,
+      "table": "private.bank_mock_statement_coverage",
+      "write": false
+    }
+  ]
+}

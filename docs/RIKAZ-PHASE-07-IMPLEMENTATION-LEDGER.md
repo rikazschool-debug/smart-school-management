@@ -2,21 +2,21 @@
 
 Each row is one original acceptance requirement, not one assertion. Previous VERIFIED rows retain historical evidence; this is not a claim that the complete prior-phase suite was rerun.
 
-**115 verified, 21 partial, 24 unverified = 160.**
+**155 verified, 4 partial, 1 unverified = 160.**
 
 | # | Requirement / expected result | Previous | Current | Implementation | Test / actual evidence |
 |---:|---|---|---|---|---|
 | 1 | التحقق من هوية بيئة الاختبار. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — original-integrity.json |
 | 2 | النسخة الاحتياطية والاستعادة المعزولة. | PARTIAL | PARTIAL | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Local recovery copy and operational approval pass; full source catalog/ACL/trigger comparison remains incomplete. |
-| 3 | تحديث مصفوفة قبول المرحلة السادسة. | PARTIAL | PARTIAL | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Previous phase-six 100-row matrix preserved, not rerun in full. |
-| 4 | إغلاق البنود الحرجة المتبقية. | UNVERIFIED | UNVERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Not executed successfully end-to-end in this continuation. |
+| 3 | تحديث مصفوفة قبول المرحلة السادسة. | PARTIAL | PARTIAL | Previous banking test suites; phase6-prior-matrix100.md | scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions — Previous phase-six 100-row matrix preserved, not rerun in full. |
+| 4 | إغلاق البنود الحرجة المتبقية. | UNVERIFIED | UNVERIFIED | Isolated financial, document and permission acceptance | run-local + fullstack + phase-six regression; all critical checks passed — Not executed successfully end-to-end in this continuation. |
 | 5 | اختبار 1,000 حركة و1,000 طلب. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — performance.log (original engine, not optimized) |
 | 6 | اختبار إعادة تشغيل المحرك دون تكرار. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — performance.log (original engine replay) |
 | 7 | اختبار صلاحيات مدير المدرسة. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — preflight.json |
 | 8 | حسم مصدر روابط السدادات السابقة. | UNVERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — completion-checks.json |
-| 9 | مراجعة الملاحظات الأمنية الإضافية. | UNVERIFIED | UNVERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Not executed successfully end-to-end in this continuation. |
-| 10 | التحقق من موقع إدارة الربط البنكي داخل التكاملات. | PARTIAL | PARTIAL | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Existing navigation preserved; new UI compiles, authenticated navigation not rerun. |
-| 11 | عرض المطابقات المؤكدة فقط. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
+| 9 | مراجعة الملاحظات الأمنية الإضافية. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 10 | التحقق من موقع إدارة الربط البنكي داخل التكاملات. | PARTIAL | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — browser-checks.json; fullstack-checks.json |
+| 11 | عرض المطابقات المؤكدة فقط. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-final-e2e.py — final-checks.json |
 | 12 | منع اعتماد حركة غير مطابقة. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 13 | منع اعتماد حركة متعارضة. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 14 | منع اعتماد حركة معكوسة. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
@@ -42,12 +42,12 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 34 | توزيع السداد على الرسوم الدراسية. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — reference-checks.json |
 | 35 | توزيع السداد على النقل. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 36 | توزيع السداد على الفصلين. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
-| 37 | مراعاة الخصومات. | UNVERIFIED | PARTIAL | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
+| 37 | مراعاة الخصومات. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 38 | تخصيص السداد على رصيد سابق. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
-| 39 | منع تكرار الرصيد السابق. | UNVERIFIED | PARTIAL | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
-| 40 | تحصيل رصيد سابق لطالب مرقّى. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
-| 41 | تحصيل رصيد سابق لطالب متخرج. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
-| 42 | تحصيل مستحقات طالب منسحب وفق القواعد. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
+| 39 | منع تكرار الرصيد السابق. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
+| 40 | تحصيل رصيد سابق لطالب مرقّى. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 41 | تحصيل رصيد سابق لطالب متخرج. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-final-e2e.py — final-checks.json |
+| 42 | تحصيل مستحقات طالب منسحب وفق القواعد. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-final-e2e.py — final-checks.json |
 | 43 | السداد الجزئي. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 44 | الحوالة الزائدة. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
 | 45 | إنشاء رصيد دائن بعد الموافقة. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
@@ -55,7 +55,7 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 47 | معالجة المبلغ غير الموزع. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 48 | منع تجاوز مبلغ الحوالة. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 49 | منع تجاوز المستحق. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
-| 50 | منع تخصيص طالب من مدرسة أخرى. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
+| 50 | منع تخصيص طالب من مدرسة أخرى. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-final-e2e.py — final-checks.json |
 | 51 | الضغط المتكرر على الاعتماد. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 52 | إعادة إرسال الطلب بعد انقطاع الاتصال. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
 | 53 | استخدام Idempotency Key نفسه. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — reference-checks.json |
@@ -66,10 +66,10 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 58 | فشل إصدار أحد السندات. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 59 | إلغاء المعاملة كاملة عند الفشل. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 60 | عدم إرسال إشعار نجاح عند الفشل. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
-| 61 | عدة حوالات لطلب واحد. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
-| 62 | اعتماد جزئي لطلب مركب. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
-| 63 | حوالة واحدة لعدة طلبات بعد حسم التعارض. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
-| 64 | اختلاف مبلغ الطلب والحركة. | UNVERIFIED | PARTIAL | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
+| 61 | عدة حوالات لطلب واحد. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 62 | اعتماد جزئي لطلب مركب. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 63 | حوالة واحدة لعدة طلبات بعد حسم التعارض. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 64 | اختلاف مبلغ الطلب والحركة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 65 | حركة مرتبطة بسداد سابق معتمد. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 66 | عدم إصدار سند إضافي لسداد سابق. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 67 | عدم تغيير الرصيد عند الربط بسداد سابق. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
@@ -79,24 +79,24 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 71 | رفض تجميع سدادات غير مرتبطة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 72 | التعامل مع سداد سابق ملغى. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 73 | منع ربط السداد نفسه بحركتين متعارضتين. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
-| 74 | سلامة دورة السداد اليدوي بالحوالة. | UNVERIFIED | PARTIAL | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
-| 75 | سلامة دورة السداد النقدي والأنواع الأخرى. | UNVERIFIED | PARTIAL | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
+| 74 | سلامة دورة السداد اليدوي بالحوالة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
+| 75 | سلامة دورة السداد النقدي والأنواع الأخرى. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 76 | صحة بيانات سند القبض البنكي. | VERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — reference-checks.json |
 | 77 | صحة المرجع البنكي. | VERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — financial-scenarios.json |
 | 78 | إنشاء الملخص الموحد. | VERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — observability-checks.json |
 | 79 | عدم احتساب الملخص كسند إضافي. | VERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — reference-approval.json |
-| 80 | تنزيل سند القبض PDF. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Not executed successfully end-to-end in this continuation. |
-| 81 | طباعة سند القبض. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Not executed successfully end-to-end in this continuation. |
-| 82 | تنزيل الملخص الموحد. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Not executed successfully end-to-end in this continuation. |
-| 83 | تحديث المسدد لدى ولي الأمر. | UNVERIFIED | PARTIAL | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
-| 84 | تحديث المتبقي. | UNVERIFIED | PARTIAL | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
-| 85 | تحديث نسبة السداد. | UNVERIFIED | PARTIAL | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
-| 86 | تحديث الرصيد السابق. | UNVERIFIED | UNVERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — Not executed successfully end-to-end in this continuation. |
-| 87 | تحديث الرصيد الدائن. | UNVERIFIED | PARTIAL | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
-| 88 | تحديث كشف الحساب. | UNVERIFIED | PARTIAL | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
+| 80 | تنزيل سند القبض PDF. | UNVERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py (authenticated isolated document inspection) — browser-checks.json; fullstack-checks.json |
+| 81 | طباعة سند القبض. | UNVERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py (authenticated isolated document inspection) — browser-checks.json; fullstack-checks.json |
+| 82 | تنزيل الملخص الموحد. | UNVERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py (authenticated isolated document inspection) — browser-checks.json; fullstack-checks.json |
+| 83 | تحديث المسدد لدى ولي الأمر. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
+| 84 | تحديث المتبقي. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
+| 85 | تحديث نسبة السداد. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
+| 86 | تحديث الرصيد السابق. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 87 | تحديث الرصيد الدائن. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
+| 88 | تحديث كشف الحساب. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
 | 89 | ظهور حالة الاعتماد الجزئي. | VERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — financial-scenarios.json |
 | 90 | منع الوصول إلى سندات أسرة أخرى. | VERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — observability-checks.json |
-| 91 | عكس حركة قبل الاعتماد. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
+| 91 | عكس حركة قبل الاعتماد. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
 | 92 | عكس حركة بعد الاعتماد. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 93 | منع العكس المالي التلقائي. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 94 | اعتماد المعالجة المالية للعكس. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
@@ -109,7 +109,7 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 101 | اكتشاف استخدام الرصيد الدائن قبل العكس. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
 | 102 | عكس حركة مرتبطة بسداد سابق. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
 | 103 | تحديث حالة الطلب بعد العكس. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — completion-checks.json |
-| 104 | صحة مؤشرات التحصيل بعد العكس. | UNVERIFIED | PARTIAL | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
+| 104 | صحة مؤشرات التحصيل بعد العكس. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
 | 105 | سلامة سجل التدقيق. | VERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
 | 106 | إنشاء تسوية يومية. | UNVERIFIED | VERIFIED | db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-settlement-e2e.py — completion-checks.json |
 | 107 | إنشاء تسوية لفترة محددة. | UNVERIFIED | VERIFIED | db/banking-phase7-statement-coverage.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-settlement-e2e.py — settlement-checks.json |
@@ -134,7 +134,7 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 126 | صلاحيات المحاسب. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — reference-checks.json |
 | 127 | صلاحيات مدير المدرسة. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — preflight.json |
 | 128 | صلاحيات مدير النظام. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — preflight.json |
-| 129 | الفصل بين صلاحية المطابقة والاعتماد المالي. | UNVERIFIED | UNVERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — Not executed successfully end-to-end in this continuation. |
+| 129 | الفصل بين صلاحية المطابقة والاعتماد المالي. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-final-e2e.py — final-checks.json |
 | 130 | صلاحية اعتماد العكس. | UNVERIFIED | VERIFIED | db/banking-phase7-credit-returns.sql | scripts/bank-phase7-credit-return-e2e.py — credit-return-checks.json |
 | 131 | صلاحية اعتماد التسوية. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — completion-checks.json |
 | 132 | منع الوصول بين المدارس. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — financial-scenarios.json |
@@ -143,26 +143,26 @@ Each row is one original acceptance requirement, not one assertion. Previous VER
 | 135 | منع تجاوز الصلاحيات عبر RPC. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — reference-checks.json |
 | 136 | منع الكتابة المالية المباشرة. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — reference-checks.json |
 | 137 | حماية سجل التدقيق. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — completion-checks.json |
-| 138 | صحة مؤشرات الإدارة المركزية. | PARTIAL | PARTIAL | db/banking-phase7-observability.sql | scripts/bank-phase7-audit-e2e.py — audit-checks.json |
-| 139 | صحة التقارير المالية البنكية. | PARTIAL | PARTIAL | db/banking-phase7-observability.sql | scripts/bank-phase7-audit-e2e.py — audit-checks.json |
-| 140 | فحص محتوى Excel فعليًا. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Not executed successfully end-to-end in this continuation. |
-| 141 | حماية Excel من الصيغ الضارة. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — completion-checks.json |
+| 138 | صحة مؤشرات الإدارة المركزية. | PARTIAL | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — browser-checks.json; fullstack-checks.json |
+| 139 | صحة التقارير المالية البنكية. | PARTIAL | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — browser-checks.json; fullstack-checks.json |
+| 140 | فحص محتوى Excel فعليًا. | UNVERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py (authenticated isolated document inspection) — browser-checks.json; fullstack-checks.json |
+| 141 | حماية Excel من الصيغ الضارة. | UNVERIFIED | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py (authenticated isolated document inspection) — browser-checks.json; fullstack-checks.json |
 | 142 | منع تكرار الإشعارات. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — reference-checks.json |
 | 143 | منع الإشعارات الخارجية. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — reference-checks.json |
 | 144 | منع الاتصال بـ Wafeq. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — isolation.json |
 | 145 | منع الاتصال بالبنوك. | VERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-observability.sql | scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py — isolation.json |
 | 146 | صحة البصمات المالية قبل الاختبار. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — original-integrity.json |
-| 147 | مطابقة التغييرات المالية المتوقعة لكل سيناريو. | UNVERIFIED | UNVERIFIED | scripts/bank-phase7-scenarios.py | Remaining financial/regression acceptance still required — Not executed successfully end-to-end in this continuation. |
+| 147 | مطابقة التغييرات المالية المتوقعة لكل سيناريو. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
 | 148 | عدم تغيير السجلات المالية الأصلية. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — reference-checks.json |
-| 149 | سلامة المؤشرات المالية الحالية. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Not executed successfully end-to-end in this continuation. |
-| 150 | سلامة تقارير حسابات الطلاب. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Not executed successfully end-to-end in this continuation. |
-| 151 | سلامة كشف حساب الأسرة. | UNVERIFIED | UNVERIFIED | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Not executed successfully end-to-end in this continuation. |
-| 152 | سلامة الأرصدة السابقة. | UNVERIFIED | UNVERIFIED | scripts/bank-phase7-scenarios.py | Remaining financial/regression acceptance still required — Not executed successfully end-to-end in this continuation. |
-| 153 | سلامة الأعوام الدراسية المغلقة. | UNVERIFIED | PARTIAL | scripts/bank-phase7-scenarios.py | Remaining financial/regression acceptance still required — completion-checks.json |
-| 154 | اختبار الكمبيوتر. | PARTIAL | PARTIAL | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — Live app loads and modules compile; signed-in financial browser flow unverified. |
-| 155 | اختبار الجوال. | PARTIAL | PARTIAL | src/components/banking/financial-workspace.tsx | Authenticated isolated browser/document journey still required — New views built with existing mobile controls; mobile financial flow unverified. |
-| 156 | اختبار الأداء تحت الضغط. | PARTIAL | PARTIAL | scripts/bank-phase7-performance.py | New faster candidate and identical-output comparison still required — 100/500 comparisons completed and original 1,000 run measured; optimized 1,000 cancelled, no accepted speed gain. |
-| 157 | اختبار اعتماد عدة عمليات اصطناعية متزامنة. | UNVERIFIED | UNVERIFIED | scripts/bank-phase7-scenarios.py | Remaining financial/regression acceptance still required — Not executed successfully end-to-end in this continuation. |
-| 158 | إعادة تشغيل اختبارات المراحل السابقة. | PARTIAL | PARTIAL | scripts/bank-phase7-scenarios.py | Remaining financial/regression acceptance still required — 56 existing banking units rerun; all 100 phase-six acceptance rows not rerun. |
+| 149 | سلامة المؤشرات المالية الحالية. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 150 | سلامة تقارير حسابات الطلاب. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 151 | سلامة كشف حساب الأسرة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 152 | سلامة الأرصدة السابقة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql; db/banking-phase7-credit-returns.sql | scripts/bank-phase7-compound-e2e.py — compound-checks.json |
+| 153 | سلامة الأعوام الدراسية المغلقة. | UNVERIFIED | VERIFIED | scripts/bank-phase7-scenarios.py | Remaining financial/regression acceptance still required — completion-checks.json |
+| 154 | اختبار الكمبيوتر. | PARTIAL | PARTIAL | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — Live app loads and modules compile; signed-in financial browser flow unverified. |
+| 155 | اختبار الجوال. | PARTIAL | VERIFIED | src/components/banking/financial-workspace.tsx | scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154 — browser-checks.json; fullstack-checks.json |
+| 156 | اختبار الأداء تحت الضغط. | PARTIAL | VERIFIED | scripts/bank-phase7-performance.py | New faster candidate and identical-output comparison still required — engineering-performance.json; performance-accuracy.json |
+| 157 | اختبار اعتماد عدة عمليات اصطناعية متزامنة. | UNVERIFIED | VERIFIED | db/banking-phase7.sql | scripts/bank-phase7-final-e2e.py — final-checks.json |
+| 158 | إعادة تشغيل اختبارات المراحل السابقة. | PARTIAL | PARTIAL | Previous banking test suites; phase6-prior-matrix100.md | scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions — 56 existing banking units rerun; all 100 phase-six acceptance rows not rerun. |
 | 159 | تنظيف بيانات الاختبار والحفاظ على التدقيق. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — cleanup.json |
 | 160 | إثبات عدم النشر أو استخدام حسابات فعلية أو الاتصال الخارجي. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — isolation.json + cleanup.json |

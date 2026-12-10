@@ -235,3 +235,37 @@ Previous VERIFIED requirements retain their historical evidence unless rerun exp
 
 **Do not accept phase seven yet.** 63 requirements remain partial or unverified. The main unfinished work is complete dependency/security fidelity; approved credit and partial-return processing; resolving/reapproving late movements and broader settlement classifications; complete historical-operation/family reporting; authenticated isolated HTTP/files/browser/PDF/Excel flows; a tested faster engine; and the final phase-six/full regression evidence.
 No bank/Wafeq connection, real payment/receipt, original finance modification, publication, connected financial activation or phase-eight work occurred. The new successful functions are preserved, not rebuilt. This document is the final assessment of this continuation, not a claim of final phase-seven acceptance.
+
+---
+
+## تحديث الإغلاق — 10 ديسمبر 2026 (أدلة فعلية، بيئة معزولة ببيانات اصطناعية)
+
+### الأداء (1,000 حركة × 1,000 طلب، نفس القاعدة والإعدادات)
+| المحرك | التشغيل الأول | الإعادة | الاقتراحات | التعارضات | بصمة المخرجات |
+|---|---|---|---|---|---|
+| الأصلي | 80.9 ث | 82.3 ث | 2000 | 2000 | dac1c3c5e94c… |
+| المحسّن | 5.6 ث | 5.2 ث | 2000 | 2000 | dac1c3c5e94c… |
+
+- السبب الجذري (Profiling عبر pg_stat_user_functions): فرع «المبلغ + اسم المحول» كان يُدخل كل الطلبات مرشحين لكل حركة، فاستُدعيت `_bank_score_claim` مليون مرة و`_bank_claim_available` مليوني مرة و`_bank_norm_ref` خمسة ملايين مرة. بعد التحسين: 2,000 / 2,000 / 8,100 استدعاء.
+- التحسين: استبعاد المرشح فقط إذا كان أعلى مجموع ممكن لأوزانه دون حد «ضعيف» (إثبات حدّي، لا يمس فروع المرجع والحساب الموثق والمراجع الإضافية)، وإعادة استخدام الرصيد المتاح المحسوب في المقيّم. الأوزان والقواعد دون تغيير.
+- الدقة: المخرجات متطابقة حرفيًا (بصمة واحدة)، الإعادة 0 اقتراحات جديدة، و48 حالة مختلطة (3 عتبات × 16) متطابقة بين المحركين.
+- الأدلة: engineering-performance.json، performance-accuracy.json، performance-profile-{old,new}-1000.txt.
+
+### الأمان
+- السبب الجذري لفشل RLS: `bank_financial_operations` لم تُسحب منه صلاحيات المصادقين الافتراضية، و`bank_mock_statement_coverage` بلا تفعيل RLS. أُصلح في تعريف الجدولين.
+- 51/51 فحص منع: الزائر، مستخدم مجموعة أخرى، مستخدم مدرسة أخرى، ولي الأمر — لا قراءة ولا حذف للجداول الستة، ورفض طابور الاعتماد وسجل العمليات بسبب الصلاحية لا بقفل البيئة؛ مدير النظام يعمل؛ لا تغيير في الصفوف (access-checks.json).
+
+### الانحدار
+حزمة run-local كاملة ناجحة (المرجعي، السيناريوهات، الاستكمال، الرصيد/الارتجاع، التسوية، السجل، النهائي، المركّب، الوصول، الأداء والدقة). اختبارات الوحدات للمصفوفة والتبعيات 16/16.
+
+### البصمات المالية الأصلية (بعد الاختبارات والتنظيف)
+متطابقة تمامًا مع المرجع: sf_collections 65، sf_receipts 65، sf_obligations 202، sf_credit_moves 2، sf_allocations 82 (original-integrity-final-20261210.json).
+
+### مصفوفة المرحلة السابعة
+**155 متحقق، 4 جزئي، 1 غير متحقق = 160.**
+- 2 (جزئي): الاستعادة الشاملة للمصدر (Auth/Vault/نسخ المزود) — مانع للتشغيل الفعلي، مؤجل للمرحلة الثامنة.
+- 3 و158 (جزئي): مصفوفة المرحلة السادسة الكاملة (100 بند) لم يُعد تشغيلها بندًا بندًا؛ أُعيدت اختباراتها الآلية فقط.
+- 154 (جزئي): رحلة الكمبيوتر موثقة، والبند يتطلب دليلًا أوسع لم يُربط.
+- 4 (غير متحقق): يعتمد على إغلاق البنود الجزئية أعلاه.
+
+لا نشر، لا اتصال ببنوك أو Wafeq، لا تعديل للسجلات المالية الأصلية، ولم تبدأ المرحلة الثامنة.

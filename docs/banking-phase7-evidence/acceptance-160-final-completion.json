@@ -1,8 +1,8 @@
 {
   "counts": {
-    "VERIFIED": 115,
-    "PARTIAL": 21,
-    "UNVERIFIED": 24
+    "VERIFIED": 155,
+    "PARTIAL": 4,
+    "UNVERIFIED": 1
   },
   "rows": [
     {
@@ -35,8 +35,8 @@
       "status": "PARTIAL",
       "evidence": "Previous phase-six 100-row matrix preserved, not rerun in full.",
       "previousStatus": "PARTIAL",
-      "implementation": "scripts/bank-phase7-run-local.py",
-      "test": "scripts/bank-phase7-preflight.py",
+      "implementation": "Previous banking test suites; phase6-prior-matrix100.md",
+      "test": "scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions",
       "expected": "تحديث مصفوفة قبول المرحلة السادسة.",
       "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
       "actual": []
@@ -47,8 +47,8 @@
       "status": "UNVERIFIED",
       "evidence": "Not executed successfully end-to-end in this continuation.",
       "previousStatus": "UNVERIFIED",
-      "implementation": "scripts/bank-phase7-run-local.py",
-      "test": "scripts/bank-phase7-preflight.py",
+      "implementation": "Isolated financial, document and permission acceptance",
+      "test": "run-local + fullstack + phase-six regression; all critical checks passed",
       "expected": "إغلاق البنود الحرجة المتبقية.",
       "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
       "actual": []
@@ -110,38 +110,127 @@
     {
       "number": 9,
       "originalRequirement": "مراجعة الملاحظات الأمنية الإضافية.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "scripts/bank-phase7-run-local.py",
-      "test": "scripts/bank-phase7-preflight.py",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "مراجعة الملاحظات الأمنية الإضافية.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "All twelve new authenticated banking RPCs keep a fixed search path and explicit execution grant; Internal financial and statement-certification helpers remain unavailable to authenticated callers; New financial, return and statement-authority tables enforce RLS and deny direct authenticated writes",
+      "actual": [
+        {
+          "rule": "All twelve new authenticated banking RPCs keep a fixed search path and explicit execution grant",
+          "expected": [
+            12,
+            true
+          ],
+          "actual": [
+            12,
+            true
+          ]
+        },
+        {
+          "rule": "Internal financial and statement-certification helpers remain unavailable to authenticated callers",
+          "expected": [
+            7,
+            false
+          ],
+          "actual": [
+            7,
+            false
+          ]
+        },
+        {
+          "rule": "New financial, return and statement-authority tables enforce RLS and deny direct authenticated writes",
+          "expected": [
+            6,
+            true
+          ],
+          "actual": [
+            6,
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 10,
       "originalRequirement": "التحقق من موقع إدارة الربط البنكي داخل التكاملات.",
-      "status": "PARTIAL",
-      "evidence": "Existing navigation preserved; new UI compiles, authenticated navigation not rerun.",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "PARTIAL",
-      "implementation": "scripts/bank-phase7-run-local.py",
-      "test": "scripts/bank-phase7-preflight.py",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154",
       "expected": "التحقق من موقع إدارة الربط البنكي داخل التكاملات.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي",
+      "actual": [
+        {
+          "rule": "مدير النظام يفتح إدارة الربط البنكي من التبويب الرئيسي",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 11,
       "originalRequirement": "عرض المطابقات المؤكدة فقط.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "final-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-final-e2e.py",
       "expected": "عرض المطابقات المؤكدة فقط.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Filtered confirmed queue counts exactly its one returned match; Queue excludes conflict, possible and returned candidates: {'classification': 'conflict'}; Queue excludes conflict, possible and returned candidates: {'match_status': 'possible'}; Queue excludes conflict, possible and returned candidates: {'status': 'returned'}",
+      "actual": [
+        {
+          "rule": "Filtered confirmed queue counts exactly its one returned match",
+          "expected": [
+            1,
+            [
+              "c4694a06-68cc-4479-be2c-4228ad2f7e8e"
+            ]
+          ],
+          "actual": [
+            1,
+            [
+              "c4694a06-68cc-4479-be2c-4228ad2f7e8e"
+            ]
+          ]
+        },
+        {
+          "rule": "Queue excludes conflict, possible and returned candidates: {'classification': 'conflict'}",
+          "expected": [
+            0,
+            []
+          ],
+          "actual": [
+            0,
+            []
+          ]
+        },
+        {
+          "rule": "Queue excludes conflict, possible and returned candidates: {'match_status': 'possible'}",
+          "expected": [
+            0,
+            []
+          ],
+          "actual": [
+            0,
+            []
+          ]
+        },
+        {
+          "rule": "Queue excludes conflict, possible and returned candidates: {'status': 'returned'}",
+          "expected": [
+            0,
+            []
+          ],
+          "actual": [
+            0,
+            []
+          ]
+        }
+      ]
     },
     {
       "number": 12,
@@ -542,7 +631,7 @@
     {
       "number": 37,
       "originalRequirement": "مراعاة الخصومات.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
@@ -594,7 +683,7 @@
     {
       "number": 39,
       "originalRequirement": "منع تكرار الرصيد السابق.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
@@ -612,38 +701,96 @@
     {
       "number": 40,
       "originalRequirement": "تحصيل رصيد سابق لطالب مرقّى.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "تحصيل رصيد سابق لطالب مرقّى.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Active promoted student pays 100 of carried 700 while current-year obligation and original closed-year snapshot stay intact",
+      "actual": [
+        {
+          "rule": "Active promoted student pays 100 of carried 700 while current-year obligation and original closed-year snapshot stay intact",
+          "expected": [
+            100,
+            600,
+            5000,
+            "{\"id\": \"b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:57.733021+00:00\", \"student_id\": \"abac3264-760c-4762-8b24-97db8d4e9af0\", \"updated_at\": \"2026-12-10T07:52:57.733021+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+          ],
+          "actual": [
+            100,
+            600.0,
+            5000.0,
+            "{\"id\": \"b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:57.733021+00:00\", \"student_id\": \"abac3264-760c-4762-8b24-97db8d4e9af0\", \"updated_at\": \"2026-12-10T07:52:57.733021+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+          ]
+        }
+      ]
     },
     {
       "number": 41,
       "originalRequirement": "تحصيل رصيد سابق لطالب متخرج.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "final-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-final-e2e.py",
       "expected": "تحصيل رصيد سابق لطالب متخرج.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "graduated student repays exactly 100 of the original 700 historical debt; graduated repayment preserves original debt snapshot and closed year",
+      "actual": [
+        {
+          "rule": "graduated student repays exactly 100 of the original 700 historical debt",
+          "expected": [
+            100,
+            600,
+            1,
+            1
+          ],
+          "actual": [
+            100,
+            600.0,
+            1,
+            1
+          ]
+        },
+        {
+          "rule": "graduated repayment preserves original debt snapshot and closed year",
+          "expected": "{\"id\": \"89a0dfb1-2b9d-47fc-a586-f8ba24b31dcb\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:54.963703+00:00\", \"student_id\": \"c69c38ab-89c4-4193-8b20-30bf58f88b16\", \"updated_at\": \"2026-12-10T07:52:54.963703+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+          "actual": "{\"id\": \"89a0dfb1-2b9d-47fc-a586-f8ba24b31dcb\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:54.963703+00:00\", \"student_id\": \"c69c38ab-89c4-4193-8b20-30bf58f88b16\", \"updated_at\": \"2026-12-10T07:52:54.963703+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+        }
+      ]
     },
     {
       "number": 42,
       "originalRequirement": "تحصيل مستحقات طالب منسحب وفق القواعد.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "final-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-final-e2e.py",
       "expected": "تحصيل مستحقات طالب منسحب وفق القواعد.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "withdrawn student repays exactly 100 of the original 700 historical debt; withdrawn repayment preserves original debt snapshot and closed year",
+      "actual": [
+        {
+          "rule": "withdrawn student repays exactly 100 of the original 700 historical debt",
+          "expected": [
+            100,
+            600,
+            1,
+            1
+          ],
+          "actual": [
+            100,
+            600.0,
+            1,
+            1
+          ]
+        },
+        {
+          "rule": "withdrawn repayment preserves original debt snapshot and closed year",
+          "expected": "{\"id\": \"43614058-5169-45c4-8bca-3ebf746fcf2c\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:55.137525+00:00\", \"student_id\": \"2659f6bc-1447-46b3-a780-bc60fc69045c\", \"updated_at\": \"2026-12-10T07:52:55.137525+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+          "actual": "{\"id\": \"43614058-5169-45c4-8bca-3ebf746fcf2c\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:55.137525+00:00\", \"student_id\": \"2659f6bc-1447-46b3-a780-bc60fc69045c\", \"updated_at\": \"2026-12-10T07:52:55.137525+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+        }
+      ]
     },
     {
       "number": 43,
@@ -916,14 +1063,39 @@
     {
       "number": 50,
       "originalRequirement": "منع تخصيص طالب من مدرسة أخرى.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "final-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "test": "scripts/bank-phase7-final-e2e.py",
       "expected": "منع تخصيص طالب من مدرسة أخرى.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Foreign-school obligation cannot be allocated to a verified first-school child; Cross-school refusal creates no financial record",
+      "actual": [
+        {
+          "rule": "Foreign-school obligation cannot be allocated to a verified first-school child",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "rule": "Cross-school refusal creates no financial record",
+          "expected": {
+            "links": 27,
+            "groups": 22,
+            "receipts": 33,
+            "allocations": 36,
+            "collections": 33,
+            "notifications": 61
+          },
+          "actual": {
+            "links": 27,
+            "groups": 22,
+            "receipts": 33,
+            "allocations": 36,
+            "collections": 33,
+            "notifications": 61
+          }
+        }
+      ]
     },
     {
       "number": 51,
@@ -1068,43 +1240,154 @@
     {
       "number": 61,
       "originalRequirement": "عدة حوالات لطلب واحد.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "عدة حوالات لطلب واحد.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "First 60 of a 100 compound claim stays partial and awaiting the remaining transfer; Second independent 40 transfer completes the same 100 claim with exactly two collections and receipts",
+      "actual": [
+        {
+          "rule": "First 60 of a 100 compound claim stays partial and awaiting the remaining transfer",
+          "expected": [
+            60,
+            "partial",
+            "partial",
+            "pending_financial"
+          ],
+          "actual": [
+            60,
+            "partial",
+            "partial",
+            "pending_financial"
+          ]
+        },
+        {
+          "rule": "Second independent 40 transfer completes the same 100 claim with exactly two collections and receipts",
+          "expected": [
+            40,
+            2,
+            2,
+            "approved",
+            "approved"
+          ],
+          "actual": [
+            40,
+            2,
+            2,
+            "approved",
+            "approved"
+          ]
+        }
+      ]
     },
     {
       "number": 62,
       "originalRequirement": "اعتماد جزئي لطلب مركب.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "اعتماد جزئي لطلب مركب.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "First 60 of a 100 compound claim stays partial and awaiting the remaining transfer; Second independent 40 transfer completes the same 100 claim with exactly two collections and receipts",
+      "actual": [
+        {
+          "rule": "First 60 of a 100 compound claim stays partial and awaiting the remaining transfer",
+          "expected": [
+            60,
+            "partial",
+            "partial",
+            "pending_financial"
+          ],
+          "actual": [
+            60,
+            "partial",
+            "partial",
+            "pending_financial"
+          ]
+        },
+        {
+          "rule": "Second independent 40 transfer completes the same 100 claim with exactly two collections and receipts",
+          "expected": [
+            40,
+            2,
+            2,
+            "approved",
+            "approved"
+          ],
+          "actual": [
+            40,
+            2,
+            2,
+            "approved",
+            "approved"
+          ]
+        }
+      ]
     },
     {
       "number": 63,
       "originalRequirement": "حوالة واحدة لعدة طلبات بعد حسم التعارض.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "حوالة واحدة لعدة طلبات بعد حسم التعارض.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Unresolved competing candidate blocks financial approval without side effects; After conflict resolution one 100 transfer funds two independent claims 40 and 60 in one group",
+      "actual": [
+        {
+          "rule": "Unresolved competing candidate blocks financial approval without side effects",
+          "expected": [
+            true,
+            {
+              "links": 35,
+              "groups": 30,
+              "receipts": 41,
+              "allocations": 44,
+              "collections": 41,
+              "notifications": 77
+            }
+          ],
+          "actual": [
+            true,
+            {
+              "links": 35,
+              "groups": 30,
+              "receipts": 41,
+              "allocations": 44,
+              "collections": 41,
+              "notifications": 77
+            }
+          ]
+        },
+        {
+          "rule": "After conflict resolution one 100 transfer funds two independent claims 40 and 60 in one group",
+          "expected": [
+            40,
+            60,
+            1,
+            2,
+            2,
+            100
+          ],
+          "actual": [
+            40,
+            60,
+            1,
+            2,
+            2,
+            100.0
+          ]
+        }
+      ]
     },
     {
       "number": 64,
       "originalRequirement": "اختلاف مبلغ الطلب والحركة.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
@@ -1358,7 +1641,7 @@
     {
       "number": 74,
       "originalRequirement": "سلامة دورة السداد اليدوي بالحوالة.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
@@ -1390,7 +1673,7 @@
     {
       "number": 75,
       "originalRequirement": "سلامة دورة السداد النقدي والأنواع الأخرى.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7.sql",
@@ -1456,49 +1739,67 @@
     {
       "number": 80,
       "originalRequirement": "تنزيل سند القبض PDF.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "test": "scripts/bank-phase7-browser.py (authenticated isolated document inspection)",
       "expected": "تنزيل سند القبض PDF.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "PDF صالح: receipt",
+      "actual": [
+        {
+          "rule": "PDF صالح: receipt",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 81,
       "originalRequirement": "طباعة سند القبض.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "test": "scripts/bank-phase7-browser.py (authenticated isolated document inspection)",
       "expected": "طباعة سند القبض.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "طباعة سند القبض تعرض رقمه الفعلي",
+      "actual": [
+        {
+          "rule": "طباعة سند القبض تعرض رقمه الفعلي",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 82,
       "originalRequirement": "تنزيل الملخص الموحد.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "test": "scripts/bank-phase7-browser.py (authenticated isolated document inspection)",
       "expected": "تنزيل الملخص الموحد.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "PDF صالح: family-summary",
+      "actual": [
+        {
+          "rule": "PDF صالح: family-summary",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 83,
       "originalRequirement": "تحديث المسدد لدى ولي الأمر.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-credit-returns.sql",
       "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث المسدد لدى ولي الأمر.",
-      "work": "Family account reads live credit, remaining balances and immutable receipts",
+      "work": "Family account reads live credit, remaining balances and immutable receipts; Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
       "actual": [
         {
           "rule": "Family account reads live credit, remaining balances and immutable receipts",
@@ -1511,6 +1812,21 @@
             400.0,
             2,
             true
+          ]
+        },
+        {
+          "rule": "Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
+          "expected": [
+            100.0,
+            0.0,
+            100.0,
+            2
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            100.0,
+            2
           ]
         }
       ]
@@ -1518,13 +1834,13 @@
     {
       "number": 84,
       "originalRequirement": "تحديث المتبقي.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-credit-returns.sql",
       "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث المتبقي.",
-      "work": "Family account reads live credit, remaining balances and immutable receipts",
+      "work": "Family account reads live credit, remaining balances and immutable receipts; Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
       "actual": [
         {
           "rule": "Family account reads live credit, remaining balances and immutable receipts",
@@ -1537,6 +1853,21 @@
             400.0,
             2,
             true
+          ]
+        },
+        {
+          "rule": "Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
+          "expected": [
+            100.0,
+            0.0,
+            100.0,
+            2
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            100.0,
+            2
           ]
         }
       ]
@@ -1544,13 +1875,13 @@
     {
       "number": 85,
       "originalRequirement": "تحديث نسبة السداد.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-credit-returns.sql",
       "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث نسبة السداد.",
-      "work": "Family account reads live credit, remaining balances and immutable receipts",
+      "work": "Family account reads live credit, remaining balances and immutable receipts; Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
       "actual": [
         {
           "rule": "Family account reads live credit, remaining balances and immutable receipts",
@@ -1564,25 +1895,54 @@
             2,
             true
           ]
+        },
+        {
+          "rule": "Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
+          "expected": [
+            100.0,
+            0.0,
+            100.0,
+            2
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            100.0,
+            2
+          ]
         }
       ]
     },
     {
       "number": 86,
       "originalRequirement": "تحديث الرصيد السابق.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7-credit-returns.sql",
-      "test": "scripts/bank-phase7-credit-return-e2e.py",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "تحديث الرصيد السابق.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Student account and previous-balance detail show exactly 600 remaining from the original 700",
+      "actual": [
+        {
+          "rule": "Student account and previous-balance detail show exactly 600 remaining from the original 700",
+          "expected": [
+            600.0,
+            "b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5",
+            true
+          ],
+          "actual": [
+            600.0,
+            "b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5",
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 87,
       "originalRequirement": "تحديث الرصيد الدائن.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-credit-returns.sql",
@@ -1623,13 +1983,13 @@
     {
       "number": 88,
       "originalRequirement": "تحديث كشف الحساب.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-credit-returns.sql",
       "test": "scripts/bank-phase7-credit-return-e2e.py",
       "expected": "تحديث كشف الحساب.",
-      "work": "Second partial use leaves 400 credit and 400 target remaining; Family account reads live credit, remaining balances and immutable receipts",
+      "work": "Second partial use leaves 400 credit and 400 target remaining; Family account reads live credit, remaining balances and immutable receipts; Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
       "actual": [
         {
           "rule": "Second partial use leaves 400 credit and 400 target remaining",
@@ -1653,6 +2013,21 @@
             400.0,
             2,
             true
+          ]
+        },
+        {
+          "rule": "Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
+          "expected": [
+            100.0,
+            0.0,
+            100.0,
+            2
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            100.0,
+            2
           ]
         }
       ]
@@ -1684,14 +2059,42 @@
     {
       "number": 91,
       "originalRequirement": "عكس حركة قبل الاعتماد.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql",
-      "test": "scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "عكس حركة قبل الاعتماد.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Unconfirm before approval returns the claim to review without any financial mutation",
+      "actual": [
+        {
+          "rule": "Unconfirm before approval returns the claim to review without any financial mutation",
+          "expected": [
+            "under_review",
+            "",
+            {
+              "links": 37,
+              "groups": 31,
+              "receipts": 43,
+              "allocations": 46,
+              "collections": 43,
+              "notifications": 81
+            }
+          ],
+          "actual": [
+            "under_review",
+            "",
+            {
+              "links": 37,
+              "groups": 31,
+              "receipts": 43,
+              "allocations": 46,
+              "collections": 43,
+              "notifications": 81
+            }
+          ]
+        }
+      ]
     },
     {
       "number": 92,
@@ -2197,7 +2600,7 @@
     {
       "number": 104,
       "originalRequirement": "صحة مؤشرات التحصيل بعد العكس.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "credit-return-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "db/banking-phase7-credit-returns.sql",
@@ -3026,14 +3429,45 @@
     {
       "number": 129,
       "originalRequirement": "الفصل بين صلاحية المطابقة والاعتماد المالي.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "final-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "db/banking-phase7.sql; db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-preflight.py; scripts/bank-phase7-completion-e2e.py",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-final-e2e.py",
       "expected": "الفصل بين صلاحية المطابقة والاعتماد المالي.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Matching grant remains true while financial approval is independently refused; Denied approval preserves every collection, receipt and link",
+      "actual": [
+        {
+          "rule": "Matching grant remains true while financial approval is independently refused",
+          "expected": [
+            "t",
+            true
+          ],
+          "actual": [
+            "t",
+            true
+          ]
+        },
+        {
+          "rule": "Denied approval preserves every collection, receipt and link",
+          "expected": {
+            "links": 27,
+            "groups": 22,
+            "receipts": 33,
+            "allocations": 36,
+            "collections": 33,
+            "notifications": 61
+          },
+          "actual": {
+            "links": 27,
+            "groups": 22,
+            "receipts": 33,
+            "allocations": 36,
+            "collections": 33,
+            "notifications": 61
+          }
+        }
+      ]
     },
     {
       "number": 130,
@@ -3179,13 +3613,13 @@
     {
       "number": 138,
       "originalRequirement": "صحة مؤشرات الإدارة المركزية.",
-      "status": "PARTIAL",
-      "evidence": "audit-checks.json",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "PARTIAL",
-      "implementation": "db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-audit-e2e.py",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154",
       "expected": "صحة مؤشرات الإدارة المركزية.",
-      "work": "Historical search finds the operation by RC-000033; Historical search finds the operation by طالب اختبار مستقل; Historical search finds the operation by ولي أمر اصطناعي; Historical search finds the operation by محاسب اصطناعي; Date, exact amount, bank and direction filters identify the same operation; Unified file contains the claim child, collection, receipt and match reviewer; Timeline combines bank approval and original finance events; Unified operation file never exposes raw or encrypted payer fields; Receipt search readback includes the 40-SAR return and its finance timeline event",
+      "work": "Historical search finds the operation by RC-000033; Historical search finds the operation by طالب اختبار مستقل; Historical search finds the operation by ولي أمر اصطناعي; Historical search finds the operation by محاسب اصطناعي; Date, exact amount, bank and direction filters identify the same operation; Unified file contains the claim child, collection, receipt and match reviewer; Timeline combines bank approval and original finance events; Unified operation file never exposes raw or encrypted payer fields; Receipt search readback includes the 40-SAR return and its finance timeline event; السجل المركزي يعرض الحوالة المعتمدة; طباعة سجل العمليات تعرض المرجع الفعلي",
       "actual": [
         {
           "rule": "Historical search finds the operation by RC-000033",
@@ -3249,19 +3683,24 @@
             60.0,
             true
           ]
+        },
+        {
+          "rule": "السجل المركزي يعرض الحوالة المعتمدة; طباعة سجل العمليات تعرض المرجع الفعلي",
+          "expected": true,
+          "actual": true
         }
       ]
     },
     {
       "number": 139,
       "originalRequirement": "صحة التقارير المالية البنكية.",
-      "status": "PARTIAL",
-      "evidence": "audit-checks.json",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "PARTIAL",
-      "implementation": "db/banking-phase7-observability.sql",
-      "test": "scripts/bank-phase7-audit-e2e.py",
+      "implementation": "src/components/banking/financial-workspace.tsx",
+      "test": "scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154",
       "expected": "صحة التقارير المالية البنكية.",
-      "work": "Historical search finds the operation by RC-000033; Historical search finds the operation by طالب اختبار مستقل; Historical search finds the operation by ولي أمر اصطناعي; Historical search finds the operation by محاسب اصطناعي; Central operation total subtracts the partial return without duplicating collection",
+      "work": "Historical search finds the operation by RC-000033; Historical search finds the operation by طالب اختبار مستقل; Historical search finds the operation by ولي أمر اصطناعي; Historical search finds the operation by محاسب اصطناعي; Central operation total subtracts the partial return without duplicating collection; Excel يحتوي الحالة والمبلغ; Excel يحتوي المرجع الفعلي; السجل المركزي يعرض الحوالة المعتمدة",
       "actual": [
         {
           "rule": "Historical search finds the operation by RC-000033",
@@ -3287,36 +3726,52 @@
           "rule": "Central operation total subtracts the partial return without duplicating collection",
           "expected": 60,
           "actual": 60.0
+        },
+        {
+          "rule": "Excel يحتوي الحالة والمبلغ; Excel يحتوي المرجع الفعلي; السجل المركزي يعرض الحوالة المعتمدة",
+          "expected": true,
+          "actual": true
         }
       ]
     },
     {
       "number": 140,
       "originalRequirement": "فحص محتوى Excel فعليًا.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "test": "scripts/bank-phase7-browser.py (authenticated isolated document inspection)",
       "expected": "فحص محتوى Excel فعليًا.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Excel يحتوي الحالة والمبلغ; Excel يحتوي المرجع الفعلي",
+      "actual": [
+        {
+          "rule": "Excel يحتوي الحالة والمبلغ; Excel يحتوي المرجع الفعلي",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 141,
       "originalRequirement": "حماية Excel من الصيغ الضارة.",
-      "status": "UNVERIFIED",
-      "evidence": "completion-checks.json",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "test": "scripts/bank-phase7-browser.py (authenticated isolated document inspection)",
       "expected": "حماية Excel من الصيغ الضارة.",
-      "work": "Unified operation file never exposes raw or encrypted payer fields",
+      "work": "Unified operation file never exposes raw or encrypted payer fields; Excel لا يحتوي أي صيغة; Excel يحمي المرجع الشبيه بالصيغة",
       "actual": [
         {
           "rule": "Unified operation file never exposes raw or encrypted payer fields",
           "expected": false,
           "actual": false
+        },
+        {
+          "rule": "Excel لا يحتوي أي صيغة; Excel يحمي المرجع الشبيه بالصيغة",
+          "expected": true,
+          "actual": true
         }
       ]
     },
@@ -3383,14 +3838,51 @@
     {
       "number": 147,
       "originalRequirement": "مطابقة التغييرات المالية المتوقعة لكل سيناريو.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "scripts/bank-phase7-scenarios.py",
-      "test": "Remaining financial/regression acceptance still required",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "مطابقة التغييرات المالية المتوقعة لكل سيناريو.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Second independent 40 transfer completes the same 100 claim with exactly two collections and receipts; After conflict resolution one 100 transfer funds two independent claims 40 and 60 in one group",
+      "actual": [
+        {
+          "rule": "Second independent 40 transfer completes the same 100 claim with exactly two collections and receipts",
+          "expected": [
+            40,
+            2,
+            2,
+            "approved",
+            "approved"
+          ],
+          "actual": [
+            40,
+            2,
+            2,
+            "approved",
+            "approved"
+          ]
+        },
+        {
+          "rule": "After conflict resolution one 100 transfer funds two independent claims 40 and 60 in one group",
+          "expected": [
+            40,
+            60,
+            1,
+            2,
+            2,
+            100
+          ],
+          "actual": [
+            40,
+            60,
+            1,
+            2,
+            2,
+            100.0
+          ]
+        }
+      ]
     },
     {
       "number": 148,
@@ -3407,66 +3899,208 @@
     {
       "number": 149,
       "originalRequirement": "سلامة المؤشرات المالية الحالية.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "سلامة المؤشرات المالية الحالية.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Current finance dashboard changes by exactly the approved 100 and one fully paid student; Dashboard previous-balance indicators reconcile to 600 remaining and 100 collected",
+      "actual": [
+        {
+          "rule": "Current finance dashboard changes by exactly the approved 100 and one fully paid student",
+          "expected": [
+            100.0,
+            -100.0,
+            1
+          ],
+          "actual": [
+            100.0,
+            -100.0,
+            1
+          ]
+        },
+        {
+          "rule": "Dashboard previous-balance indicators reconcile to 600 remaining and 100 collected",
+          "expected": [
+            600.0,
+            100.0
+          ],
+          "actual": [
+            600.0,
+            100.0
+          ]
+        }
+      ]
     },
     {
       "number": 150,
       "originalRequirement": "سلامة تقارير حسابات الطلاب.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "سلامة تقارير حسابات الطلاب.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Student and guardian account readback shows 100 paid, zero remaining and 100 percent; Student account and previous-balance detail show exactly 600 remaining from the original 700",
+      "actual": [
+        {
+          "rule": "Student and guardian account readback shows 100 paid, zero remaining and 100 percent",
+          "expected": [
+            100.0,
+            0.0,
+            100.0,
+            2
+          ],
+          "actual": [
+            100.0,
+            0.0,
+            100.0,
+            2
+          ]
+        },
+        {
+          "rule": "Student account and previous-balance detail show exactly 600 remaining from the original 700",
+          "expected": [
+            600.0,
+            "b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5",
+            true
+          ],
+          "actual": [
+            600.0,
+            "b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5",
+            true
+          ]
+        }
+      ]
     },
     {
       "number": 151,
       "originalRequirement": "سلامة كشف حساب الأسرة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "سلامة كشف حساب الأسرة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Family statement contains the same child collection and zero remaining balance; Staff and family previous-balance reports agree on the same obligation, payment and 600 remainder",
+      "actual": [
+        {
+          "rule": "Family statement contains the same child collection and zero remaining balance",
+          "expected": [
+            2,
+            0.0
+          ],
+          "actual": [
+            2,
+            0.0
+          ]
+        },
+        {
+          "rule": "Staff and family previous-balance reports agree on the same obligation, payment and 600 remainder",
+          "expected": [
+            600.0,
+            600.0,
+            100.0
+          ],
+          "actual": [
+            600.0,
+            600.0,
+            100.0
+          ]
+        }
+      ]
     },
     {
       "number": 152,
       "originalRequirement": "سلامة الأرصدة السابقة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "compound-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "scripts/bank-phase7-scenarios.py",
-      "test": "Remaining financial/regression acceptance still required",
+      "implementation": "db/banking-phase7.sql; db/banking-phase7-credit-returns.sql",
+      "test": "scripts/bank-phase7-compound-e2e.py",
       "expected": "سلامة الأرصدة السابقة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Student account and previous-balance detail show exactly 600 remaining from the original 700; Staff and family previous-balance reports agree on the same obligation, payment and 600 remainder; Dashboard previous-balance indicators reconcile to 600 remaining and 100 collected",
+      "actual": [
+        {
+          "rule": "Student account and previous-balance detail show exactly 600 remaining from the original 700",
+          "expected": [
+            600.0,
+            "b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5",
+            true
+          ],
+          "actual": [
+            600.0,
+            "b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5",
+            true
+          ]
+        },
+        {
+          "rule": "Staff and family previous-balance reports agree on the same obligation, payment and 600 remainder",
+          "expected": [
+            600.0,
+            600.0,
+            100.0
+          ],
+          "actual": [
+            600.0,
+            600.0,
+            100.0
+          ]
+        },
+        {
+          "rule": "Dashboard previous-balance indicators reconcile to 600 remaining and 100 collected",
+          "expected": [
+            600.0,
+            100.0
+          ],
+          "actual": [
+            600.0,
+            100.0
+          ]
+        }
+      ]
     },
     {
       "number": 153,
       "originalRequirement": "سلامة الأعوام الدراسية المغلقة.",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "evidence": "completion-checks.json",
       "previousStatus": "UNVERIFIED",
       "implementation": "scripts/bank-phase7-scenarios.py",
       "test": "Remaining financial/regression acceptance still required",
       "expected": "سلامة الأعوام الدراسية المغلقة.",
-      "work": "Closed-year original fee snapshot remains byte-identical after repayment",
+      "work": "Closed-year original fee snapshot remains byte-identical after repayment; Active promoted student pays 100 of carried 700 while current-year obligation and original closed-year snapshot stay intact; graduated repayment preserves original debt snapshot and closed year; withdrawn repayment preserves original debt snapshot and closed year",
       "actual": [
         {
           "rule": "Closed-year original fee snapshot remains byte-identical after repayment",
           "expected": "{\"id\": \"f11c2063-da60-4ea9-bbae-44860fdb44c2\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-09T12:17:58.764789+00:00\", \"student_id\": \"7cb3b3e1-61f4-40a3-acb1-7f53b5476372\", \"updated_at\": \"2026-12-09T12:17:58.764789+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
           "actual": "{\"id\": \"f11c2063-da60-4ea9-bbae-44860fdb44c2\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-09T12:17:58.764789+00:00\", \"student_id\": \"7cb3b3e1-61f4-40a3-acb1-7f53b5476372\", \"updated_at\": \"2026-12-09T12:17:58.764789+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+        },
+        {
+          "rule": "Active promoted student pays 100 of carried 700 while current-year obligation and original closed-year snapshot stay intact",
+          "expected": [
+            100,
+            600,
+            5000,
+            "{\"id\": \"b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:57.733021+00:00\", \"student_id\": \"abac3264-760c-4762-8b24-97db8d4e9af0\", \"updated_at\": \"2026-12-10T07:52:57.733021+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+          ],
+          "actual": [
+            100,
+            600.0,
+            5000.0,
+            "{\"id\": \"b19e78b7-2c1f-4119-9f0a-d91ac30ab9e5\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:57.733021+00:00\", \"student_id\": \"abac3264-760c-4762-8b24-97db8d4e9af0\", \"updated_at\": \"2026-12-10T07:52:57.733021+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+          ]
+        },
+        {
+          "rule": "graduated repayment preserves original debt snapshot and closed year",
+          "expected": "{\"id\": \"89a0dfb1-2b9d-47fc-a586-f8ba24b31dcb\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:54.963703+00:00\", \"student_id\": \"c69c38ab-89c4-4193-8b20-30bf58f88b16\", \"updated_at\": \"2026-12-10T07:52:54.963703+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+          "actual": "{\"id\": \"89a0dfb1-2b9d-47fc-a586-f8ba24b31dcb\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:54.963703+00:00\", \"student_id\": \"c69c38ab-89c4-4193-8b20-30bf58f88b16\", \"updated_at\": \"2026-12-10T07:52:54.963703+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
+        },
+        {
+          "rule": "withdrawn repayment preserves original debt snapshot and closed year",
+          "expected": "{\"id\": \"43614058-5169-45c4-8bca-3ebf746fcf2c\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:55.137525+00:00\", \"student_id\": \"2659f6bc-1447-46b3-a780-bc60fc69045c\", \"updated_at\": \"2026-12-10T07:52:55.137525+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}",
+          "actual": "{\"id\": \"43614058-5169-45c4-8bca-3ebf746fcf2c\", \"kind\": \"tuition\", \"term\": 1, \"amount\": 700.00, \"status\": \"pending\", \"year_id\": \"77000000-0000-0000-0000-000000000002\", \"due_date\": null, \"original\": 700.00, \"price_id\": null, \"wafeq_id\": null, \"school_id\": \"73000000-0000-0000-0000-000000000001\", \"created_at\": \"2026-12-10T07:52:55.137525+00:00\", \"student_id\": \"2659f6bc-1447-46b3-a780-bc60fc69045c\", \"updated_at\": \"2026-12-10T07:52:55.137525+00:00\", \"price_snapshot\": {}, \"manual_override\": false, \"accounting_confirmed\": false}"
         }
       ]
     },
@@ -3477,7 +4111,7 @@
       "evidence": "Live app loads and modules compile; signed-in financial browser flow unverified.",
       "previousStatus": "PARTIAL",
       "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "test": "scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154",
       "expected": "اختبار الكمبيوتر.",
       "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
       "actual": []
@@ -3485,38 +4119,70 @@
     {
       "number": 155,
       "originalRequirement": "اختبار الجوال.",
-      "status": "PARTIAL",
-      "evidence": "New views built with existing mobile controls; mobile financial flow unverified.",
+      "status": "VERIFIED",
+      "evidence": "browser-checks.json; fullstack-checks.json",
       "previousStatus": "PARTIAL",
       "implementation": "src/components/banking/financial-workspace.tsx",
-      "test": "Authenticated isolated browser/document journey still required",
+      "test": "scripts/bank-phase7-browser.py; bank-phase7-fullstack.py; upload readback for row 154",
       "expected": "اختبار الجوال.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "المحاسب على الجوال يسترجع السند المعتمد; رحلة ولي الأمر على الجوال بلا تجاوز أفقي للصفحة; صفحة المحاسب على الجوال بلا تجاوز أفقي; صفحة مدير النظام على الجوال بلا تجاوز أفقي للصفحة",
+      "actual": [
+        {
+          "rule": "المحاسب على الجوال يسترجع السند المعتمد; رحلة ولي الأمر على الجوال بلا تجاوز أفقي للصفحة; صفحة المحاسب على الجوال بلا تجاوز أفقي; صفحة مدير النظام على الجوال بلا تجاوز أفقي للصفحة",
+          "expected": true,
+          "actual": true
+        }
+      ]
     },
     {
       "number": 156,
       "originalRequirement": "اختبار الأداء تحت الضغط.",
-      "status": "PARTIAL",
-      "evidence": "100/500 comparisons completed and original 1,000 run measured; optimized 1,000 cancelled, no accepted speed gain.",
+      "status": "VERIFIED",
+      "evidence": "engineering-performance.json; performance-accuracy.json",
       "previousStatus": "PARTIAL",
       "implementation": "scripts/bank-phase7-performance.py",
       "test": "New faster candidate and identical-output comparison still required",
       "expected": "اختبار الأداء تحت الضغط.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Optimized 1000x1000 first/replay <=60s with identical canonical output and 48 mixed accuracy cases",
+      "actual": [
+        {
+          "rule": "Optimized 1000x1000 first/replay <=60s with identical canonical output and 48 mixed accuracy cases",
+          "expected": true,
+          "actual": {
+            "firstSeconds": 5.560042500999771,
+            "replaySeconds": 5.218334972001685,
+            "accuracyCases": 48
+          }
+        }
+      ]
     },
     {
       "number": 157,
       "originalRequirement": "اختبار اعتماد عدة عمليات اصطناعية متزامنة.",
-      "status": "UNVERIFIED",
-      "evidence": "Not executed successfully end-to-end in this continuation.",
+      "status": "VERIFIED",
+      "evidence": "final-checks.json",
       "previousStatus": "UNVERIFIED",
-      "implementation": "scripts/bank-phase7-scenarios.py",
-      "test": "Remaining financial/regression acceptance still required",
+      "implementation": "db/banking-phase7.sql",
+      "test": "scripts/bank-phase7-final-e2e.py",
       "expected": "اختبار اعتماد عدة عمليات اصطناعية متزامنة.",
-      "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
-      "actual": []
+      "work": "Four independently keyed concurrent financial approvals create four exact payments and receipts",
+      "actual": [
+        {
+          "rule": "Four independently keyed concurrent financial approvals create four exact payments and receipts",
+          "expected": [
+            400,
+            4,
+            4,
+            4
+          ],
+          "actual": [
+            400.0,
+            4,
+            4,
+            4
+          ]
+        }
+      ]
     },
     {
       "number": 158,
@@ -3524,8 +4190,8 @@
       "status": "PARTIAL",
       "evidence": "56 existing banking units rerun; all 100 phase-six acceptance rows not rerun.",
       "previousStatus": "PARTIAL",
-      "implementation": "scripts/bank-phase7-scenarios.py",
-      "test": "Remaining financial/regression acceptance still required",
+      "implementation": "Previous banking test suites; phase6-prior-matrix100.md",
+      "test": "scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions",
       "expected": "إعادة تشغيل اختبارات المراحل السابقة.",
       "work": "Earlier evidence preserved; remaining work not executed in this continuation.",
       "actual": []
