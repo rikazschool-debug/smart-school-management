@@ -6,7 +6,7 @@ import { ipAllowed } from './ip';
 import { toNotifyPayload } from './normalize';
 import type { SyncRpc } from './sync.server';
 
-export async function receiveBankNotification(request: Request, token: string, ip: string | null, environment: 'test' | 'production' | null, rpc: SyncRpc): Promise<Response> {
+export async function receiveBankNotification(request: Request, token: string, ip: string | null, environment: 'test' | 'production' | null, rpc: SyncRpc, resolveAdapter = adapterFor): Promise<Response> {
   const reply = (status: number, body: Record<string, unknown>) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(status === 503 ? { 'Retry-After': '300' } : {}) } });
   const refuse = (status = 401) => reply(status, { status: 'refused' });
   if (!/^[0-9a-f-]{36}$/i.test(token)) return refuse();
@@ -26,7 +26,7 @@ export async function receiveBankNotification(request: Request, token: string, i
   let raw: string; try { raw = new TextDecoder('utf-8', { fatal: true }).decode(buffer); } catch { await log('invalid_payload', null, bytes); return refuse(422); }
   if (environment !== target.environment) { await log('environment_refused', null, bytes); return refuse(); }
   if (!ipAllowed(ip, target.inbound ?? [])) { await log('ip_refused', null, bytes); return refuse(403); }
-  const adapter = adapterFor(target.bank_code);
+  const adapter = resolveAdapter(target.bank_code);
   const shape = inspectBody(request.headers.get('content-type'), raw, adapter.notificationFormats);
   if ('reason' in shape) { await log(shape.reason, null, bytes); return refuse(shape.status); }
   const sha = await sha256Hex(raw);
@@ -36,6 +36,7 @@ export async function receiveBankNotification(request: Request, token: string, i
   if (target.paused) { await log('paused', sha, bytes); return refuse(503); }
   try {
     const result = await rpc<{ status: string; created: number; duplicates: number; review: number; reversals: number }>('_bank_notify_ingest', { _conn: conn, _delivery: verified.deliveryId, _sha: sha, _bytes: bytes, _ip: ip, _txns: verified.txns.map(toNotifyPayload) });
+    if (adapter.notificationAck) return adapter.notificationAck(verified);
     return reply(200, { status: result.status, created: result.created, duplicates: result.duplicates, review: result.review, reversals: result.reversals });
   } catch (e) { const r = ingestRefusal(e instanceof Error ? e.message : ''); await log(r.reason, sha, bytes); return refuse(r.status); }
 }

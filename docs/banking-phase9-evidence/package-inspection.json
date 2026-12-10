@@ -1,0 +1,13 @@
+{
+  "archive_entries": 79,
+  "checksums": "all match",
+  "official_migrations": 9,
+  "new_migrations": 0,
+  "no_dumps_or_secrets": true,
+  "regression_passed": 1291,
+  "regression_skipped": 8,
+  "package_modules": 173,
+  "package_types_exit": 0,
+  "bundled_lab_passed": 3,
+  "zip_sha256": "40c5cce1de66e556df7fc79c8af97abfbf34618550fc6ace09510044a0cd7698"
+}

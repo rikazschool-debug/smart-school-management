@@ -1,4 +1,5 @@
 # Banking gateway rules
+- SNB codec and SWIFT preparation use explicit offline protocol/schema/identity callbacks; the live registry keeps SNB closed. ACK is emitted only after shared atomic ingest, and SWIFT float/generated IDs never authorize identity or financial coverage. Why: missing bank contracts must not be replaced by synthetic assumptions.
 - Local 8.9 proofless finance retains claim entitlement checks and adds a separate accountant-selected student set to revision/approval; late proof only associates existing collections and family summaries filter them. Why: no guardian claim is invented and no second collection or receipt may arise.
 - Bank reports remount by scope and fence asynchronous previews; exports exclude internal notes. Why: a failed or stale read must not retain another school's exportable data.
 - bank_*, banks, verified_payer_accounts are RPC-only: no browser table grants. Why: bank data and approval states must not be readable or writable from the UI.

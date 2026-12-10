@@ -1,5 +1,17 @@
-import type { ConnectionAdapter, ConnectionRuntime, ConnectionTestResult, FetchResult, VerifiedNotification } from "./types";
+import type { ConnectionAdapter, ConnectionRuntime, ConnectionTestResult, FetchResult, VerifiedNotification, NotificationInput, FetchWindow } from "./types";
 import { BankAdapterError } from "./types";
+import { validateTxn } from "./normalize";
+import { parseSnbXml, snbAckXml } from "./snb-xml";
+
+/** Injectable offline contract only. No live registry entry receives a protocol or transport. */
+export interface IsolatedSnbProtocol {
+  mode: "isolated";
+  verify(raw: string, input: NotificationInput): Promise<boolean>;
+  decode(tree: Record<string, unknown>): VerifiedNotification;
+  ackHeader: Record<string, string>;
+  fetch(window: FetchWindow): Promise<FetchResult>;
+  test(): Promise<boolean>;
+}
 
 /** Phase-nine preparation only. No guessed endpoints, XML schema, signing envelope or bank identity rules. */
 export const SNB_REQUIRED_EVIDENCE = [
@@ -19,16 +31,36 @@ export function assessSnbActivation(evidence: Readonly<Partial<Record<SnbEvidenc
 export class SnbBankAdapter implements ConnectionAdapter {
   readonly bank = "SNB";
   readonly kind = "api" as const;
-  readonly notificationFormats = [] as const;
+  constructor(private readonly protocol?: IsolatedSnbProtocol) {}
+  get notificationFormats() { return this.protocol?.mode === "isolated" ? ["xml"] as const : [] as const; }
   async testConnection(runtime: ConnectionRuntime): Promise<ConnectionTestResult> {
     if (runtime.environment !== "test") return { ok: false, code: "environment_refused", detail: "SNB production activation is not authorized" };
     if (runtime.bankCode !== this.bank || runtime.kind !== this.kind) return { ok: false, code: "unsupported", detail: "SNB requires its own API connection" };
+    if (this.protocol?.mode === "isolated") return { ok: await this.protocol.test(), code: "isolated_test", detail: "Offline protocol test only; not bank UAT" };
     return { ok: false, code: "adapter_pending", detail: "SNB official specification, service contracts and UAT acceptance are required" };
   }
-  async fetchTransactions(): Promise<FetchResult> {
+  async fetchTransactions(window: FetchWindow, runtime?: ConnectionRuntime): Promise<FetchResult> {
+    if (runtime && (runtime.environment !== "test" || runtime.bankCode !== "SNB" || runtime.kind !== "api")) throw new BankAdapterError("not_configured", false);
+    if (this.protocol?.mode === "isolated") {
+      if (window.signal?.aborted) throw new BankAdapterError("unavailable", true);
+      const page = await this.protocol.fetch(window);
+      if (page.txns.length > 500) throw new BankAdapterError("invalid_payload", false);
+      return { ...page, txns: page.txns.map(validateTxn) };
+    }
     throw new BankAdapterError("not_configured", false, "SNB service contracts are not approved");
   }
-  async verifyNotification(): Promise<VerifiedNotification> {
+  async verifyNotification(input: NotificationInput): Promise<VerifiedNotification> {
+    if (this.protocol?.mode === "isolated") {
+      const tree = parseSnbXml(input.raw);
+      if (!(await this.protocol.verify(input.raw, input))) throw new BankAdapterError("auth_failed", false);
+      const result = this.protocol.decode(tree);
+      if (!result.deliveryId || result.deliveryId.length > 128 || !result.txns.length || result.txns.length > 500) throw new BankAdapterError("invalid_payload", false);
+      return { ...result, txns: result.txns.map(validateTxn) };
+    }
     throw new BankAdapterError("not_configured", false, "SNB inbound identity and ACK contracts are not approved");
+  }
+  notificationAck(verified: VerifiedNotification): Response {
+    if (!this.protocol) throw new BankAdapterError("not_configured", false);
+    return new Response(snbAckXml(verified.deliveryId, this.protocol.ackHeader, "0000", "Accepted"), { status: 200, headers: { "Content-Type": "application/xml", "Cache-Control": "no-store" } });
   }
 }

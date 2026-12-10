@@ -1,4 +1,6 @@
 ## Dec 10 — phase nine SNB authorized start
+- [x] Continuation: bounded XML/escaped ACK, exact SWIFT MT940/MT942, mandatory schema/identity contracts, shared ingress/worker injection and loopback-only mutual TLS lab; no live SNB protocol or database gate opened.
+- [x] Continuation final: regression1291/0/8, package173 build/types exit0, bundled lab3/3; issued35-row scoped matrix and final report/runbook/package. No SQL or new original financial fingerprint measurement; prior8.9 evidence retained.
 - [x] Register an independent closed SNB adapter and offline RSA/SHA-256 byte-preservation primitives; preserve MOCK/RJHI and existing finance gates.
 - [x] Targeted21/21; final full regression1256 passed/0 failed/8 skipped; automatic preview build OK. Recorded all35 SNB criteria with scoped evidence, not bank acceptance.
 - [ ] Official SNB service implementation blocked: B2B ISD_7269.pdf, current schemas, signing/replay/ACK contracts, endpoint and cross-source identity confirmation unavailable.

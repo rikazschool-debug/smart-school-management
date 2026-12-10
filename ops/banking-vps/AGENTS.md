@@ -1,5 +1,6 @@
 # VPS package rules
 - The package imports the existing notification handler and sync engine; no alternate transaction/payment path. Why: one atomic banking authority.
+- SNB TLS lab transport is loopback-only and never imported by the live gateway; protocol injection is for isolated acceptance, not bank activation. Why: synthetic signing/XML tests cannot authorize an external bank endpoint.
 - Hosted routes never import VPS modules; standalone Bun processes alone use OS files and systemd credentials. Why: Worker runtime boundaries.
 - Production transport remains hard-disabled; defaults are paused and only the approved test backend or explicit loopback isolation is accepted. Why: preparation is not deployment permission.
 - Roll back compatible code only, retain forward database migrations and all financial/audit rows. Why: code rollback must not destroy financial history.

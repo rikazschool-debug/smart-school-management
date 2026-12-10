@@ -17,7 +17,7 @@ export function syncError(e: unknown): { code: string; retryable: boolean } {
   if (/fetch failed|network|timeout|deadlock|could not serialize/i.test(m)) return { code: 'unavailable', retryable: true };
   return { code: 'worker_error', retryable: false };
 }
-export async function runSyncTurn(environment: 'test' | 'production', jobId?: string, rpc: SyncRpc = adminRpc): Promise<WorkerResult> {
+export async function runSyncTurn(environment: 'test' | 'production', jobId?: string, rpc: SyncRpc = adminRpc, resolveAdapter = adapterFor): Promise<WorkerResult> {
   // This phase cannot activate a production transport, even if someone supplies a production job ID.
   if (environment !== 'test') return { job: null, state: 'environment_refused' };
   const job = await rpc<Job | null>('_bank_sync_claim', { _environment: environment, _job: jobId ?? null });
@@ -25,7 +25,7 @@ export async function runSyncTurn(environment: 'test' | 'production', jobId?: st
   try {
     // Rechecks current flags, account ownership, revision and lease before touching an adapter or fetching secrets.
     const r = await rpc<SyncRuntime>('_bank_sync_runtime', { _job: job.id, _lease: job.lease_token });
-    let adapter = adapterFor(r.bank_code);
+    let adapter = resolveAdapter(r.bank_code);
     if (r.bank_code === 'MOCK') {
       if (r.runtime.environment !== 'test') throw new BankAdapterError('not_configured', false);
       if (r.runtime.kind !== 'mock') throw new BankAdapterError('unsupported', false);

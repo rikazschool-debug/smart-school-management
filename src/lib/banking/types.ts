@@ -84,4 +84,6 @@ export interface ConnectionAdapter extends BankAdapter {
   /** Body formats this adapter accepts; anything else is refused before verification. Empty = notifications unsupported (fail closed). */
   readonly notificationFormats: readonly NotificationFormat[];
   verifyNotification(input: NotificationInput): Promise<VerifiedNotification>;
+  /** Bank-specific ACK only after the shared atomic ingest succeeds. */
+  notificationAck?(verified: VerifiedNotification): Response;
 }
