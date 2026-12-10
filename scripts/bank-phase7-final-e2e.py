@@ -38,7 +38,7 @@ def main():
     before = f.counts()
     foreign = str(uuid.uuid4())
     foreign_year = str(uuid.uuid4())
-    f.run(f"INSERT INTO academic_years(id,school_id,name,start_date,end_date,is_current,created_at,updated_at,available,status) SELECT '{foreign_year}','73000000-0000-0000-0000-000000000002',name,start_date,end_date,true,now(),now(),true,'current' FROM academic_years WHERE id='{f.YEAR}'; SET request.jwt.claim.sub='{f.OWNER}'; INSERT INTO sf_obligations(id,student_id,school_id,year_id,term,kind,price_snapshot,original,amount) VALUES('{foreign}','75000000-0000-0000-0000-000000000004','73000000-0000-0000-0000-000000000002','{foreign_year}',1,'tuition','{{}}',700,700);")
+    f.run(f"SET request.jwt.claim.sub='{f.OWNER}'; INSERT INTO academic_years(id,school_id,name,start_date,end_date,is_current,created_at,updated_at,available,status) SELECT '{foreign_year}','73000000-0000-0000-0000-000000000002',name,start_date,end_date,true,now(),now(),true,'current' FROM academic_years WHERE id='{f.YEAR}'; SET request.jwt.claim.sub='{f.OWNER}'; INSERT INTO sf_obligations(id,student_id,school_id,year_id,term,kind,price_snapshot,original,amount) VALUES('{foreign}','75000000-0000-0000-0000-000000000004','73000000-0000-0000-0000-000000000002','{foreign_year}',1,'tuition','{{}}',700,700);")
     bad_children = [{**children[0], 'allocations': [{'obligation_id': foreign, 'amount': 100}]}]
     error = f.run(f.approve(match, str(uuid.uuid4()), s.payload(match, bad_children)), user=f.ACCOUNTANT, fail=True)
     record([50], 'Foreign-school obligation cannot be allocated to a verified first-school child', True, 'outside student or school' in error)
