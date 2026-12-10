@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse,hashlib,json,pathlib,subprocess,time,uuid,os
 from policy import ReleaseError,canonical,digest,make_manifest,read_sql,history_key,sql_analysis,target_migrations,registry_prerequisite_codes,registry_prerequisite_query
 from database import Database
+from catalog_states import CatalogStates
 
 IMAGE='supabase/postgres@sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00'
 LABEL='rikaz.release-qa'
@@ -82,7 +83,7 @@ def bootstrap(sandbox,root):
     # the reviewed empty installation only; all listeners and outgoing networks stay disabled.
 
 def replay(root,manifest,target='vps',output=None,applied_versions=None,integration_acceptance=False):
-    base=json.loads((root/'infrastructure/vps-app/baseline/manifest.json').read_text());states={};versions=[]
+    base=json.loads((root/'infrastructure/vps-app/baseline/manifest.json').read_text());catalogs=CatalogStates();states=catalogs.states;versions=[]
     extra=base['vps_only']if target=='vps'else[]
     optional=base.get('optional_vps_only',[])if target=='vps'else[]
     common_versions={x['version']for x in base['common_migrations']}
@@ -143,7 +144,7 @@ def replay(root,manifest,target='vps',output=None,applied_versions=None,integrat
                 db.apply(execution,root,versions)
             versions.append(item['version']);versions.sort()
             if baseline_versions.issubset(versions):
-                states[history_key(versions)]={'versions':list(versions),'catalog':db.catalog(root)}
+                catalogs.append(history_key(versions),versions,db.catalog(root))
         acceptance=None
         if integration_acceptance:
             if target!='vps' or not sandbox.name.startswith('rk-release-qa-'):raise ReleaseError('integration_acceptance_requires_isolated_vps')
@@ -155,7 +156,7 @@ def replay(root,manifest,target='vps',output=None,applied_versions=None,integrat
         repairs=[r['migration']for r in manifest.get('migration_prerequisites',[])if r['migration']in shared]
         registry_codes=registry_prerequisite_codes(root,manifest,repairs)
         registry=db.json(registry_prerequisite_query(registry_codes))if registry_codes else{}
-        proof={'passed':True,'target':target,'source_commit':manifest['commit'],'manifest_id':manifest['manifest_id'],'migrations_replayed':len(versions),'optional_bootstrap_tested_in_qa':len(optional),'states':states,'network':'none','public_ports':False,'real_provider_calls':False,'production_data_copied':False,'counts':counts,'integration_acceptance':acceptance,'prerequisite_registry':registry}
+        proof={'passed':True,'target':target,'source_commit':manifest['commit'],'manifest_id':manifest['manifest_id'],'migrations_replayed':len(versions),'optional_bootstrap_tested_in_qa':len(optional),'catalog_format':2,'states':states,'network':'none','public_ports':False,'real_provider_calls':False,'production_data_copied':False,'counts':counts,'integration_acceptance':acceptance,'prerequisite_registry':registry}
     proof['temporary_container_removed']=True
     if output:output.write_text(canonical(proof))
     return proof

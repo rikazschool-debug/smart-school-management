@@ -4,6 +4,7 @@ The submitted repository only supplies application sources and reviewed SQL. The
 installation, target identity, SSH capability and cloud-read credential live outside Git.
 """
 from __future__ import annotations
+from catalog_states import state_catalog
 import argparse,contextlib,datetime,fcntl,hashlib,io,json,os,pathlib,re,shutil,subprocess,tarfile,time,urllib.request
 from policy import (ReleaseError,canonical,digest,make_manifest,verify_manifest,validate_history,
                     require_approval,compare_catalog,history_key,read_sql,target_migrations,
@@ -115,7 +116,7 @@ def audit_cloud(trusted_root,work,config):
             raise ReleaseError('cloud_historical_ledger_changed')
     catalog_sql=(trusted_root/'catalog.sql').read_text().strip().rstrip(';')
     actual=cloud_read(credential,catalog_sql)[0]['inspection']
-    expected=proof['states'][history_key(common)]['catalog'];compare_catalog(expected,actual)
+    expected=state_catalog(proof,history_key(common));compare_catalog(expected,actual)
     if registry_codes:
         actual_registry=cloud_read(credential,registry_prerequisite_query(registry_codes))[0]['registry']
         expected_registry=proof['prerequisite_registry']
@@ -185,7 +186,7 @@ class ProductionOperations:
                 self.proof=replay(self.root,manifest,'vps',self.work/'vps-replay.json',applied_versions=[m['version']for m in self.history])
                 key=history_key([m['version']for m in self.history])
                 if key not in self.proof['states']:raise ReleaseError('production_history_not_supported_by_candidate')
-                compare_catalog(self.proof['states'][key]['catalog'],self.db.catalog(self.root),self.preserved_runtime)
+                compare_catalog(state_catalog(self.proof,key),self.db.catalog(self.root),self.preserved_runtime)
                 self._build_image(manifest)
     def _build_image(self,manifest):
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'))
@@ -206,7 +207,7 @@ class ProductionOperations:
         return self.backup_receipt
     def migrate(self):
         for version in apply_pending(self.db,self.root,self.pending,self.history,{}):yield version
-        expected=self.proof['states'][history_key([m['version']for m in self.history]+[m['version']for m in self.pending])]['catalog']
+        expected=state_catalog(self.proof,history_key([m['version']for m in self.history]+[m['version']for m in self.pending]))
         compare_catalog(expected,self.db.catalog(self.root),self.preserved_runtime)
     def _compose(self,image,source):
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'));values['RIKAZ_APP_IMAGE']=image
