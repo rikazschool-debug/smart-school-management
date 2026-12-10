@@ -28,6 +28,7 @@ export async function runSyncTurn(environment: 'test' | 'production', jobId?: st
     let adapter = adapterFor(r.bank_code);
     if (r.bank_code === 'MOCK') {
       if (r.runtime.environment !== 'test') throw new BankAdapterError('not_configured', false);
+      if (r.runtime.kind !== 'mock') throw new BankAdapterError('unsupported', false);
       if (r.fixture?.delay_ms) await new Promise((resolve) => setTimeout(resolve, r.fixture?.delay_ms));
       if (r.fixture?.failure_code && job.attempt <= r.fixture.fail_attempts) {
         const code = r.fixture.failure_code;

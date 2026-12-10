@@ -1,0 +1,2 @@
+
+PASS exit 0: tsgo --project ops/banking-vps/tsconfig.json --noEmit

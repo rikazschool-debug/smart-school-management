@@ -457,6 +457,7 @@
 - [ ] Production evidence A091/A092/A093/A095 blocked: cloud recovery, PITR, real VPS authorization and bank UAT. A090 current-cloud recovery and A094 actual bank documents remain partial; package preparation does not close these blockers.
 
 ## Dec 10 — banking 8.9 final acceptance (test only)
+- [x] Resumed 8.9: fixed direct/indirect NOINHERIT service-identity memberships and unsupported MOCK transport; local PostgreSQL 4/4, affected units 33/33, new UI 3/3, affected sync 20/20; raw finance unchanged. Revised acceptance 83 passed/13 partial/4 blocked adopts updated 8.2/8.3 without repeating proven work. Report/runbook issued; no publish or phase nine.
 - [x] Fresh read-only pg_dump/archive decode; applied catch-up and restricted worker-role migrations on approved test backend.
 - [x] Replace broad VPS service-key path with limited TLS PostgreSQL role (8 functions/no table grants); SQL refusals, 20/20 sync, 3/3 parallel role execution, 7/7 identity refusals. Real login provisioning remains blocked.
 - [x] Full regression; independent package build/types; automatic app validation; 1k/5k/10k actual committed pages and zero replay new rows; raw financial SHA-256 before/after/cleanup identical.

@@ -1,6 +1,7 @@
 """Evidence-led 100-row acceptance, preserves prior results and never promotes blocked items."""
-import re,json,pathlib,collections
-root=pathlib.Path(__file__).resolve().parents[1];out=root/'docs/banking-phase8-evidence/p89';out.mkdir(exist_ok=True)
+import re,json,pathlib,collections,sys
+root=pathlib.Path(__file__).resolve().parents[1];resumed='--resume' in sys.argv
+out=root/('docs/banking-phase8-evidence/p89-resume' if resumed else 'docs/banking-phase8-evidence/p89');out.mkdir(exist_ok=True)
 guide=(root/'docs/RIKAZ-BANKING-ENGINEERING-EXECUTION-GUIDE.md').read_text();req=dict(re.findall(r'\| (A\d{3}) \| ([^|]+) \|',guide));assert len(req)==100
 rows=[]
 for i in range(1,101):
@@ -35,6 +36,32 @@ for i in range(1,101):
  elif i in [96,97]:evidence=['docs/banking-phase8-evidence/p89/browser.json','docs/banking-phase8-evidence/p85-logs/connections-journey.txt'];note='رحلة مدير النظام الحالية: مزامنة جديدة وسجل مقروء، 390px دون تجاوز. إعداد الاتصال موثق سابقًا.'
  else:evidence=['docs/banking-phase7-evidence/fullstack-checks.json','docs/banking-phase7-evidence/fullstack-downloads/receipt.pdf','docs/banking-phase7-evidence/fullstack-downloads/bank-operations.xlsx'];note='رحلات المحاسب وولي الأمر وPDF/Excel السابقة فعليًا مع Auth/Storage محفوظة؛ لا تغيير UI أو مالية في 8.9.'
  rows.append({'id':aid,'requirement':req[aid].strip(),'status':status,'environment':env,'version':version,'evidence':evidence,'note':note})
+if resumed:
+ browser=json.loads((out/'connection-browser.json').read_text())
+ verified={r['id'] for r in browser['results'] if r['pass']}
+ assert {'A001','A005','A054'} <= verified
+ unit_log=re.sub(r'\x1b\[[0-9;]*m','',(out/'affected-unit.log').read_text())
+ assert re.search(r'Tests\s+33 passed',unit_log)
+ for row in rows:
+  aid=row['id']
+  if aid in verified:
+   row.update(status='ناجح',environment='قاعدة الاختبار / مؤسسة اصطناعية مسجلة',version='استئناف 8.9',evidence=[f'docs/banking-phase8-evidence/p89-resume/connection-browser.json#{aid}','scripts/bank-phase89-connection-journey.py'],note='رحلة فعلية: إنشاء MOCK وحفظ سر اصطناعي واختبار وقراءة بعد إعادة التحميل؛ A054 يغطي سر API الاختباري فقط، لا كل الأسرار مستقبلًا.')
+  if aid=='A004':
+   row.update(status='ناجح',version='استئناف 8.9',evidence=['src/test/bank-connections.test.ts','src/test/bank-sync.test.ts','docs/banking-phase8-evidence/p89-resume/affected-unit.log'],note='أصلح رفض أنواع API/SFTP/file غير المدعومة بواسطة MOCK؛ اختبار الاتصال والعامل يرفضان دون حفظ أو إعادة محاولة. المحولات الحقيقية تبقى محجوبة.')
+  if aid=='A057':
+   row['evidence']+=['docs/banking-phase8-evidence/p89-resume/membership.json','docs/banking-phase8-evidence/p89-resume/affected-unit.log']
+   row['note']+=' استئناف 8.9 أصلح عضويات SET ROLE المباشرة وغير المباشرة حتى مع NOINHERIT؛ 4/4 PostgreSQL محلي؛ غياب LOGIN/VPS الفعلي يبقي البند جزئيًا.'
+  if aid=='A075':
+   row.update(version='استئناف 8.9',evidence=[f'docs/banking-phase8-evidence/p89-resume/fp-{p}.json' for p in ['before','after','cleanup']],note='بصمات خام مطابقة للإغلاق السابق وقبل/بعد/تنظيف الجولة؛ دون استبعاد جديد أو حذف قيد مالي.')
+  if aid in ['A084','A085']:
+   row['evidence']+=['docs/banking-phase8-evidence/p89-resume/package-build.log','docs/banking-phase8-evidence/p89-resume/package-types.log','docs/banking-phase8-evidence/p89-resume/affected-unit.log']
+   row['note']='تجميع وأنواع الحزمة المستقلة نجحا بعد الإصلاح؛ 33/33 اختبارات متأثرة. Full Regression السابق 1235/0/8 محفوظ، لم يعد كاملًا دون داع.'
+  if aid=='A090':
+   row.update(status='ناجح',environment='قاعدة PostgreSQL محلية مستقلة، أدلة 8.2 محفوظة',version='اعتماد تصحيح 8.2/8.3 أثناء استئناف 8.9',note='30/30 DB؛ 1031 حسابًا وبصماته و1033 هوية؛ 395/395 ملفًا في 8 حاويات؛ Vault 6/6 VERIFIED وmissing_owner_inputs=[] وcleanup=true. يثبت الاستعادة المعزولة التاريخية فقط؛ ليس Restore to new project أو PITR أو تحديث استعادة بعد ترقيات 8.9.')
+  if aid=='A100':
+   row.update(status='جزئي',note='PDF/Excel والرحلات المحددة مثبتة تاريخيًا؛ لا أدلة مباشرة شاملة لواجهات جميع التقارير وعزلها وإخفاء البيانات الحساسة في كل تقرير. لذلك لا يعد البند الشامل ناجحًا؛ تصحيح متسق مع 8.2/8.3.')
+ missing=sorted({p.split('#')[0] for row in rows for p in row['evidence'] if not (root/p.split('#')[0]).is_file()})
+ assert not missing,missing
 counts=dict(collections.Counter(r['status'] for r in rows));(out/'acceptance-A001-A100.json').write_text(json.dumps({'counts':counts,'rows':rows},ensure_ascii=False,indent=2)+'\n')
 text='| المعيار | المتطلب | الحالة | الدليل | النطاق والتحفظ |\n|---|---|---|---|---|\n'
 for r in rows:text+=f"| {r['id']} | {r['requirement']} | {r['status']} | {'؛ '.join(r['evidence'])} | {r['environment']}؛ {r['version']}؛ {r['note']} |\n"

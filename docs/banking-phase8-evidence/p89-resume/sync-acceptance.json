@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-10T14:54:22.329Z",
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "id": "A031",
+      "name": "MOCK runtime loaded through a one-time owner ticket; actual adapter connection test recorded on the current revision",
+      "pass": true
+    },
+    {
+      "id": "A032",
+      "name": "unimplemented bank adapter fails closed (no network call)",
+      "pass": true
+    },
+    {
+      "id": "A033",
+      "name": "manual read-only pull saves three exact-decimal movements through the existing engine over two pages",
+      "pass": true
+    },
+    {
+      "id": "A034",
+      "name": "a real two-tick local scheduler process claims scheduled work and completes it (not just saved schedule fields)",
+      "pass": true
+    },
+    {
+      "id": "A035",
+      "name": "10 concurrent requests give one account job; 10 workers produce one completed page and one bank movement",
+      "pass": true
+    },
+    {
+      "id": "A036",
+      "name": "signed notification + CSV + pulled movement share one transaction with three linked sources",
+      "pass": true
+    },
+    {
+      "id": "A037",
+      "name": "a bad second movement rolls back the first, counters and cursor; checkpoint remains unchanged",
+      "pass": true
+    },
+    {
+      "id": "A038",
+      "name": "worker dies after a persisted page; next worker resumes the same cursor; old worker fenced; four movements exactly once",
+      "pass": true
+    },
+    {
+      "id": "A039",
+      "name": "temporary failure schedules bounded jittered backoff; early worker does nothing; actual due-time retry recovers",
+      "pass": true
+    },
+    {
+      "id": "A040",
+      "name": "permanent authentication failure stops automatically after one attempt, without retry",
+      "pass": true
+    },
+    {
+      "id": "A041",
+      "name": "owner monitor reads per-run counts, attempts, safe errors and append-only page/claim/failure events",
+      "pass": true
+    },
+    {
+      "id": "A042",
+      "name": "temporary and permanent sync failures create local deduplicated alerts with categorical codes",
+      "pass": true
+    },
+    {
+      "id": "A043",
+      "name": "a valid certificate expiring in 10 days triggers the default 30-day local warning once across two ticks",
+      "pass": true
+    },
+    {
+      "id": "A044",
+      "name": "individual stop fences in-flight lease and new work; central-stop RPC blocks scheduler/resume in a rolled-back administrative test",
+      "pass": true
+    },
+    {
+      "id": "A045",
+      "name": "only owner resumes retained jobs after connection enable; resume is audited; permanent-failure reprocessing is explicit",
+      "pass": true
+    },
+    {
+      "id": "SEC-ACCOUNT",
+      "name": "cannot request a linked-account pull for another group",
+      "pass": true
+    },
+    {
+      "id": "SEC-ORG",
+      "name": "other group cannot read monitoring or edit schedules",
+      "pass": true
+    },
+    {
+      "id": "SEC-SERVICE",
+      "name": "signed-in owner cannot call internal worker RPC or read/write queue tables",
+      "pass": true
+    },
+    {
+      "id": "SEC-AUDIT",
+      "name": "service-role modification of append-only worker events is refused",
+      "pass": true
+    },
+    {
+      "id": "NO-PAYMENT",
+      "name": "sync worker never creates a collection, receipt or automatic financial settlement",
+      "pass": true
+    }
+  ]
+}

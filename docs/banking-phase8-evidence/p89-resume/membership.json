@@ -1,0 +1,23 @@
+{
+  "environment": "local PGlite PostgreSQL",
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "id": "ONLY_WORKER_MEMBERSHIP_ACCEPTED",
+      "pass": true
+    },
+    {
+      "id": "DIRECT_NOINHERIT_MEMBERSHIP_REFUSED",
+      "pass": true
+    },
+    {
+      "id": "INDIRECT_MEMBERSHIP_REFUSED",
+      "pass": true
+    },
+    {
+      "id": "REVOKED_MEMBERSHIP_ACCEPTED",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "environment": "approved test project / synthetic registered fixture",
+  "passed": 3,
+  "failed": 0,
+  "results": [
+    {
+      "id": "A005",
+      "pass": true,
+      "scope": "OAuth/API key/SFTP conditional fields"
+    },
+    {
+      "id": "A001",
+      "pass": true,
+      "scope": "created, secret saved, MOCK test passed, reloaded from server"
+    },
+    {
+      "id": "A054",
+      "pass": true,
+      "scope": "synthetic API key: local/session storage, IndexedDB, Cache API, cookies, reload"
+    }
+  ],
+  "page_errors": []
+}

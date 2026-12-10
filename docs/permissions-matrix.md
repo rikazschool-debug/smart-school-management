@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-10 (8.9 resumed, test only): VPS rejects any additional reachable login membership, including indirect/NOINHERIT roles, before SET LOCAL ROLE; missing verification fails closed. No database role, grant, financial permission or hosted service authority changed. MOCK refuses unsupported transport types in connection tests and sync; permanent refusal cannot commit. Synthetic UI secret persistence scanned in local/session storage, IndexedDB, Cache API and cookies. Actual LOGIN provisioning remains unverified.
+
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
 2026-12-09 (phase-seven engineering closure, LOCAL ONLY): explicit bank credit/use/partial-return actions require their existing scoped financial grants before idempotent replay; return evidence is immutable, MOCK-only and consumed once, and no negative funding is allowed. `sf_reverse` now uses its independent `reverse` grant; `_sf_reverse_core` and `_sf_credit_move_core` remain service-only. Family reads retain guardian/student identity checks. Credit, return, compensation and evidence tables have RLS and no app grants; Wafeq-confirmed collections cannot reverse. Settlement and audit functions retain per-school/account authority and exclude retired organizations. Browser/client isolation guards activate only with an explicit loopback flag; normal app environment and connected grants are unchanged.

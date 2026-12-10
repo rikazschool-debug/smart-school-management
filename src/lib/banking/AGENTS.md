@@ -27,6 +27,7 @@
 - Worker tables revoke all PUBLIC/anon/authenticated privileges, including inherited TRUNCATE/REFERENCES/TRIGGER; events/alerts are immutable and browser monitors exclude secrets, leases and cursors. Why: RLS alone cannot block non-row operations.
 
 - The hosted notification route and VPS gateway share notification-handler.server.ts with a transport-supplied trusted IP and bounded raw stream; VPS OS/runtime code stays under ops/banking-vps and is never imported by hosted routes. Why: one atomic inbound authority without Worker/OS leakage.
-- Phase 8.8 catch-up migration is staged only: scheduled coverage starts durably, resumes from completed same-revision scheduled windows with one-day overlap and at most 93-day chunks. Why: a seven-day rolling pull misses long outages.
+- Phase 8.8 catch-up is installed on test since 8.9: scheduled coverage starts durably, resumes from completed same-revision windows with one-day overlap and at most 93-day chunks. Why: a seven-day rolling pull misses long outages.
 
 - Banking 8.9: catch-up installed on test after a fresh read-only backup; VPS uses an eight-function NOLOGIN/NOBYPASSRLS role with no table grants via typed TLS PostgreSQL calls, never a broad service key. Existing hosted service authority remains unchanged. Role/parallel/identity tests pass; original finance SHA-256 before/after/cleanup identical. Why: a client RPC allowlist does not limit a stolen service-role key. Final A001–A100 report preserves partial/cloud/PITR/real-VPS/bank blockers and stops before phase nine.
+- MOCK connection tests and sync refuse any runtime kind other than mock; unsupported errors are permanent and cannot commit pages. Why: successful credentials must not imply support for an unimplemented transport.

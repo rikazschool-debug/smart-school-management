@@ -65,6 +65,13 @@ describe("IP allow-list", () => {
 });
 
 describe("connection test through the adapter", () => {
+  it("A004 refuses API, SFTP and file connections through the MOCK adapter without network", async () => {
+    vi.stubGlobal("fetch", noNet);
+    for (const kind of ["api", "sftp", "file"] as const) {
+      expect(await new MockBankAdapter().testConnection(rt({ kind }))).toMatchObject({ ok: false, code: "unsupported" });
+    }
+    expect(noNet).not.toHaveBeenCalled();
+  });
   it("MOCK passes only when complete and in the test environment, and simulates failures", async () => {
     const m = new MockBankAdapter();
     expect((await m.testConnection(rt())).ok).toBe(true);

@@ -38,6 +38,7 @@ export class MockBankAdapter implements ConnectionAdapter {
   }
   async testConnection(rt: ConnectionRuntime, opts: ConnectionTestOptions = {}): Promise<ConnectionTestResult> {
     if (rt.environment !== "test") return { ok: false, code: "environment_refused", detail: "MOCK runs only in the test environment" };
+    if (rt.kind !== this.kind) return { ok: false, code: "unsupported", detail: "connection type is not supported by the MOCK adapter" };
     if (rt.missing.length) return { ok: false, code: "incomplete", detail: rt.missing.join(",") };
     if (rt.mtlsRequired && rt.certExpiresAt && rt.certExpiresAt < new Date().toISOString().slice(0, 10)) return { ok: false, code: "certificate_expired", detail: "certificate expired" };
     const s = opts.scenario ?? "ok";

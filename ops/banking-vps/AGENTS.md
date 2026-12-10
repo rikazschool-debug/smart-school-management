@@ -5,4 +5,4 @@
 - Roll back compatible code only, retain forward database migrations and all financial/audit rows. Why: code rollback must not destroy financial history.
 - Bind the gateway to a protected Unix socket; nginx overwrites peer headers and enforces bank-specific CA/IP trust. Why: forwarded IP claims are not caller identity.
 
-- Non-isolated VPS execution uses a TLS PostgreSQL login limited to rikaz_bank_worker, rejects broad session identities, and binds only the eight named banking functions with typed parameters. Why: an HTTP function allowlist cannot restrict a stolen service-role key.
+- Non-isolated VPS execution uses a TLS PostgreSQL login whose only reachable membership is rikaz_bank_worker; reject broad attributes and direct/indirect NOINHERIT memberships before SET ROLE, and bind only eight typed functions. Why: SET ROLE can activate privileges hidden by NOINHERIT.

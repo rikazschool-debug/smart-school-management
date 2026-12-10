@@ -1,0 +1,291 @@
+{
+  "counts": {
+    "ناجح": 83,
+    "جزئي": 13,
+    "محجوب": 4
+  },
+  "rows": 100,
+  "historical_evidence_unchanged": true,
+  "files": [
+    {
+      "path": "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+      "bytes": 11100,
+      "sha256": "0ed9d1f70180a867ca33fd06fd0767de1db00cd432688063fcb531bb158cb657"
+    },
+    {
+      "path": "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+      "bytes": 6455,
+      "sha256": "ab8a3cb2c51d8e9869d81e41baf0ec0cc89e1665c6dab6983e2031013063863e"
+    },
+    {
+      "path": "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+      "bytes": 10726,
+      "sha256": "6a6ffa883b5e3c425af14248067794073f83ecd5a11420c35ef5f3233bdea1cc"
+    },
+    {
+      "path": "docs/RIKAZ-BANKING-PHASE-08-8-DEPLOYMENT-ROLLBACK.md",
+      "bytes": 18689,
+      "sha256": "ec653c0d12162386700a6bafc54e833383afcc1f436995a54bb6475862b736f5"
+    },
+    {
+      "path": "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md",
+      "bytes": 28125,
+      "sha256": "afb66a21ec231e9c6950d0e969c4e9d4bf849ec5ae6ea16bf3b0b85e9b6b6684"
+    },
+    {
+      "path": "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+      "bytes": 195128,
+      "sha256": "43969b0cd29724b26904ca64410f292a719e959c6510b2f6e94024c35ec679b9"
+    },
+    {
+      "path": "docs/banking-phase7-evidence/fullstack-checks.json",
+      "bytes": 1035,
+      "sha256": "c67692abd94dc3f6dae013e3fcd25081f60fdcd60413b39265c303a675a78692"
+    },
+    {
+      "path": "docs/banking-phase7-evidence/fullstack-downloads/bank-operations.xlsx",
+      "bytes": 16964,
+      "sha256": "eb278b8faea9d561704a73758ba2ed9890ecf0226bd02edf326486e5f131ab32"
+    },
+    {
+      "path": "docs/banking-phase7-evidence/fullstack-downloads/receipt.pdf",
+      "bytes": 182150,
+      "sha256": "2f7b642bab6fba37a94c3e69ec6d1e329126cbccf1f9bfe991b5ccb374d16940"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/concurrency-checks.json",
+      "bytes": 661,
+      "sha256": "043e90ae622fb461b674ee55a1ec29bd0fd771291e2e8a5ebff0ade6488d51f0"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p82-auth-password-restore.json",
+      "bytes": 1796,
+      "sha256": "c834e2e9dd3f143382a61289aa4c863f0c6f78da92aeb5f29e914950ecfbb072"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p82-dr-restore.json",
+      "bytes": 1900,
+      "sha256": "3b69503b00b62efeae9c862ae3ed9567493ec75346ef3e851a931ae911a0022b"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p82-full-recovery.json",
+      "bytes": 16961,
+      "sha256": "7d59ec7a46f93fdc4a75ed81dc8b24f6d15b230d5ddd482d05fff3acde0f763c"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p82-vault-reentry.json",
+      "bytes": 1248,
+      "sha256": "fc9e260a05fdc96ef0146dd21ed229f5ba547b55436103058ca4391195ba7c47"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p83/access-checks.json",
+      "bytes": 5468,
+      "sha256": "0ef5e5b1322fa4d0cb114565e18e35b10c78e977684210e6ff3317e85a049e25"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p85-logs/connections-journey.txt",
+      "bytes": 932,
+      "sha256": "6db91a1324d4c3fbe42137a0a13f106a2753a3b476f36402e36a6623efd5393e"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p86-acceptance.json",
+      "bytes": 4800,
+      "sha256": "47660fb15d8225f2a710c1d98cb1e53d576bbb5c60cf70b8053ef50dc451e8b5"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p88-package-acceptance.json",
+      "bytes": 3045,
+      "sha256": "2649ca2dd89e548afb53907e84003b389204f9415b56e959521c872b9735c164"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/acceptance-A001-A100.json",
+      "bytes": 65927,
+      "sha256": "2ccda39eb751de366e9996671d119e50541e1c5aacf4068db0e89e26c4750548"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/acceptance-A001-A100.md",
+      "bytes": 48729,
+      "sha256": "582b72b18ca0fcec28d082bc9757554e313ec5c59fb0d3ba91163385e4dae2c5"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/affected-unit.log",
+      "bytes": 778,
+      "sha256": "b54a678560981343fd49779234c864147af6d7fae3e86b0a9ddc4d3309dd83e1"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/app-build.log",
+      "bytes": 44,
+      "sha256": "349379b030141e988acd831c2d40ab20acedcabb8f3f8f3dcc536ad02dace050"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/catalog-readonly.json",
+      "bytes": 174,
+      "sha256": "19acb4194d3d3b8933a7a5daa2d108c831cc1882aa20fa3ac53a88bf17add94e"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/connection-browser.json",
+      "bytes": 536,
+      "sha256": "a8b3c2c7e888a03aafeb30c673cc626f04477b70a5229f4226dc648c078656cd"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/fp-after.json",
+      "bytes": 591,
+      "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/fp-before.json",
+      "bytes": 591,
+      "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/fp-cleanup.json",
+      "bytes": 591,
+      "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/membership.json",
+      "bytes": 408,
+      "sha256": "d243566f6cf6d5d9decb1090eb093de88874bfbe944a2c01da6e87945260762b"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/package-build.log",
+      "bytes": 108,
+      "sha256": "bb05d5a0d5cb5114bc1f2dc0b5d68bad806aeed84424209cf8b14d78f6fa04cc"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/package-types.log",
+      "bytes": 68,
+      "sha256": "e88f89397f5b9bd29a546a37378a7b4b1338c17026662eaf853f6319ecca1080"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/prior-readiness-report.md",
+      "bytes": 61979,
+      "sha256": "77db82b253de4286c8716c7c29aaa85f583b766096cb58cf78b6ce3d45e06afb"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89-resume/sync-acceptance.json",
+      "bytes": 3373,
+      "sha256": "82242ab124f6e6e79a67f1a3192fbd63a22166ecf21662d456e3ba8564bb7b71"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/app-build.log",
+      "bytes": 1611,
+      "sha256": "6b447247fd7bd571db1090db01c3a8455ded03d76700bd138e28d798ba2c9fcc"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/backup.json",
+      "bytes": 371,
+      "sha256": "d02fc8310c79f02637a9ee4c7dee71f576219555944c354f1b283a640a3b4b4a"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/browser.json",
+      "bytes": 175,
+      "sha256": "18c0736f967c25009cb3ecddf4fc8aa8db562eb9170bf463c440499c329d8518"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/identity.json",
+      "bytes": 528,
+      "sha256": "341233a5b7f8f937965ac9364038eb6075f7ee47ae600d8046164800c2927542"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/package-build.log",
+      "bytes": 108,
+      "sha256": "86c1c710eddac287d986bc14d3eef26d889bbfebf9c5160487e50b7d4a411d31"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/package-types.log",
+      "bytes": 159,
+      "sha256": "f46a7d64f4e7e29cb3745fb6f6d71ee48dbdf0d009ccece52c31a5ce1de2e27d"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/performance-paged.json",
+      "bytes": 1193,
+      "sha256": "18da52ae59ad34c44f92d3e9c37ef183a6ea3c98c2b516be4aeebdd3232a5f1d"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/regression-summary.json",
+      "bytes": 2960,
+      "sha256": "659e7a418ddee70d4ac677c697d6227507fc4be2906a6fd8eb567f526d547ac2"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/security-role.log",
+      "bytes": 103,
+      "sha256": "cac2e706b41147c224e5e624b2e31542b7893d25f5d112152faadeeff1fd919c"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+      "bytes": 3373,
+      "sha256": "cfdf260af195ddc1815c2a3946c1241401261d543bfcbd9f7ab5bde6e024b472"
+    },
+    {
+      "path": "docs/banking-phase8-evidence/p89/sync-extra.json",
+      "bytes": 485,
+      "sha256": "8407c5adae63f54c51c1f9ac5c6edce9e64521d757de833a0aeb4d231cb9e483"
+    },
+    {
+      "path": "ops/banking-vps/UAT.csv",
+      "bytes": 1275,
+      "sha256": "5277a546712dad6b7bfa179b43a62369aaf733c1184be92c4fc1779f31b620ab"
+    },
+    {
+      "path": "scripts/bank-access-e2e.ts",
+      "bytes": 16058,
+      "sha256": "3ab8c274b523ee98a02ee3f44189e8652437c55de08b42524e13f2bfdefc6490"
+    },
+    {
+      "path": "scripts/bank-connections-e2e.ts",
+      "bytes": 21192,
+      "sha256": "c13b4b0e67c64e77805c2340650477a58a8a714171df8d7f22269e3eac64681e"
+    },
+    {
+      "path": "scripts/bank-phase4-e2e.ts",
+      "bytes": 17406,
+      "sha256": "e4d79087d9902bd09b5facd05a78e0f3a54813835f780d57bb45446c24a7e7a6"
+    },
+    {
+      "path": "scripts/bank-phase5-e2e.ts",
+      "bytes": 35785,
+      "sha256": "40867754f9fa2f7405442cb75a7cbfe4e02312617244ec2217fdd9a2d3c61c50"
+    },
+    {
+      "path": "scripts/bank-phase6-engine-e2e.ts",
+      "bytes": 27918,
+      "sha256": "c8fe3873d78342e3ae77b519e36bd168ac0d53cfc7d1d192d540cad3c25876a1"
+    },
+    {
+      "path": "scripts/bank-phase89-connection-journey.py",
+      "bytes": 6488,
+      "sha256": "c386f53f96c0236a006955f5ced50b78a7ad008ab727e48ef239d4f787aa2817"
+    },
+    {
+      "path": "src/lib/banking/adapters.ts",
+      "bytes": 7311,
+      "sha256": "15b91dabea968aefe26a989b54c2c1b38c08f8bcaf578d54ca862a6bfba78929"
+    },
+    {
+      "path": "src/test/bank-connections.test.ts",
+      "bytes": 7787,
+      "sha256": "80d564c8787f2ae172b1e1eac87814d7783d3d8a8d94cc811427992505e5086e"
+    },
+    {
+      "path": "src/test/bank-inbound.test.ts",
+      "bytes": 5263,
+      "sha256": "a3f8a0dd2c5d86481469686ade2940deadf92b9ed5dbff51428e44786e7f7ea4"
+    },
+    {
+      "path": "src/test/bank-sync.test.ts",
+      "bytes": 3571,
+      "sha256": "24b0eff921d5037b9024d4351aefd3ef50d8ed12a760505d6586a508eafa6824"
+    },
+    {
+      "path": "src/test/bank-vps-identity.test.ts",
+      "bytes": 4044,
+      "sha256": "e94212a179dc63cd6a608d5a9d3360bc0b970c237d2c670ec356da2cac72cb56"
+    },
+    {
+      "path": "src/test/bank-vps.test.ts",
+      "bytes": 2927,
+      "sha256": "1fba06c9ead2582770fe51d5d47ceea7689880fdc8d33cc863c9eba7838df304"
+    }
+  ]
+}

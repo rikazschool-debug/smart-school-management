@@ -26,8 +26,13 @@ export function databaseRpc(connection) {
   try {
    const result=await sql.begin(async tx=>{
     // Refuse using a broad postgres/service credential even if SET ROLE would hide it.
-    const login=await tx`select rolsuper,rolbypassrls,rolcreaterole,rolcreatedb from pg_roles where rolname=session_user`;
-    if(!login[0] || login[0].rolsuper || login[0].rolbypassrls || login[0].rolcreaterole || login[0].rolcreatedb)throw new Error('broad_database_identity_refused');
+    const login=await tx`select rolsuper,rolbypassrls,rolcreaterole,rolcreatedb,
+      exists(select 1 from pg_roles reachable
+        where reachable.rolname not in (session_user, 'rikaz_bank_worker')
+          and pg_has_role(session_user, reachable.oid, 'MEMBER')) as unexpected_membership
+      from pg_roles where rolname=session_user`;
+    // NOINHERIT does not prevent SET ROLE. Refuse indirect and non-inherited memberships too.
+    if(!login[0] || login[0].rolsuper || login[0].rolbypassrls || login[0].rolcreaterole || login[0].rolcreatedb || login[0].unexpected_membership !== false)throw new Error('broad_database_identity_refused');
     await tx.unsafe('set local role rikaz_bank_worker');
     const query=`select public.${name}(${fields.map(([key,cast],i)=>`${key} => $${i+1}::${cast}`).join(',')}) as result`;
     const values=fields.map(([key,cast])=>{const value=args[key];if(value===undefined||value===null)return null;if(cast==='jsonb')return tx.json(JSON.parse(JSON.stringify(value)));if(typeof value==='string'||typeof value==='number'||typeof value==='boolean')return value;throw new Error('rpc_argument_refused');});

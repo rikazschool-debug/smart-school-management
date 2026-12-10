@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-10 — Resumed 8.9 (test only)
+- Fixed hidden direct/indirect NOINHERIT membership acceptance in the VPS identity check; local PostgreSQL membership semantics 4/4, affected units 33/33; MOCK unsupported connection types now fail permanently before page commit.
+- New registered synthetic UI acceptance covers A001 creation/secret/test/reload, A005 conditional fields, A054 persistent storage scan (3/3). Previous evidence remains unchanged; updated 8.2/8.3 local restoration evidence adopted without repeating restoration or password-protection tests.
+- Financial raw SHA-256 unchanged through the UI fixture and cleanup; final worker regression and package build/types are recorded in p89-resume. No production, paid resource, real VPS, bank/Wafeq connection or phase-nine activation.
+
 ## 2026-12-09 — Phase-seven final-completion continuation (isolated only; NOT ACCEPTED)
 - Added a repeatable socket-only recovery/test/retirement runner and committed empty-schema metadata, preserving all previous attempts. Seven recovery parser tests cover enum arrays, overloads, named parameters, nested-default commas and numeric typmods; complete source-catalog equivalence remains unfinished.
 - Existing reference approval 21/21 and affected financial scenarios 43/43 rerun. Additional completion checks 62/62 validate prior-payment non-duplication/current pending approval/multiple prior links/cash-cancelled-evidence refusals, four tuition/transport allocations, closed-year repayment, successful explicit full reversal, partial/excess-return refusal, trusted MOCK settlement approval, independently authorized reopening and immutable prior versions.
