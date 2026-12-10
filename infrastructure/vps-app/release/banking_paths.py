@@ -5,6 +5,8 @@ FINANCE_VERSIONS={'20261210153333','20261210153446','20261210153801','2026121015
 ADMIN_VERSIONS={'20261210142533','20261210142706'}
 INSTALL_GUARD="DO $$ BEGIN IF current_database()<>'postgres' OR NOT EXISTS(SELECT 1 FROM private.bank_test_environment WHERE id AND project_ref='czoaudsfbinpkwqsmhrd') THEN RAISE EXCEPTION 'Authorized test environment required'; END IF; END $$;"
 CLOSED_GUARD="DO $$ BEGIN IF current_database()<>'postgres' OR to_regprocedure('public._bank_fin_gate()') IS NULL OR EXISTS(SELECT 1 FROM private.bank_test_environment WHERE ready) OR EXISTS(SELECT 1 FROM public.bank_connections WHERE environment='production' AND enabled) THEN RAISE EXCEPTION 'Closed bank schema installation required'; END IF; END $$;"
+INSTALL_PATCH_GUARD="IF current_database()<>'postgres' OR NOT EXISTS(SELECT 1 FROM private.bank_test_environment WHERE id AND project_ref='czoaudsfbinpkwqsmhrd') THEN RAISE EXCEPTION 'Approved test environment required'; END IF;"
+CLOSED_PATCH_GUARD="IF current_database()<>'postgres' OR to_regprocedure('public._bank_fin_gate()') IS NULL OR EXISTS(SELECT 1 FROM private.bank_test_environment WHERE ready) OR EXISTS(SELECT 1 FROM public.bank_connections WHERE environment='production' AND enabled) THEN RAISE EXCEPTION 'Closed bank schema installation required'; END IF;"
 
 def configure(root,files,frozen):
     from policy import ReleaseError,read_sql,digest,sql_analysis
@@ -31,7 +33,7 @@ def configure(root,files,frozen):
                 if re.sub(r'\s+',' ',source.strip()).lower()!=' '.join(expected):raise ReleaseError('bank_worker_legacy_role_changed')
             if replacement.strip()!='SELECT 1;':raise ReleaseError('administrative_replay_must_be_noop')
         elif row['kind']=='cloud_finance_closed_replay'and version in FINANCE_VERSIONS:
-            if not row['replay_path'].startswith('supabase/vps-migrations/')or replacement!=source.replace(INSTALL_GUARD,CLOSED_GUARD):raise ReleaseError('bank_finance_runtime_guard_changed')
+            if not row['replay_path'].startswith('supabase/vps-migrations/')or replacement!=source.replace(INSTALL_GUARD,CLOSED_GUARD).replace(INSTALL_PATCH_GUARD,CLOSED_PATCH_GUARD):raise ReleaseError('bank_finance_runtime_guard_changed')
             if sql_analysis(replacement)['blocked']:raise ReleaseError('banking_replay_forbidden')
         else:raise ReleaseError('unreviewed_banking_path')
         item['scope']='cloud';item['qa_replay_path']=row['replay_path'];item['qa_replay_sha256']=row['replay_sha256'];item['banking_path_kind']=row['kind'];seen.add(version)

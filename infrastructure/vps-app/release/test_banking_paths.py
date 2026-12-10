@@ -2,7 +2,7 @@
 import copy,json,pathlib,tempfile,unittest
 from policy import make_manifest,target_migrations,sql_analysis,ReleaseError,read_sql,digest,migration_transaction
 from pglast import parse_sql
-from banking_paths import configure,FINANCE_VERSIONS,ADMIN_VERSIONS,INSTALL_GUARD,CLOSED_GUARD
+from banking_paths import configure,FINANCE_VERSIONS,ADMIN_VERSIONS,INSTALL_GUARD,CLOSED_GUARD,INSTALL_PATCH_GUARD,CLOSED_PATCH_GUARD
 
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 class BankingPathsTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class BankingPathsTests(unittest.TestCase):
         for row in m['banking_migration_paths']:
             item=next(x for x in m['migrations']if x['version']==row['version'])
             old=read_sql(ROOT/item['path']);new=read_sql(ROOT/row['replay_path'])
-            if row['version']in FINANCE_VERSIONS:self.assertEqual(new,old.replace(INSTALL_GUARD,CLOSED_GUARD))
+            if row['version']in FINANCE_VERSIONS:self.assertEqual(new,old.replace(INSTALL_GUARD,CLOSED_GUARD).replace(INSTALL_PATCH_GUARD,CLOSED_PATCH_GUARD))
             else:self.assertEqual(new.strip(),'SELECT 1;')
     def test_sync_foundation_precedes_catchup_in_both_targets(self):
         m=make_manifest(ROOT,'1'*40)

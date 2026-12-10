@@ -60,7 +60,7 @@
     "kind": "cloud_finance_closed_replay",
     "source_sha256": "0a2f69b40a152dc30fe95d7b2efe8dea5cf03dd3ded3608e1a175a4cbf3f3d72",
     "replay_path": "supabase/vps-migrations/20261210200600_bank_finance_closed_09.sql",
-    "replay_sha256": "0a2f69b40a152dc30fe95d7b2efe8dea5cf03dd3ded3608e1a175a4cbf3f3d72"
+    "replay_sha256": "52c186973ecc7ef9a60947f15b42c47579ce4f0063b96ee0fdd07bfe63b2ff92"
   },
   {
     "version": "20261210142533",
