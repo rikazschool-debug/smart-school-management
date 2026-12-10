@@ -2,6 +2,7 @@ import type { BankCode, ConnectionAdapter, ConnectionRuntime, ConnectionTestOpti
 import { BankAdapterError } from "./types";
 import { validateTxn } from "./normalize";
 import { hmacSha256Hex, safeEqual } from "./connection-crypto";
+import { SnbBankAdapter } from "./snb";
 
 /**
  * Rikaz test-only notification signature, used by the MOCK adapter and the simulator. It is NOT a bank specification:
@@ -77,7 +78,7 @@ export class FileImportAdapter {
   constructor(readonly bank: BankCode) {}
   async fetchTransactions(): Promise<FetchResult> { throw new BankAdapterError("unsupported", false, "file import is not implemented yet"); }
 }
-const registry = new Map<string, () => ConnectionAdapter>([["MOCK", () => new MockBankAdapter()]]);
+const registry = new Map<string, () => ConnectionAdapter>([["MOCK", () => new MockBankAdapter()], ["SNB", () => new SnbBankAdapter()]]);
 /** Every bank code resolves: banks without an official adapter get PendingSpecAdapter (no bank-specific code here). */
 export function adapterFor(bank: BankCode): ConnectionAdapter {
   const f = registry.get(bank); return f ? f() : new PendingSpecAdapter(bank);

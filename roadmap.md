@@ -1,3 +1,9 @@
+## Dec 10 — phase nine SNB authorized start
+- [x] Register an independent closed SNB adapter and offline RSA/SHA-256 byte-preservation primitives; preserve MOCK/RJHI and existing finance gates.
+- [ ] Official SNB service implementation blocked: B2B ISD_7269.pdf, current schemas, signing/replay/ACK contracts, endpoint and cross-source identity confirmation unavailable.
+- [ ] Real-account activation on rikaz2027 blocked: official adapter/UAT and documented 8.9 cloud restore/PITR/VPS prerequisites remain unmet; do not put real accounts into MOCK scopes.
+- [ ] Bank UAT and production activation require independent approvals and evidence; phase ten is not authorized.
+
 ## Dec 9 — banking phase 07 (test only)
 - [x] Final-completion brief: per-row implementation/evidence ledger preserves prior 66/11/83 assessment and computes 97 verified / 17 partial / 46 unverified; historical report retained.
 - [x] Extend isolated acceptance for prior-payment non-duplication, successful explicit full reversal and trusted MOCK statement coverage with actual approval/reopening; 62/62 supporting assertions, reference21/21, affected scenarios43/43, units56/56. Partial/excess returns fail closed; partial-return processing remains unfinished.

@@ -1046,3 +1046,5 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - Cloud 8.9 partial: financial RPCs require existing owner/delegated actions plus exact private school/MOCK-account scope and closed readiness; private scope is operator-only. Guardian proof accepts only explicitly scoped MOCK accounts while retaining verified-child/Auth/Storage checks. bank_finance_verify requires financial_approve; VPS role never receives finance authority.
 
 - Final cloud8.9: accountant operation verification requires server financial_approve; guardians read actual entitled late-proof collection summaries regardless of submitted claim status. Returns keep same scoped authority and confirmed unconsumed evidence. Worker has no finance authority; original scopes remain closed.
+
+- SNB phase-nine preparation: no new browser capabilities, RPC grants or account activation. The independent adapter rejects production, mismatched connection types and all unapproved services/notifications. Offline RSA helpers and evidence assessment grant no authority and never change the existing closed readiness/MOCK scopes; accountant/guardian permissions remain unchanged.

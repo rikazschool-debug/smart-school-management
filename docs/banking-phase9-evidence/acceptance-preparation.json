@@ -1,0 +1,219 @@
+{
+  "phase": "09",
+  "scope": "offline preparation only",
+  "bank_acceptance": false,
+  "real_accounts_enabled": false,
+  "database_writes": false,
+  "criteria": [
+    {
+      "id": "SNB-01",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-02",
+      "status": "verified_scoped",
+      "evidence": "src/test/bank-snb.test.ts",
+      "scope": "تسجيل محول مستقل مغلق؛ لا تنفيذ خدمات SNB بعد"
+    },
+    {
+      "id": "SNB-03",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-04",
+      "status": "partial",
+      "evidence": "src/test/bank-snb.test.ts",
+      "scope": "رفض الإنتاج محليًا؛ لم يختبر UAT الحقيقي"
+    },
+    {
+      "id": "SNB-05",
+      "status": "partial",
+      "evidence": "src/test/bank-snb.test.ts",
+      "scope": "RSA/SHA-256 اصطناعي؛ متجه البنك غير متاح"
+    },
+    {
+      "id": "SNB-06",
+      "status": "partial",
+      "evidence": "src/test/bank-snb.test.ts",
+      "scope": "رفض العبث والمفتاح الخطأ؛ TLS البنك غير متحقق"
+    },
+    {
+      "id": "SNB-07",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-08",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-09",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-10",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-11",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-12",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-13",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-14",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-15",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-16",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-17",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-18",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-19",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-20",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-21",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-22",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-23",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-24",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-25",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-26",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-27",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-28",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-29",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-30",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-31",
+      "status": "partial",
+      "evidence": "src/test/bank-snb.test.ts",
+      "scope": "21 اختبارًا متأثرًا والبناء التلقائي؛ النتائج الأخرى تسجل مستقلًا"
+    },
+    {
+      "id": "SNB-32",
+      "status": "unverified",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-33",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-34",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    },
+    {
+      "id": "SNB-35",
+      "status": "blocked",
+      "evidence": null,
+      "scope": "لا دليل قبول فعلي في هذه الجولة؛ يلزم مواصفات البنك/التجهيز والاختبار"
+    }
+  ]
+}
