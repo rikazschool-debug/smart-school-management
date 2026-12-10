@@ -20,13 +20,17 @@ def main():
             f.check(9, f'{u[-1]} cannot delete {t}', 'permission denied' in f.run(f'DELETE FROM {t};', user=u, fail=True))
     f.check(9, 'guest cannot call finance queue', 'permission denied' in anon(f"SELECT bank_finance_queue('{f.SCHOOL}');"))
     for u in (OTHER_GROUP, OTHER_SCHOOL, f.GUARDIAN):
-        f.run(f"SELECT bank_finance_queue('{f.SCHOOL}');", user=u, fail=True)
-        f.check(9, f'{u[-1]} refused finance queue of school 1', True)
-        f.run(f"SELECT bank_operation_list('{f.ORG}');", user=u, fail=True)
-        f.check(9, f'{u[-1]} refused operation list of group 1', True)
+        e = f.run(f"SELECT bank_finance_queue('{f.SCHOOL}');", user=u, fail=True)
+        f.check(9, f'{u[-1]} refused finance queue of school 1 by permission', 'not verified' not in e and ('42501' in e or 'permission' in e.lower() or 'denied' in e.lower() or 'not allowed' in e.lower() or 'bank:' in e))
+        e = f.run(f"SELECT bank_operation_list('{f.ORG}');", user=u, fail=True)
+        f.check(9, f'{u[-1]} refused operation list of group 1 by permission', 'not verified' not in e)
     owner = json.loads(f.run(f"SELECT bank_finance_queue('{f.SCHOOL}');", user=f.OWNER))
     f.check(9, 'owner still reads the finance queue', isinstance(owner, (dict, list)))
     f.check(9, 'no operation rows changed by refused attempts', f.run("SELECT count(*) FROM public.bank_financial_operations;") == real)
     (f.OUT / 'access-checks.json').write_text(json.dumps(f.checks, ensure_ascii=False, indent=2))
 
-main()
+f.run('UPDATE private.bank_test_environment SET ready=true;')
+try:
+    main()
+finally:
+    f.run('UPDATE private.bank_test_environment SET ready=false;')
