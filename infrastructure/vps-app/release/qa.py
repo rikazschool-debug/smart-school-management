@@ -82,7 +82,7 @@ def bootstrap(sandbox,root):
     # No production roles/passwords or application data are loaded. Role attributes reproduce
     # the reviewed empty installation only; all listeners and outgoing networks stay disabled.
 
-def replay(root,manifest,target='vps',output=None,applied_versions=None,integration_acceptance=False):
+def replay(root,manifest,target='vps',output=None,applied_versions=None,integration_acceptance=False,empty_archive=None):
     base=json.loads((root/'infrastructure/vps-app/baseline/manifest.json').read_text());catalogs=CatalogStates();states=catalogs.states;versions=[]
     extra=base['vps_only']if target=='vps'else[]
     optional=base.get('optional_vps_only',[])if target=='vps'else[]
@@ -152,6 +152,15 @@ def replay(root,manifest,target='vps',output=None,applied_versions=None,integrat
         counts=db.json("SELECT jsonb_build_object('users',(SELECT count(*)FROM auth.users),'schools',(SELECT count(*)FROM schools),'accounts',(SELECT count(*)FROM acct_outbox),'events',(SELECT count(*)FROM evt_outbox),'cron',current_setting('cron.launch_active_jobs'))")
         if counts['users']or counts['schools']or counts['accounts']or counts['events']or counts['cron']!='off':
             raise ReleaseError('replay_contains_business_data_or_active_jobs')
+        if empty_archive is not None:
+            # Export only the freshly replayed network-none installation, before any fixture.
+            # Never reuse this option with a live Database or overwrite an existing archive.
+            if not sandbox.name.startswith('rk-release-qa-')or empty_archive.exists()or empty_archive.is_symlink():raise ReleaseError('empty_replay_archive_refused')
+            empty_archive.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+            with empty_archive.open('xb')as stream:
+                process=subprocess.run(['docker','exec',sandbox.name,'pg_dump','-h','/tmp','-U','qa_root','-d','postgres','-Fc'],stdout=stream,stderr=subprocess.PIPE)
+            empty_archive.chmod(0o600)
+            if process.returncode:raise ReleaseError('empty_replay_archive_failed')
         shared={m['version']for m in target_migrations(manifest,'cloud')}
         repairs=[r['migration']for r in manifest.get('migration_prerequisites',[])if r['migration']in shared]
         registry_codes=registry_prerequisite_codes(root,manifest,repairs)
@@ -162,9 +171,9 @@ def replay(root,manifest,target='vps',output=None,applied_versions=None,integrat
     return proof
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,required=True);p.add_argument('--manifest',type=pathlib.Path,required=True);p.add_argument('--target',choices=['vps','cloud'],required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--integration-acceptance',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--root',type=pathlib.Path,required=True);p.add_argument('--manifest',type=pathlib.Path,required=True);p.add_argument('--target',choices=['vps','cloud'],required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--integration-acceptance',action='store_true');p.add_argument('--empty-archive',type=pathlib.Path);a=p.parse_args()
     try:
-        result=replay(a.root.resolve(),json.loads(a.manifest.read_text()),a.target,a.output,integration_acceptance=a.integration_acceptance)
+        result=replay(a.root.resolve(),json.loads(a.manifest.read_text()),a.target,a.output,integration_acceptance=a.integration_acceptance,empty_archive=a.empty_archive)
         print(canonical({k:v for k,v in result.items()if k!='states'}))
     except ReleaseError as e:
         print(canonical({'passed':False,'error':str(e),'production_touched':False}));raise SystemExit(1)

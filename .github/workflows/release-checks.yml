@@ -48,7 +48,9 @@ jobs:
       - name: Replay cloud schema without network or user data
         run: python infrastructure/vps-app/release/qa.py --root . --manifest release-artifacts/manifest.json --target cloud --output release-artifacts/cloud-replay.json
       - name: Replay VPS schema with its approved exception
-        run: python infrastructure/vps-app/release/qa.py --root . --manifest release-artifacts/manifest.json --target vps --integration-acceptance --output release-artifacts/vps-replay.json
+        run: python infrastructure/vps-app/release/qa.py --root . --manifest release-artifacts/manifest.json --target vps --integration-acceptance --output release-artifacts/vps-replay.json --empty-archive release-artifacts/vps-empty.dump
+      - name: Financial acceptance on the empty isolated replay
+        run: python infrastructure/vps-app/release/bank_finance_qa.py --root . --archive release-artifacts/vps-empty.dump --output release-artifacts/bank-finance-qa.json
       - name: Existing unit tests and TypeScript
         run: |
           docker build -f infrastructure/vps-app/Dockerfile.verify -t rikaz-release-verify .
