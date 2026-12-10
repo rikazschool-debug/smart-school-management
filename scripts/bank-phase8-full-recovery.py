@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_REF = "czoaudsfbinpkwqsmhrd"
 WORK = Path("/tmp/p8-full-recovery/run")
 DUMP = Path("/tmp/p8-full-recovery/full.dump")
-OUT = ROOT / "docs/banking-phase8-evidence/p82-full-recovery.json"
+OUT = ROOT / os.environ.get("P8_OUT", "docs/banking-phase8-evidence/p82-full-recovery.json")
+ACCEPT_SQL = os.environ.get("P8_ACCEPT_SQL", "")
 PG_HOME = Path(os.environ.get("P8_PG_HOME", ""))
 DB = "postgres"
 PORT = "55451"
@@ -376,6 +377,32 @@ def functional_security_checks():
     check("Vault secret names and encrypted ciphertext rows restored (decryption requires separate key custody)", len(restored) == 6 and all(x["ciphertext_present"] for x in restored), {"secrets": len(restored)})
 
 
+def acceptance_sql(result):
+    # Runs a self-rolling-back acceptance fixture only inside the offline restored copy.
+    sql = Path(ACCEPT_SQL).read_text()
+    # Restored Vault ciphertext is bound to the provider root key; re-enter owner-held values under the local key.
+    for name in ("bank_enc_key_v1", "bank_hmac_key_v1"):
+        value = os.environ.get(name) or os.environ.get("P8_RECOVERY_" + name.upper().replace("_V1", ""))
+        if not value:
+            check("Owner-held " + name + " available for isolated re-entry", False); return
+        lit = "'" + value.replace("'", "''") + "'"
+        local_sql(f"DELETE FROM vault.secrets WHERE name='{name}'; SELECT vault.create_secret({lit},'{name}');")
+    check("Owner-held bank keys re-entered into the isolated Vault (values not logged)", True)
+    out = local_sql("SET search_path=public,extensions; " + sql, timeout=300, expected_error=True)
+    marker = "ROLLBACK_EVIDENCE:"
+    text = out.stderr
+    if marker not in text:
+        check("Acceptance SQL produced rollback evidence", False, redact(text)[:400]); return
+    body = text.split(marker, 1)[1].strip().splitlines()[0]
+    data = json.loads(body[: body.rfind("}") + 1])
+    flags = {k: v for k, v in data.items() if isinstance(v, bool)}
+    result["acceptance"] = {"file": ACCEPT_SQL, "flags": flags}
+    for k, v in sorted(flags.items()):
+        check("Acceptance " + k, v)
+    left = local_json("SELECT json_build_object('users',(SELECT count(*) FROM auth.users WHERE email LIKE 'bank6-rollback-%'),'orgs',(SELECT count(*) FROM public.organizations WHERE name LIKE 'اختبار تراجعي%'))")
+    check("Acceptance fixture fully rolled back in the isolated copy", left == {"users": 0, "orgs": 0}, left)
+
+
 def stop_and_cleanup(success):
     global postgres_started
     if postgres_started:
@@ -397,6 +424,8 @@ def main():
         same, result["catalog"] = compare_catalog()
         result["complete_catalog_match"] = same
         functional_security_checks()
+        if ACCEPT_SQL:
+            acceptance_sql(result)
     except Exception as error:
         check("Full recovery drill completed without error", False, redact(error))
     finally:

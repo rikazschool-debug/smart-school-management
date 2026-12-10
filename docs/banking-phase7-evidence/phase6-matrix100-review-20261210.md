@@ -59,9 +59,9 @@
 | 53 | ✓ | X (فشل أولًا ثم أُصلح، القسم 16) | engine conflict/rejection checks 27–31 |
 | 54 | ✓ | R | engine reversal/unconfirm checks 37–40 |
 | 55 | ✓ | R | engine reversal/unconfirm checks 37–40 |
-| 56 | ✓ | V: ثلاثة سدادات سابقة 5,000/3,000/2,000 لحوالة 10,000؛ ثلاثة روابط وإيصالاتها محفوظة؛ منع التجميع غير المرتبط | prior rolled-back previous-payment run (not rerun: its fixture writes auth.users) + phase-7 finance/settlement suites |
+| 56 | ✓ | V: ثلاثة سدادات سابقة 5,000/3,000/2,000 لحوالة 10,000؛ ثلاثة روابط وإيصالاتها محفوظة؛ منع التجميع غير المرتبط | 8.4 rerun 10 Dec 2026 in an offline restored copy of the test DB (16/16 assertions, fixture rolled back, source untouched) — banking-phase8-evidence/p84-phase6-v-rows.json; earlier: prior rolled-back run + phase-7 suites |
 | 57 | ✓ | X | engine conflict/rejection checks 27–31 |
-| 58 | ✓ | V وB: review_status=pending ظاهر؛ الربط لم يعتمد أو يكرر السداد | fullstack browser 28 checks + Excel/PDF; prior rolled-back previous-payment run (not rerun: its fixture writes auth.users) + phase-7 finance/settlement suites |
+| 58 | ✓ | V وB: review_status=pending ظاهر؛ الربط لم يعتمد أو يكرر السداد | fullstack browser 28 checks + Excel/PDF; 8.4 rerun 10 Dec 2026 in an offline restored copy of the test DB (16/16 assertions, fixture rolled back, source untouched) — banking-phase8-evidence/p84-phase6-v-rows.json; earlier: prior rolled-back run + phase-7 suites |
 | 59 | ✓ | R | engine reversal/unconfirm checks 37–40 |
 | 60 | ✓ | R | engine reversal/unconfirm checks 37–40 |
 | 61 | ✓ | E وX | engine 55/55 (/tmp rerun 10 Dec); engine conflict/rejection checks 27–31 |
@@ -71,7 +71,7 @@
 | 65 | ✓ | E وX | engine 55/55 (/tmp rerun 10 Dec); engine conflict/rejection checks 27–31 |
 | 66 | ✓ | E وX | engine 55/55 (/tmp rerun 10 Dec); engine conflict/rejection checks 27–31 |
 | 67 | ✓ | E | engine 55/55 (/tmp rerun 10 Dec) |
-| 68 | ✓ | V: العكس الكامل لسداد سابق ينتقل إلى special مع بقاء المطابقات | prior rolled-back previous-payment run (not rerun: its fixture writes auth.users) + phase-7 finance/settlement suites |
+| 68 | ✓ | V: العكس الكامل لسداد سابق ينتقل إلى special مع بقاء المطابقات | 8.4 rerun 10 Dec 2026 in an offline restored copy of the test DB (16/16 assertions, fixture rolled back, source untouched) — banking-phase8-evidence/p84-phase6-v-rows.json; earlier: prior rolled-back run + phase-7 suites |
 | 69 | ✓ | R وE | engine 55/55 (/tmp rerun 10 Dec); engine reversal/unconfirm checks 37–40 |
 | 70 | ✓ | R وE | engine 55/55 (/tmp rerun 10 Dec); engine reversal/unconfirm checks 37–40 |
 | 71 | ✓ | E وB | engine 55/55 (/tmp rerun 10 Dec); fullstack browser 28 checks + Excel/PDF |
@@ -96,7 +96,7 @@
 | 90 | ✓ | F وR | engine reversal/unconfirm checks 37–40; SHA-256 five tables identical |
 | 91 | ✓ | F وR | engine reversal/unconfirm checks 37–40; SHA-256 five tables identical |
 | 92 | ✓ | F | SHA-256 five tables identical |
-| 93 | ✓ | V: رفض السداد البنكي المباشر؛ الحوالة pending ثم approve؛ النقدي فوري؛ الرفض يعكس السداد | prior rolled-back previous-payment run (not rerun: its fixture writes auth.users) + phase-7 finance/settlement suites |
+| 93 | ✓ | V: رفض السداد البنكي المباشر؛ الحوالة pending ثم approve؛ النقدي فوري؛ الرفض يعكس السداد | 8.4 rerun 10 Dec 2026 in an offline restored copy of the test DB (16/16 assertions, fixture rolled back, source untouched) — banking-phase8-evidence/p84-phase6-v-rows.json; earlier: prior rolled-back run + phase-7 suites |
 | 94 | ✓ | C وV: المشغلات append-only والتدقيق المختوم باقٍ بعد التنظيف | closure 23/23; prior rolled-back previous-payment run (not rerun: its fixture writes auth.users) + phase-7 finance/settlement suites |
 | 95 | ✓ | PERF: قياس 1,000×1,000 على دفعات قابلة للاستئناف، مع إعادة التشغيل وعدم بقاء تشغيل معلق | 1000×1000 batched rerun 0 new suggestions |
 | 96 | ✓ | B | fullstack browser 28 checks + Excel/PDF |
@@ -106,3 +106,5 @@
 | 100 | ✓ | لا نشر ولا اتصال خارجي | مراجعة تصميم/وثيقة (لا اتصال خارجي، لا نشر) |
 
 **الإجمالي:** 100 متحقق. البنود 56 و58 و68 و93 (V) تستند إلى تشغيل سابق مُتراجع عنه، ولها ما يعادلها في حزم المرحلة السابعة؛ لم يُعد تشغيل ملف V لأنه ينشئ مستخدمًا في جدول المصادقة.
+
+**تحديث 8.4 (10 ديسمبر 2026):** أعيد تشغيل البنود 56 و58 و68 و93 فعليًا. لم يتغير المرجع التاريخي للبنود الأخرى، والبند 94 مغطى بأدلة التدقيق المختوم في المرحلة السابعة.

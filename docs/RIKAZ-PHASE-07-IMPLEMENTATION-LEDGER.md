@@ -2,12 +2,12 @@
 
 Each row is one original acceptance requirement, not one assertion. Previous VERIFIED rows retain historical evidence; this is not a claim that the complete prior-phase suite was rerun.
 
-**159 verified, 1 formally deferred to phase 8 (blocks publish), 0 partial, 0 unverified = 160.**
+**160 verified (row 2 closed by phase 8.2 full-recovery 30/30 on 10 Dec 2026; history kept in the Previous column), 0 partial, 0 unverified = 160.** Cloud-provider restore and PITR remain publication blockers outside this ledger.
 
 | # | Requirement / expected result | Previous | Current | Implementation | Test / actual evidence |
 |---:|---|---|---|---|---|
 | 1 | التحقق من هوية بيئة الاختبار. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — original-integrity.json |
-| 2 | النسخة الاحتياطية والاستعادة المعزولة. | PARTIAL | DEFERRED_PHASE8 | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — Local recovery copy and operational approval pass; full source catalog/ACL/trigger comparison remains incomplete. |
+| 2 | النسخة الاحتياطية والاستعادة المعزولة. | PARTIAL → DEFERRED_PHASE8 | VERIFIED (8.2) | scripts/bank-phase7-run-local.py | scripts/bank-phase8-full-recovery.py — p82-full-recovery.json 30/30 catalog/ACL/trigger/RLS fidelity (earlier: local copy only) |
 | 3 | تحديث مصفوفة قبول المرحلة السادسة. | PARTIAL | VERIFIED | Previous banking test suites; phase6-prior-matrix100.md | scripts/bank-phase6-* and bank-access/phase4/phase5 synthetic regressions — phase6-regression.json |
 | 4 | إغلاق البنود الحرجة المتبقية. | UNVERIFIED | VERIFIED | Isolated financial, document and permission acceptance | run-local + fullstack + phase-six regression; all critical checks passed — completion-cleanup.json; phase6-regression.json; fullstack-checks.json |
 | 5 | اختبار 1,000 حركة و1,000 طلب. | VERIFIED | VERIFIED | scripts/bank-phase7-run-local.py | scripts/bank-phase7-preflight.py — performance.log (original engine, not optimized) |

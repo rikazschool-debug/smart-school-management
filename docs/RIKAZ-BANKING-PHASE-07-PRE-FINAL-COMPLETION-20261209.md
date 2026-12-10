@@ -1,5 +1,7 @@
 # RIKAZ-BANKING-PHASE-07-FINANCIAL-INTEGRATION-RECONCILIATION
 
+> **ملاحظة 8.4 (10 ديسمبر 2026):** هذه وثيقة تاريخية. حالات البنود فيها حلّ محلها سجل التنفيذ `RIKAZ-PHASE-07-IMPLEMENTATION-LEDGER.md` (160/160) وتقرير المرحلة 8.4. البنود التي تظهر هنا UNVERIFIED، ومنها 68 و93، أعيد التحقق منها لاحقًا.
+
 ## Engineering recovery continuation — 9 December 2026
 
 **Decision: NOT ACCEPTED. Phase seven is incomplete; no phase-eight work, publication or connected financial activation occurred.**
