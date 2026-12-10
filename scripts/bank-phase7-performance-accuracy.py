@@ -20,7 +20,7 @@ def main():
             database = f'p7_accuracy_{threshold}_{mode}_{time.time_ns()}'
             subprocess.run(['createdb', '-h', p.r.SOCKET, '-p', p.r.PORT, '-U', 'nobody', '-T', 'p7_recovered', database], check=True, capture_output=True)
             p.r.execute(f"""SET request.jwt.claim.sub='{p.OWNER}'; SET rikaz.bank_claim_rpc='on';
-              UPDATE bank_match_settings SET weak_min={threshold};
+              UPDATE bank_match_settings SET strong_min=greatest(strong_min,{threshold}+10), possible_min=greatest(possible_min,{threshold}+5), weak_min={threshold};
               INSERT INTO bank_transfer_claims(id,guardian_id,school_id,account_id,request_key,transfer_date,amount,claimed_ref,payer_name,sender_bank,payer_account_hash,status,claim_no)
               SELECT md5('accuracy-claim-'||i)::uuid,'{p.PARENT}','{p.SCHOOL}','{p.ACCOUNT}',md5('accuracy-key-'||i)::uuid,
                 '2026-12-09'::date-(i%3),CASE WHEN i%4=0 THEN 120 ELSE 100 END,
