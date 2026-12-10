@@ -1,0 +1,7 @@
+{
+ "users_after": 1031,
+ "identities_after": 1033,
+ "accounts_match_after_hibp_test": true,
+ "identities_match_after_hibp_test": true,
+ "source_access": "read_only"
+}

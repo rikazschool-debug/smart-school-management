@@ -192,7 +192,7 @@
 - [x] 3 retired test groups removed Nov 30 by the approved procedure (backup + one transaction); finance-test leftover removed too
 - [x] evt-closure: «superseded» approved Nov 30, test 43/43
 - [ ] Deferred security review (owner decision Nov 30): evaluation-e2e #25 and pc-e2e #26 — platform admin acts as owner in every org (summary/finance reads)
-- [ ] Leaked-password protection — blocked: owner turns it on in the Supabase dashboard
+- [x] Leaked-password protection — enabled and proven by a real pwned-password refusal (HTTP 422) on the test Auth service; temporary account removed and Auth fingerprints unchanged
 
 # Final closure assignment (28 Nov) — test only
 - [x] Preview diagnosis: app loads locally desktop+mobile signed in; gray screen = Lovable frame during sandbox restart
@@ -253,7 +253,7 @@
 - [x] people-e2e and rls-e2e repaired and passing; regression suites re-run
 - [x] Security report updated
 - [ ] Platform-owner password change — blocked: user does it
-- [ ] Leaked password protection — blocked: Supabase dashboard setting (paid plan)
+- [x] Leaked password protection — functional test rejected a known compromised password; evidence p83-leaked-password-protection.json
 - [x] Role templates synced to the real roles (perm6 20/20)
 - [x] Academic years owner-only + delete guard (workspace-perm 45/45)
 - [x] ID sign-in per-device limit
@@ -435,7 +435,8 @@
 
 ## Phase 8 — production readiness (approved Dec 10 2026; phase 9 NCB needs explicit approval)
 - [ ] Re-verify phase-6 rows 56/58/68/93 in isolated env
-- [ ] Full restore: DB schema/functions/policies/grants, Auth, Storage, Vault, provider backups (blocks publish if unproven)
+- [~] Full restore: public data, Storage and all 1,031 Auth password hashes/1,033 identities restored and matched in isolation; provider-backup restore, full schema/logic restore and actual Vault re-entry remain publication blockers
+- [x] Final 8.2/8.3 verification: test DB identity/read-only access, Auth password-hash restore 8/8, leaked-password rejection, RPO≤24h with daily backups, isolated-component RTO≈1 minute, original financial fingerprints unchanged
 - [ ] Security review, RLS/RPC/isolation, retries/concurrency/idempotency
 - [ ] Ops/financial review phases 2–7 + regression of existing Rikaz finance
 - [ ] Performance 1k/5k/10k, stress, resume
