@@ -11,7 +11,8 @@ out=$(realpath "$out")
 for entry in gateway worker database snb-lab rjhi-lab; do
  source="ops/banking-vps/$entry.mjs"
  [[ -f "$source" ]] || source="ops/banking-vps/$entry.ts"
- "$bun" build "$source" --target=bun --format=esm --packages=bundle --outfile "$out/ops/banking-vps/$entry.mjs"
+ # The app's sideEffects allowlist is for Vite. Keep standalone lab re-exports intact.
+ "$bun" build "$source" --target=bun --format=esm --packages=bundle --ignore-dce-annotations --outfile "$out/ops/banking-vps/$entry.mjs"
  [[ $(wc -c < "$out/ops/banking-vps/$entry.mjs") -gt 2000 ]] || { printf 'empty_or_incomplete_artifact\n'; exit 3; }
 done
 export BANK_PACKAGE_OUTPUT="$out"
