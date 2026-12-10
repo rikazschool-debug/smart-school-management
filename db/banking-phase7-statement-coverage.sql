@@ -10,6 +10,7 @@ CREATE TABLE private.bank_mock_statement_coverage(
  manifest jsonb NOT NULL,received_at timestamptz NOT NULL DEFAULT now(),
  CHECK(period_start<=period_end),UNIQUE(account_id,source_id));
 REVOKE ALL ON private.bank_mock_statement_coverage FROM public,anon,authenticated,service_role;
+ALTER TABLE private.bank_mock_statement_coverage ENABLE ROW LEVEL SECURITY;
 CREATE TRIGGER bank_mock_coverage_sealed BEFORE UPDATE OR DELETE ON private.bank_mock_statement_coverage
  FOR EACH ROW EXECUTE FUNCTION public._sf_immutable();
 

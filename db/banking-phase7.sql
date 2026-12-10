@@ -38,6 +38,7 @@ CREATE TABLE public.bank_financial_operations(
  transaction_id uuid NOT NULL REFERENCES bank_transactions(id), kind text NOT NULL,
  payload jsonb NOT NULL,result jsonb NOT NULL, actor uuid NOT NULL DEFAULT auth.uid(), created_at timestamptz NOT NULL DEFAULT now(),
  PRIMARY KEY(org_id,request_key));
+REVOKE ALL ON public.bank_financial_operations FROM public,anon,authenticated;
 GRANT SELECT,INSERT ON public.bank_financial_operations TO service_role;
 ALTER TABLE public.bank_financial_operations ENABLE ROW LEVEL SECURITY;
 CREATE TRIGGER bank_financial_operations_sealed BEFORE UPDATE OR DELETE ON public.bank_financial_operations FOR EACH ROW EXECUTE FUNCTION public._sf_immutable();
