@@ -57,6 +57,8 @@ jobs:
           docker run --rm --network none --memory 1g --cpus 1 rikaz-release-verify node node_modules/typescript/bin/tsc --project ops/banking-vps/tsconfig.json --pretty false
       - name: Existing bridge, raw delivery and WordPress isolated acceptance
         run: python infrastructure/vps-app/release/integration_qa.py --root . --output release-artifacts/integration-qa --verify-image rikaz-release-verify --php-image php@sha256:e7699f91d3b46283a49bde02379266dd98d87844e08aed1ff7ea6a7d1f031268
+      - name: Standalone bank package and offline export smoke
+        run: docker run --rm --network none --memory 1g --cpus 1 -e BANK_SOURCE_COMMIT="$RELEASE_SHA" rikaz-release-verify bash ops/banking-vps/bin/build-package.sh /tmp/rikaz-bank-package
       - name: VPS build and isolated runtime
         run: |
           docker build -f infrastructure/vps-app/Dockerfile --build-arg VITE_SUPABASE_URL=https://api.kalmalki.com --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_RIKAZ_ISOLATED_REVIEW_ONLY -t rikaz-release-node .
