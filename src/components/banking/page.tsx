@@ -18,6 +18,7 @@ import { ask } from "@/components/confirm";
 import { ibanValid } from "@/lib/banking/normalize";
 import { BankLogo, BankLogoEditor } from "./bank-logo";
 import { BankSimulator } from "./simulator";
+import { Connections } from "./connections";
 import { OperationTracker } from "./financial-workspace";
 import { isConnectionTestClient } from "@/lib/connection-test-policy";
 import { ACCOUNT_STATUS, ACTIONS, CONN_STATUS, ENTITIES, INTEGRATIONS, KINDS, LEGACY_STATUS, SETUP_STATUS, bankError, fmtDate } from "./labels";
@@ -206,49 +207,6 @@ function Legacy({ orgId }: { orgId: string }) {
             onClick={async () => { if (await ask(`ترحيل حساب «${r.holder}» إلى «${r.school_name}»؟ يُنشأ حساب منظم ويبقى النص القديم كما هو.`)) go.mutate(r); }}><ArrowLeftRight className="size-4" />ترحيل</Button>}</td>
         </tr>)}</tbody></table></div>}
   </Section>;
-}
-
-function Connections({ orgId }: { orgId: string }) {
-  const q = useQuery({ queryKey: [KEY, "conn", orgId], queryFn: () => rpc<J[]>("bank_connections_list", { _org: orgId }) }); const [edit, setEdit] = useState<J | null>(null);
-  const flag = (b: boolean) => b ? "مُعد" : "غير مُعد";
-  return <Section title="إعدادات الاتصال البنكي" desc="كل الاتصالات غير مفعلة. التفعيل واختبار الاتصال الخارجي متوقفان حتى استلام متطلبات البنك." action={<Button onClick={() => setEdit({})}><Plus className="size-4" />إضافة اتصال</Button>}>
-    {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={bankError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد إعدادات اتصال" hint="أضف اتصالًا لكل بنك عند استلام وثائقه الرسمية." /> :
-      <div className="grid gap-3 lg:grid-cols-2">{q.data.map((c) => <div key={c.id} className="space-y-2 rounded-xl border bg-card p-4">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2"><div className="min-w-0"><div className="truncate font-semibold">{c.name ?? "اتصال بلا اسم"}</div><div className="text-xs text-muted-foreground">{c.bank_name} — {KINDS[c.kind] ?? c.kind} — {c.environment === "test" ? "بيئة اختبار" : "إنتاج"}</div></div><Badge variant="outline">{CONN_STATUS[c.status] ?? c.status}</Badge></div>
-        <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs"><dt className="text-muted-foreground">عنوان API</dt><dd dir="ltr" className="truncate text-start">{c.api_url ?? "بانتظار بيانات البنك"}</dd><dt className="text-muted-foreground">عنوان الإشعارات</dt><dd dir="ltr" className="truncate text-start">{c.notify_url ?? "—"}</dd>
-          <dt className="text-muted-foreground">Client ID</dt><dd>{flag(c.client_id_set)}</dd><dt className="text-muted-foreground">Client Secret</dt><dd>{flag(c.client_secret_set)}</dd><dt className="text-muted-foreground">الشهادة الرقمية</dt><dd>{flag(c.cert_set)}{c.cert_expires_at ? ` — تنتهي ${c.cert_expires_at}` : ""}</dd>
-          <dt className="text-muted-foreground">mTLS</dt><dd>{SETUP_STATUS[c.mtls_status]}</dd><dt className="text-muted-foreground">قائمة IP المسموحة</dt><dd>{SETUP_STATUS[c.ip_allowlist_status]}</dd>
-          <dt className="text-muted-foreground">الحسابات المرتبطة</dt><dd>{(c.accounts as string[]).length}</dd><dt className="text-muted-foreground">آخر محاولة / آخر مزامنة</dt><dd>{fmtDate(c.last_attempt_at)} / {fmtDate(c.last_success_at)}</dd></dl>
-        <div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={() => setEdit(c)}><Pencil className="size-4" />تعديل</Button><Button size="sm" disabled title="متوقف في هذه المرحلة">اختبار الاتصال</Button><Button size="sm" disabled title="متوقف في هذه المرحلة">تفعيل</Button></div>
-      </div>)}</div>}
-    {edit && <ConnectionDialog orgId={orgId} conn={edit} onClose={() => setEdit(null)} />}
-  </Section>;
-}
-function ConnectionDialog({ orgId, conn, onClose }: { orgId: string; conn: J; onClose: () => void }) {
-  const qc = useQueryClient(); const banks = useBanks(orgId).data ?? [];
-  const accs = useQuery({ queryKey: [KEY, "accounts", orgId, {}], queryFn: () => rpc<J[]>("bank_admin_accounts", { _org: orgId, _f: {} }) }).data ?? [];
-  const [v, setV] = useState<J>({ id: conn.id, bank_id: conn.bank_id ?? "", name: conn.name ?? "", kind: conn.kind ?? "api", environment: "test", api_url: conn.api_url ?? "", notify_url: conn.notify_url ?? "", cert_expires_at: conn.cert_expires_at ?? "", mtls_status: conn.mtls_status ?? "awaiting_bank", ip_allowlist_status: conn.ip_allowlist_status ?? "awaiting_bank", accounts: conn.accounts ?? [] });
-  const err = !v.bank_id ? "اختر البنك" : v.name.trim().length < 2 ? "اسم الاتصال مطلوب" : (v.api_url && !/^https:\/\//.test(v.api_url)) || (v.notify_url && !/^https:\/\//.test(v.notify_url)) ? "العناوين يجب أن تبدأ بـ https://" : null;
-  const save = useMutation({ mutationFn: () => rpc("bank_connection_save", { _org: orgId, _p: v }), onSuccess: () => { toast.success("تم حفظ إعدادات الاتصال (غير مفعّل)"); void qc.invalidateQueries({ queryKey: [KEY] }); onClose(); }, onError: (e) => toast.error(bankError(e)) });
-  return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-w-2xl"><DialogHeader><DialogTitle>{v.id ? "تعديل إعدادات اتصال" : "إضافة إعدادات اتصال"}</DialogTitle></DialogHeader>
-    <div className="grid gap-3 sm:grid-cols-2">
-      <div className="space-y-1"><Label htmlFor="cn-bank">البنك</Label><select id="cn-bank" className={selectCls("w-full")} disabled={!!v.id} value={v.bank_id} onChange={(e) => setV({ ...v, bank_id: e.target.value, accounts: [] })}><option value="">اختر البنك</option>{banks.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}</select></div>
-      <div className="space-y-1"><Label htmlFor="cn-name">اسم الاتصال</Label><Input id="cn-name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} /></div>
-      <div className="space-y-1"><Label htmlFor="cn-kind">نوع الاتصال</Label><select id="cn-kind" className={selectCls("w-full")} value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}>{["api", "sftp", "file"].map((k) => <option key={k} value={k}>{KINDS[k]}</option>)}</select></div>
-      <div className="space-y-1"><Label htmlFor="cn-env">البيئة</Label><select id="cn-env" className={selectCls("w-full")} value="test" disabled><option value="test">بيئة اختبار (الإنتاج غير متاح هنا)</option></select></div>
-      <div className="space-y-1"><Label htmlFor="cn-api">عنوان API</Label><Input id="cn-api" dir="ltr" value={v.api_url} onChange={(e) => setV({ ...v, api_url: e.target.value })} placeholder="يُدخل من وثائق البنك الرسمية فقط" /></div>
-      <div className="space-y-1"><Label htmlFor="cn-notify">عنوان استقبال الإشعارات</Label><Input id="cn-notify" dir="ltr" value={v.notify_url} onChange={(e) => setV({ ...v, notify_url: e.target.value })} /></div>
-      <div className="space-y-1"><Label htmlFor="cn-cert">تاريخ انتهاء الشهادة</Label><Input id="cn-cert" type="date" value={v.cert_expires_at} onChange={(e) => setV({ ...v, cert_expires_at: e.target.value })} /></div>
-      <div className="space-y-1"><Label htmlFor="cn-mtls">mTLS</Label><select id="cn-mtls" className={selectCls("w-full")} value={v.mtls_status} onChange={(e) => setV({ ...v, mtls_status: e.target.value })}>{["awaiting_bank", "not_required"].map((k) => <option key={k} value={k}>{SETUP_STATUS[k]}</option>)}</select></div>
-      <div className="space-y-1"><Label htmlFor="cn-ip">قائمة IP المسموحة</Label><select id="cn-ip" className={selectCls("w-full")} value={v.ip_allowlist_status} onChange={(e) => setV({ ...v, ip_allowlist_status: e.target.value })}>{["awaiting_bank", "requested", "not_required"].map((k) => <option key={k} value={k}>{SETUP_STATUS[k]}</option>)}</select></div>
-      <div className="space-y-1 sm:col-span-2"><Label>الحسابات المرتبطة</Label><div className="grid gap-1 sm:grid-cols-2">{accs.filter((a) => a.bank_id === v.bank_id).map((a) => <label key={a.id} className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={v.accounts.includes(a.id)} onChange={(e) => setV({ ...v, accounts: e.target.checked ? [...v.accounts, a.id] : v.accounts.filter((x: string) => x !== a.id) })} />{a.school_name} — <span dir="ltr" className="font-mono text-xs">{a.iban.slice(-4)}</span></label>)}
-        {!accs.some((a) => a.bank_id === v.bank_id) && <span className="text-xs text-muted-foreground">لا توجد حسابات لهذا البنك.</span>}</div></div>
-      <p className="text-xs text-muted-foreground sm:col-span-2">لا تُدخل هنا أي مفاتيح أو أسرار. تُحفظ الأسرار والشهادات في مخزن الأسرار الآمن عند استلامها من البنك، وتظهر هنا حالتها فقط.</p>
-    </div>
-    {err && <p className="text-sm text-destructive">{err}</p>}
-    <DialogFooter><Button variant="outline" onClick={onClose}>إلغاء</Button><Button disabled={!!err || save.isPending} onClick={() => save.mutate()}>حفظ</Button></DialogFooter>
-  </DialogContent></Dialog>;
 }
 
 function SyncLog({ orgId }: { orgId: string }) {

@@ -5390,14 +5390,93 @@ export type Database = {
           },
         ]
       }
+      bank_connection_ips: {
+        Row: {
+          cidr: unknown
+          connection_id: string
+          created_at: string
+          direction: string
+          id: string
+          label: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cidr: unknown
+          connection_id: string
+          created_at?: string
+          direction: string
+          id?: string
+          label?: string | null
+        }
+        Update: {
+          cidr?: unknown
+          connection_id?: string
+          created_at?: string
+          direction?: string
+          id?: string
+          label?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_connection_ips_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_connection_secrets: {
+        Row: {
+          connection_id: string
+          kind: string
+          set_at: string
+          set_by: string | null
+          vault_id: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          kind: string
+          set_at?: string
+          set_by?: string | null
+          vault_id: string
+          version?: number
+        }
+        Update: {
+          connection_id?: string
+          kind?: string
+          set_at?: string
+          set_by?: string | null
+          vault_id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_connection_secrets_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_connections: {
         Row: {
           api_url: string | null
+          auth_method: string
           bank_id: string
           cert_expires_at: string | null
+          cert_fingerprint: string | null
+          cert_issuer: string | null
+          cert_not_before: string | null
           cert_ref: string | null
+          cert_serial: string | null
+          cert_subject: string | null
           client_id_ref: string | null
           client_secret_ref: string | null
+          config_revision: number
           created_at: string
           enabled: boolean
           environment: string
@@ -5407,22 +5486,46 @@ export type Database = {
           last_attempt_at: string | null
           last_error_code: string | null
           last_success_at: string | null
+          last_test_at: string | null
+          last_test_code: string | null
+          last_test_ok: boolean | null
+          mtls_required: boolean
           mtls_status: string
           name: string | null
+          notify_enabled: boolean
+          notify_key_source: string | null
+          notify_token: string | null
           notify_url: string | null
           org_id: string
+          scopes: string | null
           secret_ref: string | null
+          sftp_host: string | null
+          sftp_path: string | null
+          sftp_port: number | null
           status: string
+          suspended_at: string | null
+          suspended_reason: string | null
+          tested_revision: number | null
+          token_url: string | null
           updated_at: string
+          _bank_conn_missing: string[] | null
+          _bank_conn_required: string[] | null
         }
-        ComputedFields: never
+        ComputedFields: "_bank_conn_missing" | "_bank_conn_required"
         Insert: {
           api_url?: string | null
+          auth_method?: string
           bank_id: string
           cert_expires_at?: string | null
+          cert_fingerprint?: string | null
+          cert_issuer?: string | null
+          cert_not_before?: string | null
           cert_ref?: string | null
+          cert_serial?: string | null
+          cert_subject?: string | null
           client_id_ref?: string | null
           client_secret_ref?: string | null
+          config_revision?: number
           created_at?: string
           enabled?: boolean
           environment?: string
@@ -5432,21 +5535,43 @@ export type Database = {
           last_attempt_at?: string | null
           last_error_code?: string | null
           last_success_at?: string | null
+          last_test_at?: string | null
+          last_test_code?: string | null
+          last_test_ok?: boolean | null
+          mtls_required?: boolean
           mtls_status?: string
           name?: string | null
+          notify_enabled?: boolean
+          notify_key_source?: string | null
+          notify_token?: string | null
           notify_url?: string | null
           org_id: string
+          scopes?: string | null
           secret_ref?: string | null
+          sftp_host?: string | null
+          sftp_path?: string | null
+          sftp_port?: number | null
           status?: string
+          suspended_at?: string | null
+          suspended_reason?: string | null
+          tested_revision?: number | null
+          token_url?: string | null
           updated_at?: string
         }
         Update: {
           api_url?: string | null
+          auth_method?: string
           bank_id?: string
           cert_expires_at?: string | null
+          cert_fingerprint?: string | null
+          cert_issuer?: string | null
+          cert_not_before?: string | null
           cert_ref?: string | null
+          cert_serial?: string | null
+          cert_subject?: string | null
           client_id_ref?: string | null
           client_secret_ref?: string | null
+          config_revision?: number
           created_at?: string
           enabled?: boolean
           environment?: string
@@ -5456,12 +5581,27 @@ export type Database = {
           last_attempt_at?: string | null
           last_error_code?: string | null
           last_success_at?: string | null
+          last_test_at?: string | null
+          last_test_code?: string | null
+          last_test_ok?: boolean | null
+          mtls_required?: boolean
           mtls_status?: string
           name?: string | null
+          notify_enabled?: boolean
+          notify_key_source?: string | null
+          notify_token?: string | null
           notify_url?: string | null
           org_id?: string
+          scopes?: string | null
           secret_ref?: string | null
+          sftp_host?: string | null
+          sftp_path?: string | null
+          sftp_port?: number | null
           status?: string
+          suspended_at?: string | null
+          suspended_reason?: string | null
+          tested_revision?: number | null
+          token_url?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -5977,6 +6117,48 @@ export type Database = {
           },
         ]
       }
+      bank_notification_deliveries: {
+        Row: {
+          body_bytes: number
+          connection_id: string
+          delivery_id: string
+          id: number
+          payload_sha256: string
+          received_at: string
+          source_ip: unknown
+          txn_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          body_bytes: number
+          connection_id: string
+          delivery_id: string
+          id?: never
+          payload_sha256: string
+          received_at?: string
+          source_ip?: unknown
+          txn_count?: number
+        }
+        Update: {
+          body_bytes?: number
+          connection_id?: string
+          delivery_id?: string
+          id?: never
+          payload_sha256?: string
+          received_at?: string
+          source_ip?: unknown
+          txn_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_notification_deliveries_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_payer_accounts: {
         Row: {
           evidence_match: string | null
@@ -6338,6 +6520,73 @@ export type Database = {
             columns: ["account_id"]
             isOneToOne: false
             referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_runtime: {
+        Row: {
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      bank_secret_tickets: {
+        Row: {
+          actor: string
+          connection_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          kind: string | null
+          purpose: string
+          revision: number
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          connection_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string | null
+          purpose: string
+          revision: number
+          used_at?: string | null
+        }
+        Update: {
+          actor?: string
+          connection_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string | null
+          purpose?: string
+          revision?: number
+          used_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_secret_tickets_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
             referencedColumns: ["id"]
           },
         ]
@@ -32644,6 +32893,41 @@ export type Database = {
       }
       _bank_claim_rate_guard: { Args: { _user: string }; Returns: undefined }
       _bank_claim_validate: { Args: { _p: Json }; Returns: Json }
+      _bank_conn_bump: { Args: { _conn: string }; Returns: undefined }
+      _bank_conn_missing: {
+        Args: {
+          c: Omit<
+            Database["public"]["Tables"]["bank_connections"]["Row"],
+            Database["public"]["Tables"]["bank_connections"]["ComputedFields"]
+          >
+        }
+        Returns: string[]
+      }
+      _bank_conn_org: { Args: { _conn: string }; Returns: string }
+      _bank_conn_required: {
+        Args: {
+          c: Omit<
+            Database["public"]["Tables"]["bank_connections"]["Row"],
+            Database["public"]["Tables"]["bank_connections"]["ComputedFields"]
+          >
+        }
+        Returns: string[]
+      }
+      _bank_conn_runtime: { Args: { _ticket: string }; Returns: Json }
+      _bank_conn_secret_put: {
+        Args: { _meta?: Json; _ticket: string; _value: string }
+        Returns: Json
+      }
+      _bank_conn_test_record: {
+        Args: {
+          _actor: string
+          _code: string
+          _conn: string
+          _ok: boolean
+          _revision: number
+        }
+        Returns: boolean
+      }
       _bank_dec: { Args: { _b: string; _ver?: number }; Returns: string }
       _bank_enc: { Args: { _v: string; _ver?: number }; Returns: string }
       _bank_family_account_ok: { Args: { _account: string }; Returns: boolean }
@@ -32655,6 +32939,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      _bank_halted: { Args: Record<PropertyKey, never>; Returns: boolean }
       _bank_hmac: { Args: { _v: string }; Returns: string }
       _bank_iban_norm: { Args: { _i: string }; Returns: string }
       _bank_iban_ok: { Args: { _iban: string }; Returns: boolean }
@@ -32670,6 +32955,7 @@ export type Database = {
         Args: { _account: string; _p: Json }
         Returns: Json
       }
+      _bank_ip_ok: { Args: { _c: unknown }; Returns: boolean }
       _bank_legacy_conflict: {
         Args: { _iban: string; _org: string; _school: string }
         Returns: boolean
@@ -32701,7 +32987,23 @@ export type Database = {
       _bank_norm: { Args: { _v: string }; Returns: string }
       _bank_norm_name: { Args: { _s: string }; Returns: string }
       _bank_norm_ref: { Args: { _s: string }; Returns: string }
+      _bank_notify_lookup: { Args: { _token: string }; Returns: Json }
+      _bank_notify_record: {
+        Args: {
+          _bytes: number
+          _conn: string
+          _delivery: string
+          _ip: unknown
+          _sha: string
+          _txns: number
+        }
+        Returns: string
+      }
       _bank_owner_guard: { Args: { _org: string }; Returns: undefined }
+      _bank_production_allowed: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       _bank_recon_guard: {
         Args: { _action: string; _school: string }
         Returns: undefined
@@ -32787,6 +33089,26 @@ export type Database = {
       _bank_step_ok_pre05: {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
+      }
+      _bank_ticket_take: {
+        Args: { _purpose: string; _ticket: string }
+        Returns: {
+          actor: string
+          connection_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          kind: string | null
+          purpose: string
+          revision: number
+          used_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "bank_secret_tickets"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       _bank_txn_available: { Args: { _txn: string }; Returns: number }
       _bank_txn_date: {
@@ -37431,6 +37753,22 @@ export type Database = {
         Args: { _org: string; _p: Json }
         Returns: string
       }
+      bank_connection_secret_clear: {
+        Args: { _conn: string; _kind: string }
+        Returns: undefined
+      }
+      bank_connection_set_enabled: {
+        Args: { _conn: string; _on: boolean }
+        Returns: undefined
+      }
+      bank_connection_suspend: {
+        Args: { _conn: string; _on: boolean; _reason?: string }
+        Returns: undefined
+      }
+      bank_connection_ticket: {
+        Args: { _conn: string; _kind?: string; _purpose: string }
+        Returns: Json
+      }
       bank_connections_list: { Args: { _org: string }; Returns: Json }
       bank_family_accounts: {
         Args: Record<PropertyKey, never>
@@ -37551,6 +37889,7 @@ export type Database = {
         Args: { _match: string; _reason: string; _shared: boolean }
         Returns: string
       }
+      bank_platform_halt: { Args: { _on: boolean }; Returns: undefined }
       bank_recon_accounts: { Args: { _school: string }; Returns: Json }
       bank_recon_caps: { Args: { _school: string }; Returns: Json }
       bank_recon_import_detail: {

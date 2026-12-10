@@ -446,3 +446,4 @@
 - [ ] Phase-8 acceptance matrix ≥100 rows, build/typecheck, SHA-256 before/after/cleanup
 - [ ] Report docs/RIKAZ-BANKING-PHASE-08-PRODUCTION-READINESS.md
 - [x] Phase 8.4: phase-6 rows 56/58/68/93 re-verified 16/16 in offline restored copy; ledgers reconciled (160/160, history kept); bank suites 217/217 and role journeys 28/28 after 8.3 grant revoke; fingerprints FP_SAME. Cloud restore + PITR still block publish
+- [x] Phase 8.5: bank-neutral connection infrastructure (auth methods, Vault secrets via one-time tickets, certificates, IP lists, notification endpoint, computed status, test/production separation, emergency stops); e2e 53/53, access 40/40, browser 9/9, vitest 1210, FP_SAME. Next 8.6 awaits approval.

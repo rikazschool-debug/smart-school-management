@@ -144,6 +144,7 @@ import { Route as AuthenticatedAppAdminTasksIdRouteImport } from './routes/_auth
 import { Route as AuthenticatedAppClassroomsSectionIdRouteImport } from './routes/_authenticated/app/classrooms.section.$id'
 import { Route as AuthenticatedAppVirtualClassesRoomIdRouteImport } from './routes/_authenticated/app/virtual-classes.room.$id'
 import { Route as ApiIntegrationsAdmsV1EventsRouteImport } from './routes/api/integrations/adms/v1/events'
+import { Route as ApiPublicBankNotifyTokenRouteImport } from './routes/api/public/bank/notify.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -910,6 +911,12 @@ const ApiIntegrationsAdmsV1EventsRoute =
     path: '/api/integrations/adms/v1/events',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicBankNotifyTokenRoute =
+  ApiPublicBankNotifyTokenRouteImport.update({
+    id: '/api/public/bank/notify/$token',
+    path: '/api/public/bank/notify/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1045,6 +1052,7 @@ export interface FileRoutesByFullPath {
   '/app/classrooms/section/$id': typeof AuthenticatedAppClassroomsSectionIdRoute
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
+  '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
   '/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -1180,6 +1188,7 @@ export interface FileRoutesByTo {
   '/app/classrooms/section/$id': typeof AuthenticatedAppClassroomsSectionIdRoute
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
+  '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
   '/app/admin/meetings': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
 export interface FileRoutesById {
@@ -1318,6 +1327,7 @@ export interface FileRoutesById {
   '/_authenticated/app/classrooms/section/$id': typeof AuthenticatedAppClassroomsSectionIdRoute
   '/_authenticated/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
+  '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
   '/_authenticated/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
 export interface FileRouteTypes {
@@ -1456,6 +1466,7 @@ export interface FileRouteTypes {
     | '/app/classrooms/section/$id'
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
+    | '/api/public/bank/notify/$token'
     | '/app/admin/meetings/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1591,6 +1602,7 @@ export interface FileRouteTypes {
     | '/app/classrooms/section/$id'
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
+    | '/api/public/bank/notify/$token'
     | '/app/admin/meetings'
   id:
     | '__root__'
@@ -1728,6 +1740,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/classrooms/section/$id'
     | '/_authenticated/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
+    | '/api/public/bank/notify/$token'
     | '/_authenticated/app/admin/meetings/'
   fileRoutesById: FileRoutesById
 }
@@ -1761,6 +1774,7 @@ export interface RootRouteChildren {
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
+  ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -2710,6 +2724,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiIntegrationsAdmsV1EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/bank/notify/$token': {
+      id: '/api/public/bank/notify/$token'
+      path: '/api/public/bank/notify/$token'
+      fullPath: '/api/public/bank/notify/$token'
+      preLoaderRoute: typeof ApiPublicBankNotifyTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2982,6 +3003,7 @@ const rootRouteChildren: RootRouteChildren = {
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
+  ApiPublicBankNotifyTokenRoute: ApiPublicBankNotifyTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

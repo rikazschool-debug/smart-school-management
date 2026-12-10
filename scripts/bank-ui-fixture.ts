@@ -46,7 +46,7 @@ if (process.argv[2] === "setup") {
   const oc = client(); must(await oc.auth.signInWithPassword({ email: f.users.owner.email, password: f.pw }), "signin");
   for (const bucket of ["bank-statements", "bank-logos"]) await removeTree(bucket, f.org);
   await admin.from("bank_simulator_runs").delete().eq("org_id", f.org);
-  for (const c of (await oc.rpc("bank_connections_list", { _org: f.org })).data as any[] ?? []) await admin.from("bank_connections").delete().eq("id", c.id);
+  for (const c of ((await oc.rpc("bank_connections_list", { _org: f.org })).data as any)?.connections as any[] ?? []) { for (const sec of c.secrets ?? []) await oc.rpc("bank_connection_secret_clear", { _conn: c.id, _kind: sec.kind }); for (const t of ["bank_connection_ips", "bank_secret_tickets", "bank_connection_accounts"]) await admin.from(t).delete().eq("connection_id", c.id); await admin.from("bank_connections").delete().eq("id", c.id); }
   for (const a of (await oc.rpc("bank_admin_accounts", { _org: f.org, _f: {} })).data as any[] ?? []) { const d = await oc.rpc("bank_account_delete", { _id: a.id }); if (d.error) console.log("acc", d.error.message); }
   for (const b of ((await oc.rpc("bank_banks_list", { _org: f.org })).data as any[] ?? []).filter((b) => b.scope === "org")) await oc.rpc("bank_bank_delete", { _org: f.org, _id: b.id });
   await admin.from("fin_branch_pay").delete().in("school_id", f.schools);

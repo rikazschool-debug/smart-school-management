@@ -45,3 +45,38 @@ export interface BankAdapter {
   /** Parses a bank notification body after signature verification by the caller's transport. */
   parseNotification?(body: unknown): NormalizedTxn[];
 }
+
+// ── Phase 8.5: bank-neutral connection contract ─────────────────────────────
+// Rikaz never invents a bank's protocol: these shapes describe what the owner configures; each bank's adapter
+// (written only from that bank's official documents) decides how to use them. The database decides completeness.
+export type AuthMethod = "oauth2_client_credentials" | "api_key" | "hmac_signature" | "basic" | "sftp_key" | "file_only";
+export type SecretKind = "client_id" | "client_secret" | "api_key" | "hmac_key" | "basic_password" | "sftp_key" | "certificate" | "private_key" | "ca_bundle" | "notify_key";
+export const SECRET_KINDS: readonly SecretKind[] = ["client_id", "client_secret", "api_key", "hmac_key", "basic_password", "sftp_key", "certificate", "private_key", "ca_bundle", "notify_key"];
+export type ConnectionStatus = "awaiting_bank" | "configured" | "verified" | "active" | "error" | "suspended" | "disabled";
+
+/** Decrypted runtime view handed to an adapter on the server only (never returned to the browser). */
+export interface ConnectionRuntime {
+  connectionId: string;
+  bankCode: BankCode;
+  kind: "api" | "sftp" | "file" | "mock";
+  environment: "test" | "production";
+  authMethod: AuthMethod;
+  mtlsRequired: boolean;
+  apiUrl: string | null;
+  tokenUrl: string | null;
+  sftpHost: string | null;
+  sftpPort: number | null;
+  scopes: string | null;
+  certExpiresAt: string | null;
+  missing: string[];
+  secrets: Partial<Record<SecretKind, string>>;
+}
+export interface ConnectionTestOptions { scenario?: "ok" | "auth_failed" | "unavailable" | "certificate_rejected" }
+export interface ConnectionTestResult { ok: boolean; code: string; detail: string }
+export interface NotificationInput { headers: Headers; raw: string; key: string; now: number }
+export interface VerifiedNotification { deliveryId: string; txns: NormalizedTxn[] }
+
+export interface ConnectionAdapter extends BankAdapter {
+  testConnection(rt: ConnectionRuntime, opts?: ConnectionTestOptions): Promise<ConnectionTestResult>;
+  verifyNotification(input: NotificationInput): Promise<VerifiedNotification>;
+}

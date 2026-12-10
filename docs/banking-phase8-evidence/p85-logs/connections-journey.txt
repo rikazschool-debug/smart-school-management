@@ -1,0 +1,11 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+check 1 ok: test and production sections, production refused here
+CONSOLE ERROR: Failed to load resource: the server responded with a status of 400 ()
+check 2 ok: private IP refused; saved connection awaits bank data, test disabled until complete
+check 3 ok: API key stored (input cleared, only version shown); notification key generated once with address
+check 4 ok: simulated failure → failed; success → verified; enable → active
+check 5 ok: signed notification accepted and counted on the card
+check 6 ok: emergency suspend shows reason; resume returns to verified (not auto-enabled)
+check 7 ok: wrong file refused; certificate parsed (subject, expiry); SNB test refuses without calling the bank
+check 8 ok: connection cards render on a 390px phone width
+check 9 ok: principal sees no connection settings

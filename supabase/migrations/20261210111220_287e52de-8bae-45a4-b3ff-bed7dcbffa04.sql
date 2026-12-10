@@ -1,0 +1,1 @@
+alter function public._bank_ip_ok(cidr) set search_path = public;

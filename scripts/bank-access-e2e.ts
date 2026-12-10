@@ -78,8 +78,8 @@ try {
   check("bank linked to an account cannot be deleted", err(await owner.c.rpc("bank_bank_delete", { ...A, _id: nb.data })) === "bank: bank has linked accounts or connections");
   check("filters: by bank and search", ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { bank: nb.data } })).data as any[]).length === 1 && ((await owner.c.rpc("bank_admin_accounts", { ...A, _f: { q: iban(2).slice(-4) } })).data as any[]).length === 1);
   const cs = await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "اتصال الأهلي", kind: "api", accounts: [a1.data] } });
-  const cl = (await owner.c.rpc("bank_connections_list", A)).data as any[];
-  check("owner saves a connection: disabled, awaiting bank, secrets shown as not set only", !cs.error && cl.length === 1 && cl[0].status === "awaiting_bank" && cl[0].enabled === false && cl[0].client_secret_set === false && !JSON.stringify(cl).match(/secret_ref|client_id_ref/), cs.error ?? cl);
+  const cl = ((await owner.c.rpc("bank_connections_list", A)).data as any)?.connections as any[];
+  check("owner saves a connection: disabled, awaiting bank, secrets shown as not set only", !cs.error && cl.length === 1 && cl[0].status === "awaiting_bank" && cl[0].enabled === false && cl[0].secrets.length === 0 && !JSON.stringify(cl).match(/secret_ref|client_id_ref|vault_id|decrypted/), cs.error ?? cl);
   check("production connection refused", /production connections/.test(err(await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "إنتاج", environment: "production" } }))));
   check("connection cannot link another bank's account", /another bank or group/.test(err(await owner.c.rpc("bank_connection_save", { ...A, _p: { bank_id: snb.id, name: "خطأ", accounts: [a2.data] } }))));
   must(await admin.from("fin_branch_pay").upsert({ school_id: S, org_id: org, banks: [{ bank: "مصرف الراجحي", holder: "مدرسة تجريبية", iban: iban(5, "80") }, { bank: "بنك غير معروف", holder: "", iban: "" }], links: [] }), "legacy");
