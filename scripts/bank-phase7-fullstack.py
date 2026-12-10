@@ -6,6 +6,7 @@ PostgreSQL is socket-only. Secrets are random per run and never written to the r
 import base64
 import hashlib
 import hmac
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -35,7 +36,7 @@ pg_ctl = None
 def run(args, *, env=None, input_text=None, check=True):
     result = subprocess.run(args, input=input_text, text=True, capture_output=True, env=env)
     if check and result.returncode:
-        raise RuntimeError(result.stderr[-12000:] or result.stdout[-12000:])
+        raise RuntimeError(result.stderr[-6000:] + '\n' + result.stdout[-6000:])
     return result
 
 
@@ -104,6 +105,8 @@ def main():
     global namespace_pid, pg_ctl
     BASE.mkdir(parents=True, exist_ok=True)
     LOGS.mkdir(parents=True, exist_ok=True)
+    for name in ('fullstack-checks.json', 'browser-checks.json'):
+        (OUT / name).unlink(missing_ok=True)
     SOCKET.mkdir(parents=True, exist_ok=True)
     candidates = sorted(Path('/nix/store').glob('*postgresql-17.*/bin/pg_ctl'))
     pg_ctl = candidates[-1] if candidates else Path(shutil.which('pg_ctl') or '')
@@ -136,6 +139,7 @@ def main():
     END LOOP; END $$;""", 'p7_synthetic')
 
     sql("DO $$ BEGIN IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='supabase_auth_admin') THEN CREATE ROLE supabase_auth_admin SUPERUSER LOGIN; END IF; END $$;", 'p7_synthetic')
+    sql('ALTER ROLE service_role BYPASSRLS;', 'p7_synthetic')
     jwt_secret = secrets.token_urlsafe(48)
     encryption_key = secrets.token_hex(32)
     password = 'P7a' + secrets.token_hex(24)
@@ -145,7 +149,8 @@ def main():
     auth_env.update({
         'GOTRUE_DB_DRIVER': 'postgres', 'GOTRUE_DB_DATABASE_URL': auth_db_url, 'GOTRUE_DB_NAMESPACE': 'auth',
         'GOTRUE_API_HOST': '127.0.0.1', 'GOTRUE_API_PORT': '9999', 'GOTRUE_JWT_SECRET': jwt_secret,
-        'GOTRUE_JWT_EXP': '3600', 'GOTRUE_SITE_URL': f'http://127.0.0.1:{APP_PORT}',
+        'GOTRUE_JWT_EXP': '3600', 'GOTRUE_JWT_AUD': 'authenticated', 'GOTRUE_JWT_DEFAULT_GROUP_NAME': 'authenticated',
+        'GOTRUE_SITE_URL': f'http://127.0.0.1:{APP_PORT}',
         'GOTRUE_MAILER_AUTOCONFIRM': 'true', 'GOTRUE_EXTERNAL_EMAIL_ENABLED': 'true',
         'GOTRUE_DISABLE_SIGNUP': 'false', 'API_EXTERNAL_URL': GATEWAY,
     })
@@ -160,7 +165,7 @@ def main():
         'SERVER_ADMIN_PORT': '5001', 'SERVER_ADMIN_API_KEYS': secrets.token_urlsafe(32), 'LOG_LEVEL': 'info',
     })
     run(ns([str(BASE / 'bin/auth'), 'migrate']), env=auth_env)
-    sql("ALTER ROLE supabase_auth_admin SET search_path=auth,public,extensions; ALTER ROLE supabase_auth_admin IN DATABASE p7_synthetic SET log_statement='all';", 'p7_synthetic')
+    sql("ALTER ROLE supabase_auth_admin SET search_path=auth,public,extensions;", 'p7_synthetic')
     run(ns(['nix', 'shell', 'nixpkgs#nodejs_26', '-c', '/tmp/p7/fullstack/npm12/bin/npm', '--prefix',
             '/tmp/p7/fullstack/src/storage-1.106.5', 'run', 'migration:run']), env=storage_env)
     inventory = OUT / 'empty-schema-inventory.json.gz'
@@ -176,18 +181,42 @@ def main():
       EXECUTE 'GRANT EXECUTE ON FUNCTION '||r.signature||' TO authenticated'; END LOOP; END $$;""")
     sql("SET p7.password='" + password.replace("'", "''") + "';" + """
      UPDATE auth.users SET encrypted_password=extensions.crypt(current_setting('p7.password'),extensions.gen_salt('bf')),
-       instance_id='00000000-0000-0000-0000-000000000000',email_confirmed_at=now(),aud='authenticated',role='authenticated',updated_at=now();
+       instance_id='00000000-0000-0000-0000-000000000000',email_confirmed_at=now(),aud='authenticated',role='authenticated',created_at=now(),updated_at=now(),
+       confirmation_token='',recovery_token='',email_change='',email_change_token_current='',email_change_token_new='',
+       phone_change='',phone_change_token='',reauthentication_token='',raw_app_meta_data='{}',raw_user_meta_data='{}';
     INSERT INTO auth.identities(provider_id,user_id,identity_data,provider,last_sign_in_at,created_at,updated_at)
     SELECT id,id,jsonb_build_object('sub',id,'email',email),'email',now(),now(),now() FROM auth.users
     ON CONFLICT(provider,provider_id) DO UPDATE SET identity_data=excluded.identity_data,updated_at=now();
     INSERT INTO storage.buckets(id,name,public) VALUES('p7-claims','p7-claims',false);
+    CREATE POLICY p7_claim_bucket ON storage.buckets FOR SELECT TO authenticated,anon,service_role USING(id='p7-claims');
     CREATE POLICY p7_claim_objects ON storage.objects FOR ALL TO authenticated
-      USING(bucket_id='p7-claims' AND owner=auth.uid()) WITH CHECK(bucket_id='p7-claims' AND owner=auth.uid());
+      USING(bucket_id='p7-claims' AND owner_id=current_setting('request.jwt.claim.sub',true) AND split_part(name,'/',1)=current_setting('request.jwt.claim.sub',true))
+      WITH CHECK(bucket_id='p7-claims' AND owner_id=current_setting('request.jwt.claim.sub',true) AND split_part(name,'/',1)=current_setting('request.jwt.claim.sub',true));
+    GRANT USAGE ON SCHEMA storage,auth TO authenticated,anon,service_role;
+    GRANT SELECT ON storage.buckets TO authenticated,anon,service_role;
+    GRANT SELECT,INSERT,UPDATE,DELETE ON storage.objects TO authenticated,service_role;
+    GRANT SELECT ON storage.objects TO anon;
+    GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated,anon,service_role;
     DO $$ BEGIN IF (SELECT count(*) FROM auth.users WHERE email IN ('user-5@phase7.invalid','user-6@phase7.invalid')
       AND instance_id='00000000-0000-0000-0000-000000000000' AND aud='authenticated' AND NOT is_sso_user
       AND email_confirmed_at IS NOT NULL AND encrypted_password=extensions.crypt(current_setting('p7.password'),encrypted_password))<>2
       THEN RAISE EXCEPTION 'Synthetic password or email confirmation mismatch'; END IF; END $$;""")
-    sql('UPDATE private.bank_test_environment SET ready=true;')
+    sql('INSERT INTO private.bank_test_environment(id,ready) VALUES(true,true) ON CONFLICT(id) DO UPDATE SET ready=true;')
+    os.environ['P7_PG_SOCKET'] = str(SOCKET)
+    os.environ['P7_PG_PORT'] = PORT
+    spec = importlib.util.spec_from_file_location('phase7_finance', ROOT / 'scripts/bank-phase7-finance-e2e.py')
+    if spec is None or spec.loader is None:
+        raise RuntimeError('Financial fixture module missing')
+    finance = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(finance)
+    pending_txn, pending_claim, pending_match, pending_students = finance.fixture(100)
+    approved_txn, approved_claim, approved_match, approved_students = finance.fixture(100, student_ids=['75000000-0000-0000-0000-000000000002'])
+    approved_result = json.loads(finance.run(finance.approve(approved_match, str(uuid.uuid4()), {
+        'revision': finance.revision(approved_match), 'students': approved_students}), user=finance.ACCOUNTANT))
+    approved_receipt = finance.scalar(f"SELECT number FROM sf_receipts WHERE collection_id=(SELECT collection_id FROM bank_collection_links WHERE transaction_id='{approved_txn}' LIMIT 1)")['number']
+    # Formula-like reference is synthetic and must remain text in the actual downloaded workbook.
+    malicious_txn = str(uuid.uuid4())
+    finance.run(f"SET request.jwt.claim.sub='{finance.OWNER}'; SET rikaz.bank_action='claim_submit'; INSERT INTO bank_transactions(id,account_id,direction,source,currency,bank_txn_id,bank_ref,amount,value_date,status) VALUES('{malicious_txn}','{finance.ACCOUNT}','in','mock','SAR','T-{malicious_txn}','=1+1',1,'2026-12-09','confirmed');")
 
     start_process('auth', [str(BASE / 'bin/auth'), 'serve'], auth_env)
     postgrest = BASE / 'postgrest.conf'
@@ -212,28 +241,38 @@ def main():
     start_process('app', ['bun', 'run', 'dev', '--', '--host', '127.0.0.1', '--port', APP_PORT, '--strictPort'], app_env)
     wait_http('application', f'http://127.0.0.1:{APP_PORT}/', '<html')
 
-    def sign_in(number):
-        email = f'fullstack-{number}@phase7.invalid'
+    sessions = {}
+
+    def sign_in(number, existing=False):
+        email = f'user-{number}@phase7.invalid' if existing else f'fullstack-{number}@phase7.invalid'
         credentials = json.dumps({'email': email, 'password': password})
-        signup = curl(['-X', 'POST', GATEWAY + '/auth/v1/signup',
-                       '-H', 'Content-Type: application/json', '-H', 'apikey: ' + jwt('anon', jwt_secret),
-                       '--data', credentials])
-        signup_payload = json.loads(signup.stdout)
-        if not signup_payload.get('id') and not signup_payload.get('user', {}).get('id'):
-            raise RuntimeError('Synthetic signup refused: ' + str({key: signup_payload.get(key) for key in ('error', 'error_code', 'msg', 'message')}))
+        if not existing:
+            signup = curl(['-X', 'POST', GATEWAY + '/auth/v1/signup',
+                           '-H', 'Content-Type: application/json', '-H', 'apikey: ' + jwt('anon', jwt_secret),
+                           '--data', credentials])
+            signup_payload = json.loads(signup.stdout)
+            if not signup_payload.get('id') and not signup_payload.get('user', {}).get('id'):
+                raise RuntimeError('Synthetic signup refused: ' + str({key: signup_payload.get(key) for key in ('error', 'error_code', 'msg', 'message')}))
         response = curl(['-X', 'POST', GATEWAY + '/auth/v1/token?grant_type=password',
                          '-H', 'Content-Type: application/json', '-H', 'apikey: ' + jwt('anon', jwt_secret),
                          '--data', credentials])
         payload = json.loads(response.stdout)
         if 'access_token' not in payload:
             raise RuntimeError('Synthetic sign-in refused: ' + str({key: payload.get(key) for key in ('error', 'error_code', 'msg', 'message')}))
-        return payload['access_token']
+        token = payload['access_token']
+        claims_part = token.split('.')[1]
+        claims = json.loads(base64.urlsafe_b64decode(claims_part + '=' * (-len(claims_part) % 4)))
+        if claims.get('role') != 'authenticated' or not claims.get('sub'):
+            raise RuntimeError('Synthetic JWT lacks authenticated role or subject')
+        payload.setdefault('expires_at', int(time.time()) + int(payload.get('expires_in', 3600)))
+        sessions[str(number)] = payload
+        return token
     token1 = sign_in(5)
     token2 = sign_in(6)
     sample = BASE / 'proof.png'
     sample.write_bytes(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='))
     owner = run(['psql', '-XqAt', '-h', str(SOCKET), '-p', PORT, '-U', 'nobody', '-d', 'p7_synthetic',
-                 '-c', "SELECT id FROM auth.users WHERE email='user-5@phase7.invalid';"]).stdout.strip()
+                 '-c', "SELECT id FROM auth.users WHERE email='fullstack-5@phase7.invalid';"]).stdout.strip()
     path = f'{owner}/proof.png'
     upload = run(ns(['curl', '-sS', '-o', str(BASE / 'upload-response.json'), '-w', '%{http_code}', '-X', 'POST',
                      GATEWAY + '/storage/v1/object/p7-claims/' + path, '-H', 'Authorization: Bearer ' + token1,
@@ -246,10 +285,30 @@ def main():
         raise AssertionError(f'Storage authorization failed: upload={upload.stdout} own={own.stdout} other={other.stdout}')
     if hashlib.sha256(sample.read_bytes()).hexdigest() != hashlib.sha256((BASE / 'own-proof.png').read_bytes()).hexdigest():
         raise AssertionError('Downloaded proof differs from uploaded proof')
+    for role_number in (1, 2, 5, 6):
+        sign_in(role_number, existing=True)
+    other_claim = run(ns(['curl', '-sS', '-o', str(BASE / 'other-claim-response.json'), '-w', '%{http_code}',
+                          '-X', 'POST', GATEWAY + '/rest/v1/rpc/bank_family_claim',
+                          '-H', 'Authorization: Bearer ' + sessions['6']['access_token'],
+                          '-H', 'apikey: ' + jwt('anon', jwt_secret), '-H', 'Content-Type: application/json',
+                          '--data', json.dumps({'_id': approved_claim})]))
+    if other_claim.stdout.strip() == '200' or approved_claim in (BASE / 'other-claim-response.json').read_text():
+        raise AssertionError('Another organization read the guardian claim')
+    browser_config = BASE / 'browser-input.json'
+    browser_config.write_text(json.dumps({'app': f'http://127.0.0.1:{APP_PORT}', 'storageKey': 'sb-127-auth-token',
+        'sessions': {key: sessions[key] for key in ('1', '2', '5')}, 'pendingRef': 'R-' + pending_txn,
+        'approvedRef': 'R-' + approved_txn, 'claimNo': 'TEST-' + approved_claim[:8], 'receiptNumber': approved_receipt}))
+    browser_config.chmod(0o600)
+    run(ns([sys.executable, 'scripts/bank-phase7-browser.py', str(browser_config)]))
+    browser_evidence = json.loads((OUT / 'browser-checks.json').read_text())
+    if not browser_evidence.get('passed'):
+        raise AssertionError('Authenticated browser journeys failed')
     evidence = {'realAuth': True, 'realPostgrest': True, 'realStorage': True, 'realApplication': True,
                 'outboundBlocked': True, 'socketOnlyPostgres': sql('SHOW listen_addresses;') == '',
-                'syntheticUsers': 9, 'originalRowsImported': 0, 'uploadStatus': 200, 'ownDownloadStatus': 200,
-                'otherUserDownloadStatus': int(other.stdout.strip()), 'proofSha256': hashlib.sha256(sample.read_bytes()).hexdigest(),
+                 'syntheticUsers': int(sql('SELECT count(*) FROM auth.users;')), 'originalRowsImported': 0, 'uploadStatus': 200, 'ownDownloadStatus': 200,
+                'otherUserDownloadStatus': int(other.stdout.strip()), 'otherOrganizationClaimStatus': int(other_claim.stdout.strip()),
+                'proofSha256': hashlib.sha256(sample.read_bytes()).hexdigest(), 'browserChecks': browser_evidence['count'],
+                'desktopJourneys': True, 'mobileJourneys': True, 'pdfAndExcelInspected': True,
                 'remoteFallback': False, 'servicesStopped': False}
     (OUT / 'fullstack-checks.json').write_text(json.dumps(evidence, indent=2))
     print(json.dumps(evidence))

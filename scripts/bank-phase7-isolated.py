@@ -100,9 +100,9 @@ CREATE SCHEMA IF NOT EXISTS auth; CREATE SCHEMA private; CREATE SCHEMA extension
 CREATE EXTENSION pgcrypto WITH SCHEMA extensions;
 GRANT USAGE ON SCHEMA public,auth,private,extensions TO authenticated,service_role;
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
- SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub',true),''),nullif(current_setting('request.jwt.claims',true),'')::json->>'sub')::uuid $$;
 CREATE OR REPLACE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$
- SELECT coalesce(nullif(current_setting('request.jwt.claim.role',true),''),'authenticated') $$;
+ SELECT coalesce(nullif(current_setting('request.jwt.claim.role',true),''),nullif(current_setting('request.jwt.claims',true),'')::json->>'role','authenticated') $$;
 CREATE TABLE vault.decrypted_secrets(name text PRIMARY KEY,decrypted_secret text NOT NULL);
 INSERT INTO vault.decrypted_secrets VALUES
  ('bank_enc_key_v1',encode(extensions.gen_random_bytes(32),'hex')),

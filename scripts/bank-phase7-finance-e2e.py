@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path('/tmp/p7/isolated')
-HOST = '/tmp/p7/local-socket'
+HOST = os.environ.get('P7_PG_SOCKET', '/tmp/p7/local-socket')
+PORT = os.environ.get('P7_PG_PORT', '55437')
 OWNER = '71000000-0000-0000-0000-000000000001'
 ACCOUNTANT = '71000000-0000-0000-0000-000000000002'
 PRINCIPAL = '71000000-0000-0000-0000-000000000004'
@@ -29,7 +30,7 @@ def lit(value):
 def run(text, database='p7_synthetic', user=None, fail=False):
     if user:
         text = f"SET request.jwt.claim.sub={lit(user)}; SET ROLE authenticated; " + text
-    p = subprocess.run(['psql', '-XqAt', '-h', HOST, '-p', '55437', '-U', 'nobody', '-d', database,
+    p = subprocess.run(['psql', '-XqAt', '-h', HOST, '-p', PORT, '-U', 'nobody', '-d', database,
                         '-v', 'ON_ERROR_STOP=1'], input=text, text=True, capture_output=True)
     if p.returncode:
         if fail:

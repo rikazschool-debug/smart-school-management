@@ -26,8 +26,14 @@ class Handler(BaseHTTPRequestHandler):
             payload = response.read()
             self.send_response(response.status)
             for key, value in response.getheaders():
-                if key.lower() not in HOP and key.lower() != "content-length":
+                if key.lower() not in HOP and key.lower() != "content-length" and not key.lower().startswith("access-control-"):
                     self.send_header(key, value)
+            # The isolated app and official services deliberately use separate loopback ports.
+            # Browser CORS is terminated here; authentication, JWT verification and RLS are unchanged.
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS,HEAD")
+            self.send_header("Access-Control-Allow-Headers", "authorization,x-client-info,apikey,content-type,x-supabase-api-version,prefer,accept-profile,content-profile,range")
+            self.send_header("Access-Control-Expose-Headers", "content-range,x-content-range,content-profile")
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
             if self.command != "HEAD":
