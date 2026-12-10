@@ -27,7 +27,7 @@ def engine(database):
     while True:
         scope={'batch_size':100}
         if cursor: scope['after_txn']=cursor
-        response=r.execute(f"SET request.jwt.claim.sub='{OWNER}'; SELECT public._bank_match_engine('{ORG}','{SCHOOL}','{json.dumps(scope)}','manual','{OWNER}');",database).stdout.strip().splitlines()[-1]
+        response=r.execute(f"SET track_functions='all'; SET request.jwt.claim.sub='{OWNER}'; SELECT public._bank_match_engine('{ORG}','{SCHOOL}','{json.dumps(scope)}','manual','{OWNER}');",database).stdout.strip().splitlines()[-1]
         result=json.loads(response)
         if result.get('errors'): raise RuntimeError(json.dumps(result['errors'])[:2000])
         batches+=1;added+=result['new_suggestions'];processed+=result['txns']
@@ -67,7 +67,7 @@ def main():
                         r.execute(sql,database)
                 plan=r.execute("EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) SELECT c.* FROM bank_transfer_claims c WHERE account_id='"+ACCOUNT+"' AND school_id='"+SCHOOL+"' AND public._bank_norm_ref(claimed_ref)='PERF0';",database).stdout
                 (OUT/f'performance-plan-{mode}-{size}.json').write_text(plan)
-                first=engine(database);before=output(database);replay=engine(database);after=output(database)
+                first=engine(database);(OUT/f'performance-profile-{mode}-{size}.txt').write_text(r.execute("SELECT pg_sleep(0.6); SELECT funcname,calls,round(total_time) total_ms,round(self_time) self_ms FROM pg_stat_user_functions ORDER BY self_time DESC LIMIT 25;",database).stdout);before=output(database);replay=engine(database);after=output(database)
                 entry={'mode':mode,'size':size,'first':first,'replay':replay,'output':before,'stableReplay':before==after and replay['new']==0}
                 if first['processed']!=size or not entry['stableReplay']:raise AssertionError('Incomplete or duplicate engine run')
                 pair.append(entry)
