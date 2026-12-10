@@ -1,0 +1,51 @@
+PASS 9 guest cannot read public.bank_financial_operations
+PASS 9 6 cannot read public.bank_financial_operations
+PASS 9 6 cannot delete public.bank_financial_operations
+PASS 9 8 cannot read public.bank_financial_operations
+PASS 9 8 cannot delete public.bank_financial_operations
+PASS 9 5 cannot read public.bank_financial_operations
+PASS 9 5 cannot delete public.bank_financial_operations
+PASS 9 guest cannot read public.sf_collection_returns
+PASS 9 6 cannot read public.sf_collection_returns
+PASS 9 6 cannot delete public.sf_collection_returns
+PASS 9 8 cannot read public.sf_collection_returns
+PASS 9 8 cannot delete public.sf_collection_returns
+PASS 9 5 cannot read public.sf_collection_returns
+PASS 9 5 cannot delete public.sf_collection_returns
+PASS 9 guest cannot read public.sf_collection_return_lines
+PASS 9 6 cannot read public.sf_collection_return_lines
+PASS 9 6 cannot delete public.sf_collection_return_lines
+PASS 9 8 cannot read public.sf_collection_return_lines
+PASS 9 8 cannot delete public.sf_collection_return_lines
+PASS 9 5 cannot read public.sf_collection_return_lines
+PASS 9 5 cannot delete public.sf_collection_return_lines
+PASS 9 guest cannot read public.sf_credit_compensations
+PASS 9 6 cannot read public.sf_credit_compensations
+PASS 9 6 cannot delete public.sf_credit_compensations
+PASS 9 8 cannot read public.sf_credit_compensations
+PASS 9 8 cannot delete public.sf_credit_compensations
+PASS 9 5 cannot read public.sf_credit_compensations
+PASS 9 5 cannot delete public.sf_credit_compensations
+PASS 9 guest cannot read public.bank_return_evidence
+PASS 9 6 cannot read public.bank_return_evidence
+PASS 9 6 cannot delete public.bank_return_evidence
+PASS 9 8 cannot read public.bank_return_evidence
+PASS 9 8 cannot delete public.bank_return_evidence
+PASS 9 5 cannot read public.bank_return_evidence
+PASS 9 5 cannot delete public.bank_return_evidence
+PASS 9 guest cannot read private.bank_mock_statement_coverage
+PASS 9 6 cannot read private.bank_mock_statement_coverage
+PASS 9 6 cannot delete private.bank_mock_statement_coverage
+PASS 9 8 cannot read private.bank_mock_statement_coverage
+PASS 9 8 cannot delete private.bank_mock_statement_coverage
+PASS 9 5 cannot read private.bank_mock_statement_coverage
+PASS 9 5 cannot delete private.bank_mock_statement_coverage
+PASS 9 guest cannot call finance queue
+PASS 9 6 refused finance queue of school 1 by permission
+PASS 9 6 refused operation list of group 1 by permission
+PASS 9 8 refused finance queue of school 1 by permission
+PASS 9 8 refused operation list of group 1 by permission
+PASS 9 5 refused finance queue of school 1 by permission
+PASS 9 5 refused operation list of group 1 by permission
+PASS 9 owner still reads the finance queue
+PASS 9 no operation rows changed by refused attempts

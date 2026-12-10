@@ -1,0 +1,37 @@
+PASS [44, 47] 5,000 transfer with 4,000 obligations leaves exactly 1,000 unallocated and no automatic credit
+PASS [45] Explicit accountant approval creates one funded 1,000 credit collection and receipt
+PASS [46] Credit creation replay returns the identical result without new financial rows
+PASS [46] A second credit allocation for the same student and group cannot duplicate funding
+PASS [] A second credit allocation for the same student and group cannot duplicate funding: atomic refusal
+PASS [45, 87] Using 400 of credit leaves 600 and reduces the 1,000 target to 600
+PASS [45, 88] Second partial use leaves 400 credit and 400 target remaining
+PASS [46] Credit-use replay does not create another move
+PASS [46] Using 400.01 against 400 available credit is refused
+PASS [] Using 400.01 against 400 available credit is refused: atomic refusal
+PASS [83, 84, 85, 87, 88] Family account reads live credit, remaining balances and immutable receipts
+PASS [45] Guardian cannot create credit through the accountant RPC
+PASS [] Guardian cannot create credit through the accountant RPC: atomic refusal
+PASS [97] Guardian cannot approve a partial return
+PASS [] Guardian cannot approve a partial return: atomic refusal
+PASS [97, 104] Partial return 400 preserves net collection and reopens the same obligation
+PASS [96, 97] Partial return never rewrites the original receipt or creates another one
+PASS [97, 104] Partial return 200 preserves net collection and reopens the same obligation
+PASS [96, 97] Partial return never rewrites the original receipt or creates another one
+PASS [97, 104] Partial return 400 preserves net collection and reopens the same obligation
+PASS [96, 97] Partial return never rewrites the original receipt or creates another one
+PASS [97] Three returns of 400, 200 and 400 fully consume the original 1,000
+PASS [52, 97] Reconnecting and replaying a committed return returns its exact stored result
+PASS [97] One further halalah cannot exceed the original bank allocation
+PASS [] One further halalah cannot exceed the original bank allocation: atomic refusal
+PASS [130] Replay checks current reversal permission after revocation
+PASS [] Replay checks current reversal permission after revocation: atomic refusal
+PASS [100, 101] Used credit is detected and a return without sufficient unwind fails closed
+PASS [] Used credit is detected and a return without sufficient unwind fails closed: atomic refusal
+PASS [97, 100, 101] 300 return combines 100 original allocation and 200 funded credit with an explicit 200 unwind
+PASS [100, 101, 104] Unwind reopens the target while the credit holding and original allocation reconcile without negative funding
+PASS [101] Compensation is append-only and attributable to the original credit move
+PASS [44, 97] Returning 60 from unallocated funds changes no student obligation
+PASS [102] A previous manually approved collection can be returned once through its linked bank allocation
+PASS [102] The same previous collection cannot be reversed again through the legacy path
+PASS [] The same previous collection cannot be reversed again through the legacy path: atomic refusal
+PASS [130] Accountant with reverse but no finance-setup permission performs a manual reversal

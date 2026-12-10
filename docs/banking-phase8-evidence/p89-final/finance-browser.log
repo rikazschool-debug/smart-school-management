@@ -1,0 +1,20 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+INITIAL_BODY بحث
+تحديث
+المرجع	طلب الإثبات	مبلغ الحركة	المبلغ المطابق	الحالة	
+R-cb8ed2b4-ac78-4499-9185-b611271faaf0	TEST-21c4c1b2	١٠٬٠٠٠٫٠٠	١٠٬٠٠٠٫٠٠	بانتظار الاعتماد	مراجعة واعتماد
+1 نتيجة
+السابق
+التالي
+حوالة دون طلب إثبات
+APPROVAL_COUNTS {"before": {"links": 3, "groups": 1, "receipts": 3, "allocations": 3, "collections": 3, "notifications": 3}, "after": {"links": 5, "groups": 2, "receipts": 5, "allocations": 5, "collections": 5, "notifications": 5}}
+PASS UI_NO_PROOF Actual student selection and accountant approval produce exactly two collections and receipts
+PASS UI_LATE_PROOF Actual late-proof control creates zero financial rows
+PASS A100_EXCEL Actual workbook contains school branding and no private note or formula cells
+PASS A100_PDF Actual print report excludes private review text
+PASS A100_FAILED_REFRESH A failed refresh cannot export the prior report
+PASS A100_STALE Late response for old dates cannot revive exports
+PASS A100_SCOPE_SWITCH School switch clears selected account and all exports
+PASS A100_FAMILY_PDF Guardian reads the newly attached receipt and downloads its actual PDF
+PASS UI_MOBILE Family summary has no horizontal overflow
+PASS UI_RUNTIME No runtime page errors

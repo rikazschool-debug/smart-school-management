@@ -1,0 +1,16 @@
+PASS [113] Approved manual bank collection without a movement is detected
+PASS [114] Forty posted against a 100-SAR movement is an amount difference
+PASS [44] Unallocated 60 SAR remains explicit rather than becoming student collection
+PASS [117] Explicitly reviewed outgoing fee is classified as a bank fee
+PASS [118] Reviewed non-student transfer is separately classified
+PASS [115] Duplicate-suspect transaction stays visible and unresolved
+PASS [107, 115, 117, 118] Only the unresolved duplicate blocks approval among classified lines
+PASS [117, 118] Settlement totals expose fee and non-student classifications
+PASS [116] A 40-SAR return remains an unprocessed reversal until financial treatment
+PASS [124] Late movement invalidates the prior manifest without changing approved history
+PASS [107, 118, 124] New exact-period MOCK version and explicit classification resolve the late difference
+PASS [124] Late-movement cycle reaches a newly approved version
+PASS [122, 124] Original approved snapshot remains byte-identical after reapproval
+PASS [104, 119, 124] Reapproval creates no additional collection, receipt or link
+PASS [124] Two independent approved versions are preserved
+PASS [107] Monthly and custom-period preview use the same actual settlement engine
