@@ -6675,6 +6675,273 @@ export type Database = {
           },
         ]
       }
+      bank_sync_alerts: {
+        Row: {
+          code: string
+          connection_id: string
+          created_at: string
+          dedupe_key: string
+          id: number
+          kind: string
+          org_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          connection_id: string
+          created_at?: string
+          dedupe_key: string
+          id?: never
+          kind: string
+          org_id: string
+        }
+        Update: {
+          code?: string
+          connection_id?: string
+          created_at?: string
+          dedupe_key?: string
+          id?: never
+          kind?: string
+          org_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_sync_alerts_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_sync_events: {
+        Row: {
+          action: string
+          code: string | null
+          counts: NonNullable<Json>
+          id: number
+          job_id: string
+          occurred_at: string
+          org_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          code?: string | null
+          counts?: NonNullable<Json>
+          id?: never
+          job_id: string
+          occurred_at?: string
+          org_id: string
+        }
+        Update: {
+          action?: string
+          code?: string | null
+          counts?: NonNullable<Json>
+          id?: never
+          job_id?: string
+          occurred_at?: string
+          org_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_sync_events_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "bank_sync_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_sync_jobs: {
+        Row: {
+          account_id: string
+          actor: string | null
+          attempt: number
+          config_revision: number
+          connection_id: string
+          created_at: string
+          created_count: number
+          cursor: string | null
+          duplicate_count: number
+          environment: string
+          error_code: string | null
+          from_date: string
+          id: string
+          lease_token: string | null
+          lease_until: string | null
+          next_attempt_at: string
+          org_id: string
+          origin: string
+          page_no: number
+          received: number
+          review_count: number
+          state: string
+          to_date: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          actor?: string | null
+          attempt?: number
+          config_revision: number
+          connection_id: string
+          created_at?: string
+          created_count?: number
+          cursor?: string | null
+          duplicate_count?: number
+          environment: string
+          error_code?: string | null
+          from_date: string
+          id?: string
+          lease_token?: string | null
+          lease_until?: string | null
+          next_attempt_at?: string
+          org_id: string
+          origin: string
+          page_no?: number
+          received?: number
+          review_count?: number
+          state?: string
+          to_date: string
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          actor?: string | null
+          attempt?: number
+          config_revision?: number
+          connection_id?: string
+          created_at?: string
+          created_count?: number
+          cursor?: string | null
+          duplicate_count?: number
+          environment?: string
+          error_code?: string | null
+          from_date?: string
+          id?: string
+          lease_token?: string | null
+          lease_until?: string | null
+          next_attempt_at?: string
+          org_id?: string
+          origin?: string
+          page_no?: number
+          received?: number
+          review_count?: number
+          state?: string
+          to_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_sync_jobs_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_sync_jobs_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_sync_jobs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_sync_mock_fixtures: {
+        Row: {
+          account_id: string
+          connection_id: string
+          delay_ms: number
+          fail_attempts: number
+          failure_code: string | null
+          page_size: number
+          transactions: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          connection_id: string
+          delay_ms?: number
+          fail_attempts?: number
+          failure_code?: string | null
+          page_size?: number
+          transactions?: NonNullable<Json>
+        }
+        Update: {
+          account_id?: string
+          connection_id?: string
+          delay_ms?: number
+          fail_attempts?: number
+          failure_code?: string | null
+          page_size?: number
+          transactions?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_sync_mock_fixtures_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_sync_mock_fixtures_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_sync_schedules: {
+        Row: {
+          certificate_warning_days: number
+          connection_id: string
+          enabled: boolean
+          interval_minutes: number
+          next_run_at: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_warning_days?: number
+          connection_id: string
+          enabled?: boolean
+          interval_minutes?: number
+          next_run_at?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          certificate_warning_days?: number
+          connection_id?: string
+          enabled?: boolean
+          interval_minutes?: number
+          next_run_at?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_sync_schedules_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: true
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_transaction_matches: {
         Row: {
           cancel_reason: string | null
@@ -33143,6 +33410,38 @@ export type Database = {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
       }
+      _bank_sync_allowed: {
+        Args: { _account: string; _conn: string; _environment: string }
+        Returns: boolean
+      }
+      _bank_sync_claim: {
+        Args: { _environment: string; _job?: string }
+        Returns: Json
+      }
+      _bank_sync_commit: {
+        Args: {
+          _job: string
+          _lease: string
+          _next: string
+          _page: number
+          _txns: Json
+        }
+        Returns: Json
+      }
+      _bank_sync_fail: {
+        Args: {
+          _code: string
+          _job: string
+          _lease: string
+          _retryable: boolean
+        }
+        Returns: string
+      }
+      _bank_sync_runtime: {
+        Args: { _job: string; _lease: string }
+        Returns: Json
+      }
+      _bank_sync_tick: { Args: { _environment: string }; Returns: number }
       _bank_ticket_take: {
         Args: { _purpose: string; _ticket: string }
         Returns: {
@@ -37965,7 +38264,26 @@ export type Database = {
         Args: { _f?: Json; _school: string }
         Returns: Json
       }
+      bank_sync_job: { Args: { _conn: string; _job: string }; Returns: Json }
       bank_sync_log: { Args: { _org: string }; Returns: Json }
+      bank_sync_monitor: {
+        Args: { _conn: string; _offset?: number }
+        Returns: Json
+      }
+      bank_sync_request: {
+        Args: { _account: string; _conn: string; _from: string; _to: string }
+        Returns: string
+      }
+      bank_sync_resume: { Args: { _job: string }; Returns: undefined }
+      bank_sync_schedule_save: {
+        Args: {
+          _conn: string
+          _enabled: boolean
+          _minutes?: number
+          _warning_days?: number
+        }
+        Returns: undefined
+      }
       bank_txn_classify: {
         Args: { _action: string; _reason: string; _txn: string }
         Returns: Json
