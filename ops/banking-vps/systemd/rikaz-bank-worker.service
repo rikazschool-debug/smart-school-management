@@ -1,0 +1,36 @@
+[Unit]
+Description=Rikaz durable bank sync worker (disabled by default)
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=rikaz-bank
+Group=rikaz-bank
+WorkingDirectory=/opt/rikaz-bank/current
+EnvironmentFile=/etc/rikaz-bank/runtime.env
+LoadCredentialEncrypted=supabase-key:/etc/rikaz-bank/secrets/supabase-key.cred
+ExecStart=/usr/local/bin/bun ops/banking-vps/worker.mjs
+Restart=always
+RestartSec=10
+RuntimeDirectory=rikaz-bank
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/run/rikaz-bank
+MemoryMax=256M
+CPUQuota=50%
+TasksMax=64
+LimitCORE=0
+TimeoutStopSec=60
+[Install]
+WantedBy=multi-user.target

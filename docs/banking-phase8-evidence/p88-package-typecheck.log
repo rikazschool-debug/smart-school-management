@@ -1,0 +1,3 @@
+Independent deployment-package Type Checking: PASS (exit 0)
+Command: tsgo --project ops/banking-vps/tsconfig.json --noEmit
+Scope: three VPS entry modules and their TypeScript import graph; narrow Bun Unix-socket declaration, standard DOM/Node types. Not an independent full-app typecheck.

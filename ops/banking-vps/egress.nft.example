@@ -1,0 +1,17 @@
+# Merge only after network/VPS approval. Do not flush any existing firewall.
+# Replace the UID and provider-approved IP addresses. Empty sets intentionally deny traffic.
+define bank_uid = 99999
+table inet rikaz_bank_egress {
+ set approved4 { type ipv4_addr; flags interval; }
+ set approved6 { type ipv6_addr; flags interval; }
+ set dns4 { type ipv4_addr; }
+ chain output {
+  type filter hook output priority 0; policy accept;
+  meta skuid $bank_uid ct state established,related accept
+  meta skuid $bank_uid ip daddr @approved4 tcp dport 443 accept
+  meta skuid $bank_uid ip6 daddr @approved6 tcp dport 443 accept
+  meta skuid $bank_uid ip daddr @dns4 udp dport 53 accept
+  meta skuid $bank_uid ip daddr @dns4 tcp dport 53 accept
+  meta skuid $bank_uid reject
+ }
+}

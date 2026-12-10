@@ -25,3 +25,6 @@
 
 - Phase 8.7 sync uses service-only leased bank_sync_jobs (one live job per account/environment, fencing token, current flags/revision checked before fetch and commit); bank_sync_request/schedule/resume/monitor are owner-only, the local worker refuses production. Transactions, source links, page cursor and events commit atomically through _bank_txn_ingest; retries only unavailable/rate_limited, maximum 5, exponential 30s base + jitter. Why: interrupted or concurrent workers cannot lose data, bypass a stop or create payments.
 - Worker tables revoke all PUBLIC/anon/authenticated privileges, including inherited TRUNCATE/REFERENCES/TRIGGER; events/alerts are immutable and browser monitors exclude secrets, leases and cursors. Why: RLS alone cannot block non-row operations.
+
+- The hosted notification route and VPS gateway share notification-handler.server.ts with a transport-supplied trusted IP and bounded raw stream; VPS OS/runtime code stays under ops/banking-vps and is never imported by hosted routes. Why: one atomic inbound authority without Worker/OS leakage.
+- Phase 8.8 catch-up migration is staged only: scheduled coverage starts durably, resumes from completed same-revision scheduled windows with one-day overlap and at most 93-day chunks. Why: a seven-day rolling pull misses long outages.

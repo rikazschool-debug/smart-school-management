@@ -1,0 +1,10 @@
+{
+  "backup_without_approval_exit": 4,
+  "migration_without_approval_exit": 4,
+  "backup_created": false,
+  "financial_raw_same": true,
+  "same_as_p87_raw": true,
+  "source_database_writes": 0,
+  "systemd_syntax_exit": 0,
+  "systemd_boot_tested": false
+}

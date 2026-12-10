@@ -1,0 +1,31 @@
+# Replace .invalid, certificates and approved IP list after explicit VPS approval.
+# Dedicated server per bank trust profile; do not share a broad client CA between banks.
+server {
+ listen 443 ssl;
+ server_name bank-gateway.invalid;
+ ssl_certificate /etc/rikaz-bank/tls/server-fullchain.pem;
+ ssl_certificate_key /etc/rikaz-bank/tls/server-key.pem;
+ ssl_protocols TLSv1.2 TLSv1.3;
+ ssl_client_certificate /etc/rikaz-bank/tls/bank-client-ca.pem;
+ ssl_verify_client on;
+ ssl_verify_depth 2;
+ client_max_body_size 256k;
+ client_body_timeout 20s;
+ # Never log URI, token, signature, body or authorization.
+ access_log off;
+ error_log /dev/null crit;
+ location ~ "^/api/public/bank/notify/[0-9a-fA-F-]{36}$" {
+  limit_except POST { deny all; }
+  include /etc/rikaz-bank/approved-inbound-ips.conf;
+  proxy_set_header X-Rikaz-Peer-IP $remote_addr;
+  proxy_set_header X-Forwarded-For "";
+  proxy_set_header CF-Connecting-IP "";
+  proxy_set_header Authorization "";
+  proxy_pass http://unix:/run/rikaz-bank/gateway.sock;
+  proxy_connect_timeout 5s;
+  proxy_read_timeout 30s;
+  proxy_next_upstream off;
+  proxy_request_buffering on;
+ }
+ location / { return 404; }
+}

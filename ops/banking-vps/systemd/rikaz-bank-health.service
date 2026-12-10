@@ -1,0 +1,12 @@
+[Unit]
+Description=Rikaz bank heartbeat check (failures remain in journal)
+[Service]
+Type=oneshot
+User=rikaz-bank
+Group=rikaz-bank
+EnvironmentFile=/etc/rikaz-bank/runtime.env
+ExecStart=/opt/rikaz-bank/current/ops/banking-vps/bin/health.sh
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

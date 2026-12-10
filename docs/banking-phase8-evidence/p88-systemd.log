@@ -1,0 +1,2 @@
+Configuration file /etc/systemd/system/workload-ready.target is marked executable. Please remove executable permission bits. Proceeding anyway.
+Configuration file /etc/systemd/system/golden-bake.target is marked executable. Please remove executable permission bits. Proceeding anyway.

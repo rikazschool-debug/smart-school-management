@@ -1035,3 +1035,5 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - Bank notifications (8.6): no user role receives or reads deliveries or refusals; only the server route saves them for the connection's own group, and accepted transactions follow the existing reconciliation/matching permissions.
 
 - Bank synchronization (8.7, test only): group owner requests pulls, manages schedules and explicitly resumes jobs, reads paged safe jobs/events/accepted/refused/alerts via RPCs; platform halt stays platform-admin only. All worker tables and internal sync functions are service-only (no inherited user TRUNCATE/REFERENCES/TRIGGER). Accountant/guardian permissions and all payment/receipt authorities are unchanged.
+
+- Banking VPS preparation (8.8): no new browser capabilities or table grants. Gateway/worker use the same service-only banking RPCs; owner, accountant and guardian authorities remain unchanged. Runtime credentials are encrypted by systemd and never exposed to browser or logs; VPS operators may stop services but do not gain app role authority. New catch-up SQL is staged, not installed on the shared test/production backend.

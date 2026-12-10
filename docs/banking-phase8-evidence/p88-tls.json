@@ -1,0 +1,26 @@
+{
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "id": "TLS-01 trusted mTLS accepted",
+      "passed": true
+    },
+    {
+      "id": "TLS-02 missing certificate refused",
+      "passed": true
+    },
+    {
+      "id": "TLS-03 foreign certificate refused",
+      "passed": true
+    },
+    {
+      "id": "TLS-04 untrusted server refused",
+      "passed": true
+    },
+    {
+      "id": "TLS-05 private key permissions",
+      "passed": true
+    }
+  ]
+}

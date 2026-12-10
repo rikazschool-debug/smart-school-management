@@ -1,0 +1,150 @@
+{
+  "passed": 36,
+  "failed": 0,
+  "results": [
+    {
+      "id": "P88-01 default production refused",
+      "passed": true
+    },
+    {
+      "id": "P88-02 nonapproved backend refused",
+      "passed": true
+    },
+    {
+      "id": "P88-03 credential permissions enforced",
+      "passed": true
+    },
+    {
+      "id": "P88-04 defaults paused",
+      "passed": true
+    },
+    {
+      "id": "P88-20 in-flight local stop fences commit",
+      "passed": true
+    },
+    {
+      "id": "P88-21 local stop refuses gateway before RPC",
+      "passed": true
+    },
+    {
+      "id": "P88-05 restricted RPC dispatch",
+      "passed": true
+    },
+    {
+      "id": "P88-06 gateway real process starts",
+      "passed": true
+    },
+    {
+      "id": "P88-07 health ready",
+      "passed": true
+    },
+    {
+      "id": "P88-08 shared handler signed ingest",
+      "passed": true
+    },
+    {
+      "id": "P88-09 replay retained",
+      "passed": true
+    },
+    {
+      "id": "P88-10 paused connection 503",
+      "passed": true
+    },
+    {
+      "id": "P88-11 peer spoof denied",
+      "passed": true
+    },
+    {
+      "id": "P88-12 daemon commits through current engine",
+      "passed": true
+    },
+    {
+      "id": "P88-13 restarted daemon no repeat",
+      "passed": true
+    },
+    {
+      "id": "P88-14 heartbeat readable",
+      "passed": true
+    },
+    {
+      "id": "P88-15 stale heartbeat rejected",
+      "passed": true
+    },
+    {
+      "id": "P88-23 nginx configuration valid",
+      "passed": true
+    },
+    {
+      "id": "P88-24 real HTTPS mTLS nginx gateway ingest",
+      "passed": true
+    },
+    {
+      "id": "P88-25 nginx missing client certificate refused",
+      "passed": true
+    },
+    {
+      "id": "P88-16 restart paused",
+      "passed": true
+    },
+    {
+      "id": "A089 compatible code rollback",
+      "passed": true
+    },
+    {
+      "id": "A088 financial fixture unchanged on rollback",
+      "passed": true
+    },
+    {
+      "id": "P88-26 previous compatible release compiles",
+      "passed": true
+    },
+    {
+      "id": "P88-27 rolled-back release runs paused",
+      "passed": true
+    },
+    {
+      "id": "P88-17 rollback path traversal refused",
+      "passed": true
+    },
+    {
+      "id": "P88-22 live backfill prevents overlapping job",
+      "passed": true
+    },
+    {
+      "id": "P88-catchup-0 bounded window",
+      "passed": true
+    },
+    {
+      "id": "P88-catchup-1 bounded window",
+      "passed": true
+    },
+    {
+      "id": "P88-catchup-2 bounded window",
+      "passed": true
+    },
+    {
+      "id": "P88-catchup-3 bounded window",
+      "passed": true
+    },
+    {
+      "id": "P88-catchup-4 bounded window",
+      "passed": true
+    },
+    {
+      "id": "P88-catchup-5 bounded window",
+      "passed": true
+    },
+    {
+      "id": "P88-18 outage 400 days continuous",
+      "passed": true
+    },
+    {
+      "id": "A087 production scheduler closed",
+      "passed": true
+    },
+    {
+      "id": "P88-19 transaction rollback preserves jobs",
+      "passed": true
+    }
+  ]
+}

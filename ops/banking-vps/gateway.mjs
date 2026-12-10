@@ -1,0 +1,27 @@
+import { chmodSync, existsSync } from 'node:fs';
+import { receiveBankNotification } from '../../src/lib/banking/notification-handler.server.ts';
+import { configuration, rpcClient } from './runtime.mjs';
+/** @param {ReturnType<typeof configuration>} config @param {import('../../src/lib/banking/sync.server').SyncRpc} rpc @param {()=>boolean} stop */
+export function gatewayHandler(config,rpc,stop = () => false) {
+ /** @param {Request} request */
+ return async (request) => {
+  const url = new URL(request.url);
+  if (url.pathname === '/healthz') return Response.json({state: config.enabled && !stop() ? 'ready' : 'paused'}, {status: config.enabled && !stop() ? 200 : 503});
+  if (!config.enabled || stop()) return new Response('{"status":"paused"}',{status:503,headers:{'Retry-After':'300'}});
+  const match = /^\/api\/public\/bank\/notify\/([0-9a-f-]{36})$/i.exec(url.pathname);
+  if (request.method !== 'POST' || !match?.[1]) return new Response('',{status:404});
+  try { return await receiveBankNotification(request,match[1],request.headers.get('x-rikaz-peer-ip'),config.environment,async (name,args)=>{if(stop())throw new Error('bank_notify:paused');return rpc(name,args);}); }
+  catch { return new Response('{"status":"unavailable"}',{status:503,headers:{'Retry-After':'30'}}); }
+ };
+}
+if (import.meta.main) {
+ try {
+  const config=configuration();
+  const socket=process.env.BANK_SOCKET ?? '/run/rikaz-bank/gateway.sock';
+  const server=Bun.serve({unix:socket,maxRequestBodySize:262144,fetch:gatewayHandler(config,rpcClient(config),()=>existsSync('/etc/rikaz-bank/STOP'))});
+  chmodSync(socket,0o660);
+  const stop=()=>{server.stop(false);setTimeout(()=>process.exit(0),25000).unref();};
+  process.on('SIGTERM',stop);process.on('SIGINT',stop);
+  console.log(JSON.stringify({event:'gateway_started',environment:'test'}));
+ } catch { console.error('{"event":"gateway_start_refused"}');process.exit(1); }
+}

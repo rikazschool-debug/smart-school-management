@@ -57,7 +57,7 @@
 - [ ] Authenticated browser save/readback unavailable: user-managed preview session refused; earlier independent fixture sign-in failed. Account display means existing financial-record/guardian access, not a new student finance permission.
 
 # Dec 5 — receipt reference and linked-student review (test only)
-- [x] Deduplicate copied gateway reference; distinct sources retain explicit labels, automatic issuer stays hidden. Targeted units 34/34.
+- [x] Deduplicate copied gateway reference; distinct sources retain explicit labels, automatic issuer stays hidden. Targeted units 36/36.
 - [x] Independent accountant records 100 SAR cash for the existing verified guardian-linked student; correct student/accountant in screen and PDF. Browser receipts 14/14, saved-row verification 7/7; simulated gateway regression 21/21.
 - [x] Both one-page PDFs visually inspected and delivered under receipt-review-2026-12-05; test accounts removed and protected financial fixture retired through normal teardown. No publish, production change or real payment.
 - [ ] External provider deferred until a provider sandbox account is supplied.
@@ -449,3 +449,9 @@
 - [x] Phase 8.5: bank-neutral connection infrastructure (auth methods, Vault secrets via one-time tickets, certificates, IP lists, notification endpoint, computed status, test/production separation, emergency stops); e2e 53/53, access 40/40, browser 9/9, vitest 1210, FP_SAME. Next 8.6 awaits approval.
 - [x] Phase 8.6: inbound notifications saved atomically into the bank transaction engine (account/currency/amount/direction/reference checks, cross-source dedupe, concurrency, redelivery, XML-DTD refusal, 503 during stops, cert↔key match, matching suggestions only); A016–A030 25/25, regressions 53/40/32/50/55, vitest 1218, FP_SAME. Closure accepted; reservations retained.
 - [x] Phase 8.7: manual/scheduled synchronization, leased worker, atomic checkpoints, retries, monitoring and emergency stops implemented on test backend; A031–A045 + isolation 20/20, extra 5/5, ACL rollback, banking regressions 79/79, signed-in desktop/mobile, automatic Build/Type Checking OK, current/original FP_SAME after cleanup. No bank/Wafeq/production/publish; cloud recovery and PITR remain publication blockers. Stopped; 8.8 awaits approval.
+
+## Dec 10 — banking 8.8 (isolated preparation only)
+- [x] Build paused VPS gateway/daemon, TLS/mTLS/IP/credential templates and compatible rollback package.
+- [x] Test bounded long-outage catch-up (400 days), actual bundled package lifecycle/HTTPS+mTLS/rollback (36/36), TLS negatives (5/5), affected units (32/32), independent package build/types; raw financial SHA-256 unchanged from before and 8.7.
+- [x] Deliver independent Codex runbook and 8.8 preparation report; no shared-database writes, no publish or real bank/Wafeq connection. Stopped before 8.9.
+- [ ] Production evidence A091/A092/A093/A095 blocked: cloud recovery, PITR, real VPS authorization and bank UAT. A090 current-cloud recovery and A094 actual bank documents remain partial; package preparation does not close these blockers.

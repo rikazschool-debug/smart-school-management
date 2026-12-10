@@ -1,0 +1,22 @@
+{
+ "sf_collections": {
+  "rows": 73,
+  "sha256": "8fd39eb87a9eedd134010f4121b5f092a252ea92893ee32eaf67a5d2dcfb6245"
+ },
+ "sf_receipts": {
+  "rows": 73,
+  "sha256": "88c84e099345fed0f35779248dc047d2bf978a0463b1442feb485a114ccb8647"
+ },
+ "sf_obligations": {
+  "rows": 222,
+  "sha256": "1d750ab63f0b78c52f2de7d29abdd4b7d7190560bb84d893de8840942febf30d"
+ },
+ "sf_credit_moves": {
+  "rows": 4,
+  "sha256": "dfbab2e9f008fbddcabed19f48ab65b10fad2d8a77dd14ccd32087fd22ed8b3a"
+ },
+ "sf_allocations": {
+  "rows": 94,
+  "sha256": "c8c7e3f1611bbbd6326880c39cef1ccd522824c7b9ef87d9ded48181a0f54eff"
+ }
+}

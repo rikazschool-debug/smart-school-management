@@ -1,0 +1,2 @@
+# Fail closed. Replace with exact bank-approved IPv4/IPv6 CIDRs; keep deny all last.
+deny all;
