@@ -1,0 +1,5 @@
+PASS RETRY-CAP five transient attempts maximum; final failure is not claimed again
+PASS STOP-IN-FLIGHT individual stop while actual worker is running fences its result; page and cursor remain untouched
+PASS UNLINKED-ACCOUNT same bank and same group do not authorize pulling an account absent from this connection
+PASS CROSS-CONNECTION-LOCK two different active connections cannot hold the same account/environment job
+PASS CENTRAL-LOG central synchronization tab reads worker jobs alongside existing import history

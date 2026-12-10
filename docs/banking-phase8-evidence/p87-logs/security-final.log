@@ -1,0 +1,11 @@
+BEGIN
+DO
+SET
+DO
+RESET
+                                       result                                       
+------------------------------------------------------------------------------------
+ 5 tables protected from direct reads/TRUNCATE; all internal sync RPCs service-only
+(1 row)
+
+ROLLBACK

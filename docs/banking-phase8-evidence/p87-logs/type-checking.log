@@ -1,0 +1,4 @@
+Validation source: automatic preview build/type-check harness, not manually invoked commands.
+=== build 2026-12-10T13:59:45Z ===
+build OK
+No current TypeScript diagnostics; combined validation is build OK.
