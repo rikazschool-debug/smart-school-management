@@ -13,7 +13,7 @@ export interface IsolatedSnbProtocol {
   test(): Promise<boolean>;
 }
 
-/** Phase-nine preparation only. No guessed endpoints, XML schema, signing envelope or bank identity rules. */
+/** Evidence gates, not a client-side activation switch. */
 export const SNB_REQUIRED_EVIDENCE = [
   "current_bank_specification", "enabled_services_accounts", "approved_endpoints",
   "signing_bytes_padding_vector", "inbound_identity_replay_ack", "cross_source_identity",
@@ -61,6 +61,6 @@ export class SnbBankAdapter implements ConnectionAdapter {
   }
   notificationAck(verified: VerifiedNotification): Response {
     if (!this.protocol) throw new BankAdapterError("not_configured", false);
-    return new Response(snbAckXml(verified.deliveryId, this.protocol.ackHeader, "0000", "Accepted"), { status: 200, headers: { "Content-Type": "application/xml", "Cache-Control": "no-store" } });
+    return new Response(snbAckXml(verified.ackSequence ?? verified.deliveryId, this.protocol.ackHeader, "0000", "Accepted"), { status: 200, headers: { "Content-Type": "application/xml", "Cache-Control": "no-store" } });
   }
 }

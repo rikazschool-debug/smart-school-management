@@ -10,7 +10,8 @@ export function parseSnbXml(raw: string): Record<string, unknown> {
   const tags = raw.replace(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->/g, "").match(/<\/?[A-Za-z_][^>]*>/g) ?? [];
   let depth = 0;
   for (const tag of tags) { if (tag.startsWith("</")) depth--; else if (!tag.endsWith("/>")) depth++; if (depth > 32) throw new BankAdapterError("invalid_payload", false); }
-  const tree: unknown = new XMLParser({ parseTagValue: false, parseAttributeValue: false, ignoreAttributes: false, trimValues: false, processEntities: false }).parse(raw);
+  // DTD/ENTITY declarations were rejected above; decode only normal XML escapes in text.
+  const tree: unknown = new XMLParser({ parseTagValue: false, parseAttributeValue: false, ignoreAttributes: false, trimValues: false, processEntities: true }).parse(raw);
   if (!tree || typeof tree !== "object" || Array.isArray(tree)) throw new BankAdapterError("invalid_payload", false);
   return tree as Record<string, unknown>;
 }

@@ -1,0 +1,217 @@
+{
+  "scope": "isolated only",
+  "real_accounts_enabled": false,
+  "database_writes": false,
+  "criteria": [
+    {
+      "id": "SNB-01",
+      "status": "محجوب",
+      "scope": "أحدث ISD والخدمات والحسابات المصرح بها غير متاحة.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-02",
+      "status": "متحقق ضمن نطاقه",
+      "scope": "تسجيل محول مستقل مغلق؛ الحفاظ على MOCK وRJHI والبنوك الأخرى.",
+      "evidence": "bank-snb.test.ts"
+    },
+    {
+      "id": "SNB-03",
+      "status": "جزئي",
+      "scope": "لا صلاحيات جديدة أو كشف أسرار؛ اختبارات Vault السابقة ليست اختبار SNB جديدًا.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-04",
+      "status": "جزئي",
+      "scope": "رفض الإنتاج محليًا؛ لا دليل UAT فعلي.",
+      "evidence": "bank-snb.test.ts"
+    },
+    {
+      "id": "SNB-05",
+      "status": "جزئي",
+      "scope": "RSA/SHA-256 مع حفظ البايتات؛ متجه البنك وpadding الرسمي محجوبان.",
+      "evidence": "bank-snb.test.ts"
+    },
+    {
+      "id": "SNB-06",
+      "status": "جزئي",
+      "scope": "رفض العبث والمفتاح الخطأ وTLS غير الموثوق محليًا؛ لا شهادة SNB.",
+      "evidence": "bank-snb.test.ts; bank-snb-tls.test.ts"
+    },
+    {
+      "id": "SNB-07",
+      "status": "جزئي",
+      "scope": "mTLS فعلي على loopback؛ لا UAT البنك أو اختبار شهادة SNB المنتهية.",
+      "evidence": "bank-snb-tls.test.ts"
+    },
+    {
+      "id": "SNB-08",
+      "status": "متحقق ضمن نطاقه",
+      "scope": "مختبر النقل يرفض المضيف الخارجي وredirect والهوية ضمن URL.",
+      "evidence": "bank-snb-tls.test.ts"
+    },
+    {
+      "id": "SNB-09",
+      "status": "محجوب",
+      "scope": "خدمة القراءة وبيانات اعتماد UAT غير متاحة.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-10",
+      "status": "جزئي",
+      "scope": "XML بعقد هوية اصطناعي؛ schema البنك والحساب الحقيقي غير مؤكدين.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-11",
+      "status": "متحقق ضمن نطاقه",
+      "scope": "رفض DTD/ENTITY وXML غير الصالح والحجم والعمق الزائدين.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-12",
+      "status": "جزئي",
+      "scope": "رفض توقيع/IP اصطناعي؛ سياسة replay الرسمية محجوبة.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-13",
+      "status": "جزئي",
+      "scope": "اتجاهات SWIFT وعكسية بلا مرجع مرفوضة؛ دلالات إشعار SNB غير مؤكدة.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-14",
+      "status": "جزئي",
+      "scope": "ACK بعد الحفظ فقط؛ شكل الدليل منفذ، والرؤوس والحالات الرسمية محجوبة.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-15",
+      "status": "جزئي",
+      "scope": "مسار commit/ACK الفعلي مع RPC اصطناعية؛ لا اختبار ذرية SNB جديد في Postgres.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-16",
+      "status": "غير متحقق",
+      "scope": "تعارض تسليم SNB يحتاج قاعدة هوية وعينات البنك.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-17",
+      "status": "جزئي",
+      "scope": "رفض حساب مختلف في غلاف الكشف؛ عزل مؤسسة SNB في السحابة غير مفعّل.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-18",
+      "status": "جزئي",
+      "scope": "MT942 وcount/schema صريحة؛ العينات والأخطاء الرسمية غير متاحة.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-19",
+      "status": "جزئي",
+      "scope": "SWIFT والمقاطع والتوازن منفذة؛ دلالة تاريخ إنشاء الكشف تنتظر العقد الرسمي.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-20",
+      "status": "متحقق ضمن نطاقه",
+      "scope": "دقة نصية بلا تقريب، عربية وأصفار ومراجع واتجاهات C/D/RC/RD.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-21",
+      "status": "محجوب",
+      "scope": "Get Transaction Details: الاشتراك وschema وAuthorizationIDs غير مؤكدة.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-22",
+      "status": "محجوب",
+      "scope": "AccountTransaction/Omnibus غير مؤكد؛ لا اعتماد لعدم الانطباق.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-23",
+      "status": "جزئي",
+      "scope": "dedupeKey يحفظ هوية مؤكدة عبر مصدرين؛ لا عينات تطابق SNB متعددة المصادر.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-24",
+      "status": "جزئي",
+      "scope": "رسوم ومراجع متكررة لا تختفي؛ قاعدة تعارض هوية البنك محجوبة.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-25",
+      "status": "محجوب",
+      "scope": "حدود الفترة والمؤشرات الفعلية من البنك غير متاحة.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-26",
+      "status": "غير متحقق",
+      "scope": "استدراك 8.8/8.9 محفوظ؛ لم يختبر احتفاظ SNB وانقطاعه الطويل.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-27",
+      "status": "جزئي",
+      "scope": "مهلة وحدود نقل محلية؛ خريطة أخطاء SNB وسياسة 429 غير مؤكدة.",
+      "evidence": "bank-snb-tls.test.ts"
+    },
+    {
+      "id": "SNB-28",
+      "status": "جزئي",
+      "scope": "نفس العامل المحكوم والإيقاف؛ لا تنافس SNB جديد في Postgres.",
+      "evidence": "bank-snb-services.test.ts; bank-sync.test.ts"
+    },
+    {
+      "id": "SNB-29",
+      "status": "غير متحقق",
+      "scope": "لا رحلات واجهة SNB جديدة؛ رحلات المحاسب وولي الأمر في 8.9 محفوظة.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-30",
+      "status": "جزئي",
+      "scope": "لا مسار دفع جديد؛ لا حوالة SNB سحابية أو بصمات مالية جديدة.",
+      "evidence": "bank-snb-services.test.ts"
+    },
+    {
+      "id": "SNB-31",
+      "status": "جزئي",
+      "scope": "الانحدار والبناء وفحص أنواع الحزمة موثقة؛ فحص أنواع التطبيق المستقل غير منفذ.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-32",
+      "status": "جزئي",
+      "scope": "حزمة ومختبر mTLS محدثان؛ لا تشغيل أو إعادة تشغيل VPS حقيقي.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-33",
+      "status": "محجوب",
+      "scope": "UAT رسمي ومقارنة حركات وأرصدة مع البنك غير متاحين.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-34",
+      "status": "جزئي",
+      "scope": "تراجع محدود الهوية محفوظ؛ الاستعادة السحابية/PITR ما زالا محجوبين.",
+      "evidence": null
+    },
+    {
+      "id": "SNB-35",
+      "status": "محجوب",
+      "scope": "لا محضر قبول البنك والمالك للتشغيل الحقيقي.",
+      "evidence": null
+    }
+  ]
+}

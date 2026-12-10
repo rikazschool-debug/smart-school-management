@@ -1,0 +1,212 @@
+[
+  {
+    "id": "SNB-01",
+    "status": "جزئي",
+    "evidence_or_blocker": "ملف ISD وصل:252 صفحة،21.9.7/05-07-2021 وبصمته موثقة؛ p16 يطلب النسخة الأحدث. الخدمات والحسابات والبيئات تحتاج تأكيد البنك.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-02",
+    "status": "متحقق معزولًا",
+    "evidence_or_blocker": "bank-snb.test: محول مستقل، MOCK/RJHI محفوظان، مصنع ISD ليس في سجل التشغيل.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-03",
+    "status": "جزئي",
+    "evidence_or_blocker": "لا صلاحيات أو واجهة أسرار جديدة؛ أسماء/هوية/بطاقات من XML لا تُنسخ إلى raw. أدلة Vault/RLS8.9 سابقة محفوظة؛ اختبار SNB سحابي محجوب.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-04",
+    "status": "جزئي",
+    "evidence_or_blocker": "المحول والعامل يرفضان الإنتاج؛ UAT وفتح SNB في قاعدة البيانات لم يُنفذا.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-05",
+    "status": "جزئي",
+    "evidence_or_blocker": "p241: RSA/SHA256 وBase64 وSignatureValue وبايتات compact نفسها، اختبار مفتاح اصطناعي ناجح؛ الجزء الموقّع/padding ومتجه البنك بحاجة تأكيد.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-06",
+    "status": "جزئي",
+    "evidence_or_blocker": "رفض العبث والمفتاح الخطأ وCA غير موثوقة في المختبر؛ الشهادات البنكية الفعلية غير متاحة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-07",
+    "status": "جزئي",
+    "evidence_or_blocker": "HTTPS/mTLS محلي فعلي، TLS1.2+ وثقة وشهادة عميل؛ ليس قبول UAT أو شهادة SNB.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-08",
+    "status": "متحقق معزولًا",
+    "evidence_or_blocker": "النقل loopback فقط، رفض المضيف الخارجي وURL credentials وredirect؛ لا عنوان بنك مستنتج.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-09",
+    "status": "جزئي",
+    "evidence_or_blocker": "طلب MT942 موثق عبر mTLS محلي ورؤوس p251، التحليل مطلوب بعد HTTP200؛ بيانات خدمة UAT محجوبة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-10",
+    "status": "جزئي",
+    "evidence_or_blocker": "decoder رسمي لـMessage/Header/Body/CreditConfirmationResponse/Transaction/TransactionData2، حساب مرتبط فقط؛ verify policy اصطناعية وليس إثبات هوية البنك.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-11",
+    "status": "متحقق معزولًا",
+    "evidence_or_blocker": "XML validation، رفض DTD/ENTITY،262144 بايت/32 مستوى، رفض التكرار singleton، فك XML escapes العادية.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-12",
+    "status": "جزئي",
+    "evidence_or_blocker": "رفض sender/receiver/IP/signature اصطناعي قبل الحفظ؛ سياسة replay وهوية البنك الفعلية مطلوبة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-13",
+    "status": "متحقق معزولًا",
+    "evidence_or_blocker": "p24 يحدد CR/DR/RCR/RDR؛ تطبيع الاتجاهات ورفض العكسية بلا مرجع أصل، لا أي دفع أو ارتجاع تلقائي.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-14",
+    "status": "جزئي",
+    "evidence_or_blocker": "ACK p27 مع SequenceNumber الأصلي لا deliveryId المركب،0000 بعد الحفظ فقط؛ رؤوس وقواعد الأخطاء/الإيقاف البنكية غير مؤكدة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-15",
+    "status": "جزئي",
+    "evidence_or_blocker": "shared ingest ثم ACK، فشل الحفظ بلا ACK؛ لا إعادة بناء قاعدة البيانات أو اختبار ذرية SNB سحابي.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-16",
+    "status": "جزئي",
+    "evidence_or_blocker": "تركيب محدد [account,sequence,code] وفق p22 وفشل delivery_conflict =>422 بلا ACK؛ غياب code لا يُعوّض بهوية مختلقة. سياسة البنك النهائية مطلوبة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-17",
+    "status": "جزئي",
+    "evidence_or_blocker": "الحساب14 رقمًا والنطاق المصرح داخل decoder والكشف؛ حساب/مؤسسة SNB حقيقيان لم يُفعلا.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-18",
+    "status": "متحقق معزولًا",
+    "evidence_or_blocker": "p59/60: request MT942، schema table/sample صريحتان، فارغ/count/status/type/account، عدة مقاطع وتحليل SWIFT؛ لا ادعاء اشتراك أو دورية بنك.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-19",
+    "status": "متحقق معزولًا",
+    "evidence_or_blocker": "p61/62: طلب MT940 بتواريخ إنشاء محفوظة وIdentifier إلزامي؛SWIFT F/M/64/terminator وتوازن بلا تقريب، مقطع ناقص لا تغطية.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-20",
+    "status": "متحقق معزولًا",
+    "evidence_or_blocker": "أصفار وعربية وXML escapes، دقة نصية/BigInt واتجاهات، رفض مبلغ سالب/صفر/دقة زائدة وتواريخ خاطئة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-21",
+    "status": "جزئي",
+    "evidence_or_blocker": "pp159/160: response details decoder/Fault والإثراء فقط؛ request/signature/AuthorizationIDs والاشتراك تحتاج تأكيد البنك بسبب اختلاف الجدول والمثال.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-22",
+    "status": "محجوب",
+    "evidence_or_blocker": "AccountTransaction موصوف Omnibus، إتاحة الحساب وحدود الطلب/تاريخ/schema تحتاج البنك؛ لم يُفترض غير منطبق.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-23",
+    "status": "جزئي",
+    "evidence_or_blocker": "تطابق XML/SWIFT/statement بالهوية الاصطناعية المؤكدة؛ قواعد الهوية المشتركة وعينات البنك غير متاحة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-24",
+    "status": "جزئي",
+    "evidence_or_blocker": "الرسوم والقيود المكررة لا تدمج في المحلل؛ مرجع مكرر لا يثبت هوية قيد منفرد؛ يلزم البنك لحل التفرد.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-25",
+    "status": "جزئي",
+    "evidence_or_blocker": "maxDays صريح للعقد المعزول، رفض cursor غير موثق وعدم التقدم عند فشل schema؛ حدود SNB والاحتفاظ/pagination تحتاج البنك.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-26",
+    "status": "محجوب",
+    "evidence_or_blocker": "لا سياسة احتفاظ/استدراك SNB مؤكدة؛ أدلة الاستدراك8.8 محفوظة ولم تتكرر أو تُسمّ قبول SNB.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-27",
+    "status": "جزئي",
+    "evidence_or_blocker": "pp238–240:412/100/101/105 و422 لا إعادة،555/888 مؤقت،522/115 مبهم لا retry،429 مصنف؛ مهلة وحدود النقل محلية. Retry-After وحدود البنك الحالية مطلوبة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-28",
+    "status": "جزئي",
+    "evidence_or_blocker": "نفس العامل وفحوص runtime/lease وcommit، اختبارات worker قديمة ومتأثرة، schema فاشل =>fail بلا commit؛ تنافس SNB على قاعدة فعلية محجوب بالبوابة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-29",
+    "status": "محجوب",
+    "evidence_or_blocker": "لا واجهة SNB فعالة دون الحسابات/UAT؛ رحلات8.9 للمحاسب وولي الأمر محفوظة، لم تتكرر.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-30",
+    "status": "جزئي",
+    "evidence_or_blocker": "لا SQL أو اتصال قاعدة أو كتابة مالية في الجولة؛الدقة والمصادر تستخدم المحرك الحالي. بصمات8.9 محفوظة لا قياس مالي جديد.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-31",
+    "status": "جزئي",
+    "evidence_or_blocker": "اختبارات متأثرة112/112، Regression النهائي موثق، تجميع176 وحدة، أنواع الحزمة exit0، معاينة build OK؛ فحص أنواع التطبيق المستقل لم يُشغّل امتثالًا لقيد المنصة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-32",
+    "status": "جزئي",
+    "evidence_or_blocker": "الحزمة المجمعة smoke5/5 وmTLS محلي end-to-end؛ restart/systemd/socket/IP وشهادات VPS الحقيقي تتطلب Codex.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-33",
+    "status": "محجوب",
+    "evidence_or_blocker": "UAT الرسمي ومقارنة الحركات والأرصدة مع البنك بحاجة بيانات البنك وإذن مستقل؛ لا اتصال ضمن الطلب.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-34",
+    "status": "جزئي",
+    "evidence_or_blocker": "التراجع المحدود الهوية محفوظ بلا down migration؛ استعادة السحابة/PITR والتجهيز الحقيقي تبقى شروط8.9، لم تتكرر المراحل.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  },
+  {
+    "id": "SNB-35",
+    "status": "محجوب",
+    "evidence_or_blocker": "محضر قبول البنك والمالك وموافقة التشغيل الحقيقي غير متاحة.",
+    "scope": "isolated ISD codecs, not bank UAT"
+  }
+]

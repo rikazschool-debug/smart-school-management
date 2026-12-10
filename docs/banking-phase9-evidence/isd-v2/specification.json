@@ -1,0 +1,30 @@
+{
+  "source": "B2B_ISD_7269.pdf",
+  "pages": 252,
+  "sha256": "404514b42801f4668508301384a73c523b9eb23ee82e50247feed3a4fac4053d",
+  "revision_history_latest": "21.9.7 2021-07-05",
+  "latest_bank_approved": false,
+  "implemented_pages": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    59,
+    60,
+    61,
+    62,
+    159,
+    160,
+    227,
+    238,
+    239,
+    240,
+    241,
+    251
+  ],
+  "bank_network_calls": 0,
+  "database_calls": 0,
+  "new_migrations": 0
+}

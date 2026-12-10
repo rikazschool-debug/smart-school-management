@@ -76,7 +76,7 @@ export interface ConnectionRuntime {
 export interface ConnectionTestOptions { scenario?: "ok" | "auth_failed" | "unavailable" | "certificate_rejected" }
 export interface ConnectionTestResult { ok: boolean; code: string; detail: string }
 export interface NotificationInput { headers: Headers; raw: string; key: string; now: number }
-export interface VerifiedNotification { deliveryId: string; txns: NormalizedTxn[] }
+export interface VerifiedNotification { deliveryId: string; txns: NormalizedTxn[]; ackSequence?: string }
 export type NotificationFormat = "json" | "xml";
 
 export interface ConnectionAdapter extends BankAdapter {

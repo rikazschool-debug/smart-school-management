@@ -484,3 +484,9 @@
 - [x] Cloud credit/partial+full returns/previous payment/Vault isolation,9 official migrations parity; public-data restore549/176922/1019.
 - [ ] Full new project recovery blocked: exact local pg_net/pg_cron/supabase_vault unavailable; cloud recovery/PITR require separate authorization.
 - [x] Regression1248/0/8, automatic app validation, package113 build/types, FP_SAME; final report/runbook and guarded future-activation package. No publish or phase nine.
+
+## Dec 10 — SNB official ISD continuation (isolated only)
+- [x] Implement documented notification/ACK and MT940/MT942 request/response contracts from B2B_ISD_7269.pdf; retain explicit unresolved signing/identity policies and closed live registry.
+- [x] Test affected XML/SWIFT, signing, errors and shared ingest/sync paths; no previous-stage reruns or bank/database connections.
+- [x] Issue updated acceptance report, Codex runbook and inspected VPS package; separate bank data and Codex prerequisites, no publication or phase ten.
+- Final evidence: targeted112/112, Regression1340/0/8, package176 modules/types exit0/smoke5/5, app build OK; matrix7 isolated verified/23 partial/5 blocked. Bank contract/UAT and Codex real VPS/recovery prerequisites remain blocked externally; no database writes or stage ten.

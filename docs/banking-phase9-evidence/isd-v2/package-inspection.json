@@ -1,0 +1,15 @@
+{
+  "archive_entries": 93,
+  "checksum_verification": "all match",
+  "compatible_marker": "all match",
+  "official_migrations": 9,
+  "new_migrations": 0,
+  "no_dumps_or_secrets": true,
+  "regression_passed": 1340,
+  "regression_skipped": 8,
+  "targeted_passed": 112,
+  "package_modules": 176,
+  "package_types_exit": 0,
+  "bundled_lab_passed": 5,
+  "zip_sha256": "503690d46583dac3ff2f7a2cdae8fef507c58d7998ae22d6f8d378981917e39a"
+}

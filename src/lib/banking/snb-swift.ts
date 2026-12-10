@@ -6,14 +6,18 @@ export interface SwiftStatement { account: string; reference: string; sequence: 
 const invalid = (): never => { throw new BankAdapterError("invalid_payload", false); };
 function amount(raw: string) { if (!/^\d{1,12},\d{0,2}$/.test(raw)) return invalid(); const [whole, fraction = ""] = raw.split(","); return `${whole}.${fraction.padEnd(2, "0")}`; }
 const cents = (s: string) => BigInt(s.replace(".", ""));
-function balance(raw: string) { const m = /^([CD])\d{6}([A-Z]{3})(\d{1,12},\d{0,2})$/.exec(raw); if (!m?.[1] || !m[2] || !m[3]) return invalid(); return { currency: m[2], amount: amount(m[3]), sign: m[1] === "C" ? 1n : -1n }; }
+function balance(raw: string) { const m = /^([CD])(\d{6})([A-Z]{3})(\d{1,12},\d{0,2})$/.exec(raw); if (!m?.[1] || !m[2] || !m[3] || !m[4]) return invalid(); date(m[2]); return { currency: m[3], amount: amount(m[4]), sign: m[1] === "C" ? 1n : -1n }; }
 function date(raw: string) { const y = Number(raw.slice(0, 2)); const full = `${y >= 70 ? 1900 + y : 2000 + y}-${raw.slice(2, 4)}-${raw.slice(4, 6)}`; const d = new Date(`${full}T00:00:00Z`); if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== full) return invalid(); return full; }
 
 /** Standard SWIFT parser plus exact raw decimal validation. Library floats/MD5 IDs are NEVER financial or identity authority. */
 export async function parseSnbSwift(raw: string, kind: "MT940" | "MT942", currency: string): Promise<SwiftStatement[]> {
   if (new TextEncoder().encode(raw).length > 262144 || !/^[A-Z]{3}$/.test(currency)) return invalid();
   const fields: { tag: string; value: string }[] = [];
+  let terminated = false;
   for (const line of raw.replace(/\r\n/g, "\n").split("\n")) {
+    // ISD pp62/243–246 use a final standalone '-' SWIFT terminator.
+    if (line.trim() === "-") { if (terminated) return invalid(); terminated = true; continue; }
+    if (terminated && line.trim()) return invalid();
     const m = /^:(\d{2}[A-Z]?):(.*)$/.exec(line);
     if (m?.[1] && m[2] !== undefined) fields.push({ tag: m[1], value: m[2] });
     else if (line.trim()) { const last = fields.at(-1); if (!last || !["61", "86"].includes(last.tag)) return invalid(); last.value += `\n${line}`; }
@@ -29,6 +33,7 @@ export async function parseSnbSwift(raw: string, kind: "MT940" | "MT942", curren
     if ((get("60F") && get("60M")) || (get("62F") && get("62M"))) return invalid();
     const open = openRaw ? balance(openRaw) : null, close = closeRaw ? balance(closeRaw) : null;
     if ((open && open.currency !== currency) || (close && close.currency !== currency)) return invalid();
+    const available = get("64"); if (available && balance(available).currency !== currency) return invalid();
     const entries: SwiftEntry[] = [];
     for (let i = 0; i < group.length; i++) {
       const field = group[i]; if (field?.tag !== "61") continue;
