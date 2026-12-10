@@ -18,21 +18,21 @@
     "kind": "cloud_finance_closed_replay",
     "source_sha256": "61b6fe226d8aa2ec77d4964b5bfb1073522ae12d9eff3096a6268b14d12c3263",
     "replay_path": "supabase/vps-migrations/20261210200552_bank_finance_closed_03.sql",
-    "replay_sha256": "87d020c4628394038d6ba7c7802ae0f2e1c56b71846b6e881ee50fdf05c1c133"
+    "replay_sha256": "3cf0e112a24f67111432dc4597bea2337c67b8ce5dd5e341cb1e25f354166776"
   },
   {
     "version": "20261210153920",
     "kind": "cloud_finance_closed_replay",
     "source_sha256": "5ff1a5fc31ef26ddf10818cf78dcb01be09f17cfa198ef7e0914332217fea57c",
     "replay_path": "supabase/vps-migrations/20261210200554_bank_finance_closed_04.sql",
-    "replay_sha256": "ae28d34ab57d57c5888095efeb038e726c53b050205b89c304ad42df6e2b75d0"
+    "replay_sha256": "ec2491fde30fbe1da299420cc87ce88143a0267a2726f82c8cf04dce4c9c8d9c"
   },
   {
     "version": "20261210154105",
     "kind": "cloud_finance_closed_replay",
     "source_sha256": "1e8f86255adef35891985aec905a45a5bded015b654eb39f850056e5d4137df6",
     "replay_path": "supabase/vps-migrations/20261210200555_bank_finance_closed_05.sql",
-    "replay_sha256": "4de65e469d77cd068f743ee879efdcb25c61356171ef60c33123dfeac68860b3"
+    "replay_sha256": "7020991036d9a5268c22e60b60089de303402315a3b67af6c1c16a26ced63ed4"
   },
   {
     "version": "20261210154152",

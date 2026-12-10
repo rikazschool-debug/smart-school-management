@@ -1,5 +1,5 @@
 BEGIN;
-DO $ BEGIN IF current_database()<>'postgres' OR to_regprocedure('public._bank_fin_gate()') IS NULL OR EXISTS(SELECT 1 FROM private.bank_test_environment WHERE ready) OR EXISTS(SELECT 1 FROM public.bank_connections WHERE environment='production' AND enabled) THEN RAISE EXCEPTION 'Closed bank schema installation required'; END IF; END $;
+DO $$ BEGIN IF current_database()<>'postgres' OR to_regprocedure('public._bank_fin_gate()') IS NULL OR EXISTS(SELECT 1 FROM private.bank_test_environment WHERE ready) OR EXISTS(SELECT 1 FROM public.bank_connections WHERE environment='production' AND enabled) THEN RAISE EXCEPTION 'Closed bank schema installation required'; END IF; END $$;
 ALTER FUNCTION public._sf_balances(uuid[]) RENAME TO _sf_balances_pre_bank89;
 ALTER FUNCTION public.sf_reverse(uuid,uuid,text) RENAME TO _sf_reverse_pre_bank89;
 REVOKE ALL ON FUNCTION public._sf_balances_pre_bank89(uuid[]),public._sf_reverse_pre_bank89(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
