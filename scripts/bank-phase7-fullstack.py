@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import re
 import secrets
 import shutil
 import signal
@@ -43,6 +44,31 @@ def run(args, *, env=None, input_text=None, check=True):
 def sql(text, database='p7_synthetic'):
     return run(['psql', '-XqAt', '-h', str(SOCKET), '-p', PORT, '-U', 'nobody', '-d', database,
                 '-v', 'ON_ERROR_STOP=1'], input_text=text).stdout.strip()
+
+
+def restore_source_callers():
+    """Replay explicit authenticated function ACLs, not every public function."""
+    spec = importlib.util.spec_from_file_location('acl_restore', ROOT / 'scripts/bank-phase7-isolated.py')
+    if spec is None or spec.loader is None:
+        raise RuntimeError('Source ACL parser unavailable')
+    recovery = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recovery)
+    commands = []
+    for file in sorted((ROOT / 'supabase/migrations').glob('*.sql')):
+        for statement in recovery.statements(file.read_text()):
+            statement = recovery.clean(statement)
+            match = re.match(r'(grant\s+(?:execute|all(?:\s+privileges)?)|revoke\s+(?:execute|all(?:\s+privileges)?))\s+on\s+function\s+(.+?)\s+(to|from)\s+([^;]+)', statement, re.I | re.S)
+            if not match or 'authenticated' not in match[4].lower().split(',') and not re.search(r'\bauthenticated\b', match[4], re.I):
+                continue
+            for signature in re.findall(r'((?:public|private)\.\w+\([^)]*\))', match[2]):
+                escaped = signature.replace("'", "''")
+                action = 'GRANT EXECUTE ON FUNCTION ' + signature + ' TO authenticated' if match[1].lower().startswith('grant') else 'REVOKE EXECUTE ON FUNCTION ' + signature + ' FROM authenticated'
+                commands.append(f"DO $$ BEGIN IF to_regprocedure('{escaped}') IS NOT NULL THEN {action}; END IF; END $$;")
+    sql('\n'.join(commands))
+    # Original session RLS helpers are caller-readable; dynamic banking grants
+    # below reproduce the original phase-four grant loop, not new capabilities.
+    sql('''GRANT EXECUTE ON FUNCTION public.is_platform_admin(),public.is_org_owner(uuid),public.is_school_member(uuid),public.can_manage_school(uuid),public.staff_view(uuid) TO authenticated;
+    GRANT EXECUTE ON FUNCTION public.bank_recon_caps(uuid),public.bank_recon_accounts(uuid),public.bank_recon_overview(uuid,jsonb),public.bank_recon_transactions(uuid,jsonb),public.bank_recon_transaction(uuid,uuid),public.bank_recon_imports(uuid,jsonb),public.bank_recon_import_detail(uuid,uuid) TO authenticated;''')
 
 
 def ns(args):
@@ -161,6 +187,7 @@ def main():
         'DB_SUPER_USER': 'nobody', 'DB_REJECT_SUPER_USER_ROLE': 'false', 'DB_ALLOW_MIGRATION_REFRESH': 'false',
         'AUTH_JWT_SECRET': jwt_secret, 'AUTH_JWT_ALGORITHM': 'HS256', 'AUTH_ENCRYPTION_KEY': encryption_key,
         'STORAGE_BACKEND': 'file', 'STORAGE_FILE_BACKEND_PATH': str(BASE / 'objects'),
+        'UPLOAD_FILE_SIZE_LIMIT': '5242880', 'UPLOAD_FILE_SIZE_LIMIT_STANDARD': '5242880',
         'IMAGE_TRANSFORMATION_ENABLED': 'false', 'SERVER_HOST': '127.0.0.1', 'SERVER_PORT': '5000',
         'SERVER_ADMIN_PORT': '5001', 'SERVER_ADMIN_API_KEYS': secrets.token_urlsafe(32), 'LOG_LEVEL': 'info',
     })
@@ -174,11 +201,7 @@ def main():
     run([sys.executable, 'scripts/bank-phase7-isolated.py', str(inventory), '--fullstack', '--existing'], env=restore_env)
     for filename in ('banking-phase7.sql', 'banking-phase7-credit-returns.sql', 'banking-phase7-observability.sql', 'banking-phase7-statement-coverage.sql'):
         sql((ROOT / 'db' / filename).read_text())
-    # Grant only public RPC entry points; internal underscore helpers remain service-only.
-    sql("""DO $$ DECLARE r record; BEGIN FOR r IN SELECT p.oid::regprocedure::text signature
-      FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
-      WHERE n.nspname='public' AND p.prokind='f' AND p.proname NOT LIKE '\\_%' LOOP
-      EXECUTE 'GRANT EXECUTE ON FUNCTION '||r.signature||' TO authenticated'; END LOOP; END $$;""")
+    restore_source_callers()
     sql("SET p7.password='" + password.replace("'", "''") + "';" + """
      UPDATE auth.users SET encrypted_password=extensions.crypt(current_setting('p7.password'),extensions.gen_salt('bf')),
        instance_id='00000000-0000-0000-0000-000000000000',email_confirmed_at=now(),aud='authenticated',role='authenticated',created_at=now(),updated_at=now(),
@@ -188,6 +211,7 @@ def main():
     SELECT id,id,jsonb_build_object('sub',id,'email',email),'email',now(),now(),now() FROM auth.users
     ON CONFLICT(provider,provider_id) DO UPDATE SET identity_data=excluded.identity_data,updated_at=now();
     INSERT INTO storage.buckets(id,name,public) VALUES('p7-claims','p7-claims',false);
+    INSERT INTO storage.buckets(id,name,public) VALUES('bank-claim-proofs','bank-claim-proofs',false);
     CREATE POLICY p7_claim_bucket ON storage.buckets FOR SELECT TO authenticated,anon,service_role USING(id='p7-claims');
     CREATE POLICY p7_claim_objects ON storage.objects FOR ALL TO authenticated
       USING(bucket_id='p7-claims' AND owner_id=current_setting('request.jwt.claim.sub',true) AND split_part(name,'/',1)=current_setting('request.jwt.claim.sub',true))
@@ -227,6 +251,7 @@ def main():
         raise RuntimeError('Financial fixture module missing')
     finance = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(finance)
+    finance.run(f"SELECT bank_account_save('{json.dumps({'id': finance.ACCOUNT, 'org_id': finance.ORG, 'school_id': finance.SCHOOL, 'beneficiary': 'مستفيد اصطناعي', 'visible_to_guardian': True})}'::jsonb);", user=finance.OWNER)
     pending_txn, pending_claim, pending_match, pending_students = finance.fixture(100)
     approved_txn, approved_claim, approved_match, approved_students = finance.fixture(100, student_ids=['75000000-0000-0000-0000-000000000002'])
     approved_result = json.loads(finance.run(finance.approve(approved_match, str(uuid.uuid4()), {
@@ -305,20 +330,11 @@ def main():
         raise AssertionError('Downloaded proof differs from uploaded proof')
     for role_number in (1, 2, 5, 6):
         sign_in(role_number, existing=True)
-    sql("""CREATE OR REPLACE FUNCTION public.p7_jwt_debug() RETURNS json LANGUAGE sql STABLE AS $$
-      SELECT json_build_object('current_user',current_user,'uid',auth.uid(),'sub_setting',current_setting('request.jwt.claim.sub',true),'claims_setting',current_setting('request.jwt.claims',true)); $$;
-      GRANT EXECUTE ON FUNCTION public.p7_jwt_debug() TO authenticated; NOTIFY pgrst,'reload schema';""")
-    time.sleep(1)
-    jwt_debug = curl(['-X', 'POST', GATEWAY + '/rest/v1/rpc/p7_jwt_debug',
-                      '-H', 'Authorization: Bearer ' + sessions['1']['access_token'],
-                      '-H', 'apikey: ' + jwt('anon', jwt_secret), '-H', 'Content-Type: application/json', '--data', '{}'])
     membership_debug = curl([GATEWAY + '/rest/v1/memberships?select=id,role,user_id,org_id,school_id&user_id=eq.' + finance.OWNER,
                              '-H', 'Authorization: Bearer ' + sessions['1']['access_token'],
                              '-H', 'apikey: ' + jwt('anon', jwt_secret)])
-    (BASE / 'membership-debug.json').write_text(json.dumps({'jwt': json.loads(jwt_debug.stdout), 'memberships': json.loads(membership_debug.stdout)}, indent=2))
     if finance.OWNER not in membership_debug.stdout:
-        policies = sql("SELECT coalesce(json_agg(json_build_object('policy',policyname,'roles',roles,'qual',qual)),'[]') FROM pg_policies WHERE schemaname='public' AND tablename='memberships';")
-        raise AssertionError('Synthetic membership API mismatch: ' + jwt_debug.stdout + ' ' + membership_debug.stdout + ' policies=' + policies)
+        raise AssertionError('Synthetic membership API did not return the signed-in owner')
     embedded = curl([GATEWAY + '/rest/v1/memberships?select=id,role,org_id,school_id,department_id,organizations(name),schools(name)&user_id=eq.' + finance.OWNER + '&is_active=eq.true',
                      '-H', 'Authorization: Bearer ' + sessions['1']['access_token'], '-H', 'apikey: ' + jwt('anon', jwt_secret)])
     schools_embedded = curl([GATEWAY + '/rest/v1/schools?select=id,name,org_id,organizations(name)&order=name',
@@ -334,6 +350,7 @@ def main():
           END LOOP;
         END LOOP; RETURN failures; END; $$;""")
     perm_failures = sql(f"SET ROLE authenticated; SET request.jwt.claim.sub='{finance.ACCOUNTANT}'; SELECT p7_perm_probe('{finance.SCHOOL}');")
+    sql('DROP FUNCTION public.p7_perm_probe(uuid);')
     if perm_failures != '[]':
         raise AssertionError('Recursive permission catalog entries: ' + perm_failures[:5000])
     perm_debug = curl(['-X', 'POST', GATEWAY + '/rest/v1/rpc/perm_my_school',
@@ -353,19 +370,28 @@ def main():
     browser_config = BASE / 'browser-input.json'
     browser_config.write_text(json.dumps({'app': f'http://127.0.0.1:{APP_PORT}', 'storageKey': 'sb-127-auth-token',
         'sessions': {key: sessions[key] for key in ('1', '2', '5')}, 'pendingRef': 'R-' + pending_txn,
-        'approvedRef': 'R-' + approved_txn, 'claimNo': 'TEST-' + approved_claim[:8], 'receiptNumber': approved_receipt}))
+        'approvedRef': 'R-' + approved_txn, 'claimNo': 'TEST-' + approved_claim[:8], 'receiptNumber': approved_receipt,
+        'proofPath': str(sample)}))
     browser_config.chmod(0o600)
     run(ns([sys.executable, 'scripts/bank-phase7-browser.py', str(browser_config)]))
     browser_evidence = json.loads((OUT / 'browser-checks.json').read_text())
     if not browser_evidence.get('passed'):
         raise AssertionError('Authenticated browser journeys failed')
+    proof = browser_evidence['guardianProof']
+    forbidden_proof = curl(['-X', 'POST', GATEWAY + '/rest/v1/rpc/bank_claim_attachment_read',
+                            '-H', 'Authorization: Bearer ' + sessions['6']['access_token'],
+                            '-H', 'Content-Type: application/json', '-H', 'apikey: ' + jwt('anon', jwt_secret),
+                            '--data', json.dumps({'_claim': proof['claim_id'], '_attachment': proof['attachment_id']})])
+    if '42501' not in forbidden_proof.stdout or 'storage_path' in forbidden_proof.stdout:
+        raise AssertionError('Another family obtained the real guardian proof path')
     evidence = {'realAuth': True, 'realPostgrest': True, 'realStorage': True, 'realApplication': True,
                 'outboundBlocked': True, 'socketOnlyPostgres': sql('SHOW listen_addresses;') == '',
                  'syntheticUsers': int(sql('SELECT count(*) FROM auth.users;')), 'originalRowsImported': 0, 'uploadStatus': 200, 'ownDownloadStatus': 200,
                 'otherUserDownloadStatus': int(other.stdout.strip()), 'otherOrganizationClaimStatus': int(other_claim.stdout.strip()),
                 'proofSha256': hashlib.sha256(sample.read_bytes()).hexdigest(), 'browserChecks': browser_evidence['count'],
                 'desktopJourneys': True, 'mobileJourneys': True, 'pdfAndExcelInspected': True,
-                'remoteFallback': False, 'servicesStopped': False}
+                'sourceExecuteAclReplayed': True, 'guardianRealProofUploaded': True, 'guardianRealProofSha256': proof['sha256'],
+                'otherFamilyProofRefused': True, 'remoteFallback': False, 'servicesStopped': False}
     (OUT / 'fullstack-checks.json').write_text(json.dumps(evidence, indent=2))
     print(json.dumps(evidence))
 

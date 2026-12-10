@@ -15,7 +15,32 @@ FULL = {8, 35, 36, 38, 44, 45, 46, 52, 65, 66, 67, 68, 69, 70, 71, 72, 73,
 PARTIAL = {37, 39, 64, 74, 75, 83, 84, 85, 87, 88, 104, 138, 139, 153}
 
 
+def browser_acceptance(browser, stack):
+    """Promote only inspected documents, never a whole journey from a screenshot."""
+    if not browser.get('passed') or not stack.get('servicesStopped'):
+        return []
+    if not all(stack.get(key) for key in ('realAuth', 'realPostgrest', 'realStorage', 'realApplication', 'outboundBlocked', 'socketOnlyPostgres', 'sourceExecuteAclReplayed')):
+        return []
+    if stack.get('originalRowsImported') != 0 or stack.get('remoteFallback') is not False:
+        return []
+    passed = {check['rule'] for check in browser.get('checks', []) if check.get('passed')}
+    requirements = {
+        80: {'PDF صالح: receipt'},
+        81: {'طباعة سند القبض تعرض رقمه الفعلي'},
+        82: {'PDF صالح: family-summary'},
+        140: {'Excel يحتوي المرجع الفعلي', 'Excel يحتوي الحالة والمبلغ'},
+        141: {'Excel يحمي المرجع الشبيه بالصيغة', 'Excel لا يحتوي أي صيغة'},
+    }
+    return [{'rows': [number], 'rule': '; '.join(sorted(rules)), 'expected': True, 'actual': True,
+             'passed': True, 'source': 'browser-checks.json; fullstack-checks.json'}
+            for number, rules in requirements.items() if rules <= passed]
+
+
 def implementation(number):
+    if number in (11, 41, 42, 50, 129, 157):
+        return 'db/banking-phase7.sql', 'scripts/bank-phase7-final-e2e.py'
+    if number in (80, 81, 82, 140, 141):
+        return 'src/components/banking/financial-workspace.tsx', 'scripts/bank-phase7-browser.py (authenticated isolated document inspection)'
     if number in (44, 45, 46, 52, 83, 84, 85, 86, 87, 88, 97, 100, 101, 102, 104, 130):
         return 'db/banking-phase7-credit-returns.sql', 'scripts/bank-phase7-credit-return-e2e.py'
     if number in (134, 138, 139):
@@ -52,13 +77,26 @@ def main():
     proved = {row for check in checks for row in check['rows']}
     if not FULL | PARTIAL <= proved:
         raise RuntimeError('Explicit acceptance mapping lacks a supporting check')
+    browser_path = EVIDENCE / 'browser-checks.json'
+    stack_path = EVIDENCE / 'fullstack-checks.json'
+    browser_checks = browser_acceptance(json.loads(browser_path.read_text()), json.loads(stack_path.read_text())) if browser_path.exists() and stack_path.exists() else []
+    checks += browser_checks
+    final_path = EVIDENCE / 'final-checks.json'
+    final_checks = json.loads(final_path.read_text()) if final_path.exists() else []
+    if not final_checks or any(not check.get('passed') for check in final_checks):
+        final_checks = []
+    checks += final_checks
+    final_full = {11, 41, 42, 50, 129, 157} & {number for check in final_checks for number in check['rows']}
+    full = FULL | final_full | {number for check in browser_checks for number in check['rows']}
     rows = []
     for previous in baseline['rows']:
         number = previous['number']
         supporting = [check for check in checks if number in check['rows']]
-        status = 'VERIFIED' if number in FULL else 'PARTIAL' if number in PARTIAL else previous['status']
+        status = 'VERIFIED' if number in full else 'PARTIAL' if number in PARTIAL else previous['status']
         file, test = implementation(number)
-        evidence_file = ('credit-return-checks.json' if number in (44, 45, 46, 52, 83, 84, 85, 86, 87, 88, 97, 100, 101, 102, 104, 130)
+        evidence_file = ('final-checks.json' if number in final_full
+                         else 'browser-checks.json; fullstack-checks.json' if number in (80, 81, 82, 140, 141) and number in full
+                         else 'credit-return-checks.json' if number in (44, 45, 46, 52, 83, 84, 85, 86, 87, 88, 97, 100, 101, 102, 104, 130)
                          else 'settlement-checks.json' if number in (107, 113, 114, 115, 116, 117, 118, 124)
                          else 'audit-checks.json' if number in (134, 138, 139)
                          else 'completion-checks.json')

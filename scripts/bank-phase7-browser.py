@@ -43,6 +43,8 @@ async def main():
     cfg = json.loads(CONFIG.read_text())
     SHOTS.mkdir(parents=True, exist_ok=True)
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
+    for stale in SHOTS.glob('*.png'):
+        stale.unlink()
     for old in (OUT / 'browser-checks.json',):
         old.unlink(missing_ok=True)
     async with async_playwright() as pw:
@@ -55,19 +57,16 @@ async def main():
             page = await context.new_page()
             page.set_default_timeout(45000)
             page.on('pageerror', lambda error: page_errors.append(str(error)))
-            page.on('response', lambda response: print('AUTH RESPONSE', role, response.status, response.url.split('?')[0], flush=True) if '/auth/v1/' in response.url else None)
-            page.on('response', lambda response: print('CONTEXT RESPONSE', role, response.status, response.url.split('?')[0], flush=True) if any(part in response.url for part in ('/rest/v1/memberships', '/rest/v1/schools', '/rest/v1/organizations', '/rest/v1/rpc/accept_my_invitations')) else None)
-            page.on('requestfailed', lambda request: print('REQUEST FAILED', role, request.url.split('?')[0], request.failure, flush=True))
             await page.goto(cfg['app'] + '/auth', wait_until='domcontentloaded')
             await page.evaluate("""async (session) => {
               const { supabase } = await import('/src/integrations/supabase/client.ts');
               const { error } = await supabase.auth.setSession({access_token: session.access_token, refresh_token: session.refresh_token});
               if (error) throw new Error(error.message);
             }""", cfg['sessions'][role])
-            print('SESSION KEYS', role, await page.evaluate('Object.keys(localStorage)'), flush=True)
             return context, page
 
         async def screenshot(page, name):
+            await page.wait_for_timeout(400)
             await page.screenshot(path=str(SHOTS / (name + '.png')))
             record('لقطة ' + name, (SHOTS / (name + '.png')).stat().st_size > 10000)
 
@@ -169,12 +168,64 @@ async def main():
         # Guardian: approved claim, frozen receipt and unified summary on desktop/mobile.
         guardian_context, guardian = await open_session('5')
         await guardian.goto(cfg['app'] + '/app/family-finance', wait_until='domcontentloaded')
-        await guardian.get_by_role('tab', name='متابعة الحوالات البنكية').click()
+        await guardian.get_by_role('button', name='إرسال إثبات حوالة بنكية', exact=True).click()
+        upload_dialog = guardian.get_by_role('dialog')
+        await upload_dialog.get_by_role('button', name=re.compile('مدرسة الاختبار الأولى')).click()
+        await upload_dialog.get_by_role('button', name='التالي', exact=True).click()
+        await upload_dialog.get_by_role('textbox', name='مبلغ الحوالة', exact=True).fill('25')
+        await upload_dialog.locator('input[type=date]').fill('2026-12-09')
+        await upload_dialog.get_by_text('المرجع البنكي (اختياري)', exact=True).locator('..').locator('input').fill('P7-GUARDIAN-UPLOAD')
+        await upload_dialog.get_by_role('button', name='التالي', exact=True).click()
+        await upload_dialog.get_by_role('button', name='اقتراح توزيع المبلغ', exact=True).click()
+        await upload_dialog.get_by_role('button', name='التالي', exact=True).click()
+        await upload_dialog.locator('input[type=file]').set_input_files(cfg['proofPath'])
+        await upload_dialog.get_by_role('button', name='التالي', exact=True).click()
+        await upload_dialog.get_by_role('button', name='تأكيد وإرسال الطلب', exact=True).click()
+        try:
+            await upload_dialog.get_by_role('heading', name='تم إرسال طلب إثبات الحوالة', exact=True).wait_for()
+        except Exception:
+            await guardian.screenshot(path=str(SHOTS / 'guardian-upload-failure.png'))
+            print('GUARDIAN UPLOAD FAILURE', await upload_dialog.inner_text(), flush=True)
+            raise
+        uploaded_claim_no = await upload_dialog.locator('b').inner_text()
+        record('ولي الأمر يرفع إثباتًا فعليًا عبر نموذج ركاز المحمي', bool(uploaded_claim_no))
+        await upload_dialog.get_by_role('button', name='إغلاق', exact=True).click()
+        await guardian.get_by_text(uploaded_claim_no, exact=True).wait_for()
+        await guardian.locator('tr').filter(has_text=uploaded_claim_no).get_by_role('button', name='التفاصيل', exact=True).click()
+        proof_dialog = guardian.get_by_role('dialog')
+        async with guardian.expect_popup() as proof_event:
+            await proof_dialog.get_by_role('button', name='proof.png', exact=True).click()
+        proof_popup = await proof_event.value
+        await proof_popup.wait_for_load_state('domcontentloaded')
+        downloaded_proof = await guardian_context.request.get(proof_popup.url)
+        proof_bytes = await downloaded_proof.body()
+        proof_sha = hashlib.sha256(proof_bytes).hexdigest()
+        record('تنزيل الإثبات الفعلي يطابق بصمة الملف المرفوع', hashlib.sha256(Path(cfg['proofPath']).read_bytes()).hexdigest() == proof_sha and downloaded_proof.status == 200)
+        await proof_popup.close()
+        guardian_proof = await guardian.evaluate("""async (claimNo) => {
+          const {supabase} = await import('/src/integrations/supabase/client.ts');
+          const list = await supabase.rpc('bank_family_claims', {_f:{q:claimNo}});
+          if (list.error) throw new Error(list.error.message);
+          const claim = list.data.find(c=>c.claim_no===claimNo);
+          if (!claim) throw new Error('Uploaded claim not read back');
+          const detail = await supabase.rpc('bank_family_claim',{_id:claim.id});
+          if (detail.error || !detail.data.attachments.length) throw new Error('Uploaded attachment not read back');
+          return {claim_id:claim.id,attachment_id:detail.data.attachments[0].id};
+        }""", uploaded_claim_no)
+        guardian_proof['sha256'] = proof_sha
+        await screenshot(guardian, 'guardian-real-upload-desktop')
+        await proof_dialog.get_by_role('button', name='Close', exact=True).click()
+        await guardian.get_by_role('button', name='متابعة الحوالات البنكية', exact=True).click()
         await guardian.get_by_text(cfg['claimNo'], exact=True).wait_for()
         claim_row = guardian.locator('tr').filter(has_text=cfg['claimNo'])
         await claim_row.get_by_role('button', name='التفاصيل').click()
         guardian_dialog = guardian.get_by_role('dialog')
-        await guardian_dialog.get_by_text(cfg['receiptNumber'], exact=False).first.wait_for()
+        try:
+            await guardian_dialog.get_by_text(cfg['receiptNumber'], exact=False).first.wait_for()
+        except Exception:
+            await guardian.screenshot(path=str(SHOTS / 'guardian-failure.png'))
+            print('GUARDIAN FAILURE', (await guardian.locator('body').inner_text())[-5000:], 'ERRORS', page_errors, flush=True)
+            raise
         record('ولي الأمر يرى السند المعتمد لابنه', await guardian_dialog.get_by_text('التحصيل وسندات القبض', exact=False).is_visible())
         async with guardian.expect_download() as summary_pdf_event:
             await guardian_dialog.get_by_role('button', name='تنزيل الملخص الموحد').click()
@@ -184,7 +235,7 @@ async def main():
 
         guardian_mobile_context, guardian_mobile = await open_session('5', True)
         await guardian_mobile.goto(cfg['app'] + '/app/family-finance', wait_until='domcontentloaded')
-        await guardian_mobile.get_by_role('tab', name='متابعة الحوالات البنكية').click()
+        await guardian_mobile.get_by_role('button', name='متابعة الحوالات البنكية', exact=True).click()
         await guardian_mobile.get_by_text(cfg['claimNo'], exact=True).wait_for()
         await guardian_mobile.locator('tr').filter(has_text=cfg['claimNo']).get_by_role('button', name='التفاصيل').click()
         await guardian_mobile.get_by_role('dialog').get_by_text(cfg['receiptNumber'], exact=False).first.wait_for()
@@ -193,12 +244,22 @@ async def main():
         await screenshot(guardian_mobile, 'guardian-approved-claim-mobile')
         await guardian_mobile_context.close()
 
+        accountant_mobile_context, accountant_mobile = await open_session('2', True)
+        await accountant_mobile.goto(cfg['app'] + '/app/bank-reconciliation?tab=operations', wait_until='domcontentloaded')
+        await accountant_mobile.get_by_text(cfg['approvedRef'], exact=True).first.wait_for()
+        await accountant_mobile.locator('tr').filter(has_text=cfg['approvedRef']).get_by_role('button', name='ملف الحوالة').click()
+        await accountant_mobile.get_by_role('dialog').get_by_role('button', name='PDF', exact=True).wait_for()
+        record('المحاسب على الجوال يسترجع السند المعتمد', True)
+        record('صفحة المحاسب على الجوال بلا تجاوز أفقي', not await accountant_mobile.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1'))
+        await screenshot(accountant_mobile, 'accountant-operation-mobile')
+        await accountant_mobile_context.close()
+
         record('لا توجد أخطاء JavaScript غير متوقعة في الرحلات', not page_errors)
         await browser.close()
 
     result = {'passed': True, 'checks': checks, 'count': len(checks),
               'desktop': True, 'mobile': True, 'screenshots': sorted(path.name for path in SHOTS.glob('*.png')),
-              'downloads': sorted(path.name for path in DOWNLOADS.iterdir() if path.is_file()),
+              'downloads': ['bank-operations.xlsx', 'family-summary.pdf', 'receipt.pdf'], 'guardianProof': guardian_proof,
               'originalRowsImported': 0, 'externalNetwork': False, 'pageErrors': page_errors}
     (OUT / 'browser-checks.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
 

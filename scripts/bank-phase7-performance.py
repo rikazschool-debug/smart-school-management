@@ -61,9 +61,10 @@ def main():
                 ANALYZE bank_transactions; ANALYZE bank_transfer_claims;"""
                 r.execute(seed,database)
                 if mode=='new':
-                    sql=(ROOT/'db/banking-phase7-performance-availability.sql').read_text()
-                    sql=sql.replace("current_database()<>'p7_synthetic'",f"current_database()<>'{database}'")
-                    r.execute(sql,database)
+                    for artifact in ('banking-phase7-performance-availability.sql', 'banking-phase7-performance-bound.sql'):
+                        sql=(ROOT/'db'/artifact).read_text()
+                        sql=sql.replace("current_database()<>'p7_synthetic'",f"current_database()<>'{database}'")
+                        r.execute(sql,database)
                 plan=r.execute("EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) SELECT c.* FROM bank_transfer_claims c WHERE account_id='"+ACCOUNT+"' AND school_id='"+SCHOOL+"' AND public._bank_norm_ref(claimed_ref)='PERF0';",database).stdout
                 (OUT/f'performance-plan-{mode}-{size}.json').write_text(plan)
                 first=engine(database);before=output(database);replay=engine(database);after=output(database)

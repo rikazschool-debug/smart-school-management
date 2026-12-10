@@ -82,7 +82,8 @@ DECLARE n int; rows jsonb; lim int:=least(greatest(coalesce((_f->>'limit')::int,
 BEGIN
  PERFORM _bank_fin_guard(_school,'financial_view');
  SELECT count(*) INTO n FROM bank_transaction_matches m JOIN bank_transactions t ON t.id=m.transaction_id WHERE t.school_id=_school AND t.status='confirmed'
- AND m.status IN('confirmed','pending_approval','approved') AND m.financial_decision NOT IN('approved','rejected') AND m.classification IS DISTINCT FROM 'conflict';
+ AND m.status IN('confirmed','pending_approval','approved') AND m.financial_decision NOT IN('approved','rejected') AND m.classification IS DISTINCT FROM 'conflict'
+ AND (nullif(_f->>'q','') IS NULL OR t.bank_ref ILIKE '%'||(_f->>'q')||'%');
  SELECT coalesce(jsonb_agg(x),'[]') INTO rows FROM (SELECT m.id,m.kind,m.matched_amount,m.financial_decision,m.claim_id,m.collection_id,t.amount,t.bank_ref,t.value_date,
   (SELECT claim_no FROM bank_transfer_claims WHERE id=m.claim_id) claim_no FROM bank_transaction_matches m JOIN bank_transactions t ON t.id=m.transaction_id
   WHERE t.school_id=_school AND t.status='confirmed' AND m.status IN('confirmed','pending_approval','approved') AND m.financial_decision NOT IN('approved','rejected')

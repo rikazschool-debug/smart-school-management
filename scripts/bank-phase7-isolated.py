@@ -115,6 +115,10 @@ INSERT INTO vault.decrypted_secrets VALUES
     for file in sorted((ROOT / 'supabase/migrations').glob('*.sql')):
         for stmt in statements(file.read_text()):
             sources.append((str(file.relative_to(ROOT)), clean(stmt)))
+    for _, stmt in sources:
+        sequence = re.match(r'create\s+sequence\s+(?:if\s+not\s+exists\s+)?public\.(\w+)', stmt, re.I)
+        if sequence and sequence[1].startswith(('bank_', 'sf_')):
+            execute(stmt)
     financial = lambda name: name.startswith(('sf_', 'bank_')) or name in ('banks', 'notifications', 'live_signals', 'au_events', 'api_deliveries')
     tables = {}
     functions = {}
