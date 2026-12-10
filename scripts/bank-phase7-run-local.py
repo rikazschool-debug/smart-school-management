@@ -122,7 +122,7 @@ def main():
             subprocess.run(['pg_dump', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-Fc', 'p7_synthetic'], check=True, stdout=stream)
         r.execute('CREATE DATABASE p7_recovered;', 'postgres')
         command(['pg_restore', '-h', r.SOCKET, '-p', r.PORT, '-U', 'nobody', '-d', 'p7_recovered', '--exit-on-error', str(dump)])
-        for file in ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py', 'bank-phase7-credit-return-e2e.py', 'bank-phase7-settlement-e2e.py', 'bank-phase7-audit-e2e.py', 'bank-phase7-final-e2e.py', 'bank-phase7-compound-e2e.py'):
+        for file in ('bank-phase7-finance-e2e.py', 'bank-phase7-scenarios.py', 'bank-phase7-completion-e2e.py', 'bank-phase7-credit-return-e2e.py', 'bank-phase7-settlement-e2e.py', 'bank-phase7-audit-e2e.py', 'bank-phase7-final-e2e.py', 'bank-phase7-compound-e2e.py', 'bank-phase7-access-e2e.py'):
             command([sys.executable, 'scripts/' + file], OUT / ('completion-' + file + '.log'))
         print('Reference, affected financial regressions and completion scenarios passed.')
         if args.performance is not None:
