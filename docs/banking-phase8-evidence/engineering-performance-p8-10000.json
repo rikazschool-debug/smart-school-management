@@ -1,0 +1,31 @@
+[
+  {
+    "size": 10000,
+    "runs": [
+      {
+        "mode": "new",
+        "size": 10000,
+        "first": {
+          "seconds": 51.92250678500022,
+          "batches": 100,
+          "new": 20000,
+          "processed": 10000
+        },
+        "replay": {
+          "seconds": 48.90990739700101,
+          "batches": 100,
+          "new": 0,
+          "processed": 10000
+        },
+        "output": {
+          "count": 20000,
+          "sha256": "a286c4d4c2ead5438cf8e638c1e20a641f85debc68ef35fba5108b5d6a5721dd",
+          "conflicts": 20000
+        },
+        "stableReplay": true
+      }
+    ],
+    "equalOutput": null,
+    "newOnly": true
+  }
+]

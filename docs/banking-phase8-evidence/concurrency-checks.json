@@ -1,0 +1,32 @@
+{
+  "workers": 2,
+  "seconds": 5.871007064000878,
+  "runs": [
+    {
+      "seconds": 5.229119036999691,
+      "batches": 10,
+      "new": 2000,
+      "processed": 1000
+    },
+    {
+      "seconds": 5.796360911999727,
+      "batches": 10,
+      "new": 0,
+      "processed": 1000
+    }
+  ],
+  "errors": [],
+  "output": {
+    "count": 2000,
+    "sha256": "dac1c3c5e94c121594416ec91bd297e65638db8854690745ba27aeb6d0677b5c",
+    "conflicts": 2000
+  },
+  "expected": {
+    "count": 2000,
+    "sha256": "dac1c3c5e94c121594416ec91bd297e65638db8854690745ba27aeb6d0677b5c",
+    "conflicts": 2000
+  },
+  "equalToSequential": true,
+  "duplicatePairs": 0,
+  "passed": true
+}
