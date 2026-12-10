@@ -1,5 +1,6 @@
 import { readFileSync, lstatSync } from 'node:fs';
 import { isConnectionTestBackend } from '../../src/lib/connection-test-policy.ts';
+import { databaseRpc, validateDatabaseTarget } from './database.mjs';
 const allowed = new Set(['_bank_notify_lookup','_bank_notify_reject','_bank_notify_ingest','_bank_sync_tick','_bank_sync_claim','_bank_sync_runtime','_bank_sync_commit','_bank_sync_fail']);
 /** @param {string} path */
 export function readCredential(path) {
@@ -7,7 +8,7 @@ export function readCredential(path) {
  if (!s.isFile() || (s.mode & 0o077) !== 0) throw new Error('credential_permissions_refused');
  return readFileSync(path,'utf8').trim();
 }
-/** @returns {{url:string,key:string,environment:'test',enabled:boolean,isolated:boolean}} */
+/** @returns {{url:string,key:string,database:string,environment:'test',enabled:boolean,isolated:boolean}} */
 export function configuration(env = process.env) {
  if (env.BANK_ENVIRONMENT !== 'test') throw new Error('production_disabled');
  const url = new URL(env.SUPABASE_URL ?? '');
@@ -16,10 +17,12 @@ export function configuration(env = process.env) {
  if (url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error('backend_refused');
  const dir = env.CREDENTIALS_DIRECTORY;
  if (!dir) throw new Error('credentials_required');
- return { url: url.origin, key: readCredential(`${dir}/supabase-key`), environment: 'test', enabled: env.BANK_ENABLED === '1', isolated };
+ const database=isolated?'':validateDatabaseTarget(readCredential(`${dir}/bank-database`));
+ return { url: url.origin, key: isolated?readCredential(`${dir}/supabase-key`):'', database, environment: 'test', enabled: env.BANK_ENABLED === '1', isolated };
 }
 /** @param {ReturnType<typeof configuration>} config @returns {import('../../src/lib/banking/sync.server').SyncRpc} */
 export function rpcClient(config) {
+ if(!config.isolated)return databaseRpc(config.database);
  return async (name,args) => {
   if (!allowed.has(name)) throw new Error('rpc_refused');
   const headers = new Headers({ apikey: config.key, 'Content-Type':'application/json' });

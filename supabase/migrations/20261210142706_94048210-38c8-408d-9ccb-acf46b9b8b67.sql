@@ -1,0 +1,1 @@
+grant rikaz_bank_worker to postgres;

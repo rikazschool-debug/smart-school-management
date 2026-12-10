@@ -1,0 +1,43 @@
+{
+  "scope": "current _bank_sync_commit/_bank_txn_ingest; synthetic account; each run rolled back; not a repeat of the 8.1 matching workload",
+  "runs": [
+    {
+      "new": 1000,
+      "pass": 1,
+      "size": 1000,
+      "pages": 2,
+      "seconds": 4.255044,
+      "duplicate": 0,
+      "page_size": 500
+    },
+    {
+      "new": 0,
+      "pass": 2,
+      "size": 1000,
+      "pages": 2,
+      "seconds": 0.294299,
+      "duplicate": 1000,
+      "page_size": 500
+    },
+    {
+      "new": 5000,
+      "pass": 1,
+      "size": 5000,
+      "pages": 10,
+      "seconds": 25.491103,
+      "duplicate": 0,
+      "page_size": 500
+    },
+    {
+      "new": 0,
+      "pass": 2,
+      "size": 5000,
+      "pages": 10,
+      "seconds": 1.668849,
+      "duplicate": 5000,
+      "page_size": 500
+    }
+  ],
+  "concurrency": 1,
+  "rollback": true
+}

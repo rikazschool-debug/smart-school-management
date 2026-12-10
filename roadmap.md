@@ -455,3 +455,9 @@
 - [x] Test bounded long-outage catch-up (400 days), actual bundled package lifecycle/HTTPS+mTLS/rollback (36/36), TLS negatives (5/5), affected units (32/32), independent package build/types; raw financial SHA-256 unchanged from before and 8.7.
 - [x] Deliver independent Codex runbook and 8.8 preparation report; no shared-database writes, no publish or real bank/Wafeq connection. Stopped before 8.9.
 - [ ] Production evidence A091/A092/A093/A095 blocked: cloud recovery, PITR, real VPS authorization and bank UAT. A090 current-cloud recovery and A094 actual bank documents remain partial; package preparation does not close these blockers.
+
+## Dec 10 — banking 8.9 final acceptance (test only)
+- [x] Fresh read-only pg_dump/archive decode; applied catch-up and restricted worker-role migrations on approved test backend.
+- [x] Replace broad VPS service-key path with limited TLS PostgreSQL role (8 functions/no table grants); SQL refusals, 20/20 sync, 3/3 parallel role execution, 7/7 identity refusals. Real login provisioning remains blocked.
+- [x] Full regression; independent package build/types; automatic app validation; 1k/5k/10k actual committed pages and zero replay new rows; raw financial SHA-256 before/after/cleanup identical.
+- [x] Issued A001–A100 evidence (79 passed/17 partial/4 blocked), final readiness report and updated runbook; no production/cloud/PITR/bank activation; stopped before phase nine.

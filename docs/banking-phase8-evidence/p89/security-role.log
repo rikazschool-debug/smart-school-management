@@ -1,0 +1,12 @@
+BEGIN
+DO
+SET
+DO
+RESET
+       result       
+--------------------
+ ROLE_SECURITY_PASS
+(1 row)
+
+ROLLBACK
+

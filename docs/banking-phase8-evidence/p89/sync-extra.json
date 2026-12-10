@@ -1,0 +1,22 @@
+{
+  "passed": 3,
+  "failed": 0,
+  "milliseconds": 893.9283329999998,
+  "results": [
+    {
+      "id": "A080",
+      "name": "two independent accounts execute concurrently through the restricted role",
+      "pass": true
+    },
+    {
+      "id": "A081",
+      "name": "completed parallel jobs cannot be claimed again",
+      "pass": true
+    },
+    {
+      "id": "A057-live",
+      "name": "real runtime and atomic commits work under the restricted role",
+      "pass": true
+    }
+  ]
+}

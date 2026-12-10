@@ -1,0 +1,1307 @@
+{
+  "counts": {
+    "جزئي": 17,
+    "ناجح": 79,
+    "محجوب": 4
+  },
+  "rows": [
+    {
+      "id": "A001",
+      "requirement": "إضافة اتصال MOCK جديد باستخدام الواجهة الحالية.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": "الرحلة السابقة تغطي الإعداد والحقول؛ لا يوجد دليل محفوظ مستقل على إنشاء MOCK كامل من الواجهة لكل هذا البند."
+    },
+    {
+      "id": "A002",
+      "requirement": "تعديل الاتصال مع حفظ البيانات التاريخية.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A003",
+      "requirement": "تسجيل محول جديد دون تعديل محرك المالية.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "src/lib/banking/adapters.ts",
+        "src/test/bank-connections.test.ts"
+      ],
+      "note": "عقد المحولات العام واختبارات MOCK/PendingSpec؛ لا محول بنك حقيقي."
+    },
+    {
+      "id": "A004",
+      "requirement": "رفض نوع اتصال لا يدعمه المحول.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": "اختبارات نوع/تذاكر/عزل محفوظة، لكن لا دليل مستقل يغطي جميع صيغ هذا البند بالكامل؛ لا ترقية بناءً على الكود فقط."
+    },
+    {
+      "id": "A005",
+      "requirement": "إظهار الحقول المشروطة حسب طريقة المصادقة.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": "الرحلة السابقة تغطي الإعداد والحقول؛ لا يوجد دليل محفوظ مستقل على إنشاء MOCK كامل من الواجهة لكل هذا البند."
+    },
+    {
+      "id": "A006",
+      "requirement": "رفض ربط حساب من بنك آخر.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A007",
+      "requirement": "رفض ربط حساب من مؤسسة أخرى.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A008",
+      "requirement": "إنشاء أو ربط مرجع سر فعلي اصطناعي.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A009",
+      "requirement": "رفض مرجع سر غير موجود.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": "اختبارات نوع/تذاكر/عزل محفوظة، لكن لا دليل مستقل يغطي جميع صيغ هذا البند بالكامل؛ لا ترقية بناءً على الكود فقط."
+    },
+    {
+      "id": "A010",
+      "requirement": "رفض مرجع سر تابع لبيئة أو مؤسسة أخرى.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": "اختبارات نوع/تذاكر/عزل محفوظة، لكن لا دليل مستقل يغطي جميع صيغ هذا البند بالكامل؛ لا ترقية بناءً على الكود فقط."
+    },
+    {
+      "id": "A011",
+      "requirement": "تدوير مرجع السر دون إظهار قيمته.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A012",
+      "requirement": "فحص تطابق مفتاح وشهادة اصطناعية.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#CERT",
+        "src/test/bank-inbound.test.ts",
+        "scripts/bank-connections-e2e.ts"
+      ],
+      "note": "شهادة ومفتاح اصطناعيان؛ لا شهادة بنك حقيقية."
+    },
+    {
+      "id": "A013",
+      "requirement": "رفض شهادة منتهية أو مفتاح غير مطابق.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#CERT",
+        "src/test/bank-inbound.test.ts",
+        "scripts/bank-connections-e2e.ts"
+      ],
+      "note": "شهادة ومفتاح اصطناعيان؛ لا شهادة بنك حقيقية."
+    },
+    {
+      "id": "A014",
+      "requirement": "رفض انتقال حالة غير مشروع إلى مختبر أو مفعّل.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A015",
+      "requirement": "منع تفعيل الإنتاج أو استخدام MOCK مع حساب إنتاجي.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-5-CONNECTION-INFRASTRUCTURE.md",
+        "scripts/bank-connections-e2e.ts",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A016",
+      "requirement": "توفير مسار استقبال اختبار فعلي مرتبط باتصال محدد.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A016",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A017",
+      "requirement": "قبول إشعار MOCK مصادق عليه.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A017",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A018",
+      "requirement": "رفض توقيع غير صحيح.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A018",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A019",
+      "requirement": "رفض إشعار بلا مصادقة مطلوبة.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A019",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A020",
+      "requirement": "رفض اتصال غير معروف أو غير مصرح به.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A020",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A021",
+      "requirement": "رفض حساب تابع لمؤسسة أخرى.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A021",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A022",
+      "requirement": "رفض جسم طلب غير صالح أو يتجاوز الحد.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A022",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A023",
+      "requirement": "منع مخاطر XML الخارجية إذا كان XML مدعومًا.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A023",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A024",
+      "requirement": "التعامل مع إعادة التسليم الصحيحة دون حركة مكررة.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A024",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A025",
+      "requirement": "منع التكرار عند الاستقبال المتزامن.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A025",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A026",
+      "requirement": "ربط إشعار وكشف مؤكدين بالحركة نفسها.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A026",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A027",
+      "requirement": "عزل تطابق غير مؤكد بالمبلغ أو التاريخ.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A027",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A028",
+      "requirement": "التعامل مع إشعار متأخر وفق عقد المحول.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A028",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A029",
+      "requirement": "تسجيل الحركة العكسية دون تحصيل أو ارتجاع آلي.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A029",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A030",
+      "requirement": "عدم تأكيد النجاح قبل الحفظ الموثوق.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p86-acceptance.json#A030",
+        "src/test/bank-vps.test.ts"
+      ],
+      "note": "الاختبار السابق الحقيقي لمسار HTTP محفوظ؛ حد stream أعيد في Full Regression، لا إعادة حزمة غير متأثرة."
+    },
+    {
+      "id": "A031",
+      "requirement": "نجاح اختبار اتصال MOCK فعلي عبر الخدمة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A031"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A032",
+      "requirement": "رفض اختبار محول غير منفذ دون نجاح وهمي.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A032"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A033",
+      "requirement": "جلب يدوي للقراءة فقط.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A033"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A034",
+      "requirement": "تشغيل جدولة اختبارية فعلية.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A034"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A035",
+      "requirement": "منع تداخل عمليتي مزامنة على الحساب نفسه.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A035"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A036",
+      "requirement": "منع تكرار الحركة من السحب والإشعار والكشف.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A036"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A037",
+      "requirement": "استمرار المؤشر بعد حفظ دفعة ناجحة فقط.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A037"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A038",
+      "requirement": "استئناف عملية منقطعة دون فقد.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A038"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A039",
+      "requirement": "إعادة محاولة خطأ مؤقت ضمن حدود معتمدة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A039"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A040",
+      "requirement": "إيقاف إعادة المحاولة لخطأ دائم.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A040"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A041",
+      "requirement": "تسجيل نتائج المزامنة وأعداد الحركات والأخطاء.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A041"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A042",
+      "requirement": "إنشاء تنبيه محلي عند فشل المزامنة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A042"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A043",
+      "requirement": "إنشاء تنبيه محلي لقرب انتهاء الشهادة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A043"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A044",
+      "requirement": "منع عمل جديد بعد الإيقاف الفردي أو المركزي مع معالجة الأعمال الجارية.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A044"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A045",
+      "requirement": "استئناف مصرح ومدقق دون تجاوز أعلام الإيقاف.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار المعتمدة 8.9",
+      "version": "8.9 بعد ترحيل الاستدراك",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json#A045"
+      ],
+      "note": "فحص A031–A045 الحالي 20/20؛ هوية العامل المحدودة اختبرت إضافيًا."
+    },
+    {
+      "id": "A046",
+      "requirement": "رفض الزائر غير المسجل قراءة البيانات البنكية.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A047",
+      "requirement": "رفض كتابة مباشرة غير مصرح بها للجداول البنكية.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A048",
+      "requirement": "رفض تنفيذ RPC داخلي من هوية غير مصرح بها.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A049",
+      "requirement": "عزل قراءة بيانات البنوك بين المؤسسات.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A050",
+      "requirement": "عزل تعديل إعدادات الاتصال بين المؤسسات.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A051",
+      "requirement": "عزل صلاحيات مدير المدرسة والمحاسب.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A052",
+      "requirement": "منع الوصول غير المصرح لملفات الإثبات والكشوف.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A053",
+      "requirement": "عدم ظهور قيم الأسرار في ردود API.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A054",
+      "requirement": "عدم ظهور القيم في مخازن حالة المتصفح الدائمة.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": "عدم إرجاع القيم ودليل مسح الحقول محفوظ؛ لا فحص حديث شامل لجميع مخازن المتصفح لقيم الأسرار."
+    },
+    {
+      "id": "A055",
+      "requirement": "عدم ظهور القيم في السجلات ورسائل الخطأ.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A056",
+      "requirement": "منع وجهة اتصال غير مصرح بها أو SSRF.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/identity.json",
+        "src/test/bank-vps-identity.test.ts"
+      ],
+      "note": "وجهة VPS/قاعدة الاختبار وTLS ممنوعة خارج القائمة؛ بنك فعلي غير مفعّل."
+    },
+    {
+      "id": "A057",
+      "requirement": "عزل هوية الخدمة وقصر صلاحياتها على الوظائف اللازمة.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/security-role.log",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/identity.json"
+      ],
+      "note": "الدور له ثماني وظائف فقط وبلا جداول أو BYPASSRLS، ورفض مفتاح الإدارة؛ لا LOGIN مستقل أو VPS فعلي. service_role العام ما زال لازمًا لوظائف التطبيق ولا ندعي تقليصه عالميًا."
+    },
+    {
+      "id": "A058",
+      "requirement": "منع تعديل أو حذف سجل التدقيق دون صلاحية معتمدة وفق قواعده.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A059",
+      "requirement": "تدقيق تغييرات الإعداد والمراجع دون تسجيل القيم السرية.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A060",
+      "requirement": "رفض استخدام بيانات اعتماد اختبار في إنتاج أو العكس.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p83/access-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-3-SECURITY-AUDIT.md",
+        "docs/banking-phase8-evidence/p86-acceptance.json#SEC",
+        "docs/banking-phase8-evidence/p89/security-role.log"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A061",
+      "requirement": "استمرار إضافة بنك وحساب بالطريقة الحالية.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A062",
+      "requirement": "استمرار الاستيراد اليدوي XLSX/CSV.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A063",
+      "requirement": "استمرار ربط المصدر الجديد بالحركة المكررة.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A064",
+      "requirement": "عدم المطابقة بالمبلغ وحده.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A065",
+      "requirement": "استمرار إثبات الحوالة من ولي الأمر.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A066",
+      "requirement": "استمرار المراجعة وطلب الاستكمال.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A067",
+      "requirement": "استمرار منع تعارض المطابقة.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A068",
+      "requirement": "تأكيد المطابقة دون تحصيل مباشر.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md",
+        "scripts/bank-access-e2e.ts",
+        "scripts/bank-phase4-e2e.ts",
+        "scripts/bank-phase5-e2e.ts",
+        "scripts/bank-phase6-engine-e2e.ts"
+      ],
+      "note": "دليل الاختبار المعتمد السابق محفوظ؛ Full Regression الحالي لا يعيد تلقائيًا scripts DB."
+    },
+    {
+      "id": "A069",
+      "requirement": "اعتماد المحاسب عبر sf_collect فقط.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md"
+      ],
+      "note": "متثبت في نسخة مالية محلية وبالرحلات السابقة؛ SQL المالية المتقدمة لم تُفعّل على المصدر المشترك. لا إثبات مالي إنتاجي أو بنكي فعلي."
+    },
+    {
+      "id": "A070",
+      "requirement": "إصدار سند واحد للعملية المعتمدة.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md"
+      ],
+      "note": "متثبت في نسخة مالية محلية وبالرحلات السابقة؛ SQL المالية المتقدمة لم تُفعّل على المصدر المشترك. لا إثبات مالي إنتاجي أو بنكي فعلي."
+    },
+    {
+      "id": "A071",
+      "requirement": "منع تكرار التحصيل عند إعادة الطلب.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md"
+      ],
+      "note": "متثبت في نسخة مالية محلية وبالرحلات السابقة؛ SQL المالية المتقدمة لم تُفعّل على المصدر المشترك. لا إثبات مالي إنتاجي أو بنكي فعلي."
+    },
+    {
+      "id": "A072",
+      "requirement": "استمرار معالجة الرصيد السابق.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md"
+      ],
+      "note": "متثبت في نسخة مالية محلية وبالرحلات السابقة؛ SQL المالية المتقدمة لم تُفعّل على المصدر المشترك. لا إثبات مالي إنتاجي أو بنكي فعلي."
+    },
+    {
+      "id": "A073",
+      "requirement": "استمرار الرصيد الدائن والارتجاع الجزئي والكامل وفق القواعد.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md"
+      ],
+      "note": "متثبت في نسخة مالية محلية وبالرحلات السابقة؛ SQL المالية المتقدمة لم تُفعّل على المصدر المشترك. لا إثبات مالي إنتاجي أو بنكي فعلي."
+    },
+    {
+      "id": "A074",
+      "requirement": "استمرار التسوية بشرط تغطية كشف موثوقة.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/acceptance-160-final-completion.json",
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/RIKAZ-BANKING-PHASE-08-4-CLOSURE-OPERATIONAL-TESTS.md"
+      ],
+      "note": "متثبت في نسخة مالية محلية وبالرحلات السابقة؛ SQL المالية المتقدمة لم تُفعّل على المصدر المشترك. لا إثبات مالي إنتاجي أو بنكي فعلي."
+    },
+    {
+      "id": "A075",
+      "requirement": "سلامة البصمات المالية الأصلية والأعداد بعد الاختبارات.",
+      "status": "ناجح",
+      "environment": "قراءة فقط من قاعدة الاختبار",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/fp-before.json",
+        "docs/banking-phase8-evidence/p89/fp-after.json",
+        "docs/banking-phase8-evidence/p89/fp-cleanup.json"
+      ],
+      "note": "نطاق خام ثابت مطابق حرفيًا قبل/بعد/تنظيف ومع 8.8، بلا استبعاد جديد."
+    },
+    {
+      "id": "A076",
+      "requirement": "قياس 1000 حركة على نطاق مرجعي موثق.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A077",
+      "requirement": "قياس 5000 حركة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A078",
+      "requirement": "قياس 10000 حركة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A079",
+      "requirement": "توثيق المقارنة مع خط أساس 8.1 دون مقارنة غير متكافئة.",
+      "status": "جزئي",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": "8.1 تقيس المطابقة المحلية، و8.9 يقيس الاستقبال والحفظ؛ نطاقان غير متكافئين، فلا ادعاء تحسن مقارن."
+    },
+    {
+      "id": "A080",
+      "requirement": "اختبار تشغيل متزامن لحسابات مستقلة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A081",
+      "requirement": "اختبار منع التكرار تحت حمل متزامن.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A082",
+      "requirement": "اختبار استئناف بعد فشل في منتصف دفعة.",
+      "status": "ناجح",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A083",
+      "requirement": "اختبار حدود حجم المدخلات واستهلاك الموارد.",
+      "status": "جزئي",
+      "environment": "قاعدة الاختبار وحسابات اصطناعية",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/performance-paged.json",
+        "docs/banking-phase8-evidence/p89/sync-extra.json",
+        "docs/banking-phase8-evidence/p89/sync-acceptance.json",
+        "docs/banking-phase8-evidence/concurrency-checks.json"
+      ],
+      "note": "حد 256KB/500 حركة وموارد وحدات VPS متثبتة؛ معاملة 10000 دفعة واحدة فشلت max_locks، ونجحت صفحات العامل الفعلية. لا قياس RSS لخادم VPS حقيقي."
+    },
+    {
+      "id": "A084",
+      "requirement": "نجاح Build بالإصدار المختبر.",
+      "status": "ناجح",
+      "environment": "sandbox",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/package-build.log",
+        "docs/banking-phase8-evidence/p89/package-types.log",
+        "docs/banking-phase8-evidence/p89/regression-summary.json",
+        "docs/banking-phase8-evidence/p89/app-build.log"
+      ],
+      "note": "تجميع الحزمة وفحص أنواعها مستقلان؛ التطبيق فحصه التلقائي. Full Regression ناجح؛ 8 خارجية متخطاة لا تحسب ناجحة."
+    },
+    {
+      "id": "A085",
+      "requirement": "نجاح Type Checking وتوثيق Full Regression ونتائجها.",
+      "status": "ناجح",
+      "environment": "sandbox",
+      "version": "8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/package-build.log",
+        "docs/banking-phase8-evidence/p89/package-types.log",
+        "docs/banking-phase8-evidence/p89/regression-summary.json",
+        "docs/banking-phase8-evidence/p89/app-build.log"
+      ],
+      "note": "تجميع الحزمة وفحص أنواعها مستقلان؛ التطبيق فحصه التلقائي. Full Regression ناجح؛ 8 خارجية متخطاة لا تحسب ناجحة."
+    },
+    {
+      "id": "A086",
+      "requirement": "خطة نشر وترحيلات متوافقة مع البيانات القائمة.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md",
+        "docs/banking-phase8-evidence/p88-package-acceptance.json"
+      ],
+      "note": "تجهيز/تراجع معزول سابق محفوظ؛ التراجع لا يجوز أن يعيد مسار service_role الواسع بعد تعديل 8.9."
+    },
+    {
+      "id": "A087",
+      "requirement": "أعلام الإنتاج مغلقة افتراضيًا.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md",
+        "docs/banking-phase8-evidence/p88-package-acceptance.json"
+      ],
+      "note": "تجهيز/تراجع معزول سابق محفوظ؛ التراجع لا يجوز أن يعيد مسار service_role الواسع بعد تعديل 8.9."
+    },
+    {
+      "id": "A088",
+      "requirement": "خطة تراجع لا تمحو حركات أو سندات.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md",
+        "docs/banking-phase8-evidence/p88-package-acceptance.json"
+      ],
+      "note": "تجهيز/تراجع معزول سابق محفوظ؛ التراجع لا يجوز أن يعيد مسار service_role الواسع بعد تعديل 8.9."
+    },
+    {
+      "id": "A089",
+      "requirement": "اختبار تراجع برمجي معزول.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md",
+        "docs/banking-phase8-evidence/p88-package-acceptance.json"
+      ],
+      "note": "تجهيز/تراجع معزول سابق محفوظ؛ التراجع لا يجوز أن يعيد مسار service_role الواسع بعد تعديل 8.9."
+    },
+    {
+      "id": "A090",
+      "requirement": "إثبات استعادة DB وAuth وStorage وVault في بيئة معزولة.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p82-full-recovery.json",
+        "docs/banking-phase8-evidence/p82-dr-restore.json",
+        "docs/banking-phase8-evidence/p82-auth-password-restore.json",
+        "docs/banking-phase8-evidence/p82-vault-reentry.json",
+        "docs/banking-phase8-evidence/p89/backup.json"
+      ],
+      "note": "استعادة 8.2 السابقة محفوظة؛ أرشيف جديد سليم لا يعادل إعادة إثبات الاستعادة الكاملة بعد الترقيات."
+    },
+    {
+      "id": "A091",
+      "requirement": "إثبات الاستعادة السحابية أو البديل المعتمد وإغلاق المانع.",
+      "status": "محجوب",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-8-DEPLOYMENT-ROLLBACK.md",
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md"
+      ],
+      "note": "الاستعادة السحابية غير مثبتة ولا إذن مورد جديد."
+    },
+    {
+      "id": "A092",
+      "requirement": "إثبات PITR أو البديل المعتمد مع RPO/RTO مقاسين.",
+      "status": "محجوب",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-8-DEPLOYMENT-ROLLBACK.md",
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md"
+      ],
+      "note": "PITR وسلسلة WAL وRPO/RTO الفعليان غير مثبتة."
+    },
+    {
+      "id": "A093",
+      "requirement": "إثبات تجهيز VPS الفعلي (HTTPS/IP/أسرار/عامل) بعد إذن منفصل.",
+      "status": "محجوب",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-8-DEPLOYMENT-ROLLBACK.md",
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md"
+      ],
+      "note": "ممنوع تعديل VPS الحقيقي؛ المحاكي المحلي ليس إثباته."
+    },
+    {
+      "id": "A094",
+      "requirement": "اكتمال قائمة مستندات ومتطلبات UAT لكل بنك مستهدف.",
+      "status": "جزئي",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "ops/banking-vps/UAT.csv"
+      ],
+      "note": "قائمة جمع متطلبات متكاملة؛ مستندات البنك والحسابات والشهادات الحقيقية غير متاحة."
+    },
+    {
+      "id": "A095",
+      "requirement": "إثبات قبول البنك الحقيقي قبل أي اعتماد إنتاجي (محجوب حتى المراحل اللاحقة).",
+      "status": "محجوب",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/RIKAZ-BANKING-PHASE-08-8-DEPLOYMENT-ROLLBACK.md",
+        "docs/RIKAZ-BANKING-VPS-CODEX-RUNBOOK.md"
+      ],
+      "note": "لا محول أو قبول بنك حقيقي؛ الاتصال ممنوع."
+    },
+    {
+      "id": "A096",
+      "requirement": "رحلة مدير النظام لإعداد الاتصال على الكمبيوتر.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/browser.json",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": "رحلة مدير النظام الحالية: مزامنة جديدة وسجل مقروء، 390px دون تجاوز. إعداد الاتصال موثق سابقًا."
+    },
+    {
+      "id": "A097",
+      "requirement": "رحلة مدير النظام على الجوال دون خلل في التخطيط.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase8-evidence/p89/browser.json",
+        "docs/banking-phase8-evidence/p85-logs/connections-journey.txt"
+      ],
+      "note": "رحلة مدير النظام الحالية: مزامنة جديدة وسجل مقروء، 390px دون تجاوز. إعداد الاتصال موثق سابقًا."
+    },
+    {
+      "id": "A098",
+      "requirement": "استمرار رحلة المحاسب للاستيراد والمطابقة والاعتماد.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/banking-phase7-evidence/fullstack-downloads/receipt.pdf",
+        "docs/banking-phase7-evidence/fullstack-downloads/bank-operations.xlsx"
+      ],
+      "note": "رحلات المحاسب وولي الأمر وPDF/Excel السابقة فعليًا مع Auth/Storage محفوظة؛ لا تغيير UI أو مالية في 8.9."
+    },
+    {
+      "id": "A099",
+      "requirement": "استمرار رحلة ولي الأمر للإثبات والسندات.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/banking-phase7-evidence/fullstack-downloads/receipt.pdf",
+        "docs/banking-phase7-evidence/fullstack-downloads/bank-operations.xlsx"
+      ],
+      "note": "رحلات المحاسب وولي الأمر وPDF/Excel السابقة فعليًا مع Auth/Storage محفوظة؛ لا تغيير UI أو مالية في 8.9."
+    },
+    {
+      "id": "A100",
+      "requirement": "سلامة تصدير PDF وExcel والتقارير وإخفاء البيانات الحساسة.",
+      "status": "ناجح",
+      "environment": "اختبار اصطناعي / دليل سابق محفوظ",
+      "version": "8.5–8.8؛ غير متأثر أو أعيد التحقق في 8.9",
+      "evidence": [
+        "docs/banking-phase7-evidence/fullstack-checks.json",
+        "docs/banking-phase7-evidence/fullstack-downloads/receipt.pdf",
+        "docs/banking-phase7-evidence/fullstack-downloads/bank-operations.xlsx"
+      ],
+      "note": "رحلات المحاسب وولي الأمر وPDF/Excel السابقة فعليًا مع Auth/Storage محفوظة؛ لا تغيير UI أو مالية في 8.9."
+    }
+  ]
+}

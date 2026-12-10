@@ -1,0 +1,54 @@
+{
+  "scope": "actual committed 500-row worker pages; registered synthetic account, no financial changes; timestamps include RPC round trips",
+  "runs": [
+    {
+      "size": 1000,
+      "replay": false,
+      "new": 1000,
+      "duplicate": 0,
+      "pages": 2,
+      "seconds": 4.495997615
+    },
+    {
+      "size": 1000,
+      "replay": true,
+      "new": 0,
+      "duplicate": 1000,
+      "pages": 2,
+      "seconds": 0.5833646349999999
+    },
+    {
+      "size": 5000,
+      "replay": false,
+      "new": 5000,
+      "duplicate": 0,
+      "pages": 10,
+      "seconds": 22.416349991
+    },
+    {
+      "size": 5000,
+      "replay": true,
+      "new": 0,
+      "duplicate": 5000,
+      "pages": 10,
+      "seconds": 2.326591139
+    },
+    {
+      "size": 10000,
+      "replay": false,
+      "new": 10000,
+      "duplicate": 0,
+      "pages": 20,
+      "seconds": 48.393518693000004
+    },
+    {
+      "size": 10000,
+      "replay": true,
+      "new": 0,
+      "duplicate": 10000,
+      "pages": 20,
+      "seconds": 4.958431724999988
+    }
+  ],
+  "shared_memory_limit_workaround": "use existing per-page commit rather than 10000-row single transaction; no server resource setting changed"
+}

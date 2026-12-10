@@ -1,0 +1,24 @@
+BEGIN
+ invalid_links 
+---------------
+             0
+(1 row)
+
+    version     
+----------------
+ 20261210142347
+ 20261210142533
+ 20261210142706
+(3 rows)
+
+ allowed_definers 
+------------------
+                8
+(1 row)
+
+ key | value 
+-----+-------
+(0 rows)
+
+ROLLBACK
+

@@ -1,0 +1,90 @@
+[
+  {
+    "file": "banking-phase8-evidence/p89/acceptance-A001-A100.json",
+    "sha256": "f3190d514db21ca634eabe2ff03d7a63e341eaa9c85b53cdb36cf3026e8af98f"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/acceptance-A001-A100.md",
+    "sha256": "dd9e856fc680e7b002800a49d69feb959d227a2adfadce893a0aa369895ef393"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/app-build.log",
+    "sha256": "6b447247fd7bd571db1090db01c3a8455ded03d76700bd138e28d798ba2c9fcc"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/backup.json",
+    "sha256": "d02fc8310c79f02637a9ee4c7dee71f576219555944c354f1b283a640a3b4b4a"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/browser.json",
+    "sha256": "18c0736f967c25009cb3ecddf4fc8aa8db562eb9170bf463c440499c329d8518"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/cleanup.log",
+    "sha256": "d24f038e49ea25d58cc862bf7fb452c3034bf643438a94bf89dfa43c78999456"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/fp-after.json",
+    "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/fp-before.json",
+    "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/fp-cleanup.json",
+    "sha256": "1b1936f555dedff2942cc79a25002462c49a4b66492d595bef46272e62e29d13"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/full-regression.log",
+    "sha256": "a07755c55cf682c8a111604c59d0f522047ac0bd05c95bcf38ab9581e3c0d813"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/identity.json",
+    "sha256": "341233a5b7f8f937965ac9364038eb6075f7ee47ae600d8046164800c2927542"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/migration-preflight.log",
+    "sha256": "235958a521d545fc546e89b05087c14cc5e60dcf32551f8d7ac4f76f6f9bcbc2"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/new-unit.log",
+    "sha256": "f9a957e5172152ed012abe0680f2d2c1e0bc1fc684db7af55e854e1c0b203e6b"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/package-build.log",
+    "sha256": "86c1c710eddac287d986bc14d3eef26d889bbfebf9c5160487e50b7d4a411d31"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/package-types.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/performance-10000.log",
+    "sha256": "8aa50b923102f0bd515b64f6d68237ec71cf0f295c17fa67674021564454c678"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/performance-paged.json",
+    "sha256": "18da52ae59ad34c44f92d3e9c37ef183a6ea3c98c2b516be4aeebdd3232a5f1d"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/performance.json",
+    "sha256": "8551d2c63af82e3d00972e49df8a5cfd7537113f4afd5b554621cde7933e5f45"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/regression-summary.json",
+    "sha256": "659e7a418ddee70d4ac677c697d6227507fc4be2906a6fd8eb567f526d547ac2"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/security-role.log",
+    "sha256": "cac2e706b41147c224e5e624b2e31542b7893d25f5d112152faadeeff1fd919c"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/sync-acceptance.json",
+    "sha256": "cfdf260af195ddc1815c2a3946c1241401261d543bfcbd9f7ab5bde6e024b472"
+  },
+  {
+    "file": "banking-phase8-evidence/p89/sync-extra.json",
+    "sha256": "8407c5adae63f54c51c1f9ac5c6edce9e64521d757de833a0aeb4d231cb9e483"
+  }
+]

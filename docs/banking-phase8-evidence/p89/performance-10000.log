@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/dev-server/scripts/bank-phase89-performance.py", line 31, in <module>
+    if r.returncode:raise RuntimeError('performance_failed_'+str(size)+': '+r.stderr[:800])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: performance_failed_10000: ERROR:  out of shared memory
+HINT:  You might need to increase "max_locks_per_transaction".
+CONTEXT:  SQL statement "insert into bank_events(org_id,school_id,entity,entity_id,action,before_data,after_data)
+  values (nullif(r->>'org_id','')::uuid, nullif(r->>'school_id','')::uuid, tg_table_name, (r->>'id')::uuid, coalesce(act, lower(tg_op)), b, a)"
+PL/pgSQL function _bank_audit_trg() line 9 at SQL statement
+SQL statement "insert into bank_transactions(account_id,bank_txn_id,bank_ref,extra_refs,direction,amount,currency,occurred_at,booking_date,value_date,payer_name,payer_account_masked,payer_account_hash,payer_account_enc,description,source,import_id,reversal_of,raw,needs_review,status)
+    values(_account,v_bid,_p->>'bank_ref',coalesce(_p->'extra_refs','[]'),v_dir,(_p->>'amount')::numeric,

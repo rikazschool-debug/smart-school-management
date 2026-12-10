@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "passed": 1235,
+  "failed": 0,
+  "skipped": 8,
+  "total": 1243,
+  "skipped_tests": [
+    {
+      "test": "authorized provider acceptance against isolated QA sends one account message and does not send it a second time",
+      "file": "src/test/provider-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    },
+    {
+      "test": "authorized provider acceptance against isolated QA sends one automatically queued event receipt and does not repeat it",
+      "file": "src/test/provider-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    },
+    {
+      "test": "authorized provider acceptance against isolated QA sends an ID OTP, verifies it only in its requesting QA database, and rejects reuse",
+      "file": "src/test/provider-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    },
+    {
+      "test": "authorized provider acceptance against isolated QA issues a meeting token only to the invited in-scope host",
+      "file": "src/test/provider-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    },
+    {
+      "test": "authorized provider acceptance against isolated QA runs Sanad with the caller RLS client and only isolated school records",
+      "file": "src/test/provider-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    },
+    {
+      "test": "isolated delivery callback persistence correlates acct callbacks once and rejects foreign-instance updates",
+      "file": "src/test/provider-callback-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    },
+    {
+      "test": "isolated delivery callback persistence correlates evt callbacks once and rejects foreign-instance updates",
+      "file": "src/test/provider-callback-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    },
+    {
+      "test": "isolated delivery callback persistence runs the scoped worker after acceptance without draining other organizations",
+      "file": "src/test/provider-callback-acceptance.test.ts",
+      "status": "skipped",
+      "reason": "Requires opt-in private isolated QA/provider/recipient fixtures; not configured or authorized in this task."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": "TARGET_REFUSED_0",
+      "pass": true
+    },
+    {
+      "id": "TARGET_REFUSED_1",
+      "pass": true
+    },
+    {
+      "id": "TARGET_REFUSED_2",
+      "pass": true
+    },
+    {
+      "id": "TARGET_REFUSED_3",
+      "pass": true
+    },
+    {
+      "id": "BROAD_ADMIN_CREDENTIAL_REFUSED",
+      "pass": true
+    },
+    {
+      "id": "PAYMENT_FUNCTION_REFUSED",
+      "pass": true
+    },
+    {
+      "id": "EXTRA_ARGUMENT_REFUSED",
+      "pass": true
+    }
+  ]
+}

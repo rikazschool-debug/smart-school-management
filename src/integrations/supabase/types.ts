@@ -6907,6 +6907,7 @@ export type Database = {
         Row: {
           certificate_warning_days: number
           connection_id: string
+          coverage_start: string
           enabled: boolean
           interval_minutes: number
           next_run_at: string
@@ -6917,6 +6918,7 @@ export type Database = {
         Insert: {
           certificate_warning_days?: number
           connection_id: string
+          coverage_start?: string
           enabled?: boolean
           interval_minutes?: number
           next_run_at?: string
@@ -6926,6 +6928,7 @@ export type Database = {
         Update: {
           certificate_warning_days?: number
           connection_id?: string
+          coverage_start?: string
           enabled?: boolean
           interval_minutes?: number
           next_run_at?: string

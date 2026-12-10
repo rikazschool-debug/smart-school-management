@@ -1,0 +1,12 @@
+begin;
+create role rikaz_bank_worker nologin nosuperuser nocreatedb nocreaterole noinherit noreplication nobypassrls;
+grant usage on schema public to rikaz_bank_worker;
+grant execute on function public._bank_notify_lookup(uuid) to rikaz_bank_worker;
+grant execute on function public._bank_notify_reject(uuid,text,text,integer,inet) to rikaz_bank_worker;
+grant execute on function public._bank_notify_ingest(uuid,text,text,integer,inet,jsonb) to rikaz_bank_worker;
+grant execute on function public._bank_sync_tick(text) to rikaz_bank_worker;
+grant execute on function public._bank_sync_claim(text,uuid) to rikaz_bank_worker;
+grant execute on function public._bank_sync_runtime(uuid,uuid) to rikaz_bank_worker;
+grant execute on function public._bank_sync_commit(uuid,uuid,integer,jsonb,text) to rikaz_bank_worker;
+grant execute on function public._bank_sync_fail(uuid,uuid,text,boolean) to rikaz_bank_worker;
+commit;
