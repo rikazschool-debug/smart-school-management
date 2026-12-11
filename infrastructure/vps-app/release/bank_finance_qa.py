@@ -82,7 +82,7 @@ with Sandbox(src)as s:
     proof.append({'suite':'bank-phase7-finance-e2e.py','checks':len(m.f.checks),'passed':all(x.get('passed',True)for x in m.f.checks)})
    for method in methods:getattr(m,method)()
    checks=getattr(m,'checks',getattr(m,'results',[]));proof.append({'suite':file,'checks':len(checks),'passed':all(x.get('passed',True)for x in checks)})
-  collection,_,child=m.s.previous(method='cash')
+  collection,_,child=m.c.previous(method='cash')
   reversal=f"SELECT sf_reverse('{child['student_id']}','{collection}','isolated permission regression');"
   denied=run(reversal,user=m.f.PRINCIPAL,fail=True)
   assert 'Manual reversal permission required'in denied

@@ -64,11 +64,14 @@ try {
  ng.kill('SIGTERM');await ng.exited;
 
  gateway.kill('SIGTERM');await gateway.exited;rmSync(env.BANK_SOCKET,{force:true});gateway=await start(process.env.BANK_VPS_GATEWAY_ENTRY ?? 'ops/banking-vps/gateway.mjs',{...env,BANK_ENABLED:'0'});for(let i=0;i<100&&!existsSync(env.BANK_SOCKET);i++)await Bun.sleep(50);check('P88-16 restart paused',(await curl(env.BANK_SOCKET,'/healthz')).status===503);
- const releases=join(root,'releases');mkdirSync(join(releases,'old'),{recursive:true});mkdirSync(join(releases,'new'));writeFileSync(join(releases,'old','COMPATIBLE-P88'),'yes');symlinkSync(join(releases,'new'),join(root,'current'));writeFileSync(join(root,'finance.json'),'{"receipt":"original","amount":"10000.00"}');const original=readFileSync(join(root,'finance.json'),'utf8');
+ const releases=join(root,'releases');mkdirSync(releases);mkdirSync(join(releases,'new'));
+ const previousBuild=Bun.spawn(['bash','ops/banking-vps/bin/build-package.sh',join(releases,'old')],{env:{...process.env,BANK_SOURCE_COMMIT:process.env.BANK_SOURCE_COMMIT??'0000000000000000000000000000000000000088'},stdout:'pipe',stderr:'pipe'});
+ await Promise.all([new Response(previousBuild.stdout).text(),new Response(previousBuild.stderr).text()]);
+ check('P88-26 previous compatible release compiles',await previousBuild.exited===0&&existsSync(join(releases,'old','COMPATIBLE-P89-LIMITED-IDENTITY')));
+ symlinkSync(join(releases,'new'),join(root,'current'));writeFileSync(join(root,'finance.json'),'{"receipt":"original","amount":"10000.00"}');const original=readFileSync(join(root,'finance.json'),'utf8');
  const rollback=Bun.spawn(['bash','ops/banking-vps/bin/rollback.sh','old'],{env:{...process.env,BANK_ISOLATED:'1',BANK_RELEASE_ROOT:root},stdout:'pipe'});check('A089 compatible code rollback',await rollback.exited===0&&readlinkSync(join(root,'current'))===join(releases,'old'));check('A088 financial fixture unchanged on rollback',readFileSync(join(root,'finance.json'),'utf8')===original);
  gateway.kill('SIGTERM');await gateway.exited;rmSync(env.BANK_SOCKET,{force:true});
- const previousBuild=await Bun.build({entrypoints:['ops/banking-vps/gateway.mjs'],target:'bun',outdir:join(releases,'old')});check('P88-26 previous compatible release compiles',previousBuild.success);
- gateway=await start(join(root,'current','gateway.js'),{...env,BANK_ENABLED:'0'});for(let i=0;i<100&&!existsSync(env.BANK_SOCKET);i++)await Bun.sleep(50);check('P88-27 rolled-back release runs paused',(await curl(env.BANK_SOCKET,'/healthz')).status===503&&readFileSync(join(root,'finance.json'),'utf8')===original);
+ gateway=await start(join(root,'current','ops/banking-vps/gateway.mjs'),{...env,BANK_ENABLED:'0'});for(let i=0;i<100&&!existsSync(env.BANK_SOCKET);i++)await Bun.sleep(50);check('P88-27 rolled-back release runs paused',(await curl(env.BANK_SOCKET,'/healthz')).status===503&&readFileSync(join(root,'finance.json'),'utf8')===original);
  const blocked=Bun.spawn(['bash','ops/banking-vps/bin/rollback.sh','../bad'],{env:{...process.env,BANK_ISOLATED:'1',BANK_RELEASE_ROOT:root},stdout:'pipe'});check('P88-17 rollback path traversal refused',await blocked.exited!==0);
  // Execute the actual staged scheduler migration in a local PostgreSQL engine, not the shared database.
  const db=new PGlite();
