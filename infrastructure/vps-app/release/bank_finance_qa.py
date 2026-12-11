@@ -62,7 +62,8 @@ with Sandbox(src)as s:
  probe=subprocess.run(['docker','exec',s.name,'bash','-c','exec 3<>/dev/tcp/1.1.1.1/443'],capture_output=True,timeout=5)
  info=json.loads(subprocess.check_output(['docker','inspect',s.name]))[0]
  assert probe.returncode!=0 and info['HostConfig']['NetworkMode']=='none'and not info['HostConfig']['PortBindings']
- separated=os.readlink('/proc/'+str(info['State']['Pid'])+'/ns/net')!=os.readlink('/proc/self/ns/net');assert separated
+ container_namespace=subprocess.check_output(['docker','exec',s.name,'readlink','/proc/self/ns/net'],text=True).strip()
+ separated=container_namespace!=os.readlink('/proc/self/ns/net');assert separated
  evidence={'outboundBlocked':True,'namespaceSeparated':separated,'logicRestoreIdentical':True,'providerRecoveryVerified':False,'originalRowsImported':0,'testIdentities':9,'verification':'actual independent PostgreSQL restore and namespace probe'}
  dest=out/'synthetic-finance';dest.mkdir(exist_ok=True);(dest/'isolation-evidence.json').write_text(json.dumps(evidence))
  (dest/'synthetic-recovery.dump').write_bytes(data)
