@@ -1,8 +1,14 @@
 import copy,pathlib,unittest
 from banking_paths import observed_empty_history_matches,legacy_registry_query
-from policy import make_manifest
+from policy import make_manifest,applied_schema_equivalents,ReleaseError
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 class HistoricalCloudLedgerTests(unittest.TestCase):
+    def test_split_schema_is_not_reapplied_or_recorded_over_existing_cloud_history(self):
+        m=make_manifest(ROOT,'1'*40);rule=m['operational_cloud_migrations'][0];item=next(x for x in m['migrations']if x['version']==rule['version']);actual={rule['version']:{'source_md5':item['source_md5']}}
+        self.assertEqual(applied_schema_equivalents(m,actual,'cloud'),{rule['schema_replacement']})
+        self.assertEqual(applied_schema_equivalents(m,actual,'vps'),set())
+        actual[rule['version']]['source_md5']='changed'
+        with self.assertRaisesRegex(ReleaseError,'source_mismatch'):applied_schema_equivalents(m,actual,'cloud')
     def test_only_two_exact_read_only_observations_are_recognized(self):
         m=make_manifest(ROOT,'1'*40)
         for rule in m['historical_cloud_ledger_observations']:

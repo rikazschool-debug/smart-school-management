@@ -271,6 +271,16 @@ def verify_manifest(manifest):
     expected=manifest.get('manifest_id');body={k:v for k,v in manifest.items()if k!='manifest_id'}
     if not expected or digest(canonical(body))!=expected:raise ReleaseError('manifest_digest_mismatch')
 
+def applied_schema_equivalents(manifest,actual,target):
+    """Keep the approved combined cloud migration; do not replay or manufacture its split ledger row."""
+    if target!='cloud':return set()
+    items={x['version']:x for x in manifest['migrations']};equivalent=set()
+    for rule in manifest.get('operational_cloud_migrations',[]):
+        if rule['version']in actual and rule['schema_replacement']not in actual:
+            if actual[rule['version']].get('source_md5')!=items[rule['version']]['source_md5']:raise ReleaseError('operational_cloud_history_source_mismatch')
+            equivalent.add(rule['schema_replacement'])
+    return equivalent
+
 def validate_history(manifest,base,history,target):
     """Preserve the different approved ledgers; never repair, rewrite or infer an applied row."""
     verify_manifest(manifest)
@@ -296,12 +306,13 @@ def validate_history(manifest,base,history,target):
             observed_empty=observed_empty_history_matches(manifest,target,row,common[version])
             if row.get('source_md5')!=common[version]['source_md5']and not lineage_ok and not observed_empty:
                 raise ReleaseError('applied_migration_source_mismatch')
-    pending=[m for m in target_migrations(manifest,target)if m['version']not in actual]
+    equivalent=applied_schema_equivalents(manifest,actual,target)
+    pending=[m for m in target_migrations(manifest,target)if m['version']not in actual and m['version']not in equivalent]
     # Shared and VPS-only ledgers advance independently. Neither stream may hide a hole,
     # but a later VPS version must not force an unrelated cloud migration to be renamed.
     for scope in ['shared','vps','cloud']:
         prerequisites={r['migration']for r in manifest.get('migration_prerequisites',[])}
-        stream=[m['version']for m in target_migrations(manifest,target)if m.get('scope','shared')==scope and m['version']not in prerequisites]
+        stream=[m['version']for m in target_migrations(manifest,target)if m.get('scope','shared')==scope and m['version']not in prerequisites and m['version']not in equivalent]
         positions={v:i for i,v in enumerate(stream)}
         applied=[positions[v]for v in stream if v in actual];missing=[positions[v]for v in stream if v not in actual]
         if missing and applied and min(missing)<max(applied):raise ReleaseError('non_suffix_pending_migrations')
