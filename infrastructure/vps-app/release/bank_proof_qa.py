@@ -4,7 +4,7 @@ Attachment metadata is synthetic. This does not claim browser or Storage upload 
 """
 import json,uuid
 
-def verify(f):
+def verify(f,fixture):
     checks=[]
     def check(name,ok):
         assert ok,name
@@ -14,7 +14,7 @@ def verify(f):
         f.run(sql,user=user,fail=True)
         check(name,before==f.counts())
     tx=str(uuid.uuid4())
-    _,_,_,children=f.fixture(10000,3)
+    _,_,_,children=fixture(10000,3)
     for child,amount in zip(children,(5000,3000,2000)):
         child['allocations'][0]['amount']=amount
     f.run(f"SET request.jwt.claim.sub='{f.OWNER}';INSERT INTO bank_transactions(id,account_id,direction,source,currency,bank_txn_id,bank_ref,amount,value_date,status)VALUES('{tx}','{f.ACCOUNT}','in','mock','SAR','NO-PROOF-{tx}','NO-PROOF-{tx}',10000,'2026-12-10','confirmed');")

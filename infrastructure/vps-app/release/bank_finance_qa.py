@@ -83,7 +83,7 @@ with Sandbox(src)as s:
    for method in methods:getattr(m,method)()
    checks=getattr(m,'checks',getattr(m,'results',[]));proof.append({'suite':file,'checks':len(checks),'passed':all(x.get('passed',True)for x in checks)})
   from bank_proof_qa import verify
-  proof.append(verify(m.f))
+  proof.append(verify(m.f,m.s.fixture))
   collection,_,child=m.c.previous(method='cash')
   original_status=run(f"SELECT status FROM sf_collections WHERE id='{collection}';")
   assert original_status=='pending_accounting'
