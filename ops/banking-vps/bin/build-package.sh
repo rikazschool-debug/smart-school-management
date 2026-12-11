@@ -8,11 +8,18 @@ bun=${BUN_EXE:-bun}
 [[ $("$bun" --version) == 1.3.11 ]] || { printf 'reviewed_bun_version_required\n'; exit 2; }
 mkdir -p "$out/ops/banking-vps"
 out=$(realpath "$out")
+source_root=$(pwd -P)
+context=$(mktemp -d /tmp/rikaz-bank-build.XXXXXXXX)
+[[ "$context" == /tmp/rikaz-bank-build.* && -d "$context" && ! -L "$context" ]] || exit 2
+trap 'rm -rf -- "$context"' EXIT
+cp -R src ops tsconfig.json "$context/"
+ln -s "$(realpath node_modules)" "$context/node_modules"
+# A dedicated compiler context preserves library re-exports. The app manifest stays untouched.
+printf '{"name":"rikaz-bank-standalone-build","private":true,"type":"module","sideEffects":true}\n' > "$context/package.json"
 for entry in gateway worker database snb-lab rjhi-lab; do
  source="ops/banking-vps/$entry.mjs"
  [[ -f "$source" ]] || source="ops/banking-vps/$entry.ts"
- # The app's sideEffects allowlist is for Vite. Keep standalone lab re-exports intact.
- "$bun" build "$source" --target=bun --format=esm --packages=bundle --ignore-dce-annotations --outfile "$out/ops/banking-vps/$entry.mjs"
+ (cd "$context" && "$bun" build "$source" --target=bun --format=esm --packages=bundle --outfile "$out/ops/banking-vps/$entry.mjs")
  [[ $(wc -c < "$out/ops/banking-vps/$entry.mjs") -gt 2000 ]] || { printf 'empty_or_incomplete_artifact\n'; exit 3; }
 done
 export BANK_PACKAGE_OUTPUT="$out"

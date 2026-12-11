@@ -44,3 +44,40 @@ def configure(root,files,frozen):
     for x in lineage:
         if set(x)!={'version','target','source_sha256','historical_source_md5','historical_commit'}or x['target']!='cloud'or x['version']not in {'20261209071813','20261209101802'}or by_version[x['version']]['sha256']!=x['source_sha256']or not re.fullmatch('[0-9a-f]{32}',x['historical_source_md5'])or not re.fullmatch('[0-9a-f]{40}',x['historical_commit']):raise ReleaseError('banking_lineage_invalid')
     return rules,lineage
+
+def historical_cloud_observations(root,files):
+    from policy import ReleaseError
+    path=root/'infrastructure/vps-app/historical-cloud-ledger.json'
+    if not path.exists():
+        if(root/'infrastructure/vps-app/banking-migration-paths.json').exists():raise ReleaseError('historical_cloud_observations_missing')
+        return []
+    if path.is_symlink():raise ReleaseError('historical_cloud_observation_not_regular')
+    rows=json.loads(path.read_text());items={m['version']:m for m in files};seen=set()
+    for x in rows:
+        if set(x)!={'version','target','source_sha256','observed_name','observed_source_md5','observed_ledger_md5','verification','reference_report_sha256'}or x['version']not in {'20261127134500','20261127200000'}or x['version']in seen or x['target']!='cloud'or any(x[k]is not None for k in ['observed_name','observed_source_md5','observed_ledger_md5'])or x['verification']!='full_isolated_catalog_and_registry_required'or x['reference_report_sha256']!='0c0835488daafa1448a9ced97d7a9ae038b009ed1a3e6b314dd3a211920a4efb':raise ReleaseError('historical_cloud_observation_invalid')
+        if items.get(x['version'],{}).get('sha256')!=x['source_sha256']:raise ReleaseError('historical_cloud_observation_source_changed')
+        seen.add(x['version'])
+    if seen!={'20261127134500','20261127200000'}:raise ReleaseError('historical_cloud_observations_incomplete')
+    return rows
+
+def observed_empty_history_matches(manifest,target,row,item):
+    return target=='cloud'and any(x['version']==row['version']and x['source_sha256']==item['sha256']and row.get('name')is None and row.get('source_md5')is None and row.get('ledger_md5')is None for x in manifest.get('historical_cloud_ledger_observations',[]))
+
+def legacy_registry_query(root,manifest):
+    """Verify literal instant-coverage catalogue rows; no business records or SQL writes."""
+    from policy import ReleaseError,read_sql
+    from pglast import parser
+    if not manifest.get('historical_cloud_ledger_observations'):return None
+    item=next(x for x in manifest['migrations']if x['version']=='20261127134500')
+    nodes=json.loads(parser.parse_sql_json(read_sql(root/item['path'])))['stmts']
+    inserts=[x['stmt']['InsertStmt']for x in nodes if 'InsertStmt'in x['stmt']and x['stmt']['InsertStmt']['relation'].get('relname')=='au_source_tables']
+    if len(inserts)!=1:raise ReleaseError('legacy_registry_source_changed')
+    node=inserts[0];columns=[x['ResTarget']['name']for x in node['cols']]
+    if columns!=['event_code','table_name']:raise ReleaseError('legacy_registry_columns_changed')
+    pairs=[]
+    for row in node['selectStmt']['SelectStmt']['valuesLists']:
+        values=row['List']['items']if isinstance(row,dict)else row
+        pair=[v.get('A_Const',{}).get('sval',{}).get('sval')for v in values]
+        if len(pair)!=2 or any(not isinstance(v,str)for v in pair):raise ReleaseError('legacy_registry_values_changed')
+        pairs.append('('+','.join("'"+v.replace("'","''")+"'"for v in pair)+')')
+    return "SELECT jsonb_build_object('missing',count(*))AS legacy_registry FROM(VALUES"+','.join(pairs)+")v(event_code,table_name)LEFT JOIN public.au_source_tables a USING(event_code,table_name)WHERE a.event_code IS NULL"

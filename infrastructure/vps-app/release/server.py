@@ -14,7 +14,7 @@ from qa import replay
 
 REPOSITORY='rikazschool-debug/smart-school-management'
 CLOUD_PROJECT='czoaudsfbinpkwqsmhrd'
-SOURCE_ALLOWED={'src','public','bridge','integrations','infrastructure','supabase','package.json','bun.lock','bunfig.toml','vite.config.ts','vitest.config.ts','tsconfig.json'}
+SOURCE_ALLOWED={'src','public','bridge','integrations','infrastructure','supabase','ops','package.json','bun.lock','bunfig.toml','vite.config.ts','vitest.config.ts','tsconfig.json'}
 
 def atomic_json(path,value):
     temporary=path.with_name(path.name+'.tmp');temporary.write_text(canonical(value));temporary.chmod(0o600);os.replace(temporary,path)
@@ -58,6 +58,7 @@ def fetch_source(sha,destination):
             if not parts:continue
             if any(x.startswith('.env')or x in{'.git','node_modules'}for x in parts):continue
             if parts[0]not in SOURCE_ALLOWED:continue
+            if parts[0]=='ops'and not((member.isdir()and '/'.join(parts)in {'ops','ops/banking-vps'})or '/'.join(parts)=='ops/banking-vps/worker-role.sql'):continue
             if not(member.isfile()or member.isdir()):raise ReleaseError('source_symlink_or_special_file')
             total+=member.size
             if total>256*1024*1024:raise ReleaseError('source_unpacked_too_large')
@@ -100,6 +101,12 @@ def audit_cloud(trusted_root,work,config):
     applied={m['version']for m in history};missing=common-applied
     if applied-common:raise ReleaseError('cloud_history_not_represented_in_git')
     history_rows={m['version']:m for m in history};items={m['version']:m for m in manifest['migrations']};equivalent=set()
+    from banking_paths import observed_empty_history_matches,legacy_registry_query
+    for rule in manifest.get('historical_cloud_ledger_observations',[]):
+        row=history_rows.get(rule['version'])
+        if not row or not observed_empty_history_matches(manifest,'cloud',row,items[rule['version']]):raise ReleaseError('historical_cloud_observation_changed')
+    legacy_query=legacy_registry_query(root,manifest)
+    if legacy_query and cloud_read(credential,legacy_query)[0]['legacy_registry']['missing']!=0:raise ReleaseError('historical_cloud_registry_drift')
     for rule in manifest.get('cloud_data_operations',[]):
         actual=history_rows.get(rule['version'])
         if not actual or actual.get('source_md5')!=items[rule['version']]['source_md5']:

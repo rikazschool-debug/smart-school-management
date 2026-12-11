@@ -218,6 +218,8 @@ def make_manifest(root,sha):
     data_operations=reviewed_cloud_data_operations(root,files,frozen)
     from banking_paths import configure as banking_paths
     banking, lineage=banking_paths(root,files,frozen)
+    from banking_paths import historical_cloud_observations
+    legacy_cloud=historical_cloud_observations(root,files)
     additions=[m for m in files if m['version']not in frozen]
     order_path=root/'infrastructure/vps-app/migration-prerequisites.json'
     prerequisites=[]
@@ -256,6 +258,7 @@ def make_manifest(root,sha):
               'operational_cloud_migrations':operational,
               'cloud_data_operations':data_operations,
               'banking_migration_paths':banking,'migration_lineage':lineage,
+              'historical_cloud_ledger_observations':legacy_cloud,
               'preserved_vps_runtime':preserved_vps_runtime(root),
               'risks':{m['version']:m['analysis']['risks']for m in additions if m['analysis']['risks']},
               'protected_runtime_files':protected,'database_rollback':'forward_only',
@@ -289,7 +292,9 @@ def validate_history(manifest,base,history,target):
             raise ReleaseError('optional_bootstrap_source_mismatch')
         if version not in baseline and version not in extras:
             lineage_ok=any(x['version']==version and x['target']==target and x['source_sha256']==common[version]['sha256']and x['historical_source_md5']==row.get('source_md5')for x in manifest.get('migration_lineage',[]))
-            if row.get('source_md5')!=common[version]['source_md5']and not lineage_ok:
+            from banking_paths import observed_empty_history_matches
+            observed_empty=observed_empty_history_matches(manifest,target,row,common[version])
+            if row.get('source_md5')!=common[version]['source_md5']and not lineage_ok and not observed_empty:
                 raise ReleaseError('applied_migration_source_mismatch')
     pending=[m for m in target_migrations(manifest,target)if m['version']not in actual]
     # Shared and VPS-only ledgers advance independently. Neither stream may hide a hole,
