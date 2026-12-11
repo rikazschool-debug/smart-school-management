@@ -82,6 +82,8 @@ with Sandbox(src)as s:
     proof.append({'suite':'bank-phase7-finance-e2e.py','checks':len(m.f.checks),'passed':all(x.get('passed',True)for x in m.f.checks)})
    for method in methods:getattr(m,method)()
    checks=getattr(m,'checks',getattr(m,'results',[]));proof.append({'suite':file,'checks':len(checks),'passed':all(x.get('passed',True)for x in checks)})
+  from bank_proof_qa import verify
+  proof.append(verify(m.f))
   collection,_,child=m.c.previous(method='cash')
   original_status=run(f"SELECT status FROM sf_collections WHERE id='{collection}';")
   assert original_status=='pending_accounting'
