@@ -1933,3 +1933,12 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 فرع مراجعة مستقل عن `main` والإنتاج، مرجعه `49c704a1`. فصل التهيئة الإدارية والترحيلات المالية الاختبارية، وتأسيس المزامنة عبر prerequisite، والتحقق من مدخلات Linux وTLS ومسار IP. أدلة الاختبارات والاستعادة النهائية تُرفق بتقرير المرحلة الثانية؛ لا يعني هذا السجل اعتماد نشر أو تفعيل بنكي.
 
 11 ديسمبر: نجحت 176 حالة مالية اصطناعية مع انحدار التفويض، و36 فحصًا للعملية وHTTPS/mTLS والإيقاف والتكرار والرجوع المقيد بالبصمات. استُعيدت نسخة اختبار حديثة مع Auth و395 ملفًا و70 سر Vault أعيد تشفيرها، ونُفّذت دالة بالدور المحدود. هذه أدلة معزولة؛ ليست رحلة بنك أو استعادة خدمة Supabase كاملة. التفاصيل والحدود في تقرير القبول النهائي وخطة التشغيل المرفقة، والإنتاج محفوظ.
+# Stage three acceptance preparation — 2026-12-11
+
+Fresh real Auth/PostgREST/Storage guardian UI upload, private proof hash/readback,
+permission-bound matching, accountant UI approval, guardian receipt and PDF passed
+on synthetic data. Exactly one SAR 25 collection and one receipt; other-family proof
+read refused. A production full snapshot restored with all 15 Storage files and 6
+Vault values verified. The 20 migration rehearsal advanced the isolated copy from
+953 to 973, with zero existing-row hash changes across 561 tables. This entry records
+predeployment acceptance, not a production deployment or real bank activation.

@@ -1058,3 +1058,10 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 `bank_*` و`verified_payer_accounts` تبقى RPC-only. تصحيح ACL المحدود يزيل الوصول المباشر للأربع جداول والتسلسلات البنكية دون توسيع صلاحيات أي دور. عامل الاختبار يحصل فقط على هوية مستقلة بعضوية `rikaz_bank_worker`؛ التشغيل المالي واتصالات الإنتاج يظلان مغلقين.
 
 تصحيح reverse يحترم المنح الحالية داخل النطاق المالي الاصطناعي المهيأ وحده دون تغيير `_sf_ok`. اختبارات SQL المعزولة ترفض principal دون المنح والجلسة الغائبة، وتثبت التفويض القديم عند غلق النطاق. الإثبات المتأخر يربط سند المستحق فقط دون منح ولي الأمر صلاحية المحاسب.
+# Stage three operational recovery boundary (2026-12-11)
+
+Production recovery snapshots are root-only and encrypted outside Git. They do not
+grant any application role additional capabilities. The guardian proof upload and
+accountant approval acceptance used the existing RLS/RPC permissions and independent
+synthetic sessions; another organization was refused proof access. No live bank or
+Wafeq permission, account, test scope or finance-ready row is enabled by this release.
