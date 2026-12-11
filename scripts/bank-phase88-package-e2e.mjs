@@ -21,7 +21,7 @@ try {
  case '_bank_notify_ingest': data={status:delivery?'duplicate':'accepted',created:delivery?0:1,duplicates:delivery?1:0,review:0,reversals:0};delivery=true;break;
  case '_bank_sync_tick':data=0;break;
  case '_bank_sync_claim':data=page?null:{id:token,connection_id:token,account_id:token,environment:'test',lease_token:token,cursor:null,page_no:0,attempt:1,from_date:'2026-12-01',to_date:'2026-12-10'};break;
- case '_bank_sync_runtime':data={iban:'TEST',currency:'SAR',bank_code:'MOCK',runtime:{environment:'test'},fixture:{transactions:[{bankTxnId:'persisted-id',amount:'1.01',currency:'SAR',direction:'in',account:{iban:'TEST'},source:'mock',raw:{}}],page_size:2,delay_ms:0,fail_attempts:0}};break;
+ case '_bank_sync_runtime':data={iban:'TEST',currency:'SAR',bank_code:'MOCK',runtime:{environment:'test',kind:'mock'},fixture:{transactions:[{bankTxnId:'persisted-id',amount:'1.01',currency:'SAR',direction:'in',account:{iban:'TEST'},source:'mock',raw:{}}],page_size:2,delay_ms:0,fail_attempts:0}};break;
  case '_bank_sync_commit':if(args._page!==page)return Response.json({message:'bank_sync:lease_lost'},{status:409});page++;count+=args._txns.length;data={job:token,state:'completed',created:1,duplicates:0};break;
  default:return Response.json({message:'forbidden'},{status:403});
  }return Response.json(data);}});
