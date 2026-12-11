@@ -83,6 +83,8 @@ with Sandbox(src)as s:
    for method in methods:getattr(m,method)()
    checks=getattr(m,'checks',getattr(m,'results',[]));proof.append({'suite':file,'checks':len(checks),'passed':all(x.get('passed',True)for x in checks)})
   collection,_,child=m.c.previous(method='cash')
+  original_status=run(f"SELECT status FROM sf_collections WHERE id='{collection}';")
+  assert original_status=='posted'
   reversal=f"SELECT sf_reverse('{child['student_id']}','{collection}','isolated permission regression');"
   denied=run(reversal,user=m.f.PRINCIPAL,fail=True)
   assert 'Manual reversal permission required'in denied
@@ -90,7 +92,7 @@ with Sandbox(src)as s:
   assert 'Manual reversal permission required'in denied
   run('UPDATE private.bank_test_environment SET ready=false;')
   run(reversal,user=m.f.ACCOUNTANT,fail=True)
-  assert run(f"SELECT status FROM sf_collections WHERE id='{collection}';")=='approved'
+  assert run(f"SELECT status FROM sf_collections WHERE id='{collection}';")==original_status
   run(reversal,user=m.f.OWNER)
   assert run(f"SELECT status FROM sf_collections WHERE id='{collection}';")=='reversed'
   assert guard_before==db.json(guard_query)
