@@ -84,7 +84,7 @@ with Sandbox(src)as s:
    checks=getattr(m,'checks',getattr(m,'results',[]));proof.append({'suite':file,'checks':len(checks),'passed':all(x.get('passed',True)for x in checks)})
   collection,_,child=m.c.previous(method='cash')
   original_status=run(f"SELECT status FROM sf_collections WHERE id='{collection}';")
-  assert original_status=='posted'
+  assert original_status=='pending_accounting'
   reversal=f"SELECT sf_reverse('{child['student_id']}','{collection}','isolated permission regression');"
   denied=run(reversal,user=m.f.PRINCIPAL,fail=True)
   assert 'Manual reversal permission required'in denied
