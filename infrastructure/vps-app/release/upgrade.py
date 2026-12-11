@@ -3,7 +3,7 @@ import argparse,json,os,pathlib,re,shutil
 from policy import ReleaseError,canonical,digest
 from server import atomic_json,deployment_lock
 
-FILES=['policy.py','database.py','qa.py','server.py','catalog.sql','requirements.txt']
+FILES=['policy.py','database.py','qa.py','server.py','catalog.sql','requirements.txt','banking_paths.py','bank_admin.py','catalog_states.py']
 
 def upgrade(source,expected_current,reviewed_digest,reviewed_commit,*,_system_root=pathlib.Path('/')):
     if os.geteuid()!=0:raise ReleaseError('root_required')

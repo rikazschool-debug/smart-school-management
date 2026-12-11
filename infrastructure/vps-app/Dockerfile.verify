@@ -3,6 +3,8 @@ ARG NODE_IMAGE=node@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb2
 ARG BUN_IMAGE=oven/bun@sha256:0733e50325078969732ebe3b15ce4c4be5082f18c4ac1a0f0ca4839c2e4e42a7
 FROM ${BUN_IMAGE} AS bun-tool
 FROM ${NODE_IMAGE} AS verify
+ARG OPENSSL_VERSION=3.0.22-1~deb12u2
+RUN apt-get update && apt-get install -y --no-install-recommends openssl=${OPENSSL_VERSION} && rm -rf /var/lib/apt/lists/*
 COPY --from=bun-tool /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY package.json bun.lock bunfig.toml ./
@@ -13,6 +15,8 @@ COPY public ./public
 COPY supabase/migrations ./supabase/migrations
 COPY supabase/vps-migrations ./supabase/vps-migrations
 COPY scripts/lib/cleanup-policy.ts ./scripts/lib/cleanup-policy.ts
+COPY ops/banking-vps ./ops/banking-vps
+COPY db ./db
 ENV VITE_SUPABASE_URL=http://127.0.0.1:43219 \
     VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_RIKAZ_ISOLATED_REVIEW_ONLY \
     DO_NOT_TRACK=1

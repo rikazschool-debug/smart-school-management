@@ -1,0 +1,22 @@
+[
+  {
+    "version": "20261127134500",
+    "target": "cloud",
+    "source_sha256": "13c5f6e6e4d538c021d0a81f190e1250952cb945e0ddd37064b65e11399215a8",
+    "observed_name": null,
+    "observed_source_md5": null,
+    "observed_ledger_md5": null,
+    "verification": "full_isolated_catalog_and_registry_required",
+    "reference_report_sha256": "0c0835488daafa1448a9ced97d7a9ae038b009ed1a3e6b314dd3a211920a4efb"
+  },
+  {
+    "version": "20261127200000",
+    "target": "cloud",
+    "source_sha256": "73900d61f3d2ac24d65e3cc72f52d4b4ece1684e1d6dfb1dc27166d839eaebac",
+    "observed_name": null,
+    "observed_source_md5": null,
+    "observed_ledger_md5": null,
+    "verification": "full_isolated_catalog_and_registry_required",
+    "reference_report_sha256": "0c0835488daafa1448a9ced97d7a9ae038b009ed1a3e6b314dd3a211920a4efb"
+  }
+]

@@ -18,7 +18,7 @@ if (import.meta.main) {
  try {
   const config=configuration();
   const socket=process.env.BANK_SOCKET ?? '/run/rikaz-bank/gateway.sock';
-  const server=Bun.serve({unix:socket,maxRequestBodySize:262144,fetch:gatewayHandler(config,rpcClient(config),()=>existsSync('/etc/rikaz-bank/STOP'))});
+  const server=Bun.serve({unix:socket,maxRequestBodySize:262144,fetch:gatewayHandler(config,rpcClient(config),()=>existsSync(config.stopFile??'/etc/rikaz-bank/STOP'))});
   chmodSync(socket,0o660);
   const stop=()=>{server.stop(false);setTimeout(()=>process.exit(0),25000).unref();};
   process.on('SIGTERM',stop);process.on('SIGINT',stop);

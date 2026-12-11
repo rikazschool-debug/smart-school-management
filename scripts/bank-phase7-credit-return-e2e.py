@@ -175,7 +175,7 @@ def unallocated_and_previous():
     result = json.loads(f.run(f"SELECT bank_finance_return('{group}',gen_random_uuid(),'{json.dumps(payload)}'::jsonb);", user=f.ACCOUNTANT))
     record([102], 'A previous manually approved collection can be returned once through its linked bank allocation', 'reversed', result['status'])
     refused([102], 'The same previous collection cannot be reversed again through the legacy path',
-            f"SELECT sf_reverse('{previous[2]['student_id']}','{previous[0]}','محاولة عكس مكررة');", contains='partial returns')
+            f"SELECT sf_reverse('{previous[2]['student_id']}','{previous[0]}','محاولة عكس مكررة');", contains='Bank-linked collection requires bank reversal evidence')
 
 
 def manual_reverse_permission():

@@ -9,7 +9,7 @@ def stage(source):
     identity=Database('supabase-db').identity()
     if identity['database']!='postgres'or not identity['version'].startswith('17'):raise ReleaseError('unexpected_database_for_staging')
     here=source/'infrastructure/vps-app/release';base=json.loads((source/'infrastructure/vps-app/baseline/manifest.json').read_text())
-    paths=['policy.py','database.py','qa.py','server.py','catalog.sql','requirements.txt']
+    paths=['policy.py','database.py','qa.py','server.py','catalog.sql','requirements.txt','banking_paths.py','bank_admin.py','catalog_states.py']
     code_digest=digest(canonical({name:digest((here/name).read_bytes())for name in paths}))
     installation=pathlib.Path('/opt/rikaz-release/versions')/code_digest;installation.mkdir(mode=0o700,parents=True,exist_ok=True)
     for name in paths:

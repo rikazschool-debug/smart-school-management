@@ -1928,3 +1928,17 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Dec 10 SNB ISD continuation: official 252-page PDF SHA256 404514b42801f4668508301384a73c523b9eb23ee82e50247feed3a4fac4053d received (revision21.9.7/2021-07-05; not current-bank approval). Implemented exact TransactionData2/account/direction decoding and original-sequence ACK, MT940 generation-date/Identifier and MT942 request/explicit-table-or-sample responses, compact SignatureValue envelope/client headers/conservative errors, details response enrichment, explicit isolated ISD factory and actual loopback mTLS request→decoder. Fixed SWIFT standalone terminator/balance dates and XML text escapes. Targeted112/112; final Regression1340 passed/0 failed/8 skipped; package176 modules/types exit0/bundled5/5; app build OK. No SQL/database/finance writes, bank/Wafeq network, readiness/RLS changes or publication. Matrix7 isolated verified/23 partial/5 blocked; bank contracts/UAT and Codex real environment remain external prerequisites. Prior-stage evidence preserved, no phase ten. Evidence: docs/banking-phase9-evidence/isd-v2.
 
 - Dec 10 phase ten RJHI isolated development authorized: independent fail-closed adapter registered, private labeled Rikaz fixture contracts for notifications/statements/transactions/details, account/currency/decimal/date checks, cancellation/page resume, explicit verification and secret prerequisites, existing certificate/key validation and shared ingest/sync only. No invented B2B endpoints/auth/wire or Open Banking substitution. New RJHI72/72; affected189/189 plus financial/report/worker-boundary13/13 (202 distinct tests, zero failed/skipped); package190 modules/types exit0, bundled RJHI6/6 and SNB2/2, latest app validation OK. Preserved32 source/migration files exactly. No SQL/database/finance writes, bank/Wafeq network, gates/grants or production/publication changes. Internal matrix24 =14 isolated passed/8 partial/2 blocked; financial RJHI cloud journey and bank UAT remain blocked by official bank contracts and existing readiness. Evidence docs/banking-phase10-evidence; acceptance/runbook issued, no previous-stage reruns.
+# مراجعة المرحلة الثانية البنكية — 2026-12-10
+
+فرع مراجعة مستقل عن `main` والإنتاج، مرجعه `49c704a1`. فصل التهيئة الإدارية والترحيلات المالية الاختبارية، وتأسيس المزامنة عبر prerequisite، والتحقق من مدخلات Linux وTLS ومسار IP. أدلة الاختبارات والاستعادة النهائية تُرفق بتقرير المرحلة الثانية؛ لا يعني هذا السجل اعتماد نشر أو تفعيل بنكي.
+
+11 ديسمبر: نجحت 176 حالة مالية اصطناعية مع انحدار التفويض، و36 فحصًا للعملية وHTTPS/mTLS والإيقاف والتكرار والرجوع المقيد بالبصمات. استُعيدت نسخة اختبار حديثة مع Auth و395 ملفًا و70 سر Vault أعيد تشفيرها، ونُفّذت دالة بالدور المحدود. هذه أدلة معزولة؛ ليست رحلة بنك أو استعادة خدمة Supabase كاملة. التفاصيل والحدود في تقرير القبول النهائي وخطة التشغيل المرفقة، والإنتاج محفوظ.
+# Stage three acceptance preparation — 2026-12-11
+
+Fresh real Auth/PostgREST/Storage guardian UI upload, private proof hash/readback,
+permission-bound matching, accountant UI approval, guardian receipt and PDF passed
+on synthetic data. Exactly one SAR 25 collection and one receipt; other-family proof
+read refused. A production full snapshot restored with all 15 Storage files and 6
+Vault values verified. The 20 migration rehearsal advanced the isolated copy from
+953 to 973, with zero existing-row hash changes across 561 tables. This entry records
+predeployment acceptance, not a production deployment or real bank activation.

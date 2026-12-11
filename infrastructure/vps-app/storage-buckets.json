@@ -1,5 +1,8 @@
 [
   { "id": "rikaz-files", "public": false, "file_size_limit": 26214400 },
   { "id": "avatars", "public": false, "file_size_limit": 2097152 },
-  { "id": "school-logos", "public": false, "file_size_limit": 2097152 }
+  { "id": "school-logos", "public": false, "file_size_limit": 2097152 },
+  { "id": "bank-claim-proofs", "public": false, "file_size_limit": 5242880, "allowed_mime_types": ["application/pdf", "image/png", "image/jpeg", "image/webp"] },
+  { "id": "bank-logos", "public": false, "file_size_limit": 2097152, "allowed_mime_types": ["image/png", "image/jpeg", "image/webp"] },
+  { "id": "bank-statements", "public": false, "file_size_limit": 5242880, "allowed_mime_types": ["text/csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"] }
 ]

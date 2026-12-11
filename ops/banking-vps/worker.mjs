@@ -14,7 +14,7 @@ if (import.meta.main) {
   const heartbeat=process.env.BANK_HEARTBEAT ?? '/run/rikaz-bank/worker.json';
   while(!stopping) {
    let result;
-   try { result=await workerCycle(config,rpc,()=>existsSync('/etc/rikaz-bank/STOP')); }
+   try { result=await workerCycle(config,rpc,()=>existsSync(config.stopFile??'/etc/rikaz-bank/STOP')); }
    catch { result={state:'unavailable',scheduled:0,results:[]}; }
    const safe={at:new Date().toISOString(),state:result.state,scheduled:result.scheduled,processed:result.results.length};
    writeFileSync(`${heartbeat}.tmp`,JSON.stringify(safe),{mode:0o600});renameSync(`${heartbeat}.tmp`,heartbeat);

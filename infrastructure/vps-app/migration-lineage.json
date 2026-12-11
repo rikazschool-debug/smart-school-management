@@ -1,0 +1,16 @@
+[
+  {
+    "version": "20261209071813",
+    "target": "cloud",
+    "source_sha256": "07b1ec11e6adb1d45dbc9d3730993b0d6640d10cff5122611857e82954c552e4",
+    "historical_source_md5": "7c6c3a01dc1a4a776728c532c3233ba0",
+    "historical_commit": "2a0e915a360637d511c5252d360b46297ed20ced"
+  },
+  {
+    "version": "20261209101802",
+    "target": "cloud",
+    "source_sha256": "5ff3df5bed42d2ca87f80d09b55e9e2d28ac6b4c106a9b32e16611aff9a0f0b1",
+    "historical_source_md5": "986eefcb93e0e0ec633a7bd829acbf92",
+    "historical_commit": "3fae44519800f5f9ea0dbfbbf44b963897746280"
+  }
+]

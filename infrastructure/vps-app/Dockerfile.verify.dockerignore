@@ -12,6 +12,13 @@
 !supabase/
 !supabase/migrations/
 !supabase/migrations/*.sql
+!supabase/vps-migrations/
+!supabase/vps-migrations/*.sql
+!ops/
+!ops/banking-vps/
+!ops/banking-vps/**
+!db/
+!db/**
 !scripts/
 !scripts/lib/
 !scripts/lib/cleanup-policy.ts
