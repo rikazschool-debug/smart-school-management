@@ -17,7 +17,7 @@ import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState, Section } from "@/components/states";
 import { ask, askText } from "@/components/confirm";
 import { bankConnectionSecretSave, bankConnectionTest, bankNotifyKeyGenerate, bankNotificationAddress } from "@/lib/banking/connections.functions";
-import { bankPreset, snbProfileDraft, snbProfileSchema } from "@/lib/banking/snb-profile";
+import { bankPreset, existingSnbDraft, snbProfileDraft, snbProfileSchema } from "@/lib/banking/snb-profile";
 import { SnbSettings } from "./snb-settings";
 import { Certificates } from "./certificates";
 import { AUTH_BY_KIND, AUTH_METHODS, CONN_STATUS, KINDS, PEM_SECRETS, SECRET_LABELS, SETUP_STATUS, TEST_CODES, bankError, fmtDate, requirementLabel } from "./labels";
@@ -100,7 +100,7 @@ function ConnectionDialog({ orgId, conn, productionAllowed, onClose }: { orgId: 
   const accs = useQuery({ queryKey: [KEY, "accounts", orgId, {}], queryFn: () => rpc<J[]>("bank_admin_accounts", { _org: orgId, _f: {} }) }).data ?? [];
   const [v, setV] = useState<J>({ id: conn.id, bank_id: conn.bank_id ?? "", name: conn.name ?? "", kind: conn.kind ?? "api", environment: conn.environment ?? "test", auth_method: conn.auth_method ?? "oauth2_client_credentials",
     mtls_required: !!conn.mtls_required, api_url: conn.api_url ?? "", token_url: conn.token_url ?? "", scopes: conn.scopes ?? "", sftp_host: conn.sftp_host ?? "", sftp_port: conn.sftp_port ?? "", sftp_path: conn.sftp_path ?? "",
-    notify_enabled: !!conn.notify_enabled, mtls_status: conn.mtls_status ?? "awaiting_bank", ip_allowlist_status: conn.ip_allowlist_status ?? "awaiting_bank", accounts: conn.accounts ?? [], protocol_config: conn.protocol_config ?? {} });
+    notify_enabled: !!conn.notify_enabled, mtls_status: conn.mtls_status ?? "awaiting_bank", ip_allowlist_status: conn.ip_allowlist_status ?? "awaiting_bank", accounts: conn.accounts ?? [], protocol_config: conn.protocol_config ?? {}, ...existingSnbDraft(conn) });
   const [outIps, setOutIps] = useState(ipsToLines(conn.ips ?? [], "outbound")); const [inIps, setInIps] = useState(ipsToLines(conn.ips ?? [], "inbound"));
   const bank = banks.find((b) => b.id === v.bank_id); const kinds = bank?.code === "MOCK" ? ["api", "sftp", "file", "mock"] : ["api", "sftp", "file"];
   const isApi = v.kind === "api" || v.kind === "mock";
@@ -124,7 +124,7 @@ function ConnectionDialog({ orgId, conn, productionAllowed, onClose }: { orgId: 
         {v.auth_method === "oauth2_client_credentials" && <div className="space-y-1"><Label htmlFor="cn-token">عنوان إصدار الرمز (Token URL)</Label><Input id="cn-token" dir="ltr" value={v.token_url} onChange={(e) => setV({ ...v, token_url: e.target.value })} /></div>}
         {v.auth_method === "oauth2_client_credentials" && <div className="space-y-1 sm:col-span-2"><Label htmlFor="cn-scopes">النطاقات (Scopes)</Label><Input id="cn-scopes" dir="ltr" value={v.scopes} onChange={(e) => setV({ ...v, scopes: e.target.value })} placeholder="كما يحددها البنك، مفصولة بمسافات" /></div>}
       </>}
-      {snb && <SnbSettings value={v.protocol_config} onChange={protocol_config => setV({ ...v, protocol_config })} />}
+      {snb && <>{Object.keys(existingSnbDraft(conn)).length > 0 && <p className="text-xs text-muted-foreground sm:col-span-2">جُهّزت مسودة الاتصال القديم بحقول الأهلي الموثقة. لا تتغير الإعدادات المحفوظة أو الأسرار قبل الضغط على حفظ.</p>}<SnbSettings value={v.protocol_config} onChange={protocol_config => setV({ ...v, protocol_config })} /></>}
       {v.kind === "sftp" && <>
         <div className="space-y-1"><Label htmlFor="cn-sftp-host">خادم SFTP</Label><Input id="cn-sftp-host" dir="ltr" value={v.sftp_host} onChange={(e) => setV({ ...v, sftp_host: e.target.value })} /></div>
         <div className="space-y-1"><Label htmlFor="cn-sftp-port">المنفذ</Label><Input id="cn-sftp-port" dir="ltr" inputMode="numeric" value={v.sftp_port} onChange={(e) => setV({ ...v, sftp_port: e.target.value })} placeholder="22" /></div>

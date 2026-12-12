@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { createServer, type Server } from "node:https";
 import { X509Certificate, verify } from "node:crypto";
 import { generateCsr, verifyCertificatePair } from "@/lib/banking/csr.server";
-import { bankPreset, snbProfileDraft, snbProfileSchema, snbEvidenceMissing, snbNotificationUrl } from "@/lib/banking/snb-profile";
+import { bankPreset, existingSnbDraft, snbProfileDraft, snbProfileSchema, snbEvidenceMissing, snbNotificationUrl } from "@/lib/banking/snb-profile";
 import { configuredAdapter } from "@/lib/banking/configured-adapter.server";
 import { snbPeerMatches } from "@/lib/banking/snb-transport.server";
 import { snbRelayHandler } from "../../ops/banking-vps/snb-relay";
@@ -54,6 +54,14 @@ afterEach(() => { vi.unstubAllEnvs(); reversalStatement = false; });
 afterAll(async () => { if (server) await new Promise<void>(resolve => server.close(() => resolve())); if (dir) rmSync(dir, { recursive: true, force: true }); });
 
 describe("bank enrollment configuration", () => {
+  it("reuses a legacy SNB API connection in an unsaved draft without resetting current profiles or other banks", () => {
+    const old = { bank_code: "SNB", kind: "api", protocol_config: {} };
+    expect(existingSnbDraft(old)).toMatchObject({ auth_method: "snb_rsa_mtls", mtls_required: true, protocol_config: { profile: "snb-isd-7269" } });
+    expect(old.protocol_config).toEqual({});
+    expect(existingSnbDraft({ ...old, protocol_config: profile() })).toEqual({});
+    expect(existingSnbDraft({ ...old, bank_code: "RJHI" })).toEqual({});
+    expect(existingSnbDraft({ ...old, kind: "file" })).toEqual({});
+  });
   it("uses SNB-specific authentication and leaves undocumented values empty", () => { expect(bankPreset("SNB")).toMatchObject({ auth_method: "snb_rsa_mtls", mtls_required: true, token_url: "" }); expect(bankPreset("RJHI")).toBeNull(); expect(snbEvidenceMissing(snbProfileDraft())).toContain("corporateId"); });
   it("accepts incomplete drafts but no credentials/unknown JSON properties", () => { expect(snbProfileSchema.safeParse(snbProfileDraft()).success).toBe(true); expect(snbProfileSchema.safeParse({ ...profile(), client_secret: "NEVER-CONFIG" }).success).toBe(false); });
   it("refuses schema mismatch, invalid dates and overlong generation windows", () => { expect(snbProfileSchema.safeParse({ ...profile(), schema: "isd-mt942-sample" }).success).toBe(false); expect(snbProfileSchema.safeParse({ ...profile(), probeFrom: "2026-02-30" }).success).toBe(false); expect(snbProfileSchema.safeParse({ ...profile(), maxDays: 0 }).success).toBe(false); });

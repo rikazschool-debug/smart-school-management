@@ -1072,3 +1072,5 @@ Wafeq permission, account, test scope or finance-ready row is enabled by this re
 - `bank_certificate_requests` is RLS enabled with no PUBLIC/anon/authenticated table grants; the owner RPC returns public CSR/status only. Internal CSR/private-key RPCs remain service-only. Generated private keys never return to the browser.
 - The gateway/worker retains the eight typed RPCs and no direct financial or bank-table rights; no new role or membership is granted. The limited automatic worker excludes old queues and simulator configurations.
 - The relay accepts only authenticated, current, linked-account, RSA-signed MT940/MT942 reads. It cannot route payments, arbitrary URLs or production requests. Existing accountant confirmation and sf_* finance authority remain unchanged.
+
+Legacy SNB API draft conversion is presentation-only; the same owner save RPC, revision invalidation and activation checks remain authoritative.

@@ -36,7 +36,12 @@ export function snbEvidenceMissing(p: SnbProfile): string[] {
   return missing;
 }
 export function bankPreset(code: string) {
-  return code === "SNB" ? { kind: "api", auth_method: "snb_rsa_mtls", mtls_required: true, token_url: "", scopes: "" } : null;
+  return code === "SNB" ? { kind: "api", auth_method: "snb_rsa_mtls", mtls_required: true, mtls_status: "awaiting_bank", token_url: "", scopes: "" } : null;
+}
+/** Upgrade an old SNB API editor draft only; nothing is persisted until the owner's explicit save. */
+export function existingSnbDraft(c: { bank_code?: string; kind?: string; protocol_config?: unknown }) {
+  return c.bank_code === "SNB" && c.kind === "api" && (!c.protocol_config || typeof c.protocol_config === "object" && Object.keys(c.protocol_config).length === 0)
+    ? { ...bankPreset("SNB")!, protocol_config: snbProfileDraft() } : {};
 }
 /** Runtime origin is server-owned; the client cannot turn the callback into an arbitrary address. */
 export function snbNotificationUrl(base: string, token: string) {
