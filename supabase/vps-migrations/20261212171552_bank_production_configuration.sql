@@ -319,7 +319,7 @@ declare s record; a record; j uuid; n integer:=0; lo date; hi date; checkpoint d
  for a in select ca.account_id from bank_connection_accounts ca where ca.connection_id=s.connection_id loop
  if _bank_sync_allowed(s.connection_id,a.account_id,_environment) then
  select greatest(s.coverage_start,coalesce(max(to_date)-1,s.coverage_start)) into lo from bank_sync_jobs where connection_id=s.connection_id and account_id=a.account_id and environment=_environment and origin='scheduled' and state='completed' and config_revision=s.config_revision;
- 
+
  IF s.protocol_config->>'profile'='snb-isd-7269' THEN
   max_days:=(s.protocol_config->>'maxDays')::integer;
   SELECT max(to_date) INTO checkpoint FROM bank_sync_jobs WHERE connection_id=s.connection_id AND account_id=a.account_id AND environment=_environment AND origin='scheduled' AND state='completed' AND config_revision=s.config_revision;
