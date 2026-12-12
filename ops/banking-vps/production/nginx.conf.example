@@ -14,11 +14,13 @@ server {
  # TLS proves private-key possession. The shared adapter must additionally pin the
  # enrolled bank leaf certificate, validity and client-auth purpose before ingest.
  ssl_verify_client optional_no_ca;
+ ssl_verify_depth 5;
  client_max_body_size 384k;
  location = /livez { access_log off; default_type application/json; return 200 '{"service":"rikaz-bank-production","transport":"paused-by-default"}'; }
  location = /healthz { proxy_pass http://unix:/run/rikaz-bank-production/gateway.sock; }
  location ~ ^/api/public/bank/notify/[0-9a-f-]{36}$ {
   access_log off;
+  error_log /dev/null crit;
   if ($ssl_client_escaped_cert = "") { return 403; }
   limit_req zone=rikaz_bank_production burst=10 nodelay;
   proxy_set_header X-Rikaz-Peer-IP $remote_addr;
@@ -29,6 +31,7 @@ server {
  }
  location ~ ^/api/private/bank/transport/[0-9a-f-]{36}$ {
   access_log off;
+  error_log /dev/null crit;
   limit_req zone=rikaz_bank_production burst=10 nodelay;
   proxy_set_header X-Rikaz-Peer-IP $remote_addr;
   proxy_set_header X-Rikaz-Bank-Verified "";
