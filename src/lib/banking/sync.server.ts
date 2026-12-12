@@ -18,13 +18,13 @@ export function syncError(e: unknown): { code: string; retryable: boolean } {
   return { code: 'worker_error', retryable: false };
 }
 export async function runSyncTurn(environment: 'test' | 'production', jobId?: string, rpc: SyncRpc = adminRpc, resolveAdapter: (bank: string, runtime?: ConnectionRuntime) => ConnectionAdapter | Promise<ConnectionAdapter> = async (bank, runtime) => (await import('./configured-adapter.server')).configuredAdapter(bank, runtime)): Promise<WorkerResult> {
-  // This phase cannot activate a production transport, even if someone supplies a production job ID.
-  if (environment !== 'test') return { job: null, state: 'environment_refused' };
+  if (!(await import('./environment-policy')).bankTransportApproved(environment)) return { job: null, state: 'environment_refused' };
   const job = await rpc<Job | null>('_bank_sync_claim', { _environment: environment, _job: jobId ?? null });
   if (!job) return { job: null, state: 'idle' };
   try {
     // Rechecks current flags, account ownership, revision and lease before touching an adapter or fetching secrets.
     const r = await rpc<SyncRuntime>('_bank_sync_runtime', { _job: job.id, _lease: job.lease_token });
+    if (r.runtime.environment !== environment || r.job.environment !== environment) throw new BankAdapterError('not_configured', false);
     let adapter = await resolveAdapter(r.bank_code, r.runtime);
     if (r.bank_code === 'MOCK' && Object.keys(r.runtime.protocolConfig ?? {}).length === 0) {
       if (r.runtime.environment !== 'test') throw new BankAdapterError('not_configured', false);
@@ -60,7 +60,7 @@ export async function runSyncTurn(environment: 'test' | 'production', jobId?: st
   }
 }
 export async function runSyncScheduler(environment: 'test' | 'production', rpc: SyncRpc = adminRpc, turns = 10) {
-  if (environment !== 'test') return { scheduled: 0, results: [] as WorkerResult[], state: 'environment_refused' };
+  if (!(await import('./environment-policy')).bankTransportApproved(environment)) return { scheduled: 0, results: [] as WorkerResult[], state: 'environment_refused' };
   const scheduled = await rpc<number>('_bank_sync_tick', { _environment: environment });
   const results: WorkerResult[] = [];
   for (let i = 0; i < Math.min(10, Math.max(1, turns)); i++) { const r = await runSyncTurn(environment, undefined, rpc); if (!r.job) break; results.push(r); }
@@ -68,7 +68,7 @@ export async function runSyncScheduler(environment: 'test' | 'production', rpc: 
 }
 export async function runAuthorizedJob(job: string) {
   const env = await serverEnvironment();
-  if (env !== 'test') return { job, state: 'environment_refused' };
+  if (!env || !(await import('./environment-policy')).bankTransportApproved(env)) return { job, state: 'environment_refused' };
   let r: WorkerResult = { job, state: 'queued' };
   for (let i = 0; i < 5; i++) { r = await runSyncTurn(env, job); if (r.state !== 'queued') break; }
   return r;

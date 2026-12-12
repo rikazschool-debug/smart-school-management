@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 import { selectCls } from "@/components/ui/native-select";
 
 /** Values come from enrollment, never from a sample account in the ISD. Secrets have their own server form. */
-export function SnbSettings({ value: p, onChange }: { value: SnbProfile; onChange: (value: SnbProfile) => void }) {
+export function SnbSettings({ value: p, onChange, environment = "test" }: { value: SnbProfile; onChange: (value: SnbProfile) => void; environment?: "test" | "production" }) {
   const set = <K extends keyof SnbProfile>(k: K, v: SnbProfile[K]) => onChange({ ...p, [k]: v });
   const input = (k: "corporateId" | "identifier" | "sender" | "receiver" | "ackSender" | "ackReceiver" | "probeFrom" | "probeTo", title: string, type = "text") => <div className="space-y-1" key={k}><Label htmlFor={`snb-${k}`}>{title}</Label><Input id={`snb-${k}`} type={type} dir="ltr" value={p[k]} onChange={e => set(k, e.target.value)} /></div>;
   const pick = (k: "transport" | "service" | "schema" | "signingPart" | "padding" | "notificationIdentity" | "statementIdentity" | "statementReversalOriginal" | "reversalField", title: string, choices: [string, string][]) => <div className="space-y-1" key={k}><Label htmlFor={`snb-${k}`}>{title}</Label><select id={`snb-${k}`} className={selectCls("w-full")} value={p[k]} onChange={e => onChange({ ...p, [k]: e.target.value, ...(k === "service" && e.target.value === "MT940" ? { schema: "isd-table" } : {}) })}>{choices.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select></div>;
@@ -12,7 +12,7 @@ export function SnbSettings({ value: p, onChange }: { value: SnbProfile; onChang
   return <fieldset className="space-y-3 rounded-xl border p-3 sm:col-span-2" data-testid="snb-settings"><legend className="px-2 font-semibold">الأهلي — ISD 7269</legend>
     <p className="text-xs text-muted-foreground">المصادقة: x-ibm-client-id وx-ibm-client-secret + توقيع RSA/SHA‑256 + mTLS. لا يحتاج OAuth. يجوز حفظ مسودة ناقصة؛ الاختبار والتفعيل يظلان مغلقين. إعداد النقل الحقيقي يحتاج اعتماد تشغيل مستقل ولا يُفعّل من هذه الشاشة وحدها.</p>
     <div className="grid gap-3 sm:grid-cols-2">
-      {pick("transport", "وجهة التنفيذ", [["bank-uat", "بيئة UAT المعتمدة لدى الأهلي"], ["simulator", "محاكي معزول فقط — لا يعمل على السحابة المتصلة"]])}
+      {pick("transport", "وجهة التنفيذ", environment === "production" ? [["bank-production", "إنتاج الأهلي — إعداد فقط حتى اعتماد التشغيل"]] : [["bank-uat", "بيئة UAT المعتمدة لدى الأهلي"], ["simulator", "محاكي معزول فقط — لا يعمل على السحابة المتصلة"]])}
       {input("corporateId", "Corporate ID لدى الأهلي")}
       {pick("service", "خدمة كشف الحساب", [["MT940", "MT940 — كشف يومي بتاريخ إنشاء الكشف"], ["MT942", "MT942 — كشف خلال اليوم"]])}
       {input("identifier", "Identifier لخدمة MT940")}

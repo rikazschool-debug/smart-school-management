@@ -1,0 +1,12 @@
+[Unit]
+Description=Rikaz production bank UID network boundary (database only)
+After=docker.service network-online.target
+Before=rikaz-bank-production-gateway.service rikaz-bank-production-worker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/rikaz-bank-production/admin/egress.py
+RemainAfterExit=yes
+UMask=0077
+[Install]
+WantedBy=multi-user.target

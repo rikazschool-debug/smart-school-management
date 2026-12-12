@@ -3,6 +3,7 @@ import { request } from "node:https";
 import { X509Certificate } from "node:crypto";
 import { resolvePaymentUrl } from "../payment-transport.server";
 import { BankAdapterError, type ConnectionRuntime } from "./types";
+import { bankTransportApproved } from "./environment-policy";
 
 export async function snbPost(rt: ConnectionRuntime, bytes: Uint8Array, headers: Record<string, string>, signal?: AbortSignal) {
   if (process.env["RIKAZ_ISOLATED_STACK"] !== "1" || process.env["RIKAZ_BANK_USE_RELAY"] === "1") return (await import("./snb-relay")).relaySnbPost(rt, bytes, signal);
@@ -19,7 +20,7 @@ export async function snbDirectPost(rt: ConnectionRuntime, bytes: Uint8Array, he
     address = { address: "127.0.0.1", family: 4 };
   } else {
     // Owner's later real-UAT approval is operational, not a checkbox able to override the server.
-    if (process.env["RIKAZ_SNB_UAT_APPROVED"] !== "1" || rt.environment !== "test" || rt.bankCode !== "SNB") throw new BankAdapterError("not_configured", false);
+    if (!bankTransportApproved(rt.environment) || rt.bankCode !== "SNB" || (rt.environment === "test" ? process.env["RIKAZ_SNB_UAT_APPROVED"] !== "1" || profile.transport !== "bank-uat" : profile.transport !== "bank-production")) throw new BankAdapterError("not_configured", false);
     // Enrollment supplies exact endpoints. Constrain them to the official bank domain; redirects are never followed.
     const u = new URL(rt.apiUrl ?? "");
     if (!/^(?:[a-z0-9-]+\.)*alahli\.com$/.test(u.hostname) || u.search) throw new BankAdapterError("not_configured", false);
@@ -50,7 +51,11 @@ export async function snbDirectPost(rt: ConnectionRuntime, bytes: Uint8Array, he
   });
 }
 /** Called only with the transport's verified mTLS peer, never an HTTP header from a public caller. */
-export function snbPeerMatches(expected: string, verified: string | undefined) {
+export function snbPeerMatches(expected: string, verified: string | undefined, production = false) {
   if (!verified) return false;
-  try { const e = new X509Certificate(expected), v = new X509Certificate(verified); return e.fingerprint256 === v.fingerprint256 && Date.parse(v.validFrom) <= Date.now() && Date.parse(v.validTo) > Date.now(); } catch { return false; }
+  try {
+    const e = new X509Certificate(expected), v = new X509Certificate(verified);
+    if (production && (v.ca || v.publicKey.asymmetricKeyType === "rsa" && (v.publicKey.asymmetricKeyDetails?.modulusLength ?? 0) < 2048 || v.keyUsage && !v.keyUsage.includes("1.3.6.1.5.5.7.3.2"))) return false;
+    return e.fingerprint256 === v.fingerprint256 && Date.parse(v.validFrom) <= Date.now() && Date.parse(v.validTo) > Date.now();
+  } catch { return false; }
 }

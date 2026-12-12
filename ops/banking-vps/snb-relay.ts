@@ -9,7 +9,7 @@ import { BankAdapterError } from "../../src/lib/banking/types";
 import type { SyncRpc } from "../../src/lib/banking/sync.server";
 
 /** Replay state is for read-only probes only. The durable ingest/lease/financial authorities remain in Postgres. */
-export function snbRelayHandler(rpc: SyncRpc, stopped: () => boolean) {
+export function snbRelayHandler(rpc: SyncRpc, stopped: () => boolean, environment: "test" | "production" = "test") {
   const seen = new Map<string, number>();
   return async (request: Request, token: string): Promise<Response> => {
     const refuse = (status: number, code = "auth_failed") => Response.json({ code }, { status, headers: { "Cache-Control": "no-store", "X-Rikaz-Error": code } });
@@ -25,7 +25,7 @@ export function snbRelayHandler(rpc: SyncRpc, stopped: () => boolean) {
       const raw = new TextDecoder("utf-8", { fatal: true }).decode(b);
       const target = await rpc<{ runtime?: ConnectionRuntime; controlPaused?: boolean } | null>("_bank_notify_lookup", { _token: token });
       const rt = target?.runtime, key = rt?.secrets.transport_key;
-      if (!rt || !key || rt.environment !== "test" || target?.controlPaused || !safeEqual(sig, await hmacSha256Hex(key, `${timestamp}.${nonce}.${raw}`))) return refuse(401);
+      if (!rt || !key || rt.environment !== environment || target?.controlPaused || !safeEqual(sig, await hmacSha256Hex(key, `${timestamp}.${nonce}.${raw}`))) return refuse(401);
       for (const [k, expiry] of seen) if (expiry < Date.now()) seen.delete(k);
       const replay = `${token}:${nonce}`; if (seen.has(replay)) return refuse(409); if (seen.size >= 5000) return refuse(429);
       const data = JSON.parse(raw);

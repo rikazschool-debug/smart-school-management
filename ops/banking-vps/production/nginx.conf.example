@@ -1,0 +1,43 @@
+# Independent SNI. No application/test vhost is changed.
+server {
+ listen 80;
+ server_name banking.kalmalki.com;
+ location /.well-known/acme-challenge/ { root /var/www/rikaz-bank-production-acme; }
+ location / { return 308 https://$host$request_uri; }
+}
+server {
+ listen 443 ssl;
+ server_name banking.kalmalki.com;
+ ssl_certificate /etc/rikaz-bank-production/letsencrypt/live/banking-production/fullchain.pem;
+ ssl_certificate_key /etc/rikaz-bank-production/letsencrypt/live/banking-production/privkey.pem;
+ ssl_protocols TLSv1.2 TLSv1.3;
+ # TLS proves private-key possession. The shared adapter must additionally pin the
+ # enrolled bank leaf certificate, validity and client-auth purpose before ingest.
+ ssl_verify_client optional_no_ca;
+ ssl_verify_depth 5;
+ client_max_body_size 384k;
+ location = /livez { access_log off; default_type application/json; return 200 '{"service":"rikaz-bank-production","transport":"paused-by-default"}'; }
+ location = /healthz { proxy_pass http://unix:/run/rikaz-bank-production/gateway.sock; }
+ location ~ ^/api/public/bank/notify/[0-9a-f-]{36}$ {
+  access_log off;
+  error_log /dev/null crit;
+  if ($ssl_client_escaped_cert = "") { return 403; }
+  limit_req zone=rikaz_bank_production burst=10 nodelay;
+  proxy_set_header X-Rikaz-Peer-IP $remote_addr;
+  proxy_set_header X-Rikaz-Bank-Verified PINNED_CLIENT_CERTIFICATE;
+  proxy_set_header X-Rikaz-Bank-Certificate $ssl_client_escaped_cert;
+  proxy_pass http://unix:/run/rikaz-bank-production/gateway.sock;
+  proxy_read_timeout 20s;
+ }
+ location ~ ^/api/private/bank/transport/[0-9a-f-]{36}$ {
+  access_log off;
+  error_log /dev/null crit;
+  limit_req zone=rikaz_bank_production burst=10 nodelay;
+  proxy_set_header X-Rikaz-Peer-IP $remote_addr;
+  proxy_set_header X-Rikaz-Bank-Verified "";
+  proxy_set_header X-Rikaz-Bank-Certificate "";
+  proxy_pass http://unix:/run/rikaz-bank-production/gateway.sock;
+  proxy_read_timeout 20s;
+ }
+ location / { return 404; }
+}

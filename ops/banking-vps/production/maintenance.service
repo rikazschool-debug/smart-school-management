@@ -1,0 +1,8 @@
+[Unit]
+Description=Rikaz production bank local health and certificate expiry
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/rikaz-bank-production/admin/maintenance.py
+UMask=0077
+StandardOutput=journal
+StandardError=journal
