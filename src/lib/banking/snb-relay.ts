@@ -1,13 +1,15 @@
 // Cloudflare-compatible caller. Neither TLS private keys nor bank credentials cross this request.
 import { hmacSha256Hex } from "./connection-crypto";
 import { BankAdapterError, type ConnectionRuntime } from "./types";
+import { bankNotificationOrigin, bankTransportApproved } from "./environment-policy";
 
 export async function relaySnbPost(rt: ConnectionRuntime, bytes: Uint8Array, signal?: AbortSignal) {
-  if (rt.environment !== "test" || !rt.notifyToken || !rt.secrets.transport_key || !rt.configRevision) throw new BankAdapterError("not_configured", false);
+  if (!bankTransportApproved(rt.environment) || !rt.notifyToken || !rt.secrets.transport_key || !rt.configRevision) throw new BankAdapterError("not_configured", false);
   const isolated = process.env["RIKAZ_ISOLATED_STACK"] === "1";
-  const origin = isolated ? process.env["RIKAZ_BANK_ISOLATED_RELAY_ORIGIN"] : "https://banking-test.kalmalki.com";
+  const expectedOrigin = bankNotificationOrigin(rt.environment);
+  const origin = isolated && rt.environment === "test" ? process.env["RIKAZ_BANK_ISOLATED_RELAY_ORIGIN"] : expectedOrigin;
   const u = new URL(origin ?? "");
-  if (u.protocol !== "https:" || u.username || u.password || u.pathname !== "/" || u.search || u.hash || (isolated ? u.hostname !== "localhost" : u.origin !== "https://banking-test.kalmalki.com")) throw new BankAdapterError("not_configured", false);
+  if (u.protocol !== "https:" || u.username || u.password || u.pathname !== "/" || u.search || u.hash || (isolated && rt.environment === "test" ? u.hostname !== "localhost" : u.origin !== expectedOrigin)) throw new BankAdapterError("not_configured", false);
   const timestamp = String(Math.floor(Date.now() / 1000)), nonce = crypto.randomUUID();
   const body = JSON.stringify({ revision: rt.configRevision, payload: btoa(Array.from(bytes, b => String.fromCharCode(b)).join("")) });
   const signature = await hmacSha256Hex(rt.secrets.transport_key, `${timestamp}.${nonce}.${body}`);

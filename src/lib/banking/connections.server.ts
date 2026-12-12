@@ -33,7 +33,7 @@ export async function serverEnvironment(): Promise<"test" | "production" | null>
   const url = process.env["SUPABASE_URL"];
   if (process.env["RIKAZ_ISOLATED_STACK"] === "1") {
     const guard = await import("@/integrations/supabase/isolated-guard");
-    guard.assertIsolatedSupabaseUrl(url ?? "", true); return "test";
+    guard.assertIsolatedSupabaseUrl(url ?? "", true); return process.env["RIKAZ_ISOLATED_BANK_ENVIRONMENT"] === "production" ? "production" : "test";
   }
   if (p.isConnectionTestBackend(url)) return "test";
   if (p.isProductionPaymentBackend(url)) return "production";

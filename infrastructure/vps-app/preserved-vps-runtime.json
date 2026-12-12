@@ -2,7 +2,8 @@
   "format": 1,
   "source_revision": "18f71667e2f6c60e774627e49ceb52ff543ca621",
   "restore_roles": [
-    "push_worker"
+    "push_worker",
+    "rikaz_bank_worker"
   ],
   "added_objects": [
     {
@@ -1605,6 +1606,62 @@
       "grantor": "supabase_admin",
       "object": "public.user_blocks",
       "privilege": "UPDATE"
+    },
+    {
+      "object": "public._bank_notify_ingest(_conn uuid, _delivery text, _sha text, _bytes integer, _ip inet, _txns jsonb)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "object": "public._bank_notify_lookup(_token uuid)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "object": "public._bank_notify_reject(_conn uuid, _reason text, _sha text, _bytes integer, _ip inet)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "object": "public._bank_sync_claim(_environment text, _job uuid)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "object": "public._bank_sync_commit(_job uuid, _lease uuid, _page integer, _txns jsonb, _next text)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "object": "public._bank_sync_fail(_job uuid, _lease uuid, _code text, _retryable boolean)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "object": "public._bank_sync_runtime(_job uuid, _lease uuid)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "object": "public._bank_sync_tick(_environment text)",
+      "grantee": "rikaz_bank_worker",
+      "grantor": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
     }
   ]
 }

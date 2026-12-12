@@ -1950,3 +1950,6 @@ Source: accepted production `5962fe06`; working branch `codex/snb-completion-202
 The acceptance report records the exact final tests and cloud migration receipt separately; unfinished checks are not implied by this source entry.
 
 Legacy SNB API settings are reopened as an unsaved ISD draft, preserving the connection ID/accounts and all saved values until explicit owner save. Configured profiles and other banks remain untouched. The regression test covers this draft-only transition.
+
+
+2026-12-12 — SNB production configuration review: split configuration readiness from execution permission, add a VPS-only forward migration, separate production gateway/worker identity and TLS/credentials/socket/egress, pinned client-leaf validation and new network-none acceptance. Production bank requests, collection activation and cloud changes are excluded. Evidence and final CI/deployment identifiers are recorded in the task acceptance report after execution; no real-bank acceptance is claimed by synthetic tests.

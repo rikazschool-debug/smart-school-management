@@ -72,6 +72,7 @@ describe("certificate custody", () => {
   it("refuses mismatched, expired and not-yet-valid pairs", () => { const other = generateCsr(subject, 2048); expect(() => verifyCertificatePair(certificate, other.privateKey, "mtls")).toThrow(); expect(() => verifyCertificatePair(certificate, key, "mtls", Date.parse("2100-01-01"))).toThrow(); expect(() => verifyCertificatePair(certificate, key, "mtls", 0)).toThrow(); });
   it("refuses controls and unsupported key sizes", () => { expect(() => generateCsr({ ...subject, commonName: "a\nb" }, 2048)).toThrow(); expect(() => generateCsr(subject, 1024 as 2048)).toThrow(); });
   it("never trusts a caller's claimed TLS header", () => { expect(snbPeerMatches(certificate, undefined)).toBe(false); expect(snbPeerMatches(certificate, "invalid")).toBe(false); expect(snbPeerMatches(certificate, certificate)).toBe(true); });
+  it("pins a valid client leaf and refuses a CA certificate on production", () => { expect(snbPeerMatches(certificate, certificate, true)).toBe(true); expect(snbPeerMatches(ca, ca, true)).toBe(false); expect(snbPeerMatches(certificate, ca, true)).toBe(false); });
 });
 describe("actual configured adapter over isolated mutual TLS", () => {
   it("uses the explicitly confirmed, distinct SWIFT original reference for a reversal", async () => {

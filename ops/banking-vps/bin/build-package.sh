@@ -27,5 +27,6 @@ export BANK_PACKAGE_OUTPUT="$out"
 (cd "$out" && sha256sum ops/banking-vps/gateway.mjs ops/banking-vps/worker.mjs ops/banking-vps/database.mjs > COMPATIBLE-P89-LIMITED-IDENTITY)
 cp ops/banking-vps/preflight.sql "$out/ops/banking-vps/"
 cp -R ops/banking-vps/systemd ops/banking-vps/nginx ops/banking-vps/bin "$out/ops/banking-vps/"
+cp -R ops/banking-vps/production "$out/ops/banking-vps/"
 printf '{"source_commit":"%s","environment":"test","bank_activation":false,"bun":"1.3.11"}\n' "$BANK_SOURCE_COMMIT" > "$out/package.json"
 printf 'standalone_bank_package_built_activation_closed\n'

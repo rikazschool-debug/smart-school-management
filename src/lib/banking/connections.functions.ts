@@ -70,6 +70,7 @@ export const bankConnectionTest = createServerFn({ method: "POST" })
     const t = await s.userRpc<Ticket>(context.supabase, "bank_connection_ticket", { _conn: data.connection_id, _purpose: "test" });
     const env = await s.serverEnvironment();
     if (env !== t.environment) return { ok: false, code: "environment_refused", recorded: false, detail: "هذا الخادم لا يخدم بيئة هذا الاتصال" };
+    if (!(await import("./environment-policy")).bankTransportApproved(env)) return { ok: false, code: "production_not_approved", recorded: false, detail: "إعدادات الإنتاج متاحة؛ الاتصال الحقيقي ينتظر اعتماد تشغيل مستقل" };
     const { rt, revision, ticketRevision, actor } = await s.loadRuntime(t.ticket);
     if (revision !== ticketRevision) return { ok: false, code: "stale", recorded: false, detail: "تغيرت الإعدادات أثناء الاختبار؛ أعد المحاولة" };
     let result: { ok: boolean; code: string; detail: string };
@@ -84,9 +85,9 @@ export const bankCsrGenerate = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ connection_id: uuid, purpose: z.enum(["mtls", "signing"]), bits: z.union([z.literal(2048), z.literal(3072), z.literal(4096)]), subject: z.object({ commonName: z.string().min(1).max(64), organization: z.string().min(1).max(64), organizationalUnit: z.string().max(64), country: z.string().regex(/^[A-Z]{2}$/), city: z.string().min(1).max(64), state: z.string().max(64) }).strict() }).parse(d))
   .handler(async ({ data, context }) => {
     const s = await import("./connections.server");
-    if (await s.serverEnvironment() !== "test") throw new Error("هذه العملية متاحة في بيئة الاختبار فقط");
+    const env = await s.serverEnvironment(); if (!env) throw new Error("خادم إعدادات البنك غير معتمد");
     const t = await s.userRpc<Ticket>(context.supabase, "bank_connection_ticket", { _conn: data.connection_id, _purpose: "secret", _kind: data.purpose === "mtls" ? "private_key" : "signing_private_key" });
-    if (t.environment !== "test") throw new Error("بيئة الاتصال غير مسموحة");
+    if (t.environment !== env) throw new Error("بيئة الاتصال لا تطابق هذا الخادم");
     const c = await import("./csr.server"); const pair = c.generateCsr(data.subject, data.bits);
     const id = await s.adminRpc<string>("_bank_conn_csr_store", { _ticket: t.ticket, _purpose: data.purpose, _key: pair.privateKey, _csr: pair.csr, _subject: data.subject });
     return { id, csr: pair.csr };
@@ -98,9 +99,9 @@ export const bankCertificateInstall = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ connection_id: uuid, purpose: z.enum(["mtls", "signing"]), request_id: uuid.nullable(), certificate: z.string().min(100).max(20000), private_key: z.string().min(100).max(20000).optional() }).parse(d))
   .handler(async ({ data, context }) => {
     const s = await import("./connections.server");
-    if (await s.serverEnvironment() !== "test") throw new Error("هذه العملية متاحة في بيئة الاختبار فقط");
+    const env = await s.serverEnvironment(); if (!env) throw new Error("خادم إعدادات البنك غير معتمد");
     const t = await s.userRpc<Ticket>(context.supabase, "bank_connection_ticket", { _conn: data.connection_id, _purpose: "secret", _kind: data.purpose === "mtls" ? "certificate" : "signing_certificate" });
-    if (t.environment !== "test") throw new Error("بيئة الاتصال غير مسموحة");
+    if (t.environment !== env) throw new Error("بيئة الاتصال لا تطابق هذا الخادم");
     if (data.request_id && data.private_key || !data.request_id && !data.private_key) throw new Error("اختر طلب CSR أو استيراد زوج شهادة ومفتاح");
     const key = data.request_id ? await s.adminRpc<string>("_bank_conn_csr_pending", { _ticket: t.ticket, _request: data.request_id }) : data.private_key!;
     const c = await import("./csr.server"); let meta;
@@ -114,9 +115,9 @@ export const bankNotificationAddress = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ org_id: uuid, connection_id: uuid }).parse(d))
   .handler(async ({ data, context }) => {
     const s = await import("./connections.server");
-    const list = await s.userRpc<{ connections: { id: string; notify_token: string | null }[] }>(context.supabase, "bank_connections_list", { _org: data.org_id });
+    const list = await s.userRpc<{ connections: { id: string; notify_token: string | null; environment: "test" | "production" }[] }>(context.supabase, "bank_connections_list", { _org: data.org_id });
     const conn = list.connections.find(c => c.id === data.connection_id); if (!conn?.notify_token) return { url: null };
-    const base = process.env["RIKAZ_BANK_NOTIFY_ORIGIN"] ?? "https://banking-test.kalmalki.com";
-    if (!base || await s.serverEnvironment() !== "test") return { url: null };
+    const env = await s.serverEnvironment(); if (!env || env !== conn.environment) return { url: null };
+    const base = env === "test" && process.env["RIKAZ_ISOLATED_STACK"] === "1" ? process.env["RIKAZ_BANK_NOTIFY_ORIGIN"] ?? "https://banking-test.kalmalki.com" : (await import("./environment-policy")).bankNotificationOrigin(env);
     const p = await import("./snb-profile"); return { url: p.snbNotificationUrl(base, conn.notify_token) };
   });

@@ -1074,3 +1074,6 @@ Wafeq permission, account, test scope or finance-ready row is enabled by this re
 - The relay accepts only authenticated, current, linked-account, RSA-signed MT940/MT942 reads. It cannot route payments, arbitrary URLs or production requests. Existing accountant confirmation and sf_* finance authority remain unchanged.
 
 Legacy SNB API draft conversion is presentation-only; the same owner save RPC, revision invalidation and activation checks remain authoritative.
+
+
+Production SNB configuration (2026-12-12): only the organization owner/platform admin may save that organization’s production profile, request secret/CSR tickets and install matching certificates. Configuration permission is independent from transport approval. Teacher/accountant/foreign-org identities retain no bank-connection setup authority; direct bank/Vault tables remain inaccessible. The separate worker has eight typed RPCs only; no finance/table grants or service key. Real production test/enable/notification/sync remain closed pending separate operational approval.
