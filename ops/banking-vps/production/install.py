@@ -5,6 +5,11 @@ def run(args,**kw):
  p=subprocess.run(args,capture_output=True,timeout=120,**kw)
  if p.returncode:raise RuntimeError('production_install_refused:'+args[0])
  return p.stdout
+def code_directory(path):
+ assert not path.is_symlink(),'code_directory_symlink_refused'
+ path.mkdir(mode=0o755,parents=True,exist_ok=True)
+ # umask 077 protects credentials, but must not hide root-owned executable code.
+ path.chmod(0o755)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--package',type=pathlib.Path,required=True);p.add_argument('--proof',type=pathlib.Path,required=True);p.add_argument('--apply',action='store_true');a=p.parse_args();assert os.geteuid()==0
  os.umask(0o077);package=a.package.resolve();proof=json.loads(a.proof.read_text());meta=json.loads((package/'package.json').read_text())
@@ -20,7 +25,7 @@ def main():
  assert not BASE.exists(),'existing_install_requires_separate_review'
  try:pwd.getpwnam('rikaz-bank-production');raise RuntimeError('existing_uid_requires_review')
  except KeyError:run(['useradd','--system','--no-create-home','--home-dir','/nonexistent','--shell','/usr/sbin/nologin','rikaz-bank-production'])
- for path in [BASE,BASE/'releases',BASE/'bin',BASE/'admin']:path.mkdir(mode=0o755,parents=True,exist_ok=True)
+ for path in [BASE,BASE/'releases',BASE/'bin',BASE/'admin']:code_directory(path)
  release=BASE/'releases'/meta['source_commit'];shutil.copytree(package,release)
  for directory,dirs,files in os.walk(release):
   pathlib.Path(directory).chmod(0o755)
@@ -36,9 +41,19 @@ def main():
   shutil.copy2(source/(kind+'.service'),pathlib.Path('/etc/systemd/system')/('rikaz-bank-production-'+kind+'.service'))
  shutil.copy2(source/'maintenance.timer','/etc/systemd/system/rikaz-bank-production-maintenance.timer')
  run(['systemd-analyze','verify',*[str(pathlib.Path('/etc/systemd/system')/('rikaz-bank-production-'+k+'.service'))for k in ['egress','gateway','worker','maintenance']]])
- run(['systemctl','daemon-reload']);run(['systemctl','enable','--now','rikaz-bank-production-egress.service','rikaz-bank-production-gateway.service','rikaz-bank-production-worker.service'])
- # Confirm paused over the Unix socket before exposing a new independent vhost.
- status=run(['curl','--silent','--output','/dev/null','--write-out','%{http_code}','--unix-socket','/run/rikaz-bank-production/gateway.sock','http://localhost/healthz']).decode();assert status=='503'
+ run(['systemctl','daemon-reload'])
+ try:
+  run(['systemctl','enable','--now','rikaz-bank-production-egress.service','rikaz-bank-production-gateway.service','rikaz-bank-production-worker.service'])
+  # Confirm actual readiness, rather than Type=simple's optimistic start result.
+  for attempt in range(30):
+   try:
+    status=run(['curl','--silent','--output','/dev/null','--write-out','%{http_code}','--unix-socket','/run/rikaz-bank-production/gateway.sock','http://localhost/healthz']).decode()
+    if status=='503':break
+   except RuntimeError:pass
+   time.sleep(.5)
+  else:raise RuntimeError('paused_gateway_socket_not_ready')
+ except Exception:
+  run(['systemctl','stop','rikaz-bank-production-gateway.service','rikaz-bank-production-worker.service']);raise
  vhost=pathlib.Path('/etc/nginx/sites-available/rikaz-bank-production');enabled=pathlib.Path('/etc/nginx/sites-enabled/rikaz-bank-production');assert not vhost.exists()and not enabled.exists()
  acme=pathlib.Path('/var/www/rikaz-bank-production-acme');acme.mkdir(mode=0o755,exist_ok=True)
  vhost.write_text('server { listen 80; server_name banking.kalmalki.com; location /.well-known/acme-challenge/ { root /var/www/rikaz-bank-production-acme; } location / { return 503; } }\n');vhost.chmod(0o644);enabled.symlink_to(vhost)

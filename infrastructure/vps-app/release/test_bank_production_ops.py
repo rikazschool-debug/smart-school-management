@@ -1,0 +1,30 @@
+import importlib.util,os,pathlib,stat,struct,sys,tempfile,unittest
+ROOT=pathlib.Path(__file__).resolve().parents[3]
+def module(name):
+ p=ROOT/'ops/banking-vps/production'/name;spec=importlib.util.spec_from_file_location('bank_ops_'+name.replace('-','_'),p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+@unittest.skipUnless(sys.platform=='linux','POSIX permissions and native Linux ACLs')
+class ProductionDirectoryTest(unittest.TestCase):
+ def test_code_stays_traversable_with_private_umask(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   p=pathlib.Path(tmp)/'code';old=os.umask(0o077)
+   try:module('install.py').code_directory(p)
+   finally:os.umask(old)
+   self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o755)
+ def test_code_directory_refuses_symlink(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   p=pathlib.Path(tmp);target=p/'private';target.mkdir(mode=0o700);link=p/'code';link.symlink_to(target,target_is_directory=True)
+   with self.assertRaises(AssertionError):module('install.py').code_directory(link)
+   self.assertEqual(stat.S_IMODE(target.stat().st_mode),0o700)
+ def test_search_acl_preserves_owner_and_group_and_grants_no_listing_or_write(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   p=pathlib.Path(tmp);before=p.stat();uid=os.getuid()+1;module('directory-access.py').grant_search(p,uid)
+   after=p.stat();self.assertEqual((after.st_uid,after.st_gid),(before.st_uid,before.st_gid))
+   data=os.getxattr(p,'system.posix_acl_access');self.assertEqual(struct.unpack_from('<I',data)[0],2)
+   entries=[struct.unpack_from('<HHI',data,i)for i in range(4,len(data),8)]
+   self.assertIn((2,1,uid),entries);self.assertIn((32,0,0xffffffff),entries)
+   self.assertEqual(stat.S_IMODE(after.st_mode),0o750)
+ def test_search_acl_refuses_symlink(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   p=pathlib.Path(tmp);target=p/'target';target.mkdir(mode=0o700);link=p/'link';link.symlink_to(target,target_is_directory=True)
+   with self.assertRaises(OSError):module('directory-access.py').grant_search(link,os.getuid()+1)
+   self.assertEqual(stat.S_IMODE(target.stat().st_mode),0o700)

@@ -1077,3 +1077,5 @@ Legacy SNB API draft conversion is presentation-only; the same owner save RPC, r
 
 
 Production SNB configuration (2026-12-12): only the organization owner/platform admin may save that organization’s production profile, request secret/CSR tickets and install matching certificates. Configuration permission is independent from transport approval. Teacher/accountant/foreign-org identities retain no bank-connection setup authority; direct bank/Vault tables remain inaccessible. The separate worker has eight typed RPCs only; no finance/table grants or service key. Real production test/enable/notification/sync remain closed pending separate operational approval.
+
+Production bank OS access: executable code directories are root-owned 0755; secret configuration stays 0700/0600. Nginx has search-only access to the new runtime directory and read/write on its socket, with no new group memberships or credential access. Worker database grants remain exactly the previously reviewed eight RPCs.
