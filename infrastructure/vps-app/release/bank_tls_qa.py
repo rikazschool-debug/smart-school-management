@@ -9,7 +9,7 @@ def verify(root,archive,image):
  original=qa.run
  def local_listener(a,**kw):
   # Only this disposable namespace gains loopback TCP; no published/host network.
-  a=[x.replace("listen_addresses=''","listen_addresses='127.0.0.1'")if isinstance(x,str)else x for x in a];return original(a,**kw)
+  a=[x.replace("listen_addresses=''","listen_addresses='127.0.0.1'").replace(' -c ssl=off','')if isinstance(x,str)else x for x in a];return original(a,**kw)
  qa.run=local_listener
  try:
   with qa.Sandbox(root)as s,tempfile.TemporaryDirectory(prefix='rikaz-prod-tls-qa-')as tmp:
@@ -22,13 +22,14 @@ def verify(root,archive,image):
    (d/'server.ext').write_text('subjectAltName=DNS:bank-db.kalmalki.internal\nextendedKeyUsage=serverAuth\nbasicConstraints=critical,CA:FALSE\n')
    openssl('x509','-req','-in','server.csr','-CA','ca.pem','-CAkey','ca.key','-CAcreateserial','-days','1','-extfile','server.ext','-out','server.crt')
    for name in ['server.key','server.crt']:
-    call(['docker','cp',str(d/name),s.name+':/etc/postgresql-custom/'+name]);call(['docker','exec','--user','0',s.name,'chown','100:101','/etc/postgresql-custom/'+name]);call(['docker','exec','--user','0',s.name,'chmod','600','/etc/postgresql-custom/'+name])
+    call(['docker','exec','-i',s.name,'sh','-c','cat > /etc/postgresql-custom/'+name],input=(d/name).read_bytes());call(['docker','exec',s.name,'chmod','600','/etc/postgresql-custom/'+name])
    hba=s.db.json("SELECT jsonb_build_object('text',pg_read_file(current_setting('hba_file'))) ")['text']
    call(['docker','exec','-i',s.name,'sh','-c','cat > /qa/data/pg_hba.conf'],input=('hostssl postgres rikaz_bank_prod_login 127.0.0.1/32 scram-sha-256\n'+hba).encode())
    before=s.db.json("SELECT jsonb_build_object('postmaster',pg_postmaster_start_time())")
    s.db.sql("ALTER SYSTEM SET ssl_cert_file='/etc/postgresql-custom/server.crt';");s.db.sql("ALTER SYSTEM SET ssl_key_file='/etc/postgresql-custom/server.key';");s.db.sql("ALTER SYSTEM SET ssl='on';");s.db.sql('SELECT pg_reload_conf();')
    import time
    time.sleep(.5);assert s.db.json("SELECT jsonb_build_object('postmaster',pg_postmaster_start_time())")==before
+   assert s.db.json("SELECT jsonb_build_object('ssl',current_setting('ssl'))")=={'ssl':'on'}
    s.db.sql((root/'ops/banking-vps/production/worker-identity.sql').read_text())
    password=secrets.token_hex(24);s.db.sql("SET log_statement='none';SET log_min_error_statement='panic';CREATE ROLE rikaz_bank_prod_login LOGIN NOINHERIT NOBYPASSRLS NOSUPERUSER NOCREATEROLE NOCREATEDB NOREPLICATION PASSWORD '"+password+"';GRANT rikaz_bank_worker TO rikaz_bank_prod_login WITH ADMIN FALSE, INHERIT FALSE, SET TRUE;")
    script=r'''
