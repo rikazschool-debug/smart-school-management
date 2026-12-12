@@ -1,9 +1,17 @@
-import importlib.util,os,pathlib,socket,stat,struct,sys,tempfile,unittest
+import configparser,importlib.util,os,pathlib,socket,stat,struct,sys,tempfile,unittest
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 def module(name):
  p=ROOT/'ops/banking-vps/production'/name;spec=importlib.util.spec_from_file_location('bank_ops_'+name.replace('-','_'),p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 @unittest.skipUnless(sys.platform=='linux','POSIX permissions and native Linux ACLs')
 class ProductionDirectoryTest(unittest.TestCase):
+ def test_units_do_not_share_runtime_directory_and_worker_owns_heartbeat_path(self):
+  root=ROOT/'ops/banking-vps/production';units=[]
+  for name in ['gateway','worker']:
+   p=configparser.ConfigParser(strict=False,interpolation=None);p.read(root/(name+'.service'));units.append(p['Service'])
+  gateway,worker=units;self.assertNotEqual(gateway['RuntimeDirectory'],worker['RuntimeDirectory'])
+  env=dict(line.split('=',1)for line in(root/'runtime.env.example').read_text().splitlines()if '='in line)
+  self.assertEqual(str(pathlib.PurePosixPath(env['BANK_HEARTBEAT']).parent),'/run/'+worker['RuntimeDirectory'])
+  self.assertEqual(worker['ReadWritePaths'],'/run/'+worker['RuntimeDirectory'])
  def test_code_stays_traversable_with_private_umask(self):
   with tempfile.TemporaryDirectory()as tmp:
    p=pathlib.Path(tmp)/'code';old=os.umask(0o077)
@@ -41,3 +49,10 @@ class ProductionDirectoryTest(unittest.TestCase):
    for target in [p,link]:
     with self.assertRaises(AssertionError):module('directory-access.py').grant_socket(target,os.getuid()+1,os.getuid())
    self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o600)
+ def test_gateway_start_removes_only_its_owned_stale_socket(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   d=pathlib.Path(tmp);p=d/'gateway.sock';server=socket.socket(socket.AF_UNIX);server.bind(str(p));server.close()
+   module('directory-access.py').clear_stale_socket(d,os.getuid());self.assertFalse(p.exists())
+   p.write_text('synthetic non-socket must survive')
+   with self.assertRaises(AssertionError):module('directory-access.py').clear_stale_socket(d,os.getuid())
+   self.assertTrue(p.exists())

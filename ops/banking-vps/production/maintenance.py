@@ -7,7 +7,7 @@ def run(a,**kw):return subprocess.run(a,capture_output=True,check=True,timeout=1
 def main():
  now=datetime.datetime.now(datetime.timezone.utc);warnings=[]
  for kind in ['egress','gateway','worker']:run(['systemctl','is-active','--quiet','rikaz-bank-production-'+kind+'.service'])
- heartbeat=json.loads(pathlib.Path('/run/rikaz-bank-production/worker.json').read_text());assert(now-datetime.datetime.fromisoformat(heartbeat['at'].replace('Z','+00:00'))).total_seconds()<180
+ heartbeat=json.loads(pathlib.Path('/run/rikaz-bank-production-worker/worker.json').read_text());assert(now-datetime.datetime.fromisoformat(heartbeat['at'].replace('Z','+00:00'))).total_seconds()<180
  assert heartbeat['state']=='paused'and heartbeat['scheduled']==0 and heartbeat['processed']==0
  text=(CONFIG/'runtime.env').read_text();assert 'BANK_ENABLED=0\n'in text and 'RIKAZ_BANK_PRODUCTION_TRANSPORT_APPROVED=0\n'in text and(STATE/'control/STOP').is_file()
  assert run(['curl','--silent','--output','/dev/null','--write-out','%{http_code}','--unix-socket','/run/rikaz-bank-production/gateway.sock','http://localhost/healthz']).decode()=='503'

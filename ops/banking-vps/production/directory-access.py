@@ -36,7 +36,16 @@ def grant_socket(path,uid,owner_uid):
  finally:
   if acl:lib.acl_free(acl)
   os.close(fd)
+def clear_stale_socket(directory,owner_uid):
+ p=directory/'gateway.sock'
+ try:s=p.lstat()
+ except FileNotFoundError:return
+ assert stat.S_ISSOCK(s.st_mode)and s.st_uid==owner_uid,'unexpected_runtime_socket_path'
+ p.unlink()
 if __name__=='__main__':
  p=pathlib.Path('/run/rikaz-bank-production');account=pwd.getpwnam('rikaz-bank-production');s=p.lstat()
  assert s.st_uid==account.pw_uid and s.st_gid==account.pw_gid and stat.S_ISDIR(s.st_mode)
  grant_search(p,pwd.getpwnam('www-data').pw_uid)
+ # Gateway ExecStartPre runs after its prior process has stopped. An old socket
+ # must not make ExecStartPost grant access before Bun replaces it with a new one.
+ clear_stale_socket(p,account.pw_uid)
