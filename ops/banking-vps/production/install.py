@@ -55,7 +55,7 @@ def main():
  except Exception:
   run(['systemctl','stop','rikaz-bank-production-gateway.service','rikaz-bank-production-worker.service']);raise
  vhost=pathlib.Path('/etc/nginx/sites-available/rikaz-bank-production');enabled=pathlib.Path('/etc/nginx/sites-enabled/rikaz-bank-production');assert not vhost.exists()and not enabled.exists()
- acme=pathlib.Path('/var/www/rikaz-bank-production-acme');acme.mkdir(mode=0o755,exist_ok=True)
+ acme=pathlib.Path('/var/www/rikaz-bank-production-acme');code_directory(acme)
  vhost.write_text('server { listen 80; server_name banking.kalmalki.com; location /.well-known/acme-challenge/ { root /var/www/rikaz-bank-production-acme; } location / { return 503; } }\n');vhost.chmod(0o644);enabled.symlink_to(vhost)
  try:
   run(['nginx','-t']);run(['systemctl','reload','nginx'])
@@ -64,8 +64,15 @@ def main():
   vhost.write_text((source/'nginx.conf.example').read_text());run(['nginx','-t']);run(['systemctl','reload','nginx'])
  except Exception:
   enabled.unlink(missing_ok=True);run(['nginx','-t']);run(['systemctl','reload','nginx']);run(['systemctl','stop','rikaz-bank-production-gateway.service','rikaz-bank-production-worker.service']);raise
- assert run(['curl','--silent','--output','/dev/null','--write-out','%{http_code}','https://banking.kalmalki.com/livez']).decode()=='200'
- assert run(['curl','--silent','--output','/dev/null','--write-out','%{http_code}','https://banking.kalmalki.com/healthz']).decode()=='503'
+ # Reload returns before the new SNI workers necessarily accept connections.
+ for attempt in range(30):
+  try:
+   live=run(['curl','--silent','--output','/dev/null','--write-out','%{http_code}','https://banking.kalmalki.com/livez']).decode()
+   ready=run(['curl','--silent','--output','/dev/null','--write-out','%{http_code}','https://banking.kalmalki.com/healthz']).decode()
+   if live=='200'and ready=='503':break
+  except RuntimeError:pass
+  time.sleep(.5)
+ else:raise RuntimeError('production_https_readiness_refused')
  run(['systemctl','enable','--now','rikaz-bank-production-maintenance.timer'])
  receipt={'installed':True,'sourceCommit':meta['source_commit'],'publicOrigin':'https://banking.kalmalki.com','servicesPaused':True,'newUidDatabaseOnlyEgress':True,'realBankRequests':0,'configurationFlagUnchanged':True}
  (STATE/'admin/install-receipt.json').write_text(json.dumps(receipt));print(json.dumps(receipt))
