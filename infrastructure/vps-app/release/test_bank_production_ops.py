@@ -1,4 +1,4 @@
-import importlib.util,os,pathlib,stat,struct,sys,tempfile,unittest
+import importlib.util,os,pathlib,socket,stat,struct,sys,tempfile,unittest
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 def module(name):
  p=ROOT/'ops/banking-vps/production'/name;spec=importlib.util.spec_from_file_location('bank_ops_'+name.replace('-','_'),p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -28,3 +28,16 @@ class ProductionDirectoryTest(unittest.TestCase):
    p=pathlib.Path(tmp);target=p/'target';target.mkdir(mode=0o700);link=p/'link';link.symlink_to(target,target_is_directory=True)
    with self.assertRaises(OSError):module('directory-access.py').grant_search(link,os.getuid()+1)
    self.assertEqual(stat.S_IMODE(target.stat().st_mode),0o700)
+ def test_socket_acl_survives_service_ownership_and_mode_updates(self):
+  with tempfile.TemporaryDirectory()as tmp,socket.socket(socket.AF_UNIX)as server:
+   p=pathlib.Path(tmp)/'gateway.sock';server.bind(str(p));before=p.stat();uid=os.getuid()+1
+   module('directory-access.py').grant_socket(p,uid,os.getuid());os.chown(p,-1,before.st_gid);p.chmod(0o660)
+   data=os.getxattr(p,'system.posix_acl_access');entries=[struct.unpack_from('<HHI',data,i)for i in range(4,len(data),8)]
+   self.assertIn((2,6,uid),entries);self.assertIn((32,0,0xffffffff),entries)
+   self.assertEqual((p.stat().st_uid,p.stat().st_gid),(before.st_uid,before.st_gid))
+ def test_socket_acl_refuses_regular_file_and_symlink(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   p=pathlib.Path(tmp)/'private';p.write_text('synthetic only');p.chmod(0o600);link=pathlib.Path(tmp)/'link';link.symlink_to(p)
+   for target in [p,link]:
+    with self.assertRaises(AssertionError):module('directory-access.py').grant_socket(target,os.getuid()+1,os.getuid())
+   self.assertEqual(stat.S_IMODE(p.stat().st_mode),0o600)

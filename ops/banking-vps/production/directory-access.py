@@ -20,6 +20,22 @@ def grant_search(path,uid):
  finally:
   if acl:lib.acl_free(acl)
   os.close(fd)
+def grant_socket(path,uid,owner_uid):
+ """Pin the socket inode; never follow a caller-replaced path or change its group."""
+ assert isinstance(uid,int)and 0<=uid<0xffffffff
+ lib=ctypes.CDLL('libacl.so.1',use_errno=True)
+ lib.acl_from_text.argtypes=[ctypes.c_char_p];lib.acl_from_text.restype=ctypes.c_void_p
+ lib.acl_set_file.argtypes=[ctypes.c_char_p,ctypes.c_int,ctypes.c_void_p];lib.acl_set_file.restype=ctypes.c_int
+ lib.acl_free.argtypes=[ctypes.c_void_p];lib.acl_free.restype=ctypes.c_int
+ fd=os.open(path,os.O_PATH|os.O_NOFOLLOW);acl=None
+ try:
+  s=os.fstat(fd);assert stat.S_ISSOCK(s.st_mode)and s.st_uid==owner_uid
+  acl=lib.acl_from_text(('u::rw-,u:'+str(uid)+':rw-,g::rw-,m::rw-,o::---').encode())
+  # Linux ACL_TYPE_ACCESS; /proc/self/fd pins the O_PATH-verified socket inode.
+  if not acl or lib.acl_set_file(('/proc/self/fd/'+str(fd)).encode(),0x8000,acl)!=0:raise OSError(ctypes.get_errno(),'runtime_socket_acl_refused')
+ finally:
+  if acl:lib.acl_free(acl)
+  os.close(fd)
 if __name__=='__main__':
  p=pathlib.Path('/run/rikaz-bank-production');account=pwd.getpwnam('rikaz-bank-production');s=p.lstat()
  assert s.st_uid==account.pw_uid and s.st_gid==account.pw_gid and stat.S_ISDIR(s.st_mode)
