@@ -2,12 +2,13 @@ import { BankAdapterError } from "./types";
 import { parseSnbSwift, type SwiftStatement } from "./snb-swift";
 
 export type SnbStatementService = "MT940" | "MT942";
+export const SNB_MAX_STATEMENT_BYTES = 5 * 1024 * 1024;
 /** A bank-confirmed schema selector is mandatory; PascalCase/camelCase are never silently aliased. */
 export interface SnbStatementEnvelope { count: number; statements: { account: string; transactionData: string }[] }
 export async function decodeSnbStatements(body: unknown, service: SnbStatementService, account: string, currency: string, select: (body: unknown) => SnbStatementEnvelope): Promise<SwiftStatement[]> {
   const envelope = select(body);
   if (!Number.isSafeInteger(envelope.count) || envelope.count < 0 || envelope.count !== envelope.statements.length || envelope.count > 500) throw new BankAdapterError("invalid_payload", false);
-  if (envelope.statements.reduce((size, part) => size + new TextEncoder().encode(part.transactionData).length, 0) > 262144) throw new BankAdapterError("invalid_payload", false);
+  if (envelope.statements.reduce((size, part) => size + new TextEncoder().encode(part.transactionData).length, 0) > SNB_MAX_STATEMENT_BYTES) throw new BankAdapterError("invalid_payload", false);
   const out: SwiftStatement[] = [];
   for (const part of envelope.statements) {
     if (part.account !== account) throw new BankAdapterError("invalid_payload", false);

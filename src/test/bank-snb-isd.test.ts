@@ -46,6 +46,26 @@ describe("ISD statement request, schema, signing and errors", () => {
 });
 
 describe("ISD SWIFT and wired shared engine", () => {
+  it("batches a complete response locally without inventing bank pagination and restarts changed snapshots", async () => {
+    let changed = false;
+    const post = vi.fn(async () => {
+      const rows = Array.from({ length: 501 }, (_, i) => `:61:261210C1,00NTRFREF//SYNTHETIC-${i}${changed ? "-CHANGED" : ""}`).join("\n");
+      return { status: 200, body: response(`:20:SYNTHETIC\n:25:${account}\n:28C:1/1\n:60F:C261210SAR0,\n${rows}\n:62F:C261210SAR501,\n-`) };
+    });
+    const a = createIsolatedIsdAdapter(contract({ localBatching: true, post }));
+    const w = { accountRef: iban, from: "2026-12-10", to: "2026-12-10" };
+    const first = await a.fetchTransactions(w); expect(first.txns).toHaveLength(500); expect(first.nextCursor).toBeTruthy();
+    const cursor = first.nextCursor; if (!cursor) throw new Error("synthetic cursor missing");
+    const second = await a.fetchTransactions({ ...w, cursor }); expect(second.txns).toHaveLength(1); expect(second.nextCursor).toBeUndefined();
+    changed = true;
+    const restarted = await a.fetchTransactions({ ...w, cursor }); expect(restarted.txns).toHaveLength(500); expect(restarted.txns[0]?.bankTxnId).toBe("SYNTHETIC-0-CHANGED");
+    const n = post.mock.calls.length;
+    await expect(a.fetchTransactions({ ...w, from: "2026-12-09", cursor })).rejects.toThrow(); expect(post).toHaveBeenCalledTimes(n);
+  });
+  it("does not advance a daily generation checkpoint when the requested statement is not yet available", async () => {
+    const a = createIsolatedIsdAdapter(contract({ requireStatement: true, post: async () => ({ status: 200, body: { MT940StatementRs: { Success: { TotalAccountStatements: "0", AccountStatements: [] } } } }) }));
+    await expect(a.fetchTransactions({ accountRef: iban, from: "2026-12-10", to: "2026-12-10" })).rejects.toThrowError(expect.objectContaining({ code: "unavailable", retryable: true }));
+  });
   it("accepts documented standalone SWIFT terminator and final available balance", async () => { const s = await parseSnbSwift(swift, "MT940", "SAR"); expect(s[0]?.balanced).toBe(true); expect(snbCoverage(s)).toBe(true); await expect(parseSnbSwift(swift + "\n:61:261210D1,NTRFREF", "MT940", "SAR")).rejects.toThrow(); });
   it("keeps repeated same-direction fee references distinct until identity is confirmed", async () => { const data = swift.replace(":61:261210C100,00NTRFREF//SYNTHETIC1", ":61:261210C100,00NTRFREF//SYNTHETIC1\n:61:261210D1,NMSCNONREF//REPEATED\n:61:261210D1,NTRFNONREF//REPEATED").replaceAll("SAR100,", "SAR98,"); const list = await parseSnbSwift(data, "MT940", "SAR"); expect(list[0]?.entries).toHaveLength(3); expect(list[0]?.balanced).toBe(true); });
   it("blocks invalid balance dates", async () => { await expect(parseSnbSwift(swift.replace("C261210SAR0", "C261332SAR0"), "MT940", "SAR")).rejects.toThrow(); });

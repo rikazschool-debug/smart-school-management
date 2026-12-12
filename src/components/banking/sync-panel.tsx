@@ -22,7 +22,7 @@ type J = any;
 export function SyncPanel({ conn, orgId, onClose, halted }: { conn: J; orgId: string; onClose: () => void; halted: boolean }) {
  const qc = useQueryClient(); const key = ['banking', 'sync', conn.id];
  const [offset, setOffset] = useState(0); const [account, setAccount] = useState<string>(conn.accounts[0] ?? '');
- const [from, setFrom] = useState(new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10)); const [to, setTo] = useState(new Date().toISOString().slice(0, 10));
+ const [from, setFrom] = useState(new Date(Date.now() - (conn.auth_method === 'snb_rsa_mtls' ? 0 : 7 * 86400000)).toISOString().slice(0, 10)); const [to, setTo] = useState(new Date().toISOString().slice(0, 10));
  const [minutes, setMinutes] = useState(60); const [warning, setWarning] = useState(30); const [busy, setBusy] = useState(false);
  const q = useQuery({ queryKey: [...key, offset], queryFn: () => rpc<J>('bank_sync_monitor', { _conn: conn.id, _offset: offset }), refetchInterval: 5000 });
  useEffect(() => { if (q.data?.schedule) { setMinutes(q.data.schedule.interval_minutes); setWarning(q.data.schedule.certificate_warning_days); } }, [q.data?.schedule?.updated_at]);

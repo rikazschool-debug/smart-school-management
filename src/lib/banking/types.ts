@@ -51,9 +51,9 @@ export interface BankAdapter {
 // ── Phase 8.5: bank-neutral connection contract ─────────────────────────────
 // Rikaz never invents a bank's protocol: these shapes describe what the owner configures; each bank's adapter
 // (written only from that bank's official documents) decides how to use them. The database decides completeness.
-export type AuthMethod = "oauth2_client_credentials" | "api_key" | "hmac_signature" | "basic" | "sftp_key" | "file_only";
-export type SecretKind = "client_id" | "client_secret" | "api_key" | "hmac_key" | "basic_password" | "sftp_key" | "certificate" | "private_key" | "ca_bundle" | "notify_key";
-export const SECRET_KINDS: readonly SecretKind[] = ["client_id", "client_secret", "api_key", "hmac_key", "basic_password", "sftp_key", "certificate", "private_key", "ca_bundle", "notify_key"];
+export type AuthMethod = "oauth2_client_credentials" | "api_key" | "hmac_signature" | "basic" | "sftp_key" | "file_only" | "snb_rsa_mtls";
+export type SecretKind = "client_id" | "client_secret" | "api_key" | "hmac_key" | "basic_password" | "sftp_key" | "certificate" | "private_key" | "ca_bundle" | "notify_key" | "signing_certificate" | "signing_private_key" | "bank_client_certificate" | "transport_key";
+export const SECRET_KINDS: readonly SecretKind[] = ["client_id", "client_secret", "api_key", "hmac_key", "basic_password", "sftp_key", "certificate", "private_key", "ca_bundle", "notify_key", "signing_certificate", "signing_private_key", "bank_client_certificate"];
 export type ConnectionStatus = "awaiting_bank" | "configured" | "verified" | "active" | "error" | "suspended" | "disabled";
 
 /** Decrypted runtime view handed to an adapter on the server only (never returned to the browser). */
@@ -72,10 +72,14 @@ export interface ConnectionRuntime {
   certExpiresAt: string | null;
   missing: string[];
   secrets: Partial<Record<SecretKind, string>>;
+  protocolConfig?: unknown;
+  configRevision?: number;
+  notifyToken?: string;
+  accounts?: { accountNumber: string; iban: string; currency: string }[];
 }
 export interface ConnectionTestOptions { scenario?: "ok" | "auth_failed" | "unavailable" | "certificate_rejected" }
 export interface ConnectionTestResult { ok: boolean; code: string; detail: string }
-export interface NotificationInput { headers: Headers; raw: string; key: string; now: number }
+export interface NotificationInput { headers: Headers; raw: string; key: string; now: number; verifiedClientCertificate?: string }
 export interface VerifiedNotification { deliveryId: string; txns: NormalizedTxn[]; ackSequence?: string }
 export type NotificationFormat = "json" | "xml";
 

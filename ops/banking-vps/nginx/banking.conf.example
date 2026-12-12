@@ -1,5 +1,6 @@
 # Replace .invalid, certificates and approved IP list after explicit VPS approval.
 # Dedicated server per bank trust profile; do not share a broad client CA between banks.
+limit_req_zone $binary_remote_addr zone=rikaz_bank_control:1m rate=10r/m;
 server {
  listen 443 ssl;
  server_name bank-gateway.invalid;
@@ -7,7 +8,8 @@ server {
  ssl_certificate_key /etc/rikaz-bank/tls/server-key.pem;
  ssl_protocols TLSv1.2 TLSv1.3;
  ssl_client_certificate /etc/rikaz-bank/tls/bank-client-ca.pem;
- ssl_verify_client on;
+ # The HTTPS control route has HMAC authentication; notifications still REQUIRE verified mTLS below.
+ ssl_verify_client optional;
  ssl_verify_depth 2;
  client_max_body_size 256k;
  client_body_timeout 20s;
@@ -15,9 +17,12 @@ server {
  access_log off;
  error_log /dev/null crit;
  location ~ "^/api/public/bank/notify/[0-9a-fA-F-]{36}$" {
+  if ($ssl_client_verify != SUCCESS) { return 403; }
   limit_except POST { deny all; }
   include /etc/rikaz-bank/approved-inbound-ips.conf;
   proxy_set_header X-Rikaz-Peer-IP $remote_addr;
+  proxy_set_header X-Rikaz-Bank-Verified $ssl_client_verify;
+  proxy_set_header X-Rikaz-Bank-Certificate $ssl_client_escaped_cert;
   proxy_set_header X-Forwarded-For "";
   proxy_set_header CF-Connecting-IP "";
   proxy_set_header Authorization "";
@@ -26,6 +31,18 @@ server {
   proxy_read_timeout 30s;
   proxy_next_upstream off;
   proxy_request_buffering on;
+ }
+ location ~ "^/api/private/bank/transport/[0-9a-fA-F-]{36}$" {
+  limit_except POST { deny all; }
+  limit_req zone=rikaz_bank_control burst=5 nodelay;
+  client_max_body_size 384k;
+  proxy_set_header X-Rikaz-Peer-IP "";
+  proxy_set_header X-Rikaz-Bank-Verified "";
+  proxy_set_header X-Rikaz-Bank-Certificate "";
+  proxy_set_header Authorization "";
+  proxy_pass http://unix:/run/rikaz-bank/gateway.sock;
+  proxy_next_upstream off;
+  proxy_read_timeout 20s;
  }
  location / { return 404; }
 }
