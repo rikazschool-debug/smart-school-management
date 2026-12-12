@@ -77,3 +77,9 @@ Re-establish the Docker private-IP host alias/nft rule for the replacement conta
 All bank execution stays closed throughout recovery. Daily backup is not PITR; its
 recovery point is the last verified offhost copy. Full-host recovery time is not
 inferred from a successful database/API restore.
+
+Code directories are explicitly chmod 0755 after creation under umask 077. Credentials remain 0700/0600. Both services retain their own RuntimeDirectory group; nginx receives a named search-only ACL and access to the socket only. This prevents a restart of one unit from re-owning the other unit’s socket. Initial installation waits for actual paused socket readiness and stops only the new units on failure.
+
+The Unix socket also retains the bank service group and grants nginx a named read/write ACL, pinned by inode to reject symlinks and non-sockets. The ACME webroot alone is public-readable; Certbot manages challenge-file permissions and secrets remain below the private configuration root. HTTPS checks wait for the new SNI workers after a graceful reload, with normal CA/hostname verification.
+
+Gateway and worker use distinct runtime directories. The worker heartbeat is private at /run/rikaz-bank-production-worker/worker.json. Gateway ExecStartPre removes only its own stale socket after its previous process has stopped; the post-start access policy therefore targets the newly bound socket.

@@ -1953,3 +1953,9 @@ Legacy SNB API settings are reopened as an unsaved ISD draft, preserving the con
 
 
 2026-12-12 — SNB production configuration review: split configuration readiness from execution permission, add a VPS-only forward migration, separate production gateway/worker identity and TLS/credentials/socket/egress, pinned client-leaf validation and new network-none acceptance. Production bank requests, collection activation and cloud changes are excluded. Evidence and final CI/deployment identifiers are recorded in the task acceptance report after execution; no real-bank acceptance is claimed by synthetic tests.
+
+2026-12-13 — Production gateway startup: reproduced systemd CHDIR failure caused by umask 077 masking new code directories to 0700. Corrected only code parents to 0755, kept secret directories private, and replaced shared-directory group changes with an nginx search-only native ACL. Eight Linux regression tests pass; actual gateway/worker start and nginx-user paused socket access verified without bank requests.
+
+Production proxy acceptance also caught unquoted UUID quantifiers in the new Nginx template and the new-SNI reload readiness race; quoted routes and bounded verified-HTTPS readiness are included. Named socket ACLs preserve the service group across systemd ownership refreshes. No existing vhost or secret permission was changed.
+
+The worker heartbeat now has its own private RuntimeDirectory. Gateway start removes only an owned stale socket before Bun starts, so the post-start ACL is applied to the fresh inode. Four actual gateway/worker restart-order checks retain HTTPS 503 paused; no original services were restarted.

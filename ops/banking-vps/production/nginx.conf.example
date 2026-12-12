@@ -18,7 +18,7 @@ server {
  client_max_body_size 384k;
  location = /livez { access_log off; default_type application/json; return 200 '{"service":"rikaz-bank-production","transport":"paused-by-default"}'; }
  location = /healthz { proxy_pass http://unix:/run/rikaz-bank-production/gateway.sock; }
- location ~ ^/api/public/bank/notify/[0-9a-f-]{36}$ {
+ location ~ "^/api/public/bank/notify/[0-9a-f-]{36}$" {
   access_log off;
   error_log /dev/null crit;
   if ($ssl_client_escaped_cert = "") { return 403; }
@@ -29,7 +29,7 @@ server {
   proxy_pass http://unix:/run/rikaz-bank-production/gateway.sock;
   proxy_read_timeout 20s;
  }
- location ~ ^/api/private/bank/transport/[0-9a-f-]{36}$ {
+ location ~ "^/api/private/bank/transport/[0-9a-f-]{36}$" {
   access_log off;
   error_log /dev/null crit;
   limit_req zone=rikaz_bank_production burst=10 nodelay;
