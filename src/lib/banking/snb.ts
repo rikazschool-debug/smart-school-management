@@ -29,9 +29,9 @@ export function assessSnbActivation(evidence: Readonly<Partial<Record<SnbEvidenc
 
 /** Independent SNB adapter remains closed until the official service contracts can be implemented. */
 export class SnbBankAdapter implements ConnectionAdapter {
-  readonly bank = "SNB";
+  readonly bank: "SNB" | "MOCK";
   readonly kind = "api" as const;
-  constructor(private readonly protocol?: IsolatedSnbProtocol) {}
+  constructor(private readonly protocol?: IsolatedSnbProtocol, bank: "SNB" | "MOCK" = "SNB") { this.bank = bank; }
   get notificationFormats() { return this.protocol?.mode === "isolated" ? ["xml"] as const : [] as const; }
   async testConnection(runtime: ConnectionRuntime): Promise<ConnectionTestResult> {
     if (runtime.environment !== "test") return { ok: false, code: "environment_refused", detail: "SNB production activation is not authorized" };

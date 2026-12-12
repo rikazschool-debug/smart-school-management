@@ -81,7 +81,7 @@ export function selectSnbStatementEnvelope(body: unknown, service: SnbStatementS
     const part = isdObject(p);
     if (text(part[statusKey], 4) !== "0") throw new BankAdapterError("unsupported", false);
     if (text(part[typeKey], 5) !== service) return invalid();
-    return { account: text(part[accountKey], 32), transactionData: text(part[dataKey], 262144) };
+    return { account: text(part[accountKey], 32), transactionData: text(part[dataKey], 5 * 1024 * 1024) };
   }) };
 }
 

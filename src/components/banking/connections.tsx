@@ -16,7 +16,10 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState, Section } from "@/components/states";
 import { ask, askText } from "@/components/confirm";
-import { bankConnectionSecretSave, bankConnectionTest, bankNotifyKeyGenerate } from "@/lib/banking/connections.functions";
+import { bankConnectionSecretSave, bankConnectionTest, bankNotifyKeyGenerate, bankNotificationAddress } from "@/lib/banking/connections.functions";
+import { bankPreset, existingSnbDraft, snbProfileDraft, snbProfileSchema } from "@/lib/banking/snb-profile";
+import { SnbSettings } from "./snb-settings";
+import { Certificates } from "./certificates";
 import { AUTH_BY_KIND, AUTH_METHODS, CONN_STATUS, KINDS, PEM_SECRETS, SECRET_LABELS, SETUP_STATUS, TEST_CODES, bankError, fmtDate, requirementLabel } from "./labels";
 import { SyncPanel } from "./sync-panel";
 
@@ -45,7 +48,7 @@ export function Connections({ orgId }: { orgId: string }) {
       </div>; })}
     </div>}
     {edit && <ConnectionDialog orgId={orgId} conn={edit} productionAllowed={!!data?.production_allowed} onClose={() => setEdit(null)} />}
-    {secrets && list.find((c) => c.id === secrets) && <SecretsDialog conn={list.find((c) => c.id === secrets)} onClose={() => setSecrets(null)} refresh={refresh} />}
+    {secrets && list.find((c) => c.id === secrets) && <SecretsDialog orgId={orgId} conn={list.find((c) => c.id === secrets)} onClose={() => setSecrets(null)} refresh={refresh} />}
   </Section>;
 }
 
@@ -97,29 +100,31 @@ function ConnectionDialog({ orgId, conn, productionAllowed, onClose }: { orgId: 
   const accs = useQuery({ queryKey: [KEY, "accounts", orgId, {}], queryFn: () => rpc<J[]>("bank_admin_accounts", { _org: orgId, _f: {} }) }).data ?? [];
   const [v, setV] = useState<J>({ id: conn.id, bank_id: conn.bank_id ?? "", name: conn.name ?? "", kind: conn.kind ?? "api", environment: conn.environment ?? "test", auth_method: conn.auth_method ?? "oauth2_client_credentials",
     mtls_required: !!conn.mtls_required, api_url: conn.api_url ?? "", token_url: conn.token_url ?? "", scopes: conn.scopes ?? "", sftp_host: conn.sftp_host ?? "", sftp_port: conn.sftp_port ?? "", sftp_path: conn.sftp_path ?? "",
-    notify_enabled: !!conn.notify_enabled, mtls_status: conn.mtls_status ?? "awaiting_bank", ip_allowlist_status: conn.ip_allowlist_status ?? "awaiting_bank", accounts: conn.accounts ?? [] });
+    notify_enabled: !!conn.notify_enabled, mtls_status: conn.mtls_status ?? "awaiting_bank", ip_allowlist_status: conn.ip_allowlist_status ?? "awaiting_bank", accounts: conn.accounts ?? [], protocol_config: conn.protocol_config ?? {}, ...existingSnbDraft(conn) });
   const [outIps, setOutIps] = useState(ipsToLines(conn.ips ?? [], "outbound")); const [inIps, setInIps] = useState(ipsToLines(conn.ips ?? [], "inbound"));
   const bank = banks.find((b) => b.id === v.bank_id); const kinds = bank?.code === "MOCK" ? ["api", "sftp", "file", "mock"] : ["api", "sftp", "file"];
   const isApi = v.kind === "api" || v.kind === "mock";
+  const snb = v.auth_method === "snb_rsa_mtls";
   const https = (u: string) => !u || /^https:\/\/[^\s]+$/.test(u);
   const err = !v.bank_id ? "اختر البنك" : v.name.trim().length < 2 ? "اسم الاتصال مطلوب" : !https(v.api_url) || !https(v.token_url) ? "العناوين يجب أن تبدأ بـ https://" :
-    v.kind === "sftp" && v.sftp_port !== "" && !(Number(v.sftp_port) >= 1 && Number(v.sftp_port) <= 65535) ? "منفذ SFTP غير صالح" : null;
+    v.kind === "sftp" && v.sftp_port !== "" && !(Number(v.sftp_port) >= 1 && Number(v.sftp_port) <= 65535) ? "منفذ SFTP غير صالح" : snb && !snbProfileSchema.safeParse(v.protocol_config).success ? "راجع قيم إعداد الأهلي وتواريخ اختبار القراءة" : null;
   const save = useMutation({ mutationFn: () => rpc("bank_connection_save", { _org: orgId, _p: { ...v, ...(isApi ? { sftp_host: "", sftp_port: "", sftp_path: "" } : { api_url: "", token_url: "", scopes: "" }), ips: [...linesToIps(outIps, "outbound"), ...linesToIps(inIps, "inbound")] } }),
     onSuccess: () => { toast.success("تم حفظ إعدادات الاتصال"); void qc.invalidateQueries({ queryKey: [KEY] }); onClose(); }, onError: (e) => toast.error(bankError(e)) });
   const setKind = (kind: string) => setV({ ...v, kind, auth_method: (AUTH_BY_KIND[kind] ?? ["file_only"]).includes(v.auth_method) ? v.auth_method : (AUTH_BY_KIND[kind] ?? ["file_only"])[0] });
   return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-h-[92vh] max-w-3xl overflow-y-auto"><DialogHeader><DialogTitle>{v.id ? "تعديل إعدادات اتصال" : "إضافة إعدادات اتصال"}</DialogTitle></DialogHeader>
     <div className="grid gap-3 sm:grid-cols-2">
-      <div className="space-y-1"><Label htmlFor="cn-bank">البنك</Label><select id="cn-bank" className={selectCls("w-full")} disabled={!!v.id} value={v.bank_id} onChange={(e) => setV({ ...v, bank_id: e.target.value, accounts: [] })}><option value="">اختر البنك</option>{banks.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="cn-bank">البنك</Label><select id="cn-bank" className={selectCls("w-full")} disabled={!!v.id} value={v.bank_id} onChange={(e) => { const preset = bankPreset(banks.find(b => b.id === e.target.value)?.code ?? ""); setV({ ...v, bank_id: e.target.value, accounts: [], ...(preset ?? { auth_method: "oauth2_client_credentials", mtls_required: false }), protocol_config: preset ? snbProfileDraft() : {} }); }}><option value="">اختر البنك</option>{banks.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}</select></div>
       <div className="space-y-1"><Label htmlFor="cn-name">اسم الاتصال</Label><Input id="cn-name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} /></div>
       <div className="space-y-1"><Label htmlFor="cn-env">البيئة</Label><select id="cn-env" className={selectCls("w-full")} disabled={!!v.id} value={v.environment} onChange={(e) => setV({ ...v, environment: e.target.value })}><option value="test">بيئة اختبار</option><option value="production" disabled={!productionAllowed}>إنتاج{productionAllowed ? "" : " (على خادم الإنتاج فقط)"}</option></select></div>
-      <div className="space-y-1"><Label htmlFor="cn-kind">نوع الاتصال</Label><select id="cn-kind" className={selectCls("w-full")} value={v.kind} onChange={(e) => setKind(e.target.value)}>{kinds.map((k) => <option key={k} value={k}>{KINDS[k]}</option>)}</select></div>
-      <div className="space-y-1"><Label htmlFor="cn-auth">طريقة المصادقة</Label><select id="cn-auth" className={selectCls("w-full")} value={v.auth_method} onChange={(e) => setV({ ...v, auth_method: e.target.value })}>{(AUTH_BY_KIND[v.kind] ?? ["file_only"]).map((k) => <option key={k} value={k}>{AUTH_METHODS[k]}</option>)}</select></div>
-      <div className="flex items-center justify-between gap-2 rounded-lg border p-2"><Label htmlFor="cn-mtls-req">يتطلب شهادة رقمية (mTLS)</Label><Switch id="cn-mtls-req" checked={v.mtls_required} onCheckedChange={(x) => setV({ ...v, mtls_required: x, mtls_status: x ? (v.mtls_status === "not_required" ? "awaiting_bank" : v.mtls_status) : "not_required" })} /></div>
+      <div className="space-y-1"><Label htmlFor="cn-kind">نوع الاتصال</Label><select id="cn-kind" className={selectCls("w-full")} value={v.kind} disabled={snb} onChange={(e) => setKind(e.target.value)}>{kinds.map((k) => <option key={k} value={k}>{KINDS[k]}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="cn-auth">طريقة المصادقة</Label><select id="cn-auth" className={selectCls("w-full")} value={v.auth_method} disabled={snb} onChange={(e) => setV({ ...v, auth_method: e.target.value })}>{(snb ? ["snb_rsa_mtls"] : AUTH_BY_KIND[v.kind] ?? ["file_only"]).map((k) => <option key={k} value={k}>{AUTH_METHODS[k]}</option>)}</select></div>
+      <div className="flex items-center justify-between gap-2 rounded-lg border p-2"><Label htmlFor="cn-mtls-req">يتطلب شهادة رقمية (mTLS)</Label><Switch id="cn-mtls-req" checked={v.mtls_required} disabled={snb} onCheckedChange={(x) => setV({ ...v, mtls_required: x, mtls_status: x ? (v.mtls_status === "not_required" ? "awaiting_bank" : v.mtls_status) : "not_required" })} /></div>
       {isApi && <>
         <div className="space-y-1"><Label htmlFor="cn-api">عنوان API</Label><Input id="cn-api" dir="ltr" value={v.api_url} onChange={(e) => setV({ ...v, api_url: e.target.value })} placeholder="من وثائق البنك الرسمية" /></div>
         {v.auth_method === "oauth2_client_credentials" && <div className="space-y-1"><Label htmlFor="cn-token">عنوان إصدار الرمز (Token URL)</Label><Input id="cn-token" dir="ltr" value={v.token_url} onChange={(e) => setV({ ...v, token_url: e.target.value })} /></div>}
         {v.auth_method === "oauth2_client_credentials" && <div className="space-y-1 sm:col-span-2"><Label htmlFor="cn-scopes">النطاقات (Scopes)</Label><Input id="cn-scopes" dir="ltr" value={v.scopes} onChange={(e) => setV({ ...v, scopes: e.target.value })} placeholder="كما يحددها البنك، مفصولة بمسافات" /></div>}
       </>}
+      {snb && <>{Object.keys(existingSnbDraft(conn)).length > 0 && <p className="text-xs text-muted-foreground sm:col-span-2">جُهّزت مسودة الاتصال القديم بحقول الأهلي الموثقة. لا تتغير الإعدادات المحفوظة أو الأسرار قبل الضغط على حفظ.</p>}<SnbSettings value={v.protocol_config} onChange={protocol_config => setV({ ...v, protocol_config })} /></>}
       {v.kind === "sftp" && <>
         <div className="space-y-1"><Label htmlFor="cn-sftp-host">خادم SFTP</Label><Input id="cn-sftp-host" dir="ltr" value={v.sftp_host} onChange={(e) => setV({ ...v, sftp_host: e.target.value })} /></div>
         <div className="space-y-1"><Label htmlFor="cn-sftp-port">المنفذ</Label><Input id="cn-sftp-port" dir="ltr" inputMode="numeric" value={v.sftp_port} onChange={(e) => setV({ ...v, sftp_port: e.target.value })} placeholder="22" /></div>
@@ -129,7 +134,7 @@ function ConnectionDialog({ orgId, conn, productionAllowed, onClose }: { orgId: 
       <div className="space-y-1"><Label htmlFor="cn-mtls">حالة الشهادة لدى البنك</Label><select id="cn-mtls" className={selectCls("w-full")} value={v.mtls_status} disabled={!v.mtls_required} onChange={(e) => setV({ ...v, mtls_status: e.target.value })}>{(v.mtls_required ? ["awaiting_bank", "configured"] : ["not_required"]).map((k) => <option key={k} value={k}>{SETUP_STATUS[k]}</option>)}</select></div>
       <div className="space-y-1"><Label htmlFor="cn-ip">حالة قائمة IP لدى البنك</Label><select id="cn-ip" className={selectCls("w-full")} value={v.ip_allowlist_status} onChange={(e) => setV({ ...v, ip_allowlist_status: e.target.value })}>{["awaiting_bank", "requested", "approved", "not_required"].map((k) => <option key={k} value={k}>{SETUP_STATUS[k]}</option>)}</select></div>
       <div className="space-y-1"><Label htmlFor="cn-ip-out">عناوين الخادم الصادرة (تُعطى للبنك)</Label><Textarea id="cn-ip-out" dir="ltr" rows={3} value={outIps} onChange={(e) => setOutIps(e.target.value)} placeholder="203.0.113.10/32 VPS" /></div>
-      <div className="space-y-1"><Label htmlFor="cn-ip-in">عناوين البنك المسموح لها بالإشعارات</Label><Textarea id="cn-ip-in" dir="ltr" rows={3} value={inIps} onChange={(e) => setInIps(e.target.value)} placeholder="فارغ = بلا قيد عنوان" /></div>
+      <div className="space-y-1"><Label htmlFor="cn-ip-in">عناوين البنك المسموح لها بالإشعارات</Label><Textarea id="cn-ip-in" dir="ltr" rows={3} value={inIps} onChange={(e) => setInIps(e.target.value)} placeholder={snb ? "عناوين البنك الأساسية والاحتياطية — مطلوبة" : "حسب البنك"} /></div>
       <p className="text-xs text-muted-foreground sm:col-span-2">عنوان واحد في كل سطر بصيغة CIDR مع وصف اختياري. العناوين الخاصة والنطاقات الواسعة مرفوضة.</p>
       <div className="space-y-1 sm:col-span-2"><Label>الحسابات المرتبطة</Label><div className="grid gap-1 sm:grid-cols-2">{accs.filter((a) => a.bank_id === v.bank_id).map((a) => <label key={a.id} className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={v.accounts.includes(a.id)} onChange={(e) => setV({ ...v, accounts: e.target.checked ? [...v.accounts, a.id] : v.accounts.filter((x: string) => x !== a.id) })} />{a.school_name} — <span dir="ltr" className="font-mono text-xs">{a.iban.slice(-4)}</span></label>)}
@@ -141,19 +146,23 @@ function ConnectionDialog({ orgId, conn, productionAllowed, onClose }: { orgId: 
   </DialogContent></Dialog>;
 }
 
-function SecretsDialog({ conn, onClose, refresh }: { conn: J; onClose: () => void; refresh: () => void }) {
+function SecretsDialog({ conn, orgId, onClose, refresh }: { conn: J; orgId: string; onClose: () => void; refresh: () => void }) {
+  const snb = conn.auth_method === "snb_rsa_mtls";
+  const addressFn = useServerFn(bankNotificationAddress);
+  const address = useQuery({ queryKey: [KEY, "callback", conn.id, orgId], enabled: snb && !!conn.notify_enabled, queryFn: () => addressFn({ data: { org_id: orgId, connection_id: conn.id } }) });
   const kinds = Array.from(new Set([...(conn.required as string[]).filter((r) => r.startsWith("secret:")).map((r) => r.slice(7)), ...(conn.mtls_required ? ["ca_bundle"] : [])]));
   const byKind = new Map((conn.secrets as J[]).map((s) => [s.kind, s]));
   const [shown, setShown] = useState<string | null>(null);
   return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-h-[92vh] max-w-2xl overflow-y-auto"><DialogHeader><DialogTitle>الأسرار والشهادات — {conn.name}</DialogTitle></DialogHeader>
     <p className="text-xs text-muted-foreground">تُرسل القيمة مرة واحدة إلى الخادم وتُحفظ مشفرة في مخزن الأسرار. لا تُعرض أي قيمة بعد الحفظ؛ لاستبدالها أدخل قيمة جديدة.</p>
     {!kinds.length && <EmptyState title="لا توجد أسرار مطلوبة لهذه الطريقة" />}
-    <div className="space-y-3">{kinds.map((k) => <SecretRow key={k} conn={conn} kind={k} state={byKind.get(k)} refresh={refresh} />)}</div>
+    <div className="space-y-3">{kinds.filter(k => k !== "transport_key" && (!snb || !["certificate", "private_key", "signing_certificate", "signing_private_key"].includes(k))).map((k) => <SecretRow key={k} conn={conn} kind={k} state={byKind.get(k)} refresh={refresh} />)}</div>
+    {snb && <Certificates connectionId={conn.id} refresh={refresh} secrets={conn.secrets} />}
     {conn.notify_enabled && <div className="space-y-2 rounded-xl border p-3" data-testid="bank-notify">
       <div className="font-medium">عنوان استقبال الإشعارات</div>
-      {conn.notify_token ? <div className="flex items-center gap-2"><code dir="ltr" className="min-w-0 flex-1 truncate rounded bg-muted px-2 py-1 text-xs">{notifyUrl(conn.notify_token)}</code><Button size="sm" variant="outline" onClick={() => void copy(notifyUrl(conn.notify_token))}><Copy className="size-4" />نسخ</Button></div> : <p className="text-xs text-muted-foreground">يظهر العنوان بعد ضبط مفتاح التحقق.</p>}
+      {(snb ? address.data?.url : conn.notify_token) ? <div className="flex items-center gap-2"><code dir="ltr" className="min-w-0 flex-1 truncate rounded bg-muted px-2 py-1 text-xs">{snb ? address.data?.url : notifyUrl(conn.notify_token)}</code><Button size="sm" variant="outline" onClick={() => void copy(snb ? address.data!.url! : notifyUrl(conn.notify_token))}><Copy className="size-4" />نسخ</Button></div> : <p className="text-xs text-muted-foreground">{snb ? "عنوان بوابة الاختبار لم يُعدّ على هذا الخادم؛ لن نستخدم عنوان المعاينة بديلًا عنه." : "يظهر العنوان بعد ضبط مفتاح التحقق."}</p>}
       <p className="text-xs text-muted-foreground">العنوان يعمل فقط على الخادم الذي يخدم بيئة الاتصال. في الإنتاج استخدم نطاق خادم الإنتاج.</p>
-      <NotifyKeyGenerate conn={conn} onKey={setShown} refresh={refresh} />
+      {snb ? <p className="text-xs">يتحقق الأهلي بواسطة شهادة مرسل البنك وmTLS وعناوينه المعتمدة؛ لا يُولّد مفتاح HMAC بديل عن عقد البنك.</p> : <NotifyKeyGenerate conn={conn} onKey={setShown} refresh={refresh} />}
       {shown && <div className="space-y-1 rounded-lg border border-amber-500/40 bg-amber-500/5 p-2 text-xs"><div>انسخ المفتاح الآن وسلّمه للبنك؛ لن يظهر مرة أخرى.</div><div className="flex items-center gap-2"><code dir="ltr" className="min-w-0 flex-1 break-all" data-testid="bank-notify-key">{shown}</code><Button size="sm" variant="outline" onClick={() => void copy(shown)}><Copy className="size-4" />نسخ</Button></div></div>}
     </div>}
     <DialogFooter><Button variant="outline" onClick={() => { setShown(null); onClose(); }}>إغلاق</Button></DialogFooter>

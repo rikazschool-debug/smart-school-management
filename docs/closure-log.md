@@ -1942,3 +1942,11 @@ read refused. A production full snapshot restored with all 15 Storage files and 
 Vault values verified. The 20 migration rehearsal advanced the isolated copy from
 953 to 973, with zero existing-row hash changes across 561 tables. This entry records
 predeployment acceptance, not a production deployment or real bank activation.
+
+### 2026-12-12 — SNB ISD 7269 completion in isolated test
+
+Source: accepted production `5962fe06`; working branch `codex/snb-completion-20261211`. PDF: 252 pages, SHA-256 `404514b42801f4668508301384a73c523b9eb23ee82e50247feed3a4fac4053d`, matching the prior ISD evidence. Added strict bank profile, actual adapter/relay, server-owned callback, server-side staged CSR and atomic certificate installation. No production release, bank/Wafeq call, historical queue processing or copied production data is authorized by this entry.
+
+The acceptance report records the exact final tests and cloud migration receipt separately; unfinished checks are not implied by this source entry.
+
+Legacy SNB API settings are reopened as an unsaved ISD draft, preserving the connection ID/accounts and all saved values until explicit owner save. Configured profiles and other banks remain untouched. The regression test covers this draft-only transition.

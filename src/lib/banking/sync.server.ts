@@ -1,6 +1,6 @@
 // One bounded worker turn. Durable queue/checkpoints live in Postgres; no process memory is recovery authority.
 import { adapterFor, MockBankAdapter } from './adapters';
-import { BankAdapterError, type ConnectionRuntime, type NormalizedTxn } from './types';
+import { BankAdapterError, type ConnectionRuntime, type NormalizedTxn, type ConnectionAdapter } from './types';
 import { toNotifyPayload, validateTxn } from './normalize';
 import { adminRpc, serverEnvironment } from './connections.server';
 export type SyncRpc = <T>(name: string, args: Record<string, unknown>) => Promise<T>;
@@ -17,7 +17,7 @@ export function syncError(e: unknown): { code: string; retryable: boolean } {
   if (/fetch failed|network|timeout|deadlock|could not serialize/i.test(m)) return { code: 'unavailable', retryable: true };
   return { code: 'worker_error', retryable: false };
 }
-export async function runSyncTurn(environment: 'test' | 'production', jobId?: string, rpc: SyncRpc = adminRpc, resolveAdapter = adapterFor): Promise<WorkerResult> {
+export async function runSyncTurn(environment: 'test' | 'production', jobId?: string, rpc: SyncRpc = adminRpc, resolveAdapter: (bank: string, runtime?: ConnectionRuntime) => ConnectionAdapter | Promise<ConnectionAdapter> = async (bank, runtime) => (await import('./configured-adapter.server')).configuredAdapter(bank, runtime)): Promise<WorkerResult> {
   // This phase cannot activate a production transport, even if someone supplies a production job ID.
   if (environment !== 'test') return { job: null, state: 'environment_refused' };
   const job = await rpc<Job | null>('_bank_sync_claim', { _environment: environment, _job: jobId ?? null });
@@ -25,8 +25,8 @@ export async function runSyncTurn(environment: 'test' | 'production', jobId?: st
   try {
     // Rechecks current flags, account ownership, revision and lease before touching an adapter or fetching secrets.
     const r = await rpc<SyncRuntime>('_bank_sync_runtime', { _job: job.id, _lease: job.lease_token });
-    let adapter = resolveAdapter(r.bank_code);
-    if (r.bank_code === 'MOCK') {
+    let adapter = await resolveAdapter(r.bank_code, r.runtime);
+    if (r.bank_code === 'MOCK' && Object.keys(r.runtime.protocolConfig ?? {}).length === 0) {
       if (r.runtime.environment !== 'test') throw new BankAdapterError('not_configured', false);
       if (r.runtime.kind !== 'mock') throw new BankAdapterError('unsupported', false);
       if (r.fixture?.delay_ms) await new Promise((resolve) => setTimeout(resolve, r.fixture?.delay_ms));

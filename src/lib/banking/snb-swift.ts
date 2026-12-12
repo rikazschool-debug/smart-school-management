@@ -11,7 +11,7 @@ function date(raw: string) { const y = Number(raw.slice(0, 2)); const full = `${
 
 /** Standard SWIFT parser plus exact raw decimal validation. Library floats/MD5 IDs are NEVER financial or identity authority. */
 export async function parseSnbSwift(raw: string, kind: "MT940" | "MT942", currency: string): Promise<SwiftStatement[]> {
-  if (new TextEncoder().encode(raw).length > 262144 || !/^[A-Z]{3}$/.test(currency)) return invalid();
+  if (new TextEncoder().encode(raw).length > 5 * 1024 * 1024 || !/^[A-Z]{3}$/.test(currency)) return invalid();
   const fields: { tag: string; value: string }[] = [];
   let terminated = false;
   for (const line of raw.replace(/\r\n/g, "\n").split("\n")) {
