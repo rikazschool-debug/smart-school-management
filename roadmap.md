@@ -3,7 +3,8 @@
 - [x] Full 1k/10k/50k × 1/5/10/20 matrix (2,160 attempts), separate admission/completion and nine core readers; gate FAILED (468 failed attempts, core impact >10%). No further heavy loads until connection-service diagnosis.
 - [x] Source-link browser 4/4, real-Auth continuation 67 checks, regression 1,471 passed/8 skipped; five financial sources identical; 471 protected functions +52 policies independently identical before/after package.
 - [x] Stop dependent phases 3/4/9 and deliver package-three report/evidence with explicit unimplemented matrices; no publish or package four.
-- [ ] Registered synthetic cleanup remains unverified: one org/two schools/22 identities. First Auth check timed out; service attempt cancelled after connection pooler outage. Credential-free exact record: docs/intelligence-package03-evidence/cleanup-record.json. Restore service availability before reconstructing a sessionless scratch fixture and running the bounded --cleanup path; then recheck fingerprints.
+- [x] Recovery checkpoint: data/Auth respond; registered org and two schools retired, memberships removed, 22 identities disabled via Auth API; original audit rows preserved, finance 502 rows and 471 protected functions match. No new load or app/SQL execution change.
+- [ ] Full cleanup blocked: 22 Auth session rows remain; approved per-user session mint/revocation requires user consent unavailable here. Do not mint admin links or edit managed Auth tables. Provider pooler history/authorized monitoring and execution-isolation approval still required before renewed load.
 - [ ] Performance/isolation, historical phase-two definition baseline, full local Sanad chat, and provider/Auth/Storage/Vault/PITR recovery remain blocked/unverified; no final acceptance. Requires connection-service diagnostics, reliable monitoring and approved isolated recovery access.
 
 ## Dec 13 — Intelligence phase 2 continuation (test only)

@@ -1,0 +1,16 @@
+{
+  "data": {
+    "success": true,
+    "milliseconds": 151
+  },
+  "auth": {
+    "success": true,
+    "milliseconds": 97
+  },
+  "database": {
+    "version": "PostgreSQL 17.11",
+    "migrations": 989,
+    "ie_runs": 3600
+  },
+  "scope": "single read-only probes; not a sustained stability or performance test"
+}

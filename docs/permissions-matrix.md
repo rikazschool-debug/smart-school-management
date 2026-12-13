@@ -1090,3 +1090,6 @@ Decision criteria weights total 100%; scored alternatives and sensitivity use th
 
 ### Intelligence package-three gate work — 2026-12-13 (test only)
 No role, source permission, operational write, lifecycle or cancellation privilege changes. Forecast fitting/holdout calculations reuse a materialized typed series; immediate execution omits the large input while the checked saved reader preserves it. Intelligence-only budget indexes do not alter quotas. All financial/banking/automation functions and policies remain outside the change scope. Full package expansion remains gated by measured performance, core-operation protection, security and rollback.
+
+### Intelligence recovery checkpoint — 2026-12-13 (test only)
+No permission, role, source access or worker grant changed. The pre-existing service-only sandbox retirement removes only registered synthetic memberships and deactivates that fixture; Auth API bans only its exact 22 registered test identities. Historical audit/engine rows remain. Per-user session consent is not bypassed; global revocation and new load acceptance remain blocked.
