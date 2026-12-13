@@ -1,0 +1,1541 @@
+$ vite build
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+vite v8.1.5 building client environment for production...
+[2Ktransforming...[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/accounts.functions.ts:156:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/accounts.functions.ts:172:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/accounts.functions.ts:202:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/accounts.functions.ts:239:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/accounts.functions.ts:275:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/accounts.functions.ts:336:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/accounts.functions.ts:363:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:54:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:61:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:75:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:82:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:122:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:130:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:139:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/events-public.functions.ts:157:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/id-login.functions.ts:17:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/id-login.functions.ts:29:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/id-login.functions.ts:42:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/sanad-automation.functions.ts:8:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/integrations.functions.ts:11:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/integration-services.functions.ts:23:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/integration-services.functions.ts:41:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/au-wa.functions.ts:8:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/statement.functions.ts:61:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/statement.functions.ts:69:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/statement.functions.ts:109:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/statement.functions.ts:131:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/statement.functions.ts:144:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/statement.functions.ts:169:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/meeting-live.functions.ts:21:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/meeting-live.functions.ts:48:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/meeting-live.functions.ts:69:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/maqsam.functions.ts:62:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/maqsam.functions.ts:82:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/maqsam.functions.ts:111:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:38:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:190:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:201:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:261:24 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:287:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:303:22 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:368:27 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:419:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:463:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:472:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:509:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/wa-inbox.functions.ts:521:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/fingerprint.functions.ts:13:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/sanad.functions.ts:14:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/connection-test.functions.ts:7:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/sync.functions.ts:4:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/sync.functions.ts:14:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/adms.functions.ts:8:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/claims.functions.ts:70:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/claims.functions.ts:75:42 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/claims.functions.ts:80:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:7:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:17:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:36:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:43:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:52:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:57:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:62:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:72:43 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:76:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/payment-gateway.functions.ts:82:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/connections.functions.ts:32:41 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/connections.functions.ts:54:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/connections.functions.ts:65:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/connections.functions.ts:83:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/connections.functions.ts:97:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/banking/connections.functions.ts:113:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/announce.functions.ts:6:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/supervision-files.functions.ts:6:42 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /dev-server/src/lib/supervision-files.functions.ts:23:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+✓ 4892 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/assets/timetable.worker-_Q_IP4Tz.js              10.78 kB
+dist/client/assets/student-study-desk-DV6k1KyP.jpg           91.65 kB
+dist/client/assets/pdf.worker.min-CIqJB0yW.mjs            1,271.91 kB
+dist/client/assets/index-DLioOiRN.css                        15.41 kB │ gzip:   2.56 kB
+dist/client/assets/styles-Dq1C3pKc.css                      180.49 kB │ gzip:  26.87 kB
+dist/client/assets/root-DLTE-HSj.js                           0.03 kB │ gzip:   0.05 kB
+dist/client/assets/pdf.worker.min-UqOn5EDC.js                 0.06 kB │ gzip:   0.08 kB
+dist/client/assets/notification-filter-DeR78XHy.js            0.06 kB │ gzip:   0.07 kB
+dist/client/assets/family-requests-rMU5uprr.js                0.07 kB │ gzip:   0.08 kB
+dist/client/assets/health._id-5qxGhlZH.js                     0.07 kB │ gzip:   0.09 kB
+dist/client/assets/ws19-locale-BtxBdT34.js                    0.07 kB │ gzip:   0.09 kB
+dist/client/assets/connection-test-policy-CnFCat1Y.js         0.09 kB │ gzip:   0.08 kB
+dist/client/assets/minus-LJrK_Lvg.js                          0.11 kB │ gzip:   0.13 kB
+dist/client/assets/check-k9jGdQhX.js                          0.12 kB │ gzip:   0.14 kB
+dist/client/assets/chevron-left-7QKy-_uQ.js                   0.13 kB │ gzip:   0.14 kB
+dist/client/assets/chevron-right-BVTARBLv.js                  0.13 kB │ gzip:   0.14 kB
+dist/client/assets/tests-BveY_c6M.js                          0.13 kB │ gzip:   0.14 kB
+dist/client/assets/app-CjZbgblE.js                            0.14 kB │ gzip:   0.14 kB
+dist/client/assets/square-bQPqZmAC.js                         0.14 kB │ gzip:   0.15 kB
+dist/client/assets/plus-BNC87wQB.js                           0.15 kB │ gzip:   0.15 kB
+dist/client/assets/x-suU48mHT.js                              0.15 kB │ gzip:   0.15 kB
+dist/client/assets/arrow-left-DdavJD_G.js                     0.16 kB │ gzip:   0.16 kB
+dist/client/assets/arrow-right-BlLhQFZI.js                    0.16 kB │ gzip:   0.16 kB
+dist/client/assets/gauge-BQXMJk_U.js                          0.17 kB │ gzip:   0.16 kB
+dist/client/assets/circle-check-Ey-2qsop.js                   0.17 kB │ gzip:   0.16 kB
+dist/client/assets/ban-xvtW_eZS.js                            0.18 kB │ gzip:   0.16 kB
+dist/client/assets/user-round-BBCX8Kov.js                     0.18 kB │ gzip:   0.17 kB
+dist/client/assets/useRouter-xhhjg6_c.js                      0.18 kB │ gzip:   0.16 kB
+dist/client/assets/menu-CFoe7pnW.js                           0.18 kB │ gzip:   0.15 kB
+dist/client/assets/play-CfkjVTU-.js                           0.19 kB │ gzip:   0.17 kB
+dist/client/assets/rotate-ccw-3GS4uUOr.js                     0.20 kB │ gzip:   0.18 kB
+dist/client/assets/rotate-cw-kIpemiu2.js                      0.20 kB │ gzip:   0.18 kB
+dist/client/assets/info-CS0NsLOy.js                           0.20 kB │ gzip:   0.17 kB
+dist/client/assets/remedial-plans-DDv7iVhj.js                 0.20 kB │ gzip:   0.18 kB
+dist/client/assets/homework.index-CENroY0D.js                 0.21 kB │ gzip:   0.17 kB
+dist/client/assets/pause-CbWAlcWY.js                          0.21 kB │ gzip:   0.16 kB
+dist/client/assets/mail-C7DR8Dwt.js                           0.21 kB │ gzip:   0.20 kB
+dist/client/assets/target-CGTsrgos.js                         0.22 kB │ gzip:   0.16 kB
+dist/client/assets/log-out-DNb2IA3q.js                        0.23 kB │ gzip:   0.19 kB
+dist/client/assets/upload-8_vb4Gwf.js                         0.23 kB │ gzip:   0.19 kB
+dist/client/assets/matchContext-CLV6zys9.js                   0.23 kB │ gzip:   0.18 kB
+dist/client/assets/download-5QJHKYqt.js                       0.23 kB │ gzip:   0.19 kB
+dist/client/assets/message-square-_bUJcL8S.js                 0.23 kB │ gzip:   0.20 kB
+dist/client/assets/paperclip-CKhALWwI.js                      0.23 kB │ gzip:   0.19 kB
+dist/client/assets/activity-CvY0WsSg.js                       0.23 kB │ gzip:   0.19 kB
+dist/client/assets/presentation-C5VUlUKO.js                   0.23 kB │ gzip:   0.19 kB
+dist/client/assets/mic-DsuhI9yU.js                            0.23 kB │ gzip:   0.20 kB
+dist/client/assets/copy-5bxDNLYI.js                           0.23 kB │ gzip:   0.20 kB
+dist/client/assets/useRouterState-C--6TEag.js                 0.23 kB │ gzip:   0.18 kB
+dist/client/assets/history-CgA7jnxo.js                        0.23 kB │ gzip:   0.19 kB
+dist/client/assets/link-2-cJZFYCg7.js                         0.24 kB │ gzip:   0.20 kB
+dist/client/assets/user-check-DEoJ-Uwa.js                     0.24 kB │ gzip:   0.20 kB
+dist/client/assets/arrow-left-right-Dk5FLq_q.js               0.24 kB │ gzip:   0.19 kB
+dist/client/assets/people-read-DX8RRmI4.js                    0.24 kB │ gzip:   0.21 kB
+dist/client/assets/external-link-BLMi60_Z.js                  0.25 kB │ gzip:   0.19 kB
+dist/client/assets/intelligence-DntSxeYE.js                   0.25 kB │ gzip:   0.23 kB
+dist/client/assets/settings-2-8aKVU-SY.js                     0.25 kB │ gzip:   0.19 kB
+dist/client/assets/archive-DKwKI4Uh.js                        0.25 kB │ gzip:   0.21 kB
+dist/client/assets/eye-B-tREPN7.js                            0.25 kB │ gzip:   0.20 kB
+dist/client/assets/school-perms-BypXl6fP.js                   0.25 kB │ gzip:   0.22 kB
+dist/client/assets/useParams-Eh7WIHBM.js                      0.25 kB │ gzip:   0.19 kB
+dist/client/assets/map-pin-DxaAb3XQ.js                        0.25 kB │ gzip:   0.22 kB
+dist/client/assets/zap-Dmlo1Jqg.js                            0.26 kB │ gzip:   0.20 kB
+dist/client/assets/image-C-Tkr4a-.js                          0.26 kB │ gzip:   0.22 kB
+dist/client/assets/typeof-B5XbjTb1.js                         0.27 kB │ gzip:   0.16 kB
+dist/client/assets/arrow-up-Cjg57J8K.js                       0.27 kB │ gzip:   0.20 kB
+dist/client/assets/owner-scope-BTC8bODC.js                    0.27 kB │ gzip:   0.22 kB
+dist/client/assets/book-open-rCX-T6na.js                      0.27 kB │ gzip:   0.20 kB
+dist/client/assets/plug-CIjDYfy4.js                           0.28 kB │ gzip:   0.20 kB
+dist/client/assets/wallet-Bp7HIv2d.js                         0.28 kB │ gzip:   0.20 kB
+dist/client/assets/bell-Dju9TpR4.js                           0.29 kB │ gzip:   0.23 kB
+dist/client/assets/search-CfEJ1TWi.js                         0.29 kB │ gzip:   0.21 kB
+dist/client/assets/send-DPg-MSEi.js                           0.29 kB │ gzip:   0.23 kB
+dist/client/assets/trending-up-CK_5cG4q.js                    0.29 kB │ gzip:   0.22 kB
+dist/client/assets/folder-open-CTggRoum.js                    0.29 kB │ gzip:   0.22 kB
+dist/client/assets/search-K7HbcSmy2.js                        0.29 kB │ gzip:   0.17 kB
+dist/client/assets/flask-conical-IjmAKQDV.js                  0.30 kB │ gzip:   0.23 kB
+dist/client/assets/list-Cc5iRGY1.js                           0.30 kB │ gzip:   0.18 kB
+dist/client/assets/staff-assignment-DnOJi2XP.js               0.30 kB │ gzip:   0.20 kB
+dist/client/assets/calendar-check-95nJhOaU.js                 0.30 kB │ gzip:   0.22 kB
+dist/client/assets/user-x-BYZB06nk.js                         0.30 kB │ gzip:   0.23 kB
+dist/client/assets/users-C-8W6RUV.js                          0.30 kB │ gzip:   0.22 kB
+dist/client/assets/file-check-corner-BTgWNnP3.js              0.31 kB │ gzip:   0.23 kB
+dist/client/assets/badge-check-D8a8Z5la.js                    0.31 kB │ gzip:   0.21 kB
+dist/client/assets/message-square-warning-CijvNX4p.js         0.31 kB │ gzip:   0.24 kB
+dist/client/assets/shield-check-FeEsEzvi.js                   0.32 kB │ gzip:   0.24 kB
+dist/client/assets/maintenance-CtqU59S7.js                    0.32 kB │ gzip:   0.24 kB
+dist/client/assets/refresh-cw-DNSLXC1B.js                     0.32 kB │ gzip:   0.22 kB
+dist/client/assets/phone-DnVMZtbE.js                          0.32 kB │ gzip:   0.23 kB
+dist/client/assets/bus-maintenance-qhhs1tUd.js                0.32 kB │ gzip:   0.24 kB
+dist/client/assets/ws25-fmt-C4wuAHMt.js                       0.32 kB │ gzip:   0.22 kB
+dist/client/assets/save-CE-RN6mo.js                           0.32 kB │ gzip:   0.22 kB
+dist/client/assets/bot-C_cNofqM.js                            0.32 kB │ gzip:   0.23 kB
+dist/client/assets/trash-2-CRfA8rNk.js                        0.32 kB │ gzip:   0.21 kB
+dist/client/assets/heart-pulse-fq8hvuGt.js                    0.33 kB │ gzip:   0.25 kB
+dist/client/assets/book-open-check-DZqcUJkZ.js                0.33 kB │ gzip:   0.23 kB
+dist/client/assets/camera-D1uuQC59.js                         0.33 kB │ gzip:   0.25 kB
+dist/client/assets/school-brand-BbYzhesP.js                   0.33 kB │ gzip:   0.25 kB
+dist/client/assets/archive-restore-DdKkFPqM.js                0.34 kB │ gzip:   0.24 kB
+dist/client/assets/stethoscope-OYESODJ7.js                    0.34 kB │ gzip:   0.23 kB
+dist/client/assets/layout-grid-RGGyUBwh.js                    0.34 kB │ gzip:   0.19 kB
+dist/client/assets/message-square-text-DKeomNi2.js            0.34 kB │ gzip:   0.24 kB
+dist/client/assets/pin-DOlkxxnl.js                            0.34 kB │ gzip:   0.24 kB
+dist/client/assets/auto-reports.index-BWu-hIBL.js             0.34 kB │ gzip:   0.25 kB
+dist/client/assets/file-plus-corner-BW-y2dW8.js               0.34 kB │ gzip:   0.24 kB
+dist/client/assets/scroll-text-C4pjV2xj.js                    0.34 kB │ gzip:   0.23 kB
+dist/client/assets/layout-dashboard-DMRcdPK2.js               0.35 kB │ gzip:   0.20 kB
+dist/client/assets/file-up-DMv91p0G.js                        0.35 kB │ gzip:   0.24 kB
+dist/client/assets/key-round-Bis8KNmZ.js                      0.35 kB │ gzip:   0.26 kB
+dist/client/assets/lazy-BQosj-Q2.js                           0.35 kB │ gzip:   0.24 kB
+dist/client/assets/calendar-plus-CUvxfHDo.js                  0.36 kB │ gzip:   0.23 kB
+dist/client/assets/image-plus-D82-7pyd.js                     0.36 kB │ gzip:   0.25 kB
+dist/client/assets/building-2-Dj22061j.js                     0.38 kB │ gzip:   0.24 kB
+dist/client/assets/file-text-BJ4w0V2i.js                      0.38 kB │ gzip:   0.25 kB
+dist/client/assets/redirect-DmtLUW0N.js                       0.38 kB │ gzip:   0.25 kB
+dist/client/assets/landmark-CI_csERB.js                       0.40 kB │ gzip:   0.26 kB
+dist/client/assets/auto-reports._id-Cj4CCWGY.js               0.40 kB │ gzip:   0.28 kB
+dist/client/assets/calendar-range-sjO6k3V_.js                 0.41 kB │ gzip:   0.25 kB
+dist/client/assets/caps-O1my41zh.js                           0.41 kB │ gzip:   0.29 kB
+dist/client/assets/layers-ax3UhtTH.js                         0.42 kB │ gzip:   0.24 kB
+dist/client/assets/useNavigate-F-1IJNoK.js                    0.42 kB │ gzip:   0.29 kB
+dist/client/assets/file-spreadsheet-BroeaDGb.js               0.42 kB │ gzip:   0.26 kB
+dist/client/assets/eye-off-BOpRDDlx.js                        0.43 kB │ gzip:   0.27 kB
+dist/client/assets/child._id-DaMtsWaX.js                      0.44 kB │ gzip:   0.31 kB
+dist/client/assets/native-select-CAqv436W.js                  0.45 kB │ gzip:   0.22 kB
+dist/client/assets/heart-handshake-2_Pb-6Mt.js                0.45 kB │ gzip:   0.29 kB
+dist/client/assets/wifi-off-xdWyILed.js                       0.46 kB │ gzip:   0.27 kB
+dist/client/assets/star-BLLGMwFP.js                           0.47 kB │ gzip:   0.29 kB
+dist/client/assets/sun-B9q8I94S.js                            0.47 kB │ gzip:   0.25 kB
+dist/client/assets/shield-alert-BvQ3RXMz.js                   0.47 kB │ gzip:   0.31 kB
+dist/client/assets/claims.functions-DgwTMIkX.js               0.48 kB │ gzip:   0.31 kB
+dist/client/assets/meeting-live.functions-Y7Lif28X.js         0.48 kB │ gzip:   0.31 kB
+dist/client/assets/sparkles-DBu1uSVV.js                       0.49 kB │ gzip:   0.28 kB
+dist/client/assets/classroom-room-tabs-B91mfdQx.js            0.51 kB │ gzip:   0.31 kB
+dist/client/assets/textarea-CY65EwFz.js                       0.55 kB │ gzip:   0.37 kB
+dist/client/assets/circulars-6cFGpFzn.js                      0.59 kB │ gzip:   0.37 kB
+dist/client/assets/continuation-DRpNmer_.js                   0.60 kB │ gzip:   0.43 kB
+dist/client/assets/fingerprint-pattern-xFfCz_tj.js            0.61 kB │ gzip:   0.35 kB
+dist/client/assets/files-cmzf3T2l.js                          0.62 kB │ gzip:   0.34 kB
+dist/client/assets/virtual-classes.room._id-DCBWlihf.js       0.63 kB │ gzip:   0.41 kB
+dist/client/assets/calls-caps-Db7R33P6.js                     0.64 kB │ gzip:   0.36 kB
+dist/client/assets/useMatch-B9BKoQRh.js                       0.65 kB │ gzip:   0.40 kB
+dist/client/assets/school-logo-Cc50HpfV.js                    0.65 kB │ gzip:   0.45 kB
+dist/client/assets/admin.room._id-BWNTqPd7.js                 0.66 kB │ gzip:   0.43 kB
+dist/client/assets/search-BzfelGn5.js                         0.69 kB │ gzip:   0.42 kB
+dist/client/assets/rolldown-runtime-hePW80VL.js               0.71 kB │ gzip:   0.42 kB
+dist/client/assets/label-KY1lP0y1.js                          0.72 kB │ gzip:   0.47 kB
+dist/client/assets/family-finance-Czi2i0mG.js                 0.75 kB │ gzip:   0.52 kB
+dist/client/assets/logo-rHCRpJvE.js                           0.78 kB │ gzip:   0.49 kB
+dist/client/assets/contracts-shared-B5L_Jgwa.js               0.80 kB │ gzip:   0.44 kB
+dist/client/assets/badge-D_Fq3h4-.js                          0.80 kB │ gzip:   0.42 kB
+dist/client/assets/page-sections-BAclagkk.js                  0.83 kB │ gzip:   0.42 kB
+dist/client/assets/automation-ChUqWjeC.js                     0.84 kB │ gzip:   0.48 kB
+dist/client/assets/notice._id-CRn9KTi0.js                     0.87 kB │ gzip:   0.51 kB
+dist/client/assets/require-school-Bo5aOJit.js                 0.90 kB │ gzip:   0.48 kB
+dist/client/assets/public-files-waIDJLQL.js                   0.92 kB │ gzip:   0.54 kB
+dist/client/assets/password-input-De6KZMkK.js                 0.93 kB │ gzip:   0.57 kB
+dist/client/assets/hr_.opening-jqGqUgWm.js                    0.95 kB │ gzip:   0.57 kB
+dist/client/assets/tslib.es6-Tae09705.js                      1.06 kB │ gzip:   0.52 kB
+dist/client/assets/pref-toggles-BahJV_mQ.js                   1.09 kB │ gzip:   0.59 kB
+dist/client/assets/reset-password-DAE9B2QQ.js                 1.15 kB │ gzip:   0.63 kB
+dist/client/assets/shared-AlEJT-ds.js                         1.19 kB │ gzip:   0.61 kB
+dist/client/assets/preload-helper-Czpn1I53.js                 1.19 kB │ gzip:   0.67 kB
+dist/client/assets/createLucideIcon-DcsdPDOd.js               1.23 kB │ gzip:   0.71 kB
+dist/client/assets/export-buttons-BmVtEOOl.js                 1.24 kB │ gzip:   0.61 kB
+dist/client/assets/input-B0DPURLQ.js                          1.24 kB │ gzip:   0.73 kB
+dist/client/assets/finance-shell-Bz1ZG0XH.js                  1.30 kB │ gzip:   0.70 kB
+dist/client/assets/payment-gateway.functions-C9hzcKNm.js      1.34 kB │ gzip:   0.62 kB
+dist/client/assets/accounts.functions-B5wlp8Pw.js             1.36 kB │ gzip:   0.66 kB
+dist/client/assets/rsvp-BwhODbb2.js                           1.44 kB │ gzip:   0.73 kB
+dist/client/assets/homework-BYzWg0uU.js                       1.55 kB │ gzip:   0.87 kB
+dist/client/assets/useBlocker-BvKh2wYS.js                     1.58 kB │ gzip:   0.69 kB
+dist/client/assets/visit-form-BszPVXeA.js                     1.62 kB │ gzip:   0.73 kB
+dist/client/assets/attendance-oN-Fs--s.js                     1.63 kB │ gzip:   0.94 kB
+dist/client/assets/tags-DhIAX_FX.js                           1.64 kB │ gzip:   0.79 kB
+dist/client/assets/delete-account-Dm7erXMl.js                 1.68 kB │ gzip:   0.55 kB
+dist/client/assets/banking-BuX1wUTz.js                        1.68 kB │ gzip:   0.84 kB
+dist/client/assets/team-leave-D4jQmvYn.js                     1.81 kB │ gzip:   0.82 kB
+dist/client/assets/shared-D_WgSLCi.js                         1.87 kB │ gzip:   0.85 kB
+dist/client/assets/features-oc4xq-Y5.js                       1.88 kB │ gzip:   0.77 kB
+dist/client/assets/dept-picker-kxHJUtSp.js                    1.93 kB │ gzip:   0.88 kB
+dist/client/assets/workspace-perms-CYkrpYrn.js                1.97 kB │ gzip:   0.74 kB
+dist/client/assets/extensions-DwgsdXIz.js                     1.97 kB │ gzip:   1.04 kB
+dist/client/assets/notifications-RjZ57F50.js                  2.02 kB │ gzip:   0.97 kB
+dist/client/assets/org-logo-BnU1Q9Zi.js                       2.06 kB │ gzip:   1.14 kB
+dist/client/assets/shared-IOEcEGyt.js                         2.08 kB │ gzip:   0.82 kB
+dist/client/assets/calls-XET0lH9x.js                          2.11 kB │ gzip:   1.01 kB
+dist/client/assets/useSelector-DbQjku1p.js                    2.15 kB │ gzip:   0.95 kB
+dist/client/assets/dialog-CRoABvcl.js                         2.16 kB │ gzip:   0.89 kB
+dist/client/assets/sf-i18n-C0b2lkXL.js                        2.32 kB │ gzip:   1.02 kB
+dist/client/assets/files-caGtHHB9.js                          2.44 kB │ gzip:   1.29 kB
+dist/client/assets/classrooms._id-BH86hhMu.js                 2.73 kB │ gzip:   1.04 kB
+dist/client/assets/choose-role-D6mqpOOh.js                    2.78 kB │ gzip:   1.21 kB
+dist/client/assets/xbranch-CH28ugqd.js                        2.81 kB │ gzip:   1.16 kB
+dist/client/assets/reconciliation-model-DbHRdYzr.js           2.87 kB │ gzip:   1.51 kB
+dist/client/assets/notice-files-B6V7pU0c.js                   2.88 kB │ gzip:   1.26 kB
+dist/client/assets/ops-staff-DzP1MGPm.js                      2.90 kB │ gzip:   1.24 kB
+dist/client/assets/images-C3beP1Wb.js                         2.97 kB │ gzip:   1.27 kB
+dist/client/assets/shared-48ODtzMq.js                         2.99 kB │ gzip:   1.18 kB
+dist/client/assets/invite._token-dsFVaXcG.js                  3.03 kB │ gzip:   1.26 kB
+dist/client/assets/version-card-DYQnwH3c.js                   3.08 kB │ gzip:   1.14 kB
+dist/client/assets/payment-test-DJ5kKDfx.js                   3.08 kB │ gzip:   1.43 kB
+dist/client/assets/assets-DOv_Q6Gg.js                         3.11 kB │ gzip:   1.46 kB
+dist/client/assets/join.track._code-C4-4L1nM.js               3.27 kB │ gzip:   1.38 kB
+dist/client/assets/route-DOzLc7Kn.js                          3.36 kB │ gzip:   1.62 kB
+dist/client/assets/common-Byrp3igK.js                         3.42 kB │ gzip:   1.53 kB
+dist/client/assets/useQueries-D4GvQrWn.js                     3.50 kB │ gzip:   1.50 kB
+dist/client/assets/list-tools-malO1319.js                     3.51 kB │ gzip:   1.52 kB
+dist/client/assets/react-dom-Bt-RI5Ru.js                      3.58 kB │ gzip:   1.36 kB
+dist/client/assets/tabs-8gy68_o_.js                           3.58 kB │ gzip:   1.52 kB
+dist/client/assets/lazyRouteComponent-jNCXnMbM.js             3.59 kB │ gzip:   1.33 kB
+dist/client/assets/comm-BlTfMBgy.js                           3.62 kB │ gzip:   1.96 kB
+dist/client/assets/platform-subs-DHDr80fS.js                  3.67 kB │ gzip:   1.47 kB
+dist/client/assets/signup-requests-BZHwWPpA.js                3.73 kB │ gzip:   1.48 kB
+dist/client/assets/shared-5rOm18VO.js                         3.89 kB │ gzip:   1.41 kB
+dist/client/assets/presence-016xbVvs.js                       3.95 kB │ gzip:   1.81 kB
+dist/client/assets/pricing-gLRNyjF_.js                        4.09 kB │ gzip:   1.58 kB
+dist/client/assets/school-responsibilities-CGmlqB0m.js        4.23 kB │ gzip:   1.75 kB
+dist/client/assets/ws27-labels-BYSHjsuz.js                    4.27 kB │ gzip:   2.00 kB
+dist/client/assets/classrooms.index-CwZiauRH.js               4.32 kB │ gzip:   1.64 kB
+dist/client/assets/switch-NwwOeFca.js                         4.36 kB │ gzip:   1.87 kB
+dist/client/assets/tags-admin-aP4xfles.js                     4.37 kB │ gzip:   1.65 kB
+dist/client/assets/checkbox-D9S_HCz8.js                       4.55 kB │ gzip:   1.95 kB
+dist/client/assets/year-structure-BjXjrYe0.js                 4.57 kB │ gzip:   1.89 kB
+dist/client/assets/support-CU1vGuyQ.js                        4.60 kB │ gzip:   2.08 kB
+dist/client/assets/family-uniform-B0tVAzaL.js                 4.80 kB │ gzip:   2.03 kB
+dist/client/assets/results-o4SmrK2u.js                        4.84 kB │ gzip:   1.96 kB
+dist/client/assets/shell-D40tQzQz.js                          4.99 kB │ gzip:   1.66 kB
+dist/client/assets/model-cRtnp53p.js                          5.06 kB │ gzip:   1.97 kB
+dist/client/assets/navigation-B9PIAlP-.js                     5.08 kB │ gzip:   2.10 kB
+dist/client/assets/platform-notices-BOt7Mvg9.js               5.08 kB │ gzip:   1.82 kB
+dist/client/assets/exam-model-Cbjj7l40.js                     5.12 kB │ gzip:   2.16 kB
+dist/client/assets/guardian-quick-add-4mNbeBmb.js             5.22 kB │ gzip:   2.05 kB
+dist/client/assets/integrations-DnjUK2JZ.js                   5.29 kB │ gzip:   2.56 kB
+dist/client/assets/routes-BsMh3m-a.js                         5.39 kB │ gzip:   1.64 kB
+dist/client/assets/useMutation-BCdjcWsY.js                    5.60 kB │ gzip:   1.81 kB
+dist/client/assets/privacy-DQ5nFO-8.js                        5.71 kB │ gzip:   1.97 kB
+dist/client/assets/continuation-transport-QaeKsYBT.js         5.75 kB │ gzip:   2.34 kB
+dist/client/assets/health.index-Z60Ybsxd.js                   5.89 kB │ gzip:   2.04 kB
+dist/client/assets/shared--DmNtMTI.js                         5.97 kB │ gzip:   2.37 kB
+dist/client/assets/auto-reports-borOv7Ig.js                   6.02 kB │ gzip:   2.15 kB
+dist/client/assets/student-homework-DXaxhN_5.js               6.09 kB │ gzip:   2.00 kB
+dist/client/assets/admin.requests._id-ChWw5xp-.js             6.32 kB │ gzip:   2.42 kB
+dist/client/assets/school-home-BhT5E9YK.js                    6.47 kB │ gzip:   2.39 kB
+dist/client/assets/timetable-model-Bdx-iBYQ.js                6.49 kB │ gzip:   2.39 kB
+dist/client/assets/register-DFhaxXfr.js                       6.58 kB │ gzip:   2.57 kB
+dist/client/assets/shared-Bc4-aTaF.js                         6.63 kB │ gzip:   2.23 kB
+dist/client/assets/admin.tasks._id-Cj4DDxE9.js                6.96 kB │ gzip:   2.38 kB
+dist/client/assets/profile-DqN786Vx.js                        6.98 kB │ gzip:   2.63 kB
+dist/client/assets/people-picker-ClcReqkp.js                  7.09 kB │ gzip:   2.77 kB
+dist/client/assets/hr_.reports-Bgs98Ple.js                    7.19 kB │ gzip:   2.76 kB
+dist/client/assets/join._token-C-EHsTKi.js                    7.26 kB │ gzip:   2.66 kB
+dist/client/assets/content-BYWgbr1r.js                        8.08 kB │ gzip:   2.90 kB
+dist/client/assets/guardian-link-panel-B-7yuesi.js            8.11 kB │ gzip:   2.33 kB
+dist/client/assets/states-DI-xiFJs.js                         8.43 kB │ gzip:   3.51 kB
+dist/client/assets/health-desk-kAbIQ4EY.js                    8.44 kB │ gzip:   2.78 kB
+dist/client/assets/classroom-posts-unnuyc3N.js                8.59 kB │ gzip:   3.10 kB
+dist/client/assets/calendar-BZWXrKAP.js                       8.72 kB │ gzip:   3.38 kB
+dist/client/assets/hr_.training-RajO5A28.js                   8.79 kB │ gzip:   2.93 kB
+dist/client/assets/shared-DKdWeFV0.js                         9.28 kB │ gzip:   3.14 kB
+dist/client/assets/documents-CAOVOcxf.js                      9.30 kB │ gzip:   3.29 kB
+dist/client/assets/ui-CIsHFr0h.js                             9.30 kB │ gzip:   2.54 kB
+dist/client/assets/link-gAFf3fCo.js                           9.32 kB │ gzip:   4.30 kB
+dist/client/assets/school-years-hkxnJn0S.js                   9.55 kB │ gzip:   2.95 kB
+dist/client/assets/admin.meetings.index-B1xDnDvT.js           9.58 kB │ gzip:   3.00 kB
+dist/client/assets/attendance-JOQzPBl8.js                     9.96 kB │ gzip:   3.55 kB
+dist/client/assets/hr_.assets-voxuIoGk.js                    10.35 kB │ gzip:   3.15 kB
+dist/client/assets/visits-BVNlzWFj.js                        10.42 kB │ gzip:   2.93 kB
+dist/client/assets/money-BUrED9k0.js                         10.50 kB │ gzip:   3.56 kB
+dist/client/assets/requests-BMsshEQz.js                      10.70 kB │ gzip:   3.47 kB
+dist/client/assets/meeting-form-BIt8_162.js                  10.97 kB │ gzip:   3.30 kB
+dist/client/assets/upload-COqxK8bw.js                        10.98 kB │ gzip:   4.39 kB
+dist/client/assets/dist-BHYplH8D.js                          11.39 kB │ gzip:   4.17 kB
+dist/client/assets/bank-logo-CwfcWG8h.js                     11.49 kB │ gzip:   4.69 kB
+dist/client/assets/transport-I6myK_yT.js                     11.93 kB │ gzip:   4.07 kB
+dist/client/assets/model-DS7UCJzX.js                         12.27 kB │ gzip:   3.29 kB
+dist/client/assets/hr_.housing-qaYnIrH8.js                   12.28 kB │ gzip:   3.64 kB
+dist/client/assets/export-BOUSWJVm.js                        12.28 kB │ gzip:   4.85 kB
+dist/client/assets/pickup-DytrEVhz.js                        12.31 kB │ gzip:   4.00 kB
+dist/client/assets/members-D9m3tp-N.js                       12.39 kB │ gzip:   3.55 kB
+dist/client/assets/hr_.documents-4aYPco8B.js                 12.61 kB │ gzip:   3.79 kB
+dist/client/assets/virtual-classes.index-DzuVtRWO.js         12.73 kB │ gzip:   4.34 kB
+dist/client/assets/platform-B4oqRyzG.js                      12.80 kB │ gzip:   3.52 kB
+dist/client/assets/roles-_Y3La-u9.js                         12.82 kB │ gzip:   3.84 kB
+dist/client/assets/internal-transfer-CAk71-Xh.js             13.24 kB │ gzip:   4.40 kB
+dist/client/assets/es-C_Ha8SM2.js                            13.24 kB │ gzip:   5.20 kB
+dist/client/assets/hr_.letters-C_KATAv_.js                   13.39 kB │ gzip:   3.88 kB
+dist/client/assets/collaboration-B1iPJ-Ow.js                 13.49 kB │ gzip:   4.50 kB
+dist/client/assets/letters-CEWo-tlU.js                       13.75 kB │ gzip:   4.53 kB
+dist/client/assets/list-MjdrArbj.js                          14.05 kB │ gzip:   4.25 kB
+dist/client/assets/properties-Jd9EFIYl.js                    14.14 kB │ gzip:   4.74 kB
+dist/client/assets/my-employment-BfDPvg_o.js                 14.56 kB │ gzip:   4.28 kB
+dist/client/assets/owner-portal-CfL6mikQ.js                  14.77 kB │ gzip:   4.28 kB
+dist/client/assets/calls-settings-Bx9k9dyy.js                14.85 kB │ gzip:   4.62 kB
+dist/client/assets/auth-BAYEBaHq.js                          14.88 kB │ gzip:   4.88 kB
+dist/client/assets/uniform-B--cXQkw.js                       15.20 kB │ gzip:   5.16 kB
+dist/client/assets/courses-DM-hQd9B.js                       15.38 kB │ gzip:   5.18 kB
+dist/client/assets/academic-years-C0g6AU4f.js                15.72 kB │ gzip:   4.81 kB
+dist/client/assets/chat-settings-l_-R9MOq.js                 16.11 kB │ gzip:   3.96 kB
+dist/client/assets/hr_.insurance-DyfJiVIY.js                 16.16 kB │ gzip:   4.17 kB
+dist/client/assets/hr_.leave-pEHfyjZt.js                     16.39 kB │ gzip:   4.70 kB
+dist/client/assets/academic-C4EaKyKR.js                      16.81 kB │ gzip:   5.83 kB
+dist/client/assets/hub-Ct-tYq1z.js                           17.43 kB │ gzip:   5.22 kB
+dist/client/assets/admin.meetings._id-BQC9IbJp.js            17.80 kB │ gzip:   5.17 kB
+dist/client/assets/hr_.recruit-BZISaGai.js                   18.04 kB │ gzip:   4.95 kB
+dist/client/assets/guardians-DD4E8jWz.js                     18.71 kB │ gzip:   5.92 kB
+dist/client/assets/meeting-room-Cv40Ch-e.js                  19.05 kB │ gzip:   5.93 kB
+dist/client/assets/people-import-9qsEF0G7.js                 19.21 kB │ gzip:   6.60 kB
+dist/client/assets/health-file-I44et4AG.js                   19.27 kB │ gzip:   4.65 kB
+dist/client/assets/leave-3MuRrZye.js                         19.58 kB │ gzip:   5.08 kB
+dist/client/assets/attendance-ab8feKPw.js                    19.64 kB │ gzip:   5.59 kB
+dist/client/assets/p10-BdeBo8Yx.js                           19.80 kB │ gzip:   5.69 kB
+dist/client/assets/schools-C26-aMIn.js                       20.33 kB │ gzip:   6.16 kB
+dist/client/assets/attendance-station-Bucgekle.js            20.55 kB │ gzip:   7.00 kB
+dist/client/assets/dropdown-menu-ar-tXsZO.js                 20.56 kB │ gzip:   6.01 kB
+dist/client/assets/hr_.performance-DV0mHenS.js               20.92 kB │ gzip:   5.47 kB
+dist/client/assets/admin.index-DJYnn2v7.js                   22.72 kB │ gzip:   5.77 kB
+dist/client/assets/teachers-D0pozerO.js                      22.90 kB │ gzip:   7.06 kB
+dist/client/assets/plan-evidence-Dhw7kyn1.js                 23.37 kB │ gzip:   6.25 kB
+dist/client/assets/browser-Bg25_sDh.js                       23.47 kB │ gzip:   8.86 kB
+dist/client/assets/classrooms.section._id-CevmyhIb.js        23.67 kB │ gzip:   5.80 kB
+dist/client/assets/reports-rITS8DmB.js                       26.43 kB │ gzip:   6.81 kB
+dist/client/assets/school-map-CaNK6Mzg.js                    26.82 kB │ gzip:   7.76 kB
+dist/client/assets/esm-Cm2O5bW0.js                           26.87 kB │ gzip:   6.99 kB
+dist/client/assets/org-docs-LwUSPBw_.js                      27.73 kB │ gzip:   7.68 kB
+dist/client/assets/hr_.attendance-DBTr3l8l.js                28.72 kB │ gzip:   7.59 kB
+dist/client/assets/fee-setup-BhREIhbn.js                     28.83 kB │ gzip:   6.92 kB
+dist/client/assets/purify.es-B4f0ivBy.js                     29.07 kB │ gzip:  11.45 kB
+dist/client/assets/admin.duties-6OLLz4ID.js                  31.32 kB │ gzip:   7.46 kB
+dist/client/assets/family-visits-CRY8IFT9.js                 32.00 kB │ gzip:   7.19 kB
+dist/client/assets/button-Da096VyL.js                        32.01 kB │ gzip:  10.58 kB
+dist/client/assets/dist-BeebULUn.js                          32.60 kB │ gzip:   9.14 kB
+dist/client/assets/admissions-CAFrUtUr.js                    32.88 kB │ gzip:   8.90 kB
+dist/client/assets/intelligence-D-bsTjjE.js                  33.75 kB │ gzip:  10.68 kB
+dist/client/assets/circulars-DjBiJ1Ni.js                     33.76 kB │ gzip:   8.31 kB
+dist/client/assets/fingerprint-BJRymaqH.js                   34.55 kB │ gzip:   8.44 kB
+dist/client/assets/hr_.contracts-AlfL79Y-.js                 35.32 kB │ gzip:   8.77 kB
+dist/client/assets/homework.new-Dzhd41KU.js                  35.98 kB │ gzip:   8.35 kB
+dist/client/assets/financial-workspace-CPfm37B0.js           36.02 kB │ gzip:   9.91 kB
+dist/client/assets/staff-CtAO1pxU.js                         37.51 kB │ gzip:  10.49 kB
+dist/client/assets/createServerFn-Cu8O2ffl.js                38.09 kB │ gzip:  12.34 kB
+dist/client/assets/hr_.payroll-CybKI3kS.js                   39.02 kB │ gzip:   8.93 kB
+dist/client/assets/confirm-BZW1fX0j.js                       39.27 kB │ gzip:  13.21 kB
+dist/client/assets/child-overview-YchQMbQ5.js                39.44 kB │ gzip:  10.17 kB
+dist/client/assets/communication-C012FrGK.js                 43.93 kB │ gzip:  10.97 kB
+dist/client/assets/calls-Dco-jyiU.js                         44.01 kB │ gzip:   9.85 kB
+dist/client/assets/thread-eK3AF7d5.js                        44.44 kB │ gzip:  13.03 kB
+dist/client/assets/family-finance-BbP5MKQJ.js                47.41 kB │ gzip:  12.66 kB
+dist/client/assets/page-aPUHEfWk.js                          47.43 kB │ gzip:  11.38 kB
+dist/client/assets/students-DYC-ELEr.js                      47.58 kB │ gzip:  13.28 kB
+dist/client/assets/route-CyxDzSoa.js                         53.83 kB │ gzip:  16.91 kB
+dist/client/assets/evaluation-CxotNIJb.js                    53.94 kB │ gzip:  14.93 kB
+dist/client/assets/whatsapp-DFksfHJY.js                      54.49 kB │ gzip:  13.39 kB
+dist/client/assets/types-DunEq4F8.js                         56.36 kB │ gzip:  12.90 kB
+dist/client/assets/grades-9sXAfA1k.js                        61.56 kB │ gzip:  14.63 kB
+dist/client/assets/homework._id-D7Vm6I7C.js                  62.53 kB │ gzip:  15.30 kB
+dist/client/assets/finance-CmFLBtzk.js                       62.58 kB │ gzip:  15.04 kB
+dist/client/assets/JsBarcode-BkYwb07v.js                     64.14 kB │ gzip:  11.30 kB
+dist/client/assets/permissions-C411Hlbg.js                   64.30 kB │ gzip:  16.20 kB
+dist/client/assets/schedule-C-CWqdNw.js                      68.42 kB │ gzip:  16.89 kB
+dist/client/assets/support-Cs8O8jn3.js                       79.64 kB │ gzip:  17.42 kB
+dist/client/assets/bank-reconciliation-CAujyEvX.js           80.13 kB │ gzip:  22.65 kB
+dist/client/assets/requests-uQ_9V8Tl.js                      82.66 kB │ gzip:  18.78 kB
+dist/client/assets/events-BOQ4LQBW.js                        84.28 kB │ gzip:  18.78 kB
+dist/client/assets/home-CP9IFEtF.js                          85.28 kB │ gzip:  22.62 kB
+dist/client/assets/sections-DjXdtjM9.js                      88.53 kB │ gzip:  23.02 kB
+dist/client/assets/crud-page-DB0gdn8k.js                     90.81 kB │ gzip:  29.11 kB
+dist/client/assets/people-import-dialog-C81EPnpj.js          98.68 kB │ gzip:  28.82 kB
+dist/client/assets/gifted-care-BhqLXfr9.js                  100.25 kB │ gzip:  19.51 kB
+dist/client/assets/finance-tools-D1HnEP46.js                101.24 kB │ gzip:  25.39 kB
+dist/client/assets/desk-BMmcF4sF.js                         105.29 kB │ gzip:  21.75 kB
+dist/client/assets/integrations-BHvUsjx7.js                 108.54 kB │ gzip:  27.55 kB
+dist/client/assets/hr-DBeH_XOX.js                           114.52 kB │ gzip:  33.34 kB
+dist/client/assets/procurement-DQy_oonN.js                  117.85 kB │ gzip:  27.36 kB
+dist/client/assets/student-guidance-BvxenaIL.js             118.40 kB │ gzip:  24.44 kB
+dist/client/assets/res-BuUWXk1V.js                          118.65 kB │ gzip:  26.56 kB
+dist/client/assets/index.es-LsKvvISU.js                     151.42 kB │ gzip:  48.91 kB
+dist/client/assets/html2canvas-CA7kyov8.js                  199.49 kB │ gzip:  46.77 kB
+dist/client/assets/supervision-DQwqQlBi.js                  245.57 kB │ gzip:  56.39 kB
+dist/client/assets/session-Ctso8L5f.js                      253.64 kB │ gzip:  68.04 kB
+dist/client/assets/generateCategoricalChart-CCP2QrKL.js     363.53 kB │ gzip:  96.75 kB
+dist/client/assets/jspdf.es.min-Bj6kreHv.js                 399.34 kB │ gzip: 129.72 kB
+dist/client/assets/pdf-73MM3r-P.js                          444.97 kB │ gzip: 133.73 kB
+dist/client/assets/esm-BEoW8Zg1.js                          454.08 kB │ gzip: 120.17 kB
+dist/client/assets/xlsx-nCyBgkVM.js                         492.60 kB │ gzip: 160.56 kB
+dist/client/assets/index-C6M8KjT8.js                        787.93 kB │ gzip: 224.56 kB
+dist/client/assets/AgoraRTC_N-production-DKbtMSfJ.js      1,554.32 kB │ gzip: 425.69 kB
+dist/client/assets/i18n-C7MgVnR4.js                       1,980.58 kB │ gzip: 519.49 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite-tsconfig-paths (59%)
+  - tanstack-start-core:import-protection (24%)
+  - tanstack-start-core:import-protection-transform-cache (8%)
+  - tanstack-router:code-splitter:compile-reference-file (4%)
+  - tanstack-router:code-splitter:compile-virtual-file (2%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 8.39s
+vite v8.1.5 building ssr environment for production...
+[2Ktransforming...[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/sync.functions.ts?tss-serverfn-split:4:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/sync.functions.ts?tss-serverfn-split:14:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/claims.functions.ts?tss-serverfn-split:70:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/claims.functions.ts?tss-serverfn-split:75:42 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/claims.functions.ts?tss-serverfn-split:80:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts?tss-serverfn-split:156:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts?tss-serverfn-split:172:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts?tss-serverfn-split:202:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts?tss-serverfn-split:239:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts?tss-serverfn-split:275:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts?tss-serverfn-split:336:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts?tss-serverfn-split:363:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts?tss-serverfn-split:61:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts?tss-serverfn-split:69:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts?tss-serverfn-split:109:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts?tss-serverfn-split:131:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts?tss-serverfn-split:144:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts?tss-serverfn-split:169:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/announce.functions.ts?tss-serverfn-split:6:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/integrations.functions.ts?tss-serverfn-split:11:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/meeting-live.functions.ts?tss-serverfn-split:21:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/meeting-live.functions.ts?tss-serverfn-split:48:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/meeting-live.functions.ts?tss-serverfn-split:69:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/integration-services.functions.ts?tss-serverfn-split:23:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/integration-services.functions.ts?tss-serverfn-split:41:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:38:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:190:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:201:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:261:24 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:287:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:303:22 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:368:27 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:419:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:463:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:472:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:509:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts?tss-serverfn-split:521:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:54:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:61:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:75:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:82:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:122:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:130:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:139:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts?tss-serverfn-split:157:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/supervision-files.functions.ts?tss-serverfn-split:6:42 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/supervision-files.functions.ts?tss-serverfn-split:23:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/id-login.functions.ts?tss-serverfn-split:17:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/id-login.functions.ts?tss-serverfn-split:29:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/id-login.functions.ts?tss-serverfn-split:42:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/maqsam.functions.ts?tss-serverfn-split:62:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/maqsam.functions.ts?tss-serverfn-split:82:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/maqsam.functions.ts?tss-serverfn-split:111:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/sanad.functions.ts?tss-serverfn-split:14:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/au-wa.functions.ts?tss-serverfn-split:8:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/adms.functions.ts?tss-serverfn-split:8:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/connection-test.functions.ts?tss-serverfn-split:7:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/fingerprint.functions.ts?tss-serverfn-split:13:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/sanad-automation.functions.ts?tss-serverfn-split:8:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:7:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:17:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:36:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:43:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:52:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:57:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:62:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:72:43 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:76:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts?tss-serverfn-split:82:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts?tss-serverfn-split:32:41 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts?tss-serverfn-split:54:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts?tss-serverfn-split:65:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts?tss-serverfn-split:83:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts?tss-serverfn-split:97:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts?tss-serverfn-split:113:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts:156:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts:172:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts:202:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts:239:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts:275:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts:336:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/accounts.functions.ts:363:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:54:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:61:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:75:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:82:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:122:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:130:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:139:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/events-public.functions.ts:157:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/id-login.functions.ts:17:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/id-login.functions.ts:29:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/id-login.functions.ts:42:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/integrations.functions.ts:11:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/integration-services.functions.ts:23:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/integration-services.functions.ts:41:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts:61:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts:69:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts:109:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts:131:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts:144:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/statement.functions.ts:169:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/sanad-automation.functions.ts:8:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/maqsam.functions.ts:62:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/maqsam.functions.ts:82:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/maqsam.functions.ts:111:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/au-wa.functions.ts:8:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/meeting-live.functions.ts:21:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/meeting-live.functions.ts:48:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/meeting-live.functions.ts:69:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/sanad.functions.ts:14:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/fingerprint.functions.ts:13:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:38:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:190:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:201:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:261:24 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:287:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:303:22 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:368:27 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:419:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:463:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:472:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:509:23 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/wa-inbox.functions.ts:521:25 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/connection-test.functions.ts:7:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:7:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:17:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:36:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:43:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:52:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:57:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:62:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:72:43 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:76:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/payment-gateway.functions.ts:82:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts:32:41 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts:54:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts:65:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts:83:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts:97:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/connections.functions.ts:113:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/claims.functions.ts:70:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/claims.functions.ts:75:42 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/claims.functions.ts:80:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/announce.functions.ts:6:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/adms.functions.ts:8:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/sync.functions.ts:4:28 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/banking/sync.functions.ts:14:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/supervision-files.functions.ts:6:42 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /dev-server/src/lib/supervision-files.functions.ts:23:40 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+✓ 946 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/timetable.worker-_Q_IP4Tz.js                          10.78 kB
+node_modules/.nitro/vite/services/ssr/assets/student-study-desk-DV6k1KyP.jpg                       91.65 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf.worker.min-CIqJB0yW.mjs                        1,271.91 kB
+node_modules/.nitro/vite/services/ssr/assets/automation-DLioOiRN.css                               15.41 kB │ gzip:   2.56 kB
+node_modules/.nitro/vite/services/ssr/assets/styles-Dq1C3pKc.css                                  180.49 kB │ gzip:  26.87 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf.worker.min-i51B6XsH.js                             0.20 kB │ gzip:   0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/family-requests-U5UwRn2Q.js                            0.23 kB │ gzip:   0.17 kB
+node_modules/.nitro/vite/services/ssr/assets/health._id-BPIfGInI.js                                 0.23 kB │ gzip:   0.17 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-C73fD2Nl.js                      0.23 kB │ gzip:   0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/app-BKiwNjYW.js                                        0.26 kB │ gzip:   0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/notification-filter-DddysH6e.js                        0.27 kB │ gzip:   0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/evt-outbox.server-O3s_3X4u.js                          0.27 kB │ gzip:   0.20 kB
+node_modules/.nitro/vite/services/ssr/assets/ws19-locale-B40qln9i.js                                0.28 kB │ gzip:   0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/tests-DgDuDEOP.js                                      0.30 kB │ gzip:   0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/acct-outbox.server-CSYLPvpC.js                         0.31 kB │ gzip:   0.23 kB
+node_modules/.nitro/vite/services/ssr/assets/notification-transport-bSNJ0qJ3.js                     0.34 kB │ gzip:   0.24 kB
+node_modules/.nitro/vite/services/ssr/assets/rolldown-runtime-D7D4PA-g.js                           0.36 kB │ gzip:   0.25 kB
+node_modules/.nitro/vite/services/ssr/assets/classrooms._id-Cmla24js.js                             0.39 kB │ gzip:   0.23 kB
+node_modules/.nitro/vite/services/ssr/assets/homework.index-DyFJP1Oh.js                             0.40 kB │ gzip:   0.26 kB
+node_modules/.nitro/vite/services/ssr/assets/createServerRpc-GOmxILDW.js                            0.41 kB │ gzip:   0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/remedial-plans-DuyZOvI9.js                             0.41 kB │ gzip:   0.29 kB
+node_modules/.nitro/vite/services/ssr/assets/intelligence-QUTyzlw3.js                               0.44 kB │ gzip:   0.32 kB
+node_modules/.nitro/vite/services/ssr/assets/search-md1QE7ng.js                                     0.51 kB │ gzip:   0.25 kB
+node_modules/.nitro/vite/services/ssr/assets/types-EB6fLP_V.js                                      0.53 kB │ gzip:   0.31 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.requests._id-BB2kGUiy.js                         0.55 kB │ gzip:   0.37 kB
+node_modules/.nitro/vite/services/ssr/assets/maintenance-C1IAbruv.js                                0.55 kB │ gzip:   0.33 kB
+node_modules/.nitro/vite/services/ssr/assets/bus-maintenance-BjxNmdqr.js                            0.56 kB │ gzip:   0.34 kB
+node_modules/.nitro/vite/services/ssr/assets/owner-scope-DSlRhVP2.js                                0.57 kB │ gzip:   0.36 kB
+node_modules/.nitro/vite/services/ssr/assets/virtual-classes.room._id-CtA1Si8Q.js                   0.58 kB │ gzip:   0.34 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.meetings._id-KZhPm2KY.js                         0.59 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/people-read-sJy4r4QG.js                                0.60 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.room._id-G8ypn09g.js                             0.60 kB │ gzip:   0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/circulars-h78WL6UU.js                                  0.61 kB │ gzip:   0.38 kB
+node_modules/.nitro/vite/services/ssr/assets/school-perms-By2cs9bI.js                               0.62 kB │ gzip:   0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/label-voD2kAYX.js                                      0.64 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/evaluation-DYIEIBNP.js                                 0.67 kB │ gzip:   0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/textarea-Cs4038d2.js                                   0.67 kB │ gzip:   0.42 kB
+node_modules/.nitro/vite/services/ssr/assets/caps-BnXfPPwm.js                                       0.68 kB │ gzip:   0.41 kB
+node_modules/.nitro/vite/services/ssr/assets/school-brand-Bug_LGD3.js                               0.68 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/auto-reports.index-CGKn3DQg.js                         0.71 kB │ gzip:   0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/calls-l8Fxa2l1.js                                      0.72 kB │ gzip:   0.42 kB
+node_modules/.nitro/vite/services/ssr/assets/maintenance-CY1rhVOR.js                                0.72 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/communication-B850L6K7.js                              0.73 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/guardian-login-DEr9cSzB.js                             0.73 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/bus-maintenance-Bf5iS66k.js                            0.73 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/native-select-YatMGE52.js                              0.74 kB │ gzip:   0.38 kB
+node_modules/.nitro/vite/services/ssr/assets/input-DXwzHfVh.js                                      0.76 kB │ gzip:   0.45 kB
+node_modules/.nitro/vite/services/ssr/assets/staff-assignment-CaPYRyQD.js                           0.77 kB │ gzip:   0.44 kB
+node_modules/.nitro/vite/services/ssr/assets/auto-reports._id-BbUEV40B.js                           0.79 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/notice._id-Dz3DrTAX.js                                 0.80 kB │ gzip:   0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/ws25-fmt-BlAMKdyD.js                                   0.80 kB │ gzip:   0.42 kB
+node_modules/.nitro/vite/services/ssr/assets/child._id-DecA3Eme.js                                  0.82 kB │ gzip:   0.45 kB
+node_modules/.nitro/vite/services/ssr/assets/environment-policy-D5xZ9fEK.js                         0.82 kB │ gzip:   0.44 kB
+node_modules/.nitro/vite/services/ssr/assets/auto-reports._id-BD_a8ZsU.js                           0.83 kB │ gzip:   0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/createMiddleware-CPcHzidz.js                           0.84 kB │ gzip:   0.33 kB
+node_modules/.nitro/vite/services/ssr/assets/family-visits-xgagD0Jd.js                              0.84 kB │ gzip:   0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.tasks._id-BO9NyGph.js                            0.84 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/continuation-uY1-RSAW.js                               0.85 kB │ gzip:   0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/lazy-B0Nug9KG.js                                       0.86 kB │ gzip:   0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/wati-inbox-auth.server-Br_w-sba.js                     0.86 kB │ gzip:   0.53 kB
+node_modules/.nitro/vite/services/ssr/assets/invite._token-DyKjpDZk.js                              0.87 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/gifted-care-zJhgKTWE.js                                0.89 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/classrooms.section._id-DnjExJDQ.js                     0.90 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/supervision-BR7imEE1.js                                0.90 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/child._id-oOqX9RT0.js                                  0.96 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/homework.index-Bmea71p0.js                             0.98 kB │ gzip:   0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/team-leave-Bgdx5mF1.js                                 0.98 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/badge-DDgGKkn4.js                                      0.98 kB │ gzip:   0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/join.track._code-yfh0GvF0.js                           0.99 kB │ gzip:   0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/my-employment-DhBirthi.js                              1.01 kB │ gzip:   0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/checkbox-DI_ZKwUR.js                                   1.01 kB │ gzip:   0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/circulars-BHfGF3jf.js                                  1.02 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/courses-Bv_l3NqG.js                                    1.04 kB │ gzip:   0.46 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.contracts-DNMUSWzV.js                              1.04 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-test-C5MwFHAr.js                               1.06 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/finance-0CQ6AZ-o.js                                    1.06 kB │ gzip:   0.50 kB
+node_modules/.nitro/vite/services/ssr/assets/homework.new-DTBR8Vz8.js                               1.07 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/school-home-DYTcAPIM.js                                1.07 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/grades-BDdgK_lt.js                                     1.07 kB │ gzip:   0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/homework._id-BYEejhei.js                               1.09 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/classroom-room-tabs-BEtIIEx8.js                        1.10 kB │ gzip:   0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/connection-test-policy-BkBoBzY-.js                     1.10 kB │ gzip:   0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-BfbindoD.js                                         1.10 kB │ gzip:   0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/switch-Cmh-M9pt.js                                     1.10 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.letters-DoOgQHNG.js                                1.12 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/search-qan4Rg1Q.js                                     1.13 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.opening-DaWshpFO.js                                1.13 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/virtual-classes.room._id-By9oL29v.js                   1.13 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/wati-inbox-policy-BBhapXIw.js                          1.13 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.documents-DJjC3Oh5.js                              1.14 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/contracts-shared-Bp5nBDAa.js                           1.14 kB │ gzip:   0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.housing-CHFyc2vm.js                                1.15 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/org-docs-DdkG-v6P.js                                   1.15 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/transport-r_ieY9UY.js                                  1.16 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/school-logo-ews-0nis.js                                1.17 kB │ gzip:   0.66 kB
+node_modules/.nitro/vite/services/ssr/assets/schools-BpoUtc85.js                                    1.17 kB │ gzip:   0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.room._id-DkH5AZ5W.js                             1.17 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/calls-caps-DEHMNc5p.js                                 1.17 kB │ gzip:   0.66 kB
+node_modules/.nitro/vite/services/ssr/assets/integration-services-Bpi-3dZd.js                       1.18 kB │ gzip:   0.67 kB
+node_modules/.nitro/vite/services/ssr/assets/admissions-BBvqSzrD.js                                 1.18 kB │ gzip:   0.53 kB
+node_modules/.nitro/vite/services/ssr/assets/integrations-4ygppVKk.js                               1.19 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/logo-FHX30Mi7.js                                       1.19 kB │ gzip:   0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/family-finance-Dddrrfgo.js                             1.20 kB │ gzip:   0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/claims.functions-GhfjKbcH.js                           1.20 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.leave-Bo_1C8gQ.js                                  1.20 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/wati-inbox-status.functions-B_w8Nmcq.js                1.20 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/fingerprint-status-CJWu-rpg.js                         1.22 kB │ gzip:   0.60 kB
+node_modules/.nitro/vite/services/ssr/assets/createSsrRpc-CkM2FM2a.js                               1.25 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/banking-PUjA0AJl.js                                    1.26 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/family-finance-BHUnPmN3.js                             1.26 kB │ gzip:   0.69 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.payroll-BaebiFPL.js                                1.27 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/hub-D1g2tVrn.js                                        1.27 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.attendance-CSUqfkXA.js                             1.28 kB │ gzip:   0.67 kB
+node_modules/.nitro/vite/services/ssr/assets/family-uniform-otQvkVd4.js                             1.29 kB │ gzip:   0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/events-CZOuyUdB.js                                     1.30 kB │ gzip:   0.68 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.performance-BIkrMQ9S.js                            1.31 kB │ gzip:   0.69 kB
+node_modules/.nitro/vite/services/ssr/assets/support-Z7lrIvSP.js                                    1.35 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/isolated-guard-C2zTGiOn.js                             1.35 kB │ gzip:   0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/password-input-qw74BoMg.js                             1.36 kB │ gzip:   0.75 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.insurance-BQ6MjB2E.js                              1.37 kB │ gzip:   0.68 kB
+node_modules/.nitro/vite/services/ssr/assets/page-sections-DOWe1hDp.js                              1.37 kB │ gzip:   0.60 kB
+node_modules/.nitro/vite/services/ssr/assets/intelligence-DpeTwo_n.js                               1.41 kB │ gzip:   0.69 kB
+node_modules/.nitro/vite/services/ssr/assets/public-files-CUhh8IY5.js                               1.42 kB │ gzip:   0.70 kB
+node_modules/.nitro/vite/services/ssr/assets/theme-D2FMced_.js                                      1.47 kB │ gzip:   0.73 kB
+node_modules/.nitro/vite/services/ssr/assets/adms.functions-C1ZEJbML.js                             1.48 kB │ gzip:   0.77 kB
+node_modules/.nitro/vite/services/ssr/assets/automation-CoawT3np.js                                 1.48 kB │ gzip:   0.69 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.opening-DemIO5nw.js                                1.48 kB │ gzip:   0.76 kB
+node_modules/.nitro/vite/services/ssr/assets/notice._id-6SbAZRJ-.js                                 1.49 kB │ gzip:   0.73 kB
+node_modules/.nitro/vite/services/ssr/assets/schedule-4ktNNNpN.js                                   1.51 kB │ gzip:   0.81 kB
+node_modules/.nitro/vite/services/ssr/assets/pref-toggles-Cjy292bm.js                               1.58 kB │ gzip:   0.73 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-ByFPZrUH.js                                       1.60 kB │ gzip:   0.83 kB
+node_modules/.nitro/vite/services/ssr/assets/tabs-GsACUq7t.js                                       1.64 kB │ gzip:   0.60 kB
+node_modules/.nitro/vite/services/ssr/assets/join._token-BQ8OLNkL.js                                1.68 kB │ gzip:   0.88 kB
+node_modules/.nitro/vite/services/ssr/assets/require-school-CuY86I6W.js                             1.76 kB │ gzip:   0.76 kB
+node_modules/.nitro/vite/services/ssr/assets/reset-password-BPd6eRRU.js                             1.76 kB │ gzip:   0.79 kB
+node_modules/.nitro/vite/services/ssr/assets/bank-reconciliation-BaIvBN-t.js                        1.77 kB │ gzip:   0.71 kB
+node_modules/.nitro/vite/services/ssr/assets/button-DgEgI1wb.js                                     1.81 kB │ gzip:   0.82 kB
+node_modules/.nitro/vite/services/ssr/assets/id-login-DIioWmWG.js                                   1.82 kB │ gzip:   0.78 kB
+node_modules/.nitro/vite/services/ssr/assets/procurement-C3e9V5rd.js                                1.85 kB │ gzip:   0.77 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-DS64H50N.js                                     1.90 kB │ gzip:   0.95 kB
+node_modules/.nitro/vite/services/ssr/assets/inbound-BGmGew1P.js                                    1.94 kB │ gzip:   0.92 kB
+node_modules/.nitro/vite/services/ssr/assets/student-guidance-CnPAPO6z.js                           1.99 kB │ gzip:   0.98 kB
+node_modules/.nitro/vite/services/ssr/assets/connections.server-CLq-zeO8.js                         2.01 kB │ gzip:   0.89 kB
+node_modules/.nitro/vite/services/ssr/assets/integration-services.server-B2FtWT6U.js                2.06 kB │ gzip:   1.12 kB
+node_modules/.nitro/vite/services/ssr/assets/start-n22v4Ndv.js                                      2.17 kB │ gzip:   0.97 kB
+node_modules/.nitro/vite/services/ssr/assets/api-gateway-CzUC1Tpv.js                                2.17 kB │ gzip:   1.05 kB
+node_modules/.nitro/vite/services/ssr/assets/visit-form-iWFHSiW9.js                                 2.21 kB │ gzip:   1.05 kB
+node_modules/.nitro/vite/services/ssr/assets/homework-DeD1qwyX.js                                   2.24 kB │ gzip:   1.15 kB
+node_modules/.nitro/vite/services/ssr/assets/client.server-cOV66mAR.js                              2.28 kB │ gzip:   0.99 kB
+node_modules/.nitro/vite/services/ssr/assets/attendance-Bw7eWGJw.js                                 2.29 kB │ gzip:   1.21 kB
+node_modules/.nitro/vite/services/ssr/assets/normalize-CeEzwO0i.js                                  2.32 kB │ gzip:   1.08 kB
+node_modules/.nitro/vite/services/ssr/assets/export-buttons-Bz7Q0rRC.js                             2.34 kB │ gzip:   0.95 kB
+node_modules/.nitro/vite/services/ssr/assets/rsvp-1vnx3M6d.js                                       2.38 kB │ gzip:   0.98 kB
+node_modules/.nitro/vite/services/ssr/assets/sync.functions-BNeKgpqg.js                             2.40 kB │ gzip:   0.89 kB
+node_modules/.nitro/vite/services/ssr/assets/finance-shell-qN1uT72q.js                              2.41 kB │ gzip:   1.16 kB
+node_modules/.nitro/vite/services/ssr/assets/meeting-live.functions-GZD4yRp6.js                     2.42 kB │ gzip:   1.16 kB
+node_modules/.nitro/vite/services/ssr/assets/createCsrfMiddleware-ClorZ3Ry.js                       2.46 kB │ gzip:   0.87 kB
+node_modules/.nitro/vite/services/ssr/assets/connection-test.functions-DXDTrMPK.js                  2.51 kB │ gzip:   1.25 kB
+node_modules/.nitro/vite/services/ssr/assets/banking-h54f-gHa.js                                    2.57 kB │ gzip:   1.05 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-C5tGdCES.js                                     2.69 kB │ gzip:   1.06 kB
+node_modules/.nitro/vite/services/ssr/assets/id-login.functions-WN9E5gDn.js                         2.69 kB │ gzip:   0.96 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-perms-Dc30h1eo.js                            2.69 kB │ gzip:   0.91 kB
+node_modules/.nitro/vite/services/ssr/assets/delete-account-DTNtwEYB.js                             2.73 kB │ gzip:   0.88 kB
+node_modules/.nitro/vite/services/ssr/assets/features-Ch0Cduc5.js                                   2.79 kB │ gzip:   1.01 kB
+node_modules/.nitro/vite/services/ssr/assets/csr.server-Brp-leIH.js                                 2.83 kB │ gzip:   1.34 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-B07Ek3nE.js                                     2.94 kB │ gzip:   1.08 kB
+node_modules/.nitro/vite/services/ssr/assets/extensions-lK4U9Ufz.js                                 2.94 kB │ gzip:   1.32 kB
+node_modules/.nitro/vite/services/ssr/assets/wati-otp-CZaIiNg4.js                                   2.98 kB │ gzip:   1.37 kB
+node_modules/.nitro/vite/services/ssr/assets/integrations.functions-BKc6DLfU.js                     3.00 kB │ gzip:   1.55 kB
+node_modules/.nitro/vite/services/ssr/assets/snb-relay-0t96T6FR.js                                  3.03 kB │ gzip:   1.34 kB
+node_modules/.nitro/vite/services/ssr/assets/tags-gOlTiyRQ.js                                       3.04 kB │ gzip:   1.19 kB
+node_modules/.nitro/vite/services/ssr/assets/dialog-BwXAxFLL.js                                     3.11 kB │ gzip:   1.01 kB
+node_modules/.nitro/vite/services/ssr/assets/team-leave-CDICGIPc.js                                 3.12 kB │ gzip:   1.12 kB
+node_modules/.nitro/vite/services/ssr/assets/dept-picker-DxI-Cx_G.js                                3.17 kB │ gzip:   1.27 kB
+node_modules/.nitro/vite/services/ssr/assets/notifications-DmNX3jqw.js                              3.22 kB │ gzip:   1.31 kB
+node_modules/.nitro/vite/services/ssr/assets/org-logo-mflJ_zux.js                                   3.25 kB │ gzip:   1.55 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-middleware-CuZwkpWT.js                            3.31 kB │ gzip:   1.17 kB
+node_modules/.nitro/vite/services/ssr/assets/maqsam-creds.server-DFx3e-6p.js                        3.46 kB │ gzip:   1.77 kB
+node_modules/.nitro/vite/services/ssr/assets/calls-C2r17Mcc.js                                      3.47 kB │ gzip:   1.34 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-gateway.functions-B0ijppNh.js                  3.47 kB │ gzip:   1.16 kB
+node_modules/.nitro/vite/services/ssr/assets/integration-services.functions-ARmhVOST.js             3.64 kB │ gzip:   1.61 kB
+node_modules/.nitro/vite/services/ssr/assets/wa-template-BbiAXCNY.js                                3.71 kB │ gzip:   1.73 kB
+node_modules/.nitro/vite/services/ssr/assets/files-JJECAPQ0.js                                      3.72 kB │ gzip:   1.71 kB
+node_modules/.nitro/vite/services/ssr/assets/server-vUbRt895.js                                     3.75 kB │ gzip:   1.23 kB
+node_modules/.nitro/vite/services/ssr/assets/adms-registry.server-awZMIWmP.js                       3.79 kB │ gzip:   1.61 kB
+node_modules/.nitro/vite/services/ssr/assets/fingerprint.functions-CBtB9esq.js                      3.79 kB │ gzip:   1.65 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-production.server-BDMhupDa.js                  3.81 kB │ gzip:   1.60 kB
+node_modules/.nitro/vite/services/ssr/assets/choose-role-Dl8m883E.js                                4.12 kB │ gzip:   1.50 kB
+node_modules/.nitro/vite/services/ssr/assets/reconciliation-model-DkLaYyQO.js                       4.13 kB │ gzip:   1.93 kB
+node_modules/.nitro/vite/services/ssr/assets/classrooms._id-7EFtivHe.js                             4.18 kB │ gzip:   1.36 kB
+node_modules/.nitro/vite/services/ssr/assets/sf-i18n-Cbrg-f7X.js                                    4.22 kB │ gzip:   1.72 kB
+node_modules/.nitro/vite/services/ssr/assets/au-wa.functions-DvDpFheh.js                            4.25 kB │ gzip:   2.17 kB
+node_modules/.nitro/vite/services/ssr/assets/notice-files-CmVBSMNd.js                               4.31 kB │ gzip:   1.54 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-OlI2PEe7.js                                     4.34 kB │ gzip:   1.62 kB
+node_modules/.nitro/vite/services/ssr/assets/xbranch-CcjUCiwq.js                                    4.42 kB │ gzip:   1.63 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-test-D-biPGKP.js                               4.46 kB │ gzip:   1.73 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-transport.server-aWfdcQSD.js                   4.48 kB │ gzip:   2.04 kB
+node_modules/.nitro/vite/services/ssr/assets/images-CsgWDcot.js                                     4.48 kB │ gzip:   1.60 kB
+node_modules/.nitro/vite/services/ssr/assets/version-card-B-DUraXU.js                               4.53 kB │ gzip:   1.41 kB
+node_modules/.nitro/vite/services/ssr/index.js                                                      4.61 kB │ gzip:   1.92 kB
+node_modules/.nitro/vite/services/ssr/assets/sync.server-cLGbp8Qx.js                                4.65 kB │ gzip:   1.63 kB
+node_modules/.nitro/vite/services/ssr/assets/assets-D_wjqNF4.js                                     4.78 kB │ gzip:   1.90 kB
+node_modules/.nitro/vite/services/ssr/assets/invite._token-Cyp5_VmW.js                              4.84 kB │ gzip:   1.58 kB
+node_modules/.nitro/vite/services/ssr/assets/ops-staff-B404bWx8.js                                  4.95 kB │ gzip:   1.88 kB
+node_modules/.nitro/vite/services/ssr/assets/snb-profile-J-DSgqM-.js                                5.06 kB │ gzip:   2.12 kB
+node_modules/.nitro/vite/services/ssr/assets/navigation-68Pqs5U0.js                                 5.15 kB │ gzip:   1.85 kB
+node_modules/.nitro/vite/services/ssr/assets/route-2__IWTIC.js                                      5.20 kB │ gzip:   2.05 kB
+node_modules/.nitro/vite/services/ssr/assets/join.track._code-DirhLIsv.js                           5.25 kB │ gzip:   1.78 kB
+node_modules/.nitro/vite/services/ssr/assets/list-tools-C2qTmRrL.js                                 5.35 kB │ gzip:   1.93 kB
+node_modules/.nitro/vite/services/ssr/assets/pricing-uJPVBaUo.js                                    5.65 kB │ gzip:   1.88 kB
+node_modules/.nitro/vite/services/ssr/assets/comm-BBcPVAiF.js                                       5.71 kB │ gzip:   2.75 kB
+node_modules/.nitro/vite/services/ssr/assets/common-Bkj677qv.js                                     5.75 kB │ gzip:   2.34 kB
+node_modules/.nitro/vite/services/ssr/assets/notification-handler.server-Bom0C6Fy.js                5.76 kB │ gzip:   2.22 kB
+node_modules/.nitro/vite/services/ssr/assets/dropdown-menu-ayE6QTzy.js                              5.85 kB │ gzip:   1.27 kB
+node_modules/.nitro/vite/services/ssr/assets/platform-subs-CHex-OZL.js                              5.90 kB │ gzip:   2.01 kB
+node_modules/.nitro/vite/services/ssr/assets/signup-requests-BTBx9znd.js                            6.18 kB │ gzip:   2.03 kB
+node_modules/.nitro/vite/services/ssr/assets/id-login.server-CzZiwhBd.js                            6.38 kB │ gzip:   2.31 kB
+node_modules/.nitro/vite/services/ssr/assets/presence-wEnP4qb4.js                                   6.39 kB │ gzip:   2.62 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-DSYrh0K6.js                                     6.48 kB │ gzip:   2.28 kB
+node_modules/.nitro/vite/services/ssr/assets/classrooms.index-Ba7LGh84.js                           6.52 kB │ gzip:   2.13 kB
+node_modules/.nitro/vite/services/ssr/assets/claims.functions-BV5vFRjd.js                           6.53 kB │ gzip:   2.34 kB
+node_modules/.nitro/vite/services/ssr/assets/confirm-DiWjcZdv.js                                    6.62 kB │ gzip:   2.02 kB
+node_modules/.nitro/vite/services/ssr/assets/school-responsibilities--C48CGlp.js                    6.63 kB │ gzip:   2.23 kB
+node_modules/.nitro/vite/services/ssr/assets/session-DHQ5GX0-.js                                    6.73 kB │ gzip:   2.64 kB
+node_modules/.nitro/vite/services/ssr/assets/supervision-files.functions-DoDmvtzt.js                6.75 kB │ gzip:   2.58 kB
+node_modules/.nitro/vite/services/ssr/assets/lib-BZVKUNXf.js                                        6.81 kB │ gzip:   2.52 kB
+node_modules/.nitro/vite/services/ssr/assets/connection-crypto-weKqlEKd.js                          6.82 kB │ gzip:   2.69 kB
+node_modules/.nitro/vite/services/ssr/assets/year-structure-BIC2T8MS.js                             6.93 kB │ gzip:   2.34 kB
+node_modules/.nitro/vite/services/ssr/assets/accounts.functions-Cgz5FYiN.js                         7.05 kB │ gzip:   2.80 kB
+node_modules/.nitro/vite/services/ssr/assets/message-delivery.server-DS66TyfU.js                    7.23 kB │ gzip:   2.62 kB
+node_modules/.nitro/vite/services/ssr/assets/tags-admin-D1aj-fPB.js                                 7.24 kB │ gzip:   2.27 kB
+node_modules/.nitro/vite/services/ssr/assets/results-CNQSwror.js                                    7.27 kB │ gzip:   2.47 kB
+node_modules/.nitro/vite/services/ssr/assets/ws27-labels-CzkyiaJm.js                                7.34 kB │ gzip:   2.97 kB
+node_modules/.nitro/vite/services/ssr/assets/support-BzQECZOR.js                                    7.36 kB │ gzip:   2.66 kB
+node_modules/.nitro/vite/services/ssr/assets/privacy-qjxA7NK_.js                                    7.46 kB │ gzip:   2.37 kB
+node_modules/.nitro/vite/services/ssr/assets/family-uniform-DHcn09Pi.js                             7.51 kB │ gzip:   2.54 kB
+node_modules/.nitro/vite/services/ssr/assets/shell-B_bZlE8o.js                                      7.56 kB │ gzip:   2.18 kB
+node_modules/.nitro/vite/services/ssr/assets/announce.functions-DGrPP8c6.js                         7.60 kB │ gzip:   3.25 kB
+node_modules/.nitro/vite/services/ssr/assets/contract-ZEWu7GEZ.js                                   7.72 kB │ gzip:   2.97 kB
+node_modules/.nitro/vite/services/ssr/assets/model-BjFu3X82.js                                      7.75 kB │ gzip:   2.68 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-D1Eg8xA7.js                                     7.84 kB │ gzip:   1.96 kB
+node_modules/.nitro/vite/services/ssr/assets/platform-notices-4l9_G1_f.js                           8.13 kB │ gzip:   2.45 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-gateway-C4kOu6CE.js                            8.20 kB │ gzip:   3.02 kB
+node_modules/.nitro/vite/services/ssr/assets/continuation-transport-M68BelKh.js                     8.31 kB │ gzip:   2.81 kB
+node_modules/.nitro/vite/services/ssr/assets/exam-model-CTh3aJzV.js                                 8.40 kB │ gzip:   3.15 kB
+node_modules/.nitro/vite/services/ssr/assets/auto-reports-CR-tSS_j.js                               8.75 kB │ gzip:   2.78 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-FwndSLwU.js                                     9.02 kB │ gzip:   3.21 kB
+node_modules/.nitro/vite/services/ssr/assets/timetable-model-DGWXKTVt.js                            9.07 kB │ gzip:   3.02 kB
+node_modules/.nitro/vite/services/ssr/assets/guardian-quick-add-DlGMeIaJ.js                         9.13 kB │ gzip:   2.99 kB
+node_modules/.nitro/vite/services/ssr/assets/student-homework-B6a_pnMJ.js                           9.21 kB │ gzip:   2.55 kB
+node_modules/.nitro/vite/services/ssr/assets/health.index-Bf9T1vTZ.js                               9.33 kB │ gzip:   2.66 kB
+node_modules/.nitro/vite/services/ssr/assets/register-B9caqBRE.js                                   9.36 kB │ gzip:   3.04 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-D1NpjAzn.js                                     9.77 kB │ gzip:   2.85 kB
+node_modules/.nitro/vite/services/ssr/assets/school-home-l4CfGlgV.js                                9.80 kB │ gzip:   3.01 kB
+node_modules/.nitro/vite/services/ssr/assets/maqsam.functions-BkfsQWXq.js                           9.84 kB │ gzip:   3.34 kB
+node_modules/.nitro/vite/services/ssr/assets/client-DJxgWFWD.js                                     9.90 kB │ gzip:   3.02 kB
+node_modules/.nitro/vite/services/ssr/assets/events-public.functions-DYiS8q15.js                    9.91 kB │ gzip:   2.89 kB
+node_modules/.nitro/vite/services/ssr/assets/createServerFn-CgowwrJG.js                             9.96 kB │ gzip:   3.01 kB
+node_modules/.nitro/vite/services/ssr/assets/route-9CgCUErL.js                                     10.36 kB │ gzip:   3.23 kB
+node_modules/.nitro/vite/services/ssr/assets/states-DMz-qC8e.js                                    10.39 kB │ gzip:   3.93 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.requests._id-JrOG7fUc.js                        10.47 kB │ gzip:   3.16 kB
+node_modules/.nitro/vite/services/ssr/assets/profile-3qiAlKPk.js                                   10.54 kB │ gzip:   3.24 kB
+node_modules/.nitro/vite/services/ssr/assets/meeting-live.functions-5j5AzVrj.js                    10.56 kB │ gzip:   3.65 kB
+node_modules/.nitro/vite/services/ssr/assets/content-DD-zFGmz.js                                   10.83 kB │ gzip:   3.46 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-gateway.server-B21i_ckc.js                    10.89 kB │ gzip:   3.91 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.reports-DYgct8z3.js                               10.89 kB │ gzip:   3.36 kB
+node_modules/.nitro/vite/services/ssr/assets/join._token-BzRQ_IJM.js                               11.16 kB │ gzip:   3.34 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.tasks._id-BpfGYGX8.js                           11.32 kB │ gzip:   3.06 kB
+node_modules/.nitro/vite/services/ssr/assets/people-picker-B75bM-hc.js                             11.54 kB │ gzip:   3.77 kB
+node_modules/.nitro/vite/services/ssr/assets/health-desk--JoqiqQK.js                               12.24 kB │ gzip:   3.44 kB
+node_modules/.nitro/vite/services/ssr/assets/guardian-link-panel-CLeyPr14.js                       12.31 kB │ gzip:   3.01 kB
+node_modules/.nitro/vite/services/ssr/assets/classroom-posts-C-lEoe4l.js                           12.76 kB │ gzip:   3.85 kB
+node_modules/.nitro/vite/services/ssr/assets/sanad-automation.functions-DecvizD2.js                13.13 kB │ gzip:   5.35 kB
+node_modules/.nitro/vite/services/ssr/assets/connections.functions-gJiRJwQG.js                     13.26 kB │ gzip:   3.96 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.training-BNVsfaKf.js                              13.26 kB │ gzip:   3.69 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-BlHLzFyC.js                                    13.41 kB │ gzip:   4.05 kB
+node_modules/.nitro/vite/services/ssr/assets/calendar-D7rHKgX2.js                                  13.68 kB │ gzip:   4.41 kB
+node_modules/.nitro/vite/services/ssr/assets/documents-BvqUpRV2.js                                 13.94 kB │ gzip:   4.04 kB
+node_modules/.nitro/vite/services/ssr/assets/bank-logo-3rUbtQdj.js                                 14.18 kB │ gzip:   5.28 kB
+node_modules/.nitro/vite/services/ssr/assets/statement.functions-BvNQkwHE.js                       14.35 kB │ gzip:   4.40 kB
+node_modules/.nitro/vite/services/ssr/assets/ui-CV5FpWvt.js                                        14.43 kB │ gzip:   3.60 kB
+node_modules/.nitro/vite/services/ssr/assets/school-years-DxjeBROm.js                              14.89 kB │ gzip:   3.97 kB
+node_modules/.nitro/vite/services/ssr/assets/attendance-Bv54UxxS.js                                15.33 kB │ gzip:   4.56 kB
+node_modules/.nitro/vite/services/ssr/assets/statement-parser-CjIL0ie1.js                          15.44 kB │ gzip:   5.89 kB
+node_modules/.nitro/vite/services/ssr/assets/__23tanstack-start-server-fn-resolver-DtM5KHtK.js     15.98 kB │ gzip:   4.64 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.meetings.index-DzRcQGfm.js                      16.52 kB │ gzip:   3.80 kB
+node_modules/.nitro/vite/services/ssr/assets/visits-D-qXxhqv.js                                    16.63 kB │ gzip:   3.76 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.assets-C021fmyj.js                                16.66 kB │ gzip:   4.04 kB
+node_modules/.nitro/vite/services/ssr/assets/money-DaSpuu5Y.js                                     16.70 kB │ gzip:   4.66 kB
+node_modules/.nitro/vite/services/ssr/assets/payment-gateway.functions-D8B899p1.js                 16.99 kB │ gzip:   4.38 kB
+node_modules/.nitro/vite/services/ssr/assets/model-C_XZGQlk.js                                     17.21 kB │ gzip:   4.50 kB
+node_modules/.nitro/vite/services/ssr/assets/export-BJ-ohRfm.js                                    17.59 kB │ gzip:   6.34 kB
+node_modules/.nitro/vite/services/ssr/assets/meeting-form-D4v04ISj.js                              17.62 kB │ gzip:   4.34 kB
+node_modules/.nitro/vite/services/ssr/assets/requests-Ct0I9Ef_.js                                  17.96 kB │ gzip:   4.50 kB
+node_modules/.nitro/vite/services/ssr/assets/upload-B43sGDIz.js                                    18.88 kB │ gzip:   6.06 kB
+node_modules/.nitro/vite/services/ssr/assets/adapters-Nx7ie5GR.js                                  19.09 kB │ gzip:   5.72 kB
+node_modules/.nitro/vite/services/ssr/assets/transport-Dv9ziBZt.js                                 19.23 kB │ gzip:   5.19 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.documents-DLZFRGSx.js                             19.31 kB │ gzip:   4.74 kB
+node_modules/.nitro/vite/services/ssr/assets/virtual-classes.index-DKbegSTE.js                     19.35 kB │ gzip:   5.31 kB
+node_modules/.nitro/vite/services/ssr/assets/owner-portal-HT6e-KxG.js                              19.39 kB │ gzip:   4.61 kB
+node_modules/.nitro/vite/services/ssr/assets/pickup-ClL7vacB.js                                    19.54 kB │ gzip:   5.14 kB
+node_modules/.nitro/vite/services/ssr/assets/members-BQEb6zmt.js                                   19.59 kB │ gzip:   4.71 kB
+node_modules/.nitro/vite/services/ssr/assets/roles-DPK-Mmrf.js                                     20.06 kB │ gzip:   5.83 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.housing-BsAEvjth.js                               20.43 kB │ gzip:   4.80 kB
+node_modules/.nitro/vite/services/ssr/assets/letters-Cs3urPkG.js                                   20.46 kB │ gzip:   5.53 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.letters-CLvvmCCg.js                               20.62 kB │ gzip:   4.83 kB
+node_modules/.nitro/vite/services/ssr/assets/internal-transfer-BgITHMPa.js                         20.69 kB │ gzip:   5.41 kB
+node_modules/.nitro/vite/services/ssr/assets/platform-DFsmQT3H.js                                  20.76 kB │ gzip:   4.85 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-d9TLywe-.js                                      21.62 kB │ gzip:   5.49 kB
+node_modules/.nitro/vite/services/ssr/assets/properties-Bh8Add6j.js                                21.68 kB │ gzip:   5.76 kB
+node_modules/.nitro/vite/services/ssr/assets/collaboration-D_F7RkHw.js                             22.03 kB │ gzip:   5.74 kB
+node_modules/.nitro/vite/services/ssr/assets/list-C6ixIzsO.js                                      22.05 kB │ gzip:   5.63 kB
+node_modules/.nitro/vite/services/ssr/assets/sanad.functions-kX1iQTsI.js                           22.72 kB │ gzip:   8.49 kB
+node_modules/.nitro/vite/services/ssr/assets/calls-settings-DOjyiMkW.js                            22.84 kB │ gzip:   5.90 kB
+node_modules/.nitro/vite/services/ssr/assets/my-employment-nFtxTQc1.js                             23.13 kB │ gzip:   5.40 kB
+node_modules/.nitro/vite/services/ssr/assets/uniform-DQ9ueSLc.js                                   23.60 kB │ gzip:   6.39 kB
+node_modules/.nitro/vite/services/ssr/assets/accounts.functions-BlHmZLra.js                        24.48 kB │ gzip:   6.79 kB
+node_modules/.nitro/vite/services/ssr/assets/courses-PPvc9WTk.js                                   24.50 kB │ gzip:   6.75 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.leave-CUIkw9fa.js                                 25.42 kB │ gzip:   5.89 kB
+node_modules/.nitro/vite/services/ssr/assets/academic-years-9QX4vs0j.js                            25.79 kB │ gzip:   6.33 kB
+node_modules/.nitro/vite/services/ssr/assets/chat-settings-Bwd52J7t.js                             25.89 kB │ gzip:   5.06 kB
+node_modules/.nitro/vite/services/ssr/assets/academic-A234NWgu.js                                  27.07 kB │ gzip:   7.70 kB
+node_modules/.nitro/vite/services/ssr/assets/configured-adapter.server-C9Y4jt0M.js                 27.51 kB │ gzip:   8.81 kB
+node_modules/.nitro/vite/services/ssr/assets/health-file-Cb467qP9.js                               27.85 kB │ gzip:   5.42 kB
+node_modules/.nitro/vite/services/ssr/assets/meeting-room-DdIcMJp3.js                              28.02 kB │ gzip:   6.63 kB
+node_modules/.nitro/vite/services/ssr/assets/hub-C__l6fQe.js                                       28.03 kB │ gzip:   6.64 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.insurance-DEO509Zd.js                             28.18 kB │ gzip:   5.54 kB
+node_modules/.nitro/vite/services/ssr/assets/people-import-BJYT__M0.js                             28.95 kB │ gzip:   8.90 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.meetings._id-DwCVPpT0.js                        29.03 kB │ gzip:   6.56 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.recruit-hS6xA3Id.js                               29.33 kB │ gzip:   6.20 kB
+node_modules/.nitro/vite/services/ssr/assets/attendance-station-laYWmfpw.js                        30.00 kB │ gzip:   8.28 kB
+node_modules/.nitro/vite/services/ssr/assets/leave-C1zt-O2f.js                                     30.79 kB │ gzip:   6.27 kB
+node_modules/.nitro/vite/services/ssr/assets/p10-BanNnIz_.js                                       31.05 kB │ gzip:   7.07 kB
+node_modules/.nitro/vite/services/ssr/assets/attendance-DaKO1YIq.js                                31.07 kB │ gzip:   7.28 kB
+node_modules/.nitro/vite/services/ssr/assets/guardians-CsRQGLaU.js                                 31.23 kB │ gzip:   7.93 kB
+node_modules/.nitro/vite/services/ssr/assets/schools-xx2hAnVz.js                                   32.24 kB │ gzip:   7.91 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.performance-BEAEfPfR.js                           34.10 kB │ gzip:   6.96 kB
+node_modules/.nitro/vite/services/ssr/assets/wa-inbox.functions-CU7HgZCg.js                        34.52 kB │ gzip:   9.74 kB
+node_modules/.nitro/vite/services/ssr/assets/plan-evidence-DX9kvHC2.js                             34.71 kB │ gzip:   8.36 kB
+node_modules/.nitro/vite/services/ssr/assets/classrooms.section._id-jAsZBbAb.js                    35.93 kB │ gzip:   7.49 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.index-17JnBhM6.js                               37.12 kB │ gzip:   7.46 kB
+node_modules/.nitro/vite/services/ssr/assets/teachers-BC4I3DK2.js                                  37.30 kB │ gzip:   9.20 kB
+node_modules/.nitro/vite/services/ssr/assets/school-map-BL5F6W1w.js                                40.18 kB │ gzip:   9.11 kB
+node_modules/.nitro/vite/services/ssr/assets/reports-BKrf9LGm.js                                   40.87 kB │ gzip:   8.71 kB
+node_modules/.nitro/vite/services/ssr/assets/org-docs-ljT67Vgx.js                                  43.76 kB │ gzip:   9.48 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.attendance-DymzGAST.js                            45.24 kB │ gzip:   9.82 kB
+node_modules/.nitro/vite/services/ssr/assets/intelligence-B4pWSzW6.js                              46.63 kB │ gzip:  12.24 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-CMl3iF7j.js                47.36 kB │ gzip:   7.75 kB
+node_modules/.nitro/vite/services/ssr/assets/fee-setup-B-qAhQo5.js                                 49.46 kB │ gzip:   9.17 kB
+node_modules/.nitro/vite/services/ssr/assets/family-visits-C6Q25zHz.js                             49.64 kB │ gzip:   9.16 kB
+node_modules/.nitro/vite/services/ssr/assets/people-import-dialog-B6IHiLWs.js                      50.47 kB │ gzip:  11.98 kB
+node_modules/.nitro/vite/services/ssr/assets/fingerprint-Bpml1sTw.js                               53.48 kB │ gzip:  11.34 kB
+node_modules/.nitro/vite/services/ssr/assets/admin.duties-DA5-42QQ.js                              54.19 kB │ gzip:  10.11 kB
+node_modules/.nitro/vite/services/ssr/assets/admissions-BIZY1dOu.js                                55.04 kB │ gzip:  11.57 kB
+node_modules/.nitro/vite/services/ssr/assets/circulars-CQvLfEWn.js                                 55.69 kB │ gzip:  11.04 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.contracts-DoYS88Xf.js                             55.89 kB │ gzip:  10.95 kB
+node_modules/.nitro/vite/services/ssr/assets/homework.new-CkvBFZJR.js                              57.67 kB │ gzip:  10.63 kB
+node_modules/.nitro/vite/services/ssr/assets/financial-workspace-D0_w64dP.js                       58.44 kB │ gzip:  13.12 kB
+node_modules/.nitro/vite/services/ssr/assets/child-overview-Cl0-5UOe.js                            59.80 kB │ gzip:  13.16 kB
+node_modules/.nitro/vite/services/ssr/assets/server-DBq9t1AG.js                                    60.45 kB │ gzip:  15.51 kB
+node_modules/.nitro/vite/services/ssr/assets/staff-CWV_OkKA.js                                     60.80 kB │ gzip:  13.57 kB
+node_modules/.nitro/vite/services/ssr/assets/hr_.payroll-C2Z0i52J.js                               62.42 kB │ gzip:  11.43 kB
+node_modules/.nitro/vite/services/ssr/assets/thread-BoWBPbsF.js                                    65.98 kB │ gzip:  15.82 kB
+node_modules/.nitro/vite/services/ssr/assets/evaluation-CwEDLQNM.js                                67.22 kB │ gzip:  14.51 kB
+node_modules/.nitro/vite/services/ssr/assets/calls-XcTx0hOe.js                                     70.00 kB │ gzip:  13.76 kB
+node_modules/.nitro/vite/services/ssr/assets/communication-BVT5Sk3e.js                             71.09 kB │ gzip:  14.37 kB
+node_modules/.nitro/vite/services/ssr/assets/students-rsSOHbsk.js                                  74.94 kB │ gzip:  17.34 kB
+node_modules/.nitro/vite/services/ssr/assets/page-GNhTtNcC.js                                      75.14 kB │ gzip:  15.07 kB
+node_modules/.nitro/vite/services/ssr/assets/family-finance-s1gY8IDx.js                            76.82 kB │ gzip:  17.19 kB
+node_modules/.nitro/vite/services/ssr/assets/route-BU_6UNHm.js                                     83.45 kB │ gzip:  22.55 kB
+node_modules/.nitro/vite/services/ssr/assets/whatsapp-BT5jTrCD.js                                  87.60 kB │ gzip:  19.11 kB
+node_modules/.nitro/vite/services/ssr/assets/home-BCuzWOF3.js                                      90.54 kB │ gzip:  21.22 kB
+node_modules/.nitro/vite/services/ssr/assets/crud-page-CxwOZM8V.js                                 96.56 kB │ gzip:  24.04 kB
+node_modules/.nitro/vite/services/ssr/assets/homework._id-B3nx7gSU.js                              97.59 kB │ gzip:  20.30 kB
+node_modules/.nitro/vite/services/ssr/assets/finance-iJOhjTzt.js                                  100.04 kB │ gzip:  20.47 kB
+node_modules/.nitro/vite/services/ssr/assets/grades-ByZ075jt.js                                   102.66 kB │ gzip:  19.80 kB
+node_modules/.nitro/vite/services/ssr/assets/permissions-DwEZa5Op.js                              103.73 kB │ gzip:  22.27 kB
+node_modules/.nitro/vite/services/ssr/assets/schedule-BVdOP5ew.js                                 108.98 kB │ gzip:  22.62 kB
+node_modules/.nitro/vite/services/ssr/assets/bank-reconciliation-2atN0xwQ.js                      109.55 kB │ gzip:  23.54 kB
+node_modules/.nitro/vite/services/ssr/assets/support-DY31X6gU.js                                  124.55 kB │ gzip:  23.72 kB
+node_modules/.nitro/vite/services/ssr/assets/sections-CGzKxPiA.js                                 131.87 kB │ gzip:  27.85 kB
+node_modules/.nitro/vite/services/ssr/assets/requests-CfQtti5x.js                                 134.45 kB │ gzip:  26.74 kB
+node_modules/.nitro/vite/services/ssr/assets/events-CQbRXPEQ.js                                   136.00 kB │ gzip:  25.77 kB
+node_modules/.nitro/vite/services/ssr/assets/router-Bxf5bJ7G.js                                   138.20 kB │ gzip:  29.50 kB
+node_modules/.nitro/vite/services/ssr/assets/gifted-care-CBQi5ObR.js                              153.72 kB │ gzip:  25.86 kB
+node_modules/.nitro/vite/services/ssr/assets/finance-tools-B8eDKy0b.js                            162.78 kB │ gzip:  35.11 kB
+node_modules/.nitro/vite/services/ssr/assets/integrations-b-3BtSeh.js                             163.19 kB │ gzip:  35.03 kB
+node_modules/.nitro/vite/services/ssr/assets/desk-7CK4IKV1.js                                     166.12 kB │ gzip:  29.42 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-B7A1qA-J.js                                       176.47 kB │ gzip:  44.91 kB
+node_modules/.nitro/vite/services/ssr/assets/student-guidance-CIp6YcuW.js                         179.16 kB │ gzip:  32.71 kB
+node_modules/.nitro/vite/services/ssr/assets/res-oN_g5m56.js                                      184.78 kB │ gzip:  36.35 kB
+node_modules/.nitro/vite/services/ssr/assets/procurement-BzY-JC5e.js                              188.15 kB │ gzip:  37.34 kB
+node_modules/.nitro/vite/services/ssr/assets/automation-D6bwf6PO.js                               323.02 kB │ gzip:  66.56 kB
+node_modules/.nitro/vite/services/ssr/assets/supervision-BxFcGFTQ.js                              379.01 kB │ gzip:  75.44 kB
+node_modules/.nitro/vite/services/ssr/assets/i18n-BFaU-gm7.js                                   2,098.94 kB │ gzip: 527.64 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite-tsconfig-paths (42%)
+  - tanstack-start-core:import-protection (40%)
+  - tanstack-start-core:import-protection-transform-cache (10%)
+  - tanstack-router:code-splitter:compile-reference-file (4%)
+  - tanstack-router:code-splitter:compile-virtual-file (2%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 7.79s
+
+[nitro] ◐ Building [Nitro] (preset: cloudflare-module, compatibility: 2026-12-13)
+[nitro] ✔ Generated public dist/client
+vite v8.1.5 building nitro environment for production...
+
+ WARN  inlineDynamicImports option is ignored because the codeSplitting option is specified.
+
+[2Ktransforming...✓ 4799 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/server/_ssr/pdf.worker.min-i51B6XsH.mjs                        0.22 kB │ gzip:   0.16 kB
+dist/server/_ssr/empty-plugin-adapters-C73fD2Nl.mjs                 0.24 kB │ gzip:   0.17 kB
+dist/server/_ssr/family-requests-U5UwRn2Q.mjs                       0.24 kB │ gzip:   0.18 kB
+dist/server/_ssr/health._id-BPIfGInI.mjs                            0.25 kB │ gzip:   0.18 kB
+dist/server/_ssr/notification-filter-DddysH6e.mjs                   0.32 kB │ gzip:   0.25 kB
+dist/server/_ssr/evt-outbox.server-O3s_3X4u.mjs                     0.33 kB │ gzip:   0.24 kB
+dist/server/_ssr/ws19-locale-B40qln9i.mjs                           0.34 kB │ gzip:   0.26 kB
+dist/server/_ssr/acct-outbox.server-CSYLPvpC.mjs                    0.37 kB │ gzip:   0.27 kB
+dist/server/_ssr/notification-transport-bSNJ0qJ3.mjs                0.39 kB │ gzip:   0.27 kB
+dist/server/_ssr/app-BKiwNjYW.mjs                                   0.40 kB │ gzip:   0.28 kB
+dist/server/_ssr/createServerRpc-GOmxILDW.mjs                       0.41 kB │ gzip:   0.28 kB
+dist/server/_ssr/rolldown-runtime-D7D4PA-g.mjs                      0.42 kB │ gzip:   0.29 kB
+dist/server/_ssr/tests-DgDuDEOP.mjs                                 0.43 kB │ gzip:   0.29 kB
+dist/server/_ssr/classrooms._id-Cmla24js.mjs                        0.45 kB │ gzip:   0.29 kB
+dist/server/_ssr/homework.index-DyFJP1Oh.mjs                        0.54 kB │ gzip:   0.33 kB
+dist/server/_ssr/remedial-plans-DuyZOvI9.mjs                        0.55 kB │ gzip:   0.35 kB
+dist/server/_ssr/search-md1QE7ng.mjs                                0.55 kB │ gzip:   0.28 kB
+dist/server/_ssr/intelligence-QUTyzlw3.mjs                          0.57 kB │ gzip:   0.39 kB
+dist/server/_ssr/types-EB6fLP_V.mjs                                 0.58 kB │ gzip:   0.35 kB
+dist/server/_ssr/admin.requests._id-BB2kGUiy.mjs                    0.61 kB │ gzip:   0.43 kB
+dist/server/_chunks/ssr-renderer.mjs                                0.62 kB │ gzip:   0.36 kB
+dist/server/_libs/react-email__html.mjs                             0.64 kB │ gzip:   0.36 kB
+dist/server/_ssr/virtual-classes.room._id-CtA1Si8Q.mjs              0.64 kB │ gzip:   0.40 kB
+dist/server/_ssr/admin.meetings._id-KZhPm2KY.mjs                    0.65 kB │ gzip:   0.44 kB
+dist/server/_ssr/admin.room._id-G8ypn09g.mjs                        0.67 kB │ gzip:   0.46 kB
+dist/server/_ssr/people-read-sJy4r4QG.mjs                           0.68 kB │ gzip:   0.44 kB
+dist/server/_ssr/circulars-h78WL6UU.mjs                             0.68 kB │ gzip:   0.43 kB
+dist/server/_ssr/school-perms-By2cs9bI.mjs                          0.69 kB │ gzip:   0.45 kB
+dist/server/_libs/react-email__link.mjs                             0.71 kB │ gzip:   0.41 kB
+dist/server/_ssr/maintenance-C1IAbruv.mjs                           0.71 kB │ gzip:   0.41 kB
+dist/server/_ssr/bus-maintenance-BjxNmdqr.mjs                       0.72 kB │ gzip:   0.41 kB
+dist/server/_ssr/evaluation-DYIEIBNP.mjs                            0.73 kB │ gzip:   0.46 kB
+dist/server/_libs/d3-interpolate.mjs                                0.74 kB │ gzip:   0.38 kB
+dist/server/_ssr/caps-BnXfPPwm.mjs                                  0.74 kB │ gzip:   0.45 kB
+dist/server/_libs/radix-ui__react-direction.mjs                     0.77 kB │ gzip:   0.41 kB
+dist/server/_ssr/calls-l8Fxa2l1.mjs                                 0.78 kB │ gzip:   0.47 kB
+dist/server/_ssr/maintenance-CY1rhVOR.mjs                           0.78 kB │ gzip:   0.44 kB
+dist/server/_ssr/guardian-login-DEr9cSzB.mjs                        0.79 kB │ gzip:   0.47 kB
+dist/server/_ssr/communication-B850L6K7.mjs                         0.79 kB │ gzip:   0.45 kB
+dist/server/_ssr/native-select-YatMGE52.mjs                         0.79 kB │ gzip:   0.41 kB
+dist/server/_ssr/owner-scope-DSlRhVP2.mjs                           0.79 kB │ gzip:   0.48 kB
+dist/server/_ssr/bus-maintenance-Bf5iS66k.mjs                       0.80 kB │ gzip:   0.45 kB
+dist/server/_ssr/staff-assignment-CaPYRyQD.mjs                      0.83 kB │ gzip:   0.48 kB
+dist/server/_ssr/createMiddleware-CPcHzidz.mjs                      0.84 kB │ gzip:   0.33 kB
+dist/server/_libs/react-email__head.mjs                             0.85 kB │ gzip:   0.44 kB
+dist/server/_ssr/ws25-fmt-BlAMKdyD.mjs                              0.86 kB │ gzip:   0.46 kB
+dist/server/_ssr/notice._id-Dz3DrTAX.mjs                            0.86 kB │ gzip:   0.45 kB
+dist/server/_ssr/auto-reports.index-CGKn3DQg.mjs                    0.88 kB │ gzip:   0.47 kB
+dist/server/_ssr/auto-reports._id-BD_a8ZsU.mjs                      0.89 kB │ gzip:   0.45 kB
+dist/server/_ssr/school-brand-Bug_LGD3.mjs                          0.89 kB │ gzip:   0.50 kB
+dist/server/_ssr/continuation-uY1-RSAW.mjs                          0.90 kB │ gzip:   0.59 kB
+dist/server/_ssr/family-visits-xgagD0Jd.mjs                         0.91 kB │ gzip:   0.53 kB
+dist/server/_ssr/admin.tasks._id-BO9NyGph.mjs                       0.91 kB │ gzip:   0.49 kB
+dist/server/_ssr/lazy-B0Nug9KG.mjs                                  0.91 kB │ gzip:   0.61 kB
+dist/server/_ssr/environment-policy-D5xZ9fEK.mjs                    0.91 kB │ gzip:   0.50 kB
+dist/server/_ssr/auto-reports._id-BbUEV40B.mjs                      0.95 kB │ gzip:   0.49 kB
+dist/server/_ssr/invite._token-DyKjpDZk.mjs                         0.96 kB │ gzip:   0.49 kB
+dist/server/_ssr/gifted-care-zJhgKTWE.mjs                           0.96 kB │ gzip:   0.49 kB
+dist/server/_ssr/classrooms.section._id-DnjExJDQ.mjs                0.97 kB │ gzip:   0.61 kB
+dist/server/_ssr/supervision-BR7imEE1.mjs                           0.97 kB │ gzip:   0.48 kB
+dist/server/_ssr/child._id-oOqX9RT0.mjs                             0.97 kB │ gzip:   0.62 kB
+dist/server/_ssr/wati-inbox-auth.server-Br_w-sba.mjs                0.97 kB │ gzip:   0.59 kB
+dist/server/_ssr/label-voD2kAYX.mjs                                 0.97 kB │ gzip:   0.50 kB
+dist/server/_ssr/textarea-Cs4038d2.mjs                              1.00 kB │ gzip:   0.54 kB
+dist/server/_libs/radix-ui__react-label.mjs                         1.01 kB │ gzip:   0.52 kB
+dist/server/_ssr/child._id-DecA3Eme.mjs                             1.01 kB │ gzip:   0.51 kB
+dist/server/_ssr/homework.index-Bmea71p0.mjs                        1.04 kB │ gzip:   0.57 kB
+dist/server/_libs/react-email__container.mjs                        1.04 kB │ gzip:   0.48 kB
+dist/server/_ssr/team-leave-Bgdx5mF1.mjs                            1.05 kB │ gzip:   0.58 kB
+dist/server/_ssr/my-employment-DhBirthi.mjs                         1.07 kB │ gzip:   0.56 kB
+dist/server/_ssr/join.track._code-yfh0GvF0.mjs                      1.07 kB │ gzip:   0.57 kB
+dist/server/_ssr/input-DXwzHfVh.mjs                                 1.09 kB │ gzip:   0.58 kB
+dist/server/_ssr/courses-Bv_l3NqG.mjs                               1.10 kB │ gzip:   0.52 kB
+dist/server/_ssr/hr_.contracts-DNMUSWzV.mjs                         1.11 kB │ gzip:   0.63 kB
+dist/server/_ssr/payment-test-C5MwFHAr.mjs                          1.12 kB │ gzip:   0.62 kB
+dist/server/_ssr/schools-BpoUtc85.mjs                               1.12 kB │ gzip:   0.62 kB
+dist/server/_ssr/finance-0CQ6AZ-o.mjs                               1.13 kB │ gzip:   0.56 kB
+dist/server/_ssr/homework.new-DTBR8Vz8.mjs                          1.13 kB │ gzip:   0.63 kB
+dist/server/_ssr/school-home-DYTcAPIM.mjs                           1.13 kB │ gzip:   0.59 kB
+dist/server/_ssr/grades-BDdgK_lt.mjs                                1.14 kB │ gzip:   0.56 kB
+dist/server/_ssr/classroom-room-tabs-BEtIIEx8.mjs                   1.15 kB │ gzip:   0.61 kB
+dist/server/_ssr/homework._id-BYEejhei.mjs                          1.15 kB │ gzip:   0.62 kB
+dist/server/_ssr/hr-BfbindoD.mjs                                    1.16 kB │ gzip:   0.62 kB
+dist/server/_ssr/search-qan4Rg1Q.mjs                                1.16 kB │ gzip:   0.63 kB
+dist/server/_libs/hookable.mjs                                      1.17 kB │ gzip:   0.52 kB
+dist/server/_ssr/hr_.letters-DoOgQHNG.mjs                           1.19 kB │ gzip:   0.65 kB
+dist/server/_ssr/hr_.opening-DaWshpFO.mjs                           1.19 kB │ gzip:   0.63 kB
+dist/server/_ssr/wati-inbox-policy-BBhapXIw.mjs                     1.19 kB │ gzip:   0.63 kB
+dist/server/_ssr/badge-DDgGKkn4.mjs                                 1.20 kB │ gzip:   0.57 kB
+dist/server/_ssr/contracts-shared-Bp5nBDAa.mjs                      1.21 kB │ gzip:   0.60 kB
+dist/server/_ssr/hr_.documents-DJjC3Oh5.mjs                         1.21 kB │ gzip:   0.64 kB
+dist/server/_ssr/events-CZOuyUdB.mjs                                1.21 kB │ gzip:   0.61 kB
+dist/server/_ssr/org-docs-DdkG-v6P.mjs                              1.21 kB │ gzip:   0.64 kB
+dist/server/_ssr/hr_.housing-CHFyc2vm.mjs                           1.22 kB │ gzip:   0.68 kB
+dist/server/_ssr/transport-r_ieY9UY.mjs                             1.22 kB │ gzip:   0.64 kB
+dist/server/_libs/react-email__preview.mjs                          1.23 kB │ gzip:   0.64 kB
+dist/server/_ssr/calls-caps-DEHMNc5p.mjs                            1.23 kB │ gzip:   0.70 kB
+dist/server/_ssr/integration-services-Bpi-3dZd.mjs                  1.24 kB │ gzip:   0.70 kB
+dist/server/_ssr/admissions-BBvqSzrD.mjs                            1.25 kB │ gzip:   0.59 kB
+dist/server/_ssr/claims.functions-GhfjKbcH.mjs                      1.25 kB │ gzip:   0.60 kB
+dist/server/_ssr/integrations-4ygppVKk.mjs                          1.25 kB │ gzip:   0.61 kB
+dist/server/_ssr/family-finance-Dddrrfgo.mjs                        1.26 kB │ gzip:   0.63 kB
+dist/server/_ssr/circulars-BHfGF3jf.mjs                             1.27 kB │ gzip:   0.60 kB
+dist/server/_ssr/hr_.leave-Bo_1C8gQ.mjs                             1.27 kB │ gzip:   0.68 kB
+dist/server/_ssr/hr_.attendance-CSUqfkXA.mjs                        1.27 kB │ gzip:   0.69 kB
+dist/server/_ssr/fingerprint-status-CJWu-rpg.mjs                    1.28 kB │ gzip:   0.64 kB
+dist/server/_ssr/wati-inbox-status.functions-B_w8Nmcq.mjs           1.29 kB │ gzip:   0.68 kB
+dist/server/_ssr/auth-ByFPZrUH.mjs                                  1.30 kB │ gzip:   0.67 kB
+dist/server/_ssr/banking-PUjA0AJl.mjs                               1.32 kB │ gzip:   0.64 kB
+dist/server/_ssr/hr_.payroll-BaebiFPL.mjs                           1.33 kB │ gzip:   0.68 kB
+dist/server/_ssr/hub-D1g2tVrn.mjs                                   1.34 kB │ gzip:   0.68 kB
+dist/server/_ssr/family-uniform-otQvkVd4.mjs                        1.35 kB │ gzip:   0.63 kB
+dist/server/_ssr/createSsrRpc-CkM2FM2a.mjs                          1.36 kB │ gzip:   0.67 kB
+dist/server/_ssr/virtual-classes.room._id-By9oL29v.mjs              1.36 kB │ gzip:   0.66 kB
+dist/server/_ssr/hr_.performance-BIkrMQ9S.mjs                       1.38 kB │ gzip:   0.76 kB
+dist/server/_ssr/school-logo-ews-0nis.mjs                           1.39 kB │ gzip:   0.75 kB
+dist/server/_ssr/admin.room._id-DkH5AZ5W.mjs                        1.40 kB │ gzip:   0.69 kB
+dist/server/_ssr/support-Z7lrIvSP.mjs                               1.42 kB │ gzip:   0.65 kB
+dist/server/_ssr/checkbox-DI_ZKwUR.mjs                              1.42 kB │ gzip:   0.63 kB
+dist/server/_ssr/hr_.insurance-BQ6MjB2E.mjs                         1.44 kB │ gzip:   0.74 kB
+dist/server/_ssr/switch-Cmh-M9pt.mjs                                1.45 kB │ gzip:   0.67 kB
+dist/server/_ssr/intelligence-DpeTwo_n.mjs                          1.48 kB │ gzip:   0.75 kB
+dist/server/_ssr/family-finance-BHUnPmN3.mjs                        1.50 kB │ gzip:   0.77 kB
+dist/server/_ssr/connection-test-policy-BkBoBzY-.mjs                1.51 kB │ gzip:   0.50 kB
+dist/server/_libs/react-email__heading.mjs                          1.55 kB │ gzip:   0.69 kB
+dist/server/_ssr/adms.functions-C1ZEJbML.mjs                        1.57 kB │ gzip:   0.83 kB
+dist/server/_ssr/schedule-4ktNNNpN.mjs                              1.57 kB │ gzip:   0.86 kB
+dist/server/_ssr/isolated-guard-C2zTGiOn.mjs                        1.67 kB │ gzip:   0.71 kB
+dist/server/_ssr/logo-FHX30Mi7.mjs                                  1.68 kB │ gzip:   0.78 kB
+dist/server/_libs/react-is.mjs                                      1.69 kB │ gzip:   0.66 kB
+dist/server/_ssr/page-sections-DOWe1hDp.mjs                         1.69 kB │ gzip:   0.70 kB
+dist/server/_ssr/theme-D2FMced_.mjs                                 1.70 kB │ gzip:   0.85 kB
+dist/server/_libs/react-email__body.mjs                             1.73 kB │ gzip:   0.68 kB
+dist/server/_ssr/automation-CoawT3np.mjs                            1.74 kB │ gzip:   0.76 kB
+dist/server/_ssr/hr_.opening-DemIO5nw.mjs                           1.75 kB │ gzip:   0.83 kB
+dist/server/_runtime.mjs                                            1.76 kB │ gzip:   0.83 kB
+dist/server/_ssr/public-files-CUhh8IY5.mjs                          1.78 kB │ gzip:   0.80 kB
+dist/server/_ssr/notice._id-6SbAZRJ-.mjs                            1.81 kB │ gzip:   0.81 kB
+dist/server/_ssr/password-input-qw74BoMg.mjs                        1.82 kB │ gzip:   0.89 kB
+dist/server/_ssr/procurement-C3e9V5rd.mjs                           1.83 kB │ gzip:   0.82 kB
+dist/server/_ssr/bank-reconciliation-BaIvBN-t.mjs                   1.84 kB │ gzip:   0.77 kB
+dist/server/_libs/radix-ui__primitive.mjs                           1.84 kB │ gzip:   0.72 kB
+dist/server/_ssr/id-login-DIioWmWG.mjs                              1.88 kB │ gzip:   0.83 kB
+dist/server/_ssr/shared-DS64H50N.mjs                                1.88 kB │ gzip:   0.97 kB
+dist/server/_ssr/pref-toggles-Cjy292bm.mjs                          1.90 kB │ gzip:   0.84 kB
+dist/server/_ssr/join._token-BQ8OLNkL.mjs                           1.95 kB │ gzip:   0.97 kB
+dist/server/_ssr/tabs-GsACUq7t.mjs                                  1.98 kB │ gzip:   0.72 kB
+dist/server/_ssr/student-guidance-CnPAPO6z.mjs                      2.00 kB │ gzip:   1.02 kB
+dist/server/_ssr/button-DgEgI1wb.mjs                                2.09 kB │ gzip:   0.94 kB
+dist/server/_ssr/require-school-CuY86I6W.mjs                        2.11 kB │ gzip:   0.86 kB
+dist/server/_ssr/integration-services.server-B2FtWT6U.mjs           2.12 kB │ gzip:   1.16 kB
+dist/server/_ssr/connections.server-CLq-zeO8.mjs                    2.15 kB │ gzip:   0.95 kB
+dist/server/_ssr/start-n22v4Ndv.mjs                                 2.18 kB │ gzip:   0.99 kB
+dist/server/_ssr/api-gateway-CzUC1Tpv.mjs                           2.23 kB │ gzip:   1.09 kB
+dist/server/_ssr/visit-form-iWFHSiW9.mjs                            2.27 kB │ gzip:   1.09 kB
+dist/server/_ssr/reset-password-BPd6eRRU.mjs                        2.28 kB │ gzip:   0.94 kB
+dist/server/_ssr/homework-DeD1qwyX.mjs                              2.29 kB │ gzip:   1.19 kB
+dist/server/_libs/prop-types.mjs                                    2.30 kB │ gzip:   0.85 kB
+dist/server/_ssr/meeting-live.functions-GZD4yRp6.mjs                2.34 kB │ gzip:   1.13 kB
+dist/server/_ssr/attendance-Bw7eWGJw.mjs                            2.34 kB │ gzip:   1.25 kB
+dist/server/_ssr/normalize-CeEzwO0i.mjs                             2.37 kB │ gzip:   1.11 kB
+dist/server/_ssr/client.server-cOV66mAR.mjs                         2.40 kB │ gzip:   1.04 kB
+dist/server/_ssr/createCsrfMiddleware-ClorZ3Ry.mjs                  2.46 kB │ gzip:   0.87 kB
+dist/server/_ssr/finance-shell-qN1uT72q.mjs                         2.47 kB │ gzip:   1.20 kB
+dist/server/_ssr/sync.functions-BNeKgpqg.mjs                        2.50 kB │ gzip:   0.94 kB
+dist/server/_ssr/connection-test.functions-DXDTrMPK.mjs             2.69 kB │ gzip:   1.33 kB
+dist/server/_ssr/id-login.functions-WN9E5gDn.mjs                    2.73 kB │ gzip:   1.00 kB
+dist/server/_ssr/workspace-perms-Dc30h1eo.mjs                       2.75 kB │ gzip:   0.95 kB
+dist/server/_ssr/rsvp-1vnx3M6d.mjs                                  2.83 kB │ gzip:   1.13 kB
+dist/server/_ssr/export-buttons-Bz7Q0rRC.mjs                        2.86 kB │ gzip:   1.10 kB
+dist/server/_ssr/shared-C5tGdCES.mjs                                2.91 kB │ gzip:   1.15 kB
+dist/server/_ssr/csr.server-Brp-leIH.mjs                            2.97 kB │ gzip:   1.40 kB
+dist/server/_libs/react-email__text.mjs                             2.98 kB │ gzip:   1.04 kB
+dist/server/_ssr/shared-B07Ek3nE.mjs                                3.00 kB │ gzip:   1.13 kB
+dist/server/_ssr/wati-otp-CZaIiNg4.mjs                              3.03 kB │ gzip:   1.41 kB
+dist/server/_ssr/integrations.functions-BKc6DLfU.mjs                3.04 kB │ gzip:   1.59 kB
+dist/server/_ssr/banking-h54f-gHa.mjs                               3.08 kB │ gzip:   1.13 kB
+dist/server/_ssr/snb-relay-0t96T6FR.mjs                             3.13 kB │ gzip:   1.39 kB
+dist/server/_libs/class-variance-authority+clsx.mjs                 3.19 kB │ gzip:   1.25 kB
+dist/server/_libs/d3-path.mjs                                       3.26 kB │ gzip:   1.17 kB
+dist/server/_ssr/extensions-lK4U9Ufz.mjs                            3.30 kB │ gzip:   1.42 kB
+dist/server/_ssr/features-Ch0Cduc5.mjs                              3.38 kB │ gzip:   1.09 kB
+dist/server/_ssr/delete-account-DTNtwEYB.mjs                        3.43 kB │ gzip:   0.96 kB
+dist/server/_ssr/auth-middleware-CuZwkpWT.mjs                       3.43 kB │ gzip:   1.22 kB
+dist/server/_ssr/maqsam-creds.server-DFx3e-6p.mjs                   3.58 kB │ gzip:   1.83 kB
+dist/server/_ssr/tags-gOlTiyRQ.mjs                                  3.59 kB │ gzip:   1.26 kB
+dist/server/_ssr/payment-gateway.functions-B0ijppNh.mjs             3.68 kB │ gzip:   1.24 kB
+dist/server/_ssr/dept-picker-DxI-Cx_G.mjs                           3.68 kB │ gzip:   1.36 kB
+dist/server/_libs/dijkstrajs.mjs                                    3.71 kB │ gzip:   1.55 kB
+dist/server/_ssr/notifications-DmNX3jqw.mjs                         3.72 kB │ gzip:   1.40 kB
+dist/server/_ssr/dialog-BwXAxFLL.mjs                                3.72 kB │ gzip:   1.16 kB
+dist/server/_ssr/org-logo-mflJ_zux.mjs                              3.75 kB │ gzip:   1.69 kB
+dist/server/_ssr/integration-services.functions-ARmhVOST.mjs        3.77 kB │ gzip:   1.67 kB
+dist/server/_ssr/wa-template-BbiAXCNY.mjs                           3.77 kB │ gzip:   1.78 kB
+dist/server/_ssr/team-leave-CDICGIPc.mjs                            3.79 kB │ gzip:   1.21 kB
+dist/server/_ssr/adms-registry.server-awZMIWmP.mjs                  3.85 kB │ gzip:   1.65 kB
+dist/server/_ssr/payment-production.server-BDMhupDa.mjs             3.87 kB │ gzip:   1.64 kB
+dist/server/_libs/anynum.mjs                                        3.88 kB │ gzip:   1.70 kB
+dist/server/_ssr/fingerprint.functions-CBtB9esq.mjs                 3.96 kB │ gzip:   1.72 kB
+dist/server/_ssr/server-vUbRt895.mjs                                3.97 kB │ gzip:   1.31 kB
+dist/server/_ssr/calls-C2r17Mcc.mjs                                 4.03 kB │ gzip:   1.43 kB
+dist/server/_libs/babel__runtime.mjs                                4.13 kB │ gzip:   1.38 kB
+dist/server/_ssr/reconciliation-model-DkLaYyQO.mjs                  4.17 kB │ gzip:   1.97 kB
+dist/server/_ssr/sf-i18n-Cbrg-f7X.mjs                               4.25 kB │ gzip:   1.75 kB
+dist/server/_ssr/au-wa.functions-DvDpFheh.mjs                       4.30 kB │ gzip:   2.22 kB
+dist/server/_ssr/files-JJECAPQ0.mjs                                 4.39 kB │ gzip:   1.85 kB
+dist/server/_ssr/shared-OlI2PEe7.mjs                                4.40 kB │ gzip:   1.66 kB
+dist/server/_ssr/ssr.mjs                                            4.56 kB │ gzip:   1.93 kB
+dist/server/_ssr/payment-transport.server-aWfdcQSD.mjs              4.57 kB │ gzip:   2.09 kB
+dist/server/_ssr/sync.server-cLGbp8Qx.mjs                           4.71 kB │ gzip:   1.66 kB
+dist/server/_ssr/choose-role-Dl8m883E.mjs                           4.95 kB │ gzip:   1.66 kB
+dist/server/_ssr/classrooms._id-7EFtivHe.mjs                        4.96 kB │ gzip:   1.45 kB
+dist/server/_ssr/ops-staff-B404bWx8.mjs                             5.03 kB │ gzip:   1.93 kB
+dist/server/_ssr/notice-files-CmVBSMNd.mjs                          5.08 kB │ gzip:   1.70 kB
+dist/server/_libs/react-email__button.mjs                           5.08 kB │ gzip:   1.72 kB
+dist/server/_ssr/payment-test-D-biPGKP.mjs                          5.24 kB │ gzip:   1.85 kB
+dist/server/_ssr/xbranch-CcjUCiwq.mjs                               5.27 kB │ gzip:   1.77 kB
+dist/server/_ssr/assets-D_wjqNF4.mjs                                5.41 kB │ gzip:   2.00 kB
+dist/server/_ssr/images-CsgWDcot.mjs                                5.43 kB │ gzip:   1.75 kB
+dist/server/_ssr/version-card-B-DUraXU.mjs                          5.46 kB │ gzip:   1.55 kB
+dist/server/_ssr/snb-profile-J-DSgqM-.mjs                           5.57 kB │ gzip:   2.25 kB
+dist/server/_ssr/navigation-68Pqs5U0.mjs                            5.69 kB │ gzip:   1.98 kB
+dist/server/_ssr/common-Bkj677qv.mjs                                5.80 kB │ gzip:   2.37 kB
+dist/server/_ssr/invite._token-Cyp5_VmW.mjs                         5.81 kB │ gzip:   1.73 kB
+dist/server/_ssr/route-2__IWTIC.mjs                                 6.06 kB │ gzip:   2.20 kB
+dist/server/_libs/radix-ui__react-tabs.mjs                          6.10 kB │ gzip:   1.78 kB
+dist/server/_ssr/comm-BBcPVAiF.mjs                                  6.13 kB │ gzip:   2.88 kB
+dist/server/_ssr/join.track._code-DirhLIsv.mjs                      6.23 kB │ gzip:   1.92 kB
+dist/server/_ssr/list-tools-C2qTmRrL.mjs                            6.25 kB │ gzip:   2.09 kB
+dist/server/_ssr/dropdown-menu-ayE6QTzy.mjs                         6.38 kB │ gzip:   1.45 kB
+dist/server/_ssr/id-login.server-CzZiwhBd.mjs                       6.44 kB │ gzip:   2.35 kB
+dist/server/_ssr/shared-DSYrh0K6.mjs                                6.54 kB │ gzip:   2.31 kB
+dist/server/_ssr/claims.functions-BV5vFRjd.mjs                      6.57 kB │ gzip:   2.39 kB
+dist/server/_ssr/pricing-uJPVBaUo.mjs                               6.58 kB │ gzip:   2.00 kB
+dist/server/_ssr/platform-subs-CHex-OZL.mjs                         6.78 kB │ gzip:   2.14 kB
+dist/server/_ssr/supervision-files.functions-DoDmvtzt.mjs           6.80 kB │ gzip:   2.63 kB
+dist/server/_ssr/lib-BZVKUNXf.mjs                                   6.82 kB │ gzip:   2.56 kB
+dist/server/_ssr/presence-wEnP4qb4.mjs                              6.83 kB │ gzip:   2.76 kB
+dist/server/_ssr/signup-requests-BTBx9znd.mjs                       6.97 kB │ gzip:   2.11 kB
+dist/server/_ssr/accounts.functions-Cgz5FYiN.mjs                    7.11 kB │ gzip:   2.84 kB
+dist/server/_ssr/session-DHQ5GX0-.mjs                               7.21 kB │ gzip:   2.79 kB
+dist/server/_ssr/connection-crypto-weKqlEKd.mjs                     7.24 kB │ gzip:   2.80 kB
+dist/server/_ssr/ws27-labels-CzkyiaJm.mjs                           7.38 kB │ gzip:   3.00 kB
+dist/server/_ssr/confirm-DiWjcZdv.mjs                               7.38 kB │ gzip:   2.20 kB
+dist/server/_ssr/message-delivery.server-DS66TyfU.mjs               7.38 kB │ gzip:   2.67 kB
+dist/server/_ssr/classrooms.index-Ba7LGh84.mjs                      7.52 kB │ gzip:   2.25 kB
+dist/server/_ssr/notification-handler.server-Bom0C6Fy.mjs           7.57 kB │ gzip:   2.91 kB
+dist/server/_ssr/school-responsibilities--C48CGlp.mjs               7.64 kB │ gzip:   2.39 kB
+dist/server/_ssr/announce.functions-DGrPP8c6.mjs                    7.66 kB │ gzip:   3.30 kB
+dist/server/_libs/radix-ui__react-switch.mjs                        7.74 kB │ gzip:   2.22 kB
+dist/server/_ssr/model-BjFu3X82.mjs                                 7.79 kB │ gzip:   2.71 kB
+dist/server/_ssr/year-structure-BIC2T8MS.mjs                        8.10 kB │ gzip:   2.51 kB
+dist/server/_libs/d3-array.mjs                                      8.18 kB │ gzip:   2.26 kB
+dist/server/_libs/eventemitter3.mjs                                 8.32 kB │ gzip:   2.06 kB
+dist/server/_ssr/support-BzQECZOR.mjs                               8.40 kB │ gzip:   2.81 kB
+dist/server/_ssr/results-CNQSwror.mjs                               8.40 kB │ gzip:   2.60 kB
+dist/server/_ssr/contract-ZEWu7GEZ.mjs                              8.44 kB │ gzip:   3.14 kB
+dist/server/_ssr/exam-model-CTh3aJzV.mjs                            8.49 kB │ gzip:   3.22 kB
+dist/server/_ssr/family-uniform-DHcn09Pi.mjs                        8.53 kB │ gzip:   2.64 kB
+dist/server/_ssr/tags-admin-D1aj-fPB.mjs                            8.56 kB │ gzip:   2.43 kB
+dist/server/_ssr/privacy-qjxA7NK_.mjs                               8.67 kB │ gzip:   2.46 kB
+dist/server/_ssr/payment-gateway-C4kOu6CE.mjs                       8.76 kB │ gzip:   3.16 kB
+dist/server/_ssr/timetable-model-DGWXKTVt.mjs                       9.12 kB │ gzip:   3.07 kB
+dist/server/_ssr/shell-B_bZlE8o.mjs                                 9.19 kB │ gzip:   2.36 kB
+dist/server/_ssr/shared-FwndSLwU.mjs                                9.23 kB │ gzip:   3.29 kB
+dist/server/_ssr/platform-notices-4l9_G1_f.mjs                      9.45 kB │ gzip:   2.59 kB
+dist/server/_ssr/createServerFn-CgowwrJG.mjs                        9.48 kB │ gzip:   3.02 kB
+dist/server/_ssr/routes-D1Eg8xA7.mjs                                9.53 kB │ gzip:   2.08 kB
+dist/server/_ssr/continuation-transport-M68BelKh.mjs                9.64 kB │ gzip:   2.98 kB
+dist/server/_libs/radix-ui__react-popover.mjs                       9.67 kB │ gzip:   2.39 kB
+dist/server/_libs/peculiar__asn1-x509.mjs                           9.69 kB │ gzip:   2.11 kB
+dist/server/_libs/@radix-ui/react-checkbox+[...].mjs                9.77 kB │ gzip:   2.72 kB
+dist/server/_ssr/maqsam.functions-BkfsQWXq.mjs                      9.90 kB │ gzip:   3.40 kB
+dist/server/_libs/h3-v2+rou3+srvx.mjs                               9.93 kB │ gzip:   3.06 kB
+dist/server/_ssr/events-public.functions-DYiS8q15.mjs               9.95 kB │ gzip:   2.94 kB
+dist/server/_ssr/client-DJxgWFWD.mjs                                9.96 kB │ gzip:   3.06 kB
+dist/server/_ssr/auto-reports-CR-tSS_j.mjs                         10.11 kB │ gzip:   2.92 kB
+dist/server/_ssr/guardian-quick-add-DlGMeIaJ.mjs                   10.21 kB │ gzip:   3.15 kB
+dist/server/_ssr/route-9CgCUErL.mjs                                10.37 kB │ gzip:   3.23 kB
+dist/server/_ssr/student-homework-B6a_pnMJ.mjs                     10.56 kB │ gzip:   2.72 kB
+dist/server/_ssr/meeting-live.functions-5j5AzVrj.mjs               10.62 kB │ gzip:   3.69 kB
+dist/server/_libs/d3-format.mjs                                    10.72 kB │ gzip:   3.04 kB
+dist/server/_libs/tanstack__react-query.mjs                        10.81 kB │ gzip:   2.53 kB
+dist/server/_ssr/health.index-Bf9T1vTZ.mjs                         10.82 kB │ gzip:   2.80 kB
+dist/server/_ssr/shared-D1NpjAzn.mjs                               10.88 kB │ gzip:   2.99 kB
+dist/server/_ssr/register-B9caqBRE.mjs                             10.98 kB │ gzip:   3.21 kB
+dist/server/_ssr/payment-gateway.server-B21i_ckc.mjs               11.07 kB │ gzip:   3.97 kB
+dist/server/_ssr/states-DMz-qC8e.mjs                               11.41 kB │ gzip:   4.08 kB
+dist/server/_libs/date-fns__tz.mjs                                 11.62 kB │ gzip:   3.34 kB
+dist/server/_ssr/school-home-l4CfGlgV.mjs                          11.67 kB │ gzip:   3.17 kB
+dist/server/_ssr/admin.requests._id-JrOG7fUc.mjs                   11.89 kB │ gzip:   3.30 kB
+dist/server/_ssr/profile-3qiAlKPk.mjs                              11.96 kB │ gzip:   3.39 kB
+dist/server/_ssr/content-DD-zFGmz.mjs                              12.29 kB │ gzip:   3.68 kB
+dist/server/_libs/tanstack__history.mjs                            12.51 kB │ gzip:   3.71 kB
+dist/server/_libs/supabase__functions-js.mjs                       12.58 kB │ gzip:   3.49 kB
+dist/server/_ssr/hr_.reports-DYgct8z3.mjs                          12.67 kB │ gzip:   3.50 kB
+dist/server/_ssr/people-picker-B75bM-hc.mjs                        12.97 kB │ gzip:   3.94 kB
+dist/server/_ssr/admin.tasks._id-BpfGYGX8.mjs                      13.08 kB │ gzip:   3.20 kB
+dist/server/_ssr/sanad-automation.functions-DecvizD2.mjs           13.17 kB │ gzip:   5.40 kB
+dist/server/_ssr/join._token-BzRQ_IJM.mjs                          13.29 kB │ gzip:   3.52 kB
+dist/server/_ssr/connections.functions-gJiRJwQG.mjs                13.57 kB │ gzip:   4.06 kB
+dist/server/_ssr/classroom-posts-C-lEoe4l.mjs                      14.10 kB │ gzip:   4.03 kB
+dist/server/_ssr/shared-BlHLzFyC.mjs                               14.17 kB │ gzip:   4.15 kB
+dist/server/_ssr/guardian-link-panel-CLeyPr14.mjs                  14.33 kB │ gzip:   3.20 kB
+dist/server/_libs/fast-equals.mjs                                  14.38 kB │ gzip:   3.63 kB
+dist/server/_ssr/health-desk--JoqiqQK.mjs                          14.42 kB │ gzip:   3.66 kB
+dist/server/_ssr/statement.functions-BvNQkwHE.mjs                  14.44 kB │ gzip:   4.46 kB
+dist/server/_ssr/bank-logo-3rUbtQdj.mjs                            15.03 kB │ gzip:   5.43 kB
+dist/server/_ssr/calendar-D7rHKgX2.mjs                             15.11 kB │ gzip:   4.58 kB
+dist/server/_ssr/hr_.training-BNVsfaKf.mjs                         15.45 kB │ gzip:   3.84 kB
+dist/server/_ssr/statement-parser-CjIL0ie1.mjs                     15.50 kB │ gzip:   5.95 kB
+dist/server/_ssr/documents-BvqUpRV2.mjs                            15.99 kB │ gzip:   4.21 kB
+dist/server/__23tanstack-start-server-fn-resolver-DtM5KHtK.mjs     16.52 kB │ gzip:   4.70 kB
+dist/server/_ssr/ui-CV5FpWvt.mjs                                   16.55 kB │ gzip:   3.74 kB
+dist/server/_libs/radix-ui__react-collection.mjs                   16.59 kB │ gzip:   3.70 kB
+dist/server/_libs/h3+rou3+srvx.mjs                                 16.64 kB │ gzip:   4.81 kB
+dist/server/_ssr/school-years-DxjeBROm.mjs                         17.03 kB │ gzip:   4.14 kB
+dist/server/_ssr/model-C_XZGQlk.mjs                                17.25 kB │ gzip:   4.54 kB
+dist/server/_ssr/payment-gateway.functions-D8B899p1.mjs            17.36 kB │ gzip:   4.48 kB
+dist/server/_ssr/attendance-Bv54UxxS.mjs                           17.39 kB │ gzip:   4.75 kB
+dist/server/_ssr/export-BJ-ohRfm.mjs                               17.79 kB │ gzip:   6.40 kB
+dist/server/_ssr/admin.meetings.index-DzRcQGfm.mjs                 18.98 kB │ gzip:   3.95 kB
+dist/server/_ssr/hr_.assets-C021fmyj.mjs                           19.14 kB │ gzip:   4.21 kB
+dist/server/_ssr/adapters-Nx7ie5GR.mjs                             19.14 kB │ gzip:   5.77 kB
+dist/server/_libs/nodable__entities.mjs                            19.17 kB │ gzip:   6.40 kB
+dist/server/_ssr/money-DaSpuu5Y.mjs                                19.21 kB │ gzip:   4.85 kB
+dist/server/_ssr/visits-D-qXxhqv.mjs                               19.42 kB │ gzip:   3.91 kB
+dist/server/_libs/fflate.mjs                                       19.72 kB │ gzip:   7.09 kB
+dist/server/_ssr/roles-DPK-Mmrf.mjs                                20.12 kB │ gzip:   5.87 kB
+dist/server/_ssr/upload-B43sGDIz.mjs                               20.15 kB │ gzip:   6.21 kB
+dist/server/_ssr/meeting-form-D4v04ISj.mjs                         20.23 kB │ gzip:   4.51 kB
+dist/server/_ssr/requests-Ct0I9Ef_.mjs                             20.74 kB │ gzip:   4.70 kB
+dist/server/_libs/@lovable.dev/email-js+[...].mjs                  21.13 kB │ gzip:   6.88 kB
+dist/server/_ssr/owner-portal-HT6e-KxG.mjs                         21.17 kB │ gzip:   4.86 kB
+dist/server/_ssr/transport-Dv9ziBZt.mjs                            21.87 kB │ gzip:   5.35 kB
+dist/server/_ssr/members-BQEb6zmt.mjs                              22.13 kB │ gzip:   4.86 kB
+dist/server/_ssr/pickup-ClL7vacB.mjs                               22.23 kB │ gzip:   5.32 kB
+dist/server/_ssr/virtual-classes.index-DKbegSTE.mjs                22.33 kB │ gzip:   5.49 kB
+dist/server/_ssr/hr_.documents-DLZFRGSx.mjs                        22.34 kB │ gzip:   4.95 kB
+dist/server/_ssr/sanad.functions-kX1iQTsI.mjs                      22.82 kB │ gzip:   8.56 kB
+dist/server/_libs/decimal.js-light.mjs                             23.32 kB │ gzip:   6.90 kB
+dist/server/_ssr/letters-Cs3urPkG.mjs                              23.34 kB │ gzip:   5.70 kB
+dist/server/_ssr/hr_.housing-BsAEvjth.mjs                          23.41 kB │ gzip:   4.99 kB
+dist/server/_ssr/internal-transfer-BgITHMPa.mjs                    23.79 kB │ gzip:   5.62 kB
+dist/server/_ssr/hr_.letters-CLvvmCCg.mjs                          23.84 kB │ gzip:   5.04 kB
+dist/server/_ssr/platform-DFsmQT3H.mjs                             24.13 kB │ gzip:   5.02 kB
+dist/server/_ssr/accounts.functions-BlHmZLra.mjs                   24.53 kB │ gzip:   6.84 kB
+dist/server/_ssr/auth-d9TLywe-.mjs                                 24.58 kB │ gzip:   5.66 kB
+dist/server/_libs/d3-shape.mjs                                     24.89 kB │ gzip:   5.03 kB
+dist/server/_ssr/properties-Bh8Add6j.mjs                           24.96 kB │ gzip:   5.92 kB
+dist/server/_ssr/list-C6ixIzsO.mjs                                 24.97 kB │ gzip:   5.83 kB
+dist/server/_ssr/collaboration-D_F7RkHw.mjs                        25.00 kB │ gzip:   5.93 kB
+dist/server/_libs/@floating-ui/dom+[...].mjs                       25.40 kB │ gzip:   6.58 kB
+dist/server/_ssr/calls-settings-DOjyiMkW.mjs                       25.44 kB │ gzip:   6.09 kB
+dist/server/_libs/@floating-ui/core+[...].mjs                      25.57 kB │ gzip:   6.33 kB
+dist/server/_ssr/uniform-DQ9ueSLc.mjs                              26.44 kB │ gzip:   6.58 kB
+dist/server/_ssr/my-employment-nFtxTQc1.mjs                        26.83 kB │ gzip:   5.59 kB
+dist/server/_libs/html-to-image.mjs                                26.94 kB │ gzip:   7.54 kB
+dist/server/_ssr/courses-PPvc9WTk.mjs                              27.08 kB │ gzip:   6.93 kB
+dist/server/_ssr/configured-adapter.server-C9Y4jt0M.mjs            27.43 kB │ gzip:   8.85 kB
+dist/server/_ssr/hr_.leave-CUIkw9fa.mjs                            28.87 kB │ gzip:   6.10 kB
+dist/server/_ssr/academic-A234NWgu.mjs                             29.10 kB │ gzip:   7.85 kB
+dist/server/_ssr/academic-years-9QX4vs0j.mjs                       29.16 kB │ gzip:   6.50 kB
+dist/server/_ssr/people-import-BJYT__M0.mjs                        29.52 kB │ gzip:   9.05 kB
+dist/server/_libs/@tanstack/router-core+[...].mjs                  29.77 kB │ gzip:   8.00 kB
+dist/server/_ssr/chat-settings-Bwd52J7t.mjs                        29.92 kB │ gzip:   5.23 kB
+dist/server/_libs/@floating-ui/react-dom+[...].mjs                 31.36 kB │ gzip:   7.98 kB
+dist/server/_ssr/meeting-room-DdIcMJp3.mjs                         31.48 kB │ gzip:   6.85 kB
+dist/server/_ssr/hub-C__l6fQe.mjs                                  31.85 kB │ gzip:   6.85 kB
+dist/server/_ssr/hr_.insurance-DEO509Zd.mjs                        32.41 kB │ gzip:   5.74 kB
+dist/server/_ssr/health-file-Cb467qP9.mjs                          32.50 kB │ gzip:   5.66 kB
+dist/server/_ssr/admin.meetings._id-DwCVPpT0.mjs                   33.10 kB │ gzip:   6.77 kB
+dist/server/_ssr/hr_.recruit-hS6xA3Id.mjs                          33.68 kB │ gzip:   6.39 kB
+dist/server/_ssr/attendance-station-laYWmfpw.mjs                   33.69 kB │ gzip:   8.45 kB
+dist/server/_ssr/guardians-CsRQGLaU.mjs                            34.64 kB │ gzip:   8.11 kB
+dist/server/_ssr/wa-inbox.functions-CU7HgZCg.mjs                   34.65 kB │ gzip:   9.80 kB
+dist/server/_ssr/attendance-DaKO1YIq.mjs                           35.17 kB │ gzip:   7.47 kB
+dist/server/_ssr/p10-BanNnIz_.mjs                                  35.60 kB │ gzip:   7.32 kB
+dist/server/_ssr/leave-C1zt-O2f.mjs                                35.69 kB │ gzip:   6.48 kB
+dist/server/_ssr/schools-xx2hAnVz.mjs                              36.45 kB │ gzip:   8.12 kB
+dist/server/_ssr/plan-evidence-DX9kvHC2.mjs                        36.72 kB │ gzip:   8.55 kB
+dist/server/_libs/react-smooth.mjs                                 37.90 kB │ gzip:   8.16 kB
+dist/server/_ssr/hr_.performance-BEAEfPfR.mjs                      39.23 kB │ gzip:   7.17 kB
+dist/server/_ssr/classrooms.section._id-jAsZBbAb.mjs               41.22 kB │ gzip:   7.73 kB
+dist/server/_ssr/teachers-BC4I3DK2.mjs                             41.50 kB │ gzip:   9.37 kB
+dist/server/_ssr/reports-BKrf9LGm.mjs                              42.23 kB │ gzip:   8.84 kB
+dist/server/_ssr/admin.index-17JnBhM6.mjs                          42.49 kB │ gzip:   7.70 kB
+dist/server/_libs/supabase__supabase-js.mjs                        44.52 kB │ gzip:  12.99 kB
+dist/server/_ssr/school-map-BL5F6W1w.mjs                           45.62 kB │ gzip:   9.32 kB
+dist/server/_libs/mt940-js+tslib.mjs                               47.10 kB │ gzip:  11.02 kB
+dist/server/_tanstack-start-manifest_v-CMl3iF7j.mjs                47.42 kB │ gzip:   7.79 kB
+dist/server/_ssr/org-docs-ljT67Vgx.mjs                             50.40 kB │ gzip:   9.73 kB
+dist/server/_libs/supabase__phoenix.mjs                            50.55 kB │ gzip:  12.77 kB
+dist/server/_ssr/hr_.attendance-DymzGAST.mjs                       51.17 kB │ gzip:  10.09 kB
+dist/server/_ssr/intelligence-B4pWSzW6.mjs                         51.34 kB │ gzip:  12.47 kB
+dist/server/_libs/sonner.mjs                                       51.92 kB │ gzip:  11.77 kB
+dist/server/_ssr/people-import-dialog-B6IHiLWs.mjs                 55.21 kB │ gzip:  12.21 kB
+dist/server/_libs/pngjs.mjs                                        56.67 kB │ gzip:  11.72 kB
+dist/server/_ssr/fee-setup-B-qAhQo5.mjs                            57.04 kB │ gzip:   9.48 kB
+dist/server/_libs/fast-xml-builder+[...].mjs                       57.12 kB │ gzip:  13.27 kB
+dist/server/_ssr/family-visits-C6Q25zHz.mjs                        57.53 kB │ gzip:   9.44 kB
+dist/server/_libs/@radix-ui/react-dropdown-menu+[...].mjs          58.18 kB │ gzip:  11.42 kB
+dist/server/_libs/d3-scale+[...].mjs                               58.66 kB │ gzip:  12.16 kB
+dist/server/_ssr/server-DBq9t1AG.mjs                               59.31 kB │ gzip:  15.45 kB
+dist/server/_ssr/fingerprint-Bpml1sTw.mjs                          60.54 kB │ gzip:  11.69 kB
+dist/server/_ssr/admin.duties-DA5-42QQ.mjs                         61.58 kB │ gzip:  10.43 kB
+dist/server/_ssr/circulars-CQvLfEWn.mjs                            62.28 kB │ gzip:  11.35 kB
+dist/server/_ssr/admissions-BIZY1dOu.mjs                           63.01 kB │ gzip:  12.16 kB
+dist/server/_ssr/hr_.contracts-DoYS88Xf.mjs                        63.58 kB │ gzip:  11.29 kB
+dist/server/_ssr/homework.new-CkvBFZJR.mjs                         64.75 kB │ gzip:  10.92 kB
+dist/server/_ssr/financial-workspace-D0_w64dP.mjs                  64.99 kB │ gzip:  13.36 kB
+dist/server/_ssr/staff-CWV_OkKA.mjs                                67.67 kB │ gzip:  13.92 kB
+dist/server/_ssr/child-overview-Cl0-5UOe.mjs                       68.16 kB │ gzip:  13.59 kB
+dist/server/_ssr/hr_.payroll-C2Z0i52J.mjs                          71.68 kB │ gzip:  11.80 kB
+dist/server/_ssr/thread-BoWBPbsF.mjs                               73.06 kB │ gzip:  16.19 kB
+dist/server/_libs/tanstack__query-core.mjs                         74.45 kB │ gzip:  15.53 kB
+dist/server/_ssr/evaluation-CwEDLQNM.mjs                           77.12 kB │ gzip:  14.86 kB
+dist/server/_libs/qrcode.mjs                                       78.79 kB │ gzip:  18.92 kB
+dist/server/_ssr/communication-BVT5Sk3e.mjs                        80.10 kB │ gzip:  14.74 kB
+dist/server/_ssr/calls-XcTx0hOe.mjs                                80.92 kB │ gzip:  14.22 kB
+dist/server/_ssr/students-rsSOHbsk.mjs                             83.37 kB │ gzip:  17.66 kB
+dist/server/_libs/supabase__realtime-js+unenv.mjs                  83.92 kB │ gzip:  21.61 kB
+dist/server/_ssr/page-GNhTtNcC.mjs                                 85.25 kB │ gzip:  15.51 kB
+dist/server/_libs/dompurify.mjs                                    85.84 kB │ gzip:  23.30 kB
+dist/server/_ssr/family-finance-s1gY8IDx.mjs                       87.43 kB │ gzip:  17.65 kB
+dist/server/_libs/tailwind-merge.mjs                               88.14 kB │ gzip:  15.67 kB
+dist/server/_ssr/route-BU_6UNHm.mjs                                89.57 kB │ gzip:  22.93 kB
+dist/server/_libs/fast-xml-parser+[...].mjs                        93.15 kB │ gzip:  25.25 kB
+dist/server/_libs/@radix-ui/react-alert-dialog+[...].mjs           94.26 kB │ gzip:  21.41 kB
+dist/server/_ssr/whatsapp-BT5jTrCD.mjs                             97.90 kB │ gzip:  19.56 kB
+dist/server/_libs/zod.mjs                                         100.20 kB │ gzip:  17.35 kB
+dist/server/_ssr/home-BCuzWOF3.mjs                                100.22 kB │ gzip:  21.69 kB
+dist/server/index.mjs                                             103.19 kB │ gzip:  22.39 kB
+dist/server/_ssr/crud-page-CxwOZM8V.mjs                           105.80 kB │ gzip:  24.49 kB
+dist/server/_libs/date-fns.mjs                                    105.89 kB │ gzip:  18.71 kB
+dist/server/_ssr/homework._id-B3nx7gSU.mjs                        107.87 kB │ gzip:  20.79 kB
+dist/server/_ssr/finance-iJOhjTzt.mjs                             110.24 kB │ gzip:  20.88 kB
+dist/server/_libs/supabase__postgrest-js.mjs                      112.10 kB │ gzip:  23.71 kB
+dist/server/_ssr/permissions-DwEZa5Op.mjs                         114.56 kB │ gzip:  22.76 kB
+dist/server/_ssr/grades-ByZ075jt.mjs                              116.22 kB │ gzip:  20.34 kB
+dist/server/_ssr/schedule-BVdOP5ew.mjs                            122.69 kB │ gzip:  23.14 kB
+dist/server/_ssr/bank-reconciliation-2atN0xwQ.mjs                 123.43 kB │ gzip:  24.12 kB
+dist/server/_libs/jsbarcode.mjs                                   126.89 kB │ gzip:  16.33 kB
+dist/server/_libs/@supabase/storage-js+[...].mjs                  128.87 kB │ gzip:  24.55 kB
+dist/server/_libs/lucide-react.mjs                                135.25 kB │ gzip:  23.17 kB
+dist/server/_ssr/router-Bxf5bJ7G.mjs                              135.91 kB │ gzip:  29.27 kB
+dist/server/_libs/react-day-picker.mjs                            136.57 kB │ gzip:  26.54 kB
+dist/server/_ssr/support-DY31X6gU.mjs                             140.35 kB │ gzip:  24.38 kB
+dist/server/_libs/fast-png+iobuffer+pako.mjs                      143.01 kB │ gzip:  32.97 kB
+dist/server/_ssr/sections-CGzKxPiA.mjs                            149.16 kB │ gzip:  28.79 kB
+dist/server/_ssr/requests-CfQtti5x.mjs                            152.21 kB │ gzip:  27.43 kB
+dist/server/_ssr/events-CQbRXPEQ.mjs                              154.87 kB │ gzip:  26.42 kB
+dist/server/_libs/lodash.mjs                                      166.17 kB │ gzip:  29.75 kB
+dist/server/_ssr/gifted-care-CBQi5ObR.mjs                         175.38 kB │ gzip:  26.52 kB
+dist/server/_ssr/finance-tools-B8eDKy0b.mjs                       181.28 kB │ gzip:  35.73 kB
+dist/server/_ssr/integrations-b-3BtSeh.mjs                        184.46 kB │ gzip:  35.88 kB
+dist/server/_libs/@peculiar/asn1-schema+[...].mjs                 186.11 kB │ gzip:  36.48 kB
+dist/server/_ssr/desk-7CK4IKV1.mjs                                187.91 kB │ gzip:  30.17 kB
+dist/server/_ssr/hr-B7A1qA-J.mjs                                  190.83 kB │ gzip:  45.53 kB
+dist/server/_ssr/student-guidance-CIp6YcuW.mjs                    201.71 kB │ gzip:  33.54 kB
+dist/server/_ssr/res-oN_g5m56.mjs                                 207.28 kB │ gzip:  37.11 kB
+dist/server/_ssr/procurement-BzY-JC5e.mjs                         210.94 kB │ gzip:  38.44 kB
+dist/server/_libs/@react-email/render+[...].mjs                   297.34 kB │ gzip:  97.12 kB
+dist/server/_libs/prettier.mjs                                    301.21 kB │ gzip:  85.77 kB
+dist/server/_libs/html2canvas.mjs                                 318.22 kB │ gzip:  63.09 kB
+dist/server/_libs/supabase__auth-js.mjs                           322.46 kB │ gzip:  65.48 kB
+dist/server/_libs/canvg+[...].mjs                                 325.97 kB │ gzip:  71.44 kB
+dist/server/_ssr/automation-D6bwf6PO.mjs                          361.35 kB │ gzip:  67.93 kB
+dist/server/_libs/@xyflow/react+[...].mjs                         374.97 kB │ gzip:  88.84 kB
+dist/server/_ssr/supervision-BxFcGFTQ.mjs                         419.59 kB │ gzip:  76.98 kB
+dist/server/_libs/jspdf.mjs                                       477.60 kB │ gzip: 124.33 kB
+dist/server/_libs/recharts+[...].mjs                              593.36 kB │ gzip: 108.36 kB
+dist/server/_libs/@tanstack/react-router+[...].mjs                754.24 kB │ gzip: 160.44 kB
+dist/server/_libs/pdfjs-dist.mjs                                  794.39 kB │ gzip: 178.12 kB
+dist/server/_libs/xlsx.mjs                                        829.01 kB │ gzip: 200.88 kB
+dist/server/_libs/@zxing/browser+[...].mjs                      1,101.77 kB │ gzip: 224.85 kB
+dist/server/_libs/agora-rtc-sdk-ng.mjs                          2,065.94 kB │ gzip: 483.30 kB
+dist/server/_ssr/i18n-BFaU-gm7.mjs                              2,098.23 kB │ gzip: 527.29 kB
+
+✓ built in 1.57s
+[nitro] ℹ Using auto generated worker name: tanstack-start-ts
+ℹ Generated dist/server/wrangler.json
+ℹ Generated .wrangler/deploy/config.json
+ℹ Generated dist/client/_headers
+ℹ Generated dist/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+[nitro] ✔ You can deploy this build using npx nitro deploy --prebuilt
