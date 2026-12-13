@@ -32378,7 +32378,9 @@ export type Database = {
       }
       wf_oauth_states: {
         Row: {
+          actor: string | null
           connection_id: string
+          connection_revision: number | null
           created_at: string
           expires_at: string
           state_hash: string
@@ -32387,7 +32389,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          actor?: string | null
           connection_id: string
+          connection_revision?: number | null
           created_at?: string
           expires_at: string
           state_hash: string
@@ -32395,7 +32399,9 @@ export type Database = {
           verifier_cipher: string
         }
         Update: {
+          actor?: string | null
           connection_id?: string
+          connection_revision?: number | null
           created_at?: string
           expires_at?: string
           state_hash?: string
@@ -32418,20 +32424,27 @@ export type Database = {
           connection_id: string
           created_at: string
           created_by: string | null
+          dependency_ids: string[]
           external_id: string
+          fence: number
           id: string
           idempotency_key: string
           last_error: string | null
           lease_owner: string | null
           lease_until: string | null
+          mapping_snapshot: NonNullable<Json>
           next_retry_at: string | null
           operation: string
           outbox_event_id: string | null
           request_hash: string
           request_payload: Json | null
           school_id: string | null
+          simulation_result: Json | null
+          simulation_state: string
+          source_hash: string | null
           source_id: string
           source_revision: number
+          source_snapshot: NonNullable<Json>
           source_type: string
           state: string
           updated_at: string
@@ -32443,20 +32456,27 @@ export type Database = {
           connection_id: string
           created_at?: string
           created_by?: string | null
+          dependency_ids?: string[]
           external_id: string
+          fence?: number
           id?: string
           idempotency_key: string
           last_error?: string | null
           lease_owner?: string | null
           lease_until?: string | null
+          mapping_snapshot?: NonNullable<Json>
           next_retry_at?: string | null
           operation: string
           outbox_event_id?: string | null
           request_hash: string
           request_payload?: Json | null
           school_id?: string | null
+          simulation_result?: Json | null
+          simulation_state?: string
+          source_hash?: string | null
           source_id: string
           source_revision?: number
+          source_snapshot?: NonNullable<Json>
           source_type: string
           state?: string
           updated_at?: string
@@ -32467,20 +32487,27 @@ export type Database = {
           connection_id?: string
           created_at?: string
           created_by?: string | null
+          dependency_ids?: string[]
           external_id?: string
+          fence?: number
           id?: string
           idempotency_key?: string
           last_error?: string | null
           lease_owner?: string | null
           lease_until?: string | null
+          mapping_snapshot?: NonNullable<Json>
           next_retry_at?: string | null
           operation?: string
           outbox_event_id?: string | null
           request_hash?: string
           request_payload?: Json | null
           school_id?: string | null
+          simulation_result?: Json | null
+          simulation_state?: string
+          source_hash?: string | null
           source_id?: string
           source_revision?: number
+          source_snapshot?: NonNullable<Json>
           source_type?: string
           state?: string
           updated_at?: string
@@ -37990,6 +38017,15 @@ export type Database = {
         Args: { _actor: string; _connection: string }
         Returns: undefined
       }
+      _wf_connection_authorize: {
+        Args: {
+          _action: string
+          _actor: string
+          _connection: string
+          _org: string
+        }
+        Returns: undefined
+      }
       _wf_connection_disabled: {
         Args: {
           _actor: string
@@ -38036,6 +38072,20 @@ export type Database = {
         Returns: string
       }
       _wf_owner: { Args: { _actor: string; _org: string }; Returns: boolean }
+      _wf_perm_catalog_before03: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      _wf_perm_valid_before03: {
+        Args: { _action: string; _scope: string; _section: string }
+        Returns: boolean
+      }
+      _wf_read_schools: {
+        Args: { _action: string; _actor: string; _org: string }
+        Returns: {
+          school_id: string
+        }[]
+      }
       _wf_record_test: {
         Args: {
           _actor: string
@@ -38058,10 +38108,54 @@ export type Database = {
         }
         Returns: number
       }
+      _wf_school_allowed: {
+        Args: { _action: string; _actor: string; _org: string; _school: string }
+        Returns: boolean
+      }
       _wf_secret: { Args: { _connection: string }; Returns: Json }
+      _wf_sim_claim: {
+        Args: { _actor: string; _connection: string; _id: string; _org: string }
+        Returns: Json
+      }
+      _wf_sim_finish: {
+        Args: {
+          _actor: string
+          _connection: string
+          _fence: number
+          _id: string
+          _org: string
+          _outcome: string
+          _result: Json
+          _retry_seconds?: number
+        }
+        Returns: undefined
+      }
+      _wf_snapshot: { Args: { _connection: string; src: Json }; Returns: Json }
+      _wf_source: {
+        Args: { _id: string; _org: string; _type: string }
+        Returns: Json
+      }
+      _wf_stage_preview: {
+        Args: {
+          _actor: string
+          _connection: string
+          _id: string
+          _mapping: Json
+          _operation: string
+          _org: string
+          _request: Json
+          _source_hash: string
+          _type: string
+        }
+        Returns: string
+      }
       _wf_sync_error: {
         Args: { _actor: string; _connection: string; _error: string }
         Returns: undefined
+      }
+      _wf_sync_window: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: Json
       }
       _wf_webhook_mark: {
         Args: { _error?: string; _event: string; _state: string }
@@ -44894,18 +44988,51 @@ export type Database = {
         Args: { _id: string; _org: string; _p: Json }
         Returns: string
       }
+      wf_operation_review: {
+        Args: {
+          _connection: string
+          _id: string
+          _org: string
+          _reason: string
+        }
+        Returns: undefined
+      }
+      wf_operations_list: {
+        Args: {
+          _connection: string
+          _from?: string
+          _offset?: number
+          _operation?: string
+          _org: string
+          _school?: string
+          _to?: string
+        }
+        Returns: Json
+      }
       wf_overview: { Args: { _org: string }; Returns: Json }
       wf_prepare_outbox: {
         Args: { _connection: string; _event: string; _org: string }
         Returns: string
       }
+      wf_preview_source: {
+        Args: { _connection: string; _id: string; _org: string; _type: string }
+        Returns: Json
+      }
       wf_readiness: {
         Args: { _connection: string; _org: string }
         Returns: Json
       }
+      wf_reconcile_cached: {
+        Args: { _connection: string; _org: string }
+        Returns: number
+      }
       wf_school_link_save: {
         Args: { _id: string; _org: string; _p: Json }
         Returns: string
+      }
+      wf_sim_recover: {
+        Args: { _connection: string; _org: string }
+        Returns: number
       }
       workspace_day_allowed: {
         Args: { _date: string; _school: string }

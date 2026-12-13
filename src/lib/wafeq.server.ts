@@ -46,10 +46,10 @@ export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch)
   const refresh = String(secret["refresh_token"] ?? "");
   if (!refresh) throw new Error("رمز تحديث OAuth غير متاح");
   const tokens = await oauthToken("/oauth/token/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), {
-    grant_type: "refresh_token", refresh_token: refresh,
+    grant_type: "refresh_token", client_id: String(secret["oauth_client_id"] ?? ""), refresh_token: refresh,
   }, fetchImpl);
-  if (!tokens["access_token"]) throw new Error("استجابة تجديد OAuth غير مكتملة");
-  await rpc("_wf_oauth_store", { _connection: secret["connection_id"] ?? secret["id"], _revision: secret["revision"], _tokens: { ...tokens, refresh_token: tokens["refresh_token"] ?? refresh } });
+  if (!tokens["access_token"] || !tokens["refresh_token"]) throw new Error("استجابة تجديد OAuth غير مكتملة");
+  await rpc("_wf_oauth_store", { _connection: secret["connection_id"] ?? secret["id"], _revision: secret["revision"], _tokens: { ...tokens, refresh_token: tokens["refresh_token"] } });
   return String(tokens["access_token"]);
 }
 export async function saveConnection(actor: string, orgId: string, id: string | null, input: Row) {
@@ -99,7 +99,7 @@ export async function testConnection(actor: string, connection: string, selected
 const resourceMap = {
   organization: "organizations", organizations: "organizations", branches: "branches", accounts: "accounts", bankAccounts: "bank_accounts",
   paymentAccounts: "payment_accounts", costCenters: "cost_centers", taxRates: "tax_rates", customers: "customers", suppliers: "suppliers", items: "items",
-  financial_settings: "financial_settings",
+  financial_settings: "financial_settings", invoices: "invoices", payments: "payments", creditNotes: "credit_notes", debitNotes: "debit_notes", bills: "bills", expenses: "expenses", purchaseOrders: "purchase_orders", journals: "manual_journals",
 } as const;
 export type SyncResource = keyof typeof resourceMap;
 export async function syncReferences(actor: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch) {
@@ -109,12 +109,21 @@ export async function syncReferences(actor: string, connection: string, resource
   if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl);
   const client = createReferenceClient({ fetch: fetchImpl, auth: authFor(secret, access), organization: String(secret["wafeq_organization_id"]) });
   const results: Record<string, number> = {};
+  const windows = await rpc<Record<string,string | null>>("_wf_sync_window", { _actor: actor, _org: secret["org_id"], _connection: connection });
+  const until = new Date().toISOString();
   try {
     for (const resource of resources) {
-      const rows = await client.sync(resource as Reference) as Row[];
-      const orgId = String(secret["wafeq_organization_id"]);
-      const normalized = rows.map((row) => ({ ...row, id: String(row["id"] ?? (resource === "financial_settings" ? orgId : "")) }));
-      results[resource] = await rpc<number>("_wf_reference_sync", { _actor: actor, _connection: connection, _resource: resourceMap[resource], _rows: normalized, _checkpoint: new Date().toISOString() });
+      const key = resourceMap[resource];
+      const since = windows?.[key] ?? null;
+      let count = 0;
+      await client.sync(resource as Reference, 100, { since, until }, async page => {
+        const orgId = String(secret["wafeq_organization_id"]);
+        const normalized = (page as Row[]).map(row => ({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
+        count += await rpc<number>("_wf_reference_sync", {_actor:actor,_connection:connection,_resource:key,_rows:normalized,_checkpoint:since});
+      });
+      // Advance only after all pages validate and persist. A failed next page cannot skip records.
+      await rpc<number>("_wf_reference_sync", {_actor:actor,_connection:connection,_resource:key,_rows:[],_checkpoint:until});
+      results[resource] = count;
     }
     return { ok: true as const, results };
   } catch (error) {
@@ -131,14 +140,14 @@ export async function beginOAuth(actor: string, connection: string, origin: stri
   const prepared = createOAuthAuthorization(String(secret["oauth_client_id"] ?? ""), callback, scopes);
   const { createHash } = await import("node:crypto");
   await rpc("_wf_oauth_begin", { _actor: actor, _connection: connection, _state_hash: createHash("sha256").update(prepared.state).digest("hex"), _verifier: prepared.verifier });
-  return prepared.url;
+  return { url: prepared.url, state: prepared.state };
 }
 export async function revokeConnection(actor: string, connection: string, fetchImpl: typeof fetch = fetch) {
   const secret = await wafeqSecret(connection);
   let providerRevoked = false;
-  if (secret["auth_method"] === "oauth" && secret["access_token"]) {
+  if (secret["auth_method"] === "oauth" && (secret["refresh_token"] || secret["access_token"])) {
     try {
-      await oauthToken("/oauth/token/revoke/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), { token: String(secret["access_token"]) }, fetchImpl);
+      await oauthToken("/oauth/token/revoke/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), { client_id: String(secret["oauth_client_id"] ?? ""), client_secret: String(secret["client_secret"] ?? ""), token: String(secret["refresh_token"] || secret["access_token"]), token_type_hint: secret["refresh_token"] ? "refresh_token" : "access_token" }, fetchImpl);
       providerRevoked = true;
     } catch { providerRevoked = false; }
   }

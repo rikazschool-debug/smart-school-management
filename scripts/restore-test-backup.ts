@@ -53,6 +53,21 @@ try {
     console.log("RESTORED", name, records.length);
   }
   const fks = schema.foreign_keys.filter((fk) => fk.target_schema === "public");
+  // OpenAPI describes FK targets but not alternate UNIQUE keys. Re-create those
+  // keys before FKs; duplicate data fails here rather than weakening integrity.
+  const alternateKeys = new Set<string>();
+  for (const fk of fks) {
+    const target = fk.sql.match(/REFERENCES public\."([^"]+)"\("([^"]+)"\)/);
+    if (!target) throw new Error(`Unsupported FK metadata: ${fk.name}`);
+    const [, table, column] = target;
+    if (!table || !column || !schema.tables[table]) throw new Error(`Missing FK target: ${fk.name}`);
+    const pk = schema.tables[table].pk;
+    if (pk.length === 1 && pk[0] === column) continue;
+    const key = `${table}:${column}`;
+    if (alternateKeys.has(key)) continue;
+    await db.exec(`ALTER TABLE public.${quote(table)} ADD UNIQUE (${quote(column)});`);
+    alternateKeys.add(key);
+  }
   for (const fk of fks) await db.exec(`ALTER TABLE public.${quote(fk.table)} ADD CONSTRAINT ${quote(fk.name)} ${fk.sql};`);
   const evidence = { project: TEST_PROJECT, manifestSha256: hash(manifestRaw), schemaSha256: hash(schemaRaw), tables: Object.keys(schema.tables).length, rows, publicForeignKeys: fks.length, verified: true, scope: "public-data-only", verifiedAt: new Date().toISOString(), excluded: ["auth", "storage binaries", "Vault", "functions/triggers/RLS"] };
   writeFileSync(join(dir, "restore-evidence.json"), JSON.stringify(evidence, null, 2));

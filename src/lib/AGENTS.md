@@ -16,3 +16,5 @@
 - The print window in export.ts carries its own table stylesheet (PRINT_CSS): full width, collapsed borders, filled header, header-group repeat, break-inside:avoid. A caller may therefore pass plain markup and still print a real table; a caller's own inline styles win. Printed/PDF documents use direction-neutral (Latin, year-first) date strings, because an ar-SA date+time reorders itself inside an RTL paragraph. Why: a bare <table> printed borderless at content width, and printed dates showed the time before the date.
 
 - brandHeaderHtml accepts an explicit document ExportBrand and resolveExportBrand converts its authorized logo to a data URL without mutating active-page branding. Why: child receipts can belong to a different school than the active guardian context.
+
+- Wafeq financial.ts contains pure contracts; wafeq-financial.functions.ts stages only trusted wf_preview_source records and wafeq-financial.server.ts simulates without fetch. Why: synthetic outcomes can never become Wafeq confirmation.

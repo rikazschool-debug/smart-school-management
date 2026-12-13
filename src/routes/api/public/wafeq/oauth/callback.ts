@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash } from "node:crypto";
+import { getCookie, deleteCookie } from "@tanstack/react-start/server";
+import { verifyOAuthState } from "@/lib/wafeq";
 
 function redirect(origin: string, connection: string, error?: string) {
   const q = new URLSearchParams({ tab: "services", svc: "wafeq", connection });
@@ -11,6 +13,9 @@ export const Route = createFileRoute("/api/public/wafeq/oauth/callback")({
     const url = new URL(request.url), origin = url.origin;
     const state = url.searchParams.get("state") ?? "", code = url.searchParams.get("code") ?? "";
     if (!state || !code || state.length > 500 || code.length > 4000) return redirect(origin, "", "invalid_callback");
+    const browserState = getCookie("wf_oauth_state") ?? "";
+    deleteCookie("wf_oauth_state", { path: "/api/public/wafeq/oauth/callback" });
+    if (!verifyOAuthState(browserState, state)) return redirect(origin, "", "invalid_state");
     let connection = "";
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -21,7 +26,7 @@ export const Route = createFileRoute("/api/public/wafeq/oauth/callback")({
       connection = String(pending["connection_id"] ?? "");
       const s = await import("@/lib/wafeq.server");
       const tokens = await s.oauthToken("/oauth/token/", String(pending["oauth_client_id"] ?? ""), String(pending["client_secret"] ?? ""), {
-        grant_type: "authorization_code", code, redirect_uri: `${origin}/api/public/wafeq/oauth/callback`, code_verifier: String(pending["code_verifier"] ?? ""),
+        grant_type: "authorization_code", client_id: String(pending["oauth_client_id"] ?? ""), code, redirect_uri: `${origin}/api/public/wafeq/oauth/callback`, code_verifier: String(pending["code_verifier"] ?? ""),
       });
       if (!tokens["access_token"] || !tokens["refresh_token"]) throw new Error("incomplete_token");
       const stored = await supabaseAdmin.rpc("_wf_oauth_store" as never, { _connection: connection, _revision: pending["revision"], _tokens: tokens } as never);

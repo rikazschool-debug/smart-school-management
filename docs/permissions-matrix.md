@@ -1099,3 +1099,7 @@ The `intelligence` section, its ten capabilities and all direct grants no longer
 
 ### Wafeq phase-two connector — 2026-12-13 (test only)
 Only the organization owner/platform admin manages Wafeq credentials, organization/school mappings and administrative approvals. The new `wafeq` catalog section supports explicit view/sync/reconcile grants; it grants no connection management or financial posting. Delegated accountants see only the Wafeq workspace, not the rest of integrations. Direct authenticated access to all ten wf tables is denied; RPCs recheck identity, organization and scope. D01–D23 remain unapproved, the worker and financial posting are disabled, and no sf/bank/fin authority changed.
+
+
+### Wafeq phase-three previews — 2026-12-13 (test only)
+Owner alone stages trusted financial-source snapshots and runs synthetic simulation. Branch delegates read only authorized-school operations/findings; shared contact/reference sync needs org-scoped authorization and no audit/secrets are exposed to branch delegates. student_finance.approve is an independent explicit branch/org grant checked by _sf_ok and existing sf_transfer_decide; it never grants collect. All internal _wf helpers are service-only. Live tests: 36/36, source revocation and 2,000-row school isolation included; real posting and worker remain disabled. Five intentional guarded authenticated SECURITY DEFINER API flags remain documented, not suppressed.

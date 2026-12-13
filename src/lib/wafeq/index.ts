@@ -9,6 +9,7 @@ export const REFERENCE_PATHS = Object.freeze({
   costCenters: '/cost-centers/', taxRates: '/tax-rates/',
   customers: '/contacts/?is_customer=true', suppliers: '/contacts/?is_supplier=true',
   items: '/items/', financial_settings: '/organization/',
+  invoices: '/invoices/', payments: '/payments/', creditNotes: '/credit-notes/', debitNotes: '/debit-notes/', bills: '/bills/', expenses: '/expenses/', purchaseOrders: '/purchase-orders/', journals: '/manual-journals/',
 });
 export type Reference = keyof typeof REFERENCE_PATHS;
 export class WafeqError extends Error {
@@ -24,7 +25,7 @@ function required(value: string): string {
 const paths = new Set(Object.values(REFERENCE_PATHS).map(p => `/v1${p.split('?')[0]}`));
 /** Validate before attaching credentials. Reject encoded paths and URL-normalization tricks. */
 export function apiUrl(input: string): URL {
-  if (/[\\#%]/.test(input) || /(^|\/)\.{1,2}(\/|$)/.test(input)) fail('unsafe_url');
+  if (/[\\#]/.test(input) || /%/.test(input.split('?')[0] ?? '') || /(^|\/)\.{1,2}(\/|$)/.test(input.split('?')[0] ?? '')) fail('unsafe_url');
   let url: URL;
   try { url = new URL(input, `${API_BASE}/`); } catch { return fail('unsafe_url'); }
   if (url.origin !== 'https://api.wafeq.com' || url.username || url.password || !paths.has(url.pathname)) fail('unsafe_url');
@@ -41,7 +42,7 @@ export function createOAuthAuthorization(clientId: string, redirectUri: string, 
   required(clientId); required(redirectUri);
   let redirect: URL;
   try { redirect = new URL(redirectUri); } catch { return fail('invalid_redirect'); }
-  if (redirect.protocol !== 'https:' || redirect.username || redirect.password || redirect.hash) fail('invalid_redirect');
+  if ((redirect.protocol !== 'https:' && !(redirect.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(redirect.hostname))) || redirect.username || redirect.password || redirect.hash) fail('invalid_redirect');
   const verifier = randomBytes(32).toString('base64url');
   const state = randomBytes(32).toString('base64url');
   const url = new URL('/oauth/authorize/', OAUTH_BASE);
@@ -55,21 +56,21 @@ export function verifyOAuthState(expected: string, received: string): boolean {
   return a.length >= 32 && a.length === b.length && timingSafeEqual(a, b);
 }
 export type OAuthForm = { url: string; init: RequestInit };
-function form(path: '/oauth/token/' | '/oauth/token/revoke/', values: Record<string, string>): OAuthForm {
+function form(path: '/oauth/token/' | '/oauth/token/revoke/', values: Record<string, string>, clientSecret: string): OAuthForm {
   Object.values(values).forEach(required);
   return { url: `${OAUTH_BASE}${path}`, init: { method: 'POST', redirect: 'manual',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(values) } };
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: `Basic ${Buffer.from(`${values['client_id']}:${required(clientSecret)}`).toString('base64')}` }, body: new URLSearchParams(values) } };
 }
-export function tokenForm(clientId: string, code: string, redirectUri: string, verifier: string): OAuthForm {
+export function tokenForm(clientId: string, code: string, redirectUri: string, verifier: string, clientSecret: string): OAuthForm {
   if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier)) fail('invalid_pkce');
   return form('/oauth/token/', { grant_type: 'authorization_code', client_id: clientId, code,
-    redirect_uri: redirectUri, code_verifier: verifier });
+    redirect_uri: redirectUri, code_verifier: verifier }, clientSecret);
 }
-export function refreshForm(clientId: string, refreshToken: string): OAuthForm {
-  return form('/oauth/token/', { grant_type: 'refresh_token', client_id: clientId, refresh_token: refreshToken });
+export function refreshForm(clientId: string, refreshToken: string, clientSecret: string): OAuthForm {
+  return form('/oauth/token/', { grant_type: 'refresh_token', client_id: clientId, refresh_token: refreshToken }, clientSecret);
 }
-export function revokeForm(clientId: string, token: string): OAuthForm {
-  return form('/oauth/token/revoke/', { client_id: clientId, token });
+export function revokeForm(clientId: string, token: string, clientSecret: string, tokenType: 'access_token' | 'refresh_token'): OAuthForm {
+  return form('/oauth/token/revoke/', { client_id: clientId, client_secret: clientSecret, token, token_type_hint: tokenType }, clientSecret);
 }
 export function retryAfter(value: string | null, now = Date.now()): number | undefined {
   if (!value) return undefined;
@@ -153,22 +154,27 @@ export function createReferenceClient(options: ClientOptions) {
       return result;
     }
   }
-  async function sync(resource: Reference, maxPages = 100): Promise<unknown[]> {
+  async function sync(resource: Reference, maxPages = 100, window?: { since: string | null; until: string }, onPage?: (rows: unknown[]) => Promise<void>): Promise<unknown[]> {
     bounded(maxPages, 1, 1000);
     const path = REFERENCE_PATHS[resource];
     if (!path) fail('invalid_resource');
-    let next: string | null = `${API_BASE}${path}`;
+    const initial = apiUrl(`${API_BASE}${path}`);
+    if (window && ['customers','suppliers','items','invoices','payments','creditNotes','debitNotes','bills','expenses','purchaseOrders','journals'].includes(resource)) {
+      if (!Number.isFinite(Date.parse(window.until)) || (window.since && !Number.isFinite(Date.parse(window.since)))) fail('invalid_sync_window');
+      if (window.since) initial.searchParams.set('modified_ts_after', new Date(Date.parse(window.since) - 300_000).toISOString());
+      initial.searchParams.set('modified_ts_before', window.until);
+    }
+    let next: string | null = initial.toString();
     const seen = new Set<string>(); const rows: unknown[] = [];
     for (let page = 0; next !== null; page++) {
       if (page >= maxPages || seen.has(next)) fail('pagination_limit');
       seen.add(next);
       const current = apiUrl(next);
       const data = record(await get(next));
-      if (resource === 'organization') return [data];
-      if (resource === 'organizations') { if (!Array.isArray(data['results'])) fail('invalid_response'); rows.push(...data['results']); next = null; continue; }
-      if (resource === 'financial_settings') return [record(data['financial_settings'])];
+      if (resource === 'organization') {if(onPage){await onPage([data]);return [];}return [data];}
+      if (resource === 'financial_settings') {const item=record(data['financial_settings']);if(onPage){await onPage([item]);return [];}return [item];}
       if (!Array.isArray(data['results'])) fail('invalid_response');
-      rows.push(...data['results']);
+      if(onPage) await onPage(data['results']);else{rows.push(...data['results']);if(rows.length>10_000)fail('response_too_large');}
       const candidate = data['next'];
       if (candidate == null) { next = null; continue; }
       if (typeof candidate !== 'string' || !candidate) fail('invalid_pagination');
@@ -176,7 +182,7 @@ export function createReferenceClient(options: ClientOptions) {
       apiUrl(candidate.startsWith('?') ? `${current.origin}${current.pathname}${candidate}` : candidate);
       const resolved = apiUrl(new URL(candidate, current).toString());
       if (resolved.pathname !== current.pathname) fail('invalid_pagination');
-      for (const key of ['is_customer', 'is_supplier', 'is_payment_enabled']) {
+      for (const key of ['is_customer', 'is_supplier', 'is_payment_enabled','modified_ts_after','modified_ts_before']) {
         if (resolved.searchParams.get(key) !== current.searchParams.get(key)) fail('invalid_pagination');
       }
       next = resolved.toString();
@@ -216,4 +222,13 @@ export function assertAutomaticFinancialSend(operation: {
 }): void {
   required(operation.permanentOperationId);
   if (operation.outcome !== 'not_sent' || operation.firstAttemptAtMs !== undefined) fail('reconciliation_required');
+}
+
+/** Bound raw bytes before signature verification or JSON parsing. */
+export async function readWebhookBody(request: Request, cap = 1_000_000): Promise<string> {
+ if(Number(request.headers.get('content-length'))>cap) throw new WafeqError('body_too_large');
+ if(!request.body) throw new WafeqError('invalid_body');
+ const reader=request.body.getReader();const chunks:Uint8Array[]=[];let total=0;
+ try {for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>cap)throw new WafeqError('body_too_large');chunks.push(value);}}finally{await reader.cancel().catch(()=>undefined);reader.releaseLock();}
+ const bytes=new Uint8Array(total);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
 }

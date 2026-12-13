@@ -1,0 +1,159 @@
+/** Pure Accounting API contracts. No transport, keys, or operational ledger writes. */
+import { createHash } from 'node:crypto';
+export const FINANCIAL_CONTRACTS = {
+ contact: { path: '/contacts/', required: ['name'], reference: 'contacts_create' },
+ item: { path: '/items/', required: ['name'], reference: 'items_create' },
+ invoice: { path: '/invoices/', required: ['contact','currency','invoice_date','invoice_due_date','invoice_number','line_items'], reference: 'invoices_create' },
+ simplified: { path: '/simplified-invoices/', required: ['currency','invoice_date','line_items','paid_through_account'], reference: 'simplified_invoices_create' },
+ payment: { path: '/payments/', required: ['amount','currency','date','paid_through_account'], reference: 'payments_create' },
+ credit: { path: '/credit-notes/', required: ['contact','currency','credit_note_date','credit_note_number','line_items'], reference: 'credit_notes_create' },
+ creditApply: { path: '/invoice-credit-notes/', required: ['credit_note','invoice','amount'], reference: 'invoice_credit_notes_create' },
+ debit: { path: '/debit-notes/', required: ['contact','currency','debit_note_date','debit_note_number','line_items'], reference: 'debit_notes_create' },
+ debitApply: { path: '/bill-debit-notes/', required: ['debit_note','bill','amount'], reference: 'bill_debit_notes_create' },
+ bill: { path: '/bills/', required: ['currency','bill_date','bill_due_date','bill_number','line_items'], reference: 'bills_create' },
+ expense: { path: '/expenses/', required: ['account','paid_through_account','amount','currency','date','description'], reference: 'expenses_create' },
+ purchaseOrder: { path: '/purchase-orders/', required: ['currency','line_items'], reference: 'purchase_orders_create' },
+ journal: { path: '/manual-journals/', required: ['date','line_items'], reference: 'manual_journals_create' },
+} as const;
+export type DocumentKind = keyof typeof FINANCIAL_CONTRACTS;
+export type JsonRow = Record<string, unknown>;
+export function money(value: unknown): bigint {
+ const s = typeof value === 'number' || typeof value === 'string' ? String(value) : '';
+ if (!/^-?\d+(\.\d{1,2})?$/.test(s)) throw new Error('invalid_money');
+ const negative = s.startsWith('-'); const [whole = '', fraction = ''] = s.replace(/^-/, '').split('.');
+ return (BigInt(whole) * 100n + BigInt(fraction.padEnd(2,'0'))) * (negative ? -1n : 1n);
+}
+function canonical(value: unknown): string {
+ if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+ if (value !== null && typeof value === 'object') return `{${Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>`${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`;
+ return JSON.stringify(value) ?? 'null';
+}
+export function requestHash(value: unknown): string { return createHash('sha256').update(canonical(value)).digest('hex'); }
+export function permanentIdentity(connection: string, type: string, id: string, operation: string): string {
+ if (![connection,type,id,operation].every(x=>x && !/[\r\n]/.test(x))) throw new Error('invalid_identity');
+ // Request keys, event IDs and provider retention windows deliberately excluded.
+ return requestHash([connection,type,id,operation]);
+}
+const row = (x: unknown): JsonRow => x && typeof x === 'object' && !Array.isArray(x) ? x as JsonRow : {};
+const list = (x: unknown): JsonRow[] => Array.isArray(x) ? x.map(row) : [];
+const present = (x: unknown) => x !== null && x !== undefined && x !== '';
+/** Explicit outbound allowlists remove keys, school person identifiers and unrelated PII. */
+const allowed = new Set(['name','is_customer','is_supplier','external_id','currency','contact','invoice_date','invoice_due_date','invoice_number','line_items','paid_through_account','amount','date','reference','branch','cost_center','tax_amount_type','invoice_payments','bill_payments','credit_note_payments','debit_note_payments','credit_notes','debit_notes','credit_note_date','credit_note_number','debit_note_date','debit_note_number','credit_note','debit_note','invoice','bill','bill_date','bill_due_date','bill_number','account','description','tax_rate','purchase_order_date','purchase_order_number','status']);
+const lineAllowed = new Set(['description','quantity','unit_amount','item','account','tax_rate','cost_center','amount','amount_to_bcy','currency']);
+export function validateContract(kind: DocumentKind, input: JsonRow): JsonRow {
+ const out = Object.fromEntries(Object.entries(input).filter(([k])=>allowed.has(k)));
+ const contract = FINANCIAL_CONTRACTS[kind];
+ for (const key of contract.required) if (!present(out[key])) throw new Error(`required:${key}`);
+ if (out['amount'] !== undefined && money(out['amount'])<=0n) throw new Error('positive_amount_required');
+ if (out['line_items'] !== undefined) {
+  const lines = list(out['line_items']); if (!lines.length) throw new Error('lines_required');
+  out['line_items'] = lines.map(l=> {
+   const safe = Object.fromEntries(Object.entries(l).filter(([k])=>lineAllowed.has(k)));
+   for (const key of kind === 'journal' ? ['account','amount','amount_to_bcy','currency','description'] : ['description','quantity','unit_amount']) if (!present(safe[key])) throw new Error(`line_required:${key}`);
+   if (kind !== 'journal' && (Number(safe['quantity'])<=0 || !Number.isFinite(Number(safe['quantity'])) || money(safe['unit_amount'])<0n)) throw new Error('invalid_line');
+   return safe;
+  });
+  if(kind==='journal' && (out['line_items'] as JsonRow[]).reduce((a,l)=>a+money(l['amount_to_bcy']),0n)!==0n) throw new Error('unbalanced_journal');
+ }
+ for(const key of ['invoice_payments','bill_payments','credit_note_payments','debit_note_payments']) if(out[key]!==undefined) {
+  const idKey = key.replace('_payments','');
+  out[key] = list(out[key]).map(a=> { if(!present(a[idKey]) || money(a['amount'])<=0n || money(a['amount_to_pcy'])<=0n) throw new Error('invalid_allocation'); return {[idKey]:a[idKey],amount:a['amount'],amount_to_pcy:a['amount_to_pcy']}; });
+ }
+ // This phase never prepares POSTED or tax-authority calls implicitly.
+ if(out['status']!==undefined && out['status']!=='DRAFT') throw new Error('posting_disabled');
+ return out;
+}
+export function collectionEligibility(source: JsonRow): string[] {
+ const blockers: string[]=[];
+ if(source['status']==='reversed') blockers.push('collection_reversed');
+ if(source['accounting_confirmed']===true || present(source['wafeq_id'])) blockers.push('already_accounted');
+ if(['bank_transfer','transfer','bank'].includes(String(source['method'])) && source['transfer_approved']!==true) blockers.push('accountant_approval_required');
+ if(source['bank_linked']===true && source['bank_approved']!==true) blockers.push('bank_matching_approval_required');
+ return blockers;
+}
+export interface FinancialPreview { operation: string; kind: DocumentKind | null; payload: JsonRow; blockers: string[]; source: JsonRow; mappingSnapshot: JsonRow; simulationOnly: true; realPostingEnabled: false }
+export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): FinancialPreview {
+ const maps=list(snapshot['mappings']); const school=String(source['school_id']??''); const blockers:string[]=[];
+ const find=(category:string,key:string):JsonRow=> {
+  const eligible=maps.filter(m=>m['category']===category && (m['key']===key || m['key']===`${category}.${key}`) && (m['school_id']==null || String(m['school_id'])===school));
+  const scoped=eligible.filter(m=>String(m['school_id'])===school); const pool=scoped.length?scoped:eligible;
+  if(pool.length!==1 || pool[0]?.['approved']!==true){blockers.push(`mapping:${category}.${key}`); return {};}
+  return row(pool[0]['value']);
+ };
+ const policy=(key:string)=>find('policy',key);
+ const link=row(snapshot['school_link']); if(link['approved']!==true) blockers.push('school_link_approval');
+ const currency=String(policy('D04')['currency']??''); if(!/^[A-Z]{3}$/.test(currency)) blockers.push('currency_required');
+ if(policy('D18')['period_open']!==true) blockers.push('financial_period_unapproved_or_closed');
+ const sourceType=String(source['source_type']); const common:JsonRow={currency,external_id:`rikaz:${sourceType}:${source['id']}`, ...(link['branch_id']?{branch:link['branch_id']}: {})};
+ let payload:JsonRow={}; let kind:DocumentKind|null=null; let operation='opening.review';
+ if(sourceType==='sf_obligations') {
+  operation='invoice.create'; const p=policy('D03'); kind=p['invoice_type']==='standard'?'invoice':p['invoice_type']==='simplified'?'simplified':null;
+  if(!kind) blockers.push('invoice_type_required');
+  if(source['accounting_confirmed']===true || present(source['wafeq_id'])) blockers.push('already_accounted');
+  if(source['status']==='cancelled' || source['status']==='inactive' || source['status']==='void') blockers.push('obligation_inactive');
+  const customerPolicy=policy('D02'); const customerKey=customerPolicy['customer_type'];
+  if(!['student','guardian','sponsor'].includes(String(customerKey))) blockers.push('customer_identity_policy');
+  const customer=find('revenue',`customer.${source['student_id']}`); if(!customer['contact_id']) blockers.push('customer_mapping_required');
+  const service=find('revenue',`revenue.${source['kind']}`); const tax=policy('D05');
+  if(!['INCLUSIVE','EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');
+  const numbering=policy('D17');const documentNumber=(prefix:unknown)=>prefix?`${String(prefix)}-${String(source['id'])}`:undefined; if(!numbering['invoice_number']&&!numbering['invoice_prefix']) blockers.push('numbering_policy_required');
+  if(money(source['amount'])===0n && policy('D07')['zero_invoice']!==true) blockers.push('zero_or_exempt_policy_required');
+  payload={...common,contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:source['amount'],account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}]};
+  if(kind==='simplified'){const payment=find('payment',String(p['payment_method']??'')); payload['paid_through_account']=payment['account_id'];}
+  policy('D06'); policy('D08'); policy('D21');
+ } else if(sourceType==='sf_collections') {
+  kind='payment'; operation='payment.create'; blockers.push(...collectionEligibility(source)); const payment=find('payment',String(source['method']));
+  const allocations=list(source['allocations']); if(allocations.some(a=>!a['wafeq_id'])) blockers.push('invoice_dependency_unresolved');
+  if(allocations.some(a=>String(a['school_id'])!==school)) blockers.push('cross_school_allocation');
+  const allocated=allocations.reduce((sum,a)=>sum+money(a['amount']),0n); if(allocated>money(source['amount'])) blockers.push('allocation_exceeds_collection');
+  if(allocated<money(source['amount'])) { policy('D10'); blockers.push('advance_or_unallocated_policy_path'); }
+  payload={...common,amount:source['amount'],date:source['date'],paid_through_account:payment['account_id'],invoice_payments:allocations.filter(a=>a['wafeq_id']).map(a=>({invoice:a['wafeq_id'],amount:a['amount'],amount_to_pcy:a['amount']}))};
+ } else if(sourceType==='pc_expenses') {
+  const p=policy('D13'); kind=p['document_type']==='bill'?'bill':p['document_type']==='expense'?'expense':null; operation=kind==='bill'?'bill.create':'expense.create';
+  if(!kind) blockers.push('procurement_document_policy_required'); if(source['status']!=='approved') blockers.push('expense_not_approved'); if(source['own_funds']===true) {policy('D23'); blockers.push('employee_reimbursement_policy_path');}
+  const expense=find('expense','default');
+  if(kind==='bill') payload={...common,bill_date:source['date'],bill_due_date:source['date'],bill_number:policy('D17')['bill_prefix']?`${String(policy('D17')['bill_prefix'])}-${String(source['id'])}`:policy('D17')['bill_number'],line_items:list(source['lines']).map(l=>({description:l['description'],quantity:1,unit_amount:l['net'],account:expense['account_id']}))};
+  else payload={...common,date:source['date'],amount:source['amount'],account:expense['account_id'],paid_through_account:find('payment','expense')['account_id'],description:'مصروف معتمد'};
+  policy('D05');
+ } else if(sourceType==='students' || sourceType==='guardians') {
+  kind='contact';operation='contact.create';const buyer=policy('D02')['customer_type'];
+  if((sourceType==='students' && buyer!=='student')||(sourceType==='guardians' && buyer!=='guardian'))blockers.push('customer_identity_policy');
+  if(source['status']==='withdrawn')blockers.push('inactive_person');
+  payload={...common,name:source['name'],is_customer:true};
+ } else if(sourceType==='pc_requests') {
+  kind='purchaseOrder';operation='purchaseOrder.create';policy('D13');policy('D16');
+  if(source['kind']!=='purchase'||source['status']!=='approved')blockers.push('purchase_order_requires_approved_purchase');
+  const account=find('expense',String(source['category_id']??'default'));payload={...common,purchase_order_date:source['date'],purchase_order_number:policy('D17')['purchase_order_prefix']?`${String(policy('D17')['purchase_order_prefix'])}-${String(source['id'])}`:policy('D17')['purchase_order_number'],line_items:[{description:'طلب شراء معتمد',quantity:1,unit_amount:source['amount'],account:account['account_id']}]};
+ } else if(sourceType==='pc_disb' || sourceType==='pc_custodies') {
+  kind='journal';operation='journal.create';const journal=policy(sourceType==='pc_disb'?'D14':'D15');policy('D16');policy('D21');
+  if(sourceType==='pc_disb' && (source['commissioned']!==true || source['paid']!==true))blockers.push('disbursement_not_commissioned_and_paid');
+  if(sourceType==='pc_custodies' && source['closed']!==true)blockers.push('custody_settlement_not_closed');
+  if(!journal['debit_account']||!journal['credit_account'])blockers.push('explicit_journal_accounts_required');
+  const amount=money(source['amount']);if(amount<=0n)blockers.push('positive_amount_required');const str=(value:bigint)=>{const abs=value<0n?-value:value;return `${value<0n?'-':''}${abs/100n}.${String(abs%100n).padStart(2,'0')}`;};
+  payload={date:source['date'],external_id:common['external_id'],line_items:[{account:journal['debit_account'],amount:str(amount),amount_to_bcy:str(amount),currency,description:'قيد اصطناعي وفق سياسة معتمدة'},{account:journal['credit_account'],amount:str(-amount),amount_to_bcy:str(-amount),currency,description:'قيد اصطناعي وفق سياسة معتمدة'}]};
+ } else if(sourceType==='pc_refunds') {
+  kind='debit';operation='debit.create';policy('D11');policy('D16');const original=find('expense',`refund.${source['expense_id']}`);
+  if(source['status']!=='approved')blockers.push('supplier_refund_not_approved');if(!original['contact_id']||!original['bill_id'])blockers.push('original_supplier_bill_mapping_required');
+  payload={...common,contact:original['contact_id'],debit_note_date:source['date'],debit_note_number:policy('D17')['debit_note_prefix']?`${String(policy('D17')['debit_note_prefix'])}-${String(source['id'])}`:policy('D17')['debit_note_number'],line_items:[{description:'استرداد مورد معتمد',quantity:1,unit_amount:source['amount'],account:original['account_id']}]};
+ } else if(sourceType==='sf_credit_moves'){operation=source['kind']==='apply'?'credit.apply':'credit.create'; policy('D10'); policy('D11'); blockers.push('original_corrective_document_mapping_required');}
+ else if(sourceType==='sf_carries'){policy('D09'); blockers.push('carry_is_existing_debt_not_new_revenue');}
+ else blockers.push('unsupported_source');
+ if(kind) try{payload=validateContract(kind,payload);}catch(error){blockers.push(error instanceof Error?error.message:'invalid_contract');}
+ return {operation,kind,payload,blockers:[...new Set(blockers)],source,mappingSnapshot:snapshot,simulationOnly:true,realPostingEnabled:false};
+}
+export interface ComparedDocument { id: string; externalId: string; organization: string; amount: string; currency: string; status: string; allocations?: unknown }
+export function reconcileDocuments(local: ComparedDocument[], remote: ComparedDocument[]): {kind:string;source:string;remote:string|null}[] {
+ const findings:{kind:string;source:string;remote:string|null}[]=[]; const seen=new Set<string>();
+ for(const l of local){const matches=remote.filter(r=>r.externalId===l.externalId); matches.forEach(r=>seen.add(r.id));
+ const r=matches[0]; const kind=matches.length>1?'duplicate':!r?'rikaz_only':r.organization!==l.organization?'organization_mismatch':money(r.amount)!==money(l.amount)||r.currency!==l.currency?'amount_mismatch':r.status!==l.status?'status_mismatch':requestHash(r.allocations??null)!==requestHash(l.allocations??null)?'allocation_mismatch':'matched';findings.push({kind,source:l.id,remote:r?.id??null});}
+ for(const r of remote)if(!seen.has(r.id))findings.push({kind:'wafeq_only',source:'',remote:r.id}); return findings;
+}
+export function recoverUnknown(expected: ComparedDocument, remote: ComparedDocument[]) {
+ const candidates=remote.filter(r=>r.externalId===expected.externalId);
+ const exact=candidates.filter(r=>r.organization===expected.organization&&r.currency===expected.currency&&money(r.amount)===money(expected.amount)&&requestHash(r.allocations??null)===requestHash(expected.allocations??null));
+ return candidates.length===1&&exact.length===1?{state:'linked' as const,id:exact[0]!.id}:{state:'needs_review' as const,id:null};
+}
+export function retryDecision(status:number,attempt:number,retryAfterSeconds=0) {
+ if(status===429 || status>=500) return {state:attempt>=5?'dead_letter':'retry',delaySeconds:Math.max(retryAfterSeconds,Math.min(3600,2**attempt))};
+ return {state:status===409?'needs_review':'dead_letter',delaySeconds:0};
+}

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { verifyWebhook } from "@/lib/wafeq";
+import { verifyWebhook, readWebhookBody, WafeqError } from "@/lib/wafeq";
 
 const eventSchema = z.object({
   id: z.string().min(1).max(200), event_type: z.string().min(1).max(200),
@@ -11,8 +11,8 @@ export const Route = createFileRoute("/api/public/wafeq/webhook")({
   server: { handlers: { POST: async ({ request }) => {
     const connection = new URL(request.url).searchParams.get("connection") ?? "";
     if (!/^[0-9a-f-]{36}$/i.test(connection)) return new Response(null, { status: 404 });
-    const raw = await request.text();
-    if (raw.length > 1_000_000) return new Response(null, { status: 413 });
+    let raw: string;
+    try { raw = await readWebhookBody(request); } catch (error) { return new Response(null, { status: error instanceof WafeqError && error.code === "body_too_large" ? 413 : 400 }); }
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const secretResult = await supabaseAdmin.rpc("_wf_secret" as never, { _connection: connection } as never);

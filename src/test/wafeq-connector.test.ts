@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHash, createHmac } from 'node:crypto';
 import { API_BASE, OAUTH_BASE, DEFAULT_TIMEOUT_MS, REFERENCE_PATHS, apiUrl, authHeaders,
   createOAuthAuthorization, verifyOAuthState, tokenForm, refreshForm, revokeForm,
-  retryAfter, createReferenceClient, verifyWebhook, assertAutomaticFinancialSend } from '../lib/wafeq';
+  retryAfter, createReferenceClient, verifyWebhook, assertAutomaticFinancialSend, readWebhookBody } from '../lib/wafeq';
 const json = (value: unknown) => new Response(JSON.stringify(value));
 const auth = { kind: 'apiKey' as const, value: 'secret-key' };
 function client(fetch: ReturnType<typeof vi.fn>, extra = {}) {
@@ -12,12 +12,12 @@ afterEach(() => vi.useRealTimers());
 describe('allowlisting and authentication', () => {
   it('exports official contracts', () => {
     expect(API_BASE).toBe('https://api.wafeq.com/v1'); expect(OAUTH_BASE).toBe('https://app.wafeq.com');
-    expect(DEFAULT_TIMEOUT_MS).toBe(15000); expect(Object.keys(REFERENCE_PATHS)).toHaveLength(12);
+    expect(DEFAULT_TIMEOUT_MS).toBe(15000); expect(Object.keys(REFERENCE_PATHS)).toHaveLength(20);
   });
   it.each(['https://api.wafeq.com.evil/v1/accounts/', 'http://api.wafeq.com/v1/accounts/',
     'https://x@api.wafeq.com/v1/accounts/', 'https://api.wafeq.com:444/v1/accounts/',
     'https://app.wafeq.com/v1/accounts/', 'https://api.wafeq.com/v10/accounts/',
-    `${API_BASE}/invoices/`, `${API_BASE}/accounts/../items/`, `${API_BASE}/%61ccounts/`,
+    `${API_BASE}/refunds/`, `${API_BASE}/accounts/../items/`, `${API_BASE}/%61ccounts/`,
     `${API_BASE}/accounts/#x`, '//evil.test/v1/accounts/', `${API_BASE}/accounts/1/`])('rejects %s', url => {
     expect(() => apiUrl(url)).toThrow('unsafe_url');
   });
@@ -39,11 +39,11 @@ describe('OAuth without network calls', () => {
     expect(verifyOAuthState(a.state, b.state)).toBe(false); expect(verifyOAuthState('', '')).toBe(false);
   });
   it('builds exact form endpoints with encoded values and redirect refusal', () => {
-    const forms = [tokenForm('id', 'a&b', 'https://rikaz.test/cb', 'x'.repeat(43)), refreshForm('id', 'refresh'), revokeForm('id', 'token')];
+    const forms = [tokenForm('id', 'a&b', 'https://rikaz.test/cb', 'x'.repeat(43), 'secret'), refreshForm('id', 'refresh', 'secret'), revokeForm('id', 'token', 'secret', 'refresh_token')];
     expect(forms.map(f => f.url)).toEqual([`${OAUTH_BASE}/oauth/token/`, `${OAUTH_BASE}/oauth/token/`, `${OAUTH_BASE}/oauth/token/revoke/`]);
     for (const f of forms) { expect(f.init.method).toBe('POST'); expect(f.init.redirect).toBe('manual'); }
     expect(String(forms[0]?.init.body)).toContain('code=a%26b');
-    expect(() => tokenForm('id', 'code', 'uri', 'short')).toThrow('invalid_pkce');
+    expect(() => tokenForm('id', 'code', 'uri', 'short', 'secret')).toThrow('invalid_pkce');
     expect(() => createOAuthAuthorization('id', 'http://evil.test', [])).toThrow('invalid_redirect');
   });
 });
@@ -137,4 +137,31 @@ describe('webhooks and permanent operation safety', () => {
     expect(() => assertAutomaticFinancialSend({ permanentOperationId: 'op', outcome: 'not_sent' })).not.toThrow();
     expect(() => assertAutomaticFinancialSend({ permanentOperationId: 'op', outcome: 'not_sent', firstAttemptAtMs: 0 })).toThrow();
   });
+});
+
+describe('incremental reads and raw byte boundaries',()=>{
+ it('follows every organization discovery page',async()=>{
+  const f=vi.fn().mockResolvedValueOnce(json({results:[{id:'o1'}],next:'?page=2'})).mockResolvedValueOnce(json({results:[{id:'o2'}],next:null}));
+  const client=createReferenceClient({fetch:f,auth:{kind:'apiKey',value:'synthetic'}});
+  expect(await client.sync('organizations')).toEqual([{id:'o1'},{id:'o2'}]);expect(f).toHaveBeenCalledTimes(2);
+ });
+ it('uses documented before/after filters with overlap',async()=>{
+  const f=vi.fn().mockResolvedValue(json({results:[],next:null}));
+  await createReferenceClient({fetch:f,auth:{kind:'apiKey',value:'synthetic'}}).sync('invoices',100,{since:'2026-12-13T10:00:00Z',until:'2026-12-13T11:00:00Z'});
+  const url=new URL(f.mock.calls[0]![0] as string);expect(url.searchParams.get('modified_ts_after')).toBe('2026-12-13T09:55:00.000Z');expect(url.searchParams.get('modified_ts_before')).toBe('2026-12-13T11:00:00Z');
+ });
+ it('standalone OAuth forms include Basic and required revocation fields',()=>{
+  const r=revokeForm('id','token','secret','refresh_token');const body=r.init.body as URLSearchParams;
+  expect(new Headers(r.init.headers).get('Authorization')).toBe(`Basic ${Buffer.from('id:secret').toString('base64')}`);expect(body.get('client_secret')).toBe('secret');expect(body.get('token_type_hint')).toBe('refresh_token');
+ });
+});
+
+it('bounds actual UTF-8 webhook bytes even without Content-Length',async()=>{
+ await expect(readWebhookBody(new Request('https://rikaz.test/webhook',{method:'POST',body:'أ'.repeat(11)}),20)).rejects.toMatchObject({code:'body_too_large'});
+ expect(await readWebhookBody(new Request('https://rikaz.test/webhook',{method:'POST',body:'{"x":1}'}),20)).toBe('{"x":1}');
+});
+
+it('streams reference pages without retaining the complete result',async()=>{
+ const f=vi.fn().mockResolvedValueOnce(json({results:[{id:'1'}],next:'?page=2'})).mockResolvedValueOnce(json({results:[{id:'2'}],next:null}));const pages:unknown[][]=[];
+ const out=await createReferenceClient({fetch:f,auth:{kind:'apiKey',value:'synthetic'}}).sync('accounts',100,undefined,async rows=>{pages.push(rows);});expect(out).toEqual([]);expect(pages).toEqual([[{id:'1'}],[{id:'2'}]]);
 });

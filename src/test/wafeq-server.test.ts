@@ -49,10 +49,10 @@ describe("OAuth lifecycle", () => {
   it("stores only a state hash and generates PKCE", async () => {
     rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, auth_method: "oauth", oauth_client_id: "client" } : null)));
     const url = await beginOAuth(actor, connection, "https://rikaz.test");
-    expect(new URL(url).searchParams.get("code_challenge_method")).toBe("S256");
+    expect(new URL(url.url).searchParams.get("code_challenge_method")).toBe("S256");
     const args = rpc.mock.calls.find(([fn]) => fn === "_wf_oauth_begin")?.[1] as Record<string, unknown>;
     expect(String(args["_state_hash"])).toMatch(/^[a-f0-9]{64}$/);
-    expect(JSON.stringify(args)).not.toContain(new URL(url).searchParams.get("state") ?? "missing");
+    expect(JSON.stringify(args)).not.toContain(new URL(url.url).searchParams.get("state") ?? "missing");
   });
   it("clears local credentials even when provider revocation is unavailable", async () => {
     rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, auth_method: "oauth", access_token: "access", refresh_token: "refresh", oauth_client_id: "id", client_secret: "secret" } : null)));
@@ -60,4 +60,14 @@ describe("OAuth lifecycle", () => {
     expect(result).toEqual({ ok: true, providerRevoked: false });
     expect(rpc).toHaveBeenCalledWith("_wf_clear_credentials", { _actor: actor, _connection: connection });
   });
+});
+
+describe('incremental checkpoint durability',()=>{
+ it('persists pages without advancing a failed multi-page window',async()=>{
+  const connected={...secret,status:'connected',wafeq_organization_id:'org1'};
+  rpc.mockImplementation(fn=>Promise.resolve(okRpc(fn==='_wf_secret'?connected:fn==='_wf_sync_window'?{invoices:'2026-12-12T00:00:00Z'}:fn==='_wf_reference_sync'?1:null)));
+  const f=vi.fn().mockResolvedValueOnce(json({results:[{id:'invoice1'}],next:'https://evil.test/v1/invoices/'}));
+  const r=await syncReferences(actor,connection,['invoices'],f);expect(r.ok).toBe(false);
+  const calls=rpc.mock.calls.filter(([fn])=>fn==='_wf_reference_sync');expect(calls).toHaveLength(1);expect(calls[0]![1]._checkpoint).toBe('2026-12-12T00:00:00Z');
+ });
 });
