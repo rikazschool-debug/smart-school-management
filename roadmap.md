@@ -1,3 +1,8 @@
+## Dec 13 — Rikaz Intelligence Engine phase 1 (analysis only)
+- [x] Inventory the platform's routes, data sources, functions, existing algorithms, reports, automation and Sanad with file-level evidence.
+- [x] Map algorithm opportunities, gaps, data-quality requirements, permissions, performance and decision-simulation limits across all 14 domains.
+- [x] Deliver the Arabic phase-one study with the proposed central architecture, twelve-stage plan, acceptance criteria, risks, costs and dependencies; make no code, migration or data changes and stop before phase two.
+
 ## Dec 10 — phase nine SNB authorized start
 - [x] Continuation: bounded XML/escaped ACK, exact SWIFT MT940/MT942, mandatory schema/identity contracts, shared ingress/worker injection and loopback-only mutual TLS lab; no live SNB protocol or database gate opened.
 - [x] Continuation final: regression1291/0/8, package173 build/types exit0, bundled lab3/3; issued35-row scoped matrix and final report/runbook/package. No SQL or new original financial fingerprint measurement; prior8.9 evidence retained.
