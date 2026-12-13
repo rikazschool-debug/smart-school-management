@@ -41,7 +41,7 @@ function convertPayload(plan: JourneyPlan, payload: JsonRow, operationIds: Recor
   return { payload: converted, bindings };
 }
 /** Persist a complete trusted graph, including its future official-ID bindings, before any worker claim. */
-export async function stagePlannedWafeqJourney(actor: string, org: string, connection: string, request: JourneyRequest, rootProjection: JsonRow, event?: string) {
+export async function preparePlannedWafeqJourney(actor: string, org: string, connection: string, request: JourneyRequest, rootProjection: JsonRow, event?: string) {
   if (request.scope.organization !== org || request.scope.connection !== connection) throw new Error('journey_scope_changed');
   await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection, _action: 'manage' });
   const plan = planWafeqJourney(request);
@@ -86,8 +86,12 @@ export async function stagePlannedWafeqJourney(actor: string, org: string, conne
       request: { ...converted.payload, _simulation_blockers: plan.blockers, _document_kind: node.kind, ...(originalDocumentId ? { _original_document_id: originalDocumentId } : {}) },
       mapping: projection['mapping_snapshot'], dependencies: node.dependsOn, bindings: converted.bindings });
   }
-  const operationIds = await rpc<Record<string, string>>('_wf_stage_journey', { _actor: actor, _org: org, _connection: connection, _nodes: stagedNodes, _event: event ?? null });
-  return { operationIds, order: sequence, rootId: sequence.length ? operationIds[sequence.at(-1)!] : null, blockers: plan.blockers, counterparts: plan.counterparts, simulationOnly: true as const, realPostingEnabled: false as const };
+  return { nodes: stagedNodes, order: sequence, blockers: plan.blockers, counterparts: plan.counterparts };
+}
+export async function stagePlannedWafeqJourney(actor: string, org: string, connection: string, request: JourneyRequest, rootProjection: JsonRow, event?: string) {
+  const prepared = await preparePlannedWafeqJourney(actor, org, connection, request, rootProjection, event);
+  const operationIds = await rpc<Record<string, string>>('_wf_stage_journey', { _actor: actor, _org: org, _connection: connection, _nodes: prepared.nodes, _event: event ?? null });
+  return { operationIds, order: prepared.order, rootId: prepared.order.length ? operationIds[prepared.order.at(-1)!] : null, blockers: prepared.blockers, counterparts: prepared.counterparts, simulationOnly: true as const, realPostingEnabled: false as const };
 }
 /** Resolve only persisted synthetic results after the database has checked dependency success. */
 export async function resolveSimulationDependencies(raw: JsonRow): Promise<JsonRow> {

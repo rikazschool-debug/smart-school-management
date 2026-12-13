@@ -1,0 +1,11 @@
+# Wafeq engineering invariants
+
+- Procurement orchestration lives in `../wafeq-procurement.server.ts`; `_wf_source` is authoritative for approved purchases, collected refunds, signed movements and actual custody-funded payment evidence. Why: no invented approval, reimbursement or cash event.
+- Supplier contact reuse uses the registry supplier UUID plus connection and school under the connection lock; never match similar names. Changed metadata or ambiguous prior contacts require review. Why: avoid duplicate or wrongly merged supplier identities.
+- Bill payments require the recorded expense movement and explicit payment-account mapping; refund payments require collected refund or signed corrective movement. Own-funds bills stay unpaid. Why: a liability is not a company reimbursement.
+- Corrections retain recorded taxable/exempt lines and the approved inclusive/exclusive policy. Why: debit notes must not discard known VAT.
+- Reciprocal journeys live in `../wafeq-pairs.server.ts`; both connections require independent matching approvals, live school/account scope and symmetric amount/currency before atomic `_wf_stage_pair`. Why: one organization cannot approve the other side.
+- Synthetic execution uses `../wafeq-durable-alternate.server.ts` and service-only `wf_alt_*` records, not a process-local store. Why: a killed worker must recover the same provider documents by read, never another write.
+- Simulation uses `_wf_sim_runnable`, expired-lease recovery and unique full-document reconciliation. New source properties do not authorize external posting. Why: preserve permanent identity and hard-false financial authority.
+- The operations screen selects `pc_moves` for funding/return facts; the server constructs graphs. Why: no client-side reconstruction of payments.
+- `scripts/wafeq-four-*` uses registered test-source lifecycles and a SQL-durable alternate provider; finally clears credentials and retires only its fixture. Source preparation is bounded separately from 10/20 authenticated accounting users; exact counts and failed attempts are retained. Restart traces only HTTP methods. Why: row caps, fixture-write stress and provider idempotency alone are not worker acceptance.

@@ -32049,6 +32049,108 @@ export type Database = {
         }
         Relationships: []
       }
+      wf_alt_documents: {
+        Row: {
+          connection_id: string
+          created_at: string
+          document: NonNullable<Json>
+          document_id: string
+          organization: string
+          resource: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          document: NonNullable<Json>
+          document_id: string
+          organization: string
+          resource: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          document?: NonNullable<Json>
+          document_id?: string
+          organization?: string
+          resource?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_alt_documents_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_alt_faults: {
+        Row: {
+          connection_id: string
+          created_at: string
+          fault: string
+          organization: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          fault: string
+          organization: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          fault?: string
+          organization?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_alt_faults_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_alt_replays: {
+        Row: {
+          connection_id: string
+          created_at: string
+          fingerprint: string
+          organization: string
+          response: NonNullable<Json>
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          fingerprint: string
+          organization: string
+          response: NonNullable<Json>
+          token: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          fingerprint?: string
+          organization?: string
+          response?: NonNullable<Json>
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_alt_replays_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_audit: {
         Row: {
           action: string
@@ -32327,6 +32429,64 @@ export type Database = {
           },
         ]
       }
+      wf_journey_pairs: {
+        Row: {
+          created_at: string
+          id: string
+          left_actor: string
+          left_connection: string
+          left_hash: string
+          left_ids: NonNullable<Json>
+          pair_key: string
+          right_actor: string
+          right_connection: string
+          right_hash: string
+          right_ids: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          left_actor: string
+          left_connection: string
+          left_hash: string
+          left_ids: NonNullable<Json>
+          pair_key: string
+          right_actor: string
+          right_connection: string
+          right_hash: string
+          right_ids: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          left_actor?: string
+          left_connection?: string
+          left_hash?: string
+          left_ids?: NonNullable<Json>
+          pair_key?: string
+          right_actor?: string
+          right_connection?: string
+          right_hash?: string
+          right_ids?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_journey_pairs_left_connection_fkey"
+            columns: ["left_connection"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_journey_pairs_right_connection_fkey"
+            columns: ["right_connection"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_mappings: {
         Row: {
           approved: boolean
@@ -32554,6 +32714,52 @@ export type Database = {
             columns: ["school_id"]
             isOneToOne: false
             referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_pair_approvals: {
+        Row: {
+          actor: string
+          connection_id: string
+          created_at: string
+          local_hash: string
+          other_connection: string
+          other_hash: string
+          pair_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          connection_id: string
+          created_at?: string
+          local_hash: string
+          other_connection: string
+          other_hash: string
+          pair_key: string
+        }
+        Update: {
+          actor?: string
+          connection_id?: string
+          created_at?: string
+          local_hash?: string
+          other_connection?: string
+          other_hash?: string
+          pair_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_pair_approvals_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_pair_approvals_other_connection_fkey"
+            columns: ["other_connection"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
             referencedColumns: ["id"]
           },
         ]
@@ -38083,6 +38289,22 @@ export type Database = {
         Args: { _action: string; _actor: string; _org: string }
         Returns: boolean
       }
+      _wf_alt_request: {
+        Args: {
+          _actor: string
+          _connection: string
+          _id: string
+          _limit?: number
+          _method: string
+          _offset?: number
+          _org: string
+          _organization: string
+          _payload: Json
+          _resource: string
+          _token: string
+        }
+        Returns: Json
+      }
       _wf_audit: {
         Args: {
           _action: string
@@ -38271,6 +38493,18 @@ export type Database = {
         Returns: undefined
       }
       _wf_owner: { Args: { _actor: string; _org: string }; Returns: boolean }
+      _wf_pair_approve: {
+        Args: {
+          _actor: string
+          _connection: string
+          _key: string
+          _local_nodes: Json
+          _org: string
+          _other_connection: string
+          _other_nodes: Json
+        }
+        Returns: undefined
+      }
       _wf_perm_catalog_before03: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -38421,6 +38655,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_sim_recover_expired: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: number
+      }
       _wf_sim_resolve: {
         Args: {
           _actor: string
@@ -38431,6 +38669,15 @@ export type Database = {
           _org: string
         }
         Returns: boolean
+      }
+      _wf_sim_runnable: {
+        Args: {
+          _actor: string
+          _connection: string
+          _limit?: number
+          _org: string
+        }
+        Returns: Json
       }
       _wf_snapshot: { Args: { _connection: string; src: Json }; Returns: Json }
       _wf_source: {
@@ -38454,6 +38701,20 @@ export type Database = {
           _event?: string
           _nodes: Json
           _org: string
+        }
+        Returns: Json
+      }
+      _wf_stage_pair: {
+        Args: {
+          _key: string
+          _left_actor: string
+          _left_connection: string
+          _left_nodes: Json
+          _left_org: string
+          _right_actor: string
+          _right_connection: string
+          _right_nodes: Json
+          _right_org: string
         }
         Returns: Json
       }
@@ -45404,6 +45665,17 @@ export type Database = {
         Returns: Json
       }
       wf_overview: { Args: { _org: string }; Returns: Json }
+      wf_pair_approve: {
+        Args: {
+          _connection: string
+          _key: string
+          _local_nodes: Json
+          _org: string
+          _other_connection: string
+          _other_nodes: Json
+        }
+        Returns: undefined
+      }
       wf_prepare_outbox: {
         Args: { _connection: string; _event: string; _org: string }
         Returns: string

@@ -56,7 +56,7 @@ export async function recoverFinancial(provider: FinancialProvider, request: Dis
     ? { complete: true, documents: [await provider.retrieve(request.kind, request.documentId, request.organization)].filter((x): x is JsonRow => x !== null) }
     : await provider.search(request.kind, String(request.payload['external_id'] ?? ''), request.organization);
   const candidates = found.complete ? found.documents.filter(document => sameDocument(request, document)) : [];
-  if (!found.complete || candidates.length !== 1 || !candidates[0]) return review('recovery_not_proven');
+  if (!found.complete || (request.payload['external_id'] != null && found.documents.length !== 1) || candidates.length !== 1 || !candidates[0]) return review('recovery_not_proven');
   return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: provider.mode === 'isolated', recovered: true, documentId: String(candidates[0]['id']), providerAcceptance: provider.mode === 'external', noExternalRequest: provider.mode === 'isolated' } };
 }
 export interface AccountingEvent { id: string; eventType: string; organization: string | null; payload: JsonRow }

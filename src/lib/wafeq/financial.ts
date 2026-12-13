@@ -124,11 +124,21 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   payload={...common,amount:source['amount'],date:source['date'],paid_through_account:payment['account_id'],invoice_payments:allocations.map(a=>({invoice:a['wafeq_id']??'__wf_dependency__',amount:a['amount'],amount_to_pcy:a['amount']})),...(remainder>0n?{credit_notes:[{amount:moneyText(remainder)}]}:{})};
  } else if(sourceType==='pc_expenses') {
   const p=policy('D13'); kind=p['document_type']==='bill'?'bill':p['document_type']==='expense'?'expense':null; operation=kind==='bill'?'bill.create':'expense.create';
-  if(!kind) blockers.push('procurement_document_policy_required'); if(source['status']!=='approved') blockers.push('expense_not_approved'); if(source['own_funds']===true) {policy('D23'); blockers.push('employee_reimbursement_policy_path');}
-  const expense=find('expense','default');
-  if(kind==='bill') payload={...common,bill_date:source['date'],bill_due_date:source['date'],bill_number:policy('D17')['bill_prefix']?`${String(policy('D17')['bill_prefix'])}-${String(source['id'])}`:policy('D17')['bill_number'],line_items:list(source['lines']).map(l=>({description:l['description'],quantity:1,unit_amount:l['net'],account:expense['account_id']}))};
-  else payload={...common,date:source['date'],amount:source['amount'],account:expense['account_id'],paid_through_account:find('payment','expense')['account_id'],description:'مصروف معتمد'};
-  policy('D05');
+  if(!kind) blockers.push('procurement_document_policy_required');
+  if(source['status']!=='approved') blockers.push('expense_not_approved');
+  if(source['own_funds']===true) { const reimbursement=policy('D23'); if(!['approved_reimbursement','liability_pending_payment'].includes(String(reimbursement['reimbursement_policy'])) || kind!=='bill') blockers.push('employee_reimbursement_policy_path'); }
+  const expense=find('expense','default'), tax=policy('D05');
+  if(kind==='bill') {
+   const inclusive=tax['tax_amount_type']==='TAX_INCLUSIVE';
+   if(!['TAX_INCLUSIVE','TAX_EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');
+   if(money(source['vat']??'0')!==0n&&!expense['tax_rate_id']) blockers.push('purchase_tax_mapping_required');
+   payload={...common,bill_date:source['date'],bill_due_date:source['date'],bill_number:policy('D17')['bill_prefix']?`${String(policy('D17')['bill_prefix'])}-${String(source['id'])}`:policy('D17')['bill_number'],tax_amount_type:tax['tax_amount_type'],...(expense['contact_id']?{contact:expense['contact_id']}:{}),line_items:list(source['lines']).map(l=>({description:l['description'],quantity:1,unit_amount:inclusive?l['total']:l['net'],account:expense['account_id'],...(money(l['vat']??'0')!==0n&&expense['tax_rate_id']?{tax_rate:expense['tax_rate_id']}:{})}))};
+  } else payload={...common,date:source['date'],amount:source['amount'],account:expense['account_id'],paid_through_account:find('payment','expense')['account_id'],description:'مصروف معتمد'};
+  if(source['corrects_id']) {
+   policy('D11'); kind='debit'; operation='debit.create';
+   if(money(source['amount'])>=0n) blockers.push('corrective_negative_source_required');
+   payload={...common,contact:expense['contact_id']??'__wf_dependency__',debit_note_date:source['date'],debit_note_number:policy('D17')['debit_note_prefix']?`${String(policy('D17')['debit_note_prefix'])}-${String(source['id'])}`:undefined,tax_amount_type:tax['tax_amount_type'],line_items:list(source['lines']).map(l=>({description:l['description'],quantity:1,unit_amount:moneyText(-money(tax['tax_amount_type']==='TAX_INCLUSIVE'?l['total']:l['net'])),account:expense['account_id'],...(money(l['vat']??'0')!==0n&&expense['tax_rate_id']?{tax_rate:expense['tax_rate_id']}:{})}))};
+  }
  } else if(sourceType==='students' || sourceType==='guardians') {
   kind='contact';operation='contact.create';const buyer=policy('D02')['customer_type'];
   if((sourceType==='students' && buyer!=='student')||(sourceType==='guardians' && buyer!=='guardian'))blockers.push('customer_identity_policy');
@@ -136,7 +146,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   payload={...common,name:source['name'],is_customer:true};
  } else if(sourceType==='pc_requests') {
   kind='purchaseOrder';operation='purchaseOrder.create';policy('D13');policy('D16');
-  if(source['kind']!=='purchase'||source['status']!=='approved')blockers.push('purchase_order_requires_approved_purchase');
+  if(source['kind']!=='purchase'||!['approved','done'].includes(String(source['status']))||(source['status']==='done'&&!source['approved_by']))blockers.push('purchase_order_requires_approved_purchase');
   const account=find('expense',String(source['category_id']??'default'));payload={...common,purchase_order_date:source['date'],purchase_order_number:policy('D17')['purchase_order_prefix']?`${String(policy('D17')['purchase_order_prefix'])}-${String(source['id'])}`:policy('D17')['purchase_order_number'],line_items:[{description:'طلب شراء معتمد',quantity:1,unit_amount:source['amount'],account:account['account_id']}]};
  } else if(sourceType==='pc_disb' || sourceType==='pc_custodies') {
   kind='journal';operation='journal.create';const custodyPolicy=policy('D12');const journal=sourceType==='pc_disb'?custodyPolicy:{debit_account:custodyPolicy['settlement_debit_account'],credit_account:custodyPolicy['settlement_credit_account']};policy('D16');policy('D21');
@@ -147,8 +157,15 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   payload={date:source['date'],external_id:common['external_id'],line_items:[{account:journal['debit_account'],amount:str(amount),amount_to_bcy:str(amount),currency,description:'قيد اصطناعي وفق سياسة معتمدة'},{account:journal['credit_account'],amount:str(-amount),amount_to_bcy:str(-amount),currency,description:'قيد اصطناعي وفق سياسة معتمدة'}]};
  } else if(sourceType==='pc_refunds') {
   kind='debit';operation='debit.create';policy('D11');policy('D16');const original=find('expense',`refund.${source['expense_id']}`);
-  if(source['status']!=='approved')blockers.push('supplier_refund_not_approved');if(!original['contact_id']||!original['bill_id'])blockers.push('original_supplier_bill_mapping_required');
+  if(source['status']!=='collected')blockers.push('supplier_refund_not_collected');if(!original['contact_id']||!original['bill_id'])blockers.push('original_supplier_bill_mapping_required');
   payload={...common,contact:original['contact_id'],debit_note_date:source['date'],debit_note_number:policy('D17')['debit_note_prefix']?`${String(policy('D17')['debit_note_prefix'])}-${String(source['id'])}`:policy('D17')['debit_note_number'],line_items:[{description:'استرداد مورد معتمد',quantity:1,unit_amount:source['amount'],account:original['account_id']}]};
+ } else if(sourceType==='pc_moves') {
+  kind='journal'; operation='journal.create'; const p=policy('D12'); policy('D16');
+  const movement=String(source['kind']);
+  if(!['disburse','topup','return','carry_in','carry_out','adjust'].includes(movement)) blockers.push('movement_has_own_document');
+  if(!p['debit_account']||!p['credit_account']) blockers.push('explicit_journal_accounts_required');
+  const amount=money(source['amount']);
+  payload={date:source['date'],external_id:common['external_id'],line_items:[{account:p['debit_account'],amount:moneyText(amount),amount_to_bcy:moneyText(amount),currency,description:`حركة عهدة معتمدة: ${movement}`},{account:p['credit_account'],amount:moneyText(-amount),amount_to_bcy:moneyText(-amount),currency,description:`حركة عهدة معتمدة: ${movement}`}]};
  } else if(sourceType==='sf_credit_moves') {
   const creditPolicy=policy('D10'); policy('D11');
   const original=find('revenue',`credit.${source['source_obligation_id']}`);

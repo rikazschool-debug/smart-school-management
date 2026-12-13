@@ -83,7 +83,7 @@ describe('expanded synthetic source contracts',()=>{
  });
  it('supplier return needs its original bill and approved refund',()=>{
   const x=policies([{key:'D11',value:{}},{key:'D16',value:{}},{key:'D17',value:{debit_note_number:'DN-SYN'}}]);x.mappings.push({category:'expense',key:'refund.e',approved:true,value:{contact_id:'supplier',bill_id:'original',account_id:'a'}} as any);
-  const p=buildSourcePreview({id:'r',source_type:'pc_refunds',expense_id:'e',school_id:'s1',date:'2026-12-13',amount:'20',status:'approved'},x);expect(p.kind).toBe('debit');expect(p.blockers).toEqual([]);
+  const p=buildSourcePreview({id:'r',source_type:'pc_refunds',expense_id:'e',school_id:'s1',date:'2026-12-13',amount:'20',status:'collected'},x);expect(p.kind).toBe('debit');expect(p.blockers).toEqual([]);
  });
 });
 

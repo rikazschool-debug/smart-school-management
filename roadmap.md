@@ -1,3 +1,10 @@
+## Dec 13 — Four remaining Wafeq engineering gates (test only)
+- [x] Execute actual approved procurement, supplier/refund, expense, custody/advance and settlement source lifecycles through installed accounting workers.
+- [x] Persist independently authorized reciprocal organization journeys atomically and verify partial-side recovery/replay.
+- [x] Kill/restart worker processes with durable alternate-provider records; recover unknown parent/child documents without another write.
+- [x] Run varied multi-document financial load, then final regression once and original finance/bank integrity comparison.
+- Preserve existing1812/17/4000 evidence; no external Wafeq requests, production, publication or posting activation.
+
 ## Dec 13 — Wafeq continuation (test only; no external posting)
 - [x] Atomic complete-graph staging and immutable replay; per-node source identities, ordering/bindings, existing-original corrections, recovered IDs and durable Bill/Expense representation lock.
 - [x] Saved alternate-provider graphs 31/31; manual/incremental sync, event fencing, Webhook replay, atomic rollback and lost-response read-only recovery 21/21.

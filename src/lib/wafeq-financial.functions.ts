@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 const scope=z.object({orgId:z.string().uuid(),connectionId:z.string().uuid()});
-const source=scope.extend({sourceType:z.enum(['sf_obligations','sf_collections','pc_expenses','sf_carries','sf_credit_moves','students','guardians','pc_requests','pc_disb','pc_custodies','pc_refunds']),sourceId:z.string().uuid()});
+const source=scope.extend({sourceType:z.enum(['sf_obligations','sf_collections','pc_expenses','sf_carries','sf_credit_moves','students','guardians','pc_requests','pc_disb','pc_custodies','pc_refunds','pc_moves']),sourceId:z.string().uuid()});
 export const prepareWafeqPreview=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(source).handler(async({data,context})=>{
  const r=await context.supabase.rpc('wf_checked_call' as never,{_org:data.orgId,_connection:data.connectionId,_call:'wf_preview_source',_args:{_type:data.sourceType,_id:data.sourceId}} as never);
  const checked=r.data as unknown as {ok:boolean;data:Record<string,unknown>};
@@ -20,4 +20,11 @@ export const prepareWafeqOutboxOperations=createServerFn({method:'POST'}).middle
  if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('test_backend_required');
  const {prepareWafeqOutbox}=await import('./wafeq-financial.server');
  return prepareWafeqOutbox(context.userId,data.orgId,data.connectionId);
+});
+const pair=z.object({leftOrg:z.string().uuid(),leftConnection:z.string().uuid(),rightOrg:z.string().uuid(),rightConnection:z.string().uuid(),key:z.string().regex(/^[A-Za-z0-9_.:-]{1,128}$/),leftNodes:z.array(z.record(z.string(),z.unknown())).min(1).max(100),rightNodes:z.array(z.record(z.string(),z.unknown())).min(1).max(100)});
+export const approveWafeqPair=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(pair).handler(async({data,context})=>{
+ const {approveWafeqPairSide}=await import('./wafeq-pairs.server'); return approveWafeqPairSide(context.userId,data);
+});
+export const stageWafeqPair=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(pair).handler(async({data,context})=>{
+ const {stageApprovedWafeqPair}=await import('./wafeq-pairs.server'); return stageApprovedWafeqPair(context.userId,data);
 });

@@ -1,0 +1,1 @@
+do $$declare d text; begin d:=pg_get_functiondef('public._wf_stage_preview(uuid,uuid,uuid,text,uuid,text,text,jsonb,jsonb)'::regprocedure); d:=replace(d,$q$_type in('pc_expenses','pc_refunds','pc_requests','pc_custodies')$q$,$q$_type in('pc_expenses','pc_refunds','pc_requests','pc_custodies','pc_disb')$q$); execute d; end$$;

@@ -1,0 +1,1 @@
+do $$declare d text; begin d:=pg_get_functiondef('public._wf_source(uuid,text,uuid)'::regprocedure); d:=replace(d,$q$'own_funds',e.own_funds$q$,$q$'paid_from_custody',exists(select 1 from pc_moves paid where paid.org_id=e.org_id and paid.expense_id=e.id and paid.custody_id=e.custody_id and paid.kind='expense' and paid.amount=-e.total),'own_funds',e.own_funds$q$);execute d;end$$;

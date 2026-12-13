@@ -7,6 +7,7 @@ import { wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
 import { resolveSimulationDependencies } from './wafeq-journey.server';
 import { createWafeqAlternateFetch } from './wafeq-alternate.server';
+import { createDurableWafeqAlternateFetch } from './wafeq-durable-alternate.server';
 export { stagePlannedWafeqJourney } from './wafeq-journey.server';
 async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error('تعذر تنفيذ عملية وافق المصرح بها');return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow, invoiceDependenciesStaged = false) {
@@ -18,6 +19,10 @@ export async function stageFinancialPreview(actor:string,org:string,connection:s
 /** Trusted source DAG: payment dependencies remain invoice facts, never receipt/bank-proof facts. */
 export async function stageWafeqSourceJourney(actor: string, org: string, connection: string, sourceType: string, sourceId: string, event?: string) {
  await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection, _action: 'manage' });
+ if (['pc_expenses','pc_refunds','pc_requests','pc_custodies','pc_moves','pc_disb'].includes(sourceType)) {
+  const { stageWafeqProcurementJourney } = await import('./wafeq-procurement.server');
+  return stageWafeqProcurementJourney(actor, org, connection, sourceType, sourceId);
+ }
  const project = async (type: string, id: string) => {
   // PostgreSQL source hash must come from its own canonical representation.
   const projection = await rpc('_wf_source_projection', { _actor: actor, _org: org, _connection: connection, _type: type, _id: id });
@@ -88,7 +93,7 @@ export async function simulateFinancialOperation(actor:string,org:string,connect
  const payload=Object.fromEntries(Object.entries(raw).filter(([key])=>!key.startsWith('_')));
  const request:DispatchRequest={kind,method:operation.endsWith('.update')?'PATCH':'POST',payload,idempotencyKey:String(claim.idempotency_key??''),organization:String(claim.organization_id??''),...(raw['_original_document_id']?{documentId:String(raw['_original_document_id'])}:{})};
  const secret = await wafeqSecret(connection);
- const transport = secret ? createWafeqAlternateFetch({ ...secret, connection_id: connection }) : null;
+ const transport = secret ? createDurableWafeqAlternateFetch({ ...secret, connection_id: connection }, actor) ?? createWafeqAlternateFetch({ ...secret, connection_id: connection }) : null;
  const provider = transport ? { ...createWafeqHttpProvider({ kind: 'apiKey' as const, value: String(secret['api_key']) }, async () => true, transport), mode: 'isolated' as const } : createIsolatedProvider();
  const result=kind in FINANCIAL_CONTRACTS?await dispatchFinancial(provider,request,blockers,Number(claim.attempts??1)):{outcome:'needs_review' as const,retrySeconds:0,result:{synthetic:true,code:'unsupported_contract',noExternalRequest:true}};
  await rpc('_wf_sim_finish',{_actor:actor,_org:org,_connection:connection,_id:id,_fence:claim.fence,_outcome:result.outcome,_result:{...result.result,school_id:source['school_id']},_retry_seconds:result.retrySeconds});
@@ -98,14 +103,18 @@ export async function simulateFinancialOperation(actor:string,org:string,connect
 export async function runSimulationWafeqWorker(actor: string, org: string, connection: string, limit = 20) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
  await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection, _action: 'manage' });
- const queue = await supabaseAdmin.from('wf_operations').select('id').eq('connection_id', connection).in('simulation_state', ['ready', 'retry']).lt('attempts', 5).order('created_at').limit(Math.max(1, Math.min(limit, 100)));
- if (queue.error) throw new Error('simulation_queue_unavailable');
+ await rpc('_wf_sim_recover_expired', { _actor: actor, _org: org, _connection: connection });
+ const unknown = await supabaseAdmin.from('wf_operations').select('id').eq('connection_id', connection).eq('simulation_state', 'unknown').order('id').limit(Math.max(1, Math.min(limit, 100)));
+ if (unknown.error) throw new Error('simulation_queue_unavailable');
+ let recovered = 0;
+ for (const operation of unknown.data) try { if ((await recoverSimulationWafeqOperation(actor, org, connection, operation.id)).recovered) recovered++; } catch { /* Remains unknown; never dispatch. */ }
+ const queue = await rpc('_wf_sim_runnable', { _actor: actor, _org: org, _connection: connection, _limit: Math.max(1, Math.min(limit, 100)) }) as { id: string }[];
  let processed = 0, deferred = 0;
- for (const operation of queue.data) {
+ for (const operation of queue) {
   try { await simulateFinancialOperation(actor, org, connection, operation.id); processed++; }
   catch { deferred++; }
  }
- return { processed, deferred, simulationOnly: true, realPostingEnabled: false };
+ return { processed, deferred, recovered, simulationOnly: true, realPostingEnabled: false };
 }
 /** Recover by reading a unique complete match; an unknown write is never dispatched again. */
 export async function recoverSimulationWafeqOperation(actor: string, org: string, connection: string, id: string) {
@@ -114,7 +123,7 @@ export async function recoverSimulationWafeqOperation(actor: string, org: string
  const stored = await supabaseAdmin.from('wf_operations').select('request_payload,operation,fence,idempotency_key,simulation_state').eq('connection_id', connection).eq('id', id).single();
  if (stored.error || stored.data.simulation_state !== 'unknown') throw new Error('unknown_operation_required');
  const secret = await wafeqSecret(connection);
- const transport = createWafeqAlternateFetch({ ...secret, connection_id: connection });
+ const transport = createDurableWafeqAlternateFetch({ ...secret, connection_id: connection }, actor) ?? createWafeqAlternateFetch({ ...secret, connection_id: connection });
  if (!transport) return { recovered: false, reason: 'alternate_provider_required', simulationOnly: true };
  const raw = await resolveSimulationDependencies(stored.data.request_payload as JsonRow);
  const request: DispatchRequest = { kind: String(raw['_document_kind']) as DocumentKind, method: stored.data.operation.endsWith('.update') ? 'PATCH' : 'POST', payload: Object.fromEntries(Object.entries(raw).filter(([key]) => !key.startsWith('_'))), idempotencyKey: stored.data.idempotency_key, organization: String(secret['wafeq_organization_id']), ...(raw['_original_document_id'] ? { documentId: String(raw['_original_document_id']) } : {}) };
