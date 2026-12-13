@@ -1,0 +1,11 @@
+{
+  "checked": 13122,
+  "differences": [
+    {
+      "table": "user_active_context",
+      "changedOrMissing": 1
+    }
+  ],
+  "verified": false,
+  "at": "2026-12-13T12:27:52.368Z"
+}

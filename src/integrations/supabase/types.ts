@@ -20022,6 +20022,114 @@ export type Database = {
         }
         Relationships: []
       }
+      ie_algorithm_controls: {
+        Row: {
+          active_id: string
+          actor: string
+          code: string
+          created_at: string
+          org_id: string
+          paused: boolean
+          reason: string
+          suspended: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active_id: string
+          actor: string
+          code: string
+          created_at?: string
+          org_id: string
+          paused?: boolean
+          reason: string
+          suspended?: boolean
+          updated_at?: string
+        }
+        Update: {
+          active_id?: string
+          actor?: string
+          code?: string
+          created_at?: string
+          org_id?: string
+          paused?: boolean
+          reason?: string
+          suspended?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_algorithm_controls_active_id_fkey"
+            columns: ["active_id"]
+            isOneToOne: false
+            referencedRelation: "ie_algorithm_versions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_algorithm_controls_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ie_algorithm_lifecycle: {
+        Row: {
+          actor: string
+          algorithm_id: string
+          created_at: string
+          org_id: string
+          reason: string
+          state: string
+          test_run: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          algorithm_id: string
+          created_at?: string
+          org_id: string
+          reason: string
+          state: string
+          test_run?: string | null
+          updated_at?: string
+        }
+        Update: {
+          actor?: string
+          algorithm_id?: string
+          created_at?: string
+          org_id?: string
+          reason?: string
+          state?: string
+          test_run?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_algorithm_lifecycle_algorithm_id_fkey"
+            columns: ["algorithm_id"]
+            isOneToOne: true
+            referencedRelation: "ie_algorithm_versions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_algorithm_lifecycle_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_algorithm_lifecycle_test_run_fkey"
+            columns: ["test_run"]
+            isOneToOne: false
+            referencedRelation: "ie_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ie_algorithm_versions: {
         Row: {
           accuracy_metric: string
@@ -20273,6 +20381,7 @@ export type Database = {
           cpu_ms: number | null
           created_at: string
           elapsed_ms: number | null
+          expires_at: string
           failure: string | null
           id: string
           inputs: NonNullable<Json>
@@ -20294,6 +20403,7 @@ export type Database = {
           cpu_ms?: number | null
           created_at?: string
           elapsed_ms?: number | null
+          expires_at?: string
           failure?: string | null
           id?: string
           inputs: NonNullable<Json>
@@ -20314,6 +20424,7 @@ export type Database = {
           cpu_ms?: number | null
           created_at?: string
           elapsed_ms?: number | null
+          expires_at?: string
           failure?: string | null
           id?: string
           inputs?: NonNullable<Json>
@@ -36257,10 +36368,20 @@ export type Database = {
         Args: { _challenge: string; _code: string }
         Returns: Json
       }
+      _ie_algorithm_command: {
+        Args: { _code: string; _name: string; _org: string; _p: Json }
+        Returns: string
+      }
+      _ie_decision: { Args: { _p: Json }; Returns: Json }
+      _ie_heavy_slot: {
+        Args: { _inputs: Json; _org: string }
+        Returns: boolean
+      }
       _ie_ok: {
         Args: { _action: string; _org: string; _school: string; _year: string }
         Returns: boolean
       }
+      _ie_run_execute_bounded: { Args: { _id: string }; Returns: Json }
       _ie_run_execute_core: { Args: { _id: string }; Returns: Json }
       _ie_run_get_core: {
         Args: { _export?: boolean; _id: string }
@@ -41838,6 +41959,7 @@ export type Database = {
         Returns: undefined
       }
       ie_run_execute: { Args: { _id: string }; Returns: Json }
+      ie_run_execute_guarded: { Args: { _id: string }; Returns: Json }
       ie_run_get: { Args: { _export?: boolean; _id: string }; Returns: Json }
       ie_scenario_get: { Args: { _id: string }; Returns: Json }
       ie_scenario_list: {
@@ -41858,6 +41980,10 @@ export type Database = {
       ie_study_act: {
         Args: { _action: string; _id: string; _note: string; _revision: number }
         Returns: undefined
+      }
+      ie_study_evaluate: {
+        Args: { _id: string; _revision: number; _weights?: Json }
+        Returns: Json
       }
       ie_study_get: { Args: { _id: string }; Returns: Json }
       ie_study_save: {

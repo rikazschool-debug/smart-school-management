@@ -1,0 +1,2921 @@
+{
+  "impact": [
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 0,
+      "ms": 263.388013,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 0,
+      "ms": 266.253855,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 0,
+      "ms": 304.187142,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 0,
+      "ms": 321.170702,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 0,
+      "ms": 321.209547,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 0,
+      "ms": 321.510675,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 0,
+      "ms": 386.30404100000004,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 0,
+      "ms": 386.77283900000003,
+      "success": true,
+      "error": null,
+      "bytes": 914
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 0,
+      "ms": 392.760717,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 1,
+      "ms": 145.541224,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 1,
+      "ms": 203.720258,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 1,
+      "ms": 205.98790699999995,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 1,
+      "ms": 215.49017900000007,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 1,
+      "ms": 220.47037799999998,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 1,
+      "ms": 224.90070499999996,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 1,
+      "ms": 229.189302,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 1,
+      "ms": 229.60954999999996,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 1,
+      "ms": 323.584388,
+      "success": true,
+      "error": null,
+      "bytes": 372
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 2,
+      "ms": 49.93089399999997,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 2,
+      "ms": 56.83664400000009,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 2,
+      "ms": 64.52465899999993,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 2,
+      "ms": 64.88205400000004,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 2,
+      "ms": 64.89603199999999,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 2,
+      "ms": 89.48030399999993,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 2,
+      "ms": 92.68436899999995,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 2,
+      "ms": 98.95479,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 2,
+      "ms": 300.02771700000005,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 3,
+      "ms": 27.518712999999934,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 3,
+      "ms": 80.7056520000001,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 3,
+      "ms": 81.60065899999995,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 3,
+      "ms": 84.90360400000009,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 3,
+      "ms": 85.40959599999996,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 3,
+      "ms": 87.37793099999999,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 3,
+      "ms": 92.41267900000003,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 3,
+      "ms": 94.0652,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 3,
+      "ms": 96.722039,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 4,
+      "ms": 40.51703799999996,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 4,
+      "ms": 45.703708000000006,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 4,
+      "ms": 60.011224000000084,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 4,
+      "ms": 61.58445299999994,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 4,
+      "ms": 63.84548999999993,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 4,
+      "ms": 66.38669200000004,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 4,
+      "ms": 75.25488599999994,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 4,
+      "ms": 78.4978900000001,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 4,
+      "ms": 109.65838800000006,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 5,
+      "ms": 29.16807800000015,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 5,
+      "ms": 41.10523599999988,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 5,
+      "ms": 44.37299400000006,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 5,
+      "ms": 50.35863100000006,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 5,
+      "ms": 59.312879000000066,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 5,
+      "ms": 60.09918199999993,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 5,
+      "ms": 61.437826000000086,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 5,
+      "ms": 62.09166600000003,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 5,
+      "ms": 72.40072299999997,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 6,
+      "ms": 24.55905299999995,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 6,
+      "ms": 37.417470000000094,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 6,
+      "ms": 38.93758899999989,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 6,
+      "ms": 45.15516600000001,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 6,
+      "ms": 52.65467599999988,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 6,
+      "ms": 53.14082399999984,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 6,
+      "ms": 60.50413400000002,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 6,
+      "ms": 67.42107999999985,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 6,
+      "ms": 75.61325899999997,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 7,
+      "ms": 28.890840000000026,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 7,
+      "ms": 51.12773600000014,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 7,
+      "ms": 57.24445800000012,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 7,
+      "ms": 58.705756000000065,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 7,
+      "ms": 62.33586300000002,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 7,
+      "ms": 62.73997199999985,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 7,
+      "ms": 66.49534699999981,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 7,
+      "ms": 73.04865700000005,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 7,
+      "ms": 125.92284900000004,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 8,
+      "ms": 28.87778299999991,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 8,
+      "ms": 37.200484999999844,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 8,
+      "ms": 38.315468999999894,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 8,
+      "ms": 42.30959900000016,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 8,
+      "ms": 45.849500000000035,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 8,
+      "ms": 47.36860499999989,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 8,
+      "ms": 47.74187699999993,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 8,
+      "ms": 58.19279900000015,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 8,
+      "ms": 61.89495499999998,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 9,
+      "ms": 32.96448399999986,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 9,
+      "ms": 32.99598100000003,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 9,
+      "ms": 36.04313400000001,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 9,
+      "ms": 51.092698000000155,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 9,
+      "ms": 56.304484999999886,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 9,
+      "ms": 58.42666199999985,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 9,
+      "ms": 60.437831999999844,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 9,
+      "ms": 76.94838400000003,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 9,
+      "ms": 76.99259800000004,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 10,
+      "ms": 29.380099999999857,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 10,
+      "ms": 39.76434900000004,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 10,
+      "ms": 39.886703000000125,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 10,
+      "ms": 53.45950800000014,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 10,
+      "ms": 53.66161399999987,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 10,
+      "ms": 53.67633100000012,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 10,
+      "ms": 60.65755899999999,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 10,
+      "ms": 69.78595900000005,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 10,
+      "ms": 173.2306020000001,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "automation",
+      "sample": 11,
+      "ms": 27.020037000000002,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "before",
+      "label": "admissions",
+      "sample": 11,
+      "ms": 33.470756000000165,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "before",
+      "label": "hr",
+      "sample": 11,
+      "ms": 45.80055800000014,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "before",
+      "label": "owner_dashboard",
+      "sample": 11,
+      "ms": 52.09377000000018,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "before",
+      "label": "attendance",
+      "sample": 11,
+      "ms": 54.82966099999999,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "before",
+      "label": "bank_internal",
+      "sample": 11,
+      "ms": 57.032106999999996,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "before",
+      "label": "finance_report",
+      "sample": 11,
+      "ms": 57.64131300000008,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "before",
+      "label": "student_account",
+      "sample": 11,
+      "ms": 91.89358000000016,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "before",
+      "label": "balances",
+      "sample": 11,
+      "ms": 117.33028999999988,
+      "success": true,
+      "error": null,
+      "bytes": 372
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 0,
+      "ms": 204.27504500000032,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 0,
+      "ms": 209.54545399999984,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 0,
+      "ms": 215.378555,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 0,
+      "ms": 222.8449589999998,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 0,
+      "ms": 227.6093310000001,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 0,
+      "ms": 230.80819799999995,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 0,
+      "ms": 236.0468699999999,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 0,
+      "ms": 239.94852200000014,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 0,
+      "ms": 246.54361300000028,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 1,
+      "ms": 449.06063700000004,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 1,
+      "ms": 449.10101399999985,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 1,
+      "ms": 3638.4721520000003,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 1,
+      "ms": 4541.222962,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 1,
+      "ms": 4893.5808879999995,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 1,
+      "ms": 5637.792969,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 1,
+      "ms": 6265.673965,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 1,
+      "ms": 6288.060228999999,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 1,
+      "ms": 6306.026417000001,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 2,
+      "ms": 329.0950039999989,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 2,
+      "ms": 329.1290939999999,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 2,
+      "ms": 780.2407430000003,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 2,
+      "ms": 1376.6124629999995,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 2,
+      "ms": 1387.1027080000003,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 2,
+      "ms": 1387.125204,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 2,
+      "ms": 1393.185668,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 2,
+      "ms": 4467.033665999999,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 2,
+      "ms": 5055.244116,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 3,
+      "ms": 194.78459099999964,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 3,
+      "ms": 200.83681999999862,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 3,
+      "ms": 347.14402000000155,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 3,
+      "ms": 347.30608500000017,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 3,
+      "ms": 515.3487440000008,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 3,
+      "ms": 775.814597999999,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 3,
+      "ms": 6186.221382,
+      "success": true,
+      "error": null,
+      "bytes": 372
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 3,
+      "ms": 7217.480404999998,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 3,
+      "ms": 8002.477874999999,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 4,
+      "ms": 2476.7918360000003,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 4,
+      "ms": 8002.467739,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 4,
+      "ms": 8002.524616999999,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 4,
+      "ms": 8002.532740999999,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 4,
+      "ms": 8002.561045000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 4,
+      "ms": 8002.567612000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 4,
+      "ms": 8002.573444999998,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 4,
+      "ms": 8002.581653999998,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 4,
+      "ms": 8002.586591000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 5,
+      "ms": 8001.841152000001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 5,
+      "ms": 8001.823583999998,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 5,
+      "ms": 8001.826608999996,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 5,
+      "ms": 8001.829909999997,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 5,
+      "ms": 8001.844621,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 5,
+      "ms": 8001.853492999999,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 5,
+      "ms": 8001.892694000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 5,
+      "ms": 8001.924727999998,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 5,
+      "ms": 8001.922854000004,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 6,
+      "ms": 8001.78918,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 6,
+      "ms": 8001.7531089999975,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 6,
+      "ms": 8001.758267000005,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 6,
+      "ms": 8001.761155,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 6,
+      "ms": 8001.763751999999,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 6,
+      "ms": 8001.767459000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 6,
+      "ms": 8001.804550000001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 6,
+      "ms": 8001.845150000001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 6,
+      "ms": 8001.879356999998,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 7,
+      "ms": 8002.674160000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 7,
+      "ms": 8002.653895999996,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 7,
+      "ms": 8002.660655,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 7,
+      "ms": 8002.767862999994,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 7,
+      "ms": 8002.782222000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 7,
+      "ms": 8002.858249000004,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 7,
+      "ms": 8002.912765000001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 7,
+      "ms": 8002.985892999997,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 7,
+      "ms": 8003.032469000005,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 8,
+      "ms": 8002.999666000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 8,
+      "ms": 8002.972632999998,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 8,
+      "ms": 8002.975702000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 8,
+      "ms": 8002.979677000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 8,
+      "ms": 8003.0255929999985,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 8,
+      "ms": 8003.0614200000055,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 8,
+      "ms": 8003.0996559999985,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 8,
+      "ms": 8003.140971000001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 8,
+      "ms": 8003.189113,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 9,
+      "ms": 4135.402991999996,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 9,
+      "ms": 4322.539785000008,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 9,
+      "ms": 4435.5835300000035,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 9,
+      "ms": 5283.563177999997,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 9,
+      "ms": 5394.039033000008,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 9,
+      "ms": 5718.256651999996,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 9,
+      "ms": 5718.8917870000005,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 9,
+      "ms": 5720.653094000008,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 9,
+      "ms": 7047.489205000005,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 10,
+      "ms": 907.1763550000032,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 10,
+      "ms": 916.9547479999892,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 10,
+      "ms": 983.3562590000074,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 10,
+      "ms": 1000.5599859999929,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 10,
+      "ms": 1004.6167549999955,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 10,
+      "ms": 1550.8737429999892,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 10,
+      "ms": 1964.8057870000048,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 10,
+      "ms": 1973.1181159999978,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 10,
+      "ms": 2476.9986939999944,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "during",
+      "label": "hr",
+      "sample": 11,
+      "ms": 762.7398640000029,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "during",
+      "label": "bank_internal",
+      "sample": 11,
+      "ms": 775.8297550000134,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "during",
+      "label": "owner_dashboard",
+      "sample": 11,
+      "ms": 783.0907129999978,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "during",
+      "label": "admissions",
+      "sample": 11,
+      "ms": 2276.522330000007,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "during",
+      "label": "automation",
+      "sample": 11,
+      "ms": 2285.346359000003,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "during",
+      "label": "attendance",
+      "sample": 11,
+      "ms": 2291.9772419999936,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "during",
+      "label": "finance_report",
+      "sample": 11,
+      "ms": 2295.476948999989,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    },
+    {
+      "phase": "during",
+      "label": "balances",
+      "sample": 11,
+      "ms": 2300.1773819999944,
+      "success": true,
+      "error": null,
+      "bytes": 372
+    },
+    {
+      "phase": "during",
+      "label": "student_account",
+      "sample": 11,
+      "ms": 2848.3497310000093,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 0,
+      "ms": 2130.4569959999935,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 0,
+      "ms": 2133.2485390000074,
+      "success": true,
+      "error": null,
+      "bytes": 21
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 0,
+      "ms": 2136.1595249999955,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 0,
+      "ms": 7675.797149000005,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 0,
+      "ms": 7675.834662000008,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 0,
+      "ms": 7677.721422000002,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 0,
+      "ms": 8001.167671999996,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 0,
+      "ms": 8001.126608000006,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 0,
+      "ms": 8001.144467999999,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 1,
+      "ms": 8006.345678999991,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 1,
+      "ms": 8006.323584999991,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 1,
+      "ms": 8006.326686,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 1,
+      "ms": 8006.360541000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 1,
+      "ms": 8006.404534999994,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 1,
+      "ms": 8006.441491999998,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 1,
+      "ms": 8006.48844500001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 1,
+      "ms": 8006.5455239999865,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 1,
+      "ms": 8006.578326000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 2,
+      "ms": 8005.636379000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 2,
+      "ms": 8005.630678000001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 2,
+      "ms": 8005.6397029999935,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 2,
+      "ms": 8005.654030000005,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 2,
+      "ms": 8005.695198999994,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 2,
+      "ms": 8005.731914000004,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 2,
+      "ms": 8005.886400999996,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 2,
+      "ms": 8005.8977129999985,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 2,
+      "ms": 8005.901383000004,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 3,
+      "ms": 8005.195451000007,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 3,
+      "ms": 8005.188031999991,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 3,
+      "ms": 8005.189765999996,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 3,
+      "ms": 8005.208242000008,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 3,
+      "ms": 8005.247084999995,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 3,
+      "ms": 8005.289235999997,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 3,
+      "ms": 8005.328089000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 3,
+      "ms": 8005.365050000008,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 3,
+      "ms": 8005.405631000001,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 4,
+      "ms": 7144.863978999987,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 4,
+      "ms": 7209.640660999998,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 4,
+      "ms": 7717.866666999995,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 4,
+      "ms": 8014.755724999995,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 4,
+      "ms": 8014.7814960000105,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 4,
+      "ms": 8014.789300000004,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 4,
+      "ms": 8014.795318999997,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 4,
+      "ms": 8014.799708999999,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 4,
+      "ms": 8014.804527,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 5,
+      "ms": 1685.1024609999877,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 5,
+      "ms": 1730.0546830000094,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 5,
+      "ms": 1983.6399399999937,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 5,
+      "ms": 1985.8067070000106,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 5,
+      "ms": 2058.477163000003,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 5,
+      "ms": 8002.217137,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 5,
+      "ms": 8002.230527000007,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 5,
+      "ms": 8002.230859000003,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 5,
+      "ms": 8002.230941000002,
+      "success": false,
+      "error": "",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 6,
+      "ms": 1366.479720000003,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 6,
+      "ms": 1378.8236680000118,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 6,
+      "ms": 1587.600934999995,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 6,
+      "ms": 3455.7723250000126,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 6,
+      "ms": 3685.3349670000025,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 6,
+      "ms": 4112.332296000008,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 6,
+      "ms": 4329.518740999993,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 6,
+      "ms": 4365.325742000001,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 6,
+      "ms": 4506.310427999997,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 7,
+      "ms": 1017.573350000006,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 7,
+      "ms": 1169.1590940000024,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 7,
+      "ms": 1182.3462660000077,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 7,
+      "ms": 1357.4689179999987,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 7,
+      "ms": 1400.337228999997,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 7,
+      "ms": 1404.1243099999992,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 7,
+      "ms": 1422.58576799999,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 7,
+      "ms": 1492.658764000007,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 7,
+      "ms": 1503.2480280000018,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 8,
+      "ms": 972.2641529999964,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 8,
+      "ms": 1008.2718400000012,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 8,
+      "ms": 1022.7967050000007,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 8,
+      "ms": 1047.2317649999895,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 8,
+      "ms": 1396.8243430000002,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 8,
+      "ms": 1505.9828879999986,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 8,
+      "ms": 1584.2498369999958,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 8,
+      "ms": 1663.0059990000009,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 8,
+      "ms": 1831.1359999999986,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 9,
+      "ms": 908.8053689999942,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 9,
+      "ms": 1082.746432,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 9,
+      "ms": 1189.7649180000008,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 9,
+      "ms": 1211.231145999991,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 9,
+      "ms": 1593.3000949999841,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 9,
+      "ms": 1595.262734000018,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 9,
+      "ms": 1762.4217280000157,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 9,
+      "ms": 1784.307639999999,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 9,
+      "ms": 1916.9712750000035,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 10,
+      "ms": 4693.00022799999,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 10,
+      "ms": 4767.154734999989,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 10,
+      "ms": 4821.553278000007,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 10,
+      "ms": 4889.946910999977,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 10,
+      "ms": 5746.38274500001,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 10,
+      "ms": 5747.991752000002,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 10,
+      "ms": 5772.3385629999975,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 10,
+      "ms": 5775.542848000012,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 10,
+      "ms": 5828.589108999993,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "admissions",
+      "sample": 11,
+      "ms": 728.9629879999848,
+      "success": false,
+      "error": "PGRST002",
+      "bytes": 4
+    },
+    {
+      "phase": "after",
+      "label": "hr",
+      "sample": 11,
+      "ms": 1719.2253900000069,
+      "success": true,
+      "error": null,
+      "bytes": 2
+    },
+    {
+      "phase": "after",
+      "label": "automation",
+      "sample": 11,
+      "ms": 1808.887572000007,
+      "success": true,
+      "error": null,
+      "bytes": 790
+    },
+    {
+      "phase": "after",
+      "label": "bank_internal",
+      "sample": 11,
+      "ms": 1903.8138439999893,
+      "success": true,
+      "error": null,
+      "bytes": 172
+    },
+    {
+      "phase": "after",
+      "label": "student_account",
+      "sample": 11,
+      "ms": 1928.0533970000106,
+      "success": true,
+      "error": null,
+      "bytes": 915
+    },
+    {
+      "phase": "after",
+      "label": "owner_dashboard",
+      "sample": 11,
+      "ms": 2016.225556999998,
+      "success": true,
+      "error": null,
+      "bytes": 587
+    },
+    {
+      "phase": "after",
+      "label": "attendance",
+      "sample": 11,
+      "ms": 2044.5621030000038,
+      "success": true,
+      "error": null,
+      "bytes": 236
+    },
+    {
+      "phase": "after",
+      "label": "balances",
+      "sample": 11,
+      "ms": 2369.9399590000103,
+      "success": true,
+      "error": null,
+      "bytes": 373
+    },
+    {
+      "phase": "after",
+      "label": "finance_report",
+      "sample": 11,
+      "ms": 2701.6353140000138,
+      "success": true,
+      "error": null,
+      "bytes": 399
+    }
+  ],
+  "scope": "same synthetic core readers before/during/after; 12 rounds; nine calls in parallel per round"
+}

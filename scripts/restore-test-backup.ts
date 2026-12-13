@@ -14,6 +14,7 @@ const schemaRaw = readFileSync(join(dir, "data-schema.json"));
 const manifest = JSON.parse(manifestRaw.toString()) as { project: string; tables: Record<string, { rows: number; expected: number; sha256: string; error?: string }> };
 type Table = { columns: { name: string; type: string; not_null: boolean }[]; pk: string[] };
 const schema = JSON.parse(schemaRaw.toString()) as { enums: Record<string, string[]>; tables: Record<string, Table>; foreign_keys: { table: string; name: string; sql: string; target_schema: string }[] };
+if (!Object.keys(manifest.tables).length || !Object.keys(schema.tables).length) throw new Error("Empty backup inventory cannot prove restoration");
 if (!manifest.project.includes(TEST_PROJECT)) throw new Error("Not the approved test backup");
 if (JSON.stringify(Object.keys(manifest.tables).sort()) !== JSON.stringify(Object.keys(schema.tables).sort())) throw new Error("Incomplete table inventory");
 const quote = (s: string) => '"' + s.replaceAll('"', '""') + '"';
@@ -34,12 +35,20 @@ try {
     const records = text ? text.split("\n").filter(Boolean).map((s) => JSON.parse(s) as unknown) : [];
     if (records.length !== entry.rows) throw new Error(`Row count differs: ${name}`);
     const table = `public.${quote(name)}`;
-    for (let offset = 0; offset < records.length; offset += 500) {
-      await db.query(`INSERT INTO ${table} SELECT * FROM jsonb_populate_recordset(NULL::${table}, $1::jsonb)`, [JSON.stringify(records.slice(offset, offset + 500))]);
+    const batchSize = name === "ie_runs" ? 5 : 500;
+    for (let offset = 0; offset < records.length; offset += batchSize) {
+      await db.query(`INSERT INTO ${table} SELECT * FROM jsonb_populate_recordset(NULL::${table}, $1::jsonb)`, [JSON.stringify(records.slice(offset, offset + batchSize))]);
     }
-    // Compare typed row multisets (including duplicates) rather than a row-count sample.
-    const result = await db.query<{ differences: number }>(`WITH expected AS (SELECT * FROM jsonb_populate_recordset(NULL::${table}, $1::jsonb)), diff AS ((SELECT * FROM ${table} EXCEPT ALL SELECT * FROM expected) UNION ALL (SELECT * FROM expected EXCEPT ALL SELECT * FROM ${table})) SELECT count(*)::int AS differences FROM diff`, [JSON.stringify(records)]);
-    if (result.rows[0]?.differences !== 0) throw new Error(`Restored values differ: ${name}`);
+    // Verify every typed row, preserving duplicates; primary-key batches avoid huge JSON query buffers.
+    const pk = schema.tables[name]!.pk;
+    for (let offset = 0; offset < records.length || (records.length === 0 && offset === 0); offset += pk.length ? batchSize : Math.max(1, records.length)) {
+      const expected = pk.length ? records.slice(offset, offset + batchSize) : records;
+      const actual = pk.length ? `SELECT actual.* FROM ${table} actual JOIN expected ON ${pk.map(c => `actual.${quote(c)} IS NOT DISTINCT FROM expected.${quote(c)}`).join(" AND ")}` : `SELECT * FROM ${table}`;
+      const result = await db.query<{ differences: number }>(`WITH expected AS (SELECT * FROM jsonb_populate_recordset(NULL::${table}, $1::jsonb)), actual AS (${actual}), diff AS ((SELECT * FROM actual EXCEPT ALL SELECT * FROM expected) UNION ALL (SELECT * FROM expected EXCEPT ALL SELECT * FROM actual)) SELECT count(*)::int AS differences FROM diff`, [JSON.stringify(expected)]);
+      if (result.rows[0]?.differences !== 0) throw new Error(`Restored values differ: ${name}`);
+    }
+    const count = await db.query<{ n: number }>(`SELECT count(*)::int n FROM ${table}`);
+    if (count.rows[0]?.n !== records.length) throw new Error(`Restored count differs: ${name}`);
     rows += records.length;
     console.log("RESTORED", name, records.length);
   }

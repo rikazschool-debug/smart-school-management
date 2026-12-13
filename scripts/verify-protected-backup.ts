@@ -62,6 +62,16 @@ for (const [table, chosen] of Object.entries(selected)) {
   if (!chosen.size) continue;
   const expected = [...chosen].map((i) => baseline[table]?.[i]).filter((r): r is Row => !!r);
   const current: Row[] = [];
+  const primary = schema.tables[table]?.pk ?? [];
+  if (primary.length === 1 && primary[0]) {
+    const key = primary[0];
+    const ids = [...new Set(expected.map(row => String(row[key])))];
+    for (let offset = 0; offset < ids.length; offset += 50) {
+      const r = await admin.from(table).select("*").in(key, ids.slice(offset, offset + 50));
+      if (r.error) throw new Error(`Protected read failed: ${table}`);
+      current.push(...(r.data ?? []) as Row[]);
+    }
+  } else {
   for (let offset = 0; ; offset += 1000) {
     let q = admin.from(table).select("*");
     for (const column of schema.tables[table]?.pk ?? []) q = q.order(column);
@@ -70,10 +80,13 @@ for (const [table, chosen] of Object.entries(selected)) {
     current.push(...(r.data ?? []) as Row[]);
     if ((r.data ?? []).length < 1000) break;
   }
+  }
   const bag = new Map<string, number>();
-  for (const row of current) { const k = canonical(row); bag.set(k, (bag.get(k) ?? 0) + 1); }
+  const baselineColumns = schema.tables[table]?.columns as { name: string }[] | undefined;
+  const project = (row: Row) => baselineColumns ? Object.fromEntries(baselineColumns.map(c => [c.name,row[c.name]])) : row;
+  for (const row of current) { const k = canonical(project(row)); bag.set(k, (bag.get(k) ?? 0) + 1); }
   let changed = 0;
-  for (const row of expected) { const k = canonical(row), n = bag.get(k) ?? 0; if (!n) changed++; else bag.set(k, n - 1); }
+  for (const row of expected) { const k = canonical(project(row)), n = bag.get(k) ?? 0; if (!n) changed++; else bag.set(k, n - 1); }
   if (changed) differences.push({ table, changedOrMissing: changed });
   checked += expected.length;
 }

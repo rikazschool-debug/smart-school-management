@@ -1,0 +1,11 @@
+[
+  {
+    "changedKeys": [
+      "updated_at"
+    ],
+    "roleSame": true,
+    "schoolSame": true,
+    "orgSame": true,
+    "identityIncluded": false
+  }
+]

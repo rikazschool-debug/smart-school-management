@@ -1,3 +1,11 @@
+## Dec 13 — Intelligence phase 2 continuation (test only)
+- [x] Criteria-weighted study editor, immutable versions, sensitivity and four-algorithm lifecycle; actual main desktop/mobile journeys tested.
+- [x] Independent-identity cloud load and core-reader measurements, focused security, bounded heavy-run guard; failed targets retained.
+- [x] Isolated full engine recovery, final regression/build/types/parity and original financial row fingerprints; fixture retired.
+- [x] Deliver v2 report and 2.1–2.22 evidence matrix; stop before phase three, no publish.
+- [ ] Full provider/Auth/Storage/Vault/PITR recovery and cloud CPU/RSS blocked by provider permissions, trusted TLS and an approved isolated environment.
+- [ ] Final acceptance blocked by unmet load/10% core-impact targets, the unverified extra source-link browser journey, missing Sanad load measurement and exact protected-definition baseline comparison. No acceptance claimed.
+
 ## Dec 13 — Intelligence phase 2 (authorized test only)
 - [x] Baseline, restorable public-data backup and protected fingerprints.
 - [x] Central engine, registries, source quality, permissions and isolated studies/simulations.

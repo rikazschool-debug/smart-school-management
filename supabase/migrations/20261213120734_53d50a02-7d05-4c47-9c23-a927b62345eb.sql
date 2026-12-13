@@ -1,0 +1,5 @@
+GRANT EXECUTE ON FUNCTION public._ie_decision(jsonb) TO authenticated;
+CREATE OR REPLACE FUNCTION public.ie_study_evaluate(_id uuid,_revision integer,_weights jsonb DEFAULT NULL) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path=public AS $$ DECLARE j jsonb;p jsonb;k jsonb; BEGIN
+j:=ie_study_get(_id);SELECT v->'content' INTO p FROM jsonb_array_elements(j->'versions') v WHERE (v->>'revision')::integer=_revision;IF NOT FOUND THEN RAISE EXCEPTION 'study revision invalid'; END IF;
+IF _weights IS NOT NULL THEN IF jsonb_typeof(_weights) IS DISTINCT FROM 'object' OR (SELECT count(*) FROM jsonb_object_keys(_weights))<>jsonb_array_length(p->'criteria') OR EXISTS(SELECT 1 FROM jsonb_array_elements(p->'criteria') c WHERE NOT _weights ? (c->>'id')) THEN RAISE EXCEPTION 'sensitivity weights invalid'; END IF;
+SELECT jsonb_agg(jsonb_set(c,'{weight}',_weights->(c->>'id'))) INTO k FROM jsonb_array_elements(p->'criteria') c;p:=jsonb_set(p,'{criteria}',k); END IF;RETURN _ie_decision(p); END $$;

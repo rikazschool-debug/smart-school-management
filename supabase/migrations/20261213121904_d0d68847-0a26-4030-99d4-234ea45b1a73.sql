@@ -1,0 +1,2 @@
+REVOKE INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER ON public.ie_algorithm_versions,public.ie_indicator_versions,public.ie_scenarios FROM PUBLIC,anon,authenticated;
+GRANT ALL ON public.ie_algorithm_versions,public.ie_indicator_versions,public.ie_scenarios TO service_role;

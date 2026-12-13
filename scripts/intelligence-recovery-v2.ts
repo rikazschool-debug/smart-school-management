@@ -1,0 +1,14 @@
+/** Read-only backup of real test Auth/Storage. Does not claim password or provider restoration. */
+import {createClient} from '@supabase/supabase-js';
+import {mkdirSync,writeFileSync,readFileSync,chmodSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {assertTestUrl} from './lib/cleanup-policy';
+const url=process.env['SUPABASE_URL'];assertTestUrl(url);const key=process.env['SUPABASE_SERVICE_ROLE_KEY'];if(!key)throw Error('No authorized test key');const a=createClient(url!,key,{auth:{persistSession:false}}),out='/tmp/intelligence-p2-v2/recovery';mkdirSync(out,{recursive:true,mode:0o700});
+const hash=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');const users:any[]=[];
+for(let page=1;;page++){const r=await a.auth.admin.listUsers({page,perPage:1000});if(r.error)throw Error('Auth inventory unavailable');users.push(...r.data.users);if(r.data.users.length<1000)break;}
+writeFileSync(out+'/auth-metadata.json',JSON.stringify(users));chmodSync(out+'/auth-metadata.json',0o600);if(JSON.parse(readFileSync(out+'/auth-metadata.json','utf8')).length!==users.length)throw Error('Auth backup mismatch');
+const buckets=await a.storage.listBuckets();if(buckets.error)throw Error('Bucket metadata unavailable');writeFileSync(out+'/buckets.json',JSON.stringify(buckets.data));chmodSync(out+'/buckets.json',0o600);
+let objects=0,bytes=0,verified=0;const hashes:any[]=[];async function walk(bucket:string,prefix=''){
+ for(let offset=0;;offset+=1000){const r=await a.storage.from(bucket).list(prefix,{limit:1000,offset,sortBy:{column:'name',order:'asc'}});if(r.error)throw Error('Storage listing unavailable');for(const o of r.data){const name=prefix?prefix+'/'+o.name:o.name;if(!o.id){await walk(bucket,name);continue;}const d=await a.storage.from(bucket).download(name);if(d.error)throw Error('Storage binary download unavailable');const b=new Uint8Array(await d.data.arrayBuffer());const file=out+'/object-'+objects;writeFileSync(file,b);chmodSync(file,0o600);if(hash(readFileSync(file))!==hash(b)||Number(o.metadata?.['size']??b.length)!==b.length)throw Error('Storage backup digest mismatch');hashes.push({digest:hash(b),bytes:b.length});objects++;bytes+=b.length;verified++;}if(r.data.length<1000)break;}}
+for(const b of buckets.data)await walk(b.id);
+const evidence={scope:'read-only rikaz2027 real Auth metadata and real Storage binaries, local byte-for-byte backup verification; not full provider restoration',authMetadata:users.length,identities:users.reduce((n,u)=>n+(u.identities?.length??0),0),passwordHashesAvailable:false,buckets:buckets.data.length,objects,bytes,verified,hashes,providerBackupVerified:false,PITRVerified:false,VaultExtracted:false};writeFileSync('/tmp/intelligence-p2-v2/auth-storage-backup-v2.json',JSON.stringify(evidence,null,2));console.log('AUTH_STORAGE_BACKUP',users.length,buckets.data.length,objects,verified);

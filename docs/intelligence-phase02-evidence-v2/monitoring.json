@@ -1,0 +1,20 @@
+{
+  "source": "read-only cloud pg_stat_activity/pg_locks tool during test",
+  "samples": [
+    {
+      "connections": 37,
+      "active": 20,
+      "waitingLocks": 0
+    },
+    {
+      "connections": 39,
+      "waitingLocks": 0
+    }
+  ],
+  "authenticatedStatementTimeout": "8 seconds",
+  "CPU": null,
+  "memory": null,
+  "resourceToolRequired": "provider/VPS host metrics with process CPU/RSS and database statistics; not exposed by current connection",
+  "immediateCancel": "not supported; pending-only and 100ms lock timeout",
+  "secretsRead": false
+}

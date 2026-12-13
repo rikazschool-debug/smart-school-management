@@ -17,16 +17,17 @@ const tables = JSON.parse(readFileSync(tablesFile, "utf8")) as Record<string, st
 mkdirSync(out, { recursive: true });
 const manifest: Record<string, { rows: number; expected: number | null; sha256: string; error?: string }> = {};
 const only = process.env["ONLY"]?.split(",");
+const pageSize = Math.max(1, Math.min(1000, Number(process.env["BACKUP_PAGE_SIZE"] ?? 1000)));
 for (const [t, pk] of Object.entries(tables)) {
   if (only && !only.includes(t)) continue;
   const lines: string[] = []; let err: string | undefined;
   const cnt = await admin.from(t).select("*", { count: "exact", head: true });
-  for (let from = 0; ; from += 1000) {
+  for (let from = 0; ; from += pageSize) {
     let q = admin.from(t).select("*"); for (const c of pk) q = q.order(c, { ascending: true });
-    const r = await q.range(from, from + 999);
+    const r = await q.range(from, from + pageSize - 1);
     if (r.error) { err = r.error.message; break; }
     for (const row of r.data) lines.push(JSON.stringify(row));
-    if (r.data.length < 1000) break;
+    if (r.data.length < pageSize) break;
   }
   const buf = gzipSync(Buffer.from(lines.join("\n"), "utf8"));
   writeFileSync(`${out}/${t}.ndjson.gz`, buf);

@@ -1,1 +1,4 @@
 - Intelligence foundation: ie_* RPCs reuse perm_* and independently check source permission/year on execution, saved reads and exports; SQL lives only in the ordered official migrations. Studies never mutate operational tables; automation/Sanad integration is an inactive reference contract. Why: no parallel finance/automation or privilege widening.
+
+- Decision weights attach to criteria totaling 100%; immutable study revisions preserve historical approvals while current revisions return to draft. SQL validates all scores; browser scoring is a preview only. Why: no alternative-weight ambiguity or approval reuse.
+- Algorithm definitions remain immutable; lifecycle and active-version controls are RPC-only, installed implementations accept no unsupported parameter override. Synchronous execution retains bounded pending/concurrency budgets, expiry and pending-only cancellation, without a parallel queue. Why: preserve automation authority and honest containment.

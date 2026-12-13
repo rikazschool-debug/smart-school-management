@@ -1,0 +1,250 @@
+{
+  "samples": [
+    {
+      "kind": "core_after_guard",
+      "ms": 161.559237,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 31.319354000000004,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 42.909952000000004,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 26.002914000000033,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 26.464261000000022,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 44.161951999999985,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 46.40408200000002,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 36.35594699999996,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 40.10573999999997,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 40.85256399999997,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 35.47441100000003,
+      "success": true
+    },
+    {
+      "kind": "core_after_guard",
+      "ms": 25.84321799999998,
+      "success": true
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 598.110744,
+      "success": false,
+      "error": null
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 2619.970233,
+      "success": false,
+      "error": null
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 6309.610786,
+      "success": true,
+      "error": null,
+      "state": "completed"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 7138.338247,
+      "success": false,
+      "error": "P0001"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 7740.903923,
+      "success": false,
+      "error": "P0001"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 8163.721331000001,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 8161.930928,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 8159.5930260000005,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 8158.241104,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 8155.587943999999,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 8154.314881,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 9102.617178,
+      "success": false,
+      "error": "P0001"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 9359.316440999999,
+      "success": false,
+      "error": "P0001"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 9411.193534,
+      "success": true,
+      "error": null,
+      "state": "completed"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 10508.933058999999,
+      "success": true,
+      "error": null,
+      "state": "completed"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 11087.249682,
+      "success": false,
+      "error": "P0001"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 11143.571281,
+      "success": false,
+      "error": "P0001"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 12525.72912,
+      "success": true,
+      "error": null,
+      "state": "completed"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 13139.187875000001,
+      "success": true,
+      "error": null,
+      "state": "completed"
+    },
+    {
+      "kind": "guarded_50k_20users",
+      "ms": 13786.659755,
+      "success": false,
+      "error": ""
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 1372.5459879999999,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 679.835661000001,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 313.5564809999996,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 52.229239000000234,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 1542.1338160000014,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 560.2822980000019,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 144.58224599999812,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 53.51694999999745,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 80.64079700000002,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 38.01591499999995,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 32.84143800000311,
+      "success": true
+    },
+    {
+      "kind": "core_after_heavy",
+      "ms": 47.448019999999815,
+      "success": true
+    }
+  ],
+  "scope": "20 independent sessions; excess heavy runs deliberately fail closed; not all-success load acceptance"
+}

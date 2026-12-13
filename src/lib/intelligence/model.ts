@@ -6,11 +6,7 @@ export const simulationSchema = z.object({
   capacity: z.number().int().min(1).max(1_000_000), seed: z.number().int().min(0).max(2147483647),
 }).strict();
 export const forecastSchema = z.object({ series: z.array(finite.min(-1e12).max(1e12)).min(6).max(50_000), seed: z.number().int().min(0).max(2147483647) }).strict();
-export const studySchema = z.object({
-  title: z.string().trim().min(3).max(160), problem: z.string().trim().min(3).max(2000), goal: z.string().trim().min(3).max(2000),
-  template: z.number().int().min(0).max(16), start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  assumptions: z.string().max(4000), missing: z.string().max(4000), alternatives: z.array(z.object({ name: z.string().trim().min(1).max(160), weight: finite.min(0).max(1) })).min(1).max(20),
-}).strict().refine(x => x.end >= x.start, "نهاية الفترة تسبق بدايتها").refine(x => x.alternatives.some(a => a.name === "لا تغيير"), "بديل لا تغيير إلزامي").refine(x => Math.abs(x.alternatives.reduce((s,a)=>s+a.weight,0)-1)<1e-8, "مجموع الأوزان يجب أن يساوي واحدًا");
+export { decisionSchema as studySchema } from './decision';
 export function canRecommend(quality: Quality, provenance: string): boolean { return quality === "qualified" && provenance === "actual"; }
 export function explain(code: Algorithm, result: Record<string, unknown>, at: string): string[] {
   const synthetic = result["provenance"] === "synthetic";
