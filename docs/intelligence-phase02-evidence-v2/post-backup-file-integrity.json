@@ -1,0 +1,8 @@
+{
+  "scope": "all post-migration backup files rehashed and decoded; not a database restoration proof",
+  "tables": 560,
+  "rows": 181031,
+  "decodedBytes": 529069442,
+  "allFileHashesMatched": true,
+  "allRowCountsMatched": true
+}

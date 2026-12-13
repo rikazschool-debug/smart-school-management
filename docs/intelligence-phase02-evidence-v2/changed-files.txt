@@ -28,3 +28,7 @@ supabase/migrations/20261213121653_da47252d-923a-425b-b9db-26819bfb97f6.sql
 supabase/migrations/20261213121904_d0d68847-0a26-4030-99d4-234ea45b1a73.sql
 docs/RIKAZ-INTELLIGENCE-ENGINE-PHASE-02-FOUNDATION-v2.md
 docs/intelligence-phase02-evidence-v2/
+src/test/restore-backup.test.ts
+docs/intelligence-phase02-evidence-v2/post-backup-summary.json
+docs/intelligence-phase02-evidence-v2/post-backup-file-integrity.json
+docs/intelligence-phase02-evidence-v2/recovery-issues.json

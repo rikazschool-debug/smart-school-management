@@ -1,0 +1,1 @@
+{"emptyMetadataEndpoint":"rejected; zero-table restore never accepted; permanent regression test added","largeRunBackup":"first 1000-row page timed out; retry at ten rows verified 1850 rows","largeRunRestore":"first monolithic query failed memory; primary-key batched exact typed-row comparison added","providerRestore":"unverified","atomicCloudSnapshot":false}

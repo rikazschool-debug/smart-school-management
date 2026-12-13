@@ -1,0 +1,9 @@
+{
+  "tables": 560,
+  "rows": 181031,
+  "backupMismatches": 0,
+  "scope": "public typed rows; not full provider recovery",
+  "capturedDuringSyntheticLoad": true,
+  "globalSnapshotAtomic": false,
+  "inventorySource": "verified pre-change public schema plus official two-table/one-column/five-FK additions; public metadata endpoint failed empty and was not trusted"
+}
