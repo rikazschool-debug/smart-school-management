@@ -1,0 +1,1 @@
+{"localMeasuredFunctions":["intelligence explain","Sanad inspectRuns","Sanad inspectSimulation"],"externalCalls":false,"fullSanadChatTested":false,"reason":"askSanad currently calls an external Gemini endpoint; it was not invoked because this package forbids external requests. Existing deterministic local contracts are measured explicitly, not relabeled as full chat acceptance."}

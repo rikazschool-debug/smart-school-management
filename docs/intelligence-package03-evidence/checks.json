@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "browser study saved with same-school occupancy source",
+      "passed": true
+    },
+    {
+      "name": "saved source survives reload",
+      "passed": true
+    },
+    {
+      "name": "mobile source detail no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "url": "http://localhost:8080/app/intelligence?tab=decisions&scope=school&study=d4afcd5a-1f26-4a43-8399-6603043075e1"
+}

@@ -1,0 +1,12 @@
+$ vitest run src/test/intelligence-model.test.ts src/test/intelligence-definition-evidence.test.ts "--maxWorkers=1"
+
+ RUN  v4.1.11 /dev-server
+
+ ✓ src/test/intelligence-definition-evidence.test.ts (4 tests) 226ms
+ ✓ src/test/intelligence-model.test.ts (14 tests) 64ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  13:38:53
+   Duration  1.87s (transform 96ms, setup 326ms, import 97ms, tests 290ms, environment 724ms)
+

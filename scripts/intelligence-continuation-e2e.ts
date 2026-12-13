@@ -6,7 +6,7 @@ import {assertTestUrl} from './lib/cleanup-policy';
 import {TestRun} from './lib/test-run';
 import {syntheticDecision,sensitivity} from '../src/lib/intelligence/decision';
 const url=process.env['SUPABASE_URL'];assertTestUrl(url);const key=process.env['SUPABASE_SERVICE_ROLE_KEY'],pk=process.env['SUPABASE_PUBLISHABLE_KEY'];if(!key||!pk)throw Error('Test credentials unavailable');
-const admin=createClient(url!,key,{auth:{persistSession:false}}),tr=new TestRun(admin,'intelligence-p2-v2');
+const admin=createClient(url!,key,{auth:{persistSession:false},global:{fetch:(input,init)=>fetch(input,{...init,signal:AbortSignal.timeout(12000)})}}),tr=new TestRun(admin,'intelligence-p2-v2');
 const root='/tmp/intelligence-p2-v2';mkdirSync(root,{recursive:true});const fp='/tmp/browser/intelligence-p2/fixture.json';const f=JSON.parse(readFileSync(fp,'utf8'));
 const checks:{name:string;passed:boolean}[]=process.argv.includes('--resume')?JSON.parse(readFileSync(root+'/continuation-checks.json','utf8')).checks.filter((x:any)=>x.passed):[];const must=(r:any,label:string):any=>{if(r.error)throw Error(label+': '+r.error.message);return r.data;};
 const check=(name:string,passed:boolean)=>{checks.push({name,passed});console.log(passed?'PASS':'FAIL',name);if(!passed)throw Error(name);};
@@ -18,7 +18,9 @@ const run=async(c:any,code='break_even',inputs?:any,school:any=null,year:any=nul
 const deny=async(name:string,c:any,rpcname:string,args:any)=>check(name,Boolean((await c.rpc(rpcname,args)).error));
 const save=()=>{writeFileSync(fp,JSON.stringify(f));chmodSync(fp,0o600);};
 try{
- const o=await login('owner'),d=await login('delegate'),x=await login('outsider');
+ // Cleanup uses only the service-side registered fixture boundary; it must not depend on restoring three user sessions.
+ const cleaning=process.argv.includes('--cleanup');
+ const o=cleaning?admin:await login('owner'),d=cleaning?admin:await login('delegate'),x=cleaning?admin:await login('outsider');
  if(process.argv.includes('--checks')){
  if(!process.argv.includes('--resume')){
  const p=structuredClone(syntheticDecision);const b=await run(o);f.breakEven=b.id;
@@ -77,6 +79,7 @@ try{
  }else if(process.argv.includes('--load-users')){
  f.loadTags=['owner'];const pw='Test-'+crypto.randomUUID();for(let i=0;i<19;i++){const tag='load'+i;if(!f.users[tag]){const email=`iev2-${tag}-${Date.now()}@rikaz.test`;const u=must(await admin.auth.admin.createUser({email,password:pw,email_confirm:true,user_metadata:{full_name:'هوية حمل اصطناعية '+i}}),'create independent test identity').user;f.users[tag]={id:u.id,email};const c=make(),s=must(await c.auth.signInWithPassword({email,password:pw}),'independent Auth sign in').session;f.sessions[tag]=s;must(await admin.from('memberships').insert({org_id:f.org,school_id:f.school,user_id:u.id,role:'nurse'}),'load membership');await rpc(o,'perm_apply',{_org:f.org,_user:u.id,_changes:{overrides:['view','indicators','simulate','export'].map(action=>({section:'intelligence',action,effect:'grant',scope:'org'}))},_reason:'تفويض حمل اصطناعي مستقل'});}f.loadTags.push(tag);save();}check('20 distinct real Auth identities',new Set(f.loadTags.map((t:string)=>f.users[t].id)).size===20);
  }else if(process.argv.includes('--cleanup')){
+ must(await admin.from('schools').select('id').eq('org_id',f.org),'registered cleanup availability preflight');
  for(const u of Object.values<any>(f.users))tr.addUser(u.id);for(const s of f.schools)tr.addSchool(s);await tr.purgeOrg(f.org);for(const [tag,u] of Object.entries<any>(f.users)){const r=await admin.auth.admin.deleteUser(u.id);if(r.error){must(await admin.auth.admin.updateUserById(u.id,{ban_duration:'87600h'}),'disable registered identity retained by audit FK');if(f.sessions[tag]?.access_token)await admin.auth.admin.signOut(f.sessions[tag].access_token,'global');}}writeFileSync(root+'/cleanup.json',JSON.stringify({retiredOrg:f.org,usersReleasedOrDisabled:Object.keys(f.users).length,originalRowsDeleted:0,immutableAuditPreserved:true},null,2));console.log('REGISTERED_FIXTURE_RETIRED');
  }else throw Error('Use --checks --load-users --cleanup');
 } catch(e){console.error(e instanceof Error?e.message:'Check failed');process.exitCode=1;}finally{save();const out=root+(process.argv.includes('--load-users')?'/load-users-checks.json':process.argv.includes('--delta')?'/delta-checks.json':'/continuation-checks.json');writeFileSync(out,JSON.stringify({environment:'rikaz2027',realAuth:true,checks},null,2));}

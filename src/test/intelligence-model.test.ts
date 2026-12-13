@@ -8,6 +8,8 @@ describe('intelligence foundation governance',()=>{
  it('negative fixed costs refused',()=>expect(simulationSchema.safeParse({fixed:-1,price:100,variable:60,capacity:300,seed:42}).success).toBe(false));
  it('non-finite history refused',()=>expect(forecastSchema.safeParse({series:[1,2,3,4,5,Infinity],seed:42}).success).toBe(false));
  it('insufficient history refused',()=>expect(forecastSchema.safeParse({series:[1,2,3],seed:42}).success).toBe(false));
+ it('approved fifty-thousand-point history remains accepted',()=>expect(forecastSchema.parse({series:Array.from({length:50_000},(_,i)=>i),seed:42}).series).toHaveLength(50_000));
+ it('history above the approved limit is refused, not truncated',()=>expect(forecastSchema.safeParse({series:Array.from({length:50_001},(_,i)=>i),seed:42}).success).toBe(false));
  it('bounded simulation accepted',()=>expect(simulationSchema.parse({fixed:10000,price:100,variable:60,capacity:300,seed:42}).fixed).toBe(10000));
  it('no change is mandatory',()=>expect(studySchema.safeParse({...study,alternatives:[{id:'a',name:'تغيير',scores:{quality:60,cost:20,capacity:50,risk:10}}]}).success).toBe(false));
  it('criterion weights must total 100 percent',()=>expect(studySchema.safeParse({...study,criteria:study.criteria.map(c=>({...c,weight:1}))}).success).toBe(false));

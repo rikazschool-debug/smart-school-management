@@ -2,3 +2,4 @@
 
 - Decision weights attach to criteria totaling 100%; immutable study revisions preserve historical approvals while current revisions return to draft. SQL validates all scores; browser scoring is a preview only. Why: no alternative-weight ambiguity or approval reuse.
 - Algorithm definitions remain immutable; lifecycle and active-version controls are RPC-only, installed implementations accept no unsupported parameter override. Synchronous execution retains bounded pending/concurrency budgets, expiry and pending-only cancellation, without a parallel queue. Why: preserve automation authority and honest containment.
+- Forecast execution materializes typed series for regression/holdout aggregates and returns a compact immediate result; ie_run_get retains the original inputs. Keep identical formula/validation tests and a reversible baseline experiment. Why: avoid repeated parsing and input echo without losing audit evidence.

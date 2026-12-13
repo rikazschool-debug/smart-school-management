@@ -1,0 +1,9 @@
+{
+  "status": "unverified",
+  "firstAttempt": "Auth restoration timeout before retirement",
+  "serviceAttempt": "cancelled after connection-service outage; no completion result",
+  "afterCleanupFingerprints": "not available",
+  "newBoundedPreflight": "added but not exercised on the unavailable connected service",
+  "records": "cleanup-record.json",
+  "futureRequirement": "service availability and scoped retirement/identity disabling verified before reporting cleanup complete"
+}

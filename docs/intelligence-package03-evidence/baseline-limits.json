@@ -1,0 +1,9 @@
+{
+  "previousPhase2DefinitionEquality": "unverified; old OID aggregate cannot produce independent baseline hashes",
+  "newBaseline": "before this package, stable names and identity arguments, independent SHA-256 for each protected definition",
+  "CPU": null,
+  "memory": null,
+  "providerRecovery": "not exercised; required permissions and trusted isolated infrastructure unavailable",
+  "newExternalCalls": false,
+  "productionChanged": false
+}

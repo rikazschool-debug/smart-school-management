@@ -1,0 +1,108 @@
+{
+  "scope": "isolated PGlite; not cloud performance acceptance",
+  "checks": [
+    {
+      "name": "identical forecast 6",
+      "passed": true
+    },
+    {
+      "name": "stored inputs preserved 6",
+      "passed": true
+    },
+    {
+      "name": "identical forecast 30",
+      "passed": true
+    },
+    {
+      "name": "stored inputs preserved 30",
+      "passed": true
+    },
+    {
+      "name": "identical forecast 7",
+      "passed": true
+    },
+    {
+      "name": "stored inputs preserved 7",
+      "passed": true
+    },
+    {
+      "name": "identical forecast 1000",
+      "passed": true
+    },
+    {
+      "name": "stored inputs preserved 1000",
+      "passed": true
+    },
+    {
+      "name": "identical forecast 10000",
+      "passed": true
+    },
+    {
+      "name": "stored inputs preserved 10000",
+      "passed": true
+    },
+    {
+      "name": "identical forecast 50000",
+      "passed": true
+    },
+    {
+      "name": "stored inputs preserved 50000",
+      "passed": true
+    },
+    {
+      "name": "rollback exact definition",
+      "passed": true
+    }
+  ],
+  "historyRows": 20000,
+  "groups": [
+    {
+      "size": 6,
+      "baselineServerMs": 11,
+      "optimizedServerMs": 3,
+      "baselineBytes": 844,
+      "optimizedBytes": 808,
+      "identicalResult": true
+    },
+    {
+      "size": 30,
+      "baselineServerMs": 4,
+      "optimizedServerMs": 1,
+      "baselineBytes": 917,
+      "optimizedBytes": 808,
+      "identicalResult": true
+    },
+    {
+      "size": 7,
+      "baselineServerMs": 2,
+      "optimizedServerMs": 1,
+      "baselineBytes": 891,
+      "optimizedBytes": 857,
+      "identicalResult": true
+    },
+    {
+      "size": 1000,
+      "baselineServerMs": 13,
+      "optimizedServerMs": 4,
+      "baselineBytes": 19367,
+      "optimizedBytes": 911,
+      "identicalResult": true
+    },
+    {
+      "size": 10000,
+      "baselineServerMs": 92,
+      "optimizedServerMs": 41,
+      "baselineBytes": 185287,
+      "optimizedBytes": 914,
+      "identicalResult": true
+    },
+    {
+      "size": 50000,
+      "baselineServerMs": 426,
+      "optimizedServerMs": 162,
+      "baselineBytes": 909321,
+      "optimizedBytes": 916,
+      "identicalResult": true
+    }
+  ]
+}

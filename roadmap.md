@@ -1,3 +1,11 @@
+## Dec 13 — Intelligence package 3 (authorized test only; gate failed)
+- [x] Reversible engine-only materialized forecast/compact response and budget indexes; numerical equivalence/rollback 13/13, official isolated engine/restore 47/47.
+- [x] Full 1k/10k/50k × 1/5/10/20 matrix (2,160 attempts), separate admission/completion and nine core readers; gate FAILED (468 failed attempts, core impact >10%). No further heavy loads until connection-service diagnosis.
+- [x] Source-link browser 4/4, real-Auth continuation 67 checks, regression 1,471 passed/8 skipped; five financial sources identical; 471 protected functions +52 policies independently identical before/after package.
+- [x] Stop dependent phases 3/4/9 and deliver package-three report/evidence with explicit unimplemented matrices; no publish or package four.
+- [ ] Registered synthetic cleanup remains unverified: one org/two schools/22 identities. First Auth check timed out; service attempt cancelled after connection pooler outage. Credential-free exact record: docs/intelligence-package03-evidence/cleanup-record.json. Restore service availability before reconstructing a sessionless scratch fixture and running the bounded --cleanup path; then recheck fingerprints.
+- [ ] Performance/isolation, historical phase-two definition baseline, full local Sanad chat, and provider/Auth/Storage/Vault/PITR recovery remain blocked/unverified; no final acceptance. Requires connection-service diagnostics, reliable monitoring and approved isolated recovery access.
+
 ## Dec 13 — Intelligence phase 2 continuation (test only)
 - [x] Criteria-weighted study editor, immutable versions, sensitivity and four-algorithm lifecycle; actual main desktop/mobile journeys tested.
 - [x] Independent-identity cloud load and core-reader measurements, focused security, bounded heavy-run guard; failed targets retained.

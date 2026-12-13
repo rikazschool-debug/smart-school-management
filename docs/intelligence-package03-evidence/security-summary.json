@@ -1,0 +1,13 @@
+{
+  "scope": "only this package delta",
+  "newRoleOrSourceGrants": false,
+  "newOperationalWriters": false,
+  "protectedFunctionsAndPoliciesEqual": true,
+  "directTableAccessAndSourceRevocation": "real Auth continuation checks",
+  "immutableVersionAndAudit": "existing official engine tests",
+  "preExistingLinterFindings": 1652,
+  "newLinterFindings": 0,
+  "providerRecoveryVerified": false,
+  "fullLocalSanadChatTested": false,
+  "fullPlatformSecurityAcceptance": false
+}

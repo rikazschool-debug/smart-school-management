@@ -1,0 +1,10 @@
+{
+  "afterLoadConnectionPooler": "unavailable; read query did not run",
+  "firstCleanupAttempt": "failed restoring a test-user Auth session before retirement",
+  "cleanupRetriedThroughServiceBoundary": true,
+  "CPU": null,
+  "memory": null,
+  "noServerSettingsChanged": true,
+  "noResourcesPurchased": true,
+  "heavyLoadsStopped": true
+}

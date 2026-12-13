@@ -1,0 +1,267 @@
+{
+  "groups": [
+    {
+      "size": 1000,
+      "users": 1,
+      "samples": 20,
+      "success": 20,
+      "failures": 0,
+      "acceptP95": 73.72832725000013,
+      "completeP95": 77.31007120000032,
+      "totalP95": 141.1266118000007,
+      "targetMet": true
+    },
+    {
+      "size": 1000,
+      "users": 5,
+      "samples": 100,
+      "success": 100,
+      "failures": 0,
+      "acceptP95": 104.19199770000077,
+      "completeP95": 74.46093004999929,
+      "totalP95": 158.9391572500003,
+      "targetMet": true
+    },
+    {
+      "size": 1000,
+      "users": 10,
+      "samples": 200,
+      "success": 200,
+      "failures": 0,
+      "acceptP95": 148.62934089999985,
+      "completeP95": 97.0248508999998,
+      "totalP95": 210.82329115000002,
+      "targetMet": true
+    },
+    {
+      "size": 1000,
+      "users": 20,
+      "samples": 400,
+      "success": 400,
+      "failures": 0,
+      "acceptP95": 430.010402899998,
+      "completeP95": 136.55093394999824,
+      "totalP95": 574.6248046500017,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 1,
+      "samples": 20,
+      "success": 20,
+      "failures": 0,
+      "acceptP95": 158.16153129999847,
+      "completeP95": 105.74181554999855,
+      "totalP95": 278.8315873000011,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 5,
+      "samples": 100,
+      "success": 100,
+      "failures": 0,
+      "acceptP95": 340.22009045000107,
+      "completeP95": 129.11306655000007,
+      "totalP95": 436.466818300002,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 10,
+      "samples": 200,
+      "success": 200,
+      "failures": 0,
+      "acceptP95": 556.7376683000042,
+      "completeP95": 214.8491844499967,
+      "totalP95": 667.377193349997,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 20,
+      "samples": 400,
+      "success": 400,
+      "failures": 0,
+      "acceptP95": 969.0455483999982,
+      "completeP95": 479.7699525000047,
+      "totalP95": 1105.6398999000023,
+      "targetMet": true
+    },
+    {
+      "size": 50000,
+      "users": 1,
+      "samples": 20,
+      "success": 20,
+      "failures": 0,
+      "acceptP95": 995.1835284499962,
+      "completeP95": 309.99998745000124,
+      "totalP95": 1220.056375999997,
+      "targetMet": true
+    },
+    {
+      "size": 50000,
+      "users": 5,
+      "samples": 100,
+      "success": 96,
+      "failures": 4,
+      "acceptP95": 6096.99223584999,
+      "completeP95": 1263.1447722000055,
+      "totalP95": 6864.162598250011,
+      "targetMet": false
+    },
+    {
+      "size": 50000,
+      "users": 10,
+      "samples": 200,
+      "success": 121,
+      "failures": 79,
+      "acceptP95": 8333.273009399998,
+      "completeP95": 1861.8709084000095,
+      "totalP95": 9837.937155949987,
+      "targetMet": false
+    },
+    {
+      "size": 50000,
+      "users": 20,
+      "samples": 400,
+      "success": 15,
+      "failures": 385,
+      "acceptP95": 1986.2030099999856,
+      "completeP95": 12001.211274400004,
+      "totalP95": 12231.352989099998,
+      "targetMet": false
+    }
+  ],
+  "core": [
+    {
+      "label": "student_account",
+      "beforeP95": 89.0669193999999,
+      "duringP95": 700.0478966999822,
+      "afterP95": 5460.370320249978,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 2,
+      "changePercent": 685.9796896713854,
+      "targetMet": false
+    },
+    {
+      "label": "balances",
+      "beforeP95": 66.94472299999997,
+      "duringP95": 561.6236433499939,
+      "afterP95": 5461.4177474499975,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 2,
+      "changePercent": 738.9363913717204,
+      "targetMet": false
+    },
+    {
+      "label": "finance_report",
+      "beforeP95": 100.67954394999987,
+      "duringP95": 584.2917352500182,
+      "afterP95": 108.41762654998159,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 1,
+      "changePercent": 480.3480154222718,
+      "targetMet": false
+    },
+    {
+      "label": "bank_internal",
+      "beforeP95": 65.78029029999982,
+      "duringP95": 432.57138395000146,
+      "afterP95": 65.16330499998584,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 2,
+      "changePercent": 557.6002963459142,
+      "targetMet": false
+    },
+    {
+      "label": "attendance",
+      "beforeP95": 65.4228857500002,
+      "duringP95": 519.2656065500121,
+      "afterP95": 5451.047836149979,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 3,
+      "changePercent": 693.7063622266318,
+      "targetMet": false
+    },
+    {
+      "label": "admissions",
+      "beforeP95": 66.69120980000021,
+      "duringP95": 519.6045387999997,
+      "afterP95": 5439.38585169999,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 4,
+      "changePercent": 679.1199775176339,
+      "targetMet": false
+    },
+    {
+      "label": "hr",
+      "beforeP95": 100.77423985000013,
+      "duringP95": 373.6823488000038,
+      "afterP95": 63.61047434998908,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 4,
+      "changePercent": 270.81137933287357,
+      "targetMet": false
+    },
+    {
+      "label": "automation",
+      "beforeP95": 58.808914700000145,
+      "duringP95": 331.80922095000346,
+      "afterP95": 52.47071944999625,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 3,
+      "changePercent": 464.21585510062584,
+      "targetMet": false
+    },
+    {
+      "label": "owner_dashboard",
+      "beforeP95": 78.02037709999988,
+      "duringP95": 300.538699550004,
+      "afterP95": 66.23805609998817,
+      "samples": {
+        "before": 12,
+        "during": 242,
+        "after": 12
+      },
+      "failures": 2,
+      "changePercent": 285.2053921308264,
+      "targetMet": false
+    }
+  ],
+  "gatePassed": false,
+  "sanadValid": true,
+  "note": "Deliberate heavy-limit refusals remain failures; accepting a request is never treated as completed work."
+}

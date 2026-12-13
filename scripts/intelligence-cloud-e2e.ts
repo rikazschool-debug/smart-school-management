@@ -5,7 +5,7 @@ import {TestRun} from './lib/test-run';
 import {assertTestUrl} from './lib/cleanup-policy';
 import {acadRow} from './lib/academic-fixture';
 const url=process.env['SUPABASE_URL'];assertTestUrl(url);const service=process.env['SUPABASE_SERVICE_ROLE_KEY'],pk=process.env['SUPABASE_PUBLISHABLE_KEY'];if(!service||!pk)throw Error('Test credentials unavailable');
-const admin=createClient(url!,service,{auth:{persistSession:false}});const tr=new TestRun(admin,'intelligence-p2');const out='/tmp/browser/intelligence-p2';mkdirSync(out,{recursive:true});const file=out+'/fixture.json';
+const admin=createClient(url!,service,{auth:{persistSession:false}});const tr=new TestRun(admin,'intelligence-p2');const out='/tmp/browser/intelligence-p2';mkdirSync(out,{recursive:true});mkdirSync('/tmp/intelligence-p2',{recursive:true});const file=out+'/fixture.json';
 const checks:{name:string;passed:boolean}[]=[];const must=(r:any,label:string):any=>{if(r.error)throw Error(label+': '+r.error.message);return r.data;};
 const check=(name:string,passed:boolean)=>{checks.push({name,passed});console.log(passed?'PASS':'FAIL',name);if(!passed)throw Error(name);};
 const make=()=>createClient(url!,pk,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:async(input,init)=>{const h=new Headers(init?.headers);if(h.get('Authorization')===`Bearer ${pk}`)h.delete('Authorization');h.set('apikey',pk);return fetch(input,{...init,headers:h});}}});

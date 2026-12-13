@@ -1,0 +1,102 @@
+{
+  "source": "docs/intelligence-phase02-evidence-v2/performance-summary.json",
+  "historicalOnly": true,
+  "groups": [
+    {
+      "size": 1000,
+      "users": 1,
+      "samples": 20,
+      "failures": 0,
+      "P95": 108.98679704999988,
+      "targetMet": true
+    },
+    {
+      "size": 1000,
+      "users": 5,
+      "samples": 100,
+      "failures": 0,
+      "P95": 171.3595397999998,
+      "targetMet": true
+    },
+    {
+      "size": 1000,
+      "users": 10,
+      "samples": 200,
+      "failures": 0,
+      "P95": 192.89692840000015,
+      "targetMet": true
+    },
+    {
+      "size": 1000,
+      "users": 20,
+      "samples": 400,
+      "failures": 0,
+      "P95": 462.9818619500001,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 1,
+      "samples": 20,
+      "failures": 0,
+      "P95": 195.24626524999806,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 5,
+      "samples": 100,
+      "failures": 0,
+      "P95": 499.32270769999866,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 10,
+      "samples": 200,
+      "failures": 0,
+      "P95": 837.6809525999985,
+      "targetMet": true
+    },
+    {
+      "size": 10000,
+      "users": 20,
+      "samples": 400,
+      "failures": 0,
+      "P95": 1543.0616809999997,
+      "targetMet": true
+    },
+    {
+      "size": 50000,
+      "users": 1,
+      "samples": 20,
+      "failures": 0,
+      "P95": 3582.4843006500087,
+      "targetMet": false
+    },
+    {
+      "size": 50000,
+      "users": 5,
+      "samples": 100,
+      "failures": 3,
+      "P95": 10242.987659700006,
+      "targetMet": false
+    },
+    {
+      "size": 50000,
+      "users": 10,
+      "samples": 200,
+      "failures": 149,
+      "P95": 24324.68160690001,
+      "targetMet": false
+    },
+    {
+      "size": 50000,
+      "users": 20,
+      "samples": 120,
+      "failures": 111,
+      "P95": 8227.5669737,
+      "targetMet": false
+    }
+  ]
+}

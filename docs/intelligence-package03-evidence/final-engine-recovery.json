@@ -1,0 +1,11 @@
+{
+  "scope": "isolated PGlite full engine data-directory snapshot; permissions outside ie use fixture doubles",
+  "RTO_ms": 859.1034949999998,
+  "RPO": "zero within fixed local snapshot, not provider guarantee",
+  "functions": 26,
+  "structureIdentical": true,
+  "AuthRestored": false,
+  "StorageRestored": false,
+  "VaultRestored": false,
+  "providerPITR": false
+}
