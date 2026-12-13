@@ -10,6 +10,7 @@ export const SF_GROUPS = [
   { label: "sf.219", items: [["arrears", "sf.220"], ["previous", "sf.012"], ["adjustments", "sf.221"]] },
   { label: "sf.222", items: [["discounts", "sf.223"], ["transport", "sf.224"], ["buses", "sf.225"]] },
   { label: "sf.226", items: [["pending", "sf.227"], ["bulk", "sf.228"], ["pay", "sf.229"]] },
+  { label: "التكامل المحاسبي", items: [["wafeq", "التكامل المحاسبي — وافق"]] },
 ] as const;
 export type SfView = (typeof SF_GROUPS)[number]["items"][number][0];
 /** Owner-only setup pages (carry-forward, payment links, fee creation); hidden from granted staff. */

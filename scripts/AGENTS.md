@@ -246,3 +246,5 @@
 - wafeq-phase03-e2e.ts uses registered synthetic groups/schools and real test Auth to check source staging, branch approval and 2,000 bounded history rows; --keep stores browser sessions only under /tmp/browser, teardown uses TestRun and retirement for immutable history. wafeq-phase03-isolated.ts checks the phase03 SQL without remote calls. Why: test simulation without changing original financial/bank rows or claiming Wafeq acceptance.
 
 - wafeq-phase03-journey.py exercises existing ten sections, 23 typed unapproved policies, source-preview/simulation, Excel download and mobile operations; initial run requires phase03-e2e --keep, teardown after. Why: browser acceptance must exercise real components without Wafeq requests.
+
+- wafeq-worker-load.ts measures only an in-process synthetic provider at 10/20 concurrent tasks; do not label it independent-user, remote-worker or Wafeq throughput. Why: acceptance evidence must preserve the actual tested boundary.

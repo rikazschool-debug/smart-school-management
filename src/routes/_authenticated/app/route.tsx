@@ -267,7 +267,8 @@ function Shell() {
   const delegatedPages = workspacePages(sp);
   baseNav.push(...delegatedPages);
   if (pcRole && au.data?.perms?.["au_view.center"]) baseNav.push("automation");
-  if (owner || sp?.["wafeq.view"]) baseNav.push("integrations");
+  if (owner) baseNav.push("integrations");
+  if (owner || sp?.["wafeq.view"]) baseNav.push("finance");
   const btOff: [string, NavKey][] = [["bt_schedule.view", "schedule"], ["bt_classroom.view", "classrooms"], ["bt_homework.view", "homework"]];
   for (const [k, n] of btOff) if (sp && sp[k] === false && !(n === "schedule" && delegatedPages.includes("schedule")) && baseNav.includes(n)) {
     for (let i = baseNav.length - 1; i >= 0; i--) if (baseNav[i] === n || (n === "homework" && baseNav[i] === "tests")) baseNav.splice(i, 1);
@@ -354,7 +355,7 @@ function Shell() {
                   </Link>;
                 const submenu = <>
                   {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
-                  {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
+                  {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} wafeq={owner || !!sp?.["wafeq.view"]} studentFinance={owner || !!sp?.["student_finance.view"]} /></div>}
                   {k === "family_finance" && <FamilyFinanceNav current={path.startsWith("/app/family-finance") ? famChild || null : undefined} onPick={() => setOpen(false)} />}
                   {k === "procurement" && (
                     <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
@@ -508,9 +509,9 @@ function Shell() {
         </header>
         <main data-internal-page className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 md:py-8 ${schoolAppearance ? "min-w-0 max-w-7xl lg:px-8" : "max-w-6xl"}`}>
           <PageMetaProvider value={meta}>
-            {!branchOnly && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) && <WorkspaceYearSelect />}
+            {!branchOnly && !(cleanPath === "/app/finance" && sfView === "wafeq") && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) && <WorkspaceYearSelect />}
             {headers === 0 && meta.exact && curKey !== "home" && curKey !== "school_home" && meta.label && <AutoHeader />}
-            {branchOnly && (cleanPath === "/app" || cleanPath === "/app/school-home") ? <BranchHome name={active.schoolName} /> : branchOnly && !["/app/org-docs", "/app/profile", "/app/support", "/app/notifications"].includes(cleanPath) ? <ForbiddenState /> : workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) ? <WorkspaceYearContent><Outlet /></WorkspaceYearContent> : <Outlet />}
+            {branchOnly && (cleanPath === "/app" || cleanPath === "/app/school-home") ? <BranchHome name={active.schoolName} /> : branchOnly && !["/app/org-docs", "/app/profile", "/app/support", "/app/notifications"].includes(cleanPath) ? <ForbiddenState /> : !(cleanPath === "/app/finance" && sfView === "wafeq") && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) ? <WorkspaceYearContent><Outlet /></WorkspaceYearContent> : <Outlet />}
           </PageMetaProvider>
           <ConfirmHost />
         </main>

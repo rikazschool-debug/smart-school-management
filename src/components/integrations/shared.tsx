@@ -24,8 +24,10 @@ export const SCOPE_TYPES: { k: ScopeType; l: string; d: string }[] = [
 export const OP_LABEL: Record<string, string> = { get read() { return tr("ws24.panels.197"); }, get create() { return tr("ws24.panels.199"); }, get update() { return tr("ws24.keys.27"); }, get cancel() { return tr("ws24.panels.200"); } };
 
 export async function rpc<T = unknown>(fn: string, args: Record<string, unknown>): Promise<T> {
-  const { data, error } = await db.rpc(fn, args);
+  const checked = ["wf_preview_source", "wf_operations_list", "wf_sim_recover", "wf_operation_review", "wf_reconcile_cached"].includes(fn);
+  const { data, error } = await db.rpc(checked ? "wf_checked_call" : fn, checked ? { _org: args["_org"], _connection: args["_connection"], _call: fn, _args: args } : args);
   if (error) throw error;
+  if (checked) { const result = data as {ok:boolean;data:T}; if (!result?.ok) throw new Error("غير مصرح بالإجراء أو غير متاح"); return result.data; }
   return data as T;
 }
 export async function act<T = unknown>(fn: string, args: Record<string, unknown>, ok?: string): Promise<T | null> {

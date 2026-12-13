@@ -38,7 +38,7 @@ const row = (x: unknown): JsonRow => x && typeof x === 'object' && !Array.isArra
 const list = (x: unknown): JsonRow[] => Array.isArray(x) ? x.map(row) : [];
 const present = (x: unknown) => x !== null && x !== undefined && x !== '';
 /** Explicit outbound allowlists remove keys, school person identifiers and unrelated PII. */
-const allowed = new Set(['name','is_customer','is_supplier','external_id','currency','contact','invoice_date','invoice_due_date','invoice_number','line_items','paid_through_account','amount','date','reference','branch','cost_center','tax_amount_type','invoice_payments','bill_payments','credit_note_payments','debit_note_payments','credit_notes','debit_notes','credit_note_date','credit_note_number','debit_note_date','debit_note_number','credit_note','debit_note','invoice','bill','bill_date','bill_due_date','bill_number','account','description','tax_rate','purchase_order_date','purchase_order_number','status']);
+const allowed = new Set(['name','is_customer','is_supplier','external_id','currency','contact','invoice_date','invoice_due_date','invoice_number','line_items','paid_through_account','amount','date','reference','branch','cost_center','tax_amount_type','invoice_payments','bill_payments','credit_note_payments','debit_note_payments','credit_notes','debit_notes','credit_note_date','credit_note_number','debit_note_date','debit_note_number','credit_note','debit_note','invoice','bill','bill_date','bill_due_date','bill_number','account','description','tax_rate','purchase_order_date','purchase_order_number','status','prepayments','exchange_rate','payment_fees','payment_fees_account']);
 const lineAllowed = new Set(['description','quantity','unit_amount','item','account','tax_rate','cost_center','amount','amount_to_bcy','currency']);
 export function validateContract(kind: DocumentKind, input: JsonRow): JsonRow {
  const out = Object.fromEntries(Object.entries(input).filter(([k])=>allowed.has(k)));
@@ -59,6 +59,11 @@ export function validateContract(kind: DocumentKind, input: JsonRow): JsonRow {
   const idKey = key.replace('_payments','');
   out[key] = list(out[key]).map(a=> { if(!present(a[idKey]) || money(a['amount'])<=0n || money(a['amount_to_pcy'])<=0n) throw new Error('invalid_allocation'); return {[idKey]:a[idKey],amount:a['amount'],amount_to_pcy:a['amount_to_pcy']}; });
  }
+ for(const key of ['credit_notes','debit_notes']) if(out[key]!==undefined) {
+  if(!Array.isArray(out[key])||(out[key] as unknown[]).length===0)throw new Error('advance_lines_required');
+  out[key]=list(out[key]).map(a=>{if(money(a['amount'])<=0n)throw new Error('positive_advance_required');return {amount:a['amount'],...(a['currency']?{currency:a['currency']}:{}),...(a['exchange_rate']?{exchange_rate:a['exchange_rate']}:{})};});
+ }
+ if(out['prepayments']!==undefined){if(!Array.isArray(out['prepayments']))throw new Error('invalid_prepayments');out['prepayments']=list(out['prepayments']).map(a=>{if(!a['prepayment_invoice']||money(a['amount'])<=0n)throw new Error('invalid_prepayment');return {prepayment_invoice:a['prepayment_invoice'],amount:a['amount'],...(a['tax_rate']?{tax_rate:a['tax_rate']}:{})};});}
  // This phase never prepares POSTED or tax-authority calls implicitly.
  if(out['status']!==undefined && out['status']!=='DRAFT') throw new Error('posting_disabled');
  return out;
@@ -125,7 +130,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   if(source['kind']!=='purchase'||source['status']!=='approved')blockers.push('purchase_order_requires_approved_purchase');
   const account=find('expense',String(source['category_id']??'default'));payload={...common,purchase_order_date:source['date'],purchase_order_number:policy('D17')['purchase_order_prefix']?`${String(policy('D17')['purchase_order_prefix'])}-${String(source['id'])}`:policy('D17')['purchase_order_number'],line_items:[{description:'طلب شراء معتمد',quantity:1,unit_amount:source['amount'],account:account['account_id']}]};
  } else if(sourceType==='pc_disb' || sourceType==='pc_custodies') {
-  kind='journal';operation='journal.create';const journal=policy(sourceType==='pc_disb'?'D14':'D15');policy('D16');policy('D21');
+  kind='journal';operation='journal.create';const custodyPolicy=policy('D12');const journal=sourceType==='pc_disb'?custodyPolicy:{debit_account:custodyPolicy['settlement_debit_account'],credit_account:custodyPolicy['settlement_credit_account']};policy('D16');policy('D21');
   if(sourceType==='pc_disb' && (source['commissioned']!==true || source['paid']!==true))blockers.push('disbursement_not_commissioned_and_paid');
   if(sourceType==='pc_custodies' && source['closed']!==true)blockers.push('custody_settlement_not_closed');
   if(!journal['debit_account']||!journal['credit_account'])blockers.push('explicit_journal_accounts_required');

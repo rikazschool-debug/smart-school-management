@@ -17,4 +17,6 @@
 
 - brandHeaderHtml accepts an explicit document ExportBrand and resolveExportBrand converts its authorized logo to a data URL without mutating active-page branding. Why: child receipts can belong to a different school than the active guardian context.
 
-- Wafeq financial.ts contains pure contracts; wafeq-financial.functions.ts stages only trusted wf_preview_source records and wafeq-financial.server.ts simulates without fetch. Why: synthetic outcomes can never become Wafeq confirmation.
+- Wafeq financial.ts contains pure contracts; wafeq-financial.functions.ts stages trusted wf_preview_source records through wf_checked_call. The server worker dispatches only an invocation-local isolated provider under the existing claim/fence/finish lifecycle; financial-transport requires an injected non-native fetch and is not installed in app code. Why: contract execution cannot become external Wafeq confirmation.
+
+- Corrective plans require explicit policies and original document IDs; independent resource writable allowlists derive from official Accounting API contracts. Ambiguous writes become unknown; recovery proves the whole payload and complete candidate search. Why: prevent invented corrections, duplicate posting and cross-resource fields.

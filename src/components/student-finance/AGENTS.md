@@ -22,3 +22,5 @@
 - Guardian «الحسابات المالية» is /app/family-finance (NavKey family_finance): family summary, then each linked child by name (side menu FamilyFinanceNav, ?c=); the chosen child shows only his fees, previous balance and receipts; fees not set up render «غير مهيّأة», never zero. The home page reuses the same FamilyFinance component.
 
 - gateway-payment.ts recognizes only frozen payment_gateway metadata, not method alone; receiptIssuer hides a human issuer only for such automatic receipts. GatewayDetails/statement and receipts expose the same safe snapshot fields; PDF resolves the receipt school logo through existing RLS-bound reads. Why: historical electronic and manual documents retain their original issuer and unrelated school branding cannot leak into a receipt.
+
+- Accounting integration is an existing finance view (?v=wafeq) with eight shared Wafeq sections, independent of school academic-year availability. Keep student-account authorization separate from wafeq.view; delegated users never receive connection credentials or setup controls. Why: financial administration without a parallel route or privilege widening.

@@ -74,12 +74,12 @@ describe('expanded synthetic source contracts',()=>{
   expect(buildSourcePreview({...p.source,status:'pending'},x).blockers).toContain('purchase_order_requires_approved_purchase');
  });
  it('disbursement needs the existing commission and paid evidence',()=>{
-  const x=policies([{key:'D14',value:{debit_account:'a',credit_account:'b'}},{key:'D16',value:{}},{key:'D21',value:{}}]);
+  const x=policies([{key:'D12',value:{debit_account:'a',credit_account:'b'}},{key:'D16',value:{}},{key:'D21',value:{}}]);
   const p=buildSourcePreview({id:'r',source_type:'pc_disb',school_id:'s1',date:'2026-12-13',amount:'0.25',commissioned:true,paid:true},x);expect(p.blockers).toEqual([]);expect(p.payload['line_items']).toEqual(expect.arrayContaining([expect.objectContaining({amount:'-0.25'})]));
   expect(buildSourcePreview({...p.source,commissioned:false},x).blockers).toContain('disbursement_not_commissioned_and_paid');
  });
  it('custody is a balanced approved-policy journal, never revenue',()=>{
-  const p=buildSourcePreview({id:'r',source_type:'pc_custodies',school_id:'s1',date:'2026-12-13',amount:'100',closed:true},policies([{key:'D15',value:{debit_account:'a',credit_account:'b'}},{key:'D16',value:{}},{key:'D21',value:{}}]));expect(p.blockers).toEqual([]);expect(p.operation).toBe('journal.create');expect(p.payload).not.toHaveProperty('invoice_number');
+  const p=buildSourcePreview({id:'r',source_type:'pc_custodies',school_id:'s1',date:'2026-12-13',amount:'100',closed:true},policies([{key:'D12',value:{settlement_debit_account:'a',settlement_credit_account:'b'}},{key:'D16',value:{}},{key:'D21',value:{}}]));expect(p.blockers).toEqual([]);expect(p.operation).toBe('journal.create');expect(p.payload).not.toHaveProperty('invoice_number');
  });
  it('supplier return needs its original bill and approved refund',()=>{
   const x=policies([{key:'D11',value:{}},{key:'D16',value:{}},{key:'D17',value:{debit_note_number:'DN-SYN'}}]);x.mappings.push({category:'expense',key:'refund.e',approved:true,value:{contact_id:'supplier',bill_id:'original',account_id:'a'}} as any);

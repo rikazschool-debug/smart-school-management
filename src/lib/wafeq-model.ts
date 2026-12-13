@@ -43,3 +43,24 @@ export const POLICY_LABELS = {
 } as const;
 export type PolicyCode = keyof typeof POLICY_LABELS;
 export const OPERATION_LABELS: Record<string, string> = { blocked: "محظور", pending: "بانتظار المعالجة", queued: "في الطابور", sending: "قيد الإرسال", sent: "أُرسل", confirmed: "مؤكد", succeeded: "ناجح", failed: "فشل", rejected: "مرفوض", unknown: "نتيجة غير معروفة — مطابقة مطلوبة", needs_review: "يحتاج مراجعة", resolved: "تمت المعالجة", open: "مفتوح", disabled: "معطّل" };
+
+export const TECHNICAL_SECTIONS = [
+ {value:'overview',label:'نظرة عامة على الاتصال'}, {value:'connection',label:'إعدادات الاتصال'}, {value:'schools',label:'ربط المنشآت والمدارس'},
+];
+export const FINANCE_SECTIONS = [
+ {value:'overview',label:'النظرة العامة المالية'}, {value:'accounts',label:'الحسابات ومراكز التكلفة'},
+ {value:'customers',label:'العملاء والخدمات والرسوم'}, {value:'payments',label:'طرق السداد والضرائب'},
+ {value:'policies',label:'السياسات المحاسبية'}, {value:'sync',label:'المزامنة والمطابقة المحاسبية'},
+ {value:'operations',label:'العمليات والترحيل المحاسبي'}, {value:'audit',label:'سجل التدقيق المالي'},
+];
+export type WafeqFilters = {wf_connection?:string;wf_tab?:string;wf_school?:string;wf_from?:string;wf_to?:string;wf_operation?:string;wf_offset?:string};
+export function wafeqSearch(s:Record<string,unknown>):WafeqFilters {
+ return Object.fromEntries(['wf_connection','wf_tab','wf_school','wf_from','wf_to','wf_operation','wf_offset'].flatMap(k=>typeof s[k]==='string'&&s[k]?[[k,s[k]]]:[]));
+}
+export function wafeqDestination(tab:string|undefined):'technical'|'financial' {return tab&&FINANCE_SECTIONS.some(x=>x.value===tab)&&tab!=='overview'?'financial':'technical';}
+export const POLICY_GROUPS: {label:string;codes:PolicyCode[]}[] = [
+ {label:'سياسات العملاء',codes:['D01','D02','D03','D15']}, {label:'سياسات الفوترة',codes:['D06','D07','D08','D14','D17']},
+ {label:'سياسات الإيرادات',codes:['D21']}, {label:'سياسات التحصيل',codes:['D19','D22']}, {label:'سياسات الضرائب',codes:['D05']},
+ {label:'سياسات الأرصدة السابقة والدائنة',codes:['D09','D10']}, {label:'سياسات الإلغاء والاسترداد',codes:['D11']},
+ {label:'سياسات المشتريات والمصروفات',codes:['D04','D12','D13','D20','D23']}, {label:'سياسات الترحيل المحاسبي',codes:['D16']}, {label:'سياسات الفترات المالية',codes:['D18']},
+];

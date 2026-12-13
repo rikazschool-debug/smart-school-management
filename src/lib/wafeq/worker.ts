@@ -1,0 +1,64 @@
+/** Resource dispatch shared by the isolated worker and future authorized transport.
+ * No global fetch, credentials, timers, queues, or accounting writes. */
+import { resourcePayload } from './writable-fields';
+import { FINANCIAL_CONTRACTS, validateContract, requestHash, type DocumentKind, type JsonRow } from './financial';
+
+export interface DispatchRequest { kind: DocumentKind; method: 'POST' | 'PATCH'; documentId?: string; payload: JsonRow; idempotencyKey: string; organization: string }
+export type DispatchResponse = { status: number; document?: JsonRow; retryAfterSeconds?: number };
+export interface FinancialProvider {
+  readonly mode: 'isolated';
+  request(request: DispatchRequest & { path: string }): Promise<DispatchResponse>;
+  retrieve(kind: DocumentKind, id: string, organization: string): Promise<JsonRow | null>;
+  search(kind: DocumentKind, externalId: string, organization: string): Promise<{ complete: boolean; documents: JsonRow[] }>;
+}
+export type WorkerOutcome = { outcome: 'succeeded' | 'retry' | 'unknown' | 'needs_review' | 'dead_letter'; retrySeconds: number; result: JsonRow };
+const review = (code: string): WorkerOutcome => ({ outcome: 'needs_review', retrySeconds: 0, result: { synthetic: true, code, noExternalRequest: true } });
+export async function dispatchFinancial(provider: FinancialProvider, request: DispatchRequest, blockers: string[] = [], attempt = 1): Promise<WorkerOutcome> {
+  if (provider.mode !== 'isolated') throw new Error('external_posting_disabled');
+  if (blockers.length) return { ...review('policy_or_dependency_missing'), result: { synthetic: true, blockers, noExternalRequest: true } };
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(request.idempotencyKey)) return review('invalid_idempotency_key');
+  if (!request.organization || (request.method === 'PATCH' && !request.documentId)) return review('official_identity_required');
+  let payload: JsonRow;
+  try { payload = validateContract(request.kind, resourcePayload(request.kind, request.payload)); } catch { return review('invalid_contract'); }
+  const path = FINANCIAL_CONTRACTS[request.kind].path + (request.method === 'PATCH' ? `${encodeURIComponent(request.documentId!)}/` : '');
+  try {
+    const response = await provider.request({ ...request, payload, path });
+    if (response.status === 429) return { outcome: attempt >= 5 ? 'dead_letter' : 'retry', retrySeconds: Math.max(1, response.retryAfterSeconds ?? 60, Math.min(3600, 2 ** attempt)), result: { synthetic: true, code: 'rate_limited' } };
+    // A write can have committed before a 5xx or a lost response. Never blindly retry.
+    if (response.status >= 500) return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: true, code: 'ambiguous_write' } };
+    if (response.status === 409) return review('document_conflict');
+    if (response.status < 200 || response.status >= 300) return { outcome: 'dead_letter', retrySeconds: 0, result: { synthetic: true, code: 'provider_rejected', status: response.status } };
+    if (!response.document?.['id']) return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: true, code: 'missing_document_identity' } };
+    return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: true, documentId: String(response.document['id']), kind: request.kind, requestHash: requestHash(payload), providerAcceptance: false, noExternalRequest: true } };
+  } catch {
+    return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: true, code: 'response_lost' } };
+  }
+}
+/** Strict proof includes resource, canonical organization, official ID, all request fields,
+ * including lines/contact/branch/allocations. An incomplete search never establishes uniqueness. */
+export function sameDocument(expected: DispatchRequest, actual: JsonRow): boolean {
+  if (!actual['id'] || actual['organization_id'] !== expected.organization || actual['_kind'] !== expected.kind) return false;
+  if (expected.documentId && String(actual['id']) !== expected.documentId) return false;
+  const projection = Object.fromEntries(Object.keys(expected.payload).map(k => [k, actual[k]]));
+  return requestHash(projection) === requestHash(expected.payload);
+}
+export async function recoverFinancial(provider: FinancialProvider, request: DispatchRequest): Promise<WorkerOutcome> {
+  if (provider.mode !== 'isolated') throw new Error('external_posting_disabled');
+  const found = request.documentId
+    ? { complete: true, documents: [await provider.retrieve(request.kind, request.documentId, request.organization)].filter((x): x is JsonRow => x !== null) }
+    : await provider.search(request.kind, String(request.payload['external_id'] ?? ''), request.organization);
+  if (!found.complete || found.documents.length !== 1 || !found.documents[0] || !sameDocument(request, found.documents[0])) return review('recovery_not_proven');
+  return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: true, recovered: true, documentId: String(found.documents[0]['id']), providerAcceptance: false, noExternalRequest: true } };
+}
+export interface AccountingEvent { id: string; eventType: string; organization: string | null; payload: JsonRow }
+const eventKinds: Record<string, DocumentKind> = { invoice: 'invoice', simplified_invoice: 'simplified', payment: 'payment', credit_note: 'credit', debit_note: 'debit', bill: 'bill', expense: 'expense', purchase_order: 'purchaseOrder', manual_journal: 'journal', contact: 'contact', item: 'item' };
+export async function inspectAccountingEvent(provider: FinancialProvider, event: AccountingEvent, expected?: DispatchRequest): Promise<{ state: 'processed' | 'ignored' | 'needs_review'; result: JsonRow }> {
+  if (provider.mode !== 'isolated') throw new Error('external_posting_disabled');
+  if (event.eventType === 'webhook.test') return { state: 'ignored', result: { testEvent: true, noBalanceChanges: true } };
+  const kind = eventKinds[event.eventType.split('.')[0] ?? ''];
+  if (!kind || !event.organization || !event.payload['id'] || !expected || expected.organization !== event.organization || expected.kind !== kind) return { state: 'needs_review', result: { code: 'unresolved_event_identity', noBalanceChanges: true } };
+  // Always retrieve current state; event occurrence time must not overwrite newer state.
+  const current = await provider.retrieve(kind, String(event.payload['id']), event.organization);
+  const matched = !!current && sameDocument({ ...expected, documentId: String(event.payload['id']) }, current);
+  return { state: matched ? 'processed' : 'needs_review', result: { code: matched ? 'current_document_matches' : 'current_document_differs', noBalanceChanges: true, synthetic: true } };
+}

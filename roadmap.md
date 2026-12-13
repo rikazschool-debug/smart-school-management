@@ -1,3 +1,14 @@
+## Dec 13 — Wafeq phase 03 completion v2 (test only, partial acceptance)
+- [x] Reused shared UI: three technical/eight financial sections, selected connection/filters/legacy redirects, year independence; browser19+5.
+- [x] Isolated worker dispatch,13 resource HTTP contracts, corrective-plan gates, strict unknown proof, fenced synthetic resolution and signed-event review; real posting remains disabled.
+- [x] Durable generic refusal facade tested live; five old guarded RPCs and new intentional facade warning documented, linter1651 not clean.
+- [x] Public backup560/177449/FK1036, typed Auth8/8,Storage395/395,independent application encryption re-entry; full provider/catalog/Vault-root restore remains blocked by recovery environment.
+- [x] SQL47/47,live36+9+2,RLS96/96,regression1711/0/8,2000 isolated tasks at10/20,scoped concurrent reads; original five finance and45 bank hashes match; fixtures retired.
+- [x] Delivered v2 report/evidence/future guide, without publication or phase-four start.
+- [ ] Complete multi-source corrective/update orchestration and persisted worker/current-document-consumer end-to-end acceptance; remaining source-policy/original-ID contracts and independent recovery environment must be supplied/verified. Report labels these engineering gaps separately, not external acceptance.
+- [ ] Full worker database load with10/20 independent users and hosted Auth/Storage/Vault/catalog restore remain unverified; authorized separate environment required.
+- [ ] Actual Wafeq Demo/OAuth/documents/tax acceptance awaits phase-four approval and authorized environment; no credentials requested now.
+
 ## Dec 13 — Wafeq phase 03 (test-only, partial external acceptance)
 - [x] Verified public-data backup/isolated restore; original finance five tables and 45 banking tables compared unchanged.
 - [x] Corrected OAuth contracts, pagination, connection/branch isolation and bounded incremental reference sync.

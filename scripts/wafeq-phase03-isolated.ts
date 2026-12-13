@@ -32,6 +32,7 @@ try{
  await db.exec(readFileSync('supabase/migrations/20261213154556_0e2ff913-fd59-4810-8c55-b945c28e7345.sql','utf8'));
  await db.exec(`create or replace function _wf_crypt(_value text) returns bytea language sql as $$select convert_to(_value,'UTF8')$$;create or replace function _wf_decrypt(_value bytea) returns text language sql as $$select convert_from(_value,'UTF8')$$;`);
  await db.exec(readFileSync('db/wafeq-phase03.sql','utf8'));
+ await db.exec(readFileSync('db/wafeq-phase03-completion.sql','utf8'));
  await db.query("select set_config('test.uid',$1,false)",[owner]);
  await db.query('insert into organizations values($1,true),($2,true)',[org,org2]);await db.query("insert into schools values($1,$3,'One','school',true),($2,$3,'Two','school',true)",[s1,s2,org]);
  await db.query('insert into students values($1,$2)',[student,s1]);
@@ -61,6 +62,7 @@ try{
  ok('tampered map snapshot refused',await refused('select _wf_stage_preview($1,$2,$3,$4,$5,$6,$7,$8,$9)',[...args.slice(0,8),{school_link:{approved:true},mappings:[]}]));
  const claim=(await one('select _wf_sim_claim($1,$2,$3,$4) p',[owner,org,c,operation])).p;
  ok('simulation increments fencing token',claim.fence===1);
+ ok('claim retains permanent request identity',!!claim.idempotency_key&&claim.operation==='invoice.create');
  ok('concurrent second claim rejected',await refused('select _wf_sim_claim($1,$2,$3,$4)',[owner,org,c,operation]));
  ok('stale completion rejected',await refused('select _wf_sim_finish($1,$2,$3,$4,0,\'succeeded\',$5,0)',[owner,org,c,operation,{}]));
  await db.query('update wf_operations set lease_until=now()-interval \'1 second\' where id=$1',[operation]);
@@ -89,5 +91,18 @@ try{
  ok('new internal helpers denied to authenticated',(await one("select has_function_privilege('authenticated','_wf_sim_claim(uuid,uuid,uuid,uuid)','EXECUTE') v")).v===false);
  ok('all wf tables retain RLS',(await one("select bool_and(relrowsecurity) v from pg_class where relnamespace='public'::regnamespace and relname like 'wf_%' and relkind='r'")).v===true);
  ok('narrow approve catalog registered',JSON.stringify((await one('select perm_catalog() p')).p).includes('approve'));
+ const denied=(await one('select wf_checked_call($1,$2,$3,$4) p',[org,c,'wf_preview_source',{_type:'sf_obligations',_id:'invalid-uuid'}])).p;
+ ok('rejected subtransaction returns generic refusal',denied.ok===false);
+ ok('rejected audit survives rollback',(await one("select count(*)::int n from wf_audit where action='request.denied'")).n===1);
+ ok('unsupported checked call never executes',(await one('select wf_checked_call($1,$2,$3,$4) p',[org,c,'sf_collect',{}])).p.ok===false);
+ ok('event consumer stores review without changing balances',(await one('select _wf_event_review($1,$2) p',[c,'evt'])).p.state==='needs_review');
+ ok('event consumer duplicate is idempotent',(await one('select _wf_event_review($1,$2) p',[c,'evt'])).p.duplicate===true);
+ ok('event processed only once',(await one("select attempts n from wf_webhook_events where event_id='evt'")).n===1);
+ await db.query("update wf_operations set simulation_state='unknown',request_payload=$2 where id=$1",[operation,{external_id:'fact',amount:'80',_document_kind:'invoice'}]);
+ const fence=(await one('select fence from wf_operations where id=$1',[operation])).fence;
+ ok('synthetic recovery requires whole payload',await refused('select _wf_sim_resolve($1,$2,$3,$4,$5,$6)',[owner,org,c,operation,Number(fence)-1,{}]));
+ const recovered=(await one('select _wf_sim_resolve($1,$2,$3,$4,$5,$6) p',[owner,org,c,operation,fence,{id:'synthetic-proved',organization_id:'demo',_kind:'invoice',external_id:'fact',amount:'80'}])).p;
+ ok('synthetic recovery persists under current fence',recovered===true);
+ ok('recovery does not confirm external accounting',(await one('select wafeq_id,state,simulation_state from wf_operations where id=$1',[operation])).wafeq_id===null);
  console.log(`ISOLATED ${passed}/${passed}`);
 }finally{await db.close();}

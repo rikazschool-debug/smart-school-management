@@ -1,3 +1,5 @@
+import { Link, useSearch, useNavigate } from "@tanstack/react-router";
+import { TECHNICAL_SECTIONS, FINANCE_SECTIONS, POLICY_GROUPS, wafeqSearch } from "@/lib/wafeq-model";
 import { WafeqPolicyForm } from './wafeq-policy-form';
 import { WafeqOperations } from "./wafeq-operations";
 import { useState, type ReactNode } from "react";
@@ -35,26 +37,30 @@ export function WafeqCard({ orgId, onManage }: { orgId: string; onManage?: () =>
     {onManage && <Button className="mt-4 w-full" variant="outline" onClick={onManage}>إدارة وافق</Button>}
   </Card></div>;
 }
-const sections = [
-  ["overview", "نظرة عامة"], ["connection", "إعدادات الاتصال"], ["schools", "المنشآت والمدارس"], ["accounts", "الحسابات ومراكز التكلفة"], ["customers", "العملاء والخدمات والرسوم"], ["payments", "طرق السداد والضرائب"], ["policies", "السياسات D01–D23"], ["sync", "المزامنة والمطابقة"], ["operations", "العمليات"], ["audit", "التدقيق"],
-].map(([value, label]) => ({ value: value!, label: label! }));
 const blankConnection = () => ({ name: "", environment: "demo" as "demo" | "test" | "live", authMethod: "api_key" as "api_key" | "oauth", apiKey: "", oauthClientId: "", oauthClientSecret: "", webhookSecret: "" });
 type Run = (work: () => Promise<unknown>, message?: string) => Promise<void>;
-export function WafeqWorkspace({ orgId, delegated = false, initialMethod = "api_key" }: { orgId: string; delegated?: boolean; initialMethod?: "api_key" | "oauth" }) {
+export function WafeqWorkspace({ orgId, delegated = false, initialMethod = "api_key", area = "technical" }: { orgId: string; delegated?: boolean; initialMethod?: "api_key" | "oauth"; area?: "technical" | "financial" }) {
   // Remount on scope changes: secrets, selected connection, and drafts never cross organizations.
-  return <Workspace key={`${orgId}:${delegated}:${initialMethod}`} orgId={orgId} delegated={delegated} initialMethod={initialMethod} />;
+  return <Workspace key={`${orgId}:${delegated}:${initialMethod}`} orgId={orgId} delegated={delegated} initialMethod={initialMethod} area={area} />;
 }
-function Workspace({ orgId, delegated, initialMethod }: { orgId: string; delegated: boolean; initialMethod: "api_key" | "oauth" }) {
+function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; delegated: boolean; initialMethod: "api_key" | "oauth"; area: "technical" | "financial" }) {
   const cache = useQueryClient();
   const overview = useOverview(orgId);
-  const [selected, setSelected] = useState("");
-  const [section, setSection] = useState("overview");
+  const search = useSearch({strict:false});
+  const navigate = useNavigate();
+  const filters = wafeqSearch(search as Record<string,unknown>);
+  const sections = area === 'technical' ? TECHNICAL_SECTIONS : FINANCE_SECTIONS;
+  const section = sections.some(x=>x.value===filters.wf_tab) ? filters.wf_tab! : 'overview';
+  const selected = filters.wf_connection ?? '';
+  const update = (values: Record<string,string>) => void navigate({to:area==='technical'?'/app/integrations':'/app/finance', search:((prev:Record<string,unknown>)=>({...prev,...values})) as never, replace:true});
+  const setSection = (wf_tab:string) => update({wf_tab});
+  const setSelected = (wf_connection:string) => update({wf_connection});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [creating, setCreating] = useState(false);
   const connections = rows(overview.data?.connections);
-  const connection = connections.find(c => c.id === selected) ?? (!creating ? connections[0] : undefined);
+  const connection = selected ? connections.find(c => c.id === selected) : (!creating ? connections[0] : undefined);
   const connectionId = String(connection?.id ?? "");
   const args = { _org: orgId, _connection: connectionId };
   const details = useQuery({ queryKey: ["wafeq", orgId, connectionId, "details"], enabled: !!connectionId, queryFn: () => rpc<Row>("wf_details", args) });
@@ -87,12 +93,14 @@ function Workspace({ orgId, delegated, initialMethod }: { orgId: string; delegat
     }, "اكتمل الاختبار؛ حالة الاتصال أدناه من الخادم فقط");
   }
   const editable = !delegated && !busy;
+  const technical = area === "technical";
   return <div dir="rtl" className="space-y-4 font-sans">
-    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-xl font-bold">مساحة وافق</h2><img src={WAFEQ_LOGO} alt="وافق" className="h-10 w-28 object-contain" /></div>
+    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-xl font-bold">{technical ? "إدارة اتصال وافق" : "التكامل المحاسبي — وافق"}</h2><img src={WAFEQ_LOGO} alt="وافق" className="h-10 w-28 object-contain" /></div>
     {delegated && <p className="rounded-lg bg-muted p-3 text-sm">عرض مفوّض: الإعدادات والاعتمادات للمالك فقط؛ المزامنة والمطابقة بحسب صلاحيات الخادم.</p>}
     {overview.isPending ? <LoadingState /> : overview.isError ? <ErrorState message="تعذر تحميل اتصالات وافق" onRetry={() => void overview.refetch()} /> : <>
-      <div className="flex flex-wrap items-end gap-3"><div className="min-w-0 flex-1"><Pick label="الاتصال" value={connectionId} options={connections} disabled={busy} onChange={v => { setSelected(v); setCreating(false); setOrganizations([]); setOrganizationId(""); setWorkerResult(null); }} /></div>{!delegated && <Button variant="outline" disabled={busy} onClick={() => { setCreating(true); setSelected(""); setSection("connection"); }}>اتصال جديد</Button>}{connection && <Status value={connection.status} />}</div>
-      <PageSections label="أقسام وافق" items={sections} value={section} onValueChange={setSection} />
+      <div className="flex flex-wrap items-end gap-3"><div className="min-w-0 flex-1"><Pick label="الاتصال" value={connectionId} options={connections} disabled={busy} onChange={v => { setSelected(v); setCreating(false); setOrganizations([]); setOrganizationId(""); setWorkerResult(null); }} /></div>{technical && !delegated && <Button variant="outline" disabled={busy} onClick={() => { setCreating(true); update({wf_connection:"",wf_tab:"connection"}); }}>اتصال جديد</Button>}{connection && <Status value={connection.status} />}</div>
+      {technical ? <Link to="/app/finance" search={{...filters,v:'wafeq',wf_connection:connectionId,wf_tab:'overview'}} className="inline-flex rounded-md border px-4 py-2 text-sm font-semibold">فتح التكامل المحاسبي</Link> : !delegated && <Link to="/app/integrations" search={{...filters,tab:'services',svc:'wafeq',wf_connection:connectionId,wf_tab:'overview'}} className="inline-flex rounded-md border px-4 py-2 text-sm font-semibold">فتح إعدادات الاتصال</Link>}
+      <PageSections label={technical ? "أقسام الاتصال" : "أقسام التكامل المحاسبي"} items={sections} value={section} onValueChange={setSection} />
       {error && <ErrorState message={error} />}{notice && <p role="status" className="rounded-lg bg-muted p-3 text-sm">{notice}</p>}
       {section === "connection" ? <>
         <ConnectionForm key={connectionId || "new"} orgId={orgId} connection={connection} initialMethod={initialMethod} disabled={!editable} run={run} save={async data => { const result = await save({ data }); setSelected(result.id); setCreating(false); }} />
@@ -105,12 +113,13 @@ function Workspace({ orgId, delegated, initialMethod }: { orgId: string; delegat
           <Field label="عنوان استقبال Webhook"><Input readOnly dir="ltr" value={typeof window === "undefined" ? "" : `${window.location.origin}/api/public/wafeq/webhook?connection=${encodeURIComponent(connectionId)}`} /></Field>
         </Card>}
       </> : !connectionId ? <EmptyState title="لا يوجد اتصال محدد" hint="أضف اتصالًا أو اختر اتصالًا قائمًا لعرض بياناته الفعلية." /> : details.isPending ? <LoadingState /> : details.isError ? <ErrorState message="تعذر تحميل تفاصيل الاتصال" onRetry={() => void details.refetch()} /> : <>
-        {section === "overview" && <Card title="الحالة والجاهزية"><Status value={connection?.status} /><p className="mt-3 text-sm">وضع المالية: {text(overview.data?.sf_mode)}. لا يعني حفظ الإعدادات نجاح الاتصال أو السماح بالإرسال.</p><p className="mt-2 text-sm">الترحيل المالي والضريبي الحقيقي معطّل؛ تتوفر معاينات ومحاكاة اختبارية فقط.</p>{readiness.isPending ? <LoadingState rows={1} /> : readiness.isError ? <ErrorState message="تعذر تحميل الجاهزية" onRetry={() => void readiness.refetch()} /> : <p className="mt-2 text-sm">السياسات الناقصة: {Array.isArray(readiness.data?.missing_policies) ? readiness.data.missing_policies.join("، ") || "لا يوجد حسب الخادم" : "غير متاحة"} — الاكتمال: {readiness.data?.complete === true ? "مكتمل حسب الخادم" : "غير مكتمل"} — سماح المرحلة 03: {readiness.data?.phase_03_allowed === true ? "نعم حسب الخادم؛ لا إرسال من هذه الواجهة" : "لا"}</p>}</Card>}
+        {section === "overview" && technical && <Card title="حالة الاتصال"><Status value={connection?.status} /><p className="mt-3 text-sm">وضع المالية: {text(overview.data?.sf_mode)}. لا يعني حفظ الإعدادات نجاح الاتصال أو السماح بالإرسال.</p><p className="mt-2 text-sm">الترحيل المالي والضريبي الحقيقي معطّل؛ تتوفر معاينات ومحاكاة اختبارية فقط.</p><dl className="mt-3 grid gap-2 text-sm"><dt>نوع المصادقة</dt><dd>{text(connection?.auth_method)}</dd><dt>المنشأة المرتبطة</dt><dd>{text(connection?.wafeq_organization_id)}</dd><dt>آخر اختبار اتصال</dt><dd>{fmt(connection?.last_test_at)}</dd><dt>آخر مزامنة تقنية</dt><dd>{fmt(connection?.last_sync_at)}</dd><dt>حالة Webhooks</dt><dd>{rows(d.events).length ? 'أحداث مستلمة — راجع حالاتها' : 'لم تثبت أحداث مستلمة'}</dd></dl></Card>}
+        {section === "overview" && !technical && <Card title="الحالة المالية والجاهزية"><p className="text-sm">الترحيل الحقيقي معطّل؛ نتائج المحاكاة ليست مستندات محاسبية رسمية.</p><dl className="mt-3 grid grid-cols-2 gap-3 text-sm"><dt>إجمالي العمليات المصرح بها</dt><dd>{text(overview.data?.counts?.operations)}</dd><dt>عمليات مرحّلة فعليًا</dt><dd>غير متحقق — الإرسال معطّل</dd><dt>فروقات المطابقة المفتوحة</dt><dd>{text(overview.data?.counts?.findings)}</dd></dl>{readiness.isPending ? <LoadingState rows={1}/> : readiness.isError ? <ErrorState message="تعذر تحميل الجاهزية"/> : <p className="mt-3 text-sm">حالة الإعدادات: {readiness.data?.complete===true?'مكتملة حسب الخادم':'غير مكتملة'}؛ السياسات غير المعتمدة: {Array.isArray(readiness.data?.missing_policies)?readiness.data.missing_policies.map((k:PolicyCode)=>POLICY_LABELS[k]??k).join('، '):'غير متاحة'}</p>}</Card>}
         {section === "schools" && <SchoolLinks key={connectionId} schools={rows(overview.data?.schools)} links={rows(d.links)} refs={refs} disabled={!editable} onSave={p => run(async () => { if (await ask("حفظ ربط المدرسة بالمعرفات الرسمية؟")) await rpc("wf_school_link_save", { _org: orgId, _id: p.id ?? null, _p: { ...p, connection_id: connectionId } }); })} />}
         {section === "accounts" && <><ReferenceList title="الحسابات" data={refs("accounts")} /><ReferenceList title="مراكز التكلفة" data={refs("costCenters")} /><MappingEditor key={`${connectionId}:accounts`} kinds={["revenue", "expense"]} mappings={rows(d.mappings)} refs={refs} disabled={!editable} onSave={saveMapping} /></>}
         {section === "customers" && <><ReferenceList title="العملاء" data={refs("customers")} /><ReferenceList title="الخدمات" data={refs("items")} /><MappingEditor key={`${connectionId}:customers`} kinds={["customer", "service", "revenue"]} mappings={rows(d.mappings)} refs={refs} disabled={!editable} onSave={saveMapping} /></>}
         {section === "payments" && <><ReferenceList title="طرق السداد" data={refs("paymentAccounts")} /><ReferenceList title="الضرائب الرسمية — لا معدل افتراضي" data={refs("taxRates")} /><MappingEditor key={`${connectionId}:payments`} kinds={["payment", "tax"]} mappings={rows(d.mappings)} refs={refs} disabled={!editable} onSave={saveMapping} /></>}
-        {section === "policies" && <div className="grid gap-3 lg:grid-cols-2">{(Object.keys(POLICY_LABELS) as PolicyCode[]).map(code => <WafeqPolicyForm accounts={refs("accounts")} key={`${connectionId}:${code}`} code={code} mapping={rows(d.mappings).find(m => m.category === "policy" && m.key === code)} disabled={!editable} onSave={saveMapping} />)}</div>}
+        {section === "policies" && <div className="space-y-5">{POLICY_GROUPS.map(group => <section key={group.label}><h3 className="mb-3 font-bold">{group.label}</h3><div className="grid gap-3 lg:grid-cols-2">{group.codes.map(code => <WafeqPolicyForm accounts={refs("accounts")} key={`${connectionId}:${code}`} code={code} mapping={rows(d.mappings).find(m => m.category === "policy" && m.key === code)} disabled={!editable} onSave={saveMapping} />)}</div></section>)}</div>}
         {section === "sync" && <>
           <Card title="قراءة المراجع من وافق فقط"><p className="mb-3 text-sm text-muted-foreground">لا تنشئ المزامنة حسابات أو فواتير أو مدفوعات في وافق.</p><div className="flex flex-wrap gap-2">{(Object.keys(RESOURCE_LABELS) as WafeqResource[]).map(resource => <Button key={resource} variant="outline" disabled={busy || connection?.status !== "connected"} onClick={() => void run(async () => { if (!await ask(`قراءة ${RESOURCE_LABELS[resource]} من وافق؟`)) return; const result = await sync({ data: { ...base, resources: [resource] } }); if (!result.ok) throw new Error("sync_failed"); })}>{RESOURCE_LABELS[resource]}</Button>)}</div></Card>
           <SafeList title="نقاط المزامنة" data={rows(d.checkpoints)} />

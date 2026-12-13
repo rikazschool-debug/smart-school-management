@@ -38049,6 +38049,10 @@ export type Database = {
       }
       _wf_crypt: { Args: { _value: string }; Returns: string }
       _wf_decrypt: { Args: { _value: string }; Returns: string }
+      _wf_event_review: {
+        Args: { _connection: string; _event_id: string }
+        Returns: Json
+      }
       _wf_guard: {
         Args: { _action: string; _actor: string; _org: string }
         Returns: undefined
@@ -38129,6 +38133,17 @@ export type Database = {
           _retry_seconds?: number
         }
         Returns: undefined
+      }
+      _wf_sim_resolve: {
+        Args: {
+          _actor: string
+          _connection: string
+          _document: Json
+          _fence: number
+          _id: string
+          _org: string
+        }
+        Returns: boolean
       }
       _wf_snapshot: { Args: { _connection: string; src: Json }; Returns: Json }
       _wf_source: {
@@ -44977,6 +44992,10 @@ export type Database = {
       wf_access: { Args: { _org: string }; Returns: Json }
       wf_audit_list: {
         Args: { _connection?: string; _org: string }
+        Returns: Json
+      }
+      wf_checked_call: {
+        Args: { _args?: Json; _call: string; _connection: string; _org: string }
         Returns: Json
       }
       wf_details: { Args: { _connection: string; _org: string }; Returns: Json }

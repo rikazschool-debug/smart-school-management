@@ -18,9 +18,12 @@ import { SF_OWNER_VIEWS, SF_GROUPS, SF_VIEWS, SF_VIEW_LABEL, defaultYearId, useF
 import { t as tx, useT } from "@/i18n";
 import { fy } from "@/components/student-finance/sf-i18n";
 
-type Search = { v?: SfView; y?: string; b?: string };
+import { WafeqWorkspace } from "@/components/integrations/wafeq";
+import { wafeqSearch, type WafeqFilters } from "@/lib/wafeq-model";
+type Search = { v?: SfView; y?: string; b?: string } & WafeqFilters;
 export const Route = createFileRoute("/_authenticated/app/finance")({
   validateSearch: (s: Record<string, unknown>): Search => ({
+    ...wafeqSearch(s),
     ...(typeof s["v"] === "string" && (SF_VIEWS as string[]).includes(s["v"]) ? { v: s["v"] as SfView } : {}),
     ...(typeof s["y"] === "string" && s["y"] ? { y: s["y"] } : {}),
     ...(typeof s["b"] === "string" && s["b"] ? { b: s["b"] } : {}),
@@ -38,20 +41,21 @@ function Page() { const tx = useT();
   const isOwner = active?.role === "org_owner";
   const perms = useSchoolPerms(!isOwner ? active?.schoolId ?? null : null);
   const sid = !isOwner ? active?.schoolId ?? null : search.b && (schools.data ?? []).some((x) => x["id"] === search.b) ? search.b : (active?.schoolId ?? String(schools.data?.[0]?.["id"] ?? "")) || null;
-  const years = useFinanceYears(sid);
+  const years = useFinanceYears(search.v === "wafeq" ? null : sid);
   const scope = useWorkspaceYear(sid);
   if (!active) return null;
   const owner = active.role === "org_owner";
   // granted staff (perm student_finance.view) use only their active branch; sf_* RPCs re-check every read/action
   if (!owner && !perms) return <LoadingState />;
-  if (!owner && !perms?.["student_finance.view"]) return <ForbiddenState />;
+  if (!owner && !(search.v === "wafeq" ? perms?.["wafeq.view"] : perms?.["student_finance.view"])) return <ForbiddenState />;
   const view: SfView = search.v && (owner || !SF_OWNER_VIEWS.includes(search.v)) ? search.v : "dashboard";
   const yearId = scope ? scope.year?.id ?? "" : search.y ? (years.data ?? []).some((y) => y["id"] === search.y) ? search.y : "" : defaultYearId(years.data);
   const yearName = String((years.data ?? []).find((y) => y["id"] === yearId)?.["name"] ?? "");
   const group = (() => { const l = SF_GROUPS.find((g) => g.items.some((i) => i[0] === view))?.label; return l ? tx(l) : undefined; })();
-  const yearless = view === "previous" || view === "pay";
+  const yearless = view === "previous" || view === "pay" || view === "wafeq";
   let body: React.ReactNode = null;
-  if (view === "previous") body = active.orgId ? <CarryForward orgId={active.orgId} /> : null;
+  if (view === "wafeq") body = active.orgId ? <WafeqWorkspace orgId={active.orgId} delegated={!owner} area="financial" /> : null;
+  else if (view === "previous") body = active.orgId ? <CarryForward orgId={active.orgId} /> : null;
   else if (view === "pay") body = active.orgId ? <FinPaySettings orgId={active.orgId} /> : null;
   else if (!sid) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.674")}</p>;
   else if (years.isLoading) body = <LoadingState />;
@@ -70,7 +74,7 @@ function Page() { const tx = useT();
   const ys = years.data ?? [];
   return (
     <div className="space-y-5">
-      <PageHeader eyebrow={tx("sf.380")} title={SF_VIEW_LABEL[view]} desc={`${group ? `${group} · ` : ""}${SF_VIEW_LABEL[view]}`} />
+      <PageHeader eyebrow={tx("sf.380")} title={view === "wafeq" ? "التكامل المحاسبي — وافق" : SF_VIEW_LABEL[view]} desc={`${group ? `${group} · ` : ""}${SF_VIEW_LABEL[view]}`} />
       <SchoolExportBrand schoolId={sid} name={owner ? String((schools.data ?? []).find((x) => x["id"] === sid)?.["name"] ?? "") : active.schoolName} />
       {s.isLoading ? <LoadingState /> : s.data?.finance?.["enabled"] === false ? <SectionLocked /> : <>
         {!yearless && <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card px-3 py-2">
