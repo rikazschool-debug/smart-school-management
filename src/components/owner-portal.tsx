@@ -1,3 +1,4 @@
+import { Layers as LayersIcon, ClipboardList as ClipboardIcon } from "lucide-react";
 import { tl } from "@/i18n";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -63,6 +64,7 @@ type Feature = { icon: LucideIcon; label: string; to: string; search?: Record<st
 type Card = { key: string; section?: SectionKey; title: string; desc: string; to: string; icon: LucideIcon; note?: string; features: Feature[]; open: string };
 
 const CARDS: Card[] = [
+  { key: "intelligence", title: "الذكاء والتحليل", desc: "محرك خوارزميات محلي ودراسات قرار ومحاكاة معزولة؛ الوظائف التخصصية تُستكمل تدريجيًا.", to: "/app/intelligence", icon: LayersIcon, open: "فتح الذكاء والتحليل", note: "المرحلة الثانية — تأسيس", features: [{ icon: Zap, label: "لوحة القيادة الذكية", to: "/app/intelligence" }, { icon: ClipboardIcon, label: "مركز دعم اتخاذ القرار", to: "/app/intelligence", search: { tab: "decisions" } }] },
   {
     key: "schools", section: "school_admin", get title() { return tr("ws24.ownerportal.351"); }, icon: Building2, to: "/app/school-home", get open() { return tr("ws24.ownerportal.358"); },
     get desc() { return tr("ws24.ownerportal.359"); },

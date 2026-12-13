@@ -98,7 +98,7 @@ const theadHtml = (headers: string[]) => `<thead><tr>${headers.map((h) => `<th s
 const rowHtml = (r: Cell[], total = false) => `<tr>${r.map((c) => `<td style="${TD}${total ? ";font-weight:700;background:#eef3f1" : ""}">${esc(c)}</td>`).join("")}</tr>`;
 
 /** Direct PDF download (no popup). Landscape automatically for wide tables (> 6 columns). */
-export async function exportPdf(meta: ExportMeta, headers: string[], shownRows: Cell[][]) {
+export async function exportPdf(meta: ExportMeta, headers: string[], shownRows: Cell[][], options: { fontEmbedCSS?: string } = {}) {
   const rows = withTotals(meta, headers, shownRows), n = shownRows.length, totalAt = rows.length > n ? n : -1;
   const [{ toPng }, { jsPDF }] = await Promise.all([import("html-to-image"), import("jspdf")]);
   await ensureCairo();
@@ -129,7 +129,7 @@ export async function exportPdf(meta: ExportMeta, headers: string[], shownRows: 
         ${p === 0 ? headerHtml(meta, n) : `<div style="font-size:11px;color:#444">${esc(meta.title)} — ${tl("تابع")}</div>`}
         <table style="${TABLE};margin-top:10px">${theadHtml(headers)}<tbody>${body}</tbody></table>
         <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;color:#555">${tl("صفحة")} ${p + 1} ${tl("من")} ${pages.length}</div></div>`;
-      const png = await toPng(host.firstElementChild as HTMLElement, { pixelRatio: 2, backgroundColor: "#ffffff", width: W, height: H });
+      const png = await toPng(host.firstElementChild as HTMLElement, { pixelRatio: 2, backgroundColor: "#ffffff", width: W, height: H, ...options });
       if (p > 0) pdf.addPage([W, H], landscape ? "landscape" : "portrait");
       pdf.addImage(png, "PNG", 0, 0, W, H);
     }

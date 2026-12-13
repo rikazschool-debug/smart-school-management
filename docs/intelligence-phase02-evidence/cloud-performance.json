@@ -1,0 +1,95 @@
+{
+  "environment": "rikaz2027 real RPC; five samples per size, no original data mutation",
+  "samples": [
+    {
+      "size": 1000,
+      "elapsedMs": 197.873854,
+      "serverMs": 8.092,
+      "resourceUnits": 1000
+    },
+    {
+      "size": 1000,
+      "elapsedMs": 102.37065299999995,
+      "serverMs": 8.409,
+      "resourceUnits": 1000
+    },
+    {
+      "size": 1000,
+      "elapsedMs": 110.58550099999997,
+      "serverMs": 6.073,
+      "resourceUnits": 1000
+    },
+    {
+      "size": 1000,
+      "elapsedMs": 101.73585199999991,
+      "serverMs": 6.182,
+      "resourceUnits": 1000
+    },
+    {
+      "size": 1000,
+      "elapsedMs": 68.86438099999998,
+      "serverMs": 5.946,
+      "resourceUnits": 1000
+    },
+    {
+      "size": 10000,
+      "elapsedMs": 207.29312400000003,
+      "serverMs": 41.302,
+      "resourceUnits": 10000
+    },
+    {
+      "size": 10000,
+      "elapsedMs": 205.40419600000007,
+      "serverMs": 37.395,
+      "resourceUnits": 10000
+    },
+    {
+      "size": 10000,
+      "elapsedMs": 197.29171199999996,
+      "serverMs": 37.375,
+      "resourceUnits": 10000
+    },
+    {
+      "size": 10000,
+      "elapsedMs": 183.183129,
+      "serverMs": 37.553,
+      "resourceUnits": 10000
+    },
+    {
+      "size": 10000,
+      "elapsedMs": 181.54834200000005,
+      "serverMs": 37.798,
+      "resourceUnits": 10000
+    },
+    {
+      "size": 50000,
+      "elapsedMs": 731.0580440000001,
+      "serverMs": 213.953,
+      "resourceUnits": 50000
+    },
+    {
+      "size": 50000,
+      "elapsedMs": 579.9986880000001,
+      "serverMs": 199.055,
+      "resourceUnits": 50000
+    },
+    {
+      "size": 50000,
+      "elapsedMs": 559.6010260000003,
+      "serverMs": 201.198,
+      "resourceUnits": 50000
+    },
+    {
+      "size": 50000,
+      "elapsedMs": 545.9079760000004,
+      "serverMs": 200.446,
+      "resourceUnits": 50000
+    },
+    {
+      "size": 50000,
+      "elapsedMs": 557.1624960000008,
+      "serverMs": 199.953,
+      "resourceUnits": 50000
+    }
+  ]
+}

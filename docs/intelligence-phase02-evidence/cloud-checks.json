@@ -1,0 +1,214 @@
+{
+  "realAuth": true,
+  "environment": "rikaz2027",
+  "checks": [
+    {
+      "name": "owner capabilities all ten",
+      "passed": true
+    },
+    {
+      "name": "catalog one intelligence section",
+      "passed": true
+    },
+    {
+      "name": "catalog protected sections retained",
+      "passed": true
+    },
+    {
+      "name": "real DB aggregate completeness",
+      "passed": true
+    },
+    {
+      "name": "real DB occupancy 5 percent",
+      "passed": true
+    },
+    {
+      "name": "outsider source denied",
+      "passed": true
+    },
+    {
+      "name": "delegate default access denied",
+      "passed": true
+    },
+    {
+      "name": "owner capabilities all ten",
+      "passed": true
+    },
+    {
+      "name": "catalog one intelligence section",
+      "passed": true
+    },
+    {
+      "name": "catalog protected sections retained",
+      "passed": true
+    },
+    {
+      "name": "real DB aggregate completeness",
+      "passed": true
+    },
+    {
+      "name": "real DB occupancy 5 percent",
+      "passed": true
+    },
+    {
+      "name": "outsider source denied",
+      "passed": true
+    },
+    {
+      "name": "delegate default access denied",
+      "passed": true
+    },
+    {
+      "name": "analysis grant never widens source",
+      "passed": true
+    },
+    {
+      "name": "independent grants permit aggregate",
+      "passed": true
+    },
+    {
+      "name": "wrong school denied",
+      "passed": true
+    },
+    {
+      "name": "wrong org denied",
+      "passed": true
+    },
+    {
+      "name": "closed year denied",
+      "passed": true
+    },
+    {
+      "name": "year school mismatch denied",
+      "passed": true
+    },
+    {
+      "name": "direct run table denied",
+      "passed": true
+    },
+    {
+      "name": "internal execute core denied",
+      "passed": true
+    },
+    {
+      "name": "concurrent idempotency same run",
+      "passed": true
+    },
+    {
+      "name": "break even 250 no financial write",
+      "passed": true
+    },
+    {
+      "name": "conflicting idempotency refused",
+      "passed": true
+    },
+    {
+      "name": "scenario baseline and two results preserved",
+      "passed": true
+    },
+    {
+      "name": "forecast versus holdout baseline",
+      "passed": true
+    },
+    {
+      "name": "source insufficient fails without fabricated result",
+      "passed": true
+    },
+    {
+      "name": "pending cancellation safe",
+      "passed": true
+    },
+    {
+      "name": "pause blocks new execution",
+      "passed": true
+    },
+    {
+      "name": "study approval keeps immutable version",
+      "passed": true
+    },
+    {
+      "name": "approved study cannot edit",
+      "passed": true
+    },
+    {
+      "name": "missing data blocks approval",
+      "passed": true
+    },
+    {
+      "name": "saved export rechecks revoked source",
+      "passed": true
+    },
+    {
+      "name": "saved read rechecks revoked source",
+      "passed": true
+    },
+    {
+      "name": "stale source detected",
+      "passed": true
+    },
+    {
+      "name": "load 1000 sample 0",
+      "passed": true
+    },
+    {
+      "name": "load 1000 sample 1",
+      "passed": true
+    },
+    {
+      "name": "load 1000 sample 2",
+      "passed": true
+    },
+    {
+      "name": "load 1000 sample 3",
+      "passed": true
+    },
+    {
+      "name": "load 1000 sample 4",
+      "passed": true
+    },
+    {
+      "name": "load 10000 sample 0",
+      "passed": true
+    },
+    {
+      "name": "load 10000 sample 1",
+      "passed": true
+    },
+    {
+      "name": "load 10000 sample 2",
+      "passed": true
+    },
+    {
+      "name": "load 10000 sample 3",
+      "passed": true
+    },
+    {
+      "name": "load 10000 sample 4",
+      "passed": true
+    },
+    {
+      "name": "load 50000 sample 0",
+      "passed": true
+    },
+    {
+      "name": "load 50000 sample 1",
+      "passed": true
+    },
+    {
+      "name": "load 50000 sample 2",
+      "passed": true
+    },
+    {
+      "name": "load 50000 sample 3",
+      "passed": true
+    },
+    {
+      "name": "load 50000 sample 4",
+      "passed": true
+    },
+    {
+      "name": "concurrent users independent keys",
+      "passed": true
+    }
+  ]
+}

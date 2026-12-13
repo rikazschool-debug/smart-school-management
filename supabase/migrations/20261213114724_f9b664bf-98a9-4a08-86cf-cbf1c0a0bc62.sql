@@ -1,0 +1,3 @@
+ALTER FUNCTION public._perm_valid(text,text,text) RENAME TO _perm_valid_pre_ie2;
+CREATE FUNCTION public._perm_valid(_section text,_action text,_scope text) RETURNS boolean LANGUAGE sql STABLE SET search_path=public AS $$ SELECT CASE WHEN _section='intelligence' THEN _action IN ('view','indicators','run','create','simulate','review','approve','manage','export','stop') AND (_scope IS NULL OR _scope IN ('branch','org')) ELSE _perm_valid_pre_ie2(_section,_action,_scope) END $$;
+REVOKE ALL ON FUNCTION public._perm_valid(text,text,text),public._perm_valid_pre_ie2(text,text,text) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public._perm_valid(text,text,text),public._perm_valid_pre_ie2(text,text,text) TO service_role;

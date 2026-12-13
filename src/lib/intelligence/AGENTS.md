@@ -1,0 +1,1 @@
+- Intelligence foundation: ie_* RPCs reuse perm_* and independently check source permission/year on execution, saved reads and exports; SQL lives only in the ordered official migrations. Studies never mutate operational tables; automation/Sanad integration is an inactive reference contract. Why: no parallel finance/automation or privilege widening.

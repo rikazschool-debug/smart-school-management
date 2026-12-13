@@ -1,3 +1,10 @@
+## Dec 13 — Intelligence phase 2 (authorized test only)
+- [x] Baseline, restorable public-data backup and protected fingerprints.
+- [x] Central engine, registries, source quality, permissions and isolated studies/simulations.
+- [x] Arabic desktop/mobile intelligence workspace and honest future-section states.
+- [x] Rule tests, database isolation, measured performance with explicit limitations, affected regressions, build/type evidence.
+- [x] Final Arabic foundation report and evidence; stop before phase 3. Unverified expanded editor, cloud-resource/multi-user load and full provider restore are documented, not accepted or running.
+
 ## Dec 13 — Rikaz Intelligence Engine phase 1 (analysis only)
 - [x] Inventory the platform's routes, data sources, functions, existing algorithms, reports, automation and Sanad with file-level evidence.
 - [x] Map algorithm opportunities, gaps, data-quality requirements, permissions, performance and decision-simulation limits across all 14 domains.

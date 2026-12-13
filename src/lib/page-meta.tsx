@@ -29,6 +29,7 @@ export function pickNavKey(path: string, entries: { key: NavKey; to: string; tab
 
 /** Short purpose line for pages that do not supply their own description. */
 export const NAV_DESC: Partial<Record<NavKey, string>> = trLabels({
+  intelligence: "محرك خوارزميات محلي ومؤشرات موثقة ودراسات معزولة دون تعديل المعاملات.",
   collaboration: "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.",
   family_requests: "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.",
   signup_requests: "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.",

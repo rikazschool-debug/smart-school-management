@@ -20022,6 +20022,515 @@ export type Database = {
         }
         Relationships: []
       }
+      ie_algorithm_versions: {
+        Row: {
+          accuracy_metric: string
+          approval: string
+          baseline: string
+          code: string
+          created_at: string
+          created_by: string | null
+          domain: string
+          id: string
+          implementation: string
+          input_contract: NonNullable<Json>
+          kind: string
+          name: string
+          org_id: string | null
+          output_contract: NonNullable<Json>
+          parameters: NonNullable<Json>
+          purpose: string
+          quality_contract: NonNullable<Json>
+          required_permission: string
+          risk: string
+          source: string
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          accuracy_metric: string
+          approval: string
+          baseline: string
+          code: string
+          created_at?: string
+          created_by?: string | null
+          domain: string
+          id?: string
+          implementation: string
+          input_contract: NonNullable<Json>
+          kind: string
+          name: string
+          org_id?: string | null
+          output_contract: NonNullable<Json>
+          parameters?: NonNullable<Json>
+          purpose: string
+          quality_contract: NonNullable<Json>
+          required_permission: string
+          risk: string
+          source: string
+          updated_at?: string
+          version: number
+        }
+        Update: {
+          accuracy_metric?: string
+          approval?: string
+          baseline?: string
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          domain?: string
+          id?: string
+          implementation?: string
+          input_contract?: NonNullable<Json>
+          kind?: string
+          name?: string
+          org_id?: string | null
+          output_contract?: NonNullable<Json>
+          parameters?: NonNullable<Json>
+          purpose?: string
+          quality_contract?: NonNullable<Json>
+          required_permission?: string
+          risk?: string
+          source?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_algorithm_versions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ie_controls: {
+        Row: {
+          actor: string
+          created_at: string
+          org_id: string
+          paused: boolean
+          reason: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          created_at?: string
+          org_id: string
+          paused?: boolean
+          reason: string
+          updated_at?: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          org_id?: string
+          paused?: boolean
+          reason?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_controls_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ie_events: {
+        Row: {
+          action: string
+          actor: string
+          created_at: string
+          details: NonNullable<Json>
+          entity: string
+          id: string
+          org_id: string
+          school_id: string | null
+          updated_at: string
+          year_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor: string
+          created_at?: string
+          details: NonNullable<Json>
+          entity: string
+          id?: string
+          org_id: string
+          school_id?: string | null
+          updated_at?: string
+          year_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor?: string
+          created_at?: string
+          details?: NonNullable<Json>
+          entity?: string
+          id?: string
+          org_id?: string
+          school_id?: string | null
+          updated_at?: string
+          year_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_events_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_events_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ie_indicator_versions: {
+        Row: {
+          code: string
+          created_at: string
+          definition: string
+          denominator: string
+          exclusions: string
+          formula: string
+          id: string
+          name: string
+          numerator: string
+          period: string
+          permission: string
+          sensitivity: string
+          source: string
+          unit: string
+          updated_at: string
+          version: number
+          year_scoped: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          definition: string
+          denominator: string
+          exclusions: string
+          formula: string
+          id?: string
+          name: string
+          numerator: string
+          period: string
+          permission: string
+          sensitivity: string
+          source: string
+          unit: string
+          updated_at?: string
+          version: number
+          year_scoped: boolean
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          definition?: string
+          denominator?: string
+          exclusions?: string
+          formula?: string
+          id?: string
+          name?: string
+          numerator?: string
+          period?: string
+          permission?: string
+          sensitivity?: string
+          source?: string
+          unit?: string
+          updated_at?: string
+          version?: number
+          year_scoped?: boolean
+        }
+        Relationships: []
+      }
+      ie_runs: {
+        Row: {
+          actor: string
+          algorithm_id: string
+          code: string
+          cpu_ms: number | null
+          created_at: string
+          elapsed_ms: number | null
+          failure: string | null
+          id: string
+          inputs: NonNullable<Json>
+          org_id: string
+          request_key: string
+          resource_units: number | null
+          result: Json | null
+          school_id: string | null
+          state: string
+          updated_at: string
+          version: number
+          year_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          algorithm_id: string
+          code: string
+          cpu_ms?: number | null
+          created_at?: string
+          elapsed_ms?: number | null
+          failure?: string | null
+          id?: string
+          inputs: NonNullable<Json>
+          org_id: string
+          request_key: string
+          resource_units?: number | null
+          result?: Json | null
+          school_id?: string | null
+          state: string
+          updated_at?: string
+          version: number
+          year_id?: string | null
+        }
+        Update: {
+          actor?: string
+          algorithm_id?: string
+          code?: string
+          cpu_ms?: number | null
+          created_at?: string
+          elapsed_ms?: number | null
+          failure?: string | null
+          id?: string
+          inputs?: NonNullable<Json>
+          org_id?: string
+          request_key?: string
+          resource_units?: number | null
+          result?: Json | null
+          school_id?: string | null
+          state?: string
+          updated_at?: string
+          version?: number
+          year_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_runs_algorithm_id_fkey"
+            columns: ["algorithm_id"]
+            isOneToOne: false
+            referencedRelation: "ie_algorithm_versions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_runs_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_runs_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ie_scenarios: {
+        Row: {
+          actor: string
+          baseline_run: string
+          created_at: string
+          id: string
+          name: string
+          org_id: string
+          run_ids: string[]
+          school_id: string | null
+          updated_at: string
+          year_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          baseline_run: string
+          created_at?: string
+          id?: string
+          name: string
+          org_id: string
+          run_ids: string[]
+          school_id?: string | null
+          updated_at?: string
+          year_id?: string | null
+        }
+        Update: {
+          actor?: string
+          baseline_run?: string
+          created_at?: string
+          id?: string
+          name?: string
+          org_id?: string
+          run_ids?: string[]
+          school_id?: string | null
+          updated_at?: string
+          year_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_scenarios_baseline_run_fkey"
+            columns: ["baseline_run"]
+            isOneToOne: false
+            referencedRelation: "ie_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_scenarios_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_scenarios_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_scenarios_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ie_studies: {
+        Row: {
+          actor: string
+          created_at: string
+          id: string
+          org_id: string
+          revision: number
+          school_id: string | null
+          state: string
+          title: string
+          updated_at: string
+          year_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          created_at?: string
+          id?: string
+          org_id: string
+          revision?: number
+          school_id?: string | null
+          state: string
+          title: string
+          updated_at?: string
+          year_id?: string | null
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          id?: string
+          org_id?: string
+          revision?: number
+          school_id?: string | null
+          state?: string
+          title?: string
+          updated_at?: string
+          year_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_studies_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_studies_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ie_studies_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ie_study_versions: {
+        Row: {
+          actor: string
+          content: NonNullable<Json>
+          created_at: string
+          id: string
+          revision: number
+          run_ids: string[]
+          study_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          content: NonNullable<Json>
+          created_at?: string
+          id?: string
+          revision: number
+          run_ids?: string[]
+          study_id: string
+          updated_at?: string
+        }
+        Update: {
+          actor?: string
+          content?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          revision?: number
+          run_ids?: string[]
+          study_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ie_study_versions_study_id_fkey"
+            columns: ["study_id"]
+            isOneToOne: false
+            referencedRelation: "ie_studies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       int_service_checks: {
         Row: {
           created_at: string
@@ -35748,6 +36257,23 @@ export type Database = {
         Args: { _challenge: string; _code: string }
         Returns: Json
       }
+      _ie_ok: {
+        Args: { _action: string; _org: string; _school: string; _year: string }
+        Returns: boolean
+      }
+      _ie_run_execute_core: { Args: { _id: string }; Returns: Json }
+      _ie_run_get_core: {
+        Args: { _export?: boolean; _id: string }
+        Returns: Json
+      }
+      _ie_source_fingerprint: {
+        Args: { _code: string; _school: string; _year: string }
+        Returns: string
+      }
+      _ie_source_ok: {
+        Args: { _code: string; _org: string; _school: string; _year: string }
+        Returns: boolean
+      }
       _int_check_put: {
         Args: {
           _err: string
@@ -36300,6 +36826,7 @@ export type Database = {
         Returns: boolean
       }
       _perm_catalog_base: { Args: Record<PropertyKey, never>; Returns: Json }
+      _perm_catalog_pre_ie2: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_pre334: { Args: Record<PropertyKey, never>; Returns: Json }
       _perm_catalog_v_bank04: {
         Args: Record<PropertyKey, never>
@@ -36383,6 +36910,10 @@ export type Database = {
         Returns: boolean
       }
       _perm_valid_pre_bank89_cloud: {
+        Args: { _action: string; _scope: string; _section: string }
+        Returns: boolean
+      }
+      _perm_valid_pre_ie2: {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
       }
@@ -41269,6 +41800,78 @@ export type Database = {
       hw_state: { Args: { _hw: string; _student: string }; Returns: Json }
       hw_teacher: { Args: { _hw: string }; Returns: boolean }
       hw_tick: { Args: Record<PropertyKey, never>; Returns: Json }
+      ie_algorithm_version: {
+        Args: {
+          _approved: boolean
+          _code: string
+          _name: string
+          _org: string
+          _parameters?: Json
+        }
+        Returns: string
+      }
+      ie_control: {
+        Args: { _org: string; _paused: boolean; _reason: string }
+        Returns: undefined
+      }
+      ie_list: {
+        Args: { _kind: string; _org: string; _school: string; _year: string }
+        Returns: Json
+      }
+      ie_me: {
+        Args: { _org: string; _school?: string; _year?: string }
+        Returns: Json
+      }
+      ie_run_begin: {
+        Args: {
+          _code: string
+          _inputs?: Json
+          _key: string
+          _org: string
+          _school: string
+          _year: string
+        }
+        Returns: string
+      }
+      ie_run_cancel: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      ie_run_execute: { Args: { _id: string }; Returns: Json }
+      ie_run_get: { Args: { _export?: boolean; _id: string }; Returns: Json }
+      ie_scenario_get: { Args: { _id: string }; Returns: Json }
+      ie_scenario_list: {
+        Args: { _org: string; _school: string; _year: string }
+        Returns: Json
+      }
+      ie_scenario_save: {
+        Args: {
+          _baseline: string
+          _name: string
+          _org: string
+          _runs: string[]
+          _school: string
+          _year: string
+        }
+        Returns: string
+      }
+      ie_study_act: {
+        Args: { _action: string; _id: string; _note: string; _revision: number }
+        Returns: undefined
+      }
+      ie_study_get: { Args: { _id: string }; Returns: Json }
+      ie_study_save: {
+        Args: {
+          _id: string
+          _org: string
+          _p: Json
+          _revision: number
+          _runs?: string[]
+          _school: string
+          _year: string
+        }
+        Returns: string
+      }
       import_guardian_row: {
         Args: { _dry?: boolean; _row: Json; _school: string }
         Returns: Json

@@ -120,6 +120,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   bus_fleet: { to: "/app/bus-maintenance", tab: "buses", label: "المركبات وحالة التشغيل", icon: Bus },
   bus_maintenance: { to: "/app/bus-maintenance", tab: "requests", label: "طلبات صيانة المركبات", icon: Wrench },
   admissions: { to: "/app/admissions", label: "طلبات القبول والتسجيل", icon: UserPlus },
+  intelligence: { to: "/app/intelligence", label: "الذكاء والتحليل", icon: Workflow },
   automation: { to: "/app/automation", label: "مركز الأتمتة الذكية", icon: Workflow },
   org_docs: { to: "/app/org-docs", label: "الوثائق والعقود", icon: FileText },
   school_map: { to: "/app/school-map", label: "الخريطة المدرسية", icon: MapIcon },
@@ -267,6 +268,7 @@ function Shell() {
   const delegatedPages = workspacePages(sp);
   baseNav.push(...delegatedPages);
   if (pcRole && au.data?.perms?.["au_view.center"]) baseNav.push("automation");
+  if (owner || sp?.["intelligence.view"]) baseNav.push("intelligence");
   if (owner) baseNav.push("integrations");
   const btOff: [string, NavKey][] = [["bt_schedule.view", "schedule"], ["bt_classroom.view", "classrooms"], ["bt_homework.view", "homework"]];
   for (const [k, n] of btOff) if (sp && sp[k] === false && !(n === "schedule" && delegatedPages.includes("schedule")) && baseNav.includes(n)) {
@@ -274,7 +276,7 @@ function Shell() {
   }
   const opsOnly = ops.opsOnly;
   if (ops.central) baseNav.push("hr");
-  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "bank_reconciliation", "profile", "support", "notifications", "communication", "procurement", "maintenance", "properties", "bus_fleet", "bus_maintenance", "admissions", "family_requests", "transport", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
+  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "bank_reconciliation", "profile", "support", "notifications", "communication", "procurement", "maintenance", "properties", "bus_fleet", "bus_maintenance", "admissions", "family_requests", "transport", "evaluation", "hr", "my_hr", "events", "automation", "intelligence", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
   if (ops.asst && !sp?.["school_schedule.view"] && !delegatedPages.includes("schedule")) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "schedule"));
   if (ops.asst && !(sp?.["attendance.view"] || sp?.["attendance.record"])) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "attendance"));
   if (mqSecs.length || mqCaps.data?.owner) baseNav.push("calls");
