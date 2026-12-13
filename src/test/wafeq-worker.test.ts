@@ -5,6 +5,12 @@ const request = (): DispatchRequest => ({kind:'contact',method:'POST',organizati
 describe('isolated financial worker',()=>{
  it('dispatches the existing contact contract and keeps official acceptance false',async()=>expect(await dispatchFinancial(createIsolatedProvider(),request())).toMatchObject({outcome:'succeeded',result:{synthetic:true,providerAcceptance:false,noExternalRequest:true}}));
  it('missing policy prevents any provider request',async()=>{let calls=0;const p=createIsolatedProvider();p.request=async()=>{calls++;throw Error();};expect((await dispatchFinancial(p,request(),['D02'])).outcome).toBe('needs_review');expect(calls).toBe(0);});
+ it.each(['__wf_dependency__', '[[wafeq:invoice]]', { $wf_dependency: 'operation' }])('unresolved reference %j never reaches the provider', async value => {
+  const p = createIsolatedProvider(); let calls = 0;
+  p.request = async () => { calls++; throw new Error('must not run'); };
+  expect((await dispatchFinancial(p, { ...request(), payload: { name: 'Contact', reference: value } })).result['code']).toBe('dependency_official_id_missing');
+  expect(calls).toBe(0);
+ });
  it('external transport is rejected even when passed by an untrusted caller',async()=>expect(dispatchFinancial({mode:'live'} as unknown as FinancialProvider,request())).rejects.toThrow('external_posting_disabled'));
  it.each([500,502,503])('ambiguous %s write cannot be retried blindly',async(status)=>{const p=createIsolatedProvider();p.request=async()=>({status});expect((await dispatchFinancial(p,request())).outcome).toBe('unknown');});
  it('response loss goes to unknown',async()=>{const p=createIsolatedProvider();p.request=async()=>{throw Error('timeout');};expect((await dispatchFinancial(p,request())).outcome).toBe('unknown');});

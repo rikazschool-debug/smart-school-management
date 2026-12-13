@@ -2,6 +2,7 @@ import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import type { JourneyPlan, JourneyRequest } from './wafeq/journeys';
 import { planWafeqJourney } from './wafeq/journeys';
 import type { JsonRow } from './wafeq/financial';
+import { requestHash } from './wafeq/financial';
 
 async function rpc<T>(fn: string, args: JsonRow): Promise<T> {
   const result = await supabaseAdmin.rpc(fn as never, args as never);
@@ -41,30 +42,29 @@ function convertPayload(plan: JourneyPlan, payload: JsonRow, operationIds: Recor
 }
 /** Persist a complete trusted graph, including its future official-ID bindings, before any worker claim. */
 export async function stagePlannedWafeqJourney(actor: string, org: string, connection: string, request: JourneyRequest, rootProjection: JsonRow, event?: string) {
+  if (request.scope.organization !== org || request.scope.connection !== connection) throw new Error('journey_scope_changed');
   await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection, _action: 'manage' });
   const plan = planWafeqJourney(request);
   const rootSource = rootProjection['source'] as JsonRow;
   const projections = new Map<string, JsonRow>([[`${String(rootSource['source_type'])}:${String(rootSource['id'])}`, rootProjection]]);
-  const operationIds: Record<string, string> = {};
-  const bindingsByNode = new Map<string, Binding[]>();
+  const semanticIds = Object.fromEntries(plan.nodes.map(node => [node.key, node.key]));
+  const stagedNodes: JsonRow[] = [];
   if (plan.blockers.length) throw new Error(`journey_has_blockers:${JSON.stringify(plan.blockers)}`);
   const sequence = plan.order;
   for (const key of sequence) {
     const node = plan.nodes.find(item => item.key === key);
-    if (!node || !/^[A-Za-z0-9_.:-]+$/.test(node.key)) throw new Error('invalid_journey_node');
+    if (!node || !node.key || /[\r\n]/.test(node.key)) throw new Error('invalid_journey_node');
     let projection = rootProjection;
-    const input = ('input' in node ? node.input : {}) as JsonRow;
-    if ('source' in input) {
-      const source = input['source'] as JsonRow;
-      const sourceKey = `${String(source['source_type'])}:${String(source['id'])}`;
+    if (node.source) {
+      const sourceKey = `${node.source.type}:${node.source.id}`;
       const cached = projections.get(sourceKey);
       if (cached) projection = cached;
       else {
-        projection = await rpc<JsonRow>('_wf_source_projection', { _actor: actor, _org: org, _connection: connection, _type: source['source_type'], _id: source['id'] });
+        projection = await rpc<JsonRow>('_wf_source_projection', { _actor: actor, _org: org, _connection: connection, _type: node.source.type, _id: node.source.id });
         projections.set(sourceKey, projection);
       }
     }
-    const converted = convertPayload(plan, node.payload, operationIds);
+    const converted = convertPayload(plan, node.payload, semanticIds);
     let originalDocumentId: string | undefined;
     if (node.target) {
       const key = markerKey(node.target);
@@ -72,53 +72,36 @@ export async function stagePlannedWafeqJourney(actor: string, org: string, conne
       if (!reference) throw new Error('invalid_update_target');
       if (reference.id) originalDocumentId = reference.id;
       else {
-        const dependency = reference.nodeKey ? operationIds[reference.nodeKey] : undefined;
+        const dependency = reference.nodeKey ? semanticIds[reference.nodeKey] : undefined;
         if (!dependency) throw new Error('dependency_binding_unavailable');
         converted.bindings.push({ path: '_original_document_id', dependency });
         converted.payload['_original_document_id'] = { $wf_dependency: dependency };
       }
     }
-    const operation = `journey.${node.key}.${node.method === 'PATCH' ? 'update' : 'create'}`;
+    // Keep existing short identities so upgrading never duplicates already staged facts.
+    const identity = /^[A-Za-z0-9_.:-]{1,145}$/.test(node.key) ? node.key : requestHash(node.key);
+    const operation = `journey.${identity}.${node.method === 'PATCH' ? 'update' : 'create'}`;
     const projectedSource = projection['source'] as JsonRow;
-    const id = await rpc<string>('_wf_stage_preview', {
-      _actor: actor, _org: org, _connection: connection,
-      _type: projectedSource['source_type'], _id: projectedSource['id'], _source_hash: projection['source_hash'],
-      _operation: operation,
-      _request: { ...converted.payload, _simulation_blockers: plan.blockers, _document_kind: node.kind, ...(originalDocumentId ? { _original_document_id: originalDocumentId } : {}) },
-      _mapping: projection['mapping_snapshot'],
-    });
-    operationIds[node.key] = id;
-    bindingsByNode.set(node.key, converted.bindings);
+    stagedNodes.push({ key: node.key, source_type: projectedSource['source_type'], source_id: projectedSource['id'], source_hash: projection['source_hash'], operation,
+      request: { ...converted.payload, _simulation_blockers: plan.blockers, _document_kind: node.kind, ...(originalDocumentId ? { _original_document_id: originalDocumentId } : {}) },
+      mapping: projection['mapping_snapshot'], dependencies: node.dependsOn, bindings: converted.bindings });
   }
-  for (const node of plan.nodes) {
-    const id = operationIds[node.key];
-    if (!id) continue;
-    const existing = await supabaseAdmin.from('wf_operations').select('fence,simulation_state').eq('id', id).single();
-    if (existing.error) throw new Error('journey_operation_read_failed');
-    if (Number(existing.data.fence) > 0 || existing.data.simulation_state === 'succeeded') continue;
-    const dependencies = node.dependsOn.map(key => {
-      const dependency = operationIds[key];
-      if (!dependency) throw new Error('missing_staged_dependency');
-      return dependency;
-    });
-    await rpc('_wf_operation_dependencies', { _actor: actor, _org: org, _connection: connection, _id: id, _dependencies: [...new Set(dependencies)], _event: event && node.key === sequence.at(-1) ? event : null });
-    const bindings = bindingsByNode.get(node.key) ?? [];
-    if (bindings.length) await rpc('_wf_operation_bind', { _actor: actor, _org: org, _connection: connection, _id: id, _bindings: bindings });
-  }
+  const operationIds = await rpc<Record<string, string>>('_wf_stage_journey', { _actor: actor, _org: org, _connection: connection, _nodes: stagedNodes, _event: event ?? null });
   return { operationIds, order: sequence, rootId: sequence.length ? operationIds[sequence.at(-1)!] : null, blockers: plan.blockers, counterparts: plan.counterparts, simulationOnly: true as const, realPostingEnabled: false as const };
 }
 /** Resolve only persisted synthetic results after the database has checked dependency success. */
 export async function resolveSimulationDependencies(raw: JsonRow): Promise<JsonRow> {
   const bindings = Array.isArray(raw['_dependency_bindings']) ? raw['_dependency_bindings'] as JsonRow[] : [];
   if (!bindings.length) return raw;
-  const ids = bindings.map(binding => String(binding['dependency']));
-  const result = await supabaseAdmin.from('wf_operations').select('id,simulation_result').in('id', ids);
+  const ids = [...new Set(bindings.map(binding => String(binding['dependency'])))];
+  const result = await supabaseAdmin.from('wf_operations').select('id,simulation_state,simulation_result').in('id', ids);
   if (result.error || result.data.length !== ids.length) throw new Error('dependencies_incomplete');
+  if (result.data.some(row => row.simulation_state !== 'succeeded')) throw new Error('dependencies_incomplete');
   const resolved = new Map(result.data.map(row => {
    const stored = row.simulation_result as JsonRow | null;
    const nested = stored?.['result'];
    const value = nested && typeof nested === 'object' && !Array.isArray(nested) ? nested as JsonRow : stored;
-   return [row.id, String(value?.['documentId'] ?? '')];
+   return [row.id, String(value?.['documentId'] ?? value?.['document_id'] ?? '')];
   }));
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(visit);

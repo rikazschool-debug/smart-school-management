@@ -9,7 +9,7 @@ const approval = () => ({ id: 'approval-one', connection, revision: 1, organizat
 const secret = () => ({ connection_id: connection, org_id: 'org', revision: 1, token_generation: 0, environment: 'demo', status: 'connected', wafeq_organization_id: 'official-demo', auth_method: 'api_key', api_key: 'synthetic-key', read_approval: approval() });
 const ok = (data: unknown) => ({ data, error: null });
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status });
-beforeEach(() => { vi.stubEnv('SUPABASE_URL', 'https://czoaudsfbinpkwqsmhrd.supabase.co'); rpc.mockReset(); rpc.mockImplementation(fn => Promise.resolve(ok(fn === '_wf_secret' ? secret() : fn === '_wf_webhook_claim' ? 'lease-one' : null))); });
+beforeEach(() => { vi.stubEnv('SUPABASE_URL', 'https://czoaudsfbinpkwqsmhrd.supabase.co'); rpc.mockReset(); rpc.mockImplementation(fn => Promise.resolve(ok(fn === '_wf_secret' ? secret() : fn === '_wf_webhook_claim' ? 'lease-one' : fn === '_wf_connection_security' ? { webhook: {} } : null))); });
 describe('database-bound approval', () => {
   const context = { connection, revision: 1, organization: 'official-demo', environment: 'demo', status: 'connected' };
   it('rejects an expired approval before network access', () => expect(() => requireDatabaseReadApproval(context, 'accounts', 'https://czoaudsfbinpkwqsmhrd.supabase.co', { ...approval(), expiresAt: '2000-01-01' })).toThrow());
@@ -46,7 +46,7 @@ describe('serialized OAuth refresh', () => {
 });
 describe('optional official Webhook management', () => {
   it('registration subscribes only to officially available approved resource topics',async()=>{
-    rpc.mockImplementation(fn=>Promise.resolve(ok(fn==='_wf_secret'?{...secret(),read_approval:{...approval(),resources:['webhooks','invoices']}}:fn==='_wf_webhook_claim'?'lease-one':null)));
+    rpc.mockImplementation(fn=>Promise.resolve(ok(fn==='_wf_secret'?{...secret(),read_approval:{...approval(),resources:['webhooks','invoices']}}:fn==='_wf_webhook_claim'?'lease-one':fn==='_wf_connection_security'?{webhook:{}}:null)));
     const network=vi.fn().mockResolvedValueOnce(json([])).mockResolvedValueOnce(json([{topic:'invoice.updated'},{topic:'payment.created'}])).mockResolvedValueOnce(json({id:'new-endpoint',topics:['invoice.updated'],signing_secret:'whsec_c3ludGhldGlj'},201));
     expect((await manageWebhook('actor',connection,'setup',network)).ok).toBe(true);
     expect(JSON.parse(String(network.mock.calls[2]?.[1]?.body)).topics).toEqual(['invoice.updated']);

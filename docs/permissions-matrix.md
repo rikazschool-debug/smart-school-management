@@ -1115,3 +1115,6 @@ Owner-only authenticated server actions approve/revoke expiring reads and manage
 
 ## 2026-12-13 — Wafeq Phase 04 v3 partial checkpoint
 Journey staging/dependency/sync helpers remain service-only and actor/org/connection scoped; browser roles and student-finance grants are unchanged. Simulation still cannot set official wafeq_id or enable posting. Only the multi-child alternate-provider path passed 13/13; full RLS/security/browser regression was not rerun in v3, so no new security acceptance is claimed.
+
+## 2026-12-13 — Wafeq continuation, test only
+Atomic _wf_stage_journey and fenced event completion remain service-only; both source and planned staging recheck actor, organization, source hash and school. Existing owner-only mapping writes validate original invoices/credits/bills and journal accounts against the selected connection. Economic-fact representation locks prevent preparing one procurement expense as Bill and Expense across requests. No new role, student-balance, bank or external-posting authority. RLS96/96 and database security26/26 passed; isolated71/71 covers the prior chain, while new atomic/fencing functions have live synthetic checks.

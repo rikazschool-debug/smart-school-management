@@ -2,6 +2,7 @@ import './lib/user-pool';
 import { createClient } from '@supabase/supabase-js';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { assertTestUrl } from './lib/cleanup-policy';
+import { TestRun } from './lib/test-run';
 import { stagePlannedWafeqJourney, resolveSimulationDependencies } from '../src/lib/wafeq-journey.server';
 import { planWafeqJourney, journeyPlaceholder as mark, type JourneyRequest, type JourneyDocument } from '../src/lib/wafeq/journeys';
 import { createWafeqHttpProvider } from '../src/lib/wafeq-transport.server';
@@ -10,6 +11,10 @@ import { dispatchFinancial, type FinancialProvider } from '../src/lib/wafeq/work
 import type { DocumentKind, JsonRow } from '../src/lib/wafeq/financial';
 const url = process.env['SUPABASE_URL']; assertTestUrl(url);
 const admin = createClient(url!, process.env['SUPABASE_SERVICE_ROLE_KEY']!, { auth: { persistSession: false } });
+const run = new TestRun(admin, 'wafeq-final-journeys');
+let fixtureOrg: string | undefined;
+let fixtureConnection: string | undefined;
+let fixtureOwner: string | undefined;
 const must = async <T,>(p: PromiseLike<{ data: T; error: unknown }>) => { const r = await p; if (r.error) throw new Error(JSON.stringify(r.error)); return r.data; };
 const ownerClient = createClient(url!, process.env['VITE_SUPABASE_PUBLISHABLE_KEY']!, { auth: { persistSession: false } });
 const out = '/tmp/wafeq-v4-v3'; mkdirSync(out, { recursive: true });
@@ -22,9 +27,13 @@ try {
  if (ownerUser.error || !ownerUser.data.user) throw ownerUser.error;
  const login = await ownerClient.auth.signInWithPassword({ email: ownerUser.data.user.email!, password }); if (login.error) throw login.error;
  const owner = ownerUser.data.user.id;
+ run.addUser(owner); fixtureOwner = owner;
  const org = await must(ownerClient.rpc('create_organization', { _org_name: 'مجموعة رحلات وافق الاصطناعية', _school_name: 'مدرسة رحلات وافق' })) as string;
+ fixtureOrg = org;
  const school = (await must(admin.from('schools').select('id').eq('org_id', org).single())).id;
+ run.addSchool(school);
  const connection = await must(admin.rpc('_wf_connection_save', { _actor: owner, _org: org, _id: null, _p: { name: 'رحلات وافق البديلة', environment: 'demo', auth_method: 'api_key' }, _api_key: 'synthetic_journey' })) as string;
+ fixtureConnection = connection;
  await must(admin.from('wf_school_links').insert({ school_id: school, connection_id: connection, approved: true, created_by: owner }));
  await must(admin.rpc('_wf_record_test', { _actor: owner, _connection: connection, _revision: 1, _ok: true, _state: 'connected', _error: null, _organization: { id: 'synthetic-organization', name: 'منشأة اصطناعية' } }));
  await must(admin.rpc('_wf_read_approve', { _actor: owner, _org: org, _connection: connection, _revision: 1, _organization: 'synthetic-organization', _resources: ['organizations', 'accounts', 'oauth', 'webhooks'], _expires_at: new Date(Date.now() + 3600000).toISOString(), _origin: 'https://rikaz.test' }));
@@ -32,6 +41,8 @@ try {
  const year = await must(admin.from('academic_years').select('id').eq('school_id', school).eq('name', 'WF-JOURNEY-2026').single());
  await must(ownerClient.rpc('school_year_approve', { _school: school, _year: year.id }));
  const parent = await must(admin.auth.admin.createUser({ email: `wf-parent-${crypto.randomUUID()}@rikaz.test`, password: `Wf-${crypto.randomUUID()}`, email_confirm: true }));
+ if (!parent.user) throw new Error('guardian_account_missing');
+ run.addUser(parent.user.id);
  const kids = await must(admin.from('students').insert([1, 2].map(n => ({ school_id: school, full_name: `ابن رحلة ${n}`, status: 'active' }))).select('id'));
  const guardian = await must(admin.from('guardians').insert({ school_id: school, full_name: 'ولي أمر رحلة وافق', user_id: parent.user.id }).select('id').single());
  await must(admin.from('student_guardians').insert(kids.map(kid => ({ school_id: school, student_id: kid.id, guardian_id: guardian.id, relationship: 'father', verified: true, can_follow: true }))));
@@ -87,10 +98,53 @@ try {
  const contactId = String(results.get('guardian-contact')?.['documentId']);
  const update = saleRequest(); update.documents = [{ key: 'guardian-update', scope, kind: 'contact', method: 'PATCH', target: mark('existingContact'), input: { payload: { name: 'ولي أمر محدث', is_customer: true } } }]; update.bindings.references['existingContact'] = { scope, kind: 'contact', id: contactId }; update.flows = [{ type: 'contactUpdate', contact: 'guardian-update' }];
  await execute(update, 'guardians', guardian.id); check('contact update uses authorized existing official identity', getWafeqAlternateDocuments(connection, org).some(d => d.resource === 'contacts' && d.document['id'] === contactId && d.document['name'] === 'ولي أمر محدث'));
+ // Correct the existing invoice, never recreate it merely to apply a note.
+ for (const type of ['customerCorrection', 'supplierCorrection', 'feeReduction', 'withdrawal'] as const) {
+  const supplier = type === 'supplierCorrection';
+  const r = saleRequest(); r.documents = []; r.flows = [];
+  r.bindings.references['existing-contact'] = { scope, kind: 'contact', id: contactId };
+  r.bindings.references['existing-original'] = { scope, kind: supplier ? 'bill' : 'invoice', id: supplier ? 'synthetic-existing-bill' : String(results.get('child-a-invoice')?.['documentId']) };
+  const note = `${type}-note`, application = `${type}-apply`, refund = `${type}-refund`;
+  const noteKind = supplier ? 'debit' : 'credit';
+  r.documents.push({ key: note, scope, kind: noteKind, input: { payload: { contact: mark('existing-contact'), currency: 'SAR', [supplier ? 'debit_note_date' : 'credit_note_date']: '2026-12-13', [supplier ? 'debit_note_number' : 'credit_note_number']: type, line_items: [{ description: 'تصحيح اصطناعي', quantity: '1', unit_amount: '10.00', account: mark('account') }] } } });
+  r.bindings.references[note] = { scope, kind: noteKind, nodeKey: note };
+  r.documents.push({ key: application, scope, kind: supplier ? 'debitApply' : 'creditApply', input: { payload: { [supplier ? 'bill' : 'invoice']: mark('existing-original'), [supplier ? 'debit_note' : 'credit_note']: mark(note), amount: '5.00' } } });
+  r.documents.push({ key: refund, scope, kind: 'payment', input: { payload: { amount: '5.00', currency: 'SAR', date: '2026-12-13', paid_through_account: mark('account'), [supplier ? 'debit_note_payments' : 'credit_note_payments']: [{ [supplier ? 'debit_note' : 'credit_note']: mark(note), amount: '5.00', amount_to_pcy: '5.00' }] } } });
+  r.flows = [{ type, original: 'existing-original', note, application, refund }];
+  const before = getWafeqAlternateDocuments(connection, org).filter(d => d.resource === 'invoices' || d.resource === 'bills').length;
+  const staged = await execute(r, 'guardians', guardian.id);
+  const saved = await must(admin.from('wf_operations').select('id,dependency_ids').eq('id', staged.operationIds[refund]!).single());
+  check(`${type} existing original, note application and refund preserve ordering`, saved.dependency_ids.includes(staged.operationIds[application]!) && getWafeqAlternateDocuments(connection, org).filter(d => d.resource === 'invoices' || d.resource === 'bills').length === before);
+ }
+ for (const type of ['opening', 'custody', 'intercompany', 'expense', 'procurement'] as const) {
+  const r = saleRequest(); r.documents = []; r.flows = [];
+  const add = (key: string, kind: DocumentKind, payload: JsonRow) => { r.documents.push({ key, scope, economicKey: key, kind, input: { payload } }); r.bindings.references[key] = { scope, kind, nodeKey: key }; };
+  const journal = { date: '2026-12-13', line_items: ['10.00','-10.00'].map(amount => ({ account: mark('account'), amount, amount_to_bcy: amount, currency: 'SAR', description: 'قيد اصطناعي معزول' })) };
+  if (type === 'expense') { add('expense-only', 'expense', { account: mark('account'), paid_through_account: mark('account'), amount: '10.00', currency: 'SAR', date: '2026-12-13', description: 'مصروف اصطناعي' }); r.flows = [{ type, expense: 'expense-only' }]; }
+  else if (type === 'procurement') {
+   const lines = [{ description: 'شراء اصطناعي', quantity: '1', unit_amount: '10.00', account: mark('account') }];
+   add('purchase-order', 'purchaseOrder', { currency: 'SAR', line_items: lines });
+   add('purchase-bill', 'bill', { currency: 'SAR', bill_date: '2026-12-13', bill_due_date: '2026-12-13', bill_number: 'SYN-BILL', line_items: lines });
+   add('purchase-payment', 'payment', { amount: '10.00', currency: 'SAR', date: '2026-12-13', paid_through_account: mark('account'), bill_payments: [{ bill: mark('purchase-bill'), amount: '10.00', amount_to_pcy: '10.00' }] });
+   r.flows = [{ type, order: 'purchase-order', bill: 'purchase-bill', payment: 'purchase-payment' }];
+  } else {
+   add(`${type}-journal`, 'journal', journal);
+   if (type === 'custody') { add('custody-settlement', 'journal', journal); r.flows = [{ type, custody: 'custody-journal', settlement: 'custody-settlement' }]; }
+   else if (type === 'opening') r.flows = [{ type, journal: 'opening-journal' }];
+   else r.flows = [{ type, journal: 'intercompany-journal', counterpart: { scope: { ...scope, organization: 'synthetic-other', connection: 'synthetic-other' }, journeyKey: 'synthetic-counterpart', approved: true } }];
+  }
+  const staged = await execute(r, 'guardians', guardian.id);
+  check(`${type} saved graph executes only in simulation`, Object.keys(staged.operationIds).length === r.documents.length);
+ }
  check('no dependency placeholders survive', !JSON.stringify(getWafeqAlternateDocuments(connection, org)).includes('[[wafeq:'));
  const rows = await must(admin.from('wf_operations').select('state,wafeq_id,simulation_state').eq('connection_id', connection));
  check('all persisted operations remain simulation-only', rows.every(r => r.state === 'blocked' && r.wafeq_id === null && r.simulation_state === 'succeeded'));
  check('alternate provider only; no external Wafeq request', getWafeqAlternateLedger().every(x => x.status !== 0));
- writeFileSync(`${out}/journeys.json`, JSON.stringify({ checks, passed: checks.length, operations: rows.length, syntheticDocuments: documents.length, externalWafeqRequests: 0, realPostingEnabled: false, scope: 'Multi-child sale, dependency resume, replay, advance and contact update. Other journey types remain separately unverified on live DB.' }, null, 2));
+ writeFileSync(`${out}/journeys.json`, JSON.stringify({ checks, passed: checks.length, operations: rows.length, syntheticDocuments: documents.length, externalWafeqRequests: 0, realPostingEnabled: false, scope: 'Saved alternate-provider graphs including corrections, opening, custody, procurement and expense. Payload-only graphs use an isolated guardian root; actual procurement/custody source lifecycle, paired intercompany and service restart remain separate acceptance requirements.' }, null, 2));
  console.log(`JOURNEYS ${checks.length}/${checks.length}`);
-} catch (error) { writeFileSync(`${out}/journeys.json`, JSON.stringify({ checks, error: error instanceof Error ? error.message : String(error), externalWafeqRequests: 0 }, null, 2)); console.error(error); process.exit(1); }
+} catch (error) { writeFileSync(`${out}/journeys.json`, JSON.stringify({ checks, error: error instanceof Error ? error.message : String(error), externalWafeqRequests: 0 }, null, 2)); console.error(error); process.exitCode = 1; }
+finally {
+ if (fixtureConnection && fixtureOwner) await must(admin.rpc('_wf_clear_credentials', { _actor: fixtureOwner, _connection: fixtureConnection }));
+ if (fixtureOrg) { await run.deleteNotifications(); await run.purgeOrg(fixtureOrg); }
+ for (const id of run.users) { const result = await admin.auth.admin.deleteUser(id); if (result.error) await must(admin.auth.admin.updateUserById(id, { ban_duration: '87600h' })); }
+}

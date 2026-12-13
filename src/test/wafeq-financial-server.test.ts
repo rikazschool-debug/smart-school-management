@@ -21,10 +21,10 @@ describe('trusted source dependency staging',()=>{
  });
  it('links unresolved invoice facts before the collection without inventing an external ID',async()=>{
   const child='child-operation';
-  rpc.mockImplementation((fn,args)=>Promise.resolve({data:fn==='_wf_source_projection'?{source:{id:args._id,source_type:args._type,school_id:'school',amount:'10',date:'2026-12-13',method:'cash',status:'pending_accounting',allocations:args._type==='sf_collections'?[{obligation_id:'obligation',school_id:'school',amount:'10'}]:[]},mapping_snapshot:{},source_hash:'trusted-database-hash'}:fn==='_wf_stage_preview'?(args._type==='sf_obligations'?child:'payment-operation'):null,error:null}));
+  rpc.mockImplementation((fn,args)=>Promise.resolve({data:fn==='_wf_source_projection'?{source:{id:args._id,source_type:args._type,school_id:'school',amount:'10',date:'2026-12-13',method:'cash',status:'pending_accounting',allocations:args._type==='sf_collections'?[{obligation_id:'obligation',school_id:'school',amount:'10'}]:[]},mapping_snapshot:{},source_hash:'trusted-database-hash'}:fn==='_wf_stage_journey'?{'invoice:obligation':child,root:'payment-operation'}:null,error:null}));
   const result=await stageWafeqSourceJourney('actor','org','connection','sf_collections','collection','event');
   expect(result.dependencies).toEqual([child]);
-  expect(rpc).toHaveBeenCalledWith('_wf_operation_dependencies',expect.objectContaining({_id:'payment-operation',_dependencies:[child],_event:'event'}));
+  expect(rpc).toHaveBeenCalledWith('_wf_stage_journey',expect.objectContaining({_event:'event',_nodes:expect.arrayContaining([expect.objectContaining({key:'root',dependencies:['invoice:obligation'],bindings:[{path:'invoice_payments[0].invoice',dependency:'invoice:obligation'}]})])}));
   expect(result.realPostingEnabled).toBe(false);
  });
  it('failed source projection never stages a dependency or parent',async()=>{

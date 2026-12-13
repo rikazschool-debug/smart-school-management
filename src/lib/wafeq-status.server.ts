@@ -23,7 +23,10 @@ export async function syncAccountingEvents(actor: string, org: string, connectio
     const payload = event['payload'] as JsonRow;
     const nested = payload['payload'] as JsonRow | undefined;
     const documentId = String(nested?.['id'] ?? '');
-    if (!contract || !/^[A-Za-z0-9_-]{1,200}$/.test(documentId)) { needsReview++; continue; }
+    if (!contract || !/^[A-Za-z0-9_-]{1,200}$/.test(documentId)) {
+      await rpc('_wf_event_read_finish_fenced', { _actor: actor, _org: org, _connection: connection, _revision: initial['revision'], _approval_id: initialApproval.id, _resource: 'organization', _event_id: event['event_id'], _attempt: event['attempt'], _matched: false });
+      needsReview++; continue;
+    }
     const secret: JsonRow = { ...(await wafeqSecret(connection)), connection_id: connection };
     const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
     const approval = approvedRead(secret, connection, contract.resource);
@@ -42,7 +45,7 @@ export async function syncAccountingEvents(actor: string, org: string, connectio
     const expectedPayload = original?.request_payload as JsonRow | undefined;
     const request: DispatchRequest = { kind: contract.kind, method: 'POST', payload: Object.fromEntries(Object.entries(expectedPayload ?? {}).filter(([key]) => !key.startsWith('_'))), idempotencyKey: '', organization: approval.organization, documentId };
     const matched = !!original && sameDocument(request, { ...current, organization_id: approval.organization, _kind: contract.kind });
-    await rpc('_wf_event_read_finish', { _actor: actor, _org: org, _connection: connection, _revision: secret['revision'], _approval_id: approval.id, _resource: contract.resource, _event_id: event['event_id'], _matched: matched });
+    await rpc('_wf_event_read_finish_fenced', { _actor: actor, _org: org, _connection: connection, _revision: secret['revision'], _approval_id: approval.id, _resource: contract.resource, _event_id: event['event_id'], _attempt: event['attempt'], _matched: matched });
     if (matched) processed++; else needsReview++;
   }
   return { processed, needsReview, noBalanceChanges: true };

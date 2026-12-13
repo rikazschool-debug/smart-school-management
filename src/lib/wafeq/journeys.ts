@@ -49,6 +49,7 @@ export interface JourneyRequest {
 export interface JourneyNode {
  key: string; scope: JourneyScope; kind: DocumentKind; method: 'POST' | 'PATCH';
  payload: JsonRow; target?: string; dependsOn: string[];
+ source?: { type: string; id: string };
 }
 export interface JourneyPlan {
  nodes: JourneyNode[]; order: string[]; bindings: JourneyBindings; blockers: string[];
@@ -150,7 +151,7 @@ export function planWafeqJourney(request: JourneyRequest): JourneyPlan {
    }
    payload = validateContract(doc.kind, payload, doc.method ?? 'POST');
   } catch (e) { fail(`${doc.key}:${e instanceof Error ? e.message : 'invalid_contract'}`); }
-  const node: JourneyNode = { key: doc.key, scope: doc.scope, kind: doc.kind, method: doc.method ?? 'POST', payload, ...(doc.target ? { target: doc.target } : {}), dependsOn: [...(doc.dependsOn ?? [])] };
+  const node: JourneyNode = { key: doc.key, scope: doc.scope, kind: doc.kind, method: doc.method ?? 'POST', payload, ...(doc.target ? { target: doc.target } : {}), ...('source' in doc.input ? { source: { type: String(doc.input.source['source_type']), id: String(doc.input.source['id']) } } : {}), dependsOn: [...(doc.dependsOn ?? [])] };
   byKey.set(node.key, node); nodes.push(node);
  }
  const get = (key: string, kind?: DocumentKind) => {
@@ -158,6 +159,12 @@ export function planWafeqJourney(request: JourneyRequest): JourneyPlan {
   if (!node) throw new Error(`missing_node:${key}`);
   if (kind && node.kind !== kind) throw new Error(`node_kind:${key}:${kind}`);
   return node;
+ };
+ const existing = (key: string, kind: DocumentKind) => {
+  if (byKey.has(key)) { get(key, kind); return false; }
+  const ref = bindings.references[key];
+  if (!ref?.id || ref.nodeKey || ref.kind !== kind || !sameScope(ref.scope, scope)) throw new Error(`original_reference_required:${key}`);
+  return true;
  };
  const depend = (child: string, parent: string) => { get(child).dependsOn.push(get(parent).key); };
  const marker = (key: string) => {
@@ -168,8 +175,8 @@ export function planWafeqJourney(request: JourneyRequest): JourneyPlan {
   return journeyPlaceholder(bindingKey);
  };
  const linked = (child: string, field: string, parent: string) => {
-  depend(child, parent);
-  if (get(child).payload[field] !== marker(parent)) throw new Error(`missing_link:${child}:${field}`);
+  if (byKey.has(parent)) depend(child, parent);
+  if (get(child).payload[field] !== (byKey.has(parent) ? marker(parent) : journeyPlaceholder(parent))) throw new Error(`missing_link:${child}:${field}`);
  };
  const allocation = (payment: string, field: string, parent: string) => {
   depend(payment, parent);
@@ -177,9 +184,9 @@ export function planWafeqJourney(request: JourneyRequest): JourneyPlan {
   if (!Array.isArray(lines) || !lines.some(l => l[field] === marker(parent))) throw new Error(`missing_allocation:${payment}:${parent}`);
  };
  const correction = (flow: { original: string; note: string; application: string; refund?: string }, supplier = false) => {
-  get(flow.original, supplier ? 'bill' : 'invoice'); get(flow.note, supplier ? 'debit' : 'credit');
+  const originalExists = existing(flow.original, supplier ? 'bill' : 'invoice'); get(flow.note, supplier ? 'debit' : 'credit');
   get(flow.application, supplier ? 'debitApply' : 'creditApply');
-  depend(flow.note, flow.original);
+  if (!originalExists) depend(flow.note, flow.original);
   linked(flow.application, supplier ? 'bill' : 'invoice', flow.original);
   linked(flow.application, supplier ? 'debit_note' : 'credit_note', flow.note);
   if (flow.refund) { allocation(flow.refund, supplier ? 'debit_note' : 'credit_note', flow.note); depend(flow.refund, flow.application); }
@@ -214,7 +221,7 @@ export function planWafeqJourney(request: JourneyRequest): JourneyPlan {
    case 'customerCorrection': requirePolicies(['D04', 'D10', 'D11', 'D17', 'D18']); correction(flow); break;
    case 'feeReduction': case 'withdrawal': requirePolicies(['D04', 'D11', 'D17', 'D18', 'D21']); correction(flow); break;
    case 'supplierCorrection': requirePolicies(['D04', 'D11', 'D13', 'D17', 'D18']); correction(flow, true); break;
-   case 'feeIncrease': requirePolicies(['D03', 'D04', 'D05', 'D11', 'D17', 'D18', 'D21']); get(flow.original, 'invoice'); get(flow.invoice, 'invoice'); depend(flow.invoice, flow.original); break;
+   case 'feeIncrease': requirePolicies(['D03', 'D04', 'D05', 'D11', 'D17', 'D18', 'D21']); get(flow.invoice, 'invoice'); if (!existing(flow.original, 'invoice')) depend(flow.invoice, flow.original); break;
    case 'opening':
     requirePolicies(['D04', 'D09', 'D18']);
     get(flow.journal, 'journal');

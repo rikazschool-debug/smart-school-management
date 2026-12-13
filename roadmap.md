@@ -1,12 +1,12 @@
-## Dec 13 — Wafeq phase 04 final blockers closure v3 (test only; PARTIAL)
-- [x] Prove the multi-child guardian sale, official-ID substitution, stop/resume, replay and contact update on real synthetic Rikaz sources: 13/13, simulation only.
-- [x] Add pure journey planner, exact decimal/nested normalization and bounded complete candidate search; affected Wafeq unit tests 73/73 and build OK.
-- [ ] Complete live DB corrective/withdrawal/opening/intercompany/procurement/expense/custody journeys; pure plans alone are not acceptance.
-- [ ] Finish manual/scheduled/incremental/event sync and uncertain Webhook reconciliation acceptance, including late/duplicate events and service restart.
-- [ ] Exercise 2,000 varied alternate-provider worker operations at 10/20 users with restart, leases, multiple workers, lost responses, 429 and OAuth recovery.
-- [ ] Run the 18-step alternate-provider browser journey on desktop/mobile with real screenshots.
-- [ ] Re-run full regression, RLS96, isolated71, security26, browser17 and finance/bank fingerprints; add scoped denial/isolation acceptance.
-- [x] Issue an honest v3 partial report/evidence and updated quick-start without publication, external Wafeq calls or posting.
+## Dec 13 — Wafeq continuation (test only; no external posting)
+- [x] Atomic complete-graph staging and immutable replay; per-node source identities, ordering/bindings, existing-original corrections, recovered IDs and durable Bill/Expense representation lock.
+- [x] Saved alternate-provider graphs 31/31; manual/incremental sync, event fencing, Webhook replay, atomic rollback and lost-response read-only recovery 21/21.
+- [x] Installed simulation runner: 2,000 sources each at 10/20 independent users, zero errors/duplicates; P95 318.1/397.6ms. Not varied multi-document or service crash/restart acceptance.
+- [x] Explicit opening-journal and saved-credit application/refund source contracts and original-document mapping UI; no policy auto-approval.
+- [x] Security26/26, RLS96/96, prior-chain isolated71/71, connection browser17/17 and real-screen mapping/policy/sync/preview/simulation/replay/export17/17; five original finance and45 bank fingerprints unchanged.
+- [x] Full regression1812 passed/8 external-provider skips; corrected cleanup flag and retired the actual registered browser fixture, cleared connection credentials and removed/banned its users. Original five-table finance hash comparison identical after excluding the two explicitly registered, retired journey orgs.
+- [ ] Full actual procurement/custody source lifecycles, paired intercompany coordination, durable alternate-provider service kill/restart and varied multi-document fault load remain engineering acceptance gaps, not credential tasks.
+- [ ] Actual Wafeq acceptance and hosted Auth/Storage/Vault/catalog restore wait for owner-authorized Demo credentials and a compatible separate recovery environment. Production/posting/ZATCA/publish prohibited.
 
 ## Dec 13 — Wafeq phase 04 (test only; NOT ACCEPTED)
 - [x] Add deny-by-default Demo read approval/revision/resource/OAuth-origin safeguards; no approval installed or external request made.

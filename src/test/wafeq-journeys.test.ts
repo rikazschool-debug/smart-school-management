@@ -67,6 +67,14 @@ describe('pure multi-document journey plans', () => {
   const r = correction(type); const { plan } = execute(r);
   expect(plan.nodes.find(n => n.key === 'refund')!.dependsOn).toContain('application');
  });
+ it.each(['customerCorrection', 'supplierCorrection', 'feeReduction', 'withdrawal'] as const)('consumes an existing original for %s without recreating the old invoice or bill', type => {
+  const r = correction(type);
+  r.documents = r.documents.filter(doc => doc.key !== 'original');
+  r.bindings.references['original'] = { scope, kind: type === 'supplierCorrection' ? 'bill' : 'invoice', id: 'existing-original' };
+  const { plan, ids } = execute(r);
+  expect(plan.order).not.toContain('original');
+  expect(resolveJourneyPayload(plan.nodes.find(node => node.key === 'application')!.payload, plan.bindings, ids)[type === 'supplierCorrection' ? 'bill' : 'invoice']).toBe('existing-original');
+ });
  it.each(['advance', 'unallocated'] as const)('executes %s → later invoice application without mistaking payment ID for credit ID', type => {
   const r = fixture(); add(r, 'contact', 'contact'); add(r, 'invoice', 'invoice'); add(r, 'payment', 'payment', { credit_notes: [{ amount: '5' }] });
   r.bindings.references['generatedCredit'] = { scope, kind: 'credit', id: 'official-generated-credit' };

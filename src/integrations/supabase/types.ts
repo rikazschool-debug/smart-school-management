@@ -38168,6 +38168,20 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_event_read_finish_fenced: {
+        Args: {
+          _actor: string
+          _approval_id: string
+          _attempt: number
+          _connection: string
+          _event_id: string
+          _matched: boolean
+          _org: string
+          _resource: string
+          _revision: number
+        }
+        Returns: undefined
+      }
       _wf_event_review: {
         Args: { _connection: string; _event_id: string }
         Returns: Json
@@ -38430,6 +38444,16 @@ export type Database = {
           _id: string
           _org: string
           _type: string
+        }
+        Returns: Json
+      }
+      _wf_stage_journey: {
+        Args: {
+          _actor: string
+          _connection: string
+          _event?: string
+          _nodes: Json
+          _org: string
         }
         Returns: Json
       }

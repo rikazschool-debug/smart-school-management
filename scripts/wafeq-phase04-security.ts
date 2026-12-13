@@ -13,11 +13,12 @@ async function must<T>(p: PromiseLike<{ data: T; error: unknown }>): Promise<T> 
 async function cleanup(f: Fixture) {
   for (const school of f.schools) run.addSchool(school);
   run.addUser(f.owner); run.addUser(f.other);
-  await must(admin.rpc('_wf_clear_credentials', { _actor: f.owner, _connection: f.connection }));
+  const connections = await must(admin.from('wf_connections').select('id').eq('org_id', f.org));
+  for (const connection of connections) await must(admin.rpc('_wf_clear_credentials', { _actor: f.owner, _connection: connection.id }));
   await run.deleteNotifications(); await run.purgeOrg(f.org);
   for (const id of [f.owner, f.other]) { const r = await admin.auth.admin.deleteUser(id); if (r.error) await must(admin.auth.admin.updateUserById(id, { ban_duration: '87600h' })); }
 }
-if (process.argv.includes('teardown')) { if (existsSync(file)) await cleanup(JSON.parse(readFileSync(file, 'utf8')) as Fixture); process.exit(0); }
+if (process.argv.includes('teardown') || process.argv.includes('--teardown')) { if (existsSync(file)) await cleanup(JSON.parse(readFileSync(file, 'utf8')) as Fixture); process.exit(0); }
 const checks: string[] = [];
 function check(name: string, value: boolean) { if (!value) throw new Error(`FAIL ${name}`); checks.push(name); console.log(`PASS ${name}`); }
 const ownerPassword = `Wf-${crypto.randomUUID()}`;

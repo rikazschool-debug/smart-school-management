@@ -112,6 +112,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
  } else if(sourceType==='sf_collections') {
   kind='payment'; operation='payment.create'; blockers.push(...collectionEligibility(source)); const payment=find('payment',String(source['method']));
   const allocations=list(source['allocations']);
+  if (allocations.some(a => !present(a['wafeq_id']))) blockers.push('invoice_dependency_unresolved');
   if(allocations.some(a=>String(a['school_id'])!==school)) blockers.push('cross_school_allocation');
   const allocated=allocations.reduce((sum,a)=>sum+money(a['amount']),0n); if(allocated>money(source['amount'])) blockers.push('allocation_exceeds_collection');
   const remainder=money(source['amount'])-allocated;
@@ -148,8 +149,34 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   kind='debit';operation='debit.create';policy('D11');policy('D16');const original=find('expense',`refund.${source['expense_id']}`);
   if(source['status']!=='approved')blockers.push('supplier_refund_not_approved');if(!original['contact_id']||!original['bill_id'])blockers.push('original_supplier_bill_mapping_required');
   payload={...common,contact:original['contact_id'],debit_note_date:source['date'],debit_note_number:policy('D17')['debit_note_prefix']?`${String(policy('D17')['debit_note_prefix'])}-${String(source['id'])}`:policy('D17')['debit_note_number'],line_items:[{description:'استرداد مورد معتمد',quantity:1,unit_amount:source['amount'],account:original['account_id']}]};
- } else if(sourceType==='sf_credit_moves'){operation=source['kind']==='apply'?'credit.apply':'credit.create'; policy('D10'); policy('D11'); blockers.push('original_corrective_document_mapping_required');}
- else if(sourceType==='sf_carries'){policy('D09'); blockers.push('carry_is_existing_debt_not_new_revenue');}
+ } else if(sourceType==='sf_credit_moves') {
+  const creditPolicy=policy('D10'); policy('D11');
+  const original=find('revenue',`credit.${source['source_obligation_id']}`);
+  if(!original['credit_note_id']) blockers.push('original_corrective_document_mapping_required');
+  if(source['kind']==='apply') {
+   kind='creditApply'; operation='credit.apply';
+   const target=find('revenue',`obligation.${source['target_obligation_id']}`);
+   if(creditPolicy['credit_mode']!=='apply') blockers.push('credit_application_policy_required');
+   if(!target['invoice_id']) blockers.push('original_invoice_mapping_required');
+   payload={credit_note:original['credit_note_id'],invoice:target['invoice_id'],amount:source['amount']};
+  } else if(source['kind']==='refund') {
+   kind='payment'; operation='payment.create';
+   if(creditPolicy['credit_mode']!=='refund') blockers.push('credit_refund_policy_required');
+   payload={...common,date:source['date'],amount:source['amount'],paid_through_account:find('payment',String(source['method']))['account_id'],credit_note_payments:[{credit_note:original['credit_note_id'],amount:source['amount'],amount_to_pcy:source['amount']}]};
+  } else blockers.push('unsupported_credit_move');
+ } else if(sourceType==='sf_carries') {
+  const opening=policy('D09');
+  if(opening['opening_mode']!=='approved_opening_journal') blockers.push('carry_is_existing_debt_not_new_revenue');
+  else {
+   kind='journal'; operation='journal.create';
+   if(!opening['debit_account']||!opening['credit_account']) blockers.push('explicit_journal_accounts_required');
+   if(typeof opening['opening_date']!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(opening['opening_date'])) blockers.push('opening_date_required');
+   if(!['debit','credit'].includes(String(source['direction']))) blockers.push('opening_direction_required');
+   const amount=money(source['amount']); if(amount<=0n)blockers.push('positive_amount_required');
+   const signed=source['direction']==='credit'?-amount:amount;
+   payload={date:opening['opening_date'],external_id:common['external_id'],line_items:[{account:opening['debit_account'],amount:moneyText(signed),amount_to_bcy:moneyText(signed),currency,description:'رصيد سابق — قيد افتتاحي معتمد'},{account:opening['credit_account'],amount:moneyText(-signed),amount_to_bcy:moneyText(-signed),currency,description:'رصيد سابق — قيد افتتاحي معتمد'}]};
+  }
+ }
  else blockers.push('unsupported_source');
  if(kind) try{payload=validateContract(kind,payload);}catch(error){blockers.push(error instanceof Error?error.message:'invalid_contract');}
  return {operation,kind,payload,blockers:[...new Set(blockers)],source,mappingSnapshot:snapshot,simulationOnly:true,realPostingEnabled:false};

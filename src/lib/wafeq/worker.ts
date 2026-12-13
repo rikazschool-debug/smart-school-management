@@ -18,6 +18,7 @@ const review = (code: string): WorkerOutcome => ({ outcome: 'needs_review', retr
 export async function dispatchFinancial(provider: FinancialProvider, request: DispatchRequest, blockers: string[] = [], attempt = 1): Promise<WorkerOutcome> {
   if (provider.mode !== 'isolated' && (provider.mode !== 'external' || !await provider.authorize?.())) throw new Error('external_posting_disabled');
   if (blockers.length) return { ...review('policy_or_dependency_missing'), result: { synthetic: true, blockers, noExternalRequest: true } };
+  if (/__wf_dependency__|\[\[wafeq:|\"\$wf_dependency\"/.test(JSON.stringify(request.payload))) return review('dependency_official_id_missing');
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(request.idempotencyKey)) return review('invalid_idempotency_key');
   if (!request.organization || (request.method === 'PATCH' && !request.documentId)) return review('official_identity_required');
   let payload: JsonRow;

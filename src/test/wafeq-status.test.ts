@@ -5,7 +5,7 @@ import { syncAccountingEvents } from '../lib/wafeq-status.server';
 const connection='22222222-2222-4222-8222-222222222222';
 const approval={id:'approval',connection,revision:1,organization:'demo',resources:['organization','customers'],expiresAt:'2099-01-01T00:00:00Z',origin:'https://rikaz.test'};
 const secret={org_id:'org',environment:'demo',status:'connected',revision:1,wafeq_organization_id:'demo',read_approval:approval,auth_method:'api_key',api_key:'synthetic'};
-const originalEvent={event_id:'event',event_type:'contact.updated',organization_id:'demo',payload:{payload:{id:'doc',name:'old-event'}}};
+const originalEvent={event_id:'event',attempt:1,event_type:'contact.updated',organization_id:'demo',payload:{payload:{id:'doc',name:'old-event'}}};
 function query(data:unknown){const q:any={select:()=>q,eq:()=>q,in:()=>q,order:()=>q,limit:async()=>({data,error:null})};return q;}
 function mockEvent(event:unknown, operations:unknown[]=[{request_payload:{name:'current',external_id:'fact'},operation:'contact.create'}]) {
  let claims=0;
@@ -18,7 +18,7 @@ describe('current external event state reader',()=>{
   const network=vi.fn(async(_input: RequestInfo | URL)=>new Response('{"id":"doc","name":"current","external_id":"fact"}'));
   expect(await syncAccountingEvents('actor','org',connection,network)).toEqual({processed:1,needsReview:0,noBalanceChanges:true});
   expect(String(network.mock.calls[0]?.[0])).toContain('/contacts/doc/');
-  expect(rpc).toHaveBeenCalledWith('_wf_event_read_finish',expect.objectContaining({_matched:true,_approval_id:'approval'}));
+  expect(rpc).toHaveBeenCalledWith('_wf_event_read_finish_fenced',expect.objectContaining({_matched:true,_approval_id:'approval'}));
  });
  it('unlinked events stay review-only even after successful read',async()=>{
   mockEvent(originalEvent,[]);
@@ -27,5 +27,12 @@ describe('current external event state reader',()=>{
  it('wrong event organization never makes an external read',async()=>{
   mockEvent({...originalEvent,organization_id:'other'});const network=vi.fn();
   await expect(syncAccountingEvents('actor','org',connection,network)).rejects.toThrow('event_organization_changed');expect(network).not.toHaveBeenCalled();
+ });
+ it('finishes malformed or unsupported events as review without requesting a document', async () => {
+  mockEvent({ ...originalEvent, event_type: 'unsupported.created', payload: { payload: { id: '../unsafe' } } });
+  const network = vi.fn();
+  expect(await syncAccountingEvents('actor', 'org', connection, network)).toEqual({ processed: 0, needsReview: 1, noBalanceChanges: true });
+  expect(network).not.toHaveBeenCalled();
+  expect(rpc).toHaveBeenCalledWith('_wf_event_read_finish_fenced', expect.objectContaining({ _event_id: 'event', _resource: 'organization', _matched: false }));
  });
 });
