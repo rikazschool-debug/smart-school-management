@@ -2,6 +2,7 @@
  * No global fetch, credentials, timers, queues, or accounting writes. */
 import { resourcePayload } from './writable-fields';
 import { FINANCIAL_CONTRACTS, validateContract, requestHash, type DocumentKind, type JsonRow } from './financial';
+import { sameAccountingDocument } from './accounting-normalize';
 
 export interface DispatchRequest { kind: DocumentKind; method: 'POST' | 'PATCH'; documentId?: string; payload: JsonRow; idempotencyKey: string; organization: string }
 export type DispatchResponse = { status: number; document?: JsonRow; retryAfterSeconds?: number };
@@ -46,15 +47,16 @@ export function sameDocument(expected: DispatchRequest, actual: JsonRow): boolea
   if (!actual['id'] || actual['organization_id'] !== expected.organization || actual['_kind'] !== expected.kind) return false;
   if (expected.documentId && String(actual['id']) !== expected.documentId) return false;
   const projection = Object.fromEntries(Object.keys(expected.payload).map(k => [k, actual[k]]));
-  return requestHash(projection) === requestHash(expected.payload);
+  return sameAccountingDocument(expected.payload, projection);
 }
 export async function recoverFinancial(provider: FinancialProvider, request: DispatchRequest): Promise<WorkerOutcome> {
   if (provider.mode !== 'isolated' && (provider.mode !== 'external' || !await provider.authorize?.())) throw new Error('external_posting_disabled');
   const found = request.documentId
     ? { complete: true, documents: [await provider.retrieve(request.kind, request.documentId, request.organization)].filter((x): x is JsonRow => x !== null) }
     : await provider.search(request.kind, String(request.payload['external_id'] ?? ''), request.organization);
-  if (!found.complete || found.documents.length !== 1 || !found.documents[0] || !sameDocument(request, found.documents[0])) return review('recovery_not_proven');
-  return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: provider.mode === 'isolated', recovered: true, documentId: String(found.documents[0]['id']), providerAcceptance: provider.mode === 'external', noExternalRequest: provider.mode === 'isolated' } };
+  const candidates = found.complete ? found.documents.filter(document => sameDocument(request, document)) : [];
+  if (!found.complete || candidates.length !== 1 || !candidates[0]) return review('recovery_not_proven');
+  return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: provider.mode === 'isolated', recovered: true, documentId: String(candidates[0]['id']), providerAcceptance: provider.mode === 'external', noExternalRequest: provider.mode === 'isolated' } };
 }
 export interface AccountingEvent { id: string; eventType: string; organization: string | null; payload: JsonRow }
 const eventKinds: Record<string, DocumentKind> = { invoice: 'invoice', simplified_invoice: 'simplified', payment: 'payment', credit_note: 'credit', debit_note: 'debit', bill: 'bill', expense: 'expense', purchase_order: 'purchaseOrder', manual_journal: 'journal', contact: 'contact', item: 'item' };

@@ -1,5 +1,6 @@
 import { renderPendingFiles } from "./au-files.server";
 import { sendAutomatic } from "./message-delivery.server";
+import { runWafeqSyncWorker } from "./wafeq-status.server";
 /**
  * Automation background worker (scheduler-only; bearer credential is held only in the database vault and checked by service-only _au_worker_check, kicked from automation_tick with no extra cron): renders pending report files, and sends queued WhatsApp
  * automation messages only when BOTH the platform switch (au_platform.wa_live, SQL only) and RIKAZ_AU_WA_LIVE=true are on.
@@ -28,7 +29,8 @@ export async function handleAutomationWorker(request: Request) {
   try {
     const files = await renderPendingFiles(new URL(request.url).origin, 10);
     const msgs = await dispatchAuMessages(20);
-    return Response.json({ files, msgs });
+    const wafeq = await runWafeqSyncWorker(5);
+    return Response.json({ files, msgs, wafeq });
   } catch {
     return Response.json({ reason: "deferred" }, { status: 503 });
   }

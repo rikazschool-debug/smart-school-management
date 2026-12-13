@@ -36,6 +36,8 @@ export const Route = createFileRoute("/api/public/wafeq/webhook")({
       if (stored.error) return new Response(null, { status: 403 });
       const reviewed = await supabaseAdmin.rpc("_wf_event_review" as never, {_connection:connection,_event_id:id} as never);
       if(reviewed.error) return new Response(null,{status:503});
+      await supabaseAdmin.rpc("_wf_sync_request" as never, { _connection: connection, _reason: "event" } as never);
+      await supabaseAdmin.rpc("_au_worker_kick" as never);
       return new Response(null, { status: 204 });
     } catch { return new Response(null, { status: 400 }); }
   } } },

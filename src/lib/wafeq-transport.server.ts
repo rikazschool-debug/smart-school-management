@@ -30,17 +30,19 @@ export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boo
       return response.status === 200 ? { ...response.body, organization_id: organization, _kind: kind } : null;
     },
     async search(kind, externalId, organization) {
-      if (!externalId) return { complete: false, documents: [] };
       const base = new URL(urlFor(kind));
       let url = `${base.href}?limit=100`;
       const visited = new Set<string>(), documents: JsonRow[] = [];
       // A bounded interruption is explicitly incomplete, never a proof of absence.
-      while (url && visited.size < 10000) {
+      while (url && visited.size < 100) {
         if (visited.has(url)) return { complete: false, documents: [] };
         visited.add(url);
         const response = await send(url, organization);
         if (response.status !== 200 || !Array.isArray(response.body['results'])) return { complete: false, documents: [] };
-        for (const value of response.body['results']) if (value && typeof value === 'object' && !Array.isArray(value) && (value as JsonRow)['external_id'] === externalId) documents.push({ ...value as JsonRow, organization_id: organization, _kind: kind });
+        for (const value of response.body['results']) if (value && typeof value === 'object' && !Array.isArray(value) && (!externalId || (value as JsonRow)['external_id'] === externalId)) {
+          documents.push({ ...value as JsonRow, organization_id: organization, _kind: kind });
+          if (documents.length > 10000) return { complete: false, documents: [] };
+        }
         const next = response.body['next'];
         if (next === null || next === undefined || next === '') return { complete: true, documents };
         if (typeof next !== 'string') return { complete: false, documents: [] };

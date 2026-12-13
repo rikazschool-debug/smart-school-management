@@ -113,7 +113,7 @@ export const revokeWafeqRead = createServerFn({ method: 'POST' })
     return s.revokeConnectionRead(context.userId, data.orgId, data.connectionId);
   });
 export const setupWafeqWebhook = createServerFn({ method: 'POST' })
-  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ action: z.enum(['setup', 'test']) }))
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ action: z.enum(['setup', 'test', 'reconcile']) }))
   .handler(async ({ data, context }) => {
     await authorize(context, data.orgId, 'manage', data.connectionId);
     const s = await import('./wafeq-webhook.server');

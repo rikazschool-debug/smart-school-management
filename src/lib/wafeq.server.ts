@@ -1,6 +1,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, OAUTH_BASE, WafeqError, createOAuthAuthorization, createReferenceClient, type Reference } from "./wafeq";
 import { requireDatabaseReadApproval } from './wafeq/read-approval';
+import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 
 type Row = Record<string, unknown>;
 export type RpcClient = { rpc: (fn: string, args: Row) => Promise<{ data: unknown; error: { message: string } | null }> };
@@ -84,13 +85,14 @@ export async function testConnection(actor: string, connection: string, selected
   const initial = await wafeqSecret(connection);
   const revision = Number(initial["revision"]);
   const secret: Row = { ...initial, connection_id: connection };
+  const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
   let access = String(secret["access_token"] ?? "");
   try {
     const approval = approvedRead(secret, connection, 'organizations');
     if (secret["status"] === "disabled") throw new Error("الاتصال معطل");
     if (secret["auth_method"] === "oauth" && !access) throw new Error("أكمل ربط OAuth أولًا");
-    if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl, actor);
-    const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, initial, 'organizations', 'manage'); return fetchImpl(input, init); };
+    if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, transport, actor);
+    const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, initial, 'organizations', 'manage'); return transport(input, init); };
     const base = { fetch: guardedFetch, auth: authFor(secret, access) };
     const discovered = createReferenceClient(base);
     const list = await discovered.sync("organizations") as unknown[];
@@ -129,11 +131,12 @@ const resourceMap = {
 export type SyncResource = keyof typeof resourceMap;
 export async function syncReferences(actor: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch) {
   const secret: Row = { ...(await wafeqSecret(connection)), connection_id: connection };
+  const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
   if (secret["status"] !== "connected" || !secret["wafeq_organization_id"]) throw new Error("اختبار الاتصال وهوية المنشأة مطلوبان قبل المزامنة");
   resources.forEach(resource => approvedRead(secret, connection, resource));
   let access = String(secret["access_token"] ?? "");
   if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) {
-    access = await refreshOAuth(secret, fetchImpl, actor);
+    access = await refreshOAuth(secret, transport, actor);
     Object.assign(secret, await wafeqSecret(connection));
   }
   // Token rotation invalidates the connection test; do not continue with stale state.
@@ -143,7 +146,7 @@ export async function syncReferences(actor: string, connection: string, resource
   const until = new Date().toISOString();
   try {
     for (const resource of resources) {
-      const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, secret, resource, 'sync'); return fetchImpl(input, init); };
+      const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, secret, resource, 'sync'); return transport(input, init); };
       const client = createReferenceClient({ fetch: guardedFetch, auth: authFor(secret, access), organization: String(secret['wafeq_organization_id']) });
       const key = resourceMap[resource];
       const since = windows?.[key] ?? null;

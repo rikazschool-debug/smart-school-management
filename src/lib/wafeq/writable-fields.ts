@@ -242,6 +242,7 @@ const fields:Record<DocumentKind,readonly string[]> = {
   "tax_amount_type"
  ]
 };
+export const ACCOUNTING_WRITABLE_KEYS: ReadonlySet<string> = new Set(Object.values(fields).flat());
 export function resourcePayload(kind:DocumentKind,payload:JsonRow):JsonRow {
  return Object.fromEntries(Object.entries(payload).filter(([key])=>fields[kind].includes(key)));
 }

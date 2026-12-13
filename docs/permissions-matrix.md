@@ -1112,3 +1112,6 @@ External reference/OAuth access now requires deployment-owned expiring approval 
 
 ## 2026-12-13 — Wafeq Phase 04 v2 security and worker preparation
 Owner-only authenticated server actions approve/revoke expiring reads and manage optional Webhooks. Internal approval/reference/refresh/signing/event/real-worker RPCs deny anon and authenticated execution; the handler supplies the verified actor. Shared school permissions remain unchanged. Reference commits bind approval UUID, revision and organization while holding the connection lock. Financial posting remains hard false; the installed real transport grants no execution authority. Original RLS suite 96/96; database security26/26; local replay+snapshot71/71.
+
+## 2026-12-13 — Wafeq Phase 04 v3 partial checkpoint
+Journey staging/dependency/sync helpers remain service-only and actor/org/connection scoped; browser roles and student-finance grants are unchanged. Simulation still cannot set official wafeq_id or enable posting. Only the multi-child alternate-provider path passed 13/13; full RLS/security/browser regression was not rerun in v3, so no new security acceptance is claimed.

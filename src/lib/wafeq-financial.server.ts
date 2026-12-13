@@ -5,6 +5,8 @@ import { buildSourcePreview, FINANCIAL_CONTRACTS, type DocumentKind, type JsonRo
 import { createWafeqHttpProvider } from './wafeq-transport.server';
 import { wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
+import { resolveSimulationDependencies } from './wafeq-journey.server';
+export { stagePlannedWafeqJourney } from './wafeq-journey.server';
 async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error('تعذر تنفيذ عملية وافق المصرح بها');return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow) {
  const preview=buildSourcePreview(projection['source'] as JsonRow,projection['mapping_snapshot'] as JsonRow);
@@ -22,17 +24,24 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
  const projection = await project(sourceType, sourceId);
  const source = projection.source as JsonRow;
  const dependencies: string[] = [];
+ const dependencyByObligation = new Map<string, string>();
  const allocations = Array.isArray(source['allocations']) ? source['allocations'] as JsonRow[] : [];
  if (sourceType === 'sf_collections') {
   for (const allocation of allocations) {
    if (!allocation['wafeq_id'] && allocation['obligation_id']) {
     const child = await stageFinancialPreview(actor, org, connection, await project('sf_obligations', String(allocation['obligation_id'])));
     dependencies.push(child.id);
+    dependencyByObligation.set(String(allocation['obligation_id']), child.id);
    }
   }
  }
  const staged = await stageFinancialPreview(actor, org, connection, projection);
  await rpc('_wf_operation_dependencies', { _actor: actor, _org: org, _connection: connection, _id: staged.id, _dependencies: [...new Set(dependencies)], _event: event ?? null });
+ if (sourceType === 'sf_collections') {
+  const bindings = allocations.map((allocation, index) => ({ allocation, index })).filter(item => !item.allocation['wafeq_id'] && item.allocation['obligation_id']).map(item => ({ path: `invoice_payments[${item.index}].invoice`, dependency: dependencyByObligation.get(String(item.allocation['obligation_id'])) }));
+  if (bindings.some(binding => !binding.dependency)) throw new Error('dependency_binding_unavailable');
+  if (bindings.length) await rpc('_wf_operation_bind', { _actor: actor, _org: org, _connection: connection, _id: staged.id, _bindings: bindings });
+ }
  return { ...staged, dependencies: [...new Set(dependencies)], externalPostingEnabled: false };
 }
 /** Consumes existing financial facts only; receipts and bank evidence never become new payment facts. */
@@ -62,7 +71,7 @@ export async function prepareWafeqOutbox(actor: string, org: string, connection:
 /** No fetch parameter and no live transport: synthetic outcome cannot become Wafeq confirmation. */
 export async function simulateFinancialOperation(actor:string,org:string,connection:string,id:string) {
  const claim=await rpc('_wf_sim_claim',{_actor:actor,_org:org,_connection:connection,_id:id});
- const raw=claim.request as JsonRow;
+ const raw=await resolveSimulationDependencies(claim.request as JsonRow);
  const blockers=Array.isArray(raw['_simulation_blockers'])?raw['_simulation_blockers'].map(String):['unverified_contract'];
  const source=claim.source as JsonRow;
  const operation=String(claim.operation??'');
@@ -85,9 +94,10 @@ export async function runExternalWafeqWorker(actor: string, org: string) {
  let processed = 0;
  for (const connection of connections) {
   await rpc('_wf_fin_recover_expired', { _actor: actor, _org: org, _connection: connection.id });
-  const queue = await supabaseAdmin.from('wf_operations').select('id,state').eq('connection_id', connection.id).in('state', ['pending', 'failed', 'unknown']).lt('attempts', 5).order('created_at').limit(20);
+  const queue = await supabaseAdmin.from('wf_operations').select('id,state').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).lt('attempts', 5).order('created_at').limit(20);
   if (queue.error) throw new Error('worker_queue_unavailable');
   for (const item of queue.data) {
+   if (item.state === 'blocked') await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection.id, _id: item.id });
    const claim = await rpc(item.state === 'unknown' ? '_wf_fin_recovery_claim' : '_wf_fin_claim', { _actor: actor, _org: org, _connection: connection.id, _id: item.id });
    const secret = await wafeqSecret(connection.id);
    const authorize = async () => {

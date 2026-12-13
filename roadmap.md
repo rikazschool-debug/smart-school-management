@@ -1,3 +1,13 @@
+## Dec 13 — Wafeq phase 04 final blockers closure v3 (test only; PARTIAL)
+- [x] Prove the multi-child guardian sale, official-ID substitution, stop/resume, replay and contact update on real synthetic Rikaz sources: 13/13, simulation only.
+- [x] Add pure journey planner, exact decimal/nested normalization and bounded complete candidate search; affected Wafeq unit tests 73/73 and build OK.
+- [ ] Complete live DB corrective/withdrawal/opening/intercompany/procurement/expense/custody journeys; pure plans alone are not acceptance.
+- [ ] Finish manual/scheduled/incremental/event sync and uncertain Webhook reconciliation acceptance, including late/duplicate events and service restart.
+- [ ] Exercise 2,000 varied alternate-provider worker operations at 10/20 users with restart, leases, multiple workers, lost responses, 429 and OAuth recovery.
+- [ ] Run the 18-step alternate-provider browser journey on desktop/mobile with real screenshots.
+- [ ] Re-run full regression, RLS96, isolated71, security26, browser17 and finance/bank fingerprints; add scoped denial/isolation acceptance.
+- [x] Issue an honest v3 partial report/evidence and updated quick-start without publication, external Wafeq calls or posting.
+
 ## Dec 13 — Wafeq phase 04 (test only; NOT ACCEPTED)
 - [x] Add deny-by-default Demo read approval/revision/resource/OAuth-origin safeguards; no approval installed or external request made.
 - [x] Move financial HTTP exercises to test support; connection requirements visible; SQL47/live36/RLS96/regression1728/8 skipped/browser21+5.

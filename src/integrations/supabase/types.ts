@@ -32655,6 +32655,67 @@ export type Database = {
           },
         ]
       }
+      wf_sync_queue: {
+        Row: {
+          actor: string
+          attempts: number
+          connection_id: string
+          last_error: string | null
+          last_run_at: string | null
+          last_success_at: string | null
+          lease: string | null
+          lease_until: string | null
+          next_attempt_at: string
+          org_id: string
+          reason: string
+          requested_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          attempts?: number
+          connection_id: string
+          last_error?: string | null
+          last_run_at?: string | null
+          last_success_at?: string | null
+          lease?: string | null
+          lease_until?: string | null
+          next_attempt_at?: string
+          org_id: string
+          reason?: string
+          requested_at?: string
+        }
+        Update: {
+          actor?: string
+          attempts?: number
+          connection_id?: string
+          last_error?: string | null
+          last_run_at?: string | null
+          last_success_at?: string | null
+          lease?: string | null
+          lease_until?: string | null
+          next_attempt_at?: string
+          org_id?: string
+          reason?: string
+          requested_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_sync_queue_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: true
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_sync_queue_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_webhook_events: {
         Row: {
           attempts: number
@@ -38074,6 +38135,26 @@ export type Database = {
       }
       _wf_crypt: { Args: { _value: string }; Returns: string }
       _wf_decrypt: { Args: { _value: string }; Returns: string }
+      _wf_denied: {
+        Args: {
+          _action: string
+          _actor: string
+          _code: string
+          _connection: string
+          _org: string
+        }
+        Returns: undefined
+      }
+      _wf_event_claim: {
+        Args: {
+          _actor: string
+          _approval_id: string
+          _connection: string
+          _org: string
+          _revision: number
+        }
+        Returns: Json
+      }
       _wf_event_read_finish: {
         Args: {
           _actor: string
@@ -38117,6 +38198,10 @@ export type Database = {
         Args: { _actor: string; _connection: string; _id: string; _org: string }
         Returns: Json
       }
+      _wf_fin_resolve: {
+        Args: { _actor: string; _connection: string; _id: string; _org: string }
+        Returns: Json
+      }
       _wf_guard: {
         Args: { _action: string; _actor: string; _org: string }
         Returns: undefined
@@ -38144,6 +38229,16 @@ export type Database = {
       _wf_oauth_consume: { Args: { _state_hash: string }; Returns: Json }
       _wf_oauth_store: {
         Args: { _connection: string; _revision: number; _tokens: Json }
+        Returns: undefined
+      }
+      _wf_operation_bind: {
+        Args: {
+          _actor: string
+          _bindings: Json
+          _connection: string
+          _id: string
+          _org: string
+        }
         Returns: undefined
       }
       _wf_operation_create: {
@@ -38286,6 +38381,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_resolve_dependency_json: {
+        Args: { _ids: Json; _value: Json }
+        Returns: Json
+      }
       _wf_school_allowed: {
         Args: { _action: string; _actor: string; _org: string; _school: string }
         Returns: boolean
@@ -38348,10 +38447,25 @@ export type Database = {
         }
         Returns: string
       }
+      _wf_sync_claim: { Args: Record<PropertyKey, never>; Returns: Json }
       _wf_sync_error: {
         Args: { _actor: string; _connection: string; _error: string }
         Returns: undefined
       }
+      _wf_sync_finish: {
+        Args: {
+          _connection: string
+          _error: string
+          _lease: string
+          _ok: boolean
+        }
+        Returns: undefined
+      }
+      _wf_sync_request: {
+        Args: { _connection: string; _reason: string }
+        Returns: boolean
+      }
+      _wf_sync_schedule: { Args: Record<PropertyKey, never>; Returns: number }
       _wf_sync_window: {
         Args: { _actor: string; _connection: string; _org: string }
         Returns: Json
@@ -38410,6 +38524,10 @@ export type Database = {
           _revision: number
         }
         Returns: Json
+      }
+      _wf_webhook_reconcile_claim: {
+        Args: { _actor: string; _connection: string; _revision: number }
+        Returns: string
       }
       _wf_webhook_test_record: {
         Args: {

@@ -2,6 +2,7 @@ import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { API_BASE, authHeaders } from './wafeq';
 import { approvedRead, wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
+import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 
 type Row = Record<string, unknown>;
 type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
@@ -27,8 +28,9 @@ export async function saveManualWebhook(actor: string, org: string, connection: 
   return { ok: true };
 }
 /** API-key-only endpoints documented by Wafeq; OAuth uses Developer Portal setup. */
-export async function manageWebhook(actor: string, connection: string, action: 'setup' | 'test', fetchImpl: typeof fetch = fetch) {
-  const secret = await wafeqSecret(connection);
+export async function manageWebhook(actor: string, connection: string, action: 'setup' | 'test' | 'reconcile', fetchImpl: typeof fetch = fetch) {
+  const secret: Row = { ...(await wafeqSecret(connection)), connection_id: connection };
+  const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
   if (secret['auth_method'] !== 'api_key') return { ok: false, manual: true, message: 'إعداد OAuth من تبويب Webhooks في بوابة مطوري وافق؛ هذه الواجهة الرسمية خاصة بمفتاح API.' };
   const approval = approvedRead(secret, connection, 'webhooks');
   if (secret['status'] !== 'connected' || !approval.organization) throw new Error('verified_connection_required');
@@ -38,7 +40,7 @@ export async function manageWebhook(actor: string, connection: string, action: '
     await call('_wf_read_check', { _actor: actor, _connection: connection, _revision: revision, _organization: approval.organization, _resource: 'webhooks', _action: 'manage' });
     const headers = authHeaders({ kind: 'apiKey', value: String(secret['api_key'] ?? '') }, approval.organization);
     headers.set('Content-Type', 'application/json');
-    const response = await fetchImpl(`${API_BASE}${path}`, { method, redirect: 'manual', signal: AbortSignal.timeout(15000), headers, ...(body ? { body: JSON.stringify(body) } : {}) });
+    const response = await transport(`${API_BASE}${path}`, { method, redirect: 'manual', signal: AbortSignal.timeout(15000), headers, ...(body ? { body: JSON.stringify(body) } : {}) });
     const text = await response.text();
     if (text.length > 1_000_000) throw new Error('webhook_response_too_large');
     // Never expose provider errors: they may contain credential/request values.
@@ -53,16 +55,33 @@ export async function manageWebhook(actor: string, connection: string, action: '
     await call('_wf_webhook_test_record', { _actor: actor, _org: secret['org_id'], _connection: connection, _revision: revision, _accepted: result.status === 202 });
     return { ok: result.status === 202, manual: result.status === 403, message: result.status === 202 ? 'طُلب إرسال حدث اختبار؛ لا يُعد ذلك إثبات وصوله.' : 'تعذر طلب الاختبار بالصلاحيات الحالية؛ استخدم الإعداد اليدوي.' };
   }
-  const lease = await call<string>('_wf_webhook_claim', { _actor: actor, _connection: connection, _revision: revision });
-  const list = await request('/webhook-endpoints/');
-  if (list.status === 403) {
-    await call('_wf_webhook_finish', { _actor: actor, _connection: connection, _revision: revision, _lease: lease, _metadata: { url: receiver }, _secret: null });
-    return { ok: false, manual: true, message: 'المفتاح المقيد لا يتيح إدارة Webhook. لا نوسّع صلاحياته؛ استخدم الإعداد اليدوي.' };
+  const security = await connectionSecurity(actor, String(secret['org_id']), connection);
+  const pending = action === 'reconcile' || (security['webhook'] as Row | undefined)?.['status'] === 'setting_up';
+  const lease = await call<string>(pending ? '_wf_webhook_reconcile_claim' : '_wf_webhook_claim', { _actor: actor, _connection: connection, _revision: revision });
+  const endpoints: Row[] = [];
+  let path = '/webhook-endpoints/';
+  const visited = new Set<string>();
+  while (path) {
+    if (visited.has(path) || visited.size >= 100 || endpoints.length > 10000) throw new Error('webhook_list_incomplete');
+    visited.add(path);
+    const list = await request(path);
+    if (list.status === 403) {
+      await call('_wf_webhook_finish', { _actor: actor, _connection: connection, _revision: revision, _lease: lease, _metadata: { url: receiver }, _secret: null });
+      return { ok: false, manual: true, message: 'المفتاح المقيد لا يتيح إدارة Webhook. لا نوسّع صلاحياته؛ استخدم الإعداد اليدوي.' };
+    }
+    if (list.status !== 200 || !Array.isArray(list.data['results'])) throw new Error('webhook_list_incomplete');
+    endpoints.push(...list.data['results'] as Row[]);
+    const next = list.data['next'];
+    if (next == null || next === '') break;
+    if (typeof next !== 'string') throw new Error('webhook_list_incomplete');
+    const parsed = new URL(next, API_BASE);
+    if (parsed.origin !== new URL(API_BASE).origin || parsed.pathname !== '/v1/webhook-endpoints/' || parsed.username || parsed.password) throw new Error('webhook_list_incomplete');
+    path = `${parsed.pathname.slice(3)}${parsed.search}`;
   }
-  if (list.status !== 200 || !Array.isArray(list.data['results']) || list.data['next']) throw new Error('webhook_list_incomplete');
-  const matches = (list.data['results'] as Row[]).filter(row => row['url'] === receiver);
+  const matches = endpoints.filter(row => row['url'] === receiver);
   if (matches.length > 1) throw new Error('duplicate_webhook_requires_review');
   let endpoint = matches[0];
+  if (!endpoint && pending) throw new Error('webhook_creation_unknown');
   if (!endpoint) {
     const topicsResult = await request('/webhook-endpoints/topics/');
     const topicRows = Array.isArray(topicsResult.data['results']) ? topicsResult.data['results'] : Array.isArray(topicsResult.data['topics']) ? topicsResult.data['topics'] : [];
@@ -74,7 +93,7 @@ export async function manageWebhook(actor: string, connection: string, action: '
     endpoint = created.data;
   }
   const id = String(endpoint['id'] ?? '');
-  if (!/^[A-Za-z0-9_-]{1,200}$/.test(id)) throw new Error('invalid_webhook_identity');
+  if (!/^[A-Za-z0-9_-]{1,200}$/.test(id) || endpoint['is_enabled'] === false) throw new Error('invalid_webhook_identity');
   let signing = endpoint['signing_secret'];
   if (typeof signing !== 'string' || !signing) signing = (await request(`/webhook-endpoints/${encodeURIComponent(id)}/reveal-secret/`, 'POST')).data['signing_secret'];
   if (typeof signing !== 'string' || !signing.startsWith('whsec_')) throw new Error('official_signing_secret_required');

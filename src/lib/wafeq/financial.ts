@@ -30,6 +30,7 @@ function canonical(value: unknown): string {
  return JSON.stringify(value) ?? 'null';
 }
 export function requestHash(value: unknown): string { return createHash('sha256').update(canonical(value)).digest('hex'); }
+export function moneyText(value: bigint): string { const abs=value<0n?-value:value; return `${value<0n?'-':''}${abs/100n}.${String(abs%100n).padStart(2,'0')}`; }
 export function permanentIdentity(connection: string, type: string, id: string, operation: string): string {
  if (![connection,type,id,operation].every(x=>x && !/[\r\n]/.test(x))) throw new Error('invalid_identity');
  // Request keys, event IDs and provider retention windows deliberately excluded.
@@ -110,11 +111,16 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   policy('D06'); policy('D08'); policy('D21');
  } else if(sourceType==='sf_collections') {
   kind='payment'; operation='payment.create'; blockers.push(...collectionEligibility(source)); const payment=find('payment',String(source['method']));
-  const allocations=list(source['allocations']); if(allocations.some(a=>!a['wafeq_id'])) blockers.push('invoice_dependency_unresolved');
+  const allocations=list(source['allocations']);
   if(allocations.some(a=>String(a['school_id'])!==school)) blockers.push('cross_school_allocation');
   const allocated=allocations.reduce((sum,a)=>sum+money(a['amount']),0n); if(allocated>money(source['amount'])) blockers.push('allocation_exceeds_collection');
-  if(allocated<money(source['amount'])) { policy('D10'); blockers.push('advance_or_unallocated_policy_path'); }
-  payload={...common,amount:source['amount'],date:source['date'],paid_through_account:payment['account_id'],invoice_payments:allocations.filter(a=>a['wafeq_id']).map(a=>({invoice:a['wafeq_id'],amount:a['amount'],amount_to_pcy:a['amount']}))};
+  const remainder=money(source['amount'])-allocated;
+  if(remainder>0n) {
+   const advance=policy('D10'); const mode=String(advance['remainder_mode']??'');
+   if(mode==='unallocated' && policy('D22')['unallocated_mode']!=='credit_note') blockers.push('unallocated_policy_required');
+   if(!['advance','unallocated'].includes(mode)) blockers.push('advance_or_unallocated_policy_path');
+  }
+  payload={...common,amount:source['amount'],date:source['date'],paid_through_account:payment['account_id'],invoice_payments:allocations.map(a=>({invoice:a['wafeq_id']??'__wf_dependency__',amount:a['amount'],amount_to_pcy:a['amount']})),...(remainder>0n?{credit_notes:[{amount:moneyText(remainder)}]}:{})};
  } else if(sourceType==='pc_expenses') {
   const p=policy('D13'); kind=p['document_type']==='bill'?'bill':p['document_type']==='expense'?'expense':null; operation=kind==='bill'?'bill.create':'expense.create';
   if(!kind) blockers.push('procurement_document_policy_required'); if(source['status']!=='approved') blockers.push('expense_not_approved'); if(source['own_funds']===true) {policy('D23'); blockers.push('employee_reimbursement_policy_path');}
