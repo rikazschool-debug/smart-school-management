@@ -1,8 +1,0 @@
-{
-  "functions": 471,
-  "baseline": "d15a99c98a8b2c135a0f6da0fb6e420d",
-  "after": "d15a99c98a8b2c135a0f6da0fb6e420d",
-  "verified": true,
-  "method": "C-sorted stable function identities + definition SHA256 + security_definer + ACL + configuration; MD5 envelope",
-  "policies": "52 matched in previous package; not remeasured at this checkpoint"
-}

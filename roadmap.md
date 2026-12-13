@@ -1,34 +1,8 @@
-## Dec 13 — Intelligence package 3 (authorized test only; gate failed)
-- [x] Reversible engine-only materialized forecast/compact response and budget indexes; numerical equivalence/rollback 13/13, official isolated engine/restore 47/47.
-- [x] Full 1k/10k/50k × 1/5/10/20 matrix (2,160 attempts), separate admission/completion and nine core readers; gate FAILED (468 failed attempts, core impact >10%). No further heavy loads until connection-service diagnosis.
-- [x] Source-link browser 4/4, real-Auth continuation 67 checks, regression 1,471 passed/8 skipped; five financial sources identical; 471 protected functions +52 policies independently identical before/after package.
-- [x] Stop dependent phases 3/4/9 and deliver package-three report/evidence with explicit unimplemented matrices; no publish or package four.
-- [x] Recovery checkpoint: data/Auth respond; registered org and two schools retired, memberships removed, 22 identities disabled via Auth API; original audit rows preserved, finance 502 rows and 471 protected functions match. No new load or app/SQL execution change.
-- [ ] Full cleanup blocked: 22 Auth session rows remain; approved per-user session mint/revocation requires user consent unavailable here. Do not mint admin links or edit managed Auth tables. Provider pooler history/authorized monitoring and execution-isolation approval still required before renewed load.
-- [ ] Performance/isolation, historical phase-two definition baseline, full local Sanad chat, and provider/Auth/Storage/Vault/PITR recovery remain blocked/unverified; no final acceptance. Requires connection-service diagnostics, reliable monitoring and approved isolated recovery access.
-
-## Dec 13 — Intelligence phase 2 continuation (test only)
-- [x] Criteria-weighted study editor, immutable versions, sensitivity and four-algorithm lifecycle; actual main desktop/mobile journeys tested.
-- [x] Independent-identity cloud load and core-reader measurements, focused security, bounded heavy-run guard; failed targets retained.
-- [x] Isolated full engine recovery, final regression/build/types/parity and original financial row fingerprints; fixture retired.
-- [x] Deliver v2 report and 2.1–2.22 evidence matrix; stop before phase three, no publish.
-- [ ] Full provider/Auth/Storage/Vault/PITR recovery and cloud CPU/RSS blocked by provider permissions, trusted TLS and an approved isolated environment.
-- [ ] Final acceptance blocked by unmet load/10% core-impact targets, the unverified extra source-link browser journey, missing Sanad load measurement and exact protected-definition baseline comparison. No acceptance claimed.
-
-## Dec 13 — Intelligence phase 2 (authorized test only)
-- [x] Baseline, restorable public-data backup and protected fingerprints.
-- [x] Central engine, registries, source quality, permissions and isolated studies/simulations.
-- [x] Arabic desktop/mobile intelligence workspace and honest future-section states.
-- [x] Rule tests, database isolation, measured performance with explicit limitations, affected regressions, build/type evidence.
-- [x] Final Arabic foundation report and evidence; stop before phase 3. Unverified expanded editor, cloud-resource/multi-user load and full provider restore are documented, not accepted or running.
-
-## Dec 13 — Rikaz Intelligence Engine phase 1 (analysis only)
-- [x] Inventory the platform's routes, data sources, functions, existing algorithms, reports, automation and Sanad with file-level evidence.
-- [x] Map algorithm opportunities, gaps, data-quality requirements, permissions, performance and decision-simulation limits across all 14 domains.
-- [x] Deliver the Arabic phase-one study with the proposed central architecture, twelve-stage plan, acceptance criteria, risks, costs and dependencies; make no code, migration or data changes and stop before phase two.
-- [x] Continue the existing study without repeating it: fifteenth competitor/market domain, integrated pricing, complete decision lifecycle and templates, detailed text interface blueprint and revised twelve-stage plan.
-- [x] Profile authorized test data with aggregate SELECT only: exact counts, registered-synthetic versus unclassified provenance, event/record dates and targeted completeness/integrity checks; no personal rows, secrets, writes or repeated banking tests.
-- [x] Preserve original study sections, deliver the updated Arabic report with explicit data/readiness limits, and stop before phase two pending separate approval.
+## Dec 13 — Intelligence engine removal (final cancellation, test only)
+- [x] Full backup verified (560 tables, 184,757 rows; Auth 1,027; Storage 395 files).
+- [x] One forward migration removed 10 tables, 26 functions, 164 direct grants; catalog restored.
+- [x] Protected 471 functions + 52 policies identical before/after.
+- [x] Engine screens, menus, code, tests and scripts removed.
 
 ## Dec 10 — phase nine SNB authorized start
 - [x] Continuation: bounded XML/escaped ACK, exact SWIFT MT940/MT942, mandatory schema/identity contracts, shared ingress/worker injection and loopback-only mutual TLS lab; no live SNB protocol or database gate opened.

@@ -1,9 +1,0 @@
-{
-  "status": "cancelled_incomplete",
-  "reason": "bounded row-batch restore of large synthetic run payload exceeded reasonable final execution window; stopped without success",
-  "all560BackupFilesVerified": true,
-  "rowsInBackup": 181031,
-  "fullPublicRestoreAfterMigrationsVerified": false,
-  "separateFullEngineSnapshotVerified": true,
-  "providerRestoreVerified": false
-}

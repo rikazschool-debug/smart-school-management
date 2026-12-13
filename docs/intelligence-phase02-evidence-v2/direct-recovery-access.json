@@ -1,6 +1,0 @@
-{
-  "available": false,
-  "reason": "TLS trust configuration unavailable",
-  "tlsVerificationDisabled": false,
-  "secretsExtracted": false
-}

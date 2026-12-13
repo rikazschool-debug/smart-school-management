@@ -1,4 +1,0 @@
-Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
-CONSOLE_ERROR Failed to load resource: the server responded with a status of 400 ()
-CONSOLE_ERROR Failed to load resource: the server responded with a status of 400 ()
-OPEN_SESSION_WITHDRAWAL 2/2

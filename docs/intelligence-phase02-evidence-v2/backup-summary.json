@@ -1,7 +1,0 @@
-{
-  "tables": 558,
-  "rows": 177106,
-  "publicFKs": 1037,
-  "mismatches": 0,
-  "scope": "public-data-only; additional full isolated engine restore separate"
-}

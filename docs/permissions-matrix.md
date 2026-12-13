@@ -1093,3 +1093,6 @@ No role, source permission, operational write, lifecycle or cancellation privile
 
 ### Intelligence recovery checkpoint — 2026-12-13 (test only)
 No permission, role, source access or worker grant changed. The pre-existing service-only sandbox retirement removes only registered synthetic memberships and deactivates that fixture; Auth API bans only its exact 22 registered test identities. Historical audit/engine rows remain. Per-user session consent is not bypassed; global revocation and new load acceptance remain blocked.
+
+### Intelligence engine removed — 2026-12-13 (test only)
+The `intelligence` section, its ten capabilities and all direct grants no longer exist; no other role or permission changed.

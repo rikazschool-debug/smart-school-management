@@ -9,7 +9,6 @@ const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   { label: "المالية", keys: ["family_finance"] },
   { label: "الأنشطة والفعاليات", keys: ["events"] },
   { label: "التواصل والتعاون", keys: ["communication", "comm_groups", "meetings", "collaboration", "circulars", "hub_notices", "hub_meetings", "hub_circulars"] },
-  { label: "الذكاء والتحليل", keys: ["intelligence"] },
   { label: "التقارير", keys: ["reports", "results", "grades", "visits", "evaluation"] },
   { label: "الإعدادات", keys: ["tags", "chat_settings", "comm_manage", "members", "permissions", "automation", "integrations"] },
   // Keep additional authorised workspaces; regrouping never drops a role's pages.

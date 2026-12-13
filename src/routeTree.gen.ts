@@ -53,7 +53,6 @@ import { Route as AuthenticatedAppGuardiansRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppHrRouteImport } from './routes/_authenticated/app/hr'
 import { Route as AuthenticatedAppHubRouteImport } from './routes/_authenticated/app/hub'
 import { Route as AuthenticatedAppIntegrationsRouteImport } from './routes/_authenticated/app/integrations'
-import { Route as AuthenticatedAppIntelligenceRouteImport } from './routes/_authenticated/app/intelligence'
 import { Route as AuthenticatedAppMaintenanceRouteImport } from './routes/_authenticated/app/maintenance'
 import { Route as AuthenticatedAppMembersRouteImport } from './routes/_authenticated/app/members'
 import { Route as AuthenticatedAppMyEmploymentRouteImport } from './routes/_authenticated/app/my-employment'
@@ -387,12 +386,6 @@ const AuthenticatedAppIntegrationsRoute =
   AuthenticatedAppIntegrationsRouteImport.update({
     id: '/integrations',
     path: '/integrations',
-    getParentRoute: () => AuthenticatedAppRouteRoute,
-  } as any)
-const AuthenticatedAppIntelligenceRoute =
-  AuthenticatedAppIntelligenceRouteImport.update({
-    id: '/intelligence',
-    path: '/intelligence',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
 const AuthenticatedAppMaintenanceRoute =
@@ -968,7 +961,6 @@ export interface FileRoutesByFullPath {
   '/app/hr': typeof AuthenticatedAppHrRoute
   '/app/hub': typeof AuthenticatedAppHubRoute
   '/app/integrations': typeof AuthenticatedAppIntegrationsRoute
-  '/app/intelligence': typeof AuthenticatedAppIntelligenceRoute
   '/app/maintenance': typeof AuthenticatedAppMaintenanceRoute
   '/app/members': typeof AuthenticatedAppMembersRoute
   '/app/my-employment': typeof AuthenticatedAppMyEmploymentRoute
@@ -1105,7 +1097,6 @@ export interface FileRoutesByTo {
   '/app/hr': typeof AuthenticatedAppHrRoute
   '/app/hub': typeof AuthenticatedAppHubRoute
   '/app/integrations': typeof AuthenticatedAppIntegrationsRoute
-  '/app/intelligence': typeof AuthenticatedAppIntelligenceRoute
   '/app/maintenance': typeof AuthenticatedAppMaintenanceRoute
   '/app/members': typeof AuthenticatedAppMembersRoute
   '/app/my-employment': typeof AuthenticatedAppMyEmploymentRoute
@@ -1245,7 +1236,6 @@ export interface FileRoutesById {
   '/_authenticated/app/hr': typeof AuthenticatedAppHrRoute
   '/_authenticated/app/hub': typeof AuthenticatedAppHubRoute
   '/_authenticated/app/integrations': typeof AuthenticatedAppIntegrationsRoute
-  '/_authenticated/app/intelligence': typeof AuthenticatedAppIntelligenceRoute
   '/_authenticated/app/maintenance': typeof AuthenticatedAppMaintenanceRoute
   '/_authenticated/app/members': typeof AuthenticatedAppMembersRoute
   '/_authenticated/app/my-employment': typeof AuthenticatedAppMyEmploymentRoute
@@ -1385,7 +1375,6 @@ export interface FileRouteTypes {
     | '/app/hr'
     | '/app/hub'
     | '/app/integrations'
-    | '/app/intelligence'
     | '/app/maintenance'
     | '/app/members'
     | '/app/my-employment'
@@ -1522,7 +1511,6 @@ export interface FileRouteTypes {
     | '/app/hr'
     | '/app/hub'
     | '/app/integrations'
-    | '/app/intelligence'
     | '/app/maintenance'
     | '/app/members'
     | '/app/my-employment'
@@ -1661,7 +1649,6 @@ export interface FileRouteTypes {
     | '/_authenticated/app/hr'
     | '/_authenticated/app/hub'
     | '/_authenticated/app/integrations'
-    | '/_authenticated/app/intelligence'
     | '/_authenticated/app/maintenance'
     | '/_authenticated/app/members'
     | '/_authenticated/app/my-employment'
@@ -2098,13 +2085,6 @@ declare module '@tanstack/react-router' {
       path: '/integrations'
       fullPath: '/app/integrations'
       preLoaderRoute: typeof AuthenticatedAppIntegrationsRouteImport
-      parentRoute: typeof AuthenticatedAppRouteRoute
-    }
-    '/_authenticated/app/intelligence': {
-      id: '/_authenticated/app/intelligence'
-      path: '/intelligence'
-      fullPath: '/app/intelligence'
-      preLoaderRoute: typeof AuthenticatedAppIntelligenceRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/maintenance': {
@@ -2786,7 +2766,6 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppHrRoute: typeof AuthenticatedAppHrRoute
   AuthenticatedAppHubRoute: typeof AuthenticatedAppHubRoute
   AuthenticatedAppIntegrationsRoute: typeof AuthenticatedAppIntegrationsRoute
-  AuthenticatedAppIntelligenceRoute: typeof AuthenticatedAppIntelligenceRoute
   AuthenticatedAppMaintenanceRoute: typeof AuthenticatedAppMaintenanceRoute
   AuthenticatedAppMembersRoute: typeof AuthenticatedAppMembersRoute
   AuthenticatedAppMyEmploymentRoute: typeof AuthenticatedAppMyEmploymentRoute
@@ -2897,7 +2876,6 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppHrRoute: AuthenticatedAppHrRoute,
   AuthenticatedAppHubRoute: AuthenticatedAppHubRoute,
   AuthenticatedAppIntegrationsRoute: AuthenticatedAppIntegrationsRoute,
-  AuthenticatedAppIntelligenceRoute: AuthenticatedAppIntelligenceRoute,
   AuthenticatedAppMaintenanceRoute: AuthenticatedAppMaintenanceRoute,
   AuthenticatedAppMembersRoute: AuthenticatedAppMembersRoute,
   AuthenticatedAppMyEmploymentRoute: AuthenticatedAppMyEmploymentRoute,
