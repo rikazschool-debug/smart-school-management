@@ -1,0 +1,10 @@
+create policy wf_connections_deny on public.wf_connections for all to authenticated using(false) with check(false);
+create policy wf_school_links_deny on public.wf_school_links for all to authenticated using(false) with check(false);
+create policy wf_reference_deny on public.wf_reference for all to authenticated using(false) with check(false);
+create policy wf_mappings_deny on public.wf_mappings for all to authenticated using(false) with check(false);
+create policy wf_operations_deny on public.wf_operations for all to authenticated using(false) with check(false);
+create policy wf_checkpoints_deny on public.wf_checkpoints for all to authenticated using(false) with check(false);
+create policy wf_webhook_events_deny on public.wf_webhook_events for all to authenticated using(false) with check(false);
+create policy wf_oauth_states_deny on public.wf_oauth_states for all to authenticated using(false) with check(false);
+create policy wf_findings_deny on public.wf_findings for all to authenticated using(false) with check(false);
+create policy wf_audit_deny on public.wf_audit for all to authenticated using(false) with check(false);

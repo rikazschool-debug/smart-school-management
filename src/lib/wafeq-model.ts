@@ -1,0 +1,45 @@
+/** Client-only vocabulary; never import the server connector here. */
+export const WAFEQ_LOGO = "/__l5e/assets-v1/6e98d828-6b66-4e82-8298-97abfd1c8207/wafeq-logo.svg";
+export const STATUS_LABELS = { disconnected: "غير متصل", pending: "بانتظار التحقق", connected: "متصل", invalid: "بيانات اتصال غير صالحة", insufficient: "صلاحيات غير كافية", disabled: "معطّل" } as const;
+export type WafeqStatus = keyof typeof STATUS_LABELS;
+export const RESOURCE_LABELS = { organization: "المنشأة الحالية", organizations: "المنشآت", branches: "الفروع", accounts: "الحسابات", bankAccounts: "الحسابات البنكية", paymentAccounts: "حسابات السداد", costCenters: "مراكز التكلفة", taxRates: "الضرائب", customers: "العملاء", suppliers: "الموردون", items: "الخدمات والبنود", financial_settings: "الإعدادات المالية" } as const;
+export type WafeqResource = keyof typeof RESOURCE_LABELS;
+export const REFERENCE_KEYS: Record<WafeqResource, string> = { organization: "organizations", organizations: "organizations", branches: "branches", accounts: "accounts", bankAccounts: "bank_accounts", paymentAccounts: "payment_accounts", costCenters: "cost_centers", taxRates: "tax_rates", customers: "customers", suppliers: "suppliers", items: "items", financial_settings: "financial_settings" };
+export type MappingKind = "revenue" | "payment" | "expense" | "tax" | "customer" | "service";
+export type MappingField = { key: string; label: string; resource: WafeqResource; required?: boolean };
+export const MAPPING_FIELDS: Record<MappingKind, readonly MappingField[]> = {
+ revenue: [{ key: "account_id", label: "حساب الإيراد", resource: "accounts", required: true }, { key: "item_id", label: "الخدمة", resource: "items" }, { key: "tax_rate_id", label: "الضريبة", resource: "taxRates" }],
+ payment: [{ key: "account_id", label: "حساب السداد", resource: "paymentAccounts", required: true }],
+ expense: [{ key: "account_id", label: "حساب المصروف", resource: "accounts", required: true }, { key: "tax_rate_id", label: "ضريبة الشراء", resource: "taxRates" }],
+ tax: [{ key: "tax_rate_id", label: "الضريبة الرسمية", resource: "taxRates", required: true }],
+ customer: [{ key: "contact_id", label: "العميل الرسمي", resource: "customers", required: true }],
+ service: [{ key: "item_id", label: "الخدمة الرسمية", resource: "items", required: true }],
+};
+export const MAPPING_LABELS: Record<MappingKind, string> = { revenue: "الإيرادات والرسوم", payment: "طرق السداد", expense: "المصروفات", tax: "الضرائب", customer: "العملاء", service: "الخدمات" };
+export const POLICY_LABELS = {
+  "D01": "المنشأة القانونية لكل مجموعة/مدرسة وعدد منشآت وافق",
+  "D02": "هل العميل المحاسبي ولي الأمر أم الطالب؟",
+  "D03": "هل المبيعات B2B أم B2C أم كلاهما؟ ومن يتحمل إصدار الفاتورة؟",
+  "D04": "الحسابات: إيراد دراسة/نقل، ذمة، نقدية، شبكة، بنك، خصومات، عهد، مصروفات",
+  "D05": "معدل ونوع الضريبة لكل خدمة/خصم وشمول السعر بالضريبة",
+  "D06": "متى تكون الفاتورة Draft/FINALIZED ومتى تُرسل للضريبة؟",
+  "D07": "معالجة الإعفاء والمبلغ الصفري",
+  "D08": "معالجة الخصومات المتعددة والضرائب المختلفة",
+  "D09": "الأرصدة الافتتاحية الموجودة مسبقًا في وافق",
+  "D10": "سياسة الدفعات المقدمة والأرصدة الدائنة",
+  "D11": "دورة إلغاء السداد والاسترداد والمستندات الضريبية الصادرة",
+  "D12": "حساب العهدة: Employee advance/Cash clearing/غيره",
+  "D13": "أي مشتريات تكون Bill وما يكون Expense وما يبدأ Purchase order",
+  "D14": "هل يرسل وافق الفاتورة بالبريد أم يكتفي ركاز بالسند الداخلي؟",
+  "D15": "مستوى البيانات والمرفقات المسموح إرسالها",
+  "D16": "هل الترحيل تلقائي أم بمراجعة لكل دفعة/مورد؟",
+  "D17": "أسلوب ترقيم المستندات داخل وافق ومنع تعارض الأرقام",
+  "D18": "الفترات المالية المغلقة وعلاقتها بالأعوام الدراسية المغلقة",
+  "D19": "من يملك `approve` لاعتماد الحوالة اليدوية فعليًا؟",
+  "D20": "هل `pc_disb_commission` إلزامي قبل `pc_disb_pay`؟",
+  "D21": "متى يُعترف بالإيراد، وهل الانسحاب/بدء النقل يستلزمان تجزئة؟",
+  "D22": "كيف تعالج عمولات البنك والمبالغ غير الموزعة وفروق المطابقة؟",
+  "D23": "هل مشتريات الموظف `own_funds` التزام مستحق له أم مصروف مدفوع؟"
+} as const;
+export type PolicyCode = keyof typeof POLICY_LABELS;
+export const OPERATION_LABELS: Record<string, string> = { blocked: "محظور", pending: "بانتظار المعالجة", queued: "في الطابور", sending: "قيد الإرسال", sent: "أُرسل", confirmed: "مؤكد", succeeded: "ناجح", failed: "فشل", rejected: "مرفوض", unknown: "نتيجة غير معروفة — مطابقة مطلوبة", needs_review: "يحتاج مراجعة", resolved: "تمت المعالجة", open: "مفتوح", disabled: "معطّل" };

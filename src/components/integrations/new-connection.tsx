@@ -26,6 +26,7 @@ const PROVIDERS: { key: ServiceKey; name: string; section: string; operation: st
   { key: "maqsam", name: "مقسم", section: "الاتصالات", operation: "مزامنة المكالمات", methods: [{ key: "api", name: "واجهة API" }] },
   { key: "wati", name: "واتي", section: "التواصل", operation: "رسائل WhatsApp", methods: [{ key: "api", name: "واجهة API" }] },
   { key: "fingerprint", name: "أجهزة البصمة", section: "الموارد البشرية ← الحضور", operation: "استقبال حركات الحضور", methods: [{ key: "adms_bridge", name: "جسر ADMS" }, { key: "direct_push", name: "الإرسال المباشر" }] },
+  { key: "wafeq", name: "وافق Wafeq", section: "المالية والمحاسبة", operation: "ربط محاسبي وتأسيس المزامنة", methods: [{ key: "api_key", name: "API Key" }, { key: "oauth", name: "OAuth 2.0 + PKCE" }] },
 ];
 const PURPOSES: { key: ConnectionPurpose; name: string }[] = [
   { key: "read", name: "نظام خارجي يقرأ بيانات ركاز" },

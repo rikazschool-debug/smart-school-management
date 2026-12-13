@@ -1096,3 +1096,6 @@ No permission, role, source access or worker grant changed. The pre-existing ser
 
 ### Intelligence engine removed — 2026-12-13 (test only)
 The `intelligence` section, its ten capabilities and all direct grants no longer exist; no other role or permission changed.
+
+### Wafeq phase-two connector — 2026-12-13 (test only)
+Only the organization owner/platform admin manages Wafeq credentials, organization/school mappings and administrative approvals. The new `wafeq` catalog section supports explicit view/sync/reconcile grants; it grants no connection management or financial posting. Delegated accountants see only the Wafeq workspace, not the rest of integrations. Direct authenticated access to all ten wf tables is denied; RPCs recheck identity, organization and scope. D01–D23 remain unapproved, the worker and financial posting are disabled, and no sf/bank/fin authority changed.

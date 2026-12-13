@@ -1,0 +1,36 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import { verifyWebhook } from "@/lib/wafeq";
+
+const eventSchema = z.object({
+  id: z.string().min(1).max(200), event_type: z.string().min(1).max(200),
+  created_at: z.string().max(100), organization_id: z.union([z.string(), z.number()]).transform(String),
+}).passthrough();
+export const Route = createFileRoute("/api/public/wafeq/webhook")({
+  server: { handlers: { POST: async ({ request }) => {
+    const connection = new URL(request.url).searchParams.get("connection") ?? "";
+    if (!/^[0-9a-f-]{36}$/i.test(connection)) return new Response(null, { status: 404 });
+    const raw = await request.text();
+    if (raw.length > 1_000_000) return new Response(null, { status: 413 });
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const secretResult = await supabaseAdmin.rpc("_wf_secret" as never, { _connection: connection } as never);
+      if (secretResult.error) return new Response(null, { status: 404 });
+      const secret = (secretResult.data as unknown as Record<string, unknown>)["webhook_secret"];
+      if (typeof secret !== "string" || !secret) return new Response(null, { status: 404 });
+      const id = request.headers.get("webhook-id") ?? "", timestamp = request.headers.get("webhook-timestamp") ?? "", signature = request.headers.get("webhook-signature") ?? "";
+      if (!verifyWebhook({ secret, id, timestamp, signature, rawBody: raw })) return new Response(null, { status: 401 });
+      const parsed = eventSchema.safeParse(JSON.parse(raw));
+      if (!parsed.success || parsed.data.id !== id) return new Response(null, { status: 400 });
+      const occurred = new Date(parsed.data.created_at);
+      if (!Number.isFinite(occurred.getTime())) return new Response(null, { status: 400 });
+      const stored = await supabaseAdmin.rpc("_wf_webhook_receive" as never, {
+        _connection: connection, _event_id: id, _organization_id: parsed.data.organization_id, _event_type: parsed.data.event_type,
+        _occurred_at: occurred.toISOString(), _payload: parsed.data, _payload_hash: createHash("sha256").update(raw).digest("hex"),
+      } as never);
+      if (stored.error) return new Response(null, { status: 403 });
+      return new Response(null, { status: 204 });
+    } catch { return new Response(null, { status: 400 }); }
+  } } },
+});

@@ -4,6 +4,8 @@ import { IntegrationsPage, INT_TABS, type IntTab } from "@/components/integratio
 import { useSession } from "@/lib/session";
 import { tr } from "@/i18n";
 import { isService, type ServiceKey } from "@/lib/integration-services";
+import { useSchoolPerms } from "@/lib/school-perms";
+import { WafeqWorkspace } from "@/components/integrations/wafeq";
 
 export const Route = createFileRoute("/_authenticated/app/integrations")({
   validateSearch: (s: Record<string, unknown>): { tab?: IntTab; svc?: ServiceKey } => {
@@ -14,13 +16,16 @@ export const Route = createFileRoute("/_authenticated/app/integrations")({
   component: function Page() {
     const { active } = useSession();
     const { tab, svc } = Route.useSearch();
+    const delegated = !!active && active.role !== "org_owner" && active.role !== "platform_admin";
+    const perms = useSchoolPerms(delegated ? active?.schoolId : null);
     if (!active) return null;
-    if (active.role !== "org_owner" || !active.orgId) return <ForbiddenState />;
-    return (
+    if (active.role === "org_owner" || active.role === "platform_admin") return (
       <div className="space-y-5">
         <PageHeader title={tr("ws24.ownerportal.411")} desc={tr("ws24.integrations.1471")} />
-        <IntegrationsPage orgId={active.orgId} tab={tab ?? "overview"} svc={svc} />
+        <IntegrationsPage orgId={active.orgId!} tab={tab ?? "overview"} svc={svc} />
       </div>
     );
+    if (tab === "services" && svc === "wafeq" && active.orgId && perms?.["wafeq.view"]) return <WafeqWorkspace orgId={active.orgId} delegated />;
+    return <ForbiddenState />;
   },
 });

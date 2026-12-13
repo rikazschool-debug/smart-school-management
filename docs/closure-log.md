@@ -1989,3 +1989,9 @@ Data read 151ms and Auth admin read 97ms responded; database snapshot 30 connect
 Verified backup first (560 tables/184,757 rows, Auth metadata 1,027, Storage 395 objects hash-checked). Forward migration 20261213142510 deletes 164 `perm_overrides` rows for section `intelligence`, restores pre-engine `perm_catalog`/`_perm_valid`, drops 26 ie functions and 10 ie tables without CASCADE, and self-verifies. Historical migrations retained unchanged. Protected bank_/sf_/fin_/au_ definitions (471 functions, 52 policies) compared per object: identical. Access audit kept.
 
 Closure: 61 original sections passed in browser (P95 1.33s); no engine runtime traces; 22 test accounts disabled, global session revocation awaits owner decision.
+
+## 2026-12-13 — Wafeq phase-two foundation (test only)
+
+Verified pre-change public backup restored 550 tables/177,299 rows/1,020 public FKs in isolation. Two official migrations add ten RPC-only wf tables, encrypted Vault credentials, API Key/OAuth PKCE support, read-only references, mappings, durable operations/webhooks/audit, explicit deny policies and wafeq view/sync/reconcile permissions. Existing services UI now contains ten Wafeq sections; all D01–D23 remain unapproved and financial posting/worker are hard-disabled.
+
+Acceptance: connector/server 70/70, isolated official SQL 27/27, real test Auth/RPC/webhook 33/33, desktop/mobile browser 17/17; strict typecheck and preview build OK. Five original financial table fingerprints are identical before/after tests and cleanup. Synthetic browser/test organizations retired and credentials cleared. No live Wafeq connection, invoice/payment/tax send, bank change, production edit or publication. Real Demo/OAuth/webhook acceptance remains unverified pending user-provided Demo credentials; phase three has not started.

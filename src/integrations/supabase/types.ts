@@ -32049,6 +32049,621 @@ export type Database = {
         }
         Relationships: []
       }
+      wf_audit: {
+        Row: {
+          action: string
+          actor: string | null
+          after_data: Json | null
+          before_data: Json | null
+          connection_id: string | null
+          created_at: string
+          id: string
+          org_id: string
+          reason: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          connection_id?: string | null
+          created_at?: string
+          id?: string
+          org_id: string
+          reason?: string | null
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          connection_id?: string | null
+          created_at?: string
+          id?: string
+          org_id?: string
+          reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_audit_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_audit_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_checkpoints: {
+        Row: {
+          connection_id: string
+          details: NonNullable<Json>
+          high_water_mark: string | null
+          id: string
+          last_success_at: string | null
+          resource: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          details?: NonNullable<Json>
+          high_water_mark?: string | null
+          id?: string
+          last_success_at?: string | null
+          resource: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          details?: NonNullable<Json>
+          high_water_mark?: string | null
+          id?: string
+          last_success_at?: string | null
+          resource?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_checkpoints_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_connections: {
+        Row: {
+          api_key_cipher: string | null
+          auth_method: string
+          created_at: string
+          created_by: string
+          disabled_reason: string | null
+          environment: string
+          financial_posting_enabled: boolean
+          id: string
+          last_sync_at: string | null
+          last_sync_error: string | null
+          last_sync_ok: boolean | null
+          last_test_at: string | null
+          last_test_error: string | null
+          last_test_ok: boolean | null
+          name: string
+          oauth_access_cipher: string | null
+          oauth_client_id: string | null
+          oauth_client_secret_cipher: string | null
+          oauth_refresh_cipher: string | null
+          org_id: string
+          refresh_expires_at: string | null
+          revision: number
+          scopes: string[]
+          status: string
+          sync_enabled: boolean
+          token_expires_at: string | null
+          updated_at: string
+          wafeq_organization_id: string | null
+          wafeq_organization_name: string | null
+          webhook_cipher: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          api_key_cipher?: string | null
+          auth_method: string
+          created_at?: string
+          created_by: string
+          disabled_reason?: string | null
+          environment: string
+          financial_posting_enabled?: boolean
+          id?: string
+          last_sync_at?: string | null
+          last_sync_error?: string | null
+          last_sync_ok?: boolean | null
+          last_test_at?: string | null
+          last_test_error?: string | null
+          last_test_ok?: boolean | null
+          name: string
+          oauth_access_cipher?: string | null
+          oauth_client_id?: string | null
+          oauth_client_secret_cipher?: string | null
+          oauth_refresh_cipher?: string | null
+          org_id: string
+          refresh_expires_at?: string | null
+          revision?: number
+          scopes?: string[]
+          status?: string
+          sync_enabled?: boolean
+          token_expires_at?: string | null
+          updated_at?: string
+          wafeq_organization_id?: string | null
+          wafeq_organization_name?: string | null
+          webhook_cipher?: string | null
+        }
+        Update: {
+          api_key_cipher?: string | null
+          auth_method?: string
+          created_at?: string
+          created_by?: string
+          disabled_reason?: string | null
+          environment?: string
+          financial_posting_enabled?: boolean
+          id?: string
+          last_sync_at?: string | null
+          last_sync_error?: string | null
+          last_sync_ok?: boolean | null
+          last_test_at?: string | null
+          last_test_error?: string | null
+          last_test_ok?: boolean | null
+          name?: string
+          oauth_access_cipher?: string | null
+          oauth_client_id?: string | null
+          oauth_client_secret_cipher?: string | null
+          oauth_refresh_cipher?: string | null
+          org_id?: string
+          refresh_expires_at?: string | null
+          revision?: number
+          scopes?: string[]
+          status?: string
+          sync_enabled?: boolean
+          token_expires_at?: string | null
+          updated_at?: string
+          wafeq_organization_id?: string | null
+          wafeq_organization_name?: string | null
+          webhook_cipher?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_connections_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_findings: {
+        Row: {
+          connection_id: string
+          created_at: string
+          difference: NonNullable<Json>
+          id: string
+          kind: string
+          resolution: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          school_id: string | null
+          source_id: string | null
+          status: string
+          wafeq_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          difference: NonNullable<Json>
+          id?: string
+          kind: string
+          resolution?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          school_id?: string | null
+          source_id?: string | null
+          status?: string
+          wafeq_id?: string | null
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          difference?: NonNullable<Json>
+          id?: string
+          kind?: string
+          resolution?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          school_id?: string | null
+          source_id?: string | null
+          status?: string
+          wafeq_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_findings_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_findings_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_mappings: {
+        Row: {
+          approved: boolean
+          category: string
+          connection_id: string
+          created_at: string
+          created_by: string
+          effective_from: string
+          effective_to: string | null
+          id: string
+          key: string
+          revision: number
+          school_id: string | null
+          updated_at: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          approved?: boolean
+          category: string
+          connection_id: string
+          created_at?: string
+          created_by: string
+          effective_from?: string
+          effective_to?: string | null
+          id?: string
+          key: string
+          revision?: number
+          school_id?: string | null
+          updated_at?: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          approved?: boolean
+          category?: string
+          connection_id?: string
+          created_at?: string
+          created_by?: string
+          effective_from?: string
+          effective_to?: string | null
+          id?: string
+          key?: string
+          revision?: number
+          school_id?: string | null
+          updated_at?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_mappings_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_mappings_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_oauth_states: {
+        Row: {
+          connection_id: string
+          created_at: string
+          expires_at: string
+          state_hash: string
+          used_at: string | null
+          verifier_cipher: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          expires_at: string
+          state_hash: string
+          used_at?: string | null
+          verifier_cipher: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          expires_at?: string
+          state_hash?: string
+          used_at?: string | null
+          verifier_cipher?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_oauth_states_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_operations: {
+        Row: {
+          attempts: number
+          connection_id: string
+          created_at: string
+          created_by: string | null
+          external_id: string
+          id: string
+          idempotency_key: string
+          last_error: string | null
+          lease_owner: string | null
+          lease_until: string | null
+          next_retry_at: string | null
+          operation: string
+          outbox_event_id: string | null
+          request_hash: string
+          request_payload: Json | null
+          school_id: string | null
+          source_id: string
+          source_revision: number
+          source_type: string
+          state: string
+          updated_at: string
+          wafeq_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          connection_id: string
+          created_at?: string
+          created_by?: string | null
+          external_id: string
+          id?: string
+          idempotency_key: string
+          last_error?: string | null
+          lease_owner?: string | null
+          lease_until?: string | null
+          next_retry_at?: string | null
+          operation: string
+          outbox_event_id?: string | null
+          request_hash: string
+          request_payload?: Json | null
+          school_id?: string | null
+          source_id: string
+          source_revision?: number
+          source_type: string
+          state?: string
+          updated_at?: string
+          wafeq_id?: string | null
+        }
+        Update: {
+          attempts?: number
+          connection_id?: string
+          created_at?: string
+          created_by?: string | null
+          external_id?: string
+          id?: string
+          idempotency_key?: string
+          last_error?: string | null
+          lease_owner?: string | null
+          lease_until?: string | null
+          next_retry_at?: string | null
+          operation?: string
+          outbox_event_id?: string | null
+          request_hash?: string
+          request_payload?: Json | null
+          school_id?: string | null
+          source_id?: string
+          source_revision?: number
+          source_type?: string
+          state?: string
+          updated_at?: string
+          wafeq_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_operations_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_operations_outbox_event_id_fkey"
+            columns: ["outbox_event_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outbox"
+            referencedColumns: ["event_id"]
+          },
+          {
+            foreignKeyName: "wf_operations_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_reference: {
+        Row: {
+          connection_id: string
+          external_id: string
+          id: string
+          payload: NonNullable<Json>
+          resource: string
+          source_modified_at: string | null
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          external_id: string
+          id?: string
+          payload: NonNullable<Json>
+          resource: string
+          source_modified_at?: string | null
+          synced_at?: string
+        }
+        Update: {
+          connection_id?: string
+          external_id?: string
+          id?: string
+          payload?: NonNullable<Json>
+          resource?: string
+          source_modified_at?: string | null
+          synced_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_reference_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_school_links: {
+        Row: {
+          approved: boolean
+          branch_id: string | null
+          connection_id: string
+          cost_center_id: string | null
+          created_at: string
+          created_by: string
+          effective_from: string
+          effective_to: string | null
+          id: string
+          school_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved?: boolean
+          branch_id?: string | null
+          connection_id: string
+          cost_center_id?: string | null
+          created_at?: string
+          created_by: string
+          effective_from?: string
+          effective_to?: string | null
+          id?: string
+          school_id: string
+          updated_at?: string
+        }
+        Update: {
+          approved?: boolean
+          branch_id?: string | null
+          connection_id?: string
+          cost_center_id?: string | null
+          created_at?: string
+          created_by?: string
+          effective_from?: string
+          effective_to?: string | null
+          id?: string
+          school_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_school_links_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_school_links_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_webhook_events: {
+        Row: {
+          attempts: number
+          connection_id: string
+          event_id: string
+          event_type: string
+          id: string
+          last_error: string | null
+          occurred_at: string
+          organization_id: string
+          payload: NonNullable<Json>
+          payload_hash: string
+          processed_at: string | null
+          received_at: string
+          state: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          connection_id: string
+          event_id: string
+          event_type: string
+          id?: string
+          last_error?: string | null
+          occurred_at: string
+          organization_id: string
+          payload: NonNullable<Json>
+          payload_hash: string
+          processed_at?: string | null
+          received_at?: string
+          state?: string
+        }
+        Update: {
+          attempts?: number
+          connection_id?: string
+          event_id?: string
+          event_type?: string
+          id?: string
+          last_error?: string | null
+          occurred_at?: string
+          organization_id?: string
+          payload?: NonNullable<Json>
+          payload_hash?: string
+          processed_at?: string | null
+          received_at?: string
+          state?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_webhook_events_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       xb_settings: {
         Row: {
           mode: string
@@ -37355,6 +37970,116 @@ export type Database = {
         Returns: string[]
       }
       _wa_who: { Args: { _u: string }; Returns: string }
+      _wf_allowed: {
+        Args: { _action: string; _actor: string; _org: string }
+        Returns: boolean
+      }
+      _wf_audit: {
+        Args: {
+          _action: string
+          _actor: string
+          _after: Json
+          _before: Json
+          _connection: string
+          _org: string
+          _reason?: string
+        }
+        Returns: undefined
+      }
+      _wf_clear_credentials: {
+        Args: { _actor: string; _connection: string }
+        Returns: undefined
+      }
+      _wf_connection_disabled: {
+        Args: {
+          _actor: string
+          _connection: string
+          _disabled: boolean
+          _reason: string
+        }
+        Returns: undefined
+      }
+      _wf_connection_save: {
+        Args: {
+          _actor: string
+          _api_key?: string
+          _client_secret?: string
+          _id: string
+          _org: string
+          _p: Json
+          _webhook_secret?: string
+        }
+        Returns: string
+      }
+      _wf_crypt: { Args: { _value: string }; Returns: string }
+      _wf_decrypt: { Args: { _value: string }; Returns: string }
+      _wf_guard: {
+        Args: { _action: string; _actor: string; _org: string }
+        Returns: undefined
+      }
+      _wf_oauth_begin: {
+        Args: {
+          _actor: string
+          _connection: string
+          _state_hash: string
+          _verifier: string
+        }
+        Returns: undefined
+      }
+      _wf_oauth_consume: { Args: { _state_hash: string }; Returns: Json }
+      _wf_oauth_store: {
+        Args: { _connection: string; _revision: number; _tokens: Json }
+        Returns: undefined
+      }
+      _wf_operation_create: {
+        Args: { _actor: string; _connection: string; _p: Json }
+        Returns: string
+      }
+      _wf_owner: { Args: { _actor: string; _org: string }; Returns: boolean }
+      _wf_record_test: {
+        Args: {
+          _actor: string
+          _connection: string
+          _error: string
+          _ok: boolean
+          _organization?: Json
+          _revision: number
+          _state: string
+        }
+        Returns: undefined
+      }
+      _wf_reference_sync: {
+        Args: {
+          _actor: string
+          _checkpoint: string
+          _connection: string
+          _resource: string
+          _rows: Json
+        }
+        Returns: number
+      }
+      _wf_secret: { Args: { _connection: string }; Returns: Json }
+      _wf_sync_error: {
+        Args: { _actor: string; _connection: string; _error: string }
+        Returns: undefined
+      }
+      _wf_webhook_mark: {
+        Args: { _error?: string; _event: string; _state: string }
+        Returns: undefined
+      }
+      _wf_webhook_receive: {
+        Args: {
+          _connection: string
+          _event_id: string
+          _event_type: string
+          _occurred_at: string
+          _organization_id: string
+          _payload: Json
+          _payload_hash: string
+        }
+        Returns: Json
+      }
+      _wf_worker_tick: { Args: Record<PropertyKey, never>; Returns: Json }
       _ws_denied_schools: { Args: { _section: string }; Returns: string[] }
       _ws_granted: {
         Args: { _action: string; _school: string; _section: string }
@@ -44155,6 +44880,33 @@ export type Database = {
       wa_transfer_get: { Args: { _id: string }; Returns: Json }
       wa_transfer_log: { Args: { _conv: string }; Returns: Json }
       wa_transfer_options: { Args: { _conv: string }; Returns: Json }
+      wf_access: { Args: { _org: string }; Returns: Json }
+      wf_audit_list: {
+        Args: { _connection?: string; _org: string }
+        Returns: Json
+      }
+      wf_details: { Args: { _connection: string; _org: string }; Returns: Json }
+      wf_finding_resolve: {
+        Args: { _finding: string; _org: string; _resolution: string }
+        Returns: undefined
+      }
+      wf_mapping_save: {
+        Args: { _id: string; _org: string; _p: Json }
+        Returns: string
+      }
+      wf_overview: { Args: { _org: string }; Returns: Json }
+      wf_prepare_outbox: {
+        Args: { _connection: string; _event: string; _org: string }
+        Returns: string
+      }
+      wf_readiness: {
+        Args: { _connection: string; _org: string }
+        Returns: Json
+      }
+      wf_school_link_save: {
+        Args: { _id: string; _org: string; _p: Json }
+        Returns: string
+      }
       workspace_day_allowed: {
         Args: { _date: string; _school: string }
         Returns: boolean

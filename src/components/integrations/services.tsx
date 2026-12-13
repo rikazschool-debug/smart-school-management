@@ -16,6 +16,7 @@ import { FingerprintCard, FingerprintPanel, useFingerprint } from "./fingerprint
 import { CustomConnectionCards, NewConnection } from "./new-connection";
 import { tr } from "@/i18n";
 import { PaymentGatewayCards } from "./payment-gateway";
+import { WafeqCard, WafeqWorkspace } from "./wafeq";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -42,9 +43,15 @@ export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | 
   const q = useServices(orgId);
   const fq = useFingerprint(orgId);
   const open = (k?: ServiceKey) => navigate({ to: "/app/integrations", search: k ? { tab: "services", svc: k } : { tab: "services" } });
+  if (svc === "wafeq") return <div className="space-y-4"><Button variant="outline" size="sm" onClick={() => open()}><ArrowRight className="size-4 rtl:rotate-0 ltr:rotate-180" /> {tr("w31.back")}</Button><WafeqWorkspace orgId={orgId} /></div>;
   if (q.isLoading) return <LoadingState />;
   if (q.error || !q.data) return <ErrorState message={tr("w31.loadError")} onRetry={() => void q.refetch()} />;
   const st = states(q.data);
+  const ready = (service: ServiceKey, method: string) => {
+    if (service === "wafeq") return <WafeqWorkspace orgId={orgId} initialMethod={method === "oauth" ? "oauth" : "api_key"} />;
+    if (service === "fingerprint") return <FingerprintPanel key={method} org={orgId} initialMethod={method === "direct_push" ? "legacy_push" : "adms_bridge"} />;
+    return <div className="space-y-4"><ServiceCard k={service} s={q.data} state={st[service]} />{service === "maqsam" ? <MqSettingsPanel orgId={orgId} /> : <WatiPanel orgId={orgId} s={q.data.wati} />}</div>;
+  };
   if (svc) return (
     <div className="space-y-4">
       <Button variant="outline" size="sm" onClick={() => open()}><ArrowRight className="size-4 rtl:rotate-0 ltr:rotate-180" /> {tr("w31.back")}</Button>
@@ -63,11 +70,12 @@ export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | 
   );
   return (
     <div className="space-y-4">
-      <div className="flex justify-end"><NewConnection orgId={orgId} renderReady={(service, method) => service === "fingerprint" ? <FingerprintPanel key={method} org={orgId} initialMethod={method} /> : <div className="space-y-4"><ServiceCard k={service} s={q.data} state={st[service]} />{service === "maqsam" ? <MqSettingsPanel orgId={orgId} /> : <WatiPanel orgId={orgId} s={q.data.wati} />}</div>} /></div>
+      <div className="flex justify-end"><NewConnection orgId={orgId} renderReady={ready} /></div>
       <p className="text-sm text-muted-foreground">{tr("w31.intro")} {tr("w31.yearNote")}</p>
       <div className="grid gap-4 lg:grid-cols-2">
         {(["maqsam", "wati"] as const).map((k) => <ServiceCard key={k} k={k} s={q.data} state={st[k]} onManage={() => open(k)} />)}
         <FingerprintCard st={fq.data} onManage={() => open("fingerprint")} />
+        <WafeqCard orgId={orgId} onManage={() => open("wafeq")} />
         <CustomConnectionCards orgId={orgId} />
         <PaymentGatewayCards orgId={orgId} />
       </div>

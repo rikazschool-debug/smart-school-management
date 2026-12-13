@@ -1,0 +1,147 @@
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { API_BASE, OAUTH_BASE, WafeqError, createOAuthAuthorization, createReferenceClient, type Reference } from "./wafeq";
+
+type Row = Record<string, unknown>;
+export type RpcClient = { rpc: (fn: string, args: Row) => Promise<{ data: unknown; error: { message: string } | null }> };
+const admin = supabaseAdmin as unknown as RpcClient;
+async function rpc<T>(fn: string, args: Row): Promise<T> {
+  const r = await admin.rpc(fn, args);
+  if (r.error) throw new Error(r.error.message);
+  return r.data as T;
+}
+export async function wafeqSecret(connection: string) {
+  return rpc<Row>("_wf_secret", { _connection: connection });
+}
+function authFor(secret: Row, accessToken?: string) {
+  return secret["auth_method"] === "oauth"
+    ? { kind: "bearer" as const, value: String(accessToken ?? secret["access_token"] ?? "") }
+    : { kind: "apiKey" as const, value: String(secret["api_key"] ?? "") };
+}
+function organizationName(value: unknown) {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const r = value as Row;
+    return String(r["ar"] ?? r["en"] ?? "") || null;
+  }
+  return null;
+}
+function organizationDto(value: unknown) {
+  const r = value as Row;
+  return { id: String(r["id"] ?? ""), name: organizationName(r["name"]) };
+}
+export async function oauthToken(endpoint: "/oauth/token/" | "/oauth/token/revoke/", clientId: string, clientSecret: string, values: Record<string, string>, fetchImpl: typeof fetch = fetch) {
+  const body = new URLSearchParams(values);
+  const response = await fetchImpl(`${OAUTH_BASE}${endpoint}`, {
+    method: "POST", redirect: "manual", signal: AbortSignal.timeout(15_000),
+    headers: { Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`, "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+    body,
+  });
+  if (response.status >= 300 && response.status < 400) throw new Error("رفضت خدمة وافق إعادة التوجيه");
+  const text = await response.text();
+  if (text.length > 100_000) throw new Error("استجابة وافق أكبر من الحد");
+  if (!response.ok) throw new WafeqError(response.status === 401 ? "invalid_credentials" : response.status === 403 ? "insufficient_scope" : "oauth_error", response.status);
+  return JSON.parse(text || "{}") as Row;
+}
+export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch) {
+  const refresh = String(secret["refresh_token"] ?? "");
+  if (!refresh) throw new Error("رمز تحديث OAuth غير متاح");
+  const tokens = await oauthToken("/oauth/token/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), {
+    grant_type: "refresh_token", refresh_token: refresh,
+  }, fetchImpl);
+  if (!tokens["access_token"]) throw new Error("استجابة تجديد OAuth غير مكتملة");
+  await rpc("_wf_oauth_store", { _connection: secret["connection_id"] ?? secret["id"], _revision: secret["revision"], _tokens: { ...tokens, refresh_token: tokens["refresh_token"] ?? refresh } });
+  return String(tokens["access_token"]);
+}
+export async function saveConnection(actor: string, orgId: string, id: string | null, input: Row) {
+  return rpc<string>("_wf_connection_save", {
+    _actor: actor, _org: orgId, _id: id, _p: {
+      name: input["name"], environment: input["environment"], auth_method: input["authMethod"], oauth_client_id: input["oauthClientId"] ?? null,
+    }, _api_key: input["apiKey"] || null, _client_secret: input["oauthClientSecret"] || null, _webhook_secret: input["webhookSecret"] || null,
+  });
+}
+export async function testConnection(actor: string, connection: string, selectedOrganization?: string, fetchImpl: typeof fetch = fetch) {
+  const initial = await wafeqSecret(connection);
+  const revision = Number(initial["revision"]);
+  const secret: Row = { ...initial, connection_id: connection };
+  let access = String(secret["access_token"] ?? "");
+  try {
+    if (secret["status"] === "disabled") throw new Error("الاتصال معطل");
+    if (secret["auth_method"] === "oauth" && !access) throw new Error("أكمل ربط OAuth أولًا");
+    if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl);
+    const base = { fetch: fetchImpl, auth: authFor(secret, access) };
+    const discovered = createReferenceClient(base);
+    const list = await discovered.sync("organizations") as unknown[];
+    const organizations = list.map(organizationDto).filter((x) => x.id);
+    const existing = String(secret["wafeq_organization_id"] ?? "") || undefined;
+    const selected = selectedOrganization || existing;
+    if (!selected && organizations.length !== 1) {
+      await rpc("_wf_record_test", { _actor: actor, _connection: connection, _revision: revision, _ok: false, _state: "pending", _error: "اختر منشأة وافق للتحقق", _organization: null });
+      return { ok: false as const, requiresOrganization: true as const, organizations };
+    }
+    const organizationId = selected || organizations[0]?.id;
+    if (!organizationId || !organizations.some((x) => x.id === organizationId)) throw new Error("منشأة وافق المختارة غير متاحة لهذا الاعتماد");
+    const client = createReferenceClient({ ...base, organization: organizationId });
+    const raw = await client.get(`${API_BASE}/organization/`) as Row;
+    if (String(raw["id"] ?? "") !== organizationId) throw new Error("هوية منشأة وافق لا تطابق الاختيار");
+    const organization = { id: organizationId, name: organizationName(raw["name"]) };
+    await rpc("_wf_record_test", { _actor: actor, _connection: connection, _revision: revision, _ok: true, _state: "connected", _error: null, _organization: organization });
+    return { ok: true as const, organization };
+  } catch (error) {
+    const status = error instanceof WafeqError ? error.status : undefined;
+    const state = status === 401 ? "invalid" : status === 403 ? "insufficient" : "pending";
+    const message = error instanceof WafeqError
+      ? status === 401 ? "بيانات الاتصال غير صالحة" : status === 403 ? "صلاحيات وافق غير كافية" : status === 429 ? "تجاوز حد طلبات وافق" : "تعذر الاتصال بوافق"
+      : error instanceof Error ? error.message.slice(0, 250) : "تعذر الاتصال بوافق";
+    await rpc("_wf_record_test", { _actor: actor, _connection: connection, _revision: revision, _ok: false, _state: state, _error: message, _organization: null });
+    return { ok: false as const, requiresOrganization: false as const, status: state, error: message };
+  }
+}
+const resourceMap = {
+  organization: "organizations", organizations: "organizations", branches: "branches", accounts: "accounts", bankAccounts: "bank_accounts",
+  paymentAccounts: "payment_accounts", costCenters: "cost_centers", taxRates: "tax_rates", customers: "customers", suppliers: "suppliers", items: "items",
+  financial_settings: "financial_settings",
+} as const;
+export type SyncResource = keyof typeof resourceMap;
+export async function syncReferences(actor: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch) {
+  const secret: Row = { ...(await wafeqSecret(connection)), connection_id: connection };
+  if (secret["status"] !== "connected" || !secret["wafeq_organization_id"]) throw new Error("اختبار الاتصال وهوية المنشأة مطلوبان قبل المزامنة");
+  let access = String(secret["access_token"] ?? "");
+  if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl);
+  const client = createReferenceClient({ fetch: fetchImpl, auth: authFor(secret, access), organization: String(secret["wafeq_organization_id"]) });
+  const results: Record<string, number> = {};
+  try {
+    for (const resource of resources) {
+      const rows = await client.sync(resource as Reference) as Row[];
+      const orgId = String(secret["wafeq_organization_id"]);
+      const normalized = rows.map((row) => ({ ...row, id: String(row["id"] ?? (resource === "financial_settings" ? orgId : "")) }));
+      results[resource] = await rpc<number>("_wf_reference_sync", { _actor: actor, _connection: connection, _resource: resourceMap[resource], _rows: normalized, _checkpoint: new Date().toISOString() });
+    }
+    return { ok: true as const, results };
+  } catch (error) {
+    const message = error instanceof WafeqError ? `فشل المزامنة: ${error.code}` : error instanceof Error ? error.message.slice(0, 250) : "فشل المزامنة";
+    await rpc("_wf_sync_error", { _actor: actor, _connection: connection, _error: message });
+    return { ok: false as const, error: message, results };
+  }
+}
+export async function beginOAuth(actor: string, connection: string, origin: string) {
+  const secret = await wafeqSecret(connection);
+  if (secret["auth_method"] !== "oauth") throw new Error("هذا الاتصال لا يستخدم OAuth");
+  const callback = `${origin}/api/public/wafeq/oauth/callback`;
+  const scopes = Array.isArray(secret["scopes"]) && secret["scopes"].length ? secret["scopes"] as string[] : ["basic", "contacts.read", "chart_of_accounts.read", "bank_accounts.read", "tax_rates.read", "reports"];
+  const prepared = createOAuthAuthorization(String(secret["oauth_client_id"] ?? ""), callback, scopes);
+  const { createHash } = await import("node:crypto");
+  await rpc("_wf_oauth_begin", { _actor: actor, _connection: connection, _state_hash: createHash("sha256").update(prepared.state).digest("hex"), _verifier: prepared.verifier });
+  return prepared.url;
+}
+export async function revokeConnection(actor: string, connection: string, fetchImpl: typeof fetch = fetch) {
+  const secret = await wafeqSecret(connection);
+  let providerRevoked = false;
+  if (secret["auth_method"] === "oauth" && secret["access_token"]) {
+    try {
+      await oauthToken("/oauth/token/revoke/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), { token: String(secret["access_token"]) }, fetchImpl);
+      providerRevoked = true;
+    } catch { providerRevoked = false; }
+  }
+  await rpc("_wf_clear_credentials", { _actor: actor, _connection: connection });
+  return { ok: true as const, providerRevoked };
+}

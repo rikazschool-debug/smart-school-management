@@ -1,3 +1,12 @@
+## Dec 13 — Wafeq phase 02 connector foundation (test only)
+- [x] Record financial/banking fingerprints and verified backup before connector migrations.
+- [x] Add isolated Wafeq connections, encrypted server credentials, organization/school maps, mappings, policies, operations, checkpoints, webhook events and audit with financial posting hard-disabled.
+- [x] Add API Key/OAuth PKCE connector, read-only reference sync, outbound safety controls and signed webhook receiver without live financial documents.
+- [x] Reuse the existing Integrations services UI for Wafeq, all ten management sections, six honest connection states, D01–D23 unapproved settings, desktop/mobile RTL.
+- [x] Run isolated SQL, security, idempotency, webhook, connector simulation, financial/banking non-regression and browser acceptance; identify real Demo checks blocked by credentials.
+- [x] Deliver Arabic phase-02 report and evidence ZIP and remaining owner actions; do not publish or start phase 03.
+- [ ] Real Demo/OAuth/webhook acceptance: blocked until the user supplies authorized Demo credentials; phase 03 remains unapproved.
+
 ## Dec 13 — Intelligence engine removal (final cancellation, test only)
 - [x] Full backup verified (560 tables, 184,757 rows; Auth 1,027; Storage 395 files).
 - [x] One forward migration removed 10 tables, 26 functions, 164 direct grants; catalog restored.

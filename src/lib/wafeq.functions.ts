@@ -1,0 +1,84 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { RpcClient } from "./wafeq.server";
+
+const org = z.object({ orgId: z.string().uuid() });
+const connection = org.extend({ connectionId: z.string().uuid() });
+const saveSchema = org.extend({
+  id: z.string().uuid().nullable(), name: z.string().trim().min(2).max(120),
+  environment: z.enum(["demo", "test", "live"]), authMethod: z.enum(["api_key", "oauth"]),
+  apiKey: z.string().max(4000).default(""), oauthClientId: z.string().max(500).default(""),
+  oauthClientSecret: z.string().max(4000).default(""), webhookSecret: z.string().max(4000).default(""),
+});
+async function authorize(context: { supabase: unknown }, orgId: string, action: "manage" | "sync" = "manage") {
+  const client = context.supabase as RpcClient;
+  const r = await client.rpc("wf_access", { _org: orgId });
+  if (r.error) throw new Error("غير مصرح بخدمة وافق");
+  const access = r.data as Record<string, boolean> | null;
+  if (!access?.[action]) throw new Error("غير مصرح بخدمة وافق");
+}
+
+export const saveWafeqConnection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth]).inputValidator(saveSchema)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId);
+    const s = await import("./wafeq.server");
+    const id = await s.saveConnection(context.userId, data.orgId, data.id, data);
+    return { id };
+  });
+
+export const testWafeqConnection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ organizationId: z.string().max(200).optional() }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId);
+    const s = await import("./wafeq.server");
+    return s.testConnection(context.userId, data.connectionId, data.organizationId);
+  });
+
+export const syncWafeqReference = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ resources: z.array(z.enum(["organization", "organizations", "branches", "accounts", "bankAccounts", "paymentAccounts", "costCenters", "taxRates", "customers", "suppliers", "items", "financial_settings"])).min(1).max(12) }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, "sync");
+    const s = await import("./wafeq.server");
+    return s.syncReferences(context.userId, data.connectionId, data.resources);
+  });
+
+export const startWafeqOAuth = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth]).inputValidator(connection)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId);
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const origin = new URL(getRequest().url).origin;
+    if (origin !== "http://localhost:8080" && !origin.startsWith("https://")) throw new Error("عنوان OAuth غير آمن");
+    const s = await import("./wafeq.server");
+    return { url: await s.beginOAuth(context.userId, data.connectionId, origin) };
+  });
+
+export const revokeWafeqConnection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth]).inputValidator(connection)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId);
+    const s = await import("./wafeq.server");
+    return s.revokeConnection(context.userId, data.connectionId);
+  });
+
+export const setWafeqConnectionDisabled = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ disabled: z.boolean(), reason: z.string().max(500).default("") }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const r = await supabaseAdmin.rpc("_wf_connection_disabled" as never, { _actor: context.userId, _connection: data.connectionId, _disabled: data.disabled, _reason: data.reason } as never);
+    if (r.error) throw new Error(r.error.message);
+    return { ok: true as const };
+  });
+
+export const tickWafeqWorker = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth]).inputValidator(org)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const r = await supabaseAdmin.rpc("_wf_worker_tick" as never);
+    if (r.error) throw new Error(r.error.message);
+    return r.data as { enabled: false; processed: 0; reason: string };
+  });

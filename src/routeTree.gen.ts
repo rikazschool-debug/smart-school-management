@@ -132,6 +132,7 @@ import { Route as ApiPublicHrAttendanceRouteImport } from './routes/api/public/h
 import { Route as ApiPublicMaqsamRecordingRouteImport } from './routes/api/public/maqsam/recording'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicV1SplatRouteImport } from './routes/api/public/v1/$'
+import { Route as ApiPublicWafeqWebhookRouteImport } from './routes/api/public/wafeq/webhook'
 import { Route as ApiPublicWatiWebhookRouteImport } from './routes/api/public/wati/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -145,6 +146,7 @@ import { Route as AuthenticatedAppClassroomsSectionIdRouteImport } from './route
 import { Route as AuthenticatedAppVirtualClassesRoomIdRouteImport } from './routes/_authenticated/app/virtual-classes.room.$id'
 import { Route as ApiIntegrationsAdmsV1EventsRouteImport } from './routes/api/integrations/adms/v1/events'
 import { Route as ApiPublicBankNotifyTokenRouteImport } from './routes/api/public/bank/notify.$token'
+import { Route as ApiPublicWafeqOauthCallbackRouteImport } from './routes/api/public/wafeq/oauth/callback'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -842,6 +844,11 @@ const ApiPublicV1SplatRoute = ApiPublicV1SplatRouteImport.update({
   path: '/api/public/v1/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWafeqWebhookRoute = ApiPublicWafeqWebhookRouteImport.update({
+  id: '/api/public/wafeq/webhook',
+  path: '/api/public/wafeq/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWatiWebhookRoute = ApiPublicWatiWebhookRouteImport.update({
   id: '/api/public/wati/webhook',
   path: '/api/public/wati/webhook',
@@ -915,6 +922,12 @@ const ApiPublicBankNotifyTokenRoute =
   ApiPublicBankNotifyTokenRouteImport.update({
     id: '/api/public/bank/notify/$token',
     path: '/api/public/bank/notify/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicWafeqOauthCallbackRoute =
+  ApiPublicWafeqOauthCallbackRouteImport.update({
+    id: '/api/public/wafeq/oauth/callback',
+    path: '/api/public/wafeq/oauth/callback',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -1035,6 +1048,7 @@ export interface FileRoutesByFullPath {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
+  '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1053,6 +1067,7 @@ export interface FileRoutesByFullPath {
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -1171,6 +1186,7 @@ export interface FileRoutesByTo {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
+  '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1189,6 +1205,7 @@ export interface FileRoutesByTo {
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
 export interface FileRoutesById {
@@ -1310,6 +1327,7 @@ export interface FileRoutesById {
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
+  '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
   '/api/public/wati/webhook': typeof ApiPublicWatiWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1328,6 +1346,7 @@ export interface FileRoutesById {
   '/_authenticated/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/_authenticated/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
 export interface FileRouteTypes {
@@ -1449,6 +1468,7 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
+    | '/api/public/wafeq/webhook'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1467,6 +1487,7 @@ export interface FileRouteTypes {
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/wafeq/oauth/callback'
     | '/app/admin/meetings/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1585,6 +1606,7 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
+    | '/api/public/wafeq/webhook'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1603,6 +1625,7 @@ export interface FileRouteTypes {
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/wafeq/oauth/callback'
     | '/app/admin/meetings'
   id:
     | '__root__'
@@ -1723,6 +1746,7 @@ export interface FileRouteTypes {
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
+    | '/api/public/wafeq/webhook'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1741,6 +1765,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/wafeq/oauth/callback'
     | '/_authenticated/app/admin/meetings/'
   fileRoutesById: FileRoutesById
 }
@@ -1769,12 +1794,14 @@ export interface RootRouteChildren {
   ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
+  ApiPublicWafeqWebhookRoute: typeof ApiPublicWafeqWebhookRoute
   ApiPublicWatiWebhookRoute: typeof ApiPublicWatiWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
   ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
+  ApiPublicWafeqOauthCallbackRoute: typeof ApiPublicWafeqOauthCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -2640,6 +2667,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/wafeq/webhook': {
+      id: '/api/public/wafeq/webhook'
+      path: '/api/public/wafeq/webhook'
+      fullPath: '/api/public/wafeq/webhook'
+      preLoaderRoute: typeof ApiPublicWafeqWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/wati/webhook': {
       id: '/api/public/wati/webhook'
       path: '/api/public/wati/webhook'
@@ -2729,6 +2763,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/bank/notify/$token'
       fullPath: '/api/public/bank/notify/$token'
       preLoaderRoute: typeof ApiPublicBankNotifyTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wafeq/oauth/callback': {
+      id: '/api/public/wafeq/oauth/callback'
+      path: '/api/public/wafeq/oauth/callback'
+      fullPath: '/api/public/wafeq/oauth/callback'
+      preLoaderRoute: typeof ApiPublicWafeqOauthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -2998,12 +3039,14 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
+  ApiPublicWafeqWebhookRoute: ApiPublicWafeqWebhookRoute,
   ApiPublicWatiWebhookRoute: ApiPublicWatiWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
   ApiPublicBankNotifyTokenRoute: ApiPublicBankNotifyTokenRoute,
+  ApiPublicWafeqOauthCallbackRoute: ApiPublicWafeqOauthCallbackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -267,7 +267,7 @@ function Shell() {
   const delegatedPages = workspacePages(sp);
   baseNav.push(...delegatedPages);
   if (pcRole && au.data?.perms?.["au_view.center"]) baseNav.push("automation");
-  if (owner) baseNav.push("integrations");
+  if (owner || sp?.["wafeq.view"]) baseNav.push("integrations");
   const btOff: [string, NavKey][] = [["bt_schedule.view", "schedule"], ["bt_classroom.view", "classrooms"], ["bt_homework.view", "homework"]];
   for (const [k, n] of btOff) if (sp && sp[k] === false && !(n === "schedule" && delegatedPages.includes("schedule")) && baseNav.includes(n)) {
     for (let i = baseNav.length - 1; i >= 0; i--) if (baseNav[i] === n || (n === "homework" && baseNav[i] === "tests")) baseNav.splice(i, 1);
