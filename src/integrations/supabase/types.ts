@@ -5254,6 +5254,54 @@ export type Database = {
           },
         ]
       }
+      bank_certificate_requests: {
+        Row: {
+          cancelled_at: string | null
+          connection_id: string
+          created_at: string
+          created_by: string
+          csr: string
+          id: string
+          installed_at: string | null
+          purpose: string
+          subject: NonNullable<Json>
+          vault_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_at?: string | null
+          connection_id: string
+          created_at?: string
+          created_by: string
+          csr: string
+          id?: string
+          installed_at?: string | null
+          purpose: string
+          subject: NonNullable<Json>
+          vault_id: string
+        }
+        Update: {
+          cancelled_at?: string | null
+          connection_id?: string
+          created_at?: string
+          created_by?: string
+          csr?: string
+          id?: string
+          installed_at?: string | null
+          purpose?: string
+          subject?: NonNullable<Json>
+          vault_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_certificate_requests_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "bank_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bank_claim_collection_evidence: {
         Row: {
           actor: string
@@ -5477,6 +5525,7 @@ export type Database = {
         Row: {
           connection_id: string
           kind: string
+          metadata: NonNullable<Json>
           set_at: string
           set_by: string | null
           vault_id: string
@@ -5486,6 +5535,7 @@ export type Database = {
         Insert: {
           connection_id: string
           kind: string
+          metadata?: NonNullable<Json>
           set_at?: string
           set_by?: string | null
           vault_id: string
@@ -5494,6 +5544,7 @@ export type Database = {
         Update: {
           connection_id?: string
           kind?: string
+          metadata?: NonNullable<Json>
           set_at?: string
           set_by?: string | null
           vault_id?: string
@@ -5544,6 +5595,7 @@ export type Database = {
           notify_token: string | null
           notify_url: string | null
           org_id: string
+          protocol_config: NonNullable<Json>
           scopes: string | null
           secret_ref: string | null
           sftp_host: string | null
@@ -5593,6 +5645,7 @@ export type Database = {
           notify_token?: string | null
           notify_url?: string | null
           org_id: string
+          protocol_config?: NonNullable<Json>
           scopes?: string | null
           secret_ref?: string | null
           sftp_host?: string | null
@@ -5639,6 +5692,7 @@ export type Database = {
           notify_token?: string | null
           notify_url?: string | null
           org_id?: string
+          protocol_config?: NonNullable<Json>
           scopes?: string | null
           secret_ref?: string | null
           sftp_host?: string | null
@@ -33605,6 +33659,20 @@ export type Database = {
       _bank_claim_rate_guard: { Args: { _user: string }; Returns: undefined }
       _bank_claim_validate: { Args: { _p: Json }; Returns: Json }
       _bank_conn_bump: { Args: { _conn: string }; Returns: undefined }
+      _bank_conn_csr_pending: {
+        Args: { _request: string; _ticket: string }
+        Returns: string
+      }
+      _bank_conn_csr_store: {
+        Args: {
+          _csr: string
+          _key: string
+          _purpose: string
+          _subject: Json
+          _ticket: string
+        }
+        Returns: string
+      }
       _bank_conn_missing: {
         Args: {
           c: Omit<
@@ -33615,6 +33683,17 @@ export type Database = {
         Returns: string[]
       }
       _bank_conn_org: { Args: { _conn: string }; Returns: string }
+      _bank_conn_pair_install: {
+        Args: {
+          _certificate: string
+          _key: string
+          _meta: Json
+          _purpose: string
+          _request: string
+          _ticket: string
+        }
+        Returns: undefined
+      }
       _bank_conn_required: {
         Args: {
           c: Omit<
@@ -33681,6 +33760,10 @@ export type Database = {
         Returns: Json
       }
       _bank_ip_ok: { Args: { _c: unknown }; Returns: boolean }
+      _bank_is_limited_worker: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       _bank_legacy_conflict: {
         Args: { _iban: string; _org: string; _school: string }
         Returns: boolean
@@ -33735,6 +33818,7 @@ export type Database = {
         Returns: undefined
       }
       _bank_owner_guard: { Args: { _org: string }; Returns: undefined }
+      _bank_prepare_transport: { Args: { _conn: string }; Returns: undefined }
       _bank_production_allowed: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -33821,6 +33905,7 @@ export type Database = {
         Args: { _account: string; _actor: string; _p: Json }
         Returns: Json
       }
+      _bank_snb_profile_valid: { Args: { p: Json }; Returns: boolean }
       _bank_step_ok: {
         Args: { _from: string; _kind: string; _to: string }
         Returns: boolean
@@ -33900,6 +33985,7 @@ export type Database = {
         Args: { _account: string; _org: string }
         Returns: string
       }
+      _bank_worker_scope: { Args: { _conn: string }; Returns: boolean }
       _bc_audience: {
         Args: { _t: Json }
         Returns: {
@@ -38522,6 +38608,7 @@ export type Database = {
       }
       bank_bank_save: { Args: { _org: string; _p: Json }; Returns: string }
       bank_banks_list: { Args: { _org: string }; Returns: Json }
+      bank_certificate_requests_list: { Args: { _conn: string }; Returns: Json }
       bank_claim_abort: { Args: { _draft: string }; Returns: Json }
       bank_claim_action: {
         Args: {
