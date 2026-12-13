@@ -1987,3 +1987,5 @@ Data read 151ms and Auth admin read 97ms responded; database snapshot 30 connect
 
 ## 2026-12-13 — Intelligence engine removed (final cancellation, rikaz2027 test only)
 Verified backup first (560 tables/184,757 rows, Auth metadata 1,027, Storage 395 objects hash-checked). Forward migration 20261213142510 deletes 164 `perm_overrides` rows for section `intelligence`, restores pre-engine `perm_catalog`/`_perm_valid`, drops 26 ie functions and 10 ie tables without CASCADE, and self-verifies. Historical migrations retained unchanged. Protected bank_/sf_/fin_/au_ definitions (471 functions, 52 policies) compared per object: identical. Access audit kept.
+
+Closure: 61 original sections passed in browser (P95 1.33s); no engine runtime traces; 22 test accounts disabled, global session revocation awaits owner decision.
