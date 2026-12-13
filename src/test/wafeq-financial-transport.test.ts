@@ -1,5 +1,5 @@
 import{describe,it,expect}from'vitest';
-import{createIsolatedHttpProvider}from'../lib/wafeq/financial-transport';
+import{createIsolatedHttpProvider}from'./support/wafeq-financial-transport';
 import{dispatchFinancial}from'../lib/wafeq/worker';
 import{FINANCIAL_CONTRACTS,type DocumentKind}from'../lib/wafeq/financial';
 describe('financial HTTP contract with injected fake fetch only',()=>{

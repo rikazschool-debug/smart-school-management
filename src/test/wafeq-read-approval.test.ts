@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { requireReadApproval } from '../lib/wafeq/read-approval';
+const backend = 'https://czoaudsfbinpkwqsmhrd.supabase.co';
+const context = { connection: 'c1', revision: 2, organization: 'demo1', environment: 'demo', status: 'connected' };
+const record = { connection: 'c1', revision: 2, organization: 'demo1', resources: ['accounts', 'oauth'], expiresAt: '2026-12-14T00:00:00Z', origin: 'https://rikaz.test' };
+const now = Date.parse('2026-12-13T18:00:00Z');
+const check = (c = context, records: unknown = [record], url = backend, resource = 'accounts') => requireReadApproval(c, resource, url, JSON.stringify(records), now);
+describe('independent test Demo read approval', () => {
+  it('permits only the exact approved connection revision and organization', () => expect(check()).toEqual(record));
+  it('denies production backend', () => expect(() => check(context, [record], 'https://api.kalmalki.com')).toThrow('wafeq_test_demo_only'));
+  it('denies a live connection even on the test backend', () => expect(() => check({ ...context, environment: 'live' })).toThrow());
+  it('does not infer approval from a Demo label', () => expect(() => check(context, [])).toThrow());
+  it('denies a disabled connection', () => expect(() => check({ ...context, status: 'disabled' })).toThrow());
+  it('invalidates approval after credential revision changes', () => expect(() => check({ ...context, revision: 3 })).toThrow());
+  it('denies organization substitution', () => expect(() => check({ ...context, organization: 'live1' })).toThrow());
+  it('denies unapproved resources and financial writes', () => expect(() => check(context, [record], backend, 'invoice.create')).toThrow());
+  it('cannot authorize a write by adding it to the deployment approval', () => expect(() => check(context, [{ ...record, resources: ['invoice.create'] }], backend, 'invoice.create')).toThrow('wafeq_read_resource_only'));
+  it('denies expired approvals', () => expect(() => check(context, [{ ...record, expiresAt: '2026-12-13T17:00:00Z' }])).toThrow());
+  it('denies ambiguous duplicate approvals', () => expect(() => check(context, [record, record])).toThrow());
+  it('requires an exact safe OAuth origin', () => expect(() => check(context, [{ ...record, origin: 'http://example.com' }])).toThrow());
+  it('allows discovery only for an independently named Demo identity', () => expect(check({ ...context, organization: '' }).organization).toBe('demo1'));
+});

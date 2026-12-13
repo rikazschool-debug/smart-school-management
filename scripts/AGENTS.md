@@ -248,3 +248,5 @@
 - wafeq-phase03-journey.py exercises existing ten sections, 23 typed unapproved policies, source-preview/simulation, Excel download and mobile operations; initial run requires phase03-e2e --keep, teardown after. Why: browser acceptance must exercise real components without Wafeq requests.
 
 - wafeq-worker-load.ts measures only an in-process synthetic provider at 10/20 concurrent tasks; do not label it independent-user, remote-worker or Wafeq throughput. Why: acceptance evidence must preserve the actual tested boundary.
+
+- wafeq-phase04-user-load.ts uses 20 distinct registered test Auth identities for 10/20-user scoped RPC reads over the phase03 synthetic history; verify unchanged operation counts and clean only its own identities. Never label these reads as financial-worker or Wafeq throughput. Why: independently authenticated load must retain its real boundary.

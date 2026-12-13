@@ -25,6 +25,9 @@ export const Route = createFileRoute("/api/public/wafeq/oauth/callback")({
       const pending = consumed.data as unknown as Record<string, unknown>;
       connection = String(pending["connection_id"] ?? "");
       const s = await import("@/lib/wafeq.server");
+      const secret = await s.wafeqSecret(connection);
+      const approval = s.approvedRead(secret, connection, 'oauth');
+      if (approval.origin !== origin || secret['revision'] !== pending['revision']) throw new Error('unapproved_callback');
       const tokens = await s.oauthToken("/oauth/token/", String(pending["oauth_client_id"] ?? ""), String(pending["client_secret"] ?? ""), {
         grant_type: "authorization_code", client_id: String(pending["oauth_client_id"] ?? ""), code, redirect_uri: `${origin}/api/public/wafeq/oauth/callback`, code_verifier: String(pending["code_verifier"] ?? ""),
       });

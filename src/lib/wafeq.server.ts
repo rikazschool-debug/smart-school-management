@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, OAUTH_BASE, WafeqError, createOAuthAuthorization, createReferenceClient, type Reference } from "./wafeq";
+import { requireReadApproval } from './wafeq/read-approval';
 
 type Row = Record<string, unknown>;
 export type RpcClient = { rpc: (fn: string, args: Row) => Promise<{ data: unknown; error: { message: string } | null }> };
@@ -11,6 +12,16 @@ async function rpc<T>(fn: string, args: Row): Promise<T> {
 }
 export async function wafeqSecret(connection: string) {
   return rpc<Row>("_wf_secret", { _connection: connection });
+}
+export function approvedRead(secret: Row, connection: string, resource: string) {
+  return requireReadApproval({ connection, revision: Number(secret['revision']), organization: String(secret['wafeq_organization_id'] ?? ''), environment: secret['environment'], status: secret['status'] }, resource, process.env['SUPABASE_URL'], process.env['WAFEQ_DEMO_READ_APPROVALS']);
+}
+async function recheckRead(actor: string, connection: string, initial: Row, resource: string, action: 'manage' | 'sync') {
+  const current = await wafeqSecret(connection);
+  const approval = approvedRead(current, connection, resource);
+  if (current['revision'] !== initial['revision'] || current['wafeq_organization_id'] !== initial['wafeq_organization_id']) throw new Error('wafeq_connection_changed');
+  await rpc('_wf_connection_authorize', { _actor: actor, _org: current['org_id'], _connection: connection, _action: action });
+  return approval;
 }
 function authFor(secret: Row, accessToken?: string) {
   return secret["auth_method"] === "oauth"
@@ -43,6 +54,7 @@ export async function oauthToken(endpoint: "/oauth/token/" | "/oauth/token/revok
   return JSON.parse(text || "{}") as Row;
 }
 export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch) {
+  approvedRead(secret, String(secret['connection_id'] ?? secret['id'] ?? ''), 'oauth');
   const refresh = String(secret["refresh_token"] ?? "");
   if (!refresh) throw new Error("رمز تحديث OAuth غير متاح");
   const tokens = await oauthToken("/oauth/token/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), {
@@ -65,10 +77,12 @@ export async function testConnection(actor: string, connection: string, selected
   const secret: Row = { ...initial, connection_id: connection };
   let access = String(secret["access_token"] ?? "");
   try {
+    const approval = approvedRead(secret, connection, 'organizations');
     if (secret["status"] === "disabled") throw new Error("الاتصال معطل");
     if (secret["auth_method"] === "oauth" && !access) throw new Error("أكمل ربط OAuth أولًا");
     if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl);
-    const base = { fetch: fetchImpl, auth: authFor(secret, access) };
+    const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, initial, 'organizations', 'manage'); return fetchImpl(input, init); };
+    const base = { fetch: guardedFetch, auth: authFor(secret, access) };
     const discovered = createReferenceClient(base);
     const list = await discovered.sync("organizations") as unknown[];
     const organizations = list.map(organizationDto).filter((x) => x.id);
@@ -79,11 +93,13 @@ export async function testConnection(actor: string, connection: string, selected
       return { ok: false as const, requiresOrganization: true as const, organizations };
     }
     const organizationId = selected || organizations[0]?.id;
+    if (organizationId !== approval.organization) throw new Error('wafeq_unapproved_organization');
     if (!organizationId || !organizations.some((x) => x.id === organizationId)) throw new Error("منشأة وافق المختارة غير متاحة لهذا الاعتماد");
     const client = createReferenceClient({ ...base, organization: organizationId });
     const raw = await client.get(`${API_BASE}/organization/`) as Row;
     if (String(raw["id"] ?? "") !== organizationId) throw new Error("هوية منشأة وافق لا تطابق الاختيار");
     const organization = { id: organizationId, name: organizationName(raw["name"]) };
+    await recheckRead(actor, connection, initial, 'organizations', 'manage');
     await rpc("_wf_record_test", { _actor: actor, _connection: connection, _revision: revision, _ok: true, _state: "connected", _error: null, _organization: organization });
     return { ok: true as const, organization };
   } catch (error) {
@@ -105,23 +121,29 @@ export type SyncResource = keyof typeof resourceMap;
 export async function syncReferences(actor: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch) {
   const secret: Row = { ...(await wafeqSecret(connection)), connection_id: connection };
   if (secret["status"] !== "connected" || !secret["wafeq_organization_id"]) throw new Error("اختبار الاتصال وهوية المنشأة مطلوبان قبل المزامنة");
+  resources.forEach(resource => approvedRead(secret, connection, resource));
   let access = String(secret["access_token"] ?? "");
   if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl);
-  const client = createReferenceClient({ fetch: fetchImpl, auth: authFor(secret, access), organization: String(secret["wafeq_organization_id"]) });
+  // Token rotation invalidates the connection test; do not continue with stale state.
+  if (secret['auth_method'] === 'oauth' && access !== secret['access_token']) throw new Error('أعد اختبار الاتصال بعد تجديد OAuth');
   const results: Record<string, number> = {};
   const windows = await rpc<Record<string,string | null>>("_wf_sync_window", { _actor: actor, _org: secret["org_id"], _connection: connection });
   const until = new Date().toISOString();
   try {
     for (const resource of resources) {
+      const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, secret, resource, 'sync'); return fetchImpl(input, init); };
+      const client = createReferenceClient({ fetch: guardedFetch, auth: authFor(secret, access), organization: String(secret['wafeq_organization_id']) });
       const key = resourceMap[resource];
       const since = windows?.[key] ?? null;
       let count = 0;
       await client.sync(resource as Reference, 100, { since, until }, async page => {
         const orgId = String(secret["wafeq_organization_id"]);
         const normalized = (page as Row[]).map(row => ({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
+        await recheckRead(actor, connection, secret, resource, 'sync');
         count += await rpc<number>("_wf_reference_sync", {_actor:actor,_connection:connection,_resource:key,_rows:normalized,_checkpoint:since});
       });
       // Advance only after all pages validate and persist. A failed next page cannot skip records.
+      await recheckRead(actor, connection, secret, resource, 'sync');
       await rpc<number>("_wf_reference_sync", {_actor:actor,_connection:connection,_resource:key,_rows:[],_checkpoint:until});
       results[resource] = count;
     }
@@ -134,9 +156,11 @@ export async function syncReferences(actor: string, connection: string, resource
 }
 export async function beginOAuth(actor: string, connection: string, origin: string) {
   const secret = await wafeqSecret(connection);
+  const approval = approvedRead(secret, connection, 'oauth');
+  if (origin !== approval.origin) throw new Error('wafeq_oauth_origin_unapproved');
   if (secret["auth_method"] !== "oauth") throw new Error("هذا الاتصال لا يستخدم OAuth");
   const callback = `${origin}/api/public/wafeq/oauth/callback`;
-  const scopes = Array.isArray(secret["scopes"]) && secret["scopes"].length ? secret["scopes"] as string[] : ["basic", "contacts.read", "chart_of_accounts.read", "bank_accounts.read", "tax_rates.read", "reports"];
+  const scopes = ['basic', 'contacts.read', 'chart_of_accounts.read', 'bank_accounts.read', 'tax_rates.read', 'invoices.read', 'payments.read', 'bills.read', 'expenses.read', 'journals.read', 'reports'];
   const prepared = createOAuthAuthorization(String(secret["oauth_client_id"] ?? ""), callback, scopes);
   const { createHash } = await import("node:crypto");
   await rpc("_wf_oauth_begin", { _actor: actor, _connection: connection, _state_hash: createHash("sha256").update(prepared.state).digest("hex"), _verifier: prepared.verifier });
@@ -147,6 +171,7 @@ export async function revokeConnection(actor: string, connection: string, fetchI
   let providerRevoked = false;
   if (secret["auth_method"] === "oauth" && (secret["refresh_token"] || secret["access_token"])) {
     try {
+      approvedRead(secret, connection, 'oauth');
       await oauthToken("/oauth/token/revoke/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), { client_id: String(secret["oauth_client_id"] ?? ""), client_secret: String(secret["client_secret"] ?? ""), token: String(secret["refresh_token"] || secret["access_token"]), token_type_hint: secret["refresh_token"] ? "refresh_token" : "access_token" }, fetchImpl);
       providerRevoked = true;
     } catch { providerRevoked = false; }

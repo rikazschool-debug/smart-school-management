@@ -1,8 +1,8 @@
 /** HTTP contract exercise only. A transport is mandatory; native fetch is refused.
  * The app does not import this factory or install an external financial transport. */
-import { API_BASE, authHeaders, retryAfter, type Auth } from './index';
-import { FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from './financial';
-import type { FinancialProvider } from './worker';
+import { API_BASE, authHeaders, retryAfter, type Auth } from '../../lib/wafeq/index';
+import { FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from '../../lib/wafeq/financial';
+import type { FinancialProvider } from '../../lib/wafeq/worker';
 export function createIsolatedHttpProvider(fetchImpl: typeof fetch, auth: Auth): FinancialProvider {
  if(fetchImpl===globalThis.fetch)throw new Error('external_posting_disabled');
  const documentUrl=(kind:DocumentKind,id?:string)=>{

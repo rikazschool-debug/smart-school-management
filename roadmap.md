@@ -1,3 +1,12 @@
+## Dec 13 — Wafeq phase 04 (test only; NOT ACCEPTED)
+- [x] Add deny-by-default Demo read approval/revision/resource/OAuth-origin safeguards; no approval installed or external request made.
+- [x] Move financial HTTP exercises to test support; connection requirements visible; SQL47/live36/RLS96/regression1728/8 skipped/browser21+5.
+- [x] Real10/20 Auth-user scoped-read load over2001 operations: no failures/scope violations, counts unchanged. NOT financial-worker/Wafeq performance.
+- [x] Finance five and45 bank fingerprints match; fixtures retired; posting remains disabled; issued checkpoint report/evidence/conditional guide.
+- [ ] Direct integration engineering remains: atomic DB page fence, serialized OAuth refresh, limited webhook context, persisted real-worker/current-document paths, corrective orchestration. External enablement blocked until these pass.
+- [ ] Hosted Auth/Storage/Vault/catalog recovery requires an authorized compatible separate recovery environment.
+- [ ] Real API Key/OAuth reads wait for secure owner-entered Demo credentials, verified official identity and closed engineering gates; synthetic external documents additionally need separate approval/policies. No production/ZATCA/publish.
+
 ## Dec 13 — Wafeq phase 03 completion v2 (test only, partial acceptance)
 - [x] Reused shared UI: three technical/eight financial sections, selected connection/filters/legacy redirects, year independence; browser19+5.
 - [x] Isolated worker dispatch,13 resource HTTP contracts, corrective-plan gates, strict unknown proof, fenced synthetic resolution and signed-event review; real posting remains disabled.

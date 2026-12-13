@@ -6,7 +6,8 @@ const actor = "11111111-1111-1111-1111-111111111111", connection = "22222222-222
 const secret = { org_id: "org", environment: "demo", auth_method: "api_key", revision: 1, status: "pending", api_key: "key", wafeq_organization_id: null, scopes: [] };
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
 function okRpc(value: unknown) { return { data: value, error: null }; }
-beforeEach(() => { rpc.mockReset(); rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? secret : fn === "_wf_reference_sync" ? 1 : null))); });
+function approval(organization = 'w1') { vi.stubEnv('WAFEQ_DEMO_READ_APPROVALS', JSON.stringify([{connection, revision:1, organization, resources:['organizations','accounts','invoices','oauth'], expiresAt:'2099-01-01T00:00:00Z', origin:'https://rikaz.test'}])); }
+beforeEach(() => { vi.stubEnv('SUPABASE_URL','https://czoaudsfbinpkwqsmhrd.supabase.co'); approval(); rpc.mockReset(); rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? secret : fn === "_wf_reference_sync" ? 1 : null))); });
 describe("organization verification", () => {
   it("connects only after official organization identity matches", async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(json({ results: [{ id: "w1", name: { en: "One" } }], next: null })).mockResolvedValueOnce(json({ id: "w1", name: { en: "One" } }));
@@ -64,10 +65,33 @@ describe("OAuth lifecycle", () => {
 
 describe('incremental checkpoint durability',()=>{
  it('persists pages without advancing a failed multi-page window',async()=>{
+  approval('org1');
   const connected={...secret,status:'connected',wafeq_organization_id:'org1'};
   rpc.mockImplementation(fn=>Promise.resolve(okRpc(fn==='_wf_secret'?connected:fn==='_wf_sync_window'?{invoices:'2026-12-12T00:00:00Z'}:fn==='_wf_reference_sync'?1:null)));
   const f=vi.fn().mockResolvedValueOnce(json({results:[{id:'invoice1'}],next:'https://evil.test/v1/invoices/'}));
   const r=await syncReferences(actor,connection,['invoices'],f);expect(r.ok).toBe(false);
   const calls=rpc.mock.calls.filter(([fn])=>fn==='_wf_reference_sync');expect(calls).toHaveLength(1);expect(calls[0]![1]._checkpoint).toBe('2026-12-12T00:00:00Z');
+ });
+});
+
+describe('outbound and connection-change safeguards',()=>{
+ it('does not make any network request without independent approval',async()=>{
+  vi.stubEnv('WAFEQ_DEMO_READ_APPROVALS','[]');const f=vi.fn();
+  const result=await testConnection(actor,connection,undefined,f);expect(result.ok).toBe(false);expect(f).not.toHaveBeenCalled();
+ });
+ it('rejects production-labelled credentials before network access',async()=>{
+  rpc.mockImplementation(fn=>Promise.resolve(okRpc(fn==='_wf_secret'?{...secret,environment:'live'}:null)));const f=vi.fn();
+  expect((await testConnection(actor,connection,undefined,f)).ok).toBe(false);expect(f).not.toHaveBeenCalled();
+ });
+ it('rejects a connection changed before a page can be cached',async()=>{
+  const connected={...secret,status:'connected',wafeq_organization_id:'w1'};let changed=false;
+  rpc.mockImplementation(fn=>Promise.resolve(okRpc(fn==='_wf_secret'?{...connected,revision:changed?2:1}:null)));
+  const f=vi.fn().mockImplementation(async()=>{changed=true;return json({results:[{id:'stale'}],next:null});});
+  expect((await syncReferences(actor,connection,['accounts'],f)).ok).toBe(false);
+  expect(rpc.mock.calls.filter(([fn])=>fn==='_wf_reference_sync')).toHaveLength(0);
+ });
+ it('cannot use an unapproved OAuth callback origin',async()=>{
+  await expect(beginOAuth(actor,connection,'https://attacker.test')).rejects.toThrow('wafeq_oauth_origin_unapproved');
+  expect(rpc.mock.calls.filter(([fn])=>fn==='_wf_oauth_begin')).toHaveLength(0);
  });
 });

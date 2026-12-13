@@ -70,7 +70,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
   const run: Run = async (work, message = "تم تنفيذ الإجراء") => {
     if (busy) return;
     setBusy(true); setError(""); setNotice("");
-    try { await work(); setNotice(message); }
+    try { const result = await work(); setNotice(typeof result === 'string' ? result : message); }
     catch { setError("تعذر تنفيذ الإجراء. تحقق من الصلاحيات والإعدادات ثم أعد المحاولة."); }
     finally { await cache.invalidateQueries({ queryKey: ["wafeq", orgId] }); setBusy(false); }
   };
@@ -88,8 +88,8 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
   async function doTest() {
     await run(async () => {
       const result = await test({ data: { ...base, ...(organizationId ? { organizationId } : {}) } });
-      if ("requiresOrganization" in result && result.requiresOrganization) { setOrganizations(result.organizations); setNotice("اختر المنشأة الرسمية ثم أعد الاختبار"); }
-      else { setOrganizations([]); if (!result.ok) throw new Error("test_failed"); }
+      if ("requiresOrganization" in result && result.requiresOrganization) { setOrganizations(result.organizations); return "اختر المنشأة الرسمية ثم أعد الاختبار"; }
+      else { setOrganizations([]); if (!result.ok) throw new Error("test_failed"); return undefined; }
     }, "اكتمل الاختبار؛ حالة الاتصال أدناه من الخادم فقط");
   }
   const editable = !delegated && !busy;
@@ -104,6 +104,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
       {error && <ErrorState message={error} />}{notice && <p role="status" className="rounded-lg bg-muted p-3 text-sm">{notice}</p>}
       {section === "connection" ? <>
         <ConnectionForm key={connectionId || "new"} orgId={orgId} connection={connection} initialMethod={initialMethod} disabled={!editable} run={run} save={async data => { const result = await save({ data }); setSelected(result.id); setCreating(false); }} />
+        <Card title="متطلبات الاتصال التجريبي"><p className="text-sm">أدخل الاعتمادات في الحقول الآمنة فقط. الاتصال الخارجي يحتاج تصريح قراءة مستقلًا مرتبطًا بهذا الاتصال وإصداره ومعرف منشأة Demo الرسمية؛ اختيار «تجريبية» وحده لا يكفي.</p><p className="mt-2 text-sm text-muted-foreground">حفظ المفتاح ليس نجاح اتصال. بعد التحقق من المنشأة، تُقرأ المراجع المصرح بها فقط. إنشاء المستندات والإرسال الضريبي والإنتاج تظل معطّلة وتحتاج موافقة منفصلة.</p></Card>
         {connectionId && <Card title="إجراءات الاتصال"><div className="flex flex-wrap gap-2">
           <Button disabled={!editable} onClick={() => void doTest()}>اختبار الاتصال للقراءة</Button>
           {connection?.auth_method === "oauth" && <Button disabled={!editable} variant="outline" onClick={() => void run(async () => { if (!await ask("بدء تفويض وافق عبر OAuth؟")) return; const result = await oauth({ data: base }); const url = new URL(result.url); if (url.protocol !== "https:" || url.hostname !== "app.wafeq.com") throw new Error("unsafe_redirect"); window.location.assign(url.href); })}>بدء OAuth</Button>}
@@ -140,7 +141,7 @@ function ConnectionForm({ orgId, connection, initialMethod, disabled, save, run 
   const update = (key: keyof ConnectionDraft, value: string) => setForm(f => ({ ...f, [key]: value }));
   return <Card title={connection ? "تعديل الاتصال" : "إنشاء اتصال"}><form className="grid gap-3 sm:grid-cols-2" autoComplete="off" onSubmit={e => { e.preventDefault(); if (disabled) return; void run(async () => { if (!await ask("حفظ إعدادات الاتصال؟ لا يعني الحفظ نجاح الاختبار.")) return; const data = { ...form, orgId, id: connection?.id ?? null }; try { await save(data); } finally { setForm(f => ({ ...f, apiKey: "", oauthClientId: "", oauthClientSecret: "", webhookSecret: "" })); } }); }}>
     <Field label="اسم الاتصال"><Input required minLength={2} maxLength={120} disabled={disabled} value={form.name} onChange={e => update("name", e.target.value)} /></Field>
-    <Field label="البيئة"><select className={SELECT} disabled={disabled} value={form.environment} onChange={e => update("environment", e.target.value)}><option value="demo">تجريبية Demo</option><option value="test">اختبار</option><option value="live">إنتاج</option></select></Field>
+    <Field label="البيئة"><select className={SELECT} disabled={disabled} value={form.environment} onChange={e => update("environment", e.target.value)}><option value="demo">تجريبية Demo</option><option value="test">اختبار — محاكاة فقط</option><option value="live" disabled>إنتاج — غير متاح في هذه المرحلة</option></select></Field>
     <Field label="المصادقة"><select className={SELECT} disabled={disabled} value={form.authMethod} onChange={e => setForm(f => ({ ...f, authMethod: e.target.value as ConnectionDraft["authMethod"], apiKey: "", oauthClientId: "", oauthClientSecret: "" }))}><option value="api_key">API Key</option><option value="oauth">OAuth</option></select></Field>
     {(form.authMethod === "api_key" ? [["apiKey", "مفتاح API"]] : [["oauthClientId", "معرف تطبيق OAuth"], ["oauthClientSecret", "سر تطبيق OAuth"]]).concat([["webhookSecret", "سر توقيع Webhook"]]).map(([key, label]) => <Field key={key} label={label!}><Input type="password" autoComplete="new-password" dir="ltr" maxLength={key === "oauthClientId" ? 500 : 4000} disabled={disabled} value={form[key as keyof ConnectionDraft]} onChange={e => update(key as keyof ConnectionDraft, e.target.value)} /></Field>)}
     <p className="text-sm text-muted-foreground sm:col-span-2">الحقول السرية الفارغة تبقي القيم المخزنة دون تغيير. لا تُعرض الأسرار المحفوظة. بيئة الاختبار لا تفترض عنوان Sandbox منفصلًا.</p><Button disabled={disabled} type="submit">حفظ الإعدادات</Button>
