@@ -4,7 +4,7 @@ const line={description:'رسوم معتمدة',quantity:1,unit_amount:'125.25',
 const base:JsonRow={name:'عميل',contact:'c1',currency:'SAR',invoice_date:'2026-12-13',invoice_due_date:'2026-12-20',invoice_number:'001',bill_date:'2026-12-13',bill_due_date:'2026-12-20',bill_number:'B001',credit_note_date:'2026-12-13',credit_note_number:'C001',debit_note_date:'2026-12-13',debit_note_number:'D001',date:'2026-12-13',line_items:[line],paid_through_account:'cash-account',amount:'125.25',account:'expense',description:'مصروف',credit_note:'cn',debit_note:'dn',invoice:'i',bill:'b'};
 describe('official request contracts',()=>{
  for(const k of Object.keys(FINANCIAL_CONTRACTS) as DocumentKind[])if(k!=='journal'){
- it(`${k} builds a documented request`,()=>expect(validateContract(k,base)['currency']).toBe('SAR'));
+ it(`${k} builds a documented request`,()=>expect(validateContract(k,base)).toHaveProperty(FINANCIAL_CONTRACTS[k].required[0]));
  for(const required of FINANCIAL_CONTRACTS[k].required)it(`${k} refuses missing ${required}`,()=>{const x={...base};delete x[required];expect(()=>validateContract(k,x)).toThrow(`required:${required}`);});
  }
  it('bills do not invent required contact',()=>{const x={...base};delete x['contact'];expect(()=>validateContract('bill',x)).not.toThrow();});
@@ -21,7 +21,7 @@ describe('official request contracts',()=>{
 describe('approved collection gate',()=>{
  it.each(['cash','network','electronic'])('%s needs no new accountant approval',method=>expect(collectionEligibility({method,status:'pending_accounting'})).toEqual([]));
  it.each(['bank_transfer','transfer','bank'])('%s needs accountant approval',method=>expect(collectionEligibility({method})).toContain('accountant_approval_required'));
- it('approved transfer passes its approval gate',()=>expect(collectionEligibility({method:'bank_transfer',transfer_approved:true})).toEqual([]));
+ it('approved transfer passes its approval gate',()=>expect(collectionEligibility({method:'bank_transfer',transfer_approved:true,status:'pending_accounting'})).toEqual([]));
  it('rejected transfer cannot pass',()=>expect(collectionEligibility({method:'bank_transfer',transfer_approved:false})).toContain('accountant_approval_required'));
  it('cancelled collection cannot become a payment',()=>expect(collectionEligibility({method:'cash',status:'reversed'})).toContain('collection_reversed'));
  it('bank evidence alone is not approved matching',()=>expect(collectionEligibility({method:'bank',transfer_approved:true,bank_linked:true,bank_approved:false})).toContain('bank_matching_approval_required'));
@@ -50,8 +50,8 @@ describe('permanent identity and uncertain recovery',()=>{
  it.each([400,401,403,404])('does not blindly retry %s',status=>expect(retryDecision(status,1).state).toBe('dead_letter'));
  it('conflict requires review',()=>expect(retryDecision(409,1).state).toBe('needs_review'));
  it('429 honors Retry-After',()=>expect(retryDecision(429,1,60)).toEqual({state:'retry',delaySeconds:60}));
- it('5xx uses bounded backoff',()=>expect(retryDecision(503,3)).toEqual({state:'retry',delaySeconds:8}));
- it('persistent failure goes to dead letter',()=>expect(retryDecision(503,5).state).toBe('dead_letter'));
+ it('5xx is ambiguous and never blindly resent',()=>expect(retryDecision(503,3)).toEqual({state:'unknown',delaySeconds:0}));
+ it('persistent ambiguous write remains unknown',()=>expect(retryDecision(503,5).state).toBe('unknown'));
 });
 describe('financial comparison without balance writes',()=>{
  it.each([['matched',{}],['amount_mismatch',{amount:'101'}],['status_mismatch',{status:'POSTED'}],['organization_mismatch',{organization:'other'}],['allocation_mismatch',{allocations:[]}]])('classifies %s',(kind,delta)=>expect(reconcileDocuments([d],[{...d,...delta as object,id:'r'}])[0]?.kind).toBe(kind));

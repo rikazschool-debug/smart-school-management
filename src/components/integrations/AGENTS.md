@@ -18,3 +18,5 @@
 
 - Wafeq financial tabs and connection selection use shared wf_* URL search; invalid selected connections never fall back. Finance hosting bypasses academic-year gating and delegated entry requires wafeq.view only, without student-finance authority. Why: one workspace, independent scopes and no credential duplication.
 - wf_checked_call is an intentionally guarded authenticated SECURITY DEFINER facade: its fixed operation allowlist invokes original scoped RPCs in a subtransaction, then records generic refusal codes in wf_audit after rollback. Direct old RPC calls remain supported but cannot promise durable refusal audit. Why: preserve authority and backward compatibility without logging secrets.
+
+- Wafeq connection creation renders only authentication-specific fields; read approval and optional Webhook management are separate saved-connection panels. Owner actions use authenticated server functions and service-only identity-checked RPCs; never request the signing secret during initial creation. Why: restricted credentials can still perform authorized reads without webhook privileges.

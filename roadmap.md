@@ -542,3 +542,15 @@
 - [x] Exercise shared ingest/sync/dedupe and financial boundary with synthetic inputs; preserve SNB and test only affected paths.
 - [x] Issue phase-ten acceptance, Codex runbook and inspected execution package/checksums; name bank/Codex prerequisites without opening gates.
 - Final: new RJHI72/72, affected202/202, package190/types exit0, bundled RJHI6/6 and SNB2/2, source preservation32/32, app build OK. Bank B2B/UAT and Codex real environment remain external dependencies; no database writes, protection bypass or publication.
+
+## Wafeq Phase 04 completion v2 — partially verified checkpoint
+- [x] Add atomic reference persistence, audited expiring read approvals, OAuth refresh fencing and signing-only Webhook context; DB26/26, local71/71.
+- [x] Simplify connection form and add optional Webhook management; actual browser17/17; substitute-provider setup in server tests.
+- [x] Install real transport/runner, outbox/dependency preparation and event current-state reader behind hard-disabled posting.
+- [x] Add policy impact/dependency presentation and explicit saved approval identity/time.
+- [x] Measure2000 DB-backed student-source simulation operations with10/20 independent Auth users;0 failures/duplicates. Not real financial-worker acceptance.
+- [x] Recheck regression, RLS96/96, local snapshot recovery and exact5 finance/45 bank fingerprints; clear/retire fixtures.
+- [ ] Complete multi-document journeys and dependency document-ID substitution; semantic matching and crash/restart/real-worker performance remain engineering work, not credential blockers.
+- [ ] Complete periodic/event scheduling and reconcile uncertain Webhook setup; prove full browser substitute-provider discovery/setup/import chain.
+- [ ] Hosted Auth/Storage/Vault full recovery and external accounting acceptance require an authorized compatible environment/provider access; do not request a key yet.
+- [x] Issue v2 checkpoint report/evidence/quick-start with verified boundaries and remaining engineering work. No publication or production.

@@ -250,3 +250,6 @@
 - wafeq-worker-load.ts measures only an in-process synthetic provider at 10/20 concurrent tasks; do not label it independent-user, remote-worker or Wafeq throughput. Why: acceptance evidence must preserve the actual tested boundary.
 
 - wafeq-phase04-user-load.ts uses 20 distinct registered test Auth identities for 10/20-user scoped RPC reads over the phase03 synthetic history; verify unchanged operation counts and clean only its own identities. Never label these reads as financial-worker or Wafeq throughput. Why: independently authenticated load must retain its real boundary.
+
+- wafeq-phase04-security.ts uses registered synthetic groups for 26 database checks and browser sessions; teardown clears every connection then retires append-only audit history. wafeq-phase04-worker-load.ts processes 2000 student sources through real DB simulation claim/fence/finish with 10/20 independent Auth owners; never label it external financial-worker, multi-document or crash-restart acceptance. Why: evidence retains the exercised boundary.
+- wafeq-phase03-isolated.ts --phase04 replays forward Wafeq security migrations and restores a disposable PGlite snapshot; it proves local rows/functions/triggers/RLS, not hosted Auth/Storage/Vault recovery. Why: local service boundaries must remain explicit.

@@ -7,12 +7,17 @@ export const prepareWafeqPreview=createServerFn({method:'POST'}).middleware([req
  const r=await context.supabase.rpc('wf_checked_call' as never,{_org:data.orgId,_connection:data.connectionId,_call:'wf_preview_source',_args:{_type:data.sourceType,_id:data.sourceId}} as never);
  const checked=r.data as unknown as {ok:boolean;data:Record<string,unknown>};
  if(r.error||!checked?.ok)throw new Error('المصدر خارج الصلاحية أو غير متاح');
- const {stageFinancialPreview}=await import('./wafeq-financial.server');
- return stageFinancialPreview(context.userId,data.orgId,data.connectionId,checked.data);
+ const {stageWafeqSourceJourney}=await import('./wafeq-financial.server');
+ return stageWafeqSourceJourney(context.userId,data.orgId,data.connectionId,data.sourceType,data.sourceId);
 });
 export const simulateWafeqOperation=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope.extend({operationId:z.string().uuid()})).handler(async({data,context})=>{
  // Run only against the explicitly authorized test backend, never a later production binding.
  if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('المحاكاة متاحة في بيئة الاختبار فقط');
  const {simulateFinancialOperation}=await import('./wafeq-financial.server');
  return simulateFinancialOperation(context.userId,data.orgId,data.connectionId,data.operationId);
+});
+export const prepareWafeqOutboxOperations=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope).handler(async({data,context})=>{
+ if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('test_backend_required');
+ const {prepareWafeqOutbox}=await import('./wafeq-financial.server');
+ return prepareWafeqOutbox(context.userId,data.orgId,data.connectionId);
 });

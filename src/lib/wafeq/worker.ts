@@ -6,7 +6,8 @@ import { FINANCIAL_CONTRACTS, validateContract, requestHash, type DocumentKind, 
 export interface DispatchRequest { kind: DocumentKind; method: 'POST' | 'PATCH'; documentId?: string; payload: JsonRow; idempotencyKey: string; organization: string }
 export type DispatchResponse = { status: number; document?: JsonRow; retryAfterSeconds?: number };
 export interface FinancialProvider {
-  readonly mode: 'isolated';
+  readonly mode: 'isolated' | 'external';
+  authorize?: () => Promise<boolean>;
   request(request: DispatchRequest & { path: string }): Promise<DispatchResponse>;
   retrieve(kind: DocumentKind, id: string, organization: string): Promise<JsonRow | null>;
   search(kind: DocumentKind, externalId: string, organization: string): Promise<{ complete: boolean; documents: JsonRow[] }>;
@@ -14,12 +15,12 @@ export interface FinancialProvider {
 export type WorkerOutcome = { outcome: 'succeeded' | 'retry' | 'unknown' | 'needs_review' | 'dead_letter'; retrySeconds: number; result: JsonRow };
 const review = (code: string): WorkerOutcome => ({ outcome: 'needs_review', retrySeconds: 0, result: { synthetic: true, code, noExternalRequest: true } });
 export async function dispatchFinancial(provider: FinancialProvider, request: DispatchRequest, blockers: string[] = [], attempt = 1): Promise<WorkerOutcome> {
-  if (provider.mode !== 'isolated') throw new Error('external_posting_disabled');
+  if (provider.mode !== 'isolated' && (provider.mode !== 'external' || !await provider.authorize?.())) throw new Error('external_posting_disabled');
   if (blockers.length) return { ...review('policy_or_dependency_missing'), result: { synthetic: true, blockers, noExternalRequest: true } };
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(request.idempotencyKey)) return review('invalid_idempotency_key');
   if (!request.organization || (request.method === 'PATCH' && !request.documentId)) return review('official_identity_required');
   let payload: JsonRow;
-  try { payload = validateContract(request.kind, resourcePayload(request.kind, request.payload)); } catch { return review('invalid_contract'); }
+  try { payload = validateContract(request.kind, resourcePayload(request.kind, request.payload), request.method); } catch { return review('invalid_contract'); }
   const path = FINANCIAL_CONTRACTS[request.kind].path + (request.method === 'PATCH' ? `${encodeURIComponent(request.documentId!)}/` : '');
   try {
     const response = await provider.request({ ...request, payload, path });
@@ -29,6 +30,11 @@ export async function dispatchFinancial(provider: FinancialProvider, request: Di
     if (response.status === 409) return review('document_conflict');
     if (response.status < 200 || response.status >= 300) return { outcome: 'dead_letter', retrySeconds: 0, result: { synthetic: true, code: 'provider_rejected', status: response.status } };
     if (!response.document?.['id']) return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: true, code: 'missing_document_identity' } };
+    if (provider.mode === 'external') {
+      const current = await provider.retrieve(request.kind, String(response.document['id']), request.organization);
+      if (!current || !sameDocument({ ...request, payload, documentId: String(response.document['id']) }, current)) return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: false, code: 'readback_not_proven' } };
+      return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: false, documentId: String(current['id']), kind: request.kind, requestHash: requestHash(payload), providerAcceptance: true, readbackVerified: true } };
+    }
     return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: true, documentId: String(response.document['id']), kind: request.kind, requestHash: requestHash(payload), providerAcceptance: false, noExternalRequest: true } };
   } catch {
     return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: true, code: 'response_lost' } };
@@ -43,17 +49,17 @@ export function sameDocument(expected: DispatchRequest, actual: JsonRow): boolea
   return requestHash(projection) === requestHash(expected.payload);
 }
 export async function recoverFinancial(provider: FinancialProvider, request: DispatchRequest): Promise<WorkerOutcome> {
-  if (provider.mode !== 'isolated') throw new Error('external_posting_disabled');
+  if (provider.mode !== 'isolated' && (provider.mode !== 'external' || !await provider.authorize?.())) throw new Error('external_posting_disabled');
   const found = request.documentId
     ? { complete: true, documents: [await provider.retrieve(request.kind, request.documentId, request.organization)].filter((x): x is JsonRow => x !== null) }
     : await provider.search(request.kind, String(request.payload['external_id'] ?? ''), request.organization);
   if (!found.complete || found.documents.length !== 1 || !found.documents[0] || !sameDocument(request, found.documents[0])) return review('recovery_not_proven');
-  return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: true, recovered: true, documentId: String(found.documents[0]['id']), providerAcceptance: false, noExternalRequest: true } };
+  return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: provider.mode === 'isolated', recovered: true, documentId: String(found.documents[0]['id']), providerAcceptance: provider.mode === 'external', noExternalRequest: provider.mode === 'isolated' } };
 }
 export interface AccountingEvent { id: string; eventType: string; organization: string | null; payload: JsonRow }
 const eventKinds: Record<string, DocumentKind> = { invoice: 'invoice', simplified_invoice: 'simplified', payment: 'payment', credit_note: 'credit', debit_note: 'debit', bill: 'bill', expense: 'expense', purchase_order: 'purchaseOrder', manual_journal: 'journal', contact: 'contact', item: 'item' };
 export async function inspectAccountingEvent(provider: FinancialProvider, event: AccountingEvent, expected?: DispatchRequest): Promise<{ state: 'processed' | 'ignored' | 'needs_review'; result: JsonRow }> {
-  if (provider.mode !== 'isolated') throw new Error('external_posting_disabled');
+  if (provider.mode !== 'isolated' && (provider.mode !== 'external' || !await provider.authorize?.())) throw new Error('external_posting_disabled');
   if (event.eventType === 'webhook.test') return { state: 'ignored', result: { testEvent: true, noBalanceChanges: true } };
   const kind = eventKinds[event.eventType.split('.')[0] ?? ''];
   if (!kind || !event.organization || !event.payload['id'] || !expected || expected.organization !== event.organization || expected.kind !== kind) return { state: 'needs_review', result: { code: 'unresolved_event_identity', noBalanceChanges: true } };

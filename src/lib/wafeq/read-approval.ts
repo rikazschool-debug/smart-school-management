@@ -2,6 +2,7 @@ import { isConnectionTestBackend } from '../connection-test-policy';
 import { REFERENCE_PATHS } from './index';
 
 export interface ReadApproval {
+  id?: string;
   connection: string;
   revision: number;
   organization: string;
@@ -10,6 +11,18 @@ export interface ReadApproval {
   origin: string;
 }
 export interface ReadContext { connection: string; revision: number; organization: string; environment: unknown; status: unknown }
+/** Only call with the service-only database result, never browser input. */
+export function requireDatabaseReadApproval(context: ReadContext, resource: string, backend: string | undefined, approval: unknown, now = Date.now()): ReadApproval {
+  if (!isConnectionTestBackend(backend) || context.environment !== 'demo' || context.status === 'disabled') throw new Error('wafeq_test_demo_only');
+  if (!approval || typeof approval !== 'object' || Array.isArray(approval)) throw new Error('wafeq_read_approval_required');
+  const a = approval as Record<string, unknown>;
+  if (typeof a['id'] !== 'string' || a['connection'] !== context.connection || a['revision'] !== context.revision || !Array.isArray(a['resources']) || !a['resources'].includes(resource) || typeof a['expiresAt'] !== 'string' || !Number.isFinite(Date.parse(a['expiresAt'])) || Date.parse(a['expiresAt']) <= now || typeof a['origin'] !== 'string') throw new Error('wafeq_read_approval_required');
+  const organization = typeof a['organization'] === 'string' ? a['organization'] : '';
+  if ((!organization && !['organizations', 'oauth'].includes(resource)) || (context.organization && organization !== context.organization)) throw new Error('wafeq_unapproved_organization');
+  const origin = new URL(a['origin']);
+  if (origin.protocol !== 'https:' || origin.origin !== a['origin']) throw new Error('wafeq_read_approval_required');
+  return { ...a, organization } as unknown as ReadApproval;
+}
 /** Deployment-owned approval, never supplied by a browser or inferred from a Demo label. */
 export function requireReadApproval(context: ReadContext, resource: string, backend: string | undefined, approvals: string | undefined, now = Date.now()): ReadApproval {
   if (resource !== 'oauth' && !(resource in REFERENCE_PATHS)) throw new Error('wafeq_read_resource_only');

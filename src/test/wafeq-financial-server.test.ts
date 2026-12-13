@@ -1,7 +1,7 @@
 import{beforeEach,describe,it,expect,vi}from'vitest';
 const rpc=vi.hoisted(()=>vi.fn());
 vi.mock('@/integrations/supabase/client.server',()=>({supabaseAdmin:{rpc}}));
-import{simulateFinancialOperation}from'../lib/wafeq-financial.server';
+import{simulateFinancialOperation,stageWafeqSourceJourney,runExternalWafeqWorker}from'../lib/wafeq-financial.server';
 const claim=()=>({fence:1,operation:'contact.create',idempotency_key:crypto.randomUUID(),organization_id:'synthetic:connection',attempts:1,request:{name:'Synthetic contact',external_id:'fact',_document_kind:'contact',_simulation_blockers:[]},source:{school_id:'school'}});
 beforeEach(()=>{rpc.mockReset();rpc.mockImplementation((fn)=>Promise.resolve({data:fn==='_wf_sim_claim'?claim():null,error:null}));});
 describe('fenced server worker dispatch',()=>{
@@ -12,4 +12,24 @@ describe('fenced server worker dispatch',()=>{
  it('missing policy completes as needs review, not official success',async()=>{rpc.mockImplementation(fn=>Promise.resolve({data:fn==='_wf_sim_claim'?{...claim(),request:{...claim().request,_simulation_blockers:['D02']}}:null,error:null}));expect((await simulateFinancialOperation('actor','org','connection','operation')).outcome).toBe('needs_review');});
  it('failed claim never reaches completion or transport',async()=>{rpc.mockResolvedValue({data:null,error:{message:'denied'}});await expect(simulateFinancialOperation('actor','org','connection','operation')).rejects.toThrow();expect(rpc).toHaveBeenCalledTimes(1);});
  it('stale completion remains failed',async()=>{rpc.mockImplementation(fn=>Promise.resolve(fn==='_wf_sim_finish'?{data:null,error:{message:'expired'}}:{data:claim(),error:null}));await expect(simulateFinancialOperation('actor','org','connection','operation')).rejects.toThrow();});
+});
+describe('trusted source dependency staging',()=>{
+ it('real worker refuses a non-test backend before any database request',async()=>{
+  vi.stubEnv('SUPABASE_URL','https://api.kalmalki.com');
+  await expect(runExternalWafeqWorker('actor','org')).rejects.toThrow('wafeq_test_backend_required');
+  expect(rpc).not.toHaveBeenCalled();vi.unstubAllEnvs();
+ });
+ it('links unresolved invoice facts before the collection without inventing an external ID',async()=>{
+  const child='child-operation';
+  rpc.mockImplementation((fn,args)=>Promise.resolve({data:fn==='_wf_source_projection'?{source:{id:args._id,source_type:args._type,school_id:'school',amount:'10',date:'2026-12-13',method:'cash',status:'pending_accounting',allocations:args._type==='sf_collections'?[{obligation_id:'obligation',school_id:'school',amount:'10'}]:[]},mapping_snapshot:{},source_hash:'trusted-database-hash'}:fn==='_wf_stage_preview'?(args._type==='sf_obligations'?child:'payment-operation'):null,error:null}));
+  const result=await stageWafeqSourceJourney('actor','org','connection','sf_collections','collection','event');
+  expect(result.dependencies).toEqual([child]);
+  expect(rpc).toHaveBeenCalledWith('_wf_operation_dependencies',expect.objectContaining({_id:'payment-operation',_dependencies:[child],_event:'event'}));
+  expect(result.realPostingEnabled).toBe(false);
+ });
+ it('failed source projection never stages a dependency or parent',async()=>{
+  rpc.mockImplementation(fn=>Promise.resolve(fn==='_wf_source_projection'?{data:null,error:{message:'denied'}}:{data:null,error:null}));
+  await expect(stageWafeqSourceJourney('actor','org','connection','sf_collections','collection')).rejects.toThrow();
+  expect(rpc.mock.calls.some(([fn])=>fn==='_wf_stage_preview')).toBe(false);
+ });
 });

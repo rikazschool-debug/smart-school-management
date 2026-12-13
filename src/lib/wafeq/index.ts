@@ -24,11 +24,12 @@ function required(value: string): string {
 }
 const paths = new Set(Object.values(REFERENCE_PATHS).map(p => `/v1${p.split('?')[0]}`));
 /** Validate before attaching credentials. Reject encoded paths and URL-normalization tricks. */
-export function apiUrl(input: string): URL {
+export function apiUrl(input: string, allowDocument = false): URL {
   if (/[\\#]/.test(input) || /%/.test(input.split('?')[0] ?? '') || /(^|\/)\.{1,2}(\/|$)/.test(input.split('?')[0] ?? '')) fail('unsafe_url');
   let url: URL;
   try { url = new URL(input, `${API_BASE}/`); } catch { return fail('unsafe_url'); }
-  if (url.origin !== 'https://api.wafeq.com' || url.username || url.password || !paths.has(url.pathname)) fail('unsafe_url');
+  const documentPath = allowDocument && [...paths].some(path => url.pathname.startsWith(path) && /^[A-Za-z0-9_-]{1,200}\/$/.test(url.pathname.slice(path.length)));
+  if (url.origin !== 'https://api.wafeq.com' || url.username || url.password || (!paths.has(url.pathname) && !documentPath)) fail('unsafe_url');
   return url;
 }
 export type Auth = { kind: 'apiKey' | 'bearer'; value: string };
@@ -119,8 +120,8 @@ export function createReferenceClient(options: ClientOptions) {
   const retries = bounded(options.retries ?? 2, 0, 3);
   const sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
   const now = options.now ?? Date.now;
-  async function get(input: string): Promise<unknown> {
-    const url = apiUrl(input);
+  async function get(input: string, allowDocument = false): Promise<unknown> {
+    const url = apiUrl(input, allowDocument);
     for (let attempt = 0; ; attempt++) {
       const controller = new AbortController();
       let timer: ReturnType<typeof setTimeout> | undefined;
@@ -189,7 +190,7 @@ export function createReferenceClient(options: ClientOptions) {
     }
     return rows;
   }
-  return { get, sync };
+  return { get: (input: string) => get(input), getDocument: (input: string) => get(input, true), sync };
 }
 
 function decodeBase64(value: string): Buffer | undefined {

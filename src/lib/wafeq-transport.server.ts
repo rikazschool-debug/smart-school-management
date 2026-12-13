@@ -1,0 +1,54 @@
+/** Real Accounting API transport. Authorization is rechecked before EVERY request.
+ * The application never supplies a true posting grant in this phase. */
+import { API_BASE, authHeaders, retryAfter, type Auth } from './wafeq';
+import { FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from './wafeq/financial';
+import type { FinancialProvider } from './wafeq/worker';
+export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boolean>, fetchImpl: typeof fetch = fetch): FinancialProvider {
+  const urlFor = (kind: DocumentKind, id?: string) => {
+    if (id && !/^[A-Za-z0-9_-]{1,200}$/.test(id)) throw new Error('invalid_document_id');
+    return `${API_BASE}${FINANCIAL_CONTRACTS[kind].path}${id ? `${encodeURIComponent(id)}/` : ''}`;
+  };
+  const send = async (url: string, organization: string, method = 'GET', payload?: JsonRow, key?: string) => {
+    if (!await authorize()) throw new Error('external_posting_disabled');
+    const headers = authHeaders(auth, organization);
+    if (key) headers.set('X-Wafeq-Idempotency-Key', key);
+    if (payload) headers.set('Content-Type', 'application/json');
+    const response = await fetchImpl(url, { method, redirect: 'manual', headers, signal: AbortSignal.timeout(15000), ...(payload ? { body: JSON.stringify(payload) } : {}) });
+    const raw = await response.text();
+    if (raw.length > 1_000_000) throw new Error('response_too_large');
+    const body = response.ok ? JSON.parse(raw || '{}') as JsonRow : {};
+    return { status: response.status, body, retry: retryAfter(response.headers.get('Retry-After')) };
+  };
+  return {
+    mode: 'external', authorize,
+    async request(r) {
+      const response = await send(urlFor(r.kind, r.documentId), r.organization, r.method, r.payload, r.idempotencyKey);
+      return { status: response.status, ...(response.status >= 200 && response.status < 300 ? { document: response.body } : {}), ...(response.retry !== undefined ? { retryAfterSeconds: Math.ceil(response.retry / 1000) } : {}) };
+    },
+    async retrieve(kind, id, organization) {
+      const response = await send(urlFor(kind, id), organization);
+      return response.status === 200 ? { ...response.body, organization_id: organization, _kind: kind } : null;
+    },
+    async search(kind, externalId, organization) {
+      if (!externalId) return { complete: false, documents: [] };
+      const base = new URL(urlFor(kind));
+      let url = `${base.href}?limit=100`;
+      const visited = new Set<string>(), documents: JsonRow[] = [];
+      // A bounded interruption is explicitly incomplete, never a proof of absence.
+      while (url && visited.size < 10000) {
+        if (visited.has(url)) return { complete: false, documents: [] };
+        visited.add(url);
+        const response = await send(url, organization);
+        if (response.status !== 200 || !Array.isArray(response.body['results'])) return { complete: false, documents: [] };
+        for (const value of response.body['results']) if (value && typeof value === 'object' && !Array.isArray(value) && (value as JsonRow)['external_id'] === externalId) documents.push({ ...value as JsonRow, organization_id: organization, _kind: kind });
+        const next = response.body['next'];
+        if (next === null || next === undefined || next === '') return { complete: true, documents };
+        if (typeof next !== 'string') return { complete: false, documents: [] };
+        const parsed = new URL(next, url);
+        if (parsed.origin !== base.origin || parsed.pathname !== base.pathname || parsed.username || parsed.password) return { complete: false, documents: [] };
+        url = parsed.href;
+      }
+      return { complete: false, documents: [] };
+    },
+  };
+}

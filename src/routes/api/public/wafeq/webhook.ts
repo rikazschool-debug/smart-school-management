@@ -15,9 +15,10 @@ export const Route = createFileRoute("/api/public/wafeq/webhook")({
     try { raw = await readWebhookBody(request); } catch (error) { return new Response(null, { status: error instanceof WafeqError && error.code === "body_too_large" ? 413 : 400 }); }
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const secretResult = await supabaseAdmin.rpc("_wf_secret" as never, { _connection: connection } as never);
+      const secretResult = await supabaseAdmin.rpc("_wf_webhook_context" as never, { _connection: connection } as never);
       if (secretResult.error) return new Response(null, { status: 404 });
-      const secret = (secretResult.data as unknown as Record<string, unknown>)["webhook_secret"];
+      const signing = secretResult.data as unknown as Record<string, unknown>;
+      const secret = signing['signing_secret'];
       if (typeof secret !== "string" || !secret) return new Response(null, { status: 404 });
       const id = request.headers.get("webhook-id") ?? "", timestamp = request.headers.get("webhook-timestamp") ?? "", signature = request.headers.get("webhook-signature") ?? "";
       if (!verifyWebhook({ secret, id, timestamp, signature, rawBody: raw })) return new Response(null, { status: 401 });
@@ -27,7 +28,8 @@ export const Route = createFileRoute("/api/public/wafeq/webhook")({
       if (!Number.isFinite(occurred.getTime())) return new Response(null, { status: 400 });
       if(parsed.data.event_type === "webhook.test" && parsed.data.organization_id === null) return new Response(null, {status:204});
       if(parsed.data.organization_id === null) return new Response(null, {status:400});
-      const stored = await supabaseAdmin.rpc("_wf_webhook_receive" as never, {
+      const stored = await supabaseAdmin.rpc("_wf_webhook_receive_checked" as never, {
+        _revision: signing['revision'],
         _connection: connection, _event_id: id, _organization_id: parsed.data.organization_id, _event_type: parsed.data.event_type,
         _occurred_at: occurred.toISOString(), _payload: parsed.data, _payload_hash: createHash("sha256").update(raw).digest("hex"),
       } as never);

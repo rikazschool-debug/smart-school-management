@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, OAUTH_BASE, WafeqError, createOAuthAuthorization, createReferenceClient, type Reference } from "./wafeq";
-import { requireReadApproval } from './wafeq/read-approval';
+import { requireDatabaseReadApproval } from './wafeq/read-approval';
 
 type Row = Record<string, unknown>;
 export type RpcClient = { rpc: (fn: string, args: Row) => Promise<{ data: unknown; error: { message: string } | null }> };
@@ -14,13 +14,15 @@ export async function wafeqSecret(connection: string) {
   return rpc<Row>("_wf_secret", { _connection: connection });
 }
 export function approvedRead(secret: Row, connection: string, resource: string) {
-  return requireReadApproval({ connection, revision: Number(secret['revision']), organization: String(secret['wafeq_organization_id'] ?? ''), environment: secret['environment'], status: secret['status'] }, resource, process.env['SUPABASE_URL'], process.env['WAFEQ_DEMO_READ_APPROVALS']);
+  return requireDatabaseReadApproval({ connection, revision: Number(secret['revision']), organization: String(secret['wafeq_organization_id'] ?? ''), environment: secret['environment'], status: secret['status'] }, resource, process.env['SUPABASE_URL'], secret['read_approval']);
 }
 async function recheckRead(actor: string, connection: string, initial: Row, resource: string, action: 'manage' | 'sync') {
   const current = await wafeqSecret(connection);
   const approval = approvedRead(current, connection, resource);
   if (current['revision'] !== initial['revision'] || current['wafeq_organization_id'] !== initial['wafeq_organization_id']) throw new Error('wafeq_connection_changed');
+  if (approval.id !== approvedRead(initial, connection, resource).id) throw new Error('wafeq_approval_changed');
   await rpc('_wf_connection_authorize', { _actor: actor, _org: current['org_id'], _connection: connection, _action: action });
+  await rpc('_wf_read_check', { _actor: actor, _connection: connection, _revision: current['revision'], _organization: approval.organization, _resource: resource, _action: action });
   return approval;
 }
 function authFor(secret: Row, accessToken?: string) {
@@ -53,15 +55,22 @@ export async function oauthToken(endpoint: "/oauth/token/" | "/oauth/token/revok
   if (!response.ok) throw new WafeqError(response.status === 401 ? "invalid_credentials" : response.status === 403 ? "insufficient_scope" : "oauth_error", response.status);
   return JSON.parse(text || "{}") as Row;
 }
-export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch) {
+export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch, actor?: string) {
   approvedRead(secret, String(secret['connection_id'] ?? secret['id'] ?? ''), 'oauth');
   const refresh = String(secret["refresh_token"] ?? "");
   if (!refresh) throw new Error("رمز تحديث OAuth غير متاح");
+  if (!actor) throw new Error('oauth_actor_required');
+  const connection = String(secret['connection_id'] ?? secret['id'] ?? '');
+  const generation = Number(secret['token_generation'] ?? 0);
+  const claim = await rpc<Row>('_wf_refresh_claim', { _actor: actor, _connection: connection, _revision: secret['revision'], _generation: generation });
   const tokens = await oauthToken("/oauth/token/", String(secret["oauth_client_id"] ?? ""), String(secret["client_secret"] ?? ""), {
     grant_type: "refresh_token", client_id: String(secret["oauth_client_id"] ?? ""), refresh_token: refresh,
   }, fetchImpl);
   if (!tokens["access_token"] || !tokens["refresh_token"]) throw new Error("استجابة تجديد OAuth غير مكتملة");
-  await rpc("_wf_oauth_store", { _connection: secret["connection_id"] ?? secret["id"], _revision: secret["revision"], _tokens: { ...tokens, refresh_token: tokens["refresh_token"] } });
+  await rpc('_wf_refresh_finish', { _actor: actor, _connection: connection, _revision: secret['revision'], _generation: generation, _lease: claim['lease'], _tokens: tokens });
+  const current = await wafeqSecret(connection);
+  approvedRead(current, connection, 'oauth');
+  if (current['revision'] !== secret['revision'] || Number(current['token_generation']) !== generation + 1) throw new Error('oauth_completion_changed');
   return String(tokens["access_token"]);
 }
 export async function saveConnection(actor: string, orgId: string, id: string | null, input: Row) {
@@ -80,7 +89,7 @@ export async function testConnection(actor: string, connection: string, selected
     const approval = approvedRead(secret, connection, 'organizations');
     if (secret["status"] === "disabled") throw new Error("الاتصال معطل");
     if (secret["auth_method"] === "oauth" && !access) throw new Error("أكمل ربط OAuth أولًا");
-    if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl);
+    if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl, actor);
     const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, initial, 'organizations', 'manage'); return fetchImpl(input, init); };
     const base = { fetch: guardedFetch, auth: authFor(secret, access) };
     const discovered = createReferenceClient(base);
@@ -88,8 +97,8 @@ export async function testConnection(actor: string, connection: string, selected
     const organizations = list.map(organizationDto).filter((x) => x.id);
     const existing = String(secret["wafeq_organization_id"] ?? "") || undefined;
     const selected = selectedOrganization || existing;
-    if (!selected && organizations.length !== 1) {
-      await rpc("_wf_record_test", { _actor: actor, _connection: connection, _revision: revision, _ok: false, _state: "pending", _error: "اختر منشأة وافق للتحقق", _organization: null });
+    if (!approval.organization || (!selected && organizations.length !== 1)) {
+      await rpc("_wf_record_test_checked", { _actor: actor, _connection: connection, _revision: revision, _approval_id: approval.id, _ok: false, _state: "pending", _error: "اختر منشأة وافق للتحقق", _organization: null });
       return { ok: false as const, requiresOrganization: true as const, organizations };
     }
     const organizationId = selected || organizations[0]?.id;
@@ -100,7 +109,7 @@ export async function testConnection(actor: string, connection: string, selected
     if (String(raw["id"] ?? "") !== organizationId) throw new Error("هوية منشأة وافق لا تطابق الاختيار");
     const organization = { id: organizationId, name: organizationName(raw["name"]) };
     await recheckRead(actor, connection, initial, 'organizations', 'manage');
-    await rpc("_wf_record_test", { _actor: actor, _connection: connection, _revision: revision, _ok: true, _state: "connected", _error: null, _organization: organization });
+    await rpc("_wf_record_test_checked", { _actor: actor, _connection: connection, _revision: revision, _approval_id: approval.id, _ok: true, _state: "connected", _error: null, _organization: organization });
     return { ok: true as const, organization };
   } catch (error) {
     const status = error instanceof WafeqError ? error.status : undefined;
@@ -123,9 +132,12 @@ export async function syncReferences(actor: string, connection: string, resource
   if (secret["status"] !== "connected" || !secret["wafeq_organization_id"]) throw new Error("اختبار الاتصال وهوية المنشأة مطلوبان قبل المزامنة");
   resources.forEach(resource => approvedRead(secret, connection, resource));
   let access = String(secret["access_token"] ?? "");
-  if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) access = await refreshOAuth(secret, fetchImpl);
+  if (secret["auth_method"] === "oauth" && secret["token_expires_at"] && Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30_000) {
+    access = await refreshOAuth(secret, fetchImpl, actor);
+    Object.assign(secret, await wafeqSecret(connection));
+  }
   // Token rotation invalidates the connection test; do not continue with stale state.
-  if (secret['auth_method'] === 'oauth' && access !== secret['access_token']) throw new Error('أعد اختبار الاتصال بعد تجديد OAuth');
+  if (secret['auth_method'] === 'oauth' && access !== secret['access_token']) throw new Error('oauth_generation_changed');
   const results: Record<string, number> = {};
   const windows = await rpc<Record<string,string | null>>("_wf_sync_window", { _actor: actor, _org: secret["org_id"], _connection: connection });
   const until = new Date().toISOString();
@@ -140,11 +152,13 @@ export async function syncReferences(actor: string, connection: string, resource
         const orgId = String(secret["wafeq_organization_id"]);
         const normalized = (page as Row[]).map(row => ({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
         await recheckRead(actor, connection, secret, resource, 'sync');
-        count += await rpc<number>("_wf_reference_sync", {_actor:actor,_connection:connection,_resource:key,_rows:normalized,_checkpoint:since});
+        const approval = approvedRead(secret, connection, resource);
+        count += await rpc<number>('_wf_reference_page', {_actor:actor,_connection:connection,_revision:secret['revision'],_organization:orgId,_approval_id:approval.id,_approval_resource:resource,_resource:key,_rows:normalized,_checkpoint:since});
       });
       // Advance only after all pages validate and persist. A failed next page cannot skip records.
       await recheckRead(actor, connection, secret, resource, 'sync');
-      await rpc<number>("_wf_reference_sync", {_actor:actor,_connection:connection,_resource:key,_rows:[],_checkpoint:until});
+      const approval = approvedRead(secret, connection, resource);
+      await rpc<number>('_wf_reference_page', {_actor:actor,_connection:connection,_revision:secret['revision'],_organization:secret['wafeq_organization_id'],_approval_id:approval.id,_approval_resource:resource,_resource:key,_rows:[],_checkpoint:until});
       results[resource] = count;
     }
     return { ok: true as const, results };

@@ -32165,16 +32165,21 @@ export type Database = {
           oauth_client_secret_cipher: string | null
           oauth_refresh_cipher: string | null
           org_id: string
+          read_approval: Json | null
           refresh_expires_at: string | null
+          refresh_lease: string | null
+          refresh_lease_until: string | null
           revision: number
           scopes: string[]
           status: string
           sync_enabled: boolean
           token_expires_at: string | null
+          token_generation: number
           updated_at: string
           wafeq_organization_id: string | null
           wafeq_organization_name: string | null
           webhook_cipher: string | null
+          webhook_config: NonNullable<Json>
         }
         ComputedFields: never
         Insert: {
@@ -32198,16 +32203,21 @@ export type Database = {
           oauth_client_secret_cipher?: string | null
           oauth_refresh_cipher?: string | null
           org_id: string
+          read_approval?: Json | null
           refresh_expires_at?: string | null
+          refresh_lease?: string | null
+          refresh_lease_until?: string | null
           revision?: number
           scopes?: string[]
           status?: string
           sync_enabled?: boolean
           token_expires_at?: string | null
+          token_generation?: number
           updated_at?: string
           wafeq_organization_id?: string | null
           wafeq_organization_name?: string | null
           webhook_cipher?: string | null
+          webhook_config?: NonNullable<Json>
         }
         Update: {
           api_key_cipher?: string | null
@@ -32230,16 +32240,21 @@ export type Database = {
           oauth_client_secret_cipher?: string | null
           oauth_refresh_cipher?: string | null
           org_id?: string
+          read_approval?: Json | null
           refresh_expires_at?: string | null
+          refresh_lease?: string | null
+          refresh_lease_until?: string | null
           revision?: number
           scopes?: string[]
           status?: string
           sync_enabled?: boolean
           token_expires_at?: string | null
+          token_generation?: number
           updated_at?: string
           wafeq_organization_id?: string | null
           wafeq_organization_name?: string | null
           webhook_cipher?: string | null
+          webhook_config?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -32315,6 +32330,8 @@ export type Database = {
       wf_mappings: {
         Row: {
           approved: boolean
+          approved_at: string | null
+          approved_by: string | null
           category: string
           connection_id: string
           created_at: string
@@ -32331,6 +32348,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           approved?: boolean
+          approved_at?: string | null
+          approved_by?: string | null
           category: string
           connection_id: string
           created_at?: string
@@ -32346,6 +32365,8 @@ export type Database = {
         }
         Update: {
           approved?: boolean
+          approved_at?: string | null
+          approved_by?: string | null
           category?: string
           connection_id?: string
           created_at?: string
@@ -38047,10 +38068,53 @@ export type Database = {
         }
         Returns: string
       }
+      _wf_connection_security: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: Json
+      }
       _wf_crypt: { Args: { _value: string }; Returns: string }
       _wf_decrypt: { Args: { _value: string }; Returns: string }
+      _wf_event_read_finish: {
+        Args: {
+          _actor: string
+          _approval_id: string
+          _connection: string
+          _event_id: string
+          _matched: boolean
+          _org: string
+          _resource: string
+          _revision: number
+        }
+        Returns: undefined
+      }
       _wf_event_review: {
         Args: { _connection: string; _event_id: string }
+        Returns: Json
+      }
+      _wf_fin_claim: {
+        Args: { _actor: string; _connection: string; _id: string; _org: string }
+        Returns: Json
+      }
+      _wf_fin_finish: {
+        Args: {
+          _actor: string
+          _connection: string
+          _document: string
+          _fence: number
+          _id: string
+          _org: string
+          _outcome: string
+          _retry_seconds: number
+          _revision: number
+        }
+        Returns: undefined
+      }
+      _wf_fin_recover_expired: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: number
+      }
+      _wf_fin_recovery_claim: {
+        Args: { _actor: string; _connection: string; _id: string; _org: string }
         Returns: Json
       }
       _wf_guard: {
@@ -38066,6 +38130,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_oauth_complete: {
+        Args: {
+          _actor: string
+          _approval_id: string
+          _connection: string
+          _generation: number
+          _revision: number
+          _tokens: Json
+        }
+        Returns: undefined
+      }
       _wf_oauth_consume: { Args: { _state_hash: string }; Returns: Json }
       _wf_oauth_store: {
         Args: { _connection: string; _revision: number; _tokens: Json }
@@ -38075,6 +38150,17 @@ export type Database = {
         Args: { _actor: string; _connection: string; _p: Json }
         Returns: string
       }
+      _wf_operation_dependencies: {
+        Args: {
+          _actor: string
+          _connection: string
+          _dependencies: string[]
+          _event?: string
+          _id: string
+          _org: string
+        }
+        Returns: undefined
+      }
       _wf_owner: { Args: { _actor: string; _org: string }; Returns: boolean }
       _wf_perm_catalog_before03: {
         Args: Record<PropertyKey, never>
@@ -38083,6 +38169,34 @@ export type Database = {
       _wf_perm_valid_before03: {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
+      }
+      _wf_read_approve: {
+        Args: {
+          _actor: string
+          _connection: string
+          _expires_at: string
+          _org: string
+          _organization: string
+          _origin: string
+          _resources: string[]
+          _revision: number
+        }
+        Returns: Json
+      }
+      _wf_read_check: {
+        Args: {
+          _action: string
+          _actor: string
+          _connection: string
+          _organization: string
+          _resource: string
+          _revision: number
+        }
+        Returns: Json
+      }
+      _wf_read_revoke: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: undefined
       }
       _wf_read_schools: {
         Args: { _action: string; _actor: string; _org: string }
@@ -38102,6 +38216,33 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_record_test_checked: {
+        Args: {
+          _actor: string
+          _approval_id: string
+          _connection: string
+          _error: string
+          _ok: boolean
+          _organization?: Json
+          _revision: number
+          _state: string
+        }
+        Returns: undefined
+      }
+      _wf_reference_page: {
+        Args: {
+          _actor: string
+          _approval_id: string
+          _approval_resource: string
+          _checkpoint: string
+          _connection: string
+          _organization: string
+          _resource: string
+          _revision: number
+          _rows: Json
+        }
+        Returns: number
+      }
       _wf_reference_sync: {
         Args: {
           _actor: string
@@ -38111,6 +38252,39 @@ export type Database = {
           _rows: Json
         }
         Returns: number
+      }
+      _wf_reference_sync_checked: {
+        Args: {
+          _actor: string
+          _approval_resource: string
+          _checkpoint: string
+          _connection: string
+          _organization: string
+          _resource: string
+          _revision: number
+          _rows: Json
+        }
+        Returns: number
+      }
+      _wf_refresh_claim: {
+        Args: {
+          _actor: string
+          _connection: string
+          _generation: number
+          _revision: number
+        }
+        Returns: Json
+      }
+      _wf_refresh_finish: {
+        Args: {
+          _actor: string
+          _connection: string
+          _generation: number
+          _lease: string
+          _revision: number
+          _tokens: Json
+        }
+        Returns: undefined
       }
       _wf_school_allowed: {
         Args: { _action: string; _actor: string; _org: string; _school: string }
@@ -38150,6 +38324,16 @@ export type Database = {
         Args: { _id: string; _org: string; _type: string }
         Returns: Json
       }
+      _wf_source_projection: {
+        Args: {
+          _actor: string
+          _connection: string
+          _id: string
+          _org: string
+          _type: string
+        }
+        Returns: Json
+      }
       _wf_stage_preview: {
         Args: {
           _actor: string
@@ -38172,6 +38356,32 @@ export type Database = {
         Args: { _actor: string; _connection: string; _org: string }
         Returns: Json
       }
+      _wf_webhook_claim: {
+        Args: { _actor: string; _connection: string; _revision: number }
+        Returns: string
+      }
+      _wf_webhook_context: { Args: { _connection: string }; Returns: Json }
+      _wf_webhook_finish: {
+        Args: {
+          _actor: string
+          _connection: string
+          _lease: string
+          _metadata: Json
+          _revision: number
+          _secret: string
+        }
+        Returns: undefined
+      }
+      _wf_webhook_manual: {
+        Args: {
+          _actor: string
+          _connection: string
+          _org: string
+          _revision: number
+          _secret: string
+        }
+        Returns: undefined
+      }
       _wf_webhook_mark: {
         Args: { _error?: string; _event: string; _state: string }
         Returns: undefined
@@ -38187,6 +38397,29 @@ export type Database = {
           _payload_hash: string
         }
         Returns: Json
+      }
+      _wf_webhook_receive_checked: {
+        Args: {
+          _connection: string
+          _event_id: string
+          _event_type: string
+          _occurred_at: string
+          _organization_id: string
+          _payload: Json
+          _payload_hash: string
+          _revision: number
+        }
+        Returns: Json
+      }
+      _wf_webhook_test_record: {
+        Args: {
+          _accepted: boolean
+          _actor: string
+          _connection: string
+          _org: string
+          _revision: number
+        }
+        Returns: undefined
       }
       _wf_worker_tick: { Args: Record<PropertyKey, never>; Returns: Json }
       _ws_denied_schools: { Args: { _section: string }; Returns: string[] }

@@ -104,5 +104,9 @@ try{
  const recovered=(await one('select _wf_sim_resolve($1,$2,$3,$4,$5,$6) p',[owner,org,c,operation,fence,{id:'synthetic-proved',organization_id:'demo',_kind:'invoice',external_id:'fact',amount:'80'}])).p;
  ok('synthetic recovery persists under current fence',recovered===true);
  ok('recovery does not confirm external accounting',(await one('select wafeq_id,state,simulation_state from wf_operations where id=$1',[operation])).wafeq_id===null);
+ if (process.argv.includes('--phase04')) {
+  const { verifyWafeqV4 } = await import('./lib/wafeq-v4-isolated');
+  passed += await verifyWafeqV4(db, owner, staff, org, c);
+ }
  console.log(`ISOLATED ${passed}/${passed}`);
 }finally{await db.close();}

@@ -1,5 +1,6 @@
 /** Pure Accounting API contracts. No transport, keys, or operational ledger writes. */
 import { createHash } from 'node:crypto';
+import { resourcePayload } from './writable-fields';
 export const FINANCIAL_CONTRACTS = {
  contact: { path: '/contacts/', required: ['name'], reference: 'contacts_create' },
  item: { path: '/items/', required: ['name'], reference: 'items_create' },
@@ -38,12 +39,12 @@ const row = (x: unknown): JsonRow => x && typeof x === 'object' && !Array.isArra
 const list = (x: unknown): JsonRow[] => Array.isArray(x) ? x.map(row) : [];
 const present = (x: unknown) => x !== null && x !== undefined && x !== '';
 /** Explicit outbound allowlists remove keys, school person identifiers and unrelated PII. */
-const allowed = new Set(['name','is_customer','is_supplier','external_id','currency','contact','invoice_date','invoice_due_date','invoice_number','line_items','paid_through_account','amount','date','reference','branch','cost_center','tax_amount_type','invoice_payments','bill_payments','credit_note_payments','debit_note_payments','credit_notes','debit_notes','credit_note_date','credit_note_number','debit_note_date','debit_note_number','credit_note','debit_note','invoice','bill','bill_date','bill_due_date','bill_number','account','description','tax_rate','purchase_order_date','purchase_order_number','status','prepayments','exchange_rate','payment_fees','payment_fees_account']);
-const lineAllowed = new Set(['description','quantity','unit_amount','item','account','tax_rate','cost_center','amount','amount_to_bcy','currency']);
-export function validateContract(kind: DocumentKind, input: JsonRow): JsonRow {
- const out = Object.fromEntries(Object.entries(input).filter(([k])=>allowed.has(k)));
+const lineAllowed = new Set(['description','quantity','unit_amount','item','account','tax_rate','cost_center','amount','amount_to_bcy','currency','discount_amount','discount_account','discount_tax_rate','tax_exemption_reason']);
+export function validateContract(kind: DocumentKind, input: JsonRow, method: 'POST' | 'PATCH' = 'POST'): JsonRow {
+ const out = resourcePayload(kind, input);
  const contract = FINANCIAL_CONTRACTS[kind];
- for (const key of contract.required) if (!present(out[key])) throw new Error(`required:${key}`);
+ for (const key of method === 'POST' ? contract.required : []) if (!present(out[key])) throw new Error(`required:${key}`);
+ if (!Object.keys(out).length) throw new Error('empty_document');
  if (out['amount'] !== undefined && money(out['amount'])<=0n) throw new Error('positive_amount_required');
  if (out['line_items'] !== undefined) {
   const lines = list(out['line_items']); if (!lines.length) throw new Error('lines_required');
@@ -71,6 +72,7 @@ export function validateContract(kind: DocumentKind, input: JsonRow): JsonRow {
 export function collectionEligibility(source: JsonRow): string[] {
  const blockers: string[]=[];
  if(source['status']==='reversed') blockers.push('collection_reversed');
+ else if(!['pending_accounting','confirmed','completed'].includes(String(source['status']))) blockers.push('collection_not_completed');
  if(source['accounting_confirmed']===true || present(source['wafeq_id'])) blockers.push('already_accounted');
  if(['bank_transfer','transfer','bank'].includes(String(source['method'])) && source['transfer_approved']!==true) blockers.push('accountant_approval_required');
  if(source['bank_linked']===true && source['bank_approved']!==true) blockers.push('bank_matching_approval_required');
@@ -100,7 +102,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   if(!['student','guardian','sponsor'].includes(String(customerKey))) blockers.push('customer_identity_policy');
   const customer=find('revenue',`customer.${source['student_id']}`); if(!customer['contact_id']) blockers.push('customer_mapping_required');
   const service=find('revenue',`revenue.${source['kind']}`); const tax=policy('D05');
-  if(!['INCLUSIVE','EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');
+  if(!['TAX_INCLUSIVE','TAX_EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');
   const numbering=policy('D17');const documentNumber=(prefix:unknown)=>prefix?`${String(prefix)}-${String(source['id'])}`:undefined; if(!numbering['invoice_number']&&!numbering['invoice_prefix']) blockers.push('numbering_policy_required');
   if(money(source['amount'])===0n && policy('D07')['zero_invoice']!==true) blockers.push('zero_or_exempt_policy_required');
   payload={...common,contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:source['amount'],account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}]};
@@ -159,6 +161,7 @@ export function recoverUnknown(expected: ComparedDocument, remote: ComparedDocum
  return candidates.length===1&&exact.length===1?{state:'linked' as const,id:exact[0]!.id}:{state:'needs_review' as const,id:null};
 }
 export function retryDecision(status:number,attempt:number,retryAfterSeconds=0) {
- if(status===429 || status>=500) return {state:attempt>=5?'dead_letter':'retry',delaySeconds:Math.max(retryAfterSeconds,Math.min(3600,2**attempt))};
+ if(status>=500) return {state:'unknown',delaySeconds:0};
+ if(status===429) return {state:attempt>=5?'dead_letter':'retry',delaySeconds:Math.max(retryAfterSeconds,Math.min(3600,2**attempt))};
  return {state:status===409?'needs_review':'dead_letter',delaySeconds:0};
 }

@@ -25,6 +25,10 @@ describe('allowlisting and authentication', () => {
     expect(authHeaders({ kind, value: 'token' }, 'org').get('Authorization')).toBe(`${kind === 'apiKey' ? 'Api-Key' : 'Bearer'} token`);
   });
   it('rejects header injection', () => expect(() => authHeaders(auth, 'org\r\nx: y')).toThrow());
+  it('document retrieval is explicit and accepts only one safe ID segment', () => {
+    expect(apiUrl(`${API_BASE}/contacts/document-1/`, true).pathname).toBe('/v1/contacts/document-1/');
+    for(const path of ['/contacts/../items/','/contacts/one/two/','/contacts/%2e%2e/','/unknown/one/']) expect(()=>apiUrl(`${API_BASE}${path}`,true)).toThrow('unsafe_url');
+  });
 });
 describe('OAuth without network calls', () => {
   it('creates unpredictable state and PKCE S256', () => {

@@ -4,7 +4,7 @@ import { getCookie, deleteCookie } from "@tanstack/react-start/server";
 import { verifyOAuthState } from "@/lib/wafeq";
 
 function redirect(origin: string, connection: string, error?: string) {
-  const q = new URLSearchParams({ tab: "services", svc: "wafeq", connection });
+  const q = new URLSearchParams({ tab: "services", svc: "wafeq", wf_connection: connection });
   if (error) q.set("oauth", error);
   return new Response(null, { status: 302, headers: { Location: `${origin}/app/integrations?${q}` } });
 }
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/api/public/wafeq/oauth/callback")({
         grant_type: "authorization_code", client_id: String(pending["oauth_client_id"] ?? ""), code, redirect_uri: `${origin}/api/public/wafeq/oauth/callback`, code_verifier: String(pending["code_verifier"] ?? ""),
       });
       if (!tokens["access_token"] || !tokens["refresh_token"]) throw new Error("incomplete_token");
-      const stored = await supabaseAdmin.rpc("_wf_oauth_store" as never, { _connection: connection, _revision: pending["revision"], _tokens: tokens } as never);
+      const stored = await supabaseAdmin.rpc("_wf_oauth_complete" as never, { _actor: pending["actor"], _connection: connection, _revision: pending["revision"], _generation: pending["generation"], _approval_id: pending["approval_id"], _tokens: tokens } as never);
       if (stored.error) throw new Error("store_failed");
       return redirect(origin, connection);
     } catch {

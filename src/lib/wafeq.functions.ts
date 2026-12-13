@@ -85,8 +85,51 @@ export const tickWafeqWorker = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth]).inputValidator(org)
   .handler(async ({ data, context }) => {
     await authorize(context, data.orgId);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const r = await supabaseAdmin.rpc("_wf_worker_tick" as never);
-    if (r.error) throw new Error(r.error.message);
-    return r.data as { enabled: false; processed: 0; reason: string };
+    const { runExternalWafeqWorker } = await import('./wafeq-financial.server');
+    return runExternalWafeqWorker(context.userId, data.orgId);
+  });
+
+export const getWafeqSecurity = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const s = await import('./wafeq-webhook.server');
+    return s.connectionSecurity(context.userId, data.orgId, data.connectionId);
+  });
+export const approveWafeqRead = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ revision: z.number().int().positive(), organization: z.string().max(200).default(''), resources: z.array(z.string().min(1).max(80)).min(1).max(21) }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { getRequest } = await import('@tanstack/react-start/server');
+    const origin = new URL(getRequest().url).origin;
+    const s = await import('./wafeq-webhook.server');
+    return s.approveConnectionRead(context.userId, data.orgId, data.connectionId, data.revision, data.organization, data.resources, origin);
+  });
+export const revokeWafeqRead = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const s = await import('./wafeq-webhook.server');
+    return s.revokeConnectionRead(context.userId, data.orgId, data.connectionId);
+  });
+export const setupWafeqWebhook = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ action: z.enum(['setup', 'test']) }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const s = await import('./wafeq-webhook.server');
+    return s.manageWebhook(context.userId, data.connectionId, data.action);
+  });
+export const saveWafeqWebhookSecret = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ revision: z.number().int().positive(), secret: z.string().regex(/^whsec_[A-Za-z0-9+/=]+$/).max(4000) }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const s = await import('./wafeq-webhook.server');
+    return s.saveManualWebhook(context.userId, data.orgId, data.connectionId, data.revision, data.secret);
+  });
+export const syncWafeqEvents = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { syncAccountingEvents } = await import('./wafeq-status.server');
+    return syncAccountingEvents(context.userId, data.orgId, data.connectionId);
   });
