@@ -2,6 +2,9 @@
 - [x] Inventory the platform's routes, data sources, functions, existing algorithms, reports, automation and Sanad with file-level evidence.
 - [x] Map algorithm opportunities, gaps, data-quality requirements, permissions, performance and decision-simulation limits across all 14 domains.
 - [x] Deliver the Arabic phase-one study with the proposed central architecture, twelve-stage plan, acceptance criteria, risks, costs and dependencies; make no code, migration or data changes and stop before phase two.
+- [x] Continue the existing study without repeating it: fifteenth competitor/market domain, integrated pricing, complete decision lifecycle and templates, detailed text interface blueprint and revised twelve-stage plan.
+- [x] Profile authorized test data with aggregate SELECT only: exact counts, registered-synthetic versus unclassified provenance, event/record dates and targeted completeness/integrity checks; no personal rows, secrets, writes or repeated banking tests.
+- [x] Preserve original study sections, deliver the updated Arabic report with explicit data/readiness limits, and stop before phase two pending separate approval.
 
 ## Dec 10 — phase nine SNB authorized start
 - [x] Continuation: bounded XML/escaped ACK, exact SWIFT MT940/MT942, mandatory schema/identity contracts, shared ingress/worker injection and loopback-only mutual TLS lab; no live SNB protocol or database gate opened.
