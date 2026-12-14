@@ -1,24 +1,37 @@
-# Rikaz ↔ Wafeq — Phase 2 report (test environment, Dec 14 2026)
+# Rikaz ↔ Wafeq — Phase 2 report (test environment) — updated Dec 14 2026 after the 21-item correction order
 
-General financial posting: **disabled**. Nothing published. All acceptance runs were rolled back or read-only.
+General financial posting: **disabled** (connection «اختبار» `financial_posting_enabled=false`). Nothing published. Phase 3 not started.
+All acceptance runs below were inside rolled-back transactions or read-only, on synthetic rows.
 
-## Delivered
-| Area | Server | Screen | Evidence |
+Legend: 1 = complete with evidence · 2 = complete in code, not exercised · 3 = partial · 4 = blocked by external action · 5 = not done
+
+| # | Item | Status | Evidence / what remains |
 |---|---|---|---|
-| Extra fees (dynamic types, targeting, frozen snapshot) | sf_extra_* | تهيئة الرسوم الإضافية | SQL 10/10 rolled back |
-| Collection methods/outlets + authorization + enforce switch | sf_method_save, sf_outlet_save, _sf_collection_channel | تهيئة وصلاحيات وسائل ومنافذ القبض | SQL 12/12 rolled back |
-| Customer model + matching (strong identifiers only) | wf_customer_* | مطابقة وربط العملاء | rolled back |
-| POS commissions + daily settlement | sf_pos_settle | الصناديق وأجهزة نقاط البيع | 10,000 → 80 + 12 → 9,908 |
-| Cash box cycle (open/close/hand-over/approve/reject/recount/deposit) | sf_box_* | same | rolled back |
-| Bank matching of POS net and box deposits | sf_deposit_* | same | exact amount ±3 days, one-to-one |
-| Outlet posting readiness | sf_outlet_readiness / _core | جاهزية المنافذ | read-only: «تحول الراحجي» lacks commission-VAT account and settlement bank |
-| Prior Wafeq documents decision | wf_prior_list / wf_prior_decide | مراجعة المستندات السابقة | decide ok, second decision refused, empty reason refused (rolled back) |
-| Finance permission status | sf_perm_status | حالة صلاحيات المالية | read-only, 2 users |
-| Channels report | sf_channel_report | تقرير منافذ القبض | read-only |
-| Posting gate | sf_post_gate (service-only) | — | returns outlet issues; refuses missing/inactive outlet |
+| 1 | Student-only customer model | 3 | Model fixed to student; switch removed; `wf_customer_model_set` refuses; phone/email bases refused. Existing approved policy rows D02=guardian on other connections left untouched (needs your approval to retire). Promotion/transfer reuse is by stable student ID (no new customer row) — not exercised against Wafeq. |
+| 2 | Customer matching by student | 1 | List shows student, Rikaz ref, student ID, guardian name/ID, school, status, Wafeq customer, last sync, conflicts filter; suggestions only by Rikaz ref or student ID; read-only run: 258 students, 0 linked. Unlinked Wafeq contacts listed. |
+| 3 | Guardian data on the actual Wafeq invoice | 5 | Not sent. Needs the posting engine path (#11) and verification of supported invoice fields. |
+| 4 | Extra fees completion | 3 | Extra fee types now appear in the existing Wafeq mapping screen (service, revenue account, tax) per school/year. Tax-inclusive flag already existed. Extra-fee discounts, recurring completion, credit notes: not done. |
+| 5 | Outlet/method controls | 3 | Server trigger already refuses unauthorized/disabled outlets and unsupported methods (12/12 earlier). Posting gate refuses collections without a valid outlet regardless of the enforce switch. Cross-branch collection rules not re-tested. |
+| 6 | Accounting/tax mappings | 3 | Readiness panel lists missing outlet accounts (e.g. «تحول الراحجي»: commission-VAT account, settlement bank). 417/418 kept. 1112 not used. Other categories (customers, discounts, returns, opening balances) not yet in readiness. |
+| 7 | POS commissions | 1 | Tariffs per device + method, %/fixed/both, min/max, VAT %, VAT-inclusive, validity dates, no overlap; snapshot frozen on each card payment; expected vs actual with reason and approval by another person; recoverable VAT requires explicit flag + document. Rolled-back: Mada 10,000 → 80 + 12 (net 9,908 preserved); Visa 2.5% + 1 capped 200 incl. VAT → 173.91 + 26.09; overlapping tariff refused. |
+| 8 | Cash boxes | 1 | Real box-to-box transfers (source, destination, amount, sender, receiver, date, unique ref, status, receipt approval) affecting both balances; corrections of approved sessions as appended entries. Rolled-back: over-balance refused, duplicate ref refused, sender self-approval refused, A 1000→400, B 0→600 after receipt, 0 student payments created. Accounting entry for transfers: not posted (#11). |
+| 9 | Bank matching | 1 | Many-to-one, one-to-many, partial; per-match amount; totals capped on both sides; student-payment-matched lines blocked; configurable window/tolerance. Rolled-back: 6,000 + 3,908 on 9,908; split 2,000 + 1,908; exhausted line refused. Difference write-off workflow and bank returns: not done. |
+| 10 | Opening balances / prior documents | 3 | Final decision per prior document with reason and audit (rolled-back test). Integration start date, import of balances, matching to Rikaz, impact preview, reversal of wrong decisions: not done. |
+| 11 | Posting engine (real) | 5 | Existing real transport/worker untouched and still hard-disabled. No Rikaz-path posting performed. |
+| 12 | Posting controls | 3 | `sf_post_gate` (service-only) refuses missing/disabled outlet or incomplete outlet accounts. Other checks (customer, tax, transfer approval, scope, duplicates) not wired into a send path. |
+| 13 | Isolated test-posting mode | 5 | Not built. |
+| 14 | Wafeq API permissions screen | 1 | Shows connection, organization, granted vs required scopes with Arabic purpose and affected operations, last check, expiry, missing list. Names checked against the official authorization page; `journals.write` is listed officially and is currently missing; no separate credit-note scope is documented. |
+| 15 | Effective finance permissions | 1 | Uses the real engine (`_perm_base`, `_perm_granted`, `_perm_denied`, `_perm_allows_user`) per branch and action, plus outlets. |
+| 16 | Outlet report page | 2 | Moved to حسابات الطلاب ← التقارير المالية ← تقرير منافذ القبض; gated by student-finance view permission; filters, 12 cards, Arabic method names, historical rows under «عمليات تاريخية غير مرتبطة بمنفذ», reversed excluded unless filtered, search/sort, Excel/PDF/print. Read-only server check returned 15 collections for the test school. Not viewed in a browser. «Unsettled» card shows «غير متاح». |
+| 17 | All statements and reports | 5 | Not done beyond #16. |
+| 18 | Signed-in screen review | 4 | Needs test sign-in (see requests). |
+| 19 | Remaining acceptance tests | 3 | Only the rolled-back SQL checks above. |
+| 20 | Execution controls | 1 | Test only; no publish; posting disabled; no real data changed; connection kept; 417/418 kept; 1112 unused; no bank sync. |
+| 21 | Final closure | 3 | Phase 2 is **not** complete. |
 
-## Not done / blocked
-- Posting through the Rikaz worker: not performed because general posting must stay disabled. The worker must call sf_post_gate and skip documents in wf_prior_reviews when posting is approved.
-- Extra-fee Wafeq revenue/tax mapping and extra-fee discounts.
-- Signed-in visual review of all new screens (agent cannot sign in on this backend).
-- Account 1112 is not an operational payment account; an approved payment account is still required.
+## Needs your action (one list)
+1. Sign-in for screen review: test accounts for system manager, accountant, authorized collector and an unauthorized employee on the test backend (or allow agent sign-in).
+2. Enable `journals.write` in the Wafeq developer app and re-authorize the same connection «اختبار» (needed for box transfers, deposits, POS settlements, commissions, shortage/surplus entries).
+3. Choose accounts for «تحول الراحجي»: commission-VAT account and settlement bank account; and an operational payment account to replace 1112.
+4. Approve retiring the older D02 = guardian policy rows so only the student model remains.
+5. Approve building and running the isolated test-posting mode (connection «اختبار», org «الراء», الضاحية للبنات, synthetic students only, time-limited).

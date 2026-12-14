@@ -32,3 +32,7 @@
 - Outlet posting readiness: sf_outlet_readiness (owner, read-only) lists missing/invalid synced Wafeq accounts per active outlet; the posting worker must refuse outlets it flags. Why: no post on incomplete mapping.
 - Finance permission status panel: sf_perm_status (owner, read-only) from perm_assignments/perm_role_grants/perm_overrides + sf_outlet_users; never an editor. Why: edits stay in the permission tree.
 - Channels report: sf_channel_report (owner, read-only, excludes reversed). Posting gate: service-only sf_post_gate over _sf_outlet_readiness_core. Why: one readiness rule for screen and worker.
+- Box transfers: sf_box_transfers via sf_box_transfer/sf_box_transfer_decide (receiver ≠ sender); _sf_box_expected includes transfers; approved-session corrections only via sf_box_adjust (appended). Why: money movement, not revenue; originals never edited.
+- Deposit matching is amount-based (sf_deposit_matches.amount), many-to-many, capped on both sides; window/tolerance in sf_match_settings. Why: partial and grouped deposits.
+- POS tariffs: sf_pos_tariffs per outlet+method with dates; sf_collections.pos_tariff snapshot set by trigger; settlement compares actual vs expected and needs approval by another user. Why: history never changes with tariffs.
+- Outlet report is its own view (?v=outlet_report, sf_outlet_report, _sf_ok view); never back inside the setup screen.

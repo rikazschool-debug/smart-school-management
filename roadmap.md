@@ -1,3 +1,5 @@
+## Dec 14 — Wafeq phase 2 correction order (21 items) — open: #3 invoice guardian fields, #4 extra discounts/credit notes, #10 opening-balance cycle, #11–13 Rikaz posting engine + isolated test mode, #17 statements/reports, #18 signed-in review (needs test sign-in), #19 tests. See docs/RIKAZ-WAFEQ-PHASE-2-REPORT.md.
+
 ## Dec 14 — Wafeq phase 2 (approved; test env only, general posting off)
 - [x] Extra fees tab «تهيئة الرسوم الإضافية»: dynamic types, school/stage/grade/section/students targeting, mandatory/optional, once/per term, preview+apply without duplicates, frozen snapshot, closed-year lock; SQL acceptance 10/10 (rolled back).
 - [ ] Extra fees: Wafeq revenue/tax mapping per type, extra-fee discounts, browser check of the tab and statements showing fee names.
