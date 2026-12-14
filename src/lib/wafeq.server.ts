@@ -200,7 +200,7 @@ export async function syncReferences(actor: string, connection: string, resource
 }
 export const WAFEQ_READ_SCOPES = ['basic', 'contacts.read', 'chart_of_accounts.read', 'bank_accounts.read', 'tax_rates.read', 'invoices.read', 'payments.read', 'bills.read', 'expenses.read', 'journals.read', 'reports'];
 /** Owner-approved (Dec 14 2026) real-send test on the demo connection «اختبار» only; general posting stays disabled. */
-export const WAFEQ_TEST_WRITE_SCOPES = ['contacts.write', 'invoices.write'];
+export const WAFEQ_TEST_WRITE_SCOPES = ['contacts.write', 'invoices.write', 'payments.write'];
 export const WAFEQ_WRITE_TEST_CONNECTIONS = new Set(['b95a27b8-6adc-4f04-b752-1b8e1d7850f5']);
 export async function beginOAuth(actor: string, connection: string, origin: string) {
   const secret = await wafeqSecret(connection);
@@ -208,8 +208,8 @@ export async function beginOAuth(actor: string, connection: string, origin: stri
   if (origin !== approval.origin) throw new Error('wafeq_oauth_origin_unapproved');
   if (secret["auth_method"] !== "oauth") throw new Error("هذا الاتصال لا يستخدم OAuth");
   const callback = wafeqOAuthRedirectUri(origin);
-  // Wafeq's .write scope is documented as read+write, so it replaces the matching .read scope instead of sitting beside it.
-  const scopes = WAFEQ_WRITE_TEST_CONNECTIONS.has(connection) ? [...WAFEQ_READ_SCOPES.filter(scope => !WAFEQ_TEST_WRITE_SCOPES.includes(scope.replace('.read', '.write'))), ...WAFEQ_TEST_WRITE_SCOPES] : WAFEQ_READ_SCOPES;
+  // Read scopes stay in the request: Wafeq drops scopes the OAuth app is not allowed, and the reads must survive that.
+  const scopes = [...WAFEQ_READ_SCOPES, ...(WAFEQ_WRITE_TEST_CONNECTIONS.has(connection) ? WAFEQ_TEST_WRITE_SCOPES : [])];
   const prepared = createOAuthAuthorization(String(secret["oauth_client_id"] ?? ""), callback, scopes);
   const { createHash } = await import("node:crypto");
   await rpc("_wf_oauth_begin", { _actor: actor, _connection: connection, _state_hash: createHash("sha256").update(prepared.state).digest("hex"), _verifier: prepared.verifier });
