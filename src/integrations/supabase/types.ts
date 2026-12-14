@@ -14246,6 +14246,7 @@ export type Database = {
           email: string | null
           full_name: string
           id: string
+          is_synthetic: boolean
           national_id: string | null
           phone: string | null
           school_id: string
@@ -14260,6 +14261,7 @@ export type Database = {
           email?: string | null
           full_name: string
           id?: string
+          is_synthetic?: boolean
           national_id?: string | null
           phone?: string | null
           school_id: string
@@ -14273,6 +14275,7 @@ export type Database = {
           email?: string | null
           full_name?: string
           id?: string
+          is_synthetic?: boolean
           national_id?: string | null
           phone?: string | null
           school_id?: string
@@ -27902,6 +27905,7 @@ export type Database = {
           full_name: string
           gender: string | null
           id: string
+          is_synthetic: boolean
           national_id: string | null
           school_id: string
           status: string
@@ -27928,6 +27932,7 @@ export type Database = {
           full_name: string
           gender?: string | null
           id?: string
+          is_synthetic?: boolean
           national_id?: string | null
           school_id: string
           status?: string
@@ -27953,6 +27958,7 @@ export type Database = {
           full_name?: string
           gender?: string | null
           id?: string
+          is_synthetic?: boolean
           national_id?: string | null
           school_id?: string
           status?: string
