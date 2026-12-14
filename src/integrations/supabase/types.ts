@@ -38894,6 +38894,10 @@ export type Database = {
         Returns: undefined
       }
       _sf_lbl: { Args: { _kind: string; _term: number }; Returns: string }
+      _sf_mapping_needs: {
+        Args: { _connection: string; _school: string }
+        Returns: Json
+      }
       _sf_money: { Args: { _v: number }; Returns: string }
       _sf_notify_guardians: {
         Args: {
@@ -38967,6 +38971,14 @@ export type Database = {
           student_id: string
           term: number
         }[]
+      }
+      _sf_return_payload: {
+        Args: { _connection: string; _return: string }
+        Returns: Json
+      }
+      _sf_reversal_payload: {
+        Args: { _collection: string; _connection: string }
+        Returns: Json
       }
       _sf_reverse_core: {
         Args: { _collection: string; _reason: string; _student: string }

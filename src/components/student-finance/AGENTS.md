@@ -38,3 +38,4 @@
 - Outlet report is its own view (?v=outlet_report, sf_outlet_report, _sf_ok view); never back inside the setup screen.
 - Isolated student-finance test posting: sf_post_test_run stages blocked payment.create previews in wf_operations (never a parallel engine, never sends). Why: reuse the existing idempotent engine.
 - Synthetic test data: RESTRICTIVE policy synthetic_isolation hides is_synthetic students/guardians from all but org owner/platform admin; also excluded by sf_dashboard, sf_report, sf_outlet_report. Why: test records never change real totals.
+- Posting documents (_sf_post_payload/_sf_reversal_payload): carried obligations settle receivable.opening, never revenue; extra fees map per type with revenue.extra fallback. Why: no double revenue.
