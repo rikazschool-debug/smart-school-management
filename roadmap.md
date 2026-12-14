@@ -1,3 +1,10 @@
+## Dec 14 — Extra-fee tax separation and visible opening receivables (test only)
+- [x] Separate general revenue account from approved per-type tax; preserve existing uniform mapping and block missing tax.
+- [x] Make opening receivables discoverable in the existing mapping editor and verify 112 saving.
+- [x] Run targeted rollback/logic/browser checks, document limits, preserve general posting off and no external sends.
+
+- Evidence: targeted SQL13/13 rolled back, mapping units4/4, actual-editor isolated browser3/3; full authenticated route unavailable. No owner mappings saved permanently.
+
 ## Dec 14 — Wafeq phase 2 mapping and POS tax closure (test only)
 - [x] Add general extra-fee revenue mapping field (account 415) using the existing mapping editor and server validation.
 - [x] Add opening-balance receivable mapping field (account 112) and verify carried obligations use it without revenue duplication.

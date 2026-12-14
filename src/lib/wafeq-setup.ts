@@ -1,6 +1,18 @@
 import { wafeqNames, type WafeqRow } from './wafeq-display';
 import { isPrivateEducationRate } from './wafeq/tax';
-import type { MappingField, MappingKind, WafeqResource } from './wafeq-model';
+import { MAPPING_FIELDS, type MappingField, type MappingKind, type WafeqResource } from './wafeq-model';
+
+export function mappingFields(kind: MappingKind, source: string): readonly MappingField[] {
+  return MAPPING_FIELDS[kind].filter(field =>
+    (field.key !== 'citizen_tax_rate_id' || source === 'revenue.tuition') &&
+    !(kind === 'revenue' && source === 'revenue.extra' && field.resource === 'taxRates'));
+}
+export function mappingValues(kind: MappingKind, source: string, values: Record<string, unknown>): Record<string, unknown> {
+  if (kind !== 'revenue' || source !== 'revenue.extra') return values;
+  const result = { ...values };
+  for (const key of ['tax_rate_id', 'citizen_tax_rate_id', 'citizen_exemption_reason', 'general_exemption_reason']) delete result[key];
+  return result;
+}
 
 export type WafeqSetupItem = { id: string; key?: string; label: string; secondary?: string; source_type?: string; school_id?: string; year_id?: string };
 export type WafeqSetupCatalog = { items: WafeqSetupItem[]; years: { id: string; name: string; status: string }[]; empty_reason: string | null; school_id: string; year_id: string | null };

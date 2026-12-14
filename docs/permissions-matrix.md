@@ -1146,3 +1146,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Existing `student_finance.approve` remains required for an approved-session correction; opener and closer cannot correct their own session. No new base role grant.
 - Only the org owner/platform admin may stage the correction's blocked journal preview, and only for the designated Dahia girls test school with the connected posting-disabled test connection. The authenticated server path checks owner membership, then the service-only RPC rechecks the verified actor.
 - `student_finance.view` remains sufficient for the posting report. The server path checks `sf_can(view)` and the service-only report rechecks school/org/section and actor scope. No credentials or financial-send authority are exposed.
+
+## 2026-12-14 — Extra-fee tax and opening receivable corrections
+- No new roles/grants: existing owner-only mapping save with explicit approval, connection/school scope and audit remains authoritative. Separate tax.extra type mappings use the existing tax category and catalog. General revenue account approval never authorizes an inferred type tax. Internal mapping-needs helper remains service-only.
+- Opening-receivable shortcut in existing account/customer editors adds discoverability only, not new financial or external-send authority.

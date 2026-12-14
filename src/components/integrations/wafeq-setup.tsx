@@ -8,8 +8,8 @@ import { Badge, Card } from './shared';
 import { EmptyState, ErrorState, LoadingState } from '@/components/states';
 import { ask, askText } from '@/components/confirm';
 import { SELECT } from '@/components/ui/native-select';
-import { MAPPING_FIELDS, MAPPING_LABELS, type MappingField, type MappingKind, type WafeqResource } from '@/lib/wafeq-model';
-import { compatibleMappingOptions, mappingCategory, mappingKindOf, mappingSourceLabel, mappingState, paymentAccountOptions, referenceEmptyReason, referenceOption, type WafeqSetupItem } from '@/lib/wafeq-setup';
+import { MAPPING_LABELS, type MappingField, type MappingKind, type WafeqResource } from '@/lib/wafeq-model';
+import { compatibleMappingOptions, mappingCategory, mappingFields, mappingValues, mappingKindOf, mappingSourceLabel, mappingState, paymentAccountOptions, referenceEmptyReason, referenceOption, type WafeqSetupItem } from '@/lib/wafeq-setup';
 import { PRIVATE_EDUCATION_CITIZEN_REASON, TAX_SCHEMA_VERSION } from '@/lib/wafeq/tax';
 import { cancelWafeqSchoolLink, getWafeqSetupSources, setWafeqMappingState } from '@/lib/wafeq.functions';
 import { WafeqSearchPick, type SearchOption } from './wafeq-search-pick';
@@ -32,7 +32,7 @@ function optionsFor(field: MappingField, kind: MappingKind, refs: Refs): SearchO
 }
 function targetSummary(mapping: Row, refs: Refs): string {
   const kind = mappingKindOf(mapping); const values = mapping.value ?? {};
-  return MAPPING_FIELDS[kind].flatMap(field => {
+  return mappingFields(kind, String(mapping.key)).flatMap(field => {
     const value = String(values[field.key] ?? ''); if (!value) return [];
     const option = optionsFor(field, kind, refs).find(item => item.id === value);
     return [`${field.label}: ${option?.label ?? 'مرجع سابق محفوظ'}`];
@@ -90,10 +90,11 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
     }, action === 'disable' ? 'عُطّل التعيين مؤقتًا' : 'أُلغي التعيين وبقي سجله محفوظًا');
   }
   const fieldOptions = (field: MappingField) => optionsFor(field, kind, refs);
-  const valid = !!source && !!schoolId && sources.some(item => item.key === source) && MAPPING_FIELDS[kind].every(field => {
+  const valid = !!source && !!schoolId && sources.some(item => item.key === source) && mappingFields(kind, source).every(field => {
     const value = values[field.key] ?? ''; return value ? fieldOptions(field).some(option => option.id === value) : !field.required;
   });
   return <div className="space-y-4">
+    {kinds.includes('receivable') && <Button variant="outline" disabled={disabled} onClick={() => reset('receivable')}>تعيين ذمم الأرصدة الافتتاحية</Button>}
     <Card title="التعيينات المحفوظة" action={<Button variant="outline" size="sm" disabled={disabled} onClick={() => reset()}><Plus className="size-4" />تعيين جديد</Button>}>
       {!filtered.length ? <EmptyState title="لا توجد تعيينات في هذا القسم" hint="أنشئ تعيينًا واختر مصدره ومراجعه، ثم اعتمده صراحة عندما تراجعه الجهة المخولة." /> : <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/50"><tr>{['النوع', 'المصدر', 'المدرسة', 'المراجع المختارة', 'الحالة', 'إجراءات'].map(label => <th key={label} className="p-2 text-start">{label}</th>)}</tr></thead><tbody>{filtered.map(mapping => {
         const state = mappingState(mapping);
@@ -106,7 +107,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
       })}</tbody></table></div>}
     </Card>
     <Card title={editing ? 'تعديل التعيين' : 'إضافة تعيين'}>
-      <form className="grid gap-4 lg:grid-cols-2" onSubmit={event => { event.preventDefault(); if (!disabled && valid) void onSave({ id: editing || null, category: mappingCategory(kind), key: source, school_id: schoolId, year_id: yearId || null, value: kind === 'revenue' ? { ...values, tax_schema_version: TAX_SCHEMA_VERSION, ...(source === 'revenue.tuition' && values['citizen_tax_rate_id'] ? { citizen_exemption_reason: PRIVATE_EDUCATION_CITIZEN_REASON } : {}) } : values, approved }); }}>
+      <form className="grid gap-4 lg:grid-cols-2" onSubmit={event => { event.preventDefault(); if (!disabled && valid) void onSave({ id: editing || null, category: mappingCategory(kind), key: source, school_id: schoolId, year_id: yearId || null, value: mappingValues(kind, source, kind === 'revenue' ? { ...values, tax_schema_version: TAX_SCHEMA_VERSION, ...(source === 'revenue.tuition' && values['citizen_tax_rate_id'] ? { citizen_exemption_reason: PRIVATE_EDUCATION_CITIZEN_REASON } : {}) } : values), approved }); }}>
         <label className="grid gap-1 text-sm"><span>نوع التعيين</span><select aria-label="نوع التعيين" className={SELECT} disabled={disabled || !!editing} value={kind} onChange={event => reset(event.target.value as MappingKind)}>{kinds.map(item => <option key={item} value={item}>{MAPPING_LABELS[item]}</option>)}</select></label>
         <label className="grid gap-1 text-sm"><span>المدرسة أو الفرع</span><select aria-label="المدرسة أو الفرع" className={SELECT} disabled={disabled || !!editing} required value={schoolId} onChange={event => { setSchoolId(event.target.value); setSource(''); setYearId(''); setApproved(false); }}><option value="">اختر…</option>{schools.map(school => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label>
         <label className="grid gap-1 text-sm"><span>السنة الدراسية لتضييق النتائج</span><select aria-label="السنة الدراسية" className={SELECT} disabled={disabled || !schoolId} value={yearId} onChange={event => { setYearId(event.target.value); setSource(''); setApproved(false); }}><option value="">كل الأعوام</option>{years.map(year => <option key={year.id} value={year.id}>{year.name}</option>)}</select></label>
@@ -114,8 +115,9 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
         {catalog.isPending && <div className="lg:col-span-2"><LoadingState rows={1} /></div>}
         {catalog.isError && <div className="lg:col-span-2"><ErrorState message="تعذر تحميل مصادر ركاز" onRetry={() => void catalog.refetch()} /></div>}
         {!catalog.isPending && !catalog.isError && !sources.length && <p className="rounded-lg bg-muted p-3 text-sm lg:col-span-2">{catalog.data?.empty_reason}</p>}
-        {MAPPING_FIELDS[kind].filter(field => field.key !== 'citizen_tax_rate_id' || source === 'revenue.tuition').map(field => <div key={field.key}><WafeqSearchPick label={field.label} value={values[field.key] ?? ''} options={fieldOptions(field)} disabled={disabled} emptyText={field.key === 'citizen_tax_rate_id' ? 'اختر «توريدات محلية خاضعة لضريبة بنسبة صفر». سيُحفظ معها رمز التعليم الأهلي للمواطن VATEX-SA-EDU، وليس إعفاءً عاديًا.' : referenceEmptyReason(field.resource)} onChange={value => { setValues(old => ({ ...old, [field.key]: value })); setApproved(false); }} />{fieldOptions(field).length === 0 && <p className="mt-2 text-xs text-muted-foreground">{field.key === 'citizen_tax_rate_id' ? 'المرجع المطلوب غير متاح ضمن ضرائب وافق المتزامنة.' : referenceEmptyReason(field.resource)}</p>}</div>)}
-        {kind === 'revenue' && <label className="grid gap-1 text-sm lg:col-span-2"><span>سبب الإعفاء أو النسبة الصفرية للقاعدة العامة (عند الحاجة)</span><Input disabled={disabled} maxLength={1000} value={values['general_exemption_reason'] ?? ''} onChange={event => { setValues(old => ({ ...old, general_exemption_reason: event.target.value })); setApproved(false); }} placeholder="رمز رسمي مثل VATEX-SA-34-2، أو وصف «خارج النطاق»" /><span className="text-xs text-muted-foreground">اتركه فارغًا لضريبة المبيعات المعتادة. لا تستخدمه لاختيار معالجة غير صحيحة.</span></label>}
+        {mappingFields(kind, source).map(field => <div key={field.key}><WafeqSearchPick label={field.label} value={values[field.key] ?? ''} options={fieldOptions(field)} disabled={disabled} emptyText={field.key === 'citizen_tax_rate_id' ? 'اختر «توريدات محلية خاضعة لضريبة بنسبة صفر». سيُحفظ معها رمز التعليم الأهلي للمواطن VATEX-SA-EDU، وليس إعفاءً عاديًا.' : referenceEmptyReason(field.resource)} onChange={value => { setValues(old => ({ ...old, [field.key]: value })); setApproved(false); }} />{fieldOptions(field).length === 0 && <p className="mt-2 text-xs text-muted-foreground">{field.key === 'citizen_tax_rate_id' ? 'المرجع المطلوب غير متاح ضمن ضرائب وافق المتزامنة.' : referenceEmptyReason(field.resource)}</p>}</div>)}
+        {((kind === 'revenue' && source !== 'revenue.extra') || (kind === 'tax' && source.startsWith('tax.extra.'))) && <label className="grid gap-1 text-sm lg:col-span-2"><span>سبب الإعفاء أو النسبة الصفرية للقاعدة العامة (عند الحاجة)</span><Input disabled={disabled} maxLength={1000} value={values['general_exemption_reason'] ?? ''} onChange={event => { setValues(old => ({ ...old, general_exemption_reason: event.target.value })); setApproved(false); }} placeholder="رمز رسمي مثل VATEX-SA-34-2، أو وصف «خارج النطاق»" /><span className="text-xs text-muted-foreground">اتركه فارغًا لضريبة المبيعات المعتادة. لا تستخدمه لاختيار معالجة غير صحيحة.</span></label>}
+        {kind === 'revenue' && source === 'revenue.extra' && <p className="rounded-lg bg-muted p-3 text-sm lg:col-span-2">هذا التعيين لحساب الإيراد فقط. تُحدد الضريبة لكل نوع رسم من تعيينه الخاص أو من قسم الضرائب، ويُمنع الترحيل عند غياب ضريبة النوع المعتمدة.</p>}
         {kind === 'revenue' && source === 'revenue.tuition' && <p className="rounded-lg bg-muted p-3 text-xs lg:col-span-2">تُستخدم قاعدة المواطن فقط بعد توثيق هوية الطالب السعودي وعدم كون الجهة الراعية هي المسؤولة عن السداد. النقل والخدمات الأخرى لا ترث هذه المعالجة.</p>}
         <label className="flex items-center gap-2 text-sm lg:col-span-2"><input type="checkbox" disabled={disabled} checked={approved} onChange={event => setApproved(event.target.checked)} />راجعت الاختيارات وأعتمد هذا التعيين صراحة بصفتي مدير النظام</label>
         <p className="text-xs text-muted-foreground lg:col-span-2">لا يُعتمد أي حساب أو ضريبة تلقائيًا. اختيار السنة يضيّق مصادر البحث؛ التعيين يبقى ضمن المدرسة حتى تعديله أو تعطيله أو إلغائه.</p>
