@@ -33639,6 +33639,54 @@ export type Database = {
           },
         ]
       }
+      wf_prior_reviews: {
+        Row: {
+          amount: number | null
+          connection_id: string
+          decided_at: string
+          decided_by: string
+          decision: string
+          external_id: string
+          id: string
+          org_id: string
+          reason: string
+          resource: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          connection_id: string
+          decided_at?: string
+          decided_by: string
+          decision: string
+          external_id: string
+          id?: string
+          org_id: string
+          reason: string
+          resource: string
+        }
+        Update: {
+          amount?: number | null
+          connection_id?: string
+          decided_at?: string
+          decided_by?: string
+          decision?: string
+          external_id?: string
+          id?: string
+          org_id?: string
+          reason?: string
+          resource?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_prior_reviews_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_reference: {
         Row: {
           connection_id: string
@@ -46811,6 +46859,18 @@ export type Database = {
         Args: { _connection: string; _id: string; _org: string; _type: string }
         Returns: Json
       }
+      wf_prior_decide: {
+        Args: {
+          _connection: string
+          _decision: string
+          _external: string
+          _org: string
+          _reason: string
+          _resource: string
+        }
+        Returns: undefined
+      }
+      wf_prior_list: { Args: { _org: string }; Returns: Json }
       wf_readiness: {
         Args: { _connection: string; _org: string }
         Returns: Json
