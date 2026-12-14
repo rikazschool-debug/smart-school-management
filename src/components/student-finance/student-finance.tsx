@@ -180,13 +180,22 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   // payer is always the signed-in employee recording the payment (enforced by the server); shown read-only
   const me = useQuery({ queryKey: ["my-profile-name"], queryFn: async () => { const { data: u } = await db.auth.getUser(); if (!u.user) return ""; const { data } = await db.from("profiles").select("full_name").eq("id", u.user.id).maybeSingle(); return String(data?.["full_name"] ?? ""); } });
   useEffect(() => { if (me.data) setV((x) => ({ ...x, payer: me.data! })); }, [me.data]);
+  // Authorized collection outlets/methods for this employee (server-filtered; the insert trigger re-checks).
+  const ch = useQuery({ queryKey: [...SF_KEY, "my-channels", String(f.student["school_id"] ?? "")], queryFn: async () => { const { data, error } = await db.rpc("sf_my_channels" as never, { _school: f.student["school_id"] } as never); if (error) throw error; return data as unknown as { enforced: boolean; outlets: { id: string; name: string; methods: { id: string; name: string; base_method: string }[] }[] }; } });
+  const outlets = (ch.data?.outlets ?? []).filter((o) => o.methods.length > 0);
+  const useChannels = outlets.length > 0 || !!ch.data?.enforced;
+  const [outletId, setOutletId] = useState(""); const [methodId, setMethodId] = useState("");
+  const outlet = outlets.find((o) => o.id === outletId) ?? (outlets.length === 1 ? outlets[0] : undefined);
+  const chMethod = outlet?.methods.find((x) => x.id === methodId) ?? (outlet?.methods.length === 1 ? outlet.methods[0] : undefined);
+  useEffect(() => { if (useChannels && chMethod && v.method !== chMethod.base_method) setV((x) => ({ ...x, method: chMethod.base_method })); }, [useChannels, chMethod, v.method]);
+  const channelOk = !useChannels || (!!outlet && !!chMethod);
   const rows = open.filter((o) => amounts[o.id]).map((o) => ({ obligation_id: o.id, amount: Number(amounts[o.id]) }));
-  const ok = rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
+  const ok = channelOk && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
   const total = rows.reduce((s, r) => s + r.amount, 0);
   const m = useMutation({
     mutationFn: async () => {
       // a bank transfer is recorded like any payment (balance + receipt at once) and also queued for the accountant's review; other methods need no review
-      const { data, error } = await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, allocations: rows } }); if (error) throw error;
+      const { data, error } = await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }); if (error) throw error;
       // the transfer image is optional and attached after the payment exists; a failed upload never undoes the payment
       if (v.method === "bank" && transfer.length) { const failed = await attachTransfer(String(data), transfer); if (failed) toast.error(failed); }
       // the receipt number is issued automatically with the payment; read it back to show it at once
@@ -228,7 +237,11 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
           <section className="space-y-3 border-t pt-5">
             <h4 className="text-sm font-bold">{tx("sf.650")}</h4>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} value={v.method} onChange={(e) => setV({ ...v, method: e.target.value })}>{METHODS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select></div>
+              {useChannels ? <>
+                <div className="space-y-1"><Label htmlFor="co">منفذ القبض</Label><select id="co" className={selectCls("h-11 w-full")} value={outlet?.id ?? ""} onChange={(e) => { setOutletId(e.target.value); setMethodId(""); }}>{outlets.length !== 1 && <option value="">اختر المنفذ</option>}{outlets.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select>
+                  {!outlets.length && <p className="text-xs text-destructive">لا توجد منافذ قبض مصرح لك بها في هذا الفرع.</p>}</div>
+                <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} disabled={!outlet} value={chMethod?.id ?? ""} onChange={(e) => setMethodId(e.target.value)}>{(outlet?.methods.length ?? 0) !== 1 && <option value="">اختر الوسيلة</option>}{(outlet?.methods ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
+              </> : <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} value={v.method} onChange={(e) => setV({ ...v, method: e.target.value })}>{METHODS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select></div>}
               <div className="space-y-1"><Label htmlFor="cd">{tx("sf.258")}</Label><Input id="cd" className="h-11" dir="ltr" type="date" value={v.paid_at} onChange={(e) => setV({ ...v, paid_at: e.target.value })} /></div>
               <div className="space-y-1"><Label htmlFor="cr">{tx("sf.m_refno")} {v.method === "cash" && <span className="text-muted-foreground">{tx("sf.651")}</span>}</Label><Input id="cr" className="h-11" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /></div>
               <div className="space-y-1"><Label htmlFor="cp">{tx("sf.265")}</Label><Input id="cp" value={v.payer} readOnly disabled className="h-11 bg-muted" /></div>

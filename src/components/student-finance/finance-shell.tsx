@@ -9,12 +9,12 @@ export const SF_GROUPS = [
   { label: "sf.216", items: [["collect", "sf.217"], ["receipts", "sf.099"], ["statements", "sf.218"]] },
   { label: "sf.219", items: [["arrears", "sf.220"], ["previous", "sf.012"], ["adjustments", "sf.221"]] },
   { label: "sf.222", items: [["discounts", "sf.223"], ["transport", "sf.224"], ["buses", "sf.225"]] },
-  { label: "sf.226", items: [["pending", "sf.227"], ["bulk", "sf.228"], ["pay", "sf.229"]] },
+  { label: "sf.226", items: [["pending", "sf.227"], ["bulk", "sf.228"], ["pay", "sf.229"], ["channels", "تهيئة وصلاحيات وسائل ومنافذ القبض"]] },
   { label: "التكامل المحاسبي", items: [["wafeq", "التكامل المحاسبي — وافق"]] },
 ] as const;
 export type SfView = (typeof SF_GROUPS)[number]["items"][number][0];
 /** Owner-only setup pages (carry-forward, payment links, fee creation); hidden from granted staff. */
-export const SF_OWNER_VIEWS: SfView[] = ["previous", "pay", "pending", "bulk"];
+export const SF_OWNER_VIEWS: SfView[] = ["previous", "pay", "pending", "bulk", "channels"];
 const ITEMS = SF_GROUPS.flatMap((g) => g.items as readonly (readonly [SfView, string])[]);
 export const SF_VIEWS: SfView[] = ITEMS.map((i) => i[0]);
 export const SF_VIEW_LABEL = lazyMap(() => Object.fromEntries(ITEMS.map(([k, key]) => [k, tx(key)]))) as Record<SfView, string>;

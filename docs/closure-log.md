@@ -2093,3 +2093,8 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Added sf_extra_types/sf_extra_fees (RPC-only), sf_extra_setup/type_save/fee_save/preview/apply; dues reuse sf_obligations kind `extra:<fee id>`.
 - Rolled-back SQL acceptance on «الضاحية للبنات» as org owner: draft refused, preview 25, apply 25 then 0 duplicates, amount locked after dues, optional needs selection, partial cash 50/150 → 100 remaining, disabled type refuses new fees, history kept. Nothing persisted.
 - Typecheck OK; student-finance unit tests 51/51. Not yet browser-verified; Wafeq mapping per extra type pending.
+
+## Dec 14 2026 — Phase 2 slice 2: collection methods, outlets and staff authorization
+- New: sf_pay_methods, sf_outlets, sf_outlet_methods, sf_outlet_users, sf_channel_settings, sf_channel_log; sf_collections gains method_id, outlet_id, collector_id, collect_school_id. RPCs sf_channels_setup, sf_method_save, sf_outlet_save, sf_channel_delete, sf_channels_set_enforced, sf_my_channels; trigger _sf_collection_channel.
+- Rolled-back acceptance (owner on «الضاحية للبنات»): own outlets only listed (صندوق 1، جهاز مدى 1); cash via صندوق 1 stored outlet/collector/branch; mada via POS ok; other employee's outlet refused; unsupported method refused; missing outlet refused when enforced; disabled outlet refused; used outlet delete refused; unused deleted; balance 300→150 remaining; 15 audit rows; setup lists 7 schools, 15 staff, 13 synced payment accounts. Nothing persisted.
+- Typecheck OK, finance unit tests pass. Not browser-verified.

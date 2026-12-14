@@ -25449,6 +25449,75 @@ export type Database = {
           },
         ]
       }
+      sf_channel_log: {
+        Row: {
+          action: string
+          actor: string | null
+          created_at: string
+          data: Json | null
+          id: string
+          org_id: string
+          subject_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          created_at?: string
+          data?: Json | null
+          id?: string
+          org_id: string
+          subject_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          created_at?: string
+          data?: Json | null
+          id?: string
+          org_id?: string
+          subject_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_channel_log_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_channel_settings: {
+        Row: {
+          enforced: boolean
+          org_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          enforced?: boolean
+          org_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          enforced?: boolean
+          org_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_channel_settings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_collection_return_lines: {
         Row: {
           amount: number
@@ -25575,12 +25644,16 @@ export type Database = {
         Row: {
           accounting_confirmed: boolean
           amount: number
+          collect_school_id: string | null
+          collector_id: string | null
           created_at: string
           created_by: string
           id: string
           method: string
+          method_id: string | null
           notes: string | null
           org_id: string
+          outlet_id: string | null
           paid_at: string
           payer: string | null
           payload: NonNullable<Json>
@@ -25597,12 +25670,16 @@ export type Database = {
         Insert: {
           accounting_confirmed?: boolean
           amount: number
+          collect_school_id?: string | null
+          collector_id?: string | null
           created_at?: string
           created_by?: string
           id?: string
           method: string
+          method_id?: string | null
           notes?: string | null
           org_id: string
+          outlet_id?: string | null
           paid_at: string
           payer?: string | null
           payload: NonNullable<Json>
@@ -25618,12 +25695,16 @@ export type Database = {
         Update: {
           accounting_confirmed?: boolean
           amount?: number
+          collect_school_id?: string | null
+          collector_id?: string | null
           created_at?: string
           created_by?: string
           id?: string
           method?: string
+          method_id?: string | null
           notes?: string | null
           org_id?: string
+          outlet_id?: string | null
           paid_at?: string
           payer?: string | null
           payload?: NonNullable<Json>
@@ -25638,10 +25719,31 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "sf_collections_collect_school_id_fkey"
+            columns: ["collect_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_collections_method_id_fkey"
+            columns: ["method_id"]
+            isOneToOne: false
+            referencedRelation: "sf_pay_methods"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "sf_collections_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_collections_outlet_id_fkey"
+            columns: ["outlet_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outlets"
             referencedColumns: ["id"]
           },
           {
@@ -26242,6 +26344,179 @@ export type Database = {
             columns: ["event_id"]
             isOneToOne: true
             referencedRelation: "sf_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_outlet_methods: {
+        Row: {
+          method_id: string
+          outlet_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          method_id: string
+          outlet_id: string
+        }
+        Update: {
+          method_id?: string
+          outlet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_outlet_methods_method_id_fkey"
+            columns: ["method_id"]
+            isOneToOne: false
+            referencedRelation: "sf_pay_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_outlet_methods_outlet_id_fkey"
+            columns: ["outlet_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outlets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_outlet_users: {
+        Row: {
+          outlet_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          outlet_id: string
+          user_id: string
+        }
+        Update: {
+          outlet_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_outlet_users_outlet_id_fkey"
+            columns: ["outlet_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outlets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_outlets: {
+        Row: {
+          active: boolean
+          bank_account_ref: string | null
+          bank_name: string | null
+          code: string
+          created_at: string
+          id: string
+          kind: string
+          mid: string | null
+          name: string
+          org_id: string
+          responsible_user: string | null
+          school_id: string
+          starts: string | null
+          tid: string | null
+          updated_at: string
+          wafeq_account_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          bank_account_ref?: string | null
+          bank_name?: string | null
+          code: string
+          created_at?: string
+          id?: string
+          kind: string
+          mid?: string | null
+          name: string
+          org_id: string
+          responsible_user?: string | null
+          school_id: string
+          starts?: string | null
+          tid?: string | null
+          updated_at?: string
+          wafeq_account_id?: string | null
+        }
+        Update: {
+          active?: boolean
+          bank_account_ref?: string | null
+          bank_name?: string | null
+          code?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          mid?: string | null
+          name?: string
+          org_id?: string
+          responsible_user?: string | null
+          school_id?: string
+          starts?: string | null
+          tid?: string | null
+          updated_at?: string
+          wafeq_account_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_outlets_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_outlets_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_pay_methods: {
+        Row: {
+          active: boolean
+          base_method: string
+          code: string
+          created_at: string
+          id: string
+          name: string
+          org_id: string
+          school_ids: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          base_method: string
+          code: string
+          created_at?: string
+          id?: string
+          name: string
+          org_id: string
+          school_ids?: string[]
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          base_method?: string
+          code?: string
+          created_at?: string
+          id?: string
+          name?: string
+          org_id?: string
+          school_ids?: string[]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_pay_methods_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -37798,6 +38073,7 @@ export type Database = {
           year_id: string
         }[]
       }
+      _sf_channel_owner: { Args: { _org: string }; Returns: undefined }
       _sf_create_tuition: {
         Args: { _student: string; _year: string }
         Returns: undefined
@@ -44596,6 +44872,15 @@ export type Database = {
         Returns: Json
       }
       sf_carry_runs_list: { Args: { _org: string }; Returns: Json }
+      sf_channel_delete: {
+        Args: { _id: string; _kind: string; _org: string }
+        Returns: undefined
+      }
+      sf_channels_set_enforced: {
+        Args: { _on: boolean; _org: string }
+        Returns: undefined
+      }
+      sf_channels_setup: { Args: { _org: string }; Returns: Json }
       sf_children: { Args: Record<PropertyKey, never>; Returns: Json }
       sf_collect: {
         Args: { _p: Json; _request_key: string; _student: string }
@@ -44683,11 +44968,14 @@ export type Database = {
         Args: { _mappings: Json; _school: string }
         Returns: undefined
       }
+      sf_method_save: { Args: { _org: string; _p: Json }; Returns: string }
+      sf_my_channels: { Args: { _school: string }; Returns: Json }
       sf_obligation_lines: {
         Args: { _school: string; _year: string }
         Returns: Json
       }
       sf_org_years: { Args: { _org: string }; Returns: Json }
+      sf_outlet_save: { Args: { _org: string; _p: Json }; Returns: string }
       sf_override: {
         Args: {
           _action: string
