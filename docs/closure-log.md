@@ -2049,3 +2049,7 @@ Procurement/supplier/expense/custody/advance/settlement lifecycles 24/24, suppli
 
 ## 2026-12-14 — Wafeq OAuth organization discovery on the existing connection
 Actual owner OAuth completed and encrypted access/refresh tokens exist. Authorized read-only probes against the current credential returned an empty accessible-organization list from GET /v1/organizations/ and HTTP403 from GET /v1/organization/; this is not a parser or redirect failure. Empty discovery now records and displays a fixed actionable owner/admin/API-plan error, and the callback no longer claims organizations were discovered. Existing token and connection preserved; financial_posting_enabled=false and sync_enabled=false. Targeted callback/connector/read-approval/discovery regression 117/117. Signed-in browser recheck is unavailable for the user-managed backend; final organization selection remains blocked until Wafeq returns an eligible organization.
+# 2026-12-14 — Release verification includes its isolated restore helper
+
+The Linux verification image now copies `scripts/restore-test-backup.ts`, which is invoked by the existing empty-inventory and alternate-key restore tests. The helper restores synthetic public data into PGlite only; its imported cleanup policy was already included. This corrects the missing test input without skipping assertions or changing production runtime files, migrations, credentials, authorization or external posting gates. Full release checks remain required before deployment.
+

@@ -1123,3 +1123,7 @@ Atomic _wf_stage_journey and fenced event completion remain service-only; both s
 
 ## 2026-12-14 — Wafeq OAuth organization discovery
 No role, grant, schema or financial authority changed. The existing owner-approved expiring organizations/OAuth read scope remains the only authority for actual discovery. An empty provider result cannot be approved or selected and leaves the connection pending; tokens stay encrypted and financial posting/sync remain disabled.
+# 2026-12-14 — Verification image input
+
+Including the existing isolated public-data restore helper in the verification image grants no application, database, Wafeq, banking or MCP capability. The two restore tests retain their existing rejection and typed-row/FK checks; production credentials and networking are not provided to verification containers.
+
