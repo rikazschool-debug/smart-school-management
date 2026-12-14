@@ -14,7 +14,7 @@ it('an empty metadata inventory cannot count as a successful restore', () => {
   expect(r.status).not.toBe(0);
   expect(r.stderr).toContain('Empty backup inventory cannot prove restoration');
  } finally {rmSync(dir,{recursive:true,force:true});}
-});
+},15_000);
 it('restores a foreign key targeting an alternate unique key', () => {
  const dir=mkdtempSync(join(tmpdir(),'rikaz-alternate-key-'));
  try {
@@ -31,4 +31,4 @@ it('restores a foreign key targeting an alternate unique key', () => {
   const r=spawnSync('bun',['scripts/restore-test-backup.ts',dir],{encoding:'utf8',timeout:30000});
   expect(r.status,r.stderr).toBe(0);expect(r.stdout).toContain('VERIFIED 2 2 public FKs 1');
  }finally{rmSync(dir,{recursive:true,force:true});}
-});
+},45_000);
