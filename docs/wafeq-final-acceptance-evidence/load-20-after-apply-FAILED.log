@@ -1,0 +1,14 @@
+FLOW_FAILED Error: procurement_journey_failed:canceling statement due to statement timeout
+FLOW_FAILED Error: procurement_journey_failed:canceling statement due to statement timeout
+FLOW_FAILED Error: procurement_journey_failed:canceling statement due to statement timeout
+23 |     await must(a.client.rpc('wf_preview_source',{_org:fixture.org,_connection:fixture.connection,_type:'pc_expenses',_id:source}));
+24 |     const staged=await stageWafeqSourceJourney(a.id,fixture.org,fixture.connection,'pc_expenses',source);if(staged.blockers.length)throw new Error(JSON.stringify(staged.blockers));graphs.push(staged.id);
+25 |     const note=await stageWafeqSourceJourney(a.id,fixture.org,fixture.connection,'pc_refunds',refund);if(note.blockers.length)throw new Error(JSON.stringify(note.blockers));
+26 |    }catch(err){failures++;if(failures<4)console.error('FLOW_FAILED',String(err));}times.push(performance.now()-t);}
+27 |   }));
+28 |   if(failures)throw new Error('failed_actual_sources:'+failures);
+                             ^
+error: failed_actual_sources:6
+      at /dev-server/scripts/wafeq-four-load.ts:28:25
+
+Bun v1.4.5 (Linux x64)
