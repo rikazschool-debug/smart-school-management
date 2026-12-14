@@ -2088,3 +2088,8 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Migrations: wf_reference.removed_at, wf_sync_runs, _wf_reference_snapshot/_mark_removed, _wf_sync_run_start/_finish, _wf_sync_monitor, _wf_sync_set_enabled (service-only), 10-minute schedule, read approval up to 30 days, owner notifications (3 failures, approval within 24h of expiry).
 - Live API (read-only): 78 accounts incl. 417/418 REVENUE posting. Stored copy 76 — last sync 09:28, current approval covers discovery only.
 - Tests: vitest 1,879 passed / 8 skipped (provider acceptance needs real credentials); monitor refuses non-owner and anonymous callers.
+
+## Dec 14 2026 — Phase 2 slice 1: additional fees
+- Added sf_extra_types/sf_extra_fees (RPC-only), sf_extra_setup/type_save/fee_save/preview/apply; dues reuse sf_obligations kind `extra:<fee id>`.
+- Rolled-back SQL acceptance on «الضاحية للبنات» as org owner: draft refused, preview 25, apply 25 then 0 duplicates, amount locked after dues, optional needs selection, partial cash 50/150 → 100 remaining, disabled type refuses new fees, history kept. Nothing persisted.
+- Typecheck OK; student-finance unit tests 51/51. Not yet browser-verified; Wafeq mapping per extra type pending.

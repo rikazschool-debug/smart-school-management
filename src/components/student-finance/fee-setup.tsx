@@ -17,12 +17,13 @@ import { SF_KEY, num } from "@/lib/student-finance/labels";
 import { discountVisible, setupReadOnly } from "@/lib/student-finance/setup-lock";
 import { DISCOUNT_STATUS, KIND_LABEL, PRICE_STATUS, TRANSPORT_TYPES, money, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
+import { ExtraFees } from "./extra-fees";
 
 type Setup = { prices: Row[]; discounts: Row[]; years: Row[]; grades: Row[]; schools: Row[] };
 
 /** Central price and discount setup (owner only; the server rejects anyone else). */
 export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear = "", section = "tuition", manageHref }: { schoolId: string; schoolName?: string; readOnly?: boolean; initialYear?: string; section?: string; manageHref?: (year: string, section: string) => ReactNode }) { const tx = useT();
-  const [tab, setTab] = useState(["tuition", "transport", "discounts"].includes(section) ? section : "tuition");
+  const [tab, setTab] = useState(["tuition", "transport", "discounts", "extra"].includes(section) ? section : "tuition");
   const q = useQuery({ queryKey: [...SF_KEY, "setup", schoolId], queryFn: async () => { const { data, error } = await db.rpc("sf_setup", { _school: schoolId }); if (error) throw error; return data as Setup; } });
   const years = q.data?.years ?? [];
   const current = years.find((y) => y["is_current"]) ?? years[0];
@@ -50,10 +51,11 @@ export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear =
       </div>
       {!years.length ? <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{tx("sf.150")}</p> : (
         <Tabs key={`${year}-${ro}`} value={tab} onValueChange={setTab} dir="rtl">
-          <TabsList><TabsTrigger value="tuition">{tx("sf.151")}</TabsTrigger><TabsTrigger value="transport">{tx("sf.152")}</TabsTrigger><TabsTrigger value="discounts">{tx("sf.153")}</TabsTrigger></TabsList>
+          <TabsList><TabsTrigger value="tuition">{tx("sf.151")}</TabsTrigger><TabsTrigger value="transport">{tx("sf.152")}</TabsTrigger><TabsTrigger value="discounts">{tx("sf.153")}</TabsTrigger><TabsTrigger value="extra">تهيئة الرسوم الإضافية</TabsTrigger></TabsList>
           <TabsContent value="tuition"><TuitionPrices schoolId={schoolId} year={year} d={d} ro={ro} offered={structure.data?.grades.map((g) => g.id)} /></TabsContent>
           <TabsContent value="transport"><TransportPrices schoolId={schoolId} year={year} d={d} ro={ro} /></TabsContent>
           <TabsContent value="discounts"><Discounts schoolId={schoolId} d={d} yearName={yearName} ro={ro} /></TabsContent>
+          <TabsContent value="extra"><ExtraFees schoolId={schoolId} year={year} ro={ro} /></TabsContent>
         </Tabs>)}
     </div>
   );

@@ -1,5 +1,6 @@
 ## Dec 14 — Wafeq phase 2 (approved; test env only, general posting off)
-- [ ] Extra fees tab «تهيئة الرسوم الإضافية»: dynamic fee types, targeting, preview+apply without duplicates, price snapshot, tax/Wafeq mapping, statements.
+- [x] Extra fees tab «تهيئة الرسوم الإضافية»: dynamic types, school/stage/grade/section/students targeting, mandatory/optional, once/per term, preview+apply without duplicates, frozen snapshot, closed-year lock; SQL acceptance 10/10 (rolled back).
+- [ ] Extra fees: Wafeq revenue/tax mapping per type, extra-fee discounts, browser check of the tab and statements showing fee names.
 - [ ] Central «تهيئة وصلاحيات وسائل ومنافذ القبض»: dynamic methods, outlets (cash box/POS/bank/e-pay, TID/MID, bank, Wafeq account), staff authorization.
 - [ ] Collection screen uses authorized methods/outlets only (server-enforced); store employee, student school, collecting branch, outlet.
 - [ ] Customer model setting (guardian default), customer creation/linking, Wafeq customer import + «مطابقة وربط العملاء» screen.

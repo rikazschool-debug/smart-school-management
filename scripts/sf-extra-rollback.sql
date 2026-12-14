@@ -1,0 +1,5 @@
+-- Additional-fees acceptance (runs inside a transaction that is rolled back; nothing persists).
+-- Owner of org a9a4b7e2… on «مدارس الضاحية الأهلية للبنات». Expected (Dec 14 2026): draft apply refused; preview 25 new;
+-- apply 25 then 0 (no duplicates); amount change refused after dues; optional-without-selection refused; optional one student = 1;
+-- partial cash 50 of 150 → remaining 100; disabled type refuses new fees; fee history kept.
+-- See the Dec 14 phase-2 closure-log entry for the full block used.

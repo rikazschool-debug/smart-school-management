@@ -25968,6 +25968,149 @@ export type Database = {
           },
         ]
       }
+      sf_extra_fees: {
+        Row: {
+          amount: number
+          available_from: string | null
+          available_to: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          mandatory: boolean
+          name: string
+          notes: string | null
+          recurrence: string
+          school_id: string
+          status: string
+          target_ids: string[]
+          target_scope: string
+          term: number | null
+          type_id: string
+          updated_at: string
+          year_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          available_from?: string | null
+          available_to?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          mandatory?: boolean
+          name: string
+          notes?: string | null
+          recurrence?: string
+          school_id: string
+          status?: string
+          target_ids?: string[]
+          target_scope?: string
+          term?: number | null
+          type_id: string
+          updated_at?: string
+          year_id: string
+        }
+        Update: {
+          amount?: number
+          available_from?: string | null
+          available_to?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          mandatory?: boolean
+          name?: string
+          notes?: string | null
+          recurrence?: string
+          school_id?: string
+          status?: string
+          target_ids?: string[]
+          target_scope?: string
+          term?: number | null
+          type_id?: string
+          updated_at?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_extra_fees_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_extra_fees_type_id_fkey"
+            columns: ["type_id"]
+            isOneToOne: false
+            referencedRelation: "sf_extra_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_extra_fees_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_extra_types: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          org_id: string
+          price_includes_tax: boolean
+          tax_treatment: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          org_id: string
+          price_includes_tax?: boolean
+          tax_treatment?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          org_id?: string
+          price_includes_tax?: boolean
+          tax_treatment?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_extra_types_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_obligations: {
         Row: {
           accounting_confirmed: boolean
@@ -37724,6 +37867,17 @@ export type Database = {
         }
         Returns: string
       }
+      _sf_extra_fee_id: { Args: { _kind: string }; Returns: string }
+      _sf_extra_targets: {
+        Args: { _fee: string; _students: string[] }
+        Returns: {
+          existing: number
+          grade: string
+          name: string
+          section: string
+          student_id: string
+        }[]
+      }
       _sf_family: {
         Args: { _student: string }
         Returns: {
@@ -37815,6 +37969,7 @@ export type Database = {
         Returns: number[]
       }
       _sf_today: { Args: Record<PropertyKey, never>; Returns: string }
+      _sf_year_closed: { Args: { _year: string }; Returns: boolean }
       _sf_year_start: { Args: { _name: string; _org: string }; Returns: string }
       _signup_ip_hash: { Args: { _ip: string }; Returns: string }
       _staff_overrides: {
@@ -44498,6 +44653,26 @@ export type Database = {
         Returns: number
       }
       sf_due_tick: { Args: Record<PropertyKey, never>; Returns: Json }
+      sf_extra_apply: {
+        Args: { _fee: string; _students?: string[] }
+        Returns: Json
+      }
+      sf_extra_fee_save: {
+        Args: { _p: Json; _school: string }
+        Returns: string
+      }
+      sf_extra_preview: {
+        Args: { _fee: string; _students?: string[] }
+        Returns: Json
+      }
+      sf_extra_setup: {
+        Args: { _school: string; _year: string }
+        Returns: Json
+      }
+      sf_extra_type_save: {
+        Args: { _p: Json; _school: string }
+        Returns: string
+      }
       sf_family: { Args: { _year?: string }; Returns: Json }
       sf_family_previous: {
         Args: { _student?: string; _year?: string }
