@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-14 (Wafeq phase 2 mapping/POS VAT, test only): general extra-fee, opening-receivable and POS purchase-tax choices reuse the existing owner-only mapping writer and audited references. The new settlement payload helper is service-only; no role default, direct grant, financial-posting authority or production access changed. Account/tax compatibility is enforced in the database, and unsupported input VAT fails closed. Rollback evidence 18/18 plus mapping UI units 3/3; no external send.
+
 2026-12-14 (Wafeq final isolated tests): no grants/RLS/auth settings changed on the connected database. Disposable SQL tests verify owner-only approval/revocation/identity verification, null-safe revision/resource fences and service-only internal RPCs; their permission helpers are fixtures, not fresh hosted RLS acceptance. Existing connection and financial authority unchanged.
 
 2026-12-14 (Wafeq mapping setup, test only): authorized viewers may read school/year-scoped source catalogs, but only the organization owner can save, approve, disable, re-enable or cancel mappings and edit/cancel school links. New privileged helpers are service-only behind authenticated server functions; the server rechecks source identity, school scope, account classification, payment enablement, tax type, overlaps and live ownership. Cancellation preserves audit/history and removes future snapshot eligibility; no role default, financial grant, posting authority or production access changed.

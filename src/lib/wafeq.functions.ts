@@ -158,7 +158,7 @@ export const syncWafeqEvents = createServerFn({ method: 'POST' })
 
 export const getWafeqSetupSources = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth]).inputValidator(connection.extend({
-    kind: z.enum(['revenue', 'service', 'tax', 'discount', 'payment', 'expense', 'customer', 'credit', 'obligation']),
+    kind: z.enum(['revenue', 'service', 'tax', 'discount', 'payment', 'expense', 'customer', 'credit', 'obligation', 'receivable']),
     schoolId: z.string().uuid(), yearId: z.string().uuid().nullable(),
   }))
   .handler(async ({ data, context }) => {

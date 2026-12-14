@@ -5,8 +5,8 @@ export type WafeqStatus = keyof typeof STATUS_LABELS;
 export const RESOURCE_LABELS = { organization: "المنشأة الحالية", organizations: "المنشآت", branches: "الفروع", accounts: "الحسابات", bankAccounts: "الحسابات البنكية", paymentAccounts: "حسابات السداد", costCenters: "مراكز التكلفة", taxRates: "الضرائب", customers: "العملاء", suppliers: "الموردون", items: "الخدمات والبنود", financial_settings: "الإعدادات المالية", invoices: "الفواتير", payments: "المدفوعات", creditNotes: "الإشعارات الدائنة", debitNotes: "الإشعارات المدينة", bills: "فواتير الموردين", expenses: "المصروفات", purchaseOrders: "أوامر الشراء", journals: "القيود" } as const;
 export type WafeqResource = keyof typeof RESOURCE_LABELS;
 export const REFERENCE_KEYS: Record<WafeqResource, string> = { organization: "organizations", organizations: "organizations", branches: "branches", accounts: "accounts", bankAccounts: "bank_accounts", paymentAccounts: "payment_accounts", costCenters: "cost_centers", taxRates: "tax_rates", customers: "customers", suppliers: "suppliers", items: "items", financial_settings: "financial_settings", invoices: "invoices", payments: "payments", creditNotes: "credit_notes", debitNotes: "debit_notes", bills: "bills", expenses: "expenses", purchaseOrders: "purchase_orders", journals: "manual_journals" };
-export type MappingKind = "revenue" | "payment" | "expense" | "tax" | "customer" | "service" | "credit" | "obligation" | "discount";
-export type MappingField = { key: string; label: string; resource: WafeqResource; required?: boolean; classifications?: readonly string[]; taxTypes?: readonly string[] };
+export type MappingKind = "revenue" | "payment" | "expense" | "tax" | "customer" | "service" | "credit" | "obligation" | "discount" | "receivable";
+export type MappingField = { key: string; label: string; resource: WafeqResource; required?: boolean; classifications?: readonly string[]; accountTypes?: readonly string[]; taxTypes?: readonly string[] };
 export const MAPPING_FIELDS: Record<MappingKind, readonly MappingField[]> = {
  revenue: [{ key: "account_id", label: "حساب الإيراد", resource: "accounts", required: true, classifications: ["REVENUE"] }, { key: "item_id", label: "الخدمة", resource: "items" }, { key: "tax_rate_id", label: "الضريبة العامة للخدمة وغير السعوديين", resource: "taxRates", taxTypes: ["SALES", "OUT_OF_SCOPE"] }, { key: "citizen_tax_rate_id", label: "ضريبة الرسوم الدراسية للمواطن المستحق", resource: "taxRates", taxTypes: ["SALES"] }],
  payment: [{ key: "account_id", label: "حساب السداد", resource: "paymentAccounts", required: true }],
@@ -17,8 +17,9 @@ export const MAPPING_FIELDS: Record<MappingKind, readonly MappingField[]> = {
  credit: [{ key: "credit_note_id", label: "الإشعار الدائن الأصلي", resource: "creditNotes", required: true }],
  obligation: [{ key: "invoice_id", label: "الفاتورة الأصلية للمستحق", resource: "invoices", required: true }],
  discount: [{ key: "account_id", label: "حساب الخصم من الإيراد", resource: "accounts", required: true, classifications: ["REVENUE"] }, { key: "tax_rate_id", label: "ضريبة الخصم", resource: "taxRates", taxTypes: ["SALES", "OUT_OF_SCOPE"] }],
+ receivable: [{ key: "account_id", label: "حساب ذمم الأرصدة الافتتاحية", resource: "accounts", required: true, classifications: ["ASSET"], accountTypes: ["ACCOUNTS_RECEIVABLE"] }],
 };
-export const MAPPING_LABELS: Record<MappingKind, string> = { revenue: "الإيرادات والرسوم", payment: "طرق السداد", expense: "المصروفات", tax: "الضرائب", customer: "العملاء", service: "الخدمات", credit: "ربط الرصيد الدائن", obligation: "ربط المستحق بفاتورته", discount: "الخصومات" };
+export const MAPPING_LABELS: Record<MappingKind, string> = { revenue: "الإيرادات والرسوم", payment: "طرق السداد", expense: "المصروفات", tax: "الضرائب", customer: "العملاء", service: "الخدمات", credit: "ربط الرصيد الدائن", obligation: "ربط المستحق بفاتورته", discount: "الخصومات", receivable: "ذمم الأرصدة الافتتاحية" };
 export const POLICY_LABELS = {
   "D01": "المنشأة القانونية لكل مجموعة/مدرسة وعدد منشآت وافق",
   "D02": "هل العميل المحاسبي ولي الأمر أم الطالب؟",

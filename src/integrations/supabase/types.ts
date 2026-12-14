@@ -38939,6 +38939,10 @@ export type Database = {
         }
         Returns: Json
       }
+      _sf_pos_settlement_payload: {
+        Args: { _connection: string; _settlement: string }
+        Returns: Json
+      }
       _sf_post_payload: {
         Args: { _collection: string; _connection: string }
         Returns: Json

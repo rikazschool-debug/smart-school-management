@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-14 — Wafeq phase 2 mapping and POS VAT closure (test only)
+- Reused the existing owner-only mapping editor for general extra fees (415 fallback), opening receivables (112, server-enforced ACCOUNTS_RECEIVABLE asset) and POS commission purchase tax through expense.pos_commission. Corrected the engine's per-type extra-fee key to the already-approved dot notation.
+- Collection previews claim no input VAT without settlement evidence. The daily-settlement payload books fee+VAT to expense when unsupported; with an approved difference, recoverable flag, document reference and matching 15% purchase-tax mapping it produces a balanced journal debiting VAT account 218 by the actual input VAT. No external tax-return acceptance is claimed.
+- Evidence: scripts/sf-phase2-mapping-pos-rollback.sql 18/18 and UI units 3/3; every mapping/financial fixture rolled back, no operation staged or external document sent, financial_posting_enabled stayed false. No production/publication change.
+
 ## 2026-12-14 — Wafeq final isolated acceptance assessment (NOT FINALLY ACCEPTED)
 - Verified public restore 567/357743/1044; applied saved SQL only to disposable PostgreSQL after the Wafeq migration chain. New approval/tax/reference checks 55/55; actual current reference reads 111 with no failures; automatic server runs observed at roughly eleven-minute intervals.
 - Fixed sync statistics for non-full resources without historical removal; hardened isolated approval null fencing and tax-verification writes. Final regression once 1910 passed/8 skipped (Wafeq 468 in 27 files), build OK; original finance five and banking 45 SHA-256 sets identical.

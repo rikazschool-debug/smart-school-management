@@ -1,3 +1,10 @@
+## Dec 14 — Wafeq phase 2 mapping and POS tax closure (test only)
+- [x] Add general extra-fee revenue mapping field (account 415) using the existing mapping editor and server validation.
+- [x] Add opening-balance receivable mapping field (account 112) and verify carried obligations use it without revenue duplication.
+- [x] Verify POS commission VAT on account 218, including recoverable/non-recoverable treatment and no external financial send.
+- Evidence: scripts/sf-phase2-mapping-pos-rollback.sql 18/18 rolled back; mapping UI units 3/3. Actual external VAT-return acceptance was not attempted.
+- Constraints: existing «اختبار» connection and Dahia girls test school only; no repeated completed tests, general posting, publication or production changes.
+
 ## Dec 14 — Wafeq phase 2 final three engineering items (test only)
 - [x] Approved cash-box corrections: immutable originals, audit/permissions, accounting journal preview and evidence.
 - [x] Posting report: real operation rows, filters, Excel/PDF/print and data checks.

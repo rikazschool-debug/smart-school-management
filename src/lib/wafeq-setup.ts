@@ -8,21 +8,22 @@ export const PAYMENT_SOURCE_LABELS: Record<string, string> = {
   cash: 'نقدي', mada: 'شبكة مدى', bank: 'حوالة بنكية', bank_transfer: 'حوالة بنكية', transfer: 'حوالة',
   credit_card: 'بطاقة ائتمان', electronic: 'دفع إلكتروني', expense: 'سداد المصروفات', other: 'طريقة أخرى',
 };
-export const FEE_SOURCE_LABELS: Record<string, string> = { tuition: 'الرسوم الدراسية', transport: 'رسوم النقل', previous: 'الرصيد السابق', credit: 'الرصيد الدائن' };
+export const FEE_SOURCE_LABELS: Record<string, string> = { tuition: 'الرسوم الدراسية', transport: 'رسوم النقل', previous: 'الرصيد السابق', credit: 'الرصيد الدائن', extra: 'الرسوم الإضافية — التعيين العام', opening: 'ذمم الأرصدة الافتتاحية' };
 
-export function mappingCategory(kind: MappingKind): 'revenue' | 'payment' | 'expense' | 'tax' {
-  return ['customer', 'service', 'credit', 'obligation', 'discount'].includes(kind) ? 'revenue' : kind as 'revenue' | 'payment' | 'expense' | 'tax';
+export function mappingCategory(kind: MappingKind): 'revenue' | 'payment' | 'expense' | 'tax' | 'receivable' {
+  return ['customer', 'service', 'credit', 'obligation', 'discount'].includes(kind) ? 'revenue' : kind as 'revenue' | 'payment' | 'expense' | 'tax' | 'receivable';
 }
 export function mappingKindOf(row: WafeqRow): MappingKind {
-  if (row['category'] === 'payment' || row['category'] === 'expense' || row['category'] === 'tax') return row['category'];
+  if (row['category'] === 'payment' || row['category'] === 'expense' || row['category'] === 'tax' || row['category'] === 'receivable') return row['category'];
   const prefix = String(row['key'] ?? '').split('.')[0];
-  return ['customer', 'service', 'revenue', 'credit', 'obligation', 'discount'].includes(String(prefix)) ? prefix as MappingKind : 'revenue';
+  return ['customer', 'service', 'revenue', 'credit', 'obligation', 'discount', 'receivable'].includes(String(prefix)) ? prefix as MappingKind : 'revenue';
 }
 export function mappingSourceLabel(row: WafeqRow): string {
   const saved = String(row['source_label'] ?? '').trim(); if (saved) return saved;
   const key = String(row['key'] ?? ''); const [prefix, rest] = key.split('.', 2);
+  if (key === 'expense.pos_commission') return 'عمولة نقاط البيع وضريبة مشترياتها';
   if (prefix === 'payment' || row['category'] === 'payment') return PAYMENT_SOURCE_LABELS[rest ?? key] ?? 'طريقة سداد محفوظة';
-  if (prefix === 'revenue' || prefix === 'service' || prefix === 'tax') return FEE_SOURCE_LABELS[rest ?? ''] ?? 'نوع رسم محفوظ';
+  if (prefix === 'revenue' || prefix === 'service' || prefix === 'tax' || prefix === 'receivable') return FEE_SOURCE_LABELS[rest ?? ''] ?? 'نوع رسم محفوظ';
   if (key === 'default' || key === 'expense.default') return 'المصروفات العامة';
   return 'مصدر سابق محفوظ';
 }
@@ -37,6 +38,7 @@ export function compatibleMappingOptions(field: MappingField, options: WafeqRow[
     const payload = option['payload'] && typeof option['payload'] === 'object' ? option['payload'] as WafeqRow : option;
     if (field.classifications?.length && !field.classifications.includes(String(payload['classification'] ?? ''))) return false;
     if (field.classifications?.length && payload['is_posting'] === false) return false;
+    if (field.accountTypes?.length && !field.accountTypes.includes(String(payload['account_type'] ?? ''))) return false;
     if (payload['is_active'] === false || option['removed_at']) return false;
     if (field.taxTypes?.length && !field.taxTypes.includes(String(payload['tax_type'] ?? ''))) return false;
     if (field.key === 'citizen_tax_rate_id' && !isPrivateEducationRate(option)) return false;
