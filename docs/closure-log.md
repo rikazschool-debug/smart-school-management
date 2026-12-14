@@ -2065,3 +2065,5 @@ Actual owner OAuth completed and encrypted access/refresh tokens exist. Authoriz
 
 The Linux verification image now copies `scripts/restore-test-backup.ts`, which is invoked by the existing empty-inventory and alternate-key restore tests. The helper restores synthetic public data into PGlite only; its imported cleanup policy was already included. The tests allow bounded 15/45-second startup budgets around their existing 10/30-second child-process deadlines: cold WASM initialization exceeded Vitest's default five seconds on Linux. Assertions and production runtime files, migrations, credentials, authorization and external posting gates are unchanged. Full release checks remain required before deployment.
 
+The isolated desktop/mobile Wafeq journey also found that the Lovable-only logo URL returned 404 outside its asset host. The original 5,974-byte project SVG is now served from public/wafeq-logo.svg, without changing its bytes or importing an external credential. SVG content is checked for executable tags, event handlers and external references. This makes the same Wafeq vocabulary portable to VPS and Lovable.
+
