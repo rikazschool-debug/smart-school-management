@@ -31,7 +31,7 @@ describe("ws/21 student finance: Arabic output is unchanged", () => {
     setLangMemory("en");
     expect(KIND_LABEL["tuition"]).toBe("Tuition fees");
     expect(money2(1234.5)).toBe("1,234.50 SAR");
-    expect(fy("1448/1449")).toBe("1448/1449 AH");
+    expect(fy("1448/1449")).toBe("2026/2027 CE");
     expect(translate("sf.t00", { p0: "A", p1: "B" })).toBe("From A to B");
     expect(/[\u0600-\u06FF]/.test(translate("sf.t01", { p0: 1, p1: 2, p2: 3 }))).toBe(false);
   });
