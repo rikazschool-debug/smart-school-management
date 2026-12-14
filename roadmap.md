@@ -9,7 +9,7 @@
 - [x] POS commission tariffs with snapshot, expected vs actual. (fees per device, daily settlement 10,000→80+12→9,908 verified)
 - [x] Cash box cycle: open, close, over/short, custody hand-over, approval, rejection→recount correction, bank deposit (≤ counted, unique ref). Inter-box transfer = custody hand-over.
 - [x] Bank reconciliation extensions: POS settlement net and cash-box deposits matched to incoming lines of the linked bank account (exact amount, ±3 days, one-to-one, unmatch with reason; never creates a payment).
-- [ ] Real worker posting of synthetic operations; permission status screen; reports; acceptance tests; phase-2 report.
+- [ ] Real worker posting of synthetic operations; reports (permission status panel done: sf_perm_status); acceptance tests; phase-2 report.
 
 ## Dec 14 — Wafeq final technical acceptance (isolated; NOT FINALLY ACCEPTED)
 - [x] Verified resumed public-data restore: 567 tables, 357743 rows, 1044 public FKs; excluded Auth/Storage/Vault/application logic explicitly.

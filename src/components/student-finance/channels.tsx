@@ -34,6 +34,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
       <Button variant={d.enforced ? "default" : "outline"} onClick={() => m.mutate({ fn: "sf_channels_set_enforced", args: { _org: orgId, _on: !d.enforced } })}>{d.enforced ? "مفعّل — إيقاف" : "غير مفعّل — تفعيل"}</Button>
     </section>
     <OutletReadiness orgId={orgId} />
+    <PermStatus orgId={orgId} />
     <section className="space-y-2" aria-labelledby="ch-m">
       <div className="flex items-center justify-between"><h3 id="ch-m" className="font-bold">وسائل القبض</h3><Button size="sm" onClick={() => setMethod({ code: "", name: "", base_method: "cash", school_ids: [] })}><Plus className="size-4" /> وسيلة جديدة</Button></div>
       <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الرمز", "الاسم", "النوع", "الفروع", "الاستخدام", "الحالة", "الإجراءات"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
@@ -129,5 +130,21 @@ function OutletReadiness({ orgId }: { orgId: string }) {
       : !bad.length ? <p className="text-xs text-muted-foreground">جميع المنافذ المفعّلة مكتملة الربط.</p>
       : <ul className="mt-2 space-y-1 text-sm">{bad.map((o) => <li key={o["id"]}><b>{o["name"]}</b>: {(o["issues"] as string[]).map((i) => ISSUE[i] ?? i).join("، ")}</li>)}</ul>}
     <p className="mt-2 text-xs text-muted-foreground">لن يُرحَّل أي تحصيل من منفذ غير مكتمل الربط.</p>
+  </section>;
+}
+
+const ACT: Record<string, string> = { view: "عرض", collect: "تحصيل", discount: "خصم", transport: "نقل", export: "تصدير", approve: "اعتماد" };
+const act = (a: string) => { const [sec, x] = a.includes(".") ? a.split(".") : ["", a]; return `${sec === "wafeq" ? "وافق: " : ""}${ACT[x!] ?? x}`; };
+/** Read-only (sf_perm_status): who holds student-finance/Wafeq permissions and which outlets each may use. Edits stay in the permissions tree. */
+function PermStatus({ orgId }: { orgId: string }) {
+  const q = useQuery({ queryKey: [...SF_KEY, "perm-status", orgId], queryFn: async () => (await call("sf_perm_status", { _org: orgId })) as Row[] });
+  if (q.isLoading || q.error || !q.data) return null;
+  const list = (v: string[]) => v.length ? v.map(act).join("، ") : "—";
+  return <section aria-labelledby="ch-p" className="space-y-2 rounded-2xl border bg-card p-4">
+    <h3 id="ch-p" className="font-bold">حالة صلاحيات المالية</h3>
+    <p className="text-xs text-muted-foreground">للعرض فقط؛ التعديل من شجرة الصلاحيات وإعداد المنافذ.</p>
+    <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الموظف</th><th className="p-2 text-start">من القالب</th><th className="p-2 text-start">ممنوحة فرديًا</th><th className="p-2 text-start">ممنوعة</th><th className="p-2 text-start">المنافذ المصرح بها</th></tr></thead>
+      <tbody>{q.data.map((r) => <tr key={r["user_id"]} className="border-t"><td className="p-2">{r["name"]}{r["owner"] && <span className="ms-1 text-xs text-muted-foreground">(مدير النظام — كل الصلاحيات)</span>}</td>
+        <td className="p-2 text-xs">{list(r["role_actions"])}</td><td className="p-2 text-xs">{list(r["granted"])}</td><td className="p-2 text-xs">{list(r["denied"])}</td><td className="p-2 text-xs">{(r["outlets"] as string[]).join("، ") || "—"}</td></tr>)}</tbody></table></div>
   </section>;
 }

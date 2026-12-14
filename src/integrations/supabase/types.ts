@@ -45509,6 +45509,7 @@ export type Database = {
         Args: { _school: string; _year: string }
         Returns: Json
       }
+      sf_perm_status: { Args: { _org: string }; Returns: Json }
       sf_pos_settle: {
         Args: {
           _bank_ref?: string
