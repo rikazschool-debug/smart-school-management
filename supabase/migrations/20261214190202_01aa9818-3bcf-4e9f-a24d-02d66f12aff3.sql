@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public._sf_box_adjust_payload(uuid,uuid),public.sf_box_adjust_stage(uuid,uuid),public.sf_posting_report(uuid,date,date) FROM authenticated;
+GRANT EXECUTE ON FUNCTION public._sf_box_adjust_payload(uuid,uuid),public.sf_box_adjust_stage(uuid,uuid),public.sf_posting_report(uuid,date,date) TO service_role;

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { db, type Row } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { SF_KEY } from "@/lib/student-finance/labels";
 import { money } from "./sf-i18n";
+import { stageBoxAdjustment } from "./posting.functions";
 
 /** «الصناديق وأجهزة نقاط البيع»: open/close cash boxes with custody hand-over, and POS daily settlements.
  * Custody approval is separate from payment approval; POS commission never changes what the student paid. */
@@ -46,6 +48,7 @@ export function CashBoxes({ schoolId }: { schoolId: string }) {
           <td className="p-2 text-xs">{STATUS[s["status"]]}{s["decide_reason"] ? <span className="block text-muted-foreground">{s["decide_reason"]}</span> : null}</td>
           <td className="p-2">{s["can_deposit"] && Number(s["counted"]) > Number(s["deposited"]) && <Button size="sm" variant="outline" onClick={() => setDepositing(s)}>إيداع بنكي ({money(Number(s["counted"]) - Number(s["deposited"]))})</Button>}
             {s["can_recount"] && <Button size="sm" variant="outline" onClick={async () => { const c = await askText("المبلغ المعدود بعد التصحيح", { ok: "متابعة" }); if (!c) return; const reason = await askText("سبب التصحيح", { ok: "تصحيح" }); if (reason) m.mutate({ fn: "sf_box_recount", args: { _session: s["id"], _counted: Number(c), _reason: reason } }); }}>تصحيح العدّ</Button>}
+            {s["can_adjust"] && <Button size="sm" variant="outline" onClick={async () => { const amount = await askText("مبلغ التصحيح المحاسبي (الزيادة موجبة والعجز سالب)", { ok: "متابعة" }); if (!amount || !Number(amount)) return; const reason = await askText("سبب التصحيح المحاسبي", { ok: "حفظ التصحيح" }); if (reason) m.mutate({ fn: "sf_box_adjust", args: { _session: s["id"], _amount: Number(amount), _reason: reason } }, { onSuccess: () => toast.success("حُفظ التصحيح كسجل إضافي دون تعديل الجلسة الأصلية") }); }}>تصحيح محاسبي</Button>}
             {s["can_decide"] && <div className="flex gap-1"><Button size="sm" onClick={async () => { if (await ask("اعتماد استلام العهدة؟")) m.mutate({ fn: "sf_box_decide", args: { _session: s["id"], _approve: true } }); }}>اعتماد</Button>
             <Button size="sm" variant="outline" onClick={async () => { const reason = await askText("سبب رفض التسليم", { ok: "رفض" }); if (reason) m.mutate({ fn: "sf_box_decide", args: { _session: s["id"], _approve: false, _reason: reason } }); }}>رفض</Button></div>}</td></tr>)}</tbody></table>
         {!((d["sessions"] as Row[]) ?? []).length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد جلسات مغلقة بعد.</p>}</div>
@@ -137,11 +140,16 @@ const TS: Record<string, string> = { pending: "بانتظار الاستلام",
 /** Box-to-box transfers (sf_box_transfer / sf_box_transfer_decide): money movement only, never student revenue; receiver approves. */
 function BoxTransfers({ schoolId, boxes }: { schoolId: string; boxes: Row[] }) {
   const qc = useQueryClient();
+  const stageAdjustment = useServerFn(stageBoxAdjustment);
   const q = useQuery({ queryKey: [...SF_KEY, "box-transfers", schoolId], queryFn: () => call("sf_box_transfers_list", { _school: schoolId }) });
   const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => { toast.success("تم الحفظ"); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
+  const connections = (q.data?.["connections"] as Row[]) ?? [];
+  const [conn, setConn] = useState("");
+  const stage = useMutation({ mutationFn: (adjustment: string) => stageAdjustment({ data: { school: schoolId, adjustment, connection: conn || String(connections[0]?.["id"] ?? "") } }), onSuccess: () => { toast.success("جُهّز القيد كمعاينة محجوبة؛ لم يُرسل إلى وافق"); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
   const open = boxes.filter((b) => b["open"]);
   const [v, setV] = useState({ from: "", to: "", amount: "", ref: "" });
   const list = (q.data?.["transfers"] as Row[]) ?? [];
+  const adjustments = (q.data?.["adjustments"] as Row[]) ?? [];
   return <section aria-labelledby="bxt" className="space-y-3 rounded-2xl border bg-card p-4">
     <h3 id="bxt" className="font-bold">التحويل بين الصناديق</h3>
     <p className="text-xs text-muted-foreground">حركة أموال بين صندوقين مفتوحين؛ لا تُعد إيرادًا أو سدادًا للطالب. يعتمد الاستلام موظف الصندوق المستلم، لا المرسل.</p>
@@ -157,5 +165,10 @@ function BoxTransfers({ schoolId, boxes }: { schoolId: string; boxes: Row[] }) {
         <td className="p-2">{t["can_decide"] ? <div className="flex gap-1"><Button size="sm" onClick={() => m.mutate({ fn: "sf_box_transfer_decide", args: { _id: t["id"], _accept: true } })}>اعتماد الاستلام</Button>
           <Button size="sm" variant="outline" onClick={() => void (async () => { const r = await askText("سبب رفض الاستلام", { ok: "رفض" }); if (r) m.mutate({ fn: "sf_box_transfer_decide", args: { _id: t["id"], _accept: false, _reason: r } }); })()}>رفض</Button></div> : null}</td></tr>)}</tbody></table></div>
       : <p className="text-xs text-muted-foreground">لا توجد تحويلات.</p>}
+    <div className="space-y-2 border-t pt-3"><h4 className="font-bold">تصحيحات الجلسات المعتمدة</h4>
+      <p className="text-xs text-muted-foreground">كل تصحيح سجل إضافي مستقل؛ قيم الجلسة الأصلية وسجل التدقيق محفوظان. تجهيز القيد يعني معاينة محجوبة فقط، وليس إرسالًا إلى وافق.</p>
+      {connections.length > 1 && <div className="max-w-sm space-y-1"><Label htmlFor="ba-conn">اتصال المعاينة</Label><select id="ba-conn" className={selectCls("w-full")} value={conn || String(connections[0]?.["id"] ?? "")} onChange={(e) => setConn(e.target.value)}>{connections.map((c) => <option key={c["id"]} value={c["id"]}>{c["name"]}</option>)}</select></div>}
+      {adjustments.length ? <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-xs text-muted-foreground">{["الصندوق", "المتوقع الأصلي", "المعدود الأصلي", "الفرق الأصلي", "التصحيح", "السبب", "القيد"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead><tbody>{adjustments.map((a) => <tr key={a["id"]} className="border-t text-xs"><td className="p-2">{a["outlet"]}</td><td className="p-2">{money(a["original_expected"])}</td><td className="p-2">{money(a["original_counted"])}</td><td className="p-2">{money(a["original_difference"])}</td><td className="p-2 font-bold">{money(a["amount"])}</td><td className="p-2">{a["reason"]}</td><td className="p-2">{a["operation"] ? <span>{a["operation_state"] === "blocked" ? "معاينة محجوبة — لم تُرسل" : a["operation_state"]}{a["external_send"] ? " — أُرسل" : ""}</span> : a["can_stage"] ? <Button size="sm" variant="outline" disabled={stage.isPending || !connections.length} onClick={() => stage.mutate(String(a["id"]))}>تجهيز قيد التصحيح</Button> : "—"}</td></tr>)}</tbody></table></div> : <p className="text-xs text-muted-foreground">لا توجد تصحيحات محاسبية.</p>}
+    </div>
   </section>;
 }

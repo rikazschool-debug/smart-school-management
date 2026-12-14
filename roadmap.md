@@ -1,4 +1,12 @@
-## Dec 14 — Wafeq phase 2 correction order (21 items) — done batch 2: journals.write request, reports menu group, outlet asset-account guard, test-run panel, device list. Open: #3 invoice guardian fields, #4 extra discounts/credit notes, #10 opening-balance cycle, #11–13 real send (isolated test run sf_post_test_run done, nothing sent), #17 statements/reports, #18 signed-in review (needs test sign-in), #19 tests. See docs/RIKAZ-WAFEQ-PHASE-2-REPORT.md.
+## Dec 14 — Wafeq phase 2 final three engineering items (test only)
+- [x] Approved cash-box corrections: immutable originals, audit/permissions, accounting journal preview and evidence.
+- [x] Posting report: real operation rows, filters, Excel/PDF/print and data checks.
+- [x] Full settlement regression: POS commissions, deposits, box corrections/transfers, bank matching and duplicate prevention; 16/16 rolled back.
+- Signed-in browser/download acceptance remains unavailable on the user-managed backend; no credentials requested.
+- Constraints: Dahia girls test school only; no real-data changes, Wafeq financial sends, general posting, publication or phase 3.
+
+## Dec 14 — Wafeq phase 2 correction order (21 items)
+Later batches completed the document engine, opening-balance treatment, customer links, corrections and posting report; see docs/RIKAZ-WAFEQ-PHASE-2-REPORT.md. External financial sending and signed-in browser acceptance remain separate gates.
 
 ## Dec 14 — Wafeq phase 2 (approved; test env only, general posting off)
 - [x] Extra fees tab «تهيئة الرسوم الإضافية»: dynamic types, school/stage/grade/section/students targeting, mandatory/optional, once/per term, preview+apply without duplicates, frozen snapshot, closed-year lock; SQL acceptance 10/10 (rolled back).

@@ -6,7 +6,7 @@ import { lazyMap } from "./sf-i18n";
 /** Student-accounts sub-pages (sidebar groups and page switch share this list). */
 export const SF_GROUPS = [
   { label: "sf.212", items: [["dashboard", "sf.213"], ["accounts", "sf.214"]] },
-  { label: "التقارير المالية", items: [["reports", "sf.215"], ["outlet_report", "تقرير منافذ القبض"]] },
+  { label: "التقارير المالية", items: [["reports", "sf.215"], ["outlet_report", "تقرير منافذ القبض"], ["posting_report", "تقرير الترحيل المحاسبي"]] },
   { label: "sf.216", items: [["collect", "sf.217"], ["receipts", "sf.099"], ["statements", "sf.218"], ["boxes", "الصناديق وأجهزة نقاط البيع"]] },
   { label: "sf.219", items: [["arrears", "sf.220"], ["previous", "sf.012"], ["adjustments", "sf.221"]] },
   { label: "sf.222", items: [["discounts", "sf.223"], ["transport", "sf.224"], ["buses", "sf.225"]] },

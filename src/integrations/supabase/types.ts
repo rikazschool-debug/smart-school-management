@@ -38747,6 +38747,10 @@ export type Database = {
           obligation_id: string
         }[]
       }
+      _sf_box_adjust_payload: {
+        Args: { _adjustment: string; _connection: string }
+        Returns: Json
+      }
       _sf_box_expected: { Args: { _s: string }; Returns: number }
       _sf_bulk_rows: {
         Args: {
@@ -45587,6 +45591,10 @@ export type Database = {
         Args: { _amount: number; _reason: string; _session: string }
         Returns: string
       }
+      sf_box_adjust_stage: {
+        Args: { _actor: string; _adjustment: string; _connection: string }
+        Returns: string
+      }
       sf_box_close: {
         Args: {
           _counted: number
@@ -45851,6 +45859,10 @@ export type Database = {
       sf_post_test_info: { Args: { _org: string }; Returns: Json }
       sf_post_test_run: {
         Args: { _connection: string; _limit?: number }
+        Returns: Json
+      }
+      sf_posting_report: {
+        Args: { _actor: string; _from: string; _school: string; _to: string }
         Returns: Json
       }
       sf_previous_detail: {

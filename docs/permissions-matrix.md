@@ -1139,3 +1139,8 @@ Including the existing isolated public-data restore helper in the verification i
 
 Serving the existing Wafeq logo as a public static SVG adds no connection, synchronization, credential, financial-posting or banking authority.
 
+
+## 2026-12-14 — Wafeq phase 2 corrections and posting report
+- Existing `student_finance.approve` remains required for an approved-session correction; opener and closer cannot correct their own session. No new base role grant.
+- Only the org owner/platform admin may stage the correction's blocked journal preview, and only for the designated Dahia girls test school with the connected posting-disabled test connection. The authenticated server path checks owner membership, then the service-only RPC rechecks the verified actor.
+- `student_finance.view` remains sufficient for the posting report. The server path checks `sf_can(view)` and the service-only report rechecks school/org/section and actor scope. No credentials or financial-send authority are exposed.
