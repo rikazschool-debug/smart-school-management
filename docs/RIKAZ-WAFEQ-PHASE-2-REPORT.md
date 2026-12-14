@@ -35,3 +35,9 @@ Legend: 1 = complete with evidence · 2 = complete in code, not exercised · 3 =
 3. Choose accounts for «تحول الراحجي»: commission-VAT account and settlement bank account; and an operational payment account to replace 1112.
 4. Approve retiring the older D02 = guardian policy rows so only the student model remains.
 5. Approve building and running the isolated test-posting mode (connection «اختبار», org «الراء», الضاحية للبنات, synthetic students only, time-limited).
+
+## تحديث 14 ديسمبر (دفعة الاستكمال)
+- بطاقة «المبالغ غير المسواة» في تقرير منافذ القبض أصبحت رقمًا فعليًا: تحصيلات أجهزة نقاط البيع التي لا توجد لها تسوية يومية لنفس الجهاز واليوم (الحقل `unsettled` في `sf_outlet_report`).
+- وضع الترحيل التجريبي المعزول `sf_post_test_run(_connection,_limit)` (مدير النظام فقط): يفحص كل تحصيل غير مرحّل عبر `sf_post_gate` وربط الطالب كعميل، ويجهّز الناجح كمعاينة `payment.create` محجوبة (`isolated_test_mode`) داخل محرك العمليات القائم `wf_operations` — لا إرسال خارجي، ويُسجل في `sf_channel_log`.
+- الدليل (تجربة متراجعة): 15 تحصيلًا فُحصت، 0 جُهّز، 15 محجوبًا؛ الأسباب: «outlet_missing» (تحصيلات تاريخية بلا منفذ) و«student_customer_unlinked» (لا يوجد طالب مرتبط بعميل وافق). `external_send=false`.
+- ما زال غير منفذ: الإرسال الفعلي، ظهور ولي الأمر وهويته في الفاتورة، خصومات الرسوم الإضافية والإشعارات الدائنة، اكتمال دورة الأرصدة الافتتاحية، المراجعة بعد تسجيل الدخول.

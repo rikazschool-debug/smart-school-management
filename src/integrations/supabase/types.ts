@@ -45821,6 +45821,10 @@ export type Database = {
       sf_pos_tariff_list: { Args: { _org: string }; Returns: Json }
       sf_pos_tariff_save: { Args: { _org: string; _p: Json }; Returns: string }
       sf_post_gate: { Args: { _collection: string }; Returns: Json }
+      sf_post_test_run: {
+        Args: { _connection: string; _limit?: number }
+        Returns: Json
+      }
       sf_previous_detail: {
         Args: { _school: string; _student?: string; _year: string }
         Returns: Json

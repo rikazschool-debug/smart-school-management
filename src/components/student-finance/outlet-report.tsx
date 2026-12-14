@@ -42,7 +42,7 @@ export function OutletReport({ schoolId }: { schoolId: string }) {
     ["تحصيل أجهزة نقاط البيع", money(sum(live.filter((c) => c["outlet_kind"] === "pos")))],
     ["الحوالات البنكية", money(sum(live.filter((c) => String(c["method"]).startsWith("bank"))))],
     ["إجمالي العمولات", money(sum(pos, "fee"))], ["ضريبة العمولات", money(sum(pos, "fee_vat"))], ["صافي التسويات", money(sum(pos, "net"))],
-    ["المبالغ غير المسواة (بطاقات بلا تسوية)", "غير متاح — التسوية يومية لكل جهاز"],
+    ["المبالغ غير المسواة (بطاقات بلا تسوية)", money(sum(live.filter((c) => c["unsettled"])))],
     ["المبالغ غير المطابقة", money(sum(live.filter((c) => !c["matched"])))],
     ["العجز والزيادة", money(sum(boxes, "difference"))], ["العمليات غير المرحلة", String(live.filter((c) => !c["posted"]).length)],
   ];

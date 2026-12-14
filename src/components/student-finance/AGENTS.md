@@ -36,3 +36,4 @@
 - Deposit matching is amount-based (sf_deposit_matches.amount), many-to-many, capped on both sides; window/tolerance in sf_match_settings. Why: partial and grouped deposits.
 - POS tariffs: sf_pos_tariffs per outlet+method with dates; sf_collections.pos_tariff snapshot set by trigger; settlement compares actual vs expected and needs approval by another user. Why: history never changes with tariffs.
 - Outlet report is its own view (?v=outlet_report, sf_outlet_report, _sf_ok view); never back inside the setup screen.
+- Isolated student-finance test posting: sf_post_test_run stages blocked payment.create previews in wf_operations (never a parallel engine, never sends). Why: reuse the existing idempotent engine.
