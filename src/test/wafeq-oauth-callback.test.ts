@@ -51,6 +51,12 @@ describe('OAuth callback safety and completion', () => {
     const d = fixture(); d.test.mockResolvedValue({ ok: true, organization: { id: 'w1' } });
     expect((await handleWafeqOAuthCallback(request(), state, d)).headers.get('location')).toContain('oauth=connected');
   });
+  it('keeps saved authorization but does not claim discovery when Wafeq returns no organizations', async () => {
+    const d = fixture(); d.test.mockResolvedValue({ ok: false, requiresOrganization: false, noOrganizations: true, organizations: [], error: 'empty' });
+    const r = await handleWafeqOAuthCallback(request(), state, d);
+    expect(r.status).toBe(302); expect(r.headers.get('location')).toContain('oauth=no_organizations');
+    expect(d.rpc.mock.calls.map(([fn]) => fn)).toEqual(['_wf_oauth_consume', '_wf_oauth_complete']);
+  });
   it('does not store incomplete tokens', async () => {
     const d = fixture(); d.token.mockResolvedValue({ access_token: 'private-access' });
     expect(await (await handleWafeqOAuthCallback(request(), state, d)).text()).toContain('لم يُرجع وافق'); expect(d.rpc).toHaveBeenCalledTimes(1); expect(d.test).not.toHaveBeenCalled();

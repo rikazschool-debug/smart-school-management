@@ -93,8 +93,10 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
   async function doTest() {
     await run(async () => {
       const result = await test({ data: { ...base, ...(organizationId ? { organizationId } : {}) } });
-      if ("requiresOrganization" in result && result.requiresOrganization) { setOrganizations(result.organizations); return "اختر المنشأة الرسمية ثم أعد الاختبار"; }
-      else { setOrganizations([]); if (!result.ok) throw new Error("test_failed"); return undefined; }
+      if ("requiresOrganization" in result && result.requiresOrganization) { setOrganizations(result.organizations); return "اختر المنشأة الرسمية، اعتمد قراءتها ثم أعد الاختبار"; }
+      setOrganizations([]);
+      if (!result.ok) { setError(result.error); return undefined; }
+      return undefined;
     }, "اكتمل الاختبار؛ حالة الاتصال أدناه من الخادم فقط");
   }
   const editable = !delegated && !busy;

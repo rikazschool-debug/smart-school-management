@@ -97,6 +97,11 @@ export async function testConnection(actor: string, connection: string, selected
     const discovered = createReferenceClient(base);
     const list = await discovered.sync("organizations") as unknown[];
     const organizations = list.map(organizationDto).filter((x) => x.id);
+    if (organizations.length === 0) {
+      const message = 'وافق لم تُرجع أي منشأة متاحة لهذا التفويض. تأكد أنك مالك أو مدير للمنشأة المختارة وأن باقتها تشمل API، ثم أعد اختبار الاتصال دون إعادة OAuth.';
+      await rpc("_wf_record_test_checked", { _actor: actor, _connection: connection, _revision: revision, _approval_id: approval.id, _ok: false, _state: "pending", _error: message, _organization: null });
+      return { ok: false as const, requiresOrganization: false as const, noOrganizations: true as const, organizations, error: message };
+    }
     const existing = String(secret["wafeq_organization_id"] ?? "") || undefined;
     const selected = selectedOrganization || existing;
     if (!approval.organization || (!selected && organizations.length !== 1)) {

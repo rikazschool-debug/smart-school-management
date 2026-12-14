@@ -22,6 +22,15 @@ describe("organization verification", () => {
     expect(result).toMatchObject({ ok: false, requiresOrganization: true, organizations: [{ id: "w1" }, { id: "w2" }] });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+  it("reports an actually empty provider discovery instead of claiming organizations were found", async () => {
+    approval('');
+    const fetchMock = vi.fn().mockResolvedValue(json({ count: 0, results: [], next: null }));
+    const result = await testConnection(actor, connection, undefined, fetchMock);
+    expect(result).toMatchObject({ ok: false, requiresOrganization: false, noOrganizations: true, organizations: [] });
+    if (!result.ok) expect(result.error).toContain('مالك أو مدير');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(rpc).toHaveBeenCalledWith('_wf_record_test_checked', expect.objectContaining({ _ok: false, _error: expect.stringContaining('باقتها تشمل API') }));
+  });
   it("rejects a selected organization outside the credential", async () => {
     const fetchMock = vi.fn().mockResolvedValue(json({ results: [{ id: "w1" }], next: null }));
     const result = await testConnection(actor, connection, "other", fetchMock);

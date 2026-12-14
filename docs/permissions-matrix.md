@@ -1120,3 +1120,6 @@ Journey staging/dependency/sync helpers remain service-only and actor/org/connec
 
 ## 2026-12-13 — Wafeq continuation, test only
 Atomic _wf_stage_journey and fenced event completion remain service-only; both source and planned staging recheck actor, organization, source hash and school. Existing owner-only mapping writes validate original invoices/credits/bills and journal accounts against the selected connection. Economic-fact representation locks prevent preparing one procurement expense as Bill and Expense across requests. No new role, student-balance, bank or external-posting authority. RLS96/96 and database security26/26 passed; isolated71/71 covers the prior chain, while new atomic/fencing functions have live synthetic checks.
+
+## 2026-12-14 — Wafeq OAuth organization discovery
+No role, grant, schema or financial authority changed. The existing owner-approved expiring organizations/OAuth read scope remains the only authority for actual discovery. An empty provider result cannot be approved or selected and leaves the connection pending; tokens stay encrypted and financial posting/sync remain disabled.

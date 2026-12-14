@@ -59,8 +59,8 @@ export async function handleWafeqOAuthCallback(request: Request, browserState: s
     // and an unapproved organization still needs the owner's explicit approval.
     stage = 'discovery_failed';
     const tested = await deps.test(String(pending['actor']), connection);
-    if (!tested.ok && !tested.requiresOrganization) return failure(origin, connection, stage);
-    const result = tested.ok ? 'connected' : 'select_organization';
+    if (!tested.ok && !tested.requiresOrganization && !('noOrganizations' in tested && tested.noOrganizations)) return failure(origin, connection, stage);
+    const result = tested.ok ? 'connected' : 'noOrganizations' in tested && tested.noOrganizations ? 'no_organizations' : 'select_organization';
     console.info('[wafeq.oauth.callback]', { connection, result });
     return new Response(null, { status: 302, headers: { Location: destination(origin, connection, result), 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
   } catch (error) {

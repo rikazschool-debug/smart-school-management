@@ -1,8 +1,9 @@
-## Dec 14 — Wafeq OAuth callback (test only)
-- [x] Trace current connection, unused authorization states, callback reachability and missing callback error/discovery handling.
+## Dec 14 — Wafeq OAuth callback and organization discovery
+- [x] Trace current connection, callback reachability and real owner consent; access/refresh tokens are stored and financial posting remains disabled.
 - [x] Preserve existing credentials and financial controls; add fixed public failure messages, safe stage logs and GET-only discovery after fenced token storage.
-- [x] Callback/connector/read-approval regressions 115/115 (13 new callback checks); browser failure/recovery 2/2; latest build OK.
-- [ ] Actual owner consent/cookie/token acceptance requires a fresh owner-driven attempt on the updated test URL; published code must not be changed here.
+- [x] Real Wafeq response: GET /v1/organizations/ succeeded with zero accessible organizations; GET /v1/organization/ returned 403. Empty discovery now produces a specific owner/admin/API-plan message instead of a false selection prompt.
+- [x] Callback/connector/read-approval/discovery regressions 117/117; earlier browser failure/recovery 2/2. Signed-in UI recheck is unavailable because this user-managed backend cannot mint an agent session.
+- [ ] Organization selection, approval and connected status require Wafeq to return an accessible organization (owner/admin user and a plan including API). Retry the existing token first; no routine reauthorization.
 
 ## Dec 13 — Four remaining Wafeq engineering gates (test only)
 - [x] Execute actual approved procurement, supplier/refund, expense, custody/advance and settlement source lifecycles through installed accounting workers.
