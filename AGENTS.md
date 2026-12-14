@@ -10,7 +10,6 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules (Rikaz)
-- Synthetic test data: students/guardians.is_synthetic; finance reports (sf_dashboard, sf_report, sf_outlet_report) exclude it. Why: test records must never change real totals.
 - Scope reference: docs/rikaz-scope-v8.md. Build per shared function across all affected role dashboards.
 - Authorization lives in Postgres RLS + SECURITY DEFINER helpers (can_manage_school, can_view_student, ...); UI nav (src/lib/roles.ts) only mirrors it — never rely on hidden buttons.
 - Users/roles/invitations/memberships: org owner only, via RPCs (invite_member, revoke/resend_invitation, set_membership_active, change_member_role, decide_account_request); others only file request_account; acceptance needs matching confirmed email + live token; authenticated has no direct write on memberships; every change goes to access_audit — one accountable authority, no self-escalation.
