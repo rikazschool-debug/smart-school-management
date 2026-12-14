@@ -45386,10 +45386,6 @@ export type Database = {
         Args: { _id: string; _kind: string; _org: string }
         Returns: undefined
       }
-      sf_channel_report: {
-        Args: { _from: string; _org: string; _to: string }
-        Returns: Json
-      }
       sf_channels_set_enforced: {
         Args: { _on: boolean; _org: string }
         Returns: undefined
@@ -45499,6 +45495,10 @@ export type Database = {
       }
       sf_org_years: { Args: { _org: string }; Returns: Json }
       sf_outlet_readiness: { Args: { _org: string }; Returns: Json }
+      sf_outlet_report: {
+        Args: { _from: string; _school: string; _to: string }
+        Returns: Json
+      }
       sf_outlet_save: { Args: { _org: string; _p: Json }; Returns: string }
       sf_override: {
         Args: {
@@ -46890,6 +46890,7 @@ export type Database = {
         Args: { _id: string; _org: string; _p: Json }
         Returns: string
       }
+      wf_scope_status: { Args: { _conn: string; _org: string }; Returns: Json }
       wf_sim_recover: {
         Args: { _connection: string; _org: string }
         Returns: number

@@ -9,10 +9,10 @@ import { ask, askText } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 
-/** «مطابقة وربط العملاء»: Rikaz guardians (or students, per the approved model) ↔ synced Wafeq customers.
+/** «مطابقة وربط العملاء»: Rikaz students (the only accounting customer model) ↔ synced Wafeq customers.
  * Suggestions come only from strong identifiers (Rikaz reference, national ID, mobile, email) — never the name. */
 const BASIS: Record<string, string> = { external_id: "مرجع ركاز", national_id: "رقم الهوية", phone: "الجوال", email: "البريد", manual: "ربط يدوي", create: "إنشاء عميل جديد" };
-const FILTERS: [string, string][] = [["all", "الكل"], ["suggested", "مقترح ربطه"], ["unmatched", "بلا مطابقة"], ["linked", "مرتبط"], ["pending", "بانتظار الإنشاء"]];
+const FILTERS: [string, string][] = [["all", "الكل"], ["suggested", "مقترح ربطه"], ["unmatched", "بلا مطابقة"], ["conflict", "متعارض"], ["linked", "مرتبط"], ["pending", "بانتظار الإنشاء"]];
 const rpc = async (fn: string, args: Row) => { const { data, error } = await db.rpc(fn as never, args as never); if (error) throw error; return data as unknown as Row; };
 
 export function WafeqCustomerMatching({ orgId, connectionId, owner, customers }: { orgId: string; connectionId: string; owner: boolean; customers: Row[] }) {
@@ -20,7 +20,7 @@ export function WafeqCustomerMatching({ orgId, connectionId, owner, customers }:
   const key = ["wafeq", orgId, connectionId, "customer-matches", q, filter, page];
   const list = useQuery({ queryKey: key, queryFn: () => rpc("wf_customer_matches", { _org: orgId, _conn: connectionId, _q: q || null, _filter: filter, _limit: 50, _offset: page * 50 }) });
   const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => rpc(fn, args), onSuccess: () => { toast.success("تم الحفظ"); void qc.invalidateQueries({ queryKey: ["wafeq", orgId, connectionId, "customer-matches"] }); }, onError: (e) => toast.error(arabicError(e)) });
-  const d = list.data; const model = String(d?.["model"] ?? "guardian");
+  const d = list.data;
   const link = async (r: Row, contact: string, basis: string) => {
     let reason: string | null = null;
     if (basis === "manual") { reason = await askText("سبب الربط اليدوي (لا يكفي تطابق الاسم)", { ok: "ربط" }); if (!reason) return; }
@@ -29,15 +29,13 @@ export function WafeqCustomerMatching({ orgId, connectionId, owner, customers }:
   };
   return <section className="space-y-3 rounded-2xl border bg-card p-4" aria-labelledby="wcm">
     <div className="flex flex-wrap items-center justify-between gap-2"><h3 id="wcm" className="font-bold">مطابقة وربط العملاء</h3>
-      <div className="flex items-center gap-2 text-sm"><span>نموذج العميل المحاسبي:</span>
-        {owner ? <select aria-label="نموذج العميل المحاسبي" className={selectCls("min-w-40")} value={model} onChange={(e) => void (async () => { if (await ask("تغيير نموذج العميل؟ يُمنع التغيير بعد وجود أي ربط.")) m.mutate({ fn: "wf_customer_model_set", args: { _org: orgId, _model: e.target.value } }); })()}><option value="guardian">ولي الأمر (افتراضي)</option><option value="student">الطالب</option></select>
-          : <b>{model === "guardian" ? "ولي الأمر" : "الطالب"}</b>}</div></div>
-    <p className="text-xs text-muted-foreground">عميل واحد لكل ولي أمر داخل المجموعة، وفاتورة مستقلة لكل ابن. لا يُدمج عميلان بالاسم وحده، ولا يُنشأ طالب أكاديمي من عملاء وافق. «إنشاء عميل جديد» يُسجّل طلبًا يُرسل عند تفعيل الترحيل فقط.</p>
+      <span className="text-sm">نموذج العميل المحاسبي: <b>الطالب</b></span></div>
+    <p className="text-xs text-muted-foreground">كل طالب عميل مستقل في وافق، ويبقى العميل نفسه عند الترقية أو الانتقال داخل المنشأة المحاسبية. المطابقة بمرجع ركاز أو هوية الطالب فقط — لا بالاسم ولا بهوية ولي الأمر أو جواله، ولا يُنشأ طالب أكاديمي من عملاء وافق. «إنشاء عميل جديد» يُسجّل طلبًا يُرسل عند تفعيل الترحيل فقط.</p>
     {d && <div className="flex flex-wrap gap-2 text-xs">{FILTERS.map(([k, l]) => <button key={k} type="button" onClick={() => { setFilter(k); setPage(0); }} className={`rounded-full border px-3 py-1 ${filter === k ? "bg-primary text-primary-foreground" : ""}`}>{l} ({String((d["counts"] as Row)?.[k] ?? 0)})</button>)}
       <span className="rounded-full bg-muted px-3 py-1">عملاء وافق المتزامنون: {String(d["wafeq_customers"])} — غير مرتبطين: {String(d["wafeq_unlinked"])}</span></div>}
-    <Input placeholder="بحث بالاسم أو الهوية أو الجوال" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
+    <Input placeholder="بحث باسم الطالب أو هويته أو مرجعه أو باسم ولي الأمر أو هويته" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
     {list.isLoading ? <LoadingState rows={3} /> : list.error ? <ErrorState message={arabicError(list.error)} onRetry={() => void list.refetch()} /> : <>
-      <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[model === "guardian" ? "ولي الأمر" : "الطالب", "الهوية", "المدرسة", "الحالة", "عميل وافق", "إجراء"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+      <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الطالب", "مرجع ركاز", "هوية الطالب", "ولي الأمر", "هوية ولي الأمر", "المدرسة", "الحالة", "عميل وافق", "آخر مزامنة", "إجراء"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
         <tbody>{((d?.["rows"] as Row[]) ?? []).map((r) => <MatchRow key={r["id"]} r={r} customers={customers} busy={m.isPending} onLink={link}
           onUnlink={async () => { const reason = await askText("سبب فك الربط", { ok: "فك الربط" }); if (reason) m.mutate({ fn: "wf_customer_unlink", args: { _org: orgId, _link: r["link_id"], _reason: reason } }); }} />)}</tbody></table>
         {!((d?.["rows"] as Row[]) ?? []).length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد سجلات في هذا التصنيف.</p>}</div>
@@ -49,12 +47,12 @@ export function WafeqCustomerMatching({ orgId, connectionId, owner, customers }:
 function MatchRow({ r, customers, busy, onLink, onUnlink }: { r: Row; customers: Row[]; busy: boolean; onLink: (r: Row, contact: string, basis: string) => void; onUnlink: () => void }) {
   const [manual, setManual] = useState("");
   const sug = (r["suggestions"] as Row[]) ?? [];
-  const status = r["status"] === "linked" ? "مرتبط" : r["status"] === "pending_create" ? "بانتظار الإنشاء" : sug.length ? "مقترح" : "بلا مطابقة";
-  return <tr className="border-t align-top"><td className="p-2 font-medium">{r["name"]}</td><td className="p-2 text-xs" dir="ltr">{r["nid"] ?? "—"}</td><td className="p-2 text-xs">{r["school"]}</td>
+  const status = r["status"] === "linked" ? "مرتبط" : r["status"] === "pending_create" ? "بانتظار الإنشاء" : r["conflict"] ? "متعارض — مراجعة يدوية" : sug.length ? "مقترح" : "بلا مطابقة";
+  return <tr className="border-t align-top"><td className="p-2 font-medium">{r["name"]}</td><td className="p-2 text-[10px]" dir="ltr">{String(r["ref"] ?? "").slice(0, 13)}…</td><td className="p-2 text-xs" dir="ltr">{r["nid"] ?? "—"}</td><td className="p-2 text-xs">{r["guardian_name"] ?? "—"}</td><td className="p-2 text-xs" dir="ltr">{r["guardian_nid"] ?? "—"}</td><td className="p-2 text-xs">{r["school"]}</td>
     <td className="p-2 text-xs">{status}{r["basis"] ? <span className="block text-muted-foreground">{BASIS[r["basis"]]}</span> : null}</td>
-    <td className="p-2 text-xs">{r["linked_name"] ?? (r["status"] === "pending_create" ? "سيُنشأ عند تفعيل الترحيل" : sug.map((s) => <span key={s["id"]} className="block">{s["name"]} <span className="text-muted-foreground">({BASIS[s["basis"]]}{s["taken"] ? " — مرتبط بطرف آخر" : ""})</span></span>))}</td>
+    <td className="p-2 text-xs">{r["linked_name"] ?? (r["status"] === "pending_create" ? "سيُنشأ عند تفعيل الترحيل" : sug.map((s) => <span key={s["id"]} className="block">{s["name"]} <span className="text-muted-foreground">({BASIS[s["basis"]]}{s["taken"] ? " — مرتبط بطالب آخر" : ""}{s["shared"] ? " — مقترح لأكثر من طالب" : ""})</span></span>))}{r["wafeq_contact_id"] ? <span className="block text-[10px] text-muted-foreground" dir="ltr">{r["wafeq_contact_id"]}</span> : null}</td><td className="p-2 text-xs">{r["synced_at"] ? String(r["synced_at"]).slice(0, 10) : "—"}</td>
     <td className="p-2"><div className="flex flex-wrap gap-1">{r["status"] ? <Button size="sm" variant="outline" disabled={busy} onClick={onUnlink}>فك الربط</Button> : <>
-      {sug.filter((s) => !s["taken"]).map((s) => <Button key={s["id"]} size="sm" disabled={busy} onClick={() => onLink(r, s["id"], s["basis"])}>اعتماد المقترح</Button>)}
+      {sug.filter((s) => !s["taken"] && !s["shared"]).map((s) => <Button key={s["id"]} size="sm" disabled={busy} onClick={() => onLink(r, s["id"], s["basis"])}>اعتماد المقترح</Button>)}
       <select aria-label="ربط يدوي بعميل" className={selectCls("max-w-44")} value={manual} onChange={(e) => setManual(e.target.value)}><option value="">ربط يدوي…</option>{customers.map((c) => <option key={c["external_id"] ?? c["id"]} value={c["external_id"] ?? c["id"]}>{c["name_ar"] ?? c["name"] ?? c["display_name"] ?? c["id"]}</option>)}</select>
       {manual && <Button size="sm" variant="outline" disabled={busy} onClick={() => onLink(r, manual, "manual")}>ربط</Button>}
       <Button size="sm" variant="ghost" disabled={busy} onClick={() => onLink(r, "", "create")}>إنشاء عميل جديد</Button></>}</div></td></tr>;

@@ -35,7 +35,6 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
     </section>
     <OutletReadiness orgId={orgId} />
     <PermStatus orgId={orgId} />
-    <ChannelReport orgId={orgId} />
     <section className="space-y-2" aria-labelledby="ch-m">
       <div className="flex items-center justify-between"><h3 id="ch-m" className="font-bold">وسائل القبض</h3><Button size="sm" onClick={() => setMethod({ code: "", name: "", base_method: "cash", school_ids: [] })}><Plus className="size-4" /> وسيلة جديدة</Button></div>
       <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الرمز", "الاسم", "النوع", "الفروع", "الاستخدام", "الحالة", "الإجراءات"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
@@ -134,39 +133,18 @@ function OutletReadiness({ orgId }: { orgId: string }) {
   </section>;
 }
 
-const ACT: Record<string, string> = { view: "عرض", collect: "تحصيل", discount: "خصم", transport: "نقل", export: "تصدير", approve: "اعتماد" };
-const act = (a: string) => { const [sec, x] = a.includes(".") ? a.split(".") : ["", a]; return `${sec === "wafeq" ? "وافق: " : ""}${ACT[x!] ?? x}`; };
-/** Read-only (sf_perm_status): who holds student-finance/Wafeq permissions and which outlets each may use. Edits stay in the permissions tree. */
+const ACT: Record<string, string> = { view: "عرض وتقارير", collect: "تحصيل", discount: "خصم", transport: "نقل", export: "تصدير", approve: "اعتماد" };
+const act = (c: Row) => c["section"] === "wafeq" ? "التكامل المحاسبي (وافق)" : ACT[c["action"]] ?? c["action"];
+/** Read-only (sf_perm_status → _perm_base/_perm_granted/_perm_denied/_perm_allows_user, the real engine): per school and action. Edits stay in the permissions tree. */
 function PermStatus({ orgId }: { orgId: string }) {
   const q = useQuery({ queryKey: [...SF_KEY, "perm-status", orgId], queryFn: async () => (await call("sf_perm_status", { _org: orgId })) as Row[] });
   if (q.isLoading || q.error || !q.data) return null;
-  const list = (v: string[]) => v.length ? v.map(act).join("، ") : "—";
+  const src = (c: Row) => c["denied"] ? "ممنوعة فرديًا" : c["granted"] ? "ممنوحة فرديًا/قالب" : c["base"] ? "افتراضية من الدور" : "—";
   return <section aria-labelledby="ch-p" className="space-y-2 rounded-2xl border bg-card p-4">
     <h3 id="ch-p" className="font-bold">حالة صلاحيات المالية</h3>
-    <p className="text-xs text-muted-foreground">للعرض فقط؛ التعديل من شجرة الصلاحيات وإعداد المنافذ.</p>
-    <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الموظف</th><th className="p-2 text-start">من القالب</th><th className="p-2 text-start">ممنوحة فرديًا</th><th className="p-2 text-start">ممنوعة</th><th className="p-2 text-start">المنافذ المصرح بها</th></tr></thead>
-      <tbody>{q.data.map((r) => <tr key={r["user_id"]} className="border-t"><td className="p-2">{r["name"]}{r["owner"] && <span className="ms-1 text-xs text-muted-foreground">(مدير النظام — كل الصلاحيات)</span>}</td>
-        <td className="p-2 text-xs">{list(r["role_actions"])}</td><td className="p-2 text-xs">{list(r["granted"])}</td><td className="p-2 text-xs">{list(r["denied"])}</td><td className="p-2 text-xs">{(r["outlets"] as string[]).join("، ") || "—"}</td></tr>)}</tbody></table></div>
-  </section>;
-}
-
-const money = (n: unknown) => `${Number(n ?? 0).toLocaleString("ar-SA", { maximumFractionDigits: 2 })} ر.س`;
-/** Read-only report (sf_channel_report): collections per outlet/method/collector, cash-box differences, POS settlements + bank match. */
-function ChannelReport({ orgId }: { orgId: string }) {
-  const today = new Date().toISOString().slice(0, 10);
-  const [from, setFrom] = useState(today.slice(0, 8) + "01"); const [to, setTo] = useState(today);
-  const q = useQuery({ queryKey: [...SF_KEY, "channel-report", orgId, from, to], queryFn: async () => (await call("sf_channel_report", { _org: orgId, _from: from, _to: to })) as { collections: Row[]; boxes: Row[]; pos: Row[] } });
-  const T = ({ head, rows }: { head: string[]; rows: (string | number)[][] }) => rows.length ? <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground">{head.map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i} className="border-t">{r.map((c, j) => <td key={j} className="p-2 text-xs">{c}</td>)}</tr>)}</tbody></table></div> : <p className="text-xs text-muted-foreground">لا توجد بيانات في الفترة.</p>;
-  return <section aria-labelledby="ch-rep" className="space-y-3 rounded-2xl border bg-card p-4">
-    <div className="flex flex-wrap items-end justify-between gap-2"><h3 id="ch-rep" className="font-bold">تقرير منافذ القبض</h3>
-      <div className="flex gap-2"><div><Label htmlFor="rep-from">من</Label><Input id="rep-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></div><div><Label htmlFor="rep-to">إلى</Label><Input id="rep-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} /></div></div></div>
-    {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : <>
-      <h4 className="text-sm font-semibold">التحصيل حسب المنفذ والوسيلة والموظف</h4>
-      <T head={["المنفذ", "الوسيلة", "الموظف", "العدد", "المبلغ"]} rows={q.data!.collections.map((r) => [r["outlet"], r["method"], r["collector"], r["count"], money(r["amount"])])} />
-      <h4 className="text-sm font-semibold">جلسات الصناديق</h4>
-      <T head={["الصندوق", "الفتح", "الحالة", "المتوقع", "المعدود", "الفرق"]} rows={q.data!.boxes.map((r) => [r["outlet"], String(r["opened_at"]).slice(0, 16).replace("T", " "), r["status"], money(r["expected"]), r["counted"] == null ? "—" : money(r["counted"]), r["difference"] == null ? "—" : money(r["difference"])])} />
-      <h4 className="text-sm font-semibold">تسويات أجهزة نقاط البيع</h4>
-      <T head={["الجهاز", "اليوم", "الإجمالي", "العمولة", "ضريبة العمولة", "الصافي", "المطابقة البنكية"]} rows={q.data!.pos.map((r) => [r["outlet"], r["day"], money(r["gross"]), money(r["fee"]), money(r["fee_vat"]), money(r["net"]), r["matched"] ? "مطابقة" : "غير مطابقة"])} />
-    </>}
+    <p className="text-xs text-muted-foreground">النتيجة الفعلية من محرك الصلاحيات نفسه، لكل فرع. للعرض فقط؛ التعديل من شجرة الصلاحيات وإعداد المنافذ.</p>
+    <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الموظف</th><th className="p-2 text-start">الفرع</th><th className="p-2 text-start">الصلاحية</th><th className="p-2 text-start">المصدر</th><th className="p-2 text-start">النتيجة</th><th className="p-2 text-start">المنافذ المصرح بها</th></tr></thead>
+      <tbody>{q.data.flatMap((r) => r["owner"] ? [<tr key={r["user_id"]} className="border-t"><td className="p-2">{r["name"]}</td><td className="p-2 text-xs" colSpan={4}>مدير النظام — كل الصلاحيات في كل الفروع</td><td className="p-2 text-xs">{(r["outlets"] as string[]).join("، ") || "—"}</td></tr>]
+        : ((r["cells"] as Row[]).length ? (r["cells"] as Row[]) : [{}]).map((c, i) => <tr key={`${r["user_id"]}-${i}`} className="border-t"><td className="p-2">{i === 0 ? r["name"] : ""}</td><td className="p-2 text-xs">{c["school"] ?? "—"}</td><td className="p-2 text-xs">{c["section"] ? act(c) : "لا صلاحيات مالية"}</td><td className="p-2 text-xs">{c["section"] ? src(c) : "—"}</td><td className="p-2 text-xs">{c["section"] ? (c["effective"] ? "مسموح" : "غير مسموح") : "—"}</td><td className="p-2 text-xs">{i === 0 ? (r["outlets"] as string[]).join("، ") || "—" : ""}</td></tr>))}</tbody></table></div>
   </section>;
 }
