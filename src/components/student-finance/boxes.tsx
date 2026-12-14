@@ -50,6 +50,7 @@ export function CashBoxes({ schoolId }: { schoolId: string }) {
             <Button size="sm" variant="outline" onClick={async () => { const reason = await askText("سبب رفض التسليم", { ok: "رفض" }); if (reason) m.mutate({ fn: "sf_box_decide", args: { _session: s["id"], _approve: false, _reason: reason } }); }}>رفض</Button></div>}</td></tr>)}</tbody></table>
         {!((d["sessions"] as Row[]) ?? []).length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد جلسات مغلقة بعد.</p>}</div>
     </section>
+    {!!d["can_approve"] && <DepositMatching schoolId={schoolId} />}
     {pos.length > 0 && <PosSettle pos={pos} settlements={(d["settlements"] as Row[]) ?? []} canApprove={!!d["can_approve"]} />}
   </div>;
 }
@@ -102,5 +103,21 @@ function DepositForm({ s, banks, busy, onSave, onCancel }: { s: Row; banks: Row[
       <div className="space-y-1"><Label htmlFor="dp-r">مرجع الإيداع</Label><Input id="dp-r" value={ref} onChange={(e) => setRef(e.target.value)} /></div>
       <div className="space-y-1"><Label htmlFor="dp-d">تاريخ الإيداع</Label><Input id="dp-d" type="date" value={on} onChange={(e) => setOn(e.target.value)} /></div></div>}
     <div className="flex gap-2"><Button disabled={busy || !bank || !(Number(amount) > 0) || Number(amount) > left || ref.trim().length < 2} onClick={() => onSave(bank, Number(amount), ref.trim(), on)}>تسجيل الإيداع</Button><Button variant="ghost" onClick={onCancel}>إلغاء</Button></div>
+  </section>;
+}
+
+function DepositMatching({ schoolId }: { schoolId: string }) {
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: [...SF_KEY, "deposit-match", schoolId], queryFn: async () => (await call("sf_deposit_reconcile", { _school: schoolId })) as unknown as Row[] });
+  const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => { toast.success("تم"); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
+  const rows = q.data ?? [];
+  return <section className="space-y-2" aria-labelledby="dmt"><h3 id="dmt" className="font-bold">مطابقة الإيداعات مع كشف البنك</h3>
+    <p className="text-xs text-muted-foreground">تُطابق صافي تسويات الأجهزة وإيداعات الصناديق مع العمليات الواردة في الحساب البنكي المرتبط (نفس المبلغ، خلال ٣ أيام). المطابقة لا تنشئ أي سداد جديد.</p>
+    {q.isLoading ? <LoadingState rows={2} /> : q.error ? <ErrorState message={arabicError(q.error)} /> : <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["النوع", "المنفذ", "التاريخ", "المبلغ المتوقع", "المرجع", "الحالة / العمليات المرشحة"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+      <tbody>{rows.map((r) => { const mt = r["match"] as Row | null; const cands = (r["candidates"] as Row[]) ?? []; return <tr key={`${r["kind"]}-${r["id"]}`} className="border-t align-top"><td className="p-2 text-xs">{r["kind"] === "pos" ? "تسوية جهاز" : "إيداع صندوق"}</td><td className="p-2">{r["outlet"]}</td><td className="p-2 tabular-nums" dir="ltr">{r["day"]}</td><td className="p-2 tabular-nums">{money(r["amount"])}</td><td className="p-2 text-xs">{r["ref"] ?? "—"}</td>
+        <td className="p-2 text-xs">{mt ? <div className="flex flex-wrap items-center gap-2"><span className="text-emerald-700">مطابق — {mt["date"]} {mt["bank_ref"] ?? ""}</span><Button size="sm" variant="ghost" onClick={async () => { const reason = await askText("سبب فك المطابقة", { ok: "فك" }); if (reason) m.mutate({ fn: "sf_deposit_unmatch", args: { _school: schoolId, _match: mt["id"], _reason: reason } }); }}>فك المطابقة</Button></div>
+          : !r["account_id"] ? <span className="text-muted-foreground">المنفذ غير مرتبط بحساب بنكي</span> : !cands.length ? <span className="text-muted-foreground">لا توجد عملية بنكية مطابقة بعد</span>
+          : cands.map((c) => <div key={c["id"]} className="flex flex-wrap items-center gap-2"><span>{c["date"]} · {money(c["amount"])} · {c["bank_ref"] ?? c["description"] ?? ""}</span><Button size="sm" onClick={async () => { if (await ask("مطابقة هذه العملية البنكية؟")) m.mutate({ fn: "sf_deposit_match", args: { _school: schoolId, _kind: r["kind"], _source: r["id"], _txn: c["id"] } }); }}>مطابقة</Button></div>)}</td></tr>; })}</tbody></table>
+      {!rows.length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد إيداعات أو تسويات بعد.</p>}</div>}
   </section>;
 }

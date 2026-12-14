@@ -26059,6 +26059,74 @@ export type Database = {
           },
         ]
       }
+      sf_deposit_matches: {
+        Row: {
+          bank_transaction_id: string
+          end_reason: string | null
+          ended_at: string | null
+          ended_by: string | null
+          id: string
+          kind: string
+          matched_at: string
+          matched_by: string
+          org_id: string
+          school_id: string
+          source_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          bank_transaction_id: string
+          end_reason?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          kind: string
+          matched_at?: string
+          matched_by: string
+          org_id: string
+          school_id: string
+          source_id: string
+          status?: string
+        }
+        Update: {
+          bank_transaction_id?: string
+          end_reason?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          kind?: string
+          matched_at?: string
+          matched_by?: string
+          org_id?: string
+          school_id?: string
+          source_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_deposit_matches_bank_transaction_id_fkey"
+            columns: ["bank_transaction_id"]
+            isOneToOne: false
+            referencedRelation: "bank_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_deposit_matches_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_deposit_matches_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_discounts: {
         Row: {
           active: boolean
@@ -26561,6 +26629,7 @@ export type Database = {
       sf_outlets: {
         Row: {
           active: boolean
+          bank_account_id: string | null
           bank_account_ref: string | null
           bank_name: string | null
           code: string
@@ -26587,6 +26656,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          bank_account_id?: string | null
           bank_account_ref?: string | null
           bank_name?: string | null
           code: string
@@ -26612,6 +26682,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          bank_account_id?: string | null
           bank_account_ref?: string | null
           bank_name?: string | null
           code?: string
@@ -26636,6 +26707,13 @@ export type Database = {
           wafeq_account_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "sf_outlets_bank_account_id_fkey"
+            columns: ["bank_account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sf_outlets_org_id_fkey"
             columns: ["org_id"]
@@ -45304,6 +45382,15 @@ export type Database = {
         Returns: string
       }
       sf_dashboard: { Args: { _school: string; _year?: string }; Returns: Json }
+      sf_deposit_match: {
+        Args: { _kind: string; _school: string; _source: string; _txn: string }
+        Returns: string
+      }
+      sf_deposit_reconcile: { Args: { _school: string }; Returns: Json }
+      sf_deposit_unmatch: {
+        Args: { _match: string; _reason: string; _school: string }
+        Returns: undefined
+      }
       sf_discount_apply: {
         Args: { _discount: string; _obligations: string[]; _student: string }
         Returns: undefined
