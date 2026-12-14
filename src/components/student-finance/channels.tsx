@@ -198,7 +198,7 @@ function PosTariffs({ orgId, outlets, methods }: { orgId: string; outlets: Row[]
   </section>;
 }
 
-const ISSUE: Record<string, string> = { outlet_missing: "تحصيل بلا منفذ", student_customer_unlinked: "الطالب غير مرتبط بعميل في وافق", payment_account_not_asset: "حساب سداد المنفذ ليس حساب أصول", outlet_inactive: "المنفذ معطّل" };
+const POST_ISSUE: Record<string, string> = { outlet_missing: "تحصيل بلا منفذ", student_customer_unlinked: "الطالب غير مرتبط بعميل في وافق", payment_account_not_asset: "حساب سداد المنفذ ليس حساب أصول", outlet_inactive: "المنفذ معطّل" };
 function PostTestRun({ orgId }: { orgId: string }) {
   const qc = useQueryClient(); const key = [...SF_KEY, "post-test", orgId];
   const q = useQuery({ queryKey: key, queryFn: async () => (await call("sf_post_test_info", { _org: orgId })) as { connections: Row[]; runs: Row[]; staged: number } });
@@ -213,7 +213,7 @@ function PostTestRun({ orgId }: { orgId: string }) {
     <div className="flex flex-wrap items-end gap-2"><div className="space-y-1"><Label htmlFor="pt-conn">الاتصال</Label><select id="pt-conn" className={selectCls("w-56")} value={c} onChange={(e) => setConn(e.target.value)}>{d.connections.map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}</option>)}</select></div>
       <Button disabled={m.isPending} onClick={() => { setConn(c); m.mutate(); }}>تشغيل الفحص التجريبي</Button><span className="text-xs text-muted-foreground">المعاينات المجهزة حتى الآن: {d.staged}</span></div>
     {res && <div className="space-y-2 text-sm"><p>جُهّز: <b>{String(res["staged"])}</b> — محجوب: <b>{String(res["blocked"])}</b> — إرسال خارجي: <b>لا</b></p>
-      <ul className="max-h-48 overflow-auto text-xs">{items.filter((i) => i["issues"]).map((i) => <li key={String(i["collection"])} className="border-t py-1">{String(i["collection"]).slice(0, 8)} — {((i["issues"] as string[]) ?? []).map((x) => ISSUE[x] ?? x).join("، ")}</li>)}</ul></div>}
+      <ul className="max-h-48 overflow-auto text-xs">{items.filter((i) => i["issues"]).map((i) => <li key={String(i["collection"])} className="border-t py-1">{String(i["collection"]).slice(0, 8)} — {((i["issues"] as string[]) ?? []).map((x) => POST_ISSUE[x] ?? x).join("، ")}</li>)}</ul></div>}
     {d.runs.length ? <div className="text-xs"><p className="font-bold">آخر التشغيلات</p>{d.runs.map((r, i) => { const x = r["data"] as Row; return <p key={i}>{String(r["at"]).slice(0, 16).replace("T", " ")} — جُهّز {String(x["staged"])}، محجوب {String(x["blocked"])}</p>; })}</div> : null}
   </section>;
 }
