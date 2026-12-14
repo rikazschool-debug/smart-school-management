@@ -5,7 +5,7 @@
 - [x] Collection screen shows only authorized outlets/methods (auto single); server trigger enforces and stores collector, outlet, method, collecting branch. SQL acceptance 12/12 (rolled back). Browser check pending (no agent sign-in on this backend).
 - [x] Customer model (guardian default, frozen after first link), «مطابقة وربط العملاء» with strong-identifier suggestions, manual link with reason, unlink history, pending-create queue (sent only once posting is approved). SQL acceptance rolled back.
 - [ ] Prior Wafeq invoices/payments review and opening-balance approval without re-recognition.
-- [ ] Mappings for outlets, POS clearing, commission, cash over/short, credit notes; block posting on missing/invalid mapping. (outlet commission/VAT/shortage/surplus accounts selectable; posting block pending posting slice)
+- [ ] Mappings for outlets, POS clearing, commission, cash over/short, credit notes; block posting on missing/invalid mapping. (outlet commission/VAT/shortage/surplus accounts selectable; server readiness check sf_outlet_readiness shown in channels screen; enforcement inside the posting worker pending)
 - [x] POS commission tariffs with snapshot, expected vs actual. (fees per device, daily settlement 10,000→80+12→9,908 verified)
 - [x] Cash box cycle: open, close, over/short, custody hand-over, approval, rejection→recount correction, bank deposit (≤ counted, unique ref). Inter-box transfer = custody hand-over.
 - [x] Bank reconciliation extensions: POS settlement net and cash-box deposits matched to incoming lines of the linked bank account (exact amount, ±3 days, one-to-one, unmatch with reason; never creates a payment).

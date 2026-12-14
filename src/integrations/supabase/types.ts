@@ -45445,6 +45445,7 @@ export type Database = {
         Returns: Json
       }
       sf_org_years: { Args: { _org: string }; Returns: Json }
+      sf_outlet_readiness: { Args: { _org: string }; Returns: Json }
       sf_outlet_save: { Args: { _org: string; _p: Json }; Returns: string }
       sf_override: {
         Args: {

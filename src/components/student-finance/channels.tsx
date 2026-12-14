@@ -33,6 +33,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
       <div><p className="font-bold">إلزام اختيار منفذ القبض</p><p className="text-xs text-muted-foreground">عند التفعيل لا يسجل الموظف أي سداد إلا من منفذ مصرح له به. الحوالات البنكية وحدها تحتاج اعتماد المحاسب.</p></div>
       <Button variant={d.enforced ? "default" : "outline"} onClick={() => m.mutate({ fn: "sf_channels_set_enforced", args: { _org: orgId, _on: !d.enforced } })}>{d.enforced ? "مفعّل — إيقاف" : "غير مفعّل — تفعيل"}</Button>
     </section>
+    <OutletReadiness orgId={orgId} />
     <section className="space-y-2" aria-labelledby="ch-m">
       <div className="flex items-center justify-between"><h3 id="ch-m" className="font-bold">وسائل القبض</h3><Button size="sm" onClick={() => setMethod({ code: "", name: "", base_method: "cash", school_ids: [] })}><Plus className="size-4" /> وسيلة جديدة</Button></div>
       <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الرمز", "الاسم", "النوع", "الفروع", "الاستخدام", "الحالة", "الإجراءات"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
@@ -105,4 +106,28 @@ function OutletDialog({ d, initial, onSave, onClose, pending }: { d: Setup; init
       <Checks label="الموظفون المصرح لهم باستخدامه" options={d.staff} value={v["users"] as string[]} onChange={(x) => set("users", x)} />
     </div>
     <Button disabled={!ok || pending} onClick={() => onSave(v)}>حفظ</Button></DialogContent></Dialog>;
+}
+
+const ISSUE: Record<string, string> = {
+  payment_account_missing: "لم يُحدَّد حساب السداد في وافق",
+  payment_account_invalid: "حساب السداد غير موجود في مراجع وافق المتزامنة",
+  payment_account_not_payable: "حساب السداد غير مفعّل للمدفوعات في وافق",
+  commission_account_missing: "حساب العمولة غير محدد أو غير صالح",
+  commission_vat_account_missing: "حساب ضريبة العمولة غير محدد أو غير صالح",
+  settlement_bank_missing: "الحساب البنكي للتسوية غير مرتبط",
+  shortage_account_missing: "حساب عجز الصندوق غير محدد أو غير صالح",
+  surplus_account_missing: "حساب زيادة الصندوق غير محدد أو غير صالح",
+};
+/** Server check (sf_outlet_readiness): posting to Wafeq stays blocked for an outlet while any issue remains. */
+function OutletReadiness({ orgId }: { orgId: string }) {
+  const q = useQuery({ queryKey: [...SF_KEY, "outlet-ready", orgId], queryFn: async () => (await call("sf_outlet_readiness", { _org: orgId })) as { ready: boolean; outlets: Row[] } });
+  if (q.isLoading || q.error || !q.data) return null;
+  const bad = q.data.outlets.filter((o) => (o["issues"] as string[]).length);
+  return <section aria-labelledby="ch-r" className={`rounded-2xl border p-4 ${bad.length ? "border-amber-300 bg-amber-50" : "bg-card"}`}>
+    <h3 id="ch-r" className="font-bold">جاهزية المنافذ للترحيل إلى وافق</h3>
+    {!q.data.outlets.length ? <p className="text-xs text-muted-foreground">لا توجد منافذ مفعّلة.</p>
+      : !bad.length ? <p className="text-xs text-muted-foreground">جميع المنافذ المفعّلة مكتملة الربط.</p>
+      : <ul className="mt-2 space-y-1 text-sm">{bad.map((o) => <li key={o["id"]}><b>{o["name"]}</b>: {(o["issues"] as string[]).map((i) => ISSUE[i] ?? i).join("، ")}</li>)}</ul>}
+    <p className="mt-2 text-xs text-muted-foreground">لن يُرحَّل أي تحصيل من منفذ غير مكتمل الربط.</p>
+  </section>;
 }
