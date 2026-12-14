@@ -1,3 +1,15 @@
+## Dec 14 — Wafeq phase 2 (approved; test env only, general posting off)
+- [ ] Extra fees tab «تهيئة الرسوم الإضافية»: dynamic fee types, targeting, preview+apply without duplicates, price snapshot, tax/Wafeq mapping, statements.
+- [ ] Central «تهيئة وصلاحيات وسائل ومنافذ القبض»: dynamic methods, outlets (cash box/POS/bank/e-pay, TID/MID, bank, Wafeq account), staff authorization.
+- [ ] Collection screen uses authorized methods/outlets only (server-enforced); store employee, student school, collecting branch, outlet.
+- [ ] Customer model setting (guardian default), customer creation/linking, Wafeq customer import + «مطابقة وربط العملاء» screen.
+- [ ] Prior Wafeq invoices/payments review and opening-balance approval without re-recognition.
+- [ ] Mappings for outlets, POS clearing, commission, cash over/short, credit notes; block posting on missing/invalid mapping.
+- [ ] POS commission tariffs with snapshot, expected vs actual.
+- [ ] Cash box cycle: open, close, over/short, custody hand-over, transfers, bank deposit, approval, corrections.
+- [ ] Bank reconciliation extensions (POS settlements, grouped deposits) on the existing section.
+- [ ] Real worker posting of synthetic operations; permission status screen; reports; acceptance tests; phase-2 report.
+
 ## Dec 14 — Wafeq final technical acceptance (isolated; NOT FINALLY ACCEPTED)
 - [x] Verified resumed public-data restore: 567 tables, 357743 rows, 1044 public FKs; excluded Auth/Storage/Vault/application logic explicitly.
 - [x] Applied both saved tax/sync and read-approval SQL files on disposable PostgreSQL after the repository Wafeq chain; 55/55 acceptance checks using actual imported account/tax references.
