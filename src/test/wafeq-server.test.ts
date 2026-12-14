@@ -6,7 +6,7 @@ const actor = "11111111-1111-1111-1111-111111111111", connection = "22222222-222
 const secret = { org_id: "org", environment: "demo", auth_method: "api_key", revision: 1, status: "pending", api_key: "key", wafeq_organization_id: null, scopes: [], read_approval: null as unknown };
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
 function okRpc(value: unknown) { return { data: value, error: null }; }
-function approval(organization = 'w1') { secret.read_approval = {id:'33333333-3333-4333-8333-333333333333',connection,revision:1,organization,resources:['organizations','accounts','invoices','oauth'],expiresAt:'2099-01-01T00:00:00Z',origin:'https://rikaz.test'}; }
+function approval(organization = 'w1') { secret.read_approval = {id:'33333333-3333-4333-8333-333333333333',connection,revision:1,organization,resources:['organizations','accounts','branches','invoices','oauth'],expiresAt:'2099-01-01T00:00:00Z',origin:'https://rikaz.test'}; }
 beforeEach(() => { vi.stubEnv('SUPABASE_URL','https://czoaudsfbinpkwqsmhrd.supabase.co'); approval(); rpc.mockReset(); rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? secret : fn === "_wf_reference_page" ? 1 : null))); });
 describe("organization verification", () => {
   it("connects only after official organization identity matches", async () => {
@@ -46,12 +46,23 @@ describe("organization verification", () => {
 });
 describe("read-only synchronization", () => {
   it("refuses sync before a verified connection", async () => { await expect(syncReferences(actor, connection, ["accounts"])).rejects.toThrow("اختبار الاتصال"); });
+  it("persists official localized labels while retaining the provider payload and ID", async () => {
+    rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, status: "connected", wafeq_organization_id: "w1" } : fn === "_wf_reference_page" ? 1 : null)));
+    const branch = { id: "br_1", name: { ar: "مدارس الضاحية الاهلية", en: "Al Dhaiya Schools" } };
+    const fetchMock = vi.fn().mockResolvedValue(json({ results: [branch], next: null }));
+    const result = await syncReferences(actor, connection, ["branches"], fetchMock);
+    expect(result).toEqual({ ok: true, results: { branches: 1 } });
+    expect(rpc).toHaveBeenCalledWith("_wf_reference_page", expect.objectContaining({ _rows: [{ ...branch, name_ar: "مدارس الضاحية الاهلية", name_en: "Al Dhaiya Schools", display_name: "مدارس الضاحية الاهلية" }] }));
+  });
   it("imports only reference IDs with GET and records checkpoints", async () => {
     rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, status: "connected", wafeq_organization_id: "w1" } : fn === "_wf_reference_page" ? 2 : null)));
     const fetchMock = vi.fn().mockResolvedValue(json({ results: [{ id: "a1" }, { id: "a2" }], next: null }));
     const result = await syncReferences(actor, connection, ["accounts"], fetchMock);
     expect(result).toEqual({ ok: true, results: { accounts: 2 } });
-    expect(rpc).toHaveBeenCalledWith("_wf_reference_page", expect.objectContaining({ _resource: "accounts", _rows: [{ id: "a1" }, { id: "a2" }] }));
+    expect(rpc).toHaveBeenCalledWith("_wf_reference_page", expect.objectContaining({ _resource: "accounts", _rows: [
+      { id: "a1", name_ar: "", name_en: "", display_name: "" },
+      { id: "a2", name_ar: "", name_en: "", display_name: "" },
+    ] }));
     expect(fetchMock.mock.calls.every(([, init]) => (init as RequestInit).method === "GET")).toBe(true);
   });
 });

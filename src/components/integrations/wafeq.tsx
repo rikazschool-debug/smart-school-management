@@ -1,5 +1,6 @@
 import { Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { oauthMessage } from '@/lib/wafeq-oauth-result';
+import { normalizeWafeqReference, wafeqNames } from '@/lib/wafeq-display';
 import { TECHNICAL_SECTIONS, FINANCE_SECTIONS, POLICY_GROUPS, wafeqSearch } from "@/lib/wafeq-model";
 import { WafeqPolicyForm } from './wafeq-policy-form';
 import { WafeqOperations } from "./wafeq-operations";
@@ -23,14 +24,14 @@ type Row = any;
 const rows = (v: unknown): Row[] => Array.isArray(v) ? v.filter(x => x && typeof x === "object") : [];
 const text = (v: unknown): string => typeof v === "string" || typeof v === "number" ? String(v) : "—";
 const idOf = (r: Row) => String(r.wafeq_id ?? r.external_id ?? r.id ?? "");
-const nameOf = (r: Row) => text(r.name_ar ?? r.name ?? r.label ?? r.name_en ?? idOf(r));
+const nameOf = (r: Row) => wafeqNames(r).primary || text(r.label ?? idOf(r));
 function Status({ value }: { value?: string }) {
   const label = STATUS_LABELS[value as WafeqStatus] ?? OPERATION_LABELS[value ?? ""] ?? "حالة غير معروفة";
   return <Badge cls={value === "connected" || value === "confirmed" ? "bg-success/15 text-success" : value === "invalid" || value === "failed" ? "bg-destructive/15 text-destructive" : undefined}>{label}</Badge>;
 }
 function Field({ label, children }: { label: string; children: ReactNode }) { return <label className="grid min-w-0 gap-1 text-sm"><span>{label}</span>{children}</label>; }
-function Pick({ label, value, onChange, options, disabled = false, required = false }: { label: string; value: string; onChange: (v: string) => void; options: Row[]; disabled?: boolean; required?: boolean }) {
-  return <Field label={label}><select className={`${SELECT} w-full`} value={value} required={required} disabled={disabled} onChange={e => onChange(e.target.value)}><option value="">اختر…</option>{options.map(r => <option key={idOf(r)} value={idOf(r)}>{nameOf(r)} — {idOf(r)}</option>)}</select></Field>;
+export function Pick({ label, value, onChange, options, disabled = false, required = false }: { label: string; value: string; onChange: (v: string) => void; options: Row[]; disabled?: boolean; required?: boolean }) {
+  return <Field label={label}><select className={`${SELECT} w-full`} value={value} required={required} disabled={disabled} onChange={e => onChange(e.target.value)}><option value="">اختر…</option>{options.map(r => <option key={idOf(r)} value={idOf(r)}>{nameOf(r)}</option>)}</select></Field>;
 }
 const useOverview = (orgId: string) => useQuery({ queryKey: ["wafeq", orgId, "overview"], enabled: !!orgId, queryFn: () => rpc<Row>("wf_overview", { _org: orgId }) });
 export function WafeqCard({ orgId, onManage }: { orgId: string; onManage?: () => void }) {
@@ -84,8 +85,8 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
   // Reference rows are never rendered as JSON; only official IDs and safe labels are used.
   const refs = (resource: WafeqResource): Row[] => {
     const key = REFERENCE_KEYS[resource];
-    if (!Array.isArray(d.reference)) return rows(d.reference?.[key]);
-    return rows(d.reference).filter(r => r.resource === key).map(r => ({ ...(r.payload ?? {}), ...r }));
+    if (!Array.isArray(d.reference)) return rows(d.reference?.[key]).map(normalizeWafeqReference);
+    return rows(d.reference).filter(r => r.resource === key).map(r => normalizeWafeqReference({ ...(r.payload ?? {}), ...r }));
   };
   const base = { orgId, connectionId };
   const [organizations, setOrganizations] = useState<Row[]>([]);
@@ -127,7 +128,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
         </Card>}
         {connectionId && !delegated && <WafeqConnectionSecurity key={`${connectionId}:${connection?.revision}`} orgId={orgId} connectionId={connectionId} revision={Number(connection?.revision ?? 1)} organization={String(connection?.wafeq_organization_id ?? '')} organizations={organizations} selectedOrganization={organizationId} onSelectOrganization={setOrganizationId} events={rows(d.events)} disabled={!editable} run={run} />}
       </> : !connectionId ? <EmptyState title="لا يوجد اتصال محدد" hint="أضف اتصالًا أو اختر اتصالًا قائمًا لعرض بياناته الفعلية." /> : details.isPending ? <LoadingState /> : details.isError ? <ErrorState message="تعذر تحميل تفاصيل الاتصال" onRetry={() => void details.refetch()} /> : <>
-        {section === "overview" && technical && <Card title="حالة الاتصال"><Status value={connection?.status} /><p className="mt-3 text-sm">وضع المالية: {text(overview.data?.sf_mode)}. لا يعني حفظ الإعدادات نجاح الاتصال أو السماح بالإرسال.</p><p className="mt-2 text-sm">الترحيل المالي والضريبي الحقيقي معطّل؛ تتوفر معاينات ومحاكاة اختبارية فقط.</p><dl className="mt-3 grid gap-2 text-sm"><dt>نوع المصادقة</dt><dd>{text(connection?.auth_method)}</dd><dt>المنشأة المرتبطة</dt><dd>{text(connection?.wafeq_organization_id)}</dd><dt>آخر اختبار اتصال</dt><dd>{fmt(connection?.last_test_at)}</dd><dt>آخر مزامنة تقنية</dt><dd>{fmt(connection?.last_sync_at)}</dd><dt>حالة Webhooks</dt><dd>{rows(d.events).length ? 'أحداث مستلمة — راجع حالاتها' : 'لم تثبت أحداث مستلمة'}</dd></dl></Card>}
+        {section === "overview" && technical && <Card title="حالة الاتصال"><Status value={connection?.status} /><p className="mt-3 text-sm">وضع المالية: {text(overview.data?.sf_mode)}. لا يعني حفظ الإعدادات نجاح الاتصال أو السماح بالإرسال.</p><p className="mt-2 text-sm">الترحيل المالي والضريبي الحقيقي معطّل؛ تتوفر معاينات ومحاكاة اختبارية فقط.</p><dl className="mt-3 grid gap-2 text-sm"><dt>نوع المصادقة</dt><dd>{text(connection?.auth_method)}</dd><dt>المنشأة المرتبطة</dt><dd>{wafeqNames(refs("organization")[0] ?? {}).primary || text(connection?.wafeq_organization_id)}</dd><dt>آخر اختبار اتصال</dt><dd>{fmt(connection?.last_test_at)}</dd><dt>آخر مزامنة تقنية</dt><dd>{fmt(connection?.last_sync_at)}</dd><dt>حالة Webhooks</dt><dd>{rows(d.events).length ? 'أحداث مستلمة — راجع حالاتها' : 'لم تثبت أحداث مستلمة'}</dd></dl></Card>}
         {section === "overview" && !technical && <Card title="الحالة المالية والجاهزية"><p className="text-sm">الترحيل الحقيقي معطّل؛ نتائج المحاكاة ليست مستندات محاسبية رسمية.</p><dl className="mt-3 grid grid-cols-2 gap-3 text-sm"><dt>إجمالي العمليات المصرح بها</dt><dd>{text(overview.data?.counts?.operations)}</dd><dt>عمليات مرحّلة فعليًا</dt><dd>غير متحقق — الإرسال معطّل</dd><dt>فروقات المطابقة المفتوحة</dt><dd>{text(overview.data?.counts?.findings)}</dd></dl>{readiness.isPending ? <LoadingState rows={1}/> : readiness.isError ? <ErrorState message="تعذر تحميل الجاهزية"/> : <p className="mt-3 text-sm">حالة الإعدادات: {readiness.data?.complete===true?'مكتملة حسب الخادم':'غير مكتملة'}؛ السياسات غير المعتمدة: {Array.isArray(readiness.data?.missing_policies)?readiness.data.missing_policies.map((k:PolicyCode)=>POLICY_LABELS[k]??k).join('، '):'غير متاحة'}</p>}</Card>}
         {section === "schools" && <SchoolLinks key={connectionId} schools={rows(overview.data?.schools)} links={rows(d.links)} refs={refs} disabled={!editable} onSave={p => run(async () => { if (await ask("حفظ ربط المدرسة بالمعرفات الرسمية؟")) await rpc("wf_school_link_save", { _org: orgId, _id: p.id ?? null, _p: { ...p, connection_id: connectionId } }); })} />}
         {section === "accounts" && <><ReferenceList title="الحسابات" data={refs("accounts")} /><ReferenceList title="مراكز التكلفة" data={refs("costCenters")} /><MappingEditor key={`${connectionId}:accounts`} kinds={["revenue", "expense"]} mappings={rows(d.mappings)} refs={refs} disabled={!editable} onSave={saveMapping} /></>}
@@ -162,8 +163,8 @@ function ConnectionForm({ orgId, connection, initialMethod, disabled, save, run 
     <p className="text-sm text-muted-foreground sm:col-span-2">الأسرار المحفوظة لا تُعرض. إعداد Webhook اختياري ومنفصل بعد الحفظ؛ لا يمنع القراءة والمزامنة اليدوية المعتمدة. اختيار Demo لا يثبت أن المنشأة الخارجية تجريبية.</p><Button disabled={disabled} type="submit">{form.authMethod === 'api_key' ? 'حفظ واختبار الاتصال' : 'حفظ إعدادات OAuth'}</Button>
   </form></Card>;
 }
-function ReferenceList({ title, data }: { title: string; data: Row[] }) {
-  return <Card title={title}>{data.length ? <ul className="grid max-h-72 gap-2 overflow-auto sm:grid-cols-2">{data.map((r, i) => <li key={`${idOf(r)}:${i}`} className="min-w-0 rounded-lg border p-3 text-sm"><p>{nameOf(r)}</p><p dir="ltr" className="break-all text-start text-xs text-muted-foreground">{idOf(r)}</p></li>)}</ul> : <EmptyState title="لا توجد مراجع محفوظة" hint="زامن هذا المورد للقراءة قبل تعيين المعرفات." />}</Card>;
+export function ReferenceList({ title, data }: { title: string; data: Row[] }) {
+  return <Card title={title}>{data.length ? <ul className="grid max-h-72 gap-2 overflow-auto sm:grid-cols-2">{data.map((r, i) => { const names = wafeqNames(r); return <li key={`${idOf(r)}:${i}`} className="min-w-0 rounded-lg border p-3 text-sm"><p>{names.primary || idOf(r)}</p>{names.secondary && <p dir="ltr" className="text-start text-xs text-muted-foreground">{names.secondary}</p>}<p dir="ltr" className="break-all text-start text-xs text-muted-foreground">{idOf(r)}</p></li>; })}</ul> : <EmptyState title="لا توجد مراجع محفوظة" hint="زامن هذا المورد للقراءة قبل تعيين المعرفات." />}</Card>;
 }
 function mappingKind(m: Row): MappingKind {
   if (m.category === "payment" || m.category === "expense" || m.category === "tax") return m.category;

@@ -3,6 +3,7 @@ import { API_BASE, OAUTH_BASE, WafeqError, createOAuthAuthorization, createRefer
 import { requireDatabaseReadApproval } from './wafeq/read-approval';
 import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 import { wafeqOAuthRedirectUri } from './wafeq-oauth';
+import { normalizeWafeqReference, wafeqNames } from './wafeq-display';
 
 type Row = Record<string, unknown>;
 export type RpcClient = { rpc: (fn: string, args: Row) => Promise<{ data: unknown; error: { message: string } | null }> };
@@ -32,17 +33,10 @@ function authFor(secret: Row, accessToken?: string) {
     ? { kind: "bearer" as const, value: String(accessToken ?? secret["access_token"] ?? "") }
     : { kind: "apiKey" as const, value: String(secret["api_key"] ?? "") };
 }
-function organizationName(value: unknown) {
-  if (typeof value === "string") return value;
-  if (value && typeof value === "object" && !Array.isArray(value)) {
-    const r = value as Row;
-    return String(r["ar"] ?? r["en"] ?? "") || null;
-  }
-  return null;
-}
 function organizationDto(value: unknown) {
   const r = value as Row;
-  return { id: String(r["id"] ?? ""), name: organizationName(r["name"]) };
+  const names = wafeqNames(r);
+  return { id: String(r["id"] ?? ""), name: names.primary || null, name_ar: names.arabic || null, name_en: names.english || null };
 }
 export async function oauthToken(endpoint: "/oauth/token/" | "/oauth/token/revoke/", clientId: string, clientSecret: string, values: Record<string, string>, fetchImpl: typeof fetch = fetch) {
   const body = new URLSearchParams(values);
@@ -115,7 +109,7 @@ export async function testConnection(actor: string, connection: string, selected
     const client = createReferenceClient({ ...base, organization: organizationId });
     const raw = await client.get(`${API_BASE}/organization/`) as Row;
     if (String(raw["id"] ?? "") !== organizationId) throw new Error("هوية منشأة وافق لا تطابق الاختيار");
-    const organization = { id: organizationId, name: organizationName(raw["name"]) };
+    const organization = organizationDto(raw);
     await recheckRead(actor, connection, initial, 'organizations', 'manage');
     await rpc("_wf_record_test_checked", { _actor: actor, _connection: connection, _revision: revision, _approval_id: approval.id, _ok: true, _state: "connected", _error: null, _organization: organization });
     return { ok: true as const, organization };
@@ -159,7 +153,7 @@ export async function syncReferences(actor: string, connection: string, resource
       let count = 0;
       await client.sync(resource as Reference, 100, { since, until }, async page => {
         const orgId = String(secret["wafeq_organization_id"]);
-        const normalized = (page as Row[]).map(row => ({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
+        const normalized = (page as Row[]).map(row => normalizeWafeqReference({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
         await recheckRead(actor, connection, secret, resource, 'sync');
         const approval = approvedRead(secret, connection, resource);
         count += await rpc<number>('_wf_reference_page', {_actor:actor,_connection:connection,_revision:secret['revision'],_organization:orgId,_approval_id:approval.id,_approval_resource:resource,_resource:key,_rows:normalized,_checkpoint:since});

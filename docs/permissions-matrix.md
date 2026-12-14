@@ -1131,5 +1131,7 @@ No role, grant, schema or financial authority changed. The existing owner-approv
 
 Including the existing isolated public-data restore helper in the verification image grants no application, database, Wafeq, banking or MCP capability. The two restore tests retain their existing rejection and typed-row/FK checks; production credentials and networking are not provided to verification containers.
 
+2026-12-14 Wafeq localized reference labels: display normalization adds no role, grant, schema, RPC or financial authority. Existing owner-only management, expiring read approvals, resource scopes and connection identity checks remain unchanged; reference IDs stay the mapping values.
+
 Serving the existing Wafeq logo as a public static SVG adds no connection, synchronization, credential, financial-posting or banking authority.
 
