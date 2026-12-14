@@ -208,7 +208,8 @@ export async function beginOAuth(actor: string, connection: string, origin: stri
   if (origin !== approval.origin) throw new Error('wafeq_oauth_origin_unapproved');
   if (secret["auth_method"] !== "oauth") throw new Error("هذا الاتصال لا يستخدم OAuth");
   const callback = wafeqOAuthRedirectUri(origin);
-  const scopes = [...WAFEQ_READ_SCOPES, ...(WAFEQ_WRITE_TEST_CONNECTIONS.has(connection) ? WAFEQ_TEST_WRITE_SCOPES : [])];
+  // Wafeq's .write scope is documented as read+write, so it replaces the matching .read scope instead of sitting beside it.
+  const scopes = WAFEQ_WRITE_TEST_CONNECTIONS.has(connection) ? [...WAFEQ_READ_SCOPES.filter(scope => !WAFEQ_TEST_WRITE_SCOPES.includes(scope.replace('.read', '.write'))), ...WAFEQ_TEST_WRITE_SCOPES] : WAFEQ_READ_SCOPES;
   const prepared = createOAuthAuthorization(String(secret["oauth_client_id"] ?? ""), callback, scopes);
   const { createHash } = await import("node:crypto");
   await rpc("_wf_oauth_begin", { _actor: actor, _connection: connection, _state_hash: createHash("sha256").update(prepared.state).digest("hex"), _verifier: prepared.verifier });
