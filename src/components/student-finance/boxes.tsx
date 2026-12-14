@@ -1,0 +1,90 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { db, type Row } from "@/components/crud-page";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { selectCls } from "@/components/ui/native-select";
+import { ask, askText } from "@/components/confirm";
+import { ErrorState, LoadingState } from "@/components/states";
+import { arabicError } from "@/lib/session";
+import { SF_KEY } from "@/lib/student-finance/labels";
+import { money } from "./sf-i18n";
+
+/** «الصناديق وأجهزة نقاط البيع»: open/close cash boxes with custody hand-over, and POS daily settlements.
+ * Custody approval is separate from payment approval; POS commission never changes what the student paid. */
+const call = async (fn: string, args: Row) => { const { data, error } = await db.rpc(fn as never, args as never); if (error) throw error; return data as unknown as Row; };
+const STATUS: Record<string, string> = { closed: "بانتظار اعتماد التسليم", approved: "تسليم معتمد", rejected: "تسليم مرفوض" };
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
+
+export function CashBoxes({ schoolId }: { schoolId: string }) {
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: [...SF_KEY, "boxes", schoolId], queryFn: () => call("sf_box_list", { _school: schoolId }) });
+  const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => void qc.invalidateQueries({ queryKey: SF_KEY }), onError: (e) => toast.error(arabicError(e)) });
+  const [closing, setClosing] = useState<Row | null>(null);
+  if (q.isLoading) return <LoadingState />;
+  if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => void q.refetch()} />;
+  const d = q.data!; const outlets = (d["outlets"] as Row[]) ?? [];
+  const boxes = outlets.filter((o) => o["kind"] === "cash_box"); const pos = outlets.filter((o) => o["kind"] === "pos");
+  return <div className="space-y-6">
+    <section className="space-y-2" aria-labelledby="bx"><h3 id="bx" className="font-bold">الصناديق النقدية</h3>
+      {!boxes.length && <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">لا توجد صناديق مهيأة لهذا الفرع.</p>}
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{boxes.map((b) => { const open = b["open"] as Row | null; return <div key={b["id"]} className="rounded-2xl border bg-card p-4">
+        <p className="font-bold">{b["name"]}</p>
+        {open ? <><p className="mt-1 text-sm">مفتوح منذ <bdi dir="ltr">{new Date(open["opened_at"]).toLocaleString("ar-SA-u-nu-latn")}</bdi></p><p className="text-sm">النقد المتوقع: <b>{money(open["expected"])}</b></p>
+          {b["mine"] && <Button className="mt-3" size="sm" onClick={() => setClosing({ ...open, outlet: b["name"] })}>إغلاق وتسليم العهدة</Button>}</>
+          : <><p className="mt-1 text-sm text-muted-foreground">مغلق — لا يُقبل التحصيل منه حتى يُفتح.</p>{b["mine"] && <Button className="mt-3" size="sm" variant="outline" disabled={m.isPending} onClick={() => m.mutate({ fn: "sf_box_open", args: { _outlet: b["id"] } }, { onSuccess: () => toast.success("فُتح الصندوق") })}>فتح الصندوق</Button>}</>}
+      </div>; })}</div>
+    </section>
+    {closing && <CloseForm s={closing} staff={(d["staff"] as Row[]) ?? []} busy={m.isPending} onCancel={() => setClosing(null)} onSave={(counted, to, notes) => m.mutate({ fn: "sf_box_close", args: { _session: closing["id"], _counted: counted, _handed_to: to, _notes: notes || null } }, { onSuccess: (r) => { toast.success(`أُغلق الصندوق — الفرق ${money(r["difference"])}`); setClosing(null); } })} />}
+    <section className="space-y-2" aria-labelledby="bxs"><h3 id="bxs" className="font-bold">جلسات الصناديق وتسليم العهدة</h3>
+      <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الصندوق", "أغلقه", "المستلم", "المتوقع", "المعدود", "الفرق", "الحالة", ""].map((h, i) => <th key={i} className="p-2 text-start">{h}</th>)}</tr></thead>
+        <tbody>{((d["sessions"] as Row[]) ?? []).map((s) => <tr key={s["id"]} className="border-t"><td className="p-2">{s["outlet"]}</td><td className="p-2 text-xs">{s["closer"] ?? "—"}</td><td className="p-2 text-xs">{s["receiver"] ?? "—"}</td>
+          <td className="p-2 tabular-nums">{money(s["expected"])}</td><td className="p-2 tabular-nums">{money(s["counted"])}</td><td className={`p-2 tabular-nums ${Number(s["difference"]) < 0 ? "text-destructive" : Number(s["difference"]) > 0 ? "text-amber-700" : ""}`}>{money(s["difference"])}{s["close_notes"] ? <span className="block text-xs text-muted-foreground">{s["close_notes"]}</span> : null}</td>
+          <td className="p-2 text-xs">{STATUS[s["status"]]}{s["decide_reason"] ? <span className="block text-muted-foreground">{s["decide_reason"]}</span> : null}</td>
+          <td className="p-2">{s["can_decide"] && <div className="flex gap-1"><Button size="sm" onClick={async () => { if (await ask("اعتماد استلام العهدة؟")) m.mutate({ fn: "sf_box_decide", args: { _session: s["id"], _approve: true } }); }}>اعتماد</Button>
+            <Button size="sm" variant="outline" onClick={async () => { const reason = await askText("سبب رفض التسليم", { ok: "رفض" }); if (reason) m.mutate({ fn: "sf_box_decide", args: { _session: s["id"], _approve: false, _reason: reason } }); }}>رفض</Button></div>}</td></tr>)}</tbody></table>
+        {!((d["sessions"] as Row[]) ?? []).length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد جلسات مغلقة بعد.</p>}</div>
+    </section>
+    {pos.length > 0 && <PosSettle pos={pos} settlements={(d["settlements"] as Row[]) ?? []} canApprove={!!d["can_approve"]} />}
+  </div>;
+}
+
+function CloseForm({ s, staff, busy, onSave, onCancel }: { s: Row; staff: Row[]; busy: boolean; onSave: (c: number, to: string, n: string) => void; onCancel: () => void }) {
+  const [counted, setCounted] = useState(""); const [to, setTo] = useState(""); const [notes, setNotes] = useState("");
+  const diff = counted === "" ? null : Math.round((Number(counted) - Number(s["expected"])) * 100) / 100;
+  return <section className="space-y-3 rounded-2xl border-2 border-primary/30 bg-card p-4" aria-labelledby="bxc"><h3 id="bxc" className="font-bold">إغلاق {s["outlet"]}</h3>
+    <div className="grid gap-3 sm:grid-cols-3">
+      <div className="space-y-1"><Label>النقد المتوقع</Label><p className="h-10 rounded-lg border bg-muted px-3 py-2 tabular-nums">{money(s["expected"])}</p></div>
+      <div className="space-y-1"><Label htmlFor="bx-c">المبلغ المعدود</Label><Input id="bx-c" type="number" min="0" step="0.01" value={counted} onChange={(e) => setCounted(e.target.value)} /></div>
+      <div className="space-y-1"><Label htmlFor="bx-t">مستلم العهدة</Label><select id="bx-t" className={selectCls("w-full")} value={to} onChange={(e) => setTo(e.target.value)}><option value="">اختر</option>{staff.map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}</option>)}</select></div>
+    </div>
+    {diff !== null && diff !== 0 && <div className="space-y-1"><Label htmlFor="bx-n">{diff < 0 ? `عجز ${money(-diff)}` : `زيادة ${money(diff)}`} — السبب</Label><Input id="bx-n" value={notes} onChange={(e) => setNotes(e.target.value)} /></div>}
+    <div className="flex gap-2"><Button disabled={busy || counted === "" || !to || (diff !== 0 && notes.trim().length < 5)} onClick={() => onSave(Number(counted), to, notes)}>إغلاق وتسليم</Button><Button variant="ghost" onClick={onCancel}>إلغاء</Button></div>
+  </section>;
+}
+
+function PosSettle({ pos, settlements, canApprove }: { pos: Row[]; settlements: Row[]; canApprove: boolean }) {
+  const qc = useQueryClient(); const [outlet, setOutlet] = useState(String(pos[0]?.["id"] ?? "")); const [day, setDay] = useState(today()); const [ref, setRef] = useState(""); const [doc, setDoc] = useState("");
+  const pv = useQuery({ enabled: canApprove && !!outlet && !!day, queryKey: [...SF_KEY, "pos-preview", outlet, day], queryFn: () => call("sf_pos_settle", { _outlet: outlet, _day: day, _save: false }) });
+  const save = useMutation({ mutationFn: () => call("sf_pos_settle", { _outlet: outlet, _day: day, _bank_ref: ref || null, _fee_doc: doc || null, _save: true }), onSuccess: () => { toast.success("حُفظت تسوية الجهاز"); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
+  const p = pv.data;
+  return <section className="space-y-3" aria-labelledby="pos"><h3 id="pos" className="font-bold">تسويات أجهزة نقاط البيع</h3>
+    <p className="text-xs text-muted-foreground">العمولة لا تُنقص المبلغ المسدد من ولي الأمر؛ تُفصل فقط بين إجمالي التحصيل وصافي الإيداع البنكي. ضريبة العمولة لا تُعد ضريبة مدخلات قابلة للاسترداد إلا مع رقم مستند ضريبي موثق.</p>
+    {canApprove && <div className="space-y-3 rounded-2xl border bg-card p-4">
+      <div className="grid gap-3 sm:grid-cols-4">
+        <div className="space-y-1"><Label htmlFor="pos-o">الجهاز</Label><select id="pos-o" className={selectCls("w-full")} value={outlet} onChange={(e) => setOutlet(e.target.value)}>{pos.map((o) => <option key={o["id"]} value={o["id"]}>{o["name"]} ({o["fee_pct"]}%{Number(o["fee_fixed"]) ? ` + ${o["fee_fixed"]}` : ""})</option>)}</select></div>
+        <div className="space-y-1"><Label htmlFor="pos-d">اليوم</Label><Input id="pos-d" type="date" value={day} onChange={(e) => setDay(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="pos-r">مرجع الإيداع البنكي</Label><Input id="pos-r" value={ref} onChange={(e) => setRef(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="pos-f">رقم مستند العمولة الضريبي</Label><Input id="pos-f" value={doc} onChange={(e) => setDoc(e.target.value)} /></div>
+      </div>
+      {pv.isLoading ? <LoadingState rows={1} /> : pv.error ? <ErrorState message={arabicError(pv.error)} /> : p && <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
+        {[["العمليات", String(p["txn_count"])], ["إجمالي التحصيل", money(p["gross"])], ["العمولة", money(p["fee"])], ["ضريبة العمولة", money(p["fee_vat"])], ["صافي الإيداع", money(p["net"])]].map(([a, b]) => <div key={a} className="rounded-lg bg-muted p-2"><dt className="text-xs text-muted-foreground">{a}</dt><dd className="font-bold tabular-nums">{b}</dd></div>)}</dl>}
+      {p?.["existing"] ? <p className="text-sm text-muted-foreground">هذا اليوم مسوّى مسبقًا.</p> : <Button disabled={save.isPending || !p || !Number(p["txn_count"])} onClick={() => save.mutate()}>حفظ التسوية</Button>}
+    </div>}
+    <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الجهاز", "اليوم", "العمليات", "الإجمالي", "العمولة", "الضريبة", "الصافي", "المرجع"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+      <tbody>{settlements.map((x) => <tr key={x["id"]} className="border-t"><td className="p-2">{x["outlet"]}</td><td className="p-2 tabular-nums" dir="ltr">{x["day"]}</td><td className="p-2">{x["txn_count"]}</td><td className="p-2 tabular-nums">{money(x["gross"])}</td><td className="p-2 tabular-nums">{money(x["fee"])}</td><td className="p-2 tabular-nums">{money(x["fee_vat"])}{x["fee_vat_recoverable"] ? "" : <span className="block text-xs text-muted-foreground">غير قابلة للاسترداد</span>}</td><td className="p-2 font-bold tabular-nums">{money(x["net"])}</td><td className="p-2 text-xs">{x["bank_ref"] ?? "—"}</td></tr>)}</tbody></table>
+      {!settlements.length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد تسويات بعد.</p>}</div>
+  </section>;
+}

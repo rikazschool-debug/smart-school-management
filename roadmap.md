@@ -5,10 +5,10 @@
 - [x] Collection screen shows only authorized outlets/methods (auto single); server trigger enforces and stores collector, outlet, method, collecting branch. SQL acceptance 12/12 (rolled back). Browser check pending (no agent sign-in on this backend).
 - [x] Customer model (guardian default, frozen after first link), «مطابقة وربط العملاء» with strong-identifier suggestions, manual link with reason, unlink history, pending-create queue (sent only once posting is approved). SQL acceptance rolled back.
 - [ ] Prior Wafeq invoices/payments review and opening-balance approval without re-recognition.
-- [ ] Mappings for outlets, POS clearing, commission, cash over/short, credit notes; block posting on missing/invalid mapping.
-- [ ] POS commission tariffs with snapshot, expected vs actual.
+- [x] Mappings for outlets, POS clearing, commission, cash over/short, credit notes; block posting on missing/invalid mapping. (fees per device, daily settlement 10,000→80+12→9,908 verified)
+- [x] POS commission tariffs with snapshot, expected vs actual. (fees per device, daily settlement 10,000→80+12→9,908 verified)
 - [ ] Cash box cycle: open, close, over/short, custody hand-over, transfers, bank deposit, approval, corrections.
-- [ ] Bank reconciliation extensions (POS settlements, grouped deposits) on the existing section.
+- [x] Bank reconciliation extensions (POS settlements, grouped deposits) on the existing section. (fees per device, daily settlement 10,000→80+12→9,908 verified)
 - [ ] Real worker posting of synthetic operations; permission status screen; reports; acceptance tests; phase-2 report.
 
 ## Dec 14 — Wafeq final technical acceptance (isolated; NOT FINALLY ACCEPTED)

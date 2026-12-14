@@ -2102,3 +2102,7 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 ## Dec 14 2026 — Phase 2 slice 3: accounting customers
 - New wf_customer_settings, wf_customer_links; RPCs wf_customer_model_set, wf_customer_matches, wf_customer_link, wf_customer_unlink, wf_customer_history.
 - Rolled-back acceptance on connection «اختبار» (real synced Wafeq customer co_gDepxGe7whRnbwA8sSGx8C): Rikaz-reference match suggested; same-name guardian got 0 suggestions; double link of one contact refused; manual without reason refused; wrong model refused; model change refused after a link; pending-create recorded; unlink kept history with reason; 0 students created. Typecheck OK. Not browser-verified.
+
+## Dec 14 2026 — Phase 2 slice 4: cash boxes and POS commissions
+- New sf_box_sessions, sf_pos_settlements; outlet commission/account fields; RPCs sf_box_open/close/decide/list, sf_pos_settle.
+- Rolled-back acceptance: closed box refuses collection; double open refused; close with difference needs reason; self hand-over refused; expected 1000, counted 990, difference −10; closer cannot approve; receiver approved; POS preview/save 10,000 gross, 80 fee, 12 VAT, 9,908 net (2 txns); repeat returns existing; student balance shows full 11,000 paid. Typecheck OK. Not browser-verified.

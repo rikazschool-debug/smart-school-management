@@ -14,7 +14,7 @@ import { arabicError } from "@/lib/session";
 import { SF_KEY } from "@/lib/student-finance/labels";
 
 /** «تهيئة وصلاحيات وسائل ومنافذ القبض» (owner, year-independent). All writes via sf_method_save/sf_outlet_save/sf_channel_delete. */
-type Setup = { enforced: boolean; methods: Row[]; outlets: Row[]; schools: Row[]; staff: Row[]; accounts: Row[] };
+type Setup = { enforced: boolean; methods: Row[]; outlets: Row[]; schools: Row[]; staff: Row[]; accounts: Row[]; ledger: Row[] };
 const BASE: Record<string, string> = { cash: "نقدي", mada: "مدى", credit_card: "بطاقة ائتمانية (فيزا/ماستركارد)", bank: "حوالة بنكية (تحتاج اعتماد المحاسب)", electronic: "دفع إلكتروني", other: "أخرى" };
 const KIND: Record<string, string> = { cash_box: "صندوق نقدي", pos: "جهاز نقاط بيع", bank_account: "حساب بنكي", e_payment: "منفذ دفع إلكتروني", other: "أخرى" };
 const call = async (fn: string, args: Row) => { const { data, error } = await db.rpc(fn as never, args as never); if (error) throw error; return data as unknown; };
@@ -85,6 +85,7 @@ function OutletDialog({ d, initial, onSave, onClose, pending }: { d: Setup; init
   const [v, setV] = useState<Row>(initial); const set = (k: string, x: unknown) => setV((o) => ({ ...o, [k]: x }));
   const ok = /^[A-Za-z0-9_-]{2,30}$/.test(String(v["code"])) && String(v["name"]).trim().length >= 2 && v["school_id"] && (v["methods"] as string[]).length > 0;
   const f = (k: string, label: string, ltr = false) => <div className="space-y-1"><Label htmlFor={`ou-${k}`}>{label}</Label><Input id={`ou-${k}`} dir={ltr ? "ltr" : undefined} value={v[k] ?? ""} onChange={(e) => set(k, e.target.value)} /></div>;
+  const accSel = (k: string, label: string) => <div className="space-y-1"><Label htmlFor={`ou-${k}`}>{label}</Label><select id={`ou-${k}`} className={selectCls("w-full")} value={v[k] ?? ""} onChange={(e) => set(k, e.target.value)}><option value="">غير محدد</option>{(d.ledger ?? []).map((a) => <option key={`${a["connection"]}-${a["id"]}`} value={a["id"]}>{a["code"] ? `${a["code"]} — ` : ""}{a["name"]} ({a["connection"]})</option>)}</select></div>;
   return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-h-[90vh] max-w-2xl overflow-y-auto"><DialogHeader><DialogTitle>{v["id"] ? "تعديل منفذ القبض" : "منفذ قبض جديد"}</DialogTitle></DialogHeader>
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-1"><Label htmlFor="ou-code">الرمز</Label><Input id="ou-code" dir="ltr" disabled={!!v["id"]} value={v["code"]} onChange={(e) => set("code", e.target.value)} /></div>
@@ -94,6 +95,8 @@ function OutletDialog({ d, initial, onSave, onClose, pending }: { d: Setup; init
       <div className="space-y-1"><Label htmlFor="ou-resp">الموظف المسؤول</Label><select id="ou-resp" className={selectCls("w-full")} value={v["responsible_user"] ?? ""} onChange={(e) => set("responsible_user", e.target.value)}><option value="">—</option>{d.staff.map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select></div>
       <div className="space-y-1"><Label htmlFor="ou-starts">تاريخ بدء الاستخدام</Label><Input id="ou-starts" type="date" value={v["starts"] ?? ""} onChange={(e) => set("starts", e.target.value)} /></div>
       {v["kind"] === "pos" && <>{f("tid", "رقم الجهاز TID", true)}{f("mid", "رقم التاجر MID", true)}</>}
+      {v["kind"] === "pos" && <>{f("fee_pct", "نسبة العمولة %", true)}{f("fee_fixed", "عمولة ثابتة لكل عملية", true)}{f("fee_vat_pct", "ضريبة العمولة %", true)}{accSel("fee_wafeq_account", "حساب العمولة في وافق")}{accSel("fee_vat_wafeq_account", "حساب ضريبة العمولة في وافق")}</>}
+      {v["kind"] === "cash_box" && <>{accSel("shortage_wafeq_account", "حساب عجز الصندوق في وافق")}{accSel("surplus_wafeq_account", "حساب زيادة الصندوق في وافق")}</>}
       {(v["kind"] === "pos" || v["kind"] === "bank_account") && <>{f("bank_name", "البنك")}{f("bank_account_ref", "الحساب البنكي المرتبط")}</>}
       <div className="space-y-1 sm:col-span-2"><Label htmlFor="ou-acc">الحساب المقابل في وافق</Label><select id="ou-acc" className={selectCls("w-full")} value={v["wafeq_account_id"] ?? ""} onChange={(e) => set("wafeq_account_id", e.target.value)}><option value="">غير محدد</option>{d.accounts.map((a) => <option key={`${a["connection"]}-${a["id"]}`} value={a["id"]}>{a["code"] ? `${a["code"]} — ` : ""}{a["name"]} ({a["connection"]})</option>)}</select>
         <p className="text-xs text-muted-foreground">الحسابات من المراجع المتزامنة مع وافق (المفعّل لها السداد). لا يُعتمد أي حساب تلقائيًا للترحيل.</p></div>

@@ -25312,6 +25312,92 @@ export type Database = {
           },
         ]
       }
+      sf_box_sessions: {
+        Row: {
+          close_notes: string | null
+          closed_at: string | null
+          closed_by: string | null
+          counted: number | null
+          created_at: string
+          decide_reason: string | null
+          decided_at: string | null
+          decided_by: string | null
+          difference: number | null
+          expected: number | null
+          handed_to: string | null
+          id: string
+          opened_at: string
+          opened_by: string
+          org_id: string
+          outlet_id: string
+          school_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          close_notes?: string | null
+          closed_at?: string | null
+          closed_by?: string | null
+          counted?: number | null
+          created_at?: string
+          decide_reason?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          difference?: number | null
+          expected?: number | null
+          handed_to?: string | null
+          id?: string
+          opened_at?: string
+          opened_by: string
+          org_id: string
+          outlet_id: string
+          school_id: string
+          status?: string
+        }
+        Update: {
+          close_notes?: string | null
+          closed_at?: string | null
+          closed_by?: string | null
+          counted?: number | null
+          created_at?: string
+          decide_reason?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          difference?: number | null
+          expected?: number | null
+          handed_to?: string | null
+          id?: string
+          opened_at?: string
+          opened_by?: string
+          org_id?: string
+          outlet_id?: string
+          school_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_box_sessions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_box_sessions_outlet_id_fkey"
+            columns: ["outlet_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outlets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_box_sessions_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_carries: {
         Row: {
           amount: number
@@ -25644,6 +25730,7 @@ export type Database = {
         Row: {
           accounting_confirmed: boolean
           amount: number
+          box_session_id: string | null
           collect_school_id: string | null
           collector_id: string | null
           created_at: string
@@ -25670,6 +25757,7 @@ export type Database = {
         Insert: {
           accounting_confirmed?: boolean
           amount: number
+          box_session_id?: string | null
           collect_school_id?: string | null
           collector_id?: string | null
           created_at?: string
@@ -25695,6 +25783,7 @@ export type Database = {
         Update: {
           accounting_confirmed?: boolean
           amount?: number
+          box_session_id?: string | null
           collect_school_id?: string | null
           collector_id?: string | null
           created_at?: string
@@ -25718,6 +25807,13 @@ export type Database = {
           wafeq_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "sf_collections_box_session_id_fkey"
+            columns: ["box_session_id"]
+            isOneToOne: false
+            referencedRelation: "sf_box_sessions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sf_collections_collect_school_id_fkey"
             columns: ["collect_school_id"]
@@ -26410,6 +26506,11 @@ export type Database = {
           bank_name: string | null
           code: string
           created_at: string
+          fee_fixed: number
+          fee_pct: number
+          fee_vat_pct: number
+          fee_vat_wafeq_account: string | null
+          fee_wafeq_account: string | null
           id: string
           kind: string
           mid: string | null
@@ -26417,7 +26518,9 @@ export type Database = {
           org_id: string
           responsible_user: string | null
           school_id: string
+          shortage_wafeq_account: string | null
           starts: string | null
+          surplus_wafeq_account: string | null
           tid: string | null
           updated_at: string
           wafeq_account_id: string | null
@@ -26429,6 +26532,11 @@ export type Database = {
           bank_name?: string | null
           code: string
           created_at?: string
+          fee_fixed?: number
+          fee_pct?: number
+          fee_vat_pct?: number
+          fee_vat_wafeq_account?: string | null
+          fee_wafeq_account?: string | null
           id?: string
           kind: string
           mid?: string | null
@@ -26436,7 +26544,9 @@ export type Database = {
           org_id: string
           responsible_user?: string | null
           school_id: string
+          shortage_wafeq_account?: string | null
           starts?: string | null
+          surplus_wafeq_account?: string | null
           tid?: string | null
           updated_at?: string
           wafeq_account_id?: string | null
@@ -26447,6 +26557,11 @@ export type Database = {
           bank_name?: string | null
           code?: string
           created_at?: string
+          fee_fixed?: number
+          fee_pct?: number
+          fee_vat_pct?: number
+          fee_vat_wafeq_account?: string | null
+          fee_wafeq_account?: string | null
           id?: string
           kind?: string
           mid?: string | null
@@ -26454,7 +26569,9 @@ export type Database = {
           org_id?: string
           responsible_user?: string | null
           school_id?: string
+          shortage_wafeq_account?: string | null
           starts?: string | null
+          surplus_wafeq_account?: string | null
           tid?: string | null
           updated_at?: string
           wafeq_account_id?: string | null
@@ -26601,6 +26718,83 @@ export type Database = {
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_pos_settlements: {
+        Row: {
+          bank_ref: string | null
+          created_at: string
+          created_by: string | null
+          day: string
+          fee: number
+          fee_doc_ref: string | null
+          fee_vat: number
+          fee_vat_recoverable: boolean
+          gross: number
+          id: string
+          net: number
+          org_id: string
+          outlet_id: string
+          school_id: string
+          txn_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          bank_ref?: string | null
+          created_at?: string
+          created_by?: string | null
+          day: string
+          fee: number
+          fee_doc_ref?: string | null
+          fee_vat: number
+          fee_vat_recoverable?: boolean
+          gross: number
+          id?: string
+          net: number
+          org_id: string
+          outlet_id: string
+          school_id: string
+          txn_count: number
+        }
+        Update: {
+          bank_ref?: string | null
+          created_at?: string
+          created_by?: string | null
+          day?: string
+          fee?: number
+          fee_doc_ref?: string | null
+          fee_vat?: number
+          fee_vat_recoverable?: boolean
+          gross?: number
+          id?: string
+          net?: number
+          org_id?: string
+          outlet_id?: string
+          school_id?: string
+          txn_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_pos_settlements_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_pos_settlements_outlet_id_fkey"
+            columns: ["outlet_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outlets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_pos_settlements_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
             referencedColumns: ["id"]
           },
         ]
@@ -38120,6 +38314,7 @@ export type Database = {
           obligation_id: string
         }[]
       }
+      _sf_box_expected: { Args: { _s: string }; Returns: number }
       _sf_bulk_rows: {
         Args: {
           _grade: string
@@ -38284,6 +38479,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      _sf_pos_calc: { Args: { _day: string; _outlet: string }; Returns: Json }
       _sf_prev_rows: {
         Args: { _school: string; _students: string[]; _yk: string }
         Returns: Json
@@ -44919,6 +45115,21 @@ export type Database = {
         Returns: Json
       }
       sf_arrears: { Args: { _school: string; _year?: string }; Returns: Json }
+      sf_box_close: {
+        Args: {
+          _counted: number
+          _handed_to: string
+          _notes?: string
+          _session: string
+        }
+        Returns: Json
+      }
+      sf_box_decide: {
+        Args: { _approve: boolean; _reason?: string; _session: string }
+        Returns: undefined
+      }
+      sf_box_list: { Args: { _school: string }; Returns: Json }
+      sf_box_open: { Args: { _outlet: string }; Returns: string }
       sf_bulk_apply: {
         Args: {
           _grade?: string
@@ -45087,6 +45298,16 @@ export type Database = {
       }
       sf_pending_creation: {
         Args: { _school: string; _year: string }
+        Returns: Json
+      }
+      sf_pos_settle: {
+        Args: {
+          _bank_ref?: string
+          _day: string
+          _fee_doc?: string
+          _outlet: string
+          _save?: boolean
+        }
         Returns: Json
       }
       sf_previous_detail: {
