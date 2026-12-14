@@ -1,5 +1,12 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-14 — Wafeq connection lifecycle (test only)
+- Existing create/multiple connections, edit, temporary disable/re-enable, OAuth revoke and credential re-entry/reauthorization retained. Added owner-only permanent deletion for completely unused connections and read-only archive for connections with configuration, references or financial history.
+- Archive clears local credentials, revokes read approval, increments the revision and stops test/sync/OAuth/Webhook/new-operation writes while preserving organization identity, references, operations and audit. Delete refuses every operational/configuration reference, removes only disposable OAuth states and keeps immutable audit rows with the deleted connection UUID.
+- UI exposes status-specific actions and archived state, hides deletion when records exist, and removes cached details after deletion. Fixed two actual defects found by acceptance: OAuth begin was not audited, and OAuth client ID disappeared from the edit form after save. Switching authentication methods now requires the new method's credentials.
+- Evidence: real test-Auth lifecycle 33/33; real browser 10/10 with zero external Wafeq calls/errors/secrets; isolated phase-02 27/27; RLS 96/96; full regression 1,853 passed/8 external-provider skips; typecheck/build OK. Existing connections and original financial fingerprints unchanged. Synthetic protected-history organizations retired, accounts removed/disabled, no production/publication/external posting.
+- The migration linter again reported 1,651 pre-existing findings; this change introduced none and the standing deferred general review remains separate.
+
 ## 2026-12-14 — Wafeq OAuth redirect URI display (test only)
 - Added a read-only current-origin Redirect URI below OAuth Client Secret, with an exact copy action and the requested Wafeq developer-portal instruction. One shared builder now supplies the displayed URL, authorization request and token exchange.
 - No connection credentials, saved settings, grants, financial records or external-posting controls changed; no publication or external request occurred.

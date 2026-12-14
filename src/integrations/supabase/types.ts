@@ -32188,13 +32188,6 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "wf_audit_connection_id_fkey"
-            columns: ["connection_id"]
-            isOneToOne: false
-            referencedRelation: "wf_connections"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "wf_audit_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
@@ -32248,6 +32241,8 @@ export type Database = {
       wf_connections: {
         Row: {
           api_key_cipher: string | null
+          archive_reason: string | null
+          archived_at: string | null
           auth_method: string
           created_at: string
           created_by: string
@@ -32286,6 +32281,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           api_key_cipher?: string | null
+          archive_reason?: string | null
+          archived_at?: string | null
           auth_method: string
           created_at?: string
           created_by: string
@@ -32323,6 +32320,8 @@ export type Database = {
         }
         Update: {
           api_key_cipher?: string | null
+          archive_reason?: string | null
+          archived_at?: string | null
           auth_method?: string
           created_at?: string
           created_by?: string
@@ -38321,6 +38320,10 @@ export type Database = {
         Args: { _actor: string; _connection: string }
         Returns: undefined
       }
+      _wf_connection_archive: {
+        Args: { _actor: string; _connection: string; _reason: string }
+        Returns: undefined
+      }
       _wf_connection_authorize: {
         Args: {
           _action: string
@@ -38328,6 +38331,14 @@ export type Database = {
           _connection: string
           _org: string
         }
+        Returns: undefined
+      }
+      _wf_connection_deletable: {
+        Args: { _connection: string }
+        Returns: boolean
+      }
+      _wf_connection_delete: {
+        Args: { _actor: string; _connection: string; _reason: string }
         Returns: undefined
       }
       _wf_connection_disabled: {

@@ -81,6 +81,26 @@ export const setWafeqConnectionDisabled = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
+export const archiveWafeqConnection = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ reason: z.string().trim().min(3).max(500) }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const r = await supabaseAdmin.rpc('_wf_connection_archive' as never, { _actor: context.userId, _connection: data.connectionId, _reason: data.reason } as never);
+    if (r.error) throw new Error(r.error.message);
+    return { ok: true as const };
+  });
+
+export const deleteWafeqConnection = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ reason: z.string().max(500).default('') }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const r = await supabaseAdmin.rpc('_wf_connection_delete' as never, { _actor: context.userId, _connection: data.connectionId, _reason: data.reason } as never);
+    if (r.error) throw new Error(r.error.message);
+    return { ok: true as const };
+  });
+
 export const tickWafeqWorker = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth]).inputValidator(org)
   .handler(async ({ data, context }) => {

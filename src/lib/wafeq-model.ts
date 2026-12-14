@@ -1,6 +1,6 @@
 /** Client-only vocabulary; never import the server connector here. */
 export const WAFEQ_LOGO = "/__l5e/assets-v1/6e98d828-6b66-4e82-8298-97abfd1c8207/wafeq-logo.svg";
-export const STATUS_LABELS = { disconnected: "غير متصل", pending: "بانتظار التحقق", connected: "متصل", invalid: "بيانات اتصال غير صالحة", insufficient: "صلاحيات غير كافية", disabled: "معطّل" } as const;
+export const STATUS_LABELS = { disconnected: "غير متصل", pending: "بانتظار التحقق", connected: "متصل", invalid: "بيانات اتصال غير صالحة", insufficient: "صلاحيات غير كافية", disabled: "معطّل", archived: "مؤرشف" } as const;
 export type WafeqStatus = keyof typeof STATUS_LABELS;
 export const RESOURCE_LABELS = { organization: "المنشأة الحالية", organizations: "المنشآت", branches: "الفروع", accounts: "الحسابات", bankAccounts: "الحسابات البنكية", paymentAccounts: "حسابات السداد", costCenters: "مراكز التكلفة", taxRates: "الضرائب", customers: "العملاء", suppliers: "الموردون", items: "الخدمات والبنود", financial_settings: "الإعدادات المالية", invoices: "الفواتير", payments: "المدفوعات", creditNotes: "الإشعارات الدائنة", debitNotes: "الإشعارات المدينة", bills: "فواتير الموردين", expenses: "المصروفات", purchaseOrders: "أوامر الشراء", journals: "القيود" } as const;
 export type WafeqResource = keyof typeof RESOURCE_LABELS;

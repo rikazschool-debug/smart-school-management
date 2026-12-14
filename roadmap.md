@@ -1,3 +1,10 @@
+## Dec 14 — Wafeq connection lifecycle management (test only)
+- [x] Inventory existing create/edit/disable/re-enable/OAuth revoke/reauthorize behavior across UI, server and database.
+- [x] Add audited permanent deletion for unused connections and archive for financially referenced connections, preserving all accounting records.
+- [x] Expose clear per-state actions and verify owner-only authority plus connection isolation with disposable fixtures.
+- [x] Actual lifecycle 33/33, browser 10/10, isolated foundation 27/27, RLS 96/96 and full regression 1,853 passed/8 skipped; existing connections and original financial fingerprints unchanged.
+- [x] Added missing OAuth-begin audit, retained OAuth client ID on edit, and removed deleted-connection queries. No external call, posting activation, publication or production change.
+
 ## Dec 14 — Wafeq OAuth redirect URI display
 - [x] Show the current environment's exact OAuth callback below Client Secret, read-only with copy feedback and the Wafeq developer-portal instruction.
 - [x] Reuse one URL builder for the displayed value, authorization request and token exchange; no connection mechanism, saved connection, financial control or posting change.
