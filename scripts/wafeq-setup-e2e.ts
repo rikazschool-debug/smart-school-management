@@ -5,6 +5,8 @@ import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { TestRun } from './lib/test-run';
 import { assertTestUrl } from './lib/cleanup-policy';
+import { buildSourcePreview } from '../src/lib/wafeq/financial';
+import { PRIVATE_EDUCATION_CITIZEN_REASON, TAX_SCHEMA_VERSION } from '../src/lib/wafeq/tax';
 
 const url = process.env['SUPABASE_URL']; assertTestUrl(url);
 const admin = createClient(url!, process.env['SUPABASE_SERVICE_ROLE_KEY']!, { auth: { persistSession: false } });
@@ -77,7 +79,7 @@ if (process.argv.includes('--recover')) {
     await must(owner.client.rpc('school_year_structure_add', { _school: school, _year: year, _kind: 'grade', _name: 'أول', _stage: stage, _order: 1 }));
     const term = (await must(owner.client.from('terms').insert({ school_id: school, year_id: year, name: 'الفصل الدراسي الأول', start_date: '2026-08-01', end_date: '2027-01-15' }).select('id').single())).id;
     const section = (await must(owner.client.from('sections').insert({ school_id: school, grade_id: grade, year_id: year, term_id: term, name: 'أ', capacity: 30 }).select('id').single())).id;
-    const student = (await must(owner.client.from('students').insert({ school_id: school, full_name: 'طالب إعداد وافق', status: 'active' }).select('id').single())).id;
+    const student = (await must(owner.client.from('students').insert({ school_id: school, full_name: 'طالب إعداد وافق', national_id: `1${String(Date.now()).slice(-9)}`, status: 'active' }).select('id,national_id').single())).id;
     await must(admin.from('enrollments').insert({ school_id: school, student_id: student, section_id: section, year_id: year, status: 'active' }));
     const guardian = (await must(admin.from('guardians').insert({ school_id: school, full_name: 'ولي إعداد وافق' }).select('id').single())).id;
     await must(admin.from('student_guardians').insert({ school_id: school, student_id: student, guardian_id: guardian, relationship: 'father', verified: true, can_follow: true }));
@@ -101,8 +103,8 @@ if (process.argv.includes('--recover')) {
     await must(admin.from('wf_reference').insert(copied));
     const refs = await must(admin.from('wf_reference').select('resource,external_id,payload').eq('connection_id', connection));
     const pick = (resource: string, predicate: (payload: any) => boolean = () => true) => refs.find(row => row.resource === resource && predicate(row.payload))!;
-    const branch = pick('branches'), revenue = pick('accounts', payload => payload.classification === 'REVENUE'), expense = pick('accounts', payload => payload.classification === 'EXPENSE'), payment = pick('payment_accounts'), salesTax = pick('tax_rates', payload => payload.tax_type === 'SALES'), purchaseTax = pick('tax_rates', payload => payload.tax_type === 'PURCHASES');
-    check('03 actual imported branches/accounts/payment/taxes copied without external calls', [branch, revenue, expense, payment, salesTax, purchaseTax].every(Boolean));
+    const branch = pick('branches'), revenue = pick('accounts', payload => payload.classification === 'REVENUE'), expense = pick('accounts', payload => payload.classification === 'EXPENSE'), payment = pick('payment_accounts'), salesTax = pick('tax_rates', payload => payload.tax_type === 'SALES' && Number(payload.rate) > 0), citizenTax = pick('tax_rates', payload => payload.name === 'Zero-Rated Domestic Sales'), purchaseTax = pick('tax_rates', payload => payload.tax_type === 'PURCHASES');
+    check('03 actual imported branches/accounts/payment/taxes copied without external calls', [branch, revenue, expense, payment, salesTax, citizenTax, purchaseTax].every(Boolean));
 
     const catalog = async (actor: string, kind: string, selectedYear: string | null = year) => must(admin.rpc('_wf_setup_sources', { _actor: actor, _org: org, _connection: connection, _kind: kind, _school: school, _year: selectedYear })) as any;
     const revenueCatalog = await catalog(owner.id, 'revenue'), paymentCatalog = await catalog(owner.id, 'payment', null), expenseCatalog = await catalog(owner.id, 'expense', null), customerCatalog = await catalog(owner.id, 'customer', null), discountCatalog = await catalog(owner.id, 'discount'), obligationCatalog = await catalog(owner.id, 'obligation');
@@ -116,7 +118,9 @@ if (process.argv.includes('--recover')) {
     check('11 outsider cannot read source catalog', !!(await admin.rpc('_wf_setup_sources', { _actor: outsider.id, _org: org, _connection: connection, _kind: 'revenue', _school: school, _year: year })).error);
 
     const saveMapping = (id: string | null, payload: Record<string, unknown>) => owner.client.rpc('wf_mapping_save', { _org: org, _id: id, _p: { connection_id: connection, school_id: school, ...payload } });
-    const revenueMapping = await saveMapping(null, { category: 'revenue', key: 'revenue.tuition', year_id: year, value: { account_id: revenue.external_id, tax_rate_id: salesTax.external_id }, approved: true });
+    const invalidCitizen = await saveMapping(null, { category: 'revenue', key: 'revenue.tuition', year_id: year, value: { account_id: revenue.external_id, tax_rate_id: salesTax.external_id, citizen_tax_rate_id: salesTax.external_id, citizen_exemption_reason: PRIVATE_EDUCATION_CITIZEN_REASON, tax_schema_version: TAX_SCHEMA_VERSION }, approved: true });
+    check('11A ordinary sales tax cannot be misused for state-borne education', !!invalidCitizen.error);
+    const revenueMapping = await saveMapping(null, { category: 'revenue', key: 'revenue.tuition', year_id: year, value: { account_id: revenue.external_id, tax_rate_id: salesTax.external_id, citizen_tax_rate_id: citizenTax.external_id, citizen_exemption_reason: PRIVATE_EDUCATION_CITIZEN_REASON, tax_schema_version: TAX_SCHEMA_VERSION }, approved: true });
     check('12 actual fee source saves with compatible real account and tax', !revenueMapping.error, revenueMapping.error);
     const mappingId = revenueMapping.data as string;
     const saved = await must(admin.from('wf_mappings').select('source_label,approved').eq('id', mappingId).single());
@@ -138,6 +142,19 @@ if (process.argv.includes('--recover')) {
     check('22 school link requires an official branch', !!(await owner.client.rpc('wf_school_link_save', { _org: org, _id: null, _p: { connection_id: connection, school_id: school, branch_id: null } })).error);
     const initialSnapshot = await snapshot();
     check('23 snapshot contains the saved mapping and school link', initialSnapshot.mappings.some((row: any) => row.id === mappingId) && initialSnapshot.school_link.id === link);
+    const identity = await owner.client.rpc('wf_tax_identity_set', { _org: org, _connection: connection, _student: student, _citizenship: 'saudi', _reason: 'مراجعة هوية الطالب الاصطناعية للاختبار' });
+    check('23A owner verifies citizen identity without projecting the national ID', !identity.error, identity.error);
+    const projected = await must(owner.client.rpc('wf_preview_source', { _org: org, _connection: connection, _type: 'sf_obligations', _id: obligation.id })) as any;
+    check('23B source contains verification facts but never the national ID', projected.source.tax_identity_verified === true && !('national_id' in projected.source));
+    const taxed = buildSourcePreview(projected.source, projected.mapping_snapshot);
+    check('23C citizen tuition uses Wafeq private-education code and historical snapshot', (taxed.payload.line_items as any[])[0].tax_rate === citizenTax.external_id && (taxed.payload.line_items as any[])[0].tax_exemption_reason === PRIVATE_EDUCATION_CITIZEN_REASON && (taxed.payload._tax_snapshot as any).treatment === 'private_education_citizen');
+    await must(owner.client.rpc('wf_tax_identity_set', { _org: org, _connection: connection, _student: student, _citizenship: 'non_saudi', _reason: 'اختبار المعالجة العامة المستقلة' }));
+    const general = buildSourcePreview((await must(owner.client.rpc('wf_preview_source', { _org: org, _connection: connection, _type: 'sf_obligations', _id: obligation.id })) as any).source, projected.mapping_snapshot);
+    check('23D non-Saudi tuition uses the independent general tax', (general.payload.line_items as any[])[0].tax_rate === salesTax.external_id && !(general.payload.line_items as any[])[0].tax_exemption_reason);
+    await must(admin.from('students').update({ national_id: `1${String(Date.now() + 1).slice(-9)}` }).eq('id', student));
+    const changed = await must(owner.client.rpc('wf_preview_source', { _org: org, _connection: connection, _type: 'sf_obligations', _id: obligation.id })) as any;
+    check('23E changing the identity number resets verification and blocks posting', changed.source.tax_identity_verified === false && buildSourcePreview(changed.source, changed.mapping_snapshot).blockers.includes('tax_identity_verification_required'));
+    check('23F viewer cannot verify tax identity', !!(await viewer.client.rpc('wf_tax_identity_set', { _org: org, _connection: connection, _student: student, _citizenship: 'saudi', _reason: 'محاولة غير مصرح بها' })).error);
 
     await must(admin.rpc('_wf_mapping_state', { _actor: owner.id, _org: org, _id: mappingId, _action: 'disable', _reason: 'تعطيل اختباري مؤقت' }));
     check('24 disabled mapping leaves future snapshots without deleting history', !(await snapshot()).mappings.some((row: any) => row.id === mappingId) && (await must(admin.from('wf_mappings').select('disabled_at').eq('id', mappingId).single())).disabled_at);

@@ -18,6 +18,11 @@ describe('Wafeq reference sync counts', () => {
     classifyReferenceRows([{ id: 'br_1' }], { br_1: { m: null, r: true } }, stat);
     expect(stat.updated).toBe(1);
   });
+  it('detects a content edit even when the provider modified timestamp is unchanged', () => {
+    const stat = fresh(); const before = { id: 'acc_417', name: 'Old', modified_ts: '2026-12-14T10:02:21.037Z' };
+    classifyReferenceRows([{ ...before, name: 'New' }], { acc_417: { m: before.modified_ts, r: false, p: before } }, stat);
+    expect(stat.updated).toBe(1);
+  });
   it('summarises totals and names the failing list with its reason', () => {
     const stats = { accounts: { new: 2, updated: 0, unchanged: 76, removed: 1, failed: 0 }, tax_rates: { new: 0, updated: 0, unchanged: 0, removed: 0, failed: 1, reason: 'انتهى تصريح القراءة' } };
     expect(syncTotals(stats)).toEqual({ new: 2, updated: 0, unchanged: 76, removed: 1, failed: 1 });

@@ -1,3 +1,11 @@
+## Dec 14 — Wafeq final technical acceptance (test only)
+- [ ] Verify the named existing connection, actual reference/sync state and server-driven automatic synchronization without opening Rikaz.
+- [ ] Close synchronization lifecycle, retry/rate-limit, monitoring and reference-isolation gaps with read-only provider evidence.
+- [ ] Review official ZATCA education VAT rules and implement isolated, unapproved per-student/per-service tax decisions with historical snapshots and fail-closed validation.
+- [ ] Prepare unapproved tuition/transport mappings for the four schools and exercise the complete synthetic accounting cycle, security, concurrency, performance and recovery.
+- [ ] Run desktop/mobile browser acceptance for all Wafeq sections and roles; issue the final report and independent evidence without implementing the future collection-channels section.
+- [ ] Confirm original financial/banking fingerprints, clean only registered synthetic fixtures, update closure/permission docs and commit; no Wafeq writes, real posting, publication or production changes.
+
 ## Dec 14 — Wafeq mapping and school-link setup (test only)
 - [x] Replace raw Rikaz source IDs with server-authorized searchable catalogs for actual fees, transport, discounts, expenses, payment methods and customers, with school/year filtering.
 - [x] Add searchable bilingual Wafeq selectors, account/tax compatibility filtering, Arabic tax labels/rates, read-only refresh and explicit empty-resource guidance.

@@ -54,6 +54,13 @@ describe("read-only synchronization", () => {
     expect(result).toMatchObject({ ok: true, results: { branches: 1 } });
     expect(rpc).toHaveBeenCalledWith("_wf_reference_page", expect.objectContaining({ _rows: [{ ...branch, name_ar: "مدارس الضاحية الاهلية", name_en: "Al Dhaiya Schools", display_name: "مدارس الضاحية الاهلية" }] }));
   });
+  it("continues independent resources after one list fails and reports both outcomes", async () => {
+    rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, status: "connected", wafeq_organization_id: "w1" } : fn === "_wf_reference_page" ? 1 : null)));
+    const fetchMock = vi.fn().mockImplementation(async input => String(input).includes('/accounts/') ? json({}, 403) : json({ results: [{ id: 'br-new', name: 'Branch' }], next: null }));
+    const result = await syncReferences(actor, connection, ["accounts", "branches"], fetchMock);
+    expect(result).toMatchObject({ ok: false, stats: { accounts: { failed: 1 }, branches: { failed: 0, new: 1 } } });
+    expect(rpc).toHaveBeenCalledWith('_wf_sync_run_finish', expect.objectContaining({ _ok: false, _stats: expect.objectContaining({ branches: expect.objectContaining({ new: 1 }) }) }));
+  });
   it("imports only reference IDs with GET and records checkpoints", async () => {
     rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, status: "connected", wafeq_organization_id: "w1" } : fn === "_wf_reference_page" ? 2 : null)));
     const fetchMock = vi.fn().mockResolvedValue(json({ results: [{ id: "a1" }, { id: "a2" }], next: null }));

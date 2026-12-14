@@ -1,4 +1,5 @@
 import { wafeqNames, type WafeqRow } from './wafeq-display';
+import { isPrivateEducationRate } from './wafeq/tax';
 import type { MappingField, MappingKind, WafeqResource } from './wafeq-model';
 
 export type WafeqSetupItem = { id: string; key?: string; label: string; secondary?: string; source_type?: string; school_id?: string; year_id?: string };
@@ -36,7 +37,9 @@ export function compatibleMappingOptions(field: MappingField, options: WafeqRow[
     const payload = option['payload'] && typeof option['payload'] === 'object' ? option['payload'] as WafeqRow : option;
     if (field.classifications?.length && !field.classifications.includes(String(payload['classification'] ?? ''))) return false;
     if (field.classifications?.length && payload['is_posting'] === false) return false;
+    if (payload['is_active'] === false || option['removed_at']) return false;
     if (field.taxTypes?.length && !field.taxTypes.includes(String(payload['tax_type'] ?? ''))) return false;
+    if (field.key === 'citizen_tax_rate_id' && !isPrivateEducationRate(option)) return false;
     return true;
   });
 }

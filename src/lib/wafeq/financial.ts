@@ -1,6 +1,7 @@
 /** Pure Accounting API contracts. No transport, keys, or operational ledger writes. */
 import { createHash } from 'node:crypto';
 import { resourcePayload } from './writable-fields';
+import { resolveSourceTax, taxSnapshot } from './tax';
 export const FINANCIAL_CONTRACTS = {
  contact: { path: '/contacts/', required: ['name'], reference: 'contacts_create' },
  item: { path: '/items/', required: ['name'], reference: 'items_create' },
@@ -67,7 +68,8 @@ export function validateContract(kind: DocumentKind, input: JsonRow, method: 'PO
  }
  if(out['prepayments']!==undefined){if(!Array.isArray(out['prepayments']))throw new Error('invalid_prepayments');out['prepayments']=list(out['prepayments']).map(a=>{if(!a['prepayment_invoice']||money(a['amount'])<=0n)throw new Error('invalid_prepayment');return {prepayment_invoice:a['prepayment_invoice'],amount:a['amount'],...(a['tax_rate']?{tax_rate:a['tax_rate']}:{})};});}
  // This phase never prepares POSTED or tax-authority calls implicitly.
- if(out['status']!==undefined && out['status']!=='DRAFT') throw new Error('posting_disabled');
+  if(out['status']!==undefined && out['status']!=='DRAFT') throw new Error('posting_disabled');
+  if(input['_tax_snapshot'] !== undefined) out['_tax_snapshot'] = input['_tax_snapshot'];
  return out;
 }
 export function collectionEligibility(source: JsonRow): string[] {
@@ -86,7 +88,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   const eligible=maps.filter(m=>m['category']===category && (m['key']===key || m['key']===`${category}.${key}`) && (m['school_id']==null || String(m['school_id'])===school));
   const scoped=eligible.filter(m=>String(m['school_id'])===school); const pool=scoped.length?scoped:eligible;
   if(pool.length!==1 || pool[0]?.['approved']!==true){blockers.push(`mapping:${category}.${key}`); return {};}
-  return row(pool[0]['value']);
+  return { ...row(pool[0]['value']), _mapping_id: String(pool[0]['id'] ?? ''), _mapping_revision: Number(pool[0]['revision'] ?? 0) };
  };
  const policy=(key:string)=>find('policy',key);
  const link=row(snapshot['school_link']); if(link['approved']!==true) blockers.push('school_link_approval');
@@ -103,10 +105,21 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   if(!['student','guardian','sponsor'].includes(String(customerKey))) blockers.push('customer_identity_policy');
   const customer=find('revenue',`customer.${source['student_id']}`); if(!customer['contact_id']) blockers.push('customer_mapping_required');
   const service=find('revenue',`revenue.${source['kind']}`); const tax=policy('D05');
+  const taxResolution=source['tax_rules_required']===true?resolveSourceTax(source,service,customerPolicy['customer_type']):{decision:undefined,blockers:[]};
+  blockers.push(...taxResolution.blockers);
   if(!['TAX_INCLUSIVE','TAX_EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');
   const numbering=policy('D17');const documentNumber=(prefix:unknown)=>prefix?`${String(prefix)}-${String(source['id'])}`:undefined; if(!numbering['invoice_number']&&!numbering['invoice_prefix']) blockers.push('numbering_policy_required');
   if(money(source['amount'])===0n && policy('D07')['zero_invoice']!==true) blockers.push('zero_or_exempt_policy_required');
-  payload={...common,contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:source['amount'],account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}]};
+  const selectedTax=taxResolution.decision;
+  const discounts=list(source['discounts']);
+  const discountTotal=discounts.reduce((sum,d)=>sum+money(d['amount']??'0'),0n);
+  const discountMaps=discounts.map(d=>find('revenue',`discount.${String(d['discount_id']??'')}`));
+  const discountAccounts=[...new Set(discountMaps.map(d=>String(d['account_id']??'')).filter(Boolean))];
+  if(discountTotal>0n && (discountMaps.length!==discounts.length || discountMaps.some(d=>!d['account_id']))) blockers.push('discount_mapping_required');
+  if(discountAccounts.length>1) blockers.push('discount_accounts_require_separate_review');
+  const gross=discountTotal>0n?source['approved_gross']:source['amount'];
+  if(discountTotal>0n && money(gross)-discountTotal!==money(source['amount'])) blockers.push('discount_total_mismatch');
+  payload={...common,contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:gross,account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(selectedTax?{tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{tax_exemption_reason:selectedTax.exemptionReason}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}],...(discountTotal>0n&&discountAccounts.length===1?{discount_amount:moneyText(discountTotal),discount_account:discountAccounts[0],...(selectedTax?{discount_tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{discount_tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{discount_tax_exemption_reason:selectedTax.exemptionReason}:{})}:{}),...(selectedTax?{_tax_snapshot:{...taxSnapshot(selectedTax),discount_amount:moneyText(discountTotal),discount_ids:discounts.map(d=>String(d['discount_id']??''))}}:{})};
   if(kind==='simplified'){const payment=find('payment',String(p['payment_method']??'')); payload['paid_through_account']=payment['account_id'];}
   policy('D06'); policy('D08'); policy('D21');
  } else if(sourceType==='sf_collections') {

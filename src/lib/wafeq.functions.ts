@@ -208,4 +208,14 @@ export const setWafeqAutoSync = createServerFn({ method: 'POST' })
     return { ok: true };
   });
 
+export const setWafeqTaxIdentity = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ studentId: z.string().uuid(), citizenship: z.enum(['saudi', 'non_saudi']), reason: z.string().trim().min(5).max(500) }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const result = await supabaseAdmin.rpc('wf_tax_identity_set' as never, { _org: data.orgId, _connection: data.connectionId, _student: data.studentId, _citizenship: data.citizenship, _reason: data.reason } as never);
+    if (result.error) throw new Error(result.error.message);
+    return { ok: true as const };
+  });
+
 type MonitorJson = string | number | boolean | null | MonitorJson[] | { [key: string]: MonitorJson };

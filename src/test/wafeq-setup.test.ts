@@ -18,6 +18,12 @@ describe('actual Wafeq accounting compatibility', () => {
   it('uses the provider payment-enabled marker instead of account classification', () => {
     expect(paymentAccountOptions([revenue, expense, payment]).map(row => row['external_id'])).toEqual([payment.external_id]);
   });
+  it('offers only the documented zero-rated domestic rate for citizen education', () => {
+    const standard = { id: 'tax-standard', name: 'VAT on Sales', tax_type: 'SALES', rate: 0.15 };
+    const exempt = { id: 'tax-exempt', name: 'Exempt', tax_type: 'SALES', rate: 0 };
+    const education = { id: 'tax-education', name: 'Zero-Rated Domestic Sales', tax_type: 'SALES', rate: 0 };
+    expect(compatibleMappingOptions(MAPPING_FIELDS.revenue[3]!, [standard, exempt, education]).map(row => row['id'])).toEqual(['tax-education']);
+  });
   it('filters sales and purchase taxes by the real provider tax type', () => {
     const sales = { id: 'tax_Ykun2b5GEeMZFZTMpvBQ32', tax_type: 'SALES', rate: 0.15 };
     const purchases = { id: 'tax_MCZu3JqobqLpWJ3NCXYuv9', tax_type: 'PURCHASES', rate: 0.15 };
