@@ -1,3 +1,9 @@
+## Dec 14 — Wafeq OAuth callback (test only)
+- [x] Trace current connection, unused authorization states, callback reachability and missing callback error/discovery handling.
+- [x] Preserve existing credentials and financial controls; add fixed public failure messages, safe stage logs and GET-only discovery after fenced token storage.
+- [x] Callback/connector/read-approval regressions 115/115 (13 new callback checks); browser failure/recovery 2/2; latest build OK.
+- [ ] Actual owner consent/cookie/token acceptance requires a fresh owner-driven attempt on the updated test URL; published code must not be changed here.
+
 ## Dec 13 — Four remaining Wafeq engineering gates (test only)
 - [x] Execute actual approved procurement, supplier/refund, expense, custody/advance and settlement source lifecycles through installed accounting workers.
 - [x] Persist independently authorized reciprocal organization journeys atomically and verify partial-side recovery/replay.

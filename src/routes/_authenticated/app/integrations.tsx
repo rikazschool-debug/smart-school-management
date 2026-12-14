@@ -8,10 +8,10 @@ import { useSchoolPerms } from "@/lib/school-perms";
 import { wafeqSearch, wafeqDestination, type WafeqFilters } from "@/lib/wafeq-model";
 
 export const Route = createFileRoute("/_authenticated/app/integrations")({
-  validateSearch: (s: Record<string, unknown>): { tab?: IntTab; svc?: ServiceKey; wf_school?: string; wf_from?: string; wf_to?: string; wf_operation?: string; wf_offset?: string } & WafeqFilters => {
+  validateSearch: (s: Record<string, unknown>): { tab?: IntTab; svc?: ServiceKey; oauth?: string; wf_school?: string; wf_from?: string; wf_to?: string; wf_operation?: string; wf_offset?: string } & WafeqFilters => {
     const tab = INT_TABS.some((t) => t.k === s["tab"]) ? (s["tab"] as IntTab) : undefined;
     const filters = wafeqSearch(s);
-    return { ...filters, ...(tab ? { tab } : {}), ...(tab === "services" && isService(s["svc"]) ? { svc: s["svc"] } : {}) };
+    return { ...filters, ...(typeof s['oauth'] === 'string' ? { oauth: s['oauth'] } : {}), ...(tab ? { tab } : {}), ...(tab === "services" && isService(s["svc"]) ? { svc: s["svc"] } : {}) };
   },
   head: () => ({ meta: [{ title: tr("ws24.integrations.1468") }, { name: "description", content: tr("ws24.integrations.1469") }, { property: "og:title", content: tr("ws24.integrations.1468") }, { property: "og:description", content: tr("ws24.integrations.1470") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: function Page() {

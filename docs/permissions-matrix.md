@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-14 (OAuth callback, test only): no grants, policies or financial authority changed. Callback keeps browser-cookie plus single-use DB state, owner/revision/origin/read approval and token-generation fencing. Organization discovery follows encrypted storage, but selection without organization-specific approval remains pending. No external posting activation.
+
 2026-12-10 (8.9 resumed, test only): VPS rejects any additional reachable login membership, including indirect/NOINHERIT roles, before SET LOCAL ROLE; missing verification fails closed. No database role, grant, financial permission or hosted service authority changed. MOCK refuses unsupported transport types in connection tests and sync; permanent refusal cannot commit. Synthetic UI secret persistence scanned in local/session storage, IndexedDB, Cache API and cookies. Actual LOGIN provisioning remains unverified.
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.

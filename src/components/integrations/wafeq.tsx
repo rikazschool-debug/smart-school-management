@@ -1,4 +1,5 @@
 import { Link, useSearch, useNavigate } from "@tanstack/react-router";
+import { oauthMessage } from '@/lib/wafeq-oauth-result';
 import { TECHNICAL_SECTIONS, FINANCE_SECTIONS, POLICY_GROUPS, wafeqSearch } from "@/lib/wafeq-model";
 import { WafeqPolicyForm } from './wafeq-policy-form';
 import { WafeqOperations } from "./wafeq-operations";
@@ -106,6 +107,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
       {technical ? <Link to="/app/finance" search={{...filters,v:'wafeq',wf_connection:connectionId,wf_tab:'overview'}} className="inline-flex rounded-md border px-4 py-2 text-sm font-semibold">فتح التكامل المحاسبي</Link> : !delegated && <Link to="/app/integrations" search={{...filters,tab:'services',svc:'wafeq',wf_connection:connectionId,wf_tab:'overview'}} className="inline-flex rounded-md border px-4 py-2 text-sm font-semibold">فتح إعدادات الاتصال</Link>}
       <PageSections label={technical ? "أقسام الاتصال" : "أقسام التكامل المحاسبي"} items={sections} value={section} onValueChange={setSection} />
       {error && <ErrorState message={error} />}{notice && <p role="status" className="rounded-lg bg-muted p-3 text-sm">{notice}</p>}
+      {'oauth' in search && search.oauth && <p role={search.oauth === 'connected' || search.oauth === 'select_organization' ? 'status' : 'alert'} className="rounded-lg border p-3 text-sm">{oauthMessage(search.oauth)}</p>}
       {section === "connection" ? <>
         <ConnectionForm key={connectionId || "new"} orgId={orgId} connection={connection} initialMethod={initialMethod} disabled={!editable} run={run} save={async data => { const result = await save({ data }); setSelected(result.id); setCreating(false); if (data.authMethod === 'api_key') { const checked = await test({ data: { orgId, connectionId: result.id } }); if ('requiresOrganization' in checked && checked.requiresOrganization) { setOrganizations(checked.organizations); return 'حُفظ الاتصال؛ اختر المنشأة الرسمية واعتمد قراءتها ثم أعد الاختبار.'; } if (!checked.ok) return 'حُفظ الاتصال ولم يثبت نجاح الاختبار. اعتمد اكتشاف المنشآت للقراءة قبل المحاولة التالية.'; return 'حُفظ الاتصال وثبتت هوية المنشأة.'; } return 'حُفظ الاتصال؛ اعتمد القراءة ثم ابدأ تفويض OAuth.'; }} />
         <Card title="متطلبات الاتصال التجريبي"><p className="text-sm">أدخل الاعتمادات في الحقول الآمنة فقط. الاتصال الخارجي يحتاج تصريح قراءة مستقلًا مرتبطًا بهذا الاتصال وإصداره ومعرف منشأة Demo الرسمية؛ اختيار «تجريبية» وحده لا يكفي.</p><p className="mt-2 text-sm text-muted-foreground">حفظ المفتاح ليس نجاح اتصال. بعد التحقق من المنشأة، تُقرأ المراجع المصرح بها فقط. إنشاء المستندات والإرسال الضريبي والإنتاج تظل معطّلة وتحتاج موافقة منفصلة.</p></Card>

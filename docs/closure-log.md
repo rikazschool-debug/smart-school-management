@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-14 — OAuth callback diagnosis (test only)
+- Current owner connection c6199630-1a45-4e42-b427-8743cdd66931 remains Demo/pending, revision 2, with no access/refresh ciphertext and financial posting false. Both 07:05 and 07:08 authorization states were unconsumed; no recent published or preview OAuth logs were available. Registered published callback returned 302 without parameters. Evidence does not establish whether the browser returned or lost its cookie.
+- Confirmed code defects: callback swallowed every error into an ignored search parameter and did not discover organizations after token persistence. Added safe public stage messages and logs, exact approved-origin token redirect, unchanged fenced encrypted storage, and GET-only discovery without implicitly approving any organization.
+- Actual owner's live consent/token exchange remains unverified and requires a fresh attempt against updated test code; no publication or database/financial edits occurred.
+- Verification: targeted regressions 115/115, including 13 new callback cases covering exact redirect/PKCE, fenced save, discovery, changed origin/revision, replay, missing cookie, provider denial, incomplete tokens, timeout and safe errors. Real running-browser failure/recovery 2/2; automatic build OK. Successful provider consent/token/storage was dependency-injected, not a real Wafeq acceptance.
+
 ## 2026-12-10 — Resumed 8.9 (test only)
 - Fixed hidden direct/indirect NOINHERIT membership acceptance in the VPS identity check; local PostgreSQL membership semantics 4/4, affected units 33/33; MOCK unsupported connection types now fail permanently before page commit.
 - New registered synthetic UI acceptance covers A001 creation/secret/test/reload, A005 conditional fields, A054 persistent storage scan (3/3). Previous evidence remains unchanged; updated 8.2/8.3 local restoration evidence adopted without repeating restoration or password-protection tests.
