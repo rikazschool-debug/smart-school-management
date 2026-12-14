@@ -38654,6 +38654,7 @@ export type Database = {
         Returns: number
       }
       _sf_ok: { Args: { _action: string; _school: string }; Returns: boolean }
+      _sf_outlet_readiness_core: { Args: { _org: string }; Returns: Json }
       _sf_owners_notify: {
         Args: {
           _body: string
@@ -45385,6 +45386,10 @@ export type Database = {
         Args: { _id: string; _kind: string; _org: string }
         Returns: undefined
       }
+      sf_channel_report: {
+        Args: { _from: string; _org: string; _to: string }
+        Returns: Json
+      }
       sf_channels_set_enforced: {
         Args: { _on: boolean; _org: string }
         Returns: undefined
@@ -45520,6 +45525,7 @@ export type Database = {
         }
         Returns: Json
       }
+      sf_post_gate: { Args: { _collection: string }; Returns: Json }
       sf_previous_detail: {
         Args: { _school: string; _student?: string; _year: string }
         Returns: Json

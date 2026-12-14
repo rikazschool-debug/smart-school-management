@@ -31,3 +31,4 @@
 - Deposit matching: outlets link to bank_accounts (bank_account_id); sf_deposit_reconcile/match/unmatch (approve perm) pair POS settlements and box deposits one-to-one with incoming bank_transactions of that account (exact amount, ±3 days, not already in bank_transaction_matches). Matching never creates or changes a collection.
 - Outlet posting readiness: sf_outlet_readiness (owner, read-only) lists missing/invalid synced Wafeq accounts per active outlet; the posting worker must refuse outlets it flags. Why: no post on incomplete mapping.
 - Finance permission status panel: sf_perm_status (owner, read-only) from perm_assignments/perm_role_grants/perm_overrides + sf_outlet_users; never an editor. Why: edits stay in the permission tree.
+- Channels report: sf_channel_report (owner, read-only, excludes reversed). Posting gate: service-only sf_post_gate over _sf_outlet_readiness_core. Why: one readiness rule for screen and worker.
