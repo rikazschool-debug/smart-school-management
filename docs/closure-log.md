@@ -2106,3 +2106,4 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 ## Dec 14 2026 — Phase 2 slice 4: cash boxes and POS commissions
 - New sf_box_sessions, sf_pos_settlements; outlet commission/account fields; RPCs sf_box_open/close/decide/list, sf_pos_settle.
 - Rolled-back acceptance: closed box refuses collection; double open refused; close with difference needs reason; self hand-over refused; expected 1000, counted 990, difference −10; closer cannot approve; receiver approved; POS preview/save 10,000 gross, 80 fee, 12 VAT, 9,908 net (2 txns); repeat returns existing; student balance shows full 11,000 paid. Typecheck OK. Not browser-verified.
+- Slice 4b (rolled back): deposit before approval refused; reject → closer recount 900→1000 with reason → approve; deposits 600+400 = counted, extra 500 refused, duplicate reference refused; log open/close/reject/recount/approve/deposit×2.

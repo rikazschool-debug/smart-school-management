@@ -25312,6 +25312,65 @@ export type Database = {
           },
         ]
       }
+      sf_box_deposits: {
+        Row: {
+          amount: number
+          bank_outlet_id: string
+          bank_ref: string
+          created_at: string
+          created_by: string
+          deposited_on: string
+          id: string
+          org_id: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          bank_outlet_id: string
+          bank_ref: string
+          created_at?: string
+          created_by: string
+          deposited_on: string
+          id?: string
+          org_id: string
+          session_id: string
+        }
+        Update: {
+          amount?: number
+          bank_outlet_id?: string
+          bank_ref?: string
+          created_at?: string
+          created_by?: string
+          deposited_on?: string
+          id?: string
+          org_id?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_box_deposits_bank_outlet_id_fkey"
+            columns: ["bank_outlet_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outlets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_box_deposits_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_box_deposits_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "sf_box_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_box_sessions: {
         Row: {
           close_notes: string | null
@@ -45128,8 +45187,22 @@ export type Database = {
         Args: { _approve: boolean; _reason?: string; _session: string }
         Returns: undefined
       }
+      sf_box_deposit: {
+        Args: {
+          _amount: number
+          _bank: string
+          _on: string
+          _ref: string
+          _session: string
+        }
+        Returns: string
+      }
       sf_box_list: { Args: { _school: string }; Returns: Json }
       sf_box_open: { Args: { _outlet: string }; Returns: string }
+      sf_box_recount: {
+        Args: { _counted: number; _reason: string; _session: string }
+        Returns: Json
+      }
       sf_bulk_apply: {
         Args: {
           _grade?: string

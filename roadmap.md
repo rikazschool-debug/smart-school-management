@@ -7,7 +7,7 @@
 - [ ] Prior Wafeq invoices/payments review and opening-balance approval without re-recognition.
 - [ ] Mappings for outlets, POS clearing, commission, cash over/short, credit notes; block posting on missing/invalid mapping. (outlet commission/VAT/shortage/surplus accounts selectable; posting block pending posting slice)
 - [x] POS commission tariffs with snapshot, expected vs actual. (fees per device, daily settlement 10,000→80+12→9,908 verified)
-- [ ] Cash box cycle: open, close, over/short, custody hand-over, approval done (Dec 14); inter-box transfers, bank deposit, corrections remain.
+- [x] Cash box cycle: open, close, over/short, custody hand-over, approval, rejection→recount correction, bank deposit (≤ counted, unique ref). Inter-box transfer = custody hand-over.
 - [ ] Bank reconciliation extensions (POS settlements, grouped deposits) on the existing section.
 - [ ] Real worker posting of synthetic operations; permission status screen; reports; acceptance tests; phase-2 report.
 
