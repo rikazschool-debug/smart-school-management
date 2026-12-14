@@ -1,3 +1,15 @@
+## Dec 14 — Phase 2 remaining closure (test connection / Dahia girls only)
+- [x] Audit remaining worker, transfer, sibling-discount, tax, original-document and readiness gaps; preserve approved mappings.
+- [x] Fix verified engine/projection gaps and add targeted tests, no new financial authority.
+- [x] Create persistent marked synthetic collections via existing Rikaz RPCs for both test students; verify original totals unchanged.
+- [x] Exercise previews, original/refund gates, report filters and actual Excel/PDF downloads with those operations.
+- [x] Prepare all feasible send scenarios; external Wafeq VAT acceptance/send requires owner approval, no general posting or phase 3.
+
+- Evidence: actual stage/replay9/9, current lifecycle15/15, new POS+terminal10/10, affected logic156 passed, report/download browser4/4 (stubbed read transport only). Original data/mapping hashes unchanged. Three collections/four blocked nodes retained for Work.
+- [ ] Owner decisions: bank collection account/outlet and sibling-discount revenue account; D01–D23 accounting policies remain unapproved (at least invoice type, currency, tax inclusivity, numbering, period and recognition block current nodes).
+- [ ] External acceptance: official original invoice/refund evidence, real Wafeq separate-field rendering and VAT-return result require separately approved synthetic sending. Do not mark full phase2 ready from blocked previews.
+- [ ] Full authenticated app journey: user-managed Auth cannot mint an agent session; isolated real-component/download check is not a substitute.
+
 ## Dec 14 — Extra-fee tax separation and visible opening receivables (test only)
 - [x] Separate general revenue account from approved per-type tax; preserve existing uniform mapping and block missing tax.
 - [x] Make opening receivables discoverable in the existing mapping editor and verify 112 saving.

@@ -220,3 +220,11 @@ export const setWafeqTaxIdentity = createServerFn({ method: 'POST' })
   });
 
 type MonitorJson = string | number | boolean | null | MonitorJson[] | { [key: string]: MonitorJson };
+
+export const prepareWafeqSyntheticCollections = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { prepareSyntheticStudentJourneys } = await import('./wafeq-financial.server');
+    return prepareSyntheticStudentJourneys(context.userId, data.orgId, data.connectionId);
+  });

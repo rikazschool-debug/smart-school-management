@@ -1150,3 +1150,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 ## 2026-12-14 — Extra-fee tax and opening receivable corrections
 - No new roles/grants: existing owner-only mapping save with explicit approval, connection/school scope and audit remains authoritative. Separate tax.extra type mappings use the existing tax category and catalog. General revenue account approval never authorizes an inferred type tax. Internal mapping-needs helper remains service-only.
 - Opening-receivable shortcut in existing account/customer editors adds discoverability only, not new financial or external-send authority.
+
+## 2026-12-14 — Current phase-two worker fixes
+- Owner per-outlet execution uses existing is_org_owner authority, not a new role/grant; staff still require the explicit outlet user list, financial collect permission and permitted active method. Audit records the actual actor.
+- Synthetic staging is authenticated, connection-manage checked twice, test-backend/connection/school/student scoped, financial-posting disabled. Pending bank collections cannot stage payments without accountant approval; terminal failures cannot be reclaimed. No permission bypass for refunds or official original documents.

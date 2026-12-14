@@ -96,15 +96,30 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
  if(policy('D18')['period_open']!==true) blockers.push('financial_period_unapproved_or_closed');
  const sourceType=String(source['source_type']); const common:JsonRow={currency,external_id:`rikaz:${sourceType}:${source['id']}`, ...(link['branch_id']?{branch:link['branch_id']}: {})};
  let payload:JsonRow={}; let kind:DocumentKind|null=null; let operation='opening.review';
- if(sourceType==='sf_obligations') {
+ if(sourceType==='sf_obligations' && source['opening_balance'] === true) {
+  operation='opening.review'; blockers.push('carry_is_existing_debt_not_new_revenue');
+  const receivable=find('receivable','receivable.opening');
+  payload={...common,amount:source['amount'],account:receivable['account_id'],no_new_revenue:true,no_new_tax:true};
+ } else if(sourceType==='sf_obligations') {
   operation='invoice.create'; const p=policy('D03'); kind=p['invoice_type']==='standard'?'invoice':p['invoice_type']==='simplified'?'simplified':null;
   if(!kind) blockers.push('invoice_type_required');
   if(source['accounting_confirmed']===true || present(source['wafeq_id'])) blockers.push('already_accounted');
   if(source['status']==='cancelled' || source['status']==='inactive' || source['status']==='void') blockers.push('obligation_inactive');
-  const customerPolicy=policy('D02'); const customerKey=customerPolicy['customer_type'];
+  const linkedCustomer=row(snapshot['linked_student_customer']);
+  const customerPolicy=linkedCustomer['status']==='linked' && linkedCustomer['student_id']===source['student_id'] ? {customer_type:'student'} : policy('D02'); const customerKey=customerPolicy['customer_type'];
   if(!['student','guardian','sponsor'].includes(String(customerKey))) blockers.push('customer_identity_policy');
-  const customer=find('revenue',`customer.${source['student_id']}`); if(!customer['contact_id']) blockers.push('customer_mapping_required');
-  const service=find('revenue',`revenue.${source['kind']}`); const tax=policy('D05');
+  const customer=linkedCustomer['status']==='linked' && linkedCustomer['student_id']===source['student_id'] ? linkedCustomer : find('revenue',`customer.${source['student_id']}`); if(!customer['contact_id']) blockers.push('customer_mapping_required');
+  const serviceKey=String(source['service_key']??`revenue.${source['kind']}`);
+  const typeService=maps.some(m=>m['category']==='revenue' && m['key']===serviceKey && m['approved']===true);
+  let service=find('revenue',serviceKey.startsWith('revenue.extra.') && !typeService ? 'revenue.extra' : serviceKey);
+  if(serviceKey.startsWith('revenue.extra.')) {
+   const taxKey=serviceKey.replace(/^revenue\./,'tax.');
+   const separateTax=maps.some(m=>m['category']==='tax' && m['key']===taxKey && m['approved']===true);
+   const typeTax=separateTax ? find('tax',taxKey) : typeService ? service : {};
+   if(!typeTax['tax_rate_id']) blockers.push(`tax_mapping_missing:${taxKey}`);
+   service={...service,tax_rate_id:typeTax['tax_rate_id'],general_exemption_reason:typeTax['general_exemption_reason'],tax_schema_version:2};
+  }
+  const tax=policy('D05');
   const taxResolution=source['tax_rules_required']===true?resolveSourceTax(source,service,customerPolicy['customer_type']):{decision:undefined,blockers:[]};
   blockers.push(...taxResolution.blockers);
   if(!['TAX_INCLUSIVE','TAX_EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');
@@ -120,10 +135,19 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   const gross=discountTotal>0n?source['approved_gross']:source['amount'];
   if(discountTotal>0n && money(gross)-discountTotal!==money(source['amount'])) blockers.push('discount_total_mismatch');
   payload={...common,contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:gross,account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(selectedTax?{tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{tax_exemption_reason:selectedTax.exemptionReason}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}],...(discountTotal>0n&&discountAccounts.length===1?{discount_amount:moneyText(discountTotal),discount_account:discountAccounts[0],...(selectedTax?{discount_tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{discount_tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{discount_tax_exemption_reason:selectedTax.exemptionReason}:{})}:{}),...(selectedTax?{_tax_snapshot:{...taxSnapshot(selectedTax),discount_amount:moneyText(discountTotal),discount_ids:discounts.map(d=>String(d['discount_id']??''))}}:{})};
+  if(source['guardian_name'] || source['guardian_national_id']) {
+   if(!source['guardian_name'] || !source['guardian_national_id']) blockers.push('guardian_invoice_fields_required');
+   payload['notes']=`ولي الأمر: ${String(source['guardian_name']??'—')} — هوية: ${String(source['guardian_national_id']??'—')}`;
+   if(kind!=='simplified') payload['custom_fields']={'اسم ولي الأمر':source['guardian_name']??'', 'رقم هوية ولي الأمر':source['guardian_national_id']??''};
+   else blockers.push('guardian_separate_fields_require_standard_invoice');
+  } else if(source['synthetic']===true) blockers.push('guardian_invoice_fields_required');
   if(kind==='simplified'){const payment=find('payment',String(p['payment_method']??'')); payload['paid_through_account']=payment['account_id'];}
   policy('D06'); policy('D08'); policy('D21');
  } else if(sourceType==='sf_collections') {
-  kind='payment'; operation='payment.create'; blockers.push(...collectionEligibility(source)); const payment=find('payment',String(source['method']));
+  kind='payment'; operation='payment.create'; blockers.push(...collectionEligibility(source));
+  const outlet=row(snapshot['collection_outlet']);
+  const payment=source['outlet_id'] ? outlet : find('payment',String(source['method']));
+  if(source['outlet_id'] && (outlet['id']!==source['outlet_id'] || outlet['school_id']!==school || outlet['active']!==true || outlet['account_valid']!==true)) blockers.push('collection_outlet_not_ready');
   const allocations=list(source['allocations']);
   if (allocations.some(a => !present(a['wafeq_id']))) blockers.push('invoice_dependency_unresolved');
   if(allocations.some(a=>String(a['school_id'])!==school)) blockers.push('cross_school_allocation');

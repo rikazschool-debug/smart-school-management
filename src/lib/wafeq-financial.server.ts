@@ -29,6 +29,12 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   return projection;
  };
  const projection = await project(sourceType, sourceId);
+ if (sourceType === 'sf_pos_settlements') {
+  const settlement=await rpc('_sf_pos_settlement_payload',{_settlement:sourceId,_connection:connection});
+  const blockers=Array.isArray(settlement.issues)?settlement.issues.map(String):['unverified_settlement'];
+  const id=await rpc('_wf_stage_preview',{_actor:actor,_org:org,_connection:connection,_type:sourceType,_id:sourceId,_source_hash:projection.source_hash,_operation:'journal.create',_request:{...settlement.payload,_simulation_blockers:[...blockers,'isolated_test_mode'],_tax_return_snapshot:settlement.tax_return},_mapping:projection.mapping_snapshot});
+  return {id,blockers,simulationOnly:true,realPostingEnabled:false,dependencies:[],externalPostingEnabled:false};
+ }
  const source = projection.source as JsonRow;
  const nodes: JsonRow[] = [];
  const dependencyKeys = new Map<string, string>();
@@ -56,6 +62,29 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
  const preview = add('root', projection, [...dependencyKeys.values()], bindings);
  const ids = await rpc('_wf_stage_journey', { _actor: actor, _org: org, _connection: connection, _nodes: nodes, _event: event ?? null });
  return { id: ids['root'], blockers: preview.blockers, simulationOnly: true, realPostingEnabled: false, dependencies: [...dependencyKeys.values()].map(key => ids[key]), externalPostingEnabled: false };
+}
+/** Existing test control stages the same resource-specific journey as the real worker, never an envelope. */
+export async function prepareSyntheticStudentJourneys(actor: string, org: string, connection: string) {
+ if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ await rpc('_wf_connection_authorize', {_actor:actor,_org:org,_connection:connection,_action:'manage'});
+ const current=await supabaseAdmin.from('wf_connections').select('id,name,environment,status,financial_posting_enabled').eq('id',connection).eq('org_id',org).single();
+ if(current.error || current.data.name!=='اختبار' || current.data.environment!=='demo' || current.data.status!=='connected' || current.data.financial_posting_enabled) throw new Error('isolated_test_connection_required');
+ const students=await supabaseAdmin.from('students').select('id').eq('school_id','aa99cfdf-4a4f-40a9-9eee-7f3d57e7e427').eq('is_synthetic',true);
+ if(students.error || students.data.length!==2) throw new Error('synthetic_student_scope_required');
+ const collections=await supabaseAdmin.from('sf_collections').select('id,student_id').eq('school_id','aa99cfdf-4a4f-40a9-9eee-7f3d57e7e427').eq('org_id',org).in('student_id',students.data.map(s=>s.id)).like('ref','SYN-PHASE2-WORK-%').is('wafeq_id',null).neq('status','reversed');
+ if(collections.error) throw new Error('test_collections_unavailable');
+ const items=[];let staged=0,blocked=0;
+ for(const collection of collections.data) {
+  try {
+   const projection=await rpc('_wf_source_projection',{_actor:actor,_org:org,_connection:connection,_type:'sf_collections',_id:collection.id});
+   const eligibility=buildSourcePreview(projection.source,projection.mapping_snapshot).blockers;
+   if(eligibility.includes('accountant_approval_required') || eligibility.includes('bank_matching_approval_required')) {blocked++;items.push({collection:collection.id,issues:eligibility});continue;}
+   const result=await stageWafeqSourceJourney(actor,org,connection,'sf_collections',collection.id);
+   staged++;if(result.blockers.length)blocked++;
+   items.push({collection:collection.id,staged:result.id,issues:result.blockers});
+  } catch {blocked++;items.push({collection:collection.id,issues:['source_or_mapping_requires_review']});}
+ }
+ return {staged,blocked,external_send:false,synthetic_only:true,items};
 }
 /** Consumes existing financial facts only; receipts and bank evidence never become new payment facts. */
 export async function prepareWafeqOutbox(actor: string, org: string, connection: string) {

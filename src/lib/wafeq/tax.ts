@@ -10,7 +10,7 @@ export type TaxDecision = {
   exemptionReason?: string;
   mappingId: string;
   mappingRevision: number;
-  citizenship: 'saudi' | 'non_saudi';
+  citizenship: 'saudi' | 'non_saudi' | 'unverified';
   identityVerifiedAt: string;
   legalBasis: 'ZATCA_PRIVATE_EDUCATION_2026_2' | 'APPROVED_SERVICE_MAPPING';
 };
@@ -19,6 +19,16 @@ export type TaxDecision = {
 export function resolveSourceTax(source: JsonRow, service: JsonRow, customerType: unknown): { decision?: TaxDecision | undefined; blockers: string[] } {
   const blockers: string[] = [];
   if (service['tax_schema_version'] !== TAX_SCHEMA_VERSION) return { blockers: ['tax_mapping_v2_required'] };
+  if (String(source['kind'] ?? '').startsWith('extra:')) {
+    const taxRateId = String(service['tax_rate_id'] ?? '');
+    if (!taxRateId) return { blockers: ['general_tax_mapping_required'] };
+    return { blockers: [], decision: {
+      treatment: 'general_service', taxRateId,
+      ...(service['general_exemption_reason'] ? { exemptionReason: String(service['general_exemption_reason']) } : {}),
+      mappingId: String(service['_mapping_id'] ?? ''), mappingRevision: Number(service['_mapping_revision'] ?? 0),
+      citizenship: 'unverified', identityVerifiedAt: '', legalBasis: 'APPROVED_SERVICE_MAPPING',
+    } };
+  }
   const citizenship = String(source['tax_citizenship'] ?? '');
   const verifiedAt = String(source['tax_identity_verified_at'] ?? '');
   if (!['saudi', 'non_saudi'].includes(citizenship) || source['tax_identity_verified'] !== true || !verifiedAt) {

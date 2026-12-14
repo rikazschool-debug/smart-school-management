@@ -13,7 +13,7 @@ import { SF_KEY } from "@/lib/student-finance/labels";
 import { getPostingReport } from "./posting.functions";
 import { money } from "./sf-i18n";
 
-const SOURCE: Record<string, string> = { sf_collections: "تحصيل طالب", sf_box_adjustments: "تصحيح صندوق", sf_obligations: "مستحق طالب", sf_carries: "رصيد افتتاحي", sf_credit_moves: "حركة رصيد" };
+const SOURCE: Record<string, string> = { sf_collections: "تحصيل طالب", sf_pos_settlements: "تسوية عمولة نقاط البيع", sf_box_adjustments: "تصحيح صندوق", sf_obligations: "مستحق طالب", sf_carries: "رصيد افتتاحي", sf_credit_moves: "حركة رصيد" };
 const STATE: Record<string, string> = { blocked: "معاينة محجوبة", pending: "بانتظار الترحيل", processing: "قيد التنفيذ", succeeded: "ناجح", failed: "فاشل", unknown: "نتيجة غير مؤكدة", needs_review: "يحتاج مراجعة" };
 const OPERATION: Record<string, string> = { "invoice.create": "إنشاء فاتورة", "payment.create": "إنشاء سداد", "journal.create": "إنشاء قيد", "credit.create": "إشعار دائن", "opening.review": "مراجعة افتتاحية" };
 

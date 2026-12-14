@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { prepareWafeqSyntheticCollections } from "@/lib/wafeq.functions";
 import { toast } from "sonner";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { db, type Row } from "@/components/crud-page";
@@ -203,7 +205,8 @@ function PostTestRun({ orgId }: { orgId: string }) {
   const qc = useQueryClient(); const key = [...SF_KEY, "post-test", orgId];
   const q = useQuery({ queryKey: key, queryFn: async () => (await call("sf_post_test_info", { _org: orgId })) as { connections: Row[]; runs: Row[]; staged: number } });
   const [conn, setConn] = useState(""); const [res, setRes] = useState<Row | null>(null);
-  const m = useMutation({ mutationFn: () => call("sf_post_test_run", { _connection: conn, _limit: 50 }), onSuccess: (r) => { setRes(r as Row); void qc.invalidateQueries({ queryKey: key }); }, onError: (e) => toast.error(arabicError(e)) });
+  const prepare = useServerFn(prepareWafeqSyntheticCollections);
+  const m = useMutation({ mutationFn: (connectionId: string) => prepare({ data: { orgId, connectionId } }), onSuccess: (r) => { setRes(r as Row); void qc.invalidateQueries({ queryKey: key }); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
   const d = q.data; const c = conn || String(d?.connections[0]?.["id"] ?? "");
   if (!d?.connections.length) return null;
   const items = ((res?.["items"] as Row[] | undefined) ?? []);
@@ -211,7 +214,7 @@ function PostTestRun({ orgId }: { orgId: string }) {
     <h3 id="ch-pt-run" className="font-bold">الترحيل التجريبي المعزول</h3>
     <p className="text-xs text-muted-foreground">يفحص التحصيلات غير المرحّلة ويجهّز الصالح منها كمعاينة محجوبة. لا يُرسل أي شيء إلى وافق، والترحيل العام معطّل.</p>
     <div className="flex flex-wrap items-end gap-2"><div className="space-y-1"><Label htmlFor="pt-conn">الاتصال</Label><select id="pt-conn" className={selectCls("w-56")} value={c} onChange={(e) => setConn(e.target.value)}>{d.connections.map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}</option>)}</select></div>
-      <Button disabled={m.isPending} onClick={() => { setConn(c); m.mutate(); }}>تشغيل الفحص التجريبي</Button><span className="text-xs text-muted-foreground">المعاينات المجهزة حتى الآن: {d.staged}</span></div>
+      <Button disabled={m.isPending} onClick={() => { setConn(c); m.mutate(c); }}>تشغيل الفحص التجريبي</Button><span className="text-xs text-muted-foreground">المعاينات المجهزة حتى الآن: {d.staged}</span></div>
     {res && <div className="space-y-2 text-sm"><p>جُهّز: <b>{String(res["staged"])}</b> — محجوب: <b>{String(res["blocked"])}</b> — إرسال خارجي: <b>لا</b></p>
       <ul className="max-h-48 overflow-auto text-xs">{items.filter((i) => i["issues"]).map((i) => <li key={String(i["collection"])} className="border-t py-1">{String(i["collection"]).slice(0, 8)} — {((i["issues"] as string[]) ?? []).map((x) => POST_ISSUE[x] ?? x).join("، ")}</li>)}</ul></div>}
     {d.runs.length ? <div className="text-xs"><p className="font-bold">آخر التشغيلات</p>{d.runs.map((r, i) => { const x = r["data"] as Row; return <p key={i}>{String(r["at"]).slice(0, 16).replace("T", " ")} — جُهّز {String(x["staged"])}، محجوب {String(x["blocked"])}</p>; })}</div> : null}
