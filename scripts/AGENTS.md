@@ -258,3 +258,4 @@
 - wafeq-phase04-security teardown accepts both flags and always uses the recorded actual fixture; preserve it before another setup. Finance baseline comparisons exclude only explicitly registered retired journey orgs. Why: repeated setup must not replace cleanup identity or count synthetic append-only history as original-data changes.
 
 - wafeq-final-isolated.ts replays the repository Wafeq chain against disposable PGlite with backup column metadata and read-only actual references; its permission helper fixtures are not hosted Auth/RLS acceptance. Why: separate local SQL correctness from current-connection or signed-in claims.
+- scripts/sf-phase2-fixture.ts setup|disable + sf-phase2-journey.py: phase-2 signed-in finance review (4 temp roles, desktop/390); disable bans users after. Why: temp accounts must not stay usable.
