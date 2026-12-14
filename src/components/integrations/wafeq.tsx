@@ -4,6 +4,7 @@ import { TECHNICAL_SECTIONS, FINANCE_SECTIONS, POLICY_GROUPS, wafeqSearch } from
 import { WafeqPolicyForm } from './wafeq-policy-form';
 import { WafeqOperations } from "./wafeq-operations";
 import { WafeqConnectionSecurity } from './wafeq-security';
+import { WafeqOAuthRedirectField } from './wafeq-oauth-redirect';
 import { prepareWafeqOutboxOperations } from '@/lib/wafeq-financial.functions';
 import { useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,7 +16,7 @@ import { PageSections } from "@/components/ui/page-sections";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { ask, askText } from "@/components/confirm";
 import { Card, Badge, rpc, fmt } from "./shared";
-import { saveWafeqConnection, testWafeqConnection, syncWafeqReference, startWafeqOAuth, revokeWafeqConnection, setWafeqConnectionDisabled, tickWafeqWorker, syncWafeqEvents } from "@/lib/wafeq.functions";
+import { saveWafeqConnection, testWafeqConnection, syncWafeqReference, startWafeqOAuth, revokeWafeqConnection, setWafeqConnectionDisabled, archiveWafeqConnection, deleteWafeqConnection, tickWafeqWorker, syncWafeqEvents } from "@/lib/wafeq.functions";
 import { WAFEQ_LOGO, STATUS_LABELS, RESOURCE_LABELS, REFERENCE_KEYS, MAPPING_FIELDS, MAPPING_LABELS, POLICY_LABELS, OPERATION_LABELS, type MappingKind, type WafeqResource, type WafeqStatus, type PolicyCode } from "@/lib/wafeq-model";
 
 type Row = any;
@@ -69,7 +70,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
   const details = useQuery({ queryKey: ["wafeq", orgId, connectionId, "details"], enabled: !!connectionId, queryFn: () => rpc<Row>("wf_details", args) });
   const readiness = useQuery({ queryKey: ["wafeq", orgId, connectionId, "readiness"], enabled: !!connectionId, queryFn: () => rpc<Row>("wf_readiness", args) });
   const audit = useQuery({ queryKey: ["wafeq", orgId, connectionId, "audit"], enabled: !!connectionId && section === "audit", queryFn: () => rpc<Row[] | Row>("wf_audit_list", args) });
-  const save = useServerFn(saveWafeqConnection), test = useServerFn(testWafeqConnection), sync = useServerFn(syncWafeqReference), oauth = useServerFn(startWafeqOAuth), revoke = useServerFn(revokeWafeqConnection), disable = useServerFn(setWafeqConnectionDisabled), tick = useServerFn(tickWafeqWorker);
+  const save = useServerFn(saveWafeqConnection), test = useServerFn(testWafeqConnection), sync = useServerFn(syncWafeqReference), oauth = useServerFn(startWafeqOAuth), revoke = useServerFn(revokeWafeqConnection), disable = useServerFn(setWafeqConnectionDisabled), archive = useServerFn(archiveWafeqConnection), remove = useServerFn(deleteWafeqConnection), tick = useServerFn(tickWafeqWorker);
   const syncEvents = useServerFn(syncWafeqEvents);
   const prepareOutbox = useServerFn(prepareWafeqOutboxOperations);
   const run: Run = async (work, message = "تم تنفيذ الإجراء") => {
@@ -99,7 +100,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
       return undefined;
     }, "اكتمل الاختبار؛ حالة الاتصال أدناه من الخادم فقط");
   }
-  const editable = !delegated && !busy;
+  const editable = !delegated && !busy && connection?.status !== 'archived';
   const technical = area === "technical";
   return <div dir="rtl" className="space-y-4 font-sans">
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-xl font-bold">{technical ? "إدارة اتصال وافق" : "التكامل المحاسبي — وافق"}</h2><img src={WAFEQ_LOGO} alt="وافق" className="h-10 w-28 object-contain" /></div>
@@ -114,11 +115,15 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
         <ConnectionForm key={connectionId || "new"} orgId={orgId} connection={connection} initialMethod={initialMethod} disabled={!editable} run={run} save={async data => { const result = await save({ data }); setSelected(result.id); setCreating(false); if (data.authMethod === 'api_key') { const checked = await test({ data: { orgId, connectionId: result.id } }); if ('requiresOrganization' in checked && checked.requiresOrganization) { setOrganizations(checked.organizations); return 'حُفظ الاتصال؛ اختر المنشأة الرسمية واعتمد قراءتها ثم أعد الاختبار.'; } if (!checked.ok) return 'حُفظ الاتصال ولم يثبت نجاح الاختبار. اعتمد اكتشاف المنشآت للقراءة قبل المحاولة التالية.'; return 'حُفظ الاتصال وثبتت هوية المنشأة.'; } return 'حُفظ الاتصال؛ اعتمد القراءة ثم ابدأ تفويض OAuth.'; }} />
         <Card title="متطلبات الاتصال التجريبي"><p className="text-sm">أدخل الاعتمادات في الحقول الآمنة فقط. الاتصال الخارجي يحتاج تصريح قراءة مستقلًا مرتبطًا بهذا الاتصال وإصداره ومعرف منشأة Demo الرسمية؛ اختيار «تجريبية» وحده لا يكفي.</p><p className="mt-2 text-sm text-muted-foreground">حفظ المفتاح ليس نجاح اتصال. بعد التحقق من المنشأة، تُقرأ المراجع المصرح بها فقط. إنشاء المستندات والإرسال الضريبي والإنتاج تظل معطّلة وتحتاج موافقة منفصلة.</p></Card>
         {connectionId && <Card title="إجراءات الاتصال"><div className="flex flex-wrap gap-2">
-          <Button disabled={!editable} onClick={() => void doTest()}>اختبار الاتصال للقراءة</Button>
-          {connection?.auth_method === "oauth" && <Button disabled={!editable} variant="outline" onClick={() => void run(async () => { if (!await ask("بدء تفويض وافق عبر OAuth؟")) return; const result = await oauth({ data: base }); const url = new URL(result.url); if (url.protocol !== "https:" || url.hostname !== "app.wafeq.com") throw new Error("unsafe_redirect"); window.location.assign(url.href); })}>بدء OAuth</Button>}
-          <Button disabled={!editable} variant="outline" onClick={() => void run(async () => { const reason = await askText(connection?.status === "disabled" ? "سبب إعادة تمكين الاتصال" : "سبب تعطيل الاتصال", { required: true }); if (reason === null) return; await disable({ data: { ...base, disabled: connection?.status !== "disabled", reason } }); })}>{connection?.status === "disabled" ? "إعادة تمكين" : "تعطيل"}</Button>
-          <Button disabled={!editable} variant="destructive" onClick={() => void run(async () => { if (await ask("إلغاء تفويض الاتصال؟", { destructive: true })) await revoke({ data: base }); })}>إلغاء التفويض</Button>
-        </div>{organizations.length > 0 && <div className="mt-3"><Pick label="المنشأة المطلوبة للاختبار" options={organizations} value={organizationId} onChange={setOrganizationId} disabled={!editable} /></div>}
+          {connection?.status !== 'archived' && <Button disabled={!editable || connection?.status === 'disabled'} onClick={() => void doTest()}>اختبار الاتصال للقراءة</Button>}
+          {connection?.auth_method === "oauth" && connection?.status !== 'archived' && <Button disabled={!editable || connection?.status === 'disabled'} variant="outline" onClick={() => void run(async () => { if (!await ask("بدء تفويض وافق عبر OAuth؟")) return; const result = await oauth({ data: base }); const url = new URL(result.url); if (url.protocol !== "https:" || url.hostname !== "app.wafeq.com") throw new Error("unsafe_redirect"); window.location.assign(url.href); })}>بدء OAuth</Button>}
+          {connection?.status !== 'archived' && <Button disabled={!editable} variant="outline" onClick={() => void run(async () => { const reason = await askText(connection?.status === "disabled" ? "سبب إعادة تمكين الاتصال" : "سبب تعطيل الاتصال", { required: true }); if (reason === null) return; await disable({ data: { ...base, disabled: connection?.status !== "disabled", reason } }); }, connection?.status === "disabled" ? "أُعيد تمكين الاتصال؛ اختبار المنشأة مطلوب قبل المزامنة" : "عُطّل الاتصال مؤقتًا")}>{connection?.status === "disabled" ? "إعادة تمكين" : "تعطيل"}</Button>}
+          {connection?.status !== 'archived' && <Button disabled={!editable} variant="destructive" onClick={() => void run(async () => { if (await ask("إلغاء تفويض الاتصال ومسح اعتماداته المحلية؟", { destructive: true })) await revoke({ data: base }); }, "أُلغي التفويض ومُسحت الاعتمادات المحلية")}>إلغاء التفويض</Button>}
+          {connection?.status !== 'archived' && <Button disabled={!editable} variant="outline" onClick={() => void run(async () => { const reason = await askText("سبب أرشفة الاتصال؛ ستتوقف قراءته ومزامنته مع بقاء سجلاته", { required: true }); if (reason === null) return; await archive({ data: { ...base, reason } }); }, "أُرشف الاتصال وحُفظت سجلاته ومراجعه")}>أرشفة الاتصال</Button>}
+          {connection?.can_delete === true && connection?.status !== 'archived' && <Button disabled={!editable} variant="destructive" onClick={() => void run(async () => { if (!await ask(`حذف الاتصال «${connection?.name}» نهائيًا؟ لا يمكن التراجع، ولن تُحذف سجلات التدقيق.`, { destructive: true })) return; await remove({ data: { ...base, reason: "تأكيد مدير النظام من إعدادات الاتصال" } }); cache.setQueryData(["wafeq", orgId, "overview"], (current: Row | undefined) => current ? { ...current, connections: rows(current.connections).filter(c => c.id !== connectionId) } : current); cache.removeQueries({ queryKey: ["wafeq", orgId, connectionId] }); setSelected(""); setCreating(false); setOrganizations([]); setOrganizationId(""); }, "حُذف الاتصال غير المستخدم نهائيًا وبقي سجل التدقيق")}>حذف نهائي</Button>}
+        </div>
+        {connection?.status === 'archived' ? <p className="mt-3 text-sm text-muted-foreground">الاتصال مؤرشف للقراءة فقط؛ اعتماداته ممسوحة وسجلاته ومراجعه محفوظة.</p> : connection?.can_delete === false ? <p className="mt-3 text-sm text-muted-foreground">الحذف غير متاح لوجود سجلات أو إعدادات مرتبطة؛ استخدم الأرشفة للحفاظ عليها.</p> : null}
+        {organizations.length > 0 && <div className="mt-3"><Pick label="المنشأة المطلوبة للاختبار" options={organizations} value={organizationId} onChange={setOrganizationId} disabled={!editable} /></div>}
         </Card>}
         {connectionId && !delegated && <WafeqConnectionSecurity key={`${connectionId}:${connection?.revision}`} orgId={orgId} connectionId={connectionId} revision={Number(connection?.revision ?? 1)} organization={String(connection?.wafeq_organization_id ?? '')} organizations={organizations} selectedOrganization={organizationId} onSelectOrganization={setOrganizationId} events={rows(d.events)} disabled={!editable} run={run} />}
       </> : !connectionId ? <EmptyState title="لا يوجد اتصال محدد" hint="أضف اتصالًا أو اختر اتصالًا قائمًا لعرض بياناته الفعلية." /> : details.isPending ? <LoadingState /> : details.isError ? <ErrorState message="تعذر تحميل تفاصيل الاتصال" onRetry={() => void details.refetch()} /> : <>
@@ -146,13 +151,14 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
 
 type ConnectionDraft = ReturnType<typeof blankConnection>;
 function ConnectionForm({ orgId, connection, initialMethod, disabled, save, run }: { orgId: string; connection?: Row | undefined; initialMethod: "api_key" | "oauth"; disabled: boolean; save: (data: ConnectionDraft & { orgId: string; id: string | null }) => Promise<string>; run: Run }) {
-  const [form, setForm] = useState<ConnectionDraft>(() => ({ ...blankConnection(), name: connection?.name ?? "", environment: connection?.environment ?? "demo", authMethod: connection?.auth_method ?? initialMethod }));
+  const [form, setForm] = useState<ConnectionDraft>(() => ({ ...blankConnection(), name: connection?.name ?? "", environment: connection?.environment ?? "demo", authMethod: connection?.auth_method ?? initialMethod, oauthClientId: connection?.oauth_client_id ?? "" }));
   const update = (key: keyof ConnectionDraft, value: string) => setForm(f => ({ ...f, [key]: value }));
-  return <Card title={connection ? "تعديل الاتصال" : "إنشاء اتصال"}><form className="grid gap-3 sm:grid-cols-2" autoComplete="off" onSubmit={e => { e.preventDefault(); if (disabled) return; void run(async () => { if (!await ask("حفظ إعدادات الاتصال؟ لا يعني الحفظ نجاح الاختبار.")) return; const data = { ...form, orgId, id: connection?.id ?? null }; try { return await save(data); } finally { setForm(f => ({ ...f, apiKey: "", oauthClientId: "", oauthClientSecret: "", webhookSecret: "" })); } }); }}>
+  return <Card title={connection ? "تعديل الاتصال" : "إنشاء اتصال"}><form className="grid gap-3 sm:grid-cols-2" autoComplete="off" onSubmit={e => { e.preventDefault(); if (disabled) return; void run(async () => { if (!await ask("حفظ إعدادات الاتصال؟ لا يعني الحفظ نجاح الاختبار.")) return; const data = { ...form, orgId, id: connection?.id ?? null }; try { return await save(data); } finally { setForm(f => ({ ...f, apiKey: "", oauthClientSecret: "", webhookSecret: "" })); } }); }}>
     <Field label="اسم الاتصال"><Input required minLength={2} maxLength={120} disabled={disabled} value={form.name} onChange={e => update("name", e.target.value)} /></Field>
     <Field label="البيئة"><select className={SELECT} disabled={disabled} value={form.environment} onChange={e => update("environment", e.target.value)}><option value="demo">تجريبية Demo</option><option value="test">اختبار — محاكاة فقط</option><option value="live" disabled>إنتاج — غير متاح في هذه المرحلة</option></select></Field>
     <Field label="المصادقة"><select className={SELECT} disabled={disabled} value={form.authMethod} onChange={e => setForm(f => ({ ...f, authMethod: e.target.value as ConnectionDraft["authMethod"], apiKey: "", oauthClientId: "", oauthClientSecret: "" }))}><option value="api_key">API Key</option><option value="oauth">OAuth</option></select></Field>
     {(form.authMethod === "api_key" ? [["apiKey", "مفتاح API"]] : [["oauthClientId", "معرف تطبيق OAuth"], ["oauthClientSecret", "سر تطبيق OAuth"]]).map(([key, label]) => <Field key={key} label={label!}><Input type="password" autoComplete="new-password" dir="ltr" maxLength={key === "oauthClientId" ? 500 : 4000} disabled={disabled} value={form[key as keyof ConnectionDraft]} onChange={e => update(key as keyof ConnectionDraft, e.target.value)} /></Field>)}
+    {form.authMethod === "oauth" && <WafeqOAuthRedirectField />}
     <p className="text-sm text-muted-foreground sm:col-span-2">الأسرار المحفوظة لا تُعرض. إعداد Webhook اختياري ومنفصل بعد الحفظ؛ لا يمنع القراءة والمزامنة اليدوية المعتمدة. اختيار Demo لا يثبت أن المنشأة الخارجية تجريبية.</p><Button disabled={disabled} type="submit">{form.authMethod === 'api_key' ? 'حفظ واختبار الاتصال' : 'حفظ إعدادات OAuth'}</Button>
   </form></Card>;
 }

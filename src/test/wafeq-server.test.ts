@@ -59,6 +59,7 @@ describe("OAuth lifecycle", () => {
   it("stores only a state hash and generates PKCE", async () => {
     rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, auth_method: "oauth", oauth_client_id: "client" } : null)));
     const url = await beginOAuth(actor, connection, "https://rikaz.test");
+    expect(new URL(url.url).searchParams.get("redirect_uri")).toBe("https://rikaz.test/api/public/wafeq/oauth/callback");
     expect(new URL(url.url).searchParams.get("code_challenge_method")).toBe("S256");
     const args = rpc.mock.calls.find(([fn]) => fn === "_wf_oauth_begin")?.[1] as Record<string, unknown>;
     expect(String(args["_state_hash"])).toMatch(/^[a-f0-9]{64}$/);
