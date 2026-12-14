@@ -38931,6 +38931,10 @@ export type Database = {
         }
         Returns: Json
       }
+      _sf_post_payload: {
+        Args: { _collection: string; _connection: string }
+        Returns: Json
+      }
       _sf_prev_rows: {
         Args: { _school: string; _students: string[]; _yk: string }
         Returns: Json
