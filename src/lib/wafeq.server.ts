@@ -2,6 +2,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, OAUTH_BASE, WafeqError, createOAuthAuthorization, createReferenceClient, type Reference } from "./wafeq";
 import { requireDatabaseReadApproval } from './wafeq/read-approval';
 import { createWafeqAlternateFetch } from './wafeq-alternate.server';
+import { wafeqOAuthRedirectUri } from './wafeq-oauth';
 
 type Row = Record<string, unknown>;
 export type RpcClient = { rpc: (fn: string, args: Row) => Promise<{ data: unknown; error: { message: string } | null }> };
@@ -181,7 +182,7 @@ export async function beginOAuth(actor: string, connection: string, origin: stri
   const approval = approvedRead(secret, connection, 'oauth');
   if (origin !== approval.origin) throw new Error('wafeq_oauth_origin_unapproved');
   if (secret["auth_method"] !== "oauth") throw new Error("هذا الاتصال لا يستخدم OAuth");
-  const callback = `${origin}/api/public/wafeq/oauth/callback`;
+  const callback = wafeqOAuthRedirectUri(origin);
   const scopes = ['basic', 'contacts.read', 'chart_of_accounts.read', 'bank_accounts.read', 'tax_rates.read', 'invoices.read', 'payments.read', 'bills.read', 'expenses.read', 'journals.read', 'reports'];
   const prepared = createOAuthAuthorization(String(secret["oauth_client_id"] ?? ""), callback, scopes);
   const { createHash } = await import("node:crypto");

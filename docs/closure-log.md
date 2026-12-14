@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-14 — Wafeq OAuth redirect URI display (test only)
+- Added a read-only current-origin Redirect URI below OAuth Client Secret, with an exact copy action and the requested Wafeq developer-portal instruction. One shared builder now supplies the displayed URL, authorization request and token exchange.
+- No connection credentials, saved settings, grants, financial records or external-posting controls changed; no publication or external request occurred.
+- Verification: redirect/server/callback tests 30/30, typecheck and automatic build OK. Component coverage proves read-only display and copying; a signed-in app-screen pass is unavailable because this user-managed backend cannot mint an agent session.
+
 ## 2026-12-14 — OAuth callback diagnosis (test only)
 - Current owner connection c6199630-1a45-4e42-b427-8743cdd66931 remains Demo/pending, revision 2, with no access/refresh ciphertext and financial posting false. Both 07:05 and 07:08 authorization states were unconsumed; no recent published or preview OAuth logs were available. Registered published callback returned 302 without parameters. Evidence does not establish whether the browser returned or lost its cookie.
 - Confirmed code defects: callback swallowed every error into an ignored search parameter and did not discover organizations after token persistence. Added safe public stage messages and logs, exact approved-origin token redirect, unchanged fenced encrypted storage, and GET-only discovery without implicitly approving any organization.

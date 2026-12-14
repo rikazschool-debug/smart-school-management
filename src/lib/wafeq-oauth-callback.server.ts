@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { verifyOAuthState, WafeqError } from './wafeq';
 import { oauthMessage } from './wafeq-oauth-result';
+import { wafeqOAuthRedirectUri } from './wafeq-oauth';
 import { approvedRead, oauthToken, testConnection, wafeqSecret, type RpcClient } from './wafeq.server';
 
 type Row = Record<string, unknown>;
@@ -48,7 +49,7 @@ export async function handleWafeqOAuthCallback(request: Request, browserState: s
     stage = 'token_failed';
     const tokens = await deps.token('/oauth/token/', String(pending['oauth_client_id'] ?? ''), String(pending['client_secret'] ?? ''), {
       grant_type: 'authorization_code', client_id: String(pending['oauth_client_id'] ?? ''), code,
-      redirect_uri: `${approval.origin}/api/public/wafeq/oauth/callback`, code_verifier: String(pending['code_verifier'] ?? ''),
+      redirect_uri: wafeqOAuthRedirectUri(approval.origin), code_verifier: String(pending['code_verifier'] ?? ''),
     });
     stage = 'incomplete_token';
     if (typeof tokens['access_token'] !== 'string' || !tokens['access_token'] || typeof tokens['refresh_token'] !== 'string' || !tokens['refresh_token'] || (tokens['token_type'] && String(tokens['token_type']).toLowerCase() !== 'bearer')) throw new Error(stage);

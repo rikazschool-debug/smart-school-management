@@ -1,3 +1,8 @@
+## Dec 14 — Wafeq OAuth redirect URI display
+- [x] Show the current environment's exact OAuth callback below Client Secret, read-only with copy feedback and the Wafeq developer-portal instruction.
+- [x] Reuse one URL builder for the displayed value, authorization request and token exchange; no connection mechanism, saved connection, financial control or posting change.
+- [x] Targeted redirect/server/callback tests 30/30, typecheck and automatic build OK. Signed-in app-screen verification is unavailable on the user-managed backend.
+
 ## Dec 14 — Wafeq OAuth callback and organization discovery
 - [x] Trace current connection, callback reachability and real owner consent; access/refresh tokens are stored and financial posting remains disabled.
 - [x] Preserve existing credentials and financial controls; add fixed public failure messages, safe stage logs and GET-only discovery after fenced token storage.

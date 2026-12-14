@@ -4,6 +4,7 @@ import { TECHNICAL_SECTIONS, FINANCE_SECTIONS, POLICY_GROUPS, wafeqSearch } from
 import { WafeqPolicyForm } from './wafeq-policy-form';
 import { WafeqOperations } from "./wafeq-operations";
 import { WafeqConnectionSecurity } from './wafeq-security';
+import { WafeqOAuthRedirectField } from './wafeq-oauth-redirect';
 import { prepareWafeqOutboxOperations } from '@/lib/wafeq-financial.functions';
 import { useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -153,6 +154,7 @@ function ConnectionForm({ orgId, connection, initialMethod, disabled, save, run 
     <Field label="البيئة"><select className={SELECT} disabled={disabled} value={form.environment} onChange={e => update("environment", e.target.value)}><option value="demo">تجريبية Demo</option><option value="test">اختبار — محاكاة فقط</option><option value="live" disabled>إنتاج — غير متاح في هذه المرحلة</option></select></Field>
     <Field label="المصادقة"><select className={SELECT} disabled={disabled} value={form.authMethod} onChange={e => setForm(f => ({ ...f, authMethod: e.target.value as ConnectionDraft["authMethod"], apiKey: "", oauthClientId: "", oauthClientSecret: "" }))}><option value="api_key">API Key</option><option value="oauth">OAuth</option></select></Field>
     {(form.authMethod === "api_key" ? [["apiKey", "مفتاح API"]] : [["oauthClientId", "معرف تطبيق OAuth"], ["oauthClientSecret", "سر تطبيق OAuth"]]).map(([key, label]) => <Field key={key} label={label!}><Input type="password" autoComplete="new-password" dir="ltr" maxLength={key === "oauthClientId" ? 500 : 4000} disabled={disabled} value={form[key as keyof ConnectionDraft]} onChange={e => update(key as keyof ConnectionDraft, e.target.value)} /></Field>)}
+    {form.authMethod === "oauth" && <WafeqOAuthRedirectField />}
     <p className="text-sm text-muted-foreground sm:col-span-2">الأسرار المحفوظة لا تُعرض. إعداد Webhook اختياري ومنفصل بعد الحفظ؛ لا يمنع القراءة والمزامنة اليدوية المعتمدة. اختيار Demo لا يثبت أن المنشأة الخارجية تجريبية.</p><Button disabled={disabled} type="submit">{form.authMethod === 'api_key' ? 'حفظ واختبار الاتصال' : 'حفظ إعدادات OAuth'}</Button>
   </form></Card>;
 }
