@@ -39292,6 +39292,7 @@ export type Database = {
         Returns: string
       }
       _sync_school_classes: { Args: { _school: string }; Returns: number }
+      _synthetic_visible: { Args: { _school: string }; Returns: boolean }
       _task_target_ok: {
         Args: { _school: string; _user: string }
         Returns: boolean

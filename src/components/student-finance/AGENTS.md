@@ -37,4 +37,4 @@
 - POS tariffs: sf_pos_tariffs per outlet+method with dates; sf_collections.pos_tariff snapshot set by trigger; settlement compares actual vs expected and needs approval by another user. Why: history never changes with tariffs.
 - Outlet report is its own view (?v=outlet_report, sf_outlet_report, _sf_ok view); never back inside the setup screen.
 - Isolated student-finance test posting: sf_post_test_run stages blocked payment.create previews in wf_operations (never a parallel engine, never sends). Why: reuse the existing idempotent engine.
-- Synthetic test data: students/guardians.is_synthetic is excluded by sf_dashboard, sf_report, sf_outlet_report. Why: test records never change real totals.
+- Synthetic test data: RESTRICTIVE policy synthetic_isolation hides is_synthetic students/guardians from all but org owner/platform admin; also excluded by sf_dashboard, sf_report, sf_outlet_report. Why: test records never change real totals.
