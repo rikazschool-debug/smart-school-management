@@ -26904,6 +26904,9 @@ export type Database = {
           csmart_no: string | null
           display_name: string | null
           display_name_manual: boolean
+          education_tax_citizenship: string | null
+          education_tax_verified_at: string | null
+          education_tax_verified_by: string | null
           email: string | null
           full_name: string
           gender: string | null
@@ -26927,6 +26930,9 @@ export type Database = {
           csmart_no?: string | null
           display_name?: string | null
           display_name_manual?: boolean
+          education_tax_citizenship?: string | null
+          education_tax_verified_at?: string | null
+          education_tax_verified_by?: string | null
           email?: string | null
           full_name: string
           gender?: string | null
@@ -26949,6 +26955,9 @@ export type Database = {
           csmart_no?: string | null
           display_name?: string | null
           display_name_manual?: boolean
+          education_tax_citizenship?: string | null
+          education_tax_verified_at?: string | null
+          education_tax_verified_by?: string | null
           email?: string | null
           full_name?: string
           gender?: string | null
@@ -38523,6 +38532,10 @@ export type Database = {
         Args: { _action: string; _actor: string; _org: string }
         Returns: undefined
       }
+      _wf_mapping_save: {
+        Args: { _actor: string; _id: string; _org: string; _p: Json }
+        Returns: string
+      }
       _wf_mapping_state: {
         Args: {
           _action: string
@@ -45834,6 +45847,16 @@ export type Database = {
       wf_sim_recover: {
         Args: { _connection: string; _org: string }
         Returns: number
+      }
+      wf_tax_identity_set: {
+        Args: {
+          _citizenship: string
+          _connection: string
+          _org: string
+          _reason: string
+          _student: string
+        }
+        Returns: undefined
       }
       workspace_day_allowed: {
         Args: { _date: string; _school: string }
