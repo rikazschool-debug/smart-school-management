@@ -1,0 +1,33 @@
+PASS privileged approval RPC denied to authenticated browser
+PASS nonowner service action cannot approve read
+PASS discovery cannot authorize accounts without organization
+PASS approval has database identity
+PASS discovery check succeeds for organization list
+PASS discovery denies scoped import
+PASS atomic reference page commits
+PASS unchecked reference writer cannot be called by service role
+PASS stale revision rejects reference page
+PASS wrong organization rejects reference page
+PASS cross-organization payload rejects whole page
+PASS rejected page cannot advance checkpoint
+PASS same-revision replacement invalidates earlier approval identity
+PASS webhook context returns only signing secret and identity
+PASS concurrent webhook setup has one lease winner
+PASS public metadata never includes signing secret
+PASS four concurrent OAuth claims make one refresh winner
+PASS wrong generation cannot finish refresh
+PASS rotation increments generation once
+PASS disabled webhook refuses signing context
+PASS disabled connection cannot be reopened by late test result
+PASS expired revision rejects old page after disable
+PASS financial switch remains hard false
+PASS real worker cannot claim under disabled posting
+PASS disable-enable invalidates approval and advances revision
+PASS 1-day owner approval is stored without changing connection revision
+PASS 7-day owner approval is stored without changing connection revision
+PASS 30-day owner approval is stored without changing connection revision
+PASS 90-day owner approval is stored without changing connection revision
+PASS 180-day owner approval is stored without changing connection revision
+PASS 365-day owner approval is stored without changing connection revision
+PASS approval longer than one year is refused
+STOPPED: isolated_security_action_failed after 365-day check

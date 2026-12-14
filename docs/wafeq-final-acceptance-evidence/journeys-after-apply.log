@@ -1,0 +1,34 @@
+PASS real guardian sources use separate child collections
+PASS complete graph persisted before execution
+PASS worker stop retains unfinished dependent documents
+PASS complete graph persisted before execution
+PASS payment uses generated official IDs for both sibling invoices
+PASS advance credit is a separate dependent document
+PASS complete graph persisted before execution
+PASS replay reuses all operation IDs and creates no duplicates
+PASS complete graph persisted before execution
+PASS contact update uses authorized existing official identity
+PASS complete graph persisted before execution
+PASS customerCorrection existing original, note application and refund preserve ordering
+PASS complete graph persisted before execution
+PASS supplierCorrection existing original, note application and refund preserve ordering
+PASS complete graph persisted before execution
+PASS feeReduction existing original, note application and refund preserve ordering
+PASS complete graph persisted before execution
+PASS withdrawal existing original, note application and refund preserve ordering
+PASS complete graph persisted before execution
+PASS opening saved graph executes only in simulation
+PASS complete graph persisted before execution
+PASS custody saved graph executes only in simulation
+PASS complete graph persisted before execution
+PASS intercompany saved graph executes only in simulation
+PASS complete graph persisted before execution
+PASS expense saved graph executes only in simulation
+PASS complete graph persisted before execution
+PASS procurement saved graph executes only in simulation
+PASS no dependency placeholders survive
+PASS all persisted operations remain simulation-only
+PASS alternate provider only; no external Wafeq request
+JOURNEYS 31/31
+[cleanup wafeq-final-journeys 1797258509703-b492b61e] notifications to delete: 0 
+[cleanup wafeq-final-journeys 1797258509703-b492b61e] org ff9258d0-dca0-4fa1-9ba4-b6462838f998 kept (protected history) — retired
