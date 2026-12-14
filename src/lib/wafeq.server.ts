@@ -198,13 +198,17 @@ export async function syncReferences(actor: string, connection: string, resource
   await rpc('_wf_sync_run_finish', { _run: run, _ok: ok, _stats: stats, _error: ok ? null : firstError });
   return ok ? { ok: true as const, results, stats } : { ok: false as const, error: firstError, retryAfterSeconds, results, stats };
 }
+export const WAFEQ_READ_SCOPES = ['basic', 'contacts.read', 'chart_of_accounts.read', 'bank_accounts.read', 'tax_rates.read', 'invoices.read', 'payments.read', 'bills.read', 'expenses.read', 'journals.read', 'reports'];
+/** Owner-approved (Dec 14 2026) real-send test on the demo connection «اختبار» only; general posting stays disabled. */
+export const WAFEQ_TEST_WRITE_SCOPES = ['contacts.write', 'invoices.write'];
+export const WAFEQ_WRITE_TEST_CONNECTIONS = new Set(['b95a27b8-6adc-4f04-b752-1b8e1d7850f5']);
 export async function beginOAuth(actor: string, connection: string, origin: string) {
   const secret = await wafeqSecret(connection);
   const approval = approvedRead(secret, connection, 'oauth');
   if (origin !== approval.origin) throw new Error('wafeq_oauth_origin_unapproved');
   if (secret["auth_method"] !== "oauth") throw new Error("هذا الاتصال لا يستخدم OAuth");
   const callback = wafeqOAuthRedirectUri(origin);
-  const scopes = ['basic', 'contacts.read', 'chart_of_accounts.read', 'bank_accounts.read', 'tax_rates.read', 'invoices.read', 'payments.read', 'bills.read', 'expenses.read', 'journals.read', 'reports'];
+  const scopes = [...WAFEQ_READ_SCOPES, ...(WAFEQ_WRITE_TEST_CONNECTIONS.has(connection) ? WAFEQ_TEST_WRITE_SCOPES : [])];
   const prepared = createOAuthAuthorization(String(secret["oauth_client_id"] ?? ""), callback, scopes);
   const { createHash } = await import("node:crypto");
   await rpc("_wf_oauth_begin", { _actor: actor, _connection: connection, _state_hash: createHash("sha256").update(prepared.state).digest("hex"), _verifier: prepared.verifier });
