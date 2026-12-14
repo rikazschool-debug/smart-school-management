@@ -1,0 +1,1 @@
+MULTI_LOAD {"concurrency":10,"independentAuthUsers":10,"actualSourceJourneys":500,"newFinancialDocuments":3000,"completed":3000,"failed":0,"duplicates":0,"sourceP95Ms":939.6015060000063,"fixturePreparationMs":114169.53458500002,"sourceDurationMs":39050.22517999998,"workerDurationMs":201283.95013600003,"fault":"429 then bounded retry","rounds":29}
