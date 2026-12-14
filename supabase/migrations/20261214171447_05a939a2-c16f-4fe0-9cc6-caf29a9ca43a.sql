@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public._sf_collection_pos_tariff() FROM public, anon, authenticated;

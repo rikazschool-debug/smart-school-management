@@ -25918,6 +25918,7 @@ export type Database = {
           payer: string | null
           payload: NonNullable<Json>
           payment_gateway: Json | null
+          pos_tariff: Json | null
           ref: string | null
           request_key: string
           school_id: string
@@ -25945,6 +25946,7 @@ export type Database = {
           payer?: string | null
           payload: NonNullable<Json>
           payment_gateway?: Json | null
+          pos_tariff?: Json | null
           ref?: string | null
           request_key: string
           school_id: string
@@ -25971,6 +25973,7 @@ export type Database = {
           payer?: string | null
           payload?: NonNullable<Json>
           payment_gateway?: Json | null
+          pos_tariff?: Json | null
           ref?: string | null
           request_key?: string
           school_id?: string
@@ -27011,11 +27014,16 @@ export type Database = {
       }
       sf_pos_settlements: {
         Row: {
+          actual_fee: number | null
+          actual_fee_vat: number | null
           bank_ref: string | null
           created_at: string
           created_by: string | null
           day: string
+          diff_reason: string | null
+          diff_status: string | null
           fee: number
+          fee_diff: number | null
           fee_doc_ref: string | null
           fee_vat: number
           fee_vat_recoverable: boolean
@@ -27029,11 +27037,16 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          actual_fee?: number | null
+          actual_fee_vat?: number | null
           bank_ref?: string | null
           created_at?: string
           created_by?: string | null
           day: string
+          diff_reason?: string | null
+          diff_status?: string | null
           fee: number
+          fee_diff?: number | null
           fee_doc_ref?: string | null
           fee_vat: number
           fee_vat_recoverable?: boolean
@@ -27046,11 +27059,16 @@ export type Database = {
           txn_count: number
         }
         Update: {
+          actual_fee?: number | null
+          actual_fee_vat?: number | null
           bank_ref?: string | null
           created_at?: string
           created_by?: string | null
           day?: string
+          diff_reason?: string | null
+          diff_status?: string | null
           fee?: number
+          fee_diff?: number | null
           fee_doc_ref?: string | null
           fee_vat?: number
           fee_vat_recoverable?: boolean
@@ -27082,6 +27100,80 @@ export type Database = {
             columns: ["school_id"]
             isOneToOne: false
             referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_pos_tariffs: {
+        Row: {
+          created_at: string
+          created_by: string
+          ends: string | null
+          fee_fixed: number
+          fee_pct: number
+          id: string
+          max_fee: number | null
+          method_id: string | null
+          min_fee: number | null
+          org_id: string
+          outlet_id: string
+          starts: string
+          vat_inclusive: boolean
+          vat_pct: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          ends?: string | null
+          fee_fixed?: number
+          fee_pct?: number
+          id?: string
+          max_fee?: number | null
+          method_id?: string | null
+          min_fee?: number | null
+          org_id: string
+          outlet_id: string
+          starts: string
+          vat_inclusive?: boolean
+          vat_pct?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          ends?: string | null
+          fee_fixed?: number
+          fee_pct?: number
+          id?: string
+          max_fee?: number | null
+          method_id?: string | null
+          min_fee?: number | null
+          org_id?: string
+          outlet_id?: string
+          starts?: string
+          vat_inclusive?: boolean
+          vat_pct?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_pos_tariffs_method_id_fkey"
+            columns: ["method_id"]
+            isOneToOne: false
+            referencedRelation: "sf_pay_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_pos_tariffs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_pos_tariffs_outlet_id_fkey"
+            columns: ["outlet_id"]
+            isOneToOne: false
+            referencedRelation: "sf_outlets"
             referencedColumns: ["id"]
           },
         ]
@@ -38820,6 +38912,15 @@ export type Database = {
         Returns: undefined
       }
       _sf_pos_calc: { Args: { _day: string; _outlet: string }; Returns: Json }
+      _sf_pos_fee: {
+        Args: {
+          _amount: number
+          _day: string
+          _method: string
+          _outlet: string
+        }
+        Returns: Json
+      }
       _sf_prev_rows: {
         Args: { _school: string; _students: string[]; _yk: string }
         Returns: Json
@@ -45698,16 +45799,27 @@ export type Database = {
         Returns: Json
       }
       sf_perm_status: { Args: { _org: string }; Returns: Json }
+      sf_pos_diff_approve: { Args: { _settlement: string }; Returns: undefined }
       sf_pos_settle: {
         Args: {
+          _actual_fee?: number
+          _actual_vat?: number
           _bank_ref?: string
           _day: string
+          _diff_reason?: string
           _fee_doc?: string
           _outlet: string
           _save?: boolean
+          _vat_recoverable?: boolean
         }
         Returns: Json
       }
+      sf_pos_tariff_end: {
+        Args: { _ends: string; _id: string; _org: string }
+        Returns: undefined
+      }
+      sf_pos_tariff_list: { Args: { _org: string }; Returns: Json }
+      sf_pos_tariff_save: { Args: { _org: string; _p: Json }; Returns: string }
       sf_post_gate: { Args: { _collection: string }; Returns: Json }
       sf_previous_detail: {
         Args: { _school: string; _student?: string; _year: string }

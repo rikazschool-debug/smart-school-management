@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { selectCls } from "@/components/ui/native-select";
-import { ask } from "@/components/confirm";
+import { ask, askText } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { SF_KEY } from "@/lib/student-finance/labels";
@@ -36,6 +36,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
     <OutletReadiness orgId={orgId} />
     <PermStatus orgId={orgId} />
     <MatchSettings orgId={orgId} />
+    <PosTariffs orgId={orgId} outlets={d.outlets.filter((o) => o["kind"] === "pos")} methods={d.methods} />
     <section className="space-y-2" aria-labelledby="ch-m">
       <div className="flex items-center justify-between"><h3 id="ch-m" className="font-bold">وسائل القبض</h3><Button size="sm" onClick={() => setMethod({ code: "", name: "", base_method: "cash", school_ids: [] })}><Plus className="size-4" /> وسيلة جديدة</Button></div>
       <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الرمز", "الاسم", "النوع", "الفروع", "الاستخدام", "الحالة", "الإجراءات"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
@@ -163,5 +164,31 @@ function MatchSettings({ orgId }: { orgId: string }) {
     <div className="space-y-1"><Label htmlFor="ms-w">نطاق الأيام</Label><Input id="ms-w" type="number" min="0" max="60" className="w-24" value={cur.w} onChange={(e) => setV({ ...cur, w: e.target.value })} /></div>
     <div className="space-y-1"><Label htmlFor="ms-t">الفرق المسموح (ر.س)</Label><Input id="ms-t" type="number" min="0" step="0.01" className="w-28" value={cur.t} onChange={(e) => setV({ ...cur, t: e.target.value })} /></div>
     <Button disabled={!v || m.isPending} onClick={() => m.mutate()}>حفظ</Button>
+  </section>;
+}
+
+/** POS tariffs per device + method with validity dates (sf_pos_tariff_*); each card payment freezes the tariff in force. */
+function PosTariffs({ orgId, outlets, methods }: { orgId: string; outlets: Row[]; methods: Row[] }) {
+  const qc = useQueryClient(); const key = [...SF_KEY, "pos-tariffs", orgId];
+  const q = useQuery({ queryKey: key, queryFn: async () => (await call("sf_pos_tariff_list", { _org: orgId })) as Row[] });
+  const blank = { outlet_id: String(outlets[0]?.["id"] ?? ""), method_id: "", fee_pct: "", fee_fixed: "", min_fee: "", max_fee: "", vat_pct: "15", vat_inclusive: false, starts: new Date().toISOString().slice(0, 10), ends: "" };
+  const [v, setV] = useState<Record<string, string | boolean>>(blank);
+  const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => { toast.success("تم الحفظ"); setV(blank); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
+  if (!outlets.length) return null;
+  const inp = (k: string, l: string, type = "number") => <div className="space-y-1"><Label htmlFor={`pt-${k}`}>{l}</Label><Input id={`pt-${k}`} type={type} step="0.01" value={String(v[k] ?? "")} onChange={(e) => setV({ ...v, [k]: e.target.value })} /></div>;
+  return <section aria-labelledby="ch-pt" className="space-y-3 rounded-2xl border bg-card p-4">
+    <h3 id="ch-pt" className="font-bold">تعرفات عمولة أجهزة نقاط البيع</h3>
+    <p className="text-xs text-muted-foreground">تعرفة لكل جهاز ولكل وسيلة (مدى، فيزا، ماستركارد…) بفترة سريان. تُحفظ التعرفة المطبقة مع كل عملية وقت تسجيلها، فلا يتغير ماضي العمولات عند تعديل التعرفة. بدون تعرفة تُستخدم عمولة الجهاز الافتراضية.</p>
+    <div className="grid gap-2 sm:grid-cols-4">
+      <div className="space-y-1"><Label htmlFor="pt-o">الجهاز</Label><select id="pt-o" className={selectCls("w-full")} value={String(v["outlet_id"])} onChange={(e) => setV({ ...v, outlet_id: e.target.value })}>{outlets.map((o) => <option key={o["id"]} value={o["id"]}>{o["name"]}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="pt-m">الوسيلة</Label><select id="pt-m" className={selectCls("w-full")} value={String(v["method_id"])} onChange={(e) => setV({ ...v, method_id: e.target.value })}><option value="">كل الوسائل</option>{methods.map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}</option>)}</select></div>
+      {inp("fee_pct", "النسبة %")}{inp("fee_fixed", "مبلغ ثابت لكل عملية")}{inp("min_fee", "الحد الأدنى")}{inp("max_fee", "الحد الأقصى")}{inp("vat_pct", "ضريبة العمولة %")}
+      <label className="flex items-end gap-2 pb-2 text-sm"><input type="checkbox" checked={!!v["vat_inclusive"]} onChange={(e) => setV({ ...v, vat_inclusive: e.target.checked })} /> العمولة شاملة الضريبة</label>
+      {inp("starts", "يسري من", "date")}{inp("ends", "حتى (اختياري)", "date")}
+      <div className="flex items-end"><Button disabled={m.isPending || !v["outlet_id"] || !v["starts"]} onClick={() => m.mutate({ fn: "sf_pos_tariff_save", args: { _org: orgId, _p: v } })}>إضافة تعرفة</Button></div>
+    </div>
+    {(q.data ?? []).length ? <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-xs text-muted-foreground">{["الجهاز", "الوسيلة", "النسبة", "الثابت", "الأدنى/الأقصى", "الضريبة", "السريان", "إجراء"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+      <tbody>{(q.data ?? []).map((t) => <tr key={t["id"]} className="border-t text-xs"><td className="p-2">{t["outlet"]}</td><td className="p-2">{t["method"] ?? "كل الوسائل"}</td><td className="p-2">{t["fee_pct"]}%</td><td className="p-2">{t["fee_fixed"]}</td><td className="p-2">{t["min_fee"] ?? "—"} / {t["max_fee"] ?? "—"}</td><td className="p-2">{t["vat_pct"]}%{t["vat_inclusive"] ? " (شاملة)" : ""}</td><td className="p-2">{t["starts"]} → {t["ends"] ?? "مفتوحة"}</td>
+        <td className="p-2">{!t["ends"] && <Button size="sm" variant="outline" onClick={() => void (async () => { const d = await askText("تاريخ انتهاء التعرفة (YYYY-MM-DD)", { ok: "إنهاء", initial: new Date().toISOString().slice(0, 10) }); if (d) m.mutate({ fn: "sf_pos_tariff_end", args: { _org: orgId, _id: t["id"], _ends: d } }); })()}>إنهاء</Button>}</td></tr>)}</tbody></table></div> : null}
   </section>;
 }
