@@ -118,13 +118,13 @@ export const getWafeqSecurity = createServerFn({ method: 'POST' })
     return s.connectionSecurity(context.userId, data.orgId, data.connectionId);
   });
 export const approveWafeqRead = createServerFn({ method: 'POST' })
-  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ revision: z.number().int().positive(), organization: z.string().max(200).default(''), resources: z.array(z.string().min(1).max(80)).min(1).max(21) }))
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ revision: z.number().int().positive(), organization: z.string().max(200).default(''), resources: z.array(z.string().min(1).max(80)).min(1).max(21), hours: z.union([z.literal(1), z.literal(24), z.literal(168), z.literal(720)]).default(1) }))
   .handler(async ({ data, context }) => {
     await authorize(context, data.orgId, 'manage', data.connectionId);
     const { getRequest } = await import('@tanstack/react-start/server');
     const origin = new URL(getRequest().url).origin;
     const s = await import('./wafeq-webhook.server');
-    return s.approveConnectionRead(context.userId, data.orgId, data.connectionId, data.revision, data.organization, data.resources, origin);
+    return s.approveConnectionRead(context.userId, data.orgId, data.connectionId, data.revision, data.organization, data.resources, origin, data.hours);
   });
 export const revokeWafeqRead = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth]).inputValidator(connection)
@@ -187,3 +187,25 @@ export const cancelWafeqSchoolLink = createServerFn({ method: 'POST' })
     if (result.error) throw new Error('تعذر إلغاء ربط المدرسة');
     return { ok: true as const };
   });
+
+export const getWafeqSyncMonitor = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection)
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const r = await supabaseAdmin.rpc('_wf_sync_monitor' as never, { _actor: context.userId, _org: data.orgId, _connection: data.connectionId } as never);
+    if (r.error) throw new Error('تعذر قراءة حالة المزامنة');
+    return JSON.parse(JSON.stringify(r.data)) as Record<string, MonitorJson>;
+  });
+export const setWafeqAutoSync = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ enabled: z.boolean() }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage', data.connectionId);
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const r = await supabaseAdmin.rpc('_wf_sync_set_enabled' as never, { _actor: context.userId, _org: data.orgId, _connection: data.connectionId, _enabled: data.enabled } as never);
+    if (r.error) throw new Error(r.error.message.includes('مدير النظام') ? 'مدير النظام فقط' : 'تعذر تغيير المزامنة التلقائية');
+    if (data.enabled) await supabaseAdmin.rpc('_wf_sync_request' as never, { _connection: data.connectionId, _reason: 'enabled' } as never);
+    return { ok: true };
+  });
+
+type MonitorJson = string | number | boolean | null | MonitorJson[] | { [key: string]: MonitorJson };

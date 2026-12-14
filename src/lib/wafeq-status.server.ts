@@ -51,8 +51,8 @@ export async function syncAccountingEvents(actor: string, org: string, connectio
   return { processed, needsReview, noBalanceChanges: true };
 }
 /** Initial, manual and incremental reads reuse the same authorized reference pipeline. */
-export async function synchronizeAccounting(actor: string, org: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch) {
-  const reference = resources.length ? await syncReferences(actor, connection, resources, fetchImpl) : { ok: true as const };
+export async function synchronizeAccounting(actor: string, org: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch, trigger = 'manual') {
+  const reference = resources.length ? await syncReferences(actor, connection, resources, fetchImpl, trigger) : { ok: true as const };
   if (!reference.ok) return { ok: false, processed: 0, needsReview: 0, noBalanceChanges: true };
   const events = await syncAccountingEvents(actor, org, connection, fetchImpl);
   return { ok: true, ...events };
@@ -66,7 +66,7 @@ export async function runWafeqSyncWorker(limit = 5) {
     const connection = String(claim['connection']);
     try {
       const resources = (Array.isArray(claim['resources']) ? claim['resources'] : []).map(String) as SyncResource[];
-      const result = await synchronizeAccounting(String(claim['actor']), String(claim['org']), connection, resources);
+      const result = await synchronizeAccounting(String(claim['actor']), String(claim['org']), connection, resources, fetch, 'auto');
       await rpc('_wf_sync_finish', { _connection: connection, _lease: claim['lease'], _ok: result.ok, _error: result.ok ? null : 'sync_deferred' });
       if (result.ok) completed++; else deferred++;
     } catch {

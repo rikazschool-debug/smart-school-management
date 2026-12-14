@@ -14,9 +14,9 @@ async function call<T>(name: string, args: Row): Promise<T> {
 export async function connectionSecurity(actor: string, org: string, connection: string) {
   return call<Record<string, JsonValue>>('_wf_connection_security', { _actor: actor, _org: org, _connection: connection });
 }
-export async function approveConnectionRead(actor: string, org: string, connection: string, revision: number, organization: string, resources: string[], origin: string) {
+export async function approveConnectionRead(actor: string, org: string, connection: string, revision: number, organization: string, resources: string[], origin: string, hours: 1 | 24 | 168 | 720 = 1) {
   if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
-  await call<Row>('_wf_read_approve', { _actor: actor, _org: org, _connection: connection, _revision: revision, _organization: organization || null, _resources: resources, _expires_at: new Date(Date.now() + 3_600_000).toISOString(), _origin: origin });
+  await call<Row>('_wf_read_approve', { _actor: actor, _org: org, _connection: connection, _revision: revision, _organization: organization || null, _resources: resources, _expires_at: new Date(Date.now() + hours * 3_600_000).toISOString(), _origin: origin });
   return { ok: true };
 }
 export async function revokeConnectionRead(actor: string, org: string, connection: string) {

@@ -129,7 +129,20 @@ const resourceMap = {
   financial_settings: "financial_settings", invoices: "invoices", payments: "payments", creditNotes: "credit_notes", debitNotes: "debit_notes", bills: "bills", expenses: "expenses", purchaseOrders: "purchase_orders", journals: "manual_journals",
 } as const;
 export type SyncResource = keyof typeof resourceMap;
-export async function syncReferences(actor: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch) {
+const FULL_READ_REFERENCES = new Set(['branches','accounts','bank_accounts','payment_accounts','cost_centers','tax_rates','customers','suppliers','items']);
+export type SyncStat = { new: number; updated: number; unchanged: number; removed: number; failed: number; reason?: string };
+type SnapshotRow = { m: string | null; r: boolean };
+/** Counts what a page changes against the stored copy; a row with no modified time counts as unchanged unless it was removed before. */
+export function classifyReferenceRows(rows: Row[], before: Record<string, SnapshotRow>, stat: SyncStat) {
+  for (const row of rows) {
+    const prev = before[String(row['id'])];
+    const modified = row['modified_ts'] ? Date.parse(String(row['modified_ts'])) : NaN;
+    if (!prev) stat.new++;
+    else if (prev.r || (Number.isFinite(modified) && (!prev.m || Date.parse(prev.m) !== modified))) stat.updated++;
+    else stat.unchanged++;
+  }
+}
+export async function syncReferences(actor: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch, trigger = 'manual') {
   const secret: Row = { ...(await wafeqSecret(connection)), connection_id: connection };
   const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
   if (secret["status"] !== "connected" || !secret["wafeq_organization_id"]) throw new Error("اختبار الاتصال وهوية المنشأة مطلوبان قبل المزامنة");
@@ -144,16 +157,25 @@ export async function syncReferences(actor: string, connection: string, resource
   const results: Record<string, number> = {};
   const windows = await rpc<Record<string,string | null>>("_wf_sync_window", { _actor: actor, _org: secret["org_id"], _connection: connection });
   const until = new Date().toISOString();
+  const stats: Record<string, SyncStat> = {}; let current = ''; let run = '';
   try {
+    run = await rpc<string>('_wf_sync_run_start', { _connection: connection, _trigger: trigger });
     for (const resource of resources) {
       const guardedFetch: typeof fetch = async (input, init) => { await recheckRead(actor, connection, secret, resource, 'sync'); return transport(input, init); };
       const client = createReferenceClient({ fetch: guardedFetch, auth: authFor(secret, access), organization: String(secret['wafeq_organization_id']) });
       const key = resourceMap[resource];
       const since = windows?.[key] ?? null;
+      const full = FULL_READ_REFERENCES.has(key);
+      const before = full ? await rpc<Record<string, SnapshotRow>>('_wf_reference_snapshot', { _connection: connection, _resource: key }) ?? {} : {};
+      const stat: SyncStat = { new: 0, updated: 0, unchanged: 0, removed: 0, failed: 0 };
+      stats[key] = stat; current = key;
+      const seen: string[] = [];
       let count = 0;
-      await client.sync(resource as Reference, 100, { since, until }, async page => {
+      // Reference lists are read completely so additions, edits and removals in Wafeq are all detected.
+      await client.sync(resource as Reference, 100, full ? undefined : { since, until }, async page => {
         const orgId = String(secret["wafeq_organization_id"]);
         const normalized = (page as Row[]).map(row => normalizeWafeqReference({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
+        if (full) { classifyReferenceRows(normalized as Row[], before, stat); for (const r of normalized as Row[]) seen.push(String(r['id'])); }
         await recheckRead(actor, connection, secret, resource, 'sync');
         const approval = approvedRead(secret, connection, resource);
         count += await rpc<number>('_wf_reference_page', {_actor:actor,_connection:connection,_revision:secret['revision'],_organization:orgId,_approval_id:approval.id,_approval_resource:resource,_resource:key,_rows:normalized,_checkpoint:since});
@@ -162,13 +184,17 @@ export async function syncReferences(actor: string, connection: string, resource
       await recheckRead(actor, connection, secret, resource, 'sync');
       const approval = approvedRead(secret, connection, resource);
       await rpc<number>('_wf_reference_page', {_actor:actor,_connection:connection,_revision:secret['revision'],_organization:secret['wafeq_organization_id'],_approval_id:approval.id,_approval_resource:resource,_resource:key,_rows:[],_checkpoint:until});
+      if (full) stat.removed = await rpc<number>('_wf_reference_mark_removed', { _connection: connection, _resource: key, _ids: seen });
       results[resource] = count;
     }
-    return { ok: true as const, results };
+    await rpc('_wf_sync_run_finish', { _run: run, _ok: true, _stats: stats, _error: null });
+    return { ok: true as const, results, stats };
   } catch (error) {
     const message = error instanceof WafeqError ? `فشل المزامنة: ${error.code}` : error instanceof Error ? error.message.slice(0, 250) : "فشل المزامنة";
     await rpc("_wf_sync_error", { _actor: actor, _connection: connection, _error: message });
-    return { ok: false as const, error: message, results };
+    const failedStat = current ? stats[current] : undefined; if (failedStat) { failedStat.failed++; failedStat.reason = message; }
+    if (run) await rpc('_wf_sync_run_finish', { _run: run, _ok: false, _stats: stats, _error: message }).catch(() => undefined);
+    return { ok: false as const, error: message, results, stats };
   }
 }
 export async function beginOAuth(actor: string, connection: string, origin: string) {

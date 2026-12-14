@@ -32790,6 +32790,7 @@ export type Database = {
           external_id: string
           id: string
           payload: NonNullable<Json>
+          removed_at: string | null
           resource: string
           source_modified_at: string | null
           synced_at: string
@@ -32800,6 +32801,7 @@ export type Database = {
           external_id: string
           id?: string
           payload: NonNullable<Json>
+          removed_at?: string | null
           resource: string
           source_modified_at?: string | null
           synced_at?: string
@@ -32809,6 +32811,7 @@ export type Database = {
           external_id?: string
           id?: string
           payload?: NonNullable<Json>
+          removed_at?: string | null
           resource?: string
           source_modified_at?: string | null
           synced_at?: string
@@ -32950,6 +32953,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      wf_sync_runs: {
+        Row: {
+          connection_id: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          ok: boolean | null
+          org_id: string
+          started_at: string
+          stats: NonNullable<Json>
+          trigger: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          ok?: boolean | null
+          org_id: string
+          started_at?: string
+          stats?: NonNullable<Json>
+          trigger?: string
+        }
+        Update: {
+          connection_id?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          ok?: boolean | null
+          org_id?: string
+          started_at?: string
+          stats?: NonNullable<Json>
+          trigger?: string
+        }
+        Relationships: []
       }
       wf_webhook_events: {
         Row: {
@@ -38623,6 +38663,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_reference_mark_removed: {
+        Args: { _connection: string; _ids: string[]; _resource: string }
+        Returns: number
+      }
       _wf_reference_page: {
         Args: {
           _actor: string
@@ -38636,6 +38680,10 @@ export type Database = {
           _rows: Json
         }
         Returns: number
+      }
+      _wf_reference_snapshot: {
+        Args: { _connection: string; _resource: string }
+        Returns: Json
       }
       _wf_reference_sync: {
         Args: {
@@ -38812,11 +38860,32 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_sync_monitor: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: Json
+      }
       _wf_sync_request: {
         Args: { _connection: string; _reason: string }
         Returns: boolean
       }
+      _wf_sync_run_finish: {
+        Args: { _error: string; _ok: boolean; _run: string; _stats: Json }
+        Returns: undefined
+      }
+      _wf_sync_run_start: {
+        Args: { _connection: string; _trigger: string }
+        Returns: string
+      }
       _wf_sync_schedule: { Args: Record<PropertyKey, never>; Returns: number }
+      _wf_sync_set_enabled: {
+        Args: {
+          _actor: string
+          _connection: string
+          _enabled: boolean
+          _org: string
+        }
+        Returns: undefined
+      }
       _wf_sync_window: {
         Args: { _actor: string; _connection: string; _org: string }
         Returns: Json

@@ -51,14 +51,14 @@ describe("read-only synchronization", () => {
     const branch = { id: "br_1", name: { ar: "مدارس الضاحية الاهلية", en: "Al Dhaiya Schools" } };
     const fetchMock = vi.fn().mockResolvedValue(json({ results: [branch], next: null }));
     const result = await syncReferences(actor, connection, ["branches"], fetchMock);
-    expect(result).toEqual({ ok: true, results: { branches: 1 } });
+    expect(result).toMatchObject({ ok: true, results: { branches: 1 } });
     expect(rpc).toHaveBeenCalledWith("_wf_reference_page", expect.objectContaining({ _rows: [{ ...branch, name_ar: "مدارس الضاحية الاهلية", name_en: "Al Dhaiya Schools", display_name: "مدارس الضاحية الاهلية" }] }));
   });
   it("imports only reference IDs with GET and records checkpoints", async () => {
     rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, status: "connected", wafeq_organization_id: "w1" } : fn === "_wf_reference_page" ? 2 : null)));
     const fetchMock = vi.fn().mockResolvedValue(json({ results: [{ id: "a1" }, { id: "a2" }], next: null }));
     const result = await syncReferences(actor, connection, ["accounts"], fetchMock);
-    expect(result).toEqual({ ok: true, results: { accounts: 2 } });
+    expect(result).toMatchObject({ ok: true, results: { accounts: 2 } });
     expect(rpc).toHaveBeenCalledWith("_wf_reference_page", expect.objectContaining({ _resource: "accounts", _rows: [
       { id: "a1", name_ar: "", name_en: "", display_name: "" },
       { id: "a2", name_ar: "", name_en: "", display_name: "" },
