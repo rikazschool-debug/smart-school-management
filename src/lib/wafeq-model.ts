@@ -5,19 +5,20 @@ export type WafeqStatus = keyof typeof STATUS_LABELS;
 export const RESOURCE_LABELS = { organization: "المنشأة الحالية", organizations: "المنشآت", branches: "الفروع", accounts: "الحسابات", bankAccounts: "الحسابات البنكية", paymentAccounts: "حسابات السداد", costCenters: "مراكز التكلفة", taxRates: "الضرائب", customers: "العملاء", suppliers: "الموردون", items: "الخدمات والبنود", financial_settings: "الإعدادات المالية", invoices: "الفواتير", payments: "المدفوعات", creditNotes: "الإشعارات الدائنة", debitNotes: "الإشعارات المدينة", bills: "فواتير الموردين", expenses: "المصروفات", purchaseOrders: "أوامر الشراء", journals: "القيود" } as const;
 export type WafeqResource = keyof typeof RESOURCE_LABELS;
 export const REFERENCE_KEYS: Record<WafeqResource, string> = { organization: "organizations", organizations: "organizations", branches: "branches", accounts: "accounts", bankAccounts: "bank_accounts", paymentAccounts: "payment_accounts", costCenters: "cost_centers", taxRates: "tax_rates", customers: "customers", suppliers: "suppliers", items: "items", financial_settings: "financial_settings", invoices: "invoices", payments: "payments", creditNotes: "credit_notes", debitNotes: "debit_notes", bills: "bills", expenses: "expenses", purchaseOrders: "purchase_orders", journals: "manual_journals" };
-export type MappingKind = "revenue" | "payment" | "expense" | "tax" | "customer" | "service" | "credit" | "obligation";
-export type MappingField = { key: string; label: string; resource: WafeqResource; required?: boolean };
+export type MappingKind = "revenue" | "payment" | "expense" | "tax" | "customer" | "service" | "credit" | "obligation" | "discount";
+export type MappingField = { key: string; label: string; resource: WafeqResource; required?: boolean; classifications?: readonly string[]; taxTypes?: readonly string[] };
 export const MAPPING_FIELDS: Record<MappingKind, readonly MappingField[]> = {
- revenue: [{ key: "account_id", label: "حساب الإيراد", resource: "accounts", required: true }, { key: "item_id", label: "الخدمة", resource: "items" }, { key: "tax_rate_id", label: "الضريبة", resource: "taxRates" }],
+ revenue: [{ key: "account_id", label: "حساب الإيراد", resource: "accounts", required: true, classifications: ["REVENUE"] }, { key: "item_id", label: "الخدمة", resource: "items" }, { key: "tax_rate_id", label: "ضريبة المبيعات", resource: "taxRates", taxTypes: ["SALES", "OUT_OF_SCOPE"] }],
  payment: [{ key: "account_id", label: "حساب السداد", resource: "paymentAccounts", required: true }],
- expense: [{ key: "account_id", label: "حساب المصروف", resource: "accounts", required: true }, { key: "tax_rate_id", label: "ضريبة الشراء", resource: "taxRates" }, { key: "bill_id", label: "فاتورة المورد الأصلية", resource: "bills" }, { key: "contact_id", label: "المورد الرسمي", resource: "suppliers" }],
- tax: [{ key: "tax_rate_id", label: "الضريبة الرسمية", resource: "taxRates", required: true }],
+ expense: [{ key: "account_id", label: "حساب المصروف", resource: "accounts", required: true, classifications: ["EXPENSE"] }, { key: "tax_rate_id", label: "ضريبة الشراء", resource: "taxRates", taxTypes: ["PURCHASES", "REVERSE_CHARGE", "OUT_OF_SCOPE"] }, { key: "bill_id", label: "فاتورة المورد الأصلية", resource: "bills" }, { key: "contact_id", label: "المورد الرسمي", resource: "suppliers" }],
+ tax: [{ key: "tax_rate_id", label: "الضريبة الرسمية", resource: "taxRates", required: true, taxTypes: ["SALES", "OUT_OF_SCOPE"] }],
  customer: [{ key: "contact_id", label: "العميل الرسمي", resource: "customers", required: true }],
  service: [{ key: "item_id", label: "الخدمة الرسمية", resource: "items", required: true }],
  credit: [{ key: "credit_note_id", label: "الإشعار الدائن الأصلي", resource: "creditNotes", required: true }],
  obligation: [{ key: "invoice_id", label: "الفاتورة الأصلية للمستحق", resource: "invoices", required: true }],
+ discount: [{ key: "account_id", label: "حساب الخصم من الإيراد", resource: "accounts", required: true, classifications: ["REVENUE"] }, { key: "tax_rate_id", label: "ضريبة الخصم", resource: "taxRates", taxTypes: ["SALES", "OUT_OF_SCOPE"] }],
 };
-export const MAPPING_LABELS: Record<MappingKind, string> = { revenue: "الإيرادات والرسوم", payment: "طرق السداد", expense: "المصروفات", tax: "الضرائب", customer: "العملاء", service: "الخدمات", credit: "ربط الرصيد الدائن", obligation: "ربط المستحق بفاتورته" };
+export const MAPPING_LABELS: Record<MappingKind, string> = { revenue: "الإيرادات والرسوم", payment: "طرق السداد", expense: "المصروفات", tax: "الضرائب", customer: "العملاء", service: "الخدمات", credit: "ربط الرصيد الدائن", obligation: "ربط المستحق بفاتورته", discount: "الخصومات" };
 export const POLICY_LABELS = {
   "D01": "المنشأة القانونية لكل مجموعة/مدرسة وعدد منشآت وافق",
   "D02": "هل العميل المحاسبي ولي الأمر أم الطالب؟",

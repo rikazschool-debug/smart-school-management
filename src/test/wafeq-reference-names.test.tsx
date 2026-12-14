@@ -19,11 +19,11 @@ describe('actual Wafeq branch names in selectors and lists', () => {
       expect(option.textContent).not.toContain('br_');
     }
   });
-  it('renders the real branch names in reference cards while retaining technical IDs secondarily', () => {
+  it('renders the real branch names without exposing long technical IDs', () => {
     render(<ReferenceList title="الفروع" data={branches} />);
     for (const branch of branches) {
       expect(screen.getAllByText(branch.name.ar).length).toBeGreaterThan(0);
-      expect(screen.getByText(branch.external_id)).toBeTruthy();
+      expect(screen.queryByText(branch.external_id)).toBeNull();
     }
   });
 });

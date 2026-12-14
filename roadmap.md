@@ -1,3 +1,9 @@
+## Dec 14 — Wafeq mapping and school-link setup (test only)
+- [x] Replace raw Rikaz source IDs with server-authorized searchable catalogs for actual fees, transport, discounts, expenses, payment methods and customers, with school/year filtering.
+- [x] Add searchable bilingual Wafeq selectors, account/tax compatibility filtering, Arabic tax labels/rates, read-only refresh and explicit empty-resource guidance.
+- [x] Add complete mapping/link tables, edit/disable/re-enable/cancel lifecycle, historical snapshots, conflict/source/server validation, audit and honest setup-completeness details.
+- [x] Actual-import reference server acceptance 36/36 and browser 11/11; full regression 1,876 passed/8 skipped. Existing connection/references and original finance fingerprints unchanged after retiring only the registered synthetic fixture. No Wafeq writes, posting, production or publication.
+
 ## Dec 14 — Wafeq connection lifecycle management (test only)
 - [x] Inventory existing create/edit/disable/re-enable/OAuth revoke/reauthorize behavior across UI, server and database.
 - [x] Add audited permanent deletion for unused connections and archive for financially referenced connections, preserving all accounting records.

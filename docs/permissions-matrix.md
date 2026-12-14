@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-14 (Wafeq mapping setup, test only): authorized viewers may read school/year-scoped source catalogs, but only the organization owner can save, approve, disable, re-enable or cancel mappings and edit/cancel school links. New privileged helpers are service-only behind authenticated server functions; the server rechecks source identity, school scope, account classification, payment enablement, tax type, overlaps and live ownership. Cancellation preserves audit/history and removes future snapshot eligibility; no role default, financial grant, posting authority or production access changed.
+
 2026-12-14 (Wafeq connection lifecycle, test only): archive/delete are owner-only through authenticated server functions and service-only actor-checked RPCs. Read-only delegated users retain view but cannot manage; cross-organization callers are refused. Archived connections allow reads/audit only and reject settings, mappings, links, OAuth, sync, Webhook and new-operation writes. Permanent deletion requires zero operational/configuration references and preserves immutable audit; no financial grant, posting authority or role default changed.
 
 2026-12-14 (OAuth Redirect URI display, test only): read-only presentation and clipboard copy of the current environment callback add no grant, policy, connection or financial authority change. The same shared URL builder supplies authorization and token exchange; external posting remains disabled.

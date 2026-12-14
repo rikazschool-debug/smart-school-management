@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { RpcClient } from "./wafeq.server";
+import type { WafeqSetupCatalog } from './wafeq-setup';
 
 const org = z.object({ orgId: z.string().uuid() });
 const connection = org.extend({ connectionId: z.string().uuid() });
@@ -11,7 +12,7 @@ const saveSchema = org.extend({
   apiKey: z.string().max(4000).default(""), oauthClientId: z.string().max(500).default(""),
   oauthClientSecret: z.string().max(4000).default(""), webhookSecret: z.string().max(4000).default(""),
 });
-async function authorize(context: { supabase: unknown; userId: string }, orgId: string, action: "manage" | "sync" = "manage", connectionId?: string) {
+async function authorize(context: { supabase: unknown; userId: string }, orgId: string, action: "manage" | "sync" | "view" = "manage", connectionId?: string) {
   const client = context.supabase as RpcClient;
   const r = await client.rpc("wf_access", { _org: orgId });
   if (r.error) throw new Error("غير مصرح بخدمة وافق");
@@ -152,4 +153,37 @@ export const syncWafeqEvents = createServerFn({ method: 'POST' })
     await authorize(context, data.orgId, 'manage', data.connectionId);
     const { syncAccountingEvents } = await import('./wafeq-status.server');
     return syncAccountingEvents(context.userId, data.orgId, data.connectionId);
+  });
+
+export const getWafeqSetupSources = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({
+    kind: z.enum(['revenue', 'service', 'tax', 'discount', 'payment', 'expense', 'customer', 'credit', 'obligation']),
+    schoolId: z.string().uuid(), yearId: z.string().uuid().nullable(),
+  }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'view', data.connectionId);
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const result = await supabaseAdmin.rpc('_wf_setup_sources' as never, { _actor: context.userId, _org: data.orgId, _connection: data.connectionId, _kind: data.kind, _school: data.schoolId, _year: data.yearId } as never);
+    if (result.error) throw new Error('تعذر تحميل مصادر ركاز');
+    return result.data as WafeqSetupCatalog;
+  });
+
+export const setWafeqMappingState = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(org.extend({ id: z.string().uuid(), action: z.enum(['disable', 'enable', 'cancel']), reason: z.string().max(500).default('') }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage');
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const result = await supabaseAdmin.rpc('_wf_mapping_state' as never, { _actor: context.userId, _org: data.orgId, _id: data.id, _action: data.action, _reason: data.reason } as never);
+    if (result.error) throw new Error('تعذر تغيير حالة التعيين');
+    return { ok: true as const };
+  });
+
+export const cancelWafeqSchoolLink = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth]).inputValidator(org.extend({ id: z.string().uuid(), reason: z.string().trim().min(3).max(500) }))
+  .handler(async ({ data, context }) => {
+    await authorize(context, data.orgId, 'manage');
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const result = await supabaseAdmin.rpc('_wf_school_link_cancel' as never, { _actor: context.userId, _org: data.orgId, _id: data.id, _reason: data.reason } as never);
+    if (result.error) throw new Error('تعذر إلغاء ربط المدرسة');
+    return { ok: true as const };
   });

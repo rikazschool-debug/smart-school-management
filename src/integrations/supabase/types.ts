@@ -32491,16 +32491,23 @@ export type Database = {
           approved: boolean
           approved_at: string | null
           approved_by: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
           category: string
           connection_id: string
           created_at: string
           created_by: string
+          disable_reason: string | null
+          disabled_at: string | null
+          disabled_by: string | null
           effective_from: string
           effective_to: string | null
           id: string
           key: string
           revision: number
           school_id: string | null
+          source_label: string | null
           updated_at: string
           value: NonNullable<Json>
         }
@@ -32509,16 +32516,23 @@ export type Database = {
           approved?: boolean
           approved_at?: string | null
           approved_by?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
           category: string
           connection_id: string
           created_at?: string
           created_by: string
+          disable_reason?: string | null
+          disabled_at?: string | null
+          disabled_by?: string | null
           effective_from?: string
           effective_to?: string | null
           id?: string
           key: string
           revision?: number
           school_id?: string | null
+          source_label?: string | null
           updated_at?: string
           value: NonNullable<Json>
         }
@@ -32526,16 +32540,23 @@ export type Database = {
           approved?: boolean
           approved_at?: string | null
           approved_by?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
           category?: string
           connection_id?: string
           created_at?: string
           created_by?: string
+          disable_reason?: string | null
+          disabled_at?: string | null
+          disabled_by?: string | null
           effective_from?: string
           effective_to?: string | null
           id?: string
           key?: string
           revision?: number
           school_id?: string | null
+          source_label?: string | null
           updated_at?: string
           value?: NonNullable<Json>
         }
@@ -32806,6 +32827,9 @@ export type Database = {
         Row: {
           approved: boolean
           branch_id: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
           connection_id: string
           cost_center_id: string | null
           created_at: string
@@ -32820,6 +32844,9 @@ export type Database = {
         Insert: {
           approved?: boolean
           branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
           connection_id: string
           cost_center_id?: string | null
           created_at?: string
@@ -32833,6 +32860,9 @@ export type Database = {
         Update: {
           approved?: boolean
           branch_id?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
           connection_id?: string
           cost_center_id?: string | null
           created_at?: string
@@ -38453,6 +38483,16 @@ export type Database = {
         Args: { _action: string; _actor: string; _org: string }
         Returns: undefined
       }
+      _wf_mapping_state: {
+        Args: {
+          _action: string
+          _actor: string
+          _id: string
+          _org: string
+          _reason?: string
+        }
+        Returns: undefined
+      }
       _wf_oauth_begin: {
         Args: {
           _actor: string
@@ -38648,7 +38688,22 @@ export type Database = {
         Args: { _action: string; _actor: string; _org: string; _school: string }
         Returns: boolean
       }
+      _wf_school_link_cancel: {
+        Args: { _actor: string; _id: string; _org: string; _reason: string }
+        Returns: undefined
+      }
       _wf_secret: { Args: { _connection: string }; Returns: Json }
+      _wf_setup_sources: {
+        Args: {
+          _actor: string
+          _connection: string
+          _kind: string
+          _org: string
+          _school: string
+          _year?: string
+        }
+        Returns: Json
+      }
       _wf_sim_claim: {
         Args: { _actor: string; _connection: string; _id: string; _org: string }
         Returns: Json

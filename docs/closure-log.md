@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-14 — Wafeq mapping and school-link setup (test only)
+- Replaced raw Rikaz source entry with searchable actual fee/transport/discount/expense/payment/customer/obligation catalogs filtered by school and year. Added bilingual searchable Wafeq references, account/tax compatibility, Arabic tax names with original names/rates, read-only refresh and empty-resource guidance without long IDs.
+- Added mapping and school-link tables, edit/explicit approval/disable/re-enable/cancel actions, duplicate and incompatibility refusals, immutable historical snapshots and owner-only audited server paths. Setup percentage lists actual missing elements and never activates financial posting.
+- Actual-import reference acceptance on an isolated Rikaz source fixture: 36/36; real browser desktop/mobile 11/11 with zero failed requests, browser errors or Wafeq calls. Existing real connection/reference hash and original five-table finance fingerprints unchanged after excluding only the registered retired synthetic fixture. Full regression 1,876 passed/8 external-provider skips; typecheck/build OK. No provider writes, posting, production or publication.
+- Initial new-helper linter warnings were closed by making them service-only behind authenticated server functions; final migration introduced no new findings. The 1,651 older findings remain under the standing deferred review.
+
 ## 2026-12-14 — Wafeq connection lifecycle (test only)
 - Existing create/multiple connections, edit, temporary disable/re-enable, OAuth revoke and credential re-entry/reauthorization retained. Added owner-only permanent deletion for completely unused connections and read-only archive for connections with configuration, references or financial history.
 - Archive clears local credentials, revokes read approval, increments the revision and stops test/sync/OAuth/Webhook/new-operation writes while preserving organization identity, references, operations and audit. Delete refuses every operational/configuration reference, removes only disposable OAuth states and keeps immutable audit rows with the deleted connection UUID.
