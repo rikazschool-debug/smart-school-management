@@ -9,7 +9,7 @@ const client = createClient(url!, process.env['VITE_SUPABASE_PUBLISHABLE_KEY']!,
 const dir = '/tmp/browser/wafeq-v4-v2', file = `${dir}/fixture.json`; mkdirSync(dir, { recursive: true });
 type Fixture = { org: string; schools: string[]; owner: string; other: string; connection: string; session: Session };
 const run = new TestRun(admin, 'wafeq-v4-v2-security');
-async function must<T>(p: PromiseLike<{ data: T; error: unknown }>): Promise<T> { const r = await p; if (r.error) throw new Error('isolated_security_action_failed'); return r.data; }
+async function must<T>(p: PromiseLike<{ data: T; error: unknown }>): Promise<T> { const r = await p; if (r.error) { console.error('MUST_ERR', JSON.stringify(r.error)); throw new Error('isolated_security_action_failed'); }; return r.data; }
 async function cleanup(f: Fixture) {
   for (const school of f.schools) run.addSchool(school);
   run.addUser(f.owner); run.addUser(f.other);
@@ -81,11 +81,12 @@ try {
   await must(admin.rpc('_wf_connection_disabled', { _actor: f.owner, _connection: connection, _disabled: false, _reason: 'واجهة الاختبار' }));
   const current = await must(admin.from('wf_connections').select('revision,read_approval').eq('id', connection).single()); check('disable-enable invalidates approval and advances revision', current.revision === 3 && current.read_approval === null);
   for (const days of [1, 7, 30, 90, 180, 365]) {
-    const fixed = await must(admin.rpc('_wf_read_approve', { ...base, _revision: 3, _organization: externalOrg, _resources: ['organizations', 'accounts', 'oauth'], _expires_at: new Date(Date.now() + days * 86400000).toISOString(), _origin: 'https://rikaz.test' })) as Record<string, unknown>;
+    const fixed = await must(admin.rpc('_wf_read_approve', { ...base, _revision: 3, _organization: externalOrg, _resources: ['organizations', 'organization', 'accounts', 'oauth'], _expires_at: new Date(Date.now() + days * 86400000).toISOString(), _origin: 'https://rikaz.test' })) as Record<string, unknown>;
     check(`${days}-day owner approval is stored without changing connection revision`, fixed['duration'] === 'fixed' && fixed['revision'] === 3 && (await must(admin.from('wf_connections').select('revision').eq('id', connection).single())).revision === 3);
   }
   check('approval longer than one year is refused', !!(await admin.rpc('_wf_read_approve', { ...base, _revision: 3, _organization: externalOrg, _resources: ['accounts'], _expires_at: new Date(Date.now() + 366 * 86400000).toISOString(), _origin: 'https://rikaz.test' })).error);
-  const expiring = await must(admin.rpc('_wf_read_approve', { ...base, _revision: 3, _organization: externalOrg, _resources: ['organizations', 'accounts', 'oauth'], _expires_at: new Date(Date.now() + 12 * 3600000).toISOString(), _origin: 'https://rikaz.test' })) as Record<string, unknown>;
+  await must(admin.from('wf_connections').update({ status: 'connected' }).eq('id', connection)); // fixture only: sync can be enabled only on a connected connection
+  const expiring = await must(admin.rpc('_wf_read_approve', { ...base, _revision: 3, _organization: externalOrg, _resources: ['organizations', 'organization', 'accounts', 'oauth'], _expires_at: new Date(Date.now() + 12 * 3600000).toISOString(), _origin: 'https://rikaz.test' })) as Record<string, unknown>;
   await must(admin.rpc('_wf_sync_set_enabled', { _actor: f.owner, _org: org, _connection: connection, _enabled: true }));
   await must(admin.rpc('_wf_sync_schedule')); await must(admin.rpc('_wf_sync_schedule'));
   const expiringAlerts = await must(admin.from('notifications').select('dedupe_key').eq('user_id', f.owner).like('dedupe_key', `wf-approval-exp-%${connection}%`));
@@ -95,7 +96,7 @@ try {
   await must(admin.rpc('_wf_sync_schedule'));
   check('expired approval alerts once and cannot authorize a resource read', (await must(admin.from('notifications').select('dedupe_key').eq('user_id', f.owner).like('dedupe_key', `wf-approval-expired-${connection}-%`))).length === 1 && !!(await admin.rpc('_wf_read_check', { _actor: f.owner, _connection: connection, _revision: 3, _organization: externalOrg, _resource: 'accounts', _action: 'sync' })).error);
   await must(admin.from('wf_sync_queue').delete().eq('connection_id', connection));
-  const continuous = await must(admin.rpc('_wf_read_approve', { ...base, _revision: 3, _organization: externalOrg, _resources: ['organizations', 'accounts', 'oauth'], _expires_at: null, _origin: 'https://rikaz.test' })) as Record<string, unknown>;
+  const continuous = await must(admin.rpc('_wf_read_approve', { ...base, _revision: 3, _organization: externalOrg, _resources: ['organizations', 'organization', 'accounts', 'oauth'], _expires_at: null, _origin: 'https://rikaz.test' })) as Record<string, unknown>;
   await must(admin.rpc('_wf_sync_schedule'));
   const continuousAlerts = await must(admin.from('notifications').select('dedupe_key').eq('user_id', f.owner).like('dedupe_key', `wf-approval-exp-%${connection}-${continuous['id']}%`));
   check('until-revoked approval queues reads without any expiry alert', continuous['duration'] === 'until_revoked' && continuous['expiresAt'] === null && continuousAlerts.length === 0 && (await must(admin.from('wf_sync_queue').select('connection_id').eq('connection_id', connection))).length === 1);

@@ -30,4 +30,13 @@ PASS 90-day owner approval is stored without changing connection revision
 PASS 180-day owner approval is stored without changing connection revision
 PASS 365-day owner approval is stored without changing connection revision
 PASS approval longer than one year is refused
-STOPPED: isolated_security_action_failed after 365-day check
+PASS 7-day and 24-hour alerts are emitted once each on repeated scheduler runs
+PASS nonowner cannot revoke even with service-executed identity input
+PASS expired approval alerts once and cannot authorize a resource read
+PASS until-revoked approval queues reads without any expiry alert
+PASS until-revoked approval still enforces revision organization and resource
+PASS owner revocation ends continuous reads and is audited
+PASS owner approval and revocation are in immutable audit
+DATABASE SECURITY 39/39
+[cleanup wafeq-v4-v2-security 1797258765949-8b3cce3b] notifications to delete: 0 
+[cleanup wafeq-v4-v2-security 1797258765949-8b3cce3b] org 6ec09823-df60-4ed4-98af-7a3f7882f81d kept (protected history) — retired
