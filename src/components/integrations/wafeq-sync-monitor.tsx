@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ask } from '@/components/confirm';
 import { getWafeqSyncMonitor, setWafeqAutoSync } from '@/lib/wafeq.functions';
 import { syncLabel, syncSummary, type SyncStat } from '@/lib/wafeq-sync-stats';
+import { readApprovalIsCurrent } from '@/lib/wafeq/read-approval-duration';
 import { Card, fmt } from './shared';
 
 type Run = { id: string; trigger: string; started_at: string; finished_at: string | null; ok: boolean | null; stats: Record<string, SyncStat>; error: string | null };
@@ -33,13 +34,14 @@ export function WafeqSyncMonitor(p: Props) {
   const runs = (m['runs'] ?? []) as Run[];
   const enabled = m['sync_enabled'] === true;
   const expires = m['approval_expires_at'] as string | null | undefined;
-  const expired = !expires || Date.parse(expires) <= Date.now();
+  const indefinite = m['approval_duration'] === 'until_revoked' && expires === null;
+  const expired = !readApprovalIsCurrent({ duration: m['approval_duration'], expiresAt: expires ?? null });
   const last = runs[0];
   return <Card title="مراقبة المزامنة">
     {q.isError ? <p className="text-sm text-destructive">تعذر تحميل حالة المزامنة.</p> : <>
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
         <dt>المزامنة التلقائية</dt><dd>{enabled ? (expired ? 'مفعّلة لكنها متوقفة: تصريح القراءة منتهٍ' : 'مفعّلة كل 10 دقائق من الخادم') : 'متوقفة'}</dd>
-        <dt>تصريح القراءة</dt><dd>{expires ? `${expired ? 'انتهى' : 'ساري حتى'} ${fmt(expires)}` : 'لا يوجد'}</dd>
+        <dt>تصريح القراءة</dt><dd>{indefinite ? 'مستمر حتى الإلغاء' : expires ? `${expired ? 'انتهى' : 'ساري حتى'} ${fmt(expires)}` : 'لا يوجد'}</dd>
         <dt>آخر مزامنة ناجحة</dt><dd>{m['last_success_at'] ? fmt(String(m['last_success_at'])) : 'لم تتم بعد'}</dd>
         <dt>المزامنة التالية</dt><dd>{enabled && !expired && m['next_attempt_at'] ? fmt(String(m['next_attempt_at'])) : enabled && !expired ? 'خلال دقائق' : '—'}</dd>
         <dt>آخر نتيجة</dt><dd>{last ? `${last.ok === false ? 'فشلت' : last.ok ? 'نجحت' : 'جارية'} — ${syncSummary(last.stats)}${last.error && !Object.values(last.stats ?? {}).some(s => s.reason) ? ` — ${last.error}` : ''}` : '—'}</dd>

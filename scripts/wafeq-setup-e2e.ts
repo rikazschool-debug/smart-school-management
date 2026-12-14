@@ -144,6 +144,8 @@ if (process.argv.includes('--recover')) {
     check('23 snapshot contains the saved mapping and school link', initialSnapshot.mappings.some((row: any) => row.id === mappingId) && initialSnapshot.school_link.id === link);
     const identity = await owner.client.rpc('wf_tax_identity_set', { _org: org, _connection: connection, _student: student, _citizenship: 'saudi', _reason: 'مراجعة هوية الطالب الاصطناعية للاختبار' });
     check('23A owner verifies citizen identity without projecting the national ID', !identity.error, identity.error);
+    const directIdentity = await admin.from('students').update({ education_tax_citizenship: 'non_saudi', education_tax_verified_by: null, education_tax_verified_at: null }).eq('id', student);
+    check('23A1 direct student edits cannot bypass the owner tax-verification RPC', !!directIdentity.error, directIdentity.error);
     const projected = await must(owner.client.rpc('wf_preview_source', { _org: org, _connection: connection, _type: 'sf_obligations', _id: obligation.id })) as any;
     check('23B source contains verification facts but never the national ID', projected.source.tax_identity_verified === true && !('national_id' in projected.source));
     const taxed = buildSourcePreview(projected.source, projected.mapping_snapshot);

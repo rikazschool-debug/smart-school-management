@@ -1,5 +1,6 @@
 import { isConnectionTestBackend } from '../connection-test-policy';
 import { REFERENCE_PATHS } from './index';
+import { readApprovalIsCurrent, type ReadApprovalDuration } from './read-approval-duration';
 
 export interface ReadApproval {
   id?: string;
@@ -7,7 +8,8 @@ export interface ReadApproval {
   revision: number;
   organization: string;
   resources: string[];
-  expiresAt: string;
+  expiresAt: string | null;
+  duration?: ReadApprovalDuration;
   origin: string;
 }
 export interface ReadContext { connection: string; revision: number; organization: string; environment: unknown; status: unknown }
@@ -16,11 +18,11 @@ export function requireDatabaseReadApproval(context: ReadContext, resource: stri
   if (!isConnectionTestBackend(backend) || context.environment !== 'demo' || context.status === 'disabled') throw new Error('wafeq_test_demo_only');
   if (!approval || typeof approval !== 'object' || Array.isArray(approval)) throw new Error('wafeq_read_approval_required');
   const a = approval as Record<string, unknown>;
-  if (typeof a['id'] !== 'string' || a['connection'] !== context.connection || a['revision'] !== context.revision || !Array.isArray(a['resources']) || !a['resources'].includes(resource) || typeof a['expiresAt'] !== 'string' || !Number.isFinite(Date.parse(a['expiresAt'])) || Date.parse(a['expiresAt']) <= now || typeof a['origin'] !== 'string') throw new Error('wafeq_read_approval_required');
+  if (typeof a['id'] !== 'string' || a['connection'] !== context.connection || a['revision'] !== context.revision || !Array.isArray(a['resources']) || !a['resources'].includes(resource) || !readApprovalIsCurrent(a, now) || typeof a['origin'] !== 'string') throw new Error('wafeq_read_approval_required');
   const organization = typeof a['organization'] === 'string' ? a['organization'] : '';
   if ((!organization && !['organizations', 'oauth'].includes(resource)) || (context.organization && organization !== context.organization)) throw new Error('wafeq_unapproved_organization');
   const origin = new URL(a['origin']);
-  if (origin.protocol !== 'https:' || origin.origin !== a['origin']) throw new Error('wafeq_read_approval_required');
+  if (origin.origin !== a['origin'] || (origin.protocol !== 'https:' && origin.origin !== 'http://localhost:8080')) throw new Error('wafeq_read_approval_required');
   return { ...a, organization } as unknown as ReadApproval;
 }
 /** Deployment-owned approval, never supplied by a browser or inferred from a Demo label. */
@@ -38,8 +40,7 @@ export function requireReadApproval(context: ReadContext, resource: string, back
   if (matching.length !== 1) throw new Error('wafeq_read_approval_required');
   const r = matching[0] as Record<string, unknown>;
   if (typeof r['organization'] !== 'string' || !r['organization'] || (context.organization && r['organization'] !== context.organization) ||
-      !Array.isArray(r['resources']) || !r['resources'].includes(resource) || typeof r['expiresAt'] !== 'string' ||
-      !Number.isFinite(Date.parse(r['expiresAt'])) || Date.parse(r['expiresAt']) <= now || typeof r['origin'] !== 'string') throw new Error('wafeq_read_approval_required');
+      !Array.isArray(r['resources']) || !r['resources'].includes(resource) || !readApprovalIsCurrent(r, now) || typeof r['origin'] !== 'string') throw new Error('wafeq_read_approval_required');
   let origin: URL;
   try { origin = new URL(r['origin']); } catch { throw new Error('wafeq_read_approval_required'); }
   if (origin.origin !== r['origin'] || (origin.protocol !== 'https:' && origin.origin !== 'http://localhost:8080')) throw new Error('wafeq_read_approval_required');

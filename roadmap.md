@@ -1,4 +1,7 @@
 ## Dec 14 — Wafeq final technical acceptance (test only)
+- [ ] Complete and document the resumed isolated public-data restore; no new backup or production resource.
+- [ ] Apply the saved tax/sync migration only after verified restoration, then run its real server and accounting-cycle checks.
+- [ ] Add owner-only read-approval durations 1/7/30/90/180/365 days and until-revoked, preserve existing grants, and test 7-day/24-hour/expiry alerts plus revocation/revision/resource fencing.
 - [ ] Verify the named existing connection, actual reference/sync state and server-driven automatic synchronization without opening Rikaz.
 - [ ] Close synchronization lifecycle, retry/rate-limit, monitoring and reference-isolation gaps with read-only provider evidence.
 - [ ] Review official ZATCA education VAT rules and implement isolated, unapproved per-student/per-service tax decisions with historical snapshots and fail-closed validation.

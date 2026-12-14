@@ -13,6 +13,12 @@ beforeEach(() => { vi.stubEnv('SUPABASE_URL', 'https://czoaudsfbinpkwqsmhrd.supa
 describe('database-bound approval', () => {
   const context = { connection, revision: 1, organization: 'official-demo', environment: 'demo', status: 'connected' };
   it('rejects an expired approval before network access', () => expect(() => requireDatabaseReadApproval(context, 'accounts', 'https://czoaudsfbinpkwqsmhrd.supabase.co', { ...approval(), expiresAt: '2000-01-01' })).toThrow());
+  it('accepts only an explicit until-revoked approval without an expiry', () => {
+    const continuous = { ...approval(), duration: 'until_revoked', expiresAt: null, origin: 'http://localhost:8080' };
+    expect(requireDatabaseReadApproval(context, 'accounts', 'https://czoaudsfbinpkwqsmhrd.supabase.co', continuous).expiresAt).toBeNull();
+    expect(() => requireDatabaseReadApproval(context, 'accounts', 'https://czoaudsfbinpkwqsmhrd.supabase.co', { ...continuous, expiresAt: approval().expiresAt })).toThrow();
+    expect(() => requireDatabaseReadApproval(context, 'accounts', 'https://czoaudsfbinpkwqsmhrd.supabase.co', { ...approval(), expiresAt: null })).toThrow();
+  });
   it('discovery permission cannot import scoped references', () => expect(() => requireDatabaseReadApproval({ ...context, organization: '' }, 'accounts', 'https://czoaudsfbinpkwqsmhrd.supabase.co', { ...approval(), organization: null })).toThrow());
   it('changed approval ID prevents an in-flight page commit', async () => {
     let changed = false;

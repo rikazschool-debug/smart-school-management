@@ -1,0 +1,27 @@
+{
+  "wafeq_unit_and_component_tests": { "passed": 467, "failed": 0, "files": 27 },
+  "read_approval_isolated_sql": {
+    "passed": 6,
+    "failed": 0,
+    "checks": [
+      "non-owner grant refused",
+      "fixed duration stored",
+      "7-day and 24-hour alerts not duplicated",
+      "continuous approval requires explicit null expiry",
+      "continuous read remains resource/revision scoped",
+      "owner revocation refuses later reads"
+    ]
+  },
+  "tax_identity_isolated_sql": {
+    "passed": 3,
+    "failed": 0,
+    "checks": [
+      "owner RPC verifies eligibility",
+      "direct verification-field write refused",
+      "national-ID change resets prior verification"
+    ]
+  },
+  "typecheck": "passed",
+  "automatic_build_latest": "build OK",
+  "external_provider_writes": 0
+}

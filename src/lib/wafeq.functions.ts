@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { RpcClient } from "./wafeq.server";
 import type { WafeqSetupCatalog } from './wafeq-setup';
+import { READ_APPROVAL_DURATION_VALUES } from './wafeq/read-approval-duration';
 
 const org = z.object({ orgId: z.string().uuid() });
 const connection = org.extend({ connectionId: z.string().uuid() });
@@ -118,13 +119,13 @@ export const getWafeqSecurity = createServerFn({ method: 'POST' })
     return s.connectionSecurity(context.userId, data.orgId, data.connectionId);
   });
 export const approveWafeqRead = createServerFn({ method: 'POST' })
-  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ revision: z.number().int().positive(), organization: z.string().max(200).default(''), resources: z.array(z.string().min(1).max(80)).min(1).max(21), hours: z.union([z.literal(1), z.literal(24), z.literal(168), z.literal(720)]).default(1) }))
+  .middleware([requireSupabaseAuth]).inputValidator(connection.extend({ revision: z.number().int().positive(), organization: z.string().max(200).default(''), resources: z.array(z.string().min(1).max(80)).min(1).max(21), duration: z.enum(READ_APPROVAL_DURATION_VALUES).default('30d') }))
   .handler(async ({ data, context }) => {
     await authorize(context, data.orgId, 'manage', data.connectionId);
     const { getRequest } = await import('@tanstack/react-start/server');
     const origin = new URL(getRequest().url).origin;
     const s = await import('./wafeq-webhook.server');
-    return s.approveConnectionRead(context.userId, data.orgId, data.connectionId, data.revision, data.organization, data.resources, origin, data.hours);
+    return s.approveConnectionRead(context.userId, data.orgId, data.connectionId, data.revision, data.organization, data.resources, origin, data.duration);
   });
 export const revokeWafeqRead = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth]).inputValidator(connection)
