@@ -35,6 +35,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
     </section>
     <OutletReadiness orgId={orgId} />
     <PermStatus orgId={orgId} />
+    <MatchSettings orgId={orgId} />
     <section className="space-y-2" aria-labelledby="ch-m">
       <div className="flex items-center justify-between"><h3 id="ch-m" className="font-bold">وسائل القبض</h3><Button size="sm" onClick={() => setMethod({ code: "", name: "", base_method: "cash", school_ids: [] })}><Plus className="size-4" /> وسيلة جديدة</Button></div>
       <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الرمز", "الاسم", "النوع", "الفروع", "الاستخدام", "الحالة", "الإجراءات"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
@@ -146,5 +147,21 @@ function PermStatus({ orgId }: { orgId: string }) {
     <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الموظف</th><th className="p-2 text-start">الفرع</th><th className="p-2 text-start">الصلاحية</th><th className="p-2 text-start">المصدر</th><th className="p-2 text-start">النتيجة</th><th className="p-2 text-start">المنافذ المصرح بها</th></tr></thead>
       <tbody>{q.data.flatMap((r) => r["owner"] ? [<tr key={r["user_id"]} className="border-t"><td className="p-2">{r["name"]}</td><td className="p-2 text-xs" colSpan={4}>مدير النظام — كل الصلاحيات في كل الفروع</td><td className="p-2 text-xs">{(r["outlets"] as string[]).join("، ") || "—"}</td></tr>]
         : ((r["cells"] as Row[]).length ? (r["cells"] as Row[]) : [{}]).map((c, i) => <tr key={`${r["user_id"]}-${i}`} className="border-t"><td className="p-2">{i === 0 ? r["name"] : ""}</td><td className="p-2 text-xs">{c["school"] ?? "—"}</td><td className="p-2 text-xs">{c["section"] ? act(c) : "لا صلاحيات مالية"}</td><td className="p-2 text-xs">{c["section"] ? src(c) : "—"}</td><td className="p-2 text-xs">{c["section"] ? (c["effective"] ? "مسموح" : "غير مسموح") : "—"}</td><td className="p-2 text-xs">{i === 0 ? (r["outlets"] as string[]).join("، ") || "—" : ""}</td></tr>))}</tbody></table></div>
+  </section>;
+}
+
+/** Bank-matching window and allowed difference (sf_match_settings_get/_save, owner). */
+function MatchSettings({ orgId }: { orgId: string }) {
+  const qc = useQueryClient(); const key = [...SF_KEY, "match-settings", orgId];
+  const q = useQuery({ queryKey: key, queryFn: async () => (await call("sf_match_settings_get", { _org: orgId })) as Row });
+  const [v, setV] = useState<{ w: string; t: string } | null>(null);
+  const m = useMutation({ mutationFn: () => call("sf_match_settings_save", { _org: orgId, _window: Number(v?.w), _tolerance: Number(v?.t) }), onSuccess: () => { toast.success("تم الحفظ"); setV(null); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
+  if (!q.data) return null;
+  const cur = v ?? { w: String(q.data["window"]), t: String(q.data["tolerance"]) };
+  return <section aria-labelledby="ch-ms" className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
+    <div className="grow"><h3 id="ch-ms" className="font-bold">إعدادات المطابقة البنكية</h3><p className="text-xs text-muted-foreground">نطاق الأيام لاقتراح الحركات البنكية، وحد الفرق المسموح بمراجعته.</p></div>
+    <div className="space-y-1"><Label htmlFor="ms-w">نطاق الأيام</Label><Input id="ms-w" type="number" min="0" max="60" className="w-24" value={cur.w} onChange={(e) => setV({ ...cur, w: e.target.value })} /></div>
+    <div className="space-y-1"><Label htmlFor="ms-t">الفرق المسموح (ر.س)</Label><Input id="ms-t" type="number" min="0" step="0.01" className="w-28" value={cur.t} onChange={(e) => setV({ ...cur, t: e.target.value })} /></div>
+    <Button disabled={!v || m.isPending} onClick={() => m.mutate()}>حفظ</Button>
   </section>;
 }

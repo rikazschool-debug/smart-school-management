@@ -25312,6 +25312,52 @@ export type Database = {
           },
         ]
       }
+      sf_box_adjustments: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string
+          id: string
+          org_id: string
+          reason: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by: string
+          id?: string
+          org_id: string
+          reason: string
+          session_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string
+          id?: string
+          org_id?: string
+          reason?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_box_adjustments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_box_adjustments_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "sf_box_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_box_deposits: {
         Row: {
           amount: number
@@ -25453,6 +25499,74 @@ export type Database = {
             columns: ["school_id"]
             isOneToOne: false
             referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_box_transfers: {
+        Row: {
+          amount: number
+          decide_reason: string | null
+          decided_at: string | null
+          decided_by: string | null
+          from_session: string
+          id: string
+          org_id: string
+          ref: string
+          sent_at: string
+          sent_by: string
+          status: string
+          to_session: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          decide_reason?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          from_session: string
+          id?: string
+          org_id: string
+          ref: string
+          sent_at?: string
+          sent_by: string
+          status?: string
+          to_session: string
+        }
+        Update: {
+          amount?: number
+          decide_reason?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          from_session?: string
+          id?: string
+          org_id?: string
+          ref?: string
+          sent_at?: string
+          sent_by?: string
+          status?: string
+          to_session?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_box_transfers_from_session_fkey"
+            columns: ["from_session"]
+            isOneToOne: false
+            referencedRelation: "sf_box_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_box_transfers_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_box_transfers_to_session_fkey"
+            columns: ["to_session"]
+            isOneToOne: false
+            referencedRelation: "sf_box_sessions"
             referencedColumns: ["id"]
           },
         ]
@@ -26061,6 +26175,7 @@ export type Database = {
       }
       sf_deposit_matches: {
         Row: {
+          amount: number | null
           bank_transaction_id: string
           end_reason: string | null
           ended_at: string | null
@@ -26076,6 +26191,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          amount?: number | null
           bank_transaction_id: string
           end_reason?: string | null
           ended_at?: string | null
@@ -26090,6 +26206,7 @@ export type Database = {
           status?: string
         }
         Update: {
+          amount?: number | null
           bank_transaction_id?: string
           end_reason?: string | null
           ended_at?: string | null
@@ -26431,6 +26548,39 @@ export type Database = {
             foreignKeyName: "sf_extra_types_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_match_settings: {
+        Row: {
+          org_id: string
+          tolerance: number
+          updated_at: string
+          updated_by: string | null
+          window_days: number
+        }
+        ComputedFields: never
+        Insert: {
+          org_id: string
+          tolerance?: number
+          updated_at?: string
+          updated_by?: string | null
+          window_days?: number
+        }
+        Update: {
+          org_id?: string
+          tolerance?: number
+          updated_at?: string
+          updated_by?: string | null
+          window_days?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_match_settings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
@@ -38585,6 +38735,10 @@ export type Database = {
         }
         Returns: string
       }
+      _sf_dep_source: {
+        Args: { _kind: string; _school: string; _source: string }
+        Returns: Record<string, unknown>
+      }
       _sf_dirs: { Args: { _type: string }; Returns: string[] }
       _sf_discount_amount: {
         Args: { _discount: string; _ob: string }
@@ -45301,6 +45455,10 @@ export type Database = {
         Returns: Json
       }
       sf_arrears: { Args: { _school: string; _year?: string }; Returns: Json }
+      sf_box_adjust: {
+        Args: { _amount: number; _reason: string; _session: string }
+        Returns: string
+      }
       sf_box_close: {
         Args: {
           _counted: number
@@ -45330,6 +45488,20 @@ export type Database = {
         Args: { _counted: number; _reason: string; _session: string }
         Returns: Json
       }
+      sf_box_transfer: {
+        Args: {
+          _amount: number
+          _from: string
+          _ref: string
+          _to_outlet: string
+        }
+        Returns: string
+      }
+      sf_box_transfer_decide: {
+        Args: { _accept: boolean; _id: string; _reason?: string }
+        Returns: undefined
+      }
+      sf_box_transfers_list: { Args: { _school: string }; Returns: Json }
       sf_bulk_apply: {
         Args: {
           _grade?: string
@@ -45432,7 +45604,13 @@ export type Database = {
       }
       sf_dashboard: { Args: { _school: string; _year?: string }; Returns: Json }
       sf_deposit_match: {
-        Args: { _kind: string; _school: string; _source: string; _txn: string }
+        Args: {
+          _amount?: number
+          _kind: string
+          _school: string
+          _source: string
+          _txn: string
+        }
         Returns: string
       }
       sf_deposit_reconcile: { Args: { _school: string }; Returns: Json }
@@ -45485,6 +45663,11 @@ export type Database = {
       sf_get: { Args: { _student: string; _year?: string }; Returns: Json }
       sf_mapping_save: {
         Args: { _mappings: Json; _school: string }
+        Returns: undefined
+      }
+      sf_match_settings_get: { Args: { _org: string }; Returns: Json }
+      sf_match_settings_save: {
+        Args: { _org: string; _tolerance: number; _window: number }
         Returns: undefined
       }
       sf_method_save: { Args: { _org: string; _p: Json }; Returns: string }

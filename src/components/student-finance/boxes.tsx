@@ -50,6 +50,7 @@ export function CashBoxes({ schoolId }: { schoolId: string }) {
             <Button size="sm" variant="outline" onClick={async () => { const reason = await askText("سبب رفض التسليم", { ok: "رفض" }); if (reason) m.mutate({ fn: "sf_box_decide", args: { _session: s["id"], _approve: false, _reason: reason } }); }}>رفض</Button></div>}</td></tr>)}</tbody></table>
         {!((d["sessions"] as Row[]) ?? []).length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد جلسات مغلقة بعد.</p>}</div>
     </section>
+    <BoxTransfers schoolId={schoolId} boxes={boxes} />
     {!!d["can_approve"] && <DepositMatching schoolId={schoolId} />}
     {pos.length > 0 && <PosSettle pos={pos} settlements={(d["settlements"] as Row[]) ?? []} canApprove={!!d["can_approve"]} />}
   </div>;
@@ -108,16 +109,49 @@ function DepositForm({ s, banks, busy, onSave, onCancel }: { s: Row; banks: Row[
 
 function DepositMatching({ schoolId }: { schoolId: string }) {
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: [...SF_KEY, "deposit-match", schoolId], queryFn: async () => (await call("sf_deposit_reconcile", { _school: schoolId })) as unknown as Row[] });
+  const q = useQuery({ queryKey: [...SF_KEY, "deposit-match", schoolId], queryFn: async () => (await call("sf_deposit_reconcile", { _school: schoolId })) as Row });
   const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => { toast.success("تم"); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
-  const rows = q.data ?? [];
+  const rows = (q.data?.["rows"] as Row[]) ?? []; const win = Number(q.data?.["window"] ?? 3);
+  const match = async (r: Row, c: Row) => {
+    const left = Math.min(Number(r["amount"]) - Number(r["matched"]), Number(c["left"]));
+    const txt = await askText(`المبلغ المطابق من هذه الحركة (الحد الأقصى ${left})`, { ok: "مطابقة", initial: String(left) }); if (!txt) return;
+    m.mutate({ fn: "sf_deposit_match", args: { _school: schoolId, _kind: r["kind"], _source: r["id"], _txn: c["id"], _amount: Number(txt) } });
+  };
   return <section className="space-y-2" aria-labelledby="dmt"><h3 id="dmt" className="font-bold">مطابقة الإيداعات مع كشف البنك</h3>
-    <p className="text-xs text-muted-foreground">تُطابق صافي تسويات الأجهزة وإيداعات الصناديق مع العمليات الواردة في الحساب البنكي المرتبط (نفس المبلغ، خلال ٣ أيام). المطابقة لا تنشئ أي سداد جديد.</p>
-    {q.isLoading ? <LoadingState rows={2} /> : q.error ? <ErrorState message={arabicError(q.error)} /> : <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["النوع", "المنفذ", "التاريخ", "المبلغ المتوقع", "المرجع", "الحالة / العمليات المرشحة"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
-      <tbody>{rows.map((r) => { const mt = r["match"] as Row | null; const cands = (r["candidates"] as Row[]) ?? []; return <tr key={`${r["kind"]}-${r["id"]}`} className="border-t align-top"><td className="p-2 text-xs">{r["kind"] === "pos" ? "تسوية جهاز" : "إيداع صندوق"}</td><td className="p-2">{r["outlet"]}</td><td className="p-2 tabular-nums" dir="ltr">{r["day"]}</td><td className="p-2 tabular-nums">{money(r["amount"])}</td><td className="p-2 text-xs">{r["ref"] ?? "—"}</td>
-        <td className="p-2 text-xs">{mt ? <div className="flex flex-wrap items-center gap-2"><span className="text-emerald-700">مطابق — {mt["date"]} {mt["bank_ref"] ?? ""}</span><Button size="sm" variant="ghost" onClick={async () => { const reason = await askText("سبب فك المطابقة", { ok: "فك" }); if (reason) m.mutate({ fn: "sf_deposit_unmatch", args: { _school: schoolId, _match: mt["id"], _reason: reason } }); }}>فك المطابقة</Button></div>
-          : !r["account_id"] ? <span className="text-muted-foreground">المنفذ غير مرتبط بحساب بنكي</span> : !cands.length ? <span className="text-muted-foreground">لا توجد عملية بنكية مطابقة بعد</span>
-          : cands.map((c) => <div key={c["id"]} className="flex flex-wrap items-center gap-2"><span>{c["date"]} · {money(c["amount"])} · {c["bank_ref"] ?? c["description"] ?? ""}</span><Button size="sm" onClick={async () => { if (await ask("مطابقة هذه العملية البنكية؟")) m.mutate({ fn: "sf_deposit_match", args: { _school: schoolId, _kind: r["kind"], _source: r["id"], _txn: c["id"] } }); }}>مطابقة</Button></div>)}</td></tr>; })}</tbody></table>
+    <p className="text-xs text-muted-foreground">تُطابق صافي تسويات الأجهزة وإيداعات الصناديق مع العمليات الواردة في الحساب البنكي المرتبط خلال {win} يوم. تدعم المطابقة الجزئية وتوزيع التسوية على عدة حركات وعدة تسويات على حركة واحدة، دون تجاوز أي مبلغ. المطابقة لا تنشئ أي سداد جديد.</p>
+    {q.isLoading ? <LoadingState rows={2} /> : q.error ? <ErrorState message={arabicError(q.error)} /> : <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["النوع", "المنفذ", "التاريخ", "المبلغ الأصلي", "المطابق", "المتبقي", "المطابقات / المرشحة"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+      <tbody>{rows.map((r) => { const ms = (r["matches"] as Row[]) ?? []; const cands = (r["candidates"] as Row[]) ?? []; const left = Number(r["amount"]) - Number(r["matched"]);
+        return <tr key={`${r["kind"]}-${r["id"]}`} className="border-t align-top"><td className="p-2 text-xs">{r["kind"] === "pos" ? "تسوية جهاز" : "إيداع صندوق"}</td><td className="p-2">{r["outlet"]}</td><td className="p-2 tabular-nums" dir="ltr">{r["day"]}</td><td className="p-2 tabular-nums">{money(r["amount"])}</td><td className="p-2 tabular-nums">{money(r["matched"])}</td><td className="p-2 tabular-nums">{left === 0 ? "مطابقة كاملة" : money(left)}</td>
+        <td className="space-y-1 p-2 text-xs">{ms.map((mt) => <div key={mt["id"]} className="flex flex-wrap items-center gap-2"><span className="text-emerald-700">{money(mt["amount"])} — {mt["date"]} {mt["bank_ref"] ?? ""}</span><Button size="sm" variant="ghost" onClick={async () => { const reason = await askText("سبب فك المطابقة", { ok: "فك" }); if (reason) m.mutate({ fn: "sf_deposit_unmatch", args: { _school: schoolId, _match: mt["id"], _reason: reason } }); }}>فك</Button></div>)}
+          {left > 0 && (!r["account_id"] ? <span className="text-muted-foreground">المنفذ غير مرتبط بحساب بنكي</span> : !cands.length ? <span className="text-muted-foreground">لا توجد حركة بنكية متاحة</span>
+          : cands.map((c) => <div key={c["id"]} className="flex flex-wrap items-center gap-2"><span>{c["date"]} · {money(c["amount"])} (المتاح {money(c["left"])}) · {c["bank_ref"] ?? c["description"] ?? ""}</span><Button size="sm" onClick={() => void match(r, c)}>مطابقة</Button></div>))}</td></tr>; })}</tbody></table>
       {!rows.length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد إيداعات أو تسويات بعد.</p>}</div>}
+  </section>;
+}
+
+const TS: Record<string, string> = { pending: "بانتظار الاستلام", received: "مستلم", rejected: "مرفوض" };
+/** Box-to-box transfers (sf_box_transfer / sf_box_transfer_decide): money movement only, never student revenue; receiver approves. */
+function BoxTransfers({ schoolId, boxes }: { schoolId: string; boxes: Row[] }) {
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: [...SF_KEY, "box-transfers", schoolId], queryFn: () => call("sf_box_transfers_list", { _school: schoolId }) });
+  const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => { toast.success("تم الحفظ"); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
+  const open = boxes.filter((b) => b["open"]);
+  const [v, setV] = useState({ from: "", to: "", amount: "", ref: "" });
+  const list = (q.data?.["transfers"] as Row[]) ?? [];
+  return <section aria-labelledby="bxt" className="space-y-3 rounded-2xl border bg-card p-4">
+    <h3 id="bxt" className="font-bold">التحويل بين الصناديق</h3>
+    <p className="text-xs text-muted-foreground">حركة أموال بين صندوقين مفتوحين؛ لا تُعد إيرادًا أو سدادًا للطالب. يعتمد الاستلام موظف الصندوق المستلم، لا المرسل.</p>
+    {open.length >= 2 ? <div className="grid gap-2 sm:grid-cols-5">
+      <div className="space-y-1"><Label htmlFor="bt-from">من صندوق</Label><select id="bt-from" className={selectCls("w-full")} value={v.from} onChange={(e) => setV({ ...v, from: e.target.value })}><option value="">اختر</option>{open.map((b) => <option key={b["id"]} value={(b["open"] as Row)["id"]}>{b["name"]}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="bt-to">إلى صندوق</Label><select id="bt-to" className={selectCls("w-full")} value={v.to} onChange={(e) => setV({ ...v, to: e.target.value })}><option value="">اختر</option>{open.filter((b) => (b["open"] as Row)["id"] !== v.from).map((b) => <option key={b["id"]} value={b["id"]}>{b["name"]}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="bt-amt">المبلغ</Label><Input id="bt-amt" type="number" min="0" step="0.01" value={v.amount} onChange={(e) => setV({ ...v, amount: e.target.value })} /></div>
+      <div className="space-y-1"><Label htmlFor="bt-ref">المرجع</Label><Input id="bt-ref" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /></div>
+      <div className="flex items-end"><Button disabled={m.isPending || !v.from || !v.to || !v.amount || !v.ref} onClick={() => m.mutate({ fn: "sf_box_transfer", args: { _from: v.from, _to_outlet: v.to, _amount: Number(v.amount), _ref: v.ref } }, { onSuccess: () => setV({ from: "", to: "", amount: "", ref: "" }) })}>تحويل</Button></div>
+    </div> : <p className="text-xs text-muted-foreground">يلزم صندوقان مفتوحان على الأقل للتحويل.</p>}
+    {q.isLoading ? <LoadingState rows={2} /> : list.length ? <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-xs text-muted-foreground">{["التاريخ", "من", "إلى", "المبلغ", "المرجع", "المرسل", "الحالة", "إجراء"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+      <tbody>{list.map((t) => <tr key={t["id"]} className="border-t text-xs"><td className="p-2">{String(t["sent_at"]).slice(0, 16).replace("T", " ")}</td><td className="p-2">{t["from"]}</td><td className="p-2">{t["to"]}</td><td className="p-2">{money(t["amount"])}</td><td className="p-2">{t["ref"]}</td><td className="p-2">{t["sender"] ?? "—"}</td><td className="p-2">{TS[t["status"]] ?? t["status"]}{t["reason"] ? ` — ${t["reason"]}` : ""}</td>
+        <td className="p-2">{t["can_decide"] ? <div className="flex gap-1"><Button size="sm" onClick={() => m.mutate({ fn: "sf_box_transfer_decide", args: { _id: t["id"], _accept: true } })}>اعتماد الاستلام</Button>
+          <Button size="sm" variant="outline" onClick={() => void (async () => { const r = await askText("سبب رفض الاستلام", { ok: "رفض" }); if (r) m.mutate({ fn: "sf_box_transfer_decide", args: { _id: t["id"], _accept: false, _reason: r } }); })()}>رفض</Button></div> : null}</td></tr>)}</tbody></table></div>
+      : <p className="text-xs text-muted-foreground">لا توجد تحويلات.</p>}
   </section>;
 }
