@@ -32794,6 +32794,103 @@ export type Database = {
           },
         ]
       }
+      wf_customer_links: {
+        Row: {
+          basis: string
+          connection_id: string
+          created_at: string
+          created_by: string | null
+          end_reason: string | null
+          ended_at: string | null
+          ended_by: string | null
+          id: string
+          org_id: string
+          party_id: string
+          party_kind: string
+          reason: string | null
+          status: string
+          wafeq_contact_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          basis: string
+          connection_id: string
+          created_at?: string
+          created_by?: string | null
+          end_reason?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          org_id: string
+          party_id: string
+          party_kind: string
+          reason?: string | null
+          status: string
+          wafeq_contact_id?: string | null
+        }
+        Update: {
+          basis?: string
+          connection_id?: string
+          created_at?: string
+          created_by?: string | null
+          end_reason?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          org_id?: string
+          party_id?: string
+          party_kind?: string
+          reason?: string | null
+          status?: string
+          wafeq_contact_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_customer_links_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_customer_links_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_customer_settings: {
+        Row: {
+          model: string
+          org_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          model?: string
+          org_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          model?: string
+          org_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_customer_settings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_findings: {
         Row: {
           connection_id: string
@@ -38830,6 +38927,7 @@ export type Database = {
         Args: { _actor: string; _connection: string }
         Returns: undefined
       }
+      _wf_conn_of: { Args: { _conn: string; _org: string }; Returns: undefined }
       _wf_connection_archive: {
         Args: { _actor: string; _connection: string; _reason: string }
         Returns: undefined
@@ -38888,6 +38986,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_digits: { Args: { _t: string }; Returns: string }
       _wf_event_claim: {
         Args: {
           _actor: string
@@ -46244,6 +46343,41 @@ export type Database = {
       wf_checked_call: {
         Args: { _args?: Json; _call: string; _connection: string; _org: string }
         Returns: Json
+      }
+      wf_customer_history: {
+        Args: { _kind: string; _org: string; _party: string }
+        Returns: Json
+      }
+      wf_customer_link: {
+        Args: {
+          _basis: string
+          _conn: string
+          _contact: string
+          _kind: string
+          _org: string
+          _party: string
+          _reason?: string
+        }
+        Returns: string
+      }
+      wf_customer_matches: {
+        Args: {
+          _conn: string
+          _filter?: string
+          _limit?: number
+          _offset?: number
+          _org: string
+          _q?: string
+        }
+        Returns: Json
+      }
+      wf_customer_model_set: {
+        Args: { _model: string; _org: string }
+        Returns: undefined
+      }
+      wf_customer_unlink: {
+        Args: { _link: string; _org: string; _reason: string }
+        Returns: undefined
       }
       wf_details: { Args: { _connection: string; _org: string }; Returns: Json }
       wf_finding_resolve: {

@@ -3,7 +3,7 @@
 - [ ] Extra fees: Wafeq revenue/tax mapping per type, extra-fee discounts, browser check of the tab and statements showing fee names.
 - [x] Central «تهيئة وصلاحيات وسائل ومنافذ القبض»: dynamic methods per branch, outlets (cash box/POS/bank/e-pay, TID/MID, bank, synced Wafeq payment account, responsible + authorized staff), enforce switch, audit; disable-not-delete when used.
 - [x] Collection screen shows only authorized outlets/methods (auto single); server trigger enforces and stores collector, outlet, method, collecting branch. SQL acceptance 12/12 (rolled back). Browser check pending (no agent sign-in on this backend).
-- [ ] Customer model setting (guardian default), customer creation/linking, Wafeq customer import + «مطابقة وربط العملاء» screen.
+- [x] Customer model (guardian default, frozen after first link), «مطابقة وربط العملاء» with strong-identifier suggestions, manual link with reason, unlink history, pending-create queue (sent only once posting is approved). SQL acceptance rolled back.
 - [ ] Prior Wafeq invoices/payments review and opening-balance approval without re-recognition.
 - [ ] Mappings for outlets, POS clearing, commission, cash over/short, credit notes; block posting on missing/invalid mapping.
 - [ ] POS commission tariffs with snapshot, expected vs actual.

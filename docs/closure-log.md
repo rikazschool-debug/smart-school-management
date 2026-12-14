@@ -2098,3 +2098,7 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - New: sf_pay_methods, sf_outlets, sf_outlet_methods, sf_outlet_users, sf_channel_settings, sf_channel_log; sf_collections gains method_id, outlet_id, collector_id, collect_school_id. RPCs sf_channels_setup, sf_method_save, sf_outlet_save, sf_channel_delete, sf_channels_set_enforced, sf_my_channels; trigger _sf_collection_channel.
 - Rolled-back acceptance (owner on «الضاحية للبنات»): own outlets only listed (صندوق 1، جهاز مدى 1); cash via صندوق 1 stored outlet/collector/branch; mada via POS ok; other employee's outlet refused; unsupported method refused; missing outlet refused when enforced; disabled outlet refused; used outlet delete refused; unused deleted; balance 300→150 remaining; 15 audit rows; setup lists 7 schools, 15 staff, 13 synced payment accounts. Nothing persisted.
 - Typecheck OK, finance unit tests pass. Not browser-verified.
+
+## Dec 14 2026 — Phase 2 slice 3: accounting customers
+- New wf_customer_settings, wf_customer_links; RPCs wf_customer_model_set, wf_customer_matches, wf_customer_link, wf_customer_unlink, wf_customer_history.
+- Rolled-back acceptance on connection «اختبار» (real synced Wafeq customer co_gDepxGe7whRnbwA8sSGx8C): Rikaz-reference match suggested; same-name guardian got 0 suggestions; double link of one contact refused; manual without reason refused; wrong model refused; model change refused after a link; pending-create recorded; unlink kept history with reason; 0 students created. Typecheck OK. Not browser-verified.
