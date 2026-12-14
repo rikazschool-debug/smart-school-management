@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public._sf_outlet_account_guard() FROM public, anon, authenticated;

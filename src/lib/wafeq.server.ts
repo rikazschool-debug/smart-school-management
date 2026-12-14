@@ -200,7 +200,7 @@ export async function syncReferences(actor: string, connection: string, resource
 }
 export const WAFEQ_READ_SCOPES = ['basic', 'contacts.read', 'chart_of_accounts.read', 'bank_accounts.read', 'tax_rates.read', 'invoices.read', 'payments.read', 'bills.read', 'expenses.read', 'journals.read', 'reports'];
 /** Owner-approved (Dec 14 2026) real-send test on the demo connection «اختبار» only; general posting stays disabled. */
-export const WAFEQ_TEST_WRITE_SCOPES = ['contacts.write', 'invoices.write', 'payments.write'];
+export const WAFEQ_TEST_WRITE_SCOPES = ['contacts.write', 'invoices.write', 'payments.write', 'journals.write'];
 export const WAFEQ_WRITE_TEST_CONNECTIONS = new Set(['b95a27b8-6adc-4f04-b752-1b8e1d7850f5']);
 export async function beginOAuth(actor: string, connection: string, origin: string) {
   const secret = await wafeqSecret(connection);

@@ -37,6 +37,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
     <PermStatus orgId={orgId} />
     <MatchSettings orgId={orgId} />
     <PosTariffs orgId={orgId} outlets={d.outlets.filter((o) => o["kind"] === "pos")} methods={d.methods} />
+    <PostTestRun orgId={orgId} />
     <section className="space-y-2" aria-labelledby="ch-m">
       <div className="flex items-center justify-between"><h3 id="ch-m" className="font-bold">وسائل القبض</h3><Button size="sm" onClick={() => setMethod({ code: "", name: "", base_method: "cash", school_ids: [] })}><Plus className="size-4" /> وسيلة جديدة</Button></div>
       <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الرمز", "الاسم", "النوع", "الفروع", "الاستخدام", "الحالة", "الإجراءات"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
@@ -175,12 +176,16 @@ function PosTariffs({ orgId, outlets, methods }: { orgId: string; outlets: Row[]
   const [v, setV] = useState<Record<string, string | boolean>>(blank);
   const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => { toast.success("تم الحفظ"); setV(blank); void qc.invalidateQueries({ queryKey: SF_KEY }); }, onError: (e) => toast.error(arabicError(e)) });
   if (!outlets.length) return null;
+  const mName = (id: string) => methods.find((x) => x["id"] === id)?.["name"] ?? "—";
   const inp = (k: string, l: string, type = "number") => <div className="space-y-1"><Label htmlFor={`pt-${k}`}>{l}</Label><Input id={`pt-${k}`} type={type} step="0.01" value={String(v[k] ?? "")} onChange={(e) => setV({ ...v, [k]: e.target.value })} /></div>;
   return <section aria-labelledby="ch-pt" className="space-y-3 rounded-2xl border bg-card p-4">
     <h3 id="ch-pt" className="font-bold">تعرفات عمولة أجهزة نقاط البيع</h3>
     <p className="text-xs text-muted-foreground">تعرفة لكل جهاز ولكل وسيلة (مدى، فيزا، ماستركارد…) بفترة سريان. تُحفظ التعرفة المطبقة مع كل عملية وقت تسجيلها، فلا يتغير ماضي العمولات عند تعديل التعرفة. بدون تعرفة تُستخدم عمولة الجهاز الافتراضية.</p>
+    <div className="overflow-x-auto"><table className="w-full text-sm"><caption className="p-2 text-start text-xs font-bold">الأجهزة المسجلة ووسائلها</caption><thead><tr className="text-xs text-muted-foreground">{["الجهاز", "الحالة", "الوسائل المرتبطة", "العمولة الافتراضية", "التعرفات المسجلة"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+      <tbody>{outlets.map((o) => <tr key={o["id"]} className="border-t text-xs"><td className="p-2 font-medium">{o["name"]}</td><td className="p-2">{o["active"] ? "مفعّل" : "معطّل"}</td><td className="p-2">{((o["methods"] as string[] | undefined) ?? []).map(mName).join("، ") || "—"}</td>
+        <td className="p-2">{o["fee_pct"] ?? 0}% + {o["fee_fixed"] ?? 0} (ضريبة {o["fee_vat_pct"] ?? 0}%)</td><td className="p-2">{(q.data ?? []).filter((t) => t["outlet_id"] === o["id"] || t["outlet"] === o["name"]).length}</td></tr>)}</tbody></table></div>
     <div className="grid gap-2 sm:grid-cols-4">
-      <div className="space-y-1"><Label htmlFor="pt-o">الجهاز</Label><select id="pt-o" className={selectCls("w-full")} value={String(v["outlet_id"])} onChange={(e) => setV({ ...v, outlet_id: e.target.value })}>{outlets.map((o) => <option key={o["id"]} value={o["id"]}>{o["name"]}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="pt-o">الجهاز</Label><select id="pt-o" className={selectCls("w-full")} value={String(v["outlet_id"])} onChange={(e) => setV({ ...v, outlet_id: e.target.value })}>{outlets.filter((o) => o["active"]).map((o) => <option key={o["id"]} value={o["id"]}>{o["name"]}</option>)}</select></div>
       <div className="space-y-1"><Label htmlFor="pt-m">الوسيلة</Label><select id="pt-m" className={selectCls("w-full")} value={String(v["method_id"])} onChange={(e) => setV({ ...v, method_id: e.target.value })}><option value="">كل الوسائل</option>{methods.map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}</option>)}</select></div>
       {inp("fee_pct", "النسبة %")}{inp("fee_fixed", "مبلغ ثابت لكل عملية")}{inp("min_fee", "الحد الأدنى")}{inp("max_fee", "الحد الأقصى")}{inp("vat_pct", "ضريبة العمولة %")}
       <label className="flex items-end gap-2 pb-2 text-sm"><input type="checkbox" checked={!!v["vat_inclusive"]} onChange={(e) => setV({ ...v, vat_inclusive: e.target.checked })} /> العمولة شاملة الضريبة</label>
@@ -190,5 +195,25 @@ function PosTariffs({ orgId, outlets, methods }: { orgId: string; outlets: Row[]
     {(q.data ?? []).length ? <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-xs text-muted-foreground">{["الجهاز", "الوسيلة", "النسبة", "الثابت", "الأدنى/الأقصى", "الضريبة", "السريان", "إجراء"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
       <tbody>{(q.data ?? []).map((t) => <tr key={t["id"]} className="border-t text-xs"><td className="p-2">{t["outlet"]}</td><td className="p-2">{t["method"] ?? "كل الوسائل"}</td><td className="p-2">{t["fee_pct"]}%</td><td className="p-2">{t["fee_fixed"]}</td><td className="p-2">{t["min_fee"] ?? "—"} / {t["max_fee"] ?? "—"}</td><td className="p-2">{t["vat_pct"]}%{t["vat_inclusive"] ? " (شاملة)" : ""}</td><td className="p-2">{t["starts"]} → {t["ends"] ?? "مفتوحة"}</td>
         <td className="p-2">{!t["ends"] && <Button size="sm" variant="outline" onClick={() => void (async () => { const d = await askText("تاريخ انتهاء التعرفة (YYYY-MM-DD)", { ok: "إنهاء", initial: new Date().toISOString().slice(0, 10) }); if (d) m.mutate({ fn: "sf_pos_tariff_end", args: { _org: orgId, _id: t["id"], _ends: d } }); })()}>إنهاء</Button>}</td></tr>)}</tbody></table></div> : null}
+  </section>;
+}
+
+const ISSUE: Record<string, string> = { outlet_missing: "تحصيل بلا منفذ", student_customer_unlinked: "الطالب غير مرتبط بعميل في وافق", payment_account_not_asset: "حساب سداد المنفذ ليس حساب أصول", outlet_inactive: "المنفذ معطّل" };
+function PostTestRun({ orgId }: { orgId: string }) {
+  const qc = useQueryClient(); const key = [...SF_KEY, "post-test", orgId];
+  const q = useQuery({ queryKey: key, queryFn: async () => (await call("sf_post_test_info", { _org: orgId })) as { connections: Row[]; runs: Row[]; staged: number } });
+  const [conn, setConn] = useState(""); const [res, setRes] = useState<Row | null>(null);
+  const m = useMutation({ mutationFn: () => call("sf_post_test_run", { _connection: conn, _limit: 50 }), onSuccess: (r) => { setRes(r as Row); void qc.invalidateQueries({ queryKey: key }); }, onError: (e) => toast.error(arabicError(e)) });
+  const d = q.data; const c = conn || String(d?.connections[0]?.["id"] ?? "");
+  if (!d?.connections.length) return null;
+  const items = ((res?.["items"] as Row[] | undefined) ?? []);
+  return <section aria-labelledby="ch-pt-run" className="space-y-3 rounded-2xl border bg-card p-4">
+    <h3 id="ch-pt-run" className="font-bold">الترحيل التجريبي المعزول</h3>
+    <p className="text-xs text-muted-foreground">يفحص التحصيلات غير المرحّلة ويجهّز الصالح منها كمعاينة محجوبة. لا يُرسل أي شيء إلى وافق، والترحيل العام معطّل.</p>
+    <div className="flex flex-wrap items-end gap-2"><div className="space-y-1"><Label htmlFor="pt-conn">الاتصال</Label><select id="pt-conn" className={selectCls("w-56")} value={c} onChange={(e) => setConn(e.target.value)}>{d.connections.map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}</option>)}</select></div>
+      <Button disabled={m.isPending} onClick={() => { setConn(c); m.mutate(); }}>تشغيل الفحص التجريبي</Button><span className="text-xs text-muted-foreground">المعاينات المجهزة حتى الآن: {d.staged}</span></div>
+    {res && <div className="space-y-2 text-sm"><p>جُهّز: <b>{String(res["staged"])}</b> — محجوب: <b>{String(res["blocked"])}</b> — إرسال خارجي: <b>لا</b></p>
+      <ul className="max-h-48 overflow-auto text-xs">{items.filter((i) => i["issues"]).map((i) => <li key={String(i["collection"])} className="border-t py-1">{String(i["collection"]).slice(0, 8)} — {((i["issues"] as string[]) ?? []).map((x) => ISSUE[x] ?? x).join("، ")}</li>)}</ul></div>}
+    {d.runs.length ? <div className="text-xs"><p className="font-bold">آخر التشغيلات</p>{d.runs.map((r, i) => { const x = r["data"] as Row; return <p key={i}>{String(r["at"]).slice(0, 16).replace("T", " ")} — جُهّز {String(x["staged"])}، محجوب {String(x["blocked"])}</p>; })}</div> : null}
   </section>;
 }

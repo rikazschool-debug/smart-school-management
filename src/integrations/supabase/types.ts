@@ -38900,6 +38900,10 @@ export type Database = {
         Returns: number
       }
       _sf_ok: { Args: { _action: string; _school: string }; Returns: boolean }
+      _sf_outlet_account_class: {
+        Args: { _acc: string; _org: string }
+        Returns: string
+      }
       _sf_outlet_readiness_core: { Args: { _org: string }; Returns: Json }
       _sf_owners_notify: {
         Args: {
@@ -45821,6 +45825,7 @@ export type Database = {
       sf_pos_tariff_list: { Args: { _org: string }; Returns: Json }
       sf_pos_tariff_save: { Args: { _org: string; _p: Json }; Returns: string }
       sf_post_gate: { Args: { _collection: string }; Returns: Json }
+      sf_post_test_info: { Args: { _org: string }; Returns: Json }
       sf_post_test_run: {
         Args: { _connection: string; _limit?: number }
         Returns: Json
