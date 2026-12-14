@@ -1,0 +1,89 @@
+{
+  "connection": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+  "trigger": "manual_read_only_acceptance",
+  "ok": true,
+  "stats": {
+    "organizations": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 1,
+      "removed": 0,
+      "failed": 0
+    },
+    "branches": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 4,
+      "removed": 0,
+      "failed": 0
+    },
+    "accounts": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 78,
+      "removed": 0,
+      "failed": 0
+    },
+    "bank_accounts": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 2,
+      "removed": 0,
+      "failed": 0
+    },
+    "payment_accounts": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 13,
+      "removed": 0,
+      "failed": 0
+    },
+    "cost_centers": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "failed": 0
+    },
+    "tax_rates": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "removed": 0,
+      "failed": 0
+    },
+    "customers": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "failed": 0
+    },
+    "suppliers": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "failed": 0
+    },
+    "items": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 2,
+      "removed": 0,
+      "failed": 0
+    },
+    "financial_settings": {
+      "new": 0,
+      "updated": 0,
+      "unchanged": 1,
+      "removed": 0,
+      "failed": 0
+    }
+  },
+  "error": null,
+  "retryAfterSeconds": null,
+  "financialPostingEnabled": false,
+  "providerWrites": 0,
+  "at": "2026-12-14T12:20:29.330Z"
+}

@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "unauthenticated accounting access requires sign-in at 1280px",
+    "unauthenticated accounting access requires sign-in at 390px"
+  ],
+  "errors": [],
+  "signedInAcceptance": "blocked: user-managed backend cannot mint agent session"
+}

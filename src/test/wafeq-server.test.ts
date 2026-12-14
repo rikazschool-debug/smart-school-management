@@ -45,6 +45,13 @@ describe("organization verification", () => {
   });
 });
 describe("read-only synchronization", () => {
+  it("counts incremental document references without marking absent history removed", async () => {
+    rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === '_wf_secret' ? { ...secret, status: 'connected', wafeq_organization_id: 'w1' } : fn === '_wf_reference_snapshot' ? { existing: { m: null, r: false, p: { id: 'existing', name: 'Before' } } } : fn === '_wf_reference_page' ? 2 : null)));
+    const fetchMock = vi.fn().mockResolvedValue(json({ results: [{ id: 'new', name: 'New' }, { id: 'existing', name: 'After' }], next: null }));
+    const result = await syncReferences(actor, connection, ['invoices'], fetchMock);
+    expect(result).toMatchObject({ ok: true, stats: { invoices: { new: 1, updated: 1, unchanged: 0, removed: 0, failed: 0 } } });
+    expect(rpc.mock.calls.some(([fn]) => fn === '_wf_reference_mark_removed')).toBe(false);
+  });
   it("refuses sync before a verified connection", async () => { await expect(syncReferences(actor, connection, ["accounts"])).rejects.toThrow("اختبار الاتصال"); });
   it("persists official localized labels while retaining the provider payload and ID", async () => {
     rpc.mockImplementation((fn) => Promise.resolve(okRpc(fn === "_wf_secret" ? { ...secret, status: "connected", wafeq_organization_id: "w1" } : fn === "_wf_reference_page" ? 1 : null)));

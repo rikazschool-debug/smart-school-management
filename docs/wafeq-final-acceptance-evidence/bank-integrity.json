@@ -1,0 +1,323 @@
+{
+  "tables": 45,
+  "same": true,
+  "differences": [],
+  "results": [
+    {
+      "table": "bank_collection_links",
+      "beforeRows": 10,
+      "afterRows": 10,
+      "same": true,
+      "sha256": "18dae86bbc0ceacbff4599a5db41a1e4939470a5f13f7447908afa2da979f355"
+    },
+    {
+      "table": "bank_transfer_claim_allocations",
+      "beforeRows": 338,
+      "afterRows": 338,
+      "same": true,
+      "sha256": "9e8dda17084786d6cb80cbb86edc3f581646b55b130d2de60fa50fd8ca7f21b5"
+    },
+    {
+      "table": "bank_transfer_claim_students",
+      "beforeRows": 338,
+      "afterRows": 338,
+      "same": true,
+      "sha256": "a7349064a37e8201f26ee91c89d73efbaad3e90119172a1543428c4ab5f1ac3e"
+    },
+    {
+      "table": "bank_return_evidence",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_reconciliations",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "same": true,
+      "sha256": "7e2c0a18db8c7b4f52776c036a54d87a913c384c97187c31b5e7b31c7be189c9"
+    },
+    {
+      "table": "bank_sync_schedules",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_secret_tickets",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_transfer_claims",
+      "beforeRows": 6411,
+      "afterRows": 6411,
+      "same": true,
+      "sha256": "474c4f53414a0bb53f78cc1de941d0e314b3c0b6664573222aae4cb44afe1d64"
+    },
+    {
+      "table": "bank_connections",
+      "beforeRows": 32,
+      "afterRows": 32,
+      "same": true,
+      "sha256": "3bf4f1a09067aa4cee418ea967b6e22ba3285c45bf1582f86781500d38208ba8"
+    },
+    {
+      "table": "bank_match_settings",
+      "beforeRows": 18,
+      "afterRows": 18,
+      "same": true,
+      "sha256": "37fbaacac8897a015cebdb3b84c0b5975cce01758a8ebbcb9ba7f532da6be102"
+    },
+    {
+      "table": "bank_import_batches",
+      "beforeRows": 79,
+      "afterRows": 79,
+      "same": true,
+      "sha256": "ddd780d392b078e2687a3fac17dd84b4e966b67eedcfcced0cb0faa4f6fe7754"
+    },
+    {
+      "table": "bank_transfer_claim_attachments",
+      "beforeRows": 243,
+      "afterRows": 243,
+      "same": true,
+      "sha256": "a2858619248b8b570f889e0e9bb6f96656b0f25e0d6b0772bc6270d308a56c59"
+    },
+    {
+      "table": "bank_runtime",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_sync_mock_fixtures",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_sync_alerts",
+      "beforeRows": 28,
+      "afterRows": 28,
+      "same": true,
+      "sha256": "6902bf884c2dc91a538de3f3bb723c1da790be7f54167eab7748af8370879bb2"
+    },
+    {
+      "table": "bank_receipt_groups",
+      "beforeRows": 5,
+      "afterRows": 5,
+      "same": true,
+      "sha256": "2e93d3166458051a9cb7e8f480e16e782b418de72c6a9bc67b9f6c6dc2c87e35"
+    },
+    {
+      "table": "bank_receipt_allocations",
+      "beforeRows": 10,
+      "afterRows": 10,
+      "same": true,
+      "sha256": "bd1a47879389525ce4d525d52d5849d72e34973845221f757e0380e60d4624f8"
+    },
+    {
+      "table": "bank_match_runs",
+      "beforeRows": 17609,
+      "afterRows": 17609,
+      "same": true,
+      "sha256": "d9946406cec386dad1e677a81e41c898b14a50b90a0281c4685b8f55c57fa103"
+    },
+    {
+      "table": "bank_sync_events",
+      "beforeRows": 395,
+      "afterRows": 395,
+      "same": true,
+      "sha256": "63af72cf5224b77c4edd4028c538202d78bdd6507fa00e8b3d06535caaec138f"
+    },
+    {
+      "table": "bank_connection_accounts",
+      "beforeRows": 10,
+      "afterRows": 10,
+      "same": true,
+      "sha256": "6d9f2034c689c1d9ad630d649f33661dcfbaf08121982b0e2ebfe16eec50bf47"
+    },
+    {
+      "table": "bank_transfer_claim_events",
+      "beforeRows": 826,
+      "afterRows": 826,
+      "same": true,
+      "sha256": "4d458159dfefbe2d45692cd0be1c14e04c9d2de089680ad95e45468e839fac13"
+    },
+    {
+      "table": "bank_claim_rate",
+      "beforeRows": 83,
+      "afterRows": 83,
+      "same": true,
+      "sha256": "4b7fa1f1e0b0e26124d1c8f9d155e829fe8dbebe3a91d621c40b63b7f18df753"
+    },
+    {
+      "table": "bank_payer_accounts",
+      "beforeRows": 12,
+      "afterRows": 12,
+      "same": true,
+      "sha256": "47c2ebdf91715b2004e7f35041328f5535e765812d86174b5e96a754dee32407"
+    },
+    {
+      "table": "bank_connection_secrets",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_notification_rejections",
+      "beforeRows": 111,
+      "afterRows": 111,
+      "same": true,
+      "sha256": "004cf8d4ca2528a5aea09cd663ad9689f7a13efaf59c575e8f0e678b2a39858e"
+    },
+    {
+      "table": "bank_connection_ips",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_notification_deliveries",
+      "beforeRows": 129,
+      "afterRows": 129,
+      "same": true,
+      "sha256": "a36cc0611b87aa5ed32f84d0177f1fcffda242eebb846f46e71067b020e5fe8d"
+    },
+    {
+      "table": "bank_transfer_claim_versions",
+      "beforeRows": 243,
+      "afterRows": 243,
+      "same": true,
+      "sha256": "dbe99004a028d7109cade64925d4ab1555fbf70506273048d5da902425652df5"
+    },
+    {
+      "table": "bank_claim_collection_evidence",
+      "beforeRows": 4,
+      "afterRows": 4,
+      "same": true,
+      "sha256": "837c437b86b3c6be3d8cfd495a2d29d7a9adbe0c9189dcd359f1b4dcbedf214d"
+    },
+    {
+      "table": "bank_claim_drafts",
+      "beforeRows": 283,
+      "afterRows": 283,
+      "same": true,
+      "sha256": "215389ec505e5de1adb35782c49fe43a30e867c92e08095fe78e54c55fae2344"
+    },
+    {
+      "table": "bank_import_templates",
+      "beforeRows": 23,
+      "afterRows": 23,
+      "same": true,
+      "sha256": "4bac9e8200a4b66720d0eb2ac3c3a791a138fd8ae243271969d5a40f16cb993c"
+    },
+    {
+      "table": "bank_transaction_matches",
+      "beforeRows": 6207,
+      "afterRows": 6207,
+      "same": true,
+      "sha256": "207169ca263a5dbb92099b1ebc97bee3af87eee38be04fff610657633ba3440c"
+    },
+    {
+      "table": "bank_reconciliation_versions",
+      "beforeRows": 3,
+      "afterRows": 3,
+      "same": true,
+      "sha256": "e36497fd0bea1e241abd1d86b2a1ecc7e852f1294069267a75379a832dcb6709"
+    },
+    {
+      "table": "bank_events",
+      "beforeRows": 53498,
+      "afterRows": 53498,
+      "same": true,
+      "sha256": "63983c2bad52e3d0300a0642c966dce9bfc78edc19278ddf5a5363a8546770aa"
+    },
+    {
+      "table": "bank_certificate_requests",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_iban_conflicts",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "same": true,
+      "sha256": "02f5b6561d70d76a01f90f15374d6f4a87aaff3cdd529a6c915d20b46dbbb8bd"
+    },
+    {
+      "table": "bank_finance_selected_students",
+      "beforeRows": 4,
+      "afterRows": 4,
+      "same": true,
+      "sha256": "0e8754bc5682f9a2414f6d8fa94366d15358c9c28f0ae8697d07836e22be46d9"
+    },
+    {
+      "table": "bank_transactions",
+      "beforeRows": 22608,
+      "afterRows": 22608,
+      "same": true,
+      "sha256": "3b28629b1e463f915a674cee102502488a20c9dde0bfa08399b2b071caaac757"
+    },
+    {
+      "table": "bank_import_rows",
+      "beforeRows": 209,
+      "afterRows": 209,
+      "same": true,
+      "sha256": "771af689fc93f820786d84cd9abd6f6794c8098b90621f62cbc624df9731c5f3"
+    },
+    {
+      "table": "bank_simulator_runs",
+      "beforeRows": 29,
+      "afterRows": 29,
+      "same": true,
+      "sha256": "ded64691d7fdb6bed35121cbce26e5c042b340386ea5797a503a9e8b369f7f94"
+    },
+    {
+      "table": "bank_financial_operations",
+      "beforeRows": 9,
+      "afterRows": 9,
+      "same": true,
+      "sha256": "011c2ed1d1d4d61b4cf7ffb02ae063d878ffd0e68751ab444daafcde71778937"
+    },
+    {
+      "table": "bank_reconciliation_items",
+      "beforeRows": 0,
+      "afterRows": 0,
+      "same": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "table": "bank_transaction_sources",
+      "beforeRows": 32482,
+      "afterRows": 32482,
+      "same": true,
+      "sha256": "46489f2b5ad37e1258bef483f32e2d7b62af27f0c9eb0864201359a7889bb8e0"
+    },
+    {
+      "table": "bank_sync_jobs",
+      "beforeRows": 68,
+      "afterRows": 68,
+      "same": true,
+      "sha256": "d6daca462fe0edf7a8fedf952694ceb9d80549c794f76491bc1fd73357427318"
+    },
+    {
+      "table": "bank_accounts",
+      "beforeRows": 310,
+      "afterRows": 310,
+      "same": true,
+      "sha256": "6c8d14fd7197006f469e8d6c58ee001c4ea1c53a7e9e5679ca7163e822ad9c21"
+    }
+  ],
+  "at": "2026-12-14T12:20:47.972Z"
+}

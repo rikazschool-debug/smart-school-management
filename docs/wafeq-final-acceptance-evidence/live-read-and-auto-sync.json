@@ -1,0 +1,779 @@
+{
+  "connection": {
+    "id": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+    "name": "اختبار",
+    "status": "connected",
+    "environment": "demo",
+    "revision": 1,
+    "financialPostingEnabled": false,
+    "syncEnabled": true,
+    "approvalExpiresAt": "2027-01-13T10:39:47.679+00:00"
+  },
+  "runs": [
+    {
+      "trigger": "manual",
+      "started_at": "2026-12-14T12:20:19.864331+00:00",
+      "finished_at": "2026-12-14T12:20:29.525636+00:00",
+      "ok": true,
+      "stats": {
+        "items": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 78
+        },
+        "branches": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 4
+        },
+        "customers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "suppliers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "tax_rates": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 10
+        },
+        "cost_centers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "bank_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "organizations": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 1
+        },
+        "payment_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 13
+        },
+        "financial_settings": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "trigger": "auto",
+      "started_at": "2026-12-14T12:20:02.695826+00:00",
+      "finished_at": "2026-12-14T12:20:12.673928+00:00",
+      "ok": true,
+      "stats": {
+        "bills": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "items": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 78
+        },
+        "branches": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 4
+        },
+        "expenses": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "invoices": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payments": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "customers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "suppliers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "tax_rates": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 10
+        },
+        "debit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "cost_centers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "credit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "bank_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "organizations": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "manual_journals": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "purchase_orders": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payment_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 13
+        },
+        "financial_settings": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "trigger": "manual",
+      "started_at": "2026-12-14T12:13:50.64601+00:00",
+      "finished_at": "2026-12-14T12:13:58.255853+00:00",
+      "ok": true,
+      "stats": {
+        "items": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 78
+        },
+        "branches": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 4
+        },
+        "customers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "suppliers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "tax_rates": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 10
+        },
+        "cost_centers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "bank_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "organizations": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payment_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 13
+        },
+        "financial_settings": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "trigger": "auto",
+      "started_at": "2026-12-14T12:09:02.165024+00:00",
+      "finished_at": "2026-12-14T12:09:11.761905+00:00",
+      "ok": true,
+      "stats": {
+        "bills": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "items": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 78
+        },
+        "branches": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 4
+        },
+        "expenses": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "invoices": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payments": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "customers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "suppliers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "tax_rates": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 10
+        },
+        "debit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "cost_centers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "credit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "bank_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "organizations": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "manual_journals": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "purchase_orders": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payment_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 13
+        },
+        "financial_settings": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "trigger": "auto",
+      "started_at": "2026-12-14T11:58:01.879082+00:00",
+      "finished_at": "2026-12-14T11:58:11.029859+00:00",
+      "ok": true,
+      "stats": {
+        "bills": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "items": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 78
+        },
+        "branches": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 4
+        },
+        "expenses": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "invoices": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payments": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "customers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "suppliers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "tax_rates": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 10
+        },
+        "debit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "cost_centers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "credit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "bank_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "organizations": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "manual_journals": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "purchase_orders": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payment_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 13
+        },
+        "financial_settings": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "trigger": "auto",
+      "started_at": "2026-12-14T11:47:02.33225+00:00",
+      "finished_at": "2026-12-14T11:47:12.464469+00:00",
+      "ok": true,
+      "stats": {
+        "bills": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "items": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 78
+        },
+        "branches": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 4
+        },
+        "expenses": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "invoices": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payments": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "customers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "suppliers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "tax_rates": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 10
+        },
+        "debit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "cost_centers": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "credit_notes": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "bank_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 2
+        },
+        "organizations": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "manual_journals": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "purchase_orders": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        },
+        "payment_accounts": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 13
+        },
+        "financial_settings": {
+          "new": 0,
+          "failed": 0,
+          "removed": 0,
+          "updated": 0,
+          "unchanged": 0
+        }
+      },
+      "error": null
+    }
+  ],
+  "officialAccounts": [
+    {
+      "code": "418",
+      "nameArabic": "إيرادات النقل المدرسي",
+      "nameEnglish": "[New account]",
+      "classification": "REVENUE",
+      "isPosting": true
+    },
+    {
+      "code": "417",
+      "nameArabic": "إيرادات الرسوم الدراسية",
+      "nameEnglish": "[New account]",
+      "classification": "REVENUE",
+      "isPosting": true
+    }
+  ],
+  "officialServices": [
+    {
+      "name": "النقل المدرسي"
+    },
+    {
+      "name": "الرسوم الدراسية"
+    }
+  ],
+  "providerWrites": 0
+}

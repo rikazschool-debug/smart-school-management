@@ -170,13 +170,14 @@ export async function syncReferences(actor: string, connection: string, resource
       const client = createReferenceClient({ fetch: guardedFetch, auth: authFor(secret, access), organization: String(secret['wafeq_organization_id']) });
       const since = windows?.[key] ?? null;
       const full = FULL_READ_REFERENCES.has(key);
-      const before = full ? await rpc<Record<string, SnapshotRow>>('_wf_reference_snapshot', { _connection: connection, _resource: key }) ?? {} : {};
+      const before = await rpc<Record<string, SnapshotRow>>('_wf_reference_snapshot', { _connection: connection, _resource: key }) ?? {};
       const seen: string[] = [];
       let count = 0;
       await client.sync(resource as Reference, 100, full ? undefined : { since, until }, async page => {
         const orgId = String(secret["wafeq_organization_id"]);
         const normalized = (page as Row[]).map(row => normalizeWafeqReference({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
-        if (full) { classifyReferenceRows(normalized as Row[], before, stat); for (const r of normalized as Row[]) seen.push(String(r['id'])); }
+        classifyReferenceRows(normalized as Row[], before, stat);
+        if (full) { for (const r of normalized as Row[]) seen.push(String(r['id'])); }
         await recheckRead(actor, connection, secret, resource, 'sync');
         const approval = approvedRead(secret, connection, resource);
         count += await rpc<number>('_wf_reference_page', {_actor:actor,_connection:connection,_revision:secret['revision'],_organization:orgId,_approval_id:approval.id,_approval_resource:resource,_resource:key,_rows:normalized,_checkpoint:since});

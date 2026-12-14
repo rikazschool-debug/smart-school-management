@@ -1,0 +1,29 @@
+{
+  "schools": [
+    {
+      "name": "مدارس أجيال المعالى الاهلية",
+      "linkApproved": false,
+      "tuitionPrices": 0,
+      "transportPrices": 0
+    },
+    {
+      "name": "مدارس الضاحية الأهلية للبنات",
+      "linkApproved": true,
+      "tuitionPrices": 9,
+      "transportPrices": 3
+    },
+    {
+      "name": "مدارس الضاحية الأهلية للبنين",
+      "linkApproved": true,
+      "tuitionPrices": 0,
+      "transportPrices": 0
+    },
+    {
+      "name": "مدارس قناديل الشرق الاهلية",
+      "linkApproved": false,
+      "tuitionPrices": 0,
+      "transportPrices": 0
+    }
+  ],
+  "source": "read-only query on the named connection; no configuration writes"
+}

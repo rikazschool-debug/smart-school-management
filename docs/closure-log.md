@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-14 — Wafeq final isolated acceptance assessment (NOT FINALLY ACCEPTED)
+- Verified public restore 567/357743/1044; applied saved SQL only to disposable PostgreSQL after the Wafeq migration chain. New approval/tax/reference checks 55/55; actual current reference reads 111 with no failures; automatic server runs observed at roughly eleven-minute intervals.
+- Fixed sync statistics for non-full resources without historical removal; hardened isolated approval null fencing and tax-verification writes. Final regression once 1910 passed/8 skipped (Wafeq 468 in 27 files), build OK; original finance five and banking 45 SHA-256 sets identical.
+- Current connection/approval/school links untouched; no remote schema migration, provider write, financial/tax activation or publishing. Signed-in browser acceptance blocked by user-managed Auth; visitor guard 2/2 is not section acceptance. Three schools lack fee sources and two school links are unapproved. Full post-change financial/load/recovery acceptance not claimed.
+- Final factual report: docs/RIKAZ-WAFEQ-FINAL-TECHNICAL-ACCEPTANCE.md; evidence: docs/wafeq-final-acceptance-evidence/.
+
 ## 2026-12-14 — Wafeq mapping and school-link setup (test only)
 - Replaced raw Rikaz source entry with searchable actual fee/transport/discount/expense/payment/customer/obligation catalogs filtered by school and year. Added bilingual searchable Wafeq references, account/tax compatibility, Arabic tax names with original names/rates, read-only refresh and empty-resource guidance without long IDs.
 - Added mapping and school-link tables, edit/explicit approval/disable/re-enable/cancel actions, duplicate and incompatibility refusals, immutable historical snapshots and owner-only audited server paths. Setup percentage lists actual missing elements and never activates financial posting.

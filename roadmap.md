@@ -1,13 +1,13 @@
-## Dec 14 — Wafeq final technical acceptance (test only)
-- [ ] Complete and document the resumed isolated public-data restore; no new backup or production resource.
-- [ ] Apply the saved tax/sync migration only after verified restoration, then run its real server and accounting-cycle checks.
-- [ ] Add owner-only read-approval durations 1/7/30/90/180/365 days and until-revoked, preserve existing grants, and test 7-day/24-hour/expiry alerts plus revocation/revision/resource fencing.
-- [ ] Verify the named existing connection, actual reference/sync state and server-driven automatic synchronization without opening Rikaz.
-- [ ] Close synchronization lifecycle, retry/rate-limit, monitoring and reference-isolation gaps with read-only provider evidence.
-- [ ] Review official ZATCA education VAT rules and implement isolated, unapproved per-student/per-service tax decisions with historical snapshots and fail-closed validation.
-- [ ] Prepare unapproved tuition/transport mappings for the four schools and exercise the complete synthetic accounting cycle, security, concurrency, performance and recovery.
-- [ ] Run desktop/mobile browser acceptance for all Wafeq sections and roles; issue the final report and independent evidence without implementing the future collection-channels section.
-- [ ] Confirm original financial/banking fingerprints, clean only registered synthetic fixtures, update closure/permission docs and commit; no Wafeq writes, real posting, publication or production changes.
+## Dec 14 — Wafeq final technical acceptance (isolated; NOT FINALLY ACCEPTED)
+- [x] Verified resumed public-data restore: 567 tables, 357743 rows, 1044 public FKs; excluded Auth/Storage/Vault/application logic explicitly.
+- [x] Applied both saved tax/sync and read-approval SQL files on disposable PostgreSQL after the repository Wafeq chain; 55/55 acceptance checks using actual imported account/tax references.
+- [x] Covered owner-only durations, explicit indefinite approvals, expiry/revision/resource fencing, deduplicated alerts, Retry-After, lease refusal and ten-minute success scheduling.
+- [x] Read the named current connection and 111 actual references; auto-sync evidence confirms server runs (observed about 11-minute intervals). Fixed counters for all resources without marking window-absent history removed.
+- [x] Final regression once: 1910 passed/8 external skips, Wafeq 468/27 files; build OK. Original finance 5 and banking 45 fingerprints unchanged.
+- [x] Issued final factual assessment and independent evidence; preserved connection/approval/links, no remote schema changes/provider writes/posting/publication or collection-channels development.
+- [ ] Full signed-in nine-section desktop/mobile and role/export/print acceptance: blocked by user-managed Auth session minting refusal; public-browser guard only 2/2.
+- [ ] Four-school actual unapproved mappings: three schools lack approved fee sources, two links await manager approval; no invented source or implicit approval.
+- [ ] Full accounting-scenario/load/recovery acceptance after new tax SQL and later deployment/external tax acceptance: not demonstrated; prior evidence is not a new pass. Financial policy approval and authorized acceptance environment remain required.
 
 ## Dec 14 — Wafeq mapping and school-link setup (test only)
 - [x] Replace raw Rikaz source IDs with server-authorized searchable catalogs for actual fees, transport, discounts, expenses, payment methods and customers, with school/year filtering.
