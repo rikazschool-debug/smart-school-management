@@ -1,5 +1,8 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-15 — Wafeq school policy safeguards
+- The policy form only offers linked schools and accepts explicit validity dates. A school financial period requires both dates before approval. Item-specific pricing applies only to the selected item and its school; draft-only issuance produces a DRAFT preview.
+
 ## 2026-12-14 — Wafeq phase 2 mapping and POS VAT closure (test only)
 - Reused the existing owner-only mapping editor for general extra fees (415 fallback), opening receivables (112, server-enforced ACCOUNTS_RECEIVABLE asset) and POS commission purchase tax through expense.pos_commission. Corrected the engine's per-type extra-fee key to the already-approved dot notation.
 - Collection previews claim no input VAT without settlement evidence. The daily-settlement payload books fee+VAT to expense when unsupported; with an approved difference, recoverable flag, document reference and matching 15% purchase-tax mapping it produces a balanced journal debiting VAT account 218 by the actual input VAT. No external tax-return acceptance is claimed.

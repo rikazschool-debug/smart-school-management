@@ -1,12 +1,12 @@
 /** Typed policy fields do not set defaults or approve management decisions. */
 import type {PolicyCode} from './wafeq-model';
-export interface PolicyField{key:string;label:string;choices?:readonly string[];boolean?:boolean;account?:boolean}
+export interface PolicyField{key:string;label:string;choices?:readonly string[];boolean?:boolean;account?:boolean;item?:boolean}
 export const POLICY_FIELDS:Record<PolicyCode,readonly PolicyField[]>={
  D01:[{key:'organization_model',label:'نموذج المنشآت',choices:['single','multiple']}],
  D02:[{key:'customer_type',label:'العميل المحاسبي',choices:['student','guardian','sponsor']}],
  D03:[{key:'invoice_type',label:'نوع الفاتورة',choices:['standard','simplified']},{key:'payment_method',label:'طريقة سداد الفاتورة المبسطة',choices:['cash','mada','credit_card','electronic','bank']}],
  D04:[{key:'currency',label:'رمز العملة المعتمد (ثلاثة أحرف)'},{key:'intercompany_approved',label:'اعتماد خرائط تسوية بين منشآت متعددة',boolean:true}],
- D05:[{key:'tax_amount_type',label:'علاقة المبلغ بالضريبة',choices:['TAX_INCLUSIVE','TAX_EXCLUSIVE']}],
+ D05:[{key:'item_id',label:'الصنف الذي يسري عليه احتساب الضريبة (اتركه فقط لسياسة المدرسة العامة)',item:true},{key:'tax_amount_type',label:'علاقة المبلغ بالضريبة',choices:['TAX_INCLUSIVE','TAX_EXCLUSIVE']}],
  D06:[{key:'fee_period',label:'فترة الفوترة',choices:['annual','term']},{key:'issue_mode',label:'حالة الإصدار المعتمدة',choices:['draft_only','review_before_issue']}],
  D07:[{key:'zero_invoice',label:'السماح بمستند صفر أو إعفاء',boolean:true}],
  D08:[{key:'discount_mode',label:'مصدر الخصومات',choices:['approved_rikaz_source']}],
