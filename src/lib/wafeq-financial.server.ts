@@ -206,3 +206,30 @@ export async function runExternalWafeqWorker(actor: string, org: string) {
  }
  return { enabled: true as const, processed, deferred, reason: 'authorized_worker' };
 }
+
+/** One owner-approved test operation. General posting remains false and no queue is drained. */
+export async function runApprovedWafeqTestOperation(actor: string, org: string, connection: string, id: string) {
+ if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ if (await rpc('_wf_test_operation_allowed', { _actor: actor, _org: org, _connection: connection, _id: id }) !== true) throw new Error('scoped_test_operation_required');
+ const stored = await supabaseAdmin.from('wf_operations').select('id,state,wafeq_id').eq('id', id).eq('connection_id', connection).single();
+ if (stored.error) throw new Error('test_operation_unavailable');
+ if (stored.data.state === 'succeeded' && stored.data.wafeq_id) return { operationId: id, outcome: 'succeeded' as const, documentId: stored.data.wafeq_id, replay: true, externalSend: false, generalPostingEnabled: false };
+ if (!['blocked', 'pending', 'failed', 'unknown'].includes(stored.data.state)) throw new Error('operation_not_claimable');
+ const secret = await wafeqSecret(connection);
+ if (stored.data.state === 'blocked') await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection, _id: id });
+ const recovering = stored.data.state === 'unknown';
+ const claim = await rpc(recovering ? '_wf_fin_recovery_claim' : '_wf_fin_claim', { _actor: actor, _org: org, _connection: connection, _id: id });
+ const authorize = async () => {
+  const allowed = await rpc('_wf_test_operation_allowed', { _actor: actor, _org: org, _connection: connection, _id: id });
+  const current = await supabaseAdmin.from('wf_connections').select('revision,status,environment,financial_posting_enabled,wafeq_organization_id').eq('id', connection).eq('org_id', org).single();
+  return allowed === true && !current.error && current.data.status === 'connected' && current.data.environment === 'demo' && !current.data.financial_posting_enabled && current.data.revision === claim.revision && current.data.wafeq_organization_id === claim.organization;
+ };
+ const provider = createWafeqHttpProvider(secret['auth_method'] === 'oauth' ? { kind: 'bearer', value: String(secret['access_token'] ?? '') } : { kind: 'apiKey', value: String(secret['api_key'] ?? '') }, authorize);
+ const raw = claim.request as JsonRow;
+ const kind = String(raw['_document_kind'] ?? String(claim.operation).split('.')[0]) as DocumentKind;
+ if (!(kind in FINANCIAL_CONTRACTS)) throw new Error('worker_contract_unavailable');
+ const request: DispatchRequest = { kind, method: String(claim.operation).endsWith('.update') ? 'PATCH' : 'POST', payload: Object.fromEntries(Object.entries(raw).filter(([key]) => !key.startsWith('_'))), idempotencyKey: String(claim.idempotency_key), organization: String(claim.organization), ...(raw['_original_document_id'] ? { documentId: String(raw['_original_document_id']) } : {}) };
+ const outcome = recovering ? await recoverFinancial(provider, request) : await dispatchFinancial(provider, request, [], Number(claim.attempts));
+ await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection, _id: id, _revision: claim.revision, _fence: claim.fence, _outcome: outcome.outcome, _document: outcome.result['documentId'] ?? null, _retry_seconds: outcome.retrySeconds });
+ return { operationId: id, outcome: outcome.outcome, documentId: typeof outcome.result['documentId'] === 'string' ? outcome.result['documentId'] : null, replay: false, externalSend: outcome.result['noExternalRequest'] !== true, generalPostingEnabled: false };
+}

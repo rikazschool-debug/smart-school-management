@@ -40132,6 +40132,10 @@ export type Database = {
         Args: { _actor: string; _connection: string; _org: string }
         Returns: Json
       }
+      _wf_test_operation_allowed: {
+        Args: { _actor: string; _connection: string; _id: string; _org: string }
+        Returns: boolean
+      }
       _wf_webhook_claim: {
         Args: { _actor: string; _connection: string; _revision: number }
         Returns: string

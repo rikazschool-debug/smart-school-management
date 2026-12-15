@@ -16,6 +16,11 @@ export const simulateWafeqOperation=createServerFn({method:'POST'}).middleware([
  const {simulateFinancialOperation}=await import('./wafeq-financial.server');
  return simulateFinancialOperation(context.userId,data.orgId,data.connectionId,data.operationId);
 });
+export const executeApprovedWafeqTestOperation=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope.extend({operationId:z.string().uuid()})).handler(async({data,context})=>{
+ if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('التنفيذ الاختباري غير متاح خارج قاعدة الاختبار');
+ const {runApprovedWafeqTestOperation}=await import('./wafeq-financial.server');
+ return runApprovedWafeqTestOperation(context.userId,data.orgId,data.connectionId,data.operationId);
+});
 export const prepareWafeqOutboxOperations=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope).handler(async({data,context})=>{
  if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('test_backend_required');
  const {prepareWafeqOutbox}=await import('./wafeq-financial.server');
