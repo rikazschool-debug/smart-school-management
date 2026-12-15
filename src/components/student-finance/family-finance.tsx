@@ -13,6 +13,7 @@ import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
 import { PayNow } from "./pay-now";
 import { GatewayDetails } from "./gateway-details";
+import { WafeqStudentInvoices } from "./wafeq-invoices";
 import { FamilyBanking } from "@/components/banking/family-banking";
 
 type Prev = { carry_id: string; direction: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
@@ -139,6 +140,7 @@ function ChildTable({ f }: { f: Fin }) { const tx = useT();
   const tot = (key: keyof Obligation["balance"]) => (t: number) => { const xs = os.filter((o) => o.term === t); return xs.length ? sumOf(xs, key) : null; };
   const credit = sumOf(os, "credit");
   return <div className="space-y-2 border-t p-3">
+    <WafeqStudentInvoices key={String(f.student["id"])} studentId={String(f.student["id"])} obligations={[]} />
     <PayNow key={String(f.student["id"])} studentId={String(f.student["id"])} obligations={os} />
     <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
     <p className="text-xs text-muted-foreground">{tx("sf.071")}: {tr ? tx("sf.t08", { p0: TRANSPORT_LABEL[String(tr["transport_type"])] ?? "—" }) : tx("sf.068")} · {tx("sf.519")}: {os.length ? [1, 2].map((t) => `${TERM_LABEL(t)}: ${paymentState(cell("tuition", t))}`).join(" · ") : tx("sf.065")}</p>

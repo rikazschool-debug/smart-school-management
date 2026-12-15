@@ -55,7 +55,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
       <div className="flex flex-wrap items-center gap-2">
         <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={year ?? ""} onChange={(e) => setYear(e.target.value)}>{f.years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}<option value="">{tx("sf.631")}</option></select>
         <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
-        <WafeqStudentInvoices studentId={studentId} obligations={f.obligations} />
+        <WafeqStudentInvoices key={studentId} studentId={studentId} obligations={f.obligations} />
         <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{tx("sf.632")}</span>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

@@ -1,0 +1,28 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+const mocks=vi.hoisted(()=>({rpc:vi.fn(),fetch:vi.fn(),from:vi.fn()}));
+vi.mock('@/integrations/supabase/client.server',()=>({supabaseAdmin:{rpc:mocks.rpc,from:mocks.from}}));
+import {phase2Download,phase2Documents} from '@/lib/wafeq-phase2.server';
+const secret={org_id:'org',environment:'demo',status:'connected',revision:1,wafeq_organization_id:'provider',auth_method:'api_key',api_key:'synthetic',read_approval:{id:'approval',connection:'connection',revision:1,organization:'provider',resources:['invoices','creditNotes'],duration:'until_revoked',expiresAt:null,origin:'https://rikaz.test'}};
+const document={id:'issued',contact:'contact',branch:'branch',status:'SENT'};
+let currentDoc:Record<string,unknown>,family:boolean;
+beforeEach(()=>{
+ vi.stubEnv('SUPABASE_URL','https://czoaudsfbinpkwqsmhrd.supabase.co');vi.stubGlobal('fetch',mocks.fetch);mocks.rpc.mockReset();mocks.from.mockReset();mocks.fetch.mockReset();currentDoc={...document};family=true;
+ mocks.rpc.mockImplementation(async(name)=>({data:name==='_wf_secret'?secret:name==='_wf_p2_authorize'?{school_id:'school',family}:null,error:null}));
+ mocks.from.mockImplementation(table=>{const result={data:table==='wf_customer_links'?{wafeq_contact_id:'contact',verified_at:'verified',wafeq_organization_id:'provider'}:[{branch_id:'branch'}],error:null};const q={select:()=>q,eq:()=>q,is:()=>q,single:async()=>result,then:(resolve:(x:unknown)=>unknown)=>Promise.resolve(result).then(resolve)};return q;});
+ mocks.fetch.mockImplementation(async(url:string)=>String(url).includes('/download/')?new Response('%PDF-1.4\nsynthetic-only\n%%EOF',{headers:{'content-type':'application/pdf'}}):new Response(JSON.stringify({count:String(url).includes('/invoices/')?1:0,next:null,results:String(url).includes('/invoices/')?[currentDoc]:[]})));
+});
+it('downloads only an authorized issued student document and rechecks scope after bytes arrive',async()=>{
+ const r=await phase2Download('guardian','org','connection','student','issued');expect(r.official).toBe(true);expect(Buffer.from(r.base64,'base64').subarray(0,5).toString()).toBe('%PDF-');expect(mocks.rpc.mock.calls.filter(([name])=>name==='_wf_p2_read_check').length).toBeGreaterThan(4);
+});
+it('family draft/finalized or another child never reaches the PDF endpoint',async()=>{
+ for(const changed of [{status:'DRAFT'},{status:'FINALIZED'},{contact:'sibling'},{branch:'other'}]){currentDoc={...document,...changed};mocks.fetch.mockClear();await expect(phase2Download('guardian','org','connection','student','issued')).rejects.toThrow('خارج نطاق');expect(mocks.fetch.mock.calls.some(([url])=>String(url).includes('/download/'))).toBe(false);}
+});
+it('unavailable official PDF stays an error and never creates a local replacement',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!;mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/download/')?new Response('not available',{status:404}):previous(url,init));await expect(phase2Download('guardian','org','connection','student','issued')).rejects.toThrow('لم تُنشأ نسخة بديلة');
+});
+it('document status changes during PDF download are refused before returning bytes',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!;mocks.fetch.mockImplementation(async(url:string,init:unknown)=>{if(String(url).includes('/download/'))currentDoc={...document,status:'DRAFT'};return previous(url,init);});await expect(phase2Download('guardian','org','connection','student','issued')).rejects.toThrow('تغيرت صلاحية');
+});
+it('credit read failure does not erase authorized invoices or masquerade as no credits',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!;mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/credit-notes/')?new Response('blocked',{status:403}):previous(url,init));expect(await phase2Documents('guardian','org','connection','student')).toMatchObject({invoices:[document],creditError:'تعذر قراءة الإشعارات الدائنة؛ ليست نتيجة فارغة مؤكدة'});
+});

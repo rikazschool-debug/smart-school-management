@@ -33918,6 +33918,106 @@ export type Database = {
           },
         ]
       }
+      wf_phase2_service_links: {
+        Row: {
+          approved: boolean
+          branch_code: string
+          connection_id: string
+          connection_revision: number
+          created_at: string
+          created_by: string
+          grade_id: string | null
+          id: string
+          kind: string
+          school_id: string
+          sku: string
+          source_transport_type: string
+          stage_id: string | null
+          transport_option: string
+          updated_at: string
+          wafeq_item_id: string
+          wafeq_organization_id: string
+          year_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved?: boolean
+          branch_code: string
+          connection_id: string
+          connection_revision: number
+          created_at?: string
+          created_by: string
+          grade_id?: string | null
+          id?: string
+          kind: string
+          school_id: string
+          sku: string
+          source_transport_type?: string
+          stage_id?: string | null
+          transport_option?: string
+          updated_at?: string
+          wafeq_item_id: string
+          wafeq_organization_id: string
+          year_id: string
+        }
+        Update: {
+          approved?: boolean
+          branch_code?: string
+          connection_id?: string
+          connection_revision?: number
+          created_at?: string
+          created_by?: string
+          grade_id?: string | null
+          id?: string
+          kind?: string
+          school_id?: string
+          sku?: string
+          source_transport_type?: string
+          stage_id?: string | null
+          transport_option?: string
+          updated_at?: string
+          wafeq_item_id?: string
+          wafeq_organization_id?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_phase2_service_links_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_service_links_grade_id_fkey"
+            columns: ["grade_id"]
+            isOneToOne: false
+            referencedRelation: "grades"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_service_links_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_service_links_stage_id_fkey"
+            columns: ["stage_id"]
+            isOneToOne: false
+            referencedRelation: "stages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_service_links_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_prior_reviews: {
         Row: {
           amount: number | null
@@ -39933,6 +40033,74 @@ export type Database = {
         Returns: undefined
       }
       _wf_owner: { Args: { _actor: string; _org: string }; Returns: boolean }
+      _wf_p2_authorize: {
+        Args: {
+          _action: string
+          _actor: string
+          _connection: string
+          _org: string
+          _student: string
+        }
+        Returns: Json
+      }
+      _wf_p2_link_verified: {
+        Args: {
+          _actor: string
+          _connection: string
+          _contact: string
+          _field: string
+          _number: string
+          _org: string
+          _organization: string
+          _proof: Json
+          _student: string
+        }
+        Returns: string
+      }
+      _wf_p2_read_check: {
+        Args: {
+          _action: string
+          _actor: string
+          _connection: string
+          _org: string
+          _organization: string
+          _resource: string
+          _revision: number
+          _student: string
+        }
+        Returns: Json
+      }
+      _wf_p2_ref_save: {
+        Args: {
+          _actor: string
+          _address: string
+          _connection: string
+          _number: string
+          _org: string
+          _student: string
+        }
+        Returns: undefined
+      }
+      _wf_p2_service_save: {
+        Args: {
+          _actor: string
+          _connection: string
+          _org: string
+          _p: Json
+          _proof: Json
+        }
+        Returns: string
+      }
+      _wf_p2_source: {
+        Args: {
+          _actor: string
+          _connection: string
+          _id: string
+          _org: string
+          _student: string
+        }
+        Returns: Json
+      }
       _wf_pair_approve: {
         Args: {
           _actor: string

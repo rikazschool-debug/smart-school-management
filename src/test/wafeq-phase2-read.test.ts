@@ -27,3 +27,13 @@ it('refuses production backend and changed approval before returning a page', as
   mock.rpc.mockImplementation(async fn => ({ data: fn === '_wf_owner' ? true : fn === '_wf_secret' ? { ...secret, read_approval: { ...secret.read_approval, id: changed ? 'changed' : 'approval' } } : null, error: null }));
   mock.fetch.mockImplementation(async () => { changed = true; return response([]); }); await expect(phase2Read(actor, org, connection, 'items', 'items')).rejects.toThrow('تغير الاتصال');
 });
+it('a declared larger result count with no next page is incomplete, never a missing-item proof', async () => {
+  mock.fetch.mockResolvedValue(new Response(JSON.stringify({ count: 64, next: null, results: [{id:'only'}] }), {status:200}));
+  await expect(phase2Read(actor, org, connection, 'items', 'items')).rejects.toThrow('عدد النتائج');
+});
+it('delegated student reads use the student-specific authority before and after every page, never owner impersonation', async () => {
+  mock.fetch.mockResolvedValue(response([{id:'issued',status:'SENT'}]));
+  await phase2Read(actor,org,connection,'invoices','invoices',{contact:'student'},undefined,{student:'student',action:'read'});
+  expect(mock.rpc.mock.calls.some(([name,args])=>name==='_wf_p2_read_check'&&args._actor===actor&&args._student==='student'&&args._action==='read')).toBe(true);
+  expect(mock.rpc.mock.calls.some(([name])=>name==='_wf_owner'||name==='_wf_read_check')).toBe(false);
+});

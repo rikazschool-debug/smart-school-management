@@ -1,0 +1,35 @@
+import { supabaseAdmin } from '@/integrations/supabase/client.server';
+import { phase2Access, phase2Read } from './wafeq-phase2.server';
+import { ORIGINAL_BRANCHES, serviceDimension } from './wafeq-phase2-services';
+import { p2Rows, type P2Row } from './wafeq-phase2';
+export async function serviceSetup(actor: string, org: string, connection: string, school = '', year = '') {
+  await phase2Access(actor, org, connection);
+  const [schools, links] = await Promise.all([supabaseAdmin.from('schools').select('id,name').eq('org_id', org).eq('kind', 'school').eq('is_active', true), supabaseAdmin.from('wf_phase2_service_links').select('*').eq('connection_id', connection)]);
+  if (schools.error || links.error) throw new Error('تعذر قراءة ربط الخدمات');
+  if (!school) return { schools: schools.data, links: links.data, years: [], grades: [], stages: [] };
+  if (!schools.data.some(s => s.id === school)) throw new Error('المدرسة خارج المجموعة');
+  const years = await supabaseAdmin.from('academic_years').select('id,name').eq('school_id', school).eq('available', true);
+  if (years.error) throw new Error('تعذر قراءة الأعوام');
+  let grades: P2Row[] = [], stages: P2Row[] = [];
+  if (year) {
+    if (!years.data.some(y => y.id === year)) throw new Error('العام غير متاح');
+    const [g, st] = await Promise.all([supabaseAdmin.from('school_year_grades').select('grade_id,grades(id,name,stage_id)').eq('school_id', school).eq('year_id', year), supabaseAdmin.from('school_year_stages').select('stage_id,stages(id,name)').eq('school_id', school).eq('year_id', year)]);
+    if (g.error || st.error) throw new Error('تعذر قراءة هيكل العام'); grades = p2Rows(g.data).map(x => x['grades'] as P2Row); stages = p2Rows(st.data).map(x => x['stages'] as P2Row);
+  }
+  return { schools: schools.data, links: links.data, years: years.data, grades, stages };
+}
+export async function serviceSave(actor: string, org: string, connection: string, input: P2Row) {
+  await phase2Access(actor, org, connection);
+  const dimension = serviceDimension(String(input['sku']));
+  const p = { ...input, branch_code: dimension.branch_code, kind: dimension.kind, transport_option: dimension.transportOption, wafeq_item_id: dimension.wafeq_item_id };
+  let proof: P2Row = {};
+  if (input['approved'] === true) {
+    const items = await phase2Read(actor, org, connection, 'items', 'items');
+    const matches = items.filter(i => i['id'] === dimension.wafeq_item_id && i['sku'] === dimension.sku && i['is_active'] !== false);
+    if (matches.length !== 1 || items.filter(i => i['sku'] === dimension.sku).length !== 1) throw new Error('الصنف غير متحقق في المنشأة؛ يمكن حفظ ربط مسودة فقط'); proof = matches[0]!;
+    const branch = await supabaseAdmin.from('wf_school_links').select('branch_id').eq('connection_id', connection).eq('school_id', String(input['school_id'])).eq('approved', true).single();
+    if (branch.error || branch.data.branch_id !== ORIGINAL_BRANCHES[dimension.branch_code]) throw new Error('معرّف الفرع يختلف عن الخريطة الأصلية؛ لم يتغير الربط الحالي');
+  }
+  const r = await supabaseAdmin.rpc('_wf_p2_service_save', { _actor: actor, _org: org, _connection: connection, _p: p as never, _proof: proof as never });
+  if (r.error) throw new Error('تعذر الحفظ؛ تحقق من المدرسة والعام والمرحلة والصف وخريطة الخدمة'); return { id: r.data, approved: input['approved'] === true, localOnly: true };
+}

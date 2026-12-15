@@ -3,16 +3,16 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({ connections: vi.fn(), preview: vi.fn(), read: vi.fn(), download: vi.fn(), credit: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqStudentConnections: mocks.connections, previewWafeqStudentInvoice: mocks.preview, readWafeqStudentDocuments: mocks.read, downloadWafeqStudentInvoice: mocks.download, simulateWafeqStudentCredit: mocks.credit }));
+vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqStudentConnections: mocks.connections, previewWafeqMultiInvoice: mocks.preview, readWafeqStudentInvoiceDetail: mocks.read, lookupWafeqScopedStudent: mocks.read, saveWafeqScopedStudentReference: mocks.read, readWafeqStudentDocuments: mocks.read, downloadWafeqStudentInvoice: mocks.download, simulateWafeqStudentCredit: mocks.credit }));
 vi.mock('@/components/confirm', () => ({ ask: vi.fn(), askText: vi.fn() }));
 import { WafeqStudentInvoices } from '@/components/student-finance/wafeq-invoices';
-beforeEach(() => { vi.clearAllMocks(); mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org', name: 'اختبار' }]); mocks.preview.mockResolvedValue(JSON.stringify({ studentName: 'طالب', studentNumber: '000158', payload: { currency: 'SAR', line_items: [{ description: 'رسوم', quantity: 1, unit_amount: '250' }] }, blockers: ['يلزم ربط الطالب بالمرجعين والتحقق من المنشأة'] })); mocks.read.mockRejectedValue(new Error('يلزم ربط طالب متحقق قبل قراءة مستنداته')); });
+beforeEach(() => { vi.clearAllMocks(); mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org', name: 'اختبار', canPreview: true, canDiscount: true, canReference: false }]); mocks.preview.mockResolvedValue(JSON.stringify({ studentName: 'طالب', studentNumber: '000158', payload: { currency: 'SAR', line_items: [{ description: 'رسوم', quantity: 1, unit_amount: '250' }] }, blockers: ['يلزم ربط الطالب بالمرجعين والتحقق من المنشأة'] })); mocks.read.mockRejectedValue(new Error('يلزم ربط طالب متحقق قبل قراءة مستنداته')); });
 function show() { render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqStudentInvoices studentId="student" obligations={[{ id: 'obligation', kind: 'tuition', term: 1 }]} /></QueryClientProvider>); }
 it('only previews the selected existing source and leaves financial sending disabled', async () => {
   show(); fireEvent.click(await screen.findByRole('button', { name: 'إرسال الفاتورة إلى وافق' }));
-  fireEvent.change(screen.getByRole('combobox', { name: 'الاستحقاق' }), { target: { value: 'obligation' } });
+  fireEvent.click(screen.getByRole('checkbox', { name: 'رسوم دراسية — الفصل 1' }));
   fireEvent.click(screen.getByRole('button', { name: 'معاينة مسودة الفاتورة' }));
-  await waitFor(() => expect(mocks.preview).toHaveBeenCalledWith({ data: { studentId: 'student', orgId: 'org', connectionId: 'connection', obligationId: 'obligation' } }));
+  await waitFor(() => expect(mocks.preview).toHaveBeenCalledWith({ data: { studentId: 'student', orgId: 'org', connectionId: 'connection', obligationIds: ['obligation'], edits: [] } }));
   await screen.findByText('يلزم ربط الطالب بالمرجعين والتحقق من المنشأة');
   expect(screen.getByRole('button', { name: 'إرسال المسودة — غير مصرح في هذه المرحلة' })).toBeDisabled(); expect(mocks.download).not.toHaveBeenCalled(); expect(mocks.credit).not.toHaveBeenCalled();
 });

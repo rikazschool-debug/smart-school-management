@@ -1,0 +1,1 @@
+DO $$DECLARE d text; BEGIN d:=pg_get_functiondef('public._wf_p2_service_save(uuid,uuid,uuid,jsonb,jsonb)'::regprocedure); IF position('(KG|PRI|INT|SEC)' IN d)=0 THEN RAISE EXCEPTION 'service_validator_shape_changed'; END IF; EXECUTE replace(d,'(KG|PRI|INT|SEC)','(KG|PRI|MID)'); END$$;
