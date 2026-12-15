@@ -10,6 +10,14 @@ export function ibanValid(input: string): boolean {
   let m = 0; for (const d of r) m = (m * 10 + Number(d)) % 97;
   return m === 1;
 }
+export function createMockIban(): string {
+  const account = Array.from({ length: 18 }, () => Math.floor(Math.random() * 10)).join("");
+  const bban = `00${account}`;
+  const rearranged = `${bban}281000`;
+  let remainder = 0;
+  for (const digit of rearranged) remainder = (remainder * 10 + Number(digit)) % 97;
+  return `SA${String(98 - remainder).padStart(2, "0")}${bban}`;
+}
 export const maskIban = (v: string) => (v.length <= 6 ? "****" : v.slice(0, 4) + "*".repeat(Math.max(v.length - 8, 0)) + v.slice(-4));
 
 const AMOUNT = /^\d{1,12}(\.\d{1,2})?$/;

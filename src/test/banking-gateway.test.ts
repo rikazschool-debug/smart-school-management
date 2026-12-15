@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ibanValid, maskIban, dedupeKey, validateTxn } from "@/lib/banking/normalize";
+import { createMockIban, ibanValid, maskIban, dedupeKey, validateTxn } from "@/lib/banking/normalize";
 import { adapterFor, MockBankAdapter } from "@/lib/banking/adapters";
 import type { NormalizedTxn } from "@/lib/banking/types";
 
@@ -9,6 +9,11 @@ describe("banking gateway contracts", () => {
     expect(ibanValid("SA39 9900 0000 0000 0000 9000")).toBe(true);
     expect(ibanValid("SA0099000000000000009999")).toBe(false);
     expect(ibanValid("SA399900000000000000900")).toBe(false);
+  });
+  it("generates a valid Saudi-format identifier for MOCK accounts", () => {
+    const iban = createMockIban();
+    expect(iban).toMatch(/^SA\d{22}$/);
+    expect(ibanValid(iban)).toBe(true);
   });
   it("masks IBANs", () => expect(maskIban("SA3999000000000000009000")).toBe("SA39****************9000"));
   it("identity is the bank id or reference, never amount/date/payer", () => {

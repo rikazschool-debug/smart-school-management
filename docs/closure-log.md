@@ -2142,3 +2142,8 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 ## 2026-12-15 — Isolated release replay for the retained phase-two fixture
 - Kept applied migration `20261214200922` and its source unchanged; its synthetic student/fee setup is classified as a one-time cloud-only data operation. Empty-schema QA replays its verified `SELECT 1` substitute, while source-hash and applied-ledger checks remain mandatory.
 - Added release-policy regression coverage for the classification. This changes neither database rows nor permissions, and it does not send documents or enable posting.
+
+## 2026-12-15 — Administrative MOCK account creation path
+- Added a test-backend-only action in banking administration that creates a synthetic MOCK account for an explicitly selected school. It pre-fills a generated valid-format test identifier, forces the MOCK provider and synthetic flag, and keeps guardian visibility off.
+- Reuses the existing owner-checked `bank_account_save` RPC; its server checks reject non-MOCK synthetic accounts and MOCK accounts without the synthetic marker. No role grants, real bank link, external movement, or posting capability was added.
+- Added a regression test for generated identifiers. Targeted gateway tests passed 6/6 and `tsc --noEmit` passed.

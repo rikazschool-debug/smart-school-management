@@ -15,7 +15,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState, Section } from "@/components/states";
 import { ask } from "@/components/confirm";
-import { ibanValid } from "@/lib/banking/normalize";
+import { createMockIban, ibanValid } from "@/lib/banking/normalize";
 import { BankLogo, BankLogoEditor } from "./bank-logo";
 import { BankSimulator } from "./simulator";
 import { Connections } from "./connections";
@@ -137,7 +137,7 @@ function Accounts({ orgId }: { orgId: string }) {
   const toggle = useMutation({ mutationFn: (a: J) => rpc("bank_account_set_active", { _id: a.id, _active: !a.active }), onSuccess: () => void qc.invalidateQueries({ queryKey: [KEY] }), onError: (e) => toast.error(bankError(e)) });
   const del = useMutation({ mutationFn: (id: string) => rpc("bank_account_delete", { _id: id }), onSuccess: () => { toast.success("تم حذف الحساب"); void qc.invalidateQueries({ queryKey: [KEY] }); }, onError: (e) => toast.error(bankError(e)) });
   return <div className="space-y-4">
-    <Section title="الحسابات البنكية" desc="حسابات الاستقبال لكل مدرسة. لا يوجد حد ثابت لعدد الحسابات." action={<Button onClick={() => setEdit({})}><Plus className="size-4" />إضافة حساب</Button>}>
+    <Section title="الحسابات البنكية" desc="حسابات الاستقبال لكل مدرسة. لا يوجد حد ثابت لعدد الحسابات." action={<div className="flex flex-wrap gap-2"><Button onClick={() => setEdit({})}><Plus className="size-4" />إضافة حساب</Button>{isConnectionTestClient() && <Button variant="outline" onClick={() => setEdit({ mock: true })}><FlaskConical className="size-4" />إنشاء حساب محاكاة للاختبار</Button>}</div>}>
       <div className="space-y-3">
         <div className="relative"><Search className="absolute right-3 top-3 size-4 text-muted-foreground" /><Input aria-label="بحث في الحسابات" placeholder="ابحث باسم المدرسة أو المستفيد أو الآيبان" className="pr-9" value={qtext} onChange={(e) => setQ(e.target.value)} /></div>
         <Filters orgId={orgId} f={f} setF={setF} />
@@ -165,24 +165,24 @@ function Accounts({ orgId }: { orgId: string }) {
 }
 function AccountDialog({ orgId, acc, onClose }: { orgId: string; acc: J; onClose: () => void }) {
   const qc = useQueryClient(); const schools = (useSchools(orgId).data ?? []).filter((s) => s.kind === "school"); const banks = (useBanks(orgId).data ?? []).filter((b) => b.active || b.id === acc.bank_id);
-  const [v, setV] = useState<J>({ id: acc.id, school_id: acc.school_id ?? "", bank: acc.bank_id ?? "", beneficiary: acc.beneficiary ?? "", account_name: acc.account_name ?? "", account_number: "", iban: acc.iban ?? "", currency: acc.currency ?? "SAR", active: acc.active ?? true, visible_to_guardian: acc.visible_to_guardian ?? false, notes: acc.notes ?? "" });
+  const [v, setV] = useState<J>({ id: acc.id, school_id: acc.school_id ?? "", bank: acc.mock ? "MOCK" : acc.bank_id ?? "", beneficiary: acc.mock ? "حساب محاكاة للاختبار" : acc.beneficiary ?? "", account_name: acc.mock ? "محاكاة مالية فقط" : acc.account_name ?? "", account_number: "", iban: acc.mock ? createMockIban() : acc.iban ?? "", currency: acc.currency ?? "SAR", active: acc.active ?? true, visible_to_guardian: acc.mock ? false : acc.visible_to_guardian ?? false, notes: acc.mock ? "حساب اصطناعي للاختبار فقط؛ لا يتصل ببنك حقيقي ولا يرسل حركات خارجية." : acc.notes ?? "", ...(acc.mock ? { synthetic: true } : {}) });
   const iban = v.iban.replace(/\s/g, "").toUpperCase();
   const err = !v.school_id ? "اختر المدرسة" : !v.bank ? "اختر البنك" : !v.beneficiary.trim() ? "اسم المستفيد مطلوب" : !ibanValid(iban) ? "الآيبان غير صالح (24 خانة تبدأ بـ SA)" : v.account_number && !/^[0-9A-Za-z\s-]{4,40}$/.test(v.account_number) ? "رقم الحساب غير صالح" : null;
   const save = useMutation({ mutationFn: () => { const p: J = { ...v, iban }; if (!p.account_number) delete p.account_number; if (acc.used) delete p.iban; return rpc("bank_account_save", { _p: p }); },
     onSuccess: () => { toast.success("تم حفظ الحساب"); void qc.invalidateQueries({ queryKey: [KEY] }); onClose(); }, onError: (e) => toast.error(bankError(e)) });
-  return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-w-2xl"><DialogHeader><DialogTitle>{v.id ? "تعديل حساب بنكي" : "إضافة حساب بنكي"}</DialogTitle></DialogHeader>
+  return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-w-2xl"><DialogHeader><DialogTitle>{v.id ? "تعديل حساب بنكي" : acc.mock ? "إنشاء حساب محاكاة مالي" : "إضافة حساب بنكي"}</DialogTitle></DialogHeader>
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-1"><Label htmlFor="ac-school">المدرسة</Label><select id="ac-school" className={selectCls("w-full")} disabled={!!v.id} value={v.school_id} onChange={(e) => setV({ ...v, school_id: e.target.value })}><option value="">اختر المدرسة</option>{schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
-      <div className="space-y-1"><Label htmlFor="ac-bank">البنك</Label><select id="ac-bank" className={selectCls("w-full")} disabled={!!v.id} value={v.bank} onChange={(e) => setV({ ...v, bank: e.target.value })}><option value="">اختر البنك</option>{banks.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="ac-bank">البنك</Label>{acc.mock ? <div id="ac-bank" className="rounded-md border bg-muted px-3 py-2 text-sm">بنك المحاكاة للاختبار (MOCK)</div> : <select id="ac-bank" className={selectCls("w-full")} disabled={!!v.id} value={v.bank} onChange={(e) => setV({ ...v, bank: e.target.value })}><option value="">اختر البنك</option>{banks.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}</select>}</div>
       <div className="space-y-1"><Label htmlFor="ac-ben">اسم المستفيد</Label><Input id="ac-ben" value={v.beneficiary} onChange={(e) => setV({ ...v, beneficiary: e.target.value })} /></div>
       <div className="space-y-1"><Label htmlFor="ac-name">اسم الحساب</Label><Input id="ac-name" value={v.account_name} onChange={(e) => setV({ ...v, account_name: e.target.value })} /></div>
-      <div className="space-y-1"><Label htmlFor="ac-iban">الآيبان</Label><Input id="ac-iban" dir="ltr" disabled={!!acc.used} value={v.iban} onChange={(e) => setV({ ...v, iban: e.target.value })} placeholder="SA.." /></div>
+      <div className="space-y-1"><Label htmlFor="ac-iban">الآيبان</Label><Input id="ac-iban" dir="ltr" disabled={!!acc.used || !!acc.mock} value={v.iban} onChange={(e) => setV({ ...v, iban: e.target.value })} placeholder="SA.." />{acc.mock && <p className="text-xs text-muted-foreground">معرّف اختباري مولّد؛ لا يمثل حسابًا بنكيًا حقيقيًا.</p>}</div>
       <div className="space-y-1"><Label htmlFor="ac-num">رقم الحساب{acc.account_number ? ` (المسجّل: ${acc.account_number})` : ""}</Label><Input id="ac-num" dir="ltr" value={v.account_number} onChange={(e) => setV({ ...v, account_number: e.target.value })} placeholder={acc.account_number ? "اتركه فارغًا للإبقاء عليه" : ""} /><p className="text-xs text-muted-foreground">يُحفظ مشفّرًا ويُعرض جزئيًا.</p></div>
       <div className="space-y-1"><Label htmlFor="ac-cur">العملة</Label><Input id="ac-cur" dir="ltr" value={v.currency} onChange={(e) => setV({ ...v, currency: e.target.value.toUpperCase().slice(0, 3) })} /></div>
       <div className="flex items-center justify-between gap-2 rounded-md border p-3"><Label htmlFor="ac-vis">إظهار الحساب لولي الأمر</Label><Switch id="ac-vis" checked={v.visible_to_guardian} onCheckedChange={(c) => setV({ ...v, visible_to_guardian: c })} /></div>
       <div className="flex items-center justify-between gap-2 rounded-md border p-3"><Label htmlFor="ac-act">الحساب نشط</Label><Switch id="ac-act" checked={v.active} onCheckedChange={(c) => setV({ ...v, active: c })} /></div>
       <div className="space-y-1 sm:col-span-2"><Label htmlFor="ac-notes">ملاحظات إدارية</Label><Textarea id="ac-notes" value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} /></div>
-      <p className="text-xs text-muted-foreground sm:col-span-2">حالة الربط الإلكتروني تُحدَّد عند إعداد الاتصال مع البنك، ولا تُعدَّل يدويًا. إظهار الحساب لولي الأمر مستقل عن حالة الاتصال الإلكتروني بالبنك.</p>
+      <p className="text-xs text-muted-foreground sm:col-span-2">{acc.mock ? "الحساب مخصص للمحاكاة في بيئة الاختبار فقط؛ لا يربط باتصال بنكي ولا يمكنه إرسال حركات خارجية." : "حالة الربط الإلكتروني تُحدَّد عند إعداد الاتصال مع البنك، ولا تُعدَّل يدويًا. إظهار الحساب لولي الأمر مستقل عن حالة الاتصال الإلكتروني بالبنك."}</p>
     </div>
     {err && <p className="text-sm text-destructive">{err}</p>}
     <DialogFooter><Button variant="outline" onClick={onClose}>إلغاء</Button><Button disabled={!!err || save.isPending} onClick={() => save.mutate()}>حفظ</Button></DialogFooter>
