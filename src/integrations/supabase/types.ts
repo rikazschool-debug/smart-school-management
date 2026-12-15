@@ -39761,6 +39761,34 @@ export type Database = {
         Args: { _action: string; _actor: string; _org: string }
         Returns: undefined
       }
+      _wf_invoice_fields_authorize: {
+        Args: {
+          _actor: string
+          _connection: string
+          _fence: number
+          _id: string
+          _org: string
+          _revision: number
+        }
+        Returns: boolean
+      }
+      _wf_invoice_fields_claim: {
+        Args: { _actor: string; _connection: string; _id: string; _org: string }
+        Returns: Json
+      }
+      _wf_invoice_fields_finish: {
+        Args: {
+          _actor: string
+          _connection: string
+          _document: Json
+          _fence: number
+          _fields: Json
+          _id: string
+          _org: string
+          _revision: number
+        }
+        Returns: undefined
+      }
       _wf_mapping_save: {
         Args: { _actor: string; _id: string; _org: string; _p: Json }
         Returns: string

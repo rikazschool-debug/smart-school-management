@@ -1179,3 +1179,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 ## 2026-12-15 — Existing invoice reconciliation
 - Administrative reconciliation is explicitly restricted to the approved test connection/operation, unique verified provider ID and unchanged accounting source. No user permission, role or posting flag is changed. Saved identity is not full payload acceptance: custom-field differences retain needs_review and payment dependency remains blocked.
 - Existing wf_operations_list preserves the same view authorization and only adds saved provider status; no provider credentials or response payload are exposed.
+
+## 2026-12-15 — Guardian fields on one approved test invoice
+- Owner-authenticated correction uses actual session userId and service-only _wf_invoice_fields_claim/_authorize/_finish, fixed existing invoice identity, test connection, active MOCK scope and per-request fenced owner checks. Delegated readers cannot trigger it.
+- Provider writes are only missing SALES TEXT definitions and custom_fields PATCH on that draft; no new invoice, payment, posting, source balance or real bank-account change. Nil identity, stale lease/fence/revision, incomplete readback and incompatible/duplicate definitions are refused.
