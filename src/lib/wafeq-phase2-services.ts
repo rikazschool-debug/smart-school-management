@@ -17,9 +17,29 @@ export function serviceBinding(source: P2Row, enrollment: P2Row, links: P2Row[],
   if (link['wafeq_organization_id'] !== organization || link['connection_revision'] !== revision || item?.['itemId'] !== link['wafeq_item_id']) return { blocker: 'ربط الخدمة غير متحقق أو تغيرت المنشأة أو المراجع' };
   return { itemId: String(link['wafeq_item_id']), description: serviceDimension(String(link['sku'])).name_ar.split(' | ').slice(1).join(' | ') };
 }
+export function serviceCoverage(school: string, year: string, grades: P2Row[], transportTypes: string[], links: P2Row[], organization: unknown, revision: unknown, items: P2Row[]) {
+  const sources = [...grades.map(g => ({ kind: 'tuition', stage_id: g['stage_id'], grade_id: g['id'], source_transport_type: '', label: String(g['name']) })), ...[...new Set(transportTypes)].filter(Boolean).map(type => ({ kind: 'transport', stage_id: null, grade_id: null, source_transport_type: type, label: `خيار النقل المسجل: ${type}` }))];
+  return sources.map(source => {
+    const matches = links.filter(l => l['school_id'] === school && l['year_id'] === year && l['kind'] === source.kind && (source.kind === 'tuition' ? l['stage_id'] === source.stage_id && l['grade_id'] === source.grade_id : l['source_transport_type'] === source.source_transport_type));
+    const link = matches[0];
+    const stale = !!link && (link['wafeq_organization_id'] !== organization || link['connection_revision'] !== revision || !items.some(i => i['state'] === 'verified' && i['sku'] === link['sku'] && i['itemId'] === link['wafeq_item_id']));
+    const state = !matches.length ? 'unlinked' : matches.length > 1 || stale ? 'conflict' : link?.['approved'] !== true ? 'draft' : 'verified';
+    return { ...source, state, sku: link?.['sku'] ?? '', reason: state === 'unlinked' ? 'لا يوجد ربط لهذا المصدر؛ لا استنتاج من الاسم' : matches.length > 1 ? 'أكثر من صنف مرتبط بالمصدر نفسه؛ يلزم حسم التعارض' : stale ? 'الصنف أو المنشأة أو إصدار الاتصال غير متحقق' : state === 'draft' ? 'مسودة غير معتمدة؛ لا تستخدم في الفاتورة' : 'الربط المعتمد يطابق المصدر والأصناف الحالية؛ السعر يتطلب استحقاق ركاز' };
+  });
+}
 export function readableDocument(document: P2Row, contact: string, family: boolean, branchIds: string[], organization: string) {
   const docContact = String(p2Row(document['contact'])['id'] ?? document['contact']);
   const branch = String(p2Row(document['branch'])['id'] ?? document['branch']);
-  const docOrg = document['organization'] ? String(p2Row(document['organization'])['id'] ?? document['organization']) : organization;
+  const explicitOrg = document['organization'] ?? document['organization_id'];
+  const docOrg = explicitOrg ? String(p2Row(explicitOrg)['id'] ?? explicitOrg) : organization;
   return docContact === contact && docOrg === organization && branchIds.includes(branch) && (!family || document['status'] === 'SENT');
+}
+/** Payments have no branch/status fields: derive visibility from their actual linked invoices, never assume one. */
+export function readableStudentPayment(payment: P2Row, contact: string, invoices: P2Row[], family: boolean, organization: string) {
+  const explicitOrg = payment['organization'] ?? payment['organization_id'];
+  if (String(p2Row(payment['contact'])['id'] ?? payment['contact']) !== contact || explicitOrg && String(p2Row(explicitOrg)['id'] ?? explicitOrg) !== organization) return false;
+  if (family && !payment['journal']) return false;
+  const allocations = Array.isArray(payment['invoice_payments']) ? payment['invoice_payments'] : [];
+  if (!allocations.length || ['bill_payments','credit_note_payments','debit_note_payments','payslip_payments','credit_notes','debit_notes'].some(k => Array.isArray(payment[k]) && (payment[k] as unknown[]).length > 0)) return false;
+  return allocations.every(value => { const allocation = p2Row(value), id = String(p2Row(allocation['invoice'])['id'] ?? allocation['invoice']); return invoices.some(i => i['id'] === id); });
 }

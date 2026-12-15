@@ -41,7 +41,7 @@ const row = (x: unknown): JsonRow => x && typeof x === 'object' && !Array.isArra
 const list = (x: unknown): JsonRow[] => Array.isArray(x) ? x.map(row) : [];
 const present = (x: unknown) => x !== null && x !== undefined && x !== '';
 /** Explicit outbound allowlists remove keys, school person identifiers and unrelated PII. */
-const lineAllowed = new Set(['description','quantity','unit_amount','item','account','tax_rate','cost_center','amount','amount_to_bcy','currency','discount_amount','discount_account','discount_tax_rate','tax_exemption_reason']);
+const lineAllowed = new Set(['description','quantity','unit_amount','item','account','tax_rate','cost_center','amount','amount_to_bcy','currency','discount','discount_amount','discount_account','discount_tax_rate','tax_exemption_reason']);
 export function validateContract(kind: DocumentKind, input: JsonRow, method: 'POST' | 'PATCH' = 'POST'): JsonRow {
  const out = resourcePayload(kind, input);
  const contract = FINANCIAL_CONTRACTS[kind];
@@ -51,7 +51,8 @@ export function validateContract(kind: DocumentKind, input: JsonRow, method: 'PO
  if (out['line_items'] !== undefined) {
   const lines = list(out['line_items']); if (!lines.length) throw new Error('lines_required');
   out['line_items'] = lines.map(l=> {
-   const safe = Object.fromEntries(Object.entries(l).filter(([k])=>lineAllowed.has(k)));
+   const safe = Object.fromEntries(Object.entries(l).filter(([k])=>lineAllowed.has(k) && (k !== 'discount' || kind === 'invoice')));
+   if (safe['discount'] !== undefined && (typeof safe['discount'] !== 'number' || !Number.isFinite(safe['discount']) || safe['discount'] < 0 || safe['discount'] > 100)) throw new Error('invalid_line_discount');
    for (const key of kind === 'journal' ? ['account','amount','amount_to_bcy','currency','description'] : ['description','quantity','unit_amount']) if (!present(safe[key])) throw new Error(`line_required:${key}`);
    if (kind !== 'journal' && (Number(safe['quantity'])<=0 || !Number.isFinite(Number(safe['quantity'])) || money(safe['unit_amount'])<0n)) throw new Error('invalid_line');
    return safe;

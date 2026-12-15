@@ -1,23 +1,27 @@
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { phase2Access, phase2Read } from './wafeq-phase2.server';
-import { WAFEQ_PHASE2_BRANCHES, serviceDimension } from './wafeq-phase2-services';
+import { WAFEQ_PHASE2_BRANCHES, serviceDimension, serviceCoverage } from './wafeq-phase2-services';
 import { WAFEQ_PHASE2_ORGANIZATION } from './wafeq-phase2-map';
-import { p2Rows, type P2Row } from './wafeq-phase2';
+import { p2Rows, verifyPhase2Items, type P2Row } from './wafeq-phase2';
 export async function serviceSetup(actor: string, org: string, connection: string, school = '', year = '') {
-  await phase2Access(actor, org, connection);
+  const secret = await phase2Access(actor, org, connection);
   const [schools, links] = await Promise.all([supabaseAdmin.from('schools').select('id,name').eq('org_id', org).eq('kind', 'school').eq('is_active', true), supabaseAdmin.from('wf_phase2_service_links').select('*').eq('connection_id', connection)]);
   if (schools.error || links.error) throw new Error('تعذر قراءة ربط الخدمات');
   if (!school) return { schools: schools.data, links: links.data, years: [], grades: [], stages: [] };
   if (!schools.data.some(s => s.id === school)) throw new Error('المدرسة خارج المجموعة');
   const years = await supabaseAdmin.from('academic_years').select('id,name').eq('school_id', school).eq('available', true);
   if (years.error) throw new Error('تعذر قراءة الأعوام');
-  let grades: P2Row[] = [], stages: P2Row[] = [];
+  let grades: P2Row[] = [], stages: P2Row[] = [], coverage: P2Row[] = [];
   if (year) {
     if (!years.data.some(y => y.id === year)) throw new Error('العام غير متاح');
     const [g, st] = await Promise.all([supabaseAdmin.from('school_year_grades').select('grade_id,grades(id,name,stage_id)').eq('school_id', school).eq('year_id', year), supabaseAdmin.from('school_year_stages').select('stage_id,stages(id,name)').eq('school_id', school).eq('year_id', year)]);
     if (g.error || st.error) throw new Error('تعذر قراءة هيكل العام'); grades = p2Rows(g.data).map(x => x['grades'] as P2Row); stages = p2Rows(st.data).map(x => x['stages'] as P2Row);
+    const transports = await supabaseAdmin.from('sf_transport').select('transport_type').eq('school_id', school).eq('year_id', year).eq('active', true).limit(1000);
+    if (transports.error || transports.data.length === 1000) throw new Error('تعذر اكتمال قراءة خيارات النقل؛ لا تُفترض تغطيتها');
+    const live = verifyPhase2Items(await phase2Read(actor, org, connection, 'items', 'items'));
+    coverage = serviceCoverage(school, year, grades, transports.data.map(t => String(t.transport_type)), p2Rows(links.data), secret['wafeq_organization_id'], secret['revision'], live);
   }
-  return { schools: schools.data, links: links.data, years: years.data, grades, stages };
+  return { schools: schools.data, links: links.data, years: years.data, grades, stages, coverage };
 }
 export async function serviceSave(actor: string, org: string, connection: string, input: P2Row) {
   const secret = await phase2Access(actor, org, connection);

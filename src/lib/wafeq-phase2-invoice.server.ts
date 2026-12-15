@@ -37,6 +37,7 @@ export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student
 }
 export function phase2CreditPreview(original: JsonRow, amount: string, reason: string, date: string, number: string, lineIndex?: number) {
   if (!['SENT', 'FINALIZED'].includes(String(original['status'])) || !original['id'] || !original['contact'] || !original['branch'] || !reason.trim()) throw new Error('issued_original_required');
+  if (money(original['discount_amount'] ?? '0') > 0n) throw new Error('original_header_discount_review_required');
   const lines = p2Rows(original['line_items']);
   const index = lineIndex ?? (lines.length === 1 ? 0 : -1), line = lines[index];
   if (!line?.['item'] || !line['tax_rate']) throw new Error('original_line_selection_required');

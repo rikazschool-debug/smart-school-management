@@ -1,13 +1,13 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 const mocks=vi.hoisted(()=>({rpc:vi.fn(),fetch:vi.fn(),from:vi.fn()}));
 vi.mock('@/integrations/supabase/client.server',()=>({supabaseAdmin:{rpc:mocks.rpc,from:mocks.from}}));
-import {phase2Download,phase2Documents} from '@/lib/wafeq-phase2.server';
-const secret={org_id:'org',environment:'demo',status:'connected',revision:1,wafeq_organization_id:'provider',auth_method:'api_key',api_key:'synthetic',read_approval:{id:'approval',connection:'connection',revision:1,organization:'provider',resources:['invoices','creditNotes'],duration:'until_revoked',expiresAt:null,origin:'https://rikaz.test'}};
+import {phase2Download,phase2Documents,phase2DocumentDetail} from '@/lib/wafeq-phase2.server';
+const secret={org_id:'org',environment:'demo',status:'connected',revision:1,wafeq_organization_id:'provider',auth_method:'api_key',api_key:'synthetic',read_approval:{id:'approval',connection:'connection',revision:1,organization:'provider',resources:['invoices','creditNotes','payments'],duration:'until_revoked',expiresAt:null,origin:'https://rikaz.test'}};
 const document={id:'issued',contact:'contact',branch:'branch',status:'SENT'};
 let currentDoc:Record<string,unknown>,family:boolean;
 beforeEach(()=>{
  vi.stubEnv('SUPABASE_URL','https://czoaudsfbinpkwqsmhrd.supabase.co');vi.stubGlobal('fetch',mocks.fetch);mocks.rpc.mockReset();mocks.from.mockReset();mocks.fetch.mockReset();currentDoc={...document};family=true;
- mocks.rpc.mockImplementation(async(name)=>({data:name==='_wf_secret'?secret:name==='_wf_p2_authorize'?{school_id:'school',family}:null,error:null}));
+ mocks.rpc.mockImplementation(async(name)=>({data:name==='_wf_secret'?secret:name==='_wf_p2_authorize'?{school_id:'school',family}:name==='_wf_p2_document_branches'?['branch']:null,error:null}));
  mocks.from.mockImplementation(table=>{const result={data:table==='wf_customer_links'?{wafeq_contact_id:'contact',verified_at:'verified',wafeq_organization_id:'provider'}:[{branch_id:'branch'}],error:null};const q={select:()=>q,eq:()=>q,is:()=>q,single:async()=>result,then:(resolve:(x:unknown)=>unknown)=>Promise.resolve(result).then(resolve)};return q;});
  mocks.fetch.mockImplementation(async(url:string)=>String(url).includes('/download/')?new Response('%PDF-1.4\nsynthetic-only\n%%EOF',{headers:{'content-type':'application/pdf'}}):new Response(JSON.stringify({count:String(url).includes('/invoices/')?1:0,next:null,results:String(url).includes('/invoices/')?[currentDoc]:[]})));
 });
@@ -25,4 +25,14 @@ it('document status changes during PDF download are refused before returning byt
 });
 it('credit read failure does not erase authorized invoices or masquerade as no credits',async()=>{
  const previous=mocks.fetch.getMockImplementation()!;mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/credit-notes/')?new Response('blocked',{status:403}):previous(url,init));expect(await phase2Documents('guardian','org','connection','student')).toMatchObject({invoices:[document],creditError:'تعذر قراءة الإشعارات الدائنة؛ ليست نتيجة فارغة مؤكدة'});
+});
+it('a payment read failure remains explicit and does not hide permitted invoices',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!;mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/payments/')?new Response('blocked',{status:403}):previous(url,init));
+ const result=await phase2Documents('guardian','org','connection','student');expect(result.invoices).toEqual([document]);expect(result.paymentError).toContain('تعذر قراءة سندات');
+});
+it('direct Wafeq payments are shown only through authorized invoices and detail rechecks changed ownership',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!,payment={id:'payment',contact:'contact',journal:'journal',invoice_payments:[{invoice:'issued',amount:'20'}]};let changed=false;
+ mocks.fetch.mockImplementation(async(url:string,init:unknown)=>{if(String(url).includes('/payments/payment/')){changed=true;return new Response(JSON.stringify({...payment,contact:'sibling'}));}if(String(url).includes('/payments/'))return new Response(JSON.stringify({count:1,next:null,results:[changed?{...payment,contact:'sibling'}:payment]}));return previous(url,init);});
+ expect((await phase2Documents('guardian','org','connection','student')).payments).toEqual([payment]);
+ await expect(phase2DocumentDetail('guardian','org','connection','student','payment','payment')).rejects.toThrow('تغيرت ملكية');
 });

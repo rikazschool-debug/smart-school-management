@@ -40043,6 +40043,15 @@ export type Database = {
         }
         Returns: Json
       }
+      _wf_p2_document_branches: {
+        Args: {
+          _actor: string
+          _connection: string
+          _org: string
+          _student: string
+        }
+        Returns: Json
+      }
       _wf_p2_link_verified: {
         Args: {
           _actor: string

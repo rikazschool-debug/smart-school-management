@@ -33,3 +33,5 @@
 - Scoped terminal failures are checked and audited before claim or credential access; preserve operation_terminal_failure as a fixed public code, with no HTTP status because no request was sent. Never clear dead_letter to retry. Why: post-transport diagnostics cannot explain a pre-claim refusal.
 
 - Phase-two retains inactive/missing workbook rows as unusable. Resolve unique actual SALES SELECT choices; number all school/year terms by start_date/name before filtering availability. CONTACTS TEXT uses identical dual-reference strings. Why: no omitted rows, renumbered terms or lost leading zeros.
+
+- Phase-two document reads use service-only historical branch scopes plus exact student-contact identity; payment visibility derives from all authorized invoice allocations, not an invented branch/status. Invoice line percentages survive validation only for invoices; unproven original header-credit allocation stays blocked. Why: preserve historical access without sibling/private-document leaks or silent discount loss.

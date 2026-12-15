@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({ catalog: vi.fn(), roster: vi.fn(), lookup: vi.
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock('@tanstack/react-router', () => ({ useSearch: () => ({}), useNavigate: () => vi.fn() }));
 vi.mock('@/components/integrations/shared', () => ({ Card: ({ children }: { children: ReactNode }) => <section>{children}</section> }));
-vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqPhase2Catalog: mocks.catalog, getWafeqPhase2Students: mocks.roster, lookupWafeqStudent: mocks.lookup, saveWafeqStudentReference: mocks.save, simulateWafeqPhase2: mocks.simulate, simulateWafeqSupplier: mocks.simulate }));
+vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqPhase2Suppliers: mocks.roster, getWafeqPhase2Catalog: mocks.catalog, getWafeqPhase2Students: mocks.roster, lookupWafeqStudent: mocks.lookup, saveWafeqStudentReference: mocks.save, simulateWafeqPhase2: mocks.simulate, simulateWafeqSupplier: mocks.simulate }));
 import { WafeqPhase2Contacts } from '@/components/integrations/wafeq-phase2';
 it('current live-field readiness permits explicit student lookup, never automatic save or contact creation', async () => {
   mocks.catalog.mockResolvedValue(JSON.stringify({ studentFieldReady: true, studentFieldId: 'cf_hcPjTfApF8cp7TVxyhBjvo', studentFieldReason: 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى', termFieldReady: true, termFieldReason: 'حقل الفصل الدراسي متحقق؛ يُستخدم فقط الفصل المتاح في تقويم ركاز، ولا يُفعّل الثالث تلقائيًا' }));

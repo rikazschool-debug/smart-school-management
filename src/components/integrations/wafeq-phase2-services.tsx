@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
@@ -8,9 +9,12 @@ import { ask } from '@/components/confirm';
 import { getWafeqPhase2Services, saveWafeqPhase2Service } from '@/lib/wafeq-phase2.functions';
 import { WAFEQ_PHASE2_ITEMS } from '@/lib/wafeq-phase2-map';
 import { p2Row, p2Rows } from '@/lib/wafeq-phase2';
+import { wafeqSearch } from '@/lib/wafeq-model';
 import { Card } from './shared';
 export function WafeqPhase2ServiceBindings({ orgId, connectionId, onDirty }: { orgId: string; connectionId: string; onDirty: (dirty: boolean) => void }) {
   const get = useServerFn(getWafeqPhase2Services), save = useServerFn(saveWafeqPhase2Service), cache = useQueryClient();
+  const navigate = useNavigate(), search = useSearch({ strict: false }), filters = wafeqSearch(search as Record<string, unknown>);
+  const coverageFilter = filters.wf_filter?.startsWith('service:') ? filters.wf_filter.slice(8) : '';
   const [school, setSchool] = useState(''), [year, setYear] = useState(''), [stage, setStage] = useState(''), [grade, setGrade] = useState(''), [branch, setBranch] = useState('DHB'), [kind, setKind] = useState('tuition'), [sku, setSku] = useState(''), [transportType,setTransportType] = useState('outbound'), [approved, setApproved] = useState(false);
   const query = useQuery({ queryKey: ['wafeq', orgId, connectionId, 'phase2-services', school, year], queryFn: async () => p2Row(JSON.parse(await get({ data: { orgId, connectionId, ...(school ? { schoolId: school } : {}), ...(year ? { yearId: year } : {}) } }))), retry: false });
   const change = () => { onDirty(true); setApproved(false); };
@@ -32,6 +36,7 @@ export function WafeqPhase2ServiceBindings({ orgId, connectionId, onDirty }: { o
         <div className="flex gap-2 sm:col-span-2"><Button disabled={mutation.isPending || !school || !year || !sku || kind === 'tuition' && (!stage || !grade)}>حفظ ربط الخدمة</Button><Button type="button" variant="outline" disabled={mutation.isPending} onClick={reset}>إلغاء ربط الخدمة</Button></div>
       </form>
       {mutation.isError && <ErrorState message={mutation.error.message} />}{mutation.isSuccess && <p role="status">حُفظ {mutation.data.approved ? 'الربط المتحقق' : 'ربط مسودة غير فعال'}؛ لم يتغير أي صنف أو فرع في وافق</p>}
+      {year && <section className="mt-4 space-y-2" aria-label="نواقص وتعارضات خدمات العام"><h3 className="font-bold">المصادر المتاحة وحالة ربطها</h3><p className="text-xs text-muted-foreground">الصفوف من هيكل العام وخيارات النقل من سجلاته الفعلية. التغطية لا تفترض سعرًا أو تنشئ ربطًا.</p><select aria-label="حالة تغطية الخدمات" className={SELECT} value={coverageFilter} onChange={e => void navigate({ to: '/app/integrations', search: ((prev: Record<string, unknown>) => ({ ...prev, wf_filter: e.target.value ? `service:${e.target.value}` : '' })) as never, replace: true })}><option value="">كل المصادر</option><option value="unlinked">خدمات غير مرتبطة</option><option value="conflict">خدمات متعارضة</option><option value="draft">مسودات غير معتمدة</option><option value="verified">روابط متحققة</option></select>{p2Rows(query.data?.['coverage']).filter(c => !coverageFilter || c['state'] === coverageFilter).map((c,n) => <div className="rounded border p-2 text-sm" key={n}><b>{String(c['label'])}</b> · <bdi>{String(c['sku'])}</bdi><p>{String(c['reason'])}</p></div>)}</section>}
       <div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr>{['المدرسة','العام','المرحلة والصف أو خيار النقل','الصنف','الحالة'].map(t => <th className="p-2 text-start" key={t}>{t}</th>)}</tr></thead><tbody>{p2Rows(query.data?.['links']).filter(l => !school || l['school_id'] === school).map(l => <tr className="border-t" key={String(l['id'])}><td className="p-2">{names('schools',l['school_id'])}</td><td className="p-2">{names('years',l['year_id'])}</td><td className="p-2">{l['kind'] === 'tuition' ? `${names('stages', l['stage_id'])} / ${names('grades',l['grade_id'])}` : `${String(l['source_transport_type'])} → ${String(l['transport_option'])}`}</td><td className="p-2"><bdi>{String(l['sku'])}</bdi></td><td className="p-2">{l['approved'] ? 'متحقق محليًا؛ يعاد فحصه عند المعاينة' : 'مسودة غير فعالة'}</td></tr>)}</tbody></table></div>
     </>}
   </Card>;

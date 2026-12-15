@@ -2,9 +2,9 @@ import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { authHeaders } from './wafeq';
 import { approvedRead, wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
-import { matchStudent, p2Row, p2Rows, studentNumberField, phase2TermField, phase2Term, phase2CalendarTerms, verifyPhase2Items, type P2Row } from './wafeq-phase2';
+import { matchStudent, p2Row, p2Rows, studentNumberField, phase2TermField, phase2Term, phase2CalendarTerms, studentReferenceEvidence, verifyPhase2Items, type P2Row } from './wafeq-phase2';
 import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
-import { serviceBinding, readableDocument } from './wafeq-phase2-services';
+import { serviceBinding, readableDocument, readableStudentPayment } from './wafeq-phase2-services';
 import { additionalWorkbookItems } from './wafeq-phase2-workbook';
 async function rpc(name: string, args: P2Row) { const r = await supabaseAdmin.rpc(name as never, args as never); if (r.error) throw new Error('تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة'); return r.data as unknown; }
 export type Phase2Scope = { student: string; action: 'read' | 'preview' | 'reference' };
@@ -17,7 +17,7 @@ export async function phase2Access(actor: string, org: string, connection: strin
   return secret;
 }
 /** Strict GET-only, rechecked before and after every page. No provider write capability. */
-export async function phase2Read(actor: string, org: string, connection: string, path: 'items' | 'custom-fields' | 'contacts' | 'invoices' | 'credit-notes' | 'tax-rates', resource: 'items' | 'customers' | 'suppliers' | 'invoices' | 'creditNotes' | 'taxRates', params: Record<string, string> = {}, document?: string, scope?: Phase2Scope) {
+export async function phase2Read(actor: string, org: string, connection: string, path: 'items' | 'custom-fields' | 'contacts' | 'invoices' | 'credit-notes' | 'tax-rates' | 'payments', resource: 'items' | 'customers' | 'suppliers' | 'invoices' | 'creditNotes' | 'taxRates' | 'payments', params: Record<string, string> = {}, document?: string, scope?: Phase2Scope) {
   const initial = await phase2Access(actor, org, connection, scope), approval = approvedRead(initial, connection, resource);
   if (document && !/^[A-Za-z0-9_-]{1,200}$/.test(document)) throw new Error('معرّف مستند غير صالح');
   const base = `https://api.wafeq.com/v1/${path}/`, expectedPath = new URL(`${base}${document ? `${document}/` : ''}`).pathname;
@@ -47,13 +47,14 @@ export async function phase2Catalog(actor: string, org: string, connection: stri
   return { items: verifyPhase2Items(items), additionalItems: additionalWorkbookItems(items), fields, studentFieldReady: !!numberField, studentFieldId: numberField?.['id'] ?? null, studentFieldReason: numberField ? 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى' : 'يلزم تهيئة حقل رقم الطالب في وافق', termFieldReady, termFieldId: termFieldReady ? termField?.['id'] : null, termFieldReason: termFieldReady ? 'حقل الفصل الدراسي متحقق؛ يُستخدم فقط الفصل المتاح في تقويم ركاز، ولا يُفعّل الثالث تلقائيًا' : 'يلزم حقل مبيعات اختياري فريد بخيارات الأول والثاني والثالث', liveRead: true, noProviderWrites: true };
 }
 export async function phase2Students(actor: string, org: string, connection: string, offset: number, query: string, studentId?: string, scope?: Phase2Scope) {
+  if (scope && scope.student !== studentId) throw new Error('الطالب خارج النطاق');
   await phase2Access(actor, org, connection, scope);
   const schoolResult = await supabaseAdmin.from('schools').select('id,name').eq('org_id', org);
   if (schoolResult.error) throw new Error('تعذر قراءة المدارس');
   const schools = schoolResult.data;
   if (!schools.length) return { students: [], total: 0 };
-  let request = supabaseAdmin.from('students').select('id,school_id,full_name,national_id', { count: 'exact' }).in('school_id', schools.map(s => s.id)).order('id').range(offset, offset + 49);
-  if (query) request = request.ilike('full_name', `%${query.replace(/[%_]/g, '')}%`);
+  let request = supabaseAdmin.from('students').select('id,school_id,full_name,national_id,csmart_no', { count: 'exact' }).in('school_id', schools.map(s => s.id)).order('id').range(offset, offset + 49);
+  if (query) { const safe = query.replace(/[^\p{L}\p{N}\s-]/gu, '').trim(); if (safe) request = request.or(`full_name.ilike.%${safe}%,national_id.eq.${safe},csmart_no.eq.${safe}`); }
   if (studentId) request = request.eq('id', studentId);
   const r = await request; if (r.error) throw new Error('تعذر قراءة الطلاب');
   const ids = r.data.map(s => s.id); if (!ids.length) return { students: [], total: r.count ?? 0 };
@@ -63,7 +64,7 @@ export async function phase2Students(actor: string, org: string, connection: str
     supabaseAdmin.from('wf_customer_links').select('party_id,wafeq_contact_id,student_number,wafeq_organization_id,verified_at').eq('org_id', org).eq('connection_id', connection).eq('party_kind', 'student').is('ended_at', null).in('party_id', ids),
   ]);
   if (refs.error || guardians.error || links.error) throw new Error('تعذر قراءة مرجع الطالب أو أولياء الأمور');
-  return { students: r.data.map(s => { const ref = p2Rows(refs.data).find(r => r['student_id'] === s.id) ?? {}; const gs = p2Rows(guardians.data).filter(g => g['student_id'] === s.id).map(g => p2Row(g['guardians'])); const complete = gs.filter(g => g['full_name'] && g['national_id'] && g['phone']); const g = complete[0] ?? gs[0] ?? {}; return { id: s.id, school_id: s.school_id, school: schools.find(h => h.id === s.school_id)?.name, name: s.full_name, national_id: s.national_id, student_number: ref['student_number'] ?? '', address: ref['address'] ?? '', guardian_name: g['full_name'] ?? '', guardian_national_id: g['national_id'] ?? '', phone: g['phone'] ?? '', guardian_count: gs.length, previous: links.data.find(l => l.party_id === s.id)?.wafeq_contact_id ?? null }; }), total: r.count ?? 0 };
+  return { students: r.data.map(s => { const ref = p2Rows(refs.data).find(r => r['student_id'] === s.id) ?? {}; const gs = p2Rows(guardians.data).filter(g => g['student_id'] === s.id).map(g => p2Row(g['guardians'])); const complete = gs.filter(g => g['full_name'] && g['national_id'] && g['phone']); const g = complete[0] ?? gs[0] ?? {}; return { id: s.id, school_id: s.school_id, school: schools.find(h => h.id === s.school_id)?.name, name: s.full_name, national_id: s.national_id, ...studentReferenceEvidence(s, ref), guardian_name: g['full_name'] ?? '', guardian_national_id: g['national_id'] ?? '', phone: g['phone'] ?? '', guardian_count: gs.length, previous: links.data.find(l => l.party_id === s.id)?.wafeq_contact_id ?? null }; }), total: r.count ?? 0 };
 }
 async function studentScope(actor: string, org: string, connection: string, student: string, scope?: Phase2Scope) {
   const r = await phase2Students(actor, org, connection, 0, '', student, scope);
@@ -73,7 +74,8 @@ export async function phase2Lookup(actor: string, org: string, connection: strin
   const student = await studentScope(actor, org, connection, studentId, scope);
   const fields = await phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope), field = studentNumberField(fields);
   const exact = student.student_number ? await phase2Read(actor, org, connection, 'contacts', 'customers', { external_id: String(student.student_number) }, undefined, scope) : [];
-  const contacts = exact.some(c => c['external_id'] === student.student_number) ? exact : await phase2Read(actor, org, connection, 'contacts', 'customers', { is_customer: 'true' }, undefined, scope);
+  const all = await phase2Read(actor, org, connection, 'contacts', 'customers', { is_customer: 'true' }, undefined, scope);
+  const contacts = [...all, ...exact.filter(c => !all.some(other => other['id'] === c['id']))];
   const match = matchStudent(student, contacts, true, field, student.previous ?? undefined);
   if (save) {
     if (!field || !match.contactId || !['ready', 'linked'].includes(match.state)) throw new Error(match.reason);
@@ -117,7 +119,9 @@ export async function phase2PreviewSource(actor: string, org: string, connection
   const validItems = new Set(catalog.items.filter(i => i.state === 'verified').map(i => i.itemId));
   if (p2Rows(preview.payload['line_items']).some(l => !validItems.has(l['item'] as never))) preview.blockers.push('الصنف غير متحقق ضمن خريطة الأصناف الـ64');
   const year = await supabaseAdmin.from('academic_years').select('name').eq('id', String(source['year_id'])).maybeSingle();
-  return { ...preview, branchName: student.school, yearName: year.data?.name ?? 'غير متحقق', term: source['term'], approvedTotal: source['amount'], realSendAllowed: false, message: 'معاينة فقط؛ إرسال مسودة فعلية يحتاج تصريح اختبار محدد' };
+  const historicSchool = await supabaseAdmin.from('schools').select('name').eq('org_id', org).eq('id', String(source['school_id'])).single();
+  if (historicSchool.error) throw new Error('تعذر التحقق من فرع الاستحقاق');
+  return { ...preview, branchName: historicSchool.data.name, yearName: year.data?.name ?? 'غير متحقق', term: source['term'], approvedTotal: source['amount'], realSendAllowed: false, message: 'معاينة فقط؛ إرسال مسودة فعلية يحتاج تصريح اختبار محدد' };
 }
 export async function phase2ReadCheck(actor: string, org: string, connection: string, secret: P2Row, resource: string, scope?: Phase2Scope) {
   const approval = approvedRead(secret, connection, resource);
@@ -130,18 +134,21 @@ export async function phase2Documents(actor: string, org: string, connection: st
   const link = await supabaseAdmin.from('wf_customer_links').select('wafeq_contact_id,verified_at,wafeq_organization_id').eq('org_id', org).eq('connection_id', connection).eq('party_id', studentId).eq('party_kind', 'student').is('ended_at', null).single();
   if (link.error || !link.data.verified_at || link.data.wafeq_organization_id !== secret['wafeq_organization_id']) throw new Error('يلزم ربط طالب متحقق قبل قراءة مستنداته');
   const contactId = link.data.wafeq_contact_id;
-  const links = await supabaseAdmin.from('wf_school_links').select('branch_id').eq('connection_id', connection).eq('school_id', String(caps['school_id'])).eq('approved', true);
-  if (links.error) throw new Error('تعذر التحقق من فرع المستند');
-  const branches = links.data.map(l => String(l.branch_id));
+  const branches = (await rpc('_wf_p2_document_branches', { _actor: actor, _org: org, _connection: connection, _student: studentId }) as unknown[]).filter((value): value is string => typeof value === 'string');
   const keep = (i: P2Row) => readableDocument(i, String(contactId), caps['family'] === true, branches, String(secret['wafeq_organization_id']));
   const invoices = await phase2Read(actor, org, connection, 'invoices', 'invoices', { contact: String(contactId) }, undefined, scope);
   let credits: P2Row[] = [], creditError: string | null = null;
   try { credits = await phase2Read(actor, org, connection, 'credit-notes', 'creditNotes', { contact: String(contactId) }, undefined, scope); } catch { creditError = 'تعذر قراءة الإشعارات الدائنة؛ ليست نتيجة فارغة مؤكدة'; }
+  let payments: P2Row[] = [], paymentError: string | null = null;
+  try { payments = await phase2Read(actor, org, connection, 'payments', 'payments', { contact: String(contactId) }, undefined, scope); } catch { paymentError = 'تعذر قراءة سندات وافق؛ تحقق من تصريح قراءة المدفوعات، ولا تعني النتيجة عدم وجودها'; }
   const freshCaps = p2Row(await rpc('_wf_p2_authorize', { _actor: actor, _org: org, _connection: connection, _student: studentId, _action: 'read' }));
   const fresh = await supabaseAdmin.from('wf_customer_links').select('wafeq_contact_id,verified_at,wafeq_organization_id').eq('org_id', org).eq('connection_id', connection).eq('party_id', studentId).eq('party_kind', 'student').is('ended_at', null).single();
   if (fresh.error || !fresh.data.verified_at || fresh.data.wafeq_contact_id !== contactId || fresh.data.wafeq_organization_id !== secret['wafeq_organization_id']) throw new Error('تغير ربط الطالب أثناء القراءة');
+  const freshBranches = await rpc('_wf_p2_document_branches', { _actor: actor, _org: org, _connection: connection, _student: studentId });
+  if (JSON.stringify(freshBranches) !== JSON.stringify(branches)) throw new Error('تغيرت صلاحية الفروع أثناء القراءة');
   const familyKeep = (i: P2Row) => keep(i) && (freshCaps['family'] !== true || i['status'] === 'SENT');
-  return { invoices: invoices.filter(familyKeep), credits: credits.filter(familyKeep), creditError, family: freshCaps['family'] === true, realRead: true };
+  const allowedInvoices = invoices.filter(familyKeep), allowedPayments = payments.filter(p => readableStudentPayment(p, String(contactId), allowedInvoices, freshCaps['family'] === true, String(secret['wafeq_organization_id'])));
+  return { invoices: allowedInvoices, credits: credits.filter(familyKeep), payments: allowedPayments, creditError, paymentError, paymentScopeNotice: payments.length !== allowedPayments.length ? 'حُجبت سندات لا يمكن إثبات ارتباط جميع بنودها بفواتير الطالب المصرح بها؛ لا تُفترض ملكيتها أو فرعها' : null, family: freshCaps['family'] === true, realRead: true };
 }
 export async function phase2Download(actor: string, org: string, connection: string, studentId: string, invoiceId: string) {
   const documents = await phase2Documents(actor, org, connection, studentId);
@@ -166,5 +173,29 @@ export async function phase2InvoiceDetail(actor: string, org: string, connection
   const scope: Phase2Scope = { student: studentId, action: 'read' };
   const detail = (await phase2Read(actor, org, connection, 'invoices', 'invoices', {}, invoiceId, scope))[0];
   if (!detail || detail['id'] !== invoiceId || String(p2Row(detail['contact'])['id'] ?? detail['contact']) !== String(p2Row(original['contact'])['id'] ?? original['contact']) || String(p2Row(detail['branch'])['id'] ?? detail['branch']) !== String(p2Row(original['branch'])['id'] ?? original['branch']) || allowed.family && detail['status'] !== 'SENT') throw new Error('تغير نطاق المستند أثناء القراءة');
+  const final = await phase2Documents(actor, org, connection, studentId);
+  const current = final.invoices.find(i => i['id'] === invoiceId);
+  const finalSecret = await phase2Access(actor, org, connection, scope);
+  if (!current || !readableDocument(detail, String(p2Row(current['contact'])['id'] ?? current['contact']), final.family, [String(p2Row(current['branch'])['id'] ?? current['branch'])], String(finalSecret['wafeq_organization_id']))) throw new Error('تغيرت صلاحية المستند أثناء القراءة');
+  return detail;
+}
+
+export async function phase2Suppliers(actor: string, org: string, connection: string, query: string) {
+  const contacts = await phase2Read(actor, org, connection, 'contacts', 'suppliers', { is_supplier: 'true' });
+  const q = query.trim().toLocaleLowerCase();
+  const suppliers = contacts.filter(c => c['is_supplier'] === true && (!q || ['name','external_id','code'].some(k => String(c[k] ?? '').toLocaleLowerCase().includes(q))));
+  return { suppliers: suppliers.slice(0, 50).map(c => Object.fromEntries(['id','name','external_id','code','is_supplier','address','phone','email'].map(k => [k,c[k] ?? null]))), total: suppliers.length, completeRead: true, noProviderWrites: true };
+}
+export async function phase2DocumentDetail(actor: string, org: string, connection: string, studentId: string, id: string, kind: 'credit' | 'payment') {
+  const allowed = await phase2Documents(actor, org, connection, studentId);
+  const list = kind === 'credit' ? allowed.credits : allowed.payments;
+  if (!list.some(d => d['id'] === id)) throw new Error('المستند خارج نطاق الطالب');
+  const scope: Phase2Scope = { student: studentId, action: 'read' };
+  const detail = (await phase2Read(actor, org, connection, kind === 'credit' ? 'credit-notes' : 'payments', kind === 'credit' ? 'creditNotes' : 'payments', {}, id, scope))[0];
+  const current = await phase2Documents(actor, org, connection, studentId);
+  const original = (kind === 'credit' ? current.credits : current.payments).find(d => d['id'] === id);
+  if (!detail || !original || detail['id'] !== id || String(p2Row(detail['contact'])['id'] ?? detail['contact']) !== String(p2Row(original['contact'])['id'] ?? original['contact'])) throw new Error('تغيرت ملكية المستند أثناء القراءة');
+  if (kind === 'credit' && !readableDocument(detail, String(p2Row(original['contact'])['id'] ?? original['contact']), current.family, [String(p2Row(original['branch'])['id'] ?? original['branch'])], String((await phase2Access(actor, org, connection, scope))['wafeq_organization_id']))) throw new Error('المستند خارج نطاق الطالب');
+  if (kind === 'payment' && !readableStudentPayment(detail, String(p2Row(original['contact'])['id'] ?? original['contact']), current.invoices, current.family, String((await phase2Access(actor, org, connection, scope))['wafeq_organization_id']))) throw new Error('المستند خارج نطاق الطالب');
   return detail;
 }
