@@ -18,8 +18,9 @@ export const ACTIONS: Record<string, string> = {
   insert: "إضافة", update: "تعديل", bank_save: "حفظ بنك", bank_delete: "حذف بنك", account_save: "حفظ حساب", account_activate: "تفعيل حساب", account_deactivate: "إيقاف حساب",
   account_delete: "حذف حساب", connection_save: "حفظ إعدادات اتصال", legacy_migrate: "ترحيل حساب قديم", legacy_migrate_result: "نتيجة الترحيل", conflict: "تعارض حركة",
   logo_update: "تحديث شعار البنك", import_begin: "بدء استيراد", import_complete: "اكتمال استيراد", import_failed: "فشل استيراد", template_save: "حفظ قالب استيراد",
+  test_path_set: "حفظ ربط الاختبار المالي",
 };
-export const ENTITIES: Record<string, string> = { banks: "البنوك", bank_accounts: "الحسابات", bank_connections: "الاتصالات", legacy: "الترحيل", bank_transactions: "الحركات" };
+export const ENTITIES: Record<string, string> = { banks: "البنوك", bank_accounts: "الحسابات", account: "الحسابات", bank_connections: "الاتصالات", legacy: "الترحيل", bank_transactions: "الحركات" };
 
 const ERRORS: [RegExp, string][] = [
   [/production connections are configured only/i, "اتصالات الإنتاج تُضبط على خادم الإنتاج فقط."],

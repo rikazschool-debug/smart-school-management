@@ -41445,6 +41445,11 @@ export type Database = {
         Args: { _active: boolean; _id: string }
         Returns: undefined
       }
+      bank_account_test_path: { Args: { _account: string }; Returns: Json }
+      bank_account_test_path_set: {
+        Args: { _account: string; _linked: boolean }
+        Returns: Json
+      }
       bank_accounts_list: { Args: { _school: string }; Returns: Json }
       bank_admin_accounts: { Args: { _f?: Json; _org: string }; Returns: Json }
       bank_audit_list: { Args: { _f?: Json; _org: string }; Returns: Json }

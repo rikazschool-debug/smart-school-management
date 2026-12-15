@@ -20,6 +20,7 @@ import { BankLogo, BankLogoEditor } from "./bank-logo";
 import { BankSimulator } from "./simulator";
 import { Connections } from "./connections";
 import { OperationTracker } from "./financial-workspace";
+import { TestPathControl } from "./test-path-control";
 import { isConnectionTestClient } from "@/lib/connection-test-policy";
 import { ACCOUNT_STATUS, ACTIONS, CONN_STATUS, ENTITIES, INTEGRATIONS, KINDS, LEGACY_STATUS, SETUP_STATUS, bankError, fmtDate } from "./labels";
 
@@ -182,6 +183,7 @@ function AccountDialog({ orgId, acc, onClose }: { orgId: string; acc: J; onClose
       <div className="flex items-center justify-between gap-2 rounded-md border p-3"><Label htmlFor="ac-vis">إظهار الحساب لولي الأمر</Label><Switch id="ac-vis" checked={v.visible_to_guardian} onCheckedChange={(c) => setV({ ...v, visible_to_guardian: c })} /></div>
       <div className="flex items-center justify-between gap-2 rounded-md border p-3"><Label htmlFor="ac-act">الحساب نشط</Label><Switch id="ac-act" checked={v.active} onCheckedChange={(c) => setV({ ...v, active: c })} /></div>
       <div className="space-y-1 sm:col-span-2"><Label htmlFor="ac-notes">ملاحظات إدارية</Label><Textarea id="ac-notes" value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} /></div>
+      {isConnectionTestClient() && acc.id && acc.bank_code === "MOCK" && <TestPathControl account={acc.id} />}
       <p className="text-xs text-muted-foreground sm:col-span-2">{acc.mock ? "الحساب مخصص للمحاكاة في بيئة الاختبار فقط؛ لا يربط باتصال بنكي ولا يمكنه إرسال حركات خارجية." : "حالة الربط الإلكتروني تُحدَّد عند إعداد الاتصال مع البنك، ولا تُعدَّل يدويًا. إظهار الحساب لولي الأمر مستقل عن حالة الاتصال الإلكتروني بالبنك."}</p>
     </div>
     {err && <p className="text-sm text-destructive">{err}</p>}
