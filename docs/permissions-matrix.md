@@ -1175,3 +1175,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## 2026-12-15 — Banking list scope recovery
 - Listing/reset/refresh continues to use owner-checked bank_admin_accounts with the selected organization; no automatic cross-group lookup or role grants. Organization changes remount banking sections to discard prior filters/dialogs. Reset is read-only; test-path authority and real-account restrictions are unchanged.
+
+## 2026-12-15 — Existing invoice reconciliation
+- Administrative reconciliation is explicitly restricted to the approved test connection/operation, unique verified provider ID and unchanged accounting source. No user permission, role or posting flag is changed. Saved identity is not full payload acceptance: custom-field differences retain needs_review and payment dependency remains blocked.
+- Existing wf_operations_list preserves the same view authorization and only adds saved provider status; no provider credentials or response payload are exposed.
