@@ -16,10 +16,10 @@ create table academic_years(id uuid primary key,school_id uuid,name text,start_d
 create table stages(id uuid primary key,school_id uuid,name text);
 create table grades(id uuid primary key,school_id uuid,stage_id uuid,name text);
 create table terms(id uuid primary key,school_id uuid,year_id uuid,name text,start_date date);
-create table sections(id uuid primary key,school_id uuid,grade_id uuid,year_id uuid,term_id uuid);
+create table sections(id uuid primary key,school_id uuid,grade_id uuid,year_id uuid,term_id uuid,name text);
 create table students(id uuid primary key,school_id uuid,full_name text,status text default 'active',birth_date date,created_at timestamptz default now());
 create table guardians(id uuid primary key,user_id uuid,national_id text);
-create table student_guardians(student_id uuid,guardian_id uuid,verified boolean,can_follow boolean);
+create table student_guardians(student_id uuid,guardian_id uuid,verified boolean,can_follow boolean,created_at timestamptz default now());
 create table enrollments(id uuid primary key default gen_random_uuid(),student_id uuid,school_id uuid,year_id uuid,section_id uuid,status text default 'active',created_at timestamptz default now());
 create table mt_buses(id uuid primary key,school_id uuid,org_id uuid,code text,plate text,capacity integer,active boolean default true,op_status text default 'available');
 create table qa_permissions(user_id uuid,school_id uuid,action text);
@@ -147,12 +147,15 @@ it('discount creation and old-scope changes are frozen for closed schools', asyn
   const d = await rpc<string>('sf_setup_save', [id(12), 'discount', discountInput('Open school', { school_ids: [id(12)] })]);
   expect(d).toMatch(/^[a-f0-9-]{36}$/);
 });
-it('accountant collects 400 of 1000 in a closed year with one receipt and unchanged original price', async () => {
+it('synthetic collection receipts capture each point-in-time balance inside one transaction', async () => {
   await db.exec('reset role');
-  await db.exec(`create function _adm_name(uuid) returns text language sql as $$select 'Test employee'$$; create table sf_counters(org_id uuid,kind text,n bigint,primary key(org_id,kind)); alter table students add column national_id text;`);
+  await db.exec(`create function _adm_name(uuid) returns text language sql as $$select 'Test employee'$$; create table sf_counters(org_id uuid,kind text,n bigint,primary key(org_id,kind)); alter table students add column national_id text; alter table students add column csmart_no text; alter table students add column is_synthetic boolean not null default false; alter table guardians add column full_name text;`);
   const phase3 = readFileSync(new URL('../lib/student-finance/phase3.sql', import.meta.url), 'utf8');
   await db.exec(phase3.slice(phase3.indexOf('create table public.sf_receipts'), phase3.indexOf('create function public._sf_receipt_json')));
+  const receiptFix = readFileSync(new URL('../../supabase/migrations/20261215070028_9d309938-5ab6-49c7-b241-085958d9b877.sql',import.meta.url),'utf8');
+  await db.exec(receiptFix);
   await db.exec(`insert into academic_years(id,school_id,name,status) values('${id(33)}','${id(11)}','Exact closed cycle','current');`);
+  await inspect('update students set is_synthetic=true where id=$1',[id(72)]);
   await user();
   const priceId = await rpc<string>('sf_setup_save', [id(11), 'price', { ...price(), year_id: id(33), term1: 1000, term2: 0 }]);
   await inspect(`insert into sf_obligations(id,student_id,school_id,year_id,term,kind,price_id,price_snapshot,original,amount) select $1,$2,school_id,year_id,1,'tuition',id,to_jsonb(p),1000,1000 from sf_prices p where id=$3`, [id(200), id(72), priceId]);
@@ -162,9 +165,16 @@ it('accountant collects 400 of 1000 in a closed year with one receipt and unchan
   const payload = { method: 'cash', paid_at: '2026-12-01', allocations: [{ obligation_id: id(200), amount: '400.00' }] };
   const c = await rpc<string>('sf_collect', [id(72), id(201), payload]);
   expect(await rpc('sf_collect', [id(72), id(201), payload])).toBe(c);
+  const firstReceipt = (await inspect<{snapshot:{after:{recorded:string;remaining:string}}}>('select snapshot from sf_receipts where collection_id=$1',[c])).rows[0]?.snapshot;
+  expect(Number(firstReceipt?.after.recorded)).toBe(400);
+  expect(Number(firstReceipt?.after.remaining)).toBe(600);
+  const second = await rpc<string>('sf_collect',[id(72),id(202),{...payload,allocations:[{obligation_id:id(200),amount:'300.00'}]}]);
+  const secondReceipt = (await inspect<{snapshot:{after:{recorded:string;remaining:string}}}>('select snapshot from sf_receipts where collection_id=$1',[second])).rows[0]?.snapshot;
+  expect(Number(secondReceipt?.after.recorded)).toBe(700);
+  expect(Number(secondReceipt?.after.remaining)).toBe(300);
   const balance = (await inspect<{ remaining: string }>("select _sf_balance($1)->>'remaining' remaining", [id(200)])).rows[0];
-  expect(Number(balance?.remaining)).toBe(600);
-  expect((await inspect('select * from sf_receipts where collection_id=$1', [c])).rows).toHaveLength(1);
+  expect(Number(balance?.remaining)).toBe(300);
+  expect((await inspect('select * from sf_receipts where collection_id in ($1,$2)', [c,second])).rows).toHaveLength(2);
   expect((await inspect('select * from sf_prices where id=$1', [priceId])).rows[0]).toEqual(before);
   expect(Number((await inspect<{ original: number }>('select original from sf_obligations where id=$1', [id(200)])).rows[0]?.original)).toBe(1000);
 });

@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-15 (synthetic receipt point-in-time fix): no permissions, RLS policies, finance gate, role defaults, or external-posting authority changed. The new receipt helper is service-role-only; the guarded collection RPC uses its immediate point-in-time path only for records marked synthetic, while the existing deferred trigger preserves ordinary collection issuance. The approved target organization's existing synthetic-organization exclusion and disabled financial gate remain unchanged.
+
 2026-12-15 (Wafeq school policy validation): policy approval retains the owner-only guard and requires an approved connection link for school-scoped saves. An existing policy cannot change school, category, or key. Global policies remain available as inherited configuration. No new grant or posting authority.
 
 2026-12-14 (Wafeq phase 2 mapping/POS VAT, test only): general extra-fee, opening-receivable and POS purchase-tax choices reuse the existing owner-only mapping writer and audited references. The new settlement payload helper is service-only; no role default, direct grant, financial-posting authority or production access changed. Account/tax compatibility is enforced in the database, and unsupported input VAT fails closed. Rollback evidence 18/18 plus mapping UI units 3/3; no external send.

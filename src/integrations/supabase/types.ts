@@ -38973,6 +38973,10 @@ export type Database = {
         Args: { _school: string; _students: string[]; _yk: string }
         Returns: Json
       }
+      _sf_receipt_issue: {
+        Args: { _collection: string; _synthetic_point_in_time: boolean }
+        Returns: undefined
+      }
       _sf_receipt_json: {
         Args: {
           r: Omit<

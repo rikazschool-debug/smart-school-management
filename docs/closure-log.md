@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-15 — Synthetic receipt point-in-time snapshots
+- Updated only future synthetic-student collection receipts to issue immediately after allocations, preserving the existing deferred path for other collections and leaving historical receipts untouched. Per-student transaction locking and the existing unique collection link preserve ordering and idempotency.
+- Verification: the migration was applied to the connected test project; the financial gate remains disabled. The affected PGlite regression now applies the exact migration and checks two collections in one transaction retain distinct balances. No collections were created in the hosted database and no Wafeq request was made.
+- Phase 2/3 financial acceptance remains blocked: the approved school's organization is explicitly excluded by `_test_org_is_synthetic`, has 258 non-synthetic students, and the financial test gate is false. No gate or posting authority was widened.
+
 ## 2026-12-15 — Wafeq school policy safeguards
 - The policy form only offers linked schools and accepts explicit validity dates. A school financial period requires both dates before approval. Item-specific pricing applies only to the selected item and its school; draft-only issuance produces a DRAFT preview.
 
