@@ -11,9 +11,9 @@ it('an exact dual reference does not hide a second contact with the same student
   expect(matchStudent(student, [contact, { ...contact, id: 'legacy', external_id: 'other' }], true, field).state).toBe('conflict');
   expect(matchStudent(student, [contact, { id: 'sibling', phone: student.phone, name: student.name }], true, field).state).toBe('ready');
 });
-it('an imported C-Smart value is evidence only, never an invented accounting number or student address', () => {
+it('canonical C-Smart requires a saved identical reference and never supplies an invented address', () => {
   expect(studentReferenceEvidence({ csmart_no: '000158' }, {})).toMatchObject({ student_number: '', address: '', csmartAvailable: true });
-  expect(studentReferenceEvidence({ csmart_no: '158' }, { student_number: '000158', address: 'عنوان محفوظ' })).toMatchObject({ student_number: '000158', address: 'عنوان محفوظ' });
+  expect(studentReferenceEvidence({ csmart_no: '158' }, { student_number: '000158', address: 'عنوان محفوظ' })).toMatchObject({ student_number: '', address: 'عنوان محفوظ', referenceConflict: true });
 });
 const invoice = { id: 'issued', status: 'SENT', contact: 'contact', branch: 'historic', amount: '100', currency: 'SAR', tax_amount_type: 'TAX_EXCLUSIVE', line_items: [{ description: 'رسوم', quantity: 1, unit_amount: '100', item: 'item', tax_rate: 'tax' }] };
 const payment = { id: 'payment', contact: 'contact', journal: 'journal', invoice_payments: [{ invoice: 'issued', amount: '20' }] };

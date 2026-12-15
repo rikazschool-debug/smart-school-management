@@ -33918,6 +33918,71 @@ export type Database = {
           },
         ]
       }
+      wf_phase2_contact_runs: {
+        Row: {
+          connection_id: string
+          contact_id: string | null
+          created_at: string
+          id: string
+          org_id: string
+          organization: string
+          request_hash: string
+          revision: number
+          state: string
+          student_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          contact_id?: string | null
+          created_at?: string
+          id?: string
+          org_id: string
+          organization: string
+          request_hash: string
+          revision: number
+          state: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          contact_id?: string | null
+          created_at?: string
+          id?: string
+          org_id?: string
+          organization?: string
+          request_hash?: string
+          revision?: number
+          state?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_phase2_contact_runs_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_contact_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_contact_runs_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_phase2_service_links: {
         Row: {
           approved: boolean
@@ -40179,6 +40244,26 @@ export type Database = {
         }
         Returns: Json
       }
+      _wf_p2_contact_claim: {
+        Args: {
+          _actor: string
+          _connection: string
+          _hash: string
+          _org: string
+          _organization: string
+          _revision: number
+          _student: string
+        }
+        Returns: Json
+      }
+      _wf_p2_contact_finish: {
+        Args: { _actor: string; _contact: string; _run: string; _state: string }
+        Returns: undefined
+      }
+      _wf_p2_csmart_sync: {
+        Args: { _org: string; _student: string }
+        Returns: string
+      }
       _wf_p2_document_branches: {
         Args: {
           _actor: string
@@ -40215,6 +40300,10 @@ export type Database = {
         }
         Returns: Json
       }
+      _wf_p2_readiness: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: Json
+      }
       _wf_p2_ref_save: {
         Args: {
           _actor: string
@@ -40225,6 +40314,21 @@ export type Database = {
           _student: string
         }
         Returns: undefined
+      }
+      _wf_p2_ref_save_canonical: {
+        Args: {
+          _actor: string
+          _address: string
+          _connection: string
+          _number: string
+          _org: string
+          _student: string
+        }
+        Returns: undefined
+      }
+      _wf_p2_ref_sync_batch: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: Json
       }
       _wf_p2_service_save: {
         Args: {

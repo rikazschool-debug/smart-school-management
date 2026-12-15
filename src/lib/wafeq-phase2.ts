@@ -11,7 +11,9 @@ export function studentNumberField(fields: P2Row[]) {
 }
 export function contactIdentity(c: P2Row) { return p2Rows(c['company_identification']).filter(i => ['NAT', 'IQA'].includes(String(i['type']))).map(i => i['value']); }
 export function studentReferenceEvidence(student: P2Row, reference: P2Row) {
-  return { student_number: reference['student_number'] ?? '', address: reference['address'] ?? '', numberSource: reference['student_number'] ? 'مرجع محاسبي ثابت محفوظ على مستوى المجموعة' : 'لا يوجد مرجع محاسبي ثابت محفوظ؛ لا يُولّد رقم بديل ولا يُستخدم رقم C-Smart تلقائيًا', csmartAvailable: !!student['csmart_no'], addressSource: reference['address'] ? 'عنوان محفوظ صراحة في مرجع الربط' : 'لا يوجد عنوان موثوق محفوظ للربط؛ عنوان النقل لا يُفترض أنه عنوان الطالب' };
+  const number = reference['student_number'], canonical = student['csmart_no'];
+  const conflict = !!number && number !== canonical;
+  return { student_number: conflict ? '' : number ?? '', address: reference['address'] ?? '', numberSource: conflict ? 'تعارض بين رقم C-Smart والمرجع المحفوظ؛ لا تغيير تلقائي' : number ? 'رقم C-Smart المعتمد محفوظ نصيًا كمرجع ثابت على مستوى المجموعة' : 'رقم C-Smart غير محفوظ كمرجع متحقق؛ لا يُنشأ رقم بديل', referenceConflict: conflict, csmartAvailable: !!canonical, addressSource: reference['address'] ? 'عنوان محفوظ صراحة في مرجع الربط' : 'يلزم استكمال عنوان المرجع المحاسبي؛ عنوان النقل لا يُفترض أنه عنوان الطالب' };
 }
 export type StudentMatch = { state: 'linked' | 'ready' | 'missing' | 'conflict' | 'review' | 'incomplete'; reason: string; contactId?: string };
 export function matchStudent(s: P2Row, contacts: P2Row[], complete: boolean, field?: P2Row, previous?: string): StudentMatch {
@@ -24,7 +26,9 @@ export function matchStudent(s: P2Row, contacts: P2Row[], complete: boolean, fie
   if (exact.length === 1) {
     const c = exact[0]!;
     if (contacts.some(other => other['id'] !== c['id'] && contactIdentity(other).includes(s['national_id']))) return { state: 'conflict', reason: 'هوية الطالب موجودة في أكثر من جهة؛ يلزم مراجعة دون دمج تلقائي' };
-    if (c['is_customer'] !== true || !contactIdentity(c).includes(s['national_id']) || p2Row(c['custom_fields'])[String(field['id'])] !== number || (previous && previous !== c['id'])) return { state: 'conflict', reason: 'تعارض الهوية أو المرجعين أو الربط السابق' };
+    if (c['is_customer'] !== true || !contactIdentity(c).includes(s['national_id']) || (previous && previous !== c['id'])) return { state: 'conflict', reason: 'تعارض الهوية أو المرجعين أو الربط السابق' };
+    const custom = p2Row(c['custom_fields'])[String(field['id'])];
+    if (custom !== number) return custom == null || custom === '' ? { state: 'review', reason: 'المرجع الخارجي والهوية مطابقان؛ يلزم استكمال حقل رقم الطالب بتأكيد صريح' } : { state: 'conflict', reason: 'حقل رقم الطالب يحمل مرجعًا مختلفًا؛ لا يُستبدل' };
     return { state: previous ? 'linked' : 'ready', reason: 'تطابق نصي تام للرقم والهوية والحقل المخصص', contactId: String(c['id']) };
   }
   if (previous) return { state: 'review', reason: 'فقدان ربط سابق؛ لا يُنشأ عميل بديل' };

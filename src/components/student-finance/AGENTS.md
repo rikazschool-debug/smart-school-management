@@ -46,3 +46,5 @@
 - Collection-channel owner execution bypasses only the per-outlet user-list check, under is_org_owner and the same active outlet/method rules; actions retain the owner identity. Why: honor owner delegation without broad staff grants.
 
 - Phase-two draft/credit simulations persist separately and re-read sources before saving; generic official-document files prepare before a synchronous download click. Why: preserve safe replay and real file delivery without financial execution.
+
+- Phase-two reference editors lock the exact canonical C-Smart value and edit only the existing accounting-reference address; all existing delegated reference checks remain server-side. Why: one approved immutable number, never a per-screen alternative.

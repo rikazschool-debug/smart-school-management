@@ -37,5 +37,9 @@ export async function serviceSave(actor: string, org: string, connection: string
     if (branch.error || branch.data.branch_id !== WAFEQ_PHASE2_BRANCHES[dimension.branch_code]) throw new Error('معرّف الفرع لا يطابق الربط المتحقق للمنشأة؛ لم يتغير الربط الحالي');
   }
   const r = await supabaseAdmin.rpc('_wf_p2_service_save', { _actor: actor, _org: org, _connection: connection, _p: p as never, _proof: proof as never });
-  if (r.error) throw new Error('تعذر الحفظ؛ تحقق من المدرسة والعام والمرحلة والصف وخريطة الخدمة'); return { id: r.data, approved: input['approved'] === true, localOnly: true };
+  if (r.error) throw new Error('تعذر الحفظ؛ تحقق من المدرسة والعام والمرحلة والصف وخريطة الخدمة');
+  const persisted = await supabaseAdmin.from('wf_phase2_service_links').select('*').eq('id', String(r.data)).eq('connection_id', connection).single();
+  const current = await phase2Access(actor, org, connection);
+  if (persisted.error || !persisted.data || current['revision'] !== secret['revision'] || current['wafeq_organization_id'] !== secret['wafeq_organization_id'] || ['school_id','year_id','stage_id','grade_id','source_transport_type','sku','approved'].some(key => (persisted.data as unknown as P2Row)[key] !== input[key])) throw new Error('حُفظ الطلب لكن لم تتأكد إعادة قراءته بنفس البيانات والاتصال؛ أعد القراءة قبل الاعتماد');
+  return { id: r.data, approved: input['approved'] === true, localOnly: true, persistenceVerified: true };
 }
