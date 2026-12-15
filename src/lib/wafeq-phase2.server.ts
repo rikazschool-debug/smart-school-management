@@ -5,6 +5,7 @@ import { isConnectionTestBackend } from './connection-test-policy';
 import { matchStudent, p2Row, p2Rows, studentNumberField, verifyPhase2Items, type P2Row } from './wafeq-phase2';
 import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
 import { serviceBinding, readableDocument } from './wafeq-phase2-services';
+import { additionalWorkbookItems } from './wafeq-phase2-workbook';
 async function rpc(name: string, args: P2Row) { const r = await supabaseAdmin.rpc(name as never, args as never); if (r.error) throw new Error('تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة'); return r.data as unknown; }
 export type Phase2Scope = { student: string; action: 'read' | 'preview' | 'reference' };
 export async function phase2Access(actor: string, org: string, connection: string, scope?: Phase2Scope) {
@@ -42,7 +43,7 @@ export async function phase2Read(actor: string, org: string, connection: string,
 export async function phase2Catalog(actor: string, org: string, connection: string, scope?: Phase2Scope) {
   const [items, fields] = await Promise.all([phase2Read(actor, org, connection, 'items', 'items', {}, undefined, scope), phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope)]);
   const numberField = studentNumberField(fields);
-  return { items: verifyPhase2Items(items), fields, studentFieldReady: !!numberField, studentFieldReason: numberField ? 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى' : 'يلزم تهيئة حقل رقم الطالب في وافق', liveRead: true, noProviderWrites: true };
+  return { items: verifyPhase2Items(items), additionalItems: additionalWorkbookItems(items), fields, studentFieldReady: !!numberField, studentFieldReason: numberField ? 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى' : 'يلزم تهيئة حقل رقم الطالب في وافق', liveRead: true, noProviderWrites: true };
 }
 export async function phase2Students(actor: string, org: string, connection: string, offset: number, query: string, studentId?: string, scope?: Phase2Scope) {
   await phase2Access(actor, org, connection, scope);

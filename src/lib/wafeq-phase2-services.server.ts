@@ -1,6 +1,7 @@
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { phase2Access, phase2Read } from './wafeq-phase2.server';
-import { ORIGINAL_BRANCHES, serviceDimension } from './wafeq-phase2-services';
+import { WAFEQ_PHASE2_BRANCHES, serviceDimension } from './wafeq-phase2-services';
+import { WAFEQ_PHASE2_ORGANIZATION } from './wafeq-phase2-map';
 import { p2Rows, type P2Row } from './wafeq-phase2';
 export async function serviceSetup(actor: string, org: string, connection: string, school = '', year = '') {
   await phase2Access(actor, org, connection);
@@ -19,7 +20,8 @@ export async function serviceSetup(actor: string, org: string, connection: strin
   return { schools: schools.data, links: links.data, years: years.data, grades, stages };
 }
 export async function serviceSave(actor: string, org: string, connection: string, input: P2Row) {
-  await phase2Access(actor, org, connection);
+  const secret = await phase2Access(actor, org, connection);
+  if (secret['wafeq_organization_id'] !== WAFEQ_PHASE2_ORGANIZATION) throw new Error('خريطة Items.xlsx تخص منشأة الراء التجريبية فقط');
   const dimension = serviceDimension(String(input['sku']));
   const p = { ...input, branch_code: dimension.branch_code, kind: dimension.kind, transport_option: dimension.transportOption, wafeq_item_id: dimension.wafeq_item_id };
   let proof: P2Row = {};
@@ -28,7 +30,7 @@ export async function serviceSave(actor: string, org: string, connection: string
     const matches = items.filter(i => i['id'] === dimension.wafeq_item_id && i['sku'] === dimension.sku && i['is_active'] !== false);
     if (matches.length !== 1 || items.filter(i => i['sku'] === dimension.sku).length !== 1) throw new Error('الصنف غير متحقق في المنشأة؛ يمكن حفظ ربط مسودة فقط'); proof = matches[0]!;
     const branch = await supabaseAdmin.from('wf_school_links').select('branch_id').eq('connection_id', connection).eq('school_id', String(input['school_id'])).eq('approved', true).single();
-    if (branch.error || branch.data.branch_id !== ORIGINAL_BRANCHES[dimension.branch_code]) throw new Error('معرّف الفرع يختلف عن الخريطة الأصلية؛ لم يتغير الربط الحالي');
+    if (branch.error || branch.data.branch_id !== WAFEQ_PHASE2_BRANCHES[dimension.branch_code]) throw new Error('معرّف الفرع لا يطابق الربط المتحقق للمنشأة؛ لم يتغير الربط الحالي');
   }
   const r = await supabaseAdmin.rpc('_wf_p2_service_save', { _actor: actor, _org: org, _connection: connection, _p: p as never, _proof: proof as never });
   if (r.error) throw new Error('تعذر الحفظ؛ تحقق من المدرسة والعام والمرحلة والصف وخريطة الخدمة'); return { id: r.data, approved: input['approved'] === true, localOnly: true };

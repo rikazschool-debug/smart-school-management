@@ -1,0 +1,737 @@
+{
+  "organization": "org_jCBmR86vFM3esU",
+  "items": [
+    {
+      "id": "itm_GvHwve4hoCtXPSCoBUwLCL",
+      "sku": "QAN-TUI-PRI-06",
+      "name": "قناديل الشرق | رسوم دراسية | الابتدائية | السادس",
+      "is_active": true
+    },
+    {
+      "id": "itm_Pc3bj4etyJrGVdkMoz2Zi6",
+      "sku": "QAN-TUI-PRI-05",
+      "name": "قناديل الشرق | رسوم دراسية | الابتدائية | الخامس",
+      "is_active": true
+    },
+    {
+      "id": "itm_Z6RXCrgt96fttMv9LxLczE",
+      "sku": "QAN-TUI-PRI-04",
+      "name": "قناديل الشرق | رسوم دراسية | الابتدائية | الرابع",
+      "is_active": true
+    },
+    {
+      "id": "itm_GFCBRhtVb2Tgc6f6Zxj4Fe",
+      "sku": "QAN-TUI-PRI-03",
+      "name": "قناديل الشرق | رسوم دراسية | الابتدائية | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_cV9rcLmNJotua8hti5mhFH",
+      "sku": "QAN-TUI-PRI-02",
+      "name": "قناديل الشرق | رسوم دراسية | الابتدائية | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_A5te5BJeJBjpQsiZJn6Toa",
+      "sku": "QAN-TUI-PRI-01",
+      "name": "قناديل الشرق | رسوم دراسية | الابتدائية | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_7cdJT4MsQUZTs9LSkep3Zh",
+      "sku": "QAN-TUI-MID-03",
+      "name": "قناديل الشرق | رسوم دراسية | المتوسطة | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_UFkVJ5Th6UhSX2yE2WLs26",
+      "sku": "QAN-TUI-MID-02",
+      "name": "قناديل الشرق | رسوم دراسية | المتوسطة | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_hU9E8vh8AyzcrETzjezwFE",
+      "sku": "QAN-TUI-MID-01",
+      "name": "قناديل الشرق | رسوم دراسية | المتوسطة | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_L6ZhNdtW6UievXBtXuxTxe",
+      "sku": "QAN-TUI-KG-03",
+      "name": "قناديل الشرق | رسوم دراسية | رياض الأطفال | مستوى ثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_Gd4EGiSJS33RtQXpNSopxc",
+      "sku": "QAN-TUI-KG-02",
+      "name": "قناديل الشرق | رسوم دراسية | رياض الأطفال | مستوى ثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_g7Uns2jnYKkxJgD4ZEjtky",
+      "sku": "QAN-TUI-KG-01",
+      "name": "قناديل الشرق | رسوم دراسية | رياض الأطفال | مستوى أول",
+      "is_active": true
+    },
+    {
+      "id": "itm_PTwAzNfx69gAJhKAMFWawN",
+      "sku": "QAN-TRN-RT-FAR",
+      "name": "قناديل الشرق | المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_RDqfoPD5wwb5k8iM9L4rJF",
+      "sku": "QAN-TRN-RT-BASE",
+      "name": "قناديل الشرق | المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "id": "itm_5icMJBT7eTWXerP5RZmbhA",
+      "sku": "QAN-TRN-OW-FAR",
+      "name": "قناديل الشرق | المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_K3ri2cLEHF5MDLUVvWXtRW",
+      "sku": "QAN-TRN-OW-BASE",
+      "name": "قناديل الشرق | المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "id": "itm_7B3Q7WoGotFgQtwUM75Gjd",
+      "sku": "DHG-TUI-MID-03",
+      "name": "الضاحية بنات | رسوم دراسية | المتوسطة | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_eg4rtff3viqkYwZ9MwJzqj",
+      "sku": "DHG-TUI-MID-02",
+      "name": "الضاحية بنات | رسوم دراسية | المتوسطة | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_mpdSYGwShZDnmYiMRGsu9q",
+      "sku": "DHG-TUI-MID-01",
+      "name": "الضاحية بنات | رسوم دراسية | المتوسطة | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_hm2Zre2BRyjng9tREihwpZ",
+      "sku": "DHG-TUI-KG-03",
+      "name": "الضاحية بنات | رسوم دراسية | رياض الأطفال | مستوى ثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_is4gP9y3ZHkG3noxUd9Hv5",
+      "sku": "DHG-TUI-KG-02",
+      "name": "الضاحية بنات | رسوم دراسية | رياض الأطفال | مستوى ثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_cs2G2HWwwZvj2ENXXN43Dy",
+      "sku": "DHG-TUI-KG-01",
+      "name": "الضاحية بنات | رسوم دراسية | رياض الأطفال | مستوى أول",
+      "is_active": true
+    },
+    {
+      "id": "itm_BW9VQ2DyGLRCHiEPJBAgkF",
+      "sku": "DHG-TUI-EARLY-06",
+      "name": "الضاحية بنات | رسوم دراسية | الطفولة المبكرة | السادس",
+      "is_active": true
+    },
+    {
+      "id": "itm_LMyrpSRmLoQGZK3ZzLUmP5",
+      "sku": "DHG-TUI-EARLY-05",
+      "name": "الضاحية بنات | رسوم دراسية | الطفولة المبكرة | الخامس",
+      "is_active": true
+    },
+    {
+      "id": "itm_7PdM7RA8dgFkfXVgAeBPwR",
+      "sku": "DHG-TUI-EARLY-04",
+      "name": "الضاحية بنات | رسوم دراسية | الطفولة المبكرة | الرابع",
+      "is_active": true
+    },
+    {
+      "id": "itm_H7yVJcdMpVYxDpDwLM9BjC",
+      "sku": "DHG-TUI-EARLY-03",
+      "name": "الضاحية بنات | رسوم دراسية | الطفولة المبكرة | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_NcK44hPXDcgjkZuYLfhYEL",
+      "sku": "DHG-TUI-EARLY-02",
+      "name": "الضاحية بنات | رسوم دراسية | الطفولة المبكرة | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_cpZgQd8bU5H6vLij5mqFy3",
+      "sku": "DHG-TUI-EARLY-01",
+      "name": "الضاحية بنات | رسوم دراسية | الطفولة المبكرة | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_b9WHSVtPXbo2z7s2YiHgnY",
+      "sku": "DHG-TRN-RT-FAR",
+      "name": "الضاحية بنات | المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_4iMLShsdn2frWopiFfERLR",
+      "sku": "DHG-TRN-RT-BASE",
+      "name": "الضاحية بنات | المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "id": "itm_JdyUJzSacopg5q7EMeYSTo",
+      "sku": "DHG-TRN-OW-FAR",
+      "name": "الضاحية بنات | المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_cww7sHp9sjJuVgrcqCoFYr",
+      "sku": "DHG-TRN-OW-BASE",
+      "name": "الضاحية بنات | المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "id": "itm_iXkQiMQmy45Ue7yDnX3E4z",
+      "sku": "DHB-TUI-SEC-03",
+      "name": "الضاحية بنين | رسوم دراسية | الثانوية | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_g6MfvbnoqgxKrZACi2gkQH",
+      "sku": "DHB-TUI-SEC-02",
+      "name": "الضاحية بنين | رسوم دراسية | الثانوية | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_FeMjgMxTnxKFW7Ss7hE3kR",
+      "sku": "DHB-TUI-SEC-01",
+      "name": "الضاحية بنين | رسوم دراسية | الثانوية | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_TRWxLm3Xd7EFKCbo7kFM8i",
+      "sku": "DHB-TUI-PRI-06",
+      "name": "الضاحية بنين | رسوم دراسية | الابتدائية | السادس",
+      "is_active": true
+    },
+    {
+      "id": "itm_4EPpp9jwAnXqeCRS29AMSW",
+      "sku": "DHB-TUI-PRI-05",
+      "name": "الضاحية بنين | رسوم دراسية | الابتدائية | الخامس",
+      "is_active": true
+    },
+    {
+      "id": "itm_jjzBCVeCYzLqQfr89hJj42",
+      "sku": "DHB-TUI-PRI-04",
+      "name": "الضاحية بنين | رسوم دراسية | الابتدائية | الرابع",
+      "is_active": true
+    },
+    {
+      "id": "itm_Zcf2h76igw2ZJssgHGufkw",
+      "sku": "DHB-TUI-PRI-03",
+      "name": "الضاحية بنين | رسوم دراسية | الابتدائية | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_Jm2haEzEhXNHe9cNxAESYt",
+      "sku": "DHB-TUI-PRI-02",
+      "name": "الضاحية بنين | رسوم دراسية | الابتدائية | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_MGx9xdstUKDtWQEr8BVBAX",
+      "sku": "DHB-TUI-PRI-01",
+      "name": "الضاحية بنين | رسوم دراسية | الابتدائية | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_CHzgsx5J2jGnwfaSqmiVQ8",
+      "sku": "DHB-TUI-MID-03",
+      "name": "الضاحية بنين | رسوم دراسية | المتوسطة | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_QXqUfyazkRj3S6kbrKYyUj",
+      "sku": "DHB-TUI-MID-02",
+      "name": "الضاحية بنين | رسوم دراسية | المتوسطة | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_EkvntGK6AaUVzcmUXXcu6y",
+      "sku": "DHB-TUI-MID-01",
+      "name": "الضاحية بنين | رسوم دراسية | المتوسطة | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_huAsXbu7N7SuZLVrrEWrpf",
+      "sku": "DHB-TRN-RT-FAR",
+      "name": "الضاحية بنين | المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_Uq5EwjyRKwxjKdAn8EHKot",
+      "sku": "DHB-TRN-RT-BASE",
+      "name": "الضاحية بنين | المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "id": "itm_CgtBqy9ZY6A8762kUQrXad",
+      "sku": "DHB-TRN-OW-FAR",
+      "name": "الضاحية بنين | المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_jkrDTUDK9fgyUvsP8RRwfF",
+      "sku": "DHB-TRN-OW-BASE",
+      "name": "الضاحية بنين | المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "id": "itm_QZSpVH3hT59yRbjQrXeymh",
+      "sku": "AJY-TUI-PRI-06",
+      "name": "أجيال المعالي | رسوم دراسية | الابتدائية | السادس",
+      "is_active": true
+    },
+    {
+      "id": "itm_6LoNNV8PpevnxoM2Ftw7tz",
+      "sku": "AJY-TUI-PRI-05",
+      "name": "أجيال المعالي | رسوم دراسية | الابتدائية | الخامس",
+      "is_active": true
+    },
+    {
+      "id": "itm_DUdcSV3drkoF8oZqznQaH6",
+      "sku": "AJY-TUI-PRI-04",
+      "name": "أجيال المعالي | رسوم دراسية | الابتدائية | الرابع",
+      "is_active": true
+    },
+    {
+      "id": "itm_do49g8my5fXKehjt7uZux9",
+      "sku": "AJY-TUI-PRI-03",
+      "name": "أجيال المعالي | رسوم دراسية | الابتدائية | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_d9NBNkXALEqVSyMiGLCWS5",
+      "sku": "AJY-TUI-PRI-02",
+      "name": "أجيال المعالي | رسوم دراسية | الابتدائية | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_hWNPoxitAyWNRTGbGLANNt",
+      "sku": "AJY-TUI-PRI-01",
+      "name": "أجيال المعالي | رسوم دراسية | الابتدائية | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_VzYqSHfgvTk3yYiieTBQNy",
+      "sku": "AJY-TUI-MID-03",
+      "name": "أجيال المعالي | رسوم دراسية | المتوسطة | الثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_k2vRQhC2iEs9WxJGTXQZms",
+      "sku": "AJY-TUI-MID-02",
+      "name": "أجيال المعالي | رسوم دراسية | المتوسطة | الثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_QTPqPKxn52LhndFuLaw92Z",
+      "sku": "AJY-TUI-MID-01",
+      "name": "أجيال المعالي | رسوم دراسية | المتوسطة | الأول",
+      "is_active": true
+    },
+    {
+      "id": "itm_if4CcGYT77iiyFnfVoVfQ9",
+      "sku": "AJY-TUI-KG-03",
+      "name": "أجيال المعالي | رسوم دراسية | رياض الأطفال | مستوى ثالث",
+      "is_active": true
+    },
+    {
+      "id": "itm_RM4hphHUVqfymPARnxH5Ma",
+      "sku": "AJY-TUI-KG-02",
+      "name": "أجيال المعالي | رسوم دراسية | رياض الأطفال | مستوى ثاني",
+      "is_active": true
+    },
+    {
+      "id": "itm_JVi9mwv7XEBo9H8RR9TTBc",
+      "sku": "AJY-TUI-KG-01",
+      "name": "أجيال المعالي | رسوم دراسية | رياض الأطفال | مستوى أول",
+      "is_active": true
+    },
+    {
+      "id": "itm_A7emfpY4kVoMidudtFzL3b",
+      "sku": "AJY-TRN-RT-FAR",
+      "name": "أجيال المعالي | المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_cBfT4PoJHYtApMMuSqvYtr",
+      "sku": "AJY-TRN-RT-BASE",
+      "name": "أجيال المعالي | المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "id": "itm_MXmc4J6UVSZemavU5nz7MK",
+      "sku": "AJY-TRN-OW-FAR",
+      "name": "أجيال المعالي | المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "id": "itm_LWCFxrkaPMNo4zAywe895b",
+      "sku": "AJY-TRN-OW-BASE",
+      "name": "أجيال المعالي | المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "id": "itm_oQfWDYwGEPUPBDPfpRBnPa",
+      "sku": "",
+      "name": "الزي المدرسي",
+      "is_active": true
+    }
+  ],
+  "workbook": [
+    {
+      "sku": "AJY-TRN-OW-BASE",
+      "name": "المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TRN-OW-FAR",
+      "name": "المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TRN-RT-BASE",
+      "name": "المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TRN-RT-FAR",
+      "name": "المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-KG-01",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى أول",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-KG-02",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى ثاني",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-KG-03",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى ثالث",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-MID-01",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-MID-02",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-MID-03",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-PRI-01",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-PRI-02",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-PRI-03",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-PRI-04",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الرابع",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-PRI-05",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الخامس",
+      "is_active": true
+    },
+    {
+      "sku": "AJY-TUI-PRI-06",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف السادس",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-COURSE-ACH",
+      "name": "دورة التحصيلي",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-COURSE-APT",
+      "name": "دورة القدرات",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TRN-FAR",
+      "name": "الضاحية بنين | المواصلات المدرسية | أحياء بعيدة",
+      "is_active": false
+    },
+    {
+      "sku": "DHB-TRN-OW-BASE",
+      "name": "المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TRN-OW-FAR",
+      "name": "المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TRN-RT-BASE",
+      "name": "المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TRN-RT-FAR",
+      "name": "المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-MID-01",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-MID-02",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-MID-03",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-PRI-01",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-PRI-02",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-PRI-03",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-PRI-04",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الرابع",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-PRI-05",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الخامس",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-PRI-06",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف السادس",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-SEC-01",
+      "name": "رسوم دراسية | المرحلة الثانوية | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-SEC-02",
+      "name": "رسوم دراسية | المرحلة الثانوية | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "DHB-TUI-SEC-03",
+      "name": "رسوم دراسية | المرحلة الثانوية | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TRN-FAR",
+      "name": "الضاحية بنات | المواصلات المدرسية | أحياء بعيدة",
+      "is_active": false
+    },
+    {
+      "sku": "DHG-TRN-OW-BASE",
+      "name": "المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TRN-OW-FAR",
+      "name": "المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TRN-RT-BASE",
+      "name": "المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TRN-RT-FAR",
+      "name": "المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-EARLY-01",
+      "name": "رسوم دراسية | الطفولة المبكرة | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-EARLY-02",
+      "name": "رسوم دراسية | الطفولة المبكرة | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-EARLY-03",
+      "name": "رسوم دراسية | الطفولة المبكرة | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-EARLY-04",
+      "name": "رسوم دراسية | الطفولة المبكرة | الصف الرابع",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-EARLY-05",
+      "name": "رسوم دراسية | الطفولة المبكرة | الصف الخامس",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-EARLY-06",
+      "name": "رسوم دراسية | الطفولة المبكرة | الصف السادس",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-KG-01",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى أول",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-KG-02",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى ثاني",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-KG-03",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى ثالث",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-MID-01",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-MID-02",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "DHG-TUI-MID-03",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TRN-OW-BASE",
+      "name": "المواصلات المدرسية | مسار واحد",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TRN-OW-FAR",
+      "name": "المواصلات المدرسية | مسار واحد للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TRN-RT-BASE",
+      "name": "المواصلات المدرسية | مسارين",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TRN-RT-FAR",
+      "name": "المواصلات المدرسية | مسارين للأحياء البعيدة",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-KG-01",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى أول",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-KG-02",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى ثاني",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-KG-03",
+      "name": "رسوم دراسية | رياض الأطفال | مستوى ثالث",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-MID-01",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-MID-02",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-MID-03",
+      "name": "رسوم دراسية | المرحلة المتوسطة | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-PRI-01",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الأول",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-PRI-02",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الثاني",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-PRI-03",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الثالث",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-PRI-04",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الرابع",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-PRI-05",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف الخامس",
+      "is_active": true
+    },
+    {
+      "sku": "QAN-TUI-PRI-06",
+      "name": "رسوم دراسية | المرحلة الابتدائية | الصف السادس",
+      "is_active": true
+    }
+  ]
+}

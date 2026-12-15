@@ -44,6 +44,14 @@ export function verifyPhase2Items(items: P2Row[]) {
 }
 export function phase2Term(field: P2Row | undefined, term: number, enabledTerms: number[]) {
   if (!enabledTerms.includes(term) || ![1, 2, 3].includes(term) || !field || field['is_active'] === false || field['is_line_item_field'] || !Array.isArray(field['apply_to']) || !field['apply_to'].includes('SALES') || p2Row(field['config'])['field_type'] !== 'SELECT') return undefined;
-  const values = ['fohqc', '4gji7', 'dh301']; const value = values[term - 1];
-  return p2Rows(p2Row(p2Row(field['config'])['metadata'])['choices']).some(c => c['value'] === value) ? { [String(field['id'])]: value } : undefined;
+  if (!/^cf_[A-Za-z0-9_]+$/.test(String(field['id']))) return undefined;
+  const choices = p2Rows(p2Row(p2Row(field['config'])['metadata'])['choices']);
+  const label = ['الأول', 'الثاني', 'الثالث'][term - 1], historic = ['fohqc', '4gji7', 'dh301'][term - 1];
+  const matches = choices.filter(c => c['label'] === label || (!c['label'] && c['value'] === historic));
+  const value = matches.length === 1 ? matches[0]?.['value'] : undefined;
+  return typeof value === 'string' && value && choices.filter(c => c['value'] === value).length === 1 ? { [String(field['id'])]: value } : undefined;
+}
+export function phase2TermField(fields: P2Row[]) {
+  const candidates = fields.filter(f => (f['name_ar'] === 'الفصل الدراسي' || f['name'] === 'الفصل الدراسي' || f['name'] === 'Academic term') && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('SALES') && p2Row(f['config'])['field_type'] === 'SELECT');
+  return candidates.length === 1 ? candidates[0] : undefined;
 }

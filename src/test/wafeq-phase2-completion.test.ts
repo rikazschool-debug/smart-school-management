@@ -49,6 +49,6 @@ it('credit selects an original line, preserves its branch/tax and never reapplie
  const r=phase2CreditPreview(original,'20','سبب','2026-12-15','n',0);expect(r.payload['branch']).toBe('b');expect((r.payload['line_items'] as Record<string,unknown>[])[0]).toMatchObject({unit_amount:'20',tax_rate:'edu',tax_exemption_reason:'VATEX-SA-EDU'});expect((r.payload['line_items'] as Record<string,unknown>[])[0]).not.toHaveProperty('discount_amount');expect(()=>phase2CreditPreview(original,'91','سبب','2026-12-15','n',0)).toThrow('credit_exceeds_original');expect(original.line_items[0]?.discount_amount).toBe('10');
 });
 
-it('preview discounts never masquerade as unsupported official line-discount fields',()=>{
- const r=combinePhase2Previews([invoice('a','100')],[],{kind:'fixed',value:'10'},rates);expect(r.lines[0]?.['discount_amount']).toBe('10.00');expect(r.payload.line_items[0]).not.toHaveProperty('discount_amount');expect(r.blockers.some(b=>b.includes('خصم رأس الفاتورة'))).toBe(true);
+it('uses the documented header discount for uniform tax and a separate discount account without doubling',()=>{
+ const r=combinePhase2Previews([invoice('a','100')],[],{kind:'fixed',value:'10'},rates);expect(r.lines[0]?.['discount_amount']).toBe('10.00');expect(r.payload.line_items[0]).not.toHaveProperty('discount_amount');expect(r.payload.line_items[0]?.discount).toBe(0);expect(r.payload).toHaveProperty('discount_amount','10.00');expect(r.blockers).toEqual([]);
 });
