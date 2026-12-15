@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-15 (phase-one read refusal): confirmed the 11:24:59 refusal belongs to the new «test» connection with no saved read approval, not the established «اختبار» connection with a current approval. Owners must explicitly grant per-connection read consent; no role bypass or automatic approval added. Phase-one exposes existing consent controls beside the test and hides provider Webhook-management actions; all server/RPC gates and posting controls unchanged.
+
 2026-12-15 (approved map phase one): configuration remains system-manager-only/test-backend-only. New authenticated server functions pass verified context.userId to service-only _wf_phase1_* SQL, which independently checks owner and connection scope; browser never supplies actor. Current organization, active exact reference and matching historical link required for branch saving; no general posting, delegated financial grants or provider-document writes added. Earlier direct facades have authenticated/anon execution revoked. Existing read approval and immutable organization fences remain unchanged.
 
 2026-12-15 (terminal pre-send refusal): owner scope is checked before terminal evidence is read/audited. Existing service-only audit records the scoped refusal; fixed public code is displayed without private provider data. _wf_fin_claim terminal prohibition stays intact; no exception, permission change, record reset or new send introduced.

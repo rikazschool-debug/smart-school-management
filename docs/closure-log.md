@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-15 — Phase-one read approval refusal
+- Exact test audit at 11:24:59 belongs to «test» (c97f7b09…), revision1, pending, organization null and read_approval null; refusal occurs locally before provider HTTP. Established «اختبار» (b95a27b8…) is connected to Al-Raa with matching revision1/resources and approval through 2027-01-13. No missing system-manager role evidenced and no automatic consent bypass justified.
+- Moved the existing explicit read-consent panel outside technical settings beside connection test; phase-one readOnly rendering excludes Webhook setup and secrets. Replaced the raw refusal code with Arabic selected-connection/consent guidance. Loading/error grant states are distinguished; existing grants, keys and authority untouched.
+- Official GET organization and complete branches both returned HTTP200, verified Al-Raa and all four mapped active branches; zero provider writes. Existing four school links retrieved, with AJY/QAN still unapproved; no implicit approval or accounting edits.
+- Targeted55/55 pass: server no-grant/no-HTTP refusal and audit code, per-connection consent/confirmation/cancel, independent read approval gates, exact migration branch save/readback/history/owner gates and map identity. Real component browser verifies visible approval beside test and explicit confirmation in isolated cached workspace; no consent actually granted. User-managed Auth cannot mint an agent session, so full signed-in live-save acceptance remains unverified and phase one is not finally closed.
+
 ## 2026-12-15 — Approved map phase one, test-only configuration
 - Read the binding attached Dec15 text and reused existing encrypted connections, owner read approvals, reference synchronization, school links and accounting UI. New configuration shows exactly five approved tabs; accounting dependencies remain at the existing finance screen. Technical settings/IDs are collapsed; normal branch/reference lists show safe labels.
 - Direct official organization and complete branch enumeration: two GET200, zero writes, verified Al-Raa organization and DHB/DHG/AJY/QAN real branch IDs. All differ from original-map IDs; existing four school links already point to real IDs. Existing two unapproved links and accounting mappings left unchanged.

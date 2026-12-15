@@ -1,4 +1,5 @@
 ## Dec 15 — Current requests
+- [x] Investigate phase-one read refusal: exact audit identifies new «test» without consent; established «اختبار» approval remains live. Expose consent beside test and translate refusal without bypass; targeted55/55 and isolated browser consent checks pass; official Al-Raa/four branches GET200, zero writes.
 - [x] Approved map phase one: review binding attachment and existing connections/references/links; verify four actual Al-Raa branches with two GETs and no provider writes.
 - [x] Add five configuration tabs, safe connection/link/readiness/sync indicators, searchable/filterable paged references, missing shortcuts, branch save/cancel and unsaved-navigation guard; preserve finance dependencies and existing approvals.
 - [x] Test exact SQL/owner/branch/history gates plus reused read-only paths (61/61); isolated real-component desktop/mobile browser search/filter/save/cancel/navigation checks passed. Build OK; posting false, terminal payment attempts1 unchanged.

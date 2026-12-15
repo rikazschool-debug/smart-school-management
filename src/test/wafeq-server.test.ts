@@ -112,7 +112,8 @@ describe('incremental checkpoint durability',()=>{
 describe('outbound and connection-change safeguards',()=>{
  it('does not make any network request without independent approval',async()=>{
   secret.read_approval=null;const f=vi.fn();
-  const result=await testConnection(actor,connection,undefined,f);expect(result.ok).toBe(false);expect(f).not.toHaveBeenCalled();
+  const result=await testConnection(actor,connection,undefined,f);expect(result).toMatchObject({ok:false,error:'wafeq_read_approval_required'});expect(f).not.toHaveBeenCalled();
+  expect(rpc).toHaveBeenCalledWith('_wf_record_test',expect.objectContaining({_connection:connection,_error:'wafeq_read_approval_required',_ok:false}));
  });
  it('rejects production-labelled credentials before network access',async()=>{
   rpc.mockImplementation(fn=>Promise.resolve(okRpc(fn==='_wf_secret'?{...secret,environment:'live'}:null)));const f=vi.fn();
