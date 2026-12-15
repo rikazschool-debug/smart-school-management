@@ -2,7 +2,7 @@ import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { authHeaders } from './wafeq';
 import { approvedRead, wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
-import { matchStudent, p2Row, p2Rows, studentNumberField, verifyPhase2Items, type P2Row } from './wafeq-phase2';
+import { matchStudent, p2Row, p2Rows, studentNumberField, phase2TermField, phase2Term, phase2CalendarTerms, verifyPhase2Items, type P2Row } from './wafeq-phase2';
 import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
 import { serviceBinding, readableDocument } from './wafeq-phase2-services';
 import { additionalWorkbookItems } from './wafeq-phase2-workbook';
@@ -42,8 +42,9 @@ export async function phase2Read(actor: string, org: string, connection: string,
 }
 export async function phase2Catalog(actor: string, org: string, connection: string, scope?: Phase2Scope) {
   const [items, fields] = await Promise.all([phase2Read(actor, org, connection, 'items', 'items', {}, undefined, scope), phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope)]);
-  const numberField = studentNumberField(fields);
-  return { items: verifyPhase2Items(items), additionalItems: additionalWorkbookItems(items), fields, studentFieldReady: !!numberField, studentFieldReason: numberField ? 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى' : 'يلزم تهيئة حقل رقم الطالب في وافق', liveRead: true, noProviderWrites: true };
+  const numberField = studentNumberField(fields), termField = phase2TermField(fields);
+  const termFieldReady = [1, 2, 3].every(term => !!phase2Term(termField, term, [1, 2, 3]));
+  return { items: verifyPhase2Items(items), additionalItems: additionalWorkbookItems(items), fields, studentFieldReady: !!numberField, studentFieldId: numberField?.['id'] ?? null, studentFieldReason: numberField ? 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى' : 'يلزم تهيئة حقل رقم الطالب في وافق', termFieldReady, termFieldId: termFieldReady ? termField?.['id'] : null, termFieldReason: termFieldReady ? 'حقل الفصل الدراسي متحقق؛ يُستخدم فقط الفصل المتاح في تقويم ركاز، ولا يُفعّل الثالث تلقائيًا' : 'يلزم حقل مبيعات اختياري فريد بخيارات الأول والثاني والثالث', liveRead: true, noProviderWrites: true };
 }
 export async function phase2Students(actor: string, org: string, connection: string, offset: number, query: string, studentId?: string, scope?: Phase2Scope) {
   await phase2Access(actor, org, connection, scope);
@@ -102,7 +103,7 @@ export async function phase2PreviewSource(actor: string, org: string, connection
   const link = await supabaseAdmin.from('wf_customer_links').select('*').eq('org_id', org).eq('connection_id', connection).eq('party_id', studentId).eq('party_kind', 'student').is('ended_at', null).maybeSingle();
   if (link.error) throw new Error('تعارض ربط الطالب');
   if (link.data) snapshot['linked_student_customer'] = { ...link.data, student_id: studentId, contact_id: link.data.wafeq_contact_id };
-  const terms = await supabaseAdmin.from('terms').select('id').eq('year_id', String(source['year_id'])).eq('available', true).order('start_date');
+  const terms = await supabaseAdmin.from('terms').select('id,available').eq('year_id', String(source['year_id'])).eq('school_id', String(source['school_id'])).order('start_date').order('name');
   if (terms.error) throw new Error('تعذر التحقق من تقويم الفصول');
   const enrollment = await supabaseAdmin.from('enrollments').select('sections(grade_id,grades(stage_id))').eq('student_id', studentId).eq('year_id', String(source['year_id'])).eq('school_id', String(source['school_id'])).eq('status', 'active').maybeSingle();
   const serviceLinks = await supabaseAdmin.from('wf_phase2_service_links').select('*').eq('connection_id', connection).eq('school_id', String(source['school_id'])).eq('year_id', String(source['year_id']));
@@ -110,7 +111,7 @@ export async function phase2PreviewSource(actor: string, org: string, connection
   if (source['kind'] === 'transport') { const tr = await supabaseAdmin.from('sf_transport').select('transport_type').eq('student_id', studentId).eq('school_id', String(source['school_id'])).eq('year_id', String(source['year_id'])).eq('term', Number(source['term'])).eq('active', true).maybeSingle(); if (tr.error) throw new Error('تعذر التحقق من خيار نقل الطالب'); source['transport'] = { type: tr.data?.transport_type }; }
   const binding = serviceBinding(source, { ...p2Row(enrollment.data?.sections), stage_id: p2Row(p2Row(enrollment.data?.sections)['grades'])['stage_id'] }, p2Rows(serviceLinks.data), secret['wafeq_organization_id'], secret['revision'], catalog.items);
   if (!binding.blocker) snapshot['mappings'] = p2Rows(snapshot['mappings']).map(m => m['category'] === 'revenue' && m['key'] === `revenue.${String(source['kind'])}` ? { ...m, value: { ...p2Row(m['value']), item_id: binding.itemId } } : m);
-  const preview = phase2InvoicePreview(source, snapshot, student, catalog.fields, terms.data.map((_, index) => index + 1));
+  const preview = phase2InvoicePreview(source, snapshot, student, catalog.fields, phase2CalendarTerms(terms.data));
   if (binding.blocker) preview.blockers.push(binding.blocker);
   else preview.payload['line_items'] = p2Rows(preview.payload['line_items']).map(l => ({ ...l, item: binding.itemId, description: `${binding.description}\nالفصل الدراسي ${String(source['term'])}` }));
   const validItems = new Set(catalog.items.filter(i => i.state === 'verified').map(i => i.itemId));

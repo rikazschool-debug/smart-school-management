@@ -9,6 +9,6 @@ export const WAFEQ_WORKBOOK_ADDITIONAL = [
 export function additionalWorkbookItems(items: P2Row[]) {
   return WAFEQ_WORKBOOK_ADDITIONAL.map(m => {
     const found = p2Rows(items).filter(i => i['sku'] === m.sku);
-    return { ...m, state: found.length === 0 ? 'missing' : found.length !== 1 || found[0]?.['is_active'] !== m.active ? 'conflict' : 'present', usable: false };
+    return { ...m, state: found.length === 0 ? 'missing' : found.length !== 1 || found[0]?.['is_active'] !== m.active ? 'conflict' : 'present', usable: false, reason: m.active ? 'معلّق حتى اعتماد حساب الإيرادات والمعاملة الضريبية؛ لا إنشاء تلقائي' : 'معطّل بقرار ملف Items.xlsx؛ يبقى خارج التفعيل' };
   });
 }

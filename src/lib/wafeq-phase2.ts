@@ -7,7 +7,7 @@ export function studentMissing(s: P2Row) { return Object.entries(STUDENT_REQUIRE
 export function studentNumberField(fields: P2Row[]) {
   const candidates = fields.filter(f => (f['name_ar'] === 'رقم الطالب' || f['name'] === 'رقم الطالب') && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('CONTACTS'));
   const field = candidates.length === 1 ? candidates[0] : undefined;
-  return field && /^cf_[A-Za-z0-9]+$/.test(String(field['id'])) && ['TEXT', 'LONG_TEXT'].includes(String(p2Row(field['config'])['field_type'])) ? field : undefined;
+  return field && /^cf_[A-Za-z0-9_]+$/.test(String(field['id'])) && p2Row(field['config'])['field_type'] === 'TEXT' ? field : undefined;
 }
 export function contactIdentity(c: P2Row) { return p2Rows(c['company_identification']).filter(i => ['NAT', 'IQA'].includes(String(i['type']))).map(i => i['value']); }
 export type StudentMatch = { state: 'linked' | 'ready' | 'missing' | 'conflict' | 'review' | 'incomplete'; reason: string; contactId?: string };
@@ -54,4 +54,8 @@ export function phase2Term(field: P2Row | undefined, term: number, enabledTerms:
 export function phase2TermField(fields: P2Row[]) {
   const candidates = fields.filter(f => (f['name_ar'] === 'الفصل الدراسي' || f['name'] === 'الفصل الدراسي' || f['name'] === 'Academic term') && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('SALES') && p2Row(f['config'])['field_type'] === 'SELECT');
   return candidates.length === 1 ? candidates[0] : undefined;
+}
+/** Rows retain the same start_date/name ordering as Rikaz's financial term ordinal. */
+export function phase2CalendarTerms(orderedTerms: P2Row[]) {
+  return orderedTerms.flatMap((t, index) => t['available'] === true && index < 3 ? [index + 1] : []);
 }
