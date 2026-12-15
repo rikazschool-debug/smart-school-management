@@ -34018,6 +34018,142 @@ export type Database = {
           },
         ]
       }
+      wf_phase2_simulations: {
+        Row: {
+          connection_id: string
+          connection_revision: number
+          created_at: string
+          created_by: string
+          id: string
+          operation: string
+          org_id: string
+          organization: string
+          request: NonNullable<Json>
+          result: NonNullable<Json>
+          source_id: string
+          student_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          connection_revision: number
+          created_at?: string
+          created_by: string
+          id?: string
+          operation: string
+          org_id: string
+          organization: string
+          request: NonNullable<Json>
+          result: NonNullable<Json>
+          source_id: string
+          student_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          connection_revision?: number
+          created_at?: string
+          created_by?: string
+          id?: string
+          operation?: string
+          org_id?: string
+          organization?: string
+          request?: NonNullable<Json>
+          result?: NonNullable<Json>
+          source_id?: string
+          student_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_phase2_simulations_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_simulations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_simulations_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_phase2_supplier_links: {
+        Row: {
+          connection_id: string
+          connection_revision: number
+          contact_id: string
+          created_at: string
+          created_by: string
+          id: string
+          org_id: string
+          organization: string
+          supplier_id: string
+          updated_at: string
+          verified_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          connection_revision: number
+          contact_id: string
+          created_at?: string
+          created_by: string
+          id?: string
+          org_id: string
+          organization: string
+          supplier_id: string
+          updated_at?: string
+          verified_at?: string
+        }
+        Update: {
+          connection_id?: string
+          connection_revision?: number
+          contact_id?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          org_id?: string
+          organization?: string
+          supplier_id?: string
+          updated_at?: string
+          verified_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_phase2_supplier_links_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_supplier_links_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_supplier_links_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "pc_suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_prior_reviews: {
         Row: {
           amount: number | null
@@ -40100,6 +40236,32 @@ export type Database = {
         }
         Returns: string
       }
+      _wf_p2_sim_read: {
+        Args: {
+          _actor: string
+          _connection: string
+          _operation: string
+          _org: string
+          _source: string
+          _student: string
+        }
+        Returns: Json
+      }
+      _wf_p2_sim_save: {
+        Args: {
+          _actor: string
+          _connection: string
+          _operation: string
+          _org: string
+          _organization: string
+          _request: Json
+          _result: Json
+          _revision: number
+          _source: string
+          _student: string
+        }
+        Returns: Json
+      }
       _wf_p2_source: {
         Args: {
           _actor: string
@@ -40109,6 +40271,19 @@ export type Database = {
           _student: string
         }
         Returns: Json
+      }
+      _wf_p2_supplier_link: {
+        Args: {
+          _actor: string
+          _connection: string
+          _contact: string
+          _org: string
+          _organization: string
+          _proof: Json
+          _revision: number
+          _supplier: string
+        }
+        Returns: string
       }
       _wf_pair_approve: {
         Args: {

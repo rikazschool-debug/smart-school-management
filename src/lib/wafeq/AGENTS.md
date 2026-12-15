@@ -35,3 +35,6 @@
 - Phase-two retains inactive/missing workbook rows as unusable. Resolve unique actual SALES SELECT choices; number all school/year terms by start_date/name before filtering availability. CONTACTS TEXT uses identical dual-reference strings. Why: no omitted rows, renumbered terms or lost leading zeros.
 
 - Phase-two document reads use service-only historical branch scopes plus exact student-contact identity; payment visibility derives from all authorized invoice allocations, not an invented branch/status. Invoice line percentages survive validation only for invoices; unproven original header-credit allocation stays blocked. Why: preserve historical access without sibling/private-document leaks or silent discount loss.
+
+- Phase-two isolated executions live in ../wafeq-phase2-execution.server.ts: persistent source/operation snapshots reject changed replays and recheck student/connection identity; they never populate trusted contact links or use an external write transport. Why: reload/recovery evidence cannot imply Wafeq acceptance.
+- Independent supplier verification lives in ../wafeq-phase2-suppliers.server.ts: use pc_suppliers UUID external references and service-only owner-checked links; name similarity never establishes identity, and old proof cannot cross a connection revision. Why: no duplicate suppliers, student coupling or stale organization links.

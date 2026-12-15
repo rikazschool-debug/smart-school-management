@@ -36,3 +36,22 @@ it('direct Wafeq payments are shown only through authorized invoices and detail 
  expect((await phase2Documents('guardian','org','connection','student')).payments).toEqual([payment]);
  await expect(phase2DocumentDetail('guardian','org','connection','student','payment','payment')).rejects.toThrow('تغيرت ملكية');
 });
+it('downloads an authorized issued credit through the documented credit-note PDF endpoint',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!,credit={...document,id:'credit',credit_note_number:'SYN-CN'};
+ mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/credit-notes/')&&!String(url).includes('/download/')?new Response(JSON.stringify({count:1,next:null,results:[credit]})):previous(url,init));
+ const r=await phase2Download('guardian','org','connection','student','credit','credit');expect(r.official).toBe(true);expect(mocks.fetch.mock.calls.some(([url])=>String(url).includes('/credit-notes/credit/download/'))).toBe(true);
+});
+it('a private credit never reaches its official download endpoint for a guardian',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!;mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/credit-notes/')?new Response(JSON.stringify({count:1,next:null,results:[{...document,id:'credit',status:'DRAFT'}]})):previous(url,init));
+ await expect(phase2Download('guardian','org','connection','student','credit','credit')).rejects.toThrow('خارج نطاق');expect(mocks.fetch.mock.calls.some(([url])=>String(url).includes('/download/'))).toBe(false);
+});
+it('downloads a provider payment PDF only when all allocations remain in the authorized student invoice set',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!,payment={id:'payment',contact:'contact',journal:'journal',invoice_payments:[{invoice:'issued',amount:'20'}]};
+ mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/payments/')&&!String(url).includes('/download/')?new Response(JSON.stringify({count:1,next:null,results:[payment]})):previous(url,init));
+ expect(await phase2Download('guardian','org','connection','student','payment','payment')).toMatchObject({official:true,filename:'payment.pdf'});expect(mocks.fetch.mock.calls.some(([url])=>String(url).includes('/payments/payment/download/'))).toBe(true);
+});
+it('payment allocation changes during download prevent returning its bytes',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!;let changed=false;
+ mocks.fetch.mockImplementation(async(url:string,init:unknown)=>{if(String(url).includes('/payments/payment/download/'))changed=true;if(String(url).includes('/payments/')&&!String(url).includes('/download/'))return new Response(JSON.stringify({count:1,next:null,results:[{id:'payment',contact:'contact',journal:'journal',invoice_payments:[{invoice:changed?'sibling':'issued',amount:'20'}]}]}));return previous(url,init);});
+ await expect(phase2Download('guardian','org','connection','student','payment','payment')).rejects.toThrow('تغيرت صلاحية');
+});

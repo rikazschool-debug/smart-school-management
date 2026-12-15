@@ -63,3 +63,27 @@ export function phase2TermField(fields: P2Row[]) {
 export function phase2CalendarTerms(orderedTerms: P2Row[]) {
   return orderedTerms.flatMap((t, index) => t['available'] === true && index < 3 ? [index + 1] : []);
 }
+/** Five map categories; incomplete records remain review with their exact missing-field reason. */
+export function studentMatchCategory(match: StudentMatch) { return match.state === 'incomplete' ? 'review' : match.state; }
+/** A narrow plan, not permission to send. Legacy repair never replaces a nonempty foreign reference. */
+export function studentContactPlan(student: P2Row, contacts: P2Row[], complete: boolean, field?: P2Row, previous?: string) {
+  const match = matchStudent(student, contacts, complete, field, previous);
+  if (!complete || !field || studentMissing(student).length || match.state === 'conflict') return { action: 'blocked' as const, match };
+  if (match.contactId && ['linked','ready'].includes(match.state)) return { action: 'reuse' as const, match, contactId: match.contactId };
+  if (match.state === 'missing') return { action: 'create' as const, match, payload: studentContactPayload(student, field) };
+  const legacy = contacts.filter(c => contactIdentity(c).includes(student['national_id']));
+  const old = legacy[0], number = student['student_number'], key = String(field['id']);
+  if (previous || legacy.length !== 1 || !old || !old['id'] || old['external_id'] && old['external_id'] !== number || p2Row(old['custom_fields'])[key] && p2Row(old['custom_fields'])[key] !== number) return { action: 'blocked' as const, match };
+  return { action: 'repair' as const, match, contactId: String(old['id']), payload: { external_id: number, is_customer: true, custom_fields: { ...p2Row(old['custom_fields']), [key]: number } } };
+}
+/** Supplier identity is the selected registry record, never a similar name or a student's reference. */
+export function supplierMatch(supplier: P2Row, contacts: P2Row[], previous?: string) {
+  const externalId = `rikaz:supplier:${String(supplier['id'])}`;
+  const exact = contacts.filter(c => c['external_id'] === externalId);
+  if (!supplier['id'] || !supplier['name'] || supplier['active'] !== true) return { state: 'review', reason: 'يلزم مورد مسجل ومفعّل في ركاز' };
+  if (exact.length > 1) return { state: 'conflict', reason: 'تعدد جهات المورد بالمرجع نفسه؛ لا دمج تلقائي' };
+  if (!exact.length) return previous ? { state: 'review', reason: 'فقدان ربط المورد السابق؛ لا يُنشأ بديل' } : { state: 'missing', reason: 'لا يوجد مورد بالمرجع المسجل؛ الأسماء لا تُستخدم للربط' };
+  const contact = exact[0]!;
+  if (contact['is_supplier'] !== true || contact['name'] !== supplier['name'] || previous && previous !== contact['id']) return { state: 'conflict', reason: 'تعارض صفة المورد أو بياناته أو الربط السابق' };
+  return { state: previous ? 'linked' : 'ready', reason: 'المورد يطابق المرجع المسجل والمنشأة', contactId: String(contact['id']) };
+}

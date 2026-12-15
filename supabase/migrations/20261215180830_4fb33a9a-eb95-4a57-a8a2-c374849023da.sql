@@ -1,0 +1,1 @@
+CREATE POLICY wf_phase2_simulations_no_direct_access ON public.wf_phase2_simulations FOR ALL TO authenticated USING(false) WITH CHECK(false);

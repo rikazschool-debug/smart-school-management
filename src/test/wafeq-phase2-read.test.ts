@@ -37,3 +37,7 @@ it('delegated student reads use the student-specific authority before and after 
   expect(mock.rpc.mock.calls.some(([name,args])=>name==='_wf_p2_read_check'&&args._actor===actor&&args._student==='student'&&args._action==='read')).toBe(true);
   expect(mock.rpc.mock.calls.some(([name])=>name==='_wf_owner'||name==='_wf_read_check')).toBe(false);
 });
+
+it('explicit foreign-organization records are refused before any scoped contact or document is returned',async()=>{
+ mock.fetch.mockResolvedValue(response([{id:'contact',organization_id:'another-org'}]));await expect(phase2Read(actor,org,connection,'contacts','customers')).rejects.toThrow('خارج المنشأة');
+});
