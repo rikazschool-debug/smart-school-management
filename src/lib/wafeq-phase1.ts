@@ -7,6 +7,16 @@ export const WAFEQ_SETUP_TABS = [
   { value: 'receipts', label: 'وسائل القبض والتسويات' },
   { value: 'logs', label: 'المزامنة والسجلات' },
 ] as const;
+/** An explicit selection is never replaced; an implicit default must be unambiguous. */
+export function setupConnection(connections: WafeqRow[], selected: string | undefined, adding = false) {
+  if (selected) return connections.find(c => c['id'] === selected);
+  if (adding) return undefined;
+  const verified = connections.filter(c => setupConnectionReady(c));
+  return verified.length === 1 ? verified[0] : connections.length === 1 ? connections[0] : undefined;
+}
+export function setupConnectionReady(connection: WafeqRow | undefined) {
+  return connection?.['environment'] === 'demo' && connection['status'] === 'connected' && connection['last_test_ok'] === true && !!connection['wafeq_organization_id'];
+}
 export const ORIGINAL_BRANCH_MAP = [
   { code: 'DHB', name: 'الضاحية بنين', id: 'br_cDY2eGjheTXXkRaPN5tXoc' },
   { code: 'DHG', name: 'الضاحية بنات', id: 'br_bhDpZ7MTuYeSsj9pv2FWg4' },

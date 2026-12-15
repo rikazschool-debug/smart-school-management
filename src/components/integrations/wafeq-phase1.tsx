@@ -16,7 +16,7 @@ import { WafeqPhase2Contacts, WafeqPhase2Items } from './wafeq-phase2';
 import { WafeqPhase2ServiceBindings } from './wafeq-phase2-services';
 import { saveWafeqConnection, testWafeqConnection, syncWafeqReference, startWafeqOAuth, setWafeqConnectionDisabled, archiveWafeqConnection } from '@/lib/wafeq.functions';
 import { getWafeqSetupReference, getWafeqSetupSummary, saveWafeqSetupBranch } from '@/lib/wafeq-phase1.functions';
-import { WAFEQ_SETUP_TABS, branchVerification, usableBranchLink } from '@/lib/wafeq-phase1';
+import { WAFEQ_SETUP_TABS, branchVerification, usableBranchLink, setupConnection, setupConnectionReady } from '@/lib/wafeq-phase1';
 import { WAFEQ_LOGO, STATUS_LABELS, wafeqSearch } from '@/lib/wafeq-model';
 import { wafeqNames, type WafeqRow } from '@/lib/wafeq-display';
 import { isConnectionTestClient } from '@/lib/connection-test-policy';
@@ -39,7 +39,7 @@ export function WafeqPhase1Workspace({ orgId, initialMethod, renderSettings }: {
   useEffect(() => { if (savedConnection && !dirty) { setSavedConnection(''); setNewConnection(false); void navigate({ to: '/app/integrations', search: ((prev: Record<string, unknown>) => ({ ...prev, wf_connection: savedConnection })) as never, replace: true }); } }, [savedConnection, dirty, navigate]);
   const overview = useQuery({ queryKey: ['wafeq', orgId, 'overview'], queryFn: () => rpc<Row>('wf_overview', { _org: orgId }) });
   const connections = list(overview.data?.['connections']);
-  const connection = filters.wf_connection ? connections.find(c => c['id'] === filters.wf_connection) : newConnection ? undefined : connections[0];
+  const connection = setupConnection(connections, filters.wf_connection, newConnection);
   const id = String(connection?.['id'] ?? ''); const organization = String(connection?.['wafeq_organization_id'] ?? ''); const base = { orgId, connectionId: id };
   const enabled = !!id && isConnectionTestClient();
   const details = useQuery({ queryKey: ['wafeq', orgId, id, 'details'], enabled, queryFn: () => rpc<Row>('wf_details', { _org: orgId, _connection: id }) });
@@ -59,7 +59,7 @@ export function WafeqPhase1Workspace({ orgId, initialMethod, renderSettings }: {
   const verification = branchVerification(organization, branches);
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const usable = links.filter(link => usableBranchLink(link, connection ?? {}, branches, today));
-  const connectionReady = connection?.['status'] === 'connected' && connection?.['last_test_ok'] === true && !!organization;
+  const connectionReady = setupConnectionReady(connection);
   const ready = connectionReady && verification.every(v => v.verified);
   const refresh = () => run(async () => {
     const result = await sync({ data: { ...base, resources: ['organization', 'branches', 'customers', 'suppliers', 'items', 'accounts', 'paymentAccounts', 'taxRates', 'financial_settings'] } });
@@ -103,8 +103,9 @@ export function WafeqPhase1Workspace({ orgId, initialMethod, renderSettings }: {
           <dl className="grid gap-2 text-xs"><dt>معرّف المنشأة</dt><dd><bdi>{organization || '—'}</bdi></dd>{verification.map(v => <div key={v.code}>{v.code}: <bdi>{v.id}</bdi> — {v.verified ? 'متحقق' : 'غير متحقق'}</div>)}</dl>
         </div></details>
       </>}
-      {id && tab === 'contacts' && <><WafeqPhase2Contacts key={`${id}:phase2-contacts`} orgId={orgId} connectionId={id} onDirty={setReferenceDirty} /><ReferenceTable key={`${id}:contacts`} orgId={orgId} connectionId={id} title="جهات الاتصال" resources={[{ value: 'customers', label: 'العملاء' }, { value: 'suppliers', label: 'الموردون' }]} /><p className="text-sm text-muted-foreground">عرض البيانات المرجعية الحالية فقط؛ لا ينشئ فتح الصفحة أو تحديثها أي عميل أو مورد.</p></>}
-      {id && tab === 'services' && <><WafeqPhase2Items key={`${id}:phase2-items`} orgId={orgId} connectionId={id} /><WafeqPhase2ServiceBindings key={`${id}:phase2-bindings`} orgId={orgId} connectionId={id} onDirty={setReferenceDirty} /><MissingItems kind="service" items={summary.data?.missing ?? []} /><ReferenceTable key={`${id}:services`} orgId={orgId} connectionId={id} title="الخدمات والفواتير" resources={[{ value: 'items', label: 'الأصناف' }, { value: 'tax_rates', label: 'الضرائب' }]} /><p className="text-sm text-muted-foreground">الفصل الدراسي مستقل عن رمز الصنف؛ إعداد الفواتير والسياسات الحالية محفوظ في الإدارة المالية دون إعادة تنفيذه.</p></>}
+      {id && !connectionReady && ['contacts', 'services'].includes(tab) && <ErrorState message={`الاتصال المختار «${String(connection?.['name'])}» غير متحقق للقراءة في بيئة الاختبار. اختر اتصالًا متحققًا من قائمة «الاتصال»؛ لم يُرسل طلب إلى وافق ولم تُغيّر أي بيانات.`} />}
+      {connectionReady && tab === 'contacts' && <><WafeqPhase2Contacts key={`${id}:phase2-contacts`} orgId={orgId} connectionId={id} onDirty={setReferenceDirty} /><ReferenceTable key={`${id}:contacts`} orgId={orgId} connectionId={id} title="جهات الاتصال" resources={[{ value: 'customers', label: 'العملاء' }, { value: 'suppliers', label: 'الموردون' }]} /><p className="text-sm text-muted-foreground">عرض البيانات المرجعية الحالية فقط؛ لا ينشئ فتح الصفحة أو تحديثها أي عميل أو مورد.</p></>}
+      {connectionReady && tab === 'services' && <><WafeqPhase2Items key={`${id}:phase2-items`} orgId={orgId} connectionId={id} /><WafeqPhase2ServiceBindings key={`${id}:phase2-bindings`} orgId={orgId} connectionId={id} onDirty={setReferenceDirty} /><MissingItems kind="service" items={summary.data?.missing ?? []} /><ReferenceTable key={`${id}:services`} orgId={orgId} connectionId={id} title="الخدمات والفواتير" resources={[{ value: 'items', label: 'الأصناف' }, { value: 'tax_rates', label: 'الضرائب' }]} /><p className="text-sm text-muted-foreground">الفصل الدراسي مستقل عن رمز الصنف؛ إعداد الفواتير والسياسات الحالية محفوظ في الإدارة المالية دون إعادة تنفيذه.</p></>}
       {id && tab === 'receipts' && <><MissingItems kind="payment" items={summary.data?.missing ?? []} /><ReferenceTable key={`${id}:receipts`} orgId={orgId} connectionId={id} title="وسائل القبض والتسويات" resources={[{ value: 'payment_accounts', label: 'حسابات القبض' }]} /><p className="text-sm text-muted-foreground">إعدادات وسائل القبض والتسويات الحالية محفوظة؛ لا تسجل هذه الصفحة قبضًا أو قيدًا محاسبيًا.</p></>}
       {id && tab === 'logs' && <><WafeqSyncMonitor orgId={orgId} connectionId={id} owner busy={busy} run={run} /><MissingItems items={summary.data?.missing ?? []} /><Card title="السجلات الحالية"><div className="space-y-2">{list(details.data?.['findings']).filter(f => f['status'] !== 'resolved').map((f, i) => <p key={i} className="rounded-lg border p-3 text-sm">حالة تحتاج مراجعة · {fmt(f['created_at'] as string)}</p>)}</div>{!list(details.data?.['findings']).length && <EmptyState title="لا توجد حالات مسجلة" />}</Card></>}
       {!id && tab !== 'connection' && <EmptyState title="اختر اتصالًا لعرض البيانات" />}
