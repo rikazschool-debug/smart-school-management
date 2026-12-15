@@ -147,10 +147,16 @@ import { Route as AuthenticatedAppVirtualClassesRoomIdRouteImport } from './rout
 import { Route as ApiIntegrationsAdmsV1EventsRouteImport } from './routes/api/integrations/adms/v1/events'
 import { Route as ApiPublicBankNotifyTokenRouteImport } from './routes/api/public/bank/notify.$token'
 import { Route as ApiPublicWafeqOauthCallbackRouteImport } from './routes/api/public/wafeq/oauth/callback'
+import { Route as TextEditTestRouteImport } from './routes/text-edit-test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TextEditTestRoute = TextEditTestRouteImport.update({
+  id: '/text-edit-test',
+  path: '/text-edit-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -1069,6 +1075,7 @@ export interface FileRoutesByFullPath {
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1207,6 +1214,7 @@ export interface FileRoutesByTo {
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings': typeof AuthenticatedAppAdminMeetingsIndexRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1348,11 +1356,12 @@ export interface FileRoutesById {
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/_authenticated/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
+    | '/' | '/text-edit-test'
     | '/auth'
     | '/delete-account'
     | '/features'
@@ -1467,7 +1476,1309 @@ export interface FileRouteTypes {
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
-    | '/api/public/v1/$'
+    | '/api/public/v1/
+export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
+  FeaturesRoute: typeof FeaturesRoute
+  PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  InviteTokenRoute: typeof InviteTokenRoute
+  JoinTokenRoute: typeof JoinTokenRoute
+  JoinTrackCodeRoute: typeof JoinTrackCodeRoute
+  ApiInternalAdmsSyncRoute: typeof ApiInternalAdmsSyncRoute
+  ApiInternalAutomationWorkerRoute: typeof ApiInternalAutomationWorkerRoute
+  ApiInternalMessagesDispatchRoute: typeof ApiInternalMessagesDispatchRoute
+  ApiPublicAdmissionsWordpressRoute: typeof ApiPublicAdmissionsWordpressRoute
+  ApiPublicAuthRequestCodeRoute: typeof ApiPublicAuthRequestCodeRoute
+  ApiPublicAuthSendSmsRoute: typeof ApiPublicAuthSendSmsRoute
+  ApiPublicAuthStudentLoginRoute: typeof ApiPublicAuthStudentLoginRoute
+  ApiPublicAuthVerifyCodeRoute: typeof ApiPublicAuthVerifyCodeRoute
+  ApiPublicHrAttendanceRoute: typeof ApiPublicHrAttendanceRoute
+  ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
+  ApiPublicWafeqWebhookRoute: typeof ApiPublicWafeqWebhookRoute
+  ApiPublicWatiWebhookRoute: typeof ApiPublicWatiWebhookRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
+  ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
+  ApiPublicWafeqOauthCallbackRoute: typeof ApiPublicWafeqOauthCallbackRoute
+  TextEditTestRoute: typeof TextEditTestRoute
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app': {
+      id: '/_authenticated/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthenticatedAppRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join/$token': {
+      id: '/join/$token'
+      path: '/join/$token'
+      fullPath: '/join/$token'
+      preLoaderRoute: typeof JoinTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/': {
+      id: '/_authenticated/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/academic': {
+      id: '/_authenticated/app/academic'
+      path: '/academic'
+      fullPath: '/app/academic'
+      preLoaderRoute: typeof AuthenticatedAppAcademicRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/academic-years': {
+      id: '/_authenticated/app/academic-years'
+      path: '/academic-years'
+      fullPath: '/app/academic-years'
+      preLoaderRoute: typeof AuthenticatedAppAcademicYearsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/accounting': {
+      id: '/_authenticated/app/accounting'
+      path: '/accounting'
+      fullPath: '/app/accounting'
+      preLoaderRoute: typeof AuthenticatedAppAccountingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admissions': {
+      id: '/_authenticated/app/admissions'
+      path: '/admissions'
+      fullPath: '/app/admissions'
+      preLoaderRoute: typeof AuthenticatedAppAdmissionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance': {
+      id: '/_authenticated/app/attendance'
+      path: '/attendance'
+      fullPath: '/app/attendance'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance-scan': {
+      id: '/_authenticated/app/attendance-scan'
+      path: '/attendance-scan'
+      fullPath: '/app/attendance-scan'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceScanRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance-station': {
+      id: '/_authenticated/app/attendance-station'
+      path: '/attendance-station'
+      fullPath: '/app/attendance-station'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceStationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/automation': {
+      id: '/_authenticated/app/automation'
+      path: '/automation'
+      fullPath: '/app/automation'
+      preLoaderRoute: typeof AuthenticatedAppAutomationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/bank-reconciliation': {
+      id: '/_authenticated/app/bank-reconciliation'
+      path: '/bank-reconciliation'
+      fullPath: '/app/bank-reconciliation'
+      preLoaderRoute: typeof AuthenticatedAppBankReconciliationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/banking': {
+      id: '/_authenticated/app/banking'
+      path: '/banking'
+      fullPath: '/app/banking'
+      preLoaderRoute: typeof AuthenticatedAppBankingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/bus-maintenance': {
+      id: '/_authenticated/app/bus-maintenance'
+      path: '/bus-maintenance'
+      fullPath: '/app/bus-maintenance'
+      preLoaderRoute: typeof AuthenticatedAppBusMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/calls': {
+      id: '/_authenticated/app/calls'
+      path: '/calls'
+      fullPath: '/app/calls'
+      preLoaderRoute: typeof AuthenticatedAppCallsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/chat-settings': {
+      id: '/_authenticated/app/chat-settings'
+      path: '/chat-settings'
+      fullPath: '/app/chat-settings'
+      preLoaderRoute: typeof AuthenticatedAppChatSettingsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/choose-role': {
+      id: '/_authenticated/app/choose-role'
+      path: '/choose-role'
+      fullPath: '/app/choose-role'
+      preLoaderRoute: typeof AuthenticatedAppChooseRoleRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/circulars': {
+      id: '/_authenticated/app/circulars'
+      path: '/circulars'
+      fullPath: '/app/circulars'
+      preLoaderRoute: typeof AuthenticatedAppCircularsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/collaboration': {
+      id: '/_authenticated/app/collaboration'
+      path: '/collaboration'
+      fullPath: '/app/collaboration'
+      preLoaderRoute: typeof AuthenticatedAppCollaborationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/communication': {
+      id: '/_authenticated/app/communication'
+      path: '/communication'
+      fullPath: '/app/communication'
+      preLoaderRoute: typeof AuthenticatedAppCommunicationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/courses': {
+      id: '/_authenticated/app/courses'
+      path: '/courses'
+      fullPath: '/app/courses'
+      preLoaderRoute: typeof AuthenticatedAppCoursesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/evaluation': {
+      id: '/_authenticated/app/evaluation'
+      path: '/evaluation'
+      fullPath: '/app/evaluation'
+      preLoaderRoute: typeof AuthenticatedAppEvaluationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/events': {
+      id: '/_authenticated/app/events'
+      path: '/events'
+      fullPath: '/app/events'
+      preLoaderRoute: typeof AuthenticatedAppEventsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-finance': {
+      id: '/_authenticated/app/family-finance'
+      path: '/family-finance'
+      fullPath: '/app/family-finance'
+      preLoaderRoute: typeof AuthenticatedAppFamilyFinanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-requests': {
+      id: '/_authenticated/app/family-requests'
+      path: '/family-requests'
+      fullPath: '/app/family-requests'
+      preLoaderRoute: typeof AuthenticatedAppFamilyRequestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-uniform': {
+      id: '/_authenticated/app/family-uniform'
+      path: '/family-uniform'
+      fullPath: '/app/family-uniform'
+      preLoaderRoute: typeof AuthenticatedAppFamilyUniformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-visits': {
+      id: '/_authenticated/app/family-visits'
+      path: '/family-visits'
+      fullPath: '/app/family-visits'
+      preLoaderRoute: typeof AuthenticatedAppFamilyVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/finance': {
+      id: '/_authenticated/app/finance'
+      path: '/finance'
+      fullPath: '/app/finance'
+      preLoaderRoute: typeof AuthenticatedAppFinanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/gifted-care': {
+      id: '/_authenticated/app/gifted-care'
+      path: '/gifted-care'
+      fullPath: '/app/gifted-care'
+      preLoaderRoute: typeof AuthenticatedAppGiftedCareRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/grades': {
+      id: '/_authenticated/app/grades'
+      path: '/grades'
+      fullPath: '/app/grades'
+      preLoaderRoute: typeof AuthenticatedAppGradesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/guardians': {
+      id: '/_authenticated/app/guardians'
+      path: '/guardians'
+      fullPath: '/app/guardians'
+      preLoaderRoute: typeof AuthenticatedAppGuardiansRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr': {
+      id: '/_authenticated/app/hr'
+      path: '/hr'
+      fullPath: '/app/hr'
+      preLoaderRoute: typeof AuthenticatedAppHrRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hub': {
+      id: '/_authenticated/app/hub'
+      path: '/hub'
+      fullPath: '/app/hub'
+      preLoaderRoute: typeof AuthenticatedAppHubRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/integrations': {
+      id: '/_authenticated/app/integrations'
+      path: '/integrations'
+      fullPath: '/app/integrations'
+      preLoaderRoute: typeof AuthenticatedAppIntegrationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/maintenance': {
+      id: '/_authenticated/app/maintenance'
+      path: '/maintenance'
+      fullPath: '/app/maintenance'
+      preLoaderRoute: typeof AuthenticatedAppMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/members': {
+      id: '/_authenticated/app/members'
+      path: '/members'
+      fullPath: '/app/members'
+      preLoaderRoute: typeof AuthenticatedAppMembersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/my-employment': {
+      id: '/_authenticated/app/my-employment'
+      path: '/my-employment'
+      fullPath: '/app/my-employment'
+      preLoaderRoute: typeof AuthenticatedAppMyEmploymentRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/notifications': {
+      id: '/_authenticated/app/notifications'
+      path: '/notifications'
+      fullPath: '/app/notifications'
+      preLoaderRoute: typeof AuthenticatedAppNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/operations': {
+      id: '/_authenticated/app/operations'
+      path: '/operations'
+      fullPath: '/app/operations'
+      preLoaderRoute: typeof AuthenticatedAppOperationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/org-docs': {
+      id: '/_authenticated/app/org-docs'
+      path: '/org-docs'
+      fullPath: '/app/org-docs'
+      preLoaderRoute: typeof AuthenticatedAppOrgDocsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/payment-test': {
+      id: '/_authenticated/app/payment-test'
+      path: '/payment-test'
+      fullPath: '/app/payment-test'
+      preLoaderRoute: typeof AuthenticatedAppPaymentTestRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/permissions': {
+      id: '/_authenticated/app/permissions'
+      path: '/permissions'
+      fullPath: '/app/permissions'
+      preLoaderRoute: typeof AuthenticatedAppPermissionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/pickup': {
+      id: '/_authenticated/app/pickup'
+      path: '/pickup'
+      fullPath: '/app/pickup'
+      preLoaderRoute: typeof AuthenticatedAppPickupRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform': {
+      id: '/_authenticated/app/platform'
+      path: '/platform'
+      fullPath: '/app/platform'
+      preLoaderRoute: typeof AuthenticatedAppPlatformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform-notices': {
+      id: '/_authenticated/app/platform-notices'
+      path: '/platform-notices'
+      fullPath: '/app/platform-notices'
+      preLoaderRoute: typeof AuthenticatedAppPlatformNoticesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform-subs': {
+      id: '/_authenticated/app/platform-subs'
+      path: '/platform-subs'
+      fullPath: '/app/platform-subs'
+      preLoaderRoute: typeof AuthenticatedAppPlatformSubsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/procurement': {
+      id: '/_authenticated/app/procurement'
+      path: '/procurement'
+      fullPath: '/app/procurement'
+      preLoaderRoute: typeof AuthenticatedAppProcurementRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/profile': {
+      id: '/_authenticated/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/properties': {
+      id: '/_authenticated/app/properties'
+      path: '/properties'
+      fullPath: '/app/properties'
+      preLoaderRoute: typeof AuthenticatedAppPropertiesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/remedial-plans': {
+      id: '/_authenticated/app/remedial-plans'
+      path: '/remedial-plans'
+      fullPath: '/app/remedial-plans'
+      preLoaderRoute: typeof AuthenticatedAppRemedialPlansRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/reports': {
+      id: '/_authenticated/app/reports'
+      path: '/reports'
+      fullPath: '/app/reports'
+      preLoaderRoute: typeof AuthenticatedAppReportsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/results': {
+      id: '/_authenticated/app/results'
+      path: '/results'
+      fullPath: '/app/results'
+      preLoaderRoute: typeof AuthenticatedAppResultsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/schedule': {
+      id: '/_authenticated/app/schedule'
+      path: '/schedule'
+      fullPath: '/app/schedule'
+      preLoaderRoute: typeof AuthenticatedAppScheduleRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-day': {
+      id: '/_authenticated/app/school-day'
+      path: '/school-day'
+      fullPath: '/app/school-day'
+      preLoaderRoute: typeof AuthenticatedAppSchoolDayRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-home': {
+      id: '/_authenticated/app/school-home'
+      path: '/school-home'
+      fullPath: '/app/school-home'
+      preLoaderRoute: typeof AuthenticatedAppSchoolHomeRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-map': {
+      id: '/_authenticated/app/school-map'
+      path: '/school-map'
+      fullPath: '/app/school-map'
+      preLoaderRoute: typeof AuthenticatedAppSchoolMapRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/schools': {
+      id: '/_authenticated/app/schools'
+      path: '/schools'
+      fullPath: '/app/schools'
+      preLoaderRoute: typeof AuthenticatedAppSchoolsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/signup-requests': {
+      id: '/_authenticated/app/signup-requests'
+      path: '/signup-requests'
+      fullPath: '/app/signup-requests'
+      preLoaderRoute: typeof AuthenticatedAppSignupRequestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/student-guidance': {
+      id: '/_authenticated/app/student-guidance'
+      path: '/student-guidance'
+      fullPath: '/app/student-guidance'
+      preLoaderRoute: typeof AuthenticatedAppStudentGuidanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/students': {
+      id: '/_authenticated/app/students'
+      path: '/students'
+      fullPath: '/app/students'
+      preLoaderRoute: typeof AuthenticatedAppStudentsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/substitutions': {
+      id: '/_authenticated/app/substitutions'
+      path: '/substitutions'
+      fullPath: '/app/substitutions'
+      preLoaderRoute: typeof AuthenticatedAppSubstitutionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/supervision': {
+      id: '/_authenticated/app/supervision'
+      path: '/supervision'
+      fullPath: '/app/supervision'
+      preLoaderRoute: typeof AuthenticatedAppSupervisionRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/supervision-visits': {
+      id: '/_authenticated/app/supervision-visits'
+      path: '/supervision-visits'
+      fullPath: '/app/supervision-visits'
+      preLoaderRoute: typeof AuthenticatedAppSupervisionVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/support': {
+      id: '/_authenticated/app/support'
+      path: '/support'
+      fullPath: '/app/support'
+      preLoaderRoute: typeof AuthenticatedAppSupportRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/tags': {
+      id: '/_authenticated/app/tags'
+      path: '/tags'
+      fullPath: '/app/tags'
+      preLoaderRoute: typeof AuthenticatedAppTagsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/teachers': {
+      id: '/_authenticated/app/teachers'
+      path: '/teachers'
+      fullPath: '/app/teachers'
+      preLoaderRoute: typeof AuthenticatedAppTeachersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/team-leave': {
+      id: '/_authenticated/app/team-leave'
+      path: '/team-leave'
+      fullPath: '/app/team-leave'
+      preLoaderRoute: typeof AuthenticatedAppTeamLeaveRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/tests': {
+      id: '/_authenticated/app/tests'
+      path: '/tests'
+      fullPath: '/app/tests'
+      preLoaderRoute: typeof AuthenticatedAppTestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/transport': {
+      id: '/_authenticated/app/transport'
+      path: '/transport'
+      fullPath: '/app/transport'
+      preLoaderRoute: typeof AuthenticatedAppTransportRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/uniform': {
+      id: '/_authenticated/app/uniform'
+      path: '/uniform'
+      fullPath: '/app/uniform'
+      preLoaderRoute: typeof AuthenticatedAppUniformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/visits': {
+      id: '/_authenticated/app/visits'
+      path: '/visits'
+      fullPath: '/app/visits'
+      preLoaderRoute: typeof AuthenticatedAppVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/join/track/$code': {
+      id: '/join/track/$code'
+      path: '/join/track/$code'
+      fullPath: '/join/track/$code'
+      preLoaderRoute: typeof JoinTrackCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/admin/': {
+      id: '/_authenticated/app/admin/'
+      path: '/admin'
+      fullPath: '/app/admin/'
+      preLoaderRoute: typeof AuthenticatedAppAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/calendar': {
+      id: '/_authenticated/app/admin/calendar'
+      path: '/admin/calendar'
+      fullPath: '/app/admin/calendar'
+      preLoaderRoute: typeof AuthenticatedAppAdminCalendarRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/duties': {
+      id: '/_authenticated/app/admin/duties'
+      path: '/admin/duties'
+      fullPath: '/app/admin/duties'
+      preLoaderRoute: typeof AuthenticatedAppAdminDutiesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/auto-reports/': {
+      id: '/_authenticated/app/auto-reports/'
+      path: '/auto-reports'
+      fullPath: '/app/auto-reports/'
+      preLoaderRoute: typeof AuthenticatedAppAutoReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/auto-reports/$id': {
+      id: '/_authenticated/app/auto-reports/$id'
+      path: '/auto-reports/$id'
+      fullPath: '/app/auto-reports/$id'
+      preLoaderRoute: typeof AuthenticatedAppAutoReportsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/child/$id': {
+      id: '/_authenticated/app/child/$id'
+      path: '/child/$id'
+      fullPath: '/app/child/$id'
+      preLoaderRoute: typeof AuthenticatedAppChildIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/': {
+      id: '/_authenticated/app/classrooms/'
+      path: '/classrooms'
+      fullPath: '/app/classrooms/'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/$id': {
+      id: '/_authenticated/app/classrooms/$id'
+      path: '/classrooms/$id'
+      fullPath: '/app/classrooms/$id'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/health/': {
+      id: '/_authenticated/app/health/'
+      path: '/health'
+      fullPath: '/app/health/'
+      preLoaderRoute: typeof AuthenticatedAppHealthIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/health/$id': {
+      id: '/_authenticated/app/health/$id'
+      path: '/health/$id'
+      fullPath: '/app/health/$id'
+      preLoaderRoute: typeof AuthenticatedAppHealthIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/': {
+      id: '/_authenticated/app/homework/'
+      path: '/homework'
+      fullPath: '/app/homework/'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/$id': {
+      id: '/_authenticated/app/homework/$id'
+      path: '/homework/$id'
+      fullPath: '/app/homework/$id'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/new': {
+      id: '/_authenticated/app/homework/new'
+      path: '/homework/new'
+      fullPath: '/app/homework/new'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkNewRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/assets': {
+      id: '/_authenticated/app/hr_/assets'
+      path: '/hr/assets'
+      fullPath: '/app/hr/assets'
+      preLoaderRoute: typeof AuthenticatedAppHrAssetsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/attendance': {
+      id: '/_authenticated/app/hr_/attendance'
+      path: '/hr/attendance'
+      fullPath: '/app/hr/attendance'
+      preLoaderRoute: typeof AuthenticatedAppHrAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/contracts': {
+      id: '/_authenticated/app/hr_/contracts'
+      path: '/hr/contracts'
+      fullPath: '/app/hr/contracts'
+      preLoaderRoute: typeof AuthenticatedAppHrContractsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/documents': {
+      id: '/_authenticated/app/hr_/documents'
+      path: '/hr/documents'
+      fullPath: '/app/hr/documents'
+      preLoaderRoute: typeof AuthenticatedAppHrDocumentsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/housing': {
+      id: '/_authenticated/app/hr_/housing'
+      path: '/hr/housing'
+      fullPath: '/app/hr/housing'
+      preLoaderRoute: typeof AuthenticatedAppHrHousingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/insurance': {
+      id: '/_authenticated/app/hr_/insurance'
+      path: '/hr/insurance'
+      fullPath: '/app/hr/insurance'
+      preLoaderRoute: typeof AuthenticatedAppHrInsuranceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/leave': {
+      id: '/_authenticated/app/hr_/leave'
+      path: '/hr/leave'
+      fullPath: '/app/hr/leave'
+      preLoaderRoute: typeof AuthenticatedAppHrLeaveRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/letters': {
+      id: '/_authenticated/app/hr_/letters'
+      path: '/hr/letters'
+      fullPath: '/app/hr/letters'
+      preLoaderRoute: typeof AuthenticatedAppHrLettersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/opening': {
+      id: '/_authenticated/app/hr_/opening'
+      path: '/hr/opening'
+      fullPath: '/app/hr/opening'
+      preLoaderRoute: typeof AuthenticatedAppHrOpeningRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/payroll': {
+      id: '/_authenticated/app/hr_/payroll'
+      path: '/hr/payroll'
+      fullPath: '/app/hr/payroll'
+      preLoaderRoute: typeof AuthenticatedAppHrPayrollRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/performance': {
+      id: '/_authenticated/app/hr_/performance'
+      path: '/hr/performance'
+      fullPath: '/app/hr/performance'
+      preLoaderRoute: typeof AuthenticatedAppHrPerformanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/recruit': {
+      id: '/_authenticated/app/hr_/recruit'
+      path: '/hr/recruit'
+      fullPath: '/app/hr/recruit'
+      preLoaderRoute: typeof AuthenticatedAppHrRecruitRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/reports': {
+      id: '/_authenticated/app/hr_/reports'
+      path: '/hr/reports'
+      fullPath: '/app/hr/reports'
+      preLoaderRoute: typeof AuthenticatedAppHrReportsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/training': {
+      id: '/_authenticated/app/hr_/training'
+      path: '/hr/training'
+      fullPath: '/app/hr/training'
+      preLoaderRoute: typeof AuthenticatedAppHrTrainingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/notice/$id': {
+      id: '/_authenticated/app/notice/$id'
+      path: '/notice/$id'
+      fullPath: '/app/notice/$id'
+      preLoaderRoute: typeof AuthenticatedAppNoticeIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/virtual-classes/': {
+      id: '/_authenticated/app/virtual-classes/'
+      path: '/virtual-classes'
+      fullPath: '/app/virtual-classes/'
+      preLoaderRoute: typeof AuthenticatedAppVirtualClassesIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/api/internal/adms/sync': {
+      id: '/api/internal/adms/sync'
+      path: '/api/internal/adms/sync'
+      fullPath: '/api/internal/adms/sync'
+      preLoaderRoute: typeof ApiInternalAdmsSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/automation/worker': {
+      id: '/api/internal/automation/worker'
+      path: '/api/internal/automation/worker'
+      fullPath: '/api/internal/automation/worker'
+      preLoaderRoute: typeof ApiInternalAutomationWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/messages/dispatch': {
+      id: '/api/internal/messages/dispatch'
+      path: '/api/internal/messages/dispatch'
+      fullPath: '/api/internal/messages/dispatch'
+      preLoaderRoute: typeof ApiInternalMessagesDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admissions/wordpress': {
+      id: '/api/public/admissions/wordpress'
+      path: '/api/public/admissions/wordpress'
+      fullPath: '/api/public/admissions/wordpress'
+      preLoaderRoute: typeof ApiPublicAdmissionsWordpressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/request-code': {
+      id: '/api/public/auth/request-code'
+      path: '/api/public/auth/request-code'
+      fullPath: '/api/public/auth/request-code'
+      preLoaderRoute: typeof ApiPublicAuthRequestCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/send-sms': {
+      id: '/api/public/auth/send-sms'
+      path: '/api/public/auth/send-sms'
+      fullPath: '/api/public/auth/send-sms'
+      preLoaderRoute: typeof ApiPublicAuthSendSmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/student-login': {
+      id: '/api/public/auth/student-login'
+      path: '/api/public/auth/student-login'
+      fullPath: '/api/public/auth/student-login'
+      preLoaderRoute: typeof ApiPublicAuthStudentLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/verify-code': {
+      id: '/api/public/auth/verify-code'
+      path: '/api/public/auth/verify-code'
+      fullPath: '/api/public/auth/verify-code'
+      preLoaderRoute: typeof ApiPublicAuthVerifyCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hr/attendance': {
+      id: '/api/public/hr/attendance'
+      path: '/api/public/hr/attendance'
+      fullPath: '/api/public/hr/attendance'
+      preLoaderRoute: typeof ApiPublicHrAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/maqsam/recording': {
+      id: '/api/public/maqsam/recording'
+      path: '/api/public/maqsam/recording'
+      fullPath: '/api/public/maqsam/recording'
+      preLoaderRoute: typeof ApiPublicMaqsamRecordingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/$': {
+      id: '/api/public/v1/$'
+      path: '/api/public/v1/$'
+      fullPath: '/api/public/v1/$'
+      preLoaderRoute: typeof ApiPublicV1SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wafeq/webhook': {
+      id: '/api/public/wafeq/webhook'
+      path: '/api/public/wafeq/webhook'
+      fullPath: '/api/public/wafeq/webhook'
+      preLoaderRoute: typeof ApiPublicWafeqWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wati/webhook': {
+      id: '/api/public/wati/webhook'
+      path: '/api/public/wati/webhook'
+      fullPath: '/api/public/wati/webhook'
+      preLoaderRoute: typeof ApiPublicWatiWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/admin/meetings/': {
+      id: '/_authenticated/app/admin/meetings/'
+      path: '/admin/meetings'
+      fullPath: '/app/admin/meetings/'
+      preLoaderRoute: typeof AuthenticatedAppAdminMeetingsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/meetings/$id': {
+      id: '/_authenticated/app/admin/meetings/$id'
+      path: '/admin/meetings/$id'
+      fullPath: '/app/admin/meetings/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminMeetingsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/requests/$id': {
+      id: '/_authenticated/app/admin/requests/$id'
+      path: '/admin/requests/$id'
+      fullPath: '/app/admin/requests/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/room/$id': {
+      id: '/_authenticated/app/admin/room/$id'
+      path: '/admin/room/$id'
+      fullPath: '/app/admin/room/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminRoomIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/tasks/$id': {
+      id: '/_authenticated/app/admin/tasks/$id'
+      path: '/admin/tasks/$id'
+      fullPath: '/app/admin/tasks/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminTasksIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/section/$id': {
+      id: '/_authenticated/app/classrooms/section/$id'
+      path: '/classrooms/section/$id'
+      fullPath: '/app/classrooms/section/$id'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsSectionIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/virtual-classes/room/$id': {
+      id: '/_authenticated/app/virtual-classes/room/$id'
+      path: '/virtual-classes/room/$id'
+      fullPath: '/app/virtual-classes/room/$id'
+      preLoaderRoute: typeof AuthenticatedAppVirtualClassesRoomIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/api/integrations/adms/v1/events': {
+      id: '/api/integrations/adms/v1/events'
+      path: '/api/integrations/adms/v1/events'
+      fullPath: '/api/integrations/adms/v1/events'
+      preLoaderRoute: typeof ApiIntegrationsAdmsV1EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bank/notify/$token': {
+      id: '/api/public/bank/notify/$token'
+      path: '/api/public/bank/notify/$token'
+      fullPath: '/api/public/bank/notify/$token'
+      preLoaderRoute: typeof ApiPublicBankNotifyTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wafeq/oauth/callback': {
+      id: '/api/public/wafeq/oauth/callback'
+      path: '/api/public/wafeq/oauth/callback'
+      fullPath: '/api/public/wafeq/oauth/callback'
+      preLoaderRoute: typeof ApiPublicWafeqOauthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/text-edit-test': {
+      id: '/text-edit-test'
+      path: '/text-edit-test'
+      fullPath: '/text-edit-test'
+      preLoaderRoute: typeof TextEditTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
+}
+
+interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppAcademicRoute: typeof AuthenticatedAppAcademicRoute
+  AuthenticatedAppAcademicYearsRoute: typeof AuthenticatedAppAcademicYearsRoute
+  AuthenticatedAppAccountingRoute: typeof AuthenticatedAppAccountingRoute
+  AuthenticatedAppAdmissionsRoute: typeof AuthenticatedAppAdmissionsRoute
+  AuthenticatedAppAttendanceRoute: typeof AuthenticatedAppAttendanceRoute
+  AuthenticatedAppAttendanceScanRoute: typeof AuthenticatedAppAttendanceScanRoute
+  AuthenticatedAppAttendanceStationRoute: typeof AuthenticatedAppAttendanceStationRoute
+  AuthenticatedAppAutomationRoute: typeof AuthenticatedAppAutomationRoute
+  AuthenticatedAppBankReconciliationRoute: typeof AuthenticatedAppBankReconciliationRoute
+  AuthenticatedAppBankingRoute: typeof AuthenticatedAppBankingRoute
+  AuthenticatedAppBusMaintenanceRoute: typeof AuthenticatedAppBusMaintenanceRoute
+  AuthenticatedAppCallsRoute: typeof AuthenticatedAppCallsRoute
+  AuthenticatedAppChatSettingsRoute: typeof AuthenticatedAppChatSettingsRoute
+  AuthenticatedAppChooseRoleRoute: typeof AuthenticatedAppChooseRoleRoute
+  AuthenticatedAppCircularsRoute: typeof AuthenticatedAppCircularsRoute
+  AuthenticatedAppCollaborationRoute: typeof AuthenticatedAppCollaborationRoute
+  AuthenticatedAppCommunicationRoute: typeof AuthenticatedAppCommunicationRoute
+  AuthenticatedAppCoursesRoute: typeof AuthenticatedAppCoursesRoute
+  AuthenticatedAppEvaluationRoute: typeof AuthenticatedAppEvaluationRoute
+  AuthenticatedAppEventsRoute: typeof AuthenticatedAppEventsRoute
+  AuthenticatedAppFamilyFinanceRoute: typeof AuthenticatedAppFamilyFinanceRoute
+  AuthenticatedAppFamilyRequestsRoute: typeof AuthenticatedAppFamilyRequestsRoute
+  AuthenticatedAppFamilyUniformRoute: typeof AuthenticatedAppFamilyUniformRoute
+  AuthenticatedAppFamilyVisitsRoute: typeof AuthenticatedAppFamilyVisitsRoute
+  AuthenticatedAppFinanceRoute: typeof AuthenticatedAppFinanceRoute
+  AuthenticatedAppGiftedCareRoute: typeof AuthenticatedAppGiftedCareRoute
+  AuthenticatedAppGradesRoute: typeof AuthenticatedAppGradesRoute
+  AuthenticatedAppGuardiansRoute: typeof AuthenticatedAppGuardiansRoute
+  AuthenticatedAppHrRoute: typeof AuthenticatedAppHrRoute
+  AuthenticatedAppHubRoute: typeof AuthenticatedAppHubRoute
+  AuthenticatedAppIntegrationsRoute: typeof AuthenticatedAppIntegrationsRoute
+  AuthenticatedAppMaintenanceRoute: typeof AuthenticatedAppMaintenanceRoute
+  AuthenticatedAppMembersRoute: typeof AuthenticatedAppMembersRoute
+  AuthenticatedAppMyEmploymentRoute: typeof AuthenticatedAppMyEmploymentRoute
+  AuthenticatedAppNotificationsRoute: typeof AuthenticatedAppNotificationsRoute
+  AuthenticatedAppOperationsRoute: typeof AuthenticatedAppOperationsRoute
+  AuthenticatedAppOrgDocsRoute: typeof AuthenticatedAppOrgDocsRoute
+  AuthenticatedAppPaymentTestRoute: typeof AuthenticatedAppPaymentTestRoute
+  AuthenticatedAppPermissionsRoute: typeof AuthenticatedAppPermissionsRoute
+  AuthenticatedAppPickupRoute: typeof AuthenticatedAppPickupRoute
+  AuthenticatedAppPlatformRoute: typeof AuthenticatedAppPlatformRoute
+  AuthenticatedAppPlatformNoticesRoute: typeof AuthenticatedAppPlatformNoticesRoute
+  AuthenticatedAppPlatformSubsRoute: typeof AuthenticatedAppPlatformSubsRoute
+  AuthenticatedAppProcurementRoute: typeof AuthenticatedAppProcurementRoute
+  AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
+  AuthenticatedAppPropertiesRoute: typeof AuthenticatedAppPropertiesRoute
+  AuthenticatedAppRemedialPlansRoute: typeof AuthenticatedAppRemedialPlansRoute
+  AuthenticatedAppReportsRoute: typeof AuthenticatedAppReportsRoute
+  AuthenticatedAppResultsRoute: typeof AuthenticatedAppResultsRoute
+  AuthenticatedAppScheduleRoute: typeof AuthenticatedAppScheduleRoute
+  AuthenticatedAppSchoolDayRoute: typeof AuthenticatedAppSchoolDayRoute
+  AuthenticatedAppSchoolHomeRoute: typeof AuthenticatedAppSchoolHomeRoute
+  AuthenticatedAppSchoolMapRoute: typeof AuthenticatedAppSchoolMapRoute
+  AuthenticatedAppSchoolsRoute: typeof AuthenticatedAppSchoolsRoute
+  AuthenticatedAppSignupRequestsRoute: typeof AuthenticatedAppSignupRequestsRoute
+  AuthenticatedAppStudentGuidanceRoute: typeof AuthenticatedAppStudentGuidanceRoute
+  AuthenticatedAppStudentsRoute: typeof AuthenticatedAppStudentsRoute
+  AuthenticatedAppSubstitutionsRoute: typeof AuthenticatedAppSubstitutionsRoute
+  AuthenticatedAppSupervisionRoute: typeof AuthenticatedAppSupervisionRoute
+  AuthenticatedAppSupervisionVisitsRoute: typeof AuthenticatedAppSupervisionVisitsRoute
+  AuthenticatedAppSupportRoute: typeof AuthenticatedAppSupportRoute
+  AuthenticatedAppTagsRoute: typeof AuthenticatedAppTagsRoute
+  AuthenticatedAppTeachersRoute: typeof AuthenticatedAppTeachersRoute
+  AuthenticatedAppTeamLeaveRoute: typeof AuthenticatedAppTeamLeaveRoute
+  AuthenticatedAppTestsRoute: typeof AuthenticatedAppTestsRoute
+  AuthenticatedAppTransportRoute: typeof AuthenticatedAppTransportRoute
+  AuthenticatedAppUniformRoute: typeof AuthenticatedAppUniformRoute
+  AuthenticatedAppVisitsRoute: typeof AuthenticatedAppVisitsRoute
+  AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppAdminCalendarRoute: typeof AuthenticatedAppAdminCalendarRoute
+  AuthenticatedAppAdminDutiesRoute: typeof AuthenticatedAppAdminDutiesRoute
+  AuthenticatedAppAutoReportsIdRoute: typeof AuthenticatedAppAutoReportsIdRoute
+  AuthenticatedAppChildIdRoute: typeof AuthenticatedAppChildIdRoute
+  AuthenticatedAppClassroomsIdRoute: typeof AuthenticatedAppClassroomsIdRoute
+  AuthenticatedAppHealthIdRoute: typeof AuthenticatedAppHealthIdRoute
+  AuthenticatedAppHomeworkIdRoute: typeof AuthenticatedAppHomeworkIdRoute
+  AuthenticatedAppHomeworkNewRoute: typeof AuthenticatedAppHomeworkNewRoute
+  AuthenticatedAppHrAssetsRoute: typeof AuthenticatedAppHrAssetsRoute
+  AuthenticatedAppHrAttendanceRoute: typeof AuthenticatedAppHrAttendanceRoute
+  AuthenticatedAppHrContractsRoute: typeof AuthenticatedAppHrContractsRoute
+  AuthenticatedAppHrDocumentsRoute: typeof AuthenticatedAppHrDocumentsRoute
+  AuthenticatedAppHrHousingRoute: typeof AuthenticatedAppHrHousingRoute
+  AuthenticatedAppHrInsuranceRoute: typeof AuthenticatedAppHrInsuranceRoute
+  AuthenticatedAppHrLeaveRoute: typeof AuthenticatedAppHrLeaveRoute
+  AuthenticatedAppHrLettersRoute: typeof AuthenticatedAppHrLettersRoute
+  AuthenticatedAppHrOpeningRoute: typeof AuthenticatedAppHrOpeningRoute
+  AuthenticatedAppHrPayrollRoute: typeof AuthenticatedAppHrPayrollRoute
+  AuthenticatedAppHrPerformanceRoute: typeof AuthenticatedAppHrPerformanceRoute
+  AuthenticatedAppHrRecruitRoute: typeof AuthenticatedAppHrRecruitRoute
+  AuthenticatedAppHrReportsRoute: typeof AuthenticatedAppHrReportsRoute
+  AuthenticatedAppHrTrainingRoute: typeof AuthenticatedAppHrTrainingRoute
+  AuthenticatedAppNoticeIdRoute: typeof AuthenticatedAppNoticeIdRoute
+  AuthenticatedAppAdminIndexRoute: typeof AuthenticatedAppAdminIndexRoute
+  AuthenticatedAppAutoReportsIndexRoute: typeof AuthenticatedAppAutoReportsIndexRoute
+  AuthenticatedAppClassroomsIndexRoute: typeof AuthenticatedAppClassroomsIndexRoute
+  AuthenticatedAppHealthIndexRoute: typeof AuthenticatedAppHealthIndexRoute
+  AuthenticatedAppHomeworkIndexRoute: typeof AuthenticatedAppHomeworkIndexRoute
+  AuthenticatedAppVirtualClassesIndexRoute: typeof AuthenticatedAppVirtualClassesIndexRoute
+  AuthenticatedAppAdminMeetingsIdRoute: typeof AuthenticatedAppAdminMeetingsIdRoute
+  AuthenticatedAppAdminRequestsIdRoute: typeof AuthenticatedAppAdminRequestsIdRoute
+  AuthenticatedAppAdminRoomIdRoute: typeof AuthenticatedAppAdminRoomIdRoute
+  AuthenticatedAppAdminTasksIdRoute: typeof AuthenticatedAppAdminTasksIdRoute
+  AuthenticatedAppClassroomsSectionIdRoute: typeof AuthenticatedAppClassroomsSectionIdRoute
+  AuthenticatedAppVirtualClassesRoomIdRoute: typeof AuthenticatedAppVirtualClassesRoomIdRoute
+  AuthenticatedAppAdminMeetingsIndexRoute: typeof AuthenticatedAppAdminMeetingsIndexRoute
+}
+
+const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppAcademicRoute: AuthenticatedAppAcademicRoute,
+  AuthenticatedAppAcademicYearsRoute: AuthenticatedAppAcademicYearsRoute,
+  AuthenticatedAppAccountingRoute: AuthenticatedAppAccountingRoute,
+  AuthenticatedAppAdmissionsRoute: AuthenticatedAppAdmissionsRoute,
+  AuthenticatedAppAttendanceRoute: AuthenticatedAppAttendanceRoute,
+  AuthenticatedAppAttendanceScanRoute: AuthenticatedAppAttendanceScanRoute,
+  AuthenticatedAppAttendanceStationRoute:
+    AuthenticatedAppAttendanceStationRoute,
+  AuthenticatedAppAutomationRoute: AuthenticatedAppAutomationRoute,
+  AuthenticatedAppBankReconciliationRoute:
+    AuthenticatedAppBankReconciliationRoute,
+  AuthenticatedAppBankingRoute: AuthenticatedAppBankingRoute,
+  AuthenticatedAppBusMaintenanceRoute: AuthenticatedAppBusMaintenanceRoute,
+  AuthenticatedAppCallsRoute: AuthenticatedAppCallsRoute,
+  AuthenticatedAppChatSettingsRoute: AuthenticatedAppChatSettingsRoute,
+  AuthenticatedAppChooseRoleRoute: AuthenticatedAppChooseRoleRoute,
+  AuthenticatedAppCircularsRoute: AuthenticatedAppCircularsRoute,
+  AuthenticatedAppCollaborationRoute: AuthenticatedAppCollaborationRoute,
+  AuthenticatedAppCommunicationRoute: AuthenticatedAppCommunicationRoute,
+  AuthenticatedAppCoursesRoute: AuthenticatedAppCoursesRoute,
+  AuthenticatedAppEvaluationRoute: AuthenticatedAppEvaluationRoute,
+  AuthenticatedAppEventsRoute: AuthenticatedAppEventsRoute,
+  AuthenticatedAppFamilyFinanceRoute: AuthenticatedAppFamilyFinanceRoute,
+  AuthenticatedAppFamilyRequestsRoute: AuthenticatedAppFamilyRequestsRoute,
+  AuthenticatedAppFamilyUniformRoute: AuthenticatedAppFamilyUniformRoute,
+  AuthenticatedAppFamilyVisitsRoute: AuthenticatedAppFamilyVisitsRoute,
+  AuthenticatedAppFinanceRoute: AuthenticatedAppFinanceRoute,
+  AuthenticatedAppGiftedCareRoute: AuthenticatedAppGiftedCareRoute,
+  AuthenticatedAppGradesRoute: AuthenticatedAppGradesRoute,
+  AuthenticatedAppGuardiansRoute: AuthenticatedAppGuardiansRoute,
+  AuthenticatedAppHrRoute: AuthenticatedAppHrRoute,
+  AuthenticatedAppHubRoute: AuthenticatedAppHubRoute,
+  AuthenticatedAppIntegrationsRoute: AuthenticatedAppIntegrationsRoute,
+  AuthenticatedAppMaintenanceRoute: AuthenticatedAppMaintenanceRoute,
+  AuthenticatedAppMembersRoute: AuthenticatedAppMembersRoute,
+  AuthenticatedAppMyEmploymentRoute: AuthenticatedAppMyEmploymentRoute,
+  AuthenticatedAppNotificationsRoute: AuthenticatedAppNotificationsRoute,
+  AuthenticatedAppOperationsRoute: AuthenticatedAppOperationsRoute,
+  AuthenticatedAppOrgDocsRoute: AuthenticatedAppOrgDocsRoute,
+  AuthenticatedAppPaymentTestRoute: AuthenticatedAppPaymentTestRoute,
+  AuthenticatedAppPermissionsRoute: AuthenticatedAppPermissionsRoute,
+  AuthenticatedAppPickupRoute: AuthenticatedAppPickupRoute,
+  AuthenticatedAppPlatformRoute: AuthenticatedAppPlatformRoute,
+  AuthenticatedAppPlatformNoticesRoute: AuthenticatedAppPlatformNoticesRoute,
+  AuthenticatedAppPlatformSubsRoute: AuthenticatedAppPlatformSubsRoute,
+  AuthenticatedAppProcurementRoute: AuthenticatedAppProcurementRoute,
+  AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
+  AuthenticatedAppPropertiesRoute: AuthenticatedAppPropertiesRoute,
+  AuthenticatedAppRemedialPlansRoute: AuthenticatedAppRemedialPlansRoute,
+  AuthenticatedAppReportsRoute: AuthenticatedAppReportsRoute,
+  AuthenticatedAppResultsRoute: AuthenticatedAppResultsRoute,
+  AuthenticatedAppScheduleRoute: AuthenticatedAppScheduleRoute,
+  AuthenticatedAppSchoolDayRoute: AuthenticatedAppSchoolDayRoute,
+  AuthenticatedAppSchoolHomeRoute: AuthenticatedAppSchoolHomeRoute,
+  AuthenticatedAppSchoolMapRoute: AuthenticatedAppSchoolMapRoute,
+  AuthenticatedAppSchoolsRoute: AuthenticatedAppSchoolsRoute,
+  AuthenticatedAppSignupRequestsRoute: AuthenticatedAppSignupRequestsRoute,
+  AuthenticatedAppStudentGuidanceRoute: AuthenticatedAppStudentGuidanceRoute,
+  AuthenticatedAppStudentsRoute: AuthenticatedAppStudentsRoute,
+  AuthenticatedAppSubstitutionsRoute: AuthenticatedAppSubstitutionsRoute,
+  AuthenticatedAppSupervisionRoute: AuthenticatedAppSupervisionRoute,
+  AuthenticatedAppSupervisionVisitsRoute:
+    AuthenticatedAppSupervisionVisitsRoute,
+  AuthenticatedAppSupportRoute: AuthenticatedAppSupportRoute,
+  AuthenticatedAppTagsRoute: AuthenticatedAppTagsRoute,
+  AuthenticatedAppTeachersRoute: AuthenticatedAppTeachersRoute,
+  AuthenticatedAppTeamLeaveRoute: AuthenticatedAppTeamLeaveRoute,
+  AuthenticatedAppTestsRoute: AuthenticatedAppTestsRoute,
+  AuthenticatedAppTransportRoute: AuthenticatedAppTransportRoute,
+  AuthenticatedAppUniformRoute: AuthenticatedAppUniformRoute,
+  AuthenticatedAppVisitsRoute: AuthenticatedAppVisitsRoute,
+  AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppAdminCalendarRoute: AuthenticatedAppAdminCalendarRoute,
+  AuthenticatedAppAdminDutiesRoute: AuthenticatedAppAdminDutiesRoute,
+  AuthenticatedAppAutoReportsIdRoute: AuthenticatedAppAutoReportsIdRoute,
+  AuthenticatedAppChildIdRoute: AuthenticatedAppChildIdRoute,
+  AuthenticatedAppClassroomsIdRoute: AuthenticatedAppClassroomsIdRoute,
+  AuthenticatedAppHealthIdRoute: AuthenticatedAppHealthIdRoute,
+  AuthenticatedAppHomeworkIdRoute: AuthenticatedAppHomeworkIdRoute,
+  AuthenticatedAppHomeworkNewRoute: AuthenticatedAppHomeworkNewRoute,
+  AuthenticatedAppHrAssetsRoute: AuthenticatedAppHrAssetsRoute,
+  AuthenticatedAppHrAttendanceRoute: AuthenticatedAppHrAttendanceRoute,
+  AuthenticatedAppHrContractsRoute: AuthenticatedAppHrContractsRoute,
+  AuthenticatedAppHrDocumentsRoute: AuthenticatedAppHrDocumentsRoute,
+  AuthenticatedAppHrHousingRoute: AuthenticatedAppHrHousingRoute,
+  AuthenticatedAppHrInsuranceRoute: AuthenticatedAppHrInsuranceRoute,
+  AuthenticatedAppHrLeaveRoute: AuthenticatedAppHrLeaveRoute,
+  AuthenticatedAppHrLettersRoute: AuthenticatedAppHrLettersRoute,
+  AuthenticatedAppHrOpeningRoute: AuthenticatedAppHrOpeningRoute,
+  AuthenticatedAppHrPayrollRoute: AuthenticatedAppHrPayrollRoute,
+  AuthenticatedAppHrPerformanceRoute: AuthenticatedAppHrPerformanceRoute,
+  AuthenticatedAppHrRecruitRoute: AuthenticatedAppHrRecruitRoute,
+  AuthenticatedAppHrReportsRoute: AuthenticatedAppHrReportsRoute,
+  AuthenticatedAppHrTrainingRoute: AuthenticatedAppHrTrainingRoute,
+  AuthenticatedAppNoticeIdRoute: AuthenticatedAppNoticeIdRoute,
+  AuthenticatedAppAdminIndexRoute: AuthenticatedAppAdminIndexRoute,
+  AuthenticatedAppAutoReportsIndexRoute: AuthenticatedAppAutoReportsIndexRoute,
+  AuthenticatedAppClassroomsIndexRoute: AuthenticatedAppClassroomsIndexRoute,
+  AuthenticatedAppHealthIndexRoute: AuthenticatedAppHealthIndexRoute,
+  AuthenticatedAppHomeworkIndexRoute: AuthenticatedAppHomeworkIndexRoute,
+  AuthenticatedAppVirtualClassesIndexRoute:
+    AuthenticatedAppVirtualClassesIndexRoute,
+  AuthenticatedAppAdminMeetingsIdRoute: AuthenticatedAppAdminMeetingsIdRoute,
+  AuthenticatedAppAdminRequestsIdRoute: AuthenticatedAppAdminRequestsIdRoute,
+  AuthenticatedAppAdminRoomIdRoute: AuthenticatedAppAdminRoomIdRoute,
+  AuthenticatedAppAdminTasksIdRoute: AuthenticatedAppAdminTasksIdRoute,
+  AuthenticatedAppClassroomsSectionIdRoute:
+    AuthenticatedAppClassroomsSectionIdRoute,
+  AuthenticatedAppVirtualClassesRoomIdRoute:
+    AuthenticatedAppVirtualClassesRoomIdRoute,
+  AuthenticatedAppAdminMeetingsIndexRoute:
+    AuthenticatedAppAdminMeetingsIndexRoute,
+}
+
+const AuthenticatedAppRouteRouteWithChildren =
+  AuthenticatedAppRouteRoute._addFileChildren(
+    AuthenticatedAppRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAppRouteRoute: typeof AuthenticatedAppRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAppRouteRoute: AuthenticatedAppRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
+  FeaturesRoute: FeaturesRoute,
+  PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  InviteTokenRoute: InviteTokenRoute,
+  JoinTokenRoute: JoinTokenRoute,
+  JoinTrackCodeRoute: JoinTrackCodeRoute,
+  ApiInternalAdmsSyncRoute: ApiInternalAdmsSyncRoute,
+  ApiInternalAutomationWorkerRoute: ApiInternalAutomationWorkerRoute,
+  ApiInternalMessagesDispatchRoute: ApiInternalMessagesDispatchRoute,
+  ApiPublicAdmissionsWordpressRoute: ApiPublicAdmissionsWordpressRoute,
+  ApiPublicAuthRequestCodeRoute: ApiPublicAuthRequestCodeRoute,
+  ApiPublicAuthSendSmsRoute: ApiPublicAuthSendSmsRoute,
+  ApiPublicAuthStudentLoginRoute: ApiPublicAuthStudentLoginRoute,
+  ApiPublicAuthVerifyCodeRoute: ApiPublicAuthVerifyCodeRoute,
+  ApiPublicHrAttendanceRoute: ApiPublicHrAttendanceRoute,
+  ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
+  ApiPublicWafeqWebhookRoute: ApiPublicWafeqWebhookRoute,
+  ApiPublicWatiWebhookRoute: ApiPublicWatiWebhookRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
+  ApiPublicBankNotifyTokenRoute: ApiPublicBankNotifyTokenRoute,
+  ApiPublicWafeqOauthCallbackRoute: ApiPublicWafeqOauthCallbackRoute,
+  TextEditTestRoute: TextEditTestRoute,
+}
+export const routeTree = rootRouteImport
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
+
     | '/api/public/wafeq/webhook'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
@@ -1491,7 +2802,7 @@ export interface FileRouteTypes {
     | '/app/admin/meetings/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/' | '/text-edit-test'
     | '/auth'
     | '/delete-account'
     | '/features'
@@ -1605,7 +2916,1301 @@ export interface FileRouteTypes {
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
-    | '/api/public/v1/$'
+    | '/api/public/v1/
+export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
+  FeaturesRoute: typeof FeaturesRoute
+  PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  InviteTokenRoute: typeof InviteTokenRoute
+  JoinTokenRoute: typeof JoinTokenRoute
+  JoinTrackCodeRoute: typeof JoinTrackCodeRoute
+  ApiInternalAdmsSyncRoute: typeof ApiInternalAdmsSyncRoute
+  ApiInternalAutomationWorkerRoute: typeof ApiInternalAutomationWorkerRoute
+  ApiInternalMessagesDispatchRoute: typeof ApiInternalMessagesDispatchRoute
+  ApiPublicAdmissionsWordpressRoute: typeof ApiPublicAdmissionsWordpressRoute
+  ApiPublicAuthRequestCodeRoute: typeof ApiPublicAuthRequestCodeRoute
+  ApiPublicAuthSendSmsRoute: typeof ApiPublicAuthSendSmsRoute
+  ApiPublicAuthStudentLoginRoute: typeof ApiPublicAuthStudentLoginRoute
+  ApiPublicAuthVerifyCodeRoute: typeof ApiPublicAuthVerifyCodeRoute
+  ApiPublicHrAttendanceRoute: typeof ApiPublicHrAttendanceRoute
+  ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
+  ApiPublicWafeqWebhookRoute: typeof ApiPublicWafeqWebhookRoute
+  ApiPublicWatiWebhookRoute: typeof ApiPublicWatiWebhookRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
+  ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
+  ApiPublicWafeqOauthCallbackRoute: typeof ApiPublicWafeqOauthCallbackRoute
+  TextEditTestRoute: typeof TextEditTestRoute
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app': {
+      id: '/_authenticated/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthenticatedAppRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join/$token': {
+      id: '/join/$token'
+      path: '/join/$token'
+      fullPath: '/join/$token'
+      preLoaderRoute: typeof JoinTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/': {
+      id: '/_authenticated/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/academic': {
+      id: '/_authenticated/app/academic'
+      path: '/academic'
+      fullPath: '/app/academic'
+      preLoaderRoute: typeof AuthenticatedAppAcademicRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/academic-years': {
+      id: '/_authenticated/app/academic-years'
+      path: '/academic-years'
+      fullPath: '/app/academic-years'
+      preLoaderRoute: typeof AuthenticatedAppAcademicYearsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/accounting': {
+      id: '/_authenticated/app/accounting'
+      path: '/accounting'
+      fullPath: '/app/accounting'
+      preLoaderRoute: typeof AuthenticatedAppAccountingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admissions': {
+      id: '/_authenticated/app/admissions'
+      path: '/admissions'
+      fullPath: '/app/admissions'
+      preLoaderRoute: typeof AuthenticatedAppAdmissionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance': {
+      id: '/_authenticated/app/attendance'
+      path: '/attendance'
+      fullPath: '/app/attendance'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance-scan': {
+      id: '/_authenticated/app/attendance-scan'
+      path: '/attendance-scan'
+      fullPath: '/app/attendance-scan'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceScanRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance-station': {
+      id: '/_authenticated/app/attendance-station'
+      path: '/attendance-station'
+      fullPath: '/app/attendance-station'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceStationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/automation': {
+      id: '/_authenticated/app/automation'
+      path: '/automation'
+      fullPath: '/app/automation'
+      preLoaderRoute: typeof AuthenticatedAppAutomationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/bank-reconciliation': {
+      id: '/_authenticated/app/bank-reconciliation'
+      path: '/bank-reconciliation'
+      fullPath: '/app/bank-reconciliation'
+      preLoaderRoute: typeof AuthenticatedAppBankReconciliationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/banking': {
+      id: '/_authenticated/app/banking'
+      path: '/banking'
+      fullPath: '/app/banking'
+      preLoaderRoute: typeof AuthenticatedAppBankingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/bus-maintenance': {
+      id: '/_authenticated/app/bus-maintenance'
+      path: '/bus-maintenance'
+      fullPath: '/app/bus-maintenance'
+      preLoaderRoute: typeof AuthenticatedAppBusMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/calls': {
+      id: '/_authenticated/app/calls'
+      path: '/calls'
+      fullPath: '/app/calls'
+      preLoaderRoute: typeof AuthenticatedAppCallsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/chat-settings': {
+      id: '/_authenticated/app/chat-settings'
+      path: '/chat-settings'
+      fullPath: '/app/chat-settings'
+      preLoaderRoute: typeof AuthenticatedAppChatSettingsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/choose-role': {
+      id: '/_authenticated/app/choose-role'
+      path: '/choose-role'
+      fullPath: '/app/choose-role'
+      preLoaderRoute: typeof AuthenticatedAppChooseRoleRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/circulars': {
+      id: '/_authenticated/app/circulars'
+      path: '/circulars'
+      fullPath: '/app/circulars'
+      preLoaderRoute: typeof AuthenticatedAppCircularsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/collaboration': {
+      id: '/_authenticated/app/collaboration'
+      path: '/collaboration'
+      fullPath: '/app/collaboration'
+      preLoaderRoute: typeof AuthenticatedAppCollaborationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/communication': {
+      id: '/_authenticated/app/communication'
+      path: '/communication'
+      fullPath: '/app/communication'
+      preLoaderRoute: typeof AuthenticatedAppCommunicationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/courses': {
+      id: '/_authenticated/app/courses'
+      path: '/courses'
+      fullPath: '/app/courses'
+      preLoaderRoute: typeof AuthenticatedAppCoursesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/evaluation': {
+      id: '/_authenticated/app/evaluation'
+      path: '/evaluation'
+      fullPath: '/app/evaluation'
+      preLoaderRoute: typeof AuthenticatedAppEvaluationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/events': {
+      id: '/_authenticated/app/events'
+      path: '/events'
+      fullPath: '/app/events'
+      preLoaderRoute: typeof AuthenticatedAppEventsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-finance': {
+      id: '/_authenticated/app/family-finance'
+      path: '/family-finance'
+      fullPath: '/app/family-finance'
+      preLoaderRoute: typeof AuthenticatedAppFamilyFinanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-requests': {
+      id: '/_authenticated/app/family-requests'
+      path: '/family-requests'
+      fullPath: '/app/family-requests'
+      preLoaderRoute: typeof AuthenticatedAppFamilyRequestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-uniform': {
+      id: '/_authenticated/app/family-uniform'
+      path: '/family-uniform'
+      fullPath: '/app/family-uniform'
+      preLoaderRoute: typeof AuthenticatedAppFamilyUniformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-visits': {
+      id: '/_authenticated/app/family-visits'
+      path: '/family-visits'
+      fullPath: '/app/family-visits'
+      preLoaderRoute: typeof AuthenticatedAppFamilyVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/finance': {
+      id: '/_authenticated/app/finance'
+      path: '/finance'
+      fullPath: '/app/finance'
+      preLoaderRoute: typeof AuthenticatedAppFinanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/gifted-care': {
+      id: '/_authenticated/app/gifted-care'
+      path: '/gifted-care'
+      fullPath: '/app/gifted-care'
+      preLoaderRoute: typeof AuthenticatedAppGiftedCareRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/grades': {
+      id: '/_authenticated/app/grades'
+      path: '/grades'
+      fullPath: '/app/grades'
+      preLoaderRoute: typeof AuthenticatedAppGradesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/guardians': {
+      id: '/_authenticated/app/guardians'
+      path: '/guardians'
+      fullPath: '/app/guardians'
+      preLoaderRoute: typeof AuthenticatedAppGuardiansRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr': {
+      id: '/_authenticated/app/hr'
+      path: '/hr'
+      fullPath: '/app/hr'
+      preLoaderRoute: typeof AuthenticatedAppHrRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hub': {
+      id: '/_authenticated/app/hub'
+      path: '/hub'
+      fullPath: '/app/hub'
+      preLoaderRoute: typeof AuthenticatedAppHubRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/integrations': {
+      id: '/_authenticated/app/integrations'
+      path: '/integrations'
+      fullPath: '/app/integrations'
+      preLoaderRoute: typeof AuthenticatedAppIntegrationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/maintenance': {
+      id: '/_authenticated/app/maintenance'
+      path: '/maintenance'
+      fullPath: '/app/maintenance'
+      preLoaderRoute: typeof AuthenticatedAppMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/members': {
+      id: '/_authenticated/app/members'
+      path: '/members'
+      fullPath: '/app/members'
+      preLoaderRoute: typeof AuthenticatedAppMembersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/my-employment': {
+      id: '/_authenticated/app/my-employment'
+      path: '/my-employment'
+      fullPath: '/app/my-employment'
+      preLoaderRoute: typeof AuthenticatedAppMyEmploymentRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/notifications': {
+      id: '/_authenticated/app/notifications'
+      path: '/notifications'
+      fullPath: '/app/notifications'
+      preLoaderRoute: typeof AuthenticatedAppNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/operations': {
+      id: '/_authenticated/app/operations'
+      path: '/operations'
+      fullPath: '/app/operations'
+      preLoaderRoute: typeof AuthenticatedAppOperationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/org-docs': {
+      id: '/_authenticated/app/org-docs'
+      path: '/org-docs'
+      fullPath: '/app/org-docs'
+      preLoaderRoute: typeof AuthenticatedAppOrgDocsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/payment-test': {
+      id: '/_authenticated/app/payment-test'
+      path: '/payment-test'
+      fullPath: '/app/payment-test'
+      preLoaderRoute: typeof AuthenticatedAppPaymentTestRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/permissions': {
+      id: '/_authenticated/app/permissions'
+      path: '/permissions'
+      fullPath: '/app/permissions'
+      preLoaderRoute: typeof AuthenticatedAppPermissionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/pickup': {
+      id: '/_authenticated/app/pickup'
+      path: '/pickup'
+      fullPath: '/app/pickup'
+      preLoaderRoute: typeof AuthenticatedAppPickupRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform': {
+      id: '/_authenticated/app/platform'
+      path: '/platform'
+      fullPath: '/app/platform'
+      preLoaderRoute: typeof AuthenticatedAppPlatformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform-notices': {
+      id: '/_authenticated/app/platform-notices'
+      path: '/platform-notices'
+      fullPath: '/app/platform-notices'
+      preLoaderRoute: typeof AuthenticatedAppPlatformNoticesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform-subs': {
+      id: '/_authenticated/app/platform-subs'
+      path: '/platform-subs'
+      fullPath: '/app/platform-subs'
+      preLoaderRoute: typeof AuthenticatedAppPlatformSubsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/procurement': {
+      id: '/_authenticated/app/procurement'
+      path: '/procurement'
+      fullPath: '/app/procurement'
+      preLoaderRoute: typeof AuthenticatedAppProcurementRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/profile': {
+      id: '/_authenticated/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/properties': {
+      id: '/_authenticated/app/properties'
+      path: '/properties'
+      fullPath: '/app/properties'
+      preLoaderRoute: typeof AuthenticatedAppPropertiesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/remedial-plans': {
+      id: '/_authenticated/app/remedial-plans'
+      path: '/remedial-plans'
+      fullPath: '/app/remedial-plans'
+      preLoaderRoute: typeof AuthenticatedAppRemedialPlansRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/reports': {
+      id: '/_authenticated/app/reports'
+      path: '/reports'
+      fullPath: '/app/reports'
+      preLoaderRoute: typeof AuthenticatedAppReportsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/results': {
+      id: '/_authenticated/app/results'
+      path: '/results'
+      fullPath: '/app/results'
+      preLoaderRoute: typeof AuthenticatedAppResultsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/schedule': {
+      id: '/_authenticated/app/schedule'
+      path: '/schedule'
+      fullPath: '/app/schedule'
+      preLoaderRoute: typeof AuthenticatedAppScheduleRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-day': {
+      id: '/_authenticated/app/school-day'
+      path: '/school-day'
+      fullPath: '/app/school-day'
+      preLoaderRoute: typeof AuthenticatedAppSchoolDayRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-home': {
+      id: '/_authenticated/app/school-home'
+      path: '/school-home'
+      fullPath: '/app/school-home'
+      preLoaderRoute: typeof AuthenticatedAppSchoolHomeRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-map': {
+      id: '/_authenticated/app/school-map'
+      path: '/school-map'
+      fullPath: '/app/school-map'
+      preLoaderRoute: typeof AuthenticatedAppSchoolMapRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/schools': {
+      id: '/_authenticated/app/schools'
+      path: '/schools'
+      fullPath: '/app/schools'
+      preLoaderRoute: typeof AuthenticatedAppSchoolsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/signup-requests': {
+      id: '/_authenticated/app/signup-requests'
+      path: '/signup-requests'
+      fullPath: '/app/signup-requests'
+      preLoaderRoute: typeof AuthenticatedAppSignupRequestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/student-guidance': {
+      id: '/_authenticated/app/student-guidance'
+      path: '/student-guidance'
+      fullPath: '/app/student-guidance'
+      preLoaderRoute: typeof AuthenticatedAppStudentGuidanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/students': {
+      id: '/_authenticated/app/students'
+      path: '/students'
+      fullPath: '/app/students'
+      preLoaderRoute: typeof AuthenticatedAppStudentsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/substitutions': {
+      id: '/_authenticated/app/substitutions'
+      path: '/substitutions'
+      fullPath: '/app/substitutions'
+      preLoaderRoute: typeof AuthenticatedAppSubstitutionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/supervision': {
+      id: '/_authenticated/app/supervision'
+      path: '/supervision'
+      fullPath: '/app/supervision'
+      preLoaderRoute: typeof AuthenticatedAppSupervisionRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/supervision-visits': {
+      id: '/_authenticated/app/supervision-visits'
+      path: '/supervision-visits'
+      fullPath: '/app/supervision-visits'
+      preLoaderRoute: typeof AuthenticatedAppSupervisionVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/support': {
+      id: '/_authenticated/app/support'
+      path: '/support'
+      fullPath: '/app/support'
+      preLoaderRoute: typeof AuthenticatedAppSupportRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/tags': {
+      id: '/_authenticated/app/tags'
+      path: '/tags'
+      fullPath: '/app/tags'
+      preLoaderRoute: typeof AuthenticatedAppTagsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/teachers': {
+      id: '/_authenticated/app/teachers'
+      path: '/teachers'
+      fullPath: '/app/teachers'
+      preLoaderRoute: typeof AuthenticatedAppTeachersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/team-leave': {
+      id: '/_authenticated/app/team-leave'
+      path: '/team-leave'
+      fullPath: '/app/team-leave'
+      preLoaderRoute: typeof AuthenticatedAppTeamLeaveRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/tests': {
+      id: '/_authenticated/app/tests'
+      path: '/tests'
+      fullPath: '/app/tests'
+      preLoaderRoute: typeof AuthenticatedAppTestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/transport': {
+      id: '/_authenticated/app/transport'
+      path: '/transport'
+      fullPath: '/app/transport'
+      preLoaderRoute: typeof AuthenticatedAppTransportRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/uniform': {
+      id: '/_authenticated/app/uniform'
+      path: '/uniform'
+      fullPath: '/app/uniform'
+      preLoaderRoute: typeof AuthenticatedAppUniformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/visits': {
+      id: '/_authenticated/app/visits'
+      path: '/visits'
+      fullPath: '/app/visits'
+      preLoaderRoute: typeof AuthenticatedAppVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/join/track/$code': {
+      id: '/join/track/$code'
+      path: '/join/track/$code'
+      fullPath: '/join/track/$code'
+      preLoaderRoute: typeof JoinTrackCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/admin/': {
+      id: '/_authenticated/app/admin/'
+      path: '/admin'
+      fullPath: '/app/admin/'
+      preLoaderRoute: typeof AuthenticatedAppAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/calendar': {
+      id: '/_authenticated/app/admin/calendar'
+      path: '/admin/calendar'
+      fullPath: '/app/admin/calendar'
+      preLoaderRoute: typeof AuthenticatedAppAdminCalendarRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/duties': {
+      id: '/_authenticated/app/admin/duties'
+      path: '/admin/duties'
+      fullPath: '/app/admin/duties'
+      preLoaderRoute: typeof AuthenticatedAppAdminDutiesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/auto-reports/': {
+      id: '/_authenticated/app/auto-reports/'
+      path: '/auto-reports'
+      fullPath: '/app/auto-reports/'
+      preLoaderRoute: typeof AuthenticatedAppAutoReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/auto-reports/$id': {
+      id: '/_authenticated/app/auto-reports/$id'
+      path: '/auto-reports/$id'
+      fullPath: '/app/auto-reports/$id'
+      preLoaderRoute: typeof AuthenticatedAppAutoReportsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/child/$id': {
+      id: '/_authenticated/app/child/$id'
+      path: '/child/$id'
+      fullPath: '/app/child/$id'
+      preLoaderRoute: typeof AuthenticatedAppChildIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/': {
+      id: '/_authenticated/app/classrooms/'
+      path: '/classrooms'
+      fullPath: '/app/classrooms/'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/$id': {
+      id: '/_authenticated/app/classrooms/$id'
+      path: '/classrooms/$id'
+      fullPath: '/app/classrooms/$id'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/health/': {
+      id: '/_authenticated/app/health/'
+      path: '/health'
+      fullPath: '/app/health/'
+      preLoaderRoute: typeof AuthenticatedAppHealthIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/health/$id': {
+      id: '/_authenticated/app/health/$id'
+      path: '/health/$id'
+      fullPath: '/app/health/$id'
+      preLoaderRoute: typeof AuthenticatedAppHealthIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/': {
+      id: '/_authenticated/app/homework/'
+      path: '/homework'
+      fullPath: '/app/homework/'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/$id': {
+      id: '/_authenticated/app/homework/$id'
+      path: '/homework/$id'
+      fullPath: '/app/homework/$id'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/new': {
+      id: '/_authenticated/app/homework/new'
+      path: '/homework/new'
+      fullPath: '/app/homework/new'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkNewRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/assets': {
+      id: '/_authenticated/app/hr_/assets'
+      path: '/hr/assets'
+      fullPath: '/app/hr/assets'
+      preLoaderRoute: typeof AuthenticatedAppHrAssetsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/attendance': {
+      id: '/_authenticated/app/hr_/attendance'
+      path: '/hr/attendance'
+      fullPath: '/app/hr/attendance'
+      preLoaderRoute: typeof AuthenticatedAppHrAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/contracts': {
+      id: '/_authenticated/app/hr_/contracts'
+      path: '/hr/contracts'
+      fullPath: '/app/hr/contracts'
+      preLoaderRoute: typeof AuthenticatedAppHrContractsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/documents': {
+      id: '/_authenticated/app/hr_/documents'
+      path: '/hr/documents'
+      fullPath: '/app/hr/documents'
+      preLoaderRoute: typeof AuthenticatedAppHrDocumentsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/housing': {
+      id: '/_authenticated/app/hr_/housing'
+      path: '/hr/housing'
+      fullPath: '/app/hr/housing'
+      preLoaderRoute: typeof AuthenticatedAppHrHousingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/insurance': {
+      id: '/_authenticated/app/hr_/insurance'
+      path: '/hr/insurance'
+      fullPath: '/app/hr/insurance'
+      preLoaderRoute: typeof AuthenticatedAppHrInsuranceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/leave': {
+      id: '/_authenticated/app/hr_/leave'
+      path: '/hr/leave'
+      fullPath: '/app/hr/leave'
+      preLoaderRoute: typeof AuthenticatedAppHrLeaveRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/letters': {
+      id: '/_authenticated/app/hr_/letters'
+      path: '/hr/letters'
+      fullPath: '/app/hr/letters'
+      preLoaderRoute: typeof AuthenticatedAppHrLettersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/opening': {
+      id: '/_authenticated/app/hr_/opening'
+      path: '/hr/opening'
+      fullPath: '/app/hr/opening'
+      preLoaderRoute: typeof AuthenticatedAppHrOpeningRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/payroll': {
+      id: '/_authenticated/app/hr_/payroll'
+      path: '/hr/payroll'
+      fullPath: '/app/hr/payroll'
+      preLoaderRoute: typeof AuthenticatedAppHrPayrollRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/performance': {
+      id: '/_authenticated/app/hr_/performance'
+      path: '/hr/performance'
+      fullPath: '/app/hr/performance'
+      preLoaderRoute: typeof AuthenticatedAppHrPerformanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/recruit': {
+      id: '/_authenticated/app/hr_/recruit'
+      path: '/hr/recruit'
+      fullPath: '/app/hr/recruit'
+      preLoaderRoute: typeof AuthenticatedAppHrRecruitRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/reports': {
+      id: '/_authenticated/app/hr_/reports'
+      path: '/hr/reports'
+      fullPath: '/app/hr/reports'
+      preLoaderRoute: typeof AuthenticatedAppHrReportsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/training': {
+      id: '/_authenticated/app/hr_/training'
+      path: '/hr/training'
+      fullPath: '/app/hr/training'
+      preLoaderRoute: typeof AuthenticatedAppHrTrainingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/notice/$id': {
+      id: '/_authenticated/app/notice/$id'
+      path: '/notice/$id'
+      fullPath: '/app/notice/$id'
+      preLoaderRoute: typeof AuthenticatedAppNoticeIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/virtual-classes/': {
+      id: '/_authenticated/app/virtual-classes/'
+      path: '/virtual-classes'
+      fullPath: '/app/virtual-classes/'
+      preLoaderRoute: typeof AuthenticatedAppVirtualClassesIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/api/internal/adms/sync': {
+      id: '/api/internal/adms/sync'
+      path: '/api/internal/adms/sync'
+      fullPath: '/api/internal/adms/sync'
+      preLoaderRoute: typeof ApiInternalAdmsSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/automation/worker': {
+      id: '/api/internal/automation/worker'
+      path: '/api/internal/automation/worker'
+      fullPath: '/api/internal/automation/worker'
+      preLoaderRoute: typeof ApiInternalAutomationWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/messages/dispatch': {
+      id: '/api/internal/messages/dispatch'
+      path: '/api/internal/messages/dispatch'
+      fullPath: '/api/internal/messages/dispatch'
+      preLoaderRoute: typeof ApiInternalMessagesDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admissions/wordpress': {
+      id: '/api/public/admissions/wordpress'
+      path: '/api/public/admissions/wordpress'
+      fullPath: '/api/public/admissions/wordpress'
+      preLoaderRoute: typeof ApiPublicAdmissionsWordpressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/request-code': {
+      id: '/api/public/auth/request-code'
+      path: '/api/public/auth/request-code'
+      fullPath: '/api/public/auth/request-code'
+      preLoaderRoute: typeof ApiPublicAuthRequestCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/send-sms': {
+      id: '/api/public/auth/send-sms'
+      path: '/api/public/auth/send-sms'
+      fullPath: '/api/public/auth/send-sms'
+      preLoaderRoute: typeof ApiPublicAuthSendSmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/student-login': {
+      id: '/api/public/auth/student-login'
+      path: '/api/public/auth/student-login'
+      fullPath: '/api/public/auth/student-login'
+      preLoaderRoute: typeof ApiPublicAuthStudentLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/verify-code': {
+      id: '/api/public/auth/verify-code'
+      path: '/api/public/auth/verify-code'
+      fullPath: '/api/public/auth/verify-code'
+      preLoaderRoute: typeof ApiPublicAuthVerifyCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hr/attendance': {
+      id: '/api/public/hr/attendance'
+      path: '/api/public/hr/attendance'
+      fullPath: '/api/public/hr/attendance'
+      preLoaderRoute: typeof ApiPublicHrAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/maqsam/recording': {
+      id: '/api/public/maqsam/recording'
+      path: '/api/public/maqsam/recording'
+      fullPath: '/api/public/maqsam/recording'
+      preLoaderRoute: typeof ApiPublicMaqsamRecordingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/$': {
+      id: '/api/public/v1/$'
+      path: '/api/public/v1/$'
+      fullPath: '/api/public/v1/$'
+      preLoaderRoute: typeof ApiPublicV1SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wafeq/webhook': {
+      id: '/api/public/wafeq/webhook'
+      path: '/api/public/wafeq/webhook'
+      fullPath: '/api/public/wafeq/webhook'
+      preLoaderRoute: typeof ApiPublicWafeqWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wati/webhook': {
+      id: '/api/public/wati/webhook'
+      path: '/api/public/wati/webhook'
+      fullPath: '/api/public/wati/webhook'
+      preLoaderRoute: typeof ApiPublicWatiWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/admin/meetings/': {
+      id: '/_authenticated/app/admin/meetings/'
+      path: '/admin/meetings'
+      fullPath: '/app/admin/meetings/'
+      preLoaderRoute: typeof AuthenticatedAppAdminMeetingsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/meetings/$id': {
+      id: '/_authenticated/app/admin/meetings/$id'
+      path: '/admin/meetings/$id'
+      fullPath: '/app/admin/meetings/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminMeetingsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/requests/$id': {
+      id: '/_authenticated/app/admin/requests/$id'
+      path: '/admin/requests/$id'
+      fullPath: '/app/admin/requests/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/room/$id': {
+      id: '/_authenticated/app/admin/room/$id'
+      path: '/admin/room/$id'
+      fullPath: '/app/admin/room/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminRoomIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/tasks/$id': {
+      id: '/_authenticated/app/admin/tasks/$id'
+      path: '/admin/tasks/$id'
+      fullPath: '/app/admin/tasks/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminTasksIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/section/$id': {
+      id: '/_authenticated/app/classrooms/section/$id'
+      path: '/classrooms/section/$id'
+      fullPath: '/app/classrooms/section/$id'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsSectionIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/virtual-classes/room/$id': {
+      id: '/_authenticated/app/virtual-classes/room/$id'
+      path: '/virtual-classes/room/$id'
+      fullPath: '/app/virtual-classes/room/$id'
+      preLoaderRoute: typeof AuthenticatedAppVirtualClassesRoomIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/api/integrations/adms/v1/events': {
+      id: '/api/integrations/adms/v1/events'
+      path: '/api/integrations/adms/v1/events'
+      fullPath: '/api/integrations/adms/v1/events'
+      preLoaderRoute: typeof ApiIntegrationsAdmsV1EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bank/notify/$token': {
+      id: '/api/public/bank/notify/$token'
+      path: '/api/public/bank/notify/$token'
+      fullPath: '/api/public/bank/notify/$token'
+      preLoaderRoute: typeof ApiPublicBankNotifyTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wafeq/oauth/callback': {
+      id: '/api/public/wafeq/oauth/callback'
+      path: '/api/public/wafeq/oauth/callback'
+      fullPath: '/api/public/wafeq/oauth/callback'
+      preLoaderRoute: typeof ApiPublicWafeqOauthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
+}
+
+interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppAcademicRoute: typeof AuthenticatedAppAcademicRoute
+  AuthenticatedAppAcademicYearsRoute: typeof AuthenticatedAppAcademicYearsRoute
+  AuthenticatedAppAccountingRoute: typeof AuthenticatedAppAccountingRoute
+  AuthenticatedAppAdmissionsRoute: typeof AuthenticatedAppAdmissionsRoute
+  AuthenticatedAppAttendanceRoute: typeof AuthenticatedAppAttendanceRoute
+  AuthenticatedAppAttendanceScanRoute: typeof AuthenticatedAppAttendanceScanRoute
+  AuthenticatedAppAttendanceStationRoute: typeof AuthenticatedAppAttendanceStationRoute
+  AuthenticatedAppAutomationRoute: typeof AuthenticatedAppAutomationRoute
+  AuthenticatedAppBankReconciliationRoute: typeof AuthenticatedAppBankReconciliationRoute
+  AuthenticatedAppBankingRoute: typeof AuthenticatedAppBankingRoute
+  AuthenticatedAppBusMaintenanceRoute: typeof AuthenticatedAppBusMaintenanceRoute
+  AuthenticatedAppCallsRoute: typeof AuthenticatedAppCallsRoute
+  AuthenticatedAppChatSettingsRoute: typeof AuthenticatedAppChatSettingsRoute
+  AuthenticatedAppChooseRoleRoute: typeof AuthenticatedAppChooseRoleRoute
+  AuthenticatedAppCircularsRoute: typeof AuthenticatedAppCircularsRoute
+  AuthenticatedAppCollaborationRoute: typeof AuthenticatedAppCollaborationRoute
+  AuthenticatedAppCommunicationRoute: typeof AuthenticatedAppCommunicationRoute
+  AuthenticatedAppCoursesRoute: typeof AuthenticatedAppCoursesRoute
+  AuthenticatedAppEvaluationRoute: typeof AuthenticatedAppEvaluationRoute
+  AuthenticatedAppEventsRoute: typeof AuthenticatedAppEventsRoute
+  AuthenticatedAppFamilyFinanceRoute: typeof AuthenticatedAppFamilyFinanceRoute
+  AuthenticatedAppFamilyRequestsRoute: typeof AuthenticatedAppFamilyRequestsRoute
+  AuthenticatedAppFamilyUniformRoute: typeof AuthenticatedAppFamilyUniformRoute
+  AuthenticatedAppFamilyVisitsRoute: typeof AuthenticatedAppFamilyVisitsRoute
+  AuthenticatedAppFinanceRoute: typeof AuthenticatedAppFinanceRoute
+  AuthenticatedAppGiftedCareRoute: typeof AuthenticatedAppGiftedCareRoute
+  AuthenticatedAppGradesRoute: typeof AuthenticatedAppGradesRoute
+  AuthenticatedAppGuardiansRoute: typeof AuthenticatedAppGuardiansRoute
+  AuthenticatedAppHrRoute: typeof AuthenticatedAppHrRoute
+  AuthenticatedAppHubRoute: typeof AuthenticatedAppHubRoute
+  AuthenticatedAppIntegrationsRoute: typeof AuthenticatedAppIntegrationsRoute
+  AuthenticatedAppMaintenanceRoute: typeof AuthenticatedAppMaintenanceRoute
+  AuthenticatedAppMembersRoute: typeof AuthenticatedAppMembersRoute
+  AuthenticatedAppMyEmploymentRoute: typeof AuthenticatedAppMyEmploymentRoute
+  AuthenticatedAppNotificationsRoute: typeof AuthenticatedAppNotificationsRoute
+  AuthenticatedAppOperationsRoute: typeof AuthenticatedAppOperationsRoute
+  AuthenticatedAppOrgDocsRoute: typeof AuthenticatedAppOrgDocsRoute
+  AuthenticatedAppPaymentTestRoute: typeof AuthenticatedAppPaymentTestRoute
+  AuthenticatedAppPermissionsRoute: typeof AuthenticatedAppPermissionsRoute
+  AuthenticatedAppPickupRoute: typeof AuthenticatedAppPickupRoute
+  AuthenticatedAppPlatformRoute: typeof AuthenticatedAppPlatformRoute
+  AuthenticatedAppPlatformNoticesRoute: typeof AuthenticatedAppPlatformNoticesRoute
+  AuthenticatedAppPlatformSubsRoute: typeof AuthenticatedAppPlatformSubsRoute
+  AuthenticatedAppProcurementRoute: typeof AuthenticatedAppProcurementRoute
+  AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
+  AuthenticatedAppPropertiesRoute: typeof AuthenticatedAppPropertiesRoute
+  AuthenticatedAppRemedialPlansRoute: typeof AuthenticatedAppRemedialPlansRoute
+  AuthenticatedAppReportsRoute: typeof AuthenticatedAppReportsRoute
+  AuthenticatedAppResultsRoute: typeof AuthenticatedAppResultsRoute
+  AuthenticatedAppScheduleRoute: typeof AuthenticatedAppScheduleRoute
+  AuthenticatedAppSchoolDayRoute: typeof AuthenticatedAppSchoolDayRoute
+  AuthenticatedAppSchoolHomeRoute: typeof AuthenticatedAppSchoolHomeRoute
+  AuthenticatedAppSchoolMapRoute: typeof AuthenticatedAppSchoolMapRoute
+  AuthenticatedAppSchoolsRoute: typeof AuthenticatedAppSchoolsRoute
+  AuthenticatedAppSignupRequestsRoute: typeof AuthenticatedAppSignupRequestsRoute
+  AuthenticatedAppStudentGuidanceRoute: typeof AuthenticatedAppStudentGuidanceRoute
+  AuthenticatedAppStudentsRoute: typeof AuthenticatedAppStudentsRoute
+  AuthenticatedAppSubstitutionsRoute: typeof AuthenticatedAppSubstitutionsRoute
+  AuthenticatedAppSupervisionRoute: typeof AuthenticatedAppSupervisionRoute
+  AuthenticatedAppSupervisionVisitsRoute: typeof AuthenticatedAppSupervisionVisitsRoute
+  AuthenticatedAppSupportRoute: typeof AuthenticatedAppSupportRoute
+  AuthenticatedAppTagsRoute: typeof AuthenticatedAppTagsRoute
+  AuthenticatedAppTeachersRoute: typeof AuthenticatedAppTeachersRoute
+  AuthenticatedAppTeamLeaveRoute: typeof AuthenticatedAppTeamLeaveRoute
+  AuthenticatedAppTestsRoute: typeof AuthenticatedAppTestsRoute
+  AuthenticatedAppTransportRoute: typeof AuthenticatedAppTransportRoute
+  AuthenticatedAppUniformRoute: typeof AuthenticatedAppUniformRoute
+  AuthenticatedAppVisitsRoute: typeof AuthenticatedAppVisitsRoute
+  AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppAdminCalendarRoute: typeof AuthenticatedAppAdminCalendarRoute
+  AuthenticatedAppAdminDutiesRoute: typeof AuthenticatedAppAdminDutiesRoute
+  AuthenticatedAppAutoReportsIdRoute: typeof AuthenticatedAppAutoReportsIdRoute
+  AuthenticatedAppChildIdRoute: typeof AuthenticatedAppChildIdRoute
+  AuthenticatedAppClassroomsIdRoute: typeof AuthenticatedAppClassroomsIdRoute
+  AuthenticatedAppHealthIdRoute: typeof AuthenticatedAppHealthIdRoute
+  AuthenticatedAppHomeworkIdRoute: typeof AuthenticatedAppHomeworkIdRoute
+  AuthenticatedAppHomeworkNewRoute: typeof AuthenticatedAppHomeworkNewRoute
+  AuthenticatedAppHrAssetsRoute: typeof AuthenticatedAppHrAssetsRoute
+  AuthenticatedAppHrAttendanceRoute: typeof AuthenticatedAppHrAttendanceRoute
+  AuthenticatedAppHrContractsRoute: typeof AuthenticatedAppHrContractsRoute
+  AuthenticatedAppHrDocumentsRoute: typeof AuthenticatedAppHrDocumentsRoute
+  AuthenticatedAppHrHousingRoute: typeof AuthenticatedAppHrHousingRoute
+  AuthenticatedAppHrInsuranceRoute: typeof AuthenticatedAppHrInsuranceRoute
+  AuthenticatedAppHrLeaveRoute: typeof AuthenticatedAppHrLeaveRoute
+  AuthenticatedAppHrLettersRoute: typeof AuthenticatedAppHrLettersRoute
+  AuthenticatedAppHrOpeningRoute: typeof AuthenticatedAppHrOpeningRoute
+  AuthenticatedAppHrPayrollRoute: typeof AuthenticatedAppHrPayrollRoute
+  AuthenticatedAppHrPerformanceRoute: typeof AuthenticatedAppHrPerformanceRoute
+  AuthenticatedAppHrRecruitRoute: typeof AuthenticatedAppHrRecruitRoute
+  AuthenticatedAppHrReportsRoute: typeof AuthenticatedAppHrReportsRoute
+  AuthenticatedAppHrTrainingRoute: typeof AuthenticatedAppHrTrainingRoute
+  AuthenticatedAppNoticeIdRoute: typeof AuthenticatedAppNoticeIdRoute
+  AuthenticatedAppAdminIndexRoute: typeof AuthenticatedAppAdminIndexRoute
+  AuthenticatedAppAutoReportsIndexRoute: typeof AuthenticatedAppAutoReportsIndexRoute
+  AuthenticatedAppClassroomsIndexRoute: typeof AuthenticatedAppClassroomsIndexRoute
+  AuthenticatedAppHealthIndexRoute: typeof AuthenticatedAppHealthIndexRoute
+  AuthenticatedAppHomeworkIndexRoute: typeof AuthenticatedAppHomeworkIndexRoute
+  AuthenticatedAppVirtualClassesIndexRoute: typeof AuthenticatedAppVirtualClassesIndexRoute
+  AuthenticatedAppAdminMeetingsIdRoute: typeof AuthenticatedAppAdminMeetingsIdRoute
+  AuthenticatedAppAdminRequestsIdRoute: typeof AuthenticatedAppAdminRequestsIdRoute
+  AuthenticatedAppAdminRoomIdRoute: typeof AuthenticatedAppAdminRoomIdRoute
+  AuthenticatedAppAdminTasksIdRoute: typeof AuthenticatedAppAdminTasksIdRoute
+  AuthenticatedAppClassroomsSectionIdRoute: typeof AuthenticatedAppClassroomsSectionIdRoute
+  AuthenticatedAppVirtualClassesRoomIdRoute: typeof AuthenticatedAppVirtualClassesRoomIdRoute
+  AuthenticatedAppAdminMeetingsIndexRoute: typeof AuthenticatedAppAdminMeetingsIndexRoute
+}
+
+const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppAcademicRoute: AuthenticatedAppAcademicRoute,
+  AuthenticatedAppAcademicYearsRoute: AuthenticatedAppAcademicYearsRoute,
+  AuthenticatedAppAccountingRoute: AuthenticatedAppAccountingRoute,
+  AuthenticatedAppAdmissionsRoute: AuthenticatedAppAdmissionsRoute,
+  AuthenticatedAppAttendanceRoute: AuthenticatedAppAttendanceRoute,
+  AuthenticatedAppAttendanceScanRoute: AuthenticatedAppAttendanceScanRoute,
+  AuthenticatedAppAttendanceStationRoute:
+    AuthenticatedAppAttendanceStationRoute,
+  AuthenticatedAppAutomationRoute: AuthenticatedAppAutomationRoute,
+  AuthenticatedAppBankReconciliationRoute:
+    AuthenticatedAppBankReconciliationRoute,
+  AuthenticatedAppBankingRoute: AuthenticatedAppBankingRoute,
+  AuthenticatedAppBusMaintenanceRoute: AuthenticatedAppBusMaintenanceRoute,
+  AuthenticatedAppCallsRoute: AuthenticatedAppCallsRoute,
+  AuthenticatedAppChatSettingsRoute: AuthenticatedAppChatSettingsRoute,
+  AuthenticatedAppChooseRoleRoute: AuthenticatedAppChooseRoleRoute,
+  AuthenticatedAppCircularsRoute: AuthenticatedAppCircularsRoute,
+  AuthenticatedAppCollaborationRoute: AuthenticatedAppCollaborationRoute,
+  AuthenticatedAppCommunicationRoute: AuthenticatedAppCommunicationRoute,
+  AuthenticatedAppCoursesRoute: AuthenticatedAppCoursesRoute,
+  AuthenticatedAppEvaluationRoute: AuthenticatedAppEvaluationRoute,
+  AuthenticatedAppEventsRoute: AuthenticatedAppEventsRoute,
+  AuthenticatedAppFamilyFinanceRoute: AuthenticatedAppFamilyFinanceRoute,
+  AuthenticatedAppFamilyRequestsRoute: AuthenticatedAppFamilyRequestsRoute,
+  AuthenticatedAppFamilyUniformRoute: AuthenticatedAppFamilyUniformRoute,
+  AuthenticatedAppFamilyVisitsRoute: AuthenticatedAppFamilyVisitsRoute,
+  AuthenticatedAppFinanceRoute: AuthenticatedAppFinanceRoute,
+  AuthenticatedAppGiftedCareRoute: AuthenticatedAppGiftedCareRoute,
+  AuthenticatedAppGradesRoute: AuthenticatedAppGradesRoute,
+  AuthenticatedAppGuardiansRoute: AuthenticatedAppGuardiansRoute,
+  AuthenticatedAppHrRoute: AuthenticatedAppHrRoute,
+  AuthenticatedAppHubRoute: AuthenticatedAppHubRoute,
+  AuthenticatedAppIntegrationsRoute: AuthenticatedAppIntegrationsRoute,
+  AuthenticatedAppMaintenanceRoute: AuthenticatedAppMaintenanceRoute,
+  AuthenticatedAppMembersRoute: AuthenticatedAppMembersRoute,
+  AuthenticatedAppMyEmploymentRoute: AuthenticatedAppMyEmploymentRoute,
+  AuthenticatedAppNotificationsRoute: AuthenticatedAppNotificationsRoute,
+  AuthenticatedAppOperationsRoute: AuthenticatedAppOperationsRoute,
+  AuthenticatedAppOrgDocsRoute: AuthenticatedAppOrgDocsRoute,
+  AuthenticatedAppPaymentTestRoute: AuthenticatedAppPaymentTestRoute,
+  AuthenticatedAppPermissionsRoute: AuthenticatedAppPermissionsRoute,
+  AuthenticatedAppPickupRoute: AuthenticatedAppPickupRoute,
+  AuthenticatedAppPlatformRoute: AuthenticatedAppPlatformRoute,
+  AuthenticatedAppPlatformNoticesRoute: AuthenticatedAppPlatformNoticesRoute,
+  AuthenticatedAppPlatformSubsRoute: AuthenticatedAppPlatformSubsRoute,
+  AuthenticatedAppProcurementRoute: AuthenticatedAppProcurementRoute,
+  AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
+  AuthenticatedAppPropertiesRoute: AuthenticatedAppPropertiesRoute,
+  AuthenticatedAppRemedialPlansRoute: AuthenticatedAppRemedialPlansRoute,
+  AuthenticatedAppReportsRoute: AuthenticatedAppReportsRoute,
+  AuthenticatedAppResultsRoute: AuthenticatedAppResultsRoute,
+  AuthenticatedAppScheduleRoute: AuthenticatedAppScheduleRoute,
+  AuthenticatedAppSchoolDayRoute: AuthenticatedAppSchoolDayRoute,
+  AuthenticatedAppSchoolHomeRoute: AuthenticatedAppSchoolHomeRoute,
+  AuthenticatedAppSchoolMapRoute: AuthenticatedAppSchoolMapRoute,
+  AuthenticatedAppSchoolsRoute: AuthenticatedAppSchoolsRoute,
+  AuthenticatedAppSignupRequestsRoute: AuthenticatedAppSignupRequestsRoute,
+  AuthenticatedAppStudentGuidanceRoute: AuthenticatedAppStudentGuidanceRoute,
+  AuthenticatedAppStudentsRoute: AuthenticatedAppStudentsRoute,
+  AuthenticatedAppSubstitutionsRoute: AuthenticatedAppSubstitutionsRoute,
+  AuthenticatedAppSupervisionRoute: AuthenticatedAppSupervisionRoute,
+  AuthenticatedAppSupervisionVisitsRoute:
+    AuthenticatedAppSupervisionVisitsRoute,
+  AuthenticatedAppSupportRoute: AuthenticatedAppSupportRoute,
+  AuthenticatedAppTagsRoute: AuthenticatedAppTagsRoute,
+  AuthenticatedAppTeachersRoute: AuthenticatedAppTeachersRoute,
+  AuthenticatedAppTeamLeaveRoute: AuthenticatedAppTeamLeaveRoute,
+  AuthenticatedAppTestsRoute: AuthenticatedAppTestsRoute,
+  AuthenticatedAppTransportRoute: AuthenticatedAppTransportRoute,
+  AuthenticatedAppUniformRoute: AuthenticatedAppUniformRoute,
+  AuthenticatedAppVisitsRoute: AuthenticatedAppVisitsRoute,
+  AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppAdminCalendarRoute: AuthenticatedAppAdminCalendarRoute,
+  AuthenticatedAppAdminDutiesRoute: AuthenticatedAppAdminDutiesRoute,
+  AuthenticatedAppAutoReportsIdRoute: AuthenticatedAppAutoReportsIdRoute,
+  AuthenticatedAppChildIdRoute: AuthenticatedAppChildIdRoute,
+  AuthenticatedAppClassroomsIdRoute: AuthenticatedAppClassroomsIdRoute,
+  AuthenticatedAppHealthIdRoute: AuthenticatedAppHealthIdRoute,
+  AuthenticatedAppHomeworkIdRoute: AuthenticatedAppHomeworkIdRoute,
+  AuthenticatedAppHomeworkNewRoute: AuthenticatedAppHomeworkNewRoute,
+  AuthenticatedAppHrAssetsRoute: AuthenticatedAppHrAssetsRoute,
+  AuthenticatedAppHrAttendanceRoute: AuthenticatedAppHrAttendanceRoute,
+  AuthenticatedAppHrContractsRoute: AuthenticatedAppHrContractsRoute,
+  AuthenticatedAppHrDocumentsRoute: AuthenticatedAppHrDocumentsRoute,
+  AuthenticatedAppHrHousingRoute: AuthenticatedAppHrHousingRoute,
+  AuthenticatedAppHrInsuranceRoute: AuthenticatedAppHrInsuranceRoute,
+  AuthenticatedAppHrLeaveRoute: AuthenticatedAppHrLeaveRoute,
+  AuthenticatedAppHrLettersRoute: AuthenticatedAppHrLettersRoute,
+  AuthenticatedAppHrOpeningRoute: AuthenticatedAppHrOpeningRoute,
+  AuthenticatedAppHrPayrollRoute: AuthenticatedAppHrPayrollRoute,
+  AuthenticatedAppHrPerformanceRoute: AuthenticatedAppHrPerformanceRoute,
+  AuthenticatedAppHrRecruitRoute: AuthenticatedAppHrRecruitRoute,
+  AuthenticatedAppHrReportsRoute: AuthenticatedAppHrReportsRoute,
+  AuthenticatedAppHrTrainingRoute: AuthenticatedAppHrTrainingRoute,
+  AuthenticatedAppNoticeIdRoute: AuthenticatedAppNoticeIdRoute,
+  AuthenticatedAppAdminIndexRoute: AuthenticatedAppAdminIndexRoute,
+  AuthenticatedAppAutoReportsIndexRoute: AuthenticatedAppAutoReportsIndexRoute,
+  AuthenticatedAppClassroomsIndexRoute: AuthenticatedAppClassroomsIndexRoute,
+  AuthenticatedAppHealthIndexRoute: AuthenticatedAppHealthIndexRoute,
+  AuthenticatedAppHomeworkIndexRoute: AuthenticatedAppHomeworkIndexRoute,
+  AuthenticatedAppVirtualClassesIndexRoute:
+    AuthenticatedAppVirtualClassesIndexRoute,
+  AuthenticatedAppAdminMeetingsIdRoute: AuthenticatedAppAdminMeetingsIdRoute,
+  AuthenticatedAppAdminRequestsIdRoute: AuthenticatedAppAdminRequestsIdRoute,
+  AuthenticatedAppAdminRoomIdRoute: AuthenticatedAppAdminRoomIdRoute,
+  AuthenticatedAppAdminTasksIdRoute: AuthenticatedAppAdminTasksIdRoute,
+  AuthenticatedAppClassroomsSectionIdRoute:
+    AuthenticatedAppClassroomsSectionIdRoute,
+  AuthenticatedAppVirtualClassesRoomIdRoute:
+    AuthenticatedAppVirtualClassesRoomIdRoute,
+  AuthenticatedAppAdminMeetingsIndexRoute:
+    AuthenticatedAppAdminMeetingsIndexRoute,
+}
+
+const AuthenticatedAppRouteRouteWithChildren =
+  AuthenticatedAppRouteRoute._addFileChildren(
+    AuthenticatedAppRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAppRouteRoute: typeof AuthenticatedAppRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAppRouteRoute: AuthenticatedAppRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
+  FeaturesRoute: FeaturesRoute,
+  PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  InviteTokenRoute: InviteTokenRoute,
+  JoinTokenRoute: JoinTokenRoute,
+  JoinTrackCodeRoute: JoinTrackCodeRoute,
+  ApiInternalAdmsSyncRoute: ApiInternalAdmsSyncRoute,
+  ApiInternalAutomationWorkerRoute: ApiInternalAutomationWorkerRoute,
+  ApiInternalMessagesDispatchRoute: ApiInternalMessagesDispatchRoute,
+  ApiPublicAdmissionsWordpressRoute: ApiPublicAdmissionsWordpressRoute,
+  ApiPublicAuthRequestCodeRoute: ApiPublicAuthRequestCodeRoute,
+  ApiPublicAuthSendSmsRoute: ApiPublicAuthSendSmsRoute,
+  ApiPublicAuthStudentLoginRoute: ApiPublicAuthStudentLoginRoute,
+  ApiPublicAuthVerifyCodeRoute: ApiPublicAuthVerifyCodeRoute,
+  ApiPublicHrAttendanceRoute: ApiPublicHrAttendanceRoute,
+  ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
+  ApiPublicWafeqWebhookRoute: ApiPublicWafeqWebhookRoute,
+  ApiPublicWatiWebhookRoute: ApiPublicWatiWebhookRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
+  ApiPublicBankNotifyTokenRoute: ApiPublicBankNotifyTokenRoute,
+  ApiPublicWafeqOauthCallbackRoute: ApiPublicWafeqOauthCallbackRoute,
+}
+export const routeTree = rootRouteImport
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
+
     | '/api/public/wafeq/webhook'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
@@ -1628,7 +4233,7 @@ export interface FileRouteTypes {
     | '/api/public/wafeq/oauth/callback'
     | '/app/admin/meetings'
   id:
-    | '__root__'
+    | '__root__' | '/text-edit-test'
     | '/'
     | '/_authenticated'
     | '/auth'
@@ -1745,7 +4350,1301 @@ export interface FileRouteTypes {
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
-    | '/api/public/v1/$'
+    | '/api/public/v1/
+export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
+  FeaturesRoute: typeof FeaturesRoute
+  PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  InviteTokenRoute: typeof InviteTokenRoute
+  JoinTokenRoute: typeof JoinTokenRoute
+  JoinTrackCodeRoute: typeof JoinTrackCodeRoute
+  ApiInternalAdmsSyncRoute: typeof ApiInternalAdmsSyncRoute
+  ApiInternalAutomationWorkerRoute: typeof ApiInternalAutomationWorkerRoute
+  ApiInternalMessagesDispatchRoute: typeof ApiInternalMessagesDispatchRoute
+  ApiPublicAdmissionsWordpressRoute: typeof ApiPublicAdmissionsWordpressRoute
+  ApiPublicAuthRequestCodeRoute: typeof ApiPublicAuthRequestCodeRoute
+  ApiPublicAuthSendSmsRoute: typeof ApiPublicAuthSendSmsRoute
+  ApiPublicAuthStudentLoginRoute: typeof ApiPublicAuthStudentLoginRoute
+  ApiPublicAuthVerifyCodeRoute: typeof ApiPublicAuthVerifyCodeRoute
+  ApiPublicHrAttendanceRoute: typeof ApiPublicHrAttendanceRoute
+  ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
+  ApiPublicWafeqWebhookRoute: typeof ApiPublicWafeqWebhookRoute
+  ApiPublicWatiWebhookRoute: typeof ApiPublicWatiWebhookRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
+  ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
+  ApiPublicWafeqOauthCallbackRoute: typeof ApiPublicWafeqOauthCallbackRoute
+  TextEditTestRoute: typeof TextEditTestRoute
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app': {
+      id: '/_authenticated/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthenticatedAppRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join/$token': {
+      id: '/join/$token'
+      path: '/join/$token'
+      fullPath: '/join/$token'
+      preLoaderRoute: typeof JoinTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/': {
+      id: '/_authenticated/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/academic': {
+      id: '/_authenticated/app/academic'
+      path: '/academic'
+      fullPath: '/app/academic'
+      preLoaderRoute: typeof AuthenticatedAppAcademicRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/academic-years': {
+      id: '/_authenticated/app/academic-years'
+      path: '/academic-years'
+      fullPath: '/app/academic-years'
+      preLoaderRoute: typeof AuthenticatedAppAcademicYearsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/accounting': {
+      id: '/_authenticated/app/accounting'
+      path: '/accounting'
+      fullPath: '/app/accounting'
+      preLoaderRoute: typeof AuthenticatedAppAccountingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admissions': {
+      id: '/_authenticated/app/admissions'
+      path: '/admissions'
+      fullPath: '/app/admissions'
+      preLoaderRoute: typeof AuthenticatedAppAdmissionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance': {
+      id: '/_authenticated/app/attendance'
+      path: '/attendance'
+      fullPath: '/app/attendance'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance-scan': {
+      id: '/_authenticated/app/attendance-scan'
+      path: '/attendance-scan'
+      fullPath: '/app/attendance-scan'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceScanRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/attendance-station': {
+      id: '/_authenticated/app/attendance-station'
+      path: '/attendance-station'
+      fullPath: '/app/attendance-station'
+      preLoaderRoute: typeof AuthenticatedAppAttendanceStationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/automation': {
+      id: '/_authenticated/app/automation'
+      path: '/automation'
+      fullPath: '/app/automation'
+      preLoaderRoute: typeof AuthenticatedAppAutomationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/bank-reconciliation': {
+      id: '/_authenticated/app/bank-reconciliation'
+      path: '/bank-reconciliation'
+      fullPath: '/app/bank-reconciliation'
+      preLoaderRoute: typeof AuthenticatedAppBankReconciliationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/banking': {
+      id: '/_authenticated/app/banking'
+      path: '/banking'
+      fullPath: '/app/banking'
+      preLoaderRoute: typeof AuthenticatedAppBankingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/bus-maintenance': {
+      id: '/_authenticated/app/bus-maintenance'
+      path: '/bus-maintenance'
+      fullPath: '/app/bus-maintenance'
+      preLoaderRoute: typeof AuthenticatedAppBusMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/calls': {
+      id: '/_authenticated/app/calls'
+      path: '/calls'
+      fullPath: '/app/calls'
+      preLoaderRoute: typeof AuthenticatedAppCallsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/chat-settings': {
+      id: '/_authenticated/app/chat-settings'
+      path: '/chat-settings'
+      fullPath: '/app/chat-settings'
+      preLoaderRoute: typeof AuthenticatedAppChatSettingsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/choose-role': {
+      id: '/_authenticated/app/choose-role'
+      path: '/choose-role'
+      fullPath: '/app/choose-role'
+      preLoaderRoute: typeof AuthenticatedAppChooseRoleRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/circulars': {
+      id: '/_authenticated/app/circulars'
+      path: '/circulars'
+      fullPath: '/app/circulars'
+      preLoaderRoute: typeof AuthenticatedAppCircularsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/collaboration': {
+      id: '/_authenticated/app/collaboration'
+      path: '/collaboration'
+      fullPath: '/app/collaboration'
+      preLoaderRoute: typeof AuthenticatedAppCollaborationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/communication': {
+      id: '/_authenticated/app/communication'
+      path: '/communication'
+      fullPath: '/app/communication'
+      preLoaderRoute: typeof AuthenticatedAppCommunicationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/courses': {
+      id: '/_authenticated/app/courses'
+      path: '/courses'
+      fullPath: '/app/courses'
+      preLoaderRoute: typeof AuthenticatedAppCoursesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/evaluation': {
+      id: '/_authenticated/app/evaluation'
+      path: '/evaluation'
+      fullPath: '/app/evaluation'
+      preLoaderRoute: typeof AuthenticatedAppEvaluationRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/events': {
+      id: '/_authenticated/app/events'
+      path: '/events'
+      fullPath: '/app/events'
+      preLoaderRoute: typeof AuthenticatedAppEventsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-finance': {
+      id: '/_authenticated/app/family-finance'
+      path: '/family-finance'
+      fullPath: '/app/family-finance'
+      preLoaderRoute: typeof AuthenticatedAppFamilyFinanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-requests': {
+      id: '/_authenticated/app/family-requests'
+      path: '/family-requests'
+      fullPath: '/app/family-requests'
+      preLoaderRoute: typeof AuthenticatedAppFamilyRequestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-uniform': {
+      id: '/_authenticated/app/family-uniform'
+      path: '/family-uniform'
+      fullPath: '/app/family-uniform'
+      preLoaderRoute: typeof AuthenticatedAppFamilyUniformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/family-visits': {
+      id: '/_authenticated/app/family-visits'
+      path: '/family-visits'
+      fullPath: '/app/family-visits'
+      preLoaderRoute: typeof AuthenticatedAppFamilyVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/finance': {
+      id: '/_authenticated/app/finance'
+      path: '/finance'
+      fullPath: '/app/finance'
+      preLoaderRoute: typeof AuthenticatedAppFinanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/gifted-care': {
+      id: '/_authenticated/app/gifted-care'
+      path: '/gifted-care'
+      fullPath: '/app/gifted-care'
+      preLoaderRoute: typeof AuthenticatedAppGiftedCareRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/grades': {
+      id: '/_authenticated/app/grades'
+      path: '/grades'
+      fullPath: '/app/grades'
+      preLoaderRoute: typeof AuthenticatedAppGradesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/guardians': {
+      id: '/_authenticated/app/guardians'
+      path: '/guardians'
+      fullPath: '/app/guardians'
+      preLoaderRoute: typeof AuthenticatedAppGuardiansRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr': {
+      id: '/_authenticated/app/hr'
+      path: '/hr'
+      fullPath: '/app/hr'
+      preLoaderRoute: typeof AuthenticatedAppHrRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hub': {
+      id: '/_authenticated/app/hub'
+      path: '/hub'
+      fullPath: '/app/hub'
+      preLoaderRoute: typeof AuthenticatedAppHubRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/integrations': {
+      id: '/_authenticated/app/integrations'
+      path: '/integrations'
+      fullPath: '/app/integrations'
+      preLoaderRoute: typeof AuthenticatedAppIntegrationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/maintenance': {
+      id: '/_authenticated/app/maintenance'
+      path: '/maintenance'
+      fullPath: '/app/maintenance'
+      preLoaderRoute: typeof AuthenticatedAppMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/members': {
+      id: '/_authenticated/app/members'
+      path: '/members'
+      fullPath: '/app/members'
+      preLoaderRoute: typeof AuthenticatedAppMembersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/my-employment': {
+      id: '/_authenticated/app/my-employment'
+      path: '/my-employment'
+      fullPath: '/app/my-employment'
+      preLoaderRoute: typeof AuthenticatedAppMyEmploymentRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/notifications': {
+      id: '/_authenticated/app/notifications'
+      path: '/notifications'
+      fullPath: '/app/notifications'
+      preLoaderRoute: typeof AuthenticatedAppNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/operations': {
+      id: '/_authenticated/app/operations'
+      path: '/operations'
+      fullPath: '/app/operations'
+      preLoaderRoute: typeof AuthenticatedAppOperationsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/org-docs': {
+      id: '/_authenticated/app/org-docs'
+      path: '/org-docs'
+      fullPath: '/app/org-docs'
+      preLoaderRoute: typeof AuthenticatedAppOrgDocsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/payment-test': {
+      id: '/_authenticated/app/payment-test'
+      path: '/payment-test'
+      fullPath: '/app/payment-test'
+      preLoaderRoute: typeof AuthenticatedAppPaymentTestRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/permissions': {
+      id: '/_authenticated/app/permissions'
+      path: '/permissions'
+      fullPath: '/app/permissions'
+      preLoaderRoute: typeof AuthenticatedAppPermissionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/pickup': {
+      id: '/_authenticated/app/pickup'
+      path: '/pickup'
+      fullPath: '/app/pickup'
+      preLoaderRoute: typeof AuthenticatedAppPickupRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform': {
+      id: '/_authenticated/app/platform'
+      path: '/platform'
+      fullPath: '/app/platform'
+      preLoaderRoute: typeof AuthenticatedAppPlatformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform-notices': {
+      id: '/_authenticated/app/platform-notices'
+      path: '/platform-notices'
+      fullPath: '/app/platform-notices'
+      preLoaderRoute: typeof AuthenticatedAppPlatformNoticesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/platform-subs': {
+      id: '/_authenticated/app/platform-subs'
+      path: '/platform-subs'
+      fullPath: '/app/platform-subs'
+      preLoaderRoute: typeof AuthenticatedAppPlatformSubsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/procurement': {
+      id: '/_authenticated/app/procurement'
+      path: '/procurement'
+      fullPath: '/app/procurement'
+      preLoaderRoute: typeof AuthenticatedAppProcurementRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/profile': {
+      id: '/_authenticated/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/properties': {
+      id: '/_authenticated/app/properties'
+      path: '/properties'
+      fullPath: '/app/properties'
+      preLoaderRoute: typeof AuthenticatedAppPropertiesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/remedial-plans': {
+      id: '/_authenticated/app/remedial-plans'
+      path: '/remedial-plans'
+      fullPath: '/app/remedial-plans'
+      preLoaderRoute: typeof AuthenticatedAppRemedialPlansRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/reports': {
+      id: '/_authenticated/app/reports'
+      path: '/reports'
+      fullPath: '/app/reports'
+      preLoaderRoute: typeof AuthenticatedAppReportsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/results': {
+      id: '/_authenticated/app/results'
+      path: '/results'
+      fullPath: '/app/results'
+      preLoaderRoute: typeof AuthenticatedAppResultsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/schedule': {
+      id: '/_authenticated/app/schedule'
+      path: '/schedule'
+      fullPath: '/app/schedule'
+      preLoaderRoute: typeof AuthenticatedAppScheduleRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-day': {
+      id: '/_authenticated/app/school-day'
+      path: '/school-day'
+      fullPath: '/app/school-day'
+      preLoaderRoute: typeof AuthenticatedAppSchoolDayRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-home': {
+      id: '/_authenticated/app/school-home'
+      path: '/school-home'
+      fullPath: '/app/school-home'
+      preLoaderRoute: typeof AuthenticatedAppSchoolHomeRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/school-map': {
+      id: '/_authenticated/app/school-map'
+      path: '/school-map'
+      fullPath: '/app/school-map'
+      preLoaderRoute: typeof AuthenticatedAppSchoolMapRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/schools': {
+      id: '/_authenticated/app/schools'
+      path: '/schools'
+      fullPath: '/app/schools'
+      preLoaderRoute: typeof AuthenticatedAppSchoolsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/signup-requests': {
+      id: '/_authenticated/app/signup-requests'
+      path: '/signup-requests'
+      fullPath: '/app/signup-requests'
+      preLoaderRoute: typeof AuthenticatedAppSignupRequestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/student-guidance': {
+      id: '/_authenticated/app/student-guidance'
+      path: '/student-guidance'
+      fullPath: '/app/student-guidance'
+      preLoaderRoute: typeof AuthenticatedAppStudentGuidanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/students': {
+      id: '/_authenticated/app/students'
+      path: '/students'
+      fullPath: '/app/students'
+      preLoaderRoute: typeof AuthenticatedAppStudentsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/substitutions': {
+      id: '/_authenticated/app/substitutions'
+      path: '/substitutions'
+      fullPath: '/app/substitutions'
+      preLoaderRoute: typeof AuthenticatedAppSubstitutionsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/supervision': {
+      id: '/_authenticated/app/supervision'
+      path: '/supervision'
+      fullPath: '/app/supervision'
+      preLoaderRoute: typeof AuthenticatedAppSupervisionRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/supervision-visits': {
+      id: '/_authenticated/app/supervision-visits'
+      path: '/supervision-visits'
+      fullPath: '/app/supervision-visits'
+      preLoaderRoute: typeof AuthenticatedAppSupervisionVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/support': {
+      id: '/_authenticated/app/support'
+      path: '/support'
+      fullPath: '/app/support'
+      preLoaderRoute: typeof AuthenticatedAppSupportRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/tags': {
+      id: '/_authenticated/app/tags'
+      path: '/tags'
+      fullPath: '/app/tags'
+      preLoaderRoute: typeof AuthenticatedAppTagsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/teachers': {
+      id: '/_authenticated/app/teachers'
+      path: '/teachers'
+      fullPath: '/app/teachers'
+      preLoaderRoute: typeof AuthenticatedAppTeachersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/team-leave': {
+      id: '/_authenticated/app/team-leave'
+      path: '/team-leave'
+      fullPath: '/app/team-leave'
+      preLoaderRoute: typeof AuthenticatedAppTeamLeaveRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/tests': {
+      id: '/_authenticated/app/tests'
+      path: '/tests'
+      fullPath: '/app/tests'
+      preLoaderRoute: typeof AuthenticatedAppTestsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/transport': {
+      id: '/_authenticated/app/transport'
+      path: '/transport'
+      fullPath: '/app/transport'
+      preLoaderRoute: typeof AuthenticatedAppTransportRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/uniform': {
+      id: '/_authenticated/app/uniform'
+      path: '/uniform'
+      fullPath: '/app/uniform'
+      preLoaderRoute: typeof AuthenticatedAppUniformRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/visits': {
+      id: '/_authenticated/app/visits'
+      path: '/visits'
+      fullPath: '/app/visits'
+      preLoaderRoute: typeof AuthenticatedAppVisitsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/join/track/$code': {
+      id: '/join/track/$code'
+      path: '/join/track/$code'
+      fullPath: '/join/track/$code'
+      preLoaderRoute: typeof JoinTrackCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/admin/': {
+      id: '/_authenticated/app/admin/'
+      path: '/admin'
+      fullPath: '/app/admin/'
+      preLoaderRoute: typeof AuthenticatedAppAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/calendar': {
+      id: '/_authenticated/app/admin/calendar'
+      path: '/admin/calendar'
+      fullPath: '/app/admin/calendar'
+      preLoaderRoute: typeof AuthenticatedAppAdminCalendarRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/duties': {
+      id: '/_authenticated/app/admin/duties'
+      path: '/admin/duties'
+      fullPath: '/app/admin/duties'
+      preLoaderRoute: typeof AuthenticatedAppAdminDutiesRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/auto-reports/': {
+      id: '/_authenticated/app/auto-reports/'
+      path: '/auto-reports'
+      fullPath: '/app/auto-reports/'
+      preLoaderRoute: typeof AuthenticatedAppAutoReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/auto-reports/$id': {
+      id: '/_authenticated/app/auto-reports/$id'
+      path: '/auto-reports/$id'
+      fullPath: '/app/auto-reports/$id'
+      preLoaderRoute: typeof AuthenticatedAppAutoReportsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/child/$id': {
+      id: '/_authenticated/app/child/$id'
+      path: '/child/$id'
+      fullPath: '/app/child/$id'
+      preLoaderRoute: typeof AuthenticatedAppChildIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/': {
+      id: '/_authenticated/app/classrooms/'
+      path: '/classrooms'
+      fullPath: '/app/classrooms/'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/$id': {
+      id: '/_authenticated/app/classrooms/$id'
+      path: '/classrooms/$id'
+      fullPath: '/app/classrooms/$id'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/health/': {
+      id: '/_authenticated/app/health/'
+      path: '/health'
+      fullPath: '/app/health/'
+      preLoaderRoute: typeof AuthenticatedAppHealthIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/health/$id': {
+      id: '/_authenticated/app/health/$id'
+      path: '/health/$id'
+      fullPath: '/app/health/$id'
+      preLoaderRoute: typeof AuthenticatedAppHealthIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/': {
+      id: '/_authenticated/app/homework/'
+      path: '/homework'
+      fullPath: '/app/homework/'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/$id': {
+      id: '/_authenticated/app/homework/$id'
+      path: '/homework/$id'
+      fullPath: '/app/homework/$id'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/homework/new': {
+      id: '/_authenticated/app/homework/new'
+      path: '/homework/new'
+      fullPath: '/app/homework/new'
+      preLoaderRoute: typeof AuthenticatedAppHomeworkNewRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/assets': {
+      id: '/_authenticated/app/hr_/assets'
+      path: '/hr/assets'
+      fullPath: '/app/hr/assets'
+      preLoaderRoute: typeof AuthenticatedAppHrAssetsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/attendance': {
+      id: '/_authenticated/app/hr_/attendance'
+      path: '/hr/attendance'
+      fullPath: '/app/hr/attendance'
+      preLoaderRoute: typeof AuthenticatedAppHrAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/contracts': {
+      id: '/_authenticated/app/hr_/contracts'
+      path: '/hr/contracts'
+      fullPath: '/app/hr/contracts'
+      preLoaderRoute: typeof AuthenticatedAppHrContractsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/documents': {
+      id: '/_authenticated/app/hr_/documents'
+      path: '/hr/documents'
+      fullPath: '/app/hr/documents'
+      preLoaderRoute: typeof AuthenticatedAppHrDocumentsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/housing': {
+      id: '/_authenticated/app/hr_/housing'
+      path: '/hr/housing'
+      fullPath: '/app/hr/housing'
+      preLoaderRoute: typeof AuthenticatedAppHrHousingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/insurance': {
+      id: '/_authenticated/app/hr_/insurance'
+      path: '/hr/insurance'
+      fullPath: '/app/hr/insurance'
+      preLoaderRoute: typeof AuthenticatedAppHrInsuranceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/leave': {
+      id: '/_authenticated/app/hr_/leave'
+      path: '/hr/leave'
+      fullPath: '/app/hr/leave'
+      preLoaderRoute: typeof AuthenticatedAppHrLeaveRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/letters': {
+      id: '/_authenticated/app/hr_/letters'
+      path: '/hr/letters'
+      fullPath: '/app/hr/letters'
+      preLoaderRoute: typeof AuthenticatedAppHrLettersRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/opening': {
+      id: '/_authenticated/app/hr_/opening'
+      path: '/hr/opening'
+      fullPath: '/app/hr/opening'
+      preLoaderRoute: typeof AuthenticatedAppHrOpeningRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/payroll': {
+      id: '/_authenticated/app/hr_/payroll'
+      path: '/hr/payroll'
+      fullPath: '/app/hr/payroll'
+      preLoaderRoute: typeof AuthenticatedAppHrPayrollRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/performance': {
+      id: '/_authenticated/app/hr_/performance'
+      path: '/hr/performance'
+      fullPath: '/app/hr/performance'
+      preLoaderRoute: typeof AuthenticatedAppHrPerformanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/recruit': {
+      id: '/_authenticated/app/hr_/recruit'
+      path: '/hr/recruit'
+      fullPath: '/app/hr/recruit'
+      preLoaderRoute: typeof AuthenticatedAppHrRecruitRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/reports': {
+      id: '/_authenticated/app/hr_/reports'
+      path: '/hr/reports'
+      fullPath: '/app/hr/reports'
+      preLoaderRoute: typeof AuthenticatedAppHrReportsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/hr_/training': {
+      id: '/_authenticated/app/hr_/training'
+      path: '/hr/training'
+      fullPath: '/app/hr/training'
+      preLoaderRoute: typeof AuthenticatedAppHrTrainingRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/notice/$id': {
+      id: '/_authenticated/app/notice/$id'
+      path: '/notice/$id'
+      fullPath: '/app/notice/$id'
+      preLoaderRoute: typeof AuthenticatedAppNoticeIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/virtual-classes/': {
+      id: '/_authenticated/app/virtual-classes/'
+      path: '/virtual-classes'
+      fullPath: '/app/virtual-classes/'
+      preLoaderRoute: typeof AuthenticatedAppVirtualClassesIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/api/internal/adms/sync': {
+      id: '/api/internal/adms/sync'
+      path: '/api/internal/adms/sync'
+      fullPath: '/api/internal/adms/sync'
+      preLoaderRoute: typeof ApiInternalAdmsSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/automation/worker': {
+      id: '/api/internal/automation/worker'
+      path: '/api/internal/automation/worker'
+      fullPath: '/api/internal/automation/worker'
+      preLoaderRoute: typeof ApiInternalAutomationWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/messages/dispatch': {
+      id: '/api/internal/messages/dispatch'
+      path: '/api/internal/messages/dispatch'
+      fullPath: '/api/internal/messages/dispatch'
+      preLoaderRoute: typeof ApiInternalMessagesDispatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admissions/wordpress': {
+      id: '/api/public/admissions/wordpress'
+      path: '/api/public/admissions/wordpress'
+      fullPath: '/api/public/admissions/wordpress'
+      preLoaderRoute: typeof ApiPublicAdmissionsWordpressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/request-code': {
+      id: '/api/public/auth/request-code'
+      path: '/api/public/auth/request-code'
+      fullPath: '/api/public/auth/request-code'
+      preLoaderRoute: typeof ApiPublicAuthRequestCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/send-sms': {
+      id: '/api/public/auth/send-sms'
+      path: '/api/public/auth/send-sms'
+      fullPath: '/api/public/auth/send-sms'
+      preLoaderRoute: typeof ApiPublicAuthSendSmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/student-login': {
+      id: '/api/public/auth/student-login'
+      path: '/api/public/auth/student-login'
+      fullPath: '/api/public/auth/student-login'
+      preLoaderRoute: typeof ApiPublicAuthStudentLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/verify-code': {
+      id: '/api/public/auth/verify-code'
+      path: '/api/public/auth/verify-code'
+      fullPath: '/api/public/auth/verify-code'
+      preLoaderRoute: typeof ApiPublicAuthVerifyCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hr/attendance': {
+      id: '/api/public/hr/attendance'
+      path: '/api/public/hr/attendance'
+      fullPath: '/api/public/hr/attendance'
+      preLoaderRoute: typeof ApiPublicHrAttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/maqsam/recording': {
+      id: '/api/public/maqsam/recording'
+      path: '/api/public/maqsam/recording'
+      fullPath: '/api/public/maqsam/recording'
+      preLoaderRoute: typeof ApiPublicMaqsamRecordingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/$': {
+      id: '/api/public/v1/$'
+      path: '/api/public/v1/$'
+      fullPath: '/api/public/v1/$'
+      preLoaderRoute: typeof ApiPublicV1SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wafeq/webhook': {
+      id: '/api/public/wafeq/webhook'
+      path: '/api/public/wafeq/webhook'
+      fullPath: '/api/public/wafeq/webhook'
+      preLoaderRoute: typeof ApiPublicWafeqWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wati/webhook': {
+      id: '/api/public/wati/webhook'
+      path: '/api/public/wati/webhook'
+      fullPath: '/api/public/wati/webhook'
+      preLoaderRoute: typeof ApiPublicWatiWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/app/admin/meetings/': {
+      id: '/_authenticated/app/admin/meetings/'
+      path: '/admin/meetings'
+      fullPath: '/app/admin/meetings/'
+      preLoaderRoute: typeof AuthenticatedAppAdminMeetingsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/meetings/$id': {
+      id: '/_authenticated/app/admin/meetings/$id'
+      path: '/admin/meetings/$id'
+      fullPath: '/app/admin/meetings/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminMeetingsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/requests/$id': {
+      id: '/_authenticated/app/admin/requests/$id'
+      path: '/admin/requests/$id'
+      fullPath: '/app/admin/requests/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/room/$id': {
+      id: '/_authenticated/app/admin/room/$id'
+      path: '/admin/room/$id'
+      fullPath: '/app/admin/room/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminRoomIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/tasks/$id': {
+      id: '/_authenticated/app/admin/tasks/$id'
+      path: '/admin/tasks/$id'
+      fullPath: '/app/admin/tasks/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminTasksIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/classrooms/section/$id': {
+      id: '/_authenticated/app/classrooms/section/$id'
+      path: '/classrooms/section/$id'
+      fullPath: '/app/classrooms/section/$id'
+      preLoaderRoute: typeof AuthenticatedAppClassroomsSectionIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/virtual-classes/room/$id': {
+      id: '/_authenticated/app/virtual-classes/room/$id'
+      path: '/virtual-classes/room/$id'
+      fullPath: '/app/virtual-classes/room/$id'
+      preLoaderRoute: typeof AuthenticatedAppVirtualClassesRoomIdRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/api/integrations/adms/v1/events': {
+      id: '/api/integrations/adms/v1/events'
+      path: '/api/integrations/adms/v1/events'
+      fullPath: '/api/integrations/adms/v1/events'
+      preLoaderRoute: typeof ApiIntegrationsAdmsV1EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bank/notify/$token': {
+      id: '/api/public/bank/notify/$token'
+      path: '/api/public/bank/notify/$token'
+      fullPath: '/api/public/bank/notify/$token'
+      preLoaderRoute: typeof ApiPublicBankNotifyTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/wafeq/oauth/callback': {
+      id: '/api/public/wafeq/oauth/callback'
+      path: '/api/public/wafeq/oauth/callback'
+      fullPath: '/api/public/wafeq/oauth/callback'
+      preLoaderRoute: typeof ApiPublicWafeqOauthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
+}
+
+interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppAcademicRoute: typeof AuthenticatedAppAcademicRoute
+  AuthenticatedAppAcademicYearsRoute: typeof AuthenticatedAppAcademicYearsRoute
+  AuthenticatedAppAccountingRoute: typeof AuthenticatedAppAccountingRoute
+  AuthenticatedAppAdmissionsRoute: typeof AuthenticatedAppAdmissionsRoute
+  AuthenticatedAppAttendanceRoute: typeof AuthenticatedAppAttendanceRoute
+  AuthenticatedAppAttendanceScanRoute: typeof AuthenticatedAppAttendanceScanRoute
+  AuthenticatedAppAttendanceStationRoute: typeof AuthenticatedAppAttendanceStationRoute
+  AuthenticatedAppAutomationRoute: typeof AuthenticatedAppAutomationRoute
+  AuthenticatedAppBankReconciliationRoute: typeof AuthenticatedAppBankReconciliationRoute
+  AuthenticatedAppBankingRoute: typeof AuthenticatedAppBankingRoute
+  AuthenticatedAppBusMaintenanceRoute: typeof AuthenticatedAppBusMaintenanceRoute
+  AuthenticatedAppCallsRoute: typeof AuthenticatedAppCallsRoute
+  AuthenticatedAppChatSettingsRoute: typeof AuthenticatedAppChatSettingsRoute
+  AuthenticatedAppChooseRoleRoute: typeof AuthenticatedAppChooseRoleRoute
+  AuthenticatedAppCircularsRoute: typeof AuthenticatedAppCircularsRoute
+  AuthenticatedAppCollaborationRoute: typeof AuthenticatedAppCollaborationRoute
+  AuthenticatedAppCommunicationRoute: typeof AuthenticatedAppCommunicationRoute
+  AuthenticatedAppCoursesRoute: typeof AuthenticatedAppCoursesRoute
+  AuthenticatedAppEvaluationRoute: typeof AuthenticatedAppEvaluationRoute
+  AuthenticatedAppEventsRoute: typeof AuthenticatedAppEventsRoute
+  AuthenticatedAppFamilyFinanceRoute: typeof AuthenticatedAppFamilyFinanceRoute
+  AuthenticatedAppFamilyRequestsRoute: typeof AuthenticatedAppFamilyRequestsRoute
+  AuthenticatedAppFamilyUniformRoute: typeof AuthenticatedAppFamilyUniformRoute
+  AuthenticatedAppFamilyVisitsRoute: typeof AuthenticatedAppFamilyVisitsRoute
+  AuthenticatedAppFinanceRoute: typeof AuthenticatedAppFinanceRoute
+  AuthenticatedAppGiftedCareRoute: typeof AuthenticatedAppGiftedCareRoute
+  AuthenticatedAppGradesRoute: typeof AuthenticatedAppGradesRoute
+  AuthenticatedAppGuardiansRoute: typeof AuthenticatedAppGuardiansRoute
+  AuthenticatedAppHrRoute: typeof AuthenticatedAppHrRoute
+  AuthenticatedAppHubRoute: typeof AuthenticatedAppHubRoute
+  AuthenticatedAppIntegrationsRoute: typeof AuthenticatedAppIntegrationsRoute
+  AuthenticatedAppMaintenanceRoute: typeof AuthenticatedAppMaintenanceRoute
+  AuthenticatedAppMembersRoute: typeof AuthenticatedAppMembersRoute
+  AuthenticatedAppMyEmploymentRoute: typeof AuthenticatedAppMyEmploymentRoute
+  AuthenticatedAppNotificationsRoute: typeof AuthenticatedAppNotificationsRoute
+  AuthenticatedAppOperationsRoute: typeof AuthenticatedAppOperationsRoute
+  AuthenticatedAppOrgDocsRoute: typeof AuthenticatedAppOrgDocsRoute
+  AuthenticatedAppPaymentTestRoute: typeof AuthenticatedAppPaymentTestRoute
+  AuthenticatedAppPermissionsRoute: typeof AuthenticatedAppPermissionsRoute
+  AuthenticatedAppPickupRoute: typeof AuthenticatedAppPickupRoute
+  AuthenticatedAppPlatformRoute: typeof AuthenticatedAppPlatformRoute
+  AuthenticatedAppPlatformNoticesRoute: typeof AuthenticatedAppPlatformNoticesRoute
+  AuthenticatedAppPlatformSubsRoute: typeof AuthenticatedAppPlatformSubsRoute
+  AuthenticatedAppProcurementRoute: typeof AuthenticatedAppProcurementRoute
+  AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
+  AuthenticatedAppPropertiesRoute: typeof AuthenticatedAppPropertiesRoute
+  AuthenticatedAppRemedialPlansRoute: typeof AuthenticatedAppRemedialPlansRoute
+  AuthenticatedAppReportsRoute: typeof AuthenticatedAppReportsRoute
+  AuthenticatedAppResultsRoute: typeof AuthenticatedAppResultsRoute
+  AuthenticatedAppScheduleRoute: typeof AuthenticatedAppScheduleRoute
+  AuthenticatedAppSchoolDayRoute: typeof AuthenticatedAppSchoolDayRoute
+  AuthenticatedAppSchoolHomeRoute: typeof AuthenticatedAppSchoolHomeRoute
+  AuthenticatedAppSchoolMapRoute: typeof AuthenticatedAppSchoolMapRoute
+  AuthenticatedAppSchoolsRoute: typeof AuthenticatedAppSchoolsRoute
+  AuthenticatedAppSignupRequestsRoute: typeof AuthenticatedAppSignupRequestsRoute
+  AuthenticatedAppStudentGuidanceRoute: typeof AuthenticatedAppStudentGuidanceRoute
+  AuthenticatedAppStudentsRoute: typeof AuthenticatedAppStudentsRoute
+  AuthenticatedAppSubstitutionsRoute: typeof AuthenticatedAppSubstitutionsRoute
+  AuthenticatedAppSupervisionRoute: typeof AuthenticatedAppSupervisionRoute
+  AuthenticatedAppSupervisionVisitsRoute: typeof AuthenticatedAppSupervisionVisitsRoute
+  AuthenticatedAppSupportRoute: typeof AuthenticatedAppSupportRoute
+  AuthenticatedAppTagsRoute: typeof AuthenticatedAppTagsRoute
+  AuthenticatedAppTeachersRoute: typeof AuthenticatedAppTeachersRoute
+  AuthenticatedAppTeamLeaveRoute: typeof AuthenticatedAppTeamLeaveRoute
+  AuthenticatedAppTestsRoute: typeof AuthenticatedAppTestsRoute
+  AuthenticatedAppTransportRoute: typeof AuthenticatedAppTransportRoute
+  AuthenticatedAppUniformRoute: typeof AuthenticatedAppUniformRoute
+  AuthenticatedAppVisitsRoute: typeof AuthenticatedAppVisitsRoute
+  AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppAdminCalendarRoute: typeof AuthenticatedAppAdminCalendarRoute
+  AuthenticatedAppAdminDutiesRoute: typeof AuthenticatedAppAdminDutiesRoute
+  AuthenticatedAppAutoReportsIdRoute: typeof AuthenticatedAppAutoReportsIdRoute
+  AuthenticatedAppChildIdRoute: typeof AuthenticatedAppChildIdRoute
+  AuthenticatedAppClassroomsIdRoute: typeof AuthenticatedAppClassroomsIdRoute
+  AuthenticatedAppHealthIdRoute: typeof AuthenticatedAppHealthIdRoute
+  AuthenticatedAppHomeworkIdRoute: typeof AuthenticatedAppHomeworkIdRoute
+  AuthenticatedAppHomeworkNewRoute: typeof AuthenticatedAppHomeworkNewRoute
+  AuthenticatedAppHrAssetsRoute: typeof AuthenticatedAppHrAssetsRoute
+  AuthenticatedAppHrAttendanceRoute: typeof AuthenticatedAppHrAttendanceRoute
+  AuthenticatedAppHrContractsRoute: typeof AuthenticatedAppHrContractsRoute
+  AuthenticatedAppHrDocumentsRoute: typeof AuthenticatedAppHrDocumentsRoute
+  AuthenticatedAppHrHousingRoute: typeof AuthenticatedAppHrHousingRoute
+  AuthenticatedAppHrInsuranceRoute: typeof AuthenticatedAppHrInsuranceRoute
+  AuthenticatedAppHrLeaveRoute: typeof AuthenticatedAppHrLeaveRoute
+  AuthenticatedAppHrLettersRoute: typeof AuthenticatedAppHrLettersRoute
+  AuthenticatedAppHrOpeningRoute: typeof AuthenticatedAppHrOpeningRoute
+  AuthenticatedAppHrPayrollRoute: typeof AuthenticatedAppHrPayrollRoute
+  AuthenticatedAppHrPerformanceRoute: typeof AuthenticatedAppHrPerformanceRoute
+  AuthenticatedAppHrRecruitRoute: typeof AuthenticatedAppHrRecruitRoute
+  AuthenticatedAppHrReportsRoute: typeof AuthenticatedAppHrReportsRoute
+  AuthenticatedAppHrTrainingRoute: typeof AuthenticatedAppHrTrainingRoute
+  AuthenticatedAppNoticeIdRoute: typeof AuthenticatedAppNoticeIdRoute
+  AuthenticatedAppAdminIndexRoute: typeof AuthenticatedAppAdminIndexRoute
+  AuthenticatedAppAutoReportsIndexRoute: typeof AuthenticatedAppAutoReportsIndexRoute
+  AuthenticatedAppClassroomsIndexRoute: typeof AuthenticatedAppClassroomsIndexRoute
+  AuthenticatedAppHealthIndexRoute: typeof AuthenticatedAppHealthIndexRoute
+  AuthenticatedAppHomeworkIndexRoute: typeof AuthenticatedAppHomeworkIndexRoute
+  AuthenticatedAppVirtualClassesIndexRoute: typeof AuthenticatedAppVirtualClassesIndexRoute
+  AuthenticatedAppAdminMeetingsIdRoute: typeof AuthenticatedAppAdminMeetingsIdRoute
+  AuthenticatedAppAdminRequestsIdRoute: typeof AuthenticatedAppAdminRequestsIdRoute
+  AuthenticatedAppAdminRoomIdRoute: typeof AuthenticatedAppAdminRoomIdRoute
+  AuthenticatedAppAdminTasksIdRoute: typeof AuthenticatedAppAdminTasksIdRoute
+  AuthenticatedAppClassroomsSectionIdRoute: typeof AuthenticatedAppClassroomsSectionIdRoute
+  AuthenticatedAppVirtualClassesRoomIdRoute: typeof AuthenticatedAppVirtualClassesRoomIdRoute
+  AuthenticatedAppAdminMeetingsIndexRoute: typeof AuthenticatedAppAdminMeetingsIndexRoute
+}
+
+const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppAcademicRoute: AuthenticatedAppAcademicRoute,
+  AuthenticatedAppAcademicYearsRoute: AuthenticatedAppAcademicYearsRoute,
+  AuthenticatedAppAccountingRoute: AuthenticatedAppAccountingRoute,
+  AuthenticatedAppAdmissionsRoute: AuthenticatedAppAdmissionsRoute,
+  AuthenticatedAppAttendanceRoute: AuthenticatedAppAttendanceRoute,
+  AuthenticatedAppAttendanceScanRoute: AuthenticatedAppAttendanceScanRoute,
+  AuthenticatedAppAttendanceStationRoute:
+    AuthenticatedAppAttendanceStationRoute,
+  AuthenticatedAppAutomationRoute: AuthenticatedAppAutomationRoute,
+  AuthenticatedAppBankReconciliationRoute:
+    AuthenticatedAppBankReconciliationRoute,
+  AuthenticatedAppBankingRoute: AuthenticatedAppBankingRoute,
+  AuthenticatedAppBusMaintenanceRoute: AuthenticatedAppBusMaintenanceRoute,
+  AuthenticatedAppCallsRoute: AuthenticatedAppCallsRoute,
+  AuthenticatedAppChatSettingsRoute: AuthenticatedAppChatSettingsRoute,
+  AuthenticatedAppChooseRoleRoute: AuthenticatedAppChooseRoleRoute,
+  AuthenticatedAppCircularsRoute: AuthenticatedAppCircularsRoute,
+  AuthenticatedAppCollaborationRoute: AuthenticatedAppCollaborationRoute,
+  AuthenticatedAppCommunicationRoute: AuthenticatedAppCommunicationRoute,
+  AuthenticatedAppCoursesRoute: AuthenticatedAppCoursesRoute,
+  AuthenticatedAppEvaluationRoute: AuthenticatedAppEvaluationRoute,
+  AuthenticatedAppEventsRoute: AuthenticatedAppEventsRoute,
+  AuthenticatedAppFamilyFinanceRoute: AuthenticatedAppFamilyFinanceRoute,
+  AuthenticatedAppFamilyRequestsRoute: AuthenticatedAppFamilyRequestsRoute,
+  AuthenticatedAppFamilyUniformRoute: AuthenticatedAppFamilyUniformRoute,
+  AuthenticatedAppFamilyVisitsRoute: AuthenticatedAppFamilyVisitsRoute,
+  AuthenticatedAppFinanceRoute: AuthenticatedAppFinanceRoute,
+  AuthenticatedAppGiftedCareRoute: AuthenticatedAppGiftedCareRoute,
+  AuthenticatedAppGradesRoute: AuthenticatedAppGradesRoute,
+  AuthenticatedAppGuardiansRoute: AuthenticatedAppGuardiansRoute,
+  AuthenticatedAppHrRoute: AuthenticatedAppHrRoute,
+  AuthenticatedAppHubRoute: AuthenticatedAppHubRoute,
+  AuthenticatedAppIntegrationsRoute: AuthenticatedAppIntegrationsRoute,
+  AuthenticatedAppMaintenanceRoute: AuthenticatedAppMaintenanceRoute,
+  AuthenticatedAppMembersRoute: AuthenticatedAppMembersRoute,
+  AuthenticatedAppMyEmploymentRoute: AuthenticatedAppMyEmploymentRoute,
+  AuthenticatedAppNotificationsRoute: AuthenticatedAppNotificationsRoute,
+  AuthenticatedAppOperationsRoute: AuthenticatedAppOperationsRoute,
+  AuthenticatedAppOrgDocsRoute: AuthenticatedAppOrgDocsRoute,
+  AuthenticatedAppPaymentTestRoute: AuthenticatedAppPaymentTestRoute,
+  AuthenticatedAppPermissionsRoute: AuthenticatedAppPermissionsRoute,
+  AuthenticatedAppPickupRoute: AuthenticatedAppPickupRoute,
+  AuthenticatedAppPlatformRoute: AuthenticatedAppPlatformRoute,
+  AuthenticatedAppPlatformNoticesRoute: AuthenticatedAppPlatformNoticesRoute,
+  AuthenticatedAppPlatformSubsRoute: AuthenticatedAppPlatformSubsRoute,
+  AuthenticatedAppProcurementRoute: AuthenticatedAppProcurementRoute,
+  AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
+  AuthenticatedAppPropertiesRoute: AuthenticatedAppPropertiesRoute,
+  AuthenticatedAppRemedialPlansRoute: AuthenticatedAppRemedialPlansRoute,
+  AuthenticatedAppReportsRoute: AuthenticatedAppReportsRoute,
+  AuthenticatedAppResultsRoute: AuthenticatedAppResultsRoute,
+  AuthenticatedAppScheduleRoute: AuthenticatedAppScheduleRoute,
+  AuthenticatedAppSchoolDayRoute: AuthenticatedAppSchoolDayRoute,
+  AuthenticatedAppSchoolHomeRoute: AuthenticatedAppSchoolHomeRoute,
+  AuthenticatedAppSchoolMapRoute: AuthenticatedAppSchoolMapRoute,
+  AuthenticatedAppSchoolsRoute: AuthenticatedAppSchoolsRoute,
+  AuthenticatedAppSignupRequestsRoute: AuthenticatedAppSignupRequestsRoute,
+  AuthenticatedAppStudentGuidanceRoute: AuthenticatedAppStudentGuidanceRoute,
+  AuthenticatedAppStudentsRoute: AuthenticatedAppStudentsRoute,
+  AuthenticatedAppSubstitutionsRoute: AuthenticatedAppSubstitutionsRoute,
+  AuthenticatedAppSupervisionRoute: AuthenticatedAppSupervisionRoute,
+  AuthenticatedAppSupervisionVisitsRoute:
+    AuthenticatedAppSupervisionVisitsRoute,
+  AuthenticatedAppSupportRoute: AuthenticatedAppSupportRoute,
+  AuthenticatedAppTagsRoute: AuthenticatedAppTagsRoute,
+  AuthenticatedAppTeachersRoute: AuthenticatedAppTeachersRoute,
+  AuthenticatedAppTeamLeaveRoute: AuthenticatedAppTeamLeaveRoute,
+  AuthenticatedAppTestsRoute: AuthenticatedAppTestsRoute,
+  AuthenticatedAppTransportRoute: AuthenticatedAppTransportRoute,
+  AuthenticatedAppUniformRoute: AuthenticatedAppUniformRoute,
+  AuthenticatedAppVisitsRoute: AuthenticatedAppVisitsRoute,
+  AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppAdminCalendarRoute: AuthenticatedAppAdminCalendarRoute,
+  AuthenticatedAppAdminDutiesRoute: AuthenticatedAppAdminDutiesRoute,
+  AuthenticatedAppAutoReportsIdRoute: AuthenticatedAppAutoReportsIdRoute,
+  AuthenticatedAppChildIdRoute: AuthenticatedAppChildIdRoute,
+  AuthenticatedAppClassroomsIdRoute: AuthenticatedAppClassroomsIdRoute,
+  AuthenticatedAppHealthIdRoute: AuthenticatedAppHealthIdRoute,
+  AuthenticatedAppHomeworkIdRoute: AuthenticatedAppHomeworkIdRoute,
+  AuthenticatedAppHomeworkNewRoute: AuthenticatedAppHomeworkNewRoute,
+  AuthenticatedAppHrAssetsRoute: AuthenticatedAppHrAssetsRoute,
+  AuthenticatedAppHrAttendanceRoute: AuthenticatedAppHrAttendanceRoute,
+  AuthenticatedAppHrContractsRoute: AuthenticatedAppHrContractsRoute,
+  AuthenticatedAppHrDocumentsRoute: AuthenticatedAppHrDocumentsRoute,
+  AuthenticatedAppHrHousingRoute: AuthenticatedAppHrHousingRoute,
+  AuthenticatedAppHrInsuranceRoute: AuthenticatedAppHrInsuranceRoute,
+  AuthenticatedAppHrLeaveRoute: AuthenticatedAppHrLeaveRoute,
+  AuthenticatedAppHrLettersRoute: AuthenticatedAppHrLettersRoute,
+  AuthenticatedAppHrOpeningRoute: AuthenticatedAppHrOpeningRoute,
+  AuthenticatedAppHrPayrollRoute: AuthenticatedAppHrPayrollRoute,
+  AuthenticatedAppHrPerformanceRoute: AuthenticatedAppHrPerformanceRoute,
+  AuthenticatedAppHrRecruitRoute: AuthenticatedAppHrRecruitRoute,
+  AuthenticatedAppHrReportsRoute: AuthenticatedAppHrReportsRoute,
+  AuthenticatedAppHrTrainingRoute: AuthenticatedAppHrTrainingRoute,
+  AuthenticatedAppNoticeIdRoute: AuthenticatedAppNoticeIdRoute,
+  AuthenticatedAppAdminIndexRoute: AuthenticatedAppAdminIndexRoute,
+  AuthenticatedAppAutoReportsIndexRoute: AuthenticatedAppAutoReportsIndexRoute,
+  AuthenticatedAppClassroomsIndexRoute: AuthenticatedAppClassroomsIndexRoute,
+  AuthenticatedAppHealthIndexRoute: AuthenticatedAppHealthIndexRoute,
+  AuthenticatedAppHomeworkIndexRoute: AuthenticatedAppHomeworkIndexRoute,
+  AuthenticatedAppVirtualClassesIndexRoute:
+    AuthenticatedAppVirtualClassesIndexRoute,
+  AuthenticatedAppAdminMeetingsIdRoute: AuthenticatedAppAdminMeetingsIdRoute,
+  AuthenticatedAppAdminRequestsIdRoute: AuthenticatedAppAdminRequestsIdRoute,
+  AuthenticatedAppAdminRoomIdRoute: AuthenticatedAppAdminRoomIdRoute,
+  AuthenticatedAppAdminTasksIdRoute: AuthenticatedAppAdminTasksIdRoute,
+  AuthenticatedAppClassroomsSectionIdRoute:
+    AuthenticatedAppClassroomsSectionIdRoute,
+  AuthenticatedAppVirtualClassesRoomIdRoute:
+    AuthenticatedAppVirtualClassesRoomIdRoute,
+  AuthenticatedAppAdminMeetingsIndexRoute:
+    AuthenticatedAppAdminMeetingsIndexRoute,
+}
+
+const AuthenticatedAppRouteRouteWithChildren =
+  AuthenticatedAppRouteRoute._addFileChildren(
+    AuthenticatedAppRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAppRouteRoute: typeof AuthenticatedAppRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAppRouteRoute: AuthenticatedAppRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
+  FeaturesRoute: FeaturesRoute,
+  PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  InviteTokenRoute: InviteTokenRoute,
+  JoinTokenRoute: JoinTokenRoute,
+  JoinTrackCodeRoute: JoinTrackCodeRoute,
+  ApiInternalAdmsSyncRoute: ApiInternalAdmsSyncRoute,
+  ApiInternalAutomationWorkerRoute: ApiInternalAutomationWorkerRoute,
+  ApiInternalMessagesDispatchRoute: ApiInternalMessagesDispatchRoute,
+  ApiPublicAdmissionsWordpressRoute: ApiPublicAdmissionsWordpressRoute,
+  ApiPublicAuthRequestCodeRoute: ApiPublicAuthRequestCodeRoute,
+  ApiPublicAuthSendSmsRoute: ApiPublicAuthSendSmsRoute,
+  ApiPublicAuthStudentLoginRoute: ApiPublicAuthStudentLoginRoute,
+  ApiPublicAuthVerifyCodeRoute: ApiPublicAuthVerifyCodeRoute,
+  ApiPublicHrAttendanceRoute: ApiPublicHrAttendanceRoute,
+  ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
+  ApiPublicWafeqWebhookRoute: ApiPublicWafeqWebhookRoute,
+  ApiPublicWatiWebhookRoute: ApiPublicWatiWebhookRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
+  ApiPublicBankNotifyTokenRoute: ApiPublicBankNotifyTokenRoute,
+  ApiPublicWafeqOauthCallbackRoute: ApiPublicWafeqOauthCallbackRoute,
+}
+export const routeTree = rootRouteImport
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
+
     | '/api/public/wafeq/webhook'
     | '/api/public/wati/webhook'
     | '/lovable/email/auth/preview'
@@ -1802,6 +5701,7 @@ export interface RootRouteChildren {
   ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
   ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
   ApiPublicWafeqOauthCallbackRoute: typeof ApiPublicWafeqOauthCallbackRoute
+  TextEditTestRoute: typeof TextEditTestRoute
 }
 
 declare module '@tanstack/react-router' {
