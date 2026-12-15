@@ -1,4 +1,6 @@
 ## Dec 15 — Current requests
+- [x] Investigate saved payment rejection with 3 official GETs: zero matching payments, invoice balance 250, account116 payment-enabled, one failed attempt. Repair proven diagnostic loss; 19 substitute-HTTP/scoped tests pass, no resend/account/operation change.
+- [ ] Exact historical payment rejection reason and its financial fix await original provider rejection evidence or separately approved diagnostic attempt. Existing dead_letter alone cannot identify scope/account/validation fault; no resend authorized.
 - [x] Repair actual Wafeq SENT readback rejection; exact invoice/field/journal proof passed via 3 GETs, existing status recovered administratively with zero provider writes; 30 targeted regressions passed. Signed-in browser unavailable; no payment sent.
 - [x] Add owner-authenticated correction of guardian custom fields on the one linked draft, creating/reusing official SALES text field IDs and never paying or posting.
 - [x] Confirm owner-executed field correction: two official cf_* values saved, existing invoice operation succeeded, print still notes-only (not finally accepted).

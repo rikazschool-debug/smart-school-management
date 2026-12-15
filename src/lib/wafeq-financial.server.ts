@@ -225,7 +225,10 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
   const current = await supabaseAdmin.from('wf_connections').select('revision,status,environment,financial_posting_enabled,wafeq_organization_id').eq('id', connection).eq('org_id', org).single();
   return allowed === true && !current.error && current.data.status === 'connected' && current.data.environment === 'demo' && !current.data.financial_posting_enabled && current.data.revision === claim.revision && current.data.wafeq_organization_id === claim.organization;
  };
- const provider = createWafeqHttpProvider(secret['auth_method'] === 'oauth' ? { kind: 'bearer', value: String(secret['access_token'] ?? '') } : { kind: 'apiKey', value: String(secret['api_key'] ?? '') }, authorize);
+ const recordDiagnostic = async (diagnostic: JsonRow) => {
+  await rpc('_wf_audit', { _org: org, _connection: connection, _actor: actor, _action: 'worker.provider_response', _before: null, _after: { operation_id: id, fence: claim.fence, attempt: claim.attempts, ...diagnostic }, _reason: null });
+ };
+ const provider = createWafeqHttpProvider(secret['auth_method'] === 'oauth' ? { kind: 'bearer', value: String(secret['access_token'] ?? '') } : { kind: 'apiKey', value: String(secret['api_key'] ?? '') }, authorize, fetch, recordDiagnostic);
  const raw = claim.request as JsonRow;
  const kind = String(raw['_document_kind'] ?? String(claim.operation).split('.')[0]) as DocumentKind;
  if (!(kind in FINANCIAL_CONTRACTS)) throw new Error('worker_contract_unavailable');
@@ -239,6 +242,7 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
   requireNoInvoicePayment(payments.complete, payments.documents, String(request.payload['external_id']));
  }
  const outcome = recovering ? await recoverFinancial(provider, request) : await dispatchFinancial(provider, request, [], Number(claim.attempts));
+ await rpc('_wf_audit', { _org: org, _connection: connection, _actor: actor, _action: 'worker.diagnostic', _before: null, _after: { operation_id: id, fence: claim.fence, attempt: claim.attempts, outcome: outcome.outcome, code: outcome.result['code'] ?? null, status: outcome.result['status'] ?? null }, _reason: null });
  await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection, _id: id, _revision: claim.revision, _fence: claim.fence, _outcome: outcome.outcome, _document: outcome.result['documentId'] ?? null, _retry_seconds: outcome.retrySeconds });
  return { operationId: id, outcome: outcome.outcome, documentId: typeof outcome.result['documentId'] === 'string' ? outcome.result['documentId'] : null, replay: false, externalSend: outcome.result['noExternalRequest'] !== true, generalPostingEnabled: false };
 }

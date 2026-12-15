@@ -3,7 +3,16 @@
 import { API_BASE, authHeaders, retryAfter, type Auth } from './wafeq';
 import { FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from './wafeq/financial';
 import type { FinancialProvider } from './wafeq/worker';
-export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boolean>, fetchImpl: typeof fetch = fetch): FinancialProvider {
+export type WafeqResponseDiagnostic = { method: string; resource: string; status: number; code: string | null; fields: string[] };
+/** Keep only public error codes and field names, never provider prose or credentials. */
+function rejectionDiagnostic(raw: string) {
+  let body: JsonRow = {};
+  try { const parsed: unknown = JSON.parse(raw); if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) body = parsed as JsonRow; } catch { /* Non-JSON rejection still retains HTTP status. */ }
+  const codes = ['payment_changed', 'permission_denied', 'insufficient_scope', 'invalid_credentials', 'validation_error', 'not_found'];
+  const fields = ['amount', 'currency', 'date', 'contact', 'paid_through_account', 'invoice_payments', 'payment_fees', 'payment_fees_account'];
+  return { code: codes.includes(String(body['code'])) ? String(body['code']) : null, fields: fields.filter(key => Object.hasOwn(body, key)) };
+}
+export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boolean>, fetchImpl: typeof fetch = fetch, observe?: (diagnostic: WafeqResponseDiagnostic) => Promise<void>): FinancialProvider {
   const urlFor = (kind: DocumentKind, id?: string) => {
     if (id && !/^[A-Za-z0-9_-]{1,200}$/.test(id)) throw new Error('invalid_document_id');
     return `${API_BASE}${FINANCIAL_CONTRACTS[kind].path}${id ? `${encodeURIComponent(id)}/` : ''}`;
@@ -16,6 +25,11 @@ export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boo
     const response = await fetchImpl(url, { method, redirect: 'manual', headers, signal: AbortSignal.timeout(15000), ...(payload ? { body: JSON.stringify(payload) } : {}) });
     const raw = await response.text();
     if (raw.length > 1_000_000) throw new Error('response_too_large');
+    if (method !== 'GET') {
+      const diagnostic = { method, resource: new URL(url).pathname.split('/')[2] ?? '', status: response.status, ...rejectionDiagnostic(response.ok ? '{}' : raw) };
+      console.info('[wafeq-write-response]', diagnostic);
+      if (observe) await observe(diagnostic);
+    }
     const body = response.ok ? JSON.parse(raw || '{}') as JsonRow : {};
     return { status: response.status, body, retry: retryAfter(response.headers.get('Retry-After')) };
   };

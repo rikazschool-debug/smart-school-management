@@ -44,3 +44,10 @@ it('accepts the actual SENT invoice with its journal without finalizing it again
  expect((await runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).documentId).toBe('pay_existing');
  expect(mocks.dispatch).toHaveBeenCalledTimes(1);
 });
+
+it('persists worker rejection diagnostics before finishing the saved operation', async () => {
+ mocks.dispatch.mockResolvedValue({ outcome: 'dead_letter', retrySeconds: 0, result: { code: 'provider_rejected', status: 403 } });
+ expect((await runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).outcome).toBe('dead_letter');
+ expect(mocks.rpc).toHaveBeenCalledWith('_wf_audit', expect.objectContaining({ _action: 'worker.diagnostic', _after: expect.objectContaining({ operation_id: approvedPaymentOperation, code: 'provider_rejected', status: 403 }) }));
+ expect(mocks.dispatch).toHaveBeenCalledTimes(1);
+});

@@ -30,3 +30,22 @@ describe('installed real transport with substitute HTTP only', () => {
   it('PATCH accepts only supplied writable fields without requiring create fields', () => expect(validateContract('contact', { tax_registration_number: 'approved' }, 'PATCH')).toEqual({ tax_registration_number: 'approved' }));
   it('an unfinished non-bank collection is not a new completed payment', () => expect(collectionEligibility({ method: 'cash', status: 'draft' })).toContain('collection_not_completed'));
 });
+it('retains rejected payment status and field names without leaking response prose or secrets', async () => {
+ const observe = vi.fn().mockResolvedValue(undefined);
+ const network = vi.fn().mockResolvedValue(Response.json({ code: 'validation_error', paid_through_account: ['Private provider message'], detail: 'Bearer private-token', contact: ['Private name'] }, { status: 400 }));
+ const p = createWafeqHttpProvider({ kind: 'bearer', value: 'private-token' }, async () => true, network, observe);
+ const response = await p.request({ kind: 'payment', method: 'POST', payload: { amount: 250 }, organization: 'org', idempotencyKey: crypto.randomUUID(), path: '' });
+ expect(response.status).toBe(400);
+ expect(observe).toHaveBeenCalledWith({ method: 'POST', resource: 'payments', status: 400, code: 'validation_error', fields: ['contact', 'paid_through_account'] });
+ expect(JSON.stringify(observe.mock.calls)).not.toContain('private-token');
+ expect(JSON.stringify(observe.mock.calls)).not.toContain('Private name');
+ expect(network).toHaveBeenCalledTimes(1);
+});
+it('retains a forbidden status even for a non-JSON response and never retries it', async () => {
+ const observe = vi.fn().mockResolvedValue(undefined);
+ const network = vi.fn().mockResolvedValue(new Response('private provider response', { status: 403 }));
+ const p = createWafeqHttpProvider({ kind: 'bearer', value: 'synthetic' }, async () => true, network, observe);
+ await p.request({ kind: 'payment', method: 'POST', payload: {}, organization: 'org', idempotencyKey: crypto.randomUUID(), path: '' });
+ expect(observe).toHaveBeenCalledWith({ method: 'POST', resource: 'payments', status: 403, code: null, fields: [] });
+ expect(network).toHaveBeenCalledTimes(1);
+});

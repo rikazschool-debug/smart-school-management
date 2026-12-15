@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-15 (payment rejection diagnostics): no grants, mappings, account edits or dispatch authority changed. The owner-authenticated scoped runner records bounded status/code/field-name evidence using existing service-only audit after its current claim; no raw rejection text or credentials reach the browser. Current investigation is GET-only; the user has not approved a new send.
+
 2026-12-15 (issued Wafeq readback repair): unchanged owner-authenticated claim/fence and service-only finalization finish; accepts actual SENT or FINALIZED only with original journal and exact identity/amounts. Current invoice recovery used explicit administrative GET-verified evidence with null audit actor, not impersonation or provider dispatch. No payment, production, general-posting or delegated authority added.
 
 2026-12-15 (single Wafeq test operation): an authenticated server function passes the verified owner identity to a service-only scope check. Only invoice/payment operations for synthetic students in the active owner-authorized MOCK school scope are eligible; the named demo «اختبار» connection must be connected and general posting must remain false. Anonymous, unrelated and delegated callers receive no execution grant. Existing source/mapping/dependency/fence/readback checks remain authoritative; no real bank, other-school, queue-wide or production authority was added. Actual provider execution awaits an owner UI session.

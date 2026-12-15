@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-15 — Saved 250 SAR payment rejection investigation
+- GET-only official payment enumeration found zero exact-reference or invoice-allocation matches. Existing invoice remains SENT, amount/balance 250, VAT 32.61; account 116 is unlocked, posting and payment enabled. Saved operation has one claim attempt, state failed, last_error dead_letter, no provider ID and no active lease. No provider write or operation/account mutation performed in this investigation.
+- The installed transport discarded non-2xx bodies; worker finish retained only dead_letter, not HTTP status or rejection code. Historical worker logs contain no matching rejection response. This confirms loss of diagnostic evidence, not a particular scope/account/validation fault. Precise historical provider cause remains unverified.
+- Added safe write-response status/public-code/field-name diagnostics to transport and durable owner-scoped attempt/result audit via existing service-only _wf_audit. Never log provider prose, response bodies, private identity values or tokens. Rejection remains unchanged and no retry added. Substitute-HTTP tests plus scoped runner regressions 19/19 pass. Exact payment failure fix awaits original provider response or separately approved one-operation diagnostic attempt; no resend authorized by this request.
+
 ## 2026-12-15 — Actual issued Wafeq invoice readback repair
 - Owner claim at 10:38:53 succeeded. Official GET returned SENT, amount 250, tax 32.61, balance 250 and journal jou_MGW6KzJqu7mMPeDXnv3HdZ; three journal lines balance 250 − 217.39 − 32.61 = 0. The previous strict FINALIZED-only post-write proof rejected this actual issued state. Original PATCH response logs were unavailable; no speculative permission failure asserted.
 - Added SENT-with-journal acceptance in the invoice proof, service-only finish and saved-payment prerequisite, preserving actual provider status and refusing unknown/draft states. Added safe stage/status logs; no provider body or credentials logged.
