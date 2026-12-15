@@ -57,9 +57,9 @@ export const FINANCE_SECTIONS = [
  {value:'policies',label:'السياسات المحاسبية'}, {value:'sync',label:'المزامنة والمطابقة المحاسبية'},
  {value:'operations',label:'العمليات والترحيل المحاسبي'}, {value:'audit',label:'سجل التدقيق المالي'},
 ];
-export type WafeqFilters = {wf_connection?:string;wf_tab?:string;wf_school?:string;wf_from?:string;wf_to?:string;wf_operation?:string;wf_offset?:string};
+export type WafeqFilters = {wf_connection?:string;wf_tab?:string;wf_school?:string;wf_from?:string;wf_to?:string;wf_operation?:string;wf_offset?:string;wf_q?:string;wf_filter?:string};
 export function wafeqSearch(s:Record<string,unknown>):WafeqFilters {
- return Object.fromEntries(['wf_connection','wf_tab','wf_school','wf_from','wf_to','wf_operation','wf_offset'].flatMap(k=>typeof s[k]==='string'&&s[k]?[[k,s[k]]]:[]));
+ return Object.fromEntries(['wf_connection','wf_tab','wf_school','wf_from','wf_to','wf_operation','wf_offset','wf_q','wf_filter'].flatMap(k=>typeof s[k]==='string'&&s[k]?[[k,s[k]]]:[]));
 }
 export function wafeqDestination(tab:string|undefined):'technical'|'financial' {return tab&&FINANCE_SECTIONS.some(x=>x.value===tab)&&tab!=='overview'?'financial':'technical';}
 export const POLICY_GROUPS: {label:string;codes:PolicyCode[]}[] = [

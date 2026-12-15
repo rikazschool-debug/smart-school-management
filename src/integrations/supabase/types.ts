@@ -39901,6 +39901,34 @@ export type Database = {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
       }
+      _wf_phase1_branch_save: {
+        Args: {
+          _actor: string
+          _approved: boolean
+          _branch: string
+          _connection: string
+          _id: string
+          _org: string
+          _organization: string
+          _school: string
+        }
+        Returns: string
+      }
+      _wf_phase1_reference: {
+        Args: {
+          _actor: string
+          _connection: string
+          _offset?: number
+          _org: string
+          _q?: string
+          _resource: string
+        }
+        Returns: Json
+      }
+      _wf_phase1_summary: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: Json
+      }
       _wf_read_approve: {
         Args: {
           _actor: string
@@ -47291,6 +47319,32 @@ export type Database = {
           _other_nodes: Json
         }
         Returns: undefined
+      }
+      wf_phase1_branch_save: {
+        Args: {
+          _approved: boolean
+          _branch: string
+          _connection: string
+          _id: string
+          _org: string
+          _organization: string
+          _school: string
+        }
+        Returns: string
+      }
+      wf_phase1_reference: {
+        Args: {
+          _connection: string
+          _offset?: number
+          _org: string
+          _q?: string
+          _resource: string
+        }
+        Returns: Json
+      }
+      wf_phase1_summary: {
+        Args: { _connection: string; _org: string }
+        Returns: Json
       }
       wf_prepare_outbox: {
         Args: { _connection: string; _event: string; _org: string }

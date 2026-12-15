@@ -1,5 +1,7 @@
 # Wafeq engineering invariants
 
+- Phase-one configuration helpers are service-only _wf_phase1_* RPCs reached through authenticated test-backend server functions; explicit actor owner checks remain inside SQL. Branch verification uses organization-specific exact IDs, never name guesses; connection identity is immutable under existing read-test fencing. Why: avoid stale/cross-organization links without altering history or financial posting.
+
 - Procurement orchestration lives in `../wafeq-procurement.server.ts`; `_wf_source` is authoritative for approved purchases, collected refunds, signed movements and actual custody-funded payment evidence. Why: no invented approval, reimbursement or cash event.
 - Supplier contact reuse uses the registry supplier UUID plus connection and school under the connection lock; never match similar names. Changed metadata or ambiguous prior contacts require review. Why: avoid duplicate or wrongly merged supplier identities.
 - Bill payments require the recorded expense movement and explicit payment-account mapping; refund payments require collected refund or signed corrective movement. Own-funds bills stay unpaid. Why: a liability is not a company reimbursement.

@@ -1,4 +1,5 @@
 import { Link, useSearch, useNavigate } from "@tanstack/react-router";
+import { WafeqPhase1Workspace } from './wafeq-phase1';
 import { oauthMessage } from '@/lib/wafeq-oauth-result';
 import { normalizeWafeqReference, wafeqNames } from '@/lib/wafeq-display';
 import { WafeqCustomerMatching } from "./wafeq-customers";
@@ -15,7 +16,7 @@ import { WafeqMappingManager, WafeqSchoolLinks, WafeqSetupProgress } from './waf
 import { WafeqTaxIdentityManager } from './wafeq-tax-identity';
 import { referenceEmptyReason } from '@/lib/wafeq-setup';
 import { prepareWafeqOutboxOperations } from '@/lib/wafeq-financial.functions';
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
@@ -54,6 +55,7 @@ const blankConnection = () => ({ name: "", environment: "demo" as "demo" | "test
 type Run = (work: () => Promise<unknown>, message?: string) => Promise<void>;
 export function WafeqWorkspace({ orgId, delegated = false, initialMethod = "api_key", area = "technical" }: { orgId: string; delegated?: boolean; initialMethod?: "api_key" | "oauth"; area?: "technical" | "financial" }) {
   // Remount on scope changes: secrets, selected connection, and drafts never cross organizations.
+  if (area === 'technical' && !delegated) return <WafeqPhase1Workspace key={orgId} orgId={orgId} initialMethod={initialMethod} renderSettings={props => <ConnectionForm {...props} />} />;
   return <Workspace key={`${orgId}:${delegated}:${initialMethod}`} orgId={orgId} delegated={delegated} initialMethod={initialMethod} area={area} />;
 }
 function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; delegated: boolean; initialMethod: "api_key" | "oauth"; area: "technical" | "financial" }) {
@@ -168,16 +170,18 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
 }
 
 type ConnectionDraft = ReturnType<typeof blankConnection>;
-function ConnectionForm({ orgId, connection, initialMethod, disabled, save, run }: { orgId: string; connection?: Row | undefined; initialMethod: "api_key" | "oauth"; disabled: boolean; save: (data: ConnectionDraft & { orgId: string; id: string | null }) => Promise<string>; run: Run }) {
+function ConnectionForm({ orgId, connection, initialMethod, disabled, save, run, onDirty }: { orgId: string; connection?: Row | undefined; initialMethod: "api_key" | "oauth"; disabled: boolean; save: (data: ConnectionDraft & { orgId: string; id: string | null }) => Promise<string>; run: Run; onDirty?: (dirty: boolean) => void }) {
   const [form, setForm] = useState<ConnectionDraft>(() => ({ ...blankConnection(), name: connection?.name ?? "", environment: connection?.environment ?? "demo", authMethod: connection?.auth_method ?? initialMethod, oauthClientId: connection?.oauth_client_id ?? "" }));
+  const [baseline, setBaseline] = useState(form);
+  useEffect(() => { onDirty?.(JSON.stringify(form) !== JSON.stringify(baseline)); }, [form, baseline, onDirty]);
   const update = (key: keyof ConnectionDraft, value: string) => setForm(f => ({ ...f, [key]: value }));
-  return <Card title={connection ? "تعديل الاتصال" : "إنشاء اتصال"}><form className="grid gap-3 sm:grid-cols-2" autoComplete="off" onSubmit={e => { e.preventDefault(); if (disabled) return; void run(async () => { if (!await ask("حفظ إعدادات الاتصال؟ لا يعني الحفظ نجاح الاختبار.")) return; const data = { ...form, orgId, id: connection?.id ?? null }; try { return await save(data); } finally { setForm(f => ({ ...f, apiKey: "", oauthClientSecret: "", webhookSecret: "" })); } }); }}>
+  return <Card title={connection ? "تعديل الاتصال" : "إنشاء اتصال"}><form className="grid gap-3 sm:grid-cols-2" autoComplete="off" onSubmit={e => { e.preventDefault(); if (disabled) return; void run(async () => { if (!await ask("حفظ إعدادات الاتصال؟ لا يعني الحفظ نجاح الاختبار.")) return; const data = { ...form, orgId, id: connection?.id ?? null }; try { const result = await save(data); const saved = { ...form, apiKey: "", oauthClientSecret: "", webhookSecret: "" }; setBaseline(saved); setForm(saved); return result; } catch (error) { setForm(f => ({ ...f, apiKey: "", oauthClientSecret: "", webhookSecret: "" })); throw error; } }); }}>
     <Field label="اسم الاتصال"><Input required minLength={2} maxLength={120} disabled={disabled} value={form.name} onChange={e => update("name", e.target.value)} /></Field>
     <Field label="البيئة"><select className={SELECT} disabled={disabled} value={form.environment} onChange={e => update("environment", e.target.value)}><option value="demo">تجريبية Demo</option><option value="test">اختبار — محاكاة فقط</option><option value="live" disabled>إنتاج — غير متاح في هذه المرحلة</option></select></Field>
     <Field label="المصادقة"><select className={SELECT} disabled={disabled} value={form.authMethod} onChange={e => setForm(f => ({ ...f, authMethod: e.target.value as ConnectionDraft["authMethod"], apiKey: "", oauthClientId: "", oauthClientSecret: "" }))}><option value="api_key">API Key</option><option value="oauth">OAuth</option></select></Field>
     {(form.authMethod === "api_key" ? [["apiKey", "مفتاح API"]] : [["oauthClientId", "معرف تطبيق OAuth"], ["oauthClientSecret", "سر تطبيق OAuth"]]).map(([key, label]) => <Field key={key} label={label!}><Input type="password" autoComplete="new-password" dir="ltr" maxLength={key === "oauthClientId" ? 500 : 4000} disabled={disabled} value={form[key as keyof ConnectionDraft]} onChange={e => update(key as keyof ConnectionDraft, e.target.value)} /></Field>)}
     {form.authMethod === "oauth" && <WafeqOAuthRedirectField />}
-    <p className="text-sm text-muted-foreground sm:col-span-2">الأسرار المحفوظة لا تُعرض. إعداد Webhook اختياري ومنفصل بعد الحفظ؛ لا يمنع القراءة والمزامنة اليدوية المعتمدة. اختيار Demo لا يثبت أن المنشأة الخارجية تجريبية.</p><Button disabled={disabled} type="submit">{form.authMethod === 'api_key' ? 'حفظ واختبار الاتصال' : 'حفظ إعدادات OAuth'}</Button>
+    <p className="text-sm text-muted-foreground sm:col-span-2">الأسرار المحفوظة لا تُعرض. إعداد Webhook اختياري ومنفصل بعد الحفظ؛ لا يمنع القراءة والمزامنة اليدوية المعتمدة. اختيار Demo لا يثبت أن المنشأة الخارجية تجريبية.</p><div className="flex gap-2"><Button disabled={disabled} type="submit">حفظ التغييرات</Button><Button disabled={disabled} variant="outline" type="button" onClick={() => setForm(baseline)}>إلغاء</Button></div>
   </form></Card>;
 }
 export function ReferenceList({ title, data, resource = "accounts" }: { title: string; data: Row[]; resource?: WafeqResource }) {

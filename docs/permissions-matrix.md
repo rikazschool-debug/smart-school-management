@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-15 (approved map phase one): configuration remains system-manager-only/test-backend-only. New authenticated server functions pass verified context.userId to service-only _wf_phase1_* SQL, which independently checks owner and connection scope; browser never supplies actor. Current organization, active exact reference and matching historical link required for branch saving; no general posting, delegated financial grants or provider-document writes added. Earlier direct facades have authenticated/anon execution revoked. Existing read approval and immutable organization fences remain unchanged.
+
 2026-12-15 (terminal pre-send refusal): owner scope is checked before terminal evidence is read/audited. Existing service-only audit records the scoped refusal; fixed public code is displayed without private provider data. _wf_fin_claim terminal prohibition stays intact; no exception, permission change, record reset or new send introduced.
 
 2026-12-15 (payment rejection diagnostics): no grants, mappings, account edits or dispatch authority changed. The owner-authenticated scoped runner records bounded status/code/field-name evidence using existing service-only audit after its current claim; no raw rejection text or credentials reach the browser. Current investigation is GET-only; the user has not approved a new send.
