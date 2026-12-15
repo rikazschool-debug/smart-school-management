@@ -1,8 +1,9 @@
 ## Dec 15 — Current requests
+- [x] Repair actual Wafeq SENT readback rejection; exact invoice/field/journal proof passed via 3 GETs, existing status recovered administratively with zero provider writes; 30 targeted regressions passed. Signed-in browser unavailable; no payment sent.
 - [x] Add owner-authenticated correction of guardian custom fields on the one linked draft, creating/reusing official SALES text field IDs and never paying or posting.
 - [x] Confirm owner-executed field correction: two official cf_* values saved, existing invoice operation succeeded, print still notes-only (not finally accepted).
 - [x] Add the owner-authenticated existing-invoice finalization action and exact saved-payment preflight; 33 targeted tests passed, automatic build OK. No general posting or provider writes.
-- [ ] Finalize the approved existing invoice and send only its existing 250-SAR payment from the authenticated owner session; agent has no such session. No provider write performed by the agent.
+- [ ] Existing invoice is issued (SENT), verified and recovered in Rikaz. Its saved 250-SAR payment still awaits owner execution; this repair request prohibits sending. Agent made no provider write.
 - [x] Verify the saved girls MOCK link; activate only its owner-only execution scope with one administrative audit event, keeping global readiness and Wafeq posting off.
 - [x] Exercise new scoped-gate rules and read-only current invoice/payment/tax/balance/no-new-operation checks; reuse original records only.
 - [x] Add owner-authenticated single-operation Wafeq execution for the linked MOCK scope, preserving general posting=false; 35 targeted tests and live scope/ACL checks passed without a provider request.

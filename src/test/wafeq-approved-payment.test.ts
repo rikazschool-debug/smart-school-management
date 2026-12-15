@@ -39,3 +39,8 @@ it('unknown results recover by read only rather than repeating a payment', async
  expect((await runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).documentId).toBe('pay_recovered');
  expect(mocks.recover).toHaveBeenCalledTimes(1); expect(mocks.dispatch).not.toHaveBeenCalled();
 });
+it('accepts the actual SENT invoice with its journal without finalizing it again', async () => {
+ mocks.retrieve.mockResolvedValue({ id: approvedInvoiceId, status: 'SENT', currency: 'SAR', amount: 250, tax_amount: 32.61, balance: 250, journal: 'jr_invoice' });
+ expect((await runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).documentId).toBe('pay_existing');
+ expect(mocks.dispatch).toHaveBeenCalledTimes(1);
+});

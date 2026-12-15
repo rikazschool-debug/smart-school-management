@@ -3,7 +3,7 @@ import { wafeqSecret } from './wafeq.server';
 import { API_BASE, authHeaders } from './wafeq';
 import { createWafeqHttpProvider } from './wafeq-transport.server';
 import { money, type JsonRow } from './wafeq/financial';
-import { approvedConnection, approvedInvoiceId, approvedInvoiceOperation, approvedOrganization, approvedPaymentOperation, proveApprovedInvoice, requireNoInvoicePayment } from './wafeq/approved-invoice';
+import { approvedConnection, approvedInvoiceId, approvedInvoiceOperation, approvedOrganization, approvedPaymentOperation, isIssuedInvoice, proveApprovedInvoice, requireNoInvoicePayment } from './wafeq/approved-invoice';
 
 async function rpc(name: string, args: JsonRow): Promise<any> {
  const result = await supabaseAdmin.rpc(name as never, args as never);
@@ -37,19 +37,23 @@ export async function finalizeApprovedWafeqInvoice(actor: string, org: string, c
   headers.set('Content-Type', 'application/json');
   headers.set('X-Wafeq-Idempotency-Key', approvedInvoiceOperation);
   const response = await transport(`${API_BASE}/invoices/${approvedInvoiceId}/`, { method: 'PATCH', headers, body: JSON.stringify({ status: 'FINALIZED' }), redirect: 'manual', signal: AbortSignal.timeout(15000) });
+  console.info('[wafeq-invoice-finalize]', { stage: 'patch_response', status: response.status, operation: id });
   if (!response.ok) throw new Error('لم تؤكد وافق اعتماد الفاتورة؛ أعد قراءة حالتها قبل أي محاولة أخرى');
  }
  const current = await provider.retrieve('invoice', approvedInvoiceId, claim.organization);
  if (!current) throw new Error('finalized_readback_required');
+ console.info('[wafeq-invoice-finalize]', { stage: 'readback', status: current['status'], operation: id });
  const proof = proveApprovedInvoice(raw, current);
- if (proof.providerStatus !== 'FINALIZED' || typeof current['journal'] !== 'string' || !/^[A-Za-z0-9_-]+$/.test(current['journal'])) throw new Error('finalized_journal_required');
+ if (!isIssuedInvoice(current)) throw new Error('finalized_journal_required');
+ const journalId = String(current['journal']);
  const lines: JsonRow[] = [];
- let url: string | null = `${API_BASE}/journal-line-items/?journal=${encodeURIComponent(current['journal'])}&limit=100`;
+ let url: string | null = `${API_BASE}/journal-line-items/?journal=${encodeURIComponent(journalId)}&limit=100`;
  const visited = new Set<string>();
  while (url) {
   if (visited.has(url) || visited.size >= 100 || !await authorize()) throw new Error('complete_authorized_journal_required');
   visited.add(url);
   const response = await transport(url, { method: 'GET', headers: authHeaders(auth, claim.organization), redirect: 'manual', signal: AbortSignal.timeout(15000) });
+  console.info('[wafeq-invoice-finalize]', { stage: 'journal_response', status: response.status, operation: id });
   if (!response.ok) throw new Error('journal_readback_required');
   const page = await response.json() as JsonRow;
   if (!Array.isArray(page['results'])) throw new Error('complete_journal_required');
@@ -63,5 +67,5 @@ export async function finalizeApprovedWafeqInvoice(actor: string, org: string, c
  }
  if (lines.length < 2 || lines.some(l => l['journal'] !== current['journal']) || lines.reduce((sum, l) => sum + money(l['amount_to_bcy']), 0n) !== 0n) throw new Error('balanced_journal_required');
  await rpc('_wf_invoice_finalize_finish', { _actor: actor, _org: org, _connection: connection, _id: id, _fence: claim.fence, _revision: claim.revision, _document: current });
- return { documentId: approvedInvoiceId, status: 'FINALIZED', amount: 250, tax: 32.61, balance: 250, journalId: current['journal'], journalBalanced: true, changed, paymentSent: false, generalPostingEnabled: false, printingFinallyAccepted: false };
+ return { documentId: approvedInvoiceId, status: proof.providerStatus, amount: 250, tax: 32.61, balance: 250, journalId, journalBalanced: true, changed, paymentSent: false, generalPostingEnabled: false, printingFinallyAccepted: false };
 }

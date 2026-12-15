@@ -84,3 +84,15 @@ it('duplicate detection rejects both exact references and expanded linked invoic
  expect(() => requireNoInvoicePayment(true, [{ invoice_payments: [{ invoice: { id: approvedInvoiceId } }] }], 'same')).toThrow('existing_payment_requires_readonly_reconciliation');
  expect(() => requireNoInvoicePayment(true, [{ external_id: 'other', invoice_payments: [{ invoice: 'another_invoice' }] }], 'same')).not.toThrow();
 });
+it('recovers Wafeq SENT with its journal by reads only and preserves the actual provider status', async () => {
+ document['status'] = 'SENT'; document['journal'] = 'jr_one';
+ const result = await finalizeApprovedWafeqInvoice('owner', 'org', approvedConnection, approvedInvoiceOperation, transport);
+ expect(result).toMatchObject({ changed: false, status: 'SENT', journalBalanced: true, paymentSent: false });
+ expect(writes).toEqual([]);
+ expect(mocks.rpc).toHaveBeenCalledWith('_wf_invoice_finalize_finish', expect.objectContaining({ _document: expect.objectContaining({ status: 'SENT' }) }));
+});
+it('refuses SENT without an accounting journal and never repeats finalization', async () => {
+ document['status'] = 'SENT';
+ await expect(finalizeApprovedWafeqInvoice('owner', 'org', approvedConnection, approvedInvoiceOperation, transport)).rejects.toThrow('finalized_journal_required');
+ expect(writes).toEqual([]);
+});

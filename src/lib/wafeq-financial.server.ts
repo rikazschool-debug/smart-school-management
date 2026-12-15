@@ -8,7 +8,7 @@ import { isConnectionTestBackend } from './connection-test-policy';
 import { resolveSimulationDependencies } from './wafeq-journey.server';
 import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 import { createDurableWafeqAlternateFetch } from './wafeq-durable-alternate.server';
-import { approvedInvoiceId, approvedPaymentOperation, requireNoInvoicePayment } from './wafeq/approved-invoice';
+import { approvedInvoiceId, approvedPaymentOperation, isIssuedInvoice, requireNoInvoicePayment } from './wafeq/approved-invoice';
 export { stagePlannedWafeqJourney } from './wafeq-journey.server';
 async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error('تعذر تنفيذ عملية وافق المصرح بها');return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow, invoiceDependenciesStaged = false) {
@@ -232,7 +232,7 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
  const request: DispatchRequest = { kind, method: String(claim.operation).endsWith('.update') ? 'PATCH' : 'POST', payload: Object.fromEntries(Object.entries(raw).filter(([key]) => !key.startsWith('_'))), idempotencyKey: String(claim.idempotency_key), organization: String(claim.organization), ...(raw['_original_document_id'] ? { documentId: String(raw['_original_document_id']) } : {}) };
  if (id === approvedPaymentOperation && !recovering) {
   const invoice = await provider.retrieve('invoice', approvedInvoiceId, request.organization);
-  if (!invoice || invoice['status'] !== 'FINALIZED' || invoice['currency'] !== 'SAR' || Number(invoice['amount']) !== 250 || Number(invoice['tax_amount']) !== 32.61 || Number(invoice['balance']) !== 250 || !invoice['journal']) throw new Error('approved_finalized_invoice_required');
+  if (!invoice || !isIssuedInvoice(invoice) || invoice['currency'] !== 'SAR' || Number(invoice['amount']) !== 250 || Number(invoice['tax_amount']) !== 32.61 || Number(invoice['balance']) !== 250 || !invoice['journal']) throw new Error('approved_finalized_invoice_required');
   const allocations = request.payload['invoice_payments'] as JsonRow[] | undefined;
   if (Number(request.payload['amount']) !== 250 || request.payload['currency'] !== 'SAR' || allocations?.length !== 1 || allocations[0]?.['invoice'] !== approvedInvoiceId || Number(allocations[0]?.['amount']) !== 250 || Number(allocations[0]?.['amount_to_pcy']) !== 250) throw new Error('approved_payment_allocation_required');
   const payments = await provider.search('payment', '', request.organization);

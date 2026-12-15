@@ -16,6 +16,7 @@ beforeAll(async () => {
  CREATE FUNCTION _wf_audit(uuid,uuid,uuid,text,jsonb,jsonb,text) RETURNS void LANGUAGE plpgsql AS $$BEGIN END$$;
  INSERT INTO wf_connections VALUES('${connection}',1,'org_jCBmR86vFM3esU',false);`);
  await db.exec(readFileSync(new URL('../../supabase/migrations/20261215102827_fe3723c3-fcdf-4e19-b5ec-2e02fb8c4958.sql', import.meta.url), 'utf8'));
+ await db.exec(readFileSync(new URL('../../supabase/migrations/20261215104149_008b68b1-8dc5-449d-aad7-97eac4b97437.sql', import.meta.url), 'utf8'));
 }, 30000);
 afterAll(() => db.close());
 beforeEach(async () => {
@@ -52,4 +53,10 @@ it('saves verification without changing the saved payment, general posting or so
 });
 it('keeps all finalization helpers service-only', async () => {
  expect((await db.query<{ allowed: boolean }>("SELECT has_function_privilege('authenticated','_wf_invoice_finalize_claim(uuid,uuid,uuid,uuid)','execute') OR has_function_privilege('anon','_wf_invoice_finalize_finish(uuid,uuid,uuid,uuid,bigint,integer,jsonb)','execute') allowed")).rows[0]?.allowed).toBe(false);
+});
+it('records actual SENT status with a journal, but refuses SENT without one', async () => {
+ await claim();
+ await expect(finish({ ...document, status: 'SENT', journal: null })).rejects.toThrow('finalized_invoice_mismatch');
+ await finish({ ...document, status: 'SENT' });
+ expect((await db.query<{lease_owner: string | null}>("SELECT lease_owner FROM wf_operations WHERE operation='invoice.create'")).rows[0]?.lease_owner).toBe(null);
 });

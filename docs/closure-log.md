@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-15 — Actual issued Wafeq invoice readback repair
+- Owner claim at 10:38:53 succeeded. Official GET returned SENT, amount 250, tax 32.61, balance 250 and journal jou_MGW6KzJqu7mMPeDXnv3HdZ; three journal lines balance 250 − 217.39 − 32.61 = 0. The previous strict FINALIZED-only post-write proof rejected this actual issued state. Original PATCH response logs were unavailable; no speculative permission failure asserted.
+- Added SENT-with-journal acceptance in the invoice proof, service-only finish and saved-payment prerequisite, preserving actual provider status and refusing unknown/draft states. Added safe stage/status logs; no provider body or credentials logged.
+- Complete unique-reference and all-field proof passed with three GET requests and zero writes. Administrative read-only recovery updated the existing finding to SENT and released the expired lease with actor=null audit, not a forged owner session. Payment remains blocked, attempts=0; general posting false, no new invoice or payment.
+- Targeted tests: 30/30, including SENT recovery without PATCH, missing-journal refusal, persisted status and no repeated UI approval. Signed-in browser check unavailable on this user-managed Auth project. Independent-field printing remains open.
+
 ## 2026-12-15 — Existing Dahia girls MOCK execution scope and read-only invoice/payment preview
 - Confirmed the owner's existing account link. Added private `execution_enabled` default false and enabled only account `baaeff34-897d-4f34-ac2c-9eb00d0bce61` using explicit owner-request administrative configuration, logged once as `test_execution_authorized`. Global readiness remains false; legacy scopes, account rows, Wafeq synchronization and general posting are unchanged.
 - `_bank_fin_ready` and existing guarded financial capabilities admit only a current org owner for an explicitly activated owner-authorized MOCK scope. The existing bank action permission chain remains intact; direct public helper execution is revoked. Six PGlite tests exercise the exact applied migration: link-only refusal, explicit activation, accountant/anonymous/other identity refusal, legacy/real-account refusal and unlink revocation.
