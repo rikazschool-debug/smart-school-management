@@ -1,3 +1,7 @@
+## Dec 15 — Current requests
+- [x] Connect the standalone test page to public stored text and verify its display without adding navigation links; browser display/direction/60px/reload passed, automatic build OK.
+- [x] Read and analyze the uploaded phase-two/three execution brief; no financial execution requested by the attachment-analysis message.
+
 ## Dec 14 — Phase 2 remaining closure (test connection / Dahia girls only)
 - [x] Audit remaining worker, transfer, sibling-discount, tax, original-document and readiness gaps; preserve approved mappings.
 - [x] Fix verified engine/projection gaps and add targeted tests, no new financial authority.
