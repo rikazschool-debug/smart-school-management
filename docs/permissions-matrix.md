@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-15 (isolated owner-authorized MOCK execution): private per-account execution defaults off and is activated only for the already linked Dahia girls test MOCK by explicit owner request. `_bank_fin_ready` requires current org-owner identity in this scope; accountant grants alone, anonymous callers, other identities, real accounts and still-closed legacy scopes cannot enter. Existing financial action checks and global readiness remain intact; no Wafeq posting or production authority is granted. Six exact-migration local permission tests pass; hosted projections are read-only service-authorized calls, not a new authenticated browser acceptance.
+
 2026-12-15 (synthetic receipt point-in-time fix): no permissions, RLS policies, finance gate, role defaults, or external-posting authority changed. The new receipt helper is service-role-only; the guarded collection RPC uses its immediate point-in-time path only for records marked synthetic, while the existing deferred trigger preserves ordinary collection issuance. The approved target organization's existing synthetic-organization exclusion and disabled financial gate remain unchanged.
 
 2026-12-15 (Wafeq school policy validation): policy approval retains the owner-only guard and requires an approved connection link for school-scoped saves. An existing policy cannot change school, category, or key. Global policies remain available as inherited configuration. No new grant or posting authority.

@@ -35913,6 +35913,7 @@ export type Database = {
         Args: { _action: string; _school: string }
         Returns: boolean
       }
+      _bank_fin_ready: { Args: { _school: string }; Returns: boolean }
       _bank_fin_revision: { Args: { _match: string }; Returns: string }
       _bank_fin_scope_school: { Args: { _school: string }; Returns: boolean }
       _bank_halted: { Args: Record<PropertyKey, never>; Returns: boolean }
