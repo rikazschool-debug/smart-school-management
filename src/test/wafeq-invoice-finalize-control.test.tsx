@@ -28,3 +28,11 @@ it('canceling confirmation performs no finalization or payment', async () => {
 it('delegated viewers cannot see finalization', async () => { show(true); await screen.findByText('حالة المستند في وافق: مسودة'); expect(screen.queryByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' })).not.toBeInTheDocument(); });
 it('a finalized invoice is not offered for another finalization', async () => { providerStatus = 'FINALIZED'; show(); await screen.findByText('حالة المستند في وافق: FINALIZED'); expect(screen.queryByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' })).not.toBeInTheDocument(); });
 it('does not offer another finalization for the actual SENT status', async () => { providerStatus = 'SENT'; show(); await screen.findByText('حالة المستند في وافق: SENT'); expect(screen.queryByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' })).not.toBeInTheDocument(); expect(mocks.finalize).not.toHaveBeenCalled(); expect(mocks.execute).not.toHaveBeenCalled(); });
+
+it('shows the precise local terminal refusal rather than a Wafeq permissions error', async () => {
+ mocks.rpc.mockResolvedValue({ items: [{ id: 'd286920e-72be-4245-b6cb-578a10c6b7a1', operation: 'payment.create', state: 'failed', document_amount: 250 }], total: 1 });
+ mocks.execute.mockRejectedValue(new Error('operation_terminal_failure')); show();
+ fireEvent.click(await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' }));
+ await screen.findByText('لم يُرسل طلب إلى وافق: العملية متوقفة نهائيًا بسبب رفض سابق. لا تُعد المحاولة؛ يلزم فحص الرفض السابق.');
+ expect(mocks.execute).toHaveBeenCalledTimes(1); expect(mocks.finalize).not.toHaveBeenCalled();
+});

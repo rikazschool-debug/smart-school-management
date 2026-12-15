@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-15 (terminal pre-send refusal): owner scope is checked before terminal evidence is read/audited. Existing service-only audit records the scoped refusal; fixed public code is displayed without private provider data. _wf_fin_claim terminal prohibition stays intact; no exception, permission change, record reset or new send introduced.
+
 2026-12-15 (payment rejection diagnostics): no grants, mappings, account edits or dispatch authority changed. The owner-authenticated scoped runner records bounded status/code/field-name evidence using existing service-only audit after its current claim; no raw rejection text or credentials reach the browser. Current investigation is GET-only; the user has not approved a new send.
 
 2026-12-15 (issued Wafeq readback repair): unchanged owner-authenticated claim/fence and service-only finalization finish; accepts actual SENT or FINALIZED only with original journal and exact identity/amounts. Current invoice recovery used explicit administrative GET-verified evidence with null audit actor, not impersonation or provider dispatch. No payment, production, general-posting or delegated authority added.

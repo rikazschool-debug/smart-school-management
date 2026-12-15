@@ -10,7 +10,7 @@ import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 import { createDurableWafeqAlternateFetch } from './wafeq-durable-alternate.server';
 import { approvedInvoiceId, approvedPaymentOperation, isIssuedInvoice, requireNoInvoicePayment } from './wafeq/approved-invoice';
 export { stagePlannedWafeqJourney } from './wafeq-journey.server';
-async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error('تعذر تنفيذ عملية وافق المصرح بها');return r.data;}
+async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error(r.error.message === 'operation_terminal_failure' ? 'operation_terminal_failure' : 'تعذر تنفيذ عملية وافق المصرح بها');return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow, invoiceDependenciesStaged = false) {
  const preview=buildSourcePreview(projection['source'] as JsonRow,projection['mapping_snapshot'] as JsonRow);
  if (invoiceDependenciesStaged) preview.blockers = preview.blockers.filter(blocker => blocker !== 'invoice_dependency_unresolved');
@@ -212,9 +212,13 @@ export async function runExternalWafeqWorker(actor: string, org: string) {
 export async function runApprovedWafeqTestOperation(actor: string, org: string, connection: string, id: string) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
  if (await rpc('_wf_test_operation_allowed', { _actor: actor, _org: org, _connection: connection, _id: id }) !== true) throw new Error('scoped_test_operation_required');
- const stored = await supabaseAdmin.from('wf_operations').select('id,state,wafeq_id').eq('id', id).eq('connection_id', connection).single();
+ const stored = await supabaseAdmin.from('wf_operations').select('id,state,wafeq_id,last_error,attempts').eq('id', id).eq('connection_id', connection).single();
  if (stored.error) throw new Error('test_operation_unavailable');
  if (stored.data.state === 'succeeded' && stored.data.wafeq_id) return { operationId: id, outcome: 'succeeded' as const, documentId: stored.data.wafeq_id, replay: true, externalSend: false, generalPostingEnabled: false };
+ if (stored.data.last_error === 'dead_letter') {
+  await rpc('_wf_audit', { _org: org, _connection: connection, _actor: actor, _action: 'worker.pre_send_refused', _before: null, _after: { operation_id: id, stage: 'before_claim', code: 'operation_terminal_failure', attempts: stored.data.attempts, provider_request_sent: false, http_status: null }, _reason: null });
+  throw new Error('operation_terminal_failure');
+ }
  if (!['blocked', 'pending', 'failed', 'unknown'].includes(stored.data.state)) throw new Error('operation_not_claimable');
  const secret = await wafeqSecret(connection);
  if (stored.data.state === 'blocked') await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection, _id: id });

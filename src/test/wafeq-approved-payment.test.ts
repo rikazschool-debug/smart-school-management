@@ -6,12 +6,12 @@ vi.mock('../lib/wafeq/worker', () => ({ dispatchFinancial: mocks.dispatch, recov
 vi.mock('../lib/wafeq-transport.server', () => ({ createWafeqHttpProvider: () => ({ retrieve: mocks.retrieve, search: mocks.search, mode: 'external' }) }));
 import { runApprovedWafeqTestOperation } from '../lib/wafeq-financial.server';
 import { approvedPaymentOperation, approvedInvoiceId, approvedConnection, approvedOrganization } from '../lib/wafeq/approved-invoice';
-let state: string;
+let state: string, lastError: string | null;
 beforeEach(() => {
  vi.stubEnv('SUPABASE_URL', 'https://czoaudsfbinpkwqsmhrd.supabase.co');
- Object.values(mocks).forEach(m => m.mockReset()); state = 'blocked';
+ Object.values(mocks).forEach(m => m.mockReset()); state = 'blocked'; lastError = null;
  mocks.secret.mockResolvedValue({ auth_method: 'oauth', access_token: 'test-only' });
- const chain = { eq: () => chain, single: async () => ({ data: { id: approvedPaymentOperation, state, wafeq_id: null }, error: null }) };
+ const chain = { eq: () => chain, single: async () => ({ data: { id: approvedPaymentOperation, state, wafeq_id: null, last_error: lastError, attempts: 1 }, error: null }) };
  mocks.from.mockReturnValue({ select: () => chain });
  mocks.rpc.mockImplementation(async (fn: string) => ({ error: null, data: fn === '_wf_test_operation_allowed' ? true : ['_wf_fin_claim', '_wf_fin_recovery_claim'].includes(fn) ? { revision: 1, fence: 2, operation: 'payment.create', idempotency_key: 'same-saved-key', organization: approvedOrganization, attempts: 1, request: { amount: 250, currency: 'SAR', date: '2026-12-14', paid_through_account: 'pos_clearing', external_id: 'rikaz:saved-payment', invoice_payments: [{ invoice: approvedInvoiceId, amount: 250, amount_to_pcy: 250 }] } } : null }));
  mocks.retrieve.mockResolvedValue({ id: approvedInvoiceId, status: 'FINALIZED', currency: 'SAR', amount: 250, tax_amount: 32.61, balance: 250, journal: 'jr_invoice' });
@@ -50,4 +50,18 @@ it('persists worker rejection diagnostics before finishing the saved operation',
  expect((await runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).outcome).toBe('dead_letter');
  expect(mocks.rpc).toHaveBeenCalledWith('_wf_audit', expect.objectContaining({ _action: 'worker.diagnostic', _after: expect.objectContaining({ operation_id: approvedPaymentOperation, code: 'provider_rejected', status: 403 }) }));
  expect(mocks.dispatch).toHaveBeenCalledTimes(1);
+});
+
+it('records terminal rejection before any claim, credential read or provider request', async () => {
+ state = 'failed'; lastError = 'dead_letter';
+ await expect(runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).rejects.toThrow('operation_terminal_failure');
+ expect(mocks.rpc).toHaveBeenCalledWith('_wf_audit', expect.objectContaining({ _action: 'worker.pre_send_refused', _after: expect.objectContaining({ operation_id: approvedPaymentOperation, code: 'operation_terminal_failure', attempts: 1, provider_request_sent: false, http_status: null }) }));
+ expect(mocks.rpc.mock.calls.some(([fn]) => fn === '_wf_fin_claim')).toBe(false);
+ expect(mocks.secret).not.toHaveBeenCalled(); expect(mocks.retrieve).not.toHaveBeenCalled(); expect(mocks.search).not.toHaveBeenCalled(); expect(mocks.dispatch).not.toHaveBeenCalled(); expect(mocks.recover).not.toHaveBeenCalled();
+});
+it('preserves the terminal gate code if the database rejects a raced claim', async () => {
+ state = 'failed';
+ mocks.rpc.mockImplementation(async (fn: string) => ({ error: fn === '_wf_fin_claim' ? { message: 'operation_terminal_failure' } : null, data: fn === '_wf_test_operation_allowed' ? true : null }));
+ await expect(runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).rejects.toThrow('operation_terminal_failure');
+ expect(mocks.dispatch).not.toHaveBeenCalled(); expect(mocks.retrieve).not.toHaveBeenCalled();
 });
