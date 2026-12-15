@@ -7,6 +7,15 @@ import { TestRun } from "./lib/test-run.ts";
 const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\n").filter((l) => l.includes("=")).map((l) => { const i = l.indexOf("="); return [l.slice(0, i), l.slice(i + 1).replace(/^"|"$/g, "")]; }));
 if (env.VITE_SUPABASE_PROJECT_ID !== "czoaudsfbinpkwqsmhrd" || !String(process.env.SUPABASE_URL).includes("czoaudsfbinpkwqsmhrd")) throw new Error("refusing: not the Rikaz test project");
 const URL = env.VITE_SUPABASE_URL, PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const allowedTestOrigin = new globalThis.URL(URL).origin;
+const outsideOrigins: string[] = [];
+const nativeFetch = globalThis.fetch.bind(globalThis);
+globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+  const target = typeof input === "string" ? input : input instanceof globalThis.URL ? input.href : input.url;
+  const origin = new globalThis.URL(target).origin;
+  if (origin !== allowedTestOrigin) { outsideOrigins.push(origin); throw new Error("external network disabled in bank access test"); }
+  return nativeFetch(input, init);
+};
 const shim = (key: string) => (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); };
 const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
 const run = new TestRun(admin, "bank-access"), stamp = Date.now(), pw = "Test-" + crypto.randomUUID();
@@ -25,7 +34,7 @@ function iban(n: number, bank = "99") { const bban = `${bank}${String(stamp).sli
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), acc = await user("accountant"), teacher = await user("teacher"), outsider = await user("outsider");
-  const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار بنكي ${stamp}`, _school_name: "فرع بنكي 1" }), "org") as string; orgs.push(org);
+  const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار بنكي ${stamp}`, _school_name: "فرع البنات للاختبار" }), "org") as string; orgs.push(org);
   const org2 = must(await outsider.c.rpc("create_organization", { _org_name: `اختبار بنكي خارجي ${stamp}`, _school_name: "فرع خارجي" }), "org2") as string; orgs.push(org2);
   const S = must(await admin.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string; run.addSchool(S);
   const S2 = must(await admin.from("schools").insert({ org_id: org, name: "فرع بنكي 2" }).select("id").single(), "school2")!.id as string; run.addSchool(S2);
@@ -35,11 +44,20 @@ try {
   const save = (c: any, school: string, bank: string, iban: string) => c.rpc("bank_account_save", { _p: { school_id: school, bank, iban, beneficiary: "مستفيد تجريبي" } });
   const a1 = await save(owner.c, S, "SNB", iban(1, "10")), a2 = await save(owner.c, S, "RJHI", iban(2, "80")), a3 = await save(owner.c, S2, "SNB", iban(3, "10"));
   check("owner adds SNB + RJHI accounts to one school and an account to a second school", !a1.error && !a2.error && !a3.error, [a1.error?.message, a2.error?.message, a3.error?.message]);
+  const mockIban = iban(8);
+  const mock = await owner.c.rpc("bank_account_save", { _p: { school_id: S, bank: "MOCK", iban: mockIban, beneficiary: "حساب محاكاة فرع البنات", synthetic: true, visible_to_guardian: true } });
+  const mockRow = mock.data ? await admin.from("bank_accounts").select("id,is_synthetic,visible_to_guardian").eq("id", mock.data).single() : null;
+  check("owner creates a synthetic MOCK account for the girls test branch; guardian visibility stays off", !mock.error && mockRow?.data?.is_synthetic === true && mockRow.data.visible_to_guardian === false, mock.error?.message ?? mockRow?.error?.message ?? mockRow?.data);
+  check("accountant cannot create a MOCK account for the girls test branch", !!(await acc.c.rpc("bank_account_save", { _p: { school_id: S, bank: "MOCK", iban: iban(9), beneficiary: "محاولة غير مخولة", synthetic: true } })).error);
+  const mockTxns = mock.data ? await admin.from("bank_transactions").select("id", { count: "exact", head: true }).eq("account_id", mock.data) : null;
+  const mockConnections = await admin.from("bank_connections").select("id", { count: "exact", head: true }).eq("org_id", org);
+  check("MOCK account creation creates no transactions or bank connections", !!mock.data && !mockTxns?.error && mockTxns?.count === 0 && !mockConnections.error && mockConnections.count === 0, [mockTxns?.error?.message, mockConnections.error?.message, mockTxns?.count, mockConnections.count]);
+  check("bank access journey makes no external network requests", outsideOrigins.length === 0, outsideOrigins);
   check("owner cannot save an invalid IBAN", !!(await save(owner.c, S, "SNB", "SA0099000000000000009999")).error);
   check("accountant cannot add accounts", !!(await save(acc.c, S, "SNB", "SA5599000000000000009003")).error);
   check("outsider owner cannot add accounts to this group", !!(await save(outsider.c, S, "SNB", "SA2899000000000000009004")).error);
   const list = await acc.c.rpc("bank_accounts_list", { _school: S }) as any;
-  check("accountant lists own school accounts, IBAN masked", !list.error && list.data.length === 2 && list.data.every((x: any) => x.iban.includes("*") && !x.iban.includes("0000000000")), list.error ?? list.data);
+  check("accountant lists own school accounts, IBAN masked", !list.error && list.data.length === 3 && list.data.every((x: any) => x.iban.includes("*") && !x.iban.includes("0000000000")), list.error ?? list.data);
   check("accountant cannot list another branch without permission there", !!(await acc.c.rpc("bank_accounts_list", { _school: S2 })).error);
   check("teacher cannot list accounts", !!(await teacher.c.rpc("bank_accounts_list", { _school: S })).error);
   check("outsider owner cannot list this group's accounts", !!(await outsider.c.rpc("bank_accounts_list", { _school: S })).error);
@@ -71,7 +89,7 @@ try {
   check("invalid IBAN refused with reason", err(await owner.c.rpc("bank_account_save", { _p: { school_id: S2, bank: "SNB", iban: "SA0099000000000000009999", beneficiary: "x" } })) === "bank: invalid IBAN");
   const ov = (await owner.c.rpc("bank_overview", { ...A, _f: {} })).data as any;
   const ovS = (await owner.c.rpc("bank_overview", { ...A, _f: { school: S } })).data as any;
-  check("overview counts match real rows (4 accounts, 2 schools; school filter = 2)", ov.accounts === 4 && ov.schools === 2 && ov.active === 4 && ov.pending === 4 && ovS.accounts === 2, { ov, ovS });
+  check("overview counts match real rows (5 accounts, 2 schools; girls test branch = 3)", ov.accounts === 5 && ov.schools === 2 && ov.active === 5 && ov.pending === 5 && ovS.accounts === 3, { ov, ovS });
   await owner.c.rpc("bank_account_set_active", { _id: a4.data, _active: false });
   const ovI = (await owner.c.rpc("bank_overview", { ...A, _f: { status: "inactive" } })).data as any;
   check("deactivate account reflected in overview filter", ovI.accounts === 1 && ovI.inactive === 1, ovI);
