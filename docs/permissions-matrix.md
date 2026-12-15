@@ -1168,3 +1168,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - bank_account_test_path and bank_account_test_path_set require a real authenticated org-owner/platform-admin session; accountant, principal, anonymous and other-org callers cannot manage the scope. Both resolve org/school from the stored account, never browser input.
 - Linking accepts only active synthetic MOCK accounts on the authorized test database, records actor and deduplicated audit changes, and never updates bank_accounts, bank_connections, financial permissions, global test readiness or Wafeq posting flags.
 - Explicit owner_authorized scopes support the approved shared test database without classifying student data by flags or registering the entire school as a sandbox. Existing account-specific MOCK and financial-action checks remain authoritative. Verified by 14 targeted server checks and the signed-in edit-dialog save/reload journey.
+
+## 2026-12-15 — Banking list scope recovery
+- Listing/reset/refresh continues to use owner-checked bank_admin_accounts with the selected organization; no automatic cross-group lookup or role grants. Organization changes remount banking sections to discard prior filters/dialogs. Reset is read-only; test-path authority and real-account restrictions are unchanged.

@@ -22,6 +22,7 @@ function BankingRoutePage() {
         <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Link to="/app" className="hover:text-primary">لوحة التحكم المركزية</Link><span aria-hidden>←</span><Link to="/app/integrations" className="hover:text-primary">التكاملات وواجهات API</Link><span aria-hidden>←</span><span className="font-semibold text-foreground">إدارة الربط البنكي</span></nav>
         <div className="flex flex-wrap items-start justify-between gap-3"><PageHeader title="إدارة الربط البنكي" desc="البنوك والحسابات البنكية للمدارس وإعدادات الاتصال، مستقلة عن العام الدراسي." /><Button variant="outline" asChild><Link to="/app/integrations"><ArrowRight className="size-4" />رجوع إلى التكاملات وواجهات API</Link></Button></div>
         <IntegrationSections value="banking" />
+        <p className="text-sm text-muted-foreground" role="status">مجموعة العمل الحالية: {active.orgName} — الحسابات المعروضة تخص هذه المجموعة فقط.</p>
         <BankingPage orgId={active.orgId} tab={tab ?? "overview"} />
       </div>
     );

@@ -38,7 +38,7 @@ const KEY = "banking";
 export function BankingPage({ orgId, tab }: { orgId: string; tab: BankTab }) {
   const navigate = useNavigate();
   return (
-    <div className="space-y-4">
+    <div key={orgId} className="space-y-4">
       <PageSections label="أقسام إدارة الربط البنكي" value={tab} items={BANK_TABS.map((t) => ({ value: t.k, label: t.l, icon: t.i }))}
         onValueChange={(next) => void navigate({ to: "/app/banking", search: { tab: next } })} />
       {tab === "overview" && <Overview orgId={orgId} />}
@@ -142,6 +142,7 @@ function Accounts({ orgId }: { orgId: string }) {
       <div className="space-y-3">
         <div className="relative"><Search className="absolute right-3 top-3 size-4 text-muted-foreground" /><Input aria-label="بحث في الحسابات" placeholder="ابحث باسم المدرسة أو المستفيد أو الآيبان" className="pr-9" value={qtext} onChange={(e) => setQ(e.target.value)} /></div>
         <Filters orgId={orgId} f={f} setF={setF} />
+        <div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={() => { setF({}); setQ(""); void qc.invalidateQueries({ queryKey: [KEY, "accounts", orgId] }); }}>عرض جميع الحسابات</Button><Button size="sm" variant="ghost" disabled={q.isFetching} onClick={() => void q.refetch()}><RefreshCw className="size-4" />تحديث الحسابات</Button></div>
         {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={bankError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد حسابات بنكية" hint="أضف حسابًا أو راجع البيانات القديمة أدناه." /> :
           <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm" data-testid="bank-accounts"><thead className="bg-muted/50 text-right"><tr><th className="p-3">المدرسة</th><th className="p-3">البنك</th><th className="p-3">المستفيد</th><th className="p-3">الآيبان</th><th className="p-3">رقم الحساب</th><th className="p-3">الربط</th><th className="p-3">لولي الأمر</th><th className="p-3">الحالة</th><th className="p-3">الإجراءات</th></tr></thead>
             <tbody>{q.data.map((a) => <tr key={a.id} className="border-t">

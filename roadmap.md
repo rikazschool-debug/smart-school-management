@@ -1,4 +1,5 @@
 ## Dec 15 — Current requests
+- [x] Confirm existing Dahia girls MOCK is active in Al-Malki group; fix reproduced cross-group filter retention and add reset/refresh plus explicit group label. Two component regressions and four authenticated browser checks passed; no business-account writes. Original user's prior request/session is not available for exact-state confirmation.
 - [x] Add MOCK-only financial test-path control and owner-checked persistence: 14 server checks, 3 interaction tests and 4 authenticated browser checks passed; real accounts and global posting unchanged. Published UI waits for user-approved publication.
 - [x] Connect the standalone test page to public stored text and verify its display without adding navigation links; browser display/direction/60px/reload passed, automatic build OK.
 - [x] Read and analyze the uploaded phase-two/three execution brief; no financial execution requested by the attachment-analysis message.
