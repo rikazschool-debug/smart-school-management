@@ -119,6 +119,12 @@ class PrerequisiteTests(unittest.TestCase):
         self.data_operation_fixture();m=self.manifest();self.assertNotIn('20260701000000',[x['version']for x in target_migrations(m,'vps')])
         item=next(x for x in target_migrations(m,'cloud')if x['version']=='20260701000000')
         self.assertEqual(item['qa_replay_sha256'],digest('SELECT 1;'))
+    def test_synthetic_finance_fixture_is_excluded_from_empty_replay_without_rewriting_migration(self):
+        self.data_operation_fixture();self.data_ops[0]['kind']='synthetic_finance_acceptance_fixture';self.save_data_ops()
+        m=self.manifest();item=next(x for x in target_migrations(m,'cloud')if x['version']=='20260701000000')
+        self.assertEqual(item['sha256'],self.data_ops[0]['source_sha256'])
+        self.assertEqual(item['qa_replay_sha256'],digest('SELECT 1;'))
+        self.assertNotIn('20260701000000',[x['version']for x in target_migrations(m,'vps')])
     def test_data_operation_source_change_stops_release(self):
         self.data_operation_fixture();self.add('20260701000000',"DO $$BEGIN DELETE FROM public.registry;END$$;")
         with self.assertRaisesRegex(ReleaseError,'source_changed'):self.manifest()

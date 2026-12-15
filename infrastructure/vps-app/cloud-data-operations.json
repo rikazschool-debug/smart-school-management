@@ -5,5 +5,6 @@
   {"version":"20261128212219","source_sha256":"3597a4ba9f1e8ae6d2fcbd52c87ca53e76e0e33debd23d54714f247ccad7d11e","kind":"test_organization_cleanup"},
   {"version":"20261128212306","source_sha256":"3d8135ac9db9aac51376e131885a2171b177ea76a28adad405c7dbde11274e30","kind":"test_organization_cleanup"},
   {"version":"20261130052522","source_sha256":"52e2b2382d3d3ac432418bb0439e9203ed1c682ad00e3dd593d63d9c38dfafc5","kind":"test_organization_cleanup"},
-  {"version":"20261130054643","source_sha256":"714a64d18938cea4de58cde98c8d47eceff4c113dea0aae39f830c88db788fdf","kind":"test_organization_cleanup"}
+  {"version":"20261130054643","source_sha256":"714a64d18938cea4de58cde98c8d47eceff4c113dea0aae39f830c88db788fdf","kind":"test_organization_cleanup"},
+  {"version":"20261214200922","source_sha256":"3f1310e185f5832937490784a943f56c020f7a9203dd9e2717fcff8c7ff20944","kind":"synthetic_finance_acceptance_fixture"}
 ]

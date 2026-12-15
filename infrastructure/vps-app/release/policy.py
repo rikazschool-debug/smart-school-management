@@ -149,7 +149,7 @@ def reviewed_cloud_data_operations(root,files,frozen):
         raise ReleaseError('cloud_data_operation_fixture_changed')
     if not isinstance(rows,list):raise ReleaseError('cloud_data_operation_format_invalid')
     for rule in rows:
-        if not isinstance(rule,dict)or set(rule)!={'version','source_sha256','kind'}or rule['kind']!='test_organization_cleanup':
+        if not isinstance(rule,dict)or set(rule)!={'version','source_sha256','kind'}or rule['kind']not in{'test_organization_cleanup','synthetic_finance_acceptance_fixture'}:
             raise ReleaseError('cloud_data_operation_format_invalid')
         item=by_version.get(rule['version'])
         if not item or item['version']in frozen or item['version']in seen or item.get('scope','shared')!='shared':

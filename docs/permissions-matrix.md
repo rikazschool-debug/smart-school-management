@@ -1143,6 +1143,8 @@ Including the existing isolated public-data restore helper in the verification i
 
 Serving the existing Wafeq logo as a public static SVG adds no connection, synchronization, credential, financial-posting or banking authority.
 
+2026-12-15 release replay correction: the already-applied synthetic Wafeq acceptance fixture remains source- and ledger-verified, is excluded from VPS replay, and is replaced by a no-op only in empty-schema cloud QA. No application role, grant, policy or financial authority changed.
+
 
 ## 2026-12-14 — Wafeq phase 2 corrections and posting report
 - Existing `student_finance.approve` remains required for an approved-session correction; opener and closer cannot correct their own session. No new base role grant.
