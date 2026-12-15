@@ -8,6 +8,7 @@ import { isConnectionTestBackend } from './connection-test-policy';
 import { resolveSimulationDependencies } from './wafeq-journey.server';
 import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 import { createDurableWafeqAlternateFetch } from './wafeq-durable-alternate.server';
+import { approvedInvoiceId, approvedPaymentOperation, requireNoInvoicePayment } from './wafeq/approved-invoice';
 export { stagePlannedWafeqJourney } from './wafeq-journey.server';
 async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error('تعذر تنفيذ عملية وافق المصرح بها');return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow, invoiceDependenciesStaged = false) {
@@ -229,6 +230,14 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
  const kind = String(raw['_document_kind'] ?? String(claim.operation).split('.')[0]) as DocumentKind;
  if (!(kind in FINANCIAL_CONTRACTS)) throw new Error('worker_contract_unavailable');
  const request: DispatchRequest = { kind, method: String(claim.operation).endsWith('.update') ? 'PATCH' : 'POST', payload: Object.fromEntries(Object.entries(raw).filter(([key]) => !key.startsWith('_'))), idempotencyKey: String(claim.idempotency_key), organization: String(claim.organization), ...(raw['_original_document_id'] ? { documentId: String(raw['_original_document_id']) } : {}) };
+ if (id === approvedPaymentOperation && !recovering) {
+  const invoice = await provider.retrieve('invoice', approvedInvoiceId, request.organization);
+  if (!invoice || invoice['status'] !== 'FINALIZED' || invoice['currency'] !== 'SAR' || Number(invoice['amount']) !== 250 || Number(invoice['tax_amount']) !== 32.61 || Number(invoice['balance']) !== 250 || !invoice['journal']) throw new Error('approved_finalized_invoice_required');
+  const allocations = request.payload['invoice_payments'] as JsonRow[] | undefined;
+  if (Number(request.payload['amount']) !== 250 || request.payload['currency'] !== 'SAR' || allocations?.length !== 1 || allocations[0]?.['invoice'] !== approvedInvoiceId || Number(allocations[0]?.['amount']) !== 250 || Number(allocations[0]?.['amount_to_pcy']) !== 250) throw new Error('approved_payment_allocation_required');
+  const payments = await provider.search('payment', '', request.organization);
+  requireNoInvoicePayment(payments.complete, payments.documents, String(request.payload['external_id']));
+ }
  const outcome = recovering ? await recoverFinancial(provider, request) : await dispatchFinancial(provider, request, [], Number(claim.attempts));
  await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection, _id: id, _revision: claim.revision, _fence: claim.fence, _outcome: outcome.outcome, _document: outcome.result['documentId'] ?? null, _retry_seconds: outcome.retrySeconds });
  return { operationId: id, outcome: outcome.outcome, documentId: typeof outcome.result['documentId'] === 'string' ? outcome.result['documentId'] : null, replay: false, externalSend: outcome.result['noExternalRequest'] !== true, generalPostingEnabled: false };

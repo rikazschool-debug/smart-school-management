@@ -1,11 +1,13 @@
 ## Dec 15 — Current requests
 - [x] Add owner-authenticated correction of guardian custom fields on the one linked draft, creating/reusing official SALES text field IDs and never paying or posting.
-- [ ] Execute the field correction through the existing owner session; no agent-owned session is available. Verify the provider readback before recording success.
+- [x] Confirm owner-executed field correction: two official cf_* values saved, existing invoice operation succeeded, print still notes-only (not finally accepted).
+- [x] Add the owner-authenticated existing-invoice finalization action and exact saved-payment preflight; 33 targeted tests passed, automatic build OK. No general posting or provider writes.
+- [ ] Finalize the approved existing invoice and send only its existing 250-SAR payment from the authenticated owner session; agent has no such session. No provider write performed by the agent.
 - [x] Verify the saved girls MOCK link; activate only its owner-only execution scope with one administrative audit event, keeping global readiness and Wafeq posting off.
 - [x] Exercise new scoped-gate rules and read-only current invoice/payment/tax/balance/no-new-operation checks; reuse original records only.
 - [x] Add owner-authenticated single-operation Wafeq execution for the linked MOCK scope, preserving general posting=false; 35 targeted tests and live scope/ACL checks passed without a provider request.
 - [x] Reconcile the owner-created 250-SAR Wafeq draft by its unique Rikaz reference, save its official ID/status without resend, retain the custom-field discrepancy and blocked payment.
-- [ ] Payment remains unsent: approved field correction requires the existing owner session; further payment/issuance approval required; draft payment acceptance is not verified.
+- [ ] Actual payment/journal/zero-balance acceptance awaits owner execution of the now-approved single invoice/payment. General posting stays off; separate-field printing remains open.
 - [x] Confirm existing Dahia girls MOCK is active in Al-Malki group; fix reproduced cross-group filter retention and add reset/refresh plus explicit group label. Two component regressions and four authenticated browser checks passed; no business-account writes. Original user's prior request/session is not available for exact-state confirmation.
 - [x] Add MOCK-only financial test-path control and owner-checked persistence: 14 server checks, 3 interaction tests and 4 authenticated browser checks passed; real accounts and global posting unchanged. Published UI waits for user-approved publication.
 - [x] Connect the standalone test page to public stored text and verify its display without adding navigation links; browser display/direction/60px/reload passed, automatic build OK.

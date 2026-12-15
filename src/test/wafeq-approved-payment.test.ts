@@ -1,0 +1,41 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+const mocks = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), secret: vi.fn(), dispatch: vi.fn(), recover: vi.fn(), retrieve: vi.fn(), search: vi.fn() }));
+vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: mocks }));
+vi.mock('../lib/wafeq.server', () => ({ wafeqSecret: mocks.secret }));
+vi.mock('../lib/wafeq/worker', () => ({ dispatchFinancial: mocks.dispatch, recoverFinancial: mocks.recover }));
+vi.mock('../lib/wafeq-transport.server', () => ({ createWafeqHttpProvider: () => ({ retrieve: mocks.retrieve, search: mocks.search, mode: 'external' }) }));
+import { runApprovedWafeqTestOperation } from '../lib/wafeq-financial.server';
+import { approvedPaymentOperation, approvedInvoiceId, approvedConnection, approvedOrganization } from '../lib/wafeq/approved-invoice';
+let state: string;
+beforeEach(() => {
+ vi.stubEnv('SUPABASE_URL', 'https://czoaudsfbinpkwqsmhrd.supabase.co');
+ Object.values(mocks).forEach(m => m.mockReset()); state = 'blocked';
+ mocks.secret.mockResolvedValue({ auth_method: 'oauth', access_token: 'test-only' });
+ const chain = { eq: () => chain, single: async () => ({ data: { id: approvedPaymentOperation, state, wafeq_id: null }, error: null }) };
+ mocks.from.mockReturnValue({ select: () => chain });
+ mocks.rpc.mockImplementation(async (fn: string) => ({ error: null, data: fn === '_wf_test_operation_allowed' ? true : ['_wf_fin_claim', '_wf_fin_recovery_claim'].includes(fn) ? { revision: 1, fence: 2, operation: 'payment.create', idempotency_key: 'same-saved-key', organization: approvedOrganization, attempts: 1, request: { amount: 250, currency: 'SAR', date: '2026-12-14', paid_through_account: 'pos_clearing', external_id: 'rikaz:saved-payment', invoice_payments: [{ invoice: approvedInvoiceId, amount: 250, amount_to_pcy: 250 }] } } : null }));
+ mocks.retrieve.mockResolvedValue({ id: approvedInvoiceId, status: 'FINALIZED', currency: 'SAR', amount: 250, tax_amount: 32.61, balance: 250, journal: 'jr_invoice' });
+ mocks.search.mockResolvedValue({ complete: true, documents: [] });
+ mocks.dispatch.mockResolvedValue({ outcome: 'succeeded', retrySeconds: 0, result: { documentId: 'pay_existing', noExternalRequest: false } });
+ mocks.recover.mockResolvedValue({ outcome: 'succeeded', retrySeconds: 0, result: { documentId: 'pay_recovered', noExternalRequest: true } });
+});
+it('requires the finalized existing invoice before sending the one saved 250 payment', async () => {
+ const result = await runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation);
+ expect(result.documentId).toBe('pay_existing'); expect(mocks.dispatch).toHaveBeenCalledTimes(1);
+ expect(mocks.dispatch).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ idempotencyKey: 'same-saved-key', payload: expect.objectContaining({ amount: 250, invoice_payments: [{ invoice: approvedInvoiceId, amount: 250, amount_to_pcy: 250 }] }) }), [], 1);
+});
+it('refuses a draft without sending a payment', async () => {
+ mocks.retrieve.mockResolvedValue({ status: 'DRAFT', amount: 250 });
+ await expect(runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).rejects.toThrow('approved_finalized_invoice_required');
+ expect(mocks.dispatch).not.toHaveBeenCalled();
+});
+it('refuses any prior allocation to that invoice, even under a different payment reference', async () => {
+ mocks.search.mockResolvedValue({ complete: true, documents: [{ external_id: 'different', invoice_payments: [{ invoice: approvedInvoiceId, amount: 250 }] }] });
+ await expect(runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).rejects.toThrow('existing_payment_requires_readonly_reconciliation');
+ expect(mocks.dispatch).not.toHaveBeenCalled();
+});
+it('unknown results recover by read only rather than repeating a payment', async () => {
+ state = 'unknown';
+ expect((await runApprovedWafeqTestOperation('owner', 'org', approvedConnection, approvedPaymentOperation)).documentId).toBe('pay_recovered');
+ expect(mocks.recover).toHaveBeenCalledTimes(1); expect(mocks.dispatch).not.toHaveBeenCalled();
+});

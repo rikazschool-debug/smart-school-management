@@ -1,0 +1,29 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { beforeEach, expect, it, vi } from 'vitest';
+const mocks = vi.hoisted(() => ({ finalize: vi.fn(), execute: vi.fn(), rpc: vi.fn(), ask: vi.fn() }));
+vi.mock('@tanstack/react-router', () => ({ useSearch: () => ({}), useNavigate: () => vi.fn() }));
+vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock('@/lib/wafeq-financial.functions', () => ({ finalizeWafeqTestInvoice: mocks.finalize, correctWafeqInvoiceFields: vi.fn(), executeApprovedWafeqTestOperation: mocks.execute, prepareWafeqPreview: vi.fn(), simulateWafeqOperation: vi.fn() }));
+vi.mock('@/components/confirm', () => ({ ask: mocks.ask, askText: vi.fn() }));
+vi.mock('@/components/integrations/shared', () => ({ Card: ({ title, children }: { title: string; children: React.ReactNode }) => <section aria-label={title}>{children}</section>, rpc: mocks.rpc, fmt: () => '' }));
+vi.mock('@/lib/connection-test-policy', () => ({ isConnectionTestClient: () => true }));
+import { WafeqOperations } from '@/components/integrations/wafeq-operations';
+let state: string, providerStatus: string;
+beforeEach(() => {
+ state = 'succeeded'; providerStatus = 'DRAFT'; mocks.rpc.mockReset(); mocks.finalize.mockReset(); mocks.execute.mockReset(); mocks.ask.mockReset();
+ mocks.ask.mockResolvedValue(true); mocks.finalize.mockResolvedValue({ documentId: 'inv_YCQjau2YC8SJG9u8bz7Fs3', journalId: 'jr_test', balance: 250 });
+ mocks.rpc.mockImplementation(async () => ({ items: [{ id: '8e84d24d-52d6-4ab4-a9ae-9dfb74359f8e', operation: 'invoice.create', state, provider_status: providerStatus, wafeq_id: 'inv_YCQjau2YC8SJG9u8bz7Fs3', document_amount: 250 }], total: 1 }));
+});
+function show(delegated = false) { return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqOperations orgId="org" connectionId="b95a27b8-6adc-4f04-b752-1b8e1d7850f5" schools={[]} delegated={delegated}/></QueryClientProvider>); }
+it('finalizes the fixed existing invoice after explicit confirmation, without executing a payment', async () => {
+ show(); fireEvent.click(await screen.findByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' }));
+ await waitFor(() => expect(mocks.finalize).toHaveBeenCalledWith({ data: { orgId: 'org', connectionId: 'b95a27b8-6adc-4f04-b752-1b8e1d7850f5', operationId: '8e84d24d-52d6-4ab4-a9ae-9dfb74359f8e' } }));
+ expect(mocks.execute).not.toHaveBeenCalled();
+});
+it('canceling confirmation performs no finalization or payment', async () => {
+ mocks.ask.mockResolvedValue(false); show(); fireEvent.click(await screen.findByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' }));
+ await waitFor(() => expect(mocks.ask).toHaveBeenCalled()); expect(mocks.finalize).not.toHaveBeenCalled(); expect(mocks.execute).not.toHaveBeenCalled();
+});
+it('delegated viewers cannot see finalization', async () => { show(true); await screen.findByText('حالة المستند في وافق: مسودة'); expect(screen.queryByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' })).not.toBeInTheDocument(); });
+it('a finalized invoice is not offered for another finalization', async () => { providerStatus = 'FINALIZED'; show(); await screen.findByText('حالة المستند في وافق: FINALIZED'); expect(screen.queryByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' })).not.toBeInTheDocument(); });

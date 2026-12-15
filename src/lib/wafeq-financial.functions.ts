@@ -25,6 +25,10 @@ export const correctWafeqInvoiceFields=createServerFn({method:'POST'}).middlewar
  const {correctApprovedInvoiceFields}=await import('./wafeq-invoice-fields.server');
  return correctApprovedInvoiceFields(context.userId,data.orgId,data.connectionId,data.operationId);
 });
+export const finalizeWafeqTestInvoice=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope.extend({operationId:z.string().uuid()})).handler(async({data,context})=>{
+ const {finalizeApprovedWafeqInvoice}=await import('./wafeq-invoice-finalize.server');
+ return finalizeApprovedWafeqInvoice(context.userId,data.orgId,data.connectionId,data.operationId);
+});
 export const prepareWafeqOutboxOperations=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope).handler(async({data,context})=>{
  if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('test_backend_required');
  const {prepareWafeqOutbox}=await import('./wafeq-financial.server');

@@ -1183,3 +1183,8 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 ## 2026-12-15 — Guardian fields on one approved test invoice
 - Owner-authenticated correction uses actual session userId and service-only _wf_invoice_fields_claim/_authorize/_finish, fixed existing invoice identity, test connection, active MOCK scope and per-request fenced owner checks. Delegated readers cannot trigger it.
 - Provider writes are only missing SALES TEXT definitions and custom_fields PATCH on that draft; no new invoice, payment, posting, source balance or real bank-account change. Nil identity, stale lease/fence/revision, incomplete readback and incompatible/duplicate definitions are refused.
+
+## 2026-12-15 — One existing invoice finalization
+- Only an authenticated current system manager can finalize the fixed linked test invoice through the server action. The service-only claim/authorize/finish helpers require the existing owner MOCK execution scope, exact test connection/provider organization, live fence/revision and unchanged 250/32.61/balance250 evidence. Anonymous/delegated/other-operation callers have no grant.
+- Finalization changes only the provider document status; balanced journal readback is required for recording verification. It neither creates a new invoice nor pays it, grants financial authority, alters real bank accounts, opens general posting or invokes tax reporting.
+- Existing saved-payment dispatch additionally rejects draft originals, wrong 250-SAR allocations, incomplete duplicate searches and any previous invoice allocation. Unknown recovery remains read-only. 33 targeted tests passed; live owner execution is unavailable to the agent.
