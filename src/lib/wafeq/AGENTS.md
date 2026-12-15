@@ -1,5 +1,7 @@
 # Wafeq engineering invariants
 
+- Dec15 phase-two uses sibling wafeq-phase2* modules: owner/test-only rechecked GETs, exact group-stable text student references and CONTACTS text-field readback; existing links gain verified number/org/time, never auto-renumber or infer absence from failed reads. The fixed64 map is evidence, not authority to reuse another organization's IDs. Simulation uses the existing isolated provider; new UI never invokes external writes/general posting or old250 invoice/payment actions. Why: implement approved sections03–07 safely without repeating phase one or inventing provider prerequisites.
+
 - Phase-one configuration helpers are service-only _wf_phase1_* RPCs reached through authenticated test-backend server functions; explicit actor owner checks remain inside SQL. Branch verification uses organization-specific exact IDs, never name guesses; connection identity is immutable under existing read-test fencing. Why: avoid stale/cross-organization links without altering history or financial posting.
 
 - Procurement orchestration lives in `../wafeq-procurement.server.ts`; `_wf_source` is authoritative for approved purchases, collected refunds, signed movements and actual custody-funded payment evidence. Why: no invented approval, reimbursement or cash event.

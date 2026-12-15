@@ -33410,7 +33410,10 @@ export type Database = {
           party_kind: string
           reason: string | null
           status: string
+          student_number: string | null
+          verified_at: string | null
           wafeq_contact_id: string | null
+          wafeq_organization_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -33427,7 +33430,10 @@ export type Database = {
           party_kind: string
           reason?: string | null
           status: string
+          student_number?: string | null
+          verified_at?: string | null
           wafeq_contact_id?: string | null
+          wafeq_organization_id?: string | null
         }
         Update: {
           basis?: string
@@ -33443,7 +33449,10 @@ export type Database = {
           party_kind?: string
           reason?: string | null
           status?: string
+          student_number?: string | null
+          verified_at?: string | null
           wafeq_contact_id?: string | null
+          wafeq_organization_id?: string | null
         }
         Relationships: [
           {
@@ -34062,6 +34071,49 @@ export type Database = {
             columns: ["school_id"]
             isOneToOne: false
             referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_student_refs: {
+        Row: {
+          address: string
+          created_at: string
+          org_id: string
+          student_id: string
+          student_number: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          created_at?: string
+          org_id: string
+          student_id: string
+          student_number: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          org_id?: string
+          student_id?: string
+          student_number?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_student_refs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_student_refs_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
             referencedColumns: ["id"]
           },
         ]
@@ -39928,6 +39980,31 @@ export type Database = {
       _wf_phase1_summary: {
         Args: { _actor: string; _connection: string; _org: string }
         Returns: Json
+      }
+      _wf_phase2_link_verified: {
+        Args: {
+          _actor: string
+          _connection: string
+          _contact: string
+          _field: string
+          _number: string
+          _org: string
+          _organization: string
+          _proof: Json
+          _student: string
+        }
+        Returns: string
+      }
+      _wf_phase2_ref_save: {
+        Args: {
+          _actor: string
+          _address: string
+          _connection: string
+          _number: string
+          _org: string
+          _student: string
+        }
+        Returns: undefined
       }
       _wf_read_approve: {
         Args: {

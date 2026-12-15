@@ -1,0 +1,49 @@
+import { WAFEQ_PHASE2_ITEMS } from './wafeq-phase2-map';
+export type P2Row = Record<string, unknown>;
+export const p2Rows = (value: unknown): P2Row[] => Array.isArray(value) ? value.filter(v => v && typeof v === 'object' && !Array.isArray(v)) as P2Row[] : [];
+export const p2Row = (value: unknown): P2Row => value && typeof value === 'object' && !Array.isArray(value) ? value as P2Row : {};
+export const STUDENT_REQUIRED = { student_number: 'رقم الطالب', name: 'اسم الطالب الكامل', national_id: 'هوية الطالب أو إقامته', address: 'العنوان', guardian_name: 'اسم ولي الأمر', guardian_national_id: 'هوية ولي الأمر', phone: 'رقم الجوال' } as const;
+export function studentMissing(s: P2Row) { return Object.entries(STUDENT_REQUIRED).filter(([key]) => typeof s[key] !== 'string' || !String(s[key]).trim() || /[{}]/.test(String(s[key]))).map(([, label]) => label); }
+export function studentNumberField(fields: P2Row[]) {
+  const candidates = fields.filter(f => (f['name_ar'] === 'رقم الطالب' || f['name'] === 'رقم الطالب') && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('CONTACTS'));
+  const field = candidates.length === 1 ? candidates[0] : undefined;
+  return field && /^cf_[A-Za-z0-9]+$/.test(String(field['id'])) && ['TEXT', 'LONG_TEXT'].includes(String(p2Row(field['config'])['field_type'])) ? field : undefined;
+}
+export function contactIdentity(c: P2Row) { return p2Rows(c['company_identification']).filter(i => ['NAT', 'IQA'].includes(String(i['type']))).map(i => i['value']); }
+export type StudentMatch = { state: 'linked' | 'ready' | 'missing' | 'conflict' | 'review' | 'incomplete'; reason: string; contactId?: string };
+export function matchStudent(s: P2Row, contacts: P2Row[], complete: boolean, field?: P2Row, previous?: string): StudentMatch {
+  if (!complete) return { state: 'review', reason: 'تعذر اكتمال القراءة؛ لا تعني النتيجة عدم وجود العميل' };
+  if (studentMissing(s).length) return { state: 'incomplete', reason: `بانتظار استكمال البيانات: ${studentMissing(s).join('، ')}` };
+  if (!field) return { state: 'review', reason: 'يلزم تهيئة حقل رقم الطالب في وافق' };
+  const number = s['student_number'];
+  const exact = contacts.filter(c => c['external_id'] === number);
+  if (exact.length > 1) return { state: 'conflict', reason: 'تعدد جهات الاتصال المطابقة لرقم الطالب' };
+  if (exact.length === 1) {
+    const c = exact[0]!;
+    if (c['is_customer'] !== true || !contactIdentity(c).includes(s['national_id']) || p2Row(c['custom_fields'])[String(field['id'])] !== number || (previous && previous !== c['id'])) return { state: 'conflict', reason: 'تعارض الهوية أو المرجعين أو الربط السابق' };
+    return { state: previous ? 'linked' : 'ready', reason: 'تطابق نصي تام للرقم والهوية والحقل المخصص', contactId: String(c['id']) };
+  }
+  if (previous) return { state: 'review', reason: 'فقدان ربط سابق؛ لا يُنشأ عميل بديل' };
+  const old = contacts.filter(c => contactIdentity(c).includes(s['national_id']));
+  if (old.length > 1 || old.some(c => !!c['external_id'] && c['external_id'] !== number)) return { state: 'conflict', reason: 'تعارض مرجع عميل قديم أو تعدد نتائج الهوية' };
+  if (old.length) return { state: 'review', reason: 'عميل قديم مطابق بالهوية؛ يحتاج استكمال المرجعين بتصريح مستقل' };
+  return { state: 'missing', reason: 'غير موجود بعد اكتمال البحث؛ الإنشاء في هذه المرحلة بالمحاكاة فقط' };
+}
+export function studentContactPayload(s: P2Row, field: P2Row): P2Row {
+  if (studentMissing(s).length || !studentNumberField([field])) throw new Error('student_contact_not_ready');
+  return { name: s['name'], external_id: s['student_number'], is_customer: true, address: s['address'], phone: s['phone'], company_identification: [{ type: String(s['national_id']).startsWith('1') ? 'NAT' : 'IQA', value: s['national_id'] }], custom_fields: { [String(field['id'])]: s['student_number'] } };
+}
+export function supplierContactPayload(name: string): P2Row { if (!name.trim()) throw new Error('supplier_name_required'); return { name: name.trim(), is_supplier: true }; }
+export function verifyPhase2Items(items: P2Row[]) {
+  return WAFEQ_PHASE2_ITEMS.map(m => {
+    const exact = items.filter(i => i['id'] === m.wafeq_item_id && i['sku'] === m.sku && i['is_active'] !== false);
+    const sameSku = items.filter(i => i['sku'] === m.sku && i['is_active'] !== false);
+    const state = exact.length === 1 && sameSku.length === 1 ? 'verified' : sameSku.length ? 'conflict' : 'missing';
+    return { ...m, state, itemId: state === 'verified' ? m.wafeq_item_id : null };
+  });
+}
+export function phase2Term(field: P2Row | undefined, term: number, enabledTerms: number[]) {
+  if (!enabledTerms.includes(term) || ![1, 2, 3].includes(term) || !field || field['is_active'] === false || field['is_line_item_field'] || !Array.isArray(field['apply_to']) || !field['apply_to'].includes('SALES') || p2Row(field['config'])['field_type'] !== 'SELECT') return undefined;
+  const values = ['fohqc', '4gji7', 'dh301']; const value = values[term - 1];
+  return p2Rows(p2Row(p2Row(field['config'])['metadata'])['choices']).some(c => c['value'] === value) ? { [String(field['id'])]: value } : undefined;
+}

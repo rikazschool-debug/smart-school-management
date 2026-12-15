@@ -17,6 +17,7 @@ import { SF_KEY, num, validAllocation, type Obligation } from "@/lib/student-fin
 import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, paymentState, lazyMap, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 import { GatewayDetails } from "./gateway-details";
+import { WafeqStudentInvoices } from "./wafeq-invoices";
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 export type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
@@ -54,6 +55,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
       <div className="flex flex-wrap items-center gap-2">
         <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={year ?? ""} onChange={(e) => setYear(e.target.value)}>{f.years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}<option value="">{tx("sf.631")}</option></select>
         <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
+        <WafeqStudentInvoices studentId={studentId} obligations={f.obligations} />
         <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{tx("sf.632")}</span>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

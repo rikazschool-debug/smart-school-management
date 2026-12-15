@@ -1,4 +1,5 @@
 # Student finance UI
+- WafeqStudentInvoices is shared by the student detail and account dialog through StudentFinance; authorized test connections only, existing obligations feed source preview, and all provider writes remain disabled. Document/PDF reads require a verified scoped contact on the server; official files are prepared before a synchronous download click. Why: no duplicate finance source, guardian draft leak or local PDF masquerading as Wafeq original.
 - Receipt detail and HTML use the same receiptReferenceRows projection of frozen references; never independently append ref plus gateway transaction. Why: duplicated source values must render once on screen and PDF.
 - Guardian PayNow starts an authorized pg_begin obligation intent; a hosted-page return never changes balances. Confirmation uses the verified server flow and invalidates SF_KEY, while existing sf receipt rendering remains the only receipt presentation. Why: no guardian collect grant or separate payment ledger.
 - All amounts come from sf_* RPC results and use existing RTL primitives; edits invalidate the shared student-finance query prefix.
