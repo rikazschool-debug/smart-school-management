@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-15 (Wafeq school policy validation): policy approval retains the owner-only guard and requires an approved connection link for school-scoped saves. An existing policy cannot change school, category, or key. Global policies remain available as inherited configuration. No new grant or posting authority.
+
 2026-12-14 (Wafeq phase 2 mapping/POS VAT, test only): general extra-fee, opening-receivable and POS purchase-tax choices reuse the existing owner-only mapping writer and audited references. The new settlement payload helper is service-only; no role default, direct grant, financial-posting authority or production access changed. Account/tax compatibility is enforced in the database, and unsupported input VAT fails closed. Rollback evidence 18/18 plus mapping UI units 3/3; no external send.
 
 2026-12-14 (Wafeq final isolated tests): no grants/RLS/auth settings changed on the connected database. Disposable SQL tests verify owner-only approval/revocation/identity verification, null-safe revision/resource fences and service-only internal RPCs; their permission helpers are fixtures, not fresh hosted RLS acceptance. Existing connection and financial authority unchanged.

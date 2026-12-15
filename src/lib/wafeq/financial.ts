@@ -84,13 +84,13 @@ export function collectionEligibility(source: JsonRow): string[] {
 export interface FinancialPreview { operation: string; kind: DocumentKind | null; payload: JsonRow; blockers: string[]; source: JsonRow; mappingSnapshot: JsonRow; simulationOnly: true; realPostingEnabled: false }
 export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): FinancialPreview {
  const maps=list(snapshot['mappings']); const school=String(source['school_id']??''); const blockers:string[]=[];
- const find=(category:string,key:string):JsonRow=> {
-  const eligible=maps.filter(m=>m['category']===category && (m['key']===key || m['key']===`${category}.${key}`) && (m['school_id']==null || String(m['school_id'])===school));
+ const find=(category:string,key:string,applies:(value:JsonRow)=>boolean=()=>true):JsonRow=> {
+  const eligible=maps.filter(m=>m['category']===category && (m['key']===key || m['key']===`${category}.${key}`) && (m['school_id']==null || String(m['school_id'])===school) && applies(row(m['value'])));
   const scoped=eligible.filter(m=>String(m['school_id'])===school); const pool=scoped.length?scoped:eligible;
   if(pool.length!==1 || pool[0]?.['approved']!==true){blockers.push(`mapping:${category}.${key}`); return {};}
   return { ...row(pool[0]['value']), _mapping_id: String(pool[0]['id'] ?? ''), _mapping_revision: Number(pool[0]['revision'] ?? 0) };
  };
- const policy=(key:string)=>find('policy',key);
+ const policy=(key:string)=>find('policy',key,value=>key!=='D05'||!present(value['item_id']));
  const link=row(snapshot['school_link']); if(link['approved']!==true) blockers.push('school_link_approval');
  const currency=String(policy('D04')['currency']??''); if(!/^[A-Z]{3}$/.test(currency)) blockers.push('currency_required');
  if(policy('D18')['period_open']!==true) blockers.push('financial_period_unapproved_or_closed');
@@ -119,7 +119,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
    if(!typeTax['tax_rate_id']) blockers.push(`tax_mapping_missing:${taxKey}`);
    service={...service,tax_rate_id:typeTax['tax_rate_id'],general_exemption_reason:typeTax['general_exemption_reason'],tax_schema_version:2};
   }
-  const tax=policy('D05');
+  const tax=find('policy','D05',value=>!present(value['item_id'])||value['item_id']===service['item_id']);
   const taxResolution=source['tax_rules_required']===true?resolveSourceTax(source,service,customerPolicy['customer_type']):{decision:undefined,blockers:[]};
   blockers.push(...taxResolution.blockers);
   if(!['TAX_INCLUSIVE','TAX_EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');
@@ -134,7 +134,8 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   if(discountAccounts.length>1) blockers.push('discount_accounts_require_separate_review');
   const gross=discountTotal>0n?source['approved_gross']:source['amount'];
   if(discountTotal>0n && money(gross)-discountTotal!==money(source['amount'])) blockers.push('discount_total_mismatch');
-  payload={...common,contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:gross,account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(selectedTax?{tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{tax_exemption_reason:selectedTax.exemptionReason}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}],...(discountTotal>0n&&discountAccounts.length===1?{discount_amount:moneyText(discountTotal),discount_account:discountAccounts[0],...(selectedTax?{discount_tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{discount_tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{discount_tax_exemption_reason:selectedTax.exemptionReason}:{})}:{}),...(selectedTax?{_tax_snapshot:{...taxSnapshot(selectedTax),discount_amount:moneyText(discountTotal),discount_ids:discounts.map(d=>String(d['discount_id']??''))}}:{})};
+  const issueMode=policy('D06')['issue_mode'];
+  payload={...common,...(issueMode==='draft_only'?{status:'DRAFT'}:{}),contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:gross,account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(selectedTax?{tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{tax_exemption_reason:selectedTax.exemptionReason}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}],...(discountTotal>0n&&discountAccounts.length===1?{discount_amount:moneyText(discountTotal),discount_account:discountAccounts[0],...(selectedTax?{discount_tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{discount_tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{discount_tax_exemption_reason:selectedTax.exemptionReason}:{})}:{}),...(selectedTax?{_tax_snapshot:{...taxSnapshot(selectedTax),discount_amount:moneyText(discountTotal),discount_ids:discounts.map(d=>String(d['discount_id']??''))}}:{})};
   if(source['guardian_name'] || source['guardian_national_id']) {
    if(!source['guardian_name'] || !source['guardian_national_id']) blockers.push('guardian_invoice_fields_required');
    payload['notes']=`ولي الأمر: ${String(source['guardian_name']??'—')} — هوية: ${String(source['guardian_national_id']??'—')}`;
@@ -142,7 +143,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
    else blockers.push('guardian_separate_fields_require_standard_invoice');
   } else if(source['synthetic']===true) blockers.push('guardian_invoice_fields_required');
   if(kind==='simplified'){const payment=find('payment',String(p['payment_method']??'')); payload['paid_through_account']=payment['account_id'];}
-  policy('D06'); policy('D08'); policy('D21');
+  policy('D08'); policy('D21');
  } else if(sourceType==='sf_collections') {
   kind='payment'; operation='payment.create'; blockers.push(...collectionEligibility(source));
   const outlet=row(snapshot['collection_outlet']);

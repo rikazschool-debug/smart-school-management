@@ -90,4 +90,20 @@ describe('persisted invoice tax and discounts', () => {
     const changed = structuredClone(snapshot); changed.mappings = changed.mappings.filter(row => row.key !== 'discount.siblings');
     expect(buildSourcePreview(source, changed).blockers).toContain('discount_mapping_required');
   });
+  it('applies an inclusive policy only to the selected item and school', () => {
+    const extra = { ...source, kind: 'extra:uniform', service_key: 'revenue.extra.uniform', discounts: [], amount: '250', approved_gross: '250' };
+    const options = { ...snapshot, mappings: [
+      ...snapshot.mappings,
+      { id: 'uniform', category: 'revenue', key: 'revenue.extra.uniform', approved: true, value: { item_id: 'uniform-item', account_id: '415', tax_rate_id: 'tax-standard' } },
+      { id: 'uniform-pricing', category: 'policy', key: 'D05', school_id: 's1', approved: true, value: { item_id: 'uniform-item', tax_amount_type: 'TAX_INCLUSIVE' } },
+    ] };
+    const girls = buildSourcePreview(extra, options);
+    expect(girls.blockers).toEqual([]);
+    expect(girls.payload).toMatchObject({ tax_amount_type: 'TAX_INCLUSIVE', status: 'DRAFT', line_items: [expect.objectContaining({ item: 'uniform-item', unit_amount: '250' })] });
+    expect(buildSourcePreview({ ...extra, school_id: 's2' }, options).payload['tax_amount_type']).toBe('TAX_EXCLUSIVE');
+    expect(buildSourcePreview(source, options).payload['tax_amount_type']).toBe('TAX_EXCLUSIVE');
+    const withoutGeneral = { ...options, mappings: options.mappings.filter(m => m.id !== 'policy-tax') };
+    expect(buildSourcePreview(source, withoutGeneral).blockers).toContain('tax_policy_required');
+  });
+
 });
