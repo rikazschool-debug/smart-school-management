@@ -4,6 +4,7 @@ import { resourcePayload } from './writable-fields';
 import { FINANCIAL_CONTRACTS, validateContract, requestHash, type DocumentKind, type JsonRow } from './financial';
 import { sameAccountingDocument } from './accounting-normalize';
 import { preflightPrepaymentDeductions } from './prepayment-proof';
+import { isIssuedInvoice } from './approved-invoice';
 
 export interface DispatchRequest { kind: DocumentKind; method: 'POST' | 'PATCH'; documentId?: string; payload: JsonRow; idempotencyKey: string; organization: string }
 export type DispatchResponse = { status: number; document?: JsonRow; retryAfterSeconds?: number };
@@ -53,7 +54,12 @@ export async function dispatchFinancial(provider: FinancialProvider, request: Di
 export function sameDocument(expected: DispatchRequest, actual: JsonRow): boolean {
   if (!actual['id'] || actual['organization_id'] !== expected.organization || actual['_kind'] !== expected.kind) return false;
   if (expected.documentId && String(actual['id']) !== expected.documentId) return false;
-  const projection = Object.fromEntries(Object.keys(expected.payload).map(k => [k, actual[k]]));
+  // Wafeq can return an issued FINALIZED invoice as SENT; preserve the actual status,
+  // but compare it as issued only when its official journal proves finalization.
+  const comparable = expected.kind === 'invoice' && expected.payload['status'] === 'FINALIZED' && actual['status'] === 'SENT' && isIssuedInvoice(actual)
+    ? { ...actual, status: 'FINALIZED' }
+    : actual;
+  const projection = Object.fromEntries(Object.keys(expected.payload).map(k => [k, comparable[k]]));
   return sameAccountingDocument(expected.payload, projection);
 }
 function officialPaymentPosted(document: JsonRow) {

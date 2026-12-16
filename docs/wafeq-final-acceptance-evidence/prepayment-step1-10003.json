@@ -1,0 +1,98 @@
+{
+  "approvalKey": "prepayment.step1",
+  "approval": "Owner approved only this operation at 2026-12-16 22:14 UTC",
+  "evidenceRecordedAt": "2026-12-16T22:19:02Z",
+  "connection": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+  "organization": "org_jCBmR86vFM3esU",
+  "student": {
+    "id": "a337459d-4455-408d-b02c-f1c192cf8913",
+    "number": "10003",
+    "contact": "co_F44A7EhQa9eFEaipMbq9bd",
+    "branch": "br_PXkHQUgRqcUirChVrviAuL"
+  },
+  "preflight": {
+    "officialContract": "https://docs.wafeq.com/accounting/invoice-customer-prepayments.md",
+    "officialApiSupported": true,
+    "availablePrepaymentsEndpointRead": true,
+    "verifiedStudentLink": true,
+    "csmartMatches": true,
+    "nationalIdPresent": true,
+    "contactExact": true,
+    "branchExactAndAuthorized": true,
+    "salesTax15Exact": true,
+    "completeInvoiceRead": true,
+    "completePaymentRead": true,
+    "duplicateCount": 0,
+    "existingInvoiceCount": 4,
+    "existingPaymentCount": 2
+  },
+  "execution": {
+    "initialGuardRefusal": {
+      "code": "invalid_idempotency_key",
+      "providerWrites": 0,
+      "fix": "Corrected only the unused step1 key from UUIDv5 shape to the required UUIDv4 shape before any dispatch."
+    },
+    "httpStatus": 201,
+    "providerWriteCount": 1,
+    "requestMethod": "POST",
+    "requestResource": "invoices",
+    "idempotencyKey": "708bbd99-e414-4e42-b7ef-eee7a84c8113"
+  },
+  "readback": {
+    "id": "inv_Mzb6p2k3DjTmpvapHUboVs",
+    "type": "PREPAYMENT",
+    "requestedStatus": "FINALIZED",
+    "providerStatus": "SENT",
+    "invoiceNumber": "RZ-PREPAY-ACCEPT-20261216-01",
+    "externalId": "rikaz:acceptance:prepayment:20261216:01",
+    "contact": "co_F44A7EhQa9eFEaipMbq9bd",
+    "branch": "br_PXkHQUgRqcUirChVrviAuL",
+    "currency": "SAR",
+    "invoiceDate": "2026-12-16",
+    "invoiceDueDate": "2026-12-16",
+    "net": "100.00",
+    "tax": "15.00",
+    "amount": "115.00",
+    "balance": "115.00",
+    "journal": "jou_fa6vB3PacodSA4UBcj4y2X",
+    "providerCustomerPrepaymentsAccount": "acc_FyR8j63EubYEmqu84ZdFNM",
+    "exactDuplicateCount": 1,
+    "readOnlyRecovery": "succeeded"
+  },
+  "statusProofFix": {
+    "differenceBeforeFix": [
+      "status"
+    ],
+    "rule": "A requested FINALIZED invoice read back as SENT matches only when the official journal and every requested accounting field still match; DRAFT or missing-journal reads remain refused.",
+    "focusedTests": "2/2 PASS"
+  },
+  "postExecution": {
+    "paymentCount": 2,
+    "linkedPaymentCount": 0,
+    "fullyPaid": false,
+    "availablePrepayment": {
+      "remainingNet": "100.00",
+      "remainingTax": "15.00",
+      "remainingTotal": "115.00",
+      "bucketDeductible": true,
+      "ineligibilityReasonCodes": [
+        "not_fully_paid"
+      ],
+      "currentlyDeductible": false
+    },
+    "aryamUnchanged": {
+      "invoice": "inv_2c27vTz9eZHADuev6XhsJe",
+      "status": "PARTIALLY_PAID",
+      "amount": "250.00",
+      "balance": "150.00"
+    }
+  },
+  "status": "SUCCEEDED_STEP1_ONLY",
+  "operationalDatabaseWrites": 0,
+  "generalPostingEnabled": false,
+  "paymentCreated": false,
+  "finalInvoiceCreated": false,
+  "deductionAttempted": false,
+  "taxAuthorityRequest": false,
+  "nextStepsExecuted": []
+}

@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-16 — Owner-approved prepayment.step1 for10003 (22:14)
+- Official Wafeq documentation and the available-prepayments GET proved API support; verified10003 link, C-Smart/identity/contact/authorized branch, sales15 and complete duplicate absence were rechecked before dispatch. The first local attempt stopped on invalid_idempotency_key with0 provider writes; only the unused step1 key's UUID version was corrected.
+- Exactly one POST /invoices returned201. Read-only recovery found one inv_Mzb6p2k3DjTmpvapHUboVs: PREPAYMENT, provider status SENT, net100+VAT15=gross115, balance115, contact/branch/reference/date exact, journal jou_fa6vB3PacodSA4UBcj4y2X. Wafeq assigns its Customer Prepayments account acc_FyR8j63EubYEmqu84ZdFNM. No payment/final invoice/deduction/tax-authority request or operational-data write occurred; payment count stayed2 and Aryam250/PARTIALLY_PAID/150 stayed unchanged.
+- Root cause of the initial readback_not_proven was only FINALIZED→SENT representation with an official journal. sameDocument now accepts that issued representation without hiding DRAFT/missing journal or any requested-field difference. Two new focused tests pass; prior17 successful acceptance cases were not rerun. Evidence prepayment-step1-10003.json. Full live12 remains NOT TESTED and steps2–4 plus all supplier steps require separate approval. No general posting/publication/GitHub/VPS work.
+
 ## 2026-12-16 — Approved10003 preview and GET-only readiness (22:11)
 - Owner approved existing10003 for the unsent prepayment preview instead of Aryam. Changed only preview contact/student metadata and unused idempotency keys; Aryam readback remains invoice250/PARTIALLY_PAID/balance150 and one payment100, with zero writes.
 - Final9-GET snapshot proves verified link, C-Smart/identity/contact/authorized branch, account116 enabled, revenue415, sales15, complete duplicate absence and available-prepayments200[0]. An initial diagnostic stopped on a nonexistent student-name column; corrected only the temporary reader. Total17 GET and0 provider/operational-data writes.

@@ -1,5 +1,5 @@
 {
-  "status": "PREVIEW_ONLY_NOT_SENT",
+  "status": "PARTIALLY_EXECUTED_STEP1_ONLY",
   "connectionId": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
   "organizationId": "org_jCBmR86vFM3esU",
   "generalPostingEnabled": false,
@@ -15,7 +15,7 @@
         "step": 1,
         "method": "POST",
         "resource": "invoices",
-        "idempotencyKey": "708bbd99-e414-5e42-b7ef-eee7a84c8113",
+        "idempotencyKey": "708bbd99-e414-4e42-b7ef-eee7a84c8113",
         "payload": {
           "contact": "co_F44A7EhQa9eFEaipMbq9bd",
           "branch": "br_PXkHQUgRqcUirChVrviAuL",
@@ -36,8 +36,22 @@
             }
           ]
         },
-        "approvalStatus": "PENDING_SEPARATE_APPROVAL",
-        "approvalKey": "prepayment.step1"
+        "approvalStatus": "EXECUTED_AND_READBACK_VERIFIED",
+        "approvalKey": "prepayment.step1",
+        "execution": {
+          "approvedAt": "2026-12-16T22:14:00Z",
+          "httpStatus": 201,
+          "providerWriteCount": 1,
+          "documentId": "inv_Mzb6p2k3DjTmpvapHUboVs",
+          "providerStatus": "SENT",
+          "net": "100.00",
+          "tax": "15.00",
+          "amount": "115.00",
+          "balance": "115.00",
+          "journal": "jou_fa6vB3PacodSA4UBcj4y2X",
+          "paymentCreated": false,
+          "evidence": "docs/wafeq-final-acceptance-evidence/prepayment-step1-10003.json"
+        }
       },
       {
         "step": 2,
@@ -218,13 +232,15 @@
       "تنزيل النسختين الرسميتين المتاحتين من وافق دون بديل محلي"
     ]
   },
-  "requiredApproval": "اعتماد10003 للمعاينة ليس إذن تنفيذ. كل approvalKey يحتاج موافقة مستقلة قبل كتابته، ولا تُنفذ خطوة تالية إلا بعد نجاح قراءة السابقة. لا موافقة مجمعة ولا تنفيذ حالي.",
+  "requiredApproval": "نُفذ prepayment.step1 وحده بموافقة22:14 وثبتت قراءته. كل approvalKey متبقٍ يحتاج موافقة مستقلة قبل كتابته، ولا تُنفذ خطوة تالية إلا بعد نجاح قراءة السابقة. لا موافقة مجمعة.",
   "approvalRequests": [
     {
       "approvalKey": "prepayment.step1",
-      "status": "PENDING",
+      "status": "EXECUTED_AND_READBACK_VERIFIED",
       "action": "POST one FINALIZED PREPAYMENT invoice100+15 for10003",
-      "writes": 1
+      "writes": 1,
+      "documentId": "inv_Mzb6p2k3DjTmpvapHUboVs",
+      "providerStatus": "SENT"
     },
     {
       "approvalKey": "prepayment.step2",

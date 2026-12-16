@@ -160,4 +160,5 @@
 - [x] Final9-GET readiness proved10003 contact/branch/identity, duplicate invoice/payment absence, available-prepayments200[0], account116/VAT15/revenue415. Initial reader schema fault corrected without writes; total17 GET. Enablement remains unproven at profile403.
 - [x] Rechecked complete supplier registry/provider/link absence and prepared independent registry/contact/link approvals; no creation.
 - [x] Updated evidence/report/roadmap without rerunning17 successful cases, general posting, publication or GitHub/VPS/Docker work.
-- [ ] Live execution remains blocked on seven separate operation approvals and each preceding readback; only prepayment.step1 or supplier.step1 may be requested first. No financial write occurred.
+- [x] At22:14 the owner approved prepayment.step1 only. Corrected its unused idempotency-key UUID shape before dispatch, created inv_Mzb6p2k3DjTmpvapHUboVs once (201), and proved100+15=115/balance115/journal/contact/branch by GET-only recovery. Provider status is SENT; fixed the readback comparison and two focused tests pass. Aryam and the two existing payments are unchanged.
+- [ ] prepayment.step2–step4 and supplier.step1–step3 remain pending their own approvals. No payment, final invoice, deduction, tax-authority request, general posting, publication or GitHub/VPS work; full live acceptance12 remains NOT TESTED.
