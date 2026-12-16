@@ -117,6 +117,15 @@
 - [x] Fix new PARTIALLY_PAID visibility in family document+issued-invoice checks, preserving same-student/branch/journal guards;1 new visibility and15 exact-approval tests pass. Official165850-byte PDF/page1 downloaded through app server reader and actual file electronically printed A4/page1.
 - [ ] Full phase-two closure still needs signed-in app journey/physical-print verification if required and final remote CI; current user-managed Auth refuses session minting. Financial source/send/readback/replay acceptance is complete, no more sends authorized/needed. General posting false, no publication/VPS/Docker work.
 
+# Current work — Wafeq final phase sections 11–15 (Dec16)
+- [x] Document phase-two functional closure by owner decision without promoting unproven scenarios.
+- [x] Complete the official student statement in student, accounts and authorized family views, with incomplete/read-failure states and historical-year integrity.
+- [x] Complete read-only synchronization status/log evidence, pagination, stale-event protection and safe recovery without financial writes.
+- [x] Verify school/branch/family privacy and document the official API support matrix without excluded resources.
+- [x] Build and run only the missing/affected parts of the 18-case acceptance matrix; record PASS/FAILED/BLOCKED/NOT TESTED with evidence.
+- [x] No new financial documents/payments, general posting, publication, CI/VPS/Docker work or phase four.
+- [ ] Owner/live prerequisites: official PREPAYMENT cycle12 is BLOCKED; supplier live cycle06 is NOT TESTED until real supplier data/approval; signed-in full-app and physical-printer checks remain unavailable here.
+
 # Current work — Historical receipts and A4 printing
 - [x] Display authorized historical collections and original receipt years without changing financial rows.
 - [x] Keep all-years receipt filtering independent of workspace-year remounts through URL state.

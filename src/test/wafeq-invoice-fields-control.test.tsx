@@ -20,5 +20,5 @@ it('shows correction on the linked review draft and calls only correction after 
  await screen.findByText('تم التحقق من حقول ولي الأمر في الفاتورة inv_saved. بقيت مسودة ولم يُرسل السداد.');
 });
 it('cancellation sends no correction or payment',async()=>{mocks.ask.mockResolvedValue(false);show();fireEvent.click(await screen.findByRole('button',{name:'تصحيح حقول ولي الأمر'}));await waitFor(()=>expect(mocks.ask).toHaveBeenCalled());expect(mocks.correct).not.toHaveBeenCalled();expect(mocks.execute).not.toHaveBeenCalled();});
-it('hides correction from delegated readers',async()=>{show(true);await screen.findByText('حالة المستند في وافق: مسودة');expect(screen.queryByRole('button',{name:'تصحيح حقول ولي الأمر'})).not.toBeInTheDocument();});
-it('does not offer correction for an already successful invoice',async()=>{state='succeeded';show();await screen.findByText('حالة المستند في وافق: مسودة');expect(screen.queryByRole('button',{name:'تصحيح حقول ولي الأمر'})).not.toBeInTheDocument();});
+it('hides correction from delegated readers',async()=>{show(true);await screen.findByText('الحالة المحاسبية للمستند (مستقلة عن المزامنة): مسودة');expect(screen.queryByRole('button',{name:'تصحيح حقول ولي الأمر'})).not.toBeInTheDocument();});
+it('does not offer correction for an already successful invoice',async()=>{state='succeeded';show();await screen.findByText('الحالة المحاسبية للمستند (مستقلة عن المزامنة): مسودة');expect(screen.queryByRole('button',{name:'تصحيح حقول ولي الأمر'})).not.toBeInTheDocument();});

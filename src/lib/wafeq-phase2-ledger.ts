@@ -30,7 +30,7 @@ export function phase2SettlementPreview(gross: string, fee: string, feeVat: stri
   };
 }
 
-export function phase2JournalStatement(input: { opening: string; providerClosing: string; complete: boolean; missing?: string[]; lines: { id: string; date: string; description: string; amount: string; reference?: string }[] }) {
+export function phase2JournalStatement(input: { opening: string; providerClosing: string; complete: boolean; missing?: string[]; lines: { id: string; date: string; description: string; amount: string; reference?: string; kind?: string }[] }) {
   if (!input.complete || input.missing?.length) return { status: 'incomplete' as const, opening: null, closing: null, providerClosing: null, lines: [], reasons: [...new Set(input.missing?.length ? input.missing : ['incomplete_journal_movements'])] };
   const opening = money(input.opening), provider = money(input.providerClosing);
   let balance = opening; const ids = new Set<string>();
@@ -38,7 +38,7 @@ export function phase2JournalStatement(input: { opening: string; providerClosing
     if (!line.id || ids.has(line.id) || !/^\d{4}-\d{2}-\d{2}$/.test(line.date)) throw new Error('invalid_journal_statement_line');
     ids.add(line.id);
     const amount = money(line.amount); balance += amount;
-    return { id: line.id, date: line.date, description: line.description, reference: line.reference ?? null, debit: moneyText(amount > 0n ? amount : 0n), credit: moneyText(amount < 0n ? -amount : 0n), balance: moneyText(balance) };
+    return { id: line.id, date: line.date, description: line.description, reference: line.reference ?? null, kind: line.kind ?? 'adjustment', debit: moneyText(amount > 0n ? amount : 0n), credit: moneyText(amount < 0n ? -amount : 0n), balance: moneyText(balance) };
   });
   return { status: balance === provider ? 'matched' as const : 'mismatch' as const, opening: moneyText(opening), closing: moneyText(balance), providerClosing: moneyText(provider), lines, reasons: balance === provider ? [] : ['provider_journal_total_differs'] };
 }

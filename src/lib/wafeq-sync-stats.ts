@@ -1,5 +1,10 @@
 import { RESOURCE_LABELS } from './wafeq-model';
 export type SyncStat = { new?: number; updated?: number; unchanged?: number; removed?: number; failed?: number; reason?: string };
+export function wafeqSyncPresentation(state: unknown, documentId: unknown) {
+  const value = String(state ?? '');
+  const label = value === 'succeeded' && documentId ? 'تمت المزامنة' : value === 'pending' ? 'جاهز للإرسال' : value === 'processing' ? 'قيد الإرسال' : value === 'failed' ? 'فشل الإرسال' : ['unknown', 'needs_review'].includes(value) ? 'يحتاج مراجعة' : 'غير مرتبط';
+  return { label, accountingStatus: 'مستقلة عن المزامنة' } as const;
+}
 const KEY_LABELS: Record<string, string> = { branches: 'الفروع', accounts: 'الحسابات', bank_accounts: 'الحسابات البنكية', payment_accounts: 'طرق السداد', cost_centers: 'مراكز التكلفة', tax_rates: 'الضرائب', customers: 'العملاء', suppliers: 'الموردون', items: 'الخدمات' };
 export function syncLabel(key: string) { return KEY_LABELS[key] ?? (RESOURCE_LABELS as Record<string, string>)[key] ?? key; }
 export function syncTotals(stats: Record<string, SyncStat> | null | undefined) {

@@ -7,7 +7,8 @@ import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
 import { serviceBinding, readableDocument, readableStudentPayment, familyIssuedDocument, extraFeeMapping, mappedExtraItemProof, WAFEQ_PHASE2_BRANCHES } from './wafeq-phase2-services';
 import { additionalWorkbookItems, unmappedWorkbookItems } from './wafeq-phase2-workbook';
 import { phase2JournalStatement, studentReceivableRows } from './wafeq-phase2-ledger';
-import { money, moneyText } from './wafeq/financial';
+import { wafeqStatementControl, wafeqStatementMovementKind } from './wafeq/statement';
+import { money } from './wafeq/financial';
 async function rpc(name: string, args: P2Row) { const r = await supabaseAdmin.rpc(name as never, args as never); if (r.error) throw new Error('تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة'); return r.data as unknown; }
 export type Phase2Scope = { student: string; action: 'read' | 'preview' | 'reference' };
 export async function phase2Access(actor: string, org: string, connection: string, scope?: Phase2Scope) {
@@ -192,14 +193,18 @@ export async function phase2StudentStatement(actor: string, org: string, connect
   if (link.error || !link.data.verified_at || link.data.wafeq_organization_id !== secret['wafeq_organization_id']) throw new Error('يلزم ربط طالب متحقق قبل قراءة كشفه');
   const contactId = String(link.data.wafeq_contact_id);
   const branches = (await rpc('_wf_p2_document_branches', { _actor: actor, _org: org, _connection: connection, _student: studentId }) as unknown[]).filter((value): value is string => typeof value === 'string');
+  let documents;
+  try { documents = await phase2Documents(actor, org, connection, studentId); }
+  catch { return { status: 'incomplete' as const, opening: null, closing: null, providerClosing: null, totalDue: null, unallocated: null, lines: [], reasons: ['statement_documents_unavailable'], movementCount: 0, source: 'wafeq_journal_line_items', realRead: false, lastBalanceReadAt: null, noProviderWrites: true }; }
+  const control = wafeqStatementControl(documents);
   const rows = await phase2Read(actor, org, connection, 'journal-line-items', 'journals', { contact: contactId, expand: 'journal,account' }, undefined, scope);
   // Only account definitions attached to this student's authorized movements, no broader accounts grant.
   const accounts = rows.map(row => p2Row(row['account']));
-  const selected = rows.length ? studentReceivableRows(rows, accounts, contactId) : { rows,missing:[] };
+  const selected = rows.length ? studentReceivableRows(rows, accounts, contactId) : { rows, missing: documents.invoices.length ? ['statement_receivable_account_unverified'] : [] };
   const freshLink = await supabaseAdmin.from('wf_customer_links').select('wafeq_contact_id,verified_at,wafeq_organization_id').eq('org_id', org).eq('connection_id', connection).eq('party_id', studentId).eq('party_kind', 'student').is('ended_at', null).single();
   const freshBranches = await rpc('_wf_p2_document_branches', { _actor: actor, _org: org, _connection: connection, _student: studentId });
   if (freshLink.error || !freshLink.data.verified_at || freshLink.data.wafeq_contact_id !== contactId || freshLink.data.wafeq_organization_id !== secret['wafeq_organization_id'] || JSON.stringify(freshBranches) !== JSON.stringify(branches)) throw new Error('تغير ربط الطالب أو نطاق فروع الكشف أثناء القراءة');
-  const missing = new Set<string>(selected.missing); let closing = 0n;
+  const missing = new Set<string>([...selected.missing, ...control.missing]);
   const lines = selected.rows.map(row => {
     const contact = String(p2Row(row['contact'])['id'] ?? row['contact'] ?? ''), branch = String(p2Row(row['branch'])['id'] ?? row['branch'] ?? ''), journal = p2Row(row['journal']);
     const date = String(journal['date'] ?? row['date'] ?? ''), currency = String(journal['currency'] ?? row['currency'] ?? ''), amount = row['amount_to_bcy'] ?? row['amount'];
@@ -207,11 +212,12 @@ export async function phase2StudentStatement(actor: string, org: string, connect
     if (branch && !branches.includes(branch)) missing.add('statement_branch_scope_incomplete');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) missing.add('statement_journal_date_missing');
     if (currency !== 'SAR') missing.add('statement_base_currency_unverified');
-    try { closing += money(amount); } catch { missing.add('statement_journal_amount_invalid'); }
-    return { id: String(row['id'] ?? ''), date, order: String(journal['created_ts'] ?? row['created_ts'] ?? ''), description: String(row['description'] ?? ''), amount: String(amount ?? ''), reference: String(journal['reference'] || journal['id'] || row['journal'] || '') };
+    try { money(amount); } catch { missing.add('statement_journal_amount_invalid'); }
+    const reference = String(journal['reference'] || journal['id'] || row['journal'] || '');
+    return { id: String(row['id'] ?? ''), date, order: String(journal['created_ts'] ?? row['created_ts'] ?? ''), description: String(row['description'] ?? ''), amount: String(amount ?? ''), reference, kind: wafeqStatementMovementKind(reference, documents) };
   }).sort((a, b) => a.date.localeCompare(b.date) || a.order.localeCompare(b.order) || a.id.localeCompare(b.id));
-  const statement = phase2JournalStatement({ opening: '0.00', providerClosing: moneyText(closing), complete: missing.size === 0, ...(missing.size ? { missing: [...missing] } : {}), lines });
-  return { ...statement, movementCount: lines.length, source: 'wafeq_journal_line_items', realRead: true, noProviderWrites: true };
+  const statement = phase2JournalStatement({ opening: '0.00', providerClosing: control.providerClosing, complete: missing.size === 0, ...(missing.size ? { missing: [...missing] } : {}), lines });
+  return { ...statement, totalDue: statement.status === 'incomplete' ? null : control.totalDue, unallocated: statement.status === 'incomplete' ? null : control.unallocated, movementCount: lines.length, source: 'wafeq_journal_line_items', controlSource: 'wafeq_issued_documents', realRead: true, lastBalanceReadAt: statement.status === 'incomplete' ? null : new Date().toISOString(), noProviderWrites: true };
 }
 
 export async function phase2Download(actor: string, org: string, connection: string, studentId: string, invoiceId: string, kind: 'invoice' | 'credit' | 'payment' = 'invoice') {
