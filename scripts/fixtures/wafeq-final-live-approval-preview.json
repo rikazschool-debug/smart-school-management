@@ -1,0 +1,159 @@
+{
+  "status": "PREVIEW_ONLY_NOT_SENT",
+  "connectionId": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+  "organizationId": "org_jCBmR86vFM3esU",
+  "generalPostingEnabled": false,
+  "prepaymentCycle": {
+    "contact": "co_h3SnzgGdRo695Uq4PtShck",
+    "branch": "br_PXkHQUgRqcUirChVrviAuL",
+    "currency": "SAR",
+    "taxRate": "tax_Ykun2b5GEeMZFZTMpvBQ32",
+    "paymentAccount": "acc_gsscEKbWX6kAjStPXz7rWM",
+    "revenueAccount": "acc_4jk9zHBwUHGyipVVqo6jDm",
+    "operations": [
+      {
+        "step": 1,
+        "method": "POST",
+        "resource": "invoices",
+        "idempotencyKey": "faa8afaf-bc10-420c-8b55-8ac96f0fb297",
+        "payload": {
+          "contact": "co_h3SnzgGdRo695Uq4PtShck",
+          "branch": "br_PXkHQUgRqcUirChVrviAuL",
+          "currency": "SAR",
+          "invoice_date": "2026-12-16",
+          "invoice_due_date": "2026-12-16",
+          "invoice_number": "RZ-PREPAY-ACCEPT-20261216-01",
+          "external_id": "rikaz:acceptance:prepayment:20261216:01",
+          "status": "FINALIZED",
+          "tax_amount_type": "TAX_EXCLUSIVE",
+          "type": "PREPAYMENT",
+          "line_items": [
+            {
+              "description": "دفعة مقدمة تجريبية لقبول التكامل",
+              "quantity": 1,
+              "unit_amount": "100.00",
+              "tax_rate": "tax_Ykun2b5GEeMZFZTMpvBQ32"
+            }
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "method": "POST",
+        "resource": "payments",
+        "idempotencyKey": "4e73c7d5-82c2-475c-a0e2-0b7577af34a3",
+        "payload": {
+          "contact": "co_h3SnzgGdRo695Uq4PtShck",
+          "amount": "115.00",
+          "currency": "SAR",
+          "date": "2026-12-16",
+          "paid_through_account": "acc_gsscEKbWX6kAjStPXz7rWM",
+          "external_id": "rikaz:acceptance:prepayment:20261216:01:payment",
+          "invoice_payments": [
+            {
+              "invoice": "__wf_dependency__:step1",
+              "amount": "115.00",
+              "amount_to_pcy": "115.00"
+            }
+          ]
+        },
+        "allocation": "resolve step 1 official ID after exact readback; the placeholder can never be sent"
+      },
+      {
+        "step": 3,
+        "method": "POST",
+        "resource": "invoices",
+        "idempotencyKey": "1b3b9637-f752-4f9a-9137-565395544634",
+        "payload": {
+          "contact": "co_h3SnzgGdRo695Uq4PtShck",
+          "branch": "br_PXkHQUgRqcUirChVrviAuL",
+          "currency": "SAR",
+          "invoice_date": "2026-12-16",
+          "invoice_due_date": "2026-12-16",
+          "invoice_number": "RZ-FINAL-ACCEPT-20261216-01",
+          "external_id": "rikaz:acceptance:final:20261216:01",
+          "status": "FINALIZED",
+          "tax_amount_type": "TAX_EXCLUSIVE",
+          "line_items": [
+            {
+              "description": "فاتورة نهائية تجريبية لقبول التكامل",
+              "account": "acc_4jk9zHBwUHGyipVVqo6jDm",
+              "quantity": 1,
+              "unit_amount": "200.00",
+              "tax_rate": "tax_Ykun2b5GEeMZFZTMpvBQ32"
+            }
+          ],
+          "prepayments": [
+            {
+              "prepayment_invoice": "__wf_dependency__:step1",
+              "tax_rate": "tax_Ykun2b5GEeMZFZTMpvBQ32",
+              "amount": "40.00"
+            }
+          ]
+        },
+        "net": "200.00",
+        "tax": "30.00",
+        "gross": "230.00",
+        "prepaymentDeduction": {
+          "net": "40.00",
+          "tax": "6.00",
+          "total": "46.00"
+        },
+        "expectedBalance": "184.00"
+      },
+      {
+        "step": 4,
+        "method": "PATCH",
+        "resource": "invoices",
+        "idempotencyKey": "1e2777b8-f52a-485e-86ac-468ad294ca5b",
+        "target": "step 3 official ID only",
+        "payload": {
+          "prepayments": [
+            {
+              "prepayment_invoice": "__wf_dependency__:step1",
+              "tax_rate": "tax_Ykun2b5GEeMZFZTMpvBQ32",
+              "amount": "100.00"
+            }
+          ]
+        },
+        "prepaymentDeduction": {
+          "net": "100.00",
+          "tax": "15.00",
+          "total": "115.00"
+        },
+        "expectedBalance": "115.00",
+        "requiresPrepaymentsEditable": true
+      }
+    ],
+    "expected": {
+      "prepaymentBalanceAfterPayment": "0.00",
+      "receiptCount": 1,
+      "deductedNetTotal": "100.00",
+      "deductedTaxTotal": "15.00",
+      "finalBalanceAfterFullDeduction": "115.00"
+    },
+    "gates": [
+      "complete duplicate search before every create",
+      "available-prepayments bucket must be deductible with sufficient remaining_net",
+      "prepayment fully paid before deduction",
+      "no second payment",
+      "no tax-authority request; stop if availability requires reporting",
+      "exact readback after every write"
+    ]
+  },
+  "supplierCycle": {
+    "registryPreviewId": "c36440de-43ac-5cb5-8b3c-db30a5ead798",
+    "name": "مورد اختبار قبول وافق 20261216",
+    "is_supplier": true,
+    "external_id": "rikaz:supplier:c36440de-43ac-5cb5-8b3c-db30a5ead798",
+    "studentOrGuardianRequired": false,
+    "financialDocuments": false,
+    "operations": [
+      "create one clearly synthetic registry supplier after approval",
+      "POST one supplier contact and reread it",
+      "save verified registry link",
+      "no procurement or expense module"
+    ]
+  },
+  "requiredApproval": "اعتماد منفصل صريح لهاتين العمليتين أو لكل واحدة على حدة قبل أي POST/PATCH؛ هذه المعاينة لا تمنح تنفيذًا."
+}

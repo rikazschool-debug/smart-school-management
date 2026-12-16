@@ -107,7 +107,7 @@ it('acceptance 11 completes an isolated partial payment and reads zero remaining
   expect(writes).toBe(2);
 });
 
-it('acceptance 12 records the real blocker: the required FINALIZED prepayment is refused before any provider request', async () => {
+it('the acceptance 12 fix does not let an ordinary invoice become FINALIZED through the generic worker', async () => {
   const provider = createIsolatedProvider();
   let requests = 0;
   provider.request = async () => { requests++; throw new Error('provider_must_not_be_called'); };
@@ -115,8 +115,8 @@ it('acceptance 12 records the real blocker: the required FINALIZED prepayment is
     kind: 'invoice', method: 'POST', organization, idempotencyKey: key('821'),
     payload: {
       contact: 'student-contact', currency: 'SAR', invoice_date: '2027-01-10', invoice_due_date: '2027-01-10',
-      invoice_number: 'SYN-PREPAYMENT', status: 'FINALIZED', tax_amount_type: 'TAX_EXCLUSIVE', type: 'PREPAYMENT',
-      line_items: [{ description: 'دفعة مقدمة اصطناعية', quantity: 1, unit_amount: '100.00', tax_rate: 'tax15' }],
+      invoice_number: 'SYN-ORDINARY', status: 'FINALIZED', tax_amount_type: 'TAX_EXCLUSIVE', type: 'CREDIT_INVOICE',
+      line_items: [{ description: 'فاتورة عادية اصطناعية', quantity: 1, unit_amount: '100.00', tax_rate: 'tax15' }],
     },
   });
   expect(result).toMatchObject({ outcome: 'needs_review', result: { code: 'invalid_contract', noExternalRequest: true } });

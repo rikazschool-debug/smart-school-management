@@ -43,6 +43,19 @@ export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boo
       const response = await send(urlFor(kind, id), organization);
       return response.status === 200 ? { ...response.body, organization_id: organization, _kind: kind } : null;
     },
+    async availablePrepayments(input) {
+      if (!input.organization || (!input.invoice && !input.contact) || (input.invoice && input.contact)) return { complete: false, documents: [] };
+      const base = new URL(`${API_BASE}/invoices/available-prepayments/`);
+      for (const [key, value] of Object.entries({ invoice: input.invoice, contact: input.contact, branch: input.branch, project: input.project, place_of_supply: input.placeOfSupply })) {
+        if (value !== undefined) {
+          if (!/^[A-Za-z0-9_-]{1,200}$/.test(value)) return { complete: false, documents: [] };
+          base.searchParams.set(key, value);
+        }
+      }
+      const response = await send(base.href, input.organization);
+      if (response.status !== 200 || !Array.isArray(response.body)) return { complete: false, documents: [] };
+      return { complete: true, documents: response.body.filter((value): value is JsonRow => !!value && typeof value === 'object' && !Array.isArray(value)) };
+    },
     async search(kind, externalId, organization) {
       const base = new URL(urlFor(kind));
       let url = `${base.href}?limit=100`;

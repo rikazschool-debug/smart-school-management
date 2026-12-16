@@ -49,3 +49,12 @@ it('retains a forbidden status even for a non-JSON response and never retries it
  expect(observe).toHaveBeenCalledWith({ method: 'POST', resource: 'payments', status: 403, code: null, fields: [] });
  expect(network).toHaveBeenCalledTimes(1);
 });
+it('available prepayments use the official GET-only plain-list endpoint', async () => {
+ let url = '', method = '';
+ const network = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => { url = String(input); method = String(init?.method); return Response.json([{ id: 'advance', buckets: [], ineligibility_reasons: [] }]); });
+ const p = createWafeqHttpProvider({ kind: 'apiKey', value: 'synthetic' }, async () => true, network);
+ const result = await p.availablePrepayments!({ organization: 'org', contact: 'contact', branch: 'branch' });
+ expect(result).toMatchObject({ complete: true, documents: [{ id: 'advance' }] });
+ expect(method).toBe('GET');
+ expect(url).toBe('https://api.wafeq.com/v1/invoices/available-prepayments/?contact=contact&branch=branch');
+});

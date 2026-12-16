@@ -45,6 +45,11 @@ const lineAllowed = new Set(['description','quantity','unit_amount','item','acco
 export function validateContract(kind: DocumentKind, input: JsonRow, method: 'POST' | 'PATCH' = 'POST'): JsonRow {
  const out = resourcePayload(kind, input);
  const contract = FINANCIAL_CONTRACTS[kind];
+ const prepayment = kind === 'invoice' && out['type'] === 'PREPAYMENT';
+ if (prepayment) {
+  if (input['prepayments'] !== undefined) throw new Error('prepayment_cannot_deduct_prepayment');
+  for (const key of ['discount_amount','discount_account','discount_cost_center','discount_tax_rate','discount_tax_exemption_reason','retention','revenue_recognition']) if (input[key] !== undefined && input[key] !== null) throw new Error('prepayment_discount_or_recognition_forbidden');
+ }
  for (const key of method === 'POST' ? contract.required : []) if (!present(out[key])) throw new Error(`required:${key}`);
  if (!Object.keys(out).length) throw new Error('empty_document');
  if (out['amount'] !== undefined && money(out['amount'])<=0n) throw new Error('positive_amount_required');
@@ -52,6 +57,7 @@ export function validateContract(kind: DocumentKind, input: JsonRow, method: 'PO
   const lines = list(out['line_items']); if (!lines.length) throw new Error('lines_required');
   out['line_items'] = lines.map(l=> {
    const safe = Object.fromEntries(Object.entries(l).filter(([k])=>lineAllowed.has(k) && (k !== 'discount' || kind === 'invoice')));
+   if (prepayment && safe['discount'] !== undefined) throw new Error('prepayment_discount_or_recognition_forbidden');
    if (safe['discount'] !== undefined && (typeof safe['discount'] !== 'number' || !Number.isFinite(safe['discount']) || safe['discount'] < 0 || safe['discount'] > 100)) throw new Error('invalid_line_discount');
    for (const key of kind === 'journal' ? ['account','amount','amount_to_bcy','currency','description'] : ['description','quantity','unit_amount']) if (!present(safe[key])) throw new Error(`line_required:${key}`);
    if (kind !== 'journal' && (Number(safe['quantity'])<=0 || !Number.isFinite(Number(safe['quantity'])) || money(safe['unit_amount'])<0n)) throw new Error('invalid_line');
@@ -67,9 +73,10 @@ export function validateContract(kind: DocumentKind, input: JsonRow, method: 'PO
   if(!Array.isArray(out[key])||(out[key] as unknown[]).length===0)throw new Error('advance_lines_required');
   out[key]=list(out[key]).map(a=>{if(money(a['amount'])<=0n)throw new Error('positive_advance_required');return {amount:a['amount'],...(a['currency']?{currency:a['currency']}:{}),...(a['exchange_rate']?{exchange_rate:a['exchange_rate']}:{})};});
  }
- if(out['prepayments']!==undefined){if(!Array.isArray(out['prepayments']))throw new Error('invalid_prepayments');out['prepayments']=list(out['prepayments']).map(a=>{if(!a['prepayment_invoice']||money(a['amount'])<=0n)throw new Error('invalid_prepayment');return {prepayment_invoice:a['prepayment_invoice'],amount:a['amount'],...(a['tax_rate']?{tax_rate:a['tax_rate']}:{})};});}
- // This phase never prepares POSTED or tax-authority calls implicitly.
-  if(out['status']!==undefined && out['status']!=='DRAFT') throw new Error('posting_disabled');
+ if(out['prepayments']!==undefined){if(!Array.isArray(out['prepayments']))throw new Error('invalid_prepayments');out['prepayments']=list(out['prepayments']).map(a=>{if(!a['prepayment_invoice']||money(a['amount'])<=0n||!Object.hasOwn(a,'tax_rate')||(a['tax_rate']!==null&&typeof a['tax_rate']!=='string'))throw new Error('invalid_prepayment');return {prepayment_invoice:a['prepayment_invoice'],amount:a['amount'],tax_rate:a['tax_rate']};});}
+ // Only the official prepayment cycle may create a finalized invoice here. Ordinary source journeys stay DRAFT-only.
+ const officialFinalizedCycle = kind === 'invoice' && out['status'] === 'FINALIZED' && (prepayment || list(out['prepayments']).length > 0);
+ if(out['status']!==undefined && out['status']!=='DRAFT' && !officialFinalizedCycle) throw new Error('posting_disabled');
   if(input['_tax_snapshot'] !== undefined) out['_tax_snapshot'] = input['_tax_snapshot'];
  return out;
 }

@@ -132,6 +132,15 @@
 - [x] Added only isolated checks for08 placement→one DRAFT,11 partial→completion,12's proven FINALIZED blocker and13's allocation sum;3 new tests plus focused13 pass. No Wafeq financial document/API write, GitHub/VPS/publication or old-advisory work.
 - [x] Final matrix:16 PASS,12 BLOCKED,15 NOT TESTED; supplier06 passes isolated while its live cycle stays NOT TESTED; authorized-session UI remains unproven and no final closure/exception is claimed.
 
+# Current work — Final Wafeq gap closure (Dec16 21:48)
+- [x] Fixed only the proven PREPAYMENT/FINALIZED contract rejection; ordinary source journeys remain DRAFT-only and every external authority gate is unchanged.
+- [x] Proved the official prepayment → full payment → final-invoice partial/full deductions cycle in an isolated provider, including available-bucket proof, balances184→115 and replay with one receipt/no new write.166 affected tests and typecheck pass.
+- [x] GET-only audit found4 invoices/2 payments but no direct-Wafeq invoice+payment pair;0 suppliers and0 PREPAYMENT documents. Seven reads/zero writes; no new financial documents.
+- [x] Rechecked independent supplier evidence and prepared exact registry/contact preview without student/guardian coupling or procurement expansion; live creation awaits separate approval.
+- [x] Existing user-managed backend refused session issuance; recorded exact owner/accountant/guardian manual steps and kept UI verification unproven without a substitute identity.
+- [x] Updated the literal18-case report to17 PASS (12 isolated) and15 NOT TESTED, with live12/06 and UI still unproven. No GitHub/VPS/Docker/publication/old-advisory work.
+- [ ] Live closure awaits exact approval/execution of the saved prepayment cycle, a directly-created Wafeq invoice+payment pair for15, optional live supplier06, and the documented authorized UI checks. Final closure remains NOT READY.
+
 # Current work — Historical receipts and A4 printing
 - [x] Display authorized historical collections and original receipt years without changing financial rows.
 - [x] Keep all-years receipt filtering independent of workspace-year remounts through URL state.

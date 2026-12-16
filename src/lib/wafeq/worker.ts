@@ -3,6 +3,7 @@
 import { resourcePayload } from './writable-fields';
 import { FINANCIAL_CONTRACTS, validateContract, requestHash, type DocumentKind, type JsonRow } from './financial';
 import { sameAccountingDocument } from './accounting-normalize';
+import { preflightPrepaymentDeductions } from './prepayment-proof';
 
 export interface DispatchRequest { kind: DocumentKind; method: 'POST' | 'PATCH'; documentId?: string; payload: JsonRow; idempotencyKey: string; organization: string }
 export type DispatchResponse = { status: number; document?: JsonRow; retryAfterSeconds?: number };
@@ -11,6 +12,7 @@ export interface FinancialProvider {
   authorize?: () => Promise<boolean>;
   request(request: DispatchRequest & { path: string }): Promise<DispatchResponse>;
   retrieve(kind: DocumentKind, id: string, organization: string): Promise<JsonRow | null>;
+  availablePrepayments?(input: { organization: string; contact?: string; invoice?: string; branch?: string; project?: string; placeOfSupply?: string }): Promise<{ complete: boolean; documents: JsonRow[] }>;
   search(kind: DocumentKind, externalId: string, organization: string): Promise<{ complete: boolean; documents: JsonRow[] }>;
 }
 export type WorkerOutcome = { outcome: 'succeeded' | 'retry' | 'unknown' | 'needs_review' | 'dead_letter'; retrySeconds: number; result: JsonRow };
@@ -23,6 +25,10 @@ export async function dispatchFinancial(provider: FinancialProvider, request: Di
   if (!request.organization || (request.method === 'PATCH' && !request.documentId)) return review('official_identity_required');
   let payload: JsonRow;
   try { payload = validateContract(request.kind, resourcePayload(request.kind, request.payload), request.method); } catch { return review('invalid_contract'); }
+  if (request.kind === 'invoice' && Array.isArray(payload['prepayments']) && payload['prepayments'].length) {
+    try { await preflightPrepaymentDeductions(provider, { ...request, payload }); }
+    catch (error) { const code = error instanceof Error && /^[a-z_]+$/.test(error.message) ? error.message : 'prepayment_preflight_failed'; return review(code); }
+  }
   const path = FINANCIAL_CONTRACTS[request.kind].path + (request.method === 'PATCH' ? `${encodeURIComponent(request.documentId!)}/` : '');
   try {
     const response = await provider.request({ ...request, payload, path });
