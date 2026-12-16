@@ -17,6 +17,19 @@ it('inclusive VAT is separated from the approved total without adding it again',
  const r=combinePhase2Previews([invoice('a','100','sales','TAX_INCLUSIVE')],[],undefined,rates);
  expect(r.totals).toMatchObject({subtotal:'86.96',tax:'13.04',total:'100.00'});
 });
+it.each([['edu','3350.00','313.04'],['sales','3492.50','455.54']])('mixes exclusive tuition and inclusive transport for %s without repricing either source', (tuitionRate,total,tax)=>{
+ const tuition=invoice('tuition','1000',tuitionRate), transport=invoice('transport','2400','sales','TAX_INCLUSIVE');
+ const r=combinePhase2Previews([tuition,transport],[{obligationId:'tuition',quantity:'1',unitAmount:'1000',eligible:true,discount:{kind:'percent',value:'5'}}],undefined,rates);
+ expect(r.blockers).toEqual([]);expect(r.totals).toMatchObject({extraDiscount:'50.00',total,tax});
+ expect(r.lines.map(l=>l.total)).toEqual([tuitionRate==='edu'?'950.00':'1092.50','2400.00']);
+ expect(r.payload.tax_amount_type).toBe('TAX_EXCLUSIVE');expect(r.payload.line_items[1]?.unit_amount).toBe('2086.96');expect(r.payload.line_items[1]?.discount).toBe(0);
+ expect(r.lines[1]?.['unit_amount']).toBe('2400');
+ expect(r.payload.status).toBe('DRAFT');expect(r.realSendAllowed).toBe(false);
+});
+it('refuses a mixed-pricing quantity conversion that would lose a source cent',()=>{
+ const r=combinePhase2Previews([invoice('tuition','1000','edu'),invoice('transport','2400','sales','TAX_INCLUSIVE')],[{obligationId:'transport',quantity:'3',unitAmount:'800',eligible:true}],undefined,rates);
+ expect(r.blockers).toContain('البند transport: تحويل السعر الشامل لا يحفظ المبلغ والضريبة بدقة؛ الإرسال ممنوع');
+});
 it('uses the official Wafeq fractional rate 0.15 as fifteen percent, not 0.15 percent',()=>{
  const r=combinePhase2Previews([invoice('actual-transport','1575')],[],undefined,[{id:'sales',rate:0.15,tax_type:'SALES'}]);
  expect(r.totals).toMatchObject({gross:'1575.00',subtotal:'1575.00',tax:'236.25',total:'1811.25'});expect(r.blockers).toEqual([]);

@@ -121,7 +121,16 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
    if(!typeTax['tax_rate_id']) blockers.push(`tax_mapping_missing:${taxKey}`);
    service={...service,tax_rate_id:typeTax['tax_rate_id'],general_exemption_reason:typeTax['general_exemption_reason'],tax_schema_version:2};
   }
-  const tax=find('policy','D05',value=>!present(value['item_id'])||value['item_id']===service['item_id']);
+  // Item-specific policies retain precedence; a service policy must never leak to another service.
+  const taxPolicies=maps.filter(m=>m['category']==='policy' && m['key']==='D05' && (m['school_id']==null || String(m['school_id'])===school));
+  const priceKind=String(source['kind']).startsWith('extra:')?'extra':String(source['kind']);
+  const yearPricing=(value:JsonRow)=>row(row(value['pricing_by_year'])[String(source['year_id'])]);
+  const hasItemPolicy=taxPolicies.some(m=>row(m['value'])['item_id']===service['item_id'] && present(service['item_id']));
+  const hasYearPolicy=taxPolicies.some(m=>present(yearPricing(row(m['value']))[priceKind]));
+  const hasServicePolicy=taxPolicies.some(m=>row(m['value'])['service_kind']===source['kind']);
+  const tax=find('policy','D05',value=>hasItemPolicy ? value['item_id']===service['item_id'] : hasYearPolicy ? present(yearPricing(value)[priceKind]) : hasServicePolicy ? !present(value['item_id']) && value['service_kind']===source['kind'] : !present(value['item_id']) && !present(value['service_kind']));
+  const yearMode=yearPricing(tax)[priceKind];
+  if(yearMode!=null) tax['tax_amount_type']=yearMode;
   const taxResolution=source['tax_rules_required']===true?resolveSourceTax(source,service,customerPolicy['customer_type']):{decision:undefined,blockers:[]};
   blockers.push(...taxResolution.blockers);
   if(!['TAX_INCLUSIVE','TAX_EXCLUSIVE'].includes(String(tax['tax_amount_type']))) blockers.push('tax_policy_required');

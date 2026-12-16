@@ -158,3 +158,22 @@ Retained258 verified student links; excluded two incomplete synthetic students w
 |18|Verified|Owner/staff/guardian scope and cross-student/draft denial retain live evidence and regression coverage.|
 
 **Decision:** phase two is not closed and is not ready for a new real financial send. A qualified current multi-line source with approved discounts and separate document approval is still required. Supplier live acceptance and a successful GitHub replay remain open; addresses need an authoritative source only if the business elects to populate them. No production publication, general posting, phase-three work or provider financial write occurred.
+
+## Final-decision continuation — Dec16 09:41 UTC
+**Phase two remains OPEN; no financial provider send is authorized.**
+
+| Area | Evidence this turn | Remaining |
+|---|---|---|
+| Existing student/contact | وسن سعيد عبد الله سعيد القحطاني,5158,2027/2028; existing official contact retained and triple identifiers read back5158 | None for this contact's identity linkage |
+| Existing setup | Target transport2400 round-trip/1575 one-way and sibling tuition5% read, not recreated | Due dates are actually null; selected student has no transport subscription/obligation and no applied discount |
+| Pricing | Same existing D05 updated with year-scoped exclusive tuition/inclusive transport and extras; real preview confirms exclusive tuition | Tax identity is not documented/verified; no fabricated citizenship |
+| Multi-line engineering | Mixed pricing now preserves source amounts and service discounts; provider-only exclusive normalization fails on cent loss | No qualified actual multi-line source to approve; simulated totals must not be presented as this student's approved invoice |
+| Real documents/statement | Student invoices/credits/payments0, paymentError=null; official journal statement matched0.00,0 lines | Actual new invoice/receipt/advance/credit/settlement creation remains unverified and forbidden without exact approval |
+| Billing address | Canonical optional source wf_student_refs.address;0/259 populated, not a linkage prerequisite | No geographic address invented; statutory invoice requirements remain independent |
+| Supplier | Canonical pc_suppliers; this group's active registry0 | Need real supplier identity/records to exercise supplier acceptance |
+| GitHub | Existing connector log confirms cloud replay stopped at20261215081021; corrected hash-pinned closed QA marker, ready=false; historical migrations untouched | Successful post-save run not yet observed; no green claim |
+| Verification scope | Unit/integration financial checks and real GET reads; signed-in browser Auth unavailable | No authenticated UI-save or external financial creation claim |
+
+No final eligible invoice preview exists: tuition source1000 has no date/applied discount; target transport setup2400 is not a subscription or an obligation for this student. D18 is approved only for2026-12-14, not the2027/2028 source period. Tax proof is absent. No source was invented to remove these blockers.
+
+Final checks this turn:75/75 affected Vitest tests;2/2 isolated-marker guards;29/29 release prerequisite tests. Latest app build/typecheck log was checked before completion. Original41 service links remain; current approved total50 includes the nine previously added target-year tuition links. No service link was added or modified this turn.

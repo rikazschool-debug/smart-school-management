@@ -113,6 +113,11 @@ def replay(root,manifest,target='vps',output=None,applied_versions=None,integrat
             db.sql('REVOKE ALL ON SCHEMA public FROM rikaz_mcp_admin;')
         for item in stream:
             print(canonical({'phase':'replay','target':target,'version':item['version']}),flush=True)
+            if item['version']=='20261215081021':
+                # The closed historical replay deliberately contains no test identity row.
+                # New test-only schema needs that identity, but never a ready/executable gate.
+                from bank_admin import isolated_closed_bank_marker
+                isolated_closed_bank_marker(db,item)
             source=read_sql(root/item['path'])
             # Existing files are immutable baseline input, including their historical syntax.
             # New files use the guarded transactional runner, matching the eventual live path.

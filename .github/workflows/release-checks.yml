@@ -46,9 +46,20 @@ jobs:
       - name: Test proposed MCP boundary without changing production
         run: docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=32m --cap-drop ALL --security-opt no-new-privileges --mount type=bind,src="$PWD/infrastructure/vps-app/release/mcp-review",dst=/review,readonly --entrypoint node node@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 /review/gateway-qa.mjs
       - name: Replay cloud schema without network or user data
+        env:
+          RK_RELEASE_QA_DIAGNOSTICS: release-artifacts
         run: |
           set -o pipefail
+          set +e
           python infrastructure/vps-app/release/qa.py --root . --manifest release-artifacts/manifest.json --target cloud --output release-artifacts/cloud-replay.json 2>&1 | tee release-artifacts/cloud-replay.log
+          replay_status=${PIPESTATUS[0]}
+          set -e
+          if [ "$replay_status" -ne 0 ]; then
+            diagnostic=$(tail -n 1 release-artifacts/cloud-replay.log)
+            diagnostic=${diagnostic//'%'/'%25'}
+            printf '::error title=Isolated cloud replay failed::%s\n' "$diagnostic"
+            exit "$replay_status"
+          fi
       - name: Replay VPS schema with its approved exception
         run: python infrastructure/vps-app/release/qa.py --root . --manifest release-artifacts/manifest.json --target vps --integration-acceptance --output release-artifacts/vps-replay.json --empty-archive release-artifacts/vps-empty.dump
       - name: Financial acceptance on the empty isolated replay

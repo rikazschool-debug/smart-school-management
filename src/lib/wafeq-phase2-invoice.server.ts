@@ -71,10 +71,11 @@ export function phase2OfficialDiscount(gross: bigint, discount: bigint) {
 export function combinePhase2Previews(previews: P2Row[], edits: InvoiceLineEdit[], invoiceDiscount: InvoiceDiscount | undefined, rates: P2Row[]) {
   if (!previews.length || previews.length > 10) throw new Error('اختر من بند واحد إلى عشرة بنود');
   const first = previews[0]!, head = p2Row(first['payload']), original = p2Row(first['source']);
+  const mixedPricing = previews.some(p => p2Row(p['payload'])['tax_amount_type'] !== head['tax_amount_type']);
   const blockers = previews.flatMap(p => Array.isArray(p['blockers']) ? p['blockers'].map(String) : []);
   const ids = previews.map(p => String(p2Row(p['source'])['id']));
   if (new Set(ids).size !== ids.length) throw new Error('لا يجوز تكرار الاستحقاق في الفاتورة');
-  if (previews.some(p => ['contact', 'branch', 'currency', 'tax_amount_type'].some(k => p2Row(p['payload'])[k] !== head[k]) || ['school_id', 'year_id', 'term', 'student_id'].some(k => p2Row(p['source'])[k] !== original[k]))) throw new Error('بنود الفاتورة يجب أن تخص الطالب والفرع والعام والفصل والعملة نفسها');
+  if (previews.some(p => ['contact', 'branch', 'currency'].some(k => p2Row(p['payload'])[k] !== head[k]) || ['school_id', 'year_id', 'term', 'student_id'].some(k => p2Row(p['source'])[k] !== original[k]))) throw new Error('بنود الفاتورة يجب أن تخص الطالب والفرع والعام والفصل والعملة نفسها');
   const lines = previews.map(p => {
     const source = p2Row(p['source']), payload = p2Row(p['payload']), line = p2Rows(payload['line_items'])[0] ?? {};
     const edit = edits.find(e => e.obligationId === source['id']);
@@ -85,7 +86,7 @@ export function combinePhase2Previews(previews: P2Row[], edits: InvoiceLineEdit[
     const saved = money(payload['discount_amount'] ?? line['discount_amount'] ?? '0');
     if (saved < 0n || saved > gross) throw new Error('خصم المصدر غير صالح');
     const extra = edit?.discount ? money(distributeDiscount([moneyText(gross - saved)], edit.discount)[0]) : 0n;
-    return { sourceId: String(source['id']), line: { ...line, quantity, unit_amount: unitAmount } as P2Row, gross, saved, extra, eligible: edit?.eligible !== false, discountAccount: payload['discount_account'] ?? line['discount_account'] };
+    return { sourceId: String(source['id']), line: { ...line, quantity, unit_amount: unitAmount } as P2Row, pricingMode: payload['tax_amount_type'], gross, saved, extra, eligible: edit?.eligible !== false, discountAccount: payload['discount_account'] ?? line['discount_account'] };
   });
   const allocationBase = lines.filter(l => l.eligible).map(l => moneyText(l.gross - l.saved - l.extra));
   if (invoiceDiscount && !allocationBase.length) throw new Error('اختر بندًا مستحقًا لخصم الفاتورة');
@@ -94,21 +95,28 @@ export function combinePhase2Previews(previews: P2Row[], edits: InvoiceLineEdit[
   const detail = lines.map(l => {
     const invoiceAmount = l.eligible ? allocated[index++] ?? 0n : 0n, discount = l.saved + l.extra + invoiceAmount, net = l.gross - discount;
     const rate = rates.find(r => r['id'] === l.line['tax_rate'] && r['is_active'] !== false && r['tax_type'] === 'SALES');
-    let tax = 0n, base = net;
+    let tax = 0n, base = net, percent = 0n;
     if (!rate || rate['rate'] == null) blockers.push(`البند ${l.sourceId}: معدل الضريبة النظامي غير متحقق`);
-    else { const rawRate = Number(rate['rate']); if (!Number.isFinite(rawRate) || rawRate < 0) throw new Error('معدل ضريبة غير صالح'); const percent = money(rawRate > 0 && rawRate <= 1 ? rawRate * 100 : rawRate); if (l.line['tax_exemption_reason'] && percent !== 0n) blockers.push(`البند ${l.sourceId}: سبب المعاملة الصفرية لا يطابق معدل الضريبة`); if (head['tax_amount_type'] === 'TAX_INCLUSIVE') { tax = (net * percent + (10000n + percent) / 2n) / (10000n + percent); base = net - tax; } else if (head['tax_amount_type'] === 'TAX_EXCLUSIVE') tax = (net * percent + 5000n) / 10000n; else blockers.push('سياسة احتساب الضريبة غير معتمدة'); }
-    const officialDiscount = phase2OfficialDiscount(l.gross, discount);
+    else { const rawRate = Number(rate['rate']); if (!Number.isFinite(rawRate) || rawRate < 0) throw new Error('معدل ضريبة غير صالح'); percent = money(rawRate > 0 && rawRate <= 1 ? rawRate * 100 : rawRate); if (l.line['tax_exemption_reason'] && percent !== 0n) blockers.push(`البند ${l.sourceId}: سبب المعاملة الصفرية لا يطابق معدل الضريبة`); if (l.pricingMode === 'TAX_INCLUSIVE') { tax = (net * percent + (10000n + percent) / 2n) / (10000n + percent); base = net - tax; } else if (l.pricingMode === 'TAX_EXCLUSIVE') tax = (net * percent + 5000n) / 10000n; else blockers.push('سياسة احتساب الضريبة غير معتمدة'); }
+    // Wafeq has one document pricing mode. Normalize mixed inputs to exclusive amounts,
+    // and fail closed unless the official unit/discount/tax reconstruct every source cent.
+    const convertedGross = mixedPricing && l.pricingMode === 'TAX_INCLUSIVE' ? l.gross - (l.gross * percent + (10000n + percent) / 2n) / (10000n + percent) : l.gross;
+    const convertedDiscount = mixedPricing ? convertedGross - base : discount;
+    const officialDiscount = phase2OfficialDiscount(convertedGross, convertedDiscount);
+    const providerUnit = mixedPricing ? moneyText((convertedGross * 100n + money(l.line['quantity']) / 2n) / money(l.line['quantity'])) : String(l.line['unit_amount']);
+    if (mixedPricing && ((money(providerUnit) * money(l.line['quantity']) + 50n) / 100n !== convertedGross || (base * percent + 5000n) / 10000n !== tax)) blockers.push(`البند ${l.sourceId}: تحويل السعر الشامل لا يحفظ المبلغ والضريبة بدقة؛ الإرسال ممنوع`);
     if (officialDiscount === undefined) blockers.push(`البند ${l.sourceId}: نسبة الخصم لا تحفظ مبلغ الخصم المعتمد بدقة؛ الإرسال ممنوع`);
     // Official native line.discount needs no document discount_account; saved Rikaz discounts keep their own mapping checks upstream.
     const total = base + tax;
     totals.gross += l.gross; totals.savedDiscount += l.saved; totals.extraDiscount += l.extra + invoiceAmount; totals.subtotal += base; totals.tax += tax; totals.total += total;
-    return { ...l.line, discount: officialDiscount ?? 0, sourceId: l.sourceId, discount_amount: moneyText(discount), ...(l.discountAccount ? { discount_account: l.discountAccount, discount_tax_rate: l.line['tax_rate'], ...(l.line['tax_exemption_reason'] ? { discount_tax_exemption_reason: l.line['tax_exemption_reason'] } : {}) } : {}), gross: moneyText(l.gross), savedDiscount: moneyText(l.saved), lineDiscount: moneyText(l.extra), invoiceDiscount: moneyText(invoiceAmount), net: moneyText(base), tax: moneyText(tax), total: moneyText(total), rate: rate?.['rate'] ?? null, eligible: l.eligible };
+    return { ...l.line, unit_amount: String(l.line['unit_amount']), provider_unit_amount: providerUnit, discount: officialDiscount ?? 0, sourceId: l.sourceId, discount_amount: moneyText(discount), ...(l.discountAccount ? { discount_account: l.discountAccount, discount_tax_rate: l.line['tax_rate'], ...(l.line['tax_exemption_reason'] ? { discount_tax_exemption_reason: l.line['tax_exemption_reason'] } : {}) } : {}), gross: moneyText(l.gross), savedDiscount: moneyText(l.saved), lineDiscount: moneyText(l.extra), invoiceDiscount: moneyText(invoiceAmount), net: moneyText(base), tax: moneyText(tax), total: moneyText(total), rate: rate?.['rate'] ?? null, eligible: l.eligible };
   });
   const separate = detail.filter(l => money(l['discount_amount']) > 0n && l['discount_account'] && l['discount_account'] !== p2Row(l)['account']);
   const firstLine = p2Row(detail[0]);
   // Header discounts can retain a separate account only for one proportional tax treatment.
-  const headerDiscount = separate.length > 0 && !!firstLine['discount_account'] && detail.every(l => ['tax_rate','tax_exemption_reason','discount_account','discount'].every(k => p2Row(l)[k] === firstLine[k]));
+  const headerDiscount = !mixedPricing && separate.length > 0 && !!firstLine['discount_account'] && detail.every(l => ['tax_rate','tax_exemption_reason','discount_account','discount'].every(k => p2Row(l)[k] === firstLine[k]));
   // Approved phase-two rule: mixed-tax discounts stay on their own service through native line percentages.
-  const { discount_amount: _amount, discount_account: _account, discount_tax_rate: _rate, discount_tax_exemption_reason: _reason, discount_cost_center: _center, ...header } = head;
-  return { studentName: first['studentName'], studentNumber: first['studentNumber'], branchName: first['branchName'], yearName: first['yearName'], term: first['term'], sourceIds: ids, payload: { ...header, ...(headerDiscount ? { discount_amount: moneyText(totals.savedDiscount + totals.extraDiscount), discount_account: firstLine['discount_account'], discount_tax_rate: firstLine['tax_rate'], ...(firstLine['tax_exemption_reason'] ? { discount_tax_exemption_reason: firstLine['tax_exemption_reason'] } : {}) } : {}), status: 'DRAFT', external_id: `rikaz:phase2:${ids.sort().join(':')}`, line_items: detail.map(({ sourceId: _id, gross: _g, savedDiscount: _s, lineDiscount: _l, invoiceDiscount: _i, net: _n, tax: _t, total: _total, rate: _r, eligible: _e, discount_amount: _da, discount_account: _dac, discount_tax_rate: _dtr, discount_tax_exemption_reason: _dte, ...line }) => ({ ...line, discount: headerDiscount ? 0 : line.discount })) }, lines: detail, totals: Object.fromEntries(Object.entries(totals).map(([k,v]) => [k, moneyText(v)])), blockers: [...new Set(blockers)], realSendAllowed: false };
+  const { discount_amount: _amount, discount_account: _account, discount_tax_rate: _rate, discount_tax_exemption_reason: _reason, discount_cost_center: _center, ...originalHeader } = head;
+  const header = { ...originalHeader, ...(mixedPricing ? { tax_amount_type: 'TAX_EXCLUSIVE' } : {}) };
+  return { studentName: first['studentName'], studentNumber: first['studentNumber'], branchName: first['branchName'], yearName: first['yearName'], term: first['term'], sourceIds: ids, payload: { ...header, ...(headerDiscount ? { discount_amount: moneyText(totals.savedDiscount + totals.extraDiscount), discount_account: firstLine['discount_account'], discount_tax_rate: firstLine['tax_rate'], ...(firstLine['tax_exemption_reason'] ? { discount_tax_exemption_reason: firstLine['tax_exemption_reason'] } : {}) } : {}), status: 'DRAFT', external_id: `rikaz:phase2:${ids.sort().join(':')}`, line_items: detail.map(({ provider_unit_amount: providerUnit, sourceId: _id, gross: _g, savedDiscount: _s, lineDiscount: _l, invoiceDiscount: _i, net: _n, tax: _t, total: _total, rate: _r, eligible: _e, discount_amount: _da, discount_account: _dac, discount_tax_rate: _dtr, discount_tax_exemption_reason: _dte, ...line }) => ({ ...line, unit_amount: providerUnit, discount: headerDiscount ? 0 : line.discount })) }, lines: detail, totals: Object.fromEntries(Object.entries(totals).map(([k,v]) => [k, moneyText(v)])), blockers: [...new Set(blockers)], realSendAllowed: false };
 }

@@ -21,6 +21,11 @@ describe('student and service tax decisions', () => {
   it('never applies the education rule to school transport', () => {
     expect(resolveSourceTax({ ...verified, kind: 'transport' }, mapping, 'guardian').decision).toMatchObject({ treatment: 'general_service', taxRateId: 'tax-standard' });
   });
+  it('does not require citizenship proof for transport taxed identically for everyone', () => {
+    const result=resolveSourceTax({ kind:'transport' },mapping,'student');
+    expect(result.blockers).toEqual([]);expect(result.decision).toMatchObject({treatment:'general_service',taxRateId:'tax-standard'});
+    expect(resolveSourceTax({kind:'transport'},{...mapping,tax_rate_id:''},'student').blockers).toEqual(['general_tax_mapping_required']);
+  });
   it.each([
     [{ kind: 'tuition' }, 'tax_identity_verification_required'],
     [{ ...verified, tax_identity_verified: false, kind: 'tuition' }, 'tax_identity_verification_required'],
@@ -85,6 +90,21 @@ describe('persisted invoice tax and discounts', () => {
   it('does not silently combine discounts posted to different accounts', () => {
     const changed = structuredClone(snapshot); changed.mappings.find(row => row.key === 'discount.siblings')!.value = { account_id: 'other-discount' };
     expect(buildSourcePreview(source, changed).blockers).toContain('discount_accounts_require_separate_review');
+  });
+  it('selects only the approved pricing policy for the source service',()=>{
+    const changed=structuredClone(snapshot);
+    changed.mappings.find(row=>row.key==='D05')!.value={service_kind:'tuition',tax_amount_type:'TAX_EXCLUSIVE'} as never;
+    changed.mappings.push({id:'transport-pricing',category:'policy',key:'D05',approved:true,value:{service_kind:'transport',tax_amount_type:'TAX_INCLUSIVE'}} as never);
+    expect(buildSourcePreview(source,changed).payload['tax_amount_type']).toBe('TAX_EXCLUSIVE');
+    const tr={...source,kind:'transport',discounts:[],amount:'100'};
+    changed.mappings.push({id:'transport-revenue',category:'revenue',key:'revenue.transport',approved:true,value:{account_id:'transport',...mapping}} as never);
+    expect(buildSourcePreview(tr,changed).payload['tax_amount_type']).toBe('TAX_INCLUSIVE');
+  });
+  it('extends the existing item policy for the approved year without repricing other years',()=>{
+    const changed=structuredClone(snapshot);
+    changed.mappings.find(row=>row.key==='D05')!.value={item_id:'uniform',tax_amount_type:'TAX_INCLUSIVE',pricing_by_year:{target:{tuition:'TAX_EXCLUSIVE',transport:'TAX_INCLUSIVE',extra:'TAX_INCLUSIVE'}}} as never;
+    expect(buildSourcePreview({...source,year_id:'target'},changed).payload['tax_amount_type']).toBe('TAX_EXCLUSIVE');
+    expect(buildSourcePreview({...source,year_id:'previous'},changed).blockers).toContain('tax_policy_required');
   });
   it('blocks an unmapped discount instead of dropping it from the invoice', () => {
     const changed = structuredClone(snapshot); changed.mappings = changed.mappings.filter(row => row.key !== 'discount.siblings');

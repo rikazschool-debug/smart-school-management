@@ -1261,3 +1261,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 ## Dec16 phase-two statements and payment reads
 - Student statement/document access remains scoped by `_wf_p2_authorize`, verified student contact, historical branches and live read approval. The resource-fence fix adds only official `journals` and `payments` GET reads; preview/reference resources and every provider write/posting permission are unchanged.
 - Incomplete contact/branch/date/currency/amount scope returns an incomplete statement with no substitute zero balance. Real owner-scoped checks returned matched0.00/zero movements and paymentError=null/zero payments. No family draft access, supplier write or financial-document grant was added.
+
+## Dec16 09:41 final pricing acceptance
+- Existing owner-authorized D05 edit keeps the same policy ID and year scopes; no role/grant/outlet permission changed. Identity proof is still required for Saudi tuition, never inferred from number/name alone. General transport/extra VAT requires its approved service mapping but not citizenship.
+- Mixed-pricing conversion retains per-student preview/discount authority and realSendAllowed=false. QA install identity is confined to a hash-pinned network-none container, financial ready=false; no live database or provider permission is added.

@@ -1,0 +1,2 @@
+- The closed test-install marker is rehearsed only in a network-none rk-release-qa container before its hash-pinned schema migration; ready remains false and active production bank connections refuse it. Why: empty schema replay needs install identity, never financial execution authority.
+- Keep PostgreSQL replay diagnostics in the isolated release artifact; never collect live database logs or credentials. Why: a fixed public error alone cannot identify the failing SQL.

@@ -19,7 +19,7 @@ export type TaxDecision = {
 export function resolveSourceTax(source: JsonRow, service: JsonRow, customerType: unknown): { decision?: TaxDecision | undefined; blockers: string[] } {
   const blockers: string[] = [];
   if (service['tax_schema_version'] !== TAX_SCHEMA_VERSION) return { blockers: ['tax_mapping_v2_required'] };
-  if (String(source['kind'] ?? '').startsWith('extra:')) {
+  if (source['kind'] === 'transport' || String(source['kind'] ?? '').startsWith('extra:')) {
     const taxRateId = String(service['tax_rate_id'] ?? '');
     if (!taxRateId) return { blockers: ['general_tax_mapping_required'] };
     return { blockers: [], decision: {
