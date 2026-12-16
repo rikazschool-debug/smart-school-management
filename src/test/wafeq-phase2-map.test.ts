@@ -6,8 +6,8 @@ import { simulatePhase2Acceptance } from '@/lib/wafeq-phase2-simulation.server';
 const student = { student_number: '000158', name: 'طالب اختبار', national_id: '1000000001', address: 'عنوان اختبار', guardian_name: 'ولي أمر', guardian_national_id: '1000000002', phone: '0500000000' };
 const field = { id: 'cf_student', name_ar: 'رقم الطالب', apply_to: ['CONTACTS'], config: { field_type: 'TEXT' } };
 const contact: P2Row = { ...studentContactPayload(student, field), id: 'co_student' };
-it('uses the same text 000158 in both references without using identity as tax registration', () => {
-  expect(contact['external_id']).toBe('000158'); expect(contact['custom_fields']).toEqual({ cf_student: '000158' }); expect(contact).not.toHaveProperty('tax_registration_number'); expect(contact).not.toHaveProperty('tax_identification_number');
+it('uses the same text 000158 in billing code and both references without using identity as tax registration', () => {
+  expect(contact['code']).toBe('000158'); expect(contact['external_id']).toBe('000158'); expect(contact['custom_fields']).toEqual({ cf_student: '000158' }); expect(contact).not.toHaveProperty('tax_registration_number'); expect(contact).not.toHaveProperty('tax_identification_number');
 });
 it('requires one active CONTACTS text field and never uses SALES term fields or NUMBER types', () => {
   expect(studentNumberField([field])).toEqual(field);
@@ -29,6 +29,8 @@ it('accepts exact reference/identity/field but blocks conflicts, stale links and
   expect(matchStudent(student, [], true, field, 'co_missing').state).toBe('review');
   expect(matchStudent(student, [{ ...contact, external_id: 'other' }], true, field).state).toBe('conflict');
   expect(matchStudent(student, [{ ...contact, external_id: '' }], true, field).state).toBe('review');
+  expect(matchStudent(student, [{ ...contact, code: '' }], true, field).state).toBe('review');
+  expect(matchStudent(student, [{ ...contact, code: 'other' }], true, field).state).toBe('conflict');
   expect(matchStudent(student, [{ id: 'same-name', name: student.name, phone: student.phone }], true, field).state).toBe('missing');
 });
 it('keeps each sibling independent and the student account across school/year/guardian changes', () => {

@@ -51,13 +51,14 @@ it('refresh: fractional fixed amounts reproduce cents and unsafe precision stays
   expect(phase2OfficialDiscount(10000000000000000n,1n)).toBeUndefined();
   expect(()=>phase2OfficialDiscount(100n,101n)).toThrow('invalid_discount');
 });
-it('refresh: mixed-tax independent discount accounts remain an accounting approval blocker, never a fake line field',()=>{
+it('refresh: mixed-tax discounts remain on their own service through native line percentages',()=>{
   const a=line('a','100','sales');
   const b=line('b','100','edu');
   const r=combinePhase2Previews([a,b].map(l=>({...l,payload:{...l.payload,discount_account:'separate'}})),[],{kind:'fixed',value:'20'},rates);
   expect(r.payload.line_items[0]).toMatchObject({discount:10,unit_amount:'100'});
   expect(r.payload.line_items[0]).not.toHaveProperty('discount_account');
-  expect(r.blockers.some(b=>b.includes('حساب الخصم المستقل'))).toBe(true);
+  expect(r.blockers).toEqual([]);
+  expect(r.payload.line_items.map(l=>l['discount'])).toEqual([10,10]);
 });
 it('refresh: proportional uniform-tax discount preserves its separate account through official header fields',()=>{
   const previews=[line('a','100','sales'),line('b','200','sales')].map(l=>({...l,payload:{...l.payload,discount_account:'separate'}}));

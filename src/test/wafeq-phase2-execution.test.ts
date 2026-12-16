@@ -10,10 +10,10 @@ const legacy={id:'contact',name:'Unchanged name',is_customer:true,external_id:''
 beforeEach(()=>{vi.clearAllMocks();mocks.access.mockResolvedValue({wafeq_organization_id:'provider',revision:1});mocks.rpc.mockImplementation(async(name,args)=>({data:name==='_wf_p2_sim_save'?{id:'saved',result:args._result,replayed:false}:null,error:null}));});
 it('plans and simulates one new student contact with identical leading-zero references and verified recovery',async()=>{
  expect(studentContactPlan(student,[],true,field).action).toBe('create');
- const r=await simulateStudentContactPlan(student,[],field);expect(r).toMatchObject({action:'create',dualReferenceVerified:true,recovered:true,noProviderWrites:true,noTrustedLinkSaved:true});expect(r.payload).toMatchObject({external_id:'000158',custom_fields:{cf_student:'000158'}});
+ const r=await simulateStudentContactPlan(student,[],field);expect(r).toMatchObject({action:'create',dualReferenceVerified:true,recovered:true,noProviderWrites:true,noTrustedLinkSaved:true});expect(r.payload).toMatchObject({code:'000158',external_id:'000158',custom_fields:{cf_student:'000158'}});
 });
 it('legacy repair preserves other custom fields and never edits identity or replaces a nonempty foreign reference',async()=>{
- const plan=studentContactPlan(student,[legacy],true,field);expect(plan).toMatchObject({action:'repair',contactId:'contact',payload:{external_id:'000158',custom_fields:{cf_student:'000158',cf_other:'Preserve me'}}});expect(plan.payload).not.toHaveProperty('company_identification');
+ const plan=studentContactPlan(student,[legacy],true,field);expect(plan).toMatchObject({action:'repair',contactId:'contact',payload:{code:'000158',external_id:'000158',custom_fields:{cf_student:'000158',cf_other:'Preserve me'}}});expect(plan.payload).not.toHaveProperty('company_identification');
  expect(await simulateStudentContactPlan(student,[legacy],field)).toMatchObject({action:'repair',originalContactId:'contact',dualReferenceVerified:true,recovered:true});
  for(const changed of [{external_id:'other'},{custom_fields:{cf_student:'other'}}])expect(studentContactPlan(student,[{...legacy,...changed}],true,field).action).toBe('blocked');
 });
@@ -21,8 +21,8 @@ it('failed enumeration, duplicate identity, missing identifiers and lost previou
  expect(studentContactPlan(student,[],false,field).action).toBe('blocked');expect(studentContactPlan(student,[legacy,legacy],true,field).action).toBe('blocked');expect(studentContactPlan({...student,national_id:''},[],true,field).action).toBe('blocked');expect(studentContactPlan(student,[],true,field,'old').action).toBe('blocked');
  expect(studentContactPlan({...student,address:''},[],true,field).action).toBe('create');expect(studentMatchCategory(matchStudent({...student,address:''},[],true,field))).toBe('missing');
 });
-it('an already verified dual-reference customer is reused without creating a simulated or real contact',async()=>{
- const r=await simulateStudentContactPlan(student,[{...legacy,external_id:'000158',custom_fields:{cf_student:'000158'}}],field,'contact');expect(r).toMatchObject({action:'reuse',contactId:'contact',noTrustedLinkSaved:true});expect(mocks.rpc).not.toHaveBeenCalled();
+it('an already verified billing-code and dual-reference customer is reused without creating a simulated or real contact',async()=>{
+ const r=await simulateStudentContactPlan(student,[{...legacy,code:'000158',external_id:'000158',custom_fields:{cf_student:'000158'}}],field,'contact');expect(r).toMatchObject({action:'reuse',contactId:'contact',noTrustedLinkSaved:true});expect(mocks.rpc).not.toHaveBeenCalled();
 });
 it('supplier creation is independent, persists only an isolated result, and never requires student or guardian data',async()=>{
  const r=await phase2SimulateSupplier('actor','org','connection','Synthetic supplier');expect(r.outcome).toBe('succeeded');const call=mocks.rpc.mock.calls.find(([name])=>name==='_wf_p2_sim_save');expect(call?.[1]).toMatchObject({_student:null,_operation:'supplier.create',_request:{name:'Synthetic supplier',is_supplier:true},_result:{isolated:true,noProviderWrites:true,noTrustedLinkSaved:true}});

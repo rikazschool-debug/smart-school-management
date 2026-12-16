@@ -23,26 +23,27 @@ export function matchStudent(s: P2Row, contacts: P2Row[], complete: boolean, fie
   if (!field) return { state: 'review', reason: 'يلزم تهيئة حقل رقم الطالب في وافق' };
   const number = s['student_number'];
   const customMatches = contacts.filter(c => p2Row(c['custom_fields'])[String(field['id'])] === number);
-  if (customMatches.length > 1 || customMatches.some(c => (!!c['external_id'] && c['external_id'] !== number) || !contactIdentity(c).includes(s['national_id']))) return { state: 'conflict', reason: 'حقل رقم الطالب مستخدم بهوية أو مرجع خارجي مختلف أو لدى أكثر من جهة؛ لا إنشاء أو استبدال تلقائي' };
-  const exact = contacts.filter(c => c['external_id'] === number);
-  if (exact.length > 1) return { state: 'conflict', reason: 'تعدد جهات الاتصال المطابقة لرقم الطالب' };
+  if (customMatches.length > 1 || customMatches.some(c => ['external_id', 'code'].some(k => !!c[k] && c[k] !== number) || !contactIdentity(c).includes(s['national_id']))) return { state: 'conflict', reason: 'حقل رقم الطالب مستخدم بهوية أو معرّف فوترة أو مرجع خارجي مختلف أو لدى أكثر من جهة؛ لا إنشاء أو استبدال تلقائي' };
+  const exact = contacts.filter(c => c['external_id'] === number || c['code'] === number);
+  if (exact.length > 1) return { state: 'conflict', reason: 'تعدد جهات الاتصال المطابقة لرقم الطالب أو معرّف الفوترة' };
   if (exact.length === 1) {
     const c = exact[0]!;
     if (contacts.some(other => other['id'] !== c['id'] && contactIdentity(other).includes(s['national_id']))) return { state: 'conflict', reason: 'هوية الطالب موجودة في أكثر من جهة؛ يلزم مراجعة دون دمج تلقائي' };
-    if (c['is_customer'] !== true || !contactIdentity(c).includes(s['national_id']) || (previous && previous !== c['id'])) return { state: 'conflict', reason: 'تعارض الهوية أو المرجعين أو الربط السابق' };
+    if (c['is_customer'] !== true || !contactIdentity(c).includes(s['national_id']) || (previous && previous !== c['id']) || ['external_id', 'code'].some(k => !!c[k] && c[k] !== number)) return { state: 'conflict', reason: 'تعارض الهوية أو معرّف الفوترة أو المرجع الخارجي أو الربط السابق' };
     const custom = p2Row(c['custom_fields'])[String(field['id'])];
-    if (custom !== number) return custom == null || custom === '' ? { state: 'review', reason: 'المرجع الخارجي والهوية مطابقان؛ يلزم استكمال حقل رقم الطالب بتأكيد صريح' } : { state: 'conflict', reason: 'حقل رقم الطالب يحمل مرجعًا مختلفًا؛ لا يُستبدل' };
-    return { state: previous ? 'linked' : 'ready', reason: 'تطابق نصي تام للرقم والهوية والحقل المخصص', contactId: String(c['id']) };
+    if (custom !== number && custom != null && custom !== '') return { state: 'conflict', reason: 'حقل رقم الطالب يحمل مرجعًا مختلفًا؛ لا يُستبدل' };
+    if (custom !== number || c['external_id'] !== number || c['code'] !== number) return { state: 'review', reason: 'الهوية والمراجع الموجودة مطابقة؛ يلزم استكمال معرّف الفوترة والمرجع الخارجي وحقل رقم الطالب بتأكيد صريح' };
+    return { state: previous ? 'linked' : 'ready', reason: 'تطابق نصي تام للرقم والهوية ومعرّف الفوترة والحقل المخصص', contactId: String(c['id']) };
   }
   if (previous) return { state: 'review', reason: 'فقدان ربط سابق؛ لا يُنشأ عميل بديل' };
   const old = contacts.filter(c => contactIdentity(c).includes(s['national_id']));
-  if (old.length > 1 || old.some(c => !!c['external_id'] && c['external_id'] !== number)) return { state: 'conflict', reason: 'تعارض مرجع عميل قديم أو تعدد نتائج الهوية' };
-  if (old.length) return { state: 'review', reason: 'عميل قديم مطابق بالهوية؛ يحتاج استكمال المرجعين بتصريح مستقل' };
-  return { state: 'missing', reason: 'غير موجود بعد اكتمال البحث؛ الإنشاء في هذه المرحلة بالمحاكاة فقط' };
+  if (old.length > 1 || old.some(c => ['external_id', 'code'].some(k => !!c[k] && c[k] !== number))) return { state: 'conflict', reason: 'تعارض معرّف عميل قديم أو تعدد نتائج الهوية' };
+  if (old.length) return { state: 'review', reason: 'عميل قديم مطابق بالهوية؛ يحتاج استكمال معرّف الفوترة والمرجعين بتصريح مستقل' };
+  return { state: 'missing', reason: 'غير موجود بعد اكتمال البحث؛ الإنشاء التجريبي يتطلب تأكيد مدير النظام' };
 }
 export function studentContactPayload(s: P2Row, field: P2Row): P2Row {
   if (studentContactMissing(s).length || !studentNumberField([field])) throw new Error('student_contact_not_ready');
-  return { name: s['name'], external_id: s['student_number'], is_customer: true, ...(typeof s['address'] === 'string' && s['address'].trim() ? { address: s['address'] } : {}), phone: s['phone'], company_identification: [{ type: String(s['national_id']).startsWith('1') ? 'NAT' : 'IQA', value: s['national_id'] }], custom_fields: { [String(field['id'])]: s['student_number'] } };
+  return { name: s['name'], code: s['student_number'], external_id: s['student_number'], is_customer: true, ...(typeof s['address'] === 'string' && s['address'].trim() ? { address: s['address'] } : {}), phone: s['phone'], company_identification: [{ type: String(s['national_id']).startsWith('1') ? 'NAT' : 'IQA', value: s['national_id'] }], custom_fields: { [String(field['id'])]: s['student_number'] } };
 }
 export function supplierContactPayload(name: string): P2Row { if (!name.trim()) throw new Error('supplier_name_required'); return { name: name.trim(), is_supplier: true }; }
 export function verifyPhase2Items(items: P2Row[]) {
@@ -80,8 +81,8 @@ export function studentContactPlan(student: P2Row, contacts: P2Row[], complete: 
   if (match.state === 'missing') return { action: 'create' as const, match, payload: studentContactPayload(student, field) };
   const legacy = contacts.filter(c => contactIdentity(c).includes(student['national_id']));
   const old = legacy[0], number = student['student_number'], key = String(field['id']);
-  if (previous || legacy.length !== 1 || !old || !old['id'] || old['external_id'] && old['external_id'] !== number || p2Row(old['custom_fields'])[key] && p2Row(old['custom_fields'])[key] !== number) return { action: 'blocked' as const, match };
-  return { action: 'repair' as const, match, contactId: String(old['id']), payload: { external_id: number, is_customer: true, custom_fields: { ...p2Row(old['custom_fields']), [key]: number } } };
+  if (previous || legacy.length !== 1 || !old || !old['id'] || ['external_id', 'code'].some(k => old[k] && old[k] !== number) || p2Row(old['custom_fields'])[key] && p2Row(old['custom_fields'])[key] !== number) return { action: 'blocked' as const, match };
+  return { action: 'repair' as const, match, contactId: String(old['id']), payload: { code: number, external_id: number, is_customer: true, custom_fields: { ...p2Row(old['custom_fields']), [key]: number } } };
 }
 /** Supplier identity is the selected registry record, never a similar name or a student's reference. */
 export function supplierMatch(supplier: P2Row, contacts: P2Row[], previous?: string) {

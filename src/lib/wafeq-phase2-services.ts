@@ -7,6 +7,24 @@ export function serviceDimension(sku: string) {
   const map = WAFEQ_PHASE2_ITEMS.find(i => i.sku === sku); if (!map) throw new Error('الصنف ليس في الخريطة المعتمدة');
   const parts = sku.split('-'); return { ...map, kind: parts[1] === 'TUI' ? 'tuition' : 'transport', stageCode: parts[1] === 'TUI' ? parts[2] : '', level: parts[1] === 'TUI' ? parts[3] : '', transportOption: parts[1] === 'TRN' ? `${parts[2]}-${parts[3]}` : '' };
 }
+export type ServiceSourceSelector = { branchCode: string; stageName?: string; gradeName?: string; transportType?: string };
+/** Exact structural mapping from the approved workbook; no fuzzy name or provider-price inference. */
+export function serviceSkuForSource(source: ServiceSourceSelector) {
+  const branch = source.branchCode;
+  if (!['DHB', 'DHG', 'AJY', 'QAN'].includes(branch)) return null;
+  if (source.transportType !== undefined) {
+    const prefix = source.transportType === 'round_trip' ? 'RT' : ['outbound', 'return'].includes(source.transportType) ? 'OW' : '';
+    const sku = prefix ? `${branch}-TRN-${prefix}-BASE` : '';
+    return WAFEQ_PHASE2_ITEMS.some(i => i.sku === sku) ? sku : null;
+  }
+  const stage = String(source.stageName ?? '').replace(/[أإآ]/g, 'ا');
+  const stageCode = stage.includes('رياض') ? 'KG' : stage.includes('متوسط') ? 'MID' : stage.includes('ثانوي') ? 'SEC' : stage.includes('ابتدائي') ? branch === 'DHG' ? 'EARLY' : 'PRI' : '';
+  const grade = String(source.gradeName ?? '').trim().toLocaleLowerCase().replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').split(' ').map(part => part.replace(/^ال/, '')).join(' ');
+  const levels: Record<string, number> = { 'اول': 1, 'اول متوسط': 1, 'ثاني': 2, 'الثاني متوسط': 2, 'ثاني متوسط': 2, 'ثالث': 3, 'الثالث متوسط': 3, 'ثالث متوسط': 3, 'رابع': 4, 'خامس': 5, 'سادس': 6, 'kg1': 1, 'kg2': 2, 'kg3': 3 };
+  const level = levels[grade];
+  const sku = stageCode && level ? `${branch}-TUI-${stageCode}-${String(level).padStart(2, '0')}` : '';
+  return WAFEQ_PHASE2_ITEMS.some(i => i.sku === sku) ? sku : null;
+}
 export function serviceBinding(source: P2Row, enrollment: P2Row, links: P2Row[], organization: unknown, revision: unknown, liveItems: P2Row[]) {
   const school = source['school_id'], year = source['year_id'], kind = source['kind'];
   const transport = p2Row(source['transport']);

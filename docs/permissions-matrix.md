@@ -1230,3 +1230,8 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Existing owner/scoped registration link authority is unchanged. Lookup/preview scans all contact categories for canonical-number/identity collisions; it never sends provider writes. The final student proof rechecks the current canonical reference, national identity, previous link and custom-field definition before persistence.
 - Student/supplier link success additionally requires exact persisted readback under unchanged connection identity. No new supplier/customer/financial write grants, no family DRAFT access, no general posting.
 - Live provider owner-read diagnostics prove3 existing issued invoice reads/official PDF downloads only; signed-in application save/reload and student/family download acceptance remain unverified.
+
+## Dec16 authorized billing-code and bulk service execution
+- Only the existing owner-authorized demo contact execution may create/repair contacts. Billing code, external_id and the CONTACTS student-number field must all equal immutable C-Smart; any conflicting identity/reference stops the write. Unknown outcomes remain non-reclaimable and never auto-resend.
+- Owner-only bulk service approval accepts only the explicit workbook stage/grade/transport structure, verifies the existing approved branch and exact current item, and rereads each persisted link. It grants no provider item/branch/price write, financial document, posting or delegated configuration authority.
+- Missing address remains an invoice prerequisite only and does not disable the owner contact action. Actual first-contact provider/local readback and41 persisted service approvals are evidence; the remaining contact batch is still in progress at this checkpoint.

@@ -14,8 +14,9 @@ beforeEach(() => {
   mocks.rpc.mockImplementation(async (name: string) => ({ data: name === '_wf_secret' ? secret : name === '_wf_owner' ? true : null, error: null }));
   mocks.fetch.mockImplementation(async (url: string) => new Response(JSON.stringify({ count: url.includes('/custom-fields/') ? 2 : 0, next: null, results: url.includes('/custom-fields/') ? [number, term] : [] })));
 });
-it('uses the actual contact field and preserves000158 identically in external_id and custom_fields', () => {
+it('uses the actual contact field and preserves000158 identically in code, external_id and custom_fields', () => {
   const payload = studentContactPayload({ student_number: '000158', name: 'طالب اختباري', national_id: '1000000001', address: 'عنوان اختباري', guardian_name: 'ولي أمر اختباري', guardian_national_id: '1000000002', phone: '0500000000' }, studentNumberField([number])!);
+  expect(payload['code']).toBe('000158');
   expect(payload['external_id']).toBe('000158');
   expect(payload['custom_fields']).toEqual({ cf_hcPjTfApF8cp7TVxyhBjvo: '000158' });
   expect(studentNumberField([{ ...number, config: { field_type: 'LONG_TEXT' } }])).toBeUndefined();
@@ -44,9 +45,9 @@ it('missing or duplicate current term definitions cannot report field readiness'
   mocks.fetch.mockImplementation(async (url: string) => new Response(JSON.stringify({ count: url.includes('/custom-fields/') ? 3 : 0, next: null, results: url.includes('/custom-fields/') ? [number, term, term] : [] })));
   expect(await phase2Catalog('owner', 'org', 'connection')).toMatchObject({ termFieldReady: false, termFieldId: null });
 });
-it('both courses remain suspended for revenue/tax approval and both legacy transport rows remain disabled even if present', () => {
+it('both courses retain approved account 417 and 15% VAT but stay unusable while absent, and legacy transport remains disabled', () => {
   const rows = additionalWorkbookItems([{ sku: 'DHB-TRN-FAR', is_active: true }]);
-  expect(rows.filter(r => r.active).every(r => !r.usable && r.reason.includes('حساب الإيرادات والمعاملة الضريبية'))).toBe(true);
+  expect(rows.filter(r => r.active).every(r => !r.usable && r.revenue_account === '417' && r.vat_percent === 15 && r.reason.includes('غير موجود'))).toBe(true);
   expect(rows.filter(r => !r.active).every(r => !r.usable && r.reason.includes('يبقى خارج التفعيل'))).toBe(true);
   expect(rows.find(r => r.sku === 'DHB-TRN-FAR')?.state).toBe('conflict');
 });

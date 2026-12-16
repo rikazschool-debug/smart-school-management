@@ -53,7 +53,7 @@ export function phase2CreditPreview(original: JsonRow, amount: string, reason: s
   return { payload, originalInvoiceId: String(original['id']), application: { invoice: original['id'], amount }, noOriginalEdit: true };
 }
 export function verifyContactReadback(student: P2Row, contact: P2Row, field: string) {
-  return contact['external_id'] === student['student_number'] && p2Row(contact['custom_fields'])[field] === student['student_number'] && contactIdentity(contact).includes(student['national_id']);
+  return contact['code'] === student['student_number'] && contact['external_id'] === student['student_number'] && p2Row(contact['custom_fields'])[field] === student['student_number'] && contactIdentity(contact).includes(student['national_id']);
 }
 export type InvoiceDiscount = { kind: 'fixed' | 'percent'; value: string };
 export type InvoiceLineEdit = { obligationId: string; quantity: string; unitAmount: string; discount?: InvoiceDiscount | undefined; eligible: boolean };
@@ -108,7 +108,7 @@ export function combinePhase2Previews(previews: P2Row[], edits: InvoiceLineEdit[
   const firstLine = p2Row(detail[0]);
   // Header discounts can retain a separate account only for one proportional tax treatment.
   const headerDiscount = separate.length > 0 && !!firstLine['discount_account'] && detail.every(l => ['tax_rate','tax_exemption_reason','discount_account','discount'].every(k => p2Row(l)[k] === firstLine[k]));
-  if (separate.length && !headerDiscount) blockers.push('خصومات متعددة الضرائب أو النسب مع حساب الخصم المستقل تحتاج اعتماد تمثيل محاسبي؛ لا تُحوّل إلى قيد تخميني');
+  // Approved phase-two rule: mixed-tax discounts stay on their own service through native line percentages.
   const { discount_amount: _amount, discount_account: _account, discount_tax_rate: _rate, discount_tax_exemption_reason: _reason, discount_cost_center: _center, ...header } = head;
   return { studentName: first['studentName'], studentNumber: first['studentNumber'], branchName: first['branchName'], yearName: first['yearName'], term: first['term'], sourceIds: ids, payload: { ...header, ...(headerDiscount ? { discount_amount: moneyText(totals.savedDiscount + totals.extraDiscount), discount_account: firstLine['discount_account'], discount_tax_rate: firstLine['tax_rate'], ...(firstLine['tax_exemption_reason'] ? { discount_tax_exemption_reason: firstLine['tax_exemption_reason'] } : {}) } : {}), status: 'DRAFT', external_id: `rikaz:phase2:${ids.sort().join(':')}`, line_items: detail.map(({ sourceId: _id, gross: _g, savedDiscount: _s, lineDiscount: _l, invoiceDiscount: _i, net: _n, tax: _t, total: _total, rate: _r, eligible: _e, discount_amount: _da, discount_account: _dac, discount_tax_rate: _dtr, discount_tax_exemption_reason: _dte, ...line }) => ({ ...line, discount: headerDiscount ? 0 : line.discount })) }, lines: detail, totals: Object.fromEntries(Object.entries(totals).map(([k,v]) => [k, moneyText(v)])), blockers: [...new Set(blockers)], realSendAllowed: false };
 }

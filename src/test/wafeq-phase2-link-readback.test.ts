@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), fetch: vi.fn() })
 vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: { rpc: mocks.rpc, from: mocks.from } }));
 import { phase2Lookup } from '@/lib/wafeq-phase2.server';
 const field = { id: 'cf_student', name_ar: 'رقم الطالب', apply_to: ['CONTACTS'], config: { field_type: 'TEXT' } };
-const contact = { id: 'contact', is_customer: true, external_id: '000158', company_identification: [{ type: 'NAT', value: '1000000001' }], custom_fields: { cf_student: '000158' } };
+const contact = { id: 'contact', is_customer: true, code: '000158', external_id: '000158', company_identification: [{ type: 'NAT', value: '1000000001' }], custom_fields: { cf_student: '000158' } };
 const secret = { org_id: 'org', environment: 'demo', status: 'connected', revision: 1, wafeq_organization_id: 'al-raa', auth_method: 'api_key', api_key: 'synthetic', read_approval: { id: 'approval', connection: 'connection', revision: 1, organization: 'al-raa', resources: ['customers'], duration: 'until_revoked', expiresAt: null, origin: 'https://rikaz.test' } };
 let saved: boolean, wrongReadback: boolean, changedStudent: boolean, studentReads: number;
 beforeEach(() => {

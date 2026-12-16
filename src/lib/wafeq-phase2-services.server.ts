@@ -1,6 +1,6 @@
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { phase2Access, phase2Read } from './wafeq-phase2.server';
-import { WAFEQ_PHASE2_BRANCHES, serviceDimension, serviceCoverage } from './wafeq-phase2-services';
+import { WAFEQ_PHASE2_BRANCHES, serviceDimension, serviceCoverage, serviceSkuForSource } from './wafeq-phase2-services';
 import { WAFEQ_PHASE2_ORGANIZATION } from './wafeq-phase2-map';
 import { p2Rows, verifyPhase2Items, type P2Row } from './wafeq-phase2';
 export async function serviceSetup(actor: string, org: string, connection: string, school = '', year = '') {
@@ -42,4 +42,23 @@ export async function serviceSave(actor: string, org: string, connection: string
   const current = await phase2Access(actor, org, connection);
   if (persisted.error || !persisted.data || current['revision'] !== secret['revision'] || current['wafeq_organization_id'] !== secret['wafeq_organization_id'] || ['school_id','year_id','stage_id','grade_id','source_transport_type','sku','approved'].some(key => (persisted.data as unknown as P2Row)[key] !== input[key])) throw new Error('حُفظ الطلب لكن لم تتأكد إعادة قراءته بنفس البيانات والاتصال؛ أعد القراءة قبل الاعتماد');
   return { id: r.data, approved: input['approved'] === true, localOnly: true, persistenceVerified: true };
+}
+/** One owner-confirmed action approves only exact workbook mappings; every row is independently reread. */
+export async function approveServiceMatches(actor: string, org: string, connection: string, school: string, year: string) {
+  const setup = await serviceSetup(actor, org, connection, school, year);
+  if (!setup.years.some(y => y.id === year)) throw new Error('العام غير متاح');
+  const branchLink = await supabaseAdmin.from('wf_school_links').select('branch_id').eq('connection_id', connection).eq('school_id', school).eq('approved', true).single();
+  const branchCode = Object.entries(WAFEQ_PHASE2_BRANCHES).find(([, id]) => id === branchLink.data?.branch_id)?.[0];
+  if (branchLink.error || !branchCode) throw new Error('يلزم ربط فرع متحقق قبل اعتماد الخدمات');
+  if (!setup.coverage) throw new Error('تعذر قراءة تغطية الخدمات');
+  const requests: P2Row[] = setup.grades.map(grade => ({ school_id: school, year_id: year, stage_id: grade['stage_id'], grade_id: grade['id'], source_transport_type: '', sku: serviceSkuForSource({ branchCode, stageName: String(setup.stages.find(s => s['id'] === grade['stage_id'])?.['name'] ?? ''), gradeName: String(grade['name'] ?? '') }), approved: true }));
+  for (const type of [...new Set(setup.coverage.filter(c => c['kind'] === 'transport').map(c => String(c['source_transport_type'])))]) requests.push({ school_id: school, year_id: year, stage_id: null, grade_id: null, source_transport_type: type, sku: serviceSkuForSource({ branchCode, transportType: type }), approved: true });
+  let approved = 0, skipped = 0;
+  for (const request of requests) {
+    if (!request['sku']) { skipped++; continue; }
+    const saved = await serviceSave(actor, org, connection, request);
+    if (!saved.persistenceVerified) throw new Error('لم يثبت حفظ ربط الخدمة؛ توقف الاعتماد');
+    approved++;
+  }
+  return { approved, skipped, total: requests.length, persistenceVerified: true, localOnly: true };
 }
