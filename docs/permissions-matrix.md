@@ -1299,3 +1299,8 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 ## Dec16 16:55 — Synthetic fallback only
 - No permission or policy changed. Shared payment proof retains exact student/contact/outlet/account/allocation and issued-invoice checks; synthetic provider acceptance remains false. Existing bank-only review and cross-child isolation acceptance were not rerun or bypassed.
 - Desktop/mobile synthetic print controls use frozen scenario results; no privileged live session was fabricated and no actual financial operation was authorized by this test.
+
+## Dec16 17:22 — Reload recovery and sections09/10 acceptance
+- Collection recovery stores only a student-scoped transient request key plus uncertain/recorded state and the saved collection ID in the browser tab; it grants no role, read scope or write capability. Existing RLS/RPC checks remain authoritative. Submission fails closed when that transient recovery state cannot be stored; restoration queries the same authorized student+key and never creates another collection.
+- New electronic-cheque/COD/deferred evidence tests and the1000/20/3/977 settlement cycle add no grants or policy changes. Actual five methods/outlet/grants/accounts/bank links were read only; all test fixtures rolled back. Bank review, owner setup, method-specific staff and cross-child rules remain unchanged.
+- Mada150 and cash200 remain blocked by actual source/reference/account/period inputs. No financial send, contact/invoice/payment creation, general-posting activation, publication or VPS change occurred.

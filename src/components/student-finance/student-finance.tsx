@@ -176,9 +176,23 @@ function TransferFiles({ files }: { files: TransferFile[] }) { const tx = useT()
 
 const obLabel = (o: Obligation) => `${KIND_LABEL[o.kind]} — ${TERM_LABEL(o.term)}`;
 
+type CollectionRecovery = { key: string; state: "editing" | "uncertain" | "recorded"; collectionId?: string };
+function readCollectionRecovery(raw: string | null): CollectionRecovery | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Partial<CollectionRecovery>;
+    if (typeof value.key !== "string" || !/^[0-9a-f-]{36}$/i.test(value.key) || !["editing", "uncertain", "recorded"].includes(String(value.state))) return null;
+    if (value.state === "recorded" && (typeof value.collectionId !== "string" || !/^[0-9a-f-]{36}$/i.test(value.collectionId))) return null;
+    return { key: value.key, state: value.state, ...(value.collectionId ? { collectionId: value.collectionId } : {}) } as CollectionRecovery;
+  } catch { return null; }
+}
+
 function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: string; onClose: () => void; onDone: () => void }) { const tx = useT();
   const notify = useServerFn(processRecordedStudentCollection), qc = useQueryClient();
-  const key = useMemo(() => crypto.randomUUID(), []);
+  const recoveryStorageKey = `sf:collection-recovery:${studentId}`;
+  const [key, setKey] = useState<string>(() => crypto.randomUUID());
+  const [recoveryReady, setRecoveryReady] = useState(false);
+  const [recoveryError, setRecoveryError] = useState(false);
   const prevYear = new Map((f.previous ?? []).map((p) => [p.obligation.id, p.year]));
   const open = [...f.obligations, ...(f.previous ?? []).map((p) => p.obligation)].filter((o, i, all) => o.status === "pending" && num(o.balance.remaining) > 0 && all.findIndex((x) => x.id === o.id) === i);
   const [amounts, setAmounts] = useState<Record<string, string>>({});
@@ -188,6 +202,32 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const [uncertain, setUncertain] = useState(false);
   const [officialReceiptId, setOfficialReceiptId] = useState('');
   const [transfer, setTransfer] = useState<File[]>([]);
+  useEffect(() => {
+    try {
+      const saved = readCollectionRecovery(sessionStorage.getItem(recoveryStorageKey));
+      const restored = saved ?? { key, state: "editing" as const };
+      if (saved) {
+        setKey(saved.key);
+        if (saved.state === "uncertain") setUncertain(true);
+        if (saved.state === "recorded" && saved.collectionId) setRecordedId(saved.collectionId);
+      }
+      sessionStorage.setItem(recoveryStorageKey, JSON.stringify(restored));
+      setRecoveryReady(true);
+      setRecoveryError(false);
+    } catch { setRecoveryReady(false); setRecoveryError(true); }
+    // Restore once for this student; later changes are persisted by the explicit submit/recovery actions.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recoveryStorageKey]);
+  const saveRecovery = (state: CollectionRecovery["state"], collectionId?: string) => {
+    setRecoveryReady(false);
+    try {
+      const value: CollectionRecovery = { key, state, ...(collectionId ? { collectionId } : {}) };
+      sessionStorage.setItem(recoveryStorageKey, JSON.stringify(value));
+      setRecoveryReady(true);
+      setRecoveryError(false);
+    } catch { setRecoveryError(true); /* The form stays disabled because reload-safe recovery is unavailable. */ }
+  };
+  const finish = (done: boolean) => { try { sessionStorage.removeItem(recoveryStorageKey); } catch { /* A completed server record remains idempotent by its original key. */ } if (done) onDone(); else onClose(); };
   // payer is always the signed-in employee recording the payment (enforced by the server); shown read-only
   const me = useQuery({ queryKey: ["my-profile-name"], queryFn: async () => { const { data: u } = await db.auth.getUser(); if (!u.user) return ""; const { data } = await db.from("profiles").select("full_name").eq("id", u.user.id).maybeSingle(); return String(data?.["full_name"] ?? ""); } });
   useEffect(() => { if (me.data) setV((x) => ({ ...x, payer: me.data! })); }, [me.data]);
@@ -198,7 +238,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const {outlets,outlet,method:chMethod,useChannels}=selected;
   useEffect(() => { if (useChannels && chMethod && v.method !== chMethod.base_method) setV((x) => ({ ...x, method: chMethod.base_method, collection_confirmed:false })); }, [useChannels, chMethod, v.method]);
   const needsEvidence=collectionNeedsEvidence(chMethod?.config??{});
-  const channelOk = selected.ok && (!needsEvidence || (v.collection_confirmed && !!v.ref.trim()));
+  const channelOk = recoveryReady && selected.ok && (!needsEvidence || (v.collection_confirmed && !!v.ref.trim()));
   const rows = open.filter((o) => amounts[o.id]).map((o) => ({ obligation_id: o.id, amount: Number(amounts[o.id]) }));
   const ok = channelOk && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
   const total = rows.reduce((s, r) => s + r.amount, 0);
@@ -218,7 +258,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
         readReceipt: async () => {const r=await db.rpc("sf_student_receipts",{_student:studentId});return {data:r.data as Row[] | null,error:r.error};},
       });
     },
-    onSuccess: (result) => { setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success(result.receipt ? tx("sf.t48", { p0: String(result.receipt["number"]) }) : tx("sf.612")); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
+    onSuccess: (result) => { saveRecovery('recorded', result.collectionId); setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success(result.receipt ? tx("sf.t48", { p0: String(result.receipt["number"]) }) : tx("sf.612")); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){saveRecovery('uncertain');setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
   });
   if(uncertain) return <Dialog open onOpenChange={()=>{}}><DialogContent dir="rtl"><DialogHeader><DialogTitle>نتيجة السداد غير محسومة</DialogTitle></DialogHeader><p>لا يُسمح بتسجيله مرة أخرى قبل التحقق من النتيجة الأصلية.</p><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.from('sf_collections').select('id').eq('student_id',studentId).eq('request_key',key).maybeSingle();if(r.error)throw r.error;if(r.data){
       const id=r.data.id;
@@ -226,22 +266,22 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
         notify:()=>notify({data:{studentId,collectionId:id}}),
         readReceipt:async()=>{const saved=await db.rpc('sf_student_receipts',{_student:studentId});return {data:saved.data as Row[]|null,error:saved.error};},
       });
-      setRecordedId(id);setOfficialReceiptId(result.officialDocumentId??'');setReceipt(result.receipt);setUncertain(false);
+      saveRecovery('recorded',id);setRecordedId(id);setOfficialReceiptId(result.officialDocumentId??'');setReceipt(result.receipt);setUncertain(false);
       result.warnings.forEach(w=>toast.warning(w));void qc.invalidateQueries({queryKey:SF_KEY});void qc.invalidateQueries({queryKey:['wafeq']});
     }else toast.warning('لم تظهر نتيجة مؤكدة بعد؛ لا تُعد تسجيل السداد.');}catch{toast.warning('تعذر التحقق؛ لم يُرسل سداد آخر.');}finally{setReceiptBusy(false);}}}>تحقق من السداد المسجل</Button></DialogContent></Dialog>;
-  if (recordedId && !receipt) return <Dialog open onOpenChange={o=>!o&&onDone()}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد بالفعل</DialogTitle></DialogHeader><p>{officialReceiptId ? 'حُفظ سند وافق؛ يمكنك عرضه وطباعة نسخته الرسمية دون إعادة تسجيل السداد.' : 'تعذرت قراءة نسخة السند الآن. لا تُعد تسجيل السداد؛ أعد قراءة السند الموجود فقط.'}</p><bdi>{recordedId}</bdi>{officialReceiptId && <><p>سند وافق: <bdi>{officialReceiptId}</bdi></p><WafeqStudentInvoices studentId={studentId} obligations={f.obligations} /></>}<div className="flex gap-2"><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.rpc('sf_student_receipts',{_student:studentId});if(r.error)throw r.error;const saved=(r.data as Row[] | null)?.find(x=>x['collection_id']===recordedId);if(saved)setReceipt(saved);else toast.info('لم تظهر نسخة السند بعد؛ يبقى السداد محفوظًا.');}catch(e){toast.error(arabicError(e));}finally{setReceiptBusy(false);}}}>إعادة قراءة السند</Button><Button variant="outline" onClick={onDone}>إغلاق</Button></div></DialogContent></Dialog>;
+  if (recordedId && !receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد بالفعل</DialogTitle></DialogHeader><p>{officialReceiptId ? 'حُفظ سند وافق؛ يمكنك عرضه وطباعة نسخته الرسمية دون إعادة تسجيل السداد.' : 'تعذرت قراءة نسخة السند الآن. لا تُعد تسجيل السداد؛ أعد قراءة السند الموجود فقط.'}</p><bdi>{recordedId}</bdi>{officialReceiptId && <><p>سند وافق: <bdi>{officialReceiptId}</bdi></p><WafeqStudentInvoices studentId={studentId} obligations={f.obligations} /></>}<div className="flex gap-2"><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.rpc('sf_student_receipts',{_student:studentId});if(r.error)throw r.error;const saved=(r.data as Row[] | null)?.find(x=>x['collection_id']===recordedId);if(saved)setReceipt(saved);else toast.info('لم تظهر نسخة السند بعد؛ يبقى السداد محفوظًا.');}catch(e){toast.error(arabicError(e));}finally{setReceiptBusy(false);}}}>إعادة قراءة السند</Button><Button variant="outline" onClick={()=>finish(true)}>إغلاق</Button></div></DialogContent></Dialog>;
   if (receipt) return (
-    <Dialog open onOpenChange={(o) => !o && onDone()}>
+    <Dialog open onOpenChange={(o) => !o && finish(true)}>
       <DialogContent dir="rtl" className="max-w-xl">
         <DialogHeader><DialogTitle>{tx("sf.m_rcpt")} {String(receipt["number"])}</DialogTitle></DialogHeader>
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-xl border bg-card p-3 text-sm">{receiptLines(receipt).map(([a, b], i) => <Fragment key={i}><dt className="text-muted-foreground">{a}</dt><dd className="font-medium">{b}</dd></Fragment>)}{v.method === "bank" && <><dt className="text-muted-foreground">{tx("sf.641")}</dt><dd className="font-medium">{transfer.length ? transfer.map((x) => x.name).join(tx("sf.011")) : tx("sf.613")}</dd></>}</dl>
-        <div className="flex gap-2"><ReceiptButtons r={receipt} /><Button className="ms-auto" onClick={onDone}>{tx("sf.642")}</Button></div>
+        <div className="flex gap-2"><ReceiptButtons r={receipt} /><Button className="ms-auto" onClick={()=>finish(true)}>{tx("sf.642")}</Button></div>
       </DialogContent>
     </Dialog>
   );
   const remainingAll = open.reduce((s, o) => s + num(o.balance.remaining), 0);
   return (
-    <Dialog open onOpenChange={(o) => !o && !m.isPending && onClose()}>
+    <Dialog open onOpenChange={(o) => !o && !m.isPending && finish(false)}>
       <DialogContent dir="rtl" className="max-h-[92dvh] w-[96vw] max-w-3xl gap-0 overflow-y-auto p-0 sm:max-w-3xl">
         <DialogHeader className="border-b bg-muted/30 px-4 py-5 pe-12 sm:px-6 sm:pe-12">
           <DialogTitle className="flex min-w-0 items-center gap-3 text-lg"><span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><CreditCard className="size-5" /></span><span className="min-w-0 break-words">{tx("sf.635")}<span className="mt-1 block text-sm font-normal text-muted-foreground">{f.student["name"]}</span></span></DialogTitle>
@@ -262,6 +302,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
           </section>
           <section className="space-y-3 border-t pt-5">
             <h4 className="text-sm font-bold">{tx("sf.650")}</h4>
+            {recoveryError&&<p role="alert" className="text-sm text-destructive">تعذر حفظ معرف استعادة السداد مؤقتًا؛ التسجيل متوقف لحماية العملية من التكرار.</p>}
             {ch.isPending&&<p role="status" className="text-sm">جارٍ قراءة وسائل ومنافذ القبض المصرح بها…</p>}
             {ch.isError&&<ErrorState message="تعذر قراءة وسائل ومنافذ القبض؛ التسجيل متوقف دون الرجوع للقائمة العامة." onRetry={()=>void ch.refetch()} />}
             {!ch.isPending&&!ch.isError&&useChannels&&!outlets.length&&<p role="alert" className="text-sm text-destructive">لا توجد وسيلة مفعّلة في منفذ مصرح لك به في هذا الفرع. راجع تهيئة وسائل القبض وصلاحياتها.</p>}

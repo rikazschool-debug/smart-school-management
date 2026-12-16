@@ -47,6 +47,24 @@ it('outlet edit preserves existing method-specific restrictions',async()=>{await
 it('used configured method cannot change its economic identity',async()=>{await act(owner);await expect(db.query('select sf_method_save($1,$2::jsonb)',[org,JSON.stringify({id:method,base_method:'other',config:{category:'traditional',type:'cod'}})])).rejects.toThrow('used_payment_identity_locked');});
 it('cheque confirmation is required on the server before any balance changes',async()=>{await db.exec(`insert into sf_pay_methods(id,org_id,code,name,base_method,config) values('00000000-0000-4000-8000-000000000008','${org}','CH','شيك','other','{"category":"traditional","type":"paper_cheque"}');insert into sf_outlet_methods values('${outlet}','00000000-0000-4000-8000-000000000008');`);await act(staff);const p={outlet_id:outlet,method_id:'00000000-0000-4000-8000-000000000008'};await expect(db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'other',$3::jsonb)",[org,school,JSON.stringify(p)])).rejects.toThrow('actual_collection_confirmation_required');await db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'other',$3::jsonb)",[org,school,JSON.stringify({...p,collection_confirmed:true,ref:'isolated-cleared-cheque'})]);});
 
+it('electronic cheque, COD and deferred each require confirmation plus reference before any row is saved',async()=>{
+ const cases=[
+  {id:'00000000-0000-4000-8000-000000000030',code:'EC',config:{category:'traditional',type:'electronic_cheque'}},
+  {id:'00000000-0000-4000-8000-000000000031',code:'COD',config:{category:'traditional',type:'cod'}},
+  {id:'00000000-0000-4000-8000-000000000032',code:'DEF',config:{category:'deferred',type:'tabby',provider:'Tabby',due_terms:'اختبار مؤجل'}},
+ ];
+ await act(staff);
+ for(const c of cases){
+  await db.query("insert into sf_pay_methods(id,org_id,code,name,base_method,config) values($1,$2,$3,$4,'other',$5::jsonb)",[c.id,org,c.code,c.code,JSON.stringify(c.config)]);
+  await db.query('insert into sf_outlet_methods values($1,$2)',[outlet,c.id]);
+  const p={outlet_id:outlet,method_id:c.id};
+  await expect(db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'other',$3::jsonb)",[org,school,JSON.stringify(p)])).rejects.toThrow('actual_collection_confirmation_required');
+  await expect(db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'other',$3::jsonb)",[org,school,JSON.stringify({...p,collection_confirmed:true})])).rejects.toThrow('actual_collection_confirmation_required');
+  expect((await db.query('select id from sf_collections where method_id=$1',[c.id])).rows).toHaveLength(0);
+  await db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'other',$3::jsonb)",[org,school,JSON.stringify({...p,collection_confirmed:true,ref:`isolated-${c.code}`})]);
+  expect((await db.query('select id from sf_collections where method_id=$1',[c.id])).rows).toHaveLength(1);
+ }
+});
 it('authenticated cannot call internal method access writer or read its table directly',async()=>{const r=await db.query<{allowed:boolean}>("select has_function_privilege('authenticated','sf_method_access_save(uuid,uuid,uuid,uuid[])','execute') allowed");expect(r.rows[0]?.allowed).toBe(false);});
 it('existing owner outlet facade saves method access atomically',async()=>{await act(owner);await db.query('select sf_outlet_save($1,$2::jsonb)',[org,JSON.stringify({id:outlet,method_access:[{method_id:method,users:[staff]}]})]);expect((await db.query<{user_ids:string[]}>('select user_ids from sf_method_access where outlet_id=$1 and method_id=$2',[outlet,method])).rows[0]?.user_ids).toEqual([staff]);});
 
