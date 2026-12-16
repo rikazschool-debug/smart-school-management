@@ -1,5 +1,5 @@
 {
-  "status": "PREVIEW_ONLY_AWAITING_EXPLICIT_APPROVAL",
+  "status": "APPROVED_DRAFT_CREATED_PAYMENT_NOT_AUTHORIZED",
   "syntheticStudentPlanCancelled": "SYN-P2-20261216-01",
   "school": "مدارس الضاحية الأهلية للبنات",
   "organization": "org_jCBmR86vFM3esU",
@@ -27,8 +27,8 @@
     "newFees": 0
   },
   "invoice": {
-    "exists": false,
-    "exactExistingMatches": 0,
+    "exists": true,
+    "exactExistingMatches": 1,
     "numberProposed": "RZ-TEST-2d72c2a6-95ec-4205-b553-705a18f03122",
     "dateFromOriginalSource": "2026-12-14",
     "dueDateFromOriginalSource": "2026-12-14",
@@ -42,7 +42,14 @@
     "taxId": "tax_Ykun2b5GEeMZFZTMpvBQ32",
     "statusProposed": "DRAFT",
     "previewBlockers": [],
-    "created": false
+    "created": true,
+    "id": "inv_2c27vTz9eZHADuev6XhsJe",
+    "providerStatus": "DRAFT",
+    "balance": "250.00",
+    "journal": null,
+    "operationId": "34ef76d6-d158-47f7-aa55-fd18df3acf94",
+    "attempts": 1,
+    "savedInRikaz": true
   },
   "payment": {
     "proposedAmount": "250.00",
@@ -59,7 +66,7 @@
     "dateNotBackdated": true
   },
   "executionBlockers": [
-    "exact_invoice_creation_approval_required",
+    "separate_finalized_invoice_approval_required",
     "issued_invoice_readback_required",
     "actual_payment_evidence_and_separate_collection_send_approval_required",
     "D18_currently_only_2026_12_14_does_not_cover_a_new_collection_today"
@@ -67,13 +74,23 @@
   "scope": {
     "studentWrites": 0,
     "balanceChanges": 0,
-    "invoicesCreated": 0,
+    "invoicesCreated": 1,
     "collectionsCreated": 0,
-    "providerFinancialWrites": 0,
+    "providerFinancialWrites": 1,
     "old150And200Untouched": true,
     "previous250ReceiptUntouched": true,
     "generalPosting": false,
-    "publish": false
+    "publish": false,
+    "studentAndFinancialRowsUnchangedVerified": true
   },
-  "invoicePayloadHash": "d28aaa8508f9be443fdf25690f9d88752c18829f4fed7d7f1fb911140c06163d"
+  "invoicePayloadHash": "d28aaa8508f9be443fdf25690f9d88752c18829f4fed7d7f1fb911140c06163d",
+  "executionEvidence": {
+    "postCount": 1,
+    "postStatus": 201,
+    "exactSourceReadbackCount": 1,
+    "replayWithoutFinancialWriteVerified": true,
+    "studentAndFinancialBeforeHash": "21d0ef8e32d7dbb85ad3e1463d0ab9c4d864c57ed1e36884c020ec0fc2ad2d80",
+    "studentAndFinancialAfterHash": "21d0ef8e32d7dbb85ad3e1463d0ab9c4d864c57ed1e36884c020ec0fc2ad2d80",
+    "isolatedPermissionTestsPassed": 19
+  }
 }

@@ -1310,3 +1310,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## Dec16 18:14 — Existing-student source-only preview
 - Replaced cancelled synthetic proposal with a verified existing student and approved existing fee. Preview and official GET evidence confer no customer/invoice/collection/send permission, change no balance and bypass no reference-action guard. Actual invoice and payment require exact separate owner approval, same-student issued-original proof, actual collection evidence and a valid period; general posting remains disabled.
+
+## Dec16 18:17 — Exact existing-student DRAFT authorization
+- _wf_test_operation_allowed retains its owner/test/MOCK/section/active-organization checks and prior synthetic scopes; one existing-student invoice exception requires exact operation/source/request hashes, DRAFT status, current verified contact, zero allocations and initial attempt or read-only recovery/replay. It grants no other-student access, second POST, FINALIZED issuance, payment, period change or general posting. RPC permissions remain service-only.
