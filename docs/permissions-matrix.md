@@ -1251,3 +1251,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## Dec16 native line-discount correction
 - Native per-line percentage discounts no longer require a document discount account; the existing explicit discount capability and upstream approved-source mappings are unchanged. Family/staff/student permissions, realSendAllowed=false and financial_posting_enabled=false remain unchanged. Actual-source isolated save/replay used a temporary platform owner deleted immediately afterward; no permanent grant or provider financial write occurred.
+
+## Dec16 evidence-only 2027/2028 academic continuation
+- Existing organization-owner academic setup and assignment-approval paths were used; no role, grant, policy, student placement or timetable-publication permission changed. The new target timetable remains an inactive draft. Only three already-documented middle-school English courses/assignments and two existing teacher loads were copied, with server validation; no missing grade or subject authority was inferred.
