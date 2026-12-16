@@ -39,6 +39,14 @@ it('a multi-line draft simulation is DRAFT only, uses source totals and saves on
  const result=await phase2SimulateDraft('actor','org','connection',{studentId:'student',obligationIds:['one','two'],edits:[]});expect(result).toMatchObject({isolated:true,noProviderWrites:true});const call=mocks.rpc.mock.calls.find(([name])=>name==='_wf_p2_sim_save');expect(call?.[1]._request.status).toBe('DRAFT');expect(call?.[1]._request.line_items).toHaveLength(2);expect(call?.[1]._result).toMatchObject({outcome:'succeeded',recovered:true});
 });
 
+it('service-specific native discounts need no document account and save one DRAFT with independent tax totals',async()=>{
+ mocks.preview.mockImplementation(async(_a,_o,_c,_s,id)=>({source:{id,school_id:'school',year_id:'year',term:1,student_id:'student',approved_gross:id==='tuition'?'100':'200'},payload:{contact:'contact',branch:'branch',currency:'SAR',invoice_date:'2026-12-14',invoice_due_date:'2026-12-14',invoice_number:'Synthetic',tax_amount_type:'TAX_EXCLUSIVE',line_items:[{description:id,quantity:1,unit_amount:id==='tuition'?'100':'200',tax_rate:id==='tuition'?'edu':'sales',item:'item',...(id==='tuition'?{tax_exemption_reason:'VATEX-SA-EDU'}:{})}]},blockers:[]}));
+ mocks.read.mockResolvedValue([{id:'edu',rate:0,tax_type:'SALES'},{id:'sales',rate:15,tax_type:'SALES'}]);
+ const input={studentId:'student',obligationIds:['tuition','transport'],edits:[{obligationId:'tuition',quantity:'1',unitAmount:'100',eligible:true,discount:{kind:'percent' as const,value:'10'}},{obligationId:'transport',quantity:'1',unitAmount:'200',eligible:true,discount:{kind:'fixed' as const,value:'20'}}]};
+ const result=await phase2SimulateDraft('actor','org','connection',input);expect(result).toMatchObject({isolated:true,noProviderWrites:true});
+ const call=mocks.rpc.mock.calls.find(([name])=>name==='_wf_p2_sim_save');expect(call?.[1]._request.status).toBe('DRAFT');expect(call?.[1]._request.line_items.map((line:P2Row)=>line['discount'])).toEqual([10,10]);expect(call?.[1]._request).not.toHaveProperty('discount_account');
+});
+
 it('supplier matching uses only the selected registry identity and refuses duplicates or changed previous contacts',()=>{
  const supplier={id:'registry',name:'Synthetic supplier',active:true},contact={id:'contact',name:'Synthetic supplier',is_supplier:true,external_id:'rikaz:supplier:registry'};
  expect(supplierMatch(supplier,[contact])).toMatchObject({state:'ready',contactId:'contact'});expect(supplierMatch(supplier,[{...contact,external_id:'other'}]).state).toBe('missing');expect(supplierMatch(supplier,[contact,contact]).state).toBe('conflict');expect(supplierMatch(supplier,[contact],'prior').state).toBe('conflict');expect(supplierMatch(supplier,[],'prior').state).toBe('review');

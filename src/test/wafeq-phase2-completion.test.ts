@@ -27,9 +27,10 @@ it('refuses duplicate or cross-student/year/branch lines and price splits that r
  expect(()=>combinePhase2Previews([a],[{obligationId:'a',quantity:'2',unitAmount:'100',eligible:true}],undefined,rates)).toThrow('مبلغ ركاز');
  expect(()=>combinePhase2Previews([a],[],{kind:'percent',value:'101'},rates)).toThrow('invalid_discount');
 });
-it('missing official tax rates and missing discount accounts remain per-line sending blockers',()=>{
+it('missing official tax rates stay blocked while a native line percentage needs no document discount account',()=>{
  const a=invoice('a','100');const r=combinePhase2Previews([{...a,payload:{...a.payload,discount_account:undefined}}],[],{kind:'fixed',value:'10'},[]);
- expect(r.blockers).toEqual(expect.arrayContaining(['البند a: معدل الضريبة النظامي غير متحقق','البند a: حساب خصم المبيعات غير معتمد']));
+ expect(r.blockers).toEqual(['البند a: معدل الضريبة النظامي غير متحقق']);
+ expect(r.payload).not.toHaveProperty('discount_amount');expect(r.payload.line_items[0]?.discount).toBe(10);
 });
 it('recognizes every one of the64 exact service dimensions, including EARLY/SEC and far transport',()=>{
  expect(WAFEQ_PHASE2_ITEMS.map(i=>serviceDimension(i.sku).wafeq_item_id)).toEqual(WAFEQ_PHASE2_ITEMS.map(i=>i.wafeq_item_id));expect(serviceDimension('DHG-TUI-EARLY-06')).toMatchObject({stageCode:'EARLY',level:'06'});expect(serviceDimension('DHB-TRN-OW-FAR').transportOption).toBe('OW-FAR');expect(()=>serviceDimension('made-up')).toThrow('الخريطة');
