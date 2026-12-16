@@ -40643,6 +40643,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_payment_once_dispatch: {
+        Args: { _actor: string; _fence: number }
+        Returns: undefined
+      }
+      _wf_payment_once_requalify: {
+        Args: { _actor: string; _proof: Json }
+        Returns: undefined
+      }
       _wf_perm_catalog_before03: {
         Args: Record<PropertyKey, never>
         Returns: Json

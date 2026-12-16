@@ -1267,3 +1267,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 ## Dec16 09:41 final pricing acceptance
 - Existing owner-authorized D05 edit keeps the same policy ID and year scopes; no role/grant/outlet permission changed. Identity proof is still required for Saudi tuition, never inferred from number/name alone. General transport/extra VAT requires its approved service mapping but not citizenship.
 - Mixed-pricing conversion retains per-student preview/discount authority and realSendAllowed=false. QA install identity is confined to a hash-pinned network-none container, financial ready=false; no live database or provider permission is added.
+
+## Dec16 10:15 — Explicit existing250 payment approval
+- Service-only `_wf_payment_once_requalify` and `_wf_payment_once_dispatch` accept only the existing approved payment/connection and current owner scope, retain the original failed attempt in immutable audit, and consume the approval once. A BEFORE UPDATE budget rejects sending attempts beyond the single approved additional attempt; read-only recovery can still advance its fence without another attempt.
+- No authenticated/anon grant, role, student/customer/service link, collection, general-posting flag or publication setting changed. Real send used the existing scoped worker and existing verified receipt-save trigger. The legacy synthetic student's official statement/document view still refuses its unverified customer-link metadata; this read guard was not bypassed or widened.
