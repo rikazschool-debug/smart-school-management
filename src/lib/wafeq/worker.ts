@@ -34,7 +34,7 @@ export async function dispatchFinancial(provider: FinancialProvider, request: Di
     if (!response.document?.['id']) return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: true, code: 'missing_document_identity' } };
     if (provider.mode === 'external') {
       const current = await provider.retrieve(request.kind, String(response.document['id']), request.organization);
-      if (!current || !sameDocument({ ...request, payload, documentId: String(response.document['id']) }, current)) return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: false, code: 'readback_not_proven' } };
+      if (!current || !sameDocument({ ...request, payload, documentId: String(response.document['id']) }, current) || (request.kind === 'payment' && !officialPaymentPosted(current))) return { outcome: 'unknown', retrySeconds: 0, result: { synthetic: false, code: 'readback_not_proven' } };
       return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: false, documentId: String(current['id']), kind: request.kind, requestHash: requestHash(payload), providerAcceptance: true, readbackVerified: true } };
     }
     return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: true, documentId: String(response.document['id']), kind: request.kind, requestHash: requestHash(payload), providerAcceptance: false, noExternalRequest: true } };
@@ -50,12 +50,16 @@ export function sameDocument(expected: DispatchRequest, actual: JsonRow): boolea
   const projection = Object.fromEntries(Object.keys(expected.payload).map(k => [k, actual[k]]));
   return sameAccountingDocument(expected.payload, projection);
 }
+function officialPaymentPosted(document: JsonRow) {
+ const journal=document['journal'];
+ return typeof journal==='string' ? journal.length>0 : !!journal && typeof journal==='object' && typeof (journal as JsonRow)['id']==='string';
+}
 export async function recoverFinancial(provider: FinancialProvider, request: DispatchRequest): Promise<WorkerOutcome> {
   if (provider.mode !== 'isolated' && (provider.mode !== 'external' || !await provider.authorize?.())) throw new Error('external_posting_disabled');
   const found = request.documentId
     ? { complete: true, documents: [await provider.retrieve(request.kind, request.documentId, request.organization)].filter((x): x is JsonRow => x !== null) }
     : await provider.search(request.kind, String(request.payload['external_id'] ?? ''), request.organization);
-  const candidates = found.complete ? found.documents.filter(document => sameDocument(request, document)) : [];
+  const candidates = found.complete ? found.documents.filter(document => sameDocument(request, document) && (provider.mode !== 'external' || request.kind !== 'payment' || officialPaymentPosted(document))) : [];
   if (!found.complete || (request.payload['external_id'] != null && found.documents.length !== 1) || candidates.length !== 1 || !candidates[0]) return review('recovery_not_proven');
   return { outcome: 'succeeded', retrySeconds: 0, result: { synthetic: provider.mode === 'isolated', recovered: true, documentId: String(candidates[0]['id']), providerAcceptance: provider.mode === 'external', noExternalRequest: provider.mode === 'isolated' } };
 }

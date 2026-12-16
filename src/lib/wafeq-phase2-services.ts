@@ -1,6 +1,7 @@
 import { WAFEQ_PHASE2_ITEMS } from './wafeq-phase2-map';
 import { WAFEQ_WORKBOOK_ADDITIONAL } from './wafeq-phase2-workbook';
 import { p2Row, type P2Row } from './wafeq-phase2';
+import { money } from './wafeq/financial';
 export const ORIGINAL_BRANCHES = { DHB: 'br_cDY2eGjheTXXkRaPN5tXoc', DHG: 'br_bhDpZ7MTuYeSsj9pv2FWg4', AJY: 'br_UvTqqAd37eZLzd3ErTg6vP', QAN: 'br_PAwMrUQ4stQfCZCJAfpow2' } as const;
 // Verified existing phase-one links, not replacements or school-link writes.
 export const WAFEQ_PHASE2_BRANCHES = { DHB: 'br_EzCPeqNu7EVPLympkWD7WH', DHG: 'br_PXkHQUgRqcUirChVrviAuL', AJY: 'br_FfTzYcDxGLzNWWFKPraxUT', QAN: 'br_Sk6MtzZAjvE8SAgjGBejj2' } as const;
@@ -79,6 +80,14 @@ export function readableStudentPayment(payment: P2Row, contact: string, invoices
   if (String(p2Row(payment['contact'])['id'] ?? payment['contact']) !== contact || explicitOrg && String(p2Row(explicitOrg)['id'] ?? explicitOrg) !== organization) return false;
   if (family && !payment['journal']) return false;
   const allocations = Array.isArray(payment['invoice_payments']) ? payment['invoice_payments'] : [];
+  // A genuine issued customer advance has no invoice yet; never expose other parties' payment blocks.
+  const advances=Array.isArray(payment['credit_notes'])?payment['credit_notes']:[];
+  if (!allocations.length && payment['payment_type']==='CUSTOMER_ADVANCE' && payment['journal'] && advances.length===1
+      && !['bill_payments','credit_note_payments','debit_note_payments','payslip_payments','debit_notes'].some(k=>Array.isArray(payment[k])&&(payment[k] as unknown[]).length>0)) {
+    const advance=p2Row(advances[0]);
+    if (advance['currency'] && advance['currency']!==payment['currency']) return false;
+    try { return money(advance['amount'])>0n && money(advance['amount'])===money(payment['amount']); } catch { return false; }
+  }
   if (!allocations.length || ['bill_payments','credit_note_payments','debit_note_payments','payslip_payments','credit_notes','debit_notes'].some(k => Array.isArray(payment[k]) && (payment[k] as unknown[]).length > 0)) return false;
   return allocations.every(value => { const allocation = p2Row(value), id = String(p2Row(allocation['invoice'])['id'] ?? allocation['invoice']); return invoices.some(i => i['id'] === id); });
 }

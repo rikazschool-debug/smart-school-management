@@ -31,6 +31,11 @@ it('unposted payments remain visible only to authorized staff, not family', () =
   expect(readableStudentPayment({ ...payment, journal: null }, 'contact', [invoice], false, 'org')).toBe(true);
   expect(readableStudentPayment({ ...payment, journal: null }, 'contact', [invoice], true, 'org')).toBe(false);
 });
+it('issued customer advances are readable for their exact student without inventing an invoice',()=>{
+ const advance={id:'advance-payment',payment_type:'CUSTOMER_ADVANCE',contact:'contact',organization_id:'org',journal:'actual-journal',amount:'150',currency:'SAR',credit_notes:[{amount:'150'}]};
+ expect(readableStudentPayment(advance,'contact',[],true,'org')).toBe(true);
+ for (const changed of [{contact:'sibling'},{organization_id:'other'},{journal:null},{payment_type:'SUPPLIER_ADVANCE'},{amount:'250'},{bill_payments:[{bill:'private'}]}]) expect(readableStudentPayment({...advance,...changed},'contact',[],true,'org')).toBe(false);
+});
 const payload = { contact: 'contact', currency: 'SAR', invoice_date: '2026-12-15', invoice_due_date: '2026-12-31', invoice_number: 'SYN', status: 'DRAFT', line_items: invoice.line_items };
 it('official invoice validation preserves a numeric line percentage instead of silently losing the discount', () => {
   const result = validateContract('invoice', { ...payload, line_items: [{ ...invoice.line_items[0], discount: 12.3456789, student_id: 'private' }] });

@@ -170,7 +170,10 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
    if(mode==='unallocated' && policy('D22')['unallocated_mode']!=='credit_note') blockers.push('unallocated_policy_required');
    if(!['advance','unallocated'].includes(mode)) blockers.push('advance_or_unallocated_policy_path');
   }
-  payload={...common,amount:source['amount'],date:source['date'],paid_through_account:payment['account_id'],invoice_payments:allocations.map(a=>({invoice:a['wafeq_id']??'__wf_dependency__',amount:a['amount'],amount_to_pcy:a['amount']})),...(remainder>0n?{credit_notes:[{amount:moneyText(remainder)}]}:{})};
+  const customer=row(snapshot['linked_student_customer']);
+  if(customer['status']!=='linked' || customer['student_id']!==source['student_id'] || !customer['contact_id']) blockers.push('payment_contact_mismatch');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(source['date']??''))) blockers.push('payment_date_required');
+  payload={...common,amount:source['amount'],date:source['date'],...(customer['contact_id']?{contact:customer['contact_id']}:{}),paid_through_account:payment['account_id'],...(allocations.length?{invoice_payments:allocations.map(a=>({invoice:a['wafeq_id']??'__wf_dependency__',amount:a['amount'],amount_to_pcy:a['amount']}))}:{}),...(remainder>0n?{credit_notes:[{amount:moneyText(remainder)}]}:{})};
  } else if(sourceType==='pc_expenses') {
   const p=policy('D13'); kind=p['document_type']==='bill'?'bill':p['document_type']==='expense'?'expense':null; operation=kind==='bill'?'bill.create':'expense.create';
   if(!kind) blockers.push('procurement_document_policy_required');

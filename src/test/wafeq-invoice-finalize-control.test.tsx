@@ -1,10 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, expect, it, vi } from 'vitest';
-const mocks = vi.hoisted(() => ({ finalize: vi.fn(), execute: vi.fn(), rpc: vi.fn(), ask: vi.fn() }));
+const mocks = vi.hoisted(() => ({ inspect: vi.fn(), finalize: vi.fn(), execute: vi.fn(), rpc: vi.fn(), ask: vi.fn() }));
 vi.mock('@tanstack/react-router', () => ({ useSearch: () => ({}), useNavigate: () => vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock('@/lib/wafeq-financial.functions', () => ({ finalizeWafeqTestInvoice: mocks.finalize, correctWafeqInvoiceFields: vi.fn(), executeApprovedWafeqTestOperation: mocks.execute, prepareWafeqPreview: vi.fn(), simulateWafeqOperation: vi.fn() }));
+vi.mock('@/lib/wafeq-financial.functions', () => ({ inspectWafeqTestPayment: mocks.inspect, finalizeWafeqTestInvoice: mocks.finalize, correctWafeqInvoiceFields: vi.fn(), executeApprovedWafeqTestOperation: mocks.execute, prepareWafeqPreview: vi.fn(), simulateWafeqOperation: vi.fn() }));
 vi.mock('@/components/confirm', () => ({ ask: mocks.ask, askText: vi.fn() }));
 vi.mock('@/components/integrations/shared', () => ({ Card: ({ title, children }: { title: string; children: React.ReactNode }) => <section aria-label={title}>{children}</section>, rpc: mocks.rpc, fmt: () => '' }));
 vi.mock('@/lib/connection-test-policy', () => ({ isConnectionTestClient: () => true }));
@@ -35,4 +35,18 @@ it('shows the precise local terminal refusal rather than a Wafeq permissions err
  fireEvent.click(await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' }));
  await screen.findByText('لم يُرسل طلب إلى وافق: العملية متوقفة نهائيًا بسبب رفض سابق. لا تُعد المحاولة؛ يلزم فحص الرفض السابق.');
  expect(mocks.execute).toHaveBeenCalledTimes(1); expect(mocks.finalize).not.toHaveBeenCalled();
+});
+it('shows the missing invoice dependency rather than a generic payment failure', async () => {
+ mocks.rpc.mockResolvedValue({ items: [{ id: 'arbitrary-existing-payment', operation: 'payment.create', state: 'blocked', document_amount: 150 }], total: 1 });
+ mocks.execute.mockRejectedValue(new Error('dependencies_incomplete')); show();
+ fireEvent.click(await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' }));
+ await screen.findByText('لم يُرسل السداد: الفاتورة المستحقة غير مرتبطة أو لم يكتمل تحققها في وافق.');
+ expect(mocks.execute).toHaveBeenCalledWith({data:expect.objectContaining({operationId:'arbitrary-existing-payment'})});
+});
+it('reads the existing payment preview without asking to send or executing it',async()=>{
+ mocks.inspect.mockResolvedValue({amount:'250',currency:'SAR',date:'2026-12-14',method:'mada',accountId:'actual-account',contactId:'actual-contact',allocations:[{invoice:'existing',amount:'250'}],advance:[],noExistingReceipt:true,blockers:['operation_terminal_failure']});
+ mocks.rpc.mockResolvedValue({items:[{id:'existing-payment',operation:'payment.create',state:'failed',document_amount:250}],total:1});show();
+ fireEvent.click(await screen.findByRole('button',{name:'معاينة السداد قبل الاعتماد'}));
+ await screen.findByText(/معاينة السداد فقط — 250 SAR/);
+ expect(mocks.inspect).toHaveBeenCalledWith({data:expect.objectContaining({operationId:'existing-payment'})});expect(mocks.execute).not.toHaveBeenCalled();expect(mocks.ask).not.toHaveBeenCalled();
 });

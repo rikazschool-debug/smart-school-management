@@ -1,9 +1,10 @@
 import{beforeEach,describe,it,expect,vi}from'vitest';
 const rpc=vi.hoisted(()=>vi.fn());
-vi.mock('@/integrations/supabase/client.server',()=>({supabaseAdmin:{rpc}}));
+const from=vi.hoisted(()=>vi.fn());
+vi.mock('@/integrations/supabase/client.server',()=>({supabaseAdmin:{rpc,from}}));
 import{simulateFinancialOperation,stageWafeqSourceJourney,runExternalWafeqWorker}from'../lib/wafeq-financial.server';
 const claim=()=>({fence:1,operation:'contact.create',idempotency_key:crypto.randomUUID(),organization_id:'synthetic:connection',attempts:1,request:{name:'Synthetic contact',external_id:'fact',_document_kind:'contact',_simulation_blockers:[]},source:{school_id:'school'}});
-beforeEach(()=>{rpc.mockReset();rpc.mockImplementation((fn)=>Promise.resolve({data:fn==='_wf_sim_claim'?claim():null,error:null}));});
+beforeEach(()=>{from.mockReset();from.mockImplementation(()=>{const q:any={select:()=>q,eq:()=>q,in:async()=>({data:[],error:null})};return q;});rpc.mockReset();rpc.mockImplementation((fn)=>Promise.resolve({data:fn==='_wf_sim_claim'?claim():null,error:null}));});
 describe('fenced server worker dispatch',()=>{
  it('dispatches the contract and completes through the saved fence',async()=>{
   expect(await simulateFinancialOperation('actor','org','connection','operation')).toEqual({simulationOnly:true,outcome:'succeeded',realPostingEnabled:false});
@@ -32,4 +33,10 @@ describe('trusted source dependency staging',()=>{
   await expect(stageWafeqSourceJourney('actor','org','connection','sf_collections','collection')).rejects.toThrow();
   expect(rpc.mock.calls.some(([fn])=>fn==='_wf_stage_preview')).toBe(false);
  });
+});
+it('ordinary collection reuses a saved successful invoice rather than staging it again',async()=>{
+ from.mockImplementation(()=>{const q:any={select:()=>q,eq:()=>q,in:async()=>({data:[{source_id:'obligation',wafeq_id:'saved-invoice'}],error:null})};return q;});
+ rpc.mockImplementation((fn,args)=>Promise.resolve({data:fn==='_wf_source_projection'?{source:{id:args._id,source_type:args._type,school_id:'school',student_id:'student',amount:'10',date:'2026-12-13',method:'cash',status:'pending_accounting',allocations:[{obligation_id:'obligation',school_id:'school',amount:'10'}]},mapping_snapshot:{},source_hash:'trusted-database-hash'}:fn==='_wf_stage_journey'?{root:'payment-operation'}:null,error:null}));
+ const result=await stageWafeqSourceJourney('actor','org','connection','sf_collections','collection','event');expect(result.dependencies).toEqual([]);
+ const nodes=rpc.mock.calls.find(([fn])=>fn==='_wf_stage_journey')?.[1]._nodes;expect(nodes).toHaveLength(1);expect(nodes[0].request.invoice_payments).toEqual([{invoice:'saved-invoice',amount:'10',amount_to_pcy:'10'}]);expect(rpc.mock.calls.filter(([fn])=>fn==='_wf_source_projection')).toHaveLength(1);
 });

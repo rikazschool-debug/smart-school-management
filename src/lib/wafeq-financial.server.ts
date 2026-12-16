@@ -1,16 +1,17 @@
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { dispatchFinancial, recoverFinancial, type DispatchRequest } from './wafeq/worker';
 import { createIsolatedProvider } from './wafeq/isolated-provider';
-import { buildSourcePreview, FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from './wafeq/financial';
+import { buildSourcePreview, requestHash, FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from './wafeq/financial';
 import { createWafeqHttpProvider } from './wafeq-transport.server';
 import { wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
 import { resolveSimulationDependencies } from './wafeq-journey.server';
 import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 import { createDurableWafeqAlternateFetch } from './wafeq-durable-alternate.server';
-import { approvedInvoiceId, approvedPaymentOperation, isIssuedInvoice, requireNoInvoicePayment } from './wafeq/approved-invoice';
+import { provePaymentSource, preflightStudentPayment } from './wafeq/payment-proof';
+import { safeWafeqOperationCode } from './wafeq-operation-errors';
 export { stagePlannedWafeqJourney } from './wafeq-journey.server';
-async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error(r.error.message === 'operation_terminal_failure' ? 'operation_terminal_failure' : 'تعذر تنفيذ عملية وافق المصرح بها');return r.data;}
+async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error(safeWafeqOperationCode(r.error.message));return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow, invoiceDependenciesStaged = false) {
  const preview=buildSourcePreview(projection['source'] as JsonRow,projection['mapping_snapshot'] as JsonRow);
  if (invoiceDependenciesStaged) preview.blockers = preview.blockers.filter(blocker => blocker !== 'invoice_dependency_unresolved');
@@ -36,10 +37,19 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   const id=await rpc('_wf_stage_preview',{_actor:actor,_org:org,_connection:connection,_type:sourceType,_id:sourceId,_source_hash:projection.source_hash,_operation:'journal.create',_request:{...settlement.payload,_simulation_blockers:[...blockers,'isolated_test_mode'],_tax_return_snapshot:settlement.tax_return},_mapping:projection.mapping_snapshot});
   return {id,blockers,simulationOnly:true,realPostingEnabled:false,dependencies:[],externalPostingEnabled:false};
  }
- const source = projection.source as JsonRow;
+ let source = projection.source as JsonRow;
  const nodes: JsonRow[] = [];
  const dependencyKeys = new Map<string, string>();
- const allocations = Array.isArray(source['allocations']) ? source['allocations'] as JsonRow[] : [];
+ let allocations = Array.isArray(source['allocations']) ? source['allocations'] as JsonRow[] : [];
+ if (sourceType==='sf_collections' && allocations.some(a=>!a['wafeq_id'] && a['obligation_id'])) {
+  const linked=await supabaseAdmin.from('wf_operations').select('source_id,wafeq_id').eq('connection_id',connection).eq('source_type','sf_obligations').eq('operation','invoice.create').eq('state','succeeded').in('source_id',allocations.map(a=>String(a['obligation_id'])));
+  if(linked.error) throw new Error('dependencies_incomplete');
+  allocations=allocations.map(a=>{
+   const matches=linked.data.filter(d=>d.source_id===a['obligation_id'] && d.wafeq_id);
+   return !a['wafeq_id'] && matches.length===1 ? {...a,wafeq_id:matches[0]!.wafeq_id} : a;
+  });
+  source={...source,allocations};
+ }
  const add = (key: string, projected: JsonRow, dependencies: string[] = [], bindings: JsonRow[] = []) => {
   const preview = buildSourcePreview(projected['source'] as JsonRow, projected['mapping_snapshot'] as JsonRow);
   if (bindings.length) preview.blockers = preview.blockers.filter(blocker => blocker !== 'invoice_dependency_unresolved');
@@ -60,7 +70,7 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   const dependency = dependencyKeys.get(String(allocation['obligation_id']));
   return dependency ? [{ path: `invoice_payments[${index}].invoice`, dependency }] : [];
  });
- const preview = add('root', projection, [...dependencyKeys.values()], bindings);
+ const preview = add('root', {...projection,source}, [...dependencyKeys.values()], bindings);
  const ids = await rpc('_wf_stage_journey', { _actor: actor, _org: org, _connection: connection, _nodes: nodes, _event: event ?? null });
  return { id: ids['root'], blockers: preview.blockers, simulationOnly: true, realPostingEnabled: false, dependencies: [...dependencyKeys.values()].map(key => ids[key]), externalPostingEnabled: false };
 }
@@ -177,8 +187,10 @@ export async function runExternalWafeqWorker(actor: string, org: string) {
  let deferred = 0;
  for (const connection of connections) {
   await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection.id, _action: 'manage' });
+  // Ordinary collection events use the same durable source journey, only after the saved posting gate.
+  await prepareWafeqOutbox(actor, org, connection.id);
   await rpc('_wf_fin_recover_expired', { _actor: actor, _org: org, _connection: connection.id });
-  const queue = await supabaseAdmin.from('wf_operations').select('id,state').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).lt('attempts', 5).order('created_at').limit(20);
+  const queue = await supabaseAdmin.from('wf_operations').select('id,state,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).lt('attempts', 5).order('created_at').limit(20);
   if (queue.error) throw new Error('worker_queue_unavailable');
   for (const item of queue.data) {
    try {
@@ -195,6 +207,15 @@ export async function runExternalWafeqWorker(actor: string, org: string) {
    const kind = String(raw['_document_kind'] ?? String(claim.operation).split('.')[0]) as DocumentKind;
    if (!(kind in FINANCIAL_CONTRACTS)) throw new Error('worker_contract_unavailable');
    const request: DispatchRequest = { kind, method: String(claim.operation).endsWith('.update') ? 'PATCH' : 'POST', payload: Object.fromEntries(Object.entries(raw).filter(([key]) => !key.startsWith('_'))), idempotencyKey: String(claim.idempotency_key), organization: String(claim.organization), ...(raw['_original_document_id'] ? { documentId: String(raw['_original_document_id']) } : {}) };
+   if (kind === 'payment' && item.source_type === 'sf_collections' && item.state !== 'unknown') {
+    try { await checkStudentPayment(actor, org, connection.id, item.source_id, provider, request); }
+    catch (cause) {
+     const code = safeWafeqOperationCode(cause instanceof Error ? cause.message : '');
+     await rpc('_wf_audit', { _org: org, _connection: connection.id, _actor: actor, _action: 'worker.pre_send_refused', _before: null, _after: { operation_id: item.id, code, provider_request_sent: false }, _reason: null });
+     await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection.id, _id: item.id, _revision: claim.revision, _fence: claim.fence, _outcome: 'needs_review', _document: null, _retry_seconds: 0 });
+     deferred++; continue;
+    }
+   }
    const outcome = item.state === 'unknown' ? await recoverFinancial(provider, request) : await dispatchFinancial(provider, request, [], Number(claim.attempts));
    await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection.id, _id: item.id, _revision: claim.revision, _fence: claim.fence, _outcome: outcome.outcome, _document: outcome.result['documentId'] ?? null, _retry_seconds: outcome.retrySeconds });
    processed++;
@@ -212,7 +233,7 @@ export async function runExternalWafeqWorker(actor: string, org: string) {
 export async function runApprovedWafeqTestOperation(actor: string, org: string, connection: string, id: string) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
  if (await rpc('_wf_test_operation_allowed', { _actor: actor, _org: org, _connection: connection, _id: id }) !== true) throw new Error('scoped_test_operation_required');
- const stored = await supabaseAdmin.from('wf_operations').select('id,state,wafeq_id,last_error,attempts').eq('id', id).eq('connection_id', connection).single();
+ const stored = await supabaseAdmin.from('wf_operations').select('id,state,wafeq_id,last_error,attempts,source_type,source_id,request_payload,dependency_ids').eq('id', id).eq('connection_id', connection).single();
  if (stored.error) throw new Error('test_operation_unavailable');
  if (stored.data.state === 'succeeded' && stored.data.wafeq_id) return { operationId: id, outcome: 'succeeded' as const, documentId: stored.data.wafeq_id, replay: true, externalSend: false, generalPostingEnabled: false };
  if (stored.data.last_error === 'dead_letter') {
@@ -220,8 +241,8 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
   throw new Error('operation_terminal_failure');
  }
  if (!['blocked', 'pending', 'failed', 'unknown'].includes(stored.data.state)) throw new Error('operation_not_claimable');
- const secret = await wafeqSecret(connection);
  if (stored.data.state === 'blocked') await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection, _id: id });
+ const secret = await wafeqSecret(connection);
  const recovering = stored.data.state === 'unknown';
  const claim = await rpc(recovering ? '_wf_fin_recovery_claim' : '_wf_fin_claim', { _actor: actor, _org: org, _connection: connection, _id: id });
  const authorize = async () => {
@@ -237,16 +258,63 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
  const kind = String(raw['_document_kind'] ?? String(claim.operation).split('.')[0]) as DocumentKind;
  if (!(kind in FINANCIAL_CONTRACTS)) throw new Error('worker_contract_unavailable');
  const request: DispatchRequest = { kind, method: String(claim.operation).endsWith('.update') ? 'PATCH' : 'POST', payload: Object.fromEntries(Object.entries(raw).filter(([key]) => !key.startsWith('_'))), idempotencyKey: String(claim.idempotency_key), organization: String(claim.organization), ...(raw['_original_document_id'] ? { documentId: String(raw['_original_document_id']) } : {}) };
- if (id === approvedPaymentOperation && !recovering) {
-  const invoice = await provider.retrieve('invoice', approvedInvoiceId, request.organization);
-  if (!invoice || !isIssuedInvoice(invoice) || invoice['currency'] !== 'SAR' || Number(invoice['amount']) !== 250 || Number(invoice['tax_amount']) !== 32.61 || Number(invoice['balance']) !== 250 || !invoice['journal']) throw new Error('approved_finalized_invoice_required');
-  const allocations = request.payload['invoice_payments'] as JsonRow[] | undefined;
-  if (Number(request.payload['amount']) !== 250 || request.payload['currency'] !== 'SAR' || allocations?.length !== 1 || allocations[0]?.['invoice'] !== approvedInvoiceId || Number(allocations[0]?.['amount']) !== 250 || Number(allocations[0]?.['amount_to_pcy']) !== 250) throw new Error('approved_payment_allocation_required');
-  const payments = await provider.search('payment', '', request.organization);
-  requireNoInvoicePayment(payments.complete, payments.documents, String(request.payload['external_id']));
+ if (kind === 'payment' && stored.data.source_type === 'sf_collections' && !recovering) {
+  try { await checkStudentPayment(actor, org, connection, stored.data.source_id, provider, request); }
+  catch (cause) {
+   const code = safeWafeqOperationCode(cause instanceof Error ? cause.message : '');
+   await rpc('_wf_audit', { _org: org, _connection: connection, _actor: actor, _action: 'worker.pre_send_refused', _before: null, _after: { operation_id: id, code, provider_request_sent: false }, _reason: null });
+   await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection, _id: id, _revision: claim.revision, _fence: claim.fence, _outcome: 'needs_review', _document: null, _retry_seconds: 0 });
+   throw new Error(code);
+  }
  }
  const outcome = recovering ? await recoverFinancial(provider, request) : await dispatchFinancial(provider, request, [], Number(claim.attempts));
  await rpc('_wf_audit', { _org: org, _connection: connection, _actor: actor, _action: 'worker.diagnostic', _before: null, _after: { operation_id: id, fence: claim.fence, attempt: claim.attempts, outcome: outcome.outcome, code: outcome.result['code'] ?? null, status: outcome.result['status'] ?? null }, _reason: null });
  await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection, _id: id, _revision: claim.revision, _fence: claim.fence, _outcome: outcome.outcome, _document: outcome.result['documentId'] ?? null, _retry_seconds: outcome.retrySeconds });
- return { operationId: id, outcome: outcome.outcome, documentId: typeof outcome.result['documentId'] === 'string' ? outcome.result['documentId'] : null, replay: false, externalSend: outcome.result['noExternalRequest'] !== true, generalPostingEnabled: false };
+ return { operationId: id, outcome: outcome.outcome, code: safeWafeqOperationCode(String(outcome.result['code'] ?? '')), documentId: typeof outcome.result['documentId'] === 'string' ? outcome.result['documentId'] : null, replay: false, externalSend: outcome.result['noExternalRequest'] !== true, generalPostingEnabled: false };
+}
+
+async function checkStudentPayment(actor: string, org: string, connection: string, sourceId: string, provider: import('./wafeq/worker').FinancialProvider, request: DispatchRequest) {
+ const projection = await rpc('_wf_source_projection', { _actor: actor, _org: org, _connection: connection, _type: 'sf_collections', _id: sourceId });
+ const source=projection.source as JsonRow;
+ const obligationIds=(Array.isArray(source['allocations'])?source['allocations'] as JsonRow[]:[]).map(a=>String(a['obligation_id']));
+ const dependencies = await supabaseAdmin.from('wf_operations').select('source_type,source_id,state,wafeq_id').eq('connection_id', connection).eq('source_type','sf_obligations').eq('operation','invoice.create').eq('state','succeeded').in('source_id', obligationIds);
+ if (dependencies.error) throw new Error('dependencies_incomplete');
+ const proof = provePaymentSource(request.payload, projection.source, projection.mapping_snapshot, dependencies.data);
+ await preflightStudentPayment(provider, request.payload, request.organization, proof.contact);
+}
+
+/** Read-only current-source/provider preview; never claims, resolves, resets or dispatches. */
+export async function inspectExistingWafeqPayment(actor: string, org: string, connection: string, id: string) {
+ if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ const authorize=async()=>{
+  const allowed=await rpc('_wf_test_operation_allowed',{_actor:actor,_org:org,_connection:connection,_id:id});
+  const current=await supabaseAdmin.from('wf_connections').select('environment,status,financial_posting_enabled,wafeq_organization_id').eq('id',connection).eq('org_id',org).single();
+  return allowed===true && !current.error && current.data.environment==='demo' && current.data.status==='connected' && !current.data.financial_posting_enabled && current.data.wafeq_organization_id==='org_jCBmR86vFM3esU';
+ };
+ if (!await authorize()) throw new Error('scoped_test_operation_required');
+ const stored=await supabaseAdmin.from('wf_operations').select('source_type,source_id,operation,state,last_error,wafeq_id,request_payload,dependency_ids,source_hash,mapping_snapshot').eq('id',id).eq('connection_id',connection).single();
+ if(stored.error || stored.data.source_type!=='sf_collections' || stored.data.operation!=='payment.create') throw new Error('test_operation_unavailable');
+ const projection=await rpc('_wf_source_projection',{_actor:actor,_org:org,_connection:connection,_type:'sf_collections',_id:stored.data.source_id});
+ const source=projection.source as JsonRow;
+ const sourceAllocations=(Array.isArray(source['allocations'])?source['allocations']:[]) as JsonRow[];
+ const dependencies=await supabaseAdmin.from('wf_operations').select('source_type,source_id,state,wafeq_id').eq('connection_id',connection).eq('source_type','sf_obligations').eq('operation','invoice.create').eq('state','succeeded').in('source_id',sourceAllocations.map(a=>String(a['obligation_id'])));
+ if(dependencies.error) throw new Error('dependencies_incomplete');
+ // Resolve only in this preview from trusted saved dependencies, without changing the saved operation.
+ const allocations=sourceAllocations;
+ const resolvedSource={...source,allocations:allocations.map(a=>({...a,wafeq_id:a['wafeq_id']??dependencies.data.find(d=>d.source_type==='sf_obligations'&&d.source_id===a['obligation_id']&&d.state==='succeeded')?.wafeq_id}))};
+ const preview=buildSourcePreview(resolvedSource,projection.mapping_snapshot);
+ const secret=await wafeqSecret(connection);
+ const provider=createWafeqHttpProvider(secret['auth_method']==='oauth'?{kind:'bearer',value:String(secret['access_token']??'')}:{kind:'apiKey',value:String(secret['api_key']??'')},authorize);
+ let duplicateSearchComplete=false,noExistingReceipt=false;
+ const blockers=[...preview.blockers];
+ if(stored.data.source_hash!==projection.source_hash || requestHash(stored.data.mapping_snapshot)!==requestHash(projection.mapping_snapshot)) blockers.push('source_or_mapping_changed');
+ try {
+  const proof=provePaymentSource(preview.payload,resolvedSource,projection.mapping_snapshot,dependencies.data);
+  await preflightStudentPayment(provider,preview.payload,'org_jCBmR86vFM3esU',proof.contact);
+  duplicateSearchComplete=true;noExistingReceipt=true;
+ } catch(cause){blockers.push(safeWafeqOperationCode(cause instanceof Error?cause.message:''));}
+ if(stored.data.last_error==='dead_letter') blockers.push('operation_terminal_failure');
+ if(stored.data.wafeq_id || stored.data.state==='succeeded') blockers.push('already_accounted');
+ const dtoRows=(value:unknown):JsonRow[]=>Array.isArray(value)?value as JsonRow[]:[];
+ return {operationId:id,collectionId:stored.data.source_id,amount:String(source['amount']??''),currency:String(preview.payload['currency']??''),date:String(source['date']??''),method:String(source['method']??''),accountId:String(preview.payload['paid_through_account']??''),contactId:String(preview.payload['contact']??''),allocations:dtoRows(preview.payload['invoice_payments']).map(a=>({invoice:String(a['invoice']??''),amount:String(a['amount']??''),amount_to_pcy:String(a['amount_to_pcy']??'')})),advance:dtoRows(preview.payload['credit_notes']).map(a=>({amount:String(a['amount']??'')})),blockers:[...new Set(blockers)],duplicateSearchComplete,noExistingReceipt,providerWrites:0,financialPostingEnabled:false,requiresSeparateApproval:true};
 }
