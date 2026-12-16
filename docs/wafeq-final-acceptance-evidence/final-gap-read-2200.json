@@ -1,0 +1,176 @@
+{
+  "connection": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+  "organization": "org_jCBmR86vFM3esU",
+  "providerReadsFinalSnapshot": 7,
+  "providerReadsIncludingInitialDiagnostic": 14,
+  "providerWrites": 0,
+  "operationalDatabaseWrites": 0,
+  "postingEnabled": false,
+  "profile": {
+    "status": 403,
+    "baseCurrency": null
+  },
+  "invoices": [
+    {
+      "id": "inv_2c27vTz9eZHADuev6XhsJe",
+      "number": "RZ-TEST-2d72c2a6-95ec-4205-b553-705a18f03122",
+      "type": "CREDIT_INVOICE",
+      "status": "PARTIALLY_PAID",
+      "amount": 250,
+      "balance": 150,
+      "currency": "SAR",
+      "contact": "co_h3SnzgGdRo695Uq4PtShck",
+      "branch": "br_PXkHQUgRqcUirChVrviAuL",
+      "created_ts": "2026-12-16T18:22:31.412735Z",
+      "provenance": "rikaz_operation"
+    },
+    {
+      "id": "inv_YCQjau2YC8SJG9u8bz7Fs3",
+      "number": "RZ-TEST-ef03f352-7453-4420-ac96-378c7ed13786",
+      "type": "CREDIT_INVOICE",
+      "status": "PAID",
+      "amount": 250,
+      "balance": 0,
+      "currency": "SAR",
+      "contact": "co_6An5hYk3qj8C7TEEfJzdQ2",
+      "branch": "br_PXkHQUgRqcUirChVrviAuL",
+      "created_ts": "2026-12-15T09:17:48.574154Z",
+      "provenance": "rikaz_operation"
+    },
+    {
+      "id": "inv_hAMZLbkQFR6vnHQRJyX9Ui",
+      "number": "RZ-REALTEST-20261214-N1",
+      "type": "CREDIT_INVOICE",
+      "status": "SENT",
+      "amount": 575,
+      "balance": 575,
+      "currency": "SAR",
+      "contact": "co_gDepxGe7whRnbwA8sSGx8C",
+      "branch": "br_PXkHQUgRqcUirChVrviAuL",
+      "created_ts": "2026-12-14T15:53:00.009605Z",
+      "provenance": "no_rikaz_operation_or_reference"
+    },
+    {
+      "id": "inv_gSZujcXeYSbHcu848v7bAQ",
+      "number": "RZ-REALTEST-20261214-T1",
+      "type": "CREDIT_INVOICE",
+      "status": "SENT",
+      "amount": 1000,
+      "balance": 1000,
+      "currency": "SAR",
+      "contact": "co_gDepxGe7whRnbwA8sSGx8C",
+      "branch": "br_PXkHQUgRqcUirChVrviAuL",
+      "created_ts": "2026-12-14T15:42:03.355574Z",
+      "provenance": "no_rikaz_operation_or_reference"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_U4M3XzdTAiBLQtgD3nfPCe",
+      "number": null,
+      "amount": 100,
+      "currency": "SAR",
+      "contact": "co_h3SnzgGdRo695Uq4PtShck",
+      "date": "2026-12-16",
+      "created_ts": "2026-12-16T18:37:47.009786Z",
+      "invoices": [
+        "inv_2c27vTz9eZHADuev6XhsJe"
+      ],
+      "provenance": "rikaz_operation"
+    },
+    {
+      "id": "pay_DgB595ZWAUND7roCvKxSBB",
+      "number": null,
+      "amount": 250,
+      "currency": "SAR",
+      "contact": "co_6An5hYk3qj8C7TEEfJzdQ2",
+      "date": "2026-12-14",
+      "created_ts": "2026-12-16T10:20:20.566674Z",
+      "invoices": [
+        "inv_YCQjau2YC8SJG9u8bz7Fs3"
+      ],
+      "provenance": "rikaz_operation"
+    }
+  ],
+  "directPairs": [],
+  "suppliers": {
+    "complete": true,
+    "count": 0,
+    "independentOfStudentRegistry": true,
+    "ids": []
+  },
+  "prepayments": {
+    "existingCount": 0,
+    "availableForAryam": {
+      "status": 200,
+      "count": 0
+    },
+    "enablementProven": false,
+    "note": "No read-only profile flag or existing PREPAYMENT proves organization enablement; only an approved creation/readback can prove it."
+  },
+  "previewReferences": {
+    "contact": "co_h3SnzgGdRo695Uq4PtShck",
+    "branch": "br_PXkHQUgRqcUirChVrviAuL",
+    "account116": [
+      {
+        "id": "acc_gsscEKbWX6kAjStPXz7rWM",
+        "code": "116",
+        "is_payment_enabled": true
+      }
+    ],
+    "sales15": [
+      {
+        "id": "tax_Ykun2b5GEeMZFZTMpvBQ32",
+        "rate": 15,
+        "tax_type": "SALES"
+      }
+    ],
+    "revenue415": [
+      {
+        "id": "acc_4jk9zHBwUHGyipVVqo6jDm",
+        "code": "415"
+      }
+    ],
+    "supplierRegistryPreviewId": "c36440de-43ac-5cb5-8b3c-db30a5ead798"
+  },
+  "readDate": "2026-12-16",
+  "reviewTimeUtc": "2026-12-16T22:04:59Z",
+  "normalizationNote": "Wafeq returned VAT on Sales as rate=0.15; normalized to15 percent for the preview. No provider data changed.",
+  "prepaymentConflict": {
+    "savedPreviewStudent": "10021",
+    "currentInstructionForbidsAryamBalanceChanges": true,
+    "executionHeld": true
+  },
+  "eligibleExistingCandidates": [
+    {
+      "studentId": "031e5328-55ee-4a5d-9ab3-9e558884acc2",
+      "studentNumber": "10000",
+      "name": "عبدالعزيز نايف يحيى المالكي",
+      "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+      "nationalIdPresent": true,
+      "csmartMatches": true,
+      "existingProviderDocuments": 0,
+      "branches": [
+        "br_PXkHQUgRqcUirChVrviAuL"
+      ],
+      "enrollmentCount": 1
+    },
+    {
+      "studentId": "a337459d-4455-408d-b02c-f1c192cf8913",
+      "studentNumber": "10003",
+      "name": "شام عبدالعزيز يحيى العمري",
+      "contact": "co_F44A7EhQa9eFEaipMbq9bd",
+      "nationalIdPresent": true,
+      "csmartMatches": true,
+      "existingProviderDocuments": 0,
+      "branches": [
+        "br_PXkHQUgRqcUirChVrviAuL"
+      ],
+      "enrollmentCount": 1
+    }
+  ],
+  "authorizedUiSession": "refused_user_managed_backend",
+  "directPairDecision": "NOT TESTED: no existing invoice+payment pair has direct-Wafeq provenance for both documents.",
+  "supplierLiveDecision": "NOT TESTED: zero existing suppliers; no registry/contact write was approved or attempted.",
+  "prepaymentLiveDecision": "NOT TESTED: enablement is unproven (profile403, zero PREPAYMENT and zero available), and the saved Aryam preview conflicts with the current no-balance-change instruction."
+}

@@ -146,3 +146,11 @@
 - [x] Keep all-years receipt filtering independent of workspace-year remounts through URL state.
 - [x] Prepare complete official A4 printing; affected tests and isolated actual-component browser checks passed, both receipts one A4 page.
 - [ ] Authorized full-route live-session and physical-printer verification: blocked by refused user-managed backend session issuance; no credentials or substitute account created.
+
+# Current work — Final Wafeq remaining-gap order (Dec16 22:00)
+- [x] Refreshed the remaining live prerequisites GET-only:4 invoices/2 payments, no direct pair, no suppliers, no PREPAYMENT or available advances; account116/VAT15/revenue415 confirmed and organization profile403. Zero provider/operational-data writes.
+- [x] Identified the saved prepayment preview's Aryam contact as incompatible with the new no-Aryam-balance-change instruction; preserved it unsent and documented existing10003 as an alternative only after explicit contact approval.
+- [x] Confirmed supplier06 remains live NOT TESTED and separated its registry/contact approval; no supplier was created.
+- [x] Prepared exact owner-executed direct-Wafeq invoice115/payment50/remainder65 steps for existing10000, plus readback/PDF acceptance; nothing created or recorded in Rikaz.
+- [x] Rechecked authorized session issuance and retained UI journeys as NOT TESTED after refusal; no substitute identity, GitHub/VPS/Docker/publication or old-advisory work.
+- [ ] Live closure waits on separate prepayment contact+operation approval, supplier creation approval, the owner-created direct pair, and authorized UI evidence. Matrix stays17 PASS/15 NOT TESTED; final closure NOT READY.

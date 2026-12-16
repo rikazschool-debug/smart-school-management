@@ -155,5 +155,59 @@
       "no procurement or expense module"
     ]
   },
-  "requiredApproval": "اعتماد منفصل صريح لهاتين العمليتين أو لكل واحدة على حدة قبل أي POST/PATCH؛ هذه المعاينة لا تمنح تنفيذًا."
+  "prepaymentExecutionConstraint": {
+    "savedStudentNumber": "10021",
+    "savedContact": "co_h3SnzgGdRo695Uq4PtShck",
+    "blockedByCurrentInstruction": "لا تكرر سداد أريام أو تعدّل أرصدتها",
+    "requiresExplicitContactDecision": true,
+    "alternateCandidateIfApproved": {
+      "studentId": "a337459d-4455-408d-b02c-f1c192cf8913",
+      "studentNumber": "10003",
+      "contact": "co_F44A7EhQa9eFEaipMbq9bd",
+      "branch": "br_PXkHQUgRqcUirChVrviAuL",
+      "nationalIdPresent": true,
+      "csmartMatches": true,
+      "existingProviderDocuments": 0,
+      "amountsUnchanged": {
+        "prepaymentNet": "100.00",
+        "prepaymentTax": "15.00",
+        "singlePayment": "115.00",
+        "finalNet": "200.00",
+        "finalTax": "30.00"
+      }
+    }
+  },
+  "directWafeqPairCycle": {
+    "status": "MANUAL_PREVIEW_ONLY_NOT_CREATED",
+    "execution": "إنشاء مباشر من واجهة وافق فقط؛ لا تحصيل أو سداد من ركاز",
+    "student": {
+      "studentId": "031e5328-55ee-4a5d-9ab3-9e558884acc2",
+      "studentNumber": "10000",
+      "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+      "branch": "br_PXkHQUgRqcUirChVrviAuL",
+      "nationalIdPresent": true,
+      "csmartMatches": true,
+      "existingProviderDocuments": 0
+    },
+    "invoice": {
+      "number": "RZ-DIRECT-ACCEPT-20261216-01",
+      "currency": "SAR",
+      "net": "100.00",
+      "tax": "15.00",
+      "gross": "115.00",
+      "status": "FINALIZED"
+    },
+    "payment": {
+      "reference": "WAFEQ-DIRECT-ACCEPT-20261216-01-PAY",
+      "amount": "50.00",
+      "allocation": "الفاتورة أعلاه فقط",
+      "expectedInvoiceBalance": "65.00"
+    },
+    "readback": [
+      "ظهور الفاتورة والسند ضمن مستندات الطالب10000 في ركاز",
+      "مطابقة115 و50 والمتبقي65 والحالات الفعلية",
+      "تنزيل النسختين الرسميتين المتاحتين من وافق دون بديل محلي"
+    ]
+  },
+  "requiredApproval": "كل عملية تحتاج اعتمادًا منفصلًا: دورة الدفعة المقدمة مع حسم جهتها صراحة، وإنشاء المورد، وأي إنشاء آلي للزوج المباشر. الزوج اليدوي ينشئه المالك داخل وافق. لا تمنح هذه المعاينة أي تنفيذ."
 }

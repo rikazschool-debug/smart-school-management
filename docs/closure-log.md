@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-16 — Final remaining-gap read and separated approvals (22:00)
+- Final diagnostic snapshot:7 GET/0 writes,4 invoices/2 payments,0 direct pairs,0 suppliers,0 PREPAYMENT and0 available Aryam advances; profile403 still cannot prove enablement. One diagnostic rerun normalized Wafeq rate0.15 to15% for display only; total review reads14 GET and no provider/operational-data writes.
+- Found a real approval conflict: the saved prepayment preview uses Aryam10021 while the new order forbids changing her balances. Preserved it unsent and documented existing verified10003 as an optional replacement only after explicit contact approval; no silent contact switch.
+- Supplier absence rechecked and its independent registry/contact approval separated. For15, documented exact direct-Wafeq UI invoice115/payment50/remainder65 steps on existing verified10000 with authorized branch, then GET-only Rikaz/PDF readback. No direct pair or supplier/prepayment was created.
+- Auth-session again refused user-managed backend signing; actual owner/accountant/guardian journeys remain NOT TESTED with manual steps. Matrix unchanged17 PASS/15 NOT TESTED, final closure NOT READY. Evidence final-gap-read-2200.json; no successful acceptance rerun, GitHub/VPS/Docker/publication or old1719-advisory work.
+
 ## 2026-12-16 — Final Wafeq gap closure and prepayment repair
 - Root cause of acceptance12 was the generic validator rejecting every non-DRAFT status, although the official PREPAYMENT contract creates a FINALIZED invoice. Added a narrow invoice-only exception for the official prepayment/final-deduction cycle; ordinary source invoices and unrelated resources remain DRAFT-only. Discounts/nested prepayments are refused, and no tax-authority or general-posting path opened.
 - Added official available-prepayments GET transport and pre-write proof of a fully paid issued prepayment, empty ineligibility reasons, a sufficient deductible tax bucket, matching contact/branch/project/place-of-supply/currency and editable target. Missing/incomplete proof blocks the write. Isolated cycle: advance100+15, one payment115, final200+30, partial deduction40+6/balance184 then full100+15/balance115; replay retains one receipt and zero added writes. Final focused verification166/166 and typecheck pass.
