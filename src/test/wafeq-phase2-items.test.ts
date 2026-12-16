@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { courseItemAccounting, courseItemPayload, courseItemProof, itemWriteAuthority } from '@/lib/wafeq-phase2-items.server';
 import { WAFEQ_PHASE2_ORGANIZATION } from '@/lib/wafeq-phase2-map';
+import { unmappedWorkbookItems } from '@/lib/wafeq-phase2-workbook';
 
 const accounts = [{ id: 'acc_417', account_code: '417', classification: 'REVENUE', is_posting: true }];
 const rates = [{ id: 'tax_15', rate: 0.15, tax_type: 'SALES', is_active: true }];
@@ -30,4 +31,10 @@ it('requires unique current accounting references and an exact created-item read
   expect(courseItemProof('DHB-COURSE-ACH', [{ ...item, external_id: '' }], accounts, rates)).toBe('itm_verified');
   expect(courseItemProof('DHB-COURSE-ACH', [{ ...item, revenue_tax_rate: 'tax_zero' }], accounts, rates)).toBeUndefined();
   expect(courseItemProof('DHB-COURSE-ACH', [item, item], accounts, rates)).toBeUndefined();
+});
+
+it('Items(3) reconciliation exposes provider-only rows, including a blank SKU, without using or duplicating them', () => {
+  const rows = unmappedWorkbookItems([{ id: 'blank', sku: '', name: 'صنف خارج الملف', is_active: true }, { id: 'unknown', sku: 'UNKNOWN', name: 'غير معتمد', is_active: true }]);
+  expect(rows.map(r => r.id)).toEqual(['blank', 'unknown']);
+  expect(rows.every(r => r.state === 'unmapped' && r.reason.includes('لا يُقبل'))).toBe(true);
 });

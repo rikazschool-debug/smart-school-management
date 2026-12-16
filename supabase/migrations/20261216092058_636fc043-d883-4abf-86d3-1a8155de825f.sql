@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public._wf_p2_read_check(_actor uuid, _org uuid, _connection uuid, _student uuid, _action text, _revision integer, _organization text, _resource text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$DECLARE c public.wf_connections; a jsonb; live boolean; BEGIN PERFORM _wf_p2_authorize(_actor,_org,_connection,_student,_action); SELECT * INTO c FROM wf_connections WHERE id=_connection AND org_id=_org FOR UPDATE; a:=c.read_approval; live:=CASE WHEN a IS NULL THEN false WHEN a->>'duration'='until_revoked' THEN jsonb_typeof(a->'expiresAt')='null' ELSE nullif(a->>'expiresAt','') IS NOT NULL AND (a->>'expiresAt')::timestamptz>clock_timestamp() END; IF c.revision IS DISTINCT FROM _revision OR (a->>'revision')::integer IS DISTINCT FROM c.revision OR live IS NOT TRUE OR a->>'organization' IS DISTINCT FROM _organization OR c.wafeq_organization_id IS DISTINCT FROM _organization OR (a->'resources' ? _resource) IS NOT TRUE THEN RAISE EXCEPTION 'read_approval_required'; END IF; IF _action='read' AND _resource NOT IN ('invoices','creditNotes','payments','journals') OR _action IN ('preview','reference') AND _resource NOT IN ('invoices','creditNotes','items','customers','taxRates') THEN RAISE EXCEPTION 'phase2_resource_denied' USING errcode='42501'; END IF; RETURN a; END$function$;

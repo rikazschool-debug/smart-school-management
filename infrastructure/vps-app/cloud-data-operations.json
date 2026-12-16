@@ -6,5 +6,13 @@
   {"version":"20261128212306","source_sha256":"3d8135ac9db9aac51376e131885a2171b177ea76a28adad405c7dbde11274e30","kind":"test_organization_cleanup"},
   {"version":"20261130052522","source_sha256":"52e2b2382d3d3ac432418bb0439e9203ed1c682ad00e3dd593d63d9c38dfafc5","kind":"test_organization_cleanup"},
   {"version":"20261130054643","source_sha256":"714a64d18938cea4de58cde98c8d47eceff4c113dea0aae39f830c88db788fdf","kind":"test_organization_cleanup"},
-  {"version":"20261214200922","source_sha256":"3f1310e185f5832937490784a943f56c020f7a9203dd9e2717fcff8c7ff20944","kind":"synthetic_finance_acceptance_fixture"}
+  {"version":"20261214200922","source_sha256":"3f1310e185f5832937490784a943f56c020f7a9203dd9e2717fcff8c7ff20944","kind":"synthetic_finance_acceptance_fixture"},
+  {"version":"20261216082553","source_sha256":"cae17ecc3ca8412531943375ca7a36a7a76adf9faec63a650fce8bfc92e8ef9c","kind":"test_organization_cleanup"},
+  {"version":"20261216083317","source_sha256":"fbb537fde0cc590a22f9d978fb2985ac95d330d76412490f7a4ca9a474cdb06c","kind":"synthetic_finance_acceptance_fixture"},
+  {"version":"20261216084142","source_sha256":"22b20a475ac6aaae4ce879250edb873bfe4f618d502559034bd730ba76a0b5a1","kind":"synthetic_finance_acceptance_fixture"},
+  {"version":"20261216084649","source_sha256":"afb76826b8129eeade5c566bc0aa7781332f27b4a9495b5802a7a85a8a2408fb","kind":"synthetic_finance_acceptance_fixture"},
+  {"version":"20261216085254","source_sha256":"2fe1033c53f68abd83a7c9918bfdcedd34bc3c0478142ff0e2bb2ebf77d6f1dd","kind":"synthetic_finance_acceptance_fixture"},
+  {"version":"20261216085537","source_sha256":"eb5e610a06c355da7d55b5804a9c95063367fafc7d993931d5e212dc09a875b5","kind":"synthetic_finance_acceptance_fixture"},
+  {"version":"20261216085718","source_sha256":"06c16e40d21b51f9adf8a3728c58f0d7ac6cb5f8d1f3122290e2e6d7b07714fa","kind":"synthetic_finance_acceptance_fixture"},
+  {"version":"20261216090011","source_sha256":"2e26202ac1e8cb90e4631bc8725aafeec17701f562da17a91c7f50c383b36de5","kind":"synthetic_finance_acceptance_fixture"}
 ]

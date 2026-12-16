@@ -121,3 +121,40 @@ Legend: 1 = complete with evidence · 2 = complete in code, not exercised · 3 =
 - scripts/sf-extra-tax-separation-rollback.sql: 13/13 ناجحًا على اتصال اختبار ومدارس الضاحية للبنات مع تراجع كامل: اعتماد 415 بلا ضريبة عامة، حفظ وقراءة112، مصدر الذمم، إعادة استخدام ضريبة الزي الحالية، حجب الضريبة المفقودة وغير المعتمدة والمنتهية، رفض ضريبة المشتريات، دمج حساب عام مع ضريبة نوع معتمدة، فصل الرصيد الافتتاحي، عدم تجهيز إرسال وتعطيل الترحيل. وحدات الفصل والربط4/4.
 - فحص مرئي معزول للمحرر الفعلي على localhost:8080: ثلاث رحلات ناجحة لظهور112 وطلب حفظه، حفظ415 بلا ضريبة عامة، وظهور ضريبة النوع المطلوبة. مصادر الاختبار مقروءة من القاعدة الحالية؛ نقل المصادر مستبدل في الفحص وطلب الحفظ يفحص داخل المحرر، أما الحفظ الحقيقي فاختُبر عبر RPC داخل المعاملة المتراجعة. هذا ليس قبولًا كاملًا لتسجيل الدخول أو مسار الخادم؛ جلسة الحساب الحقيقي غير متاحة للوكيل. ظهر تحذير WebSocket خاص بإعادة التحميل في صفحة الفحص؛ صفر أخطاء JavaScript. الصور تحت /tmp/browser/wf-tax-opening.
 - بعد التراجع: الزي معتمد كما كان، صفر تعيينات الاختبار الجديدة، financial_posting_enabled=false. لا إرسال مالي ولا نشر ولا تغيير بيانات إنتاج. التعيين النهائي415 العام و112 يظل قرار المالك في المحرر؛ لم يُحفظ نيابة عنه.
+
+## Unified closure review — Dec16 09:02–09:23 UTC
+
+Retained258 verified student links; excluded two incomplete synthetic students without deletion. Preserved41 services, four branches and three historical invoices. No new student/item/service link/provider financial document.
+
+- Items(3):68 workbook rows;64 active base SKUs verified. ACH=`itm_75NnnDCr8WSoLBFGv6jKJB` and APT=`itm_ehXGeMMfuYvfVmGgkPFdEf`, both account417/15% sales VAT. Two inactive FAR rows remain absent intentionally. Provider count67; blank-SKU «الزي المدرسي» is displayed outside the workbook map.
+- Addresses:259 student references/zero stored addresses. Wafeq invoice creation has no general-address prerequisite; no address was invented or used to block readiness.
+- Suppliers: durable link/review flow exists, but this group's actual supplier registry is empty; two procurement suppliers belong to another org and were not reused.
+- Fixed `_wf_p2_read_check`: approved read-only payments/journals were rejected by the phase-two resource fence. They are now allowed; preview/reference and write/posting rules unchanged.
+- Real linked-student statement: `matched`, closing0.00, zero movements/no missing scope. Real document read: zero invoices/credits/payments with `paymentError=null`. Provider payments remain zero, so nonzero real payment is not proven.
+- Tests: affected Vitest20/20 and release prerequisites29/29 passed.
+- GitHub: failing cloud-replay output is now retained in the release artifact; eight one-time Dec16 data-only migrations are classified for empty replay. No successful post-fix GitHub run yet; local Docker replay could not start, so the check is not claimed fixed.
+
+### Eighteen acceptance cases
+
+| # | Result | Evidence / remaining limit |
+|---|---|---|
+|1|Partial|Live automatic creation used C-Smart `0004696574`; exact requested `0000000158` was not created because this run forbids new students.|
+|2|Verified|Repeat save returns existing customer; transport failure recovers by read without duplication.|
+|3|Simulation|Legacy identity conflict stays in review without merge.|
+|4|Simulation|Historical-year transfer/consent regressions pass; no new transfer performed.|
+|5|Verified|Student-number/term definitions present; incomplete records excluded.|
+|6|Simulation|Supplier create/link/readback tests pass; actual group registry empty.|
+|7|Verified|64 base+2 course items; inactive FAR not created; links/branches unchanged.|
+|8|Simulation|DRAFT identity/branch/term/duplicate prevention pass; no real DRAFT sent.|
+|9|Simulation|Multi-line native discounts/taxes/totals pass.|
+|10|Simulation|Credit-note identity/allocation/posting simulation passes.|
+|11|Simulation|Receipt allocation/idempotency passes; real receipt read works, but no real receipt exists.|
+|12|Simulation|Durable advance/reference/replay behavior passes.|
+|13|Simulation|Sibling partial failure blocks B without POST, later dispatches B alone and recovers A by read.|
+|14|Simulation|1000−20−3=977; mismatch raises `settlement_amount_mismatch`; no added student charge.|
+|15|Partial|Three historical SENT invoices/PDFs previously read; payments now read without error, provider payment count0.|
+|16|Verified empty + simulation|Real complete statement matched0.00; nonzero/mismatch/incomplete cases pass in tests.|
+|17|Simulation|Historical document/audit mutation rejected; no historical document changed.|
+|18|Verified|Owner/staff/guardian scope and cross-student/draft denial retain live evidence and regression coverage.|
+
+**Decision:** phase two is not closed and is not ready for a new real financial send. A qualified current multi-line source with approved discounts and separate document approval is still required. Supplier live acceptance and a successful GitHub replay remain open; addresses need an authoritative source only if the business elects to populate them. No production publication, general posting, phase-three work or provider financial write occurred.
