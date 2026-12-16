@@ -1,5 +1,5 @@
 {
-  "status": "PARTIALLY_EXECUTED_STEPS1_2",
+  "status": "PARTIALLY_EXECUTED_STEPS1_2_3",
   "connectionId": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
   "organizationId": "org_jCBmR86vFM3esU",
   "generalPostingEnabled": false,
@@ -94,7 +94,7 @@
         "step": 3,
         "method": "POST",
         "resource": "invoices",
-        "idempotencyKey": "612a65dc-4d6d-55c4-ac57-f316e6bc9888",
+        "idempotencyKey": "612a65dc-4d6d-45c4-ac57-f316e6bc9888",
         "payload": {
           "contact": "co_F44A7EhQa9eFEaipMbq9bd",
           "branch": "br_PXkHQUgRqcUirChVrviAuL",
@@ -131,8 +131,28 @@
           "total": "46.00"
         },
         "expectedBalance": "184.00",
-        "approvalStatus": "PENDING_SEPARATE_APPROVAL",
-        "approvalKey": "prepayment.step3"
+        "approvalStatus": "EXECUTED_AND_READBACK_VERIFIED",
+        "approvalKey": "prepayment.step3",
+        "execution": {
+          "approvedAt": "2026-12-16T22:27:00Z",
+          "httpStatus": 201,
+          "providerWriteCount": 1,
+          "documentId": "inv_9csopWYpX3GZmt3bW73UYo",
+          "providerStatus": "PARTIALLY_PAID",
+          "amount": "230.00",
+          "tax": "30.00",
+          "deductionNet": "40.00",
+          "deductionTax": "6.00",
+          "deductionTotal": "46.00",
+          "balance": "184.00",
+          "remainingPrepaymentNet": "60.00",
+          "remainingPrepaymentTax": "9.00",
+          "remainingPrepaymentTotal": "69.00",
+          "journal": "jou_fPqbNW5mEDTAgiFTobdBQf",
+          "newPaymentCreated": false,
+          "step4Executed": false,
+          "evidence": "docs/wafeq-final-acceptance-evidence/prepayment-step3-10003.json"
+        }
       },
       {
         "step": 4,
@@ -266,9 +286,12 @@
     },
     {
       "approvalKey": "prepayment.step3",
-      "status": "PENDING",
+      "status": "EXECUTED_AND_READBACK_VERIFIED",
       "action": "POST one FINALIZED final invoice200+30 with partial prepayment deduction40+6; expected balance184",
-      "writes": 1
+      "writes": 1,
+      "documentId": "inv_9csopWYpX3GZmt3bW73UYo",
+      "providerStatus": "PARTIALLY_PAID",
+      "invoiceBalanceAfter": "184.00"
     },
     {
       "approvalKey": "prepayment.step4",

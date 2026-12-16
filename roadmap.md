@@ -1,3 +1,7 @@
+# Current work — Wafeq final acceptance (Dec16)
+- [x] Owner-approved prepayment.step3 only: inv_9csopWYpX3GZmt3bW73UYo for10003 is PARTIALLY_PAID, gross230, exact40+6=46 deduction, balance184, remaining advance60+9=69; one provider POST, no new payment/Aryam change/general posting.
+- [ ] prepayment.step4 full100+15 deduction remains NOT TESTED and requires separate approval plus fresh editable/eligibility/bucket proof. Supplier steps, direct-Wafeq pair15 and authorized-browser journeys remain separately pending.
+
 # Current work — Academic year 2027/2028 setup (Dec16)
 - [x] Added nine second sections (18 sections/540 seats total) and explicitly fictional approved tuition for 2027/2028: SAR1000/term elementary and SAR1200/term middle. Existing51 placements and51 obligations totalingSAR397500 remain unchanged; the12-slot draft is unchanged.
 - [x] Owner explicitly approved synthetic grade distribution and subject/teacher planning at08:50. Placed the remaining195 active original students evenly without moving existing51:246 active placements,18 sections within capacity,195 new fictional first-term obligations (135×SAR1000+60×SAR1200=SAR207000). Total246 obligations=SAR604500; the original51 obligations remainSAR397500.

@@ -1,7 +1,7 @@
 /** Resource dispatch shared by the isolated worker and future authorized transport.
  * No global fetch, credentials, timers, queues, or accounting writes. */
 import { resourcePayload } from './writable-fields';
-import { FINANCIAL_CONTRACTS, validateContract, requestHash, type DocumentKind, type JsonRow } from './financial';
+import { FINANCIAL_CONTRACTS, money, validateContract, requestHash, type DocumentKind, type JsonRow } from './financial';
 import { sameAccountingDocument } from './accounting-normalize';
 import { preflightPrepaymentDeductions } from './prepayment-proof';
 import { isIssuedInvoice } from './approved-invoice';
@@ -54,9 +54,17 @@ export async function dispatchFinancial(provider: FinancialProvider, request: Di
 export function sameDocument(expected: DispatchRequest, actual: JsonRow): boolean {
   if (!actual['id'] || actual['organization_id'] !== expected.organization || actual['_kind'] !== expected.kind) return false;
   if (expected.documentId && String(actual['id']) !== expected.documentId) return false;
-  // Wafeq can return an issued FINALIZED invoice as SENT; preserve the actual status,
-  // but compare it as issued only when its official journal proves finalization.
-  const comparable = expected.kind === 'invoice' && expected.payload['status'] === 'FINALIZED' && actual['status'] === 'SENT' && isIssuedInvoice(actual)
+  // Wafeq maps an issued FINALIZED invoice to SENT, or PARTIALLY_PAID after
+  // an exact prepayment deduction. The journal and balance equation must prove it.
+  const requestedDeductions = Array.isArray(expected.payload['prepayments']) ? expected.payload['prepayments'] as JsonRow[] : [];
+  const actualDeductions = Array.isArray(actual['prepayments']) ? actual['prepayments'] as JsonRow[] : [];
+  const partialDeduction = expected.kind === 'invoice' && actual['status'] === 'PARTIALLY_PAID'
+    && requestedDeductions.length > 0 && actualDeductions.length === requestedDeductions.length
+    && actualDeductions.every(row => money(row['total']) === money(row['amount']) + money(row['tax_amount']) + money(row['rounding_amount']))
+    && money(actual['amount']) - money(actual['balance']) === actualDeductions.reduce((sum, row) => sum + money(row['total']), 0n)
+    && money(actual['balance']) > 0n;
+  const comparable = expected.kind === 'invoice' && expected.payload['status'] === 'FINALIZED'
+    && (actual['status'] === 'SENT' || partialDeduction) && isIssuedInvoice(actual)
     ? { ...actual, status: 'FINALIZED' }
     : actual;
   const projection = Object.fromEntries(Object.keys(expected.payload).map(k => [k, comparable[k]]));

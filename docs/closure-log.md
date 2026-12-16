@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-16 — Owner-approved prepayment.step3 for10003 (22:27)
+- Preflight proved the paid PREPAYMENT invoice/balance0, exclusive115 receipt, verified student/contact/branch, active revenue415 and sales15, complete duplicate absence, zero ineligibility reasons and sufficient deductible100+15 bucket. No tax-reporting blocker was present. Corrected only the unused step3 UUID shape before dispatch.
+- Exactly one POST /invoices returned201. Official inv_9csopWYpX3GZmt3bW73UYo: CREDIT_INVOICE/PARTIALLY_PAID, net200+VAT30=gross230, one deduction40+6+rounding0=46, balance184, journal jou_fPqbNW5mEDTAgiFTobdBQf. Available prepayment remaining60+9=69 and still deductible; invoices5→6, payments3→3 and0 payment allocations to the final invoice.
+- Root cause of the first readback_not_proven was only the provider's PARTIALLY_PAID representation. sameDocument now accepts it only with an official journal, exact requested deductions, internally consistent deduction totals and amount−balance=deductions; DRAFT/missing journal/wrong balance or deduction stays rejected. Focused tests3/3 and typecheck pass; GET-only recovery then returned the same ID with no new write.
+- No step4/PATCH/payment/tax-authority request/operational-data write/general posting/publication/GitHub/VPS work. Aryam250/PARTIALLY_PAID/150 unchanged. Evidence prepayment-step3-10003.json; full live12 awaits separately approved step4 only.
+
 ## 2026-12-16 — Owner-approved prepayment.step2 for10003 (22:24)
 - Rechecked10003 verified link/identity/contact/authorized branch, issued PREPAYMENT invoice115/balance115 and payment-enabled account116. Complete payment enumeration proved0 matching external references and0 allocations to inv_Mzb6p2k3DjTmpvapHUboVs; only the unused step2 key's UUID shape was corrected before dispatch.
 - Exactly one POST /payments returned201 and the normal worker readback succeeded. Official receipt pay_jTUEC5t2iyCxnzVBoWCpDc:115 SAR on2026-12-16, contact10003, account116 acc_gsscEKbWX6kAjStPXz7rWM, journal jou_E8xeMrsHhWW3UZNZpMNFF4, exactly one115 allocation to inv_Mzb6p2k3DjTmpvapHUboVs. Invoice is PAID/balance0; available-prepayments now has0 ineligibility reasons and100+15=115 deductible. Payment count2→3, invoice count5→5, reference/linked counts1/1.
