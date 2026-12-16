@@ -1254,3 +1254,4 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## Dec16 evidence-only 2027/2028 academic continuation
 - Existing organization-owner academic setup and assignment-approval paths were used; no role, grant, policy, student placement or timetable-publication permission changed. The new target timetable remains an inactive draft. Only three already-documented middle-school English courses/assignments and two existing teacher loads were copied, with server validation; no missing grade or subject authority was inferred.
+- The later fictional-tuition/second-section request used the same owner-only setup path. It changed no placement or role authority and did not reprice the51 existing obligations. Arbitrary real-student grade assignment and fabricated remaining course/teacher plans were not inferred from the fee authorization.
