@@ -61,7 +61,7 @@ export async function finalizeApprovedWafeqInvoice(actor: string, org: string, c
   if (lines.length > 10000) throw new Error('journal_limit');
   if (page['next'] == null || page['next'] === '') { url = null; continue; }
   if (typeof page['next'] !== 'string') throw new Error('unsafe_journal_page');
-  const next = new URL(page['next'], url);
+  const next: URL = new URL(page['next'], url);
   if (next.origin !== new URL(API_BASE).origin || next.pathname !== '/v1/journal-line-items/' || next.username || next.password || next.searchParams.get('journal') !== current['journal']) throw new Error('unsafe_journal_page');
   url = next.href;
  }

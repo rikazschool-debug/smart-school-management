@@ -1292,3 +1292,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 ## Dec16 12:00 — Reopened isolated collection-cycle acceptance
 - Existing staff authorization and exact method/outlet rules are unchanged. Restored isolated sf_get returns the same committed request; linked guardian cannot collect and cannot read an unrelated child. Actual bank path alone creates review; no extra approval for cash/mada.
 - Receipt and statement printing consumes only authorized frozen receipt/finance results; six isolated print-document openings are evidenced, not physical printing or a live authenticated provider issue. No permission, current grant or financial policy was changed.
+
+## Dec16 16:46 — GitHub typing correction
+- Explicit pagination URL types only; authenticated owner claims, per-request fences, student-contact identity checks and all financial permissions remain unchanged. No runtime or financial records modified.

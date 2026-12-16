@@ -2471,3 +2471,7 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - wafeq-financial (lines 33, 93): fixtures predated the fbab70868 student-contact guard (no student_id / linked_student_customer). Fixture now carries a linked contact; guard unchanged; new test proves another student's, unlinked or contactless customer still blocks with payment_contact_mismatch.
 - ws21 i18n (line 13): KIND_LABEL proxy (extra-fee support, 1bd6dff38) had no ownKeys, so spreading/enumerating it was empty. Added ownKeys/getOwnPropertyDescriptor over the base kinds; translations unchanged.
 - Local: the 3 tests pass; full suite 277 files / 2293 tests pass. No payment, invoice or runtime data touched; no publish/posting.
+
+## 2026-12-16 16:46 — Follow-up GitHub run 49806754323
+- Confirmed candidate 41cf35c2c: all 2293 unit tests passed on GitHub; the remaining failure is TS7022 on pagination URL locals in wafeq-invoice-fields.server.ts:55 and wafeq-invoice-finalize.server.ts:64.
+- Added explicit URL types to break circular control-flow inference through the reassigned pagination URL. No runtime behavior, contact authorization, translation or financial data changed. Final remote success remains pending a post-save run.

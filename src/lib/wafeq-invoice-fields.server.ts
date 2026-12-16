@@ -52,7 +52,7 @@ export async function correctApprovedInvoiceFields(actor: string, org: string, c
   const next = page['next'];
   if (next == null || next === '') { url = null; continue; }
   if (typeof next !== 'string') throw new Error('unsafe_field_page');
-  const parsed = new URL(next, url);
+  const parsed: URL = new URL(next, url);
   if (parsed.origin !== new URL(API_BASE).origin || parsed.pathname !== '/v1/custom-fields/' || parsed.username || parsed.password) throw new Error('unsafe_field_page');
   url = parsed.href;
  }
