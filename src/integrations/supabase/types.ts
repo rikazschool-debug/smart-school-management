@@ -39338,6 +39338,7 @@ export type Database = {
         Args: { _discount: string; _ob: string }
         Returns: undefined
       }
+      _sf_aryam_collect_test: { Args: { _actor: string }; Returns: string }
       _sf_balance: { Args: { _ob: string }; Returns: Json }
       _sf_balances: {
         Args: { _ids: string[] }
@@ -40206,6 +40207,15 @@ export type Database = {
           _payload: Json
           _resource: string
           _token: string
+        }
+        Returns: Json
+      }
+      _wf_aryam_final_action: {
+        Args: {
+          _action: string
+          _actor: string
+          _document?: Json
+          _fence?: number
         }
         Returns: Json
       }

@@ -7,7 +7,7 @@ export const approvedInvoiceId = 'inv_YCQjau2YC8SJG9u8bz7Fs3';
 export const approvedConnection = 'b95a27b8-6adc-4f04-b752-1b8e1d7850f5';
 export const approvedOrganization = 'org_jCBmR86vFM3esU';
 export function isIssuedInvoice(document: JsonRow) {
- return ['FINALIZED', 'SENT', 'PAID'].includes(String(document['status'])) && typeof document['journal'] === 'string' && /^[A-Za-z0-9_-]+$/.test(document['journal']);
+ return ['FINALIZED', 'SENT', 'PAID', 'PARTIALLY_PAID'].includes(String(document['status'])) && typeof document['journal'] === 'string' && /^[A-Za-z0-9_-]+$/.test(document['journal']);
 }
 
 const guardianFields: Record<string, string> = {

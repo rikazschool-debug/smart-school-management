@@ -69,7 +69,7 @@ export function serviceCoverage(school: string, year: string, grades: P2Row[], t
 }
 export function familyIssuedDocument(document: P2Row) {
   const journal = p2Row(document['journal'])['id'] ?? document['journal'];
-  return document['status'] === 'SENT' || document['status'] === 'PAID' && typeof journal === 'string' && journal.length > 0;
+  return document['status'] === 'SENT' || ['PAID', 'PARTIALLY_PAID', 'FINALIZED'].includes(String(document['status'])) && typeof journal === 'string' && journal.length > 0;
 }
 export function readableDocument(document: P2Row, contact: string, family: boolean, branchIds: string[], organization: string) {
   const docContact = String(p2Row(document['contact'])['id'] ?? document['contact']);

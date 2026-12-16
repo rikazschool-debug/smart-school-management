@@ -1316,3 +1316,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## Dec16 18:27 — Conditional approval does not bypass original-ledger isolation
 - Exact owner approval for one100 test collection and current invoice issuance is conditional on protecting original financial data. Demo connection/disabled general posting are not an isolation grant for sf_collect: it writes original sf_collections/sf_allocations. Preflight stops before financial calls while the source is genuine and not separately isolated. No RPC permission, period, source identity or owner/synthetic scope was modified.
+
+## Dec16 18:31 — Owner-approved100 test collection and partial-payment reads
+- Exact service-only owner finalization/collection delegates retain test backend, existing student/contact/source/organization, consumed dispatch/fence and original sf_collect authority. Neither RPC is callable by anon/authenticated, changes role grants, or enables general posting.100 payment grant names only its saved source/request hashes and permits initial attempt or read-only recovery/replay.
+- Family PARTIALLY_PAID/FINALIZED visibility requires posted journal plus existing exact child/customer/organization/branch permission; other-child and drafts remain blocked. Normal worker saves official receipt confirmation, and same-key replay returns original IDs without another financial write.

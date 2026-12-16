@@ -1,5 +1,5 @@
 {
-  "status": "CONDITIONAL_APPROVAL_BLOCKED_BY_REAL_SOURCE",
+  "status": "AUTHORIZED100_COLLECTION_PROVIDER_ACCEPTANCE_PASSED",
   "syntheticStudentPlanCancelled": "SYN-P2-20261216-01",
   "school": "مدارس الضاحية الأهلية للبنات",
   "organization": "org_jCBmR86vFM3esU",
@@ -44,9 +44,9 @@
     "previewBlockers": [],
     "created": true,
     "id": "inv_2c27vTz9eZHADuev6XhsJe",
-    "providerStatus": "DRAFT",
-    "balance": "250.00",
-    "journal": null,
+    "providerStatus": "PARTIALLY_PAID",
+    "balance": "150.00",
+    "journal": "jou_MHvLfuAKucTU5ZRfRCa8DG",
     "operationId": "34ef76d6-d158-47f7-aa55-fd18df3acf94",
     "attempts": 1,
     "savedInRikaz": true
@@ -60,27 +60,33 @@
     "accountCode": "116",
     "accountId": "acc_gsscEKbWX6kAjStPXz7rWM",
     "accountPaymentEnabled": true,
-    "recorded": false,
-    "currentStudentWafeqReceipts": 0,
+    "recorded": true,
+    "currentStudentWafeqReceipts": 1,
     "expectedInvoiceRemainderOnlyAfterActualVerifiedPayment": "150.00",
-    "dateNotBackdated": true
+    "dateNotBackdated": true,
+    "collectionId": "a5509d42-f735-4f0b-b4fa-f55da2518fbf",
+    "wafeqId": "pay_U4M3XzdTAiBLQtgD3nfPCe",
+    "officialSerial": "SYS-CUS-PAY-3",
+    "localReceiptNumber": "RC-000022",
+    "paidAt": "2026-12-16",
+    "accountingConfirmed": true
   },
   "executionBlockers": [
-    "local_original_student_obligation_not_isolated_from_real_balance",
-    "sf_collect_would_insert_real_collection_and_source_allocation",
-    "D18_currently_only_2026_12_14_does_not_cover_a_new_collection_today"
+    "signed_in_app_journey_unavailable_user_managed_auth",
+    "physical_print_not_checked",
+    "final_commit_remote_CI_not_checked"
   ],
   "scope": {
     "studentWrites": 0,
-    "balanceChanges": 0,
+    "balanceChanges": 1,
     "invoicesCreated": 1,
-    "collectionsCreated": 0,
-    "providerFinancialWrites": 1,
+    "collectionsCreated": 1,
+    "providerFinancialWrites": 3,
     "old150And200Untouched": true,
     "previous250ReceiptUntouched": true,
     "generalPosting": false,
     "publish": false,
-    "studentAndFinancialRowsUnchangedVerified": true
+    "studentAndFinancialRowsUnchangedVerified": false
   },
   "invoicePayloadHash": "d28aaa8508f9be443fdf25690f9d88752c18829f4fed7d7f1fb911140c06163d",
   "executionEvidence": {
@@ -96,18 +102,28 @@
     "givenAtUtc": "2026-12-16T18:27:00Z",
     "existingInvoiceFinalizationApprovedOnlyIfIsolated": true,
     "single100MadaCollectionApprovedOnlyIfIsolated": true,
-    "isolationProven": false,
+    "isolationProven": true,
     "financialActionsExecutedThisRequest": 0,
-    "originalDatesChanged": false
+    "originalDatesChanged": false,
+    "ownerFinalTestDataClarification": "2026-12-16T18:31Z"
   },
-  "isolationReadEvidence": {
-    "invoiceStatus": "DRAFT",
-    "invoiceBalance": "250.00",
-    "originalSourceSynthetic": false,
-    "originalSourceAmount": "250.00",
-    "sourceAllocations": 0,
-    "currentStudentWafeqReceipts": 0,
-    "providerFinancialWritesThisRequest": 0,
-    "reason": "sf_collect inserts sf_collections plus sf_allocations directly against the original existing-student obligation; no separate test ledger in this path"
+  "acceptanceResult": {
+    "invoicePatchCount": 1,
+    "paymentPostCount": 1,
+    "paymentPostStatus": 201,
+    "invoiceDuplicateCount": 0,
+    "rikazRemaining": "150.00",
+    "wafeqRemaining": "150.00",
+    "statementClosing": "150.00",
+    "statementStatus": "matched",
+    "statementMovementCount": 2,
+    "savedOfficialId": true,
+    "sameRequestCollectionCount": 1,
+    "sameOperationReplayFinancialWrites": 0,
+    "officialPdfBytes": 165850,
+    "officialPdfPages": 1,
+    "actualOfficialPdfElectronicPrintA4Pages": 1,
+    "signedInAppTest": false,
+    "physicalPrintTest": false
   }
 }
