@@ -1,0 +1,36 @@
+CREATE FUNCTION public._wf_p2_contact_auto_enqueue(_student uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$DECLARE og uuid; c record; BEGIN
+SELECT h.org_id INTO og FROM public.students s JOIN public.schools h ON h.id=s.school_id WHERE s.id=_student; IF og IS NULL THEN RETURN; END IF;
+FOR c IN SELECT id,org_id,(read_approval->>'approvedBy')::uuid actor FROM public.wf_connections WHERE org_id=og AND environment='demo' AND status='connected' AND read_approval->>'approvedBy' IS NOT NULL LOOP
+INSERT INTO public.wf_phase2_contact_outbox(org_id,connection_id,student_id,actor) VALUES(og,c.id,_student,c.actor)
+ON CONFLICT(connection_id,student_id) DO UPDATE SET state='pending',reason='',updated_at=now() WHERE wf_phase2_contact_outbox.state IN('pending','review') AND NOT EXISTS(SELECT 1 FROM public.wf_customer_links l WHERE l.connection_id=wf_phase2_contact_outbox.connection_id AND l.party_id=wf_phase2_contact_outbox.student_id AND l.party_kind='student' AND l.ended_at IS NULL AND l.verified_at IS NOT NULL);
+END LOOP; END$$;
+CREATE OR REPLACE FUNCTION public._wf_p2_contact_auto() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$BEGIN PERFORM public._wf_p2_contact_auto_enqueue(NEW.id); RETURN NEW; END$$;
+CREATE FUNCTION public._wf_p2_contact_auto_link() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$BEGIN PERFORM public._wf_p2_contact_auto_enqueue(NEW.student_id); RETURN NEW; END$$;
+CREATE FUNCTION public._wf_p2_contact_auto_guardian() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$DECLARE s record; BEGIN FOR s IN SELECT student_id FROM public.student_guardians WHERE guardian_id=NEW.id LOOP PERFORM public._wf_p2_contact_auto_enqueue(s.student_id); END LOOP; RETURN NEW; END$$;
+CREATE TRIGGER wf_p2_contact_auto_link AFTER INSERT OR UPDATE OF guardian_id ON public.student_guardians FOR EACH ROW EXECUTE FUNCTION public._wf_p2_contact_auto_link();
+CREATE TRIGGER wf_p2_contact_auto_guardian AFTER UPDATE OF full_name,national_id,phone ON public.guardians FOR EACH ROW EXECUTE FUNCTION public._wf_p2_contact_auto_guardian();
+REVOKE ALL ON FUNCTION public._wf_p2_contact_auto_enqueue(uuid),public._wf_p2_contact_auto_link(),public._wf_p2_contact_auto_guardian() FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public._wf_p2_contact_auto_enqueue(uuid),public._wf_p2_contact_auto_link(),public._wf_p2_contact_auto_guardian() TO service_role;
+
+CREATE TABLE public.wf_phase2_supplier_runs(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),org_id uuid NOT NULL REFERENCES public.organizations(id),connection_id uuid NOT NULL REFERENCES public.wf_connections(id),supplier_id uuid NOT NULL REFERENCES public.pc_suppliers(id),revision integer NOT NULL,organization text NOT NULL,request_hash text NOT NULL,state text NOT NULL CHECK(state IN('sending','unknown','rejected','succeeded')),contact_id text,created_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now(),UNIQUE(connection_id,supplier_id));
+GRANT ALL ON public.wf_phase2_supplier_runs TO service_role; REVOKE ALL ON public.wf_phase2_supplier_runs FROM anon,authenticated;
+ALTER TABLE public.wf_phase2_supplier_runs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY no_direct_access ON public.wf_phase2_supplier_runs FOR ALL TO authenticated USING(false) WITH CHECK(false);
+CREATE INDEX wf_p2_supplier_run_org ON public.wf_phase2_supplier_runs(org_id); CREATE INDEX wf_p2_supplier_run_supplier ON public.wf_phase2_supplier_runs(supplier_id);
+CREATE TRIGGER wf_p2_supplier_run_updated BEFORE UPDATE ON public.wf_phase2_supplier_runs FOR EACH ROW EXECUTE FUNCTION public.touch_updated_at();
+CREATE FUNCTION public._wf_p2_supplier_claim(_actor uuid,_org uuid,_connection uuid,_supplier uuid,_revision integer,_organization text,_hash text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$DECLARE r public.wf_phase2_supplier_runs; BEGIN
+PERFORM public._wf_connection_authorize(_actor,_org,_connection,'manage'); IF NOT public._wf_owner(_org,_actor) THEN RAISE EXCEPTION 'owner_required'; END IF;
+PERFORM 1 FROM public.wf_connections WHERE id=_connection AND org_id=_org AND environment='demo' AND status='connected' AND revision=_revision AND wafeq_organization_id=_organization AND id='b95a27b8-6adc-4f04-b752-1b8e1d7850f5' FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'supplier_test_scope_changed'; END IF;
+IF NOT EXISTS(SELECT 1 FROM pc_suppliers WHERE id=_supplier AND org_id=_org AND active) THEN RAISE EXCEPTION 'supplier_registry_scope'; END IF;
+SELECT * INTO r FROM public.wf_phase2_supplier_runs WHERE connection_id=_connection AND supplier_id=_supplier FOR UPDATE;
+IF r.id IS NOT NULL THEN IF r.request_hash IS DISTINCT FROM _hash OR r.revision<>_revision OR r.organization<>_organization THEN RAISE EXCEPTION 'supplier_replay_conflict'; END IF; RETURN jsonb_build_object('id',r.id,'dispatch',false,'state',r.state); END IF;
+INSERT INTO public.wf_phase2_supplier_runs(org_id,connection_id,supplier_id,revision,organization,request_hash,state) VALUES(_org,_connection,_supplier,_revision,_organization,_hash,'sending') RETURNING * INTO r;
+PERFORM public._wf_audit(_org,_connection,_actor,'phase2.supplier.claim',NULL,jsonb_build_object('supplier_id',_supplier,'run_id',r.id),NULL);
+RETURN jsonb_build_object('id',r.id,'dispatch',true,'state',r.state); END$$;
+CREATE FUNCTION public._wf_p2_supplier_finish(_actor uuid,_run uuid,_state text,_contact text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$DECLARE r public.wf_phase2_supplier_runs; BEGIN
+SELECT * INTO r FROM public.wf_phase2_supplier_runs WHERE id=_run FOR UPDATE; IF r.id IS NULL OR NOT public._wf_owner(r.org_id,_actor) THEN RAISE EXCEPTION 'owner_required'; END IF;
+PERFORM public._wf_connection_authorize(_actor,r.org_id,r.connection_id,'manage'); IF r.state='succeeded' THEN RETURN; END IF;
+IF _state NOT IN('unknown','rejected','succeeded') THEN RAISE EXCEPTION 'invalid_supplier_state'; END IF;
+IF _state='succeeded' AND NOT EXISTS(SELECT 1 FROM wf_phase2_supplier_links l JOIN wf_connections c ON c.id=l.connection_id WHERE l.connection_id=r.connection_id AND l.supplier_id=r.supplier_id AND l.contact_id=_contact AND l.organization=r.organization AND l.connection_revision=r.revision AND l.verified_at IS NOT NULL AND c.revision=r.revision AND c.wafeq_organization_id=r.organization) THEN RAISE EXCEPTION 'verified_supplier_required'; END IF;
+UPDATE public.wf_phase2_supplier_runs SET state=_state,contact_id=_contact WHERE id=_run;
+PERFORM public._wf_audit(r.org_id,r.connection_id,_actor,'phase2.supplier.'||_state,NULL,jsonb_build_object('supplier_id',r.supplier_id,'run_id',r.id),NULL); END$$;
+REVOKE ALL ON FUNCTION public._wf_p2_supplier_claim(uuid,uuid,uuid,uuid,integer,text,text),public._wf_p2_supplier_finish(uuid,uuid,text,text) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public._wf_p2_supplier_claim(uuid,uuid,uuid,uuid,integer,text,text),public._wf_p2_supplier_finish(uuid,uuid,text,text) TO service_role;

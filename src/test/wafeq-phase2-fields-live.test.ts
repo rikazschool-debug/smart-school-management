@@ -45,7 +45,7 @@ it('missing or duplicate current term definitions cannot report field readiness'
   mocks.fetch.mockImplementation(async (url: string) => new Response(JSON.stringify({ count: url.includes('/custom-fields/') ? 3 : 0, next: null, results: url.includes('/custom-fields/') ? [number, term, term] : [] })));
   expect(await phase2Catalog('owner', 'org', 'connection')).toMatchObject({ termFieldReady: false, termFieldId: null });
 });
-it('both courses retain approved account 417 and 15% VAT but stay unusable while absent, and legacy transport remains disabled', () => {
+it('both courses retain approved account 417 and 15% VAT but stay unusable without an actual Rikaz fee source, and legacy transport remains disabled', () => {
   const rows = additionalWorkbookItems([{ sku: 'DHB-TRN-FAR', is_active: true }]);
   expect(rows.filter(r => r.active).every(r => !r.usable && r.revenue_account === '417' && r.vat_percent === 15 && r.reason.includes('غير موجود'))).toBe(true);
   expect(rows.filter(r => !r.active).every(r => !r.usable && r.reason.includes('يبقى خارج التفعيل'))).toBe(true);

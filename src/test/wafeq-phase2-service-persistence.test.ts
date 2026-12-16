@@ -17,6 +17,12 @@ it('a changed persisted dimension or connection cannot be reported as verified s
  row={...row,year_id:'other'};await expect(serviceSave('owner','org','connection',input)).rejects.toThrow('لم تتأكد إعادة قراءته');
  row={...input};mocks.access.mockResolvedValueOnce({revision:1,wafeq_organization_id:WAFEQ_PHASE2_ORGANIZATION}).mockResolvedValueOnce({revision:2,wafeq_organization_id:WAFEQ_PHASE2_ORGANIZATION});await expect(serviceSave('owner','org','connection',input)).rejects.toThrow('لم تتأكد إعادة قراءته');
 });
+it('approved course fee links reread the exact item, account, tax and extra-fee source',async()=>{
+ const course={school_id:'school',year_id:'year',stage_id:null,grade_id:null,source_transport_type:'',source_extra_fee_id:'fee',sku:'DHB-COURSE-ACH',approved:true};row={id:'course-link',connection_id:'connection',...course};mocks.rpc.mockImplementation(async()=>{saved=true;return {data:'course-link',error:null}});
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='items'?[{id:'itm_75NnnDCr8WSoLBFGv6jKJB',sku:course.sku,name:'دورة التحصيلي',external_id:'',is_active:true,is_tracked_inventory:false,revenue_account:'acc_CLMAoz344Ly9JTdJhveAEq',revenue_tax_rate:'tax_Ykun2b5GEeMZFZTMpvBQ32'}]:path==='accounts'?[{id:'acc_CLMAoz344Ly9JTdJhveAEq',account_code:'417',classification:'REVENUE',is_posting:true}]:[{id:'tax_Ykun2b5GEeMZFZTMpvBQ32',rate:0.15,tax_type:'SALES',is_active:true}]);
+ mocks.from.mockImplementation(table=>{const q={select:()=>q,eq:()=>q,single:async()=>({data:table==='wf_school_links'?{branch_id:WAFEQ_PHASE2_BRANCHES.DHB}:saved?row:null,error:null})};return q;});
+ expect(await serviceSave('owner','org','connection',course)).toMatchObject({id:'course-link',persistenceVerified:true});expect(mocks.rpc.mock.calls[0]?.[1]._p).toMatchObject({kind:'extra',source_extra_fee_id:'fee'});
+});
 it('missing or inactive provider item never approves or saves a mapping and blank SKU is rejected',async()=>{
  mocks.read.mockResolvedValue([{id:item.wafeq_item_id,sku:item.sku,is_active:false}]);await expect(serviceSave('owner','org','connection',input)).rejects.toThrow('غير متحقق');expect(mocks.rpc).not.toHaveBeenCalled();await expect(serviceSave('owner','org','connection',{...input,sku:''})).rejects.toThrow('الخريطة');
 });

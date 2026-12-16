@@ -3,8 +3,10 @@ export type P2Row = Record<string, unknown>;
 export const p2Rows = (value: unknown): P2Row[] => Array.isArray(value) ? value.filter(v => v && typeof v === 'object' && !Array.isArray(v)) as P2Row[] : [];
 export const p2Row = (value: unknown): P2Row => value && typeof value === 'object' && !Array.isArray(value) ? value as P2Row : {};
 export const STUDENT_REQUIRED = { student_number: 'رقم الطالب', name: 'اسم الطالب الكامل', national_id: 'هوية الطالب أو إقامته', address: 'العنوان', guardian_name: 'اسم ولي الأمر', guardian_national_id: 'هوية ولي الأمر', phone: 'رقم الجوال' } as const;
-export function studentMissing(s: P2Row) { return Object.entries(STUDENT_REQUIRED).filter(([key]) => typeof s[key] !== 'string' || !String(s[key]).trim() || /[{}]/.test(String(s[key]))).map(([, label]) => label); }
-export function studentContactMissing(s: P2Row) { return studentMissing(s).filter(label => label !== STUDENT_REQUIRED.address); }
+// The official invoice create contract has no address field or general address prerequisite.
+// Keep the stored optional address visible, but never let its absence block a contact or invoice.
+export function studentMissing(s: P2Row) { return Object.entries(STUDENT_REQUIRED).filter(([key]) => key !== 'address' && (typeof s[key] !== 'string' || !String(s[key]).trim() || /[{}]/.test(String(s[key])))).map(([, label]) => label); }
+export function studentContactMissing(s: P2Row) { return studentMissing(s); }
 export function studentNumberField(fields: P2Row[]) {
   const candidates = fields.filter(f => (f['name_ar'] === 'رقم الطالب' || f['name'] === 'رقم الطالب') && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('CONTACTS'));
   const field = candidates.length === 1 ? candidates[0] : undefined;

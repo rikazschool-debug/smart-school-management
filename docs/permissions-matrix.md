@@ -1226,6 +1226,10 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Private wf_phase2_contact_runs and new helpers have no direct anon/authenticated access; service-only helpers keep owner/session authority and current organization/revision checks. Successful attempts require an existing verified customer link; simulations cannot create that evidence.
 - Automatic canonical binding applies only within connected demo organizations; exact existing numbers are immutable and group-wide conflicts/reserved values are refused. No new financial, supplier-write, general-posting or production authority. Service-save success now requires exact persisted-dimension readback.
 
+## Dec16 direct phase-two automation and item/supplier execution
+- New-student automatic contacts run only through the existing live owner/read-approval/test-connection fences and the allowlisted demo connection; outbox, item attempts and supplier attempts are service-only with no direct authenticated/anon table or helper access. Unknown writes stay review/unknown and never auto-resend. No existing student was backfilled.
+- Course-item creation and registered-supplier creation require the authenticated organization owner plus explicit confirmation and current demo connection authority. Course service links additionally require an actual approved sf_extra_fees row, exact item/account417/15%VAT proof and existing approved branch. These paths create no invoice, payment, credit note or general-posting authority.
+
 ## Dec16 complete phase-two reference and persistence proof
 - Existing owner/scoped registration link authority is unchanged. Lookup/preview scans all contact categories for canonical-number/identity collisions; it never sends provider writes. The final student proof rechecks the current canonical reference, national identity, previous link and custom-field definition before persistence.
 - Student/supplier link success additionally requires exact persisted readback under unchanged connection identity. No new supplier/customer/financial write grants, no family DRAFT access, no general posting.

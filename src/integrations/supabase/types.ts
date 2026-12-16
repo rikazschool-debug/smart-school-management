@@ -33918,6 +33918,71 @@ export type Database = {
           },
         ]
       }
+      wf_phase2_contact_outbox: {
+        Row: {
+          actor: string
+          connection_id: string
+          created_at: string
+          id: string
+          lease: string | null
+          lease_until: string | null
+          org_id: string
+          reason: string
+          state: string
+          student_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          connection_id: string
+          created_at?: string
+          id?: string
+          lease?: string | null
+          lease_until?: string | null
+          org_id: string
+          reason?: string
+          state?: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          actor?: string
+          connection_id?: string
+          created_at?: string
+          id?: string
+          lease?: string | null
+          lease_until?: string | null
+          org_id?: string
+          reason?: string
+          state?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_phase2_contact_outbox_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_contact_outbox_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_contact_outbox_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_phase2_contact_runs: {
         Row: {
           connection_id: string
@@ -33983,6 +34048,64 @@ export type Database = {
           },
         ]
       }
+      wf_phase2_item_runs: {
+        Row: {
+          connection_id: string
+          created_at: string
+          id: string
+          item_id: string | null
+          org_id: string
+          organization: string
+          request_hash: string
+          revision: number
+          sku: string
+          state: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          id?: string
+          item_id?: string | null
+          org_id: string
+          organization: string
+          request_hash: string
+          revision: number
+          sku: string
+          state: string
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          id?: string
+          item_id?: string | null
+          org_id?: string
+          organization?: string
+          request_hash?: string
+          revision?: number
+          sku?: string
+          state?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_phase2_item_runs_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_item_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_phase2_service_links: {
         Row: {
           approved: boolean
@@ -33996,6 +34119,7 @@ export type Database = {
           kind: string
           school_id: string
           sku: string
+          source_extra_fee_id: string | null
           source_transport_type: string
           stage_id: string | null
           transport_option: string
@@ -34017,6 +34141,7 @@ export type Database = {
           kind: string
           school_id: string
           sku: string
+          source_extra_fee_id?: string | null
           source_transport_type?: string
           stage_id?: string | null
           transport_option?: string
@@ -34037,6 +34162,7 @@ export type Database = {
           kind?: string
           school_id?: string
           sku?: string
+          source_extra_fee_id?: string | null
           source_transport_type?: string
           stage_id?: string | null
           transport_option?: string
@@ -34065,6 +34191,13 @@ export type Database = {
             columns: ["school_id"]
             isOneToOne: false
             referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_service_links_source_extra_fee_id_fkey"
+            columns: ["source_extra_fee_id"]
+            isOneToOne: false
+            referencedRelation: "sf_extra_fees"
             referencedColumns: ["id"]
           },
           {
@@ -34212,6 +34345,71 @@ export type Database = {
           },
           {
             foreignKeyName: "wf_phase2_supplier_links_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "pc_suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wf_phase2_supplier_runs: {
+        Row: {
+          connection_id: string
+          contact_id: string | null
+          created_at: string
+          id: string
+          org_id: string
+          organization: string
+          request_hash: string
+          revision: number
+          state: string
+          supplier_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          contact_id?: string | null
+          created_at?: string
+          id?: string
+          org_id: string
+          organization: string
+          request_hash: string
+          revision: number
+          state: string
+          supplier_id: string
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          contact_id?: string | null
+          created_at?: string
+          id?: string
+          org_id?: string
+          organization?: string
+          request_hash?: string
+          revision?: number
+          state?: string
+          supplier_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_phase2_supplier_runs_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_supplier_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_phase2_supplier_runs_supplier_id_fkey"
             columns: ["supplier_id"]
             isOneToOne: false
             referencedRelation: "pc_suppliers"
@@ -40244,6 +40442,18 @@ export type Database = {
         }
         Returns: Json
       }
+      _wf_p2_contact_auto_claim: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      _wf_p2_contact_auto_enqueue: {
+        Args: { _student: string }
+        Returns: undefined
+      }
+      _wf_p2_contact_auto_finish: {
+        Args: { _id: string; _lease: string; _reason: string; _state: string }
+        Returns: undefined
+      }
       _wf_p2_contact_claim: {
         Args: {
           _actor: string
@@ -40272,6 +40482,22 @@ export type Database = {
           _student: string
         }
         Returns: Json
+      }
+      _wf_p2_item_claim: {
+        Args: {
+          _actor: string
+          _connection: string
+          _hash: string
+          _org: string
+          _organization: string
+          _revision: number
+          _sku: string
+        }
+        Returns: Json
+      }
+      _wf_p2_item_finish: {
+        Args: { _actor: string; _item: string; _run: string; _state: string }
+        Returns: undefined
       }
       _wf_p2_link_verified: {
         Args: {
@@ -40375,6 +40601,22 @@ export type Database = {
           _student: string
         }
         Returns: Json
+      }
+      _wf_p2_supplier_claim: {
+        Args: {
+          _actor: string
+          _connection: string
+          _hash: string
+          _org: string
+          _organization: string
+          _revision: number
+          _supplier: string
+        }
+        Returns: Json
+      }
+      _wf_p2_supplier_finish: {
+        Args: { _actor: string; _contact: string; _run: string; _state: string }
+        Returns: undefined
       }
       _wf_p2_supplier_link: {
         Args: {

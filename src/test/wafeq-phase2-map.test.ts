@@ -14,8 +14,8 @@ it('requires one active CONTACTS text field and never uses SALES term fields or 
   for (const changed of [{ apply_to: ['SALES'] }, { config: { field_type: 'NUMBER' } }, { is_active: false }, { is_line_item_field: true }]) expect(studentNumberField([{ ...field, ...changed }])).toBeUndefined();
   expect(studentNumberField([field, field])).toBeUndefined();
 });
-it('invoice address remains visible as a requirement but is not a customer-link identifier', () => {
-  expect(studentMissing({ ...student, address: '' })).toEqual(['العنوان']);
+it('official invoice creation does not require an address, and address is not a customer-link identifier', () => {
+  expect(studentMissing({ ...student, address: '' })).toEqual([]);
   expect(studentContactPayload({ ...student, address: '' }, field)).not.toHaveProperty('address');
   expect(matchStudent({ ...student, address: '' }, [], true, field).state).toBe('missing');
   for (const key of ['student_number','name','national_id','guardian_name','guardian_national_id','phone']) { const s = { ...student, [key]: '' }; expect(() => studentContactPayload(s, field)).toThrow('student_contact_not_ready'); }

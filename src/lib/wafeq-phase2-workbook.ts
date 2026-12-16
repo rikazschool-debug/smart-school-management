@@ -1,14 +1,21 @@
-import { p2Rows, type P2Row } from './wafeq-phase2';
+import { p2Row, p2Rows, type P2Row } from './wafeq-phase2';
 // The four additional rows in the owner's Dec15 Items.xlsx, not inferred services.
 export const WAFEQ_WORKBOOK_ADDITIONAL = [
-  { sku: 'DHB-COURSE-ACH', name_ar: 'دورة التحصيلي', active: true, revenue_account: '417', vat_percent: 15 },
-  { sku: 'DHB-COURSE-APT', name_ar: 'دورة القدرات', active: true, revenue_account: '417', vat_percent: 15 },
-  { sku: 'DHB-TRN-FAR', name_ar: 'الضاحية بنين | المواصلات المدرسية | أحياء بعيدة', active: false },
-  { sku: 'DHG-TRN-FAR', name_ar: 'الضاحية بنات | المواصلات المدرسية | أحياء بعيدة', active: false },
+  { sku: 'DHB-COURSE-ACH', name_ar: 'دورة التحصيلي', active: true, revenue_account: '417', vat_percent: 15, wafeq_item_id: 'itm_75NnnDCr8WSoLBFGv6jKJB' },
+  { sku: 'DHB-COURSE-APT', name_ar: 'دورة القدرات', active: true, revenue_account: '417', vat_percent: 15, wafeq_item_id: 'itm_ehXGeMMfuYvfVmGgkPFdEf' },
+  { sku: 'DHB-TRN-FAR', name_ar: 'الضاحية بنين | المواصلات المدرسية | أحياء بعيدة', active: false, wafeq_item_id: '' },
+  { sku: 'DHG-TRN-FAR', name_ar: 'الضاحية بنات | المواصلات المدرسية | أحياء بعيدة', active: false, wafeq_item_id: '' },
 ] as const;
+const referenceId = (value: unknown) => String(p2Row(value)['id'] ?? value ?? '');
 export function additionalWorkbookItems(items: P2Row[]) {
   return WAFEQ_WORKBOOK_ADDITIONAL.map(m => {
     const found = p2Rows(items).filter(i => i['sku'] === m.sku);
-    return { ...m, state: found.length === 0 ? 'missing' : found.length !== 1 || found[0]?.['is_active'] !== m.active ? 'conflict' : 'present', usable: false, reason: m.active ? 'الحساب 417 وضريبة 15% معتمدان؛ الصنف غير موجود ولا يُنشأ ضمن هذه المهمة' : 'معطّل بقرار ملف Items.xlsx؛ يبقى خارج التفعيل' };
+    const item = found[0];
+    const exactCourse = m.active && found.length === 1 && item?.['id'] === m.wafeq_item_id && item['name'] === m.name_ar && item['is_active'] === true && item['is_tracked_inventory'] === false && referenceId(item['revenue_account']) === 'acc_CLMAoz344Ly9JTdJhveAEq' && referenceId(item['revenue_tax_rate']) === 'tax_Ykun2b5GEeMZFZTMpvBQ32';
+    const state = found.length === 0 ? 'missing' : exactCourse || !m.active && found.length === 1 && item?.['is_active'] === false ? 'present' : 'conflict';
+    const reason = m.active
+      ? state === 'present' ? 'الصنف متحقق بالحساب 417 وضريبة 15%؛ لا توجد حاليًا خدمة رسوم قدرات أو تحصيلي في ركاز لربطه بها' : state === 'missing' ? 'الحساب 417 وضريبة 15% معتمدان؛ الصنف غير موجود' : 'الصنف موجود لكن هويته أو حسابه أو ضريبته أو حالته لا تطابق الاعتماد'
+      : 'معطّل بقرار ملف Items.xlsx؛ يبقى خارج التفعيل';
+    return { ...m, state, usable: false, itemId: state === 'present' && m.active ? m.wafeq_item_id : null, reason };
   });
 }

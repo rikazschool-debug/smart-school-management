@@ -57,6 +57,25 @@ export async function synchronizeAccounting(actor: string, org: string, connecti
   const events = await syncAccountingEvents(actor, org, connection, fetchImpl);
   return { ok: true, ...events };
 }
+/** New-student contact automation reuses the owner-checked durable execution and never retries an unknown write blindly. */
+export async function runWafeqContactAutoWorker(limit = 10) {
+  let completed = 0, review = 0;
+  for (let index = 0; index < Math.max(1, Math.min(limit, 20)); index += 1) {
+    const claim = await rpc<JsonRow | null>('_wf_p2_contact_auto_claim', {});
+    if (!claim) break;
+    try {
+      const { executePhase2Contact } = await import('./wafeq-phase2-contact.server');
+      const result = await executePhase2Contact(String(claim['actor']), String(claim['org']), String(claim['connection']), String(claim['student']), true);
+      if (!result.persistenceVerified) throw new Error('contact_persistence_unverified');
+      await rpc('_wf_p2_contact_auto_finish', { _id: claim['id'], _lease: claim['lease'], _state: 'succeeded', _reason: '' });
+      completed++;
+    } catch {
+      await rpc('_wf_p2_contact_auto_finish', { _id: claim['id'], _lease: claim['lease'], _state: 'review', _reason: 'contact_execution_review' });
+      review++;
+    }
+  }
+  return { completed, review, financialPostingEnabled: false };
+}
 /** Scheduler-only worker: read authority is re-derived from the live approval on every claim. */
 export async function runWafeqSyncWorker(limit = 5) {
   let completed = 0, deferred = 0;

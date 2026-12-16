@@ -1,17 +1,24 @@
 import { WAFEQ_PHASE2_ITEMS } from './wafeq-phase2-map';
+import { WAFEQ_WORKBOOK_ADDITIONAL } from './wafeq-phase2-workbook';
 import { p2Row, type P2Row } from './wafeq-phase2';
 export const ORIGINAL_BRANCHES = { DHB: 'br_cDY2eGjheTXXkRaPN5tXoc', DHG: 'br_bhDpZ7MTuYeSsj9pv2FWg4', AJY: 'br_UvTqqAd37eZLzd3ErTg6vP', QAN: 'br_PAwMrUQ4stQfCZCJAfpow2' } as const;
 // Verified existing phase-one links, not replacements or school-link writes.
 export const WAFEQ_PHASE2_BRANCHES = { DHB: 'br_EzCPeqNu7EVPLympkWD7WH', DHG: 'br_PXkHQUgRqcUirChVrviAuL', AJY: 'br_FfTzYcDxGLzNWWFKPraxUT', QAN: 'br_Sk6MtzZAjvE8SAgjGBejj2' } as const;
 export function serviceDimension(sku: string) {
-  const map = WAFEQ_PHASE2_ITEMS.find(i => i.sku === sku); if (!map) throw new Error('الصنف ليس في الخريطة المعتمدة');
-  const parts = sku.split('-'); return { ...map, kind: parts[1] === 'TUI' ? 'tuition' : 'transport', stageCode: parts[1] === 'TUI' ? parts[2] : '', level: parts[1] === 'TUI' ? parts[3] : '', transportOption: parts[1] === 'TRN' ? `${parts[2]}-${parts[3]}` : '' };
+  const base = WAFEQ_PHASE2_ITEMS.find(i => i.sku === sku), extra = WAFEQ_WORKBOOK_ADDITIONAL.find(i => i.active && i.sku === sku);
+  if (!base && !extra) throw new Error('الصنف ليس في الخريطة المعتمدة');
+  const map = base ?? { ...extra!, branch_code: 'DHB' }, parts = sku.split('-');
+  return { ...map, kind: parts[1] === 'TUI' ? 'tuition' : parts[1] === 'COURSE' ? 'extra' : 'transport', stageCode: parts[1] === 'TUI' ? parts[2] : '', level: parts[1] === 'TUI' ? parts[3] : '', transportOption: parts[1] === 'TRN' ? `${parts[2]}-${parts[3]}` : '' };
 }
-export type ServiceSourceSelector = { branchCode: string; stageName?: string; gradeName?: string; transportType?: string };
+export type ServiceSourceSelector = { branchCode: string; stageName?: string; gradeName?: string; transportType?: string; extraFeeName?: string };
 /** Exact structural mapping from the approved workbook; no fuzzy name or provider-price inference. */
 export function serviceSkuForSource(source: ServiceSourceSelector) {
   const branch = source.branchCode;
   if (!['DHB', 'DHG', 'AJY', 'QAN'].includes(branch)) return null;
+  if (source.extraFeeName !== undefined) {
+    const sku = source.extraFeeName === 'دورة التحصيلي' ? 'DHB-COURSE-ACH' : source.extraFeeName === 'دورة القدرات' ? 'DHB-COURSE-APT' : '';
+    return branch === 'DHB' && WAFEQ_WORKBOOK_ADDITIONAL.some(i => i.active && i.sku === sku) ? sku : null;
+  }
   if (source.transportType !== undefined) {
     const prefix = source.transportType === 'round_trip' ? 'RT' : ['outbound', 'return'].includes(source.transportType) ? 'OW' : '';
     const sku = prefix ? `${branch}-TRN-${prefix}-BASE` : '';
@@ -25,20 +32,24 @@ export function serviceSkuForSource(source: ServiceSourceSelector) {
   const sku = stageCode && level ? `${branch}-TUI-${stageCode}-${String(level).padStart(2, '0')}` : '';
   return WAFEQ_PHASE2_ITEMS.some(i => i.sku === sku) ? sku : null;
 }
-export function serviceBinding(source: P2Row, enrollment: P2Row, links: P2Row[], organization: unknown, revision: unknown, liveItems: P2Row[]) {
-  const school = source['school_id'], year = source['year_id'], kind = source['kind'];
+export function serviceBinding(source: P2Row, enrollment: P2Row, links: P2Row[], organization: unknown, revision: unknown, liveItems: P2Row[], extraFeeId = '') {
+  const school = source['school_id'], year = source['year_id'], kind = source['kind'] === 'extra' || String(source['kind']).startsWith('extra:') ? 'extra' : source['kind'];
   const transport = p2Row(source['transport']);
   const type = String(transport['type'] ?? '');
-  const matches = links.filter(l => l['school_id'] === school && l['year_id'] === year && l['kind'] === kind && (kind === 'tuition' ? l['stage_id'] === enrollment['stage_id'] && l['grade_id'] === enrollment['grade_id'] : l['source_transport_type'] === type && !!type));
-  if (matches.length !== 1 || matches[0]?.['approved'] !== true) return { blocker: 'يلزم ربط الخدمة حسب الفرع والعام والمرحلة والصف أو خيار النقل' };
+  const matches = links.filter(l => l['school_id'] === school && l['year_id'] === year && l['kind'] === kind && (kind === 'tuition' ? l['stage_id'] === enrollment['stage_id'] && l['grade_id'] === enrollment['grade_id'] : kind === 'extra' ? l['source_extra_fee_id'] === extraFeeId : l['source_transport_type'] === type && !!type));
+  if (matches.length !== 1 || matches[0]?.['approved'] !== true) return { blocker: 'يلزم ربط الخدمة حسب الفرع والعام والمرحلة والصف أو خيار النقل أو الرسم الإضافي' };
   const link = matches[0]!, item = liveItems.find(i => i['sku'] === link['sku'] && i['state'] === 'verified');
   if (link['wafeq_organization_id'] !== organization || link['connection_revision'] !== revision || item?.['itemId'] !== link['wafeq_item_id']) return { blocker: 'ربط الخدمة غير متحقق أو تغيرت المنشأة أو المراجع' };
   return { itemId: String(link['wafeq_item_id']), description: serviceDimension(String(link['sku'])).name_ar.split(' | ').slice(1).join(' | ') };
 }
-export function serviceCoverage(school: string, year: string, grades: P2Row[], transportTypes: string[], links: P2Row[], organization: unknown, revision: unknown, items: P2Row[]) {
-  const sources = [...grades.map(g => ({ kind: 'tuition', stage_id: g['stage_id'], grade_id: g['id'], source_transport_type: '', label: String(g['name']) })), ...[...new Set(transportTypes)].filter(Boolean).map(type => ({ kind: 'transport', stage_id: null, grade_id: null, source_transport_type: type, label: `خيار النقل المسجل: ${type}` }))];
+export function serviceCoverage(school: string, year: string, grades: P2Row[], transportTypes: string[], links: P2Row[], organization: unknown, revision: unknown, items: P2Row[], extraFees: P2Row[] = []) {
+  const sources = [
+    ...grades.map(g => ({ kind: 'tuition', stage_id: g['stage_id'], grade_id: g['id'], source_transport_type: '', source_extra_fee_id: null, label: String(g['name']) })),
+    ...[...new Set(transportTypes)].filter(Boolean).map(type => ({ kind: 'transport', stage_id: null, grade_id: null, source_transport_type: type, source_extra_fee_id: null, label: `خيار النقل المسجل: ${type}` })),
+    ...extraFees.map(f => ({ kind: 'extra', stage_id: null, grade_id: null, source_transport_type: '', source_extra_fee_id: f['id'], label: `الرسم الإضافي: ${String(f['name'])}` })),
+  ];
   return sources.map(source => {
-    const matches = links.filter(l => l['school_id'] === school && l['year_id'] === year && l['kind'] === source.kind && (source.kind === 'tuition' ? l['stage_id'] === source.stage_id && l['grade_id'] === source.grade_id : l['source_transport_type'] === source.source_transport_type));
+    const matches = links.filter(l => l['school_id'] === school && l['year_id'] === year && l['kind'] === source.kind && (source.kind === 'tuition' ? l['stage_id'] === source.stage_id && l['grade_id'] === source.grade_id : source.kind === 'extra' ? l['source_extra_fee_id'] === source.source_extra_fee_id : l['source_transport_type'] === source.source_transport_type));
     const link = matches[0];
     const stale = !!link && (link['wafeq_organization_id'] !== organization || link['connection_revision'] !== revision || !items.some(i => i['state'] === 'verified' && i['sku'] === link['sku'] && i['itemId'] === link['wafeq_item_id']));
     const state = !matches.length ? 'unlinked' : matches.length > 1 || stale ? 'conflict' : link?.['approved'] !== true ? 'draft' : 'verified';

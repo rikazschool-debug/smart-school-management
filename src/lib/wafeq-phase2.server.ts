@@ -17,7 +17,7 @@ export async function phase2Access(actor: string, org: string, connection: strin
   return secret;
 }
 /** Strict GET-only, rechecked before and after every page. No provider write capability. */
-export async function phase2Read(actor: string, org: string, connection: string, path: 'items' | 'custom-fields' | 'contacts' | 'invoices' | 'credit-notes' | 'tax-rates' | 'payments', resource: 'items' | 'customers' | 'suppliers' | 'invoices' | 'creditNotes' | 'taxRates' | 'payments', params: Record<string, string> = {}, document?: string, scope?: Phase2Scope) {
+export async function phase2Read(actor: string, org: string, connection: string, path: 'items' | 'custom-fields' | 'contacts' | 'invoices' | 'credit-notes' | 'tax-rates' | 'payments' | 'accounts', resource: 'items' | 'customers' | 'suppliers' | 'invoices' | 'creditNotes' | 'taxRates' | 'payments' | 'accounts', params: Record<string, string> = {}, document?: string, scope?: Phase2Scope) {
   const initial = await phase2Access(actor, org, connection, scope), approval = approvedRead(initial, connection, resource);
   if (document && !/^[A-Za-z0-9_-]{1,200}$/.test(document)) throw new Error('معرّف مستند غير صالح');
   const base = `https://api.wafeq.com/v1/${path}/`, expectedPath = new URL(`${base}${document ? `${document}/` : ''}`).pathname;
@@ -118,13 +118,16 @@ export async function phase2PreviewSource(actor: string, org: string, connection
   const serviceLinks = await supabaseAdmin.from('wf_phase2_service_links').select('*').eq('connection_id', connection).eq('school_id', String(source['school_id'])).eq('year_id', String(source['year_id']));
   if (enrollment.error || serviceLinks.error) throw new Error('تعذر قراءة التسكين أو ربط الخدمات');
   if (source['kind'] === 'transport') { const tr = await supabaseAdmin.from('sf_transport').select('transport_type').eq('student_id', studentId).eq('school_id', String(source['school_id'])).eq('year_id', String(source['year_id'])).eq('term', Number(source['term'])).eq('active', true).maybeSingle(); if (tr.error) throw new Error('تعذر التحقق من خيار نقل الطالب'); source['transport'] = { type: tr.data?.transport_type }; }
-  const binding = serviceBinding(source, { ...p2Row(enrollment.data?.sections), stage_id: p2Row(p2Row(enrollment.data?.sections)['grades'])['stage_id'] }, p2Rows(serviceLinks.data), secret['wafeq_organization_id'], secret['revision'], catalog.items);
-  if (!binding.blocker) snapshot['mappings'] = p2Rows(snapshot['mappings']).map(m => m['category'] === 'revenue' && m['key'] === `revenue.${String(source['kind'])}` ? { ...m, value: { ...p2Row(m['value']), item_id: binding.itemId } } : m);
+  const serviceItems = [...catalog.items, ...catalog.additionalItems.filter(i => i.state === 'present').map(i => ({ ...i, state: 'verified' }))];
+  const extraFeeId = String(source['kind']).startsWith('extra:') ? String(source['kind']).slice(6) : '';
+  const binding = serviceBinding(source, { ...p2Row(enrollment.data?.sections), stage_id: p2Row(p2Row(enrollment.data?.sections)['grades'])['stage_id'] }, p2Rows(serviceLinks.data), secret['wafeq_organization_id'], secret['revision'], serviceItems, extraFeeId);
+  const serviceKey = String(source['service_key'] ?? `revenue.${String(source['kind'])}`);
+  if (!binding.blocker) snapshot['mappings'] = p2Rows(snapshot['mappings']).map(m => m['category'] === 'revenue' && (m['key'] === serviceKey || extraFeeId && m['key'] === 'revenue.extra') ? { ...m, value: { ...p2Row(m['value']), item_id: binding.itemId } } : m);
   const preview = phase2InvoicePreview(source, snapshot, student, catalog.fields, phase2CalendarTerms(terms.data));
   if (binding.blocker) preview.blockers.push(binding.blocker);
   else preview.payload['line_items'] = p2Rows(preview.payload['line_items']).map(l => ({ ...l, item: binding.itemId, description: `${binding.description}\nالفصل الدراسي ${String(source['term'])}` }));
-  const validItems = new Set(catalog.items.filter(i => i.state === 'verified').map(i => i.itemId));
-  if (p2Rows(preview.payload['line_items']).some(l => !validItems.has(l['item'] as never))) preview.blockers.push('الصنف غير متحقق ضمن خريطة الأصناف الـ64');
+  const validItems = new Set(serviceItems.filter(i => i.state === 'verified').map(i => i.itemId));
+  if (p2Rows(preview.payload['line_items']).some(l => !validItems.has(l['item'] as never))) preview.blockers.push('الصنف غير متحقق ضمن خريطة الأصناف المعتمدة');
   const year = await supabaseAdmin.from('academic_years').select('name').eq('id', String(source['year_id'])).maybeSingle();
   const historicSchool = await supabaseAdmin.from('schools').select('name').eq('org_id', org).eq('id', String(source['school_id'])).single();
   if (historicSchool.error) throw new Error('تعذر التحقق من فرع الاستحقاق');
