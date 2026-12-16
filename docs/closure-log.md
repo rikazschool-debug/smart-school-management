@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-16 — Owner-approved prepayment.step2 for10003 (22:24)
+- Rechecked10003 verified link/identity/contact/authorized branch, issued PREPAYMENT invoice115/balance115 and payment-enabled account116. Complete payment enumeration proved0 matching external references and0 allocations to inv_Mzb6p2k3DjTmpvapHUboVs; only the unused step2 key's UUID shape was corrected before dispatch.
+- Exactly one POST /payments returned201 and the normal worker readback succeeded. Official receipt pay_jTUEC5t2iyCxnzVBoWCpDc:115 SAR on2026-12-16, contact10003, account116 acc_gsscEKbWX6kAjStPXz7rWM, journal jou_E8xeMrsHhWW3UZNZpMNFF4, exactly one115 allocation to inv_Mzb6p2k3DjTmpvapHUboVs. Invoice is PAID/balance0; available-prepayments now has0 ineligibility reasons and100+15=115 deductible. Payment count2→3, invoice count5→5, reference/linked counts1/1.
+- No step3/step4, final invoice, deduction, tax-authority request, operational-data write, general posting, publication or GitHub/VPS work. Aryam250/PARTIALLY_PAID/150 unchanged. Evidence prepayment-step2-10003.json; full live12 awaits separately approved deductions.
+
 ## 2026-12-16 — Owner-approved prepayment.step1 for10003 (22:14)
 - Official Wafeq documentation and the available-prepayments GET proved API support; verified10003 link, C-Smart/identity/contact/authorized branch, sales15 and complete duplicate absence were rechecked before dispatch. The first local attempt stopped on invalid_idempotency_key with0 provider writes; only the unused step1 key's UUID version was corrected.
 - Exactly one POST /invoices returned201. Read-only recovery found one inv_Mzb6p2k3DjTmpvapHUboVs: PREPAYMENT, provider status SENT, net100+VAT15=gross115, balance115, contact/branch/reference/date exact, journal jou_fa6vB3PacodSA4UBcj4y2X. Wafeq assigns its Customer Prepayments account acc_FyR8j63EubYEmqu84ZdFNM. No payment/final invoice/deduction/tax-authority request or operational-data write occurred; payment count stayed2 and Aryam250/PARTIALLY_PAID/150 stayed unchanged.

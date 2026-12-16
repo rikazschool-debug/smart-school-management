@@ -1,5 +1,5 @@
 {
-  "status": "PARTIALLY_EXECUTED_STEP1_ONLY",
+  "status": "PARTIALLY_EXECUTED_STEPS1_2",
   "connectionId": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
   "organizationId": "org_jCBmR86vFM3esU",
   "generalPostingEnabled": false,
@@ -57,7 +57,7 @@
         "step": 2,
         "method": "POST",
         "resource": "payments",
-        "idempotencyKey": "8493b4b6-9ccb-5f8a-967e-2f634a42e74f",
+        "idempotencyKey": "8493b4b6-9ccb-4f8a-967e-2f634a42e74f",
         "payload": {
           "contact": "co_F44A7EhQa9eFEaipMbq9bd",
           "amount": "115.00",
@@ -74,8 +74,21 @@
           ]
         },
         "allocation": "resolve step 1 official ID after exact readback; the placeholder can never be sent",
-        "approvalStatus": "PENDING_SEPARATE_APPROVAL",
-        "approvalKey": "prepayment.step2"
+        "approvalStatus": "EXECUTED_AND_READBACK_VERIFIED",
+        "approvalKey": "prepayment.step2",
+        "execution": {
+          "approvedAt": "2026-12-16T22:24:00Z",
+          "httpStatus": 201,
+          "providerWriteCount": 1,
+          "documentId": "pay_jTUEC5t2iyCxnzVBoWCpDc",
+          "amount": "115.00",
+          "paidThroughAccount": "acc_gsscEKbWX6kAjStPXz7rWM",
+          "allocatedInvoice": "inv_Mzb6p2k3DjTmpvapHUboVs",
+          "invoiceStatusAfter": "PAID",
+          "invoiceBalanceAfter": "0.00",
+          "journal": "jou_E8xeMrsHhWW3UZNZpMNFF4",
+          "evidence": "docs/wafeq-final-acceptance-evidence/prepayment-step2-10003.json"
+        }
       },
       {
         "step": 3,
@@ -232,7 +245,7 @@
       "تنزيل النسختين الرسميتين المتاحتين من وافق دون بديل محلي"
     ]
   },
-  "requiredApproval": "نُفذ prepayment.step1 وحده بموافقة22:14 وثبتت قراءته. كل approvalKey متبقٍ يحتاج موافقة مستقلة قبل كتابته، ولا تُنفذ خطوة تالية إلا بعد نجاح قراءة السابقة. لا موافقة مجمعة.",
+  "requiredApproval": "نُفذ prepayment.step1 بموافقة22:14 وprepayment.step2 بموافقة22:24 وثبتت قراءتهما. كل approvalKey متبقٍ يحتاج موافقة مستقلة قبل كتابته، ولا تُنفذ خطوة تالية إلا بعد نجاح قراءة السابقة. لا موافقة مجمعة.",
   "approvalRequests": [
     {
       "approvalKey": "prepayment.step1",
@@ -244,9 +257,12 @@
     },
     {
       "approvalKey": "prepayment.step2",
-      "status": "PENDING",
+      "status": "EXECUTED_AND_READBACK_VERIFIED",
       "action": "POST one payment115 through account116 allocated to step1 after readback",
-      "writes": 1
+      "writes": 1,
+      "documentId": "pay_jTUEC5t2iyCxnzVBoWCpDc",
+      "invoiceStatusAfter": "PAID",
+      "invoiceBalanceAfter": "0.00"
     },
     {
       "approvalKey": "prepayment.step3",

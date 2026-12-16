@@ -1,0 +1,97 @@
+{
+  "approvalKey": "prepayment.step2",
+  "approval": "Owner approved only this operation at 2026-12-16 22:24 UTC",
+  "evidenceRecordedAt": "2026-12-16T22:25:32Z",
+  "connection": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+  "organization": "org_jCBmR86vFM3esU",
+  "studentId": "a337459d-4455-408d-b02c-f1c192cf8913",
+  "studentNumber": "10003",
+  "contactId": "co_F44A7EhQa9eFEaipMbq9bd",
+  "invoiceId": "inv_Mzb6p2k3DjTmpvapHUboVs",
+  "paymentAccount": "acc_gsscEKbWX6kAjStPXz7rWM",
+  "generalPostingEnabled": false,
+  "operationalDatabaseWrites": 0,
+  "unusedKeyUuidShapeCorrectedBeforeDispatch": true,
+  "preflight": {
+    "verifiedStudentLink": true,
+    "csmartMatches": true,
+    "nationalIdPresent": true,
+    "contactExact": true,
+    "branchExactAndAuthorized": true,
+    "invoiceIssued": true,
+    "invoiceAmount": "115.00",
+    "invoiceBalance": "115.00",
+    "account116PaymentEnabled": true,
+    "completePaymentRead": true,
+    "duplicateExternalCount": 0,
+    "linkedPaymentCount": 0,
+    "existingPaymentCount": 2,
+    "existingInvoiceCount": 5,
+    "aryam": {
+      "id": "inv_2c27vTz9eZHADuev6XhsJe",
+      "status": "PARTIALLY_PAID",
+      "amount": "250.00",
+      "balance": "150.00"
+    }
+  },
+  "execution": {
+    "httpStatus": 201,
+    "providerWriteCount": 1,
+    "requestMethod": "POST",
+    "requestResource": "payments",
+    "idempotencyKey": "8493b4b6-9ccb-4f8a-967e-2f634a42e74f",
+    "requestHash": "4127d9a5dafaef60f02c566e16c3e48da94022b61306f55c2f4f5b49e2bc1209",
+    "providerAcceptance": true,
+    "readbackVerified": true
+  },
+  "readback": {
+    "id": "pay_jTUEC5t2iyCxnzVBoWCpDc",
+    "externalId": "rikaz:acceptance:prepayment:20261216:01:payment",
+    "contact": "co_F44A7EhQa9eFEaipMbq9bd",
+    "amount": "115.00",
+    "currency": "SAR",
+    "date": "2026-12-16",
+    "paidThroughAccount": "acc_gsscEKbWX6kAjStPXz7rWM",
+    "journal": "jou_E8xeMrsHhWW3UZNZpMNFF4",
+    "invoicePayments": [
+      {
+        "invoice": "inv_Mzb6p2k3DjTmpvapHUboVs",
+        "amount": "115.00",
+        "amountToPcy": "115.00"
+      }
+    ],
+    "exclusiveAllocation": true
+  },
+  "invoiceAfter": {
+    "id": "inv_Mzb6p2k3DjTmpvapHUboVs",
+    "type": "PREPAYMENT",
+    "status": "PAID",
+    "amount": "115.00",
+    "balance": "0.00"
+  },
+  "postExecution": {
+    "exactPaymentReferenceCount": 1,
+    "linkedPaymentCount": 1,
+    "paymentCountBefore": 2,
+    "paymentCountAfter": 3,
+    "invoiceCountBefore": 5,
+    "invoiceCountAfter": 5,
+    "availablePrepayment": {
+      "ineligibilityReasonCount": 0,
+      "remainingNet": "100.00",
+      "remainingTax": "15.00",
+      "remainingTotal": "115.00",
+      "deductible": true
+    },
+    "aryamUnchanged": true
+  },
+  "status": "SUCCEEDED_STEP2_ONLY",
+  "providerReads": 16,
+  "providerWrites": 1,
+  "nextStepsExecuted": [],
+  "step3Executed": false,
+  "step4Executed": false,
+  "finalInvoiceCreated": false,
+  "deductionAttempted": false,
+  "taxAuthorityRequest": false
+}
