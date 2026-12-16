@@ -17,6 +17,10 @@ it('inclusive VAT is separated from the approved total without adding it again',
  const r=combinePhase2Previews([invoice('a','100','sales','TAX_INCLUSIVE')],[],undefined,rates);
  expect(r.totals).toMatchObject({subtotal:'86.96',tax:'13.04',total:'100.00'});
 });
+it('uses the official Wafeq fractional rate 0.15 as fifteen percent, not 0.15 percent',()=>{
+ const r=combinePhase2Previews([invoice('actual-transport','1575')],[],undefined,[{id:'sales',rate:0.15,tax_type:'SALES'}]);
+ expect(r.totals).toMatchObject({gross:'1575.00',subtotal:'1575.00',tax:'236.25',total:'1811.25'});expect(r.blockers).toEqual([]);
+});
 it('refuses duplicate or cross-student/year/branch lines and price splits that reprice existing source',()=>{
  const a=invoice('a','100');expect(()=>combinePhase2Previews([a,a],[],undefined,rates)).toThrow('تكرار');
  expect(()=>combinePhase2Previews([a,{...invoice('b','100'),source:{...a.source,id:'b',year_id:'other'}}],[],undefined,rates)).toThrow('نفسها');
