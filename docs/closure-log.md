@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-16 — Actual eligible-source isolated DRAFT persistence
+- Read-only source audit found27 non-carried uniform obligations with due dates; all126 tuition obligations are carried and both transport obligations lack due dates (one is also carried). No actual same-student/school/year/term pair of eligible non-carried sources exists, so no actual multi-source acceptance was claimed and no accounting source was changed.
+- Through the real signed-in student screen, the existing linked student's250-SAR uniform obligation saved one isolated DRAFT simulation, restored after full page reload, and explicit replay returned the same synthetic document ID. Sending remained disabled and the UI showed no runtime error.
+- Independent final reads proved exactly one durable simulation row/document ID,259 verified student links,41 approved service links,3 provider invoices,0 credit notes,0 payments and financial_posting_enabled=false. The temporary platform-owner/auth row was deleted. No Wafeq financial document, posting, publication or phase-three work occurred; actual provider creation and multi-source/family-DRAFT acceptance remain open pending separate authorization and eligible actual sources.
+
 ## 2026-12-16 — Actual non-carried extra-fee preview repair
 - Confirmed the previously selected tuition/transport obligations are linked from sf_carries and therefore opening debt, not new-revenue invoice sources. Found27 actual non-carried approved uniform-fee obligations inside the existing approved2026-12-14 financial-period/mapping scope; no source, fee, mapping, policy or service-link data was changed.
 - Fixed a phase-two defect that required an impossible workbook service binding for every extra fee. Generic extra fees now reuse the existing approved per-type revenue/account/tax/item mapping and prove the exact active provider item by scoped GET; the two course fees still require their exact workbook service binding and account417/15%VAT proof. Missing, inactive or different item IDs remain blockers.
