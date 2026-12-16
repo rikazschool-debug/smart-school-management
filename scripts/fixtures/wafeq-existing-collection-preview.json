@@ -1,5 +1,5 @@
 {
-  "status": "APPROVED_DRAFT_CREATED_PAYMENT_NOT_AUTHORIZED",
+  "status": "CONDITIONAL_APPROVAL_BLOCKED_BY_REAL_SOURCE",
   "syntheticStudentPlanCancelled": "SYN-P2-20261216-01",
   "school": "مدارس الضاحية الأهلية للبنات",
   "organization": "org_jCBmR86vFM3esU",
@@ -52,7 +52,7 @@
     "savedInRikaz": true
   },
   "payment": {
-    "proposedAmount": "250.00",
+    "proposedAmount": "100.00",
     "method": "mada",
     "methodName": "مدي 2",
     "methodId": "6e43a38e-b75b-4f05-aea1-89d68e22ed9b",
@@ -62,13 +62,12 @@
     "accountPaymentEnabled": true,
     "recorded": false,
     "currentStudentWafeqReceipts": 0,
-    "expectedInvoiceRemainderOnlyAfterActualVerifiedPayment": "0.00",
+    "expectedInvoiceRemainderOnlyAfterActualVerifiedPayment": "150.00",
     "dateNotBackdated": true
   },
   "executionBlockers": [
-    "separate_finalized_invoice_approval_required",
-    "issued_invoice_readback_required",
-    "actual_payment_evidence_and_separate_collection_send_approval_required",
+    "local_original_student_obligation_not_isolated_from_real_balance",
+    "sf_collect_would_insert_real_collection_and_source_allocation",
     "D18_currently_only_2026_12_14_does_not_cover_a_new_collection_today"
   ],
   "scope": {
@@ -92,5 +91,23 @@
     "studentAndFinancialBeforeHash": "21d0ef8e32d7dbb85ad3e1463d0ab9c4d864c57ed1e36884c020ec0fc2ad2d80",
     "studentAndFinancialAfterHash": "21d0ef8e32d7dbb85ad3e1463d0ab9c4d864c57ed1e36884c020ec0fc2ad2d80",
     "isolatedPermissionTestsPassed": 19
+  },
+  "conditionalApproval": {
+    "givenAtUtc": "2026-12-16T18:27:00Z",
+    "existingInvoiceFinalizationApprovedOnlyIfIsolated": true,
+    "single100MadaCollectionApprovedOnlyIfIsolated": true,
+    "isolationProven": false,
+    "financialActionsExecutedThisRequest": 0,
+    "originalDatesChanged": false
+  },
+  "isolationReadEvidence": {
+    "invoiceStatus": "DRAFT",
+    "invoiceBalance": "250.00",
+    "originalSourceSynthetic": false,
+    "originalSourceAmount": "250.00",
+    "sourceAllocations": 0,
+    "currentStudentWafeqReceipts": 0,
+    "providerFinancialWritesThisRequest": 0,
+    "reason": "sf_collect inserts sf_collections plus sf_allocations directly against the original existing-student obligation; no separate test ledger in this path"
   }
 }

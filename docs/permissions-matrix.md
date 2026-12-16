@@ -1313,3 +1313,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## Dec16 18:17 — Exact existing-student DRAFT authorization
 - _wf_test_operation_allowed retains its owner/test/MOCK/section/active-organization checks and prior synthetic scopes; one existing-student invoice exception requires exact operation/source/request hashes, DRAFT status, current verified contact, zero allocations and initial attempt or read-only recovery/replay. It grants no other-student access, second POST, FINALIZED issuance, payment, period change or general posting. RPC permissions remain service-only.
+
+## Dec16 18:27 — Conditional approval does not bypass original-ledger isolation
+- Exact owner approval for one100 test collection and current invoice issuance is conditional on protecting original financial data. Demo connection/disabled general posting are not an isolation grant for sf_collect: it writes original sf_collections/sf_allocations. Preflight stops before financial calls while the source is genuine and not separately isolated. No RPC permission, period, source identity or owner/synthetic scope was modified.
