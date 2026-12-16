@@ -4,7 +4,7 @@
   "organizationId": "org_jCBmR86vFM3esU",
   "generalPostingEnabled": false,
   "prepaymentCycle": {
-    "contact": "co_h3SnzgGdRo695Uq4PtShck",
+    "contact": "co_F44A7EhQa9eFEaipMbq9bd",
     "branch": "br_PXkHQUgRqcUirChVrviAuL",
     "currency": "SAR",
     "taxRate": "tax_Ykun2b5GEeMZFZTMpvBQ32",
@@ -15,9 +15,9 @@
         "step": 1,
         "method": "POST",
         "resource": "invoices",
-        "idempotencyKey": "faa8afaf-bc10-420c-8b55-8ac96f0fb297",
+        "idempotencyKey": "708bbd99-e414-5e42-b7ef-eee7a84c8113",
         "payload": {
-          "contact": "co_h3SnzgGdRo695Uq4PtShck",
+          "contact": "co_F44A7EhQa9eFEaipMbq9bd",
           "branch": "br_PXkHQUgRqcUirChVrviAuL",
           "currency": "SAR",
           "invoice_date": "2026-12-16",
@@ -35,15 +35,17 @@
               "tax_rate": "tax_Ykun2b5GEeMZFZTMpvBQ32"
             }
           ]
-        }
+        },
+        "approvalStatus": "PENDING_SEPARATE_APPROVAL",
+        "approvalKey": "prepayment.step1"
       },
       {
         "step": 2,
         "method": "POST",
         "resource": "payments",
-        "idempotencyKey": "4e73c7d5-82c2-475c-a0e2-0b7577af34a3",
+        "idempotencyKey": "8493b4b6-9ccb-5f8a-967e-2f634a42e74f",
         "payload": {
-          "contact": "co_h3SnzgGdRo695Uq4PtShck",
+          "contact": "co_F44A7EhQa9eFEaipMbq9bd",
           "amount": "115.00",
           "currency": "SAR",
           "date": "2026-12-16",
@@ -57,15 +59,17 @@
             }
           ]
         },
-        "allocation": "resolve step 1 official ID after exact readback; the placeholder can never be sent"
+        "allocation": "resolve step 1 official ID after exact readback; the placeholder can never be sent",
+        "approvalStatus": "PENDING_SEPARATE_APPROVAL",
+        "approvalKey": "prepayment.step2"
       },
       {
         "step": 3,
         "method": "POST",
         "resource": "invoices",
-        "idempotencyKey": "1b3b9637-f752-4f9a-9137-565395544634",
+        "idempotencyKey": "612a65dc-4d6d-55c4-ac57-f316e6bc9888",
         "payload": {
-          "contact": "co_h3SnzgGdRo695Uq4PtShck",
+          "contact": "co_F44A7EhQa9eFEaipMbq9bd",
           "branch": "br_PXkHQUgRqcUirChVrviAuL",
           "currency": "SAR",
           "invoice_date": "2026-12-16",
@@ -99,13 +103,15 @@
           "tax": "6.00",
           "total": "46.00"
         },
-        "expectedBalance": "184.00"
+        "expectedBalance": "184.00",
+        "approvalStatus": "PENDING_SEPARATE_APPROVAL",
+        "approvalKey": "prepayment.step3"
       },
       {
         "step": 4,
         "method": "PATCH",
         "resource": "invoices",
-        "idempotencyKey": "1e2777b8-f52a-485e-86ac-468ad294ca5b",
+        "idempotencyKey": "42c43838-c024-5443-a562-5e4bad62d25a",
         "target": "step 3 official ID only",
         "payload": {
           "prepayments": [
@@ -122,7 +128,9 @@
           "total": "115.00"
         },
         "expectedBalance": "115.00",
-        "requiresPrepaymentsEditable": true
+        "requiresPrepaymentsEditable": true,
+        "approvalStatus": "PENDING_SEPARATE_APPROVAL",
+        "approvalKey": "prepayment.step4"
       }
     ],
     "expected": {
@@ -139,7 +147,10 @@
       "no second payment",
       "no tax-authority request; stop if availability requires reporting",
       "exact readback after every write"
-    ]
+    ],
+    "studentNumber": "10003",
+    "studentId": "a337459d-4455-408d-b02c-f1c192cf8913",
+    "aryamChangesAllowed": false
   },
   "supplierCycle": {
     "registryPreviewId": "c36440de-43ac-5cb5-8b3c-db30a5ead798",
@@ -156,25 +167,23 @@
     ]
   },
   "prepaymentExecutionConstraint": {
-    "savedStudentNumber": "10021",
-    "savedContact": "co_h3SnzgGdRo695Uq4PtShck",
-    "blockedByCurrentInstruction": "لا تكرر سداد أريام أو تعدّل أرصدتها",
-    "requiresExplicitContactDecision": true,
-    "alternateCandidateIfApproved": {
-      "studentId": "a337459d-4455-408d-b02c-f1c192cf8913",
-      "studentNumber": "10003",
-      "contact": "co_F44A7EhQa9eFEaipMbq9bd",
-      "branch": "br_PXkHQUgRqcUirChVrviAuL",
-      "nationalIdPresent": true,
-      "csmartMatches": true,
-      "existingProviderDocuments": 0,
-      "amountsUnchanged": {
-        "prepaymentNet": "100.00",
-        "prepaymentTax": "15.00",
-        "singlePayment": "115.00",
-        "finalNet": "200.00",
-        "finalTax": "30.00"
-      }
+    "approvedStudentNumber": "10003",
+    "approvedStudentId": "a337459d-4455-408d-b02c-f1c192cf8913",
+    "approvedContact": "co_F44A7EhQa9eFEaipMbq9bd",
+    "contactApproval": "Owner approved student10003 for the preview at2026-12-16 22:09 UTC; no execution approval implied.",
+    "requiresExplicitContactDecision": false,
+    "aryamChangesAllowed": false,
+    "previousAryamPreview": {
+      "studentNumber": "10021",
+      "contact": "co_h3SnzgGdRo695Uq4PtShck",
+      "preservedWithoutExecution": true
+    },
+    "amountsUnchanged": {
+      "prepaymentNet": "100.00",
+      "prepaymentTax": "15.00",
+      "singlePayment": "115.00",
+      "finalNet": "200.00",
+      "finalTax": "30.00"
     }
   },
   "directWafeqPairCycle": {
@@ -209,5 +218,49 @@
       "تنزيل النسختين الرسميتين المتاحتين من وافق دون بديل محلي"
     ]
   },
-  "requiredApproval": "كل عملية تحتاج اعتمادًا منفصلًا: دورة الدفعة المقدمة مع حسم جهتها صراحة، وإنشاء المورد، وأي إنشاء آلي للزوج المباشر. الزوج اليدوي ينشئه المالك داخل وافق. لا تمنح هذه المعاينة أي تنفيذ."
+  "requiredApproval": "اعتماد10003 للمعاينة ليس إذن تنفيذ. كل approvalKey يحتاج موافقة مستقلة قبل كتابته، ولا تُنفذ خطوة تالية إلا بعد نجاح قراءة السابقة. لا موافقة مجمعة ولا تنفيذ حالي.",
+  "approvalRequests": [
+    {
+      "approvalKey": "prepayment.step1",
+      "status": "PENDING",
+      "action": "POST one FINALIZED PREPAYMENT invoice100+15 for10003",
+      "writes": 1
+    },
+    {
+      "approvalKey": "prepayment.step2",
+      "status": "PENDING",
+      "action": "POST one payment115 through account116 allocated to step1 after readback",
+      "writes": 1
+    },
+    {
+      "approvalKey": "prepayment.step3",
+      "status": "PENDING",
+      "action": "POST one FINALIZED final invoice200+30 with partial prepayment deduction40+6; expected balance184",
+      "writes": 1
+    },
+    {
+      "approvalKey": "prepayment.step4",
+      "status": "PENDING",
+      "action": "PATCH only step3 to replace the deduction with full100+15 after editable/bucket proof; expected balance115",
+      "writes": 1
+    },
+    {
+      "approvalKey": "supplier.step1",
+      "status": "PENDING",
+      "action": "Create one independent synthetic supplier registry record with the saved preview identity",
+      "writes": 1
+    },
+    {
+      "approvalKey": "supplier.step2",
+      "status": "PENDING",
+      "action": "POST one Wafeq supplier contact using the exact registry UUID external reference after duplicate absence proof",
+      "writes": 1
+    },
+    {
+      "approvalKey": "supplier.step3",
+      "status": "PENDING",
+      "action": "Save the verified supplier link only after exact provider readback",
+      "writes": 1
+    }
+  ]
 }

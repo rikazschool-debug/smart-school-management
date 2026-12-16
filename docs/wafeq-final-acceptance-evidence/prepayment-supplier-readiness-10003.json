@@ -1,0 +1,103 @@
+{
+  "connection": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+  "organization": "org_jCBmR86vFM3esU",
+  "providerWrites": 0,
+  "operationalDatabaseWrites": 0,
+  "postingEnabled": false,
+  "student": {
+    "id": "a337459d-4455-408d-b02c-f1c192cf8913",
+    "number": "10003",
+    "name": "شام عبدالعزيز يحيى العمري",
+    "contact": "co_F44A7EhQa9eFEaipMbq9bd",
+    "branch": "br_PXkHQUgRqcUirChVrviAuL",
+    "prerequisites": {
+      "verifiedStudentLink": true,
+      "csmartMatches": true,
+      "nationalIdPresent": true,
+      "contactExact": true,
+      "branchExactAndAuthorized": true,
+      "account116Ready": true,
+      "revenue415Ready": true,
+      "sales15Ready": true,
+      "noInvoiceDuplicates": true,
+      "noPaymentDuplicates": true,
+      "availablePrepaymentsRead": true
+    }
+  },
+  "duplicates": {
+    "invoices": [],
+    "payments": [],
+    "suppliers": []
+  },
+  "prepayments": {
+    "existingFor10003": 0,
+    "availableFor10003": {
+      "status": 200,
+      "count": 0
+    },
+    "profileStatus": 403,
+    "enablementProven": false,
+    "staticReady": true,
+    "decision": "READY_TO_REQUEST_STEP1_ONLY; enablement can only be proven by separately approved creation/readback, with refusal left unchanged"
+  },
+  "accounts": {
+    "account116": [
+      {
+        "id": "acc_gsscEKbWX6kAjStPXz7rWM",
+        "code": "116",
+        "is_payment_enabled": true
+      }
+    ],
+    "revenue415": [
+      {
+        "id": "acc_4jk9zHBwUHGyipVVqo6jDm",
+        "code": "415"
+      }
+    ],
+    "sales15": [
+      {
+        "id": "tax_Ykun2b5GEeMZFZTMpvBQ32",
+        "rate": 15,
+        "tax_type": "SALES"
+      }
+    ]
+  },
+  "supplier": {
+    "registryAbsent": true,
+    "providerDuplicateAbsent": true,
+    "savedLinkAbsent": true,
+    "completeProviderRead": true,
+    "decision": "READY_TO_REQUEST_SUPPLIER_STEP1_ONLY"
+  },
+  "aryamUnchangedReadback": {
+    "invoices": [
+      {
+        "id": "inv_2c27vTz9eZHADuev6XhsJe",
+        "status": "PARTIALLY_PAID",
+        "amount": 250,
+        "balance": 150
+      }
+    ],
+    "payments": [
+      {
+        "id": "pay_U4M3XzdTAiBLQtgD3nfPCe",
+        "amount": 100,
+        "date": "2026-12-16"
+      }
+    ]
+  },
+  "approvalKeys": [
+    "prepayment.step1",
+    "prepayment.step2",
+    "prepayment.step3",
+    "prepayment.step4",
+    "supplier.step1",
+    "supplier.step2",
+    "supplier.step3"
+  ],
+  "execution": "ALL_PENDING_SEPARATE_APPROVAL; no POST/PATCH or operational database write occurred",
+  "providerReadsFinalSnapshot": 9,
+  "providerReadsIncludingFailedDiagnostic": 17,
+  "diagnosticNote": "An initial read used a nonexistent student name column and stopped before available-prepayments; the temporary reader was corrected and rerun. No writes occurred in either attempt.",
+  "reviewTimeUtc": "2026-12-16T22:11:09Z"
+}

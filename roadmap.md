@@ -154,3 +154,10 @@
 - [x] Prepared exact owner-executed direct-Wafeq invoice115/payment50/remainder65 steps for existing10000, plus readback/PDF acceptance; nothing created or recorded in Rikaz.
 - [x] Rechecked authorized session issuance and retained UI journeys as NOT TESTED after refusal; no substitute identity, GitHub/VPS/Docker/publication or old-advisory work.
 - [ ] Live closure waits on separate prepayment contact+operation approval, supplier creation approval, the owner-created direct pair, and authorized UI evidence. Matrix stays17 PASS/15 NOT TESTED; final closure NOT READY.
+
+# Current work — Approved10003 prepayment preview and readiness (Dec16 22:09)
+- [x] Moved only the unsent prepayment preview to existing10003 with fresh unused idempotency keys; Aryam invoice250/balance150/payment100 read back unchanged and all four financial writes remain individually unapproved.
+- [x] Final9-GET readiness proved10003 contact/branch/identity, duplicate invoice/payment absence, available-prepayments200[0], account116/VAT15/revenue415. Initial reader schema fault corrected without writes; total17 GET. Enablement remains unproven at profile403.
+- [x] Rechecked complete supplier registry/provider/link absence and prepared independent registry/contact/link approvals; no creation.
+- [x] Updated evidence/report/roadmap without rerunning17 successful cases, general posting, publication or GitHub/VPS/Docker work.
+- [ ] Live execution remains blocked on seven separate operation approvals and each preceding readback; only prepayment.step1 or supplier.step1 may be requested first. No financial write occurred.

@@ -1,5 +1,11 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-16 — Approved10003 preview and GET-only readiness (22:11)
+- Owner approved existing10003 for the unsent prepayment preview instead of Aryam. Changed only preview contact/student metadata and unused idempotency keys; Aryam readback remains invoice250/PARTIALLY_PAID/balance150 and one payment100, with zero writes.
+- Final9-GET snapshot proves verified link, C-Smart/identity/contact/authorized branch, account116 enabled, revenue415, sales15, complete duplicate absence and available-prepayments200[0]. An initial diagnostic stopped on a nonexistent student-name column; corrected only the temporary reader. Total17 GET and0 provider/operational-data writes.
+- PREPAYMENT enablement remains unproven because profile403 and no existing prepayment; static readiness permits requesting step1 only, not executing it. Supplier registry/provider/link absence is complete and permits requesting supplier step1 only.
+- Prepared seven independent pending approval keys: four prepayment financial writes and supplier registry/contact/verified-link steps. No create/PATCH/payment, successful acceptance rerun, general posting, publication or GitHub/VPS/Docker work. Evidence prepayment-supplier-readiness-10003.json.
+
 ## 2026-12-16 — Final remaining-gap read and separated approvals (22:00)
 - Final diagnostic snapshot:7 GET/0 writes,4 invoices/2 payments,0 direct pairs,0 suppliers,0 PREPAYMENT and0 available Aryam advances; profile403 still cannot prove enablement. One diagnostic rerun normalized Wafeq rate0.15 to15% for display only; total review reads14 GET and no provider/operational-data writes.
 - Found a real approval conflict: the saved prepayment preview uses Aryam10021 while the new order forbids changing her balances. Preserved it unsent and documented existing verified10003 as an optional replacement only after explicit contact approval; no silent contact switch.
