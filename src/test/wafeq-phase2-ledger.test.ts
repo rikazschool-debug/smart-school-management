@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { phase2SettlementPreview, phase2Statement } from '@/lib/wafeq-phase2-ledger';
+import { money, type JsonRow } from '@/lib/wafeq/financial';
 import { createIsolatedProvider } from '@/lib/wafeq/isolated-provider';
 import { dispatchFinancial, recoverFinancial, type DispatchRequest } from '@/lib/wafeq/worker';
 
@@ -30,6 +31,8 @@ it('acceptance 13: only a failed sibling part is corrected; the completed part i
   provider.request = async r => { posted.push(String(r.payload['external_id'])); return request(r); };
   const payment = (part: string): DispatchRequest => ({ kind: 'payment', method: 'POST', organization: 'isolated-phase2', idempotencyKey: part === 'a' ? '00000000-0000-4000-8000-0000000000a1' : '00000000-0000-4000-8000-0000000000b1', payload: { amount: '5.00', currency: 'SAR', date: '2027-08-01', paid_through_account: 'cash', external_id: `synthetic:sibling:${part}`, invoice_payments: [{ invoice: `invoice-${part}`, amount: '5.00', amount_to_pcy: '5.00' }] } });
   const first = payment('a'), second = payment('b');
+  const allocated = [first, second].flatMap(item => item.payload['invoice_payments'] as JsonRow[]).reduce((sum, allocation) => sum + money(allocation['amount']), 0n);
+  expect(allocated).toBe(money('10.00'));
   expect((await dispatchFinancial(provider, first)).outcome).toBe('succeeded');
   expect((await dispatchFinancial(provider, second, ['provider_part_failed'])).outcome).toBe('needs_review');
   expect(posted).toEqual(['synthetic:sibling:a']);

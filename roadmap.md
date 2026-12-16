@@ -126,6 +126,12 @@
 - [x] No new financial documents/payments, general posting, publication, CI/VPS/Docker work or phase four.
 - [ ] Owner/live prerequisites: official PREPAYMENT cycle12 is BLOCKED; supplier live cycle06 is NOT TESTED until real supplier data/approval; signed-in full-app and physical-printer checks remain unavailable here.
 
+# Current work — Literal Dec15 acceptance matrix correction
+- [x] Replaced the final report's substituted cases with the exact original 01–18 requirements and expected/actual evidence columns.
+- [x] Reused valid previous evidence without rerunning unaffected cases; corrected 07 branches/items/terms, 13 sibling partial failure/retry, 14 POS 1000/20/3/977 and 15 directly-created Wafeq invoice/payment reads.
+- [x] Added only isolated checks for08 placement→one DRAFT,11 partial→completion,12's proven FINALIZED blocker and13's allocation sum;3 new tests plus focused13 pass. No Wafeq financial document/API write, GitHub/VPS/publication or old-advisory work.
+- [x] Final matrix:16 PASS,12 BLOCKED,15 NOT TESTED; supplier06 passes isolated while its live cycle stays NOT TESTED; authorized-session UI remains unproven and no final closure/exception is claimed.
+
 # Current work — Historical receipts and A4 printing
 - [x] Display authorized historical collections and original receipt years without changing financial rows.
 - [x] Keep all-years receipt filtering independent of workspace-year remounts through URL state.
