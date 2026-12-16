@@ -18,6 +18,9 @@ import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANS
 import { t as tx, useT } from "@/i18n";
 import { GatewayDetails } from "./gateway-details";
 import { WafeqStudentInvoices } from "./wafeq-invoices";
+import { useServerFn } from '@tanstack/react-start';
+import { processRecordedStudentCollection } from '@/lib/wafeq-financial.functions';
+import { completeCollectionHandoff, recordCollectionOnce } from '@/lib/student-finance/collection-handoff';
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 export type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
@@ -98,6 +101,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
             <div className="space-y-2"><div className="flex flex-wrap items-center gap-3"><b className="text-lg tabular-nums">{money(c["amount"])}</b><span className={`rounded-md px-2 py-1 text-xs font-medium ${c["status"] === "reversed" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}>{COLLECTION_STATUS[c["status"]] ?? c["status"]}</span></div>
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span>{METHOD_LABEL[c["method"]]}</span><span className="tabular-nums" dir="ltr">{c["paid_at"]}</span>{c["ref"] && <span>{tx("sf.637")} <bdi>{c["ref"]}</bdi></span>}</div>
               <GatewayDetails row={c} />
+              {!!c["wafeq_id"] && <p className="text-xs">سند وافق المحفوظ: <bdi>{String(c["wafeq_id"])}</bdi></p>}
             </div>
             {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"]); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><ReceiptButtons r={r} /></div> : null; })()}
           </div>
@@ -172,12 +176,16 @@ function TransferFiles({ files }: { files: TransferFile[] }) { const tx = useT()
 const obLabel = (o: Obligation) => `${KIND_LABEL[o.kind]} — ${TERM_LABEL(o.term)}`;
 
 function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: string; onClose: () => void; onDone: () => void }) { const tx = useT();
+  const notify = useServerFn(processRecordedStudentCollection), qc = useQueryClient();
   const key = useMemo(() => crypto.randomUUID(), []);
   const prevYear = new Map((f.previous ?? []).map((p) => [p.obligation.id, p.year]));
   const open = [...f.obligations, ...(f.previous ?? []).map((p) => p.obligation)].filter((o, i, all) => o.status === "pending" && num(o.balance.remaining) > 0 && all.findIndex((x) => x.id === o.id) === i);
   const [amounts, setAmounts] = useState<Record<string, string>>({});
   const [v, setV] = useState({ method: "cash", paid_at: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }), ref: "", payer: "", notes: "" });
   const [receipt, setReceipt] = useState<Row | null>(null);
+  const [recordedId, setRecordedId] = useState(''), [receiptBusy, setReceiptBusy] = useState(false);
+  const [uncertain, setUncertain] = useState(false);
+  const [officialReceiptId, setOfficialReceiptId] = useState('');
   const [transfer, setTransfer] = useState<File[]>([]);
   // payer is always the signed-in employee recording the payment (enforced by the server); shown read-only
   const me = useQuery({ queryKey: ["my-profile-name"], queryFn: async () => { const { data: u } = await db.auth.getUser(); if (!u.user) return ""; const { data } = await db.from("profiles").select("full_name").eq("id", u.user.id).maybeSingle(); return String(data?.["full_name"] ?? ""); } });
@@ -197,15 +205,22 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const m = useMutation({
     mutationFn: async () => {
       // a bank transfer is recorded like any payment (balance + receipt at once) and also queued for the accountant's review; other methods need no review
-      const { data, error } = await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }); if (error) throw error;
+      const data = await recordCollectionOnce({
+        record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }),
+        findExisting: async () => {const r=await db.from('sf_collections').select('id').eq('student_id',studentId).eq('request_key',key).maybeSingle();return {data:r.data,error:r.error};},
+      });
       // the transfer image is optional and attached after the payment exists; a failed upload never undoes the payment
       if (v.method === "bank" && transfer.length) { const failed = await attachTransfer(String(data), transfer); if (failed) toast.error(failed); }
       // the receipt number is issued automatically with the payment; read it back to show it at once
-      const r = await db.rpc("sf_student_receipts", { _student: studentId });
-      return ((r.data as Row[] | null) ?? []).find((x) => x["collection_id"] === data) ?? null;
+      return completeCollectionHandoff(String(data), {
+        notify: () => notify({data:{studentId,collectionId:String(data)}}),
+        readReceipt: async () => {const r=await db.rpc("sf_student_receipts",{_student:studentId});return {data:r.data as Row[] | null,error:r.error};},
+      });
     },
-    onSuccess: (r) => { if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success(r ? tx("sf.t48", { p0: r["number"] }) : tx("sf.612")); if (r) setReceipt(r); else onDone(); }, onError: (e) => toast.error(arabicError(e)),
+    onSuccess: (result) => { setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success(result.receipt ? tx("sf.t48", { p0: String(result.receipt["number"]) }) : tx("sf.612")); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
   });
+  if(uncertain) return <Dialog open onOpenChange={()=>{}}><DialogContent dir="rtl"><DialogHeader><DialogTitle>نتيجة السداد غير محسومة</DialogTitle></DialogHeader><p>لا يُسمح بتسجيله مرة أخرى قبل التحقق من النتيجة الأصلية.</p><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.from('sf_collections').select('id').eq('student_id',studentId).eq('request_key',key).maybeSingle();if(r.error)throw r.error;if(r.data){setRecordedId(r.data.id);setUncertain(false);}else toast.warning('لم تظهر نتيجة مؤكدة بعد؛ لا تُعد تسجيل السداد.');}catch{toast.warning('تعذر التحقق؛ لم يُرسل سداد آخر.');}finally{setReceiptBusy(false);}}}>تحقق من السداد المسجل</Button></DialogContent></Dialog>;
+  if (recordedId && !receipt) return <Dialog open onOpenChange={o=>!o&&onDone()}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد بالفعل</DialogTitle></DialogHeader><p>{officialReceiptId ? 'حُفظ سند وافق؛ يمكنك عرضه وطباعة نسخته الرسمية دون إعادة تسجيل السداد.' : 'تعذرت قراءة نسخة السند الآن. لا تُعد تسجيل السداد؛ أعد قراءة السند الموجود فقط.'}</p><bdi>{recordedId}</bdi>{officialReceiptId && <><p>سند وافق: <bdi>{officialReceiptId}</bdi></p><WafeqStudentInvoices studentId={studentId} obligations={f.obligations} /></>}<div className="flex gap-2"><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.rpc('sf_student_receipts',{_student:studentId});if(r.error)throw r.error;const saved=(r.data as Row[] | null)?.find(x=>x['collection_id']===recordedId);if(saved)setReceipt(saved);else toast.info('لم تظهر نسخة السند بعد؛ يبقى السداد محفوظًا.');}catch(e){toast.error(arabicError(e));}finally{setReceiptBusy(false);}}}>إعادة قراءة السند</Button><Button variant="outline" onClick={onDone}>إغلاق</Button></div></DialogContent></Dialog>;
   if (receipt) return (
     <Dialog open onOpenChange={(o) => !o && onDone()}>
       <DialogContent dir="rtl" className="max-w-xl">
@@ -217,7 +232,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   );
   const remainingAll = open.reduce((s, o) => s + num(o.balance.remaining), 0);
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
+    <Dialog open onOpenChange={(o) => !o && !m.isPending && onClose()}>
       <DialogContent dir="rtl" className="max-h-[92dvh] w-[96vw] max-w-3xl gap-0 overflow-y-auto p-0 sm:max-w-3xl">
         <DialogHeader className="border-b bg-muted/30 px-4 py-5 pe-12 sm:px-6 sm:pe-12">
           <DialogTitle className="flex min-w-0 items-center gap-3 text-lg"><span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><CreditCard className="size-5" /></span><span className="min-w-0 break-words">{tx("sf.635")}<span className="mt-1 block text-sm font-normal text-muted-foreground">{f.student["name"]}</span></span></DialogTitle>
@@ -258,7 +273,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
         <div className="sticky bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t bg-background px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-6">
           <div><div className="text-xs text-muted-foreground">{tx("sf.653")}</div><div className="text-xl font-bold text-primary">{money(total)}</div>
             {!ok && rows.length > 0 && <div className="text-xs text-destructive">{tx("sf.654")}</div>}</div>
-          <Button variant="ghost" className="h-11 shrink-0" onClick={onClose}>{tx("sf.528")}</Button>
+          <Button variant="ghost" className="h-11 shrink-0" disabled={m.isPending} onClick={onClose}>{tx("sf.528")}</Button>
           <Button className="col-span-2 h-11 gap-2 sm:col-span-1 sm:min-w-40" disabled={!ok || m.isPending} onClick={async () => { if (await ask(tx("sf.t51", { p0: money(total) }))) m.mutate(); }}>{m.isPending ? tx("sf.616") : tx("sf.617")}</Button>
         </div>
       </DialogContent>
@@ -403,6 +418,7 @@ function CreditDialog({ f, studentId, p, refund, onClose, onDone }: { f: Fin; st
 
 /** Bank transfers are already recorded (balance + receipt); this is the accountant's review. Rejecting (server: sf_transfer_decide) cancels the receipt and restores the balance. */
 function PendingTransfers({ school, studentId, onChange }: { school: string; studentId: string; onChange: () => void }) {
+  const notify = useServerFn(processRecordedStudentCollection);
   const q = useQuery({ queryKey: ["sf-transfers", school, studentId], enabled: !!school, queryFn: async () => { const { data, error } = await db.rpc("sf_transfers_list" as never, { _school: school, _student: studentId } as never); if (error) throw error; return (data ?? []) as unknown as Row[]; } });
   const [busy, setBusy] = useState("");
   const rows = (q.data ?? []).filter((r) => r["status"] !== "approved");
@@ -413,9 +429,10 @@ function PendingTransfers({ school, studentId, onChange }: { school: string; stu
     const reason = approve ? null : await askText(old ? `سبب رفض الحوالة (${money(r["amount"])})` : `سبب رفض الحوالة (${money(r["amount"])}) — سيُلغى سند القبض ويعود المبلغ إلى رصيد الطالب`, { required: true }); if (!approve && !reason) return;
     if (approve && !(await ask(old ? `اعتماد حوالة بمبلغ ${money(r["amount"])}؟ سُجّلت قبل تغيير النظام: سيُحدَّث الرصيد ويصدر سند القبض الآن.` : `تأكيد مراجعة حوالة بمبلغ ${money(r["amount"])}؟ الرصيد وسند القبض مسجّلان ولن يتغيّرا.`, { ok: old ? "اعتماد" : "تأكيد المراجعة" }))) return;
     setBusy(String(r["id"]));
-    const { error } = await db.rpc("sf_transfer_decide" as never, { _id: r["id"], _approve: approve, _reason: reason } as never);
+    const { data, error } = await db.rpc("sf_transfer_decide" as never, { _id: r["id"], _approve: approve, _reason: reason } as never);
     setBusy("");
     if (error) return void toast.error(arabicError(error));
+    if(approve && data) try {await notify({data:{studentId,collectionId:String(data)}});}catch{toast.warning('اعتُمدت الحوالة؛ تعذرت متابعة الربط الآن. لا تُعد تسجيل السداد.');}
     toast.success(approve ? (old ? "اعتُمدت الحوالة وصدر سند القبض" : "تمت مراجعة الحوالة") : old ? "رُفضت الحوالة" : "رُفضت الحوالة وأُلغي سند القبض"); void q.refetch(); onChange();
   };
   return <Section title="الحوالات البنكية" count={rows.length}>{rows.map((r) => (

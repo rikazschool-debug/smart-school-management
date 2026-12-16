@@ -49,4 +49,11 @@
 # Current work — Owner-approved existing250 payment (Dec16 10:15)
 - [x] Fresh complete duplicate/invoice/account/source proof; recorded one-time narrow requalification with preserved history/identity and a database-enforced one-additional-attempt budget. Six new isolated acceptance tests passed.
 - [x] The only POST returned201; receipt pay_DgB595ZWAUND7roCvKxSBB was reread, saved on the original collection and confirmed by payment.receipt.saved. Complete enumeration found exactly one receipt; invoice balance0, ordinary Rikaz finance balance remaining0, official receivables+250−250=0. No new payment/general activation/publication.
-- The stricter Wafeq screen remains blocked by the selected legacy synthetic link's missing verification metadata. No relink or guard bypass was authorized or performed; existing local statement/receipt persistence are verified. This approval is consumed; no further POST is allowed.
+- Legacy verification metadata was subsequently repaired under the10:30 owner order; the existing receipt/official PDF/receivables statement now read correctly. The10:15 send approval remains consumed; no further POST is allowed.
+
+# Current work — Current receipt display and ordinary collection (Dec16 10:30)
+- [x] Verified/repaired only existing legacy metadata with immutable audit; preserved student/contact identity and all original economic records.
+- [x] Actual scoped reads show receipt/PAID invoice and2 receivables movements closing0.00; official1-page PDF downloaded. Shared UI/detail/print callback and family/other-student/no-draft isolation tested. Full signed-in browser printing is unverified because user-managed Auth cannot provide a session; no new account was created.
+- [x] Ordinary collection/bank-review handoff, per-collection graph processing, paged outbox, pre-approval bank refusal, original-key recovery and saved-ID/official-receipt preservation implemented/tested. Posting remains false; zero financial sends.
+- [x]81 affected TypeScript tests and5 isolated replay tests passed; actual receipt/PDF/statement and existing150 candidate were read without sending. GitHub prior failure identified and exact-hash empty-replay handling fixed without historical/live changes.
+- Full amended GitHub run awaits platform sync/check result; final automatic send needs a separately approved qualified payment. Existing150 has no matching/linked invoice and250 is already paid, so no new send was attempted or requested for an unqualified source. Activation is not signed off.

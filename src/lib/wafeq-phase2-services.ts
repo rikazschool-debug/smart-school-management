@@ -67,12 +67,16 @@ export function serviceCoverage(school: string, year: string, grades: P2Row[], t
     return { ...source, state, sku: link?.['sku'] ?? '', reason: state === 'unlinked' ? 'لا يوجد ربط لهذا المصدر؛ لا استنتاج من الاسم' : matches.length > 1 ? 'أكثر من صنف مرتبط بالمصدر نفسه؛ يلزم حسم التعارض' : stale ? 'الصنف أو المنشأة أو إصدار الاتصال غير متحقق' : state === 'draft' ? 'مسودة غير معتمدة؛ لا تستخدم في الفاتورة' : 'الربط المعتمد يطابق المصدر والأصناف الحالية؛ السعر يتطلب استحقاق ركاز' };
   });
 }
+export function familyIssuedDocument(document: P2Row) {
+  const journal = p2Row(document['journal'])['id'] ?? document['journal'];
+  return document['status'] === 'SENT' || document['status'] === 'PAID' && typeof journal === 'string' && journal.length > 0;
+}
 export function readableDocument(document: P2Row, contact: string, family: boolean, branchIds: string[], organization: string) {
   const docContact = String(p2Row(document['contact'])['id'] ?? document['contact']);
   const branch = String(p2Row(document['branch'])['id'] ?? document['branch']);
   const explicitOrg = document['organization'] ?? document['organization_id'];
   const docOrg = explicitOrg ? String(p2Row(explicitOrg)['id'] ?? explicitOrg) : organization;
-  return docContact === contact && docOrg === organization && branchIds.includes(branch) && (!family || document['status'] === 'SENT');
+  return docContact === contact && docOrg === organization && branchIds.includes(branch) && (!family || familyIssuedDocument(document));
 }
 /** Payments have no branch/status fields: derive visibility from their actual linked invoices, never assume one. */
 export function readableStudentPayment(payment: P2Row, contact: string, invoices: P2Row[], family: boolean, organization: string) {

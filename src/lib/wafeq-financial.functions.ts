@@ -3,6 +3,19 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 const scope=z.object({orgId:z.string().uuid(),connectionId:z.string().uuid()});
 const source=scope.extend({sourceType:z.enum(['sf_obligations','sf_collections','pc_expenses','sf_carries','sf_credit_moves','students','guardians','pc_requests','pc_disb','pc_custodies','pc_refunds','pc_moves']),sourceId:z.string().uuid()});
+export const processRecordedStudentCollection=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid(),collectionId:z.string().uuid()})).handler(async({data,context})=>{
+ const saved=await context.supabase.from('sf_collections').select('id,org_id,school_id,method').eq('id',data.collectionId).eq('student_id',data.studentId).single();
+ if(saved.error) throw new Error('السداد غير متاح ضمن حساب الطالب');
+ const allowed=await context.supabase.rpc('sf_can',{_school:saved.data.school_id,_action:'collect'});
+ if(allowed.error) throw new Error('غير مصرح بمعالجة هذا السداد');
+ if(allowed.data!==true) {
+  if(saved.data.method!=='bank') throw new Error('غير مصرح بمعالجة هذا السداد');
+  const approval=await context.supabase.rpc('sf_can',{_school:saved.data.school_id,_action:'approve'});
+  if(approval.error || approval.data!==true) throw new Error('غير مصرح بمعالجة هذا السداد');
+ }
+ const {processRecordedCollection}=await import('./wafeq-financial.server');
+ return processRecordedCollection(context.userId,saved.data.org_id,data.collectionId);
+});
 export const prepareWafeqPreview=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(source).handler(async({data,context})=>{
  const r=await context.supabase.rpc('wf_checked_call' as never,{_org:data.orgId,_connection:data.connectionId,_call:'wf_preview_source',_args:{_type:data.sourceType,_id:data.sourceId}} as never);
  const checked=r.data as unknown as {ok:boolean;data:Record<string,unknown>};

@@ -1,0 +1,21 @@
+import {beforeEach,afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
+const mocks=vi.hoisted(()=>({connections:vi.fn(),read:vi.fn(),detail:vi.fn(),download:vi.fn()}));
+vi.mock('@tanstack/react-start',()=>({useServerFn:(fn:unknown)=>fn}));
+vi.mock('@/lib/wafeq-phase2.functions',()=>{
+ const names=['simulateWafeqMultiInvoice','readWafeqMultiInvoiceSimulation','downloadWafeqStudentDocument','getWafeqScopedStudentReference','readWafeqStudentDocumentDetail','getWafeqStudentConnections','readWafeqStudentInvoiceDetail','previewWafeqMultiInvoice','readWafeqStudentDocuments','readWafeqStudentStatement','downloadWafeqStudentInvoice','simulateWafeqStudentCredit','lookupWafeqScopedStudent','saveWafeqScopedStudentReference'];
+ return {...Object.fromEntries(names.map(n=>[n,vi.fn()])),getWafeqStudentConnections:mocks.connections,readWafeqStudentDocuments:mocks.read,readWafeqStudentDocumentDetail:mocks.detail,downloadWafeqStudentDocument:mocks.download};
+});
+import {WafeqStudentInvoices} from '@/components/student-finance/wafeq-invoices';
+const studentId='630090f1-9b34-45bd-8295-f7500a9ee55c',connectionId='b95a27b8-6adc-4f04-b752-1b8e1d7850f5',orgId='a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074',receiptId='pay_DgB595ZWAUND7roCvKxSBB';
+const receipt={id:receiptId,reference:'',amount:250,currency:'SAR',date:'2026-12-14',journal:'jou_aJfkz6TgfSRbiM4WruNut5',invoice_payments:[{invoice:'inv_YCQjau2YC8SJG9u8bz7Fs3',amount:250}]};
+beforeEach(()=>{vi.clearAllMocks();mocks.connections.mockResolvedValue([{id:connectionId,orgId,name:'اختبار',canPreview:false,canReference:false,canDiscount:false}]);mocks.read.mockResolvedValue(JSON.stringify({invoices:[{id:'inv_YCQjau2YC8SJG9u8bz7Fs3',status:'PAID',amount:250,balance:0}],payments:[receipt],credits:[]}));mocks.detail.mockResolvedValue(JSON.stringify(receipt));
+ // Delivery mechanics only: actual official PDF bytes are separately read from Wafeq, never invented in the app.
+ mocks.download.mockResolvedValue({base64:btoa('%PDF-1.7\nunit-test-only'),filename:receiptId+'.pdf',official:true});
+ Object.defineProperty(URL,'createObjectURL',{configurable:true,value:vi.fn(()=> 'blob:existing-official-receipt')});Object.defineProperty(URL,'revokeObjectURL',{configurable:true,value:vi.fn()});
+});
+afterEach(()=>{cleanup();vi.restoreAllMocks();});
+async function openDocuments(){render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><WafeqStudentInvoices studentId={studentId} obligations={[]} /></QueryClientProvider>);fireEvent.click(await screen.findByRole('button',{name:'عرض مستندات وافق'}));fireEvent.click(await screen.findByRole('button',{name:'تحديث الحالة والمستندات'}));return screen.findByRole('button',{name:'عرض سند وافق'});}
+it('existing paid receipt appears in the real shared student component and detail stays on that student',async()=>{fireEvent.click(await openDocuments());const title=await screen.findByRole('heading',{name:'تفاصيل سند وافق'});expect(title.parentElement?.textContent).toContain(receiptId);expect(mocks.read).toHaveBeenCalledWith({data:{studentId,connectionId,orgId}});expect(mocks.detail).toHaveBeenCalledWith({data:{studentId,connectionId,orgId,kind:'payment',documentId:receiptId}});});
+it('prepares the existing official receipt before the synchronous print click',async()=>{await openDocuments();fireEvent.click(screen.getByRole('button',{name:'تجهيز نسخة السند الرسمية'}));const printButton=await screen.findByRole('button',{name:'طباعة النسخة الرسمية'});const print=vi.fn(),listener=vi.fn();const popup={opener:{},addEventListener:listener,print};const open=vi.spyOn(window,'open').mockReturnValue(popup as unknown as Window);fireEvent.click(printButton);expect(mocks.download).toHaveBeenCalledWith({data:{studentId,connectionId,orgId,kind:'payment',documentId:receiptId}});expect(open).toHaveBeenCalledWith('blob:existing-official-receipt','_blank');expect(popup.opener).toBeNull();const callback=listener.mock.calls[0]?.[1] as (()=>void);callback();expect(print).toHaveBeenCalledTimes(1);});

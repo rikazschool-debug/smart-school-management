@@ -31,6 +31,16 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   return projection;
  };
  const projection = await project(sourceType, sourceId);
+ if (sourceType === 'sf_collections' && projection.source.wafeq_id && projection.source.accounting_confirmed === true) {
+  const saved = await supabaseAdmin.from('wf_operations').select('id,wafeq_id').eq('connection_id',connection).eq('source_type',sourceType).eq('source_id',sourceId).eq('operation','payment.create').eq('state','succeeded').eq('wafeq_id',projection.source.wafeq_id).single();
+  if (saved.error || !saved.data) throw new Error('payment_identity_conflict');
+  return { id:saved.data.id,blockers:[],simulationOnly:true,realPostingEnabled:false,dependencies:[],externalPostingEnabled:false,replayed:true };
+ }
+ if(sourceType==='sf_collections') {
+  const approvals=buildSourcePreview(projection.source,projection.mapping_snapshot).blockers;
+  const missing=approvals.find(code=>code==='accountant_approval_required'||code==='bank_matching_approval_required');
+  if(missing) throw new Error(missing); // Never freeze a bank-payment snapshot before its approval.
+ }
  if (sourceType === 'sf_pos_settlements') {
   const settlement=await rpc('_sf_pos_settlement_payload',{_settlement:sourceId,_connection:connection});
   const blockers=Array.isArray(settlement.issues)?settlement.issues.map(String):['unverified_settlement'];
@@ -100,9 +110,11 @@ export async function prepareSyntheticStudentJourneys(actor: string, org: string
 /** Consumes existing financial facts only; receipts and bank evidence never become new payment facts. */
 export async function prepareWafeqOutbox(actor: string, org: string, connection: string) {
  await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection, _action: 'manage' });
- const events = await supabaseAdmin.from('sf_events').select('id,action,subject_id').eq('org_id', org).in('action', ['obligation_create', 'collection_record', 'transfer_approved']).order('created_at', { ascending: false }).limit(50);
- if (events.error) throw new Error('outbox_events_unavailable');
  let prepared = 0, needsReview = 0;
+ const issues: {eventId:string;code:string}[] = [];
+ for (let offset=0;offset<10000;offset+=50) {
+ const events = await supabaseAdmin.from('sf_events').select('id,action,subject_id').eq('org_id', org).in('action', ['obligation_create', 'collection_record', 'transfer_approved']).order('created_at', { ascending: true }).order('id').range(offset,offset+49);
+ if (events.error) throw new Error('outbox_events_unavailable');
  for (const event of events.data) {
   const outbox = await supabaseAdmin.from('sf_outbox').select('event_id').eq('event_id', event.id).maybeSingle();
   if (outbox.error) throw new Error('outbox_unavailable');
@@ -111,15 +123,36 @@ export async function prepareWafeqOutbox(actor: string, org: string, connection:
   let id = event.subject_id;
   if (event.action === 'transfer_approved') {
    const transfer = await supabaseAdmin.from('sf_pending_transfers').select('collection_id,status').eq('id', id).maybeSingle();
-   if (transfer.error || !transfer.data?.collection_id || transfer.data.status !== 'approved') { needsReview++; continue; }
+   if (transfer.error || !transfer.data?.collection_id || transfer.data.status !== 'approved') { needsReview++; issues.push({eventId:event.id,code:'accountant_approval_required'}); continue; }
    id = transfer.data.collection_id;
   }
   try {
    const result = await stageWafeqSourceJourney(actor, org, connection, type, id, event.id);
-   if (result.blockers.length) needsReview++; else prepared++;
-  } catch { needsReview++; }
+   if (result.blockers.length) {needsReview++;issues.push({eventId:event.id,code:result.blockers[0]??'source_requires_review'});} else prepared++;
+  } catch(cause) { needsReview++;issues.push({eventId:event.id,code:safeWafeqOperationCode(cause instanceof Error?cause.message:'')}); }
  }
- return { prepared, needsReview, externalPostingEnabled: false };
+ if(events.data.length<50) return { prepared, needsReview,issues:issues.slice(0,100),complete:true,externalPostingEnabled: false };
+ }
+ return { prepared,needsReview,issues:issues.slice(0,100),complete:false,reason:'outbox_scan_limit',externalPostingEnabled:false };
+}
+
+/** Called after the RLS-bound collection action. A paused integration never stages or sends. */
+export async function processRecordedCollection(actor:string,org:string,collectionId:string) {
+ if(!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ const saved=await supabaseAdmin.from('sf_collections').select('id,org_id,method,status,wafeq_id,accounting_confirmed').eq('id',collectionId).eq('org_id',org).single();
+ if(saved.error || saved.data.status==='reversed') throw new Error('payment_source_mismatch');
+ if(saved.data.wafeq_id && saved.data.accounting_confirmed) return {queued:false,postingEnabled:false,alreadyAccounted:true,documentId:saved.data.wafeq_id};
+ if(saved.data.method==='bank') {
+  const review=await supabaseAdmin.from('sf_pending_transfers').select('status').eq('collection_id',collectionId).maybeSingle();
+  if(review.error || review.data?.status!=='approved') return {queued:true,postingEnabled:false,bankReviewRequired:true};
+ }
+ const connections=await supabaseAdmin.from('wf_connections').select('financial_posting_enabled,status,environment').eq('org_id',org);
+ if(connections.error) throw new Error('worker_connections_unavailable');
+ if(!connections.data.some(c=>c.financial_posting_enabled && c.status==='connected' && c.environment==='demo')) return {queued:true,postingEnabled:false};
+ const result=await runExternalWafeqWorker(actor,org,collectionId);
+ const current=await supabaseAdmin.from('sf_collections').select('wafeq_id,accounting_confirmed').eq('id',collectionId).eq('org_id',org).single();
+ const confirmed=!current.error && current.data.accounting_confirmed===true && !!current.data.wafeq_id;
+ return {queued:true,postingEnabled:result.enabled,processed:result.processed,accountingConfirmed:confirmed,documentId:confirmed?current.data!.wafeq_id:null};
 }
 /** No fetch parameter and no live transport: synthetic outcome cannot become Wafeq confirmation. */
 export async function simulateFinancialOperation(actor:string,org:string,connection:string,id:string) {
@@ -177,7 +210,7 @@ export async function recoverSimulationWafeqOperation(actor: string, org: string
  return { recovered: recovered === true, simulationOnly: true, realPostingEnabled: false };
 }
 /** Installed real worker entry. The database's hard-false posting constraint stays authoritative. */
-export async function runExternalWafeqWorker(actor: string, org: string) {
+export async function runExternalWafeqWorker(actor: string, org: string, recordedCollectionId?:string) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
  const listed = await supabaseAdmin.from('wf_connections').select('id,revision,financial_posting_enabled,status,environment,wafeq_organization_id').eq('org_id', org);
  if (listed.error) throw new Error('worker_connections_unavailable');
@@ -187,10 +220,18 @@ export async function runExternalWafeqWorker(actor: string, org: string) {
  let deferred = 0;
  for (const connection of connections) {
   await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection.id, _action: 'manage' });
-  // Ordinary collection events use the same durable source journey, only after the saved posting gate.
-  await prepareWafeqOutbox(actor, org, connection.id);
+  // Immediate collection handoff visits only its own graph, not the entire historical backlog.
+  let targetIds:string[] | undefined;
+  if(recordedCollectionId) {
+   const event=await supabaseAdmin.from('sf_events').select('id').eq('org_id',org).eq('subject_id',recordedCollectionId).eq('action','collection_record').order('created_at',{ascending:false}).limit(1).maybeSingle();
+   if(event.error || !event.data) {deferred++;continue;}
+   try {const target=await stageWafeqSourceJourney(actor,org,connection.id,'sf_collections',recordedCollectionId,event.data.id);targetIds=[target.id,...target.dependencies].filter((id):id is string=>typeof id==='string');}
+   catch {deferred++;continue;}
+  } else await prepareWafeqOutbox(actor, org, connection.id);
   await rpc('_wf_fin_recover_expired', { _actor: actor, _org: org, _connection: connection.id });
-  const queue = await supabaseAdmin.from('wf_operations').select('id,state,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).lt('attempts', 5).order('created_at').limit(20);
+  let pending = supabaseAdmin.from('wf_operations').select('id,state,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).or('state.eq.unknown,and(attempts.lt.5,or(last_error.is.null,last_error.neq.dead_letter))');
+  if(targetIds) pending=pending.in('id',targetIds);
+  const queue=await pending.order('created_at').limit(20);
   if (queue.error) throw new Error('worker_queue_unavailable');
   for (const item of queue.data) {
    try {

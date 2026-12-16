@@ -10,8 +10,8 @@ beforeEach(() => {
   mocks.from.mockImplementation(() => { const q: Record<string, unknown> = {}; q['select'] = () => q; q['eq'] = () => q; q['is'] = () => q; q['single'] = async () => ({ data: { wafeq_contact_id: 'contact', verified_at: '2027-08-01', wafeq_organization_id: 'al-raa' }, error: null }); return q; });
   vi.stubGlobal('fetch', mocks.fetch);
   mocks.fetch.mockImplementation(async () => new Response(JSON.stringify({ count: 2, next: null, results: [
-    { id: 'line-invoice', contact: 'contact', branch, amount: '1000.00', amount_to_bcy: '1000.00', currency: 'SAR', description: 'رسوم', journal: { id: 'journal-1', date: '2027-08-01', currency: 'SAR', reference: 'INV-1' } },
-    { id: 'line-payment', contact: 'contact', branch, amount: '-200.00', amount_to_bcy: '-200.00', currency: 'SAR', description: 'سداد', journal: { id: 'journal-2', date: '2027-08-02', currency: 'SAR', reference: 'RC-1' } },
+    { id: 'line-invoice', account:{id:'ar',account_type:'ACCOUNTS_RECEIVABLE',classification:'ASSET',is_posting:true}, contact: 'contact', branch, amount: '1000.00', amount_to_bcy: '1000.00', currency: 'SAR', description: 'رسوم', journal: { id: 'journal-1', date: '2027-08-01', currency: 'SAR', reference: 'INV-1' } },
+    { id: 'line-payment', account:{id:'ar',account_type:'ACCOUNTS_RECEIVABLE',classification:'ASSET',is_posting:true}, contact: 'contact', branch, amount: '-200.00', amount_to_bcy: '-200.00', currency: 'SAR', description: 'سداد', journal: { id: 'journal-2', date: '2027-08-02', currency: 'SAR', reference: 'RC-1' } },
   ] }), { status: 200 }));
 });
 it('acceptance 16 reads official journal movements and reconciles their independent total', async () => {

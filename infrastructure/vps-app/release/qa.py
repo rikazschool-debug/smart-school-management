@@ -146,7 +146,10 @@ def replay(root,manifest,target='vps',output=None,applied_versions=None,integrat
                     if item.get('banking_path_kind')=='legacy_cloud_worker_administration'and item['version']=='20261210142533':
                         from bank_admin import isolated_worker_role
                         isolated_worker_role(db,root)
-                db.apply(execution,root,versions)
+                from empty_data_replay import isolated_data_transaction
+                isolated=isolated_data_transaction(db,item,source,versions)
+                if isolated is not None:db.sql(isolated)
+                else:db.apply(execution,root,versions)
             versions.append(item['version']);versions.sort()
             if baseline_versions.issubset(versions):
                 catalogs.append(history_key(versions),versions,db.catalog(root))

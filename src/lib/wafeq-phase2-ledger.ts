@@ -1,4 +1,17 @@
 import { money, moneyText } from './wafeq/financial';
+import { p2Row, type P2Row } from './wafeq-phase2';
+
+/** Contact-tagged revenue, VAT and bank lines are not the student's receivable balance. */
+export function studentReceivableRows(rows: P2Row[], accounts: P2Row[], contact: string) {
+  const ids = new Set(accounts.filter(a => a['account_type'] === 'ACCOUNTS_RECEIVABLE' && a['classification'] === 'ASSET' && a['is_posting'] === true).map(a => String(a['id'])));
+  const all = new Set(accounts.map(a => String(a['id']))), missing = new Set<string>();
+  if (!ids.size) missing.add('statement_receivable_account_unverified');
+  for (const row of rows) {
+    if (String(p2Row(row['contact'])['id'] ?? row['contact']) !== contact) missing.add('statement_contact_scope_incomplete');
+    if (!all.has(String(p2Row(row['account'])['id'] ?? row['account']))) missing.add('statement_account_scope_incomplete');
+  }
+  return { rows: rows.filter(row => ids.has(String(p2Row(row['account'])['id'] ?? row['account']))), missing: [...missing] };
+}
 
 /** Exact settlement arithmetic: provider fees never become an extra student charge. */
 export function phase2SettlementPreview(gross: string, fee: string, feeVat: string, bank: string) {
