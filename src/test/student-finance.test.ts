@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { PGlite } from '@electric-sql/pglite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { beforeAll, afterAll, expect, it } from 'vitest';
+import { statementLines } from '@/lib/student-finance/statement';
 const db = new PGlite();
 const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const schema=readFileSync(new URL('../lib/student-finance/schema.sql',import.meta.url),'utf8');
@@ -214,4 +215,23 @@ it.each(['cash','mada','bank'])('channel-enabled %s saves one collection/event/r
  const row=(await inspect<{payload:unknown;method_snapshot:{name:string};accounting_confirmed:boolean}>('select payload,method_snapshot,accounting_confirmed from sf_collections where id=$1',[collection])).rows[0];expect(row?.payload).toEqual(payload);expect(row?.method_snapshot.name).toBe(`Synthetic ${method}`);expect(row?.accounting_confirmed).toBe(false);
  const snapshot=(await inspect<{snapshot:{after:{recorded:string;remaining:string}}}>('select snapshot from sf_receipts where collection_id=$1',[collection])).rows[0]?.snapshot;
  expect(Number(snapshot?.after.recorded)).toBe((n+1)*100);expect(Number(snapshot?.after.remaining)).toBe(1000-(n+1)*100);
+ // Recover the same committed request after reopening the isolated database, not by recording again.
+ await db.exec('reset role');
+ const restored = new PGlite({loadDataDir:await db.dumpDataDir()});
+ try {
+  await restored.exec(`select set_config('qa.uid','${id(2)}',false);set role authenticated;`);
+  const finance = await restored.query<{v:Record<string,unknown>}>('select sf_get($1,$2) v',[id(70),id(30)]);
+  const recovered=(finance.rows[0]?.v['collections'] ?? []) as {id:string;request_key:string}[];
+  expect(recovered.filter(r=>r.request_key===request).map(r=>r.id)).toEqual([collection]);
+  expect(statementLines([finance.rows[0]?.v ?? {}]).closing).toBe(1000-(n+1)*100);
+  await restored.exec(`reset role;select set_config('qa.uid','${id(6)}',false);set role authenticated;`);
+  await expect(restored.query('select sf_collect($1,$2,$3::jsonb)',[id(70),id(240+n),JSON.stringify(payload)])).rejects.toThrow('ليست لديك صلاحية مالية لهذا الفرع');
+  await expect(restored.query('select sf_get($1)',[id(72)])).rejects.toThrow('غير مصرح');
+  await restored.exec('reset role');
+  const receipt=(await restored.query<Record<string,unknown>>('select * from sf_receipts where collection_id=$1',[collection])).rows[0];
+  expect(receipt?.['student_id']).toBe(id(70));
+  expect((await restored.query('select id from sf_collections where request_key=$1',[request])).rows).toHaveLength(1);
+  mkdirSync('/tmp/wafeq-final-1200',{recursive:true});
+  writeFileSync(`/tmp/wafeq-final-1200/${method}-cycle.json`,JSON.stringify({receipt,finance:finance.rows[0]?.v,method,recovered:collection}));
+ } finally {await restored.close();await db.exec('set role authenticated');}
 });

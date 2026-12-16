@@ -1288,3 +1288,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Method-only permission no longer grants all-method outlet membership. Runtime discovery and insert accept only the exact method grant, or existing general outlet membership subject to explicit method restrictions. Existing memberships are not rewritten.
 - Existing owner outlet save rejects non-staff/cross-branch users, including retained users or method grants when moving an unused outlet. Group-level active staff remain eligible; owner authority and ordinary collect permission remain mandatory.
 - Original-key positive recovery resumes only the existing authenticated recorded-collection handoff; no second sf_collect/transfer submission. Bank-only review, posting gate, receipt identity and current policies are unchanged.
+
+## Dec16 12:00 — Reopened isolated collection-cycle acceptance
+- Existing staff authorization and exact method/outlet rules are unchanged. Restored isolated sf_get returns the same committed request; linked guardian cannot collect and cannot read an unrelated child. Actual bank path alone creates review; no extra approval for cash/mada.
+- Receipt and statement printing consumes only authorized frozen receipt/finance results; six isolated print-document openings are evidenced, not physical printing or a live authenticated provider issue. No permission, current grant or financial policy was changed.
