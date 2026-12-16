@@ -24,13 +24,14 @@ import { fy } from "@/components/student-finance/sf-i18n";
 
 import { WafeqWorkspace } from "@/components/integrations/wafeq";
 import { wafeqSearch, type WafeqFilters } from "@/lib/wafeq-model";
-type Search = { v?: SfView; y?: string; b?: string } & WafeqFilters;
+type Search = { v?: SfView; y?: string; b?: string; receiptYears?: string } & WafeqFilters;
 export const Route = createFileRoute("/_authenticated/app/finance")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     ...wafeqSearch(s),
     ...(typeof s["v"] === "string" && (SF_VIEWS as string[]).includes(s["v"]) ? { v: s["v"] as SfView } : {}),
     ...(typeof s["y"] === "string" && s["y"] ? { y: s["y"] } : {}),
     ...(typeof s["b"] === "string" && s["b"] ? { b: s["b"] } : {}),
+    ...(typeof s['receiptYears'] === 'string' ? { receiptYears: s['receiptYears'] } : {}),
   }),
   head: () => ({ meta: [{ title: tx("sf.669") }, { name: "description", content: tx("sf.670") }, { property: "og:title", content: tx("sf.671") }, { property: "og:description", content: tx("sf.672") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
@@ -64,13 +65,13 @@ function Page() { const tx = useT();
   else if (view === "channels") body = active.orgId ? <CollectionChannels orgId={active.orgId} /> : null;
   else if (!sid) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.674")}</p>;
   else if (years.isLoading) body = <LoadingState />;
+  else if (view === 'receipts') body = <ReceiptsList schoolId={sid} yearId={yearId} yearName={yearName} readableYearNames={(years.data ?? []).map(y => String(y['name']))} allYears={search.receiptYears !== 'selected'} onAllYearsChange={all => void navigate({ search: p => ({ ...p, receiptYears: all ? 'all' : 'selected' }), replace: true })} />;
   else if (!yearId) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.675")}</p>;
   else if (view === "dashboard") body = <FinanceDashboard schoolId={sid} yearId={yearId} yearName={yearName} />;
   else if (view === "accounts" || view === "collect" || view === "statements") body = <StudentAccounts key={view} schoolId={sid} yearId={yearId} mode={view} />;
   else if (view === "boxes") body = <CashBoxes schoolId={sid} />;
   else if (view === "outlet_report") body = <OutletReport schoolId={sid} />;
   else if (view === "posting_report") body = <PostingReport schoolId={sid} />;
-  else if (view === "receipts") body = <ReceiptsList schoolId={sid} yearId={yearId} yearName={yearName} />;
   else if (view === "arrears") body = <Arrears schoolId={sid} yearId={yearId} />;
   else if (view === "reports") body = <ReportsCatalog schoolId={sid} yearId={yearId} />;
   else if (view === "discounts") body = <AppliedDiscounts schoolId={sid} yearId={yearId} />;

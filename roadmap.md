@@ -116,3 +116,9 @@
 - [x] Complete provider readback: selected invoice PARTIALLY_PAID/remaining150; Rikaz _sf_balance remaining150; official AR statement250−100=150 with2 movements. Same request replay gives same collection/count1; same operation replay returns saved receipt/no financial write.
 - [x] Fix new PARTIALLY_PAID visibility in family document+issued-invoice checks, preserving same-student/branch/journal guards;1 new visibility and15 exact-approval tests pass. Official165850-byte PDF/page1 downloaded through app server reader and actual file electronically printed A4/page1.
 - [ ] Full phase-two closure still needs signed-in app journey/physical-print verification if required and final remote CI; current user-managed Auth refuses session minting. Financial source/send/readback/replay acceptance is complete, no more sends authorized/needed. General posting false, no publication/VPS/Docker work.
+
+# Current work — Historical receipts and A4 printing
+- [x] Display authorized historical collections and original receipt years without changing financial rows.
+- [x] Keep all-years receipt filtering independent of workspace-year remounts through URL state.
+- [x] Prepare complete official A4 printing; affected tests and isolated actual-component browser checks passed, both receipts one A4 page.
+- [ ] Authorized full-route live-session and physical-printer verification: blocked by refused user-managed backend session issuance; no credentials or substitute account created.

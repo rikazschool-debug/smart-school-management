@@ -196,12 +196,13 @@ export function printReport(meta: ExportMeta, headers: string[], shownRows: Cell
   const rows = withTotals(meta, headers, shownRows), n = shownRows.length;
   const w = window.open("", "_blank");
   if (!w) throw new Error(tl("اسمح بالنوافذ المنبثقة للطباعة"));
+  w.opener = null;
   w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(meta.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>@page{size:A4;margin:14mm 10mm 16mm;@bottom-center{content:"${tl("صفحة")} " counter(page) " ${tl("من")} " counter(pages);font:10px Cairo}}
 body{${CSS};margin:0}${PRINT_CSS}</style></head><body>
 ${headerHtml(meta, n)}<table style="${TABLE};margin-top:10px">${theadHtml(headers)}<tbody>${rows.map((r, i) => rowHtml(r, i >= n)).join("")}</tbody></table>
-<script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))</script></body></html>`);
+<script>Promise.all([document.fonts.ready,...Array.from(document.images,img=>img.decode().catch(()=>{}))]).then(()=>print())</script></body></html>`);
   w.document.close();
 }
 

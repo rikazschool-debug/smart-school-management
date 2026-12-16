@@ -22,6 +22,7 @@ import { WafeqStudentInvoices } from "./wafeq-invoices";
 import { useServerFn } from '@tanstack/react-start';
 import { processRecordedStudentCollection } from '@/lib/wafeq-financial.functions';
 import { completeCollectionHandoff, recordCollectionOnce } from '@/lib/student-finance/collection-handoff';
+import { readStudentCollectionHistory, receiptAcademicYears, receiptInReadableYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 export type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
@@ -42,11 +43,15 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
   useEffect(() => { if (startCollect && !started && year !== undefined && q.data?.caps["collect"]) { setStarted(true); setDlg("collect"); } }, [startCollect, started, q.data, year]);
   const tq = useQuery({ queryKey: [...SF_KEY, "transfer-files", studentId], queryFn: async () => { const { data, error } = await db.rpc("sf_transfer_files", { _student: studentId }); if (error) throw error; return data as TransferFile[]; }, retry: false });
   const rq = useQuery({ queryKey: [...SF_KEY, "student-receipts", studentId], queryFn: async () => { const { data, error } = await db.rpc("sf_student_receipts", { _student: studentId }); if (error) throw error; return data as Row[]; }, retry: false });
+  const history = useQuery({ enabled: !!q.data, queryKey: [...SF_KEY, 'collection-history', studentId, q.data?.years], queryFn: () => readStudentCollectionHistory(q.data!.years,
+    async id => { const result = await db.rpc('year_allowed', { _year: id }); if (result.error) throw result.error; return result.data === true; },
+    async id => { const result = await db.rpc('sf_get', { _student: studentId, _year: id }); if (result.error) throw result.error; return result.data as Fin; }), retry: false });
   if (q.isLoading || (year === undefined && !q.error)) return <LoadingState />;
   if (q.error) return <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">{(q.error as { code?: string }).code === "42501" ? tx("sf.580") : arabicError(q.error)}</p>;
   const f = q.data;
   if (!f) return null;
   const yearId = year || (f.years[0]?.["id"] as string) || "";
+  const collections = history.data?.collections ?? f.collections;
   const a = f.summary["annual"] ?? {};
   const prev = f.previous ?? [];
   const prevRem = prev.reduce((s, p) => s + num(p.obligation.balance.remaining), 0), prevCredit = prev.reduce((s, p) => s + num(p.obligation.balance.credit), 0);
@@ -96,7 +101,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
         </div>)) : <EmptyDetail text={tx("sf.598")} />}</Section>
 
       <PendingTransfers school={String(f.student["school_id"] ?? "")} studentId={studentId} onChange={() => void refresh()} />
-      <Section title={tx("sf.599")} count={f.collections.length}>{f.collections.length ? f.collections.map((c) => (
+      <Section title={tx("sf.599")} count={collections.length}>{history.error && <p role="alert">تعذرت قراءة السدادات التاريخية: {arabicError(history.error)}</p>}{collections.length ? collections.map((c) => (
         <div key={c["id"]} className="rounded-lg border bg-card p-4 text-sm">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-2"><div className="flex flex-wrap items-center gap-3"><b className="text-lg tabular-nums">{money(c["amount"])}</b><span className={`rounded-md px-2 py-1 text-xs font-medium ${c["status"] === "reversed" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}>{COLLECTION_STATUS[c["status"]] ?? c["status"]}</span></div>
@@ -104,7 +109,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
               <GatewayDetails row={c} />
               {!!c["wafeq_id"] && <p className="text-xs">سند وافق المحفوظ: <bdi>{String(c["wafeq_id"])}</bdi></p>}
             </div>
-            {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"]); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><ReceiptButtons r={r} /></div> : null; })()}
+            {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"] && receiptInReadableYears(x, history.data?.readableNames ?? f.years.filter(y => y['id'] === year).map(y => String(y['name'])))); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><span className="text-xs">{tx('sf.063')}: <bdi>{receiptAcademicYears(r).map(receiptYearLabel).join('، ')}</bdi></span><ReceiptButtons r={r} /></div> : <span className="text-xs">{(c['fee_years'] ?? []).map(receiptYearLabel).join('، ')}</span>; })()}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-2 empty:hidden">
           {c["method"] === "bank" && <TransferFiles files={(tq.data ?? []).filter((x) => x.collection_id === c["id"])} />}

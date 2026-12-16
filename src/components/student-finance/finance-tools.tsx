@@ -23,6 +23,7 @@ import { Eye } from "lucide-react";
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
 import { gatewayPayment, receiptIssuer, receiptReferences } from "@/lib/student-finance/gateway-payment";
+import { receiptAcademicYears, receiptInReadableYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
 
 const STATE: Record<string, string> = lazyMap(() => ({ new: tx("sf.230"), exists: tx("sf.231"), partial: tx("sf.232"), no_price: tx("sf.233") }));
 
@@ -106,7 +107,7 @@ export function receiptLines(r: Row): [string, string][] {
     [tx("sf.085"), r["number"]], [tx("sf.258"), s["paid_at"]], [tx("sf.259"), issuedAt(r)],
     [tx("sf.077"), s["school"]], [tx("sf.000"), st["name"]], [tx("sf.260"), st["national_id"] ?? "—"], ...(st["csmart_no"] ? [[tx("sf.261"), st["csmart_no"]]] : []),
     ...(cls ? [[tx("sf.124"), cls]] : []), ...(st["guardian"] ? [[tx("sf.262"), st["guardian"]]] : []),
-    [tx("sf.063"), s["year"] ? fy(s["year"]) : "—"],
+    [tx("sf.063"), s["year"] ? receiptYearLabel(s["year"]) : "—"],
     ...allocs(s).map((a) => [a.label, money(a.amount)] as [string, string]),
     [tx("sf.087"), money(s["amount"])], [tx("sf.263"), amountInWords(s["amount"])], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], ...receiptReferenceRows(s),
     ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)]]), [tx("sf.266"), money(after["recorded"])], [tx("sf.267"), money(after["remaining"])],
@@ -114,7 +115,7 @@ export function receiptLines(r: Row): [string, string][] {
   ].map(([a, b]) => [String(a), String(b ?? "—")]);
 }
 const issuedAt = (r: Row) => fmtStamp(r["issued_at"], "medium");
-const allocs = (s: Row) => ((s["allocations"] ?? []) as Row[]).map((a) => ({ label: `${KIND_AR[a["kind"]] ?? a["kind"]} — ${TERM_AR(a["term"])}`, prev: a["year"] && a["year"] !== s["year"] ? tx("sf.t26", { p0: fy(a["year"]) }) : "", year: a["year"] ? fy(a["year"]) : "—", amount: a["amount"] }));
+const allocs = (s: Row) => ((s["allocations"] ?? []) as Row[]).map((a) => ({ label: `${KIND_AR[a["kind"]] ?? a["kind"]} — ${TERM_AR(a["term"])}`, prev: a["year"] && a["year"] !== s["year"] ? tx("sf.t26", { p0: fy(a["year"]) }) : "", year: a["year"] ? receiptYearLabel(a["year"]) : "—", amount: a["amount"] }));
 const h = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Printable receipt: letterhead, title band, student / payment sections, a simple items table and totals. Built only from the frozen snapshot. */
@@ -129,13 +130,13 @@ export function receiptHtml(r: Row, explicitBrand?: ExportBrand) {
     <table style="width:100%;border-collapse:collapse;font-size:12px">${rows.map(([k, v]) => `<tr><td style="padding:5px 12px;color:#667;width:38%;border-top:1px solid #eef1f0">${h(k)}</td><td style="padding:5px 12px;font-weight:700;border-top:1px solid #eef1f0">${h(v || "—")}</td></tr>`).join("")}</table></div>`;
   const items = allocs(s);
   const TH = `padding:7px 10px;text-align:right;font-size:11px;background:${G};color:#fff`, TDc = `padding:7px 10px;border-bottom:1px solid #e5ebe9;font-size:12px`;
-  return `${brandHeaderHtml({ brand: receiptBrand, side: `${tx("sf.e00")}<bdi dir="ltr"><b>${h(r["number"])}</b></bdi><br>${tx("sf.346")}<bdi dir="ltr">${h(s["paid_at"])}</bdi>` })}
+  return `<article class="receipt-paper"><style>@media print{.receipt-paper{font-size:12px;line-height:1.45;break-inside:avoid}.receipt-paper table{margin-top:0}.receipt-paper td{overflow-wrap:anywhere}.receipt-paper img{max-height:24mm}}</style>${brandHeaderHtml({ brand: receiptBrand, side: `${tx("sf.e00")}<bdi dir="ltr"><b>${h(r["number"])}</b></bdi><br>${tx("sf.346")}<bdi dir="ltr">${h(s["paid_at"])}</bdi>` })}
   <div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px">
     <div><div style="font-size:22px;font-weight:700;color:#1f2a44">${tx("sf.347")}</div></div>
     <div style="border:2px solid ${cancelled ? "#b42318" : G};color:${cancelled ? "#b42318" : G};border-radius:999px;padding:4px 16px;font-weight:700;font-size:12px">${cancelled ? tx("sf.e01") : tx("sf.269")}</div></div>
   <div style="display:flex;gap:12px;margin-bottom:14px">
     ${box(tx("sf.e02"), [[tx("sf.086"), st["name"]], [tx("sf.260"), st["national_id"]], [tx("sf.261"), st["csmart_no"]], [tx("sf.e03"), [st["stage"], st["grade"]].filter(Boolean).join(" — ")], [tx("sf.239"), st["section"]], [tx("sf.262"), st["guardian"]]])}
-    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? fy(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], ...receiptReferenceRows(s), [tx("sf.259"), issuedAt(r)], ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)] as [string, unknown]]), [tx("sf.077"), s["school"]]])}
+    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? receiptYearLabel(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], ...receiptReferenceRows(s), [tx("sf.259"), issuedAt(r)], ...gatewayReceiptRows(s), ...(receiptIssuer(s) === null ? [] : [[tx("sf.265"), receiptIssuer(s)] as [string, unknown]]), [tx("sf.077"), s["school"]]])}
   </div>
   <table style="width:100%;border-collapse:collapse;border:1px solid #d9e2df;border-radius:10px;overflow:hidden">
     <thead><tr><th style="${TH};width:40px">#</th><th style="${TH}">${tx("sf.348")}</th><th style="${TH}">${tx("sf.063")}</th><th style="${TH};text-align:left">${tx("sf.087")}</th></tr></thead>
@@ -150,7 +151,7 @@ export function receiptHtml(r: Row, explicitBrand?: ExportBrand) {
   <div style="display:flex;justify-content:space-between;margin-top:36px;font-size:12px">
     ${receiptIssuer(s) === null ? "" : `<div style="text-align:center;width:40%"><div style="color:#667">${tx("sf.265")}</div><div style="font-weight:700;margin-top:4px">${h(receiptIssuer(s))}</div><div style="border-top:1px solid #999;margin-top:28px;padding-top:4px;color:#888;font-size:10px">${tx("sf.352")}</div></div>`}
     <div style="text-align:center;width:40%"><div style="color:#667">${tx("sf.353")}</div><div style="border-top:1px solid #999;margin-top:52px;padding-top:4px;color:#888;font-size:10px">${tx("sf.354")}</div></div>
-  </div>`;
+  </div></article>`;
 }
 async function receiptBrand(r: Row) {
   const s = r["snapshot"] as Row;
@@ -178,16 +179,16 @@ export function ReceiptButtons({ r }: { r: Row }) { const tx = useT();
 }
 
 /** Receipts register with search by number/reference/name and date/method filters. */
-export function ReceiptsList({ schoolId, yearId, yearName }: { schoolId: string; yearId: string; yearName: string }) { const tx = useT();
-  const [q, setQ] = useState(""); const [from, setFrom] = useState(""); const [to, setTo] = useState(""); const [method, setMethod] = useState(""); const [allYears, setAllYears] = useState(false);
+export function ReceiptsList({ schoolId, yearId, yearName, readableYearNames, allYears = true, onAllYearsChange }: { schoolId: string; yearId: string; yearName: string; readableYearNames: string[]; allYears?: boolean; onAllYearsChange: (value: boolean) => void }) { const tx = useT();
+  const [q, setQ] = useState(""); const [from, setFrom] = useState(""); const [to, setTo] = useState(""); const [method, setMethod] = useState("");
   const [view, setView] = useState<Row | null>(null);
   const list = useQuery({ queryKey: [...SF_KEY, "receipts", schoolId, q, from, to, method, allYears ? "" : yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_receipts", { _school: schoolId, _q: q || null, _from: from || null, _to: to || null, _method: method || null, _year: allYears || !yearId ? null : yearId }); if (error) throw error; return data as Row[]; }, retry: false });
-  const shown = list.data ?? []; const rs = useRowSelect(shown.length);
+  const shown = (list.data ?? []).filter(r => receiptInReadableYears(r, readableYearNames)); const rs = useRowSelect(shown.length);
   const yearScoped = !allYears && !!yearId;
   // a receipt paying two years shows its full amount, but year totals use only the part belonging to the selected year (server year_amount)
   const yAmt = (r: Row) => (r["status"] === "cancelled" ? 0 : num(r["year_amount"] ?? (r["snapshot"] as Row)["amount"]));
   const RH = [tx("sf.085"), tx("sf.031"), tx("sf.000"), tx("sf.270"), tx("sf.077"), tx("sf.123"), tx("sf.124"), tx("sf.271"), tx("sf.272"), tx("sf.273"), yearScoped ? tx("sf.274") : tx("sf.275"), tx("sf.276"), tx("sf.277"), tx("sf.084")];
-  const cells = (r: Row) => { const s = r["snapshot"] as Row; const st = (s["student"] ?? {}) as Row; return [String(r["number"]), String(s["paid_at"] ?? ""), String(st["name"] ?? ""), String(st["csmart_no"] ?? "—"), String(s["school"] ?? ""), String(st["stage"] ?? ""), [st["grade"], st["section"]].filter(Boolean).join(" / "), ((r["fee_years"] ?? []) as string[]).map((y) => fy(y)).join(tx("sf.011")) || "—", r["collection_year"] ? fy(String(r["collection_year"])) : "—", money(s["amount"]), money(yAmt(r)), METHOD_AR[s["method"]] ?? "", String(s["ref"] || "—"), r["status"] === "cancelled" ? tx("sf.090") : tx("sf.269")]; };
+  const cells = (r: Row) => { const s = r["snapshot"] as Row; const st = (s["student"] ?? {}) as Row; return [String(r["number"]), String(s["paid_at"] ?? ""), String(st["name"] ?? ""), String(st["csmart_no"] ?? "—"), String(s["school"] ?? ""), String(st["stage"] ?? ""), [st["grade"], st["section"]].filter(Boolean).join(" / "), receiptAcademicYears(r).map(receiptYearLabel).join(tx("sf.011")) || "—", s['year'] || r['collection_year'] ? receiptYearLabel(String(s['year'] || r['collection_year'])) : "—", money(s["amount"]), money(yAmt(r)), METHOD_AR[s["method"]] ?? "", String(s["ref"] || "—"), r["status"] === "cancelled" ? tx("sf.090") : tx("sf.269")]; };
   const exp = (k: "pdf" | "xlsx" | "print") => { const m = { title: tx("sf.278"), totals: true, filters: [allYears ? tx("sf.279") : fy(yearName), q, from, to].filter(Boolean) }; const rows = rs.pick(shown).map(cells); if (k === "pdf") void exportPdf(m, RH, rows).catch((e) => toast.error(arabicError(e))); else if (k === "xlsx") exportXlsx(m, RH, rows); else printReport(m, RH, rows); };
   return (
     <section className="space-y-3">
@@ -200,7 +201,7 @@ export function ReceiptsList({ schoolId, yearId, yearName }: { schoolId: string;
         <Input type="date" aria-label={tx("sf.281")} className="w-40" value={from} onChange={(e) => setFrom(e.target.value)} />
         <Input type="date" aria-label={tx("sf.282")} className="w-40" value={to} onChange={(e) => setTo(e.target.value)} />
         <select aria-label={tx("sf.088")} className={selectCls("min-w-32", true)} value={method} onChange={(e) => setMethod(e.target.value)}><option value="">{tx("sf.355")}</option>{Object.entries(METHOD_AR).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={allYears} onChange={(e) => setAllYears(e.target.checked)} /> {tx("sf.356")}</label>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={allYears} onChange={(e) => onAllYearsChange(e.target.checked)} /> {tx("sf.356")}</label>
       </div>
       {list.error ? <p className="text-sm text-muted-foreground">{arabicError(list.error)}</p> : <div className="overflow-x-auto rounded-2xl border bg-card">
         <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr><th className="p-2">{rs.head}</th>{RH.map((h) => <th key={h} className="whitespace-nowrap p-2 text-start">{h}</th>)}<th className="p-2" /></tr></thead>
