@@ -9,11 +9,12 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { selectCls } from "@/components/ui/native-select";
 import { ask, askText } from "@/components/confirm";
-import { LoadingState } from "@/components/states";
+import { LoadingState, ErrorState } from "@/components/states";
 import { ReceiptButtons, receiptLines } from "./finance-tools";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
 import { SF_KEY, num, validAllocation, type Obligation } from "@/lib/student-finance/labels";
+import { channelSelection, collectionNeedsEvidence, type CollectionChannel } from "@/lib/student-finance/channel-policy";
 import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, paymentState, lazyMap, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 import { GatewayDetails } from "./gateway-details";
@@ -99,7 +100,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
         <div key={c["id"]} className="rounded-lg border bg-card p-4 text-sm">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-2"><div className="flex flex-wrap items-center gap-3"><b className="text-lg tabular-nums">{money(c["amount"])}</b><span className={`rounded-md px-2 py-1 text-xs font-medium ${c["status"] === "reversed" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}>{COLLECTION_STATUS[c["status"]] ?? c["status"]}</span></div>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span>{METHOD_LABEL[c["method"]]}</span><span className="tabular-nums" dir="ltr">{c["paid_at"]}</span>{c["ref"] && <span>{tx("sf.637")} <bdi>{c["ref"]}</bdi></span>}</div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span>{c["method_snapshot"]?.["name"] ?? METHOD_LABEL[c["method"]]}</span><span className="tabular-nums" dir="ltr">{c["paid_at"]}</span>{c["ref"] && <span>{tx("sf.637")} <bdi>{c["ref"]}</bdi></span>}</div>
               <GatewayDetails row={c} />
               {!!c["wafeq_id"] && <p className="text-xs">سند وافق المحفوظ: <bdi>{String(c["wafeq_id"])}</bdi></p>}
             </div>
@@ -181,7 +182,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const prevYear = new Map((f.previous ?? []).map((p) => [p.obligation.id, p.year]));
   const open = [...f.obligations, ...(f.previous ?? []).map((p) => p.obligation)].filter((o, i, all) => o.status === "pending" && num(o.balance.remaining) > 0 && all.findIndex((x) => x.id === o.id) === i);
   const [amounts, setAmounts] = useState<Record<string, string>>({});
-  const [v, setV] = useState({ method: "cash", paid_at: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }), ref: "", payer: "", notes: "" });
+  const [v, setV] = useState({ method: "cash", paid_at: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }), ref: "", payer: "", notes: "", collection_confirmed:false });
   const [receipt, setReceipt] = useState<Row | null>(null);
   const [recordedId, setRecordedId] = useState(''), [receiptBusy, setReceiptBusy] = useState(false);
   const [uncertain, setUncertain] = useState(false);
@@ -191,19 +192,19 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const me = useQuery({ queryKey: ["my-profile-name"], queryFn: async () => { const { data: u } = await db.auth.getUser(); if (!u.user) return ""; const { data } = await db.from("profiles").select("full_name").eq("id", u.user.id).maybeSingle(); return String(data?.["full_name"] ?? ""); } });
   useEffect(() => { if (me.data) setV((x) => ({ ...x, payer: me.data! })); }, [me.data]);
   // Authorized collection outlets/methods for this employee (server-filtered; the insert trigger re-checks).
-  const ch = useQuery({ queryKey: [...SF_KEY, "my-channels", String(f.student["school_id"] ?? "")], queryFn: async () => { const { data, error } = await db.rpc("sf_my_channels" as never, { _school: f.student["school_id"] } as never); if (error) throw error; return data as unknown as { enforced: boolean; outlets: { id: string; name: string; methods: { id: string; name: string; base_method: string }[] }[] }; } });
-  const outlets = (ch.data?.outlets ?? []).filter((o) => o.methods.length > 0);
-  const useChannels = outlets.length > 0 || !!ch.data?.enforced;
+  const ch = useQuery({ queryKey: [...SF_KEY, "my-channels", String(f.student["school_id"] ?? "")], queryFn: async () => { const { data, error } = await db.rpc("sf_my_channels" as never, { _school: f.student["school_id"] } as never); if (error) throw error; return data as unknown as { enforced: boolean; configured?:boolean; outlets: CollectionChannel[] }; } });
   const [outletId, setOutletId] = useState(""); const [methodId, setMethodId] = useState("");
-  const outlet = outlets.find((o) => o.id === outletId) ?? (outlets.length === 1 ? outlets[0] : undefined);
-  const chMethod = outlet?.methods.find((x) => x.id === methodId) ?? (outlet?.methods.length === 1 ? outlet.methods[0] : undefined);
-  useEffect(() => { if (useChannels && chMethod && v.method !== chMethod.base_method) setV((x) => ({ ...x, method: chMethod.base_method })); }, [useChannels, chMethod, v.method]);
-  const channelOk = !useChannels || (!!outlet && !!chMethod);
+  const selected=channelSelection(ch.data,ch.isError,ch.isPending,outletId,methodId);
+  const {outlets,outlet,method:chMethod,useChannels}=selected;
+  useEffect(() => { if (useChannels && chMethod && v.method !== chMethod.base_method) setV((x) => ({ ...x, method: chMethod.base_method, collection_confirmed:false })); }, [useChannels, chMethod, v.method]);
+  const needsEvidence=collectionNeedsEvidence(chMethod?.config??{});
+  const channelOk = selected.ok && (!needsEvidence || (v.collection_confirmed && !!v.ref.trim()));
   const rows = open.filter((o) => amounts[o.id]).map((o) => ({ obligation_id: o.id, amount: Number(amounts[o.id]) }));
   const ok = channelOk && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
   const total = rows.reduce((s, r) => s + r.amount, 0);
   const m = useMutation({
     mutationFn: async () => {
+      if(!channelOk)throw new Error("وسيلة القبض غير متاحة؛ تحقق من المنفذ والصلاحيات أولًا");
       // a bank transfer is recorded like any payment (balance + receipt at once) and also queued for the accountant's review; other methods need no review
       const data = await recordCollectionOnce({
         record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }),
@@ -253,12 +254,16 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
           </section>
           <section className="space-y-3 border-t pt-5">
             <h4 className="text-sm font-bold">{tx("sf.650")}</h4>
+            {ch.isPending&&<p role="status" className="text-sm">جارٍ قراءة وسائل ومنافذ القبض المصرح بها…</p>}
+            {ch.isError&&<ErrorState message="تعذر قراءة وسائل ومنافذ القبض؛ التسجيل متوقف دون الرجوع للقائمة العامة." onRetry={()=>void ch.refetch()} />}
+            {!ch.isPending&&!ch.isError&&useChannels&&!outlets.length&&<p role="alert" className="text-sm text-destructive">لا توجد وسيلة مفعّلة في منفذ مصرح لك به في هذا الفرع. راجع تهيئة وسائل القبض وصلاحياتها.</p>}
+            {needsEvidence&&<label className="flex items-start gap-2 rounded-lg border p-3 text-sm"><input type="checkbox" checked={v.collection_confirmed} onChange={e=>setV({...v,collection_confirmed:e.target.checked})} />تأكدت من تحصيل المبلغ فعليًا، وأدخلت مرجع التحصيل. لا يُقبل وعد بالدفع أو شيك غير محصل.</label>}
             <div className="grid gap-4 sm:grid-cols-2">
               {useChannels ? <>
-                <div className="space-y-1"><Label htmlFor="co">منفذ القبض</Label><select id="co" className={selectCls("h-11 w-full")} value={outlet?.id ?? ""} onChange={(e) => { setOutletId(e.target.value); setMethodId(""); }}>{outlets.length !== 1 && <option value="">اختر المنفذ</option>}{outlets.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select>
+                <div className="space-y-1"><Label htmlFor="co">منفذ القبض</Label><select id="co" className={selectCls("h-11 w-full")} value={outlet?.id ?? ""} onChange={(e) => { setOutletId(e.target.value); setMethodId(""); setV(x=>({...x,collection_confirmed:false})); }}>{outlets.length !== 1 && <option value="">اختر المنفذ</option>}{outlets.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select>
                   {!outlets.length && <p className="text-xs text-destructive">لا توجد منافذ قبض مصرح لك بها في هذا الفرع.</p>}</div>
-                <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} disabled={!outlet} value={chMethod?.id ?? ""} onChange={(e) => setMethodId(e.target.value)}>{(outlet?.methods.length ?? 0) !== 1 && <option value="">اختر الوسيلة</option>}{(outlet?.methods ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
-              </> : <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} value={v.method} onChange={(e) => setV({ ...v, method: e.target.value })}>{METHODS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select></div>}
+                <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} disabled={!outlet} value={chMethod?.id ?? ""} onChange={(e) => {setMethodId(e.target.value);setV(x=>({...x,collection_confirmed:false}));}}>{(outlet?.methods.length ?? 0) !== 1 && <option value="">اختر الوسيلة</option>}{(outlet?.methods ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
+              </> : !ch.isPending&&!ch.isError&&ch.data&&!ch.data.configured ? <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} value={v.method} onChange={(e) => setV({ ...v, method: e.target.value })}>{METHODS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select></div> : null}
               <div className="space-y-1"><Label htmlFor="cd">{tx("sf.258")}</Label><Input id="cd" className="h-11" dir="ltr" type="date" value={v.paid_at} onChange={(e) => setV({ ...v, paid_at: e.target.value })} /></div>
               <div className="space-y-1"><Label htmlFor="cr">{tx("sf.m_refno")} {v.method === "cash" && <span className="text-muted-foreground">{tx("sf.651")}</span>}</Label><Input id="cr" className="h-11" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /></div>
               <div className="space-y-1"><Label htmlFor="cp">{tx("sf.265")}</Label><Input id="cp" value={v.payer} readOnly disabled className="h-11 bg-muted" /></div>

@@ -49,3 +49,4 @@
 - Phase-two draft/credit simulations persist separately and re-read sources before saving; generic official-document files prepare before a synchronous download click. Why: preserve safe replay and real file delivery without financial execution.
 
 - Phase-two reference editors lock the exact canonical C-Smart value and edit only the existing accounting-reference address; all existing delegated reference checks remain server-side. Why: one approved immutable number, never a per-screen alternative.
+- CollectionChannels is shared by the owner finance entry and Wafeq receipts tab; method-specific grants save through sf_outlet_save and advanced settlement tools stay collapsed. CollectDialog fails closed on channel-read errors/configured-empty results/stale selections; uncleared methods require actual confirmation. Why: preserve one registry and avoid silent generic or unauthorized collection.

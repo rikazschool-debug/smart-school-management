@@ -25914,6 +25914,7 @@ export type Database = {
           id: string
           method: string
           method_id: string | null
+          method_snapshot: Json | null
           notes: string | null
           org_id: string
           outlet_id: string | null
@@ -25942,6 +25943,7 @@ export type Database = {
           id?: string
           method: string
           method_id?: string | null
+          method_snapshot?: Json | null
           notes?: string | null
           org_id: string
           outlet_id?: string | null
@@ -25969,6 +25971,7 @@ export type Database = {
           id?: string
           method?: string
           method_id?: string | null
+          method_snapshot?: Json | null
           notes?: string | null
           org_id?: string
           outlet_id?: string | null
@@ -26592,6 +26595,39 @@ export type Database = {
           },
         ]
       }
+      sf_method_access: {
+        Row: {
+          method_id: string
+          outlet_id: string
+          updated_at: string
+          updated_by: string
+          user_ids: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          method_id: string
+          outlet_id: string
+          updated_at?: string
+          updated_by: string
+          user_ids?: string[]
+        }
+        Update: {
+          method_id?: string
+          outlet_id?: string
+          updated_at?: string
+          updated_by?: string
+          user_ids?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_method_access_outlet_id_method_id_fkey"
+            columns: ["outlet_id", "method_id"]
+            isOneToOne: true
+            referencedRelation: "sf_outlet_methods"
+            referencedColumns: ["outlet_id", "method_id"]
+          },
+        ]
+      }
       sf_obligations: {
         Row: {
           accounting_confirmed: boolean
@@ -26891,6 +26927,7 @@ export type Database = {
           active: boolean
           base_method: string
           code: string
+          config: NonNullable<Json>
           created_at: string
           id: string
           name: string
@@ -26903,6 +26940,7 @@ export type Database = {
           active?: boolean
           base_method: string
           code: string
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           name: string
@@ -26914,6 +26952,7 @@ export type Database = {
           active?: boolean
           base_method?: string
           code?: string
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           name?: string
@@ -39377,6 +39416,7 @@ export type Database = {
         }[]
       }
       _sf_channel_owner: { Args: { _org: string }; Returns: undefined }
+      _sf_channels_setup_original: { Args: { _org: string }; Returns: Json }
       _sf_create_tuition: {
         Args: { _student: string; _year: string }
         Returns: undefined
@@ -39475,6 +39515,14 @@ export type Database = {
       _sf_mapping_needs: {
         Args: { _connection: string; _school: string }
         Returns: Json
+      }
+      _sf_method_config: {
+        Args: { _base: string; _config: Json }
+        Returns: Json
+      }
+      _sf_method_save_original: {
+        Args: { _org: string; _p: Json }
+        Returns: string
       }
       _sf_money: { Args: { _v: number }; Returns: string }
       _sf_notify_guardians: {
@@ -46710,6 +46758,15 @@ export type Database = {
       sf_match_settings_get: { Args: { _org: string }; Returns: Json }
       sf_match_settings_save: {
         Args: { _org: string; _tolerance: number; _window: number }
+        Returns: undefined
+      }
+      sf_method_access_save: {
+        Args: {
+          _method: string
+          _org: string
+          _outlet: string
+          _users: string[]
+        }
         Returns: undefined
       }
       sf_method_save: { Args: { _org: string; _p: Json }; Returns: string }

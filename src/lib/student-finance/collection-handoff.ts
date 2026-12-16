@@ -27,7 +27,13 @@ export async function completeCollectionHandoff(collectionId: string, steps: {
 }) {
   const warnings: string[] = [];
   let officialDocumentId:string | null=null;
-  try { const notified=await steps.notify(); if(notified && typeof notified==='object') { const r=notified as Row; if((r['accountingConfirmed']===true||r['alreadyAccounted']===true)&&typeof r['documentId']==='string') officialDocumentId=r['documentId']; } } catch { warnings.push('سُجل السداد؛ تعذرت متابعة الربط الآن. لا تُعد تسجيل السداد.'); }
+  try { const notified=await steps.notify(); if(notified && typeof notified==='object') {
+    const r=notified as Row;
+    if((r['accountingConfirmed']===true||r['alreadyAccounted']===true)&&typeof r['documentId']==='string') officialDocumentId=r['documentId'];
+    else if(r['bankReviewRequired']===true) warnings.push('سُجل السداد؛ إرسال الحوالة إلى وافق ينتظر اعتماد المحاسب.');
+    else if(r['queued']===true&&r['postingEnabled']===false) warnings.push('سُجل السداد؛ لم يُرسل إلى وافق لأن الترحيل العام غير مفعّل.');
+    else if(r['queued']===true&&r['accountingConfirmed']===false) warnings.push('سُجل السداد؛ لم يتأكد صدور سند وافق بعد. تابع العملية الموجودة دون تسجيل سداد آخر.');
+  } } catch { warnings.push('سُجل السداد؛ تعذرت متابعة الربط الآن. لا تُعد تسجيل السداد.'); }
   let receipt: Row | null = null;
   try {
     const result = await steps.readReceipt();

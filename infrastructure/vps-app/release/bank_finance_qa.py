@@ -29,7 +29,8 @@ with Sandbox(src)as s:
  try:s.db.sql("BEGIN;SET LOCAL request.jwt.claim.sub='71000000-0000-0000-0000-000000000001';"+fixture+'COMMIT;')
  except Exception:
   print(json.dumps({'passed':False,'stage':'fixture','error':'fixture_requires_current_schema_adaptation'}));raise
- s.db.sql("SET request.jwt.claim.sub='71000000-0000-0000-0000-000000000001';SELECT public._test_sandbox_register(id,'isolated-banking-stage2')FROM organizations;UPDATE bank_accounts SET is_synthetic=true;INSERT INTO private.bank_finance_test_scopes(org_id,school_id,account_id,enabled)SELECT org_id,school_id,id,true FROM bank_accounts;INSERT INTO private.bank_test_environment(id,ready)VALUES(true,true);")
+ from bank_finance_setup import initialize_financial_acceptance
+ initialize_financial_acceptance(s.db)
  def run(sql,database='p7_synthetic',user=None,fail=False):
   if database not in ('p7_synthetic','p7_recovered'):raise RuntimeError('isolated_database_only')
   if user:sql="SET request.jwt.claim.sub='"+user.replace("'","''")+"';SET ROLE authenticated;"+sql

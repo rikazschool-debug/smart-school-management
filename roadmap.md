@@ -57,3 +57,13 @@
 - [x] Ordinary collection/bank-review handoff, per-collection graph processing, paged outbox, pre-approval bank refusal, original-key recovery and saved-ID/official-receipt preservation implemented/tested. Posting remains false; zero financial sends.
 - [x]81 affected TypeScript tests and5 isolated replay tests passed; actual receipt/PDF/statement and existing150 candidate were read without sending. GitHub prior failure identified and exact-hash empty-replay handling fixed without historical/live changes.
 - Full amended GitHub run awaits platform sync/check result; final automatic send needs a separately approved qualified payment. Existing150 has no matching/linked invoice and250 is already paid, so no new send was attempted or requested for an unqualified source. Activation is not signed off.
+
+# Current work — Collection methods closure (Dec16 11:23)
+- [x] Verified GitHub7054778 run49783528818: both schema replays passed, financial test failed on duplicate singleton. Fixed isolated initialization;4 guards pass. Final amended green result awaits platform sync.
+- [x] Actual SAR200 cash event/outbox read: no payment.create, no outlet/account or source invoice, period/date blockers; not an advance. Existing250 receipt/PDF/statement verified GET-only,0.00 balance.
+- [x] Added six-category configuration, dynamic custom-name UI and branch/method staff authority using existing owner facade; preserved current five methods and outlet, no economic/configuration data changes.
+- [x] Ordinary collection fails closed on channel errors/empty configured scope/stale IDs; bank-only review preserved, uncollected methods refused; retry payload unchanged.
+- [x]83 affected TypeScript tests+4 Python guards passed; actual component desktop/mobile isolated browser checked. Actual receipt/PDF/statement read passed. Signed-in normal financial send/physical print unverified, no new current records.
+- [x] Recorded six-task evidence/permissions and activation blockers; no publication or general posting.
+
+- [ ] Final new-revision GitHub result awaits platform sync; normal live financial acceptance waits for qualified existing source/cash account+invoice+period and explicit send approval.
