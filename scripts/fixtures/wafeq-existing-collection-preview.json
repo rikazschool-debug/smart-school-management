@@ -1,0 +1,79 @@
+{
+  "status": "PREVIEW_ONLY_AWAITING_EXPLICIT_APPROVAL",
+  "syntheticStudentPlanCancelled": "SYN-P2-20261216-01",
+  "school": "مدارس الضاحية الأهلية للبنات",
+  "organization": "org_jCBmR86vFM3esU",
+  "connection": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+  "student": {
+    "id": "9ff7971a-c01c-4fa8-b50f-62336f4b9b8e",
+    "name": "أريام عبداللطيف مضحي غضبان العبدي الشمري",
+    "number": "10021",
+    "existing": true,
+    "synthetic": false,
+    "requiredIdentityAndGuardianPhonePresent": true,
+    "identityReadbackMatched": true,
+    "contactId": "co_h3SnzgGdRo695Uq4PtShck"
+  },
+  "obligation": {
+    "id": "2d72c2a6-95ec-4205-b553-705a18f03122",
+    "kind": "extra:d705a876-1d6b-4265-96ee-0052e4d3cb33",
+    "label": "الزي المدرسي",
+    "yearId": "59b4d685-e7eb-4005-a695-476ae790bed6",
+    "term": 1,
+    "approvedAmount": "250.00",
+    "allocatedAmount": "0.00",
+    "dueDate": "2026-12-14",
+    "approvedExistingFee": true,
+    "newFees": 0
+  },
+  "invoice": {
+    "exists": false,
+    "exactExistingMatches": 0,
+    "numberProposed": "RZ-TEST-2d72c2a6-95ec-4205-b553-705a18f03122",
+    "dateFromOriginalSource": "2026-12-14",
+    "dueDateFromOriginalSource": "2026-12-14",
+    "gross": "250.00",
+    "net": "217.39",
+    "tax": "32.61",
+    "taxPercent": 15,
+    "accountCode": "415",
+    "accountId": "acc_4jk9zHBwUHGyipVVqo6jDm",
+    "itemId": "itm_oQfWDYwGEPUPBDPfpRBnPa",
+    "taxId": "tax_Ykun2b5GEeMZFZTMpvBQ32",
+    "statusProposed": "DRAFT",
+    "previewBlockers": [],
+    "created": false
+  },
+  "payment": {
+    "proposedAmount": "250.00",
+    "method": "mada",
+    "methodName": "مدي 2",
+    "methodId": "6e43a38e-b75b-4f05-aea1-89d68e22ed9b",
+    "outletId": "2ae3f538-960c-4b96-8a8e-c342604ed678",
+    "accountCode": "116",
+    "accountId": "acc_gsscEKbWX6kAjStPXz7rWM",
+    "accountPaymentEnabled": true,
+    "recorded": false,
+    "currentStudentWafeqReceipts": 0,
+    "expectedInvoiceRemainderOnlyAfterActualVerifiedPayment": "0.00",
+    "dateNotBackdated": true
+  },
+  "executionBlockers": [
+    "exact_invoice_creation_approval_required",
+    "issued_invoice_readback_required",
+    "actual_payment_evidence_and_separate_collection_send_approval_required",
+    "D18_currently_only_2026_12_14_does_not_cover_a_new_collection_today"
+  ],
+  "scope": {
+    "studentWrites": 0,
+    "balanceChanges": 0,
+    "invoicesCreated": 0,
+    "collectionsCreated": 0,
+    "providerFinancialWrites": 0,
+    "old150And200Untouched": true,
+    "previous250ReceiptUntouched": true,
+    "generalPosting": false,
+    "publish": false
+  },
+  "invoicePayloadHash": "d28aaa8508f9be443fdf25690f9d88752c18829f4fed7d7f1fb911140c06163d"
+}

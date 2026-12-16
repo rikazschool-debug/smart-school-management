@@ -1307,3 +1307,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## Dec16 18:09 — Independent collection proposal
 - Offline proposal grants no permission and creates no trusted identity/link/source. Existing owner, school, method, student-contact, issued-invoice, period and duplicate checks remain required at actual execution. Old150/200 and250 receipt are untouched; no new financial record or provider send is authorized by preview generation.
+
+## Dec16 18:14 — Existing-student source-only preview
+- Replaced cancelled synthetic proposal with a verified existing student and approved existing fee. Preview and official GET evidence confer no customer/invoice/collection/send permission, change no balance and bypass no reference-action guard. Actual invoice and payment require exact separate owner approval, same-student issued-original proof, actual collection evidence and a valid period; general posting remains disabled.

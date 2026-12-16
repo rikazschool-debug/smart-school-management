@@ -259,4 +259,4 @@
 
 - wafeq-final-isolated.ts replays the repository Wafeq chain against disposable PGlite with backup column metadata and read-only actual references; its permission helper fixtures are not hosted Auth/RLS acceptance. Why: separate local SQL correctness from current-connection or signed-in claims.
 - scripts/sf-phase2-fixture.ts setup|disable + sf-phase2-journey.py: phase-2 signed-in finance review (4 temp roles, desktop/390); disable bans users after. Why: temp accounts must not stay usable.
-- wafeq-independent-collection-preview.ts is offline preparation from GET-only evidence; unresolved student/contact/invoice identities and period/approval blockers must remain explicit, and it must never import a write transport or database client. Why: a synthetic preview is not permission or provider acceptance.
+- Existing-student collection previews retain approved source identity, verified customer evidence and exact financial/period approval blockers, with no identity/mobile values in committed fixtures. Never manufacture a student, fee or confirmed collection for acceptance. Why: a preview must preserve real balances and cannot authorize sending.
