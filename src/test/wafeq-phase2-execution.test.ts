@@ -17,9 +17,9 @@ it('legacy repair preserves other custom fields and never edits identity or repl
  expect(await simulateStudentContactPlan(student,[legacy],field)).toMatchObject({action:'repair',originalContactId:'contact',dualReferenceVerified:true,recovered:true});
  for(const changed of [{external_id:'other'},{custom_fields:{cf_student:'other'}}])expect(studentContactPlan(student,[{...legacy,...changed}],true,field).action).toBe('blocked');
 });
-it('failed enumeration, duplicate identity, missing mandatory data and lost previous link never create or repair',async()=>{
- expect(studentContactPlan(student,[],false,field).action).toBe('blocked');expect(studentContactPlan(student,[legacy,legacy],true,field).action).toBe('blocked');expect(studentContactPlan({...student,address:''},[],true,field).action).toBe('blocked');expect(studentContactPlan(student,[],true,field,'old').action).toBe('blocked');
- expect(studentMatchCategory(matchStudent({...student,address:''},[],true,field))).toBe('review');
+it('failed enumeration, duplicate identity, missing identifiers and lost previous link never create or repair',async()=>{
+ expect(studentContactPlan(student,[],false,field).action).toBe('blocked');expect(studentContactPlan(student,[legacy,legacy],true,field).action).toBe('blocked');expect(studentContactPlan({...student,national_id:''},[],true,field).action).toBe('blocked');expect(studentContactPlan(student,[],true,field,'old').action).toBe('blocked');
+ expect(studentContactPlan({...student,address:''},[],true,field).action).toBe('create');expect(studentMatchCategory(matchStudent({...student,address:''},[],true,field))).toBe('missing');
 });
 it('an already verified dual-reference customer is reused without creating a simulated or real contact',async()=>{
  const r=await simulateStudentContactPlan(student,[{...legacy,external_id:'000158',custom_fields:{cf_student:'000158'}}],field,'contact');expect(r).toMatchObject({action:'reuse',contactId:'contact',noTrustedLinkSaved:true});expect(mocks.rpc).not.toHaveBeenCalled();

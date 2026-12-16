@@ -4,6 +4,7 @@ export const p2Rows = (value: unknown): P2Row[] => Array.isArray(value) ? value.
 export const p2Row = (value: unknown): P2Row => value && typeof value === 'object' && !Array.isArray(value) ? value as P2Row : {};
 export const STUDENT_REQUIRED = { student_number: 'رقم الطالب', name: 'اسم الطالب الكامل', national_id: 'هوية الطالب أو إقامته', address: 'العنوان', guardian_name: 'اسم ولي الأمر', guardian_national_id: 'هوية ولي الأمر', phone: 'رقم الجوال' } as const;
 export function studentMissing(s: P2Row) { return Object.entries(STUDENT_REQUIRED).filter(([key]) => typeof s[key] !== 'string' || !String(s[key]).trim() || /[{}]/.test(String(s[key]))).map(([, label]) => label); }
+export function studentContactMissing(s: P2Row) { return studentMissing(s).filter(label => label !== STUDENT_REQUIRED.address); }
 export function studentNumberField(fields: P2Row[]) {
   const candidates = fields.filter(f => (f['name_ar'] === 'رقم الطالب' || f['name'] === 'رقم الطالب') && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('CONTACTS'));
   const field = candidates.length === 1 ? candidates[0] : undefined;
@@ -18,7 +19,7 @@ export function studentReferenceEvidence(student: P2Row, reference: P2Row) {
 export type StudentMatch = { state: 'linked' | 'ready' | 'missing' | 'conflict' | 'review' | 'incomplete'; reason: string; contactId?: string };
 export function matchStudent(s: P2Row, contacts: P2Row[], complete: boolean, field?: P2Row, previous?: string): StudentMatch {
   if (!complete) return { state: 'review', reason: 'تعذر اكتمال القراءة؛ لا تعني النتيجة عدم وجود العميل' };
-  if (studentMissing(s).length) return { state: 'incomplete', reason: `بانتظار استكمال البيانات: ${studentMissing(s).join('، ')}` };
+  if (studentContactMissing(s).length) return { state: 'incomplete', reason: `بانتظار استكمال البيانات: ${studentContactMissing(s).join('، ')}` };
   if (!field) return { state: 'review', reason: 'يلزم تهيئة حقل رقم الطالب في وافق' };
   const number = s['student_number'];
   const exact = contacts.filter(c => c['external_id'] === number);
@@ -38,8 +39,8 @@ export function matchStudent(s: P2Row, contacts: P2Row[], complete: boolean, fie
   return { state: 'missing', reason: 'غير موجود بعد اكتمال البحث؛ الإنشاء في هذه المرحلة بالمحاكاة فقط' };
 }
 export function studentContactPayload(s: P2Row, field: P2Row): P2Row {
-  if (studentMissing(s).length || !studentNumberField([field])) throw new Error('student_contact_not_ready');
-  return { name: s['name'], external_id: s['student_number'], is_customer: true, address: s['address'], phone: s['phone'], company_identification: [{ type: String(s['national_id']).startsWith('1') ? 'NAT' : 'IQA', value: s['national_id'] }], custom_fields: { [String(field['id'])]: s['student_number'] } };
+  if (studentContactMissing(s).length || !studentNumberField([field])) throw new Error('student_contact_not_ready');
+  return { name: s['name'], external_id: s['student_number'], is_customer: true, ...(typeof s['address'] === 'string' && s['address'].trim() ? { address: s['address'] } : {}), phone: s['phone'], company_identification: [{ type: String(s['national_id']).startsWith('1') ? 'NAT' : 'IQA', value: s['national_id'] }], custom_fields: { [String(field['id'])]: s['student_number'] } };
 }
 export function supplierContactPayload(name: string): P2Row { if (!name.trim()) throw new Error('supplier_name_required'); return { name: name.trim(), is_supplier: true }; }
 export function verifyPhase2Items(items: P2Row[]) {
@@ -72,7 +73,7 @@ export function studentMatchCategory(match: StudentMatch) { return match.state =
 /** A narrow plan, not permission to send. Legacy repair never replaces a nonempty foreign reference. */
 export function studentContactPlan(student: P2Row, contacts: P2Row[], complete: boolean, field?: P2Row, previous?: string) {
   const match = matchStudent(student, contacts, complete, field, previous);
-  if (!complete || !field || studentMissing(student).length || match.state === 'conflict') return { action: 'blocked' as const, match };
+  if (!complete || !field || studentContactMissing(student).length || match.state === 'conflict') return { action: 'blocked' as const, match };
   if (match.contactId && ['linked','ready'].includes(match.state)) return { action: 'reuse' as const, match, contactId: match.contactId };
   if (match.state === 'missing') return { action: 'create' as const, match, payload: studentContactPayload(student, field) };
   const legacy = contacts.filter(c => contactIdentity(c).includes(student['national_id']));

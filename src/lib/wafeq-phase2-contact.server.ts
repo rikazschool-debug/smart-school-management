@@ -1,7 +1,7 @@
 /** Owner-confirmed contact-only execution; financial transport is never available here. */
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { phase2Access, phase2Read, phase2Students, phase2Lookup } from './wafeq-phase2.server';
-import { studentContactPlan, studentNumberField, studentMissing, p2Row, type P2Row } from './wafeq-phase2';
+import { studentContactPlan, studentNumberField, studentContactMissing, p2Row, type P2Row } from './wafeq-phase2';
 import { approvedRead, WAFEQ_WRITE_TEST_CONNECTIONS } from './wafeq.server';
 import { authHeaders } from './wafeq';
 import { requestHash, validateContract } from './wafeq/financial';
@@ -14,7 +14,7 @@ export function contactWriteAuthority(secret: P2Row, connection: string) {
   } else if (!secret['api_key']) throw new Error('صلاحية الاتصال غير مكتملة');
 }
 export function contactExecutionEvidence(student: P2Row) {
-  if (studentMissing(student).length || student['referenceConflict'] === true || !/^[12][0-9]{9}$/.test(String(student['national_id'])) || !/^[12][0-9]{9}$/.test(String(student['guardian_national_id']))) throw new Error('بيانات الطالب أو عنوانه أو هويته غير مكتملة؛ لا يُنشأ عميل');
+  if (studentContactMissing(student).length || student['referenceConflict'] === true || !/^[12][0-9]{9}$/.test(String(student['national_id'])) || !/^[12][0-9]{9}$/.test(String(student['guardian_national_id']))) throw new Error('بيانات الطالب أو هويته أو بيانات ولي الأمر غير مكتملة؛ لا يُنشأ عميل');
   return requestHash({ id:student['id'], number:student['student_number'], name:student['name'], identity:student['national_id'], address:student['address'], guardians:student['guardians'], phone:student['phone'] });
 }
 async function runRpc(name: string, args: P2Row) {

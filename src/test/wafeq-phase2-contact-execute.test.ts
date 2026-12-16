@@ -14,8 +14,8 @@ it('explicit authorized creation sends identical leading-zero references then sa
  expect(await executePhase2Contact('owner','org','connection','student',true)).toMatchObject({contactId:'contact',saved:true});expect(mocks.fetch).toHaveBeenCalledTimes(1);
  const [url,request]=mocks.fetch.mock.calls[0]!;expect(url).toBe('https://api.wafeq.com/v1/contacts/');expect(request.method).toBe('POST');expect(request.headers.get('Authorization')).toBeTruthy();expect(request.headers.get('X-Wafeq-Idempotency-Key')).toBe('run');expect(JSON.parse(request.body)).toMatchObject({external_id:'000158',custom_fields:{cf_student:'000158'}});expect(mocks.lookup).toHaveBeenCalledWith('owner','org','connection','student',true);
 });
-it('missing address and absent confirmation cause no claim or provider request',async()=>{
- await expect(executePhase2Contact('owner','org','connection','student',false)).rejects.toThrow('تأكيد');mocks.students.mockResolvedValue({total:1,students:[{...student,address:''}]});await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('غير مكتملة');expect(mocks.rpc).not.toHaveBeenCalled();expect(mocks.fetch).not.toHaveBeenCalled();
+it('missing address is not required for contact linking, and absent confirmation sends nothing',async()=>{
+ await expect(executePhase2Contact('owner','org','connection','student',false)).rejects.toThrow('تأكيد');mocks.students.mockResolvedValue({total:1,students:[{...student,address:''}]});await executePhase2Contact('owner','org','connection','student',true);const [,request]=mocks.fetch.mock.calls[0]!;expect(JSON.parse(request.body)).not.toHaveProperty('address');
 });
 it('read consent never substitutes for contacts.write or an allowed test connection',()=>{
  expect(()=>contactWriteAuthority({...secret,scopes:['contacts.read']},'connection')).toThrow('تصريح');expect(()=>contactWriteAuthority(secret,'other')).toThrow('غير مصرح');

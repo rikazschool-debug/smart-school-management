@@ -19,7 +19,7 @@ beforeAll(async()=>{
  INSERT INTO organizations VALUES('${org}'); INSERT INTO schools VALUES('${school}','${org}'),('${otherSchool}','${org}'); INSERT INTO wf_connections VALUES('${connection}','${org}','demo','connected',1,'provider');
  INSERT INTO students VALUES('${student}','${school}','000158','Synthetic student','1000000001');
  INSERT INTO guardians VALUES('${id(6)}','Synthetic guardian','1000000002','0500000000'); INSERT INTO student_guardians VALUES('${student}','${id(6)}');`);
- for(const path of ['20261215183908_50f040bd-6954-4305-9217-fef1bf8ef5fa.sql','20261215184049_ee725434-1f69-426f-a541-00ab77e61faf.sql','20261215184119_64a7bebf-4ed2-4b55-8f4d-ea5bf32e52df.sql','20261215184501_21341e66-6817-48e4-b893-a02bdbc4d347.sql']) await db.exec(readFileSync(new URL(`../../supabase/migrations/${path}`,import.meta.url),'utf8'));
+ for(const path of ['20261215183908_50f040bd-6954-4305-9217-fef1bf8ef5fa.sql','20261215184049_ee725434-1f69-426f-a541-00ab77e61faf.sql','20261215184119_64a7bebf-4ed2-4b55-8f4d-ea5bf32e52df.sql','20261215184501_21341e66-6817-48e4-b893-a02bdbc4d347.sql','20261216051111_153de65f-1a36-4de0-b1c3-9a894d2a3a7e.sql']) await db.exec(readFileSync(new URL(`../../supabase/migrations/${path}`,import.meta.url),'utf8'));
 },30000);
 afterAll(()=>db.close());
 const sync=()=>db.query('SELECT _wf_p2_csmart_sync($1,$2)',[org,student]);
@@ -51,10 +51,10 @@ it('durable contact claims dispatch once and repeated/unknown claims cannot rese
  await db.query('SELECT _wf_p2_contact_finish($1,$2,$3,NULL)',[owner,first.rows[0]?.r.id,'unknown']);expect((await claim()).rows[0]?.r.dispatch).toBe(false);
  await expect(db.query('SELECT _wf_p2_contact_claim($1,$2,$3,$4,1,$5,$6)',[owner,org,connection,student,'provider','changed'])).rejects.toThrow('contact_replay_conflict');
 });
-it('claims refuse missing addresses, family/delegated callers and a changed connection',async()=>{
+it('claims accept missing addresses but refuse family/delegated callers and changed connections',async()=>{
  await expect(db.query('SELECT _wf_p2_contact_claim($1,$2,$3,$4,1,$5,$6)',[id(10),org,connection,student,'provider','hash'])).rejects.toThrow('owner_required');
- await db.query('UPDATE wf_student_refs SET address=$1 WHERE student_id=$2',['',student]);await expect(claim()).rejects.toThrow('student_contact_incomplete');
- await db.query('UPDATE wf_student_refs SET address=$1 WHERE student_id=$2',['Synthetic address',student]);await db.query('UPDATE wf_connections SET revision=2 WHERE id=$1',[connection]);await expect(claim()).rejects.toThrow('contact_test_scope_changed');await db.query('UPDATE wf_connections SET revision=1 WHERE id=$1',[connection]);
+ await db.query('UPDATE wf_student_refs SET address=$1 WHERE student_id=$2',['',student]);await db.query('DELETE FROM wf_phase2_contact_runs WHERE connection_id=$1',[connection]);expect((await claim()).rows[0]?.r.dispatch).toBe(true);
+ await db.query('UPDATE wf_connections SET wafeq_organization_id=$1 WHERE id=$2',['other-provider',connection]);await expect(db.query('SELECT _wf_p2_contact_claim($1,$2,$3,$4,1,$5,$6)',[owner,org,connection,student,'provider','new-hash'])).rejects.toThrow('contact_test_scope_changed');await db.query('UPDATE wf_connections SET wafeq_organization_id=$1 WHERE id=$2',['provider',connection]);
 });
 it('successful runs require a persisted verified link rather than an isolated/fabricated success',async()=>{
  const run=(await claim()).rows[0]?.r.id;
@@ -62,7 +62,7 @@ it('successful runs require a persisted verified link rather than an isolated/fa
  await db.query('INSERT INTO wf_customer_links VALUES($1,$2,$3,NULL,now(),$4,$5)',[connection,student,'student','contact','provider']);await db.query('SELECT _wf_p2_contact_finish($1,$2,$3,$4)',[owner,run,'succeeded','contact']);expect((await claim()).rows[0]?.r.dispatch).toBe(false);
 });
 it('readiness counts genuine complete records separately from missing numbers and addresses',async()=>{
- const r=await db.query<{r:Record<string,number>}>('SELECT _wf_p2_readiness($1,$2,$3) r',[owner,org,connection]);expect(r.rows[0]?.r).toMatchObject({total:3,references:2,missingNumber:1,missingAddress:2,ready:1});
+ const r=await db.query<{r:Record<string,number>}>('SELECT _wf_p2_readiness($1,$2,$3) r',[owner,org,connection]);expect(r.rows[0]?.r).toMatchObject({total:3,references:2,missingNumber:1,missingAddress:3,ready:1});
 });
 it('new helpers and contact runs are inaccessible to anonymous and authenticated direct callers',async()=>{
  expect((await db.query("SELECT bool_or(has_function_privilege('authenticated',oid,'EXECUTE') OR has_function_privilege('anon',oid,'EXECUTE')) allowed FROM pg_proc WHERE proname LIKE '_wf_p2_csmart%' OR proname IN('_wf_p2_contact_claim','_wf_p2_contact_finish','_wf_p2_readiness','_wf_p2_ref_save_canonical','_wf_p2_ref_sync_batch')")).rows[0]).toEqual({allowed:false});

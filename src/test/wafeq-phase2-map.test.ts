@@ -14,8 +14,11 @@ it('requires one active CONTACTS text field and never uses SALES term fields or 
   for (const changed of [{ apply_to: ['SALES'] }, { config: { field_type: 'NUMBER' } }, { is_active: false }, { is_line_item_field: true }]) expect(studentNumberField([{ ...field, ...changed }])).toBeUndefined();
   expect(studentNumberField([field, field])).toBeUndefined();
 });
-it('all seven required fields block sending when missing', () => {
-  for (const key of Object.keys(student)) { const s = { ...student, [key]: '' }; expect(studentMissing(s)).toHaveLength(1); expect(() => studentContactPayload(s, field)).toThrow('student_contact_not_ready'); }
+it('invoice address remains visible as a requirement but is not a customer-link identifier', () => {
+  expect(studentMissing({ ...student, address: '' })).toEqual(['العنوان']);
+  expect(studentContactPayload({ ...student, address: '' }, field)).not.toHaveProperty('address');
+  expect(matchStudent({ ...student, address: '' }, [], true, field).state).toBe('missing');
+  for (const key of ['student_number','name','national_id','guardian_name','guardian_national_id','phone']) { const s = { ...student, [key]: '' }; expect(() => studentContactPayload(s, field)).toThrow('student_contact_not_ready'); }
 });
 it('accepts exact reference/identity/field but blocks conflicts, stale links and ambiguous searches', () => {
   expect(matchStudent(student, [contact], true, field)).toMatchObject({ state: 'ready', contactId: 'co_student' });
