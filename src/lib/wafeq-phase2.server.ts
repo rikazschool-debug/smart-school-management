@@ -4,7 +4,7 @@ import { approvedRead, wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
 import { matchStudent, p2Row, p2Rows, studentNumberField, phase2TermField, phase2Term, phase2CalendarTerms, studentReferenceEvidence, studentMatchCategory, verifyPhase2Items, type P2Row } from './wafeq-phase2';
 import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
-import { serviceBinding, readableDocument, readableStudentPayment } from './wafeq-phase2-services';
+import { serviceBinding, readableDocument, readableStudentPayment, extraFeeMapping, mappedExtraItemProof, WAFEQ_PHASE2_BRANCHES } from './wafeq-phase2-services';
 import { additionalWorkbookItems } from './wafeq-phase2-workbook';
 async function rpc(name: string, args: P2Row) { const r = await supabaseAdmin.rpc(name as never, args as never); if (r.error) throw new Error('تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة'); return r.data as unknown; }
 export type Phase2Scope = { student: string; action: 'read' | 'preview' | 'reference' };
@@ -120,13 +120,35 @@ export async function phase2PreviewSource(actor: string, org: string, connection
   if (source['kind'] === 'transport') { const tr = await supabaseAdmin.from('sf_transport').select('transport_type').eq('student_id', studentId).eq('school_id', String(source['school_id'])).eq('year_id', String(source['year_id'])).eq('term', Number(source['term'])).eq('active', true).maybeSingle(); if (tr.error) throw new Error('تعذر التحقق من خيار نقل الطالب'); source['transport'] = { type: tr.data?.transport_type }; }
   const serviceItems = [...catalog.items, ...catalog.additionalItems.filter(i => i.state === 'present').map(i => ({ ...i, state: 'verified' }))];
   const extraFeeId = String(source['kind']).startsWith('extra:') ? String(source['kind']).slice(6) : '';
-  const binding = serviceBinding(source, { ...p2Row(enrollment.data?.sections), stage_id: p2Row(p2Row(enrollment.data?.sections)['grades'])['stage_id'] }, p2Rows(serviceLinks.data), secret['wafeq_organization_id'], secret['revision'], serviceItems, extraFeeId);
   const serviceKey = String(source['service_key'] ?? `revenue.${String(source['kind'])}`);
+  let binding: { blocker?: string; itemId?: string; description?: string };
+  let mappedExtraItemId = '';
+  if (extraFeeId) {
+    const extraFee = await supabaseAdmin.from('sf_extra_fees').select('id,name,school_id,year_id,status').eq('id', extraFeeId).maybeSingle();
+    const branchCode = Object.entries(WAFEQ_PHASE2_BRANCHES).find(([, id]) => id === p2Row(snapshot['school_link'])['branch_id'])?.[0] ?? '';
+    if (extraFee.error || !extraFee.data || extraFee.data.status !== 'approved' || extraFee.data.school_id !== source['school_id'] || extraFee.data.year_id !== source['year_id']) binding = { blocker: 'يلزم رسم إضافي فعلي معتمد ضمن فرع وعام الاستحقاق' };
+    else {
+      source['service_label'] = extraFee.data.name;
+      const mapping = extraFeeMapping(branchCode, extraFee.data.name);
+      if (mapping.mode === 'workbook') binding = serviceBinding(source, { ...p2Row(enrollment.data?.sections), stage_id: p2Row(p2Row(enrollment.data?.sections)['grades'])['stage_id'] }, p2Rows(serviceLinks.data), secret['wafeq_organization_id'], secret['revision'], serviceItems, extraFeeId);
+      else {
+        const serviceMapping = p2Rows(snapshot['mappings']).find(m => m['category'] === 'revenue' && m['key'] === serviceKey && m['approved'] === true && (m['school_id'] == null || m['school_id'] === source['school_id']));
+        const expectedItemId = p2Row(serviceMapping?.['value'])['item_id'];
+        const item = expectedItemId ? (await phase2Read(actor, org, connection, 'items', 'items', {}, String(expectedItemId), scope))[0] : undefined;
+        const proof = mappedExtraItemProof(item, expectedItemId);
+        if (proof.blocker) binding = { blocker: proof.blocker };
+        else {
+          mappedExtraItemId = proof.itemId!;
+          binding = { itemId: proof.itemId!, description: extraFee.data.name };
+        }
+      }
+    }
+  } else binding = serviceBinding(source, { ...p2Row(enrollment.data?.sections), stage_id: p2Row(p2Row(enrollment.data?.sections)['grades'])['stage_id'] }, p2Rows(serviceLinks.data), secret['wafeq_organization_id'], secret['revision'], serviceItems, extraFeeId);
   if (!binding.blocker) snapshot['mappings'] = p2Rows(snapshot['mappings']).map(m => m['category'] === 'revenue' && (m['key'] === serviceKey || extraFeeId && m['key'] === 'revenue.extra') ? { ...m, value: { ...p2Row(m['value']), item_id: binding.itemId } } : m);
   const preview = phase2InvoicePreview(source, snapshot, student, catalog.fields, phase2CalendarTerms(terms.data));
   if (binding.blocker) preview.blockers.push(binding.blocker);
   else preview.payload['line_items'] = p2Rows(preview.payload['line_items']).map(l => ({ ...l, item: binding.itemId, description: `${binding.description}\nالفصل الدراسي ${String(source['term'])}` }));
-  const validItems = new Set(serviceItems.filter(i => i.state === 'verified').map(i => i.itemId));
+  const validItems = new Set([...serviceItems.filter(i => i.state === 'verified').map(i => i.itemId), ...(mappedExtraItemId ? [mappedExtraItemId] : [])]);
   if (p2Rows(preview.payload['line_items']).some(l => !validItems.has(l['item'] as never))) preview.blockers.push('الصنف غير متحقق ضمن خريطة الأصناف المعتمدة');
   const year = await supabaseAdmin.from('academic_years').select('name').eq('id', String(source['year_id'])).maybeSingle();
   const historicSchool = await supabaseAdmin.from('schools').select('name').eq('org_id', org).eq('id', String(source['school_id'])).single();

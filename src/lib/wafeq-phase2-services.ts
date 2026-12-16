@@ -32,6 +32,16 @@ export function serviceSkuForSource(source: ServiceSourceSelector) {
   const sku = stageCode && level ? `${branch}-TUI-${stageCode}-${String(level).padStart(2, '0')}` : '';
   return WAFEQ_PHASE2_ITEMS.some(i => i.sku === sku) ? sku : null;
 }
+export function extraFeeMapping(branchCode: string, feeName: string) {
+  const sku = serviceSkuForSource({ branchCode, extraFeeName: feeName });
+  return sku ? { mode: 'workbook' as const, sku } : { mode: 'approved-mapping' as const, sku: null };
+}
+/** Non-workbook extra fees reuse their approved per-type accounting mapping and a live exact item proof. */
+export function mappedExtraItemProof(item: P2Row | undefined, expectedItemId: unknown) {
+  const expected = String(expectedItemId ?? '');
+  if (!expected || !item || item['id'] !== expected || item['is_active'] === false) return { blocker: 'يلزم صنف وافق النشط المرتبط بنوع الرسم الإضافي المعتمد' };
+  return { itemId: expected };
+}
 export function serviceBinding(source: P2Row, enrollment: P2Row, links: P2Row[], organization: unknown, revision: unknown, liveItems: P2Row[], extraFeeId = '') {
   const school = source['school_id'], year = source['year_id'], kind = source['kind'] === 'extra' || String(source['kind']).startsWith('extra:') ? 'extra' : source['kind'];
   const transport = p2Row(source['transport']);
