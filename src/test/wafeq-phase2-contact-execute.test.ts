@@ -41,3 +41,13 @@ it('changed student data after claiming prevents transport and leaves a non-recl
 it('already existing exact dual references recover by read/link only, without another write',async()=>{
  mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?[field]:[{id:'contact',is_customer:true,external_id:'000158',custom_fields:{cf_student:'000158'},company_identification:[{type:'NAT',value:student.national_id}]}]);await executePhase2Contact('owner','org','connection','student',true);expect(mocks.fetch).not.toHaveBeenCalled();expect(mocks.lookup).toHaveBeenCalledWith('owner','org','connection','student',true);
 });
+it('a student number reserved in a different contact custom field blocks creation even without a matching identity',async()=>{
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?[field]:[{id:'reserved',is_supplier:true,external_id:'foreign',custom_fields:{cf_student:'000158'}}]);
+ await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('حقل رقم الطالب');
+ expect(mocks.fetch).not.toHaveBeenCalled();expect(mocks.rpc).not.toHaveBeenCalled();
+});
+it('a custom reference reserved by another identity also blocks creation when external_id is empty',async()=>{
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?[field]:[{id:'reserved',external_id:'',custom_fields:{cf_student:'000158'},company_identification:[{type:'NAT',value:'1000000003'}]}]);
+ await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('حقل رقم الطالب');
+ expect(mocks.fetch).not.toHaveBeenCalled();
+});

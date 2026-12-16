@@ -29,7 +29,10 @@ export async function phase2SupplierLookup(actor: string, org: string, connectio
     if(fresh['wafeq_organization_id']!==secret['wafeq_organization_id']||fresh['revision']!==secret['revision'])throw new Error('تغير الاتصال أثناء التحقق من المورد');
     const r=await supabaseAdmin.rpc('_wf_p2_supplier_link',{_actor:actor,_org:org,_connection:connection,_supplier:supplierId,_organization:String(fresh['wafeq_organization_id']),_revision:Number(fresh['revision']),_contact:match.contactId,_proof:proof as never});
     if(r.error)throw new Error('تعذر حفظ ربط المورد؛ تحقق من التفرد والمنشأة وصلاحية المدير');
-    return {...match,id:r.data,saved:true,noProviderWrites:true};
+    const persisted=await supabaseAdmin.from('wf_phase2_supplier_links').select('supplier_id,contact_id,organization,connection_revision,verified_at').eq('id',String(r.data)).eq('org_id',org).eq('connection_id',connection).single();
+    const current=await phase2Access(actor,org,connection);
+    if(persisted.error||!persisted.data?.verified_at||persisted.data.supplier_id!==supplierId||persisted.data.contact_id!==match.contactId||persisted.data.organization!==fresh['wafeq_organization_id']||persisted.data.connection_revision!==fresh['revision']||current['revision']!==fresh['revision']||current['wafeq_organization_id']!==fresh['wafeq_organization_id'])throw new Error('لم تتأكد إعادة قراءة ربط المورد بنفس المرجع والاتصال؛ أعد القراءة دون إنشاء مورد آخر');
+    return {...match,id:r.data,saved:true,persistenceVerified:true,noProviderWrites:true};
   }
   if(match.state!=='missing')throw new Error(match.reason);
   const payload=validateContract('contact',{name:supplier.name,is_supplier:true,external_id:`rikaz:supplier:${supplierId}`});

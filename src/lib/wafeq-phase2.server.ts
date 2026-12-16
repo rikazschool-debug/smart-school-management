@@ -75,23 +75,28 @@ async function studentScope(actor: string, org: string, connection: string, stud
 export async function phase2Lookup(actor: string, org: string, connection: string, studentId: string, save = false, scope?: Phase2Scope) {
   const student = await studentScope(actor, org, connection, studentId, scope);
   const fields = await phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope), field = studentNumberField(fields);
-  const exact = student.student_number ? await phase2Read(actor, org, connection, 'contacts', 'customers', { external_id: String(student.student_number) }, undefined, scope) : [];
-  const all = await phase2Read(actor, org, connection, 'contacts', 'customers', { is_customer: 'true' }, undefined, scope);
-  const contacts = [...all, ...exact.filter(c => !all.some(other => other['id'] === c['id']))];
+  // Supplier-only and unclassified contacts can still reserve a student's reference or identity.
+  const contacts = await phase2Read(actor, org, connection, 'contacts', 'customers', {}, undefined, scope);
   const match = matchStudent(student, contacts, true, field, student.previous ?? undefined);
   if (save) {
     if (!field || !match.contactId || !['ready', 'linked'].includes(match.state)) throw new Error(match.reason);
     const secret = await phase2Access(actor, org, connection, scope);
     const proof = (await phase2Read(actor, org, connection, 'contacts', 'customers', {}, match.contactId, scope))[0]!;
-    const currentMatch = matchStudent(student, [proof], true, field, student.previous ?? undefined);
+    const freshStudent = await studentScope(actor, org, connection, studentId, scope);
+    const freshField = studentNumberField(await phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope));
+    if (freshStudent.student_number !== student.student_number || freshStudent.national_id !== student.national_id || freshStudent.previous !== student.previous || JSON.stringify(freshField) !== JSON.stringify(field)) throw new Error('تغير مرجع الطالب أو هويته أو تعريف الحقل أثناء التحقق؛ أعد المعاينة');
+    const currentMatch = matchStudent(freshStudent, [proof], true, freshField, freshStudent.previous ?? undefined);
     if (!['ready', 'linked'].includes(currentMatch.state)) throw new Error(currentMatch.reason);
     await rpc(scope ? '_wf_p2_link_verified' : '_wf_phase2_link_verified', { _actor: actor, _org: org, _connection: connection, _student: studentId, _number: student.student_number, _organization: secret['wafeq_organization_id'], _contact: match.contactId, _field: field['id'], _proof: proof });
+    const persisted = await supabaseAdmin.from('wf_customer_links').select('wafeq_contact_id,student_number,wafeq_organization_id,verified_at').eq('org_id', org).eq('connection_id', connection).eq('party_kind', 'student').eq('party_id', studentId).is('ended_at', null).single();
+    const current = await phase2Access(actor, org, connection, scope);
+    if (persisted.error || !persisted.data?.verified_at || persisted.data.wafeq_contact_id !== match.contactId || persisted.data.student_number !== student.student_number || persisted.data.wafeq_organization_id !== secret['wafeq_organization_id'] || current['revision'] !== secret['revision'] || current['wafeq_organization_id'] !== secret['wafeq_organization_id']) throw new Error('لم تتأكد إعادة قراءة ربط الطالب بنفس المرجع والاتصال؛ أعد القراءة دون إنشاء عميل آخر');
   }
-  return { ...match, saved: save, noProviderWrites: true };
+  return { ...match, saved: save, persistenceVerified: save, noProviderWrites: true };
 }
 export async function phase2BulkPreview(actor: string, org: string, connection: string, offset: number, q: string) {
   const roster = await phase2Students(actor, org, connection, offset, q);
-  const [contacts, fields] = await Promise.all([phase2Read(actor, org, connection, 'contacts', 'customers', { is_customer: 'true' }), phase2Read(actor, org, connection, 'custom-fields', 'customers')]);
+  const [contacts, fields] = await Promise.all([phase2Read(actor, org, connection, 'contacts', 'customers'), phase2Read(actor, org, connection, 'custom-fields', 'customers')]);
   const field = studentNumberField(fields);
   return { total: roster.total, students: roster.students.map(s => { const match = matchStudent(s, contacts, true, field, s.previous ?? undefined); return { ...s, match: { ...match, category: studentMatchCategory(match) } }; }), previewOnly: true, noProviderWrites: true };
 }

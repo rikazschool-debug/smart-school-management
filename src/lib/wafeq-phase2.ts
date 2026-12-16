@@ -22,6 +22,8 @@ export function matchStudent(s: P2Row, contacts: P2Row[], complete: boolean, fie
   if (studentContactMissing(s).length) return { state: 'incomplete', reason: `بانتظار استكمال البيانات: ${studentContactMissing(s).join('، ')}` };
   if (!field) return { state: 'review', reason: 'يلزم تهيئة حقل رقم الطالب في وافق' };
   const number = s['student_number'];
+  const customMatches = contacts.filter(c => p2Row(c['custom_fields'])[String(field['id'])] === number);
+  if (customMatches.length > 1 || customMatches.some(c => (!!c['external_id'] && c['external_id'] !== number) || !contactIdentity(c).includes(s['national_id']))) return { state: 'conflict', reason: 'حقل رقم الطالب مستخدم بهوية أو مرجع خارجي مختلف أو لدى أكثر من جهة؛ لا إنشاء أو استبدال تلقائي' };
   const exact = contacts.filter(c => c['external_id'] === number);
   if (exact.length > 1) return { state: 'conflict', reason: 'تعدد جهات الاتصال المطابقة لرقم الطالب' };
   if (exact.length === 1) {
