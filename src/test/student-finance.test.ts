@@ -178,3 +178,40 @@ it('synthetic collection receipts capture each point-in-time balance inside one 
   expect((await inspect('select * from sf_prices where id=$1', [priceId])).rows[0]).toEqual(before);
   expect(Number((await inspect<{ original: number }>('select original from sf_obligations where id=$1', [id(200)])).rows[0]?.original)).toBe(1000);
 });
+
+// Run only these new channel-enabled cases for closure; all fixtures live in PGlite, never the app DB.
+const channelDb=new PGlite();
+afterAll(()=>channelDb.close());
+let channelCycleInstalled=false;
+it.each(['cash','mada','bank'])('channel-enabled %s saves one collection/event/receipt on replay and bank alone opens review',async(method)=>{
+ const db=channelDb;
+ const user=async(n=1)=>db.exec(`reset role;select set_config('qa.uid','${id(n)}',false);set role authenticated;`);
+ const rpc=async<T=unknown>(name:string,args:unknown[]):Promise<T>=>{const result=await db.query<{v:T}>(`select ${name}(${args.map((_,i)=>`$${i+1}`).join(',')}) v`,args);const row=result.rows[0];if(!row)throw Error('No result');return row.v;};
+ const inspect=async<T=Record<string,unknown>>(sql:string,args:unknown[])=>{await db.exec('reset role');try{return await db.query<T>(sql,args);}finally{await db.exec('set role authenticated');}};
+ if(!channelCycleInstalled){
+  await db.exec(setup);await db.exec(schema);
+  await db.exec('reset role');
+  await db.exec(`create table memberships(user_id uuid,org_id uuid,school_id uuid,is_active boolean,role text);create table profiles(id uuid,full_name text,email text);create table wf_connections(id uuid,org_id uuid);create table wf_references(external_id text,payload jsonb,connection_id uuid,resource text,active boolean);alter table sf_collections add column payment_gateway text;create function _adm_name(uuid) returns text language sql as $$select 'Isolated operator'$$;alter table students add column national_id text;`);
+  const receiptSql=readFileSync(new URL('../lib/student-finance/phase3.sql',import.meta.url),'utf8');
+  await db.exec(receiptSql.slice(receiptSql.indexOf('create table public.sf_counters'),receiptSql.indexOf('create function public._sf_receipt_json')));
+  await db.exec(readFileSync(new URL('../../supabase/migrations/20261214161414_7f5f83b9-4854-48a4-8cf4-81cddb48bfcf.sql',import.meta.url),'utf8'));
+  for(const name of ['method-policy','access-facade','idempotency','explicit-selection'])await db.exec(readFileSync(new URL(`../../db/sf-channel-${name}.sql`,import.meta.url),'utf8'));
+  await db.exec(`DO $$DECLARE d text;BEGIN d:=pg_get_functiondef('public._sf_collection_channel()'::regprocedure);EXECUTE replace(d,'IF NOT EXISTS(SELECT 1 FROM sf_outlet_users WHERE outlet_id=x.id AND user_id=auth.uid()) THEN','IF NOT is_org_owner(x.org_id) AND NOT EXISTS(SELECT 1 FROM sf_outlet_users WHERE outlet_id=x.id AND user_id=auth.uid()) THEN');END$$;`);
+  await db.exec(readFileSync(new URL('../../db/sf-channel-grant-isolation.sql',import.meta.url),'utf8'));
+  await db.exec(readFileSync(new URL('../../supabase/migrations/20261201074249_19185254-cafe-47f2-8423-7579c79536b4.sql',import.meta.url),'utf8'));
+  const transferSql=readFileSync(new URL('../../supabase/migrations/20261202135920_67707983-f311-43c2-80b3-1e0c5dc835a4.sql',import.meta.url),'utf8');await db.exec(transferSql.slice(transferSql.indexOf('-- 2) Bank transfers:')));
+  await db.exec(`insert into memberships values('${id(2)}','${id(10)}','${id(11)}',true,'teacher');insert into sf_outlets(id,org_id,school_id,code,name,kind) values('${id(220)}','${id(10)}','${id(11)}','CYCLE','Synthetic cycle outlet','pos');insert into sf_outlet_users values('${id(220)}','${id(2)}');insert into sf_pay_methods(id,org_id,code,name,base_method) values('${id(221)}','${id(10)}','CASH','Synthetic cash','cash'),('${id(222)}','${id(10)}','MADA','Synthetic mada','mada'),('${id(223)}','${id(10)}','BANK','Synthetic bank','bank');insert into sf_outlet_methods values('${id(220)}','${id(221)}'),('${id(220)}','${id(222)}'),('${id(220)}','${id(223)}');insert into sf_obligations(id,student_id,school_id,year_id,term,kind,price_snapshot,original,amount) values('${id(210)}','${id(70)}','${id(11)}','${id(30)}',1,'tuition','{}',1000,1000);`);
+  channelCycleInstalled=true;
+ }
+ await user(2);const n=['cash','mada','bank'].indexOf(method),request=id(230+n),payload={method,paid_at:'2026-12-16',outlet_id:id(220),method_id:id(221+n),allocations:[{obligation_id:id(210),amount:100}]};
+ const name=method==='bank'?'sf_transfer_submit':'sf_collect';const collection=await rpc<string>(name,[id(70),request,payload]);expect(await rpc(name,[id(70),request,payload])).toBe(collection);
+ await expect(rpc(name,[id(70),request,{...payload,ref:'changed'}])).rejects.toThrow('إعادة المحاولة');
+ expect((await inspect('select id from sf_collections where request_key=$1',[request])).rows).toHaveLength(1);
+ expect((await inspect('select collection_id from sf_allocations where collection_id=$1',[collection])).rows).toHaveLength(1);
+ expect((await inspect("select id from sf_events where action='collection_record' and subject_id=$1",[collection])).rows).toHaveLength(1);
+ expect((await inspect('select id from sf_receipts where collection_id=$1',[collection])).rows).toHaveLength(1);
+ expect((await inspect('select id from sf_pending_transfers where collection_id=$1',[collection])).rows).toHaveLength(method==='bank'?1:0);
+ const row=(await inspect<{payload:unknown;method_snapshot:{name:string};accounting_confirmed:boolean}>('select payload,method_snapshot,accounting_confirmed from sf_collections where id=$1',[collection])).rows[0];expect(row?.payload).toEqual(payload);expect(row?.method_snapshot.name).toBe(`Synthetic ${method}`);expect(row?.accounting_confirmed).toBe(false);
+ const snapshot=(await inspect<{snapshot:{after:{recorded:string;remaining:string}}}>('select snapshot from sf_receipts where collection_id=$1',[collection])).rows[0]?.snapshot;
+ expect(Number(snapshot?.after.recorded)).toBe((n+1)*100);expect(Number(snapshot?.after.remaining)).toBe(1000-(n+1)*100);
+});

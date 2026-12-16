@@ -99,7 +99,9 @@ function MethodDialog({ d, initial, onSave, onClose, pending }: { d: Setup; init
 
 function OutletDialog({ d, initial, onSave, onClose, pending }: { d: Setup; initial: Row; onSave: (p: Row) => void; onClose: () => void; pending: boolean }) {
   const [v, setV] = useState<Row>(initial); const set = (k: string, x: unknown) => setV((o) => ({ ...o, [k]: x }));
-  const ok = /^[A-Za-z0-9_-]{2,30}$/.test(String(v["code"])) && String(v["name"]).trim().length >= 2 && v["school_id"] && (v["methods"] as string[]).length > 0;
+  const staffAllowed=(s:Row)=>{const ids=s['school_ids'] as (string|null)[]|undefined;return !ids?.length||ids.includes(null)||ids.includes(String(v['school_id']));};
+  const invalidStaff=(v['users'] as string[]).some(id=>!d.staff.some(s=>s['id']===id&&staffAllowed(s)));
+  const ok = /^[A-Za-z0-9_-]{2,30}$/.test(String(v["code"])) && String(v["name"]).trim().length >= 2 && v["school_id"] && (v["methods"] as string[]).length > 0 && !invalidStaff;
   const f = (k: string, label: string, ltr = false) => <div className="space-y-1"><Label htmlFor={`ou-${k}`}>{label}</Label><Input id={`ou-${k}`} dir={ltr ? "ltr" : undefined} value={v[k] ?? ""} onChange={(e) => set(k, e.target.value)} /></div>;
   const accSel = (k: string, label: string) => <div className="space-y-1"><Label htmlFor={`ou-${k}`}>{label}</Label><select id={`ou-${k}`} className={selectCls("w-full")} value={v[k] ?? ""} onChange={(e) => set(k, e.target.value)}><option value="">غير محدد</option>{(d.ledger ?? []).map((a) => <option key={`${a["connection"]}-${a["id"]}`} value={a["id"]}>{a["code"] ? `${a["code"]} — ` : ""}{a["name"]} ({a["connection"]})</option>)}</select></div>;
   return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-h-[90vh] max-w-2xl overflow-y-auto"><DialogHeader><DialogTitle>{v["id"] ? "تعديل منفذ القبض" : "منفذ قبض جديد"}</DialogTitle></DialogHeader>
@@ -118,7 +120,8 @@ function OutletDialog({ d, initial, onSave, onClose, pending }: { d: Setup; init
       <div className="space-y-1 sm:col-span-2"><Label htmlFor="ou-acc">الحساب المقابل في وافق</Label><select id="ou-acc" className={selectCls("w-full")} value={v["wafeq_account_id"] ?? ""} onChange={(e) => set("wafeq_account_id", e.target.value)}><option value="">غير محدد</option>{d.accounts.map((a) => <option key={`${a["connection"]}-${a["id"]}`} value={a["id"]}>{a["code"] ? `${a["code"]} — ` : ""}{a["name"]} ({a["connection"]})</option>)}</select>
         <p className="text-xs text-muted-foreground">الحسابات من المراجع المتزامنة مع وافق (المفعّل لها السداد). لا يُعتمد أي حساب تلقائيًا للترحيل.</p></div>
       <Checks label="وسائل القبض التي يدعمها المنفذ" options={d.methods.filter((x) => x["active"] || (v["methods"] as string[]).includes(x["id"]))} value={v["methods"] as string[]} onChange={(x) => set("methods", x)} />
-      <Checks label="الموظفون المصرح لهم باستخدامه" options={d.staff.filter(s=>!(s["school_ids"] as (string|null)[]|undefined)?.length||(s["school_ids"] as (string|null)[]).includes(null)||(s["school_ids"] as string[]).includes(v["school_id"])||(v["users"] as string[]).includes(s["id"]))} value={v["users"] as string[]} onChange={(x) => set("users", x)} />
+      <Checks label="الموظفون المصرح لهم باستخدامه" options={d.staff.filter(s=>staffAllowed(s)||(v["users"] as string[]).includes(s["id"]))} value={v["users"] as string[]} onChange={(x) => set("users", x)} />
+      {invalidStaff&&<p role="alert" className="text-sm text-destructive sm:col-span-2">توجد صلاحيات موظفين لا تتوافق مع الفرع المختار. راجع الاختيارات قبل الحفظ؛ لم تُغيّر صلاحياتهم تلقائيًا.</p>}
     </div>
     <Button disabled={!ok || pending} onClick={() => onSave(v)}>حفظ</Button></DialogContent></Dialog>;
 }

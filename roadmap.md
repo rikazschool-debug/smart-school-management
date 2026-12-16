@@ -67,3 +67,11 @@
 - [x] Recorded six-task evidence/permissions and activation blockers; no publication or general posting.
 
 - [ ] Final new-revision GitHub result awaits platform sync; normal live financial acceptance waits for qualified existing source/cash account+invoice+period and explicit send approval.
+
+# Current work — Independent collection acceptance (Dec16 11:48)
+- [x] Read cash200 and mada150 from current test data and complete official invoice/payment reads; cash lacks outlet/account/invoice and approved date period, mada retains valid account116/outlet but lacks original invoice. No reclassification, economic write or provider send.
+- [x] Fixed proven method-only grant spillover and branch/family mismatch in the existing outlet facade; installed only in test DB after isolated SQL tests. Existing five methods/outlet memberships/service links and posting flag remain unchanged.
+- [x] Fixed positive original-key recovery to resume handoff/read receipt/refresh balances without another recording. Tested actual ordinary component with isolated cash/mada/bank and interruption, plus PGlite one collection/allocation/event/receipt/review identity.
+- [x] Browser isolated actual ordinary screen: desktop cash/mobile mada each one stubbed collection; failed channel read zero collections; no provider request. Actual existing250 official PDF/statement GET-only confirmed. Signed-in browser/physical printing cannot be exercised because user-managed Auth session is unavailable.
+- [ ] Final GitHub success remains required:48e5488a1 run49788305683 cloud replay passed, VPS replay still running at11:56; final revised candidate needs its own successful check after platform sync.
+- [ ] Real financial acceptance waits on a qualified existing original invoice/cash outlet/account/approved period and specific send approval; no current qualified200/150 candidate. Do not mark phase two closed.

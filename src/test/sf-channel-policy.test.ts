@@ -24,6 +24,8 @@ beforeAll(async()=>{
  await db.exec(readFileSync(new URL('../../db/sf-channel-access-facade.sql',import.meta.url),'utf8'));
  await db.exec(readFileSync(new URL('../../db/sf-channel-idempotency.sql',import.meta.url),'utf8'));
  await db.exec(readFileSync(new URL('../../db/sf-channel-explicit-selection.sql',import.meta.url),'utf8'));
+ await db.exec(`DO $$DECLARE d text;BEGIN d:=pg_get_functiondef('public._sf_collection_channel()'::regprocedure);EXECUTE replace(d,'IF NOT EXISTS(SELECT 1 FROM sf_outlet_users WHERE outlet_id=x.id AND user_id=auth.uid()) THEN','IF NOT is_org_owner(x.org_id) AND NOT EXISTS(SELECT 1 FROM sf_outlet_users WHERE outlet_id=x.id AND user_id=auth.uid()) THEN');END$$;`);
+ await db.exec(readFileSync(new URL('../../db/sf-channel-grant-isolation.sql',import.meta.url),'utf8'));
  await act(owner);
  await db.exec(`insert into sf_pay_methods(id,org_id,code,name,base_method) values('${method}','${org}','CA','صندوق اختبار','cash');
  insert into sf_outlets(id,org_id,school_id,code,name,kind) values('${outlet}','${org}','${school}','OU','منفذ اختبار','cash_box');insert into sf_outlet_methods values('${outlet}','${method}');insert into sf_outlet_users values('${outlet}','${staff}');`);
@@ -51,3 +53,25 @@ it('existing owner outlet facade saves method access atomically',async()=>{await
 it('server method snapshot never changes the original retry payload',async()=>{const r=await db.query<{payload:unknown;method_snapshot:unknown}>('select payload,method_snapshot from sf_collections where method=$1',['cash']);expect(r.rows[0]?.payload).toEqual({outlet_id:outlet,method_id:method});expect(r.rows[0]?.method_snapshot).toMatchObject({id:method,name:'اسم صندوق مخصص'});});
 
 it('explicit method without outlet fails instead of silently entering the legacy path',async()=>{await act(staff);await expect(db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'cash',$3::jsonb)",[org,school,JSON.stringify({method_id:method})])).rejects.toThrow('collection_channel_selection_incomplete');});
+
+it('a method-only grant never exposes another unrestricted method or leaves broad outlet access after revocation',async()=>{
+ const employee='00000000-0000-4000-8000-000000000020',cash='00000000-0000-4000-8000-000000000021',card='00000000-0000-4000-8000-000000000022',desk='00000000-0000-4000-8000-000000000023';
+ await act(owner);await db.exec(`insert into memberships values('${employee}','${org}','${school}',true,'teacher');insert into sf_pay_methods(id,org_id,code,name,base_method) values('${cash}','${org}','MC','نقد فقط','cash'),('${card}','${org}','MD','بطاقة أخرى','mada');insert into sf_outlets(id,org_id,school_id,code,name,kind) values('${desk}','${org}','${school}','MX','منفذ منح منفصلة','pos');insert into sf_outlet_methods values('${desk}','${cash}'),('${desk}','${card}');`);
+ await db.query('select sf_outlet_save($1,$2::jsonb)',[org,JSON.stringify({id:desk,method_access:[{method_id:cash,users:[employee]}]})]);
+ expect((await db.query('select * from sf_outlet_users where outlet_id=$1',[desk])).rows).toHaveLength(0);
+ await act(employee);const result=await db.query<{r:{outlets:{id:string;methods:{id:string}[]}[]}}>('select sf_my_channels($1) r',[school]);expect(result.rows[0]?.r.outlets.find(x=>x.id===desk)?.methods.map(x=>x.id)).toEqual([cash]);
+ await db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'cash',$3::jsonb)",[org,school,JSON.stringify({outlet_id:desk,method_id:cash})]);
+ await expect(db.query("insert into sf_collections(org_id,school_id,method,payload) values($1,$2,'mada',$3::jsonb)",[org,school,JSON.stringify({outlet_id:desk,method_id:card})])).rejects.toThrow('غير مصرح');
+ await act(owner);await db.query('select sf_outlet_save($1,$2::jsonb)',[org,JSON.stringify({id:desk,method_access:[{method_id:cash,users:[]}]})]);await act(employee);expect((await db.query<{r:{outlets:{id:string}[]}}>('select sf_my_channels($1) r',[school])).rows[0]?.r.outlets.some(x=>x.id===desk)).toBe(false);
+});
+
+it('ordinary outlet editor rejects other-branch and family memberships atomically',async()=>{
+ const guardian='00000000-0000-4000-8000-000000000024';await act(owner);await db.exec(`insert into memberships values('${guardian}','${org}','${school}',true,'guardian');`);
+ for(const user of [other,guardian])await expect(db.query('select sf_outlet_save($1,$2::jsonb)',[org,JSON.stringify({id:outlet,users:[user]})])).rejects.toThrow('channel_staff_branch_required');
+ expect((await db.query<{user_id:string}>('select user_id from sf_outlet_users where outlet_id=$1',[outlet])).rows.map(x=>x.user_id)).toEqual([staff]);
+});
+
+it('moving an unused outlet cannot retain staff permissions from the previous branch',async()=>{
+ const branch='00000000-0000-4000-8000-000000000099',desk='00000000-0000-4000-8000-000000000025';await act(owner);await db.exec(`insert into schools values('${branch}','${org}','فرع آخر',true);insert into sf_outlets(id,org_id,school_id,code,name,kind) values('${desk}','${org}','${school}','MV','منفذ غير مستخدم','pos');insert into sf_outlet_users values('${desk}','${staff}');`);
+ await expect(db.query('select sf_outlet_save($1,$2::jsonb)',[org,JSON.stringify({id:desk,school_id:branch})])).rejects.toThrow('channel_staff_branch_required');expect((await db.query<{school_id:string}>('select school_id from sf_outlets where id=$1',[desk])).rows[0]?.school_id).toBe(school);
+});

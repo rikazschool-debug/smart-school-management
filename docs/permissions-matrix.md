@@ -1283,3 +1283,8 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - sf_my_channels filters active outlets to the requested branch and active compatible methods to outlet+method user authority; owner retains complete group authority. Collection insert rechecks branch collect permission and method-specific grant. Explicit incomplete channel IDs refuse rather than taking the legacy path.
 - Confirmed ordinary methods need no accountant approval. Bank transfer review remains unchanged. Uncollected cheques/COD/deferred promises refuse before recording unless actual collection evidence is confirmed and referenced. Historical rows/verified gateway paths are unchanged.
 - Original request payload remains immutable for sf_collect replay; method snapshot is separate. Existing saved250 is reused without another claim or provider call. General posting remains disabled.
+
+## Dec16 11:48 — Independent collection acceptance fixes
+- Method-only permission no longer grants all-method outlet membership. Runtime discovery and insert accept only the exact method grant, or existing general outlet membership subject to explicit method restrictions. Existing memberships are not rewritten.
+- Existing owner outlet save rejects non-staff/cross-branch users, including retained users or method grants when moving an unused outlet. Group-level active staff remain eligible; owner authority and ordinary collect permission remain mandatory.
+- Original-key positive recovery resumes only the existing authenticated recorded-collection handoff; no second sf_collect/transfer submission. Bank-only review, posting gate, receipt identity and current policies are unchanged.
