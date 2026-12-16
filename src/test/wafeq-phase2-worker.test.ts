@@ -33,6 +33,9 @@ describe('phase 2 actual worker projection',()=>{
  it('keeps a carried obligation out of invoice creation',()=>{
   const s=snapshot();s.mappings.push(map('receivable','receivable.opening',{account_id:'112'}));const p=buildSourcePreview({...source,opening_balance:true},s);expect(p.kind).toBeNull();expect(p.operation).toBe('opening.review');expect(p.payload).toMatchObject({account:'112',no_new_revenue:true,no_new_tax:true});
  });
+ it('never substitutes today for an obligation without a due date',()=>{
+  const p=buildSourcePreview({...source,date:null},snapshot());expect(p.blockers).toContain('source_due_date_required');expect(p.payload['invoice_date']).toBeNull();expect(p.payload['invoice_due_date']).toBeNull();
+ });
  it('uses the recorded outlet account for approved bank transfers but never skips approval',()=>{
   const s={...snapshot(),collection_outlet:{id:'outlet',school_id:'school',active:true,account_valid:true,account_id:'approved-bank'}};
   const c={id:'c',source_type:'sf_collections',school_id:'school',student_id:'student',amount:'100.00',method:'bank',status:'pending_accounting',date:'2026-12-14',outlet_id:'outlet',allocations:[{school_id:'school',wafeq_id:'original-invoice',amount:'100.00'}]};

@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-16 (Wafeq D18/source-date repair): no roles, grants, RLS, policies, mappings or provider documents changed. The existing owner/delegated per-student preview fence is unchanged; obligations without due dates now remain dateless and fail closed instead of inheriting current-date policy eligibility. Unmapped discounts and unqualified sources cannot enter isolated simulation, family draft access remains absent, and the temporary owner used for actual checks was deleted.
+
 2026-12-16 (Wafeq actual extra-fee preview): no roles, grants, mappings, policies or RLS changed. Generic extra-fee previews reuse only the existing approved per-type account/tax/item mapping plus a live exact active-item GET under the same per-student owner/delegated preview fence; workbook courses retain separate owner-approved service links. A temporary platform-owner used for the real-screen check was deleted. Guardians still receive no draft access, financial sending stays disabled, and259 verified links/41 services remain unchanged.
 
 2026-12-16 (Wafeq phase-two contact address): no new roles or grants. Existing owner-authenticated, test-connection and contacts.write fences still apply. Missing address no longer blocks customer identity matching or contact creation; address is omitted rather than invented, remains counted as missing, and remains an invoice-readiness requirement. No provider contacts/documents were created and no production authority was added.

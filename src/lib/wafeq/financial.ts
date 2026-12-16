@@ -103,6 +103,7 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   payload={...common,amount:source['amount'],account:receivable['account_id'],no_new_revenue:true,no_new_tax:true};
  } else if(sourceType==='sf_obligations') {
   operation='invoice.create'; const p=policy('D03'); kind=p['invoice_type']==='standard'?'invoice':p['invoice_type']==='simplified'?'simplified':null;
+  if(source['date']==null||source['date']==='') blockers.push('source_due_date_required');
   if(!kind) blockers.push('invoice_type_required');
   if(source['accounting_confirmed']===true || present(source['wafeq_id'])) blockers.push('already_accounted');
   if(source['status']==='cancelled' || source['status']==='inactive' || source['status']==='void') blockers.push('obligation_inactive');
