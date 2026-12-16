@@ -108,3 +108,8 @@
 - [x] Preserved previous desktop/mobile PDF evidence. Fresh auth-session refusal confirms live signed-in UI/physical printing BLOCKED; no account/session fabricated.
 - [x] Enumerated21 collections/current provider documents:0 qualified unaccounted real-send candidates. Shortest path requires completing150 student/reference verification, then separate exact250 invoice approval and later150 payment approval; no financial send occurred.
 - [ ] Commit the substantive fix/tests/evidence once, then observe the new candidate GitHub result. Phase two remains OPEN pending final remote success, actual150/cash inputs and authorized live acceptance.
+
+# Current work — Independent real-collection preparation (Dec16 18:09)
+- [x] Leave150/200 untouched; complete fresh provider invoice/identity reads and target-school linked-obligation query. No eligible complete existing student+unpaid-source invoice exists.
+- [x] Prepare frozen independent synthetic preview SYN-P2-20261216-01 using verified references: invoice250 incl15%, one100 mada payment/account116, expected remainder150. Shared contract validation passed; unresolved real IDs and no financial write are explicit.
+- [ ] Await explicit approval for isolated synthetic identity/contact setup, scoped16Dec period and one250 DRAFT invoice; do not backdate or alter general policy. Issued-invoice and separate100 payment approval must follow before actual collection-to-Wafeq acceptance. No old payments/receipt, general posting, publication or infrastructure changes.
