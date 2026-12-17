@@ -16,6 +16,15 @@ export const processRecordedStudentCollection=createServerFn({method:'POST'}).mi
  const {processRecordedCollection}=await import('./wafeq-financial.server');
  return processRecordedCollection(context.userId,saved.data.org_id,data.collectionId);
 });
+/** After a student is saved: issue their invoices automatically when sending is open for their year. */
+export const issueSavedStudentInvoices=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid()})).handler(async({data,context})=>{
+ const student=await context.supabase.from('students').select('id,school_id,schools!inner(org_id)').eq('id',data.studentId).single();
+ if(student.error) throw new Error('الطالب غير متاح');
+ const can=await context.supabase.rpc('can_edit_students',{_school:student.data.school_id});
+ if(can.error || can.data!==true) throw new Error('غير مصرح');
+ const {issueStudentInvoices}=await import('./wafeq-financial.server');
+ return issueStudentInvoices(context.userId,(student.data.schools as unknown as {org_id:string}).org_id,data.studentId);
+});
 export const prepareWafeqPreview=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(source).handler(async({data,context})=>{
  const r=await context.supabase.rpc('wf_checked_call' as never,{_org:data.orgId,_connection:data.connectionId,_call:'wf_preview_source',_args:{_type:data.sourceType,_id:data.sourceId}} as never);
  const checked=r.data as unknown as {ok:boolean;data:Record<string,unknown>};

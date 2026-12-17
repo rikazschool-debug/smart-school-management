@@ -16,8 +16,9 @@ import { formatAcademicYear } from "@/lib/academic-year";
 import { autoAccounts } from "@/lib/accounts.functions";
 import { countryName, nationalityName } from "@/lib/countries";
 import { arabicError } from "@/lib/session";
-import { addressLine, arabicToEnglishName, displayNameOf, genderLabel, intakeIssues, INTAKE_CODE_MINUTES, localMobile, RELATIONS, relationLabel, TERM_CHOICES, termChoiceLabel, termsOf, trackLabel, type Intake } from "@/lib/student-intake";
+import { addressLine, arabicToEnglishName, displayNameOf, genderLabel, intakeIssues, invoiceIssueText, INTAKE_CODE_MINUTES, localMobile, RELATIONS, relationLabel, TERM_CHOICES, termChoiceLabel, termsOf, trackLabel, type Intake } from "@/lib/student-intake";
 import { sendStudentIntakeCode } from "@/lib/student-intake.functions";
+import { issueSavedStudentInvoices } from "@/lib/wafeq-financial.functions";
 import { CountrySelect } from "./country-select";
 
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -82,6 +83,7 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
   const qc = useQueryClient();
   const send = useServerFn(sendStudentIntakeCode);
   const auto = useServerFn(autoAccounts);
+  const issue = useServerFn(issueSavedStudentInvoices);
   const [step, setStep] = useState(0);
   const [f, setF] = useState<Form>(() => empty(schoolId));
   const [enTouched, setEnTouched] = useState(false);
@@ -165,9 +167,11 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
       const r = data as { student_id: string; student_no: string | null; fees: number };
       let note = "";
       try { note = autoSummary(await auto({ data: { studentId: r.student_id } })); } catch (e) { note = `تعذّر تجهيز حسابات الدخول الآن: ${arabicError(e)}`; }
+      let invoice = "";
+      if (section && r.fees) { try { invoice = invoiceIssueText(await issue({ data: { studentId: r.student_id } })); } catch { invoice = "الفاتورة محفوظة، وتعذّر إرسالها إلى وافق الآن."; } }
       void qc.invalidateQueries();
       const fees = !section ? "لم يُسكَّن الطالب في شعبة، فلم تُنشأ رسومه بعد." : r.fees ? `أُنشئت رسوم ${r.fees === 2 ? "الفصلين" : "فصل واحد"} بتاريخ الاستحقاق المحدد.` : "لم تُنشأ رسوم لأن سعر هذا الصف غير معتمد؛ لم يُحفظ تاريخ الاستحقاق ولا اختيار الفصول.";
-      setDone({ no: r.student_no ?? "—", note, fees });
+      setDone({ no: r.student_no ?? "—", note, fees: [fees, invoice].filter(Boolean).join(" ") });
     } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
   }
 

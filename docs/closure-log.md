@@ -2741,3 +2741,8 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Owner's execute attempt on operation 1a9aaaca failed with policy_or_dependency_missing: saved preview predated the due date / tax identity / period. runApprovedWafeqTestOperation now re-stages a never-attempted blocked student preview first. Unit tests 6/6.
 - Posting switch: check constraint replaced by trigger _wf_posting_guard + owner RPC wf_posting_set (reason, approved years, audit). Direct update attempt → 42501 posting_owner_switch_required. Worker sends only student sources of approved years (wafeq-posting-scope.test.ts 3/3). Switch remains OFF on all connections.
 - New-connection dialog: service fields shown directly; Playwright on demo owner: Maqsam, Wafeq API key, Wafeq OAuth, WATI, fingerprint — 5/5, no page errors. No connection saved, nothing sent.
+
+## 2026-12-17 — إصدار الفاتورة تلقائيًا عند حفظ الطالب
+- قرار المالك: «تلقائي عند الحفظ» — الفاتورة تُرسل فور حفظ الطالب بلا زر، والسداد عند تسجيل التحصيل (المسار القائم).
+- `issueStudentInvoices` + `issueSavedStudentInvoices`: يرسل فواتير الطالب نفسه فقط، بشرط فتح الإرسال واعتماد العام وصلاحية وافق للمستخدم؛ غير ذلك تبقى محفوظة مع سبب ظاهر في شاشة الإتمام.
+- الدليل: `src/test/wafeq-student-save-invoice.test.ts` (4/4). لم يُجرَّب إرسال حقيقي لأن الإرسال مغلق حتى تنجح تجربة الطالبة 0002.

@@ -163,3 +163,16 @@ export function localMobile(input: string): string {
 export function arabicToEnglishName(name: string): string {
   return name.replace(/[\u064B-\u0652\u0640]/g, "").replace(/عبد\s+ال/g, "عبدال").trim().split(/\s+/).filter(Boolean).map(word).filter(Boolean).join(" ");
 }
+
+/** What the registrar reads after saving about the student's Wafeq invoice. */
+export type InvoiceIssue = { state: "sent" | "held" | "closed" | "year_not_approved" | "waiting_authority" | "none"; total: number; sent: number };
+export function invoiceIssueText(r: InvoiceIssue): string {
+  switch (r.state) {
+    case "sent": return `صدرت فاتورة الطالب في وافق تلقائيًا (${r.sent} من ${r.total}).`;
+    case "held": return `أُرسل ${r.sent} من ${r.total} من فواتير الطالب إلى وافق، والباقي موقوف للمراجعة في عمليات وافق.`;
+    case "closed": return "الفاتورة محفوظة ولم تُرسل إلى وافق: إرسال الفواتير مغلق حاليًا.";
+    case "year_not_approved": return "الفاتورة محفوظة ولم تُرسل إلى وافق: العام الدراسي غير معتمد للإرسال.";
+    case "waiting_authority": return "الفاتورة محفوظة وتنتظر الإرسال إلى وافق من حساب مخوّل بخدمة وافق.";
+    case "none": return "";
+  }
+}
