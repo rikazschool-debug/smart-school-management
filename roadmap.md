@@ -1,3 +1,10 @@
+# Current work — Wafeq interface redesign
+- [x] Unified payment method/outlet dialog with readback, identical-method reuse, partial-save recovery and unknown-result retry refusal.
+- [x] Independent collection permissions, read-only financial authority and compact method/outlet cards.
+- [x] Both student matching paths, independent supplier actions, service/mapping/policy dialogs and collapsed Wafeq sections.
+- [x] Isolated component tests and desktop/mobile synthetic browser check; no live writes or publishing.
+- [ ] Authorized live interface acceptance waits for an actual signed-in owner session; sandbox session minting is unavailable for this external Supabase. Financial acceptance and role journeys remain separately open.
+
 # Current work — Wafeq final acceptance (Dec16)
 - [x] Owner-approved prepayment.step3 only: inv_9csopWYpX3GZmt3bW73UYo for10003 is PARTIALLY_PAID, gross230, exact40+6=46 deduction, balance184, remaining advance60+9=69; one provider POST, no new payment/Aryam change/general posting.
 - [ ] prepayment.step4 full100+15 deduction remains NOT TESTED and requires separate approval plus fresh editable/eligibility/bucket proof. Supplier steps, direct-Wafeq pair15 and authorized-browser journeys remain separately pending.

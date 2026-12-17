@@ -1,3 +1,4 @@
+import { WafeqSection as Card } from './wafeq-ui';
 import { useQuery } from "@tanstack/react-query";
 import { db, type Row } from "@/components/crud-page";
 import { ErrorState, LoadingState } from "@/components/states";
@@ -26,8 +27,7 @@ export function WafeqScopes({ orgId, connectionId }: { orgId: string; connection
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const d = q.data!; const have = new Set((d["scopes"] as string[]) ?? []);
   const missing = NEEDS.filter((n) => !have.has(n.scope));
-  return <section aria-labelledby="wf-sc" className="space-y-3 rounded-2xl border bg-card p-4">
-    <h3 id="wf-sc" className="font-bold">صلاحيات الاتصال بوافق</h3>
+  return <Card title="صلاحيات الاتصال بوافق">
     <div className="grid gap-2 text-sm sm:grid-cols-3">
       <p>الاتصال: <b>{d["name"]}</b> — {d["status"] === "connected" ? "متصل" : String(d["status"])}</p>
       <p>المنشأة: <b>{d["organization"] ?? "—"}</b></p>
@@ -41,5 +41,5 @@ export function WafeqScopes({ orgId, connectionId }: { orgId: string; connection
     {missing.length ? <p className="rounded-xl bg-amber-50 p-3 text-xs">لاستكمال التفويض: فعّل الصلاحيات الناقصة في تطبيق OAuth ببوابة مطوري وافق، ثم أعد التفويض للاتصال نفسه «{String(d["name"])}» دون إنشاء اتصال جديد. الناقص: {missing.map((m) => m.scope).join("، ")}.</p>
       : <p className="text-xs text-muted-foreground">جميع الصلاحيات المطلوبة ممنوحة.</p>}
     <p className="text-xs text-muted-foreground">لا يذكر التوثيق الرسمي صلاحية مستقلة للإشعارات الدائنة؛ لم يُثبت بعد أنها مشمولة في كتابة الفواتير.</p>
-  </section>;
+  </Card>;
 }

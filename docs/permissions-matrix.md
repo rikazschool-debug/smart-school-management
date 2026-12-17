@@ -1,5 +1,8 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-17 (Wafeq interface redesign): no schema, RLS, role, membership or accounting authority changes. Configuration remains owner-only through existing sf_channels_setup/sf_method_save/sf_outlet_save. Unified setup does not send users or method_access. Separate permissions save only the existing outlet method_access facade; general finance grants remain read-only from sf_perm_status and editable only in the existing permission tree. Supplier create and local link remain separate confirmed actions. Isolated mock tests are not evidence of authorized live role acceptance.
+
+
 2026-12-16 (Wafeq prepayment.step3 execution): no roles, grants, memberships, RLS, school links, financial-posting or tax-authority authority changed. The owner authorized only one10003 final invoice200+30 with a partial40+6 deduction on the demo test connection. Current eligibility/tax-bucket/duplicate proof preceded exactly one provider POST; readback verified inv_9csopWYpX3GZmt3bW73UYo, gross230, deduction46 and balance184. No step4/PATCH/payment/Aryam change or new caller/write authority; the readback fix requires exact deductions, official journal and balance equation.
 
 2026-12-16 (Wafeq prepayment.step2 execution): no roles, grants, memberships, RLS, school links, financial-posting or tax-authority authority changed. The owner authorized only one10003 payment115 through existing account116, exclusively allocated to inv_Mzb6p2k3DjTmpvapHUboVs on the demo test connection. Complete duplicate/allocation absence preceded exactly one provider POST; readback verified pay_jTUEC5t2iyCxnzVBoWCpDc, its official journal, exclusive allocation and invoice PAID/balance0. No step3/step4, Aryam change or new caller/write authority.

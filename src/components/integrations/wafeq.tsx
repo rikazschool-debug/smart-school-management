@@ -1,3 +1,4 @@
+import { WafeqSection as Card } from './wafeq-ui';
 import { Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { WafeqPhase1Workspace } from './wafeq-phase1';
 import { oauthMessage } from '@/lib/wafeq-oauth-result';
@@ -27,7 +28,7 @@ import { SELECT } from "@/components/ui/native-select";
 import { PageSections } from "@/components/ui/page-sections";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { ask, askText } from "@/components/confirm";
-import { Card, Badge, rpc, fmt } from "./shared";
+import { Card as PlainCard, Badge, rpc, fmt } from "./shared";
 import { saveWafeqConnection, testWafeqConnection, syncWafeqReference, startWafeqOAuth, revokeWafeqConnection, setWafeqConnectionDisabled, archiveWafeqConnection, deleteWafeqConnection, tickWafeqWorker, syncWafeqEvents } from "@/lib/wafeq.functions";
 import { WAFEQ_LOGO, STATUS_LABELS, RESOURCE_LABELS, REFERENCE_KEYS, POLICY_LABELS, OPERATION_LABELS, type WafeqResource, type WafeqStatus, type PolicyCode } from "@/lib/wafeq-model";
 
@@ -47,11 +48,11 @@ export function Pick({ label, value, onChange, options, disabled = false, requir
 const useOverview = (orgId: string) => useQuery({ queryKey: ["wafeq", orgId, "overview"], enabled: !!orgId, queryFn: () => rpc<Row>("wf_overview", { _org: orgId }) });
 export function WafeqCard({ orgId, onManage }: { orgId: string; onManage?: () => void }) {
   const q = useOverview(orgId);
-  return <div dir="rtl"><Card title="وافق Wafeq" action={<img src={WAFEQ_LOGO} alt="وافق" className="h-9 w-24 object-contain" />}>
+  return <div dir="rtl"><PlainCard title="وافق Wafeq" action={<img src={WAFEQ_LOGO} alt="وافق" className="h-9 w-24 object-contain" />}>
     <p className="mb-3 text-sm text-muted-foreground">ربط المرجع المحاسبي الرسمي دون إنشاء دفتر موازٍ.</p>
     {q.isPending ? <LoadingState rows={1} /> : q.isError ? <ErrorState message="تعذر تحميل حالة وافق" onRetry={() => void q.refetch()} /> : rows(q.data?.connections).length ? <div className="space-y-2">{rows(q.data?.connections).map(c => <div key={c.id} className="flex flex-wrap justify-between gap-2"><span>{text(c.name)}</span><Status value={c.status} /></div>)}</div> : <Status value="disconnected" />}
     {onManage && <Button className="mt-4 w-full" variant="outline" onClick={onManage}>إدارة وافق</Button>}
-  </Card></div>;
+  </PlainCard></div>;
 }
 const blankConnection = () => ({ name: "", environment: "demo" as "demo" | "test" | "live", authMethod: "api_key" as "api_key" | "oauth", apiKey: "", oauthClientId: "", oauthClientSecret: "", webhookSecret: "" });
 type Run = (work: () => Promise<unknown>, message?: string) => Promise<void>;

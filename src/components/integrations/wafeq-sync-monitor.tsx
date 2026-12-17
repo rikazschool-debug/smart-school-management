@@ -1,3 +1,4 @@
+import { WafeqSection as Card, WafeqRecords } from './wafeq-ui';
 import { useEffect, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -6,7 +7,7 @@ import { ask } from '@/components/confirm';
 import { getWafeqSyncMonitor, setWafeqAutoSync } from '@/lib/wafeq.functions';
 import { syncLabel, syncSummary, type SyncStat } from '@/lib/wafeq-sync-stats';
 import { readApprovalIsCurrent } from '@/lib/wafeq/read-approval-duration';
-import { Card, fmt } from './shared';
+import { fmt } from './shared';
 
 type Run = { id: string; trigger: string; started_at: string; finished_at: string | null; ok: boolean | null; stats: Record<string, SyncStat>; error: string | null };
 type Props = { orgId: string; connectionId: string; owner: boolean; busy: boolean; run: (work: () => Promise<unknown>, message?: string) => Promise<void> };
@@ -48,7 +49,7 @@ export function WafeqSyncMonitor(p: Props) {
         <dt>مراجع أُزيلت من وافق</dt><dd>{String(m['removed'] ?? 0)} (تُخفى من القوائم وتبقى في السجلات والتعيينات)</dd>
       </dl>
       {p.owner && <div className="mt-3 flex flex-wrap gap-2"><Button variant={enabled ? 'outline' : 'default'} disabled={p.busy} onClick={() => void p.run(async () => { if (!await ask(enabled ? 'إيقاف المزامنة التلقائية لهذا الاتصال؟' : 'تفعيل المزامنة التلقائية كل 10 دقائق للقراءة فقط طوال مدة تصريح القراءة؟')) return null; await toggle({ data: { ...base, enabled: !enabled } }); await q.refetch(); return enabled ? 'أُوقفت المزامنة التلقائية.' : 'فُعّلت المزامنة التلقائية؛ تبدأ أول دورة خلال دقيقة.'; })}>{enabled ? 'إيقاف المزامنة التلقائية' : 'تفعيل المزامنة التلقائية'}</Button></div>}
-      {runs.length > 0 && <div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الوقت</th><th className="p-2 text-start">النوع</th><th className="p-2 text-start">النتيجة</th><th className="p-2 text-start">التفاصيل</th></tr></thead><tbody>{runs.map(r => <tr key={r.id} className="border-t align-top"><td className="p-2 whitespace-nowrap">{fmt(r.started_at)}</td><td className="p-2">{TRIGGER[r.trigger] ?? r.trigger}</td><td className="p-2">{r.ok === null ? 'جارية' : r.ok ? 'نجحت' : 'فشلت'}</td><td className="p-2">{syncSummary(r.stats)}<div className="text-xs text-muted-foreground">{Object.entries(r.stats ?? {}).filter(([, s]) => (s.new ?? 0) + (s.updated ?? 0) + (s.removed ?? 0) > 0).map(([k, s]) => `${syncLabel(k)}: +${s.new ?? 0} / ~${s.updated ?? 0} / −${s.removed ?? 0}`).join(' · ')}</div></td></tr>)}</tbody></table></div>}
+      {runs.length > 0 && <WafeqRecords label="عرض سجل المزامنة"><div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الوقت</th><th className="p-2 text-start">النوع</th><th className="p-2 text-start">النتيجة</th><th className="p-2 text-start">التفاصيل</th></tr></thead><tbody>{runs.map(r => <tr key={r.id} className="border-t align-top"><td className="p-2 whitespace-nowrap">{fmt(r.started_at)}</td><td className="p-2">{TRIGGER[r.trigger] ?? r.trigger}</td><td className="p-2">{r.ok === null ? 'جارية' : r.ok ? 'نجحت' : 'فشلت'}</td><td className="p-2">{syncSummary(r.stats)}<div className="text-xs text-muted-foreground">{Object.entries(r.stats ?? {}).filter(([, s]) => (s.new ?? 0) + (s.updated ?? 0) + (s.removed ?? 0) > 0).map(([k, s]) => `${syncLabel(k)}: +${s.new ?? 0} / ~${s.updated ?? 0} / −${s.removed ?? 0}`).join(' · ')}</div></td></tr>)}</tbody></table></div></WafeqRecords>}
     </>}
   </Card>;
 }

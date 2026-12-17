@@ -1,3 +1,4 @@
+import { WafeqSection as Card } from './wafeq-ui';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -9,7 +10,7 @@ import { getWafeqSecurity, approveWafeqRead, revokeWafeqRead, setupWafeqWebhook,
 import { RESOURCE_LABELS } from '@/lib/wafeq-model';
 import { wafeqNames } from '@/lib/wafeq-display';
 import { READ_APPROVAL_DURATIONS, type ReadApprovalDuration } from '@/lib/wafeq/read-approval-duration';
-import { Card, fmt } from './shared';
+import { fmt } from './shared';
 
 type Row = Record<string, unknown>;
 type Props = { orgId: string; connectionId: string; revision: number; organization: string; organizations: Row[]; selectedOrganization: string; onSelectOrganization: (v: string) => void; events: Row[]; disabled: boolean; readOnly?: boolean; run: (work: () => Promise<unknown>, message?: string) => Promise<void> };

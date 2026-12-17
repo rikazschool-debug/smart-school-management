@@ -1,3 +1,4 @@
+import { Toaster } from 'sonner';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -15,14 +16,14 @@ beforeEach(() => {
  mocks.ask.mockResolvedValue(true); mocks.finalize.mockResolvedValue({ documentId: 'inv_YCQjau2YC8SJG9u8bz7Fs3', journalId: 'jr_test', balance: 250 });
  mocks.rpc.mockImplementation(async () => ({ items: [{ id: '8e84d24d-52d6-4ab4-a9ae-9dfb74359f8e', operation: 'invoice.create', state, provider_status: providerStatus, wafeq_id: 'inv_YCQjau2YC8SJG9u8bz7Fs3', document_amount: 250 }], total: 1 }));
 });
-function show(delegated = false) { return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqOperations orgId="org" connectionId="b95a27b8-6adc-4f04-b752-1b8e1d7850f5" schools={[]} delegated={delegated}/></QueryClientProvider>); }
+function show(delegated = false) { return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqOperations orgId="org" connectionId="b95a27b8-6adc-4f04-b752-1b8e1d7850f5" schools={[]} delegated={delegated}/><Toaster /></QueryClientProvider>); }
 it('finalizes the fixed existing invoice after explicit confirmation, without executing a payment', async () => {
- show(); fireEvent.click(await screen.findByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' }));
+ show(); await openActions();fireEvent.click(await screen.findByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' }));
  await waitFor(() => expect(mocks.finalize).toHaveBeenCalledWith({ data: { orgId: 'org', connectionId: 'b95a27b8-6adc-4f04-b752-1b8e1d7850f5', operationId: '8e84d24d-52d6-4ab4-a9ae-9dfb74359f8e' } }));
  expect(mocks.execute).not.toHaveBeenCalled();
 });
 it('canceling confirmation performs no finalization or payment', async () => {
- mocks.ask.mockResolvedValue(false); show(); fireEvent.click(await screen.findByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' }));
+ mocks.ask.mockResolvedValue(false); show(); await openActions();fireEvent.click(await screen.findByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' }));
  await waitFor(() => expect(mocks.ask).toHaveBeenCalled()); expect(mocks.finalize).not.toHaveBeenCalled(); expect(mocks.execute).not.toHaveBeenCalled();
 });
 it('delegated viewers cannot see finalization', async () => { show(true); await screen.findByText('الحالة المحاسبية للمستند (مستقلة عن المزامنة): مسودة'); expect(screen.queryByRole('button', { name: 'اعتماد الفاتورة التجريبية الموجودة' })).not.toBeInTheDocument(); });
@@ -32,21 +33,23 @@ it('does not offer another finalization for the actual SENT status', async () =>
 it('shows the precise local terminal refusal rather than a Wafeq permissions error', async () => {
  mocks.rpc.mockResolvedValue({ items: [{ id: 'd286920e-72be-4245-b6cb-578a10c6b7a1', operation: 'payment.create', state: 'failed', document_amount: 250 }], total: 1 });
  mocks.execute.mockRejectedValue(new Error('operation_terminal_failure')); show();
- fireEvent.click(await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' }));
+ await openActions();fireEvent.click(await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' }));
  await screen.findByText('لم يُرسل طلب إلى وافق: العملية متوقفة نهائيًا بسبب رفض سابق. لا تُعد المحاولة؛ يلزم فحص الرفض السابق.');
  expect(mocks.execute).toHaveBeenCalledTimes(1); expect(mocks.finalize).not.toHaveBeenCalled();
 });
 it('shows the missing invoice dependency rather than a generic payment failure', async () => {
  mocks.rpc.mockResolvedValue({ items: [{ id: 'arbitrary-existing-payment', operation: 'payment.create', state: 'blocked', document_amount: 150 }], total: 1 });
  mocks.execute.mockRejectedValue(new Error('dependencies_incomplete')); show();
- fireEvent.click(await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' }));
+ await openActions();fireEvent.click(await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' }));
  await screen.findByText('لم يُرسل السداد: الفاتورة المستحقة غير مرتبطة أو لم يكتمل تحققها في وافق.');
  expect(mocks.execute).toHaveBeenCalledWith({data:expect.objectContaining({operationId:'arbitrary-existing-payment'})});
 });
 it('reads the existing payment preview without asking to send or executing it',async()=>{
  mocks.inspect.mockResolvedValue({amount:'250',currency:'SAR',date:'2026-12-14',method:'mada',accountId:'actual-account',contactId:'actual-contact',allocations:[{invoice:'existing',amount:'250'}],advance:[],noExistingReceipt:true,blockers:['operation_terminal_failure']});
  mocks.rpc.mockResolvedValue({items:[{id:'existing-payment',operation:'payment.create',state:'failed',document_amount:250}],total:1});show();
- fireEvent.click(await screen.findByRole('button',{name:'معاينة السداد قبل الاعتماد'}));
+ await openActions();fireEvent.click(await screen.findByRole('button',{name:'معاينة السداد قبل الاعتماد'}));
  await screen.findByText(/معاينة السداد فقط — 250 SAR/);
  expect(mocks.inspect).toHaveBeenCalledWith({data:expect.objectContaining({operationId:'existing-payment'})});expect(mocks.execute).not.toHaveBeenCalled();expect(mocks.ask).not.toHaveBeenCalled();
 });
+
+async function openActions(){fireEvent.click(screen.getByText("العمليات والمستندات المرتبطة",{selector:"summary span"}));fireEvent.click(await screen.findByRole("button",{name:"الإجراءات"}));}

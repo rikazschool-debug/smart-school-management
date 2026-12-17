@@ -1,3 +1,4 @@
+import { WafeqSection as Card, WafeqActions } from './wafeq-ui';
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { db, type Row } from "@/components/crud-page";
@@ -19,8 +20,7 @@ export function WafeqPriorReview({ orgId, connectionId, owner }: { orgId: string
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const decide = async (r: Row, d: string) => { const reason = await askText(`قرار «${DECISION[d]}» للمستند ${r["number"]} نهائي ولا يمكن تغييره. اكتب السبب:`); if (reason) m.mutate({ _org: orgId, _connection: connectionId, _resource: r["resource"], _external: r["external_id"], _decision: d, _reason: reason }); };
   const rows = q.data ?? [];
-  return <section aria-labelledby="wf-prior" className="space-y-2 rounded-2xl border bg-card p-4">
-    <h3 id="wf-prior" className="font-bold">مراجعة المستندات السابقة في وافق</h3>
+  return <Card title="مراجعة المستندات السابقة في وافق">
     <p className="text-xs text-muted-foreground">فواتير ومدفوعات موجودة في وافق قبل الربط. حدّد لكل مستند قرارًا واحدًا حتى لا يُعترف به أو يُرحَّل مرة أخرى.</p>
     {!rows.length ? <p className="text-sm text-muted-foreground">لا توجد مستندات سابقة متزامنة.</p> :
     <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">المستند</th><th className="p-2 text-start">التاريخ</th><th className="p-2 text-start">المبلغ</th><th className="p-2 text-start">الحالة في وافق</th><th className="p-2 text-start">القرار</th></tr></thead>
@@ -28,7 +28,7 @@ export function WafeqPriorReview({ orgId, connectionId, owner }: { orgId: string
         <td className="p-2">{r["number"]}<div className="text-xs text-muted-foreground">{r["resource"] === "invoices" ? "فاتورة" : "دفعة"}</div></td>
         <td className="p-2">{r["date"] ?? "—"}</td><td className="p-2">{r["total"] ?? "—"}</td><td className="p-2 text-xs">{r["status"] ?? "—"}</td>
         <td className="p-2">{r["decision"] ? <span title={r["reason"]}>{DECISION[r["decision"]]}</span> :
-          <div className="flex flex-wrap gap-1">{Object.entries(DECISION).map(([k, l]) => <Button key={k} size="sm" variant="outline" disabled={m.isPending} onClick={() => void decide(r, k)}>{l}</Button>)}</div>}</td>
+          <WafeqActions>{Object.entries(DECISION).map(([k, l]) => <Button key={k} size="sm" variant="outline" disabled={m.isPending} onClick={() => void decide(r, k)}>{l}</Button>)}</WafeqActions>}</td>
       </tr>)}</tbody></table></div>}
-  </section>;
+  </Card>;
 }

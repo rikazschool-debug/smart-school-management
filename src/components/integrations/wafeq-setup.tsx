@@ -1,10 +1,11 @@
+import { WafeqSection as Card, WafeqEditor, WafeqActions } from './wafeq-ui';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Pencil, Plus } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Badge, Card } from './shared';
+import { Badge} from './shared';
 import { EmptyState, ErrorState, LoadingState } from '@/components/states';
 import { ask, askText } from '@/components/confirm';
 import { SELECT } from '@/components/ui/native-select';
@@ -61,6 +62,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   const [values, setValues] = useState<Record<string, string>>({});
   const [approved, setApproved] = useState(false);
   const [editing, setEditing] = useState('');
+  const [editorOpen,setEditorOpen]=useState(false);
   const catalog = useQuery({
     queryKey: ['wafeq-setup', orgId, connectionId, kind, schoolId, yearId], enabled: !!schoolId,
     queryFn: () => getSources({ data: { orgId, connectionId, kind, schoolId, yearId: yearId || null } }),
@@ -72,9 +74,11 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   const sourceOptions: SearchOption[] = sources.map(item => ({ id: String(item.key), label: item.label, secondary: item.secondary, keywords: `${item.label} ${item.secondary ?? ''}` }));
 
   function reset(nextKind = kind) {
+    setEditorOpen(true);
     setEditing(''); setKind(nextKind); setSource(''); setValues({}); setApproved(false); setYearId('');
   }
   function load(mapping: Row) {
+    setEditorOpen(true);
     const nextKind = mappingKindOf(mapping);
     setEditing(String(mapping.id)); setKind(nextKind); setSchoolId(String(mapping.school_id ?? schools[0]?.id ?? '')); setYearId('');
     setSource(String(mapping.key)); setValues({ ...(mapping.value ?? {}) }); setApproved(mapping.approved === true);
@@ -98,15 +102,15 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
     <Card title="التعيينات المحفوظة" action={<Button variant="outline" size="sm" disabled={disabled} onClick={() => reset()}><Plus className="size-4" />تعيين جديد</Button>}>
       {!filtered.length ? <EmptyState title="لا توجد تعيينات في هذا القسم" hint="أنشئ تعيينًا واختر مصدره ومراجعه، ثم اعتمده صراحة عندما تراجعه الجهة المخولة." /> : <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/50"><tr>{['النوع', 'المصدر', 'المدرسة', 'المراجع المختارة', 'الحالة', 'إجراءات'].map(label => <th key={label} className="p-2 text-start">{label}</th>)}</tr></thead><tbody>{filtered.map(mapping => {
         const state = mappingState(mapping);
-        return <tr key={mapping.id} className="border-t align-top"><td className="p-2">{MAPPING_LABELS[mappingKindOf(mapping)]}</td><td className="p-2 font-medium">{mappingSourceLabel(mapping)}</td><td className="p-2">{schoolName(String(mapping.school_id ?? ''))}</td><td className="max-w-80 p-2 text-xs text-muted-foreground">{targetSummary(mapping, refs)}</td><td className="p-2">{stateBadge(mapping)}</td><td className="p-2"><div className="flex flex-wrap gap-1">
+        return <tr key={mapping.id} className="border-t align-top"><td className="p-2">{MAPPING_LABELS[mappingKindOf(mapping)]}</td><td className="p-2 font-medium">{mappingSourceLabel(mapping)}</td><td className="p-2">{schoolName(String(mapping.school_id ?? ''))}</td><td className="max-w-80 p-2 text-xs text-muted-foreground">{targetSummary(mapping, refs)}</td><td className="p-2">{stateBadge(mapping)}</td><td className="p-2"><WafeqActions>
           {!mapping.disabled_at && !mapping.cancelled_at && <Button size="sm" variant="ghost" disabled={disabled} aria-label={`تعديل ${mappingSourceLabel(mapping)}`} onClick={() => load(mapping)}><Pencil className="size-4" />تعديل</Button>}
           {!mapping.disabled_at && !mapping.cancelled_at && <Button size="sm" variant="outline" disabled={disabled} onClick={() => void action(mapping, 'disable')}>تعطيل</Button>}
           {mapping.disabled_at && !mapping.cancelled_at && <Button size="sm" variant="outline" disabled={disabled} onClick={() => void action(mapping, 'enable')}>إعادة تفعيل</Button>}
           {!mapping.cancelled_at && <Button size="sm" variant="destructive" disabled={disabled} onClick={() => void action(mapping, 'cancel')}>إلغاء</Button>}
-        </div></td></tr>;
+        </WafeqActions></td></tr>;
       })}</tbody></table></div>}
     </Card>
-    <Card title={editing ? 'تعديل التعيين' : 'إضافة تعيين'}>
+    <WafeqEditor open={editorOpen} onOpenChange={setEditorOpen} disabled={disabled} title={editing ? 'تعديل التعيين' : 'إضافة تعيين'}>
       <form className="grid gap-4 lg:grid-cols-2" onSubmit={event => { event.preventDefault(); if (!disabled && valid) void onSave({ id: editing || null, category: mappingCategory(kind), key: source, school_id: schoolId, year_id: yearId || null, value: mappingValues(kind, source, kind === 'revenue' ? { ...values, tax_schema_version: TAX_SCHEMA_VERSION, ...(source === 'revenue.tuition' && values['citizen_tax_rate_id'] ? { citizen_exemption_reason: PRIVATE_EDUCATION_CITIZEN_REASON } : {}) } : values), approved }); }}>
         <label className="grid gap-1 text-sm"><span>نوع التعيين</span><select aria-label="نوع التعيين" className={SELECT} disabled={disabled || !!editing} value={kind} onChange={event => reset(event.target.value as MappingKind)}>{kinds.map(item => <option key={item} value={item}>{MAPPING_LABELS[item]}</option>)}</select></label>
         <label className="grid gap-1 text-sm"><span>المدرسة أو الفرع</span><select aria-label="المدرسة أو الفرع" className={SELECT} disabled={disabled || !!editing} required value={schoolId} onChange={event => { setSchoolId(event.target.value); setSource(''); setYearId(''); setApproved(false); }}><option value="">اختر…</option>{schools.map(school => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label>
@@ -123,7 +127,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
         <p className="text-xs text-muted-foreground lg:col-span-2">لا يُعتمد أي حساب أو ضريبة تلقائيًا. اختيار السنة يضيّق مصادر البحث؛ التعيين يبقى ضمن المدرسة حتى تعديله أو تعطيله أو إلغائه.</p>
         <div className="flex gap-2 lg:col-span-2"><Button type="submit" disabled={disabled || !valid}>{editing ? 'حفظ التعديل' : 'حفظ التعيين'}</Button>{editing && <Button type="button" variant="outline" onClick={() => reset()}>إلغاء التعديل</Button>}</div>
       </form>
-    </Card>
+    </WafeqEditor>
   </div>;
 }
 
@@ -133,11 +137,13 @@ export function WafeqSchoolLinks({ orgId, schools, links, refs, disabled, onSave
   const cancelLink = useServerFn(cancelWafeqSchoolLink);
   const active = links.filter(link => !link.cancelled_at);
   const [editing, setEditing] = useState('');
+  const [editorOpen,setEditorOpen]=useState(false);
   const unlinked = schools.filter(school => !active.some(link => link.school_id === school.id));
   const [school, setSchool] = useState(''); const [branch, setBranch] = useState(''); const [cost, setCost] = useState(''); const [approved, setApproved] = useState(false);
   const choices = schools.filter(item => item.id === school || unlinked.some(unlinkedSchool => unlinkedSchool.id === item.id));
   const branchOptions = refs('branches').map(referenceOption); const costOptions = refs('costCenters').map(referenceOption);
   function load(link?: Row) {
+    setEditorOpen(true);
     setEditing(String(link?.id ?? '')); setSchool(String(link?.school_id ?? unlinked[0]?.id ?? '')); setBranch(String(link?.branch_id ?? '')); setCost(String(link?.cost_center_id ?? '')); setApproved(link?.approved === true);
   }
   const valid = choices.some(item => item.id === school) && branchOptions.some(item => item.id === branch) && (!cost || costOptions.some(item => item.id === cost));
@@ -150,10 +156,10 @@ export function WafeqSchoolLinks({ orgId, schools, links, refs, disabled, onSave
   }
   return <div className="space-y-4">
     <Card title="المدارس والفروع المرتبطة" action={<Button variant="outline" size="sm" disabled={disabled || !unlinked.length} onClick={() => load()}><Plus className="size-4" />ربط مدرسة</Button>}>
-      {!links.length ? <EmptyState title="لا توجد روابط محفوظة" /> : <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[800px] text-sm"><thead className="bg-muted/50"><tr>{['المدرسة', 'فرع وافق', 'مركز التكلفة', 'الحالة', 'إجراءات'].map(label => <th key={label} className="p-2 text-start">{label}</th>)}</tr></thead><tbody>{links.map(link => <tr key={link.id} className="border-t"><td className="p-2 font-medium">{String(schools.find(item => item.id === link.school_id)?.name ?? link.school ?? 'مدرسة سابقة')}</td><td className="p-2">{branchOptions.find(item => item.id === link.branch_id)?.label ?? 'فرع سابق محفوظ'}</td><td className="p-2">{link.cost_center_id ? costOptions.find(item => item.id === link.cost_center_id)?.label ?? 'مركز سابق محفوظ' : '—'}</td><td className="p-2">{link.cancelled_at ? <Badge cls="bg-destructive/15 text-destructive">ملغى — محفوظ للتاريخ</Badge> : link.approved ? <Badge cls="bg-success/15 text-success">معتمد</Badge> : <Badge>غير معتمد</Badge>}</td><td className="p-2">{!link.cancelled_at && <div className="flex gap-1"><Button size="sm" variant="ghost" disabled={disabled} onClick={() => load(link)}>تعديل</Button><Button size="sm" variant="destructive" disabled={disabled} onClick={() => void cancel(link)}>إلغاء الربط</Button></div>}</td></tr>)}</tbody></table></div>}
+      {!links.length ? <EmptyState title="لا توجد روابط محفوظة" /> : <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[800px] text-sm"><thead className="bg-muted/50"><tr>{['المدرسة', 'فرع وافق', 'مركز التكلفة', 'الحالة', 'إجراءات'].map(label => <th key={label} className="p-2 text-start">{label}</th>)}</tr></thead><tbody>{links.map(link => <tr key={link.id} className="border-t"><td className="p-2 font-medium">{String(schools.find(item => item.id === link.school_id)?.name ?? link.school ?? 'مدرسة سابقة')}</td><td className="p-2">{branchOptions.find(item => item.id === link.branch_id)?.label ?? 'فرع سابق محفوظ'}</td><td className="p-2">{link.cost_center_id ? costOptions.find(item => item.id === link.cost_center_id)?.label ?? 'مركز سابق محفوظ' : '—'}</td><td className="p-2">{link.cancelled_at ? <Badge cls="bg-destructive/15 text-destructive">ملغى — محفوظ للتاريخ</Badge> : link.approved ? <Badge cls="bg-success/15 text-success">معتمد</Badge> : <Badge>غير معتمد</Badge>}</td><td className="p-2">{!link.cancelled_at && <WafeqActions><Button size="sm" variant="ghost" disabled={disabled} onClick={() => load(link)}>تعديل</Button><Button size="sm" variant="destructive" disabled={disabled} onClick={() => void cancel(link)}>إلغاء الربط</Button></WafeqActions>}</td></tr>)}</tbody></table></div>}
       <div className="mt-4 rounded-lg bg-muted/50 p-3 text-sm"><strong>مدارس غير مرتبطة:</strong> {unlinked.length ? unlinked.map(item => item.name).join('، ') : 'لا توجد؛ جميع المدارس مرتبطة أو لها تاريخ محفوظ.'}</div>
     </Card>
-    <Card title={editing ? 'تعديل ربط المدرسة' : 'ربط مدرسة بفرع وافق'}>
+    <WafeqEditor open={editorOpen} onOpenChange={setEditorOpen} disabled={disabled} title={editing ? 'تعديل ربط المدرسة' : 'ربط مدرسة بفرع وافق'}>
       {!schools.length ? <EmptyState title="لا توجد مدارس متاحة" /> : <form className="grid gap-4 lg:grid-cols-2" onSubmit={event => { event.preventDefault(); if (!disabled && valid) void onSave({ id: editing || null, school_id: school, branch_id: branch, cost_center_id: cost || null, approved }); }}>
         <label className="grid gap-1 text-sm"><span>المدرسة أو الفرع في ركاز</span><select aria-label="المدرسة المطلوب ربطها" className={SELECT} required disabled={disabled || !!editing} value={school} onChange={event => { setSchool(event.target.value); setApproved(false); }}><option value="">اختر…</option>{choices.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <WafeqSearchPick label="الفرع الرسمي في وافق" value={branch} options={branchOptions} disabled={disabled} onChange={value => { setBranch(value); setApproved(false); }} />
@@ -162,6 +168,6 @@ export function WafeqSchoolLinks({ orgId, schools, links, refs, disabled, onSave
         <label className="flex items-center gap-2 text-sm lg:col-span-2"><input type="checkbox" checked={approved} disabled={disabled} onChange={event => setApproved(event.target.checked)} />راجعت الفرع ومركز التكلفة وأعتمد الربط صراحة</label>
         <div className="flex gap-2 lg:col-span-2"><Button type="submit" disabled={disabled || !valid}>{editing ? 'حفظ التعديل' : 'حفظ الربط'}</Button>{editing && <Button type="button" variant="outline" onClick={() => load()}>إلغاء التعديل</Button>}</div>
       </form>}
-    </Card>
+    </WafeqEditor>
   </div>;
 }
