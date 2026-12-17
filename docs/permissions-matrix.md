@@ -1398,3 +1398,5 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Same owner-checked Demo contact executor now uses existing compatible fields only; absent definitions are deferred, ambiguous/incompatible canonical definitions still refuse all writes. Financial transport remains unavailable.
 - Actual fixed synthetic contact PATCH/readback/replay and durable audit/link succeeded; no real-user grants, roles or memberships changed. Synthetic outbox correction was fenced by successful current run + freshly verified same-contact link.
 - Stable preview public alias returns application401 without a credential; `_au_worker_check` and contact claim remain non-executable by anon/authenticated. Authenticated scheduled dispatch is NOT TESTED; private credential administration unavailable. Original-org positive and child/branch privacy journeys for15/18 remain NOT TESTED, not replaced by owner helper reads.
+
+- Legacy approved-draft guardian-field correction now defers missing SALES definitions before provider writes; its original owner/draft/fence guards stay intact.19 isolated tests pass; no actual draft invoked or changed.

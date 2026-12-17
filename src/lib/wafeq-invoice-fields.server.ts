@@ -30,7 +30,7 @@ export async function correctApprovedInvoiceFields(actor: string, org: string, c
  const found = await provider.search('invoice', String(payload['external_id']), claim.organization);
  const proof = proveInvoiceIdentity(payload, claim.organization, found.complete, found.documents);
  if (proof.documentId !== claim.document_id || proof.providerStatus !== 'DRAFT' || Number(proof.document['amount']) !== 250 || Number(proof.document['tax_amount']) !== 32.61 || Number(proof.document['balance']) !== 250 || proof.document['journal'] != null) throw new Error('existing_draft_changed');
- const send = async (url: string, method: 'GET' | 'POST' | 'PATCH', body?: JsonRow) => {
+ const send = async (url: string, method: 'GET' | 'PATCH', body?: JsonRow) => {
   if (!await authorize()) throw new Error('correction_authority_changed');
   const headers = authHeaders(auth, claim.organization);
   if (body) headers.set('Content-Type', 'application/json');
@@ -62,8 +62,8 @@ export async function correctApprovedInvoiceFields(actor: string, org: string, c
  for (const [label, english] of Object.entries(labels)) {
   const matches = definitions.filter(field => field['name_ar'] === label || field['name'] === english);
   if (matches.length > 1) throw new Error('ambiguous_field_definition');
-  let field = matches[0];
-  if (!field) field = await send(`${API_BASE}/custom-fields/`, 'POST', { name: english, name_ar: label, apply_to: ['SALES'], config: { field_type: 'TEXT' }, is_active: true, is_required: false, is_line_item_field: false });
+  const field = matches[0];
+  if (!field) throw new Error('sales_fields_deferred_existing_definitions_only');
   const config = field['config'] as JsonRow | undefined;
   if (!/^cf_[A-Za-z0-9]+$/.test(String(field['id'])) || field['is_active'] !== true || field['is_line_item_field'] === true || !Array.isArray(field['apply_to']) || !field['apply_to'].includes('SALES') || (config?.['field_type'] ?? field['field_type']) !== 'TEXT') throw new Error('compatible_sales_text_field_required');
   fieldIds[label] = field['id']; values[String(field['id'])] = expected[label];

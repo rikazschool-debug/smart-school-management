@@ -38,10 +38,9 @@ describe('approved existing invoice guardian-field correction',()=>{
   expect(writes).toHaveLength(1);expect(writes[0]).toMatchObject({method:'PATCH',body:{custom_fields:{cf_name:'Test guardian',cf_id:'1999999990'}}});
   expect(rpc).toHaveBeenCalledWith('_wf_invoice_fields_finish',expect.objectContaining({_id:id,_fields:{'اسم ولي الأمر':'cf_name','رقم هوية ولي الأمر':'cf_id'}}));
  });
- it('creates only the two missing SALES text definitions and never creates an invoice',async()=>{
-  definitions=[];await correctApprovedInvoiceFields('owner','org',connection,id,transport);
-  expect(writes.map(w=>w.method)).toEqual(['POST','POST','PATCH']);
-  expect(writes.filter(w=>w.method==='POST').every(w=>w.url.endsWith('/custom-fields/')&&JSON.stringify(w.body['apply_to'])==='["SALES"]')).toBe(true);
+ it('defers missing SALES definitions without any field or invoice writes',async()=>{
+  definitions=[];await expect(correctApprovedInvoiceFields('owner','org',connection,id,transport)).rejects.toThrow('sales_fields_deferred_existing_definitions_only');
+  expect(writes).toEqual([]);expect(rpc).not.toHaveBeenCalledWith('_wf_invoice_fields_finish',expect.anything());
  });
  it('reuses existing definitions and already saved values without another provider write',async()=>{
   document['custom_fields']={cf_name:'Test guardian',cf_id:'1999999990'};

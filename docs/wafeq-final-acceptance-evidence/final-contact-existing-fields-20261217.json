@@ -312,8 +312,8 @@
     "readOnly": true
   },
   "tests": {
-    "passed": 259,
-    "files": 24,
+    "passed": 278,
+    "files": 27,
     "failed": 0,
     "skipped": 0
   },
@@ -322,5 +322,6 @@
   "browserUnauthenticatedRoutes": "redirected to /auth",
   "cases15and18": "PARTIAL",
   "noFinancialDocumentsCreated": true,
-  "financialPostingEnabled": false
+  "financialPostingEnabled": false,
+  "legacyDraftCorrection": "missing SALES fields deferred before any provider write;19 isolated tests; no actual invoice invocation"
 }

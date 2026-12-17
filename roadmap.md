@@ -4,7 +4,7 @@
 - [x] Respect current Premium capacity: no field create/delete or upgrade request. Missing contact fields and SALES year are explicitly deferred; ten definitions preserved.
 - [x] Existing synthetic outbox marked succeeded only after saved successful run and fresh verified same-contact link; old gateway-review reason replaced with deferred-field explanation.
 - [x] Public worker alias reaches stable preview and returns application401 for an unauthorized request. Protected functions remain service-only; no schedule destination or token changes.
-- [x] Focused financial/contact/security tests, original invoice/PDF and complete journal reads, unauthenticated browser refusals, build and evidence updated.
+- [x]278 focused tests in27 files; legacy approved-draft correction also defers absent SALES definitions with no field writes. Original invoice/PDF and complete journal reads, unauthenticated browser refusals, build and evidence updated.
 - [ ] Scheduled current worker end-to-end: protected scheduler credential/destination administration unavailable; do not bypass or run a queue-wide substitute. Current alias reachability is not authenticated dispatch proof.
 - [ ] Contact grade/section/relationship/birth/gender and SALES academic-year field: defer until the other plan is connected, per owner. Existing invoice/PDF remains unchanged.
 - [ ] Cases15/18: authorized positive role sessions, same-org child/student/branch privacy and complete per-action audit evidence unavailable; independent provider-origin evidence also absent. No real-user permission changes or credential requests.
