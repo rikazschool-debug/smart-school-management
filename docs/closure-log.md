@@ -2731,3 +2731,8 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Finding lov_finding_1c74da45ec298b37: `_gb_read` had an extra branch accepting any approved assignment without `assignment_live`. Removed it; teacher access now comes only from `_gb_teacher` (live approved assignment). Owner/principal/vice/dept head/supervisor paths unchanged; no data deleted.
 - Evidence: scripts/assignment-validity-e2e.ts 12/12 on isolated data (live assignment reads its gradebook, ended-yesterday assignment does not, owner reads both). Fixture updated for the offered-grades rule (school_year_grades_set). An earlier failed fixture run left one retired synthetic org (protected history).
 - Test DB only; production not changed. The related warning «Former teachers can still see students’ records» is a separate finding and stays deferred.
+
+## 2026-12-17 — Owner data decisions on test DB (المالكي group)
+- Nationality by national ID for students without one: 240 → SA (ID starts with 1), 21 → YE; tax identity followed automatically (242 saudi, 21 non_saudi, 2 synthetic without ID unverified).
+- Due date 2026-12-17: 222 pending obligations of 2027/2028 in الضاحية بنات + their prices, each with an sf_events due_apply row. Closed year 1448/1449 (128 obligations) refused by the closed-year guard and left untouched. Amounts unchanged; nothing sent to Wafeq; financial_posting_enabled=false.
+- General posting: owner chose to open it only after the single trial (invoice 1000 + payment 500, student 0002) succeeds.

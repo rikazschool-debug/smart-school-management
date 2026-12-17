@@ -62,3 +62,8 @@
 - [ ] Owner: Wafeq operations → «معاينة المصدر المحفوظ» then «تنفيذ الاختبار المصرح» on the 1000 invoice (saved operation snapshot is still the old blocked one).
 - [ ] Then: issue the invoice («اعتماد الفاتورة التجريبية الموجودة» — not verified for this student), record the 500 collection, preview and execute the payment.
 - [x] 20:10UTC critical finding fixed: archived gradebooks readable only via live assignment (test DB).
+
+## 20:24UTC owner requests
+- [x] Nationality by ID: starts with 1 → SA, otherwise → YE, for students without nationality (المالكي group, test DB).
+- [x] Due date 17 Dec 2026: applied to 222 pending obligations of 2027/2028 (all 250 now dated) + their prices, with due_apply events. NOT applied to 128 obligations of closed year 1448/1449 (948,975 SAR): closed-year guard refused; not bypassed — needs owner decision (reopen year or leave).
+- [ ] Open general posting: owner answered 20:26UTC «بعد نجاح التجربة» — stays closed (DB check constraint forces it off, no enable path exists) until the owner sends the 1000 invoice + 500 payment for student 0002 and both succeed; then build the owner-only enable path.
