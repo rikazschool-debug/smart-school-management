@@ -1,0 +1,62 @@
+{
+  "windowUTC": "2026-12-17 09:46–09:50",
+  "method": "SELECT only; cached data, not new provider GET",
+  "approvals": [
+    {
+      "resource": "payments",
+      "externalId": "pay_P2Cn4w7BG5ggwSDzjwe2H2",
+      "state": "approved",
+      "updatedAt": "2026-12-17T09:38:37.956562Z"
+    },
+    {
+      "resource": "invoices",
+      "externalId": "inv_9HeAfb37h2cqewvTJAvHk7",
+      "state": "approved",
+      "updatedAt": "2026-12-17T09:38:43.879869Z"
+    }
+  ],
+  "schoolId": "aa99cfdf-4a4f-40a9-9eee-7f3d57e7e427",
+  "connectionRevisionMatches": true,
+  "connectionOrganizationMatches": true,
+  "proposalAndDecisionIdentitiesRecorded": true,
+  "originalBranches": [
+    null,
+    null
+  ],
+  "invoiceTotal": 115,
+  "tax": 15,
+  "paid": 50,
+  "remaining": 65,
+  "copiesEach": 1,
+  "allocationToSameInvoice": 50,
+  "local": {
+    "obligations": 1,
+    "obligationsTotal": 1000,
+    "collections": 0,
+    "receipts": 0,
+    "eventsSince0850UTC": 0
+  },
+  "posting": false,
+  "providerWrites": 0,
+  "financialWrites": 0,
+  "tests": {
+    "passed": 46,
+    "files": 7,
+    "level": "isolated"
+  },
+  "browser": {
+    "scope": "actual dev app, signed-out caller",
+    "routeRedirectsToAuth": true,
+    "staffEntryInteractive": true,
+    "positiveOwnerJourney": "NOT TESTED: user-managed Auth session unavailable",
+    "runtimeErrors": [],
+    "providerWrites": 0,
+    "financialWrites": 0
+  },
+  "case15": "PARTIAL",
+  "pending": [
+    "positive authorized details/PDF/export",
+    "same-org child/branch session refusals",
+    "independent origin evidence"
+  ]
+}
