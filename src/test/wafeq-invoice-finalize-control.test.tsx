@@ -2,10 +2,10 @@ import { Toaster } from 'sonner';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, expect, it, vi } from 'vitest';
-const mocks = vi.hoisted(() => ({ inspect: vi.fn(), finalize: vi.fn(), execute: vi.fn(), rpc: vi.fn(), ask: vi.fn() }));
+const mocks = vi.hoisted(() => ({ requalify: vi.fn(), inspect: vi.fn(), finalize: vi.fn(), execute: vi.fn(), rpc: vi.fn(), ask: vi.fn() }));
 vi.mock('@tanstack/react-router', () => ({ useSearch: () => ({}), useNavigate: () => vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock('@/lib/wafeq-financial.functions', () => ({requalifyWafeqRejectedInvoice:vi.fn(), inspectWafeqTestPayment: mocks.inspect, finalizeWafeqTestInvoice: mocks.finalize, correctWafeqInvoiceFields: vi.fn(), executeApprovedWafeqTestOperation: mocks.execute, prepareWafeqPreview: vi.fn(), simulateWafeqOperation: vi.fn() }));
+vi.mock('@/lib/wafeq-financial.functions', () => ({requalifyWafeqRejectedInvoice: mocks.requalify, inspectWafeqTestPayment: mocks.inspect, finalizeWafeqTestInvoice: mocks.finalize, correctWafeqInvoiceFields: vi.fn(), executeApprovedWafeqTestOperation: mocks.execute, prepareWafeqPreview: vi.fn(), simulateWafeqOperation: vi.fn() }));
 vi.mock('@/components/confirm', () => ({ ask: mocks.ask, askText: vi.fn() }));
 vi.mock('@/components/integrations/shared', () => ({ Card: ({ title, children }: { title: string; children: React.ReactNode }) => <section aria-label={title}>{children}</section>, rpc: mocks.rpc, fmt: () => '' }));
 vi.mock('@/lib/connection-test-policy', () => ({ isConnectionTestClient: () => true }));
@@ -53,3 +53,16 @@ it('reads the existing payment preview without asking to send or executing it',a
 });
 
 async function openActions(){fireEvent.click(screen.getByText("العمليات والمستندات المرتبطة",{selector:"summary span"}));fireEvent.click(await screen.findByRole("button",{name:"الإجراءات"}));}
+
+it('offers the one-time resend approval on the rejected 1000 invoice as the list returns it, and sends nothing itself', async () => {
+ mocks.requalify.mockReset(); mocks.requalify.mockResolvedValue({ requalified: true });
+ mocks.rpc.mockResolvedValue({ items: [{ id: '1a9aaaca-e6e3-4183-8a28-481ad5804b15', operation: 'invoice.create', state: 'failed', last_error: 'wafeq_operation_failed', wafeq_id: null, document_amount: 1000 }], total: 1 });
+ show(); await openActions(); fireEvent.click(await screen.findByRole('button', { name: 'اعتماد إعادة إرسال واحدة' }));
+ await waitFor(() => expect(mocks.requalify).toHaveBeenCalledWith({ data: { orgId: 'org', connectionId: 'b95a27b8-6adc-4f04-b752-1b8e1d7850f5', operationId: '1a9aaaca-e6e3-4183-8a28-481ad5804b15' } }));
+ expect(mocks.execute).not.toHaveBeenCalled();
+});
+it('does not offer the resend approval on any other failed operation', async () => {
+ mocks.rpc.mockResolvedValue({ items: [{ id: 'd286920e-72be-4245-b6cb-578a10c6b7a1', operation: 'invoice.create', state: 'failed', document_amount: 250 }], total: 1 });
+ show(); await openActions(); await screen.findByRole('button', { name: 'تنفيذ الاختبار المصرح' });
+ expect(screen.queryByRole('button', { name: 'اعتماد إعادة إرسال واحدة' })).not.toBeInTheDocument();
+});

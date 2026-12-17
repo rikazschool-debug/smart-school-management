@@ -79,5 +79,5 @@
 
 - [x] Wafeq refused the 1000 invoice (HTTP 400): cause = mapping tuition item removed in Wafeq; worker now uses the approved per-grade item, holds any invoice whose item is removed, and logs rejected field names.
 - [ ] Owner: press «اعتماد إعادة إرسال واحدة» on the 1000 invoice, then «تنفيذ الاختبار المصرح»; then the 500 payment; then open the sending switch for 2027/2028.
-- [ ] Owner: link a Wafeq transport item for «round_trip» in الضاحية بنات 2027/2028 (2 transport invoices, 4,800 SAR, are held: mapping item removed in Wafeq, no service link).
+- [x] Transport «round_trip» linked to DHG-TRN-RT-BASE for 2027/2028 (owner said yes, Dec 18 00:11 Riyadh); 2/2 transport invoices covered.
 - [ ] Pre-existing: 2 failing tests in src/test/wafeq-phase2-link-readback.test.ts (unrelated to this change).
