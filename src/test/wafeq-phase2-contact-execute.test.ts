@@ -53,12 +53,19 @@ it('creates only absent compatible field definitions and proves them before the 
  mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?liveFields:[]);
  mocks.fetch.mockImplementation(async(url,request)=>{
   const body=JSON.parse(String(request.body));
-  if(String(url).endsWith('/custom-fields/')){liveFields.push({...body,id:`cf_generated_${generated++}`});return new Response('{}',{status:201});}
+  if(String(url).endsWith('/custom-fields/')){expect(request.headers.get('X-Wafeq-Idempotency-Key')).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);liveFields.push({...body,id:`cf_generated_${generated++}`});return new Response('{}',{status:201});}
   expect(String(url)).toBe('https://api.wafeq.com/v1/contacts/');return new Response('{}',{status:201});
  });
  await executePhase2Contact('owner','org','connection','student',true);
  expect(mocks.fetch.mock.calls.filter(([url])=>String(url).endsWith('/custom-fields/'))).toHaveLength(12);
  expect(liveFields).toHaveLength(13);expect(mocks.rpc).toHaveBeenCalledWith('_wf_audit',expect.objectContaining({_action:'student.contact.field.verified'}));
+});
+it('a rejected field creation records only its fixed status and never sends the contact',async()=>{
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?[field]:[]);
+ mocks.fetch.mockResolvedValue(new Response('{}',{status:400}));
+ await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('HTTP 400');
+ expect(mocks.fetch).toHaveBeenCalledTimes(1);
+ expect(mocks.rpc).toHaveBeenCalledWith('_wf_audit',expect.objectContaining({_action:'student.contact.field.rejected',_after:{key:'rikaz_number',apply_to:'CONTACTS',http_status:400}}));
 });
 it('a student number reserved in a different contact custom field blocks creation even without a matching identity',async()=>{
  mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?fields:[{id:'reserved',is_supplier:true,external_id:'foreign',custom_fields:{cf_student:'000158'}}]);

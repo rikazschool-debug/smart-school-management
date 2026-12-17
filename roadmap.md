@@ -32,7 +32,10 @@
 - [ ] Authorized student-file status journey remains untested because user-managed Auth session issuance is unavailable. Provider readback still finds one contact/four field definitions;111 affected tests and build pass, including corrected execution-fixture coverage.
 
 ## Final synchronization-blocker closure — test only, 2026-12-17
-- [ ] Diagnose the worker's preview-gateway401 and establish a safe current-code test path without changing scheduled destinations or bypassing authentication; require an actual logged run before closure.
-- [ ] Update only existing Demo contact co_e2FSPpEFnhPxJLkJ8sADzo, create only missing custom-field definitions, and prove all values and one-contact uniqueness by provider readback before leaving review.
-- [ ] Resolve the missing SALES academic-year field and inspect official PDF-template capabilities without creating/editing financial documents.
-- [ ] Rerun only affected acceptance/privacy/recovery checks, review cases15/18 and the01–18 evidence matrix, and leave unproven live journeys explicitly blocked.
+- [x] Diagnose the preview gateway: private-preview401 and stable-preview internal403 occur before the app; public routes reach the app. Add a public worker alias with the same bearer check, prove local unauthenticated401, permit both scheduler paths, and preserve the existing destination.
+- [ ] Run the current public worker on the stable preview and prove it in logs before switching the scheduled destination. Commit167b4a8aa is saved, but the stable preview still reports86e452c5/404 for the new alias; local Vault access is unavailable and was not bypassed.
+- [x] Replace the invalid custom-field idempotency format with a deterministic UUID and audit fixed HTTP refusal statuses; six missing CONTACTS definitions were actually created and read back without duplicating the contact.
+- [ ] Update only existing Demo contact co_e2FSPpEFnhPxJLkJ8sADzo and prove all values before leaving review. Wafeq refused the eleventh definition («الصف») with403 at ten total definitions; no contact PATCH occurred and one contact/only the old student-number value remain.
+- [ ] Resolve the missing SALES academic-year field after the provider capacity/permission blocker; official PDF-template settings still have no documented API read. Existing invoice115/15/65 and empty custom_fields re-read without document writes.
+- [x] Rerun affected numbering/contact/retry/recovery/worker checks:113/113 pass in12 files and build OK; zero recent financial operations and posting=false. Reviewed the existing01–18 evidence without converting isolated passes into live acceptance.
+- [ ] Cases15/18 and authorized student-file status remain open: original-org positive role sessions, same-org child/branch privacy, independent origin and complete action audits require authorized evidence; user-managed Auth session issuance was refused.

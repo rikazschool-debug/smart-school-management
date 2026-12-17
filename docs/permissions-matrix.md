@@ -1356,6 +1356,10 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - No role, grant, RLS or membership changed. The contact task used the existing service-only resume/worker path; the private preview gateway refused it before the app, and the previous documented worker destination was restored. Outbox remains review/current_preview_worker_gateway_401.
 - Student-file status remains session-derived and its positive authorized journey is NOT TESTED because user-managed Auth session issuance is unavailable. No impersonation, credential request or permission bypass. Test-only fixture corrections add no runtime authority.
 
+## Dec17 — Public preview worker alias and custom-field execution
+- The public worker alias invokes the same handler and service-only Vault bearer check as the internal route. Missing/invalid credentials stop before files, contacts or sync; no anonymous work or private response was added. Existing scheduled destination, roles, grants, RLS and memberships remain unchanged.
+- Actual Demo custom-field creation reused the existing owner/manage/test-connection fences and deterministic UUID idempotency. Six definitions were read-verified; Wafeq403 at the eleventh stopped before any contact PATCH. No user authority, financial posting, student number/balance or document changed.
+
 - Dec17 matching readiness: existing owner-authorized _wf_p2_readiness gate precedes scoped read-only link counts/test-record classification; no policies, permissions, student/link data or financial actions changed. Non-owner finance views retain their existing scoped indicators.
 
 ## Dec17 — Independent Wafeq document display-scope review

@@ -52,13 +52,18 @@ async function ensurePhase2Fields(actor: string, org: string, connection: string
     assertSameAuthority(current, initial, approval, connection);
     const headers = authHeaders(current['auth_method'] === 'oauth' ? { kind: 'bearer', value: String(current['access_token']) } : { kind: 'apiKey', value: String(current['api_key']) }, String(current['wafeq_organization_id']));
     headers.set('Content-Type', 'application/json');
-    headers.set('X-Wafeq-Idempotency-Key', `phase2-field-${requestHash([connection, current['revision'], current['wafeq_organization_id'], spec]).slice(0, 40)}`);
+    const digest = requestHash([connection, current['revision'], current['wafeq_organization_id'], spec]);
+    headers.set('X-Wafeq-Idempotency-Key', `${digest.slice(0, 8)}-${digest.slice(8, 12)}-${digest.slice(12, 16)}-${digest.slice(16, 20)}-${digest.slice(20, 32)}`);
     await audit(actor, org, connection, 'student.contact.field.requested', { key: spec.key, apply_to: spec.applyTo });
     const response = await fetch('https://api.wafeq.com/v1/custom-fields/', {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(15000), headers,
       body: JSON.stringify({ name: spec.name, name_ar: spec.label, apply_to: [spec.applyTo], config: { field_type: 'TEXT' }, is_active: true, is_required: false, is_line_item_field: false }),
     });
-    if (!response.ok) { await response.body?.cancel(); throw new Error(`تعذر تجهيز الحقل «${spec.label}»؛ لم تُرسل جهة الاتصال`); }
+    if (!response.ok) {
+      await audit(actor, org, connection, response.status >= 400 && response.status < 500 ? 'student.contact.field.rejected' : 'student.contact.field.unknown', { key: spec.key, apply_to: spec.applyTo, http_status: response.status });
+      await response.body?.cancel();
+      throw new Error(`تعذر تجهيز الحقل «${spec.label}» برمز HTTP ${response.status}؛ لم تُرسل جهة الاتصال`);
+    }
     await response.body?.cancel();
     fields = await phase2Read(actor, org, connection, 'custom-fields', 'customers');
     const created = phase2TextField(fields, spec);
