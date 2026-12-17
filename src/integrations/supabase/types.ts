@@ -33456,6 +33456,7 @@ export type Database = {
           oauth_client_secret_cipher: string | null
           oauth_refresh_cipher: string | null
           org_id: string
+          posting_year_ids: string[]
           read_approval: Json | null
           refresh_expires_at: string | null
           refresh_lease: string | null
@@ -33496,6 +33497,7 @@ export type Database = {
           oauth_client_secret_cipher?: string | null
           oauth_refresh_cipher?: string | null
           org_id: string
+          posting_year_ids?: string[]
           read_approval?: Json | null
           refresh_expires_at?: string | null
           refresh_lease?: string | null
@@ -33535,6 +33537,7 @@ export type Database = {
           oauth_client_secret_cipher?: string | null
           oauth_refresh_cipher?: string | null
           org_id?: string
+          posting_year_ids?: string[]
           read_approval?: Json | null
           refresh_expires_at?: string | null
           refresh_lease?: string | null
@@ -40524,6 +40527,7 @@ export type Database = {
           oauth_client_secret_cipher: string | null
           oauth_refresh_cipher: string | null
           org_id: string
+          posting_year_ids: string[]
           read_approval: Json | null
           refresh_expires_at: string | null
           refresh_lease: string | null
@@ -48531,6 +48535,16 @@ export type Database = {
       }
       wf_phase1_summary: {
         Args: { _connection: string; _org: string }
+        Returns: Json
+      }
+      wf_posting_set: {
+        Args: {
+          _connection: string
+          _enable: boolean
+          _org: string
+          _reason: string
+          _years: string[]
+        }
         Returns: Json
       }
       wf_prepare_outbox: {

@@ -67,3 +67,11 @@
 - [x] Nationality by ID: starts with 1 → SA, otherwise → YE, for students without nationality (المالكي group, test DB).
 - [x] Due date 17 Dec 2026: applied to 222 pending obligations of 2027/2028 (all 250 now dated) + their prices, with due_apply events. NOT applied to 128 obligations of closed year 1448/1449 (948,975 SAR): closed-year guard refused; not bypassed — needs owner decision (reopen year or leave).
 - [ ] Open general posting: owner answered 20:26UTC «بعد نجاح التجربة» — stays closed (DB check constraint forces it off, no enable path exists) until the owner sends the 1000 invoice + 500 payment for student 0002 and both succeed; then build the owner-only enable path.
+
+## 20:34UTC owner requests (after his own execute attempt failed: policy_or_dependency_missing — saved preview was stale)
+- [x] Execute button refreshes the saved preview itself before resolving (unit-tested; real click by the owner still pending).
+- [ ] Trial for student 0002: invoice 1000 → issue → payment 500 → show receipt (owner session sends; verify after).
+- [x] Owner-only posting switch built (wf_posting_set + _wf_posting_guard + approved years + worker year filter + UI card in Wafeq connection overview); direct write refused (verified). Still OFF.
+- [ ] After the trial succeeds: owner opens the switch for 2027/2028 on «اختبار», then send remaining invoices (250 dues) and verify. Switch UI not yet seen in the browser on the owner's org.
+- [x] «إضافة ربط جديد» shows the chosen service's fields directly (browser check 5/5 on the demo owner; saving a real Wafeq connection not exercised).
+- [ ] Intake form: automatic invoice issue (+ payment) from add-student — waiting for the owner's answer on how the invoice/payment should be triggered.

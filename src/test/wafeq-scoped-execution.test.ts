@@ -54,6 +54,38 @@ describe('single scoped Wafeq test execution', () => {
   expect(rpc.mock.calls.findIndex(([fn]) => fn === '_wf_fin_resolve')).toBeLessThan(rpc.mock.calls.findIndex(([fn]) => fn === '_wf_fin_claim'));
  });
 
+ it('refreshes a never-attempted blocked student preview from the current source before resolving it', async () => {
+  from.mockImplementation((table: string) => ({
+   select: () => ({ eq: () => ({ eq: () => ({ single: async () => table === 'wf_operations'
+    ? { data: { id: operationId, state: 'blocked', wafeq_id: null, attempts: 0, source_type: 'sf_obligations', source_id: 'f301821e-0dc4-46f1-be8b-700a2d9848fd' }, error: null }
+    : { data: { revision: 1, status: 'connected', environment: 'demo', financial_posting_enabled: false, wafeq_organization_id: 'org_test' }, error: null } }) }) }),
+  }));
+  const base = rpc.getMockImplementation()!;
+  rpc.mockImplementation(async (fn: string, args: unknown) => fn === '_wf_source_projection'
+   ? { data: { source: { id: 'f301821e-0dc4-46f1-be8b-700a2d9848fd', source_type: 'sf_obligations', school_id: 'school', amount: 1000 }, source_hash: 'hash', mapping_snapshot: { mappings: [] } }, error: null }
+   : fn === '_wf_stage_journey' ? { data: { root: operationId }, error: null } : base(fn, args));
+  await runApprovedWafeqTestOperation(actor, org, connection, operationId);
+  const order = (name: string) => rpc.mock.calls.findIndex(([fn]) => fn === name);
+  expect(order('_wf_stage_journey')).toBeGreaterThan(-1);
+  expect(order('_wf_stage_journey')).toBeLessThan(order('_wf_fin_resolve'));
+  expect(order('_wf_fin_resolve')).toBeLessThan(order('_wf_fin_claim'));
+ });
+
+ it('refuses to execute when the refreshed preview is a different operation', async () => {
+  from.mockImplementation((table: string) => ({
+   select: () => ({ eq: () => ({ eq: () => ({ single: async () => table === 'wf_operations'
+    ? { data: { id: operationId, state: 'blocked', wafeq_id: null, attempts: 0, source_type: 'sf_obligations', source_id: 'f301821e-0dc4-46f1-be8b-700a2d9848fd' }, error: null }
+    : { data: { revision: 1, status: 'connected', environment: 'demo', financial_posting_enabled: false, wafeq_organization_id: 'org_test' }, error: null } }) }) }),
+  }));
+  const base = rpc.getMockImplementation()!;
+  rpc.mockImplementation(async (fn: string, args: unknown) => fn === '_wf_source_projection'
+   ? { data: { source: { id: 'x', source_type: 'sf_obligations', school_id: 'school', amount: 1000 }, source_hash: 'hash', mapping_snapshot: { mappings: [] } }, error: null }
+   : fn === '_wf_stage_journey' ? { data: { root: 'another-operation' }, error: null } : base(fn, args));
+  await expect(runApprovedWafeqTestOperation(actor, org, connection, operationId)).rejects.toThrow('operation_not_claimable');
+  expect(rpc.mock.calls.some(([fn]) => fn === '_wf_fin_claim')).toBe(false);
+  expect(dispatchFinancial).not.toHaveBeenCalled();
+ });
+
  it('returns a saved success without another claim or external request', async () => {
   operationState = 'succeeded';
   const result = await runApprovedWafeqTestOperation(actor, org, connection, operationId);

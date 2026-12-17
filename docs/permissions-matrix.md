@@ -1417,3 +1417,8 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - الإرسال والتحقق والحفظ: من يملك can_edit_students في المدرسة فقط (مدير النظام أو من مُنح تعديل الطلاب)، والتسكين يتطلب can_place_students. رمز التأكيد خاص بالموظف الذي أرسله؛ جدول التأكيدات غير مقروء لأي مستخدم. تاريخ الاستحقاق واختيار الفصول يُطبقان على رسوم الطالب الجديد فقط داخل عملية الحفظ.
 
 - تعديل بيانات الطالب وولي الأمر (نافذة التعديل في صفحة الطلاب): من يملك تعديل الطلاب فقط (can_edit_students)؛ هوية ولي الأمر تُقفل بعد إنشاء دخوله. التصنيف الضريبي للطالب يُحدَّد تلقائيًا من الجنسية.
+
+### Wafeq general sending switch (Dec 17 2026)
+| Action | Org owner (مدير النظام) | Everyone else |
+| --- | --- | --- |
+| Open/close general sending and choose approved academic years (wf_posting_set, reason + audit) | yes — demo connected connection on the test backend only | no |

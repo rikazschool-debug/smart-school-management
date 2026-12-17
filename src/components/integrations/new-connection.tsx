@@ -21,6 +21,7 @@ import { Badge, Json, act, fmt, rpc, SecretDialog, useCatalog, useDirectory, typ
 import { connectionResources, connectionScope, type ConnectionPurpose } from "./connection-model";
 import { PaymentGatewaySetup } from "./payment-gateway";
 import { isConnectionTestClient } from "@/lib/connection-test-policy";
+import { WafeqNewConnectionForm } from "./wafeq-new-connection";
 
 const PROVIDERS: { key: ServiceKey; name: string; section: string; operation: string; methods: { key: string; name: string }[] }[] = [
   { key: "maqsam", name: "مقسم", section: "الاتصالات", operation: "مزامنة المكالمات", methods: [{ key: "api", name: "واجهة API" }] },
@@ -58,7 +59,13 @@ export function NewConnection({ orgId, renderReady }: { orgId: string; renderRea
             <div className="space-y-1"><Label htmlFor="connection-method">طريقة الربط</Label><select id="connection-method" className={selectCls("w-full")} value={method} onChange={(e) => { setMethod(e.target.value); setManage(false); }}>{p?.methods.map((x) => <option key={x.key} value={x.key}>{x.name}</option>)}</select></div>
           </div>
           <dl className="grid gap-2 border-y py-3 text-sm sm:grid-cols-2"><div><dt className="text-muted-foreground">القسم</dt><dd>{p?.section}</dd></div><div><dt className="text-muted-foreground">العملية</dt><dd>{p?.operation}</dd></div></dl>
-          {manage ? renderReady(provider, method === "direct_push" ? "legacy_push" : "adms_bridge") : <Button onClick={() => setManage(true)}><Settings2 className="size-4" /> إدارة التكامل الحالي</Button>}
+          {provider === "wafeq" ? <>
+            <WafeqNewConnectionForm key={method} orgId={orgId} method={method === "oauth" ? "oauth" : "api_key"} />
+            {manage ? renderReady(provider, "adms_bridge") : <Button variant="outline" onClick={() => setManage(true)}><Settings2 className="size-4" /> إدارة الاتصالات الحالية</Button>}
+          </> : <div key={`${provider}:${method}`} className="space-y-2">
+            <h3 className="text-sm font-bold">إعدادات الربط — {p?.name}</h3>
+            {renderReady(provider, method === "direct_push" ? "legacy_push" : "adms_bridge")}
+          </div>}
           <ProviderRequest orgId={orgId} />
         </div> : mode === "payment" ? <><PaymentGatewaySetup orgId={orgId} /><ProviderRequest orgId={orgId} /></> : <CustomConnection orgId={orgId} />}
       </DialogContent>

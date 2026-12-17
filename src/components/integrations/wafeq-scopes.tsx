@@ -1,5 +1,10 @@
 import { WafeqSection as Card } from './wafeq-ui';
-import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { ask, askText } from "@/components/confirm";
+import { formatAcademicYear } from "@/lib/academic-year";
 import { db, type Row } from "@/components/crud-page";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
@@ -35,6 +40,7 @@ export function WafeqScopes({ orgId, connectionId }: { orgId: string; connection
       <p>انتهاء التفويض: {d["token_expires_at"] ? String(d["token_expires_at"]).slice(0, 10) : "—"}</p>
       <p>الترحيل المالي العام: <b>{d["posting_enabled"] ? "مفعّل" : "معطّل"}</b></p>
     </div>
+    <PostingSwitch orgId={orgId} connectionId={connectionId} d={d} />
     <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الصلاحية</th><th className="p-2 text-start">الوظيفة</th><th className="p-2 text-start">العمليات المتأثرة</th><th className="p-2 text-start">الحالة</th></tr></thead>
       <tbody>{NEEDS.map((n) => <tr key={n.scope} className="border-t"><td className="p-2 text-xs" dir="ltr">{n.scope}</td><td className="p-2 text-xs">{n.label}</td><td className="p-2 text-xs">{n.ops}</td>
         <td className="p-2 text-xs">{have.has(n.scope) ? "ممنوحة" : n.verified ? "ناقصة" : "ناقصة — اسمها غير مؤكد في التوثيق الرسمي"}</td></tr>)}</tbody></table></div>
@@ -42,4 +48,50 @@ export function WafeqScopes({ orgId, connectionId }: { orgId: string; connection
       : <p className="text-xs text-muted-foreground">جميع الصلاحيات المطلوبة ممنوحة.</p>}
     <p className="text-xs text-muted-foreground">لا يذكر التوثيق الرسمي صلاحية مستقلة للإشعارات الدائنة؛ لم يُثبت بعد أنها مشمولة في كتابة الفواتير.</p>
   </Card>;
+}
+
+type YearOption = { id: string; name: string; school: string; status?: string };
+/** «مفتاح الإرسال العام»: wf_posting_set is the only writer (org owner, reason, approved years, logged). */
+function PostingSwitch({ orgId, connectionId, d }: { orgId: string; connectionId: string; d: Row }) {
+  const cache = useQueryClient();
+  const on = d["posting_enabled"] === true;
+  const options = (d["year_options"] as YearOption[] | undefined) ?? [];
+  const approved = (d["posting_years"] as YearOption[] | undefined) ?? [];
+  const [years, setYears] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  if (d["is_owner"] !== true) return null;
+  const label = (y: YearOption) => `${y.school} — ${formatAcademicYear(y.name)}`;
+  const set = async (enable: boolean) => {
+    if (busy || (enable && !years.length)) return;
+    const picked = options.filter((y) => years.includes(y.id)).map(label).join("، ");
+    const confirmed = await ask(enable
+      ? `سيُفتح إرسال فواتير وسدادات الطلاب إلى وافق عبر الاتصال «${String(d["name"])}» للأعوام: ${picked}. المستندات المرسلة لا تُحذف من وافق بسهولة.`
+      : `سيُغلق الإرسال العام إلى وافق عبر الاتصال «${String(d["name"])}». ما أُرسل سابقًا يبقى كما هو.`, { ok: enable ? "فتح الإرسال" : "إغلاق الإرسال", destructive: enable });
+    if (!confirmed) return;
+    const reason = await askText(enable ? "سبب فتح الإرسال" : "سبب إغلاق الإرسال", { required: true });
+    if (!reason) return;
+    setBusy(true);
+    const { error } = await db.rpc("wf_posting_set" as never, { _org: orgId, _connection: connectionId, _enable: enable, _years: enable ? years : [], _reason: reason } as never);
+    setBusy(false);
+    if (error) { toast.error(arabicError(error), { duration: 5000, closeButton: true }); return; }
+    toast.success(enable ? "فُتح الإرسال للأعوام المحددة" : "أُغلق الإرسال العام", { duration: 5000, closeButton: true });
+    setYears([]);
+    await cache.invalidateQueries({ queryKey: ["wafeq", orgId] });
+  };
+  return <section aria-label="مفتاح الإرسال العام" className="space-y-3 rounded-xl border p-4 text-sm">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h4 className="font-bold">مفتاح الإرسال العام — مدير النظام فقط</h4>
+      <span className={`rounded-full px-3 py-1 text-xs font-medium ${on ? "bg-success/15 text-success" : "bg-muted text-muted-foreground"}`}>{on ? "الإرسال مفتوح" : "الإرسال مغلق"}</span>
+    </div>
+    {on ? <>
+      <p>الأعوام المسموح إرسالها: <b>{approved.length ? approved.map(label).join("، ") : "—"}</b></p>
+      <p className="text-xs text-muted-foreground">تُرسل فواتير وسدادات الطلاب لهذه الأعوام فقط؛ أي مستند لعام آخر يبقى موقوفًا.</p>
+      <Button variant="outline" disabled={busy} onClick={() => void set(false)}>إغلاق الإرسال</Button>
+    </> : d["environment"] !== "demo" || d["status"] !== "connected" ? <p className="text-xs text-muted-foreground">يُفتح الإرسال لاتصال تجريبي متصل فقط.</p> : <>
+      <p className="text-xs text-muted-foreground">افتح الإرسال بعد نجاح تجربة الفاتورة والسداد. اختر الأعوام الدراسية التي تُرسل مستنداتها؛ غير المحدد يبقى موقوفًا.</p>
+      {options.length ? <fieldset className="space-y-2"><legend className="font-medium">الأعوام المسموح إرسالها</legend><div className="flex flex-wrap gap-x-5 gap-y-2">{options.map((y) => <label key={y.id} className="flex items-center gap-2"><input type="checkbox" checked={years.includes(y.id)} onChange={(e) => setYears(e.target.checked ? [...years, y.id] : years.filter((id) => id !== y.id))} />{label(y)}</label>)}</div></fieldset>
+        : <p className="text-xs text-muted-foreground">لا توجد مدارس مرتبطة بهذا الاتصال بعد.</p>}
+      <Button disabled={busy || !years.length} onClick={() => void set(true)}>فتح الإرسال للأعوام المحددة</Button>
+    </>}
+  </section>;
 }

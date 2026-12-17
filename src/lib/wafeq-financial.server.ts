@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
+import { postingYearAllowed } from './wafeq/posting-scope';
 import { dispatchFinancial, recoverFinancial, type DispatchRequest } from './wafeq/worker';
 import { createIsolatedProvider } from './wafeq/isolated-provider';
 import { buildSourcePreview, requestHash, FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from './wafeq/financial';
@@ -212,7 +213,7 @@ export async function recoverSimulationWafeqOperation(actor: string, org: string
 /** Installed real worker entry. The database's hard-false posting constraint stays authoritative. */
 export async function runExternalWafeqWorker(actor: string, org: string, recordedCollectionId?:string) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
- const listed = await supabaseAdmin.from('wf_connections').select('id,revision,financial_posting_enabled,status,environment,wafeq_organization_id').eq('org_id', org);
+ const listed = await supabaseAdmin.from('wf_connections').select('id,revision,financial_posting_enabled,posting_year_ids,status,environment,wafeq_organization_id').eq('org_id', org);
  if (listed.error) throw new Error('worker_connections_unavailable');
  const connections = listed.data.filter(c => c.financial_posting_enabled && c.status === 'connected' && c.environment === 'demo');
  if (!isConnectionTestBackend(process.env['SUPABASE_URL']) || !connections.length) return { enabled: false as const, processed: 0, reason: 'financial_posting_disabled' };
@@ -235,6 +236,8 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
   if (queue.error) throw new Error('worker_queue_unavailable');
   for (const item of queue.data) {
    try {
+   // Owner-approved scope: only student documents of the approved academic years leave Rikaz.
+   if (!postingYearAllowed(connection.posting_year_ids as string[] | null, item.source_type, await sourceYears(item.source_type, item.source_id))) { deferred++; continue; }
    if (item.state === 'blocked') await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection.id, _id: item.id });
    const claim = await rpc(item.state === 'unknown' ? '_wf_fin_recovery_claim' : '_wf_fin_claim', { _actor: actor, _org: org, _connection: connection.id, _id: item.id });
    const secret = await wafeqSecret(connection.id);
@@ -270,6 +273,21 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
  return { enabled: true as const, processed, deferred, reason: 'authorized_worker' };
 }
 
+/** Academic years billed by a student source; an unreadable or unknown source yields no year and is therefore held. */
+async function sourceYears(sourceType: string, sourceId: string): Promise<(string | null)[]> {
+ if (sourceType === 'sf_obligations') {
+  const row = await supabaseAdmin.from('sf_obligations').select('year_id').eq('id', sourceId).maybeSingle();
+  return row.error || !row.data ? [] : [row.data.year_id as string | null];
+ }
+ if (sourceType !== 'sf_collections') return [];
+ const allocations = await supabaseAdmin.from('sf_allocations').select('obligation_id').eq('collection_id', sourceId);
+ if (allocations.error || !allocations.data.length) return [];
+ const ids = [...new Set(allocations.data.map(a => String(a.obligation_id)))];
+ const rows = await supabaseAdmin.from('sf_obligations').select('id,year_id').in('id', ids);
+ if (rows.error || rows.data.length !== ids.length) return [];
+ return rows.data.map(r => r.year_id as string | null);
+}
+
 /** One owner-approved test operation. General posting remains false and no queue is drained. */
 export async function runApprovedWafeqTestOperation(actor: string, org: string, connection: string, id: string) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
@@ -282,7 +300,15 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
   throw new Error('operation_terminal_failure');
  }
  if (!['blocked', 'pending', 'failed', 'unknown'].includes(stored.data.state)) throw new Error('operation_not_claimable');
- if (stored.data.state === 'blocked') await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection, _id: id });
+ if (stored.data.state === 'blocked') {
+  // A never-attempted blocked preview may predate later owner decisions (due date, tax identity, period): re-read the source first.
+  // _wf_stage_preview refreshes only untouched synthetic test previews and returns the same operation; anything else is refused there.
+  if (['sf_obligations', 'sf_collections'].includes(String(stored.data.source_type)) && stored.data.source_id && !stored.data.attempts) {
+   const staged = await stageWafeqSourceJourney(actor, org, connection, String(stored.data.source_type), String(stored.data.source_id));
+   if (staged.id !== id) throw new Error('operation_not_claimable');
+  }
+  await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection, _id: id });
+ }
  const secret = await wafeqSecret(connection);
  const recovering = stored.data.state === 'unknown';
  const claim = await rpc(recovering ? '_wf_fin_recovery_claim' : '_wf_fin_claim', { _actor: actor, _org: org, _connection: connection, _id: id });
