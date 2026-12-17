@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { arabicError } from '@/lib/session';
 import { useNavigate, useSearch } from '@tanstack/react-router';
@@ -11,9 +11,14 @@ import { ask } from '@/components/confirm';
 import { EmptyState, ErrorState, LoadingState } from '@/components/states';
 import { executeWafeqStudentContact, syncWafeqStudentReferences, getWafeqPhase2Readiness, getWafeqRegisteredSuppliers, lookupWafeqRegisteredSupplier, simulateWafeqStudentContact, readWafeqPhase2Simulation, getWafeqPhase2Suppliers, getWafeqPhase2Catalog, getWafeqPhase2Students, lookupWafeqStudent, saveWafeqStudentReference, simulateWafeqPhase2, simulateWafeqSupplier } from '@/lib/wafeq-phase2.functions';
 import { p2Rows, p2Row, studentMissing, studentContactMissing, STUDENT_REQUIRED, type P2Row } from '@/lib/wafeq-phase2';
-import { Card } from './shared';
 import { wafeqSearch } from '@/lib/wafeq-model';
 type Scope = { orgId: string; connectionId: string };
+function Card({ title, children }: { title: string; children: ReactNode }) {
+  return <details className="rounded-xl border bg-card shadow-sm">
+    <summary className="cursor-pointer list-none px-4 py-3 font-display text-sm font-bold marker:hidden">{title}<span className="float-end text-xs font-normal text-muted-foreground">عرض القسم</span></summary>
+    <div className="space-y-3 border-t p-4">{children}</div>
+  </details>;
+}
 function usePhase2Filters() {
   const search = useSearch({ strict: false }), navigate = useNavigate(), filters = wafeqSearch(search as Record<string, unknown>);
   const update = (values: Record<string, string>) => void navigate({ to: '/app/integrations', search: ((prev: Record<string, unknown>) => ({ ...prev, ...values })) as never, replace: true });
