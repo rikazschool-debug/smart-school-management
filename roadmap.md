@@ -16,3 +16,12 @@
 - [ ] Authorized new synthetic student/contact UI creation and automatic follow-up: blocked by unavailable authorized session/current scheduler callback. Do not substitute manual executor for autonomous proof.
 - [ ] New Demo invoice and receipt/full-cycle proof: waits for separate explicit approval of an exact qualified synthetic preview; general posting remains false.
 - [ ] Current scheduler callback repair: supported external scheduler connection needed for user-managed backend; no hand-authored pg_net HTTP callbacks or authentication bypass. Existing SQL cron kept unchanged.
+
+## Final execution request —17:04UTC, verified17:05–17:08UTC
+- [x] Reread existing Demo contact through current executor read path: one contact, ten definitions, saved0002/guardian/school/year/stage. No contact or field writes repeated.
+- [x] Identified actual source blockers: obligation due_date and approved price due1/due2 are NULL; student education_tax_citizenship/verified_at/by are NULL. D18 expired2026-12-16 and explicitly covers only prior Aryam10021 operation, not this1000 source. No approved substitute dates/identity/period found; do not extend or backdate that prior approval.
+- [x] SQL scheduler succeeded17:02–17:06; latest stored HTTP200 at16:58 processed a reference sync, contacts.completed=0. Current stable public alias rejects missing credential401. This does not establish scheduled latest-code contact/financial execution.
+- [x] Confirmed no new financial operations or synthetic collections since17:04, posting=false, protected worker/contact RPCs inaccessible to anon/authenticated.
+- [ ] Source qualification waits for authoritative due/issue-date policy, verified tax identity and a scoped approved financial period. No source values invented or balances changed.
+- [ ] Positive15/18 sessions remain unavailable: platform cannot mint sessions for this user-managed Auth. Scheduler administration also unavailable through connected services; no credential extraction, impersonation, publication or destination change.
+- [ ] Exact qualified invoice/payment approval and autonomous full-cycle evidence remain required; this execution order is not approval to create financial documents.

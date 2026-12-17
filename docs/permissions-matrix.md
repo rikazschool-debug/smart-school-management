@@ -1406,3 +1406,9 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Optional absent SALES fields no longer block previews alone; source year/calendar, student/contact scope, duplicate definitions, tax and pricing checks and disabled real-send authority remain mandatory. No RLS/grants changed.
 - Shared student/family invoice preview carries deferred-field notices; family issued-document-only guards unchanged. Actual anonymous browser redirects verified, authenticated15/18 remain NOT TESTED due to user-managed session refusal.
 - Recorded collection requires accountant bank approval before Wafeq dispatch, and retains financial_posting_enabled=false fence; no collection or provider financial document created. Existing SQLcron success is not current authenticated callback proof.
+
+## Dec17 17:04 — final execution authority check
+- Current stable public worker alias rejects unauthenticated POST401; direct EXECUTE remains denied to anon/authenticated for worker verification and contact claims. No grants, memberships or user roles changed.
+- Original source dates/tax verification are absent; expired D18 is explicitly limited to prior Aryam operation. Retaining these blockers is required, not an authorization defect to bypass.
+- Current user-managed Auth refuses platform session minting; positive15/18 child/student/branch privacy and complete action audits remain NOT TESTED. Privileged provider reads are not a signed-in browser acceptance substitute.
+- One existing contact and ten definitions verified read-only; no new financial operations/collections since17:04 and general posting stays false. New financial writes require exact qualified operation approval; latest scheduled autonomous completion remains unproven.
