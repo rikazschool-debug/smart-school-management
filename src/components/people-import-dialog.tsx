@@ -192,7 +192,7 @@ function fillDn(cur: Record<string, string>, key: string, val: string): Record<s
   return next;
 }
 
-export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string }) { const tt = useT();
+export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; schoolId: string; /** a screen that owns its own add flow (new-student wizard) opens it from the same button */ onSingle?: () => void }) { const tt = useT();
   const yearId = (useWorkspaceYear(schoolId)?.year?.id as string | undefined) ?? null;
   const qc = useQueryClient();
   const provision = useServerFn(provisionAccounts);
@@ -376,7 +376,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
   const stageCell = (x: Stage) => !x ? <span className="text-muted-foreground">—</span> : <span className={x.ok ? "text-primary" : "text-destructive"}>{x.msg}</span>;
   return (
     <>
-      <Button size="sm" className={kind === "students" ? "order-last" : undefined} onClick={() => { reset(); setSingle({}); setOpen("single"); }}><UserPlus className="size-4" /> {kind === "students" ? tt("w28.1052") : tt("w28.1053")}</Button>
+      <Button size="sm" className={kind === "students" ? "order-last" : undefined} onClick={() => { if (onSingle) return void onSingle(); reset(); setSingle({}); setOpen("single"); }}><UserPlus className="size-4" /> {kind === "students" ? tt("w28.1052") : tt("w28.1053")}</Button>
       <Button variant="outline" size="sm" onClick={() => { reset(); setOpen("import"); }}><FileUp className="size-4" />  {tt("w28.1054")}</Button>
       <Dialog open={!!open} onOpenChange={(o) => { if (!busy && !o) setOpen(null); }}>
         <DialogContent dir="rtl" className="max-h-[92dvh] max-w-5xl overflow-y-auto">

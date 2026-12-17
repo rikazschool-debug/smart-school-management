@@ -1412,3 +1412,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Original source dates/tax verification are absent; expired D18 is explicitly limited to prior Aryam operation. Retaining these blockers is required, not an authorization defect to bypass.
 - Current user-managed Auth refuses platform session minting; positive15/18 child/student/branch privacy and complete action audits remain NOT TESTED. Privileged provider reads are not a signed-in browser acceptance substitute.
 - One existing contact and ten definitions verified read-only; no new financial operations/collections since17:04 and general posting stays false. New financial writes require exact qualified operation approval; latest scheduled autonomous completion remains unproven.
+
+### إضافة طالب جديد (نموذج المراحل) — 17 ديسمبر 2026
+- الإرسال والتحقق والحفظ: من يملك can_edit_students في المدرسة فقط (مدير النظام أو من مُنح تعديل الطلاب)، والتسكين يتطلب can_place_students. رمز التأكيد خاص بالموظف الذي أرسله؛ جدول التأكيدات غير مقروء لأي مستخدم. تاريخ الاستحقاق واختيار الفصول يُطبقان على رسوم الطالب الجديد فقط داخل عملية الحفظ.

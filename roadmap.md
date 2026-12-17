@@ -37,3 +37,11 @@
 - [x] 17:23UTC period review: invoice_date = invoice_due_date = obligation due_date (source date); payment date = collection date. Wafeq «الراء» payload exposes no fiscal year/lock date. D18 is per-school with effective_from/to; Aryam row 14–16 Dec untouched. Proposed trial-only window (due date → payment day, school الضاحية بنات, student0002) shown to owner; NOT saved until approved.
 - [ ] After owner records due date in price: check it reaches existing obligation f301821e (due trigger fills only when the fee row is written with empty date) before preview.
 - [ ] Owner records Saudi tax identity in card «توثيق أهلية الطالب للمعالجة الضريبية» (Wafeq link page).
+
+## New-student intake wizard —18:16UTC (owner request)
+- [x] Test-DB schema: student name_en/nationality/address fields, guardian nationality, service-only student_intake_challenges, RPCs student_intake_verify/_save/_due.
+- [x] Wizard (basic data → guardian WhatsApp code → academic data → review → save) opened from the existing «إضافة طالب» button; searchable nationalities; English name suggested from Arabic.
+- [x] Owner answers 18:24UTC: due date entered per student; one/two terms decides fees (unchosen term voided); «النوع» from student gender.
+- [x] scripts/student-intake-e2e.ts on the demo school: 15/15 (code, refusals, exact-payload save, guardian link, placement, no replay). Fee rules NOT exercised there (no approved price in demo school).
+- [ ] Owner creates WATI template rikaz_student_intake_confirm (11 variables) and gets it approved; until then «التالي» stops with a clear message. Then real send + full browser journey.
+- [ ] Verify per-student due date / single-term fees on a school with an approved grade price (needs an authorized session or the owner's first real registration).

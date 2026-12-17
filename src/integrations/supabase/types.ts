@@ -14248,6 +14248,7 @@ export type Database = {
           id: string
           is_synthetic: boolean
           national_id: string | null
+          nationality: string | null
           phone: string | null
           school_id: string
           updated_at: string
@@ -14263,6 +14264,7 @@ export type Database = {
           id?: string
           is_synthetic?: boolean
           national_id?: string | null
+          nationality?: string | null
           phone?: string | null
           school_id: string
           updated_at?: string
@@ -14277,6 +14279,7 @@ export type Database = {
           id?: string
           is_synthetic?: boolean
           national_id?: string | null
+          nationality?: string | null
           phone?: string | null
           school_id?: string
           updated_at?: string
@@ -27842,6 +27845,66 @@ export type Database = {
           },
         ]
       }
+      student_intake_challenges: {
+        Row: {
+          attempts: number
+          code_hash: string
+          created_at: string
+          created_by: string
+          expires_at: string
+          id: string
+          payload: NonNullable<Json>
+          phone: string
+          school_id: string
+          send_status: string
+          student_id: string | null
+          updated_at: string
+          used_at: string | null
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          code_hash: string
+          created_at?: string
+          created_by: string
+          expires_at: string
+          id?: string
+          payload: NonNullable<Json>
+          phone: string
+          school_id: string
+          send_status?: string
+          student_id?: string | null
+          updated_at?: string
+          used_at?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          attempts?: number
+          code_hash?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          phone?: string
+          school_id?: string
+          send_status?: string
+          student_id?: string | null
+          updated_at?: string
+          used_at?: string | null
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_intake_challenges_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_number_registry: {
         Row: {
           created_at: string
@@ -27988,6 +28051,11 @@ export type Database = {
       }
       students: {
         Row: {
+          addr_city: string | null
+          addr_country: string | null
+          addr_district: string | null
+          addr_short: string | null
+          addr_street: string | null
           birth_date: string | null
           contract_batch: string | null
           contract_status: string | null
@@ -28007,7 +28075,9 @@ export type Database = {
           gender: string | null
           id: string
           is_synthetic: boolean
+          name_en: string | null
           national_id: string | null
+          nationality: string | null
           school_id: string
           status: string
           student_no: string | null
@@ -28016,6 +28086,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          addr_city?: string | null
+          addr_country?: string | null
+          addr_district?: string | null
+          addr_short?: string | null
+          addr_street?: string | null
           birth_date?: string | null
           contract_batch?: string | null
           contract_status?: string | null
@@ -28035,7 +28110,9 @@ export type Database = {
           gender?: string | null
           id?: string
           is_synthetic?: boolean
+          name_en?: string | null
           national_id?: string | null
+          nationality?: string | null
           school_id: string
           status?: string
           student_no?: string | null
@@ -28043,6 +28120,11 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          addr_city?: string | null
+          addr_country?: string | null
+          addr_district?: string | null
+          addr_short?: string | null
+          addr_street?: string | null
           birth_date?: string | null
           contract_batch?: string | null
           contract_status?: string | null
@@ -28062,7 +28144,9 @@ export type Database = {
           gender?: string | null
           id?: string
           is_synthetic?: boolean
+          name_en?: string | null
           national_id?: string | null
+          nationality?: string | null
           school_id?: string
           status?: string
           student_no?: string | null
@@ -47243,6 +47327,25 @@ export type Database = {
           subject: string
           title: string
         }[]
+      }
+      student_intake_due: {
+        Args: { _grade: string; _school: string; _year: string }
+        Returns: Json
+      }
+      student_intake_save: {
+        Args: {
+          _challenge: string
+          _due1: string
+          _due2: string
+          _section: string
+          _terms: number[]
+          _year: string
+        }
+        Returns: Json
+      }
+      student_intake_verify: {
+        Args: { _challenge: string; _code: string }
+        Returns: Json
       }
       student_place: {
         Args: { _section: string; _student: string }

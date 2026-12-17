@@ -32,6 +32,7 @@ import { WithdrawForm, WithdrawalRecord } from "@/components/student-withdraw";
 import { useT, t } from "@/i18n";
 import { tw } from "@/i18n/ws28";
 import { useWorkspaceYear } from "@/lib/workspace-year";
+import { StudentIntakeWizard } from "@/components/student-intake/wizard";
 
 export const Route = createFileRoute("/_authenticated/app/students")({ component: Page, head: () => ({ meta: [{ title: "الطلاب والتسكين — ركاز" }, { name: "description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:title", content: "الطلاب والتسكين — ركاز" }, { property: "og:description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
 
@@ -67,6 +68,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
   const [withdrawing, setWithdrawing] = useState<Row | null>(null);
   const [transferring, setTransferring] = useState<Row | null>(null);
   const [guarding, setGuarding] = useState<Row | null>(null);
+  const [adding, setAdding] = useState(false);
   // contract filters list every value present in this school (+ «لا يوجد» for empty)
   const ctVals = useQuery({ queryKey: ["ct-vals", ctx.schoolId], queryFn: async () => {
     const { data } = await db.from("students").select("contract_year, contract_status, contract_type").eq("school_id", ctx.schoolId).limit(5000);
@@ -106,7 +108,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
           { key: "contract_type", label: t("w28.2184"), multi: true, options: ctVals.data?.type ?? [{ value: "__none", label: t("w28.2177") }] },
         ]}
         canCreate={false}
-        toolbar={w || ctCan.data || placeCan.data ? <>{placeCan.data && <PromotionButton schoolId={ctx.schoolId} />}{w && <PeopleImport kind="students" schoolId={ctx.schoolId} />}{ctCan.data && <ContractMatch schoolId={ctx.schoolId} />}</> : undefined}
+        toolbar={w || ctCan.data || placeCan.data ? <>{placeCan.data && <PromotionButton schoolId={ctx.schoolId} />}{w && <PeopleImport kind="students" schoolId={ctx.schoolId} onSingle={() => setAdding(true)} />}{ctCan.data && <ContractMatch schoolId={ctx.schoolId} />}</> : undefined}
         fields={[
           { key: "student_no", label: "رقم ركاز", hideInForm: true },
           { key: "full_name", label: t("w28.2036"), required: true },
@@ -212,6 +214,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
         </DialogContent>
       </Dialog>
 
+      {w && <StudentIntakeWizard schoolId={ctx.schoolId} open={adding} onClose={() => setAdding(false)} />}
       {transferring && <InternalTransferDialog student={transferring} onClose={() => setTransferring(null)} />}
     </>
   );
