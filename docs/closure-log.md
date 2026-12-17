@@ -2654,3 +2654,10 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Current cache:115/tax15/paid50/balance65, one invoice/payment each, allocation50 unchanged and both original branches missing; local obligation1000/collections0/receipts0/events0 since08:50UTC. ConnectedDemo/general posting=false.
 -46 tests pass in7 focused files; actual dev browser redirects finance to/auth and staff sign-in entry responds without sending an OTP or runtime errors. User-managed Auth refused owner-session issuance. This does not establish positive PDFs/export or same-org family/branch acceptance.
 - Case15 remainsPARTIAL; saved scope blocker removed, authorized-session evidence and independent origin still required. Prior journal/full-suite/optional-skip evidence retained without rerunning completed financial work.
+
+## 17 ديسمبر — استكمال واجهة النسخ الأصلية،11:08–11:18UTC
+- التقرير الحالي: docs/WAFEQ-FINAL-UI-READINESS-20261217.md؛ أدلة docs/wafeq-final-acceptance-evidence/ui-originals-20261217/.
+- إصلاح التجهيز داخل التفاصيل وأزرار الأصل والطي وRTL ومنع نسخة متأخرة لمستند آخر. Excel يعيد القراءة المصرح بها قبل التصدير ولا يصدر صفوفًا قديمة عند الرفض. لا منح/RLS/موافقة جديدة.
+-50/50 اختبارًا متأثرًا ناجحًا. قراءة أصلين حقيقيين عبر المسار الخادمي بهوية اختبار متحققة،18GET/0كتابة؛ ليست جلسة متصفح. واجهة معزولة ببيانات10000 الأصلية: تنزيل153415/226176بايت مطابق، XLSX فعلي بصفين115/15/50/65 وRTL، كمبيوتر وجوال ونافذة أصل للطباعة. لا طابعة أو هاتف فعلي.
+- التطبيق الحقيقي: الرابط المباشر يرفض غير المسجل وخمس واجهات خادم تعيد401. الإيجابي المخول وخصوصية الطفل/الطالب/الفرع داخل المجموعة الأصليةNOT TESTED؛ إصدار الجلسة رُفض ولا طلب لبيانات الدخول أو تغيير للمستخدمين الحقيقيين.
+- الاعتمادان ما زالاapproved والنسختان فريدتان والمبالغ115/50/65.15PARTIAL؛18يحفظ نجاحه السابق بحسب مستوى الدليل فقط، لا قبول متصفح كامل.01–18 محفوظة، لا اختلاق دليل منشأ/فرع ولا إعادة أعمال مالية ناجحة أو نشر/إنتاج/ترحيل عام.

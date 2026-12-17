@@ -1,0 +1,13 @@
+{
+  "evidenceLevel": "ISOLATED_UI_WITH_REAL_EXISTING_DATA_AND_ORIGINAL_BYTES",
+  "checks": [
+    "exact existing pair only, isolated component using read-only data",
+    "115/15/50/65, invoice download byte-identical to Wafeq original, view opens blob",
+    "mobile RTL details and actions fit 390px; folds preserve missing provenance",
+    "switching to payment clears invoice file; payment original download byte-identical",
+    "real XLSX download with freshly reread fixture, not actual authorized session"
+  ],
+  "errors": [],
+  "authenticatedCase15": false,
+  "physicalPrint": false
+}

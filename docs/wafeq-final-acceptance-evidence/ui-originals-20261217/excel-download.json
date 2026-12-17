@@ -1,0 +1,13 @@
+{
+  "rows": 2,
+  "studentNumber": "10000",
+  "invoiceAmounts": [
+    "115.00",
+    "15.00",
+    "50.00",
+    "65.00"
+  ],
+  "RTL": true,
+  "actualDownload": true,
+  "evidenceLevel": "isolated UI, actual workbook bytes"
+}

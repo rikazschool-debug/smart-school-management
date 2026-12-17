@@ -1,0 +1,30 @@
+{
+  "testBackendOnly": true,
+  "studentNumber": "10000",
+  "tests": {
+    "files": 5,
+    "passed": 50,
+    "failed": 0
+  },
+  "invoice": {
+    "total": "115.00",
+    "tax": "15.00",
+    "paid": "50.00",
+    "balance": "65.00",
+    "copies": 1,
+    "scope": "approved"
+  },
+  "payment": {
+    "amount": "50.00",
+    "allocated": "50.00",
+    "copies": 1,
+    "scope": "approved"
+  },
+  "productionChanges": 0,
+  "providerFinancialWrites": 0,
+  "financialPostingEnabled": false,
+  "sessionMint": "refused: user-managed Supabase",
+  "case15": "PARTIAL",
+  "inOriginalOrgSessionTests": "NOT TESTED",
+  "physicalPrinting": "NOT TESTED"
+}

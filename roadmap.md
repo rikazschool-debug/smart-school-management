@@ -11,3 +11,7 @@
 - [x] Existing pair display approvals verified by read-only query: payment09:38:37/invoice09:38:43UTC, correct DHG school/current revision/organization; no reapproval or financial write.
 - [ ] Positive role-session viewing/details/download/export and in-org child/branch refusal checks: wait for an available authorized session/evidence; user-managed Auth session issuance refused. Separate-org negative sessions and isolated46-pass tests do not satisfy this.
 - [ ] Full case15 closure: await authorized PDF/export/UI and in-org child/branch refusal checks, and independent origin evidence. No new financial documents, production change, publishing or general posting; activation is not part of this task.
+
+- [x] Current UI continuation: original-only prepare/view/download/print in details, keyed file lifecycle, compact RTL folds and freshly authorized Excel export;50 affected tests and isolated real-byte downloads/XLSX verified.
+- [x] Actual unauthenticated financial link and five document server functions denied; existing approved pair115/15/50/65 and posting=false reconfirmed by read only.
+- [ ] Original-org authenticated positive and child/student/branch privacy journeys remain blocked by unavailable authorized session; do not substitute administrative helper/isolated UI evidence.
