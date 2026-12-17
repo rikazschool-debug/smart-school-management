@@ -32,6 +32,7 @@ try {
   const year = await ins("academic_years", { name: "1448", start_date: riyadh(-60), end_date: riyadh(200), is_current: true });
   const stage = await ins("stages", { name: "متوسط" });
   const grade = await ins("grades", { name: "أول", stage_id: stage.id });
+  { const o = await owner.c.rpc("school_year_grades_set" as never, { _school: A, _year: year.id, _grades: [grade.id] } as never); if (o.error) throw new Error("offered grades " + o.error.message); }
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" });
   const mk = async (n: string) => ins("courses", { year_id: year.id, subject_id: (await ins("subjects", { name: n, department_id: dep.id })).id, section_id: sec.id });
@@ -59,6 +60,17 @@ try {
   check("ending one assignment keeps the other", await can(cLive.id));
   const m = (await admin.from("memberships").select("is_active").eq("user_id", t.id).eq("school_id", A)).data ?? [];
   check("account/membership not disabled by an ended assignment", m.length > 0 && m.every((x) => x.is_active));
+
+  // archived term gradebooks: readable only through a live assignment (ended-but-approved must not read)
+  const plan = (await admin.from("grade_plans").insert({ school_id: A, year_id: year.id, name: "خطة مؤرشفة", scope: "school", status: "approved" }).select().single()).data!;
+  const per = (await admin.from("grade_periods").insert({ school_id: A, year_id: year.id, name: "الفترة الأولى", entry_start: riyadh(-20), entry_end: riyadh(20) }).select().single()).data!;
+  const gbIns = await admin.from("gradebooks").insert([cLive.id, cOther.id].map((course_id) => ({ school_id: A, course_id, period_id: per.id, plan_id: plan.id, status: "approved" }))).select("id,course_id");
+  if (gbIns.error) throw new Error("gradebooks " + gbIns.error.message);
+  const gbSeen = ((await t.c.from("gradebooks").select("course_id").in("id", gbIns.data!.map((g: any) => g.id))).data ?? []).map((g: any) => g.course_id);
+  check("live assignment reads its archived gradebook", gbSeen.includes(cLive.id), gbSeen);
+  check("ended assignment cannot read the archived gradebook", !gbSeen.includes(cOther.id), gbSeen);
+  const ownerGb = ((await owner.c.from("gradebooks").select("id").in("id", gbIns.data!.map((g: any) => g.id))).data ?? []).length;
+  check("owner still reads both archived gradebooks", ownerGb === 2, ownerGb);
 
   const bad1 = await setDates(aOther, riyadh(0), riyadh(-1));
   check("end before start rejected", !!bad1.error, bad1.error?.message);

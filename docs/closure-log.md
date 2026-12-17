@@ -2726,3 +2726,8 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - مشغّل `students_tax_identity_zauto`: الجنسية السعودية مع هوية تبدأ بـ1 ← «سعودي»، جنسية أخرى مع رقم لا يطابق الهوية السعودية ← «غير سعودي»، والجنسية الفارغة أو المتعارضة ← غير موثّق. قراءة فعلية: الطالبة التجريبية 0002 (الضاحية بنات) ← saudi؛ اصطناعية في المدرسة التجريبية: EG+2… ← non_saudi، ثم SA+2… ← غير موثّق.
 - نافذة «تعديل بيانات الطالب وولي الأمر»: تجربة متصفح بحساب تجريبي على طالبة اصطناعية — تعديل المدينة واسم ولي الأمر، حفظ، إعادة فتح بالقيم الجديدة. 11 اختبارًا داخليًا ناجحًا.
 - الاختباران 15 و18: لم يتغيرا؛ رحلة المستخدم المخول داخل ركاز تحتاج جلسة مدير النظام.
+
+## 2026-12-17 — Archived gradebooks: ended assignments no longer read (test DB)
+- Finding lov_finding_1c74da45ec298b37: `_gb_read` had an extra branch accepting any approved assignment without `assignment_live`. Removed it; teacher access now comes only from `_gb_teacher` (live approved assignment). Owner/principal/vice/dept head/supervisor paths unchanged; no data deleted.
+- Evidence: scripts/assignment-validity-e2e.ts 12/12 on isolated data (live assignment reads its gradebook, ended-yesterday assignment does not, owner reads both). Fixture updated for the offered-grades rule (school_year_grades_set). An earlier failed fixture run left one retired synthetic org (protected history).
+- Test DB only; production not changed. The related warning «Former teachers can still see students’ records» is a separate finding and stays deferred.

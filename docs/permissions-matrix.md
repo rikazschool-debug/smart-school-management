@@ -231,7 +231,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Review (accept / return with reason) | only if the subject's department has no active head (flagged) | own department only | — | — | — | — | — |
 | Approve (bound to the reviewed version, blocked on homework source drift) + lock, publish preview/publish (incomplete needs confirmation, repeat = no-op), reopen one gradebook (reason) | yes | — | — | — | — | — | — |
 | Correction request after lock | decide | — | request | — | — | — | — |
-| Read gradebooks / reports | school | own department | own courses | assigned teachers' courses | branch summary (no student marks edit) | none (no direct archive path since simplification) | none |
+| Read gradebooks / reports | school | own department | own courses (live approved assignment only; ended assignments read nothing) | assigned teachers' courses | branch summary (no student marks edit) | none (no direct archive path since simplification) | none |
 
 ## School administration — duties, meetings, decisions, calendar (2026-11-02)
 | Action | Principal | Vice principal | Dept head | Teacher / other staff | Org owner | Student / Guardian |
