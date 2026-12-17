@@ -25,3 +25,7 @@
 - [ ] Source qualification waits for authoritative due/issue-date policy, verified tax identity and a scoped approved financial period. No source values invented or balances changed.
 - [ ] Positive15/18 sessions remain unavailable: platform cannot mint sessions for this user-managed Auth. Scheduler administration also unavailable through connected services; no credential extraction, impersonation, publication or destination change.
 - [ ] Exact qualified invoice/payment approval and autonomous full-cycle evidence remain required; this execution order is not approval to create financial documents.
+
+## Scheduler on latest code without publishing —17:18UTC
+- [x] Checked supported options: preview (incl. stable dev link) pauses when idle; published site runs the 09:37UTC snapshot only. No continuous latest-code host exists inside this project without publishing. Scheduler destination and protections left unchanged.
+- [ ] Owner decision: continuous isolated host = a separate published copy of the project on the same test database (then repoint scheduler), or publish here. Four finance questions still open (posting on Demo, due date, tax nationality, period).
