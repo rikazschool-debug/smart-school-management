@@ -55,3 +55,10 @@
 - [ ] Publishing: owner expects automatic; confirm before publishing.
 - [ ] Tests 15 and 18: blocked — need the owner signed in (journey in the preview, then verify from preview request logs).
 - [x] Premium Wafeq fields: deferred by owner.
+
+## 20:17UTC owner approved the financial period (الضاحية بنات, «اختبار»)
+- [x] Verified in DB: D18 open + approved, 2026-12-14 → 2028-01-16, saved 23:17 Riyadh; audit mapping.save recorded. Note text still the old Aryam wording.
+- [x] Read-only preview of obligation f301821e (student 0002): due 2026-12-17, Saudi verified, blockers = none, invoice 1000 SAR DRAFT, VATEX-SA-EDU. Nothing staged or sent.
+- [ ] Owner: Wafeq operations → «معاينة المصدر المحفوظ» then «تنفيذ الاختبار المصرح» on the 1000 invoice (saved operation snapshot is still the old blocked one).
+- [ ] Then: issue the invoice («اعتماد الفاتورة التجريبية الموجودة» — not verified for this student), record the 500 collection, preview and execute the payment.
+- [x] 20:10UTC critical finding fixed: archived gradebooks readable only via live assignment (test DB).
