@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-17 (student number allocation): no role, membership, or school permission changed. New `students.student_no` values are allocated by a database trigger; the registry is service-only, and existing four-digit C-Smart values are reserved without changing student records. Demo financial posting remains disabled. The contact worker was exercised with incomplete synthetic records and correctly sent no provider contact write; a complete synthetic record is still required for real Demo contact acceptance.
+
 2026-12-17 (Wafeq interface redesign): no schema, RLS, role, membership or accounting authority changes. Configuration remains owner-only through existing sf_channels_setup/sf_method_save/sf_outlet_save. Unified setup does not send users or method_access. Separate permissions save only the existing outlet method_access facade; general finance grants remain read-only from sf_perm_status and editable only in the existing permission tree. Supplier create and local link remain separate confirmed actions. Isolated mock tests are not evidence of authorized live role acceptance.
 
 

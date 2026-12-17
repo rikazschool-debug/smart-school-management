@@ -20,3 +20,8 @@
 - [x] Check affected tests, isolated actual-byte browser preview/export, actual unauthenticated refusals, and update the18-case report with each evidence level.
 
 - [ ] Original-org session acceptance, independent origin, and complete per-action audit evidence remain open; no bypass/real-user permission changes. Current report: docs/WAFEQ-ATTACHMENT-CLOSURE-20261217.md.
+
+## Student numbering — test database, 2026-12-17
+- [x] Add an independent four-digit `student_no`, reserve existing four-digit C-Smart values, serialize allocation per group, display it in the student register, and preserve it on school transfer.
+- [x] Validate concurrent allocations with synthetic students across two schools; 17 targeted tests pass and build succeeds.
+- [ ] Complete an actual Wafeq Demo contact acceptance using a fully complete synthetic student and guardian. Current incomplete fixture was correctly reviewed without an external contact write; existing canonical Wafeq student identity remains C-Smart.

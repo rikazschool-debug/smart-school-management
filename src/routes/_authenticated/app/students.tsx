@@ -108,6 +108,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
         canCreate={false}
         toolbar={w || ctCan.data || placeCan.data ? <>{placeCan.data && <PromotionButton schoolId={ctx.schoolId} />}{w && <PeopleImport kind="students" schoolId={ctx.schoolId} />}{ctCan.data && <ContractMatch schoolId={ctx.schoolId} />}</> : undefined}
         fields={[
+          { key: "student_no", label: "رقم ركاز", hideInForm: true },
           { key: "full_name", label: t("w28.2036"), required: true },
           { key: "display_name", label: t("w28.2037") },
           { key: "national_id", label: t("w28.2185") },
@@ -129,6 +130,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
                 {r["display_name"] && r["display_name"] !== r["full_name"] && <span className="block max-w-[16rem] truncate text-xs text-muted-foreground" title={r["full_name"]}>{r["full_name"]}</span>}
               </div>
             </div>) },
+          { label: "رقم ركاز", text: (r) => r["student_no"] ?? "", render: (r) => <span className="font-mono font-semibold" dir="ltr">{r["student_no"] ?? "—"}</span> },
           { label: t("w28.2188"), text: (r) => r["national_id"] ?? "", render: (r) => (
             <div className="space-y-0.5 whitespace-nowrap text-xs" dir="ltr"><div className="font-medium text-foreground">{r["national_id"] ?? "—"}</div><div className="text-muted-foreground">{r["csmart_no"] ? `C‑Smart ${r["csmart_no"]}` : "C‑Smart —"}</div></div>) },
           { label: t("w28.1205"), exportOnly: true, text: (r) => r["csmart_no"] ?? "", render: () => null },

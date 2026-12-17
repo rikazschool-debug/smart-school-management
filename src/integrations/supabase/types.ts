@@ -27842,6 +27842,46 @@ export type Database = {
           },
         ]
       }
+      student_number_registry: {
+        Row: {
+          created_at: string
+          org_id: string
+          reservation_kind: string
+          student_id: string | null
+          student_no: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          org_id: string
+          reservation_kind: string
+          student_id?: string | null
+          student_no: string
+        }
+        Update: {
+          created_at?: string
+          org_id?: string
+          reservation_kind?: string
+          student_id?: string | null
+          student_no?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_number_registry_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_number_registry_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_withdrawals: {
         Row: {
           approved_at: string
@@ -27970,6 +28010,7 @@ export type Database = {
           national_id: string | null
           school_id: string
           status: string
+          student_no: string | null
           updated_at: string
           user_id: string | null
         }
@@ -27997,6 +28038,7 @@ export type Database = {
           national_id?: string | null
           school_id: string
           status?: string
+          student_no?: string | null
           updated_at?: string
           user_id?: string | null
         }
@@ -28023,6 +28065,7 @@ export type Database = {
           national_id?: string | null
           school_id?: string
           status?: string
+          student_no?: string | null
           updated_at?: string
           user_id?: string | null
         }
