@@ -29,3 +29,11 @@
 ## Scheduler on latest code without publishing —17:18UTC
 - [x] Checked supported options: preview (incl. stable dev link) pauses when idle; published site runs the 09:37UTC snapshot only. No continuous latest-code host exists inside this project without publishing. Scheduler destination and protections left unchanged.
 - [ ] Owner decision: continuous isolated host = a separate published copy of the project on the same test database (then repoint scheduler), or publish here. Four finance questions still open (posting on Demo, due date, tax nationality, period).
+
+## Single approved trial (invoice1000 + payment500, synthetic student0002) —17:21UTC
+- [ ] Tax identity: owner said Saudi; must be recorded by the owner in-app (wf_tax_identity_set needs owner session; ID format already matches). No raw SQL/impersonation.
+- [ ] Due date: owner records it in the price himself; then confirm it reaches the existing1000 obligation.
+- [ ] Financial period: no general period. Determine invoice date + correct Demo «الراء» accounting period scoped to this trial only; present for approval before saving. Never reuse Aryam D18; never equate with academic year2027/2028.
+- [x] 17:23UTC period review: invoice_date = invoice_due_date = obligation due_date (source date); payment date = collection date. Wafeq «الراء» payload exposes no fiscal year/lock date. D18 is per-school with effective_from/to; Aryam row 14–16 Dec untouched. Proposed trial-only window (due date → payment day, school الضاحية بنات, student0002) shown to owner; NOT saved until approved.
+- [ ] After owner records due date in price: check it reaches existing obligation f301821e (due trigger fills only when the fee row is written with empty date) before preview.
+- [ ] Owner records Saudi tax identity in card «توثيق أهلية الطالب للمعالجة الضريبية» (Wafeq link page).
