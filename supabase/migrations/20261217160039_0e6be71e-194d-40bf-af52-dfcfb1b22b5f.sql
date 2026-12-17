@@ -1,0 +1,9 @@
+CREATE OR REPLACE FUNCTION public.wf_p2_student_sync_status(_student uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
+DECLARE s public.students; o public.wf_phase2_contact_outbox; linked boolean; BEGIN
+  SELECT * INTO s FROM public.students WHERE id=_student;
+  IF s.id IS NULL OR auth.uid() IS NULL OR NOT (public.can_view_student(s.id,s.school_id) OR public.is_supervised_student(s.id)) THEN RAISE EXCEPTION 'not_authorized'; END IF;
+  SELECT EXISTS(SELECT 1 FROM public.wf_customer_links l JOIN public.wf_connections c ON c.id=l.connection_id WHERE l.party_id=s.id AND l.party_kind='student' AND l.ended_at IS NULL AND l.verified_at IS NOT NULL AND c.environment='demo' AND c.status='connected') INTO linked;
+  SELECT o0.* INTO o FROM public.wf_phase2_contact_outbox o0 JOIN public.wf_connections c ON c.id=o0.connection_id WHERE o0.student_id=s.id AND c.environment='demo' AND c.status='connected' ORDER BY o0.updated_at DESC LIMIT 1;
+  RETURN jsonb_build_object('state',CASE WHEN o.id IS NOT NULL AND o.state IN('pending','processing','review') THEN o.state WHEN linked THEN 'succeeded' WHEN o.id IS NULL THEN 'not_started' ELSE o.state END,'reason',CASE WHEN o.id IS NOT NULL AND o.state IN('pending','processing','review') THEN coalesce(o.reason,'') WHEN linked THEN '' ELSE coalesce(o.reason,'') END,'updated_at',coalesce(o.updated_at,s.updated_at),'hasVerifiedLink',linked);
+END$$;
+REVOKE ALL ON FUNCTION public.wf_p2_student_sync_status(uuid) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public.wf_p2_student_sync_status(uuid) TO service_role;

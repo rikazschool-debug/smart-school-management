@@ -22,6 +22,7 @@ beforeAll(async()=>{
   INSERT INTO students VALUES('${student}','${school}','000158','Synthetic student','1000000001');
  INSERT INTO guardians VALUES('${id(6)}','Synthetic guardian','1000000002','0500000000'); INSERT INTO student_guardians VALUES('${student}','${id(6)}');`);
  for(const path of ['20261215183908_50f040bd-6954-4305-9217-fef1bf8ef5fa.sql','20261215184049_ee725434-1f69-426f-a541-00ab77e61faf.sql','20261215184119_64a7bebf-4ed2-4b55-8f4d-ea5bf32e52df.sql','20261215184501_21341e66-6817-48e4-b893-a02bdbc4d347.sql','20261216051111_153de65f-1a36-4de0-b1c3-9a894d2a3a7e.sql','20261216064753_59ece16b-6f2e-457a-b47e-6eede65117d6.sql','20261216065616_b78a2427-531d-43d4-b71f-b5a689230c20.sql']) await db.exec(readFileSync(new URL(`../../supabase/migrations/${path}`,import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../../db/wafeq-contact-updates.sql',import.meta.url),'utf8'));
 },30000);
 afterAll(()=>db.close());
 const sync=()=>db.query('SELECT _wf_p2_csmart_sync($1,$2)',[org,student]);
@@ -63,6 +64,14 @@ it('successful runs require a persisted verified link rather than an isolated/fa
  const run=(await claim()).rows[0]?.r.id;
  await expect(db.query('SELECT _wf_p2_contact_finish($1,$2,$3,$4)',[owner,run,'succeeded','contact'])).rejects.toThrow('verified_contact_required');
  await db.query('INSERT INTO wf_customer_links VALUES($1,$2,$3,NULL,now(),$4,$5)',[connection,student,'student','contact','provider']);await db.query('SELECT _wf_p2_contact_finish($1,$2,$3,$4)',[owner,run,'succeeded','contact']);expect((await claim()).rows[0]?.r.dispatch).toBe(false);
+});
+it('a changed update after success gets a new auditable run while identical and uncertain replays stay blocked',async()=>{
+ const first=await db.query<{r:{id:string;dispatch:boolean}}>('SELECT _wf_p2_contact_claim($1,$2,$3,$4,1,$5,$6) r',[owner,org,connection,student,'provider','updated-hash']);
+ expect(first.rows[0]?.r.dispatch).toBe(true);
+ expect((await db.query<{count:number}>('SELECT count(*)::integer count FROM wf_phase2_contact_runs WHERE connection_id=$1 AND student_id=$2',[connection,student])).rows[0]?.count).toBe(2);
+ const replay=await db.query<{r:{id:string;dispatch:boolean}}>('SELECT _wf_p2_contact_claim($1,$2,$3,$4,1,$5,$6) r',[owner,org,connection,student,'provider','updated-hash']);expect(replay.rows[0]?.r).toMatchObject({id:first.rows[0]?.r.id,dispatch:false});
+ await db.query('SELECT _wf_p2_contact_finish($1,$2,$3,NULL)',[owner,first.rows[0]?.r.id,'unknown']);
+ await expect(db.query('SELECT _wf_p2_contact_claim($1,$2,$3,$4,1,$5,$6)',[owner,org,connection,student,'provider','another-hash'])).rejects.toThrow('contact_replay_conflict');
 });
 it('readiness counts genuine complete records separately from missing numbers and addresses',async()=>{
  const r=await db.query<{r:Record<string,number>}>('SELECT _wf_p2_readiness($1,$2,$3) r',[owner,org,connection]);expect(r.rows[0]?.r).toMatchObject({total:3,references:2,missingNumber:1,missingAddress:3,ready:1});

@@ -2,7 +2,7 @@ import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { authHeaders } from './wafeq';
 import { approvedRead, wafeqSecret } from './wafeq.server';
 import { isConnectionTestBackend } from './connection-test-policy';
-import { matchStudent, p2Row, p2Rows, studentNumberField, phase2TermField, phase2Term, phase2CalendarTerms, studentReferenceEvidence, studentMatchCategory, verifyPhase2Items, type P2Row } from './wafeq-phase2';
+import { matchStudent, p2Row, p2Rows, studentNumberField, phase2TermField, phase2Term, phase2CalendarTerms, studentReferenceEvidence, studentMatchCategory, verifyPhase2Items, phase2AcademicYearField, contactPayloadMatches, studentContactPayload, type P2Row } from './wafeq-phase2';
 import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
 import { serviceBinding, readableDocument, readableStudentPayment, familyIssuedDocument, extraFeeMapping, mappedExtraItemProof, WAFEQ_PHASE2_BRANCHES } from './wafeq-phase2-services';
 import { additionalWorkbookItems, unmappedWorkbookItems } from './wafeq-phase2-workbook';
@@ -47,9 +47,9 @@ export async function phase2Read(actor: string, org: string, connection: string,
 }
 export async function phase2Catalog(actor: string, org: string, connection: string, scope?: Phase2Scope) {
   const [items, fields] = await Promise.all([phase2Read(actor, org, connection, 'items', 'items', {}, undefined, scope), phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope)]);
-  const numberField = studentNumberField(fields), termField = phase2TermField(fields);
+  const numberField = studentNumberField(fields), termField = phase2TermField(fields), academicYearField = phase2AcademicYearField(fields);
   const termFieldReady = [1, 2, 3].every(term => !!phase2Term(termField, term, [1, 2, 3]));
-  return { items: verifyPhase2Items(items), additionalItems: additionalWorkbookItems(items), unmappedItems: unmappedWorkbookItems(items), fields, studentFieldReady: !!numberField, studentFieldId: numberField?.['id'] ?? null, studentFieldReason: numberField ? 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى' : 'يلزم تهيئة حقل رقم الطالب في وافق', termFieldReady, termFieldId: termFieldReady ? termField?.['id'] : null, termFieldReason: termFieldReady ? 'حقل الفصل الدراسي متحقق؛ يُستخدم فقط الفصل المتاح في تقويم ركاز، ولا يُفعّل الثالث تلقائيًا' : 'يلزم حقل مبيعات اختياري فريد بخيارات الأول والثاني والثالث', liveRead: true, noProviderWrites: true };
+  return { items: verifyPhase2Items(items), additionalItems: additionalWorkbookItems(items), unmappedItems: unmappedWorkbookItems(items), fields, studentFieldReady: !!numberField, studentFieldId: numberField?.['id'] ?? null, studentFieldReason: numberField ? 'حقل نصي لجهات الاتصال يحفظ الأصفار الأولى' : 'يلزم تهيئة حقل رقم الطالب في وافق', termFieldReady, termFieldId: termFieldReady ? termField?.['id'] : null, termFieldReason: termFieldReady ? 'حقل الفصل الدراسي متحقق؛ يُستخدم فقط الفصل المتاح في تقويم ركاز، ولا يُفعّل الثالث تلقائيًا' : 'يلزم حقل مبيعات اختياري فريد بخيارات الأول والثاني والثالث', academicYearFieldReady: !!academicYearField, academicYearFieldId: academicYearField?.['id'] ?? null, academicYearFieldReason: academicYearField ? 'حقل العام الدراسي متحقق؛ تؤخذ قيمته من عام الاستحقاق الأصلي' : 'يلزم حقل نصي للعام الدراسي في مستندات المبيعات', liveRead: true, noProviderWrites: true };
 }
 export async function phase2Students(actor: string, org: string, connection: string, offset: number, query: string, studentId?: string, scope?: Phase2Scope) {
   if (scope && scope.student !== studentId) throw new Error('الطالب خارج النطاق');
@@ -58,18 +58,35 @@ export async function phase2Students(actor: string, org: string, connection: str
   if (schoolResult.error) throw new Error('تعذر قراءة المدارس');
   const schools = schoolResult.data;
   if (!schools.length) return { students: [], total: 0 };
-  let request = supabaseAdmin.from('students').select('id,school_id,full_name,national_id,csmart_no', { count: 'exact' }).in('school_id', schools.map(s => s.id)).order('id').range(offset, offset + 49);
+  let request = supabaseAdmin.from('students').select('id,school_id,full_name,national_id,csmart_no,student_no,birth_date,gender', { count: 'exact' }).in('school_id', schools.map(s => s.id)).order('id').range(offset, offset + 49);
   if (query) { const safe = query.replace(/[^\p{L}\p{N}\s-]/gu, '').trim(); if (safe) request = request.or(`full_name.ilike.%${safe}%,national_id.eq.${safe},csmart_no.eq.${safe}`); }
   if (studentId) request = request.eq('id', studentId);
   const r = await request; if (r.error) throw new Error('تعذر قراءة الطلاب');
   const ids = r.data.map(s => s.id); if (!ids.length) return { students: [], total: r.count ?? 0 };
-  const [refs, guardians, links] = await Promise.all([
+  const [refs, guardians, links, enrollments] = await Promise.all([
     supabaseAdmin.from('wf_student_refs' as never).select('*').eq('org_id', org).in('student_id', ids),
-    supabaseAdmin.from('student_guardians').select('student_id,guardian_id,guardians(full_name,national_id,phone)').in('student_id', ids),
+    supabaseAdmin.from('student_guardians').select('student_id,guardian_id,relationship,verified,can_follow,created_at,guardians(full_name,national_id,phone,email)').in('student_id', ids).order('created_at'),
     supabaseAdmin.from('wf_customer_links').select('party_id,wafeq_contact_id,student_number,wafeq_organization_id,verified_at').eq('org_id', org).eq('connection_id', connection).eq('party_kind', 'student').is('ended_at', null).in('party_id', ids),
+    supabaseAdmin.from('enrollments').select('student_id,status,start_date,academic_years(name),sections(name,grades(name,stages(name)))').in('student_id', ids).order('start_date', { ascending: false }),
   ]);
-  if (refs.error || guardians.error || links.error) throw new Error('تعذر قراءة مرجع الطالب أو أولياء الأمور');
-  return { students: r.data.map(s => { const ref = p2Rows(refs.data).find(r => r['student_id'] === s.id) ?? {}; const gs = p2Rows(guardians.data).filter(g => g['student_id'] === s.id).map(g => p2Row(g['guardians'])); const complete = gs.filter(g => g['full_name'] && g['national_id'] && g['phone']); const g = complete[0] ?? gs[0] ?? {}; return { id: s.id, school_id: s.school_id, school: schools.find(h => h.id === s.school_id)?.name, name: s.full_name, national_id: s.national_id, ...studentReferenceEvidence(s, ref), guardian_name: g['full_name'] ?? '', guardian_national_id: g['national_id'] ?? '', phone: g['phone'] ?? '', guardians: gs.map(g => ({ name: g['full_name'] ?? '', national_id: g['national_id'] ?? '', phone: g['phone'] ?? '' })), guardian_count: gs.length, previous: links.data.find(l => l.party_id === s.id)?.wafeq_contact_id ?? null }; }), total: r.count ?? 0 };
+  if (refs.error || guardians.error || links.error || enrollments.error) throw new Error('تعذر قراءة مرجع الطالب أو أولياء الأمور أو بياناته الدراسية');
+  return { students: r.data.map(s => {
+    const ref = p2Rows(refs.data).find(r => r['student_id'] === s.id) ?? {};
+    const gs: P2Row[] = p2Rows(guardians.data).filter(g => g['student_id'] === s.id).map(g => ({ ...p2Row(g['guardians']), relationship: g['relationship'], verified: g['verified'] === true, can_follow: g['can_follow'] === true }));
+    const complete = gs.filter(g => g['full_name'] && g['national_id'] && g['phone']);
+    const g: P2Row = complete.find(g => g['verified']) ?? complete[0] ?? gs.find(g => g['verified']) ?? gs[0] ?? {};
+    const es = p2Rows(enrollments.data).filter(e => e['student_id'] === s.id), e = es.find(e => e['status'] === 'active') ?? es[0] ?? {};
+    const section = p2Row(e['sections']), grade = p2Row(section['grades']), stage = p2Row(grade['stages']), year = p2Row(e['academic_years']);
+    return {
+      id: s.id, school_id: s.school_id, school: schools.find(h => h.id === s.school_id)?.name, name: s.full_name,
+      national_id: s.national_id, rikaz_number: s.student_no ?? '', birth_date: s.birth_date ?? '', gender: s.gender ?? '',
+      academic_year: year['name'] ?? '', stage: stage['name'] ?? '', grade: grade['name'] ?? '', section: section['name'] ?? '',
+      ...studentReferenceEvidence(s, ref), guardian_name: g['full_name'] ?? '', guardian_national_id: g['national_id'] ?? '',
+      phone: g['phone'] ?? '', guardian_email: g['email'] ?? '', guardian_relationship: g['relationship'] ?? '',
+      guardians: gs.map(g => ({ name: g['full_name'] ?? '', national_id: g['national_id'] ?? '', phone: g['phone'] ?? '', email: g['email'] ?? '', relationship: g['relationship'] ?? '', verified: g['verified'] })),
+      guardian_count: gs.length, previous: links.data.find(l => l.party_id === s.id)?.wafeq_contact_id ?? null,
+    };
+  }), total: r.count ?? 0 };
 }
 async function studentScope(actor: string, org: string, connection: string, student: string, scope?: Phase2Scope) {
   const r = await phase2Students(actor, org, connection, 0, '', student, scope);
@@ -86,10 +103,12 @@ export async function phase2Lookup(actor: string, org: string, connection: strin
     const secret = await phase2Access(actor, org, connection, scope);
     const proof = (await phase2Read(actor, org, connection, 'contacts', 'customers', {}, match.contactId, scope))[0]!;
     const freshStudent = await studentScope(actor, org, connection, studentId, scope);
-    const freshField = studentNumberField(await phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope));
-    if (freshStudent.student_number !== student.student_number || freshStudent.national_id !== student.national_id || freshStudent.previous !== student.previous || JSON.stringify(freshField) !== JSON.stringify(field)) throw new Error('تغير مرجع الطالب أو هويته أو تعريف الحقل أثناء التحقق؛ أعد المعاينة');
+    const freshFields = await phase2Read(actor, org, connection, 'custom-fields', 'customers', {}, undefined, scope), freshField = studentNumberField(freshFields);
+    if (!freshField || freshStudent.student_number !== student.student_number || freshStudent.national_id !== student.national_id || freshStudent.previous !== student.previous || JSON.stringify(freshField) !== JSON.stringify(field)) throw new Error('تغير مرجع الطالب أو هويته أو تعريف الحقل أثناء التحقق؛ أعد المعاينة');
     const currentMatch = matchStudent(freshStudent, [proof], true, freshField, freshStudent.previous ?? undefined);
     if (!['ready', 'linked'].includes(currentMatch.state)) throw new Error(currentMatch.reason);
+    const expected = studentContactPayload(freshStudent, freshField, freshFields, proof);
+    if (!contactPayloadMatches(proof, expected)) throw new Error('لم تثبت القراءة اللاحقة حفظ بيانات الطالب وولي الأمر والبيانات الدراسية؛ لن يُحفظ ربط ناقص');
     await rpc(scope ? '_wf_p2_link_verified' : '_wf_phase2_link_verified', { _actor: actor, _org: org, _connection: connection, _student: studentId, _number: student.student_number, _organization: secret['wafeq_organization_id'], _contact: match.contactId, _field: field['id'], _proof: proof });
     const persisted = await supabaseAdmin.from('wf_customer_links').select('wafeq_contact_id,student_number,wafeq_organization_id,verified_at').eq('org_id', org).eq('connection_id', connection).eq('party_kind', 'student').eq('party_id', studentId).is('ended_at', null).single();
     const current = await phase2Access(actor, org, connection, scope);
@@ -148,12 +167,13 @@ export async function phase2PreviewSource(actor: string, org: string, connection
     }
   } else binding = serviceBinding(source, { ...p2Row(enrollment.data?.sections), stage_id: p2Row(p2Row(enrollment.data?.sections)['grades'])['stage_id'] }, p2Rows(serviceLinks.data), secret['wafeq_organization_id'], secret['revision'], serviceItems, extraFeeId);
   if (!binding.blocker) snapshot['mappings'] = p2Rows(snapshot['mappings']).map(m => m['category'] === 'revenue' && (m['key'] === serviceKey || extraFeeId && m['key'] === 'revenue.extra') ? { ...m, value: { ...p2Row(m['value']), item_id: binding.itemId } } : m);
-  const preview = phase2InvoicePreview(source, snapshot, student, catalog.fields, phase2CalendarTerms(terms.data));
+  const year = await supabaseAdmin.from('academic_years').select('name').eq('id', String(source['year_id'])).maybeSingle();
+  if (year.error || !year.data?.name) throw new Error('تعذر التحقق من عام الاستحقاق الأصلي');
+  const preview = phase2InvoicePreview(source, snapshot, student, catalog.fields, phase2CalendarTerms(terms.data), year.data.name);
   if (binding.blocker) preview.blockers.push(binding.blocker);
   else preview.payload['line_items'] = p2Rows(preview.payload['line_items']).map(l => ({ ...l, item: binding.itemId, description: `${binding.description}\nالفصل الدراسي ${String(source['term'])}` }));
   const validItems = new Set([...serviceItems.filter(i => i.state === 'verified').map(i => i.itemId), ...(mappedExtraItemId ? [mappedExtraItemId] : [])]);
   if (p2Rows(preview.payload['line_items']).some(l => !validItems.has(l['item'] as never))) preview.blockers.push('الصنف غير متحقق ضمن خريطة الأصناف المعتمدة');
-  const year = await supabaseAdmin.from('academic_years').select('name').eq('id', String(source['year_id'])).maybeSingle();
   const historicSchool = await supabaseAdmin.from('schools').select('name').eq('org_id', org).eq('id', String(source['school_id'])).single();
   if (historicSchool.error) throw new Error('تعذر التحقق من فرع الاستحقاق');
   return { ...preview, branchName: historicSchool.data.name, yearName: year.data?.name ?? 'غير متحقق', term: source['term'], approvedTotal: source['amount'], realSendAllowed: false, message: 'معاينة فقط؛ إرسال مسودة فعلية يحتاج تصريح اختبار محدد' };

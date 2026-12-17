@@ -32,8 +32,9 @@ export async function simulateStudentContactPlan(student: P2Row, contacts: P2Row
   if (plan.action === 'reuse') return { action: 'reuse', outcome: 'succeeded', contactId: plan.contactId, noProviderWrites: true, isolated: true, noTrustedLinkSaved: true };
   const organization = 'isolated-phase2';
   const provider = createIsolatedProvider(contacts.map(c => ({ ...c, _kind: 'contact', organization_id: organization })));
-  const payload = validateContract('contact', plan.payload!, plan.action === 'repair' ? 'PATCH' : 'POST');
-  const request = { kind: 'contact' as const, method: plan.action === 'repair' ? 'PATCH' as const : 'POST' as const, ...(plan.action === 'repair' ? { documentId: plan.contactId! } : {}), payload, organization, idempotencyKey: phase2SimulationSource([student['id'],student['student_number'],plan.action]) };
+  const patch = plan.action === 'repair' || plan.action === 'update';
+  const payload = validateContract('contact', plan.payload!, patch ? 'PATCH' : 'POST');
+  const request = { kind: 'contact' as const, method: patch ? 'PATCH' as const : 'POST' as const, ...(patch ? { documentId: plan.contactId! } : {}), payload, organization, idempotencyKey: phase2SimulationSource([student['id'],student['student_number'],plan.action]) };
   const isolatedRequest = provider.request.bind(provider);
   provider.request = async r => { const prior = r.method === 'PATCH' ? await provider.retrieve('contact', r.documentId!, organization) : null; return isolatedRequest({ ...r, payload: { ...prior, ...r.payload } }); };
   const dispatched = await dispatchFinancial(provider, request);
@@ -43,7 +44,7 @@ export async function simulateStudentContactPlan(student: P2Row, contacts: P2Row
   if (!proof || !verifyContactReadback(student, proof, String(field['id']))) throw new Error('لم تُثبت المحاكاة تطابق المرجعين والهوية');
   const recovered = await recoverFinancial(provider, request);
   if (recovered.outcome !== 'succeeded') throw new Error('تعذر إثبات التعافي دون تكرار');
-  return { action: plan.action, outcome: 'succeeded', contactId, payload, originalContactId: plan.action === 'repair' ? plan.contactId : null, dualReferenceVerified: true, recovered: true, noProviderWrites: true, isolated: true, noTrustedLinkSaved: true };
+  return { action: plan.action, outcome: 'succeeded', contactId, payload, originalContactId: plan.action === 'create' ? null : plan.contactId, dualReferenceVerified: true, recovered: true, noProviderWrites: true, isolated: true, noTrustedLinkSaved: true };
 }
 export async function phase2SimulateStudent(actor: string, org: string, connection: string, studentId: string) {
   const scope: Phase2Scope = { student: studentId, action: 'reference' };
@@ -55,7 +56,7 @@ export async function phase2SimulateStudent(actor: string, org: string, connecti
   const contacts = await phase2Read(actor, org, connection, 'contacts', 'customers', {}, undefined, scope);
   const result = await simulateStudentContactPlan(student, contacts, field, student.previous ?? undefined);
   if (result.action === 'reuse') { const fresh = await phase2Access(actor, org, connection, scope); if (fresh['revision'] !== initial['revision'] || fresh['wafeq_organization_id'] !== initial['wafeq_organization_id']) throw new Error('تغير الاتصال أثناء المحاكاة'); return result; }
-  return savePhase2Simulation(actor, org, connection, studentId, studentId, result.action === 'repair' ? 'student.repair' : 'student.create', result.payload!, result, scope, initial);
+  return savePhase2Simulation(actor, org, connection, studentId, studentId, result.action === 'create' ? 'student.create' : 'student.repair', result.payload!, result, scope, initial);
 }
 export async function phase2SimulateSupplier(actor: string, org: string, connection: string, name: string) {
   const initial = await phase2Access(actor, org, connection);

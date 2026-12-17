@@ -552,9 +552,14 @@ export function WafeqPhase2Contacts({
                 : String(catalog.data?.["studentFieldReason"])}
           </p>
           {!catalog.isPending && !catalog.isError && (
-            <p className="mt-2 text-sm" role="status">
-              {String(catalog.data?.["termFieldReason"] ?? "لم يُتحقق من حقل الفصل الدراسي")}
-            </p>
+            <>
+              <p className="mt-2 text-sm" role="status">
+                {String(catalog.data?.["termFieldReason"] ?? "لم يُتحقق من حقل الفصل الدراسي")}
+              </p>
+              <p className="mt-2 text-sm" role="status">
+                {String(catalog.data?.["academicYearFieldReason"] ?? "لم يُتحقق من حقل العام الدراسي")}
+              </p>
+            </>
           )}
           <p className="mt-2 text-xs text-muted-foreground">
             رقم C-Smart هو المرجع المعتمد؛ يُحفظ تلقائيًا كما هو بعد التحقق من تفرده وثباته، مع

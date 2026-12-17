@@ -74,3 +74,23 @@ export const getWafeqPhase2Readiness = createServerFn({ method: 'POST' }).middle
 });
 export const executeWafeqStudentContact = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({studentId:z.string().uuid(),confirmed:z.literal(true)})).handler(async ({data,context})=>{ const s=await import('./wafeq-phase2-contact.server'); return s.executePhase2Contact(context.userId,data.orgId,data.connectionId,data.studentId,data.confirmed); });
 export const executeWafeqPhase2CourseItem = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({ sku: z.enum(['DHB-COURSE-ACH','DHB-COURSE-APT']), confirmed: z.literal(true) })).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2-items.server'); return s.executePhase2CourseItem(context.userId, data.orgId, data.connectionId, data.sku, data.confirmed); });
+
+export const getWafeqStudentSyncStatus = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ studentId: z.string().uuid() })).handler(async ({ data, context }) => {
+  const student = await context.supabase.from('students').select('id,school_id,updated_at').eq('id', data.studentId).maybeSingle();
+  if (student.error || !student.data) throw new Error('تعذر قراءة حالة مزامنة الطالب');
+  const school = await context.supabase.from('schools').select('org_id').eq('id', student.data.school_id).single();
+  if (school.error) throw new Error('تعذر قراءة حالة مزامنة الطالب');
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const connections = await supabaseAdmin.from('wf_connections').select('id').eq('org_id', school.data.org_id).eq('environment', 'demo').eq('status', 'connected');
+  if (connections.error) throw new Error('تعذر قراءة حالة مزامنة الطالب');
+  const ids = connections.data.map(connection => connection.id);
+  if (!ids.length) return { state: 'not_started', reason: '', updated_at: student.data.updated_at, hasVerifiedLink: false };
+  const [outbox, links] = await Promise.all([
+    supabaseAdmin.from('wf_phase2_contact_outbox').select('state,reason,updated_at').eq('student_id', data.studentId).in('connection_id', ids).order('updated_at', { ascending: false }).limit(1).maybeSingle(),
+    supabaseAdmin.from('wf_customer_links').select('id').eq('party_id', data.studentId).eq('party_kind', 'student').is('ended_at', null).not('verified_at', 'is', null).in('connection_id', ids).limit(1),
+  ]);
+  if (outbox.error || links.error) throw new Error('تعذر قراءة حالة مزامنة الطالب');
+  const hasVerifiedLink = links.data.length > 0, pendingUpdate = !!outbox.data && ['pending', 'processing', 'review'].includes(outbox.data.state);
+  const state = pendingUpdate ? outbox.data!.state : hasVerifiedLink ? 'succeeded' : outbox.data?.state ?? 'not_started';
+  return { state, reason: state === 'succeeded' ? '' : outbox.data?.reason ?? '', updated_at: outbox.data?.updated_at ?? student.data.updated_at, hasVerifiedLink };
+});

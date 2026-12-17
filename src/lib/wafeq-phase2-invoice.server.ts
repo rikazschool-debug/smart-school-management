@@ -1,5 +1,5 @@
 import { buildSourcePreview, money, moneyText, validateContract, type JsonRow } from './wafeq/financial';
-import { contactIdentity, p2Row, p2Rows, phase2Term, phase2TermField, studentMissing, type P2Row } from './wafeq-phase2';
+import { contactIdentity, p2Row, p2Rows, phase2AcademicYearField, phase2Term, phase2TermField, studentMissing, type P2Row } from './wafeq-phase2';
 export function distributeDiscount(gross: string[], discount: { kind: 'fixed' | 'percent'; value: string }) {
   const amounts = gross.map(money), total = amounts.reduce((a, b) => a + b, 0n);
   if (total <= 0n || amounts.some(a => a < 0n)) throw new Error('invalid_discount_base');
@@ -12,7 +12,7 @@ export function distributeDiscount(gross: string[], discount: { kind: 'fixed' | 
   return allocations.map(moneyText);
 }
 /** Uses the established source/tax resolver; all extra phase-two checks are blockers, never authority. */
-export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student: P2Row, fields: P2Row[], enabledTerms: number[]) {
+export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student: P2Row, fields: P2Row[], enabledTerms: number[], academicYearName: string) {
   const preview = buildSourcePreview(source, snapshot);
   if (preview.kind !== 'invoice') preview.blockers.push('يلزم مسار الفاتورة القياسية المسودة دون سداد');
   preview.blockers.push(...studentMissing(student).map(label => `بيانات ناقصة: ${label}`));
@@ -27,9 +27,12 @@ export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student
     const valid = fields.filter(f => f['name_ar'] === label && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('SALES') && p2Row(f['config'])['field_type'] === 'TEXT');
     if (valid.length === 1 && value) guardianFields[String(valid[0]!['id'])] = value;
   }
+  const academicYearField = phase2AcademicYearField(fields), academicYear = academicYearName.trim();
+  if (!academicYearField || !academicYear) preview.blockers.push('يلزم حقل العام الدراسي واسم العام من الاستحقاق الأصلي');
+  const academicYearFields = academicYearField && academicYear ? { [String(academicYearField['id'])]: academicYear } : {};
   delete preview.payload['notes'];
   preview.payload['status'] = 'DRAFT';
-  preview.payload['custom_fields'] = { ...guardianFields, ...term };
+  preview.payload['custom_fields'] = { ...guardianFields, ...academicYearFields, ...term };
   const label = source['service_label'] ?? (source['kind'] === 'tuition' ? 'رسوم دراسية' : source['kind'] === 'transport' ? 'مواصلات مدرسية' : source['kind']);
   const termLabel = ['الأول', 'الثاني', 'الثالث'][Number(source['term']) - 1] ?? 'غير متحقق';
   preview.payload['line_items'] = lines.map(l => ({ ...l, description: `${String(label)}${source['grade_label'] ? ` | ${source['grade_label']}` : ''}\nالفصل الدراسي ${termLabel}` }));

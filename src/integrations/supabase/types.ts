@@ -48392,6 +48392,7 @@ export type Database = {
         Returns: Json
       }
       wf_overview: { Args: { _org: string }; Returns: Json }
+      wf_p2_student_sync_status: { Args: { _student: string }; Returns: Json }
       wf_pair_approve: {
         Args: {
           _connection: string

@@ -16,6 +16,7 @@ import { db, type Row } from "@/components/crud-page";
 import { KIND_ONE, TagChip, pp, useTags, type PersonKind, type Tag } from "./shared";
 import { useT, t as tt, localeOf } from "@/i18n";
 import { lo } from "@/i18n/ws28";
+import { getWafeqStudentSyncStatus } from "@/lib/wafeq-phase2.functions";
 
 type Note = { id: string; body: string; school: string | null; by: string; at: string; edited: boolean; updated_at: string; can_edit: boolean };
 type Ev = { at: string; type: string; title: string; by: string; status: string; link?: string };
@@ -60,6 +61,7 @@ function Body({ kind, id, org }: { kind: PersonKind; id: string; org: string | n
         <SheetDescription>{c.full_name} · {KIND_ONE[kind]}{c.status ? ` · ${STATUS[c.status] ?? c.status}` : ""}</SheetDescription>
       </SheetHeader>
       {kind === "student" && <FinanceSummary id={id} />}
+      {kind === "student" && <StudentWafeqSyncStatus id={id} />}
 
       <section className="space-y-3 rounded-2xl border bg-card p-4 text-sm">
         <h3 className="text-sm font-bold">{tt("w28.1172")}</h3>
@@ -203,6 +205,19 @@ function Relations({ kind, id }: { kind: "guardian" | "student"; id: string }) {
         })}</ul>)}
     </section>
   );
+}
+
+const SYNC_STATE: Record<string, string> = { succeeded: "تمت مزامنة جهة الاتصال والتحقق منها", pending: "بانتظار المزامنة", processing: "جارٍ التحقق من المزامنة", review: "تحتاج المزامنة إلى مراجعة", not_started: "لم تبدأ المزامنة" };
+function StudentWafeqSyncStatus({ id }: { id: string }) {
+  const q = useQuery({ queryKey: ["wafeq-student-sync", id], queryFn: () => getWafeqStudentSyncStatus({ data: { studentId: id } }), retry: false });
+  return <section className="space-y-2 rounded-2xl border bg-card p-4 text-sm" aria-live="polite">
+    <h3 className="text-sm font-bold">مزامنة وافق</h3>
+    {q.isPending ? <p className="text-xs text-muted-foreground">جارٍ قراءة حالة المزامنة…</p> : q.isError || !q.data ? <p className="text-xs text-destructive">تعذر قراءة حالة المزامنة.</p> : <>
+      <p className="font-medium">{SYNC_STATE[q.data.state] ?? "تحتاج المزامنة إلى مراجعة"}</p>
+      <p className="text-xs text-muted-foreground">آخر تحديث: {when(q.data.updated_at)}</p>
+      {q.data.state === "review" && <p className="text-xs text-muted-foreground">لم تُنشأ جهة بديلة ولم تُعد الكتابة غير المحسومة تلقائيًا.</p>}
+    </>}
+  </section>;
 }
 
 /** Quick fee summary from sf_get (server balances only); hidden when the viewer has no finance access. */

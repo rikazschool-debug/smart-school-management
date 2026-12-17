@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.wf_p2_student_sync_status(uuid) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public.wf_p2_student_sync_status(uuid) TO service_role;

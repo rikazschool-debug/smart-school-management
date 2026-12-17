@@ -24,4 +24,9 @@
 ## Student numbering — test database, 2026-12-17
 - [x] Add an independent four-digit `student_no`, reserve existing four-digit C-Smart values, serialize allocation per group, display it in the student register, and preserve it on school transfer.
 - [x] Validate concurrent allocations with synthetic students across two schools; 17 targeted tests pass and build succeeds.
-- [ ] Complete an actual Wafeq Demo contact acceptance using a fully complete synthetic student and guardian. Current incomplete fixture was correctly reviewed without an external contact write; existing canonical Wafeq student identity remains C-Smart.
+- [x] Extend the existing guarded contact executor with separate «رقم ركاز», guardian and placement fields, same-contact updates, readback proof, and original-obligation academic-year invoice previews; 61 affected tests pass.
+- [x] Let the existing protected scheduler wake for pending contact work and requeue placement/guardian changes; direct signed-in access to the status helper was refused and removed.
+- [x] Create one actual Demo contact for synthetic student 1c885d90-4135-458c-a2b8-02c881114550 and verify its base C-Smart/identity/link; final scan found exactly one contact.
+- [x] Inspect official invoice/PDF read-only: existing invoice115/15/65 has empty custom_fields and no visible guardian/year/term custom fields; no document edit.
+- [ ] Actual expanded contact fields and same-contact update remain open: the external preview ran the old worker, and the local protected-worker credential was unavailable. Outbox is review/contact_fields_update_pending_current_preview; no bypass or duplicate contact.
+- [ ] Authorized student-file status journey remains untested; unauthenticated route/worker refusals pass, and99 affected tests plus build pass.

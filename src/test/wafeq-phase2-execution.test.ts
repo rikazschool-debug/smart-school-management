@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { supplierMatch, studentContactPlan, studentMatchCategory, matchStudent, type P2Row } from '@/lib/wafeq-phase2';
+import { supplierMatch, studentContactPlan, studentContactPayload, studentMatchCategory, matchStudent, type P2Row } from '@/lib/wafeq-phase2';
 const mocks=vi.hoisted(()=>({rpc:vi.fn(),access:vi.fn(),preview:vi.fn(),read:vi.fn()}));
 vi.mock('@/integrations/supabase/client.server',()=>({supabaseAdmin:{rpc:mocks.rpc}}));
 vi.mock('@/lib/wafeq-phase2.server',()=>({phase2Access:mocks.access,phase2PreviewSource:mocks.preview,phase2Read:mocks.read,phase2Students:vi.fn()}));
@@ -13,7 +13,7 @@ it('plans and simulates one new student contact with identical leading-zero refe
  const r=await simulateStudentContactPlan(student,[],field);expect(r).toMatchObject({action:'create',dualReferenceVerified:true,recovered:true,noProviderWrites:true,noTrustedLinkSaved:true});expect(r.payload).toMatchObject({code:'000158',external_id:'000158',custom_fields:{cf_student:'000158'}});
 });
 it('legacy repair preserves other custom fields and never edits identity or replaces a nonempty foreign reference',async()=>{
- const plan=studentContactPlan(student,[legacy],true,field);expect(plan).toMatchObject({action:'repair',contactId:'contact',payload:{code:'000158',external_id:'000158',custom_fields:{cf_student:'000158',cf_other:'Preserve me'}}});expect(plan.payload).not.toHaveProperty('company_identification');
+ const plan=studentContactPlan(student,[legacy],true,field);expect(plan).toMatchObject({action:'repair',contactId:'contact',payload:{code:'000158',external_id:'000158',custom_fields:{cf_student:'000158',cf_other:'Preserve me'}}});expect(plan.payload).toHaveProperty('company_identification',[{type:'NAT',value:student.national_id}]);
  expect(await simulateStudentContactPlan(student,[legacy],field)).toMatchObject({action:'repair',originalContactId:'contact',dualReferenceVerified:true,recovered:true});
  for(const changed of [{external_id:'other'},{custom_fields:{cf_student:'other'}}])expect(studentContactPlan(student,[{...legacy,...changed}],true,field).action).toBe('blocked');
 });
@@ -21,8 +21,9 @@ it('failed enumeration, duplicate identity, missing identifiers and lost previou
  expect(studentContactPlan(student,[],false,field).action).toBe('blocked');expect(studentContactPlan(student,[legacy,legacy],true,field).action).toBe('blocked');expect(studentContactPlan({...student,national_id:''},[],true,field).action).toBe('blocked');expect(studentContactPlan(student,[],true,field,'old').action).toBe('blocked');
  expect(studentContactPlan({...student,address:''},[],true,field).action).toBe('create');expect(studentMatchCategory(matchStudent({...student,address:''},[],true,field))).toBe('missing');
 });
-it('an already verified billing-code and dual-reference customer is reused without creating a simulated or real contact',async()=>{
- const r=await simulateStudentContactPlan(student,[{...legacy,code:'000158',external_id:'000158',custom_fields:{cf_student:'000158'}}],field,'contact');expect(r).toMatchObject({action:'reuse',contactId:'contact',noTrustedLinkSaved:true});expect(mocks.rpc).not.toHaveBeenCalled();
+it('an already verified billing-code and dual-reference customer is reused only when its current values also match',async()=>{
+ const current={...studentContactPayload(student,field),id:'contact'};
+ const r=await simulateStudentContactPlan(student,[current],field,'contact');expect(r).toMatchObject({action:'reuse',contactId:'contact',noTrustedLinkSaved:true});expect(mocks.rpc).not.toHaveBeenCalled();
 });
 it('supplier creation is independent, persists only an isolated result, and never requires student or guardian data',async()=>{
  const r=await phase2SimulateSupplier('actor','org','connection','Synthetic supplier');expect(r.outcome).toBe('succeeded');const call=mocks.rpc.mock.calls.find(([name])=>name==='_wf_p2_sim_save');expect(call?.[1]).toMatchObject({_student:null,_operation:'supplier.create',_request:{name:'Synthetic supplier',is_supplier:true},_result:{isolated:true,noProviderWrites:true,noTrustedLinkSaved:true}});
