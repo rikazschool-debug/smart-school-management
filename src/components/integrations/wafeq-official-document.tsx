@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { Download, Eye, FileCheck2, Loader2, Printer } from 'lucide-react';
+import { Download, Eye, Loader2, Printer, ExternalLink } from 'lucide-react';
 import { downloadWafeqStudentDocument, downloadWafeqStudentInvoice } from '@/lib/wafeq-phase2.functions';
 import { Button } from '@/components/ui/button';
 import type { DocumentRow } from '@/lib/wafeq-documents';
+import { WafeqPdfPreview } from './wafeq-pdf-preview';
 
 // The caller keys this component by connection + document: a late result can never
 // become the next document's file. Only the server-authorized Wafeq original is used.
-export function WafeqOfficialDocument({ orgId, connectionId, document: d }: { orgId: string; connectionId: string; document: DocumentRow }) {
+export type OfficialAction = 'view' | 'download' | 'print';
+export function WafeqOfficialDocument({ orgId, connectionId, document: d, initialAction, children }: { orgId: string; connectionId: string; document: DocumentRow; initialAction?: OfficialAction | undefined; children?: ReactNode }) {
   const invoice = useServerFn(downloadWafeqStudentInvoice), other = useServerFn(downloadWafeqStudentDocument);
   const [file, setFile] = useState<{ blob: Blob; filename: string }>();
   const [actionError, setActionError] = useState('');
   const [url, setUrl] = useState('');
+  const [intent, setIntent] = useState<OfficialAction | undefined>(initialAction);
   useEffect(() => {
     if (!file) return;
     const next = URL.createObjectURL(file.blob); setUrl(next);
@@ -29,6 +32,7 @@ export function WafeqOfficialDocument({ orgId, connectionId, document: d }: { or
     return { blob: new Blob([Uint8Array.from(raw, c => c.charCodeAt(0))], { type: 'application/pdf' }), filename: result.filename };
   }, onSuccess: setFile });
   const available = !!d['studentId'] && !!d['_display_branch'] && ['invoices', 'payments', 'credit_notes'].includes(String(d['resource']));
+  useEffect(() => { if (initialAction && available) prepare.mutate(); }, []);
   const open = (print: boolean) => {
     setActionError('');
     const tab = window.open(print ? '' : url, '_blank');
@@ -50,25 +54,29 @@ export function WafeqOfficialDocument({ orgId, connectionId, document: d }: { or
       tab.document.body.replaceChildren(frame);
     }
   };
-  return <section aria-label="النسخة الأصلية من وافق" className="space-y-3 rounded-xl border bg-muted/30 p-4">
-    <div className="flex items-center gap-2"><FileCheck2 className="size-5 text-primary" aria-hidden="true"/><h4 className="font-semibold">النسخة الأصلية من وافق</h4></div>
-    <p className="text-sm text-muted-foreground">تجهيز نسخة المستند الصادر من وافق فقط، دون إنشاء فاتورة أو سند جديد.</p>
-    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-      {!file && <Button className="col-span-2" disabled={!available || prepare.isPending} onClick={() => { setActionError(''); prepare.mutate(); }}>
-        {prepare.isPending ? <Loader2 className="size-4 animate-spin" aria-hidden="true"/> : <FileCheck2 className="size-4" aria-hidden="true"/>}{prepare.isPending ? 'جارٍ تجهيز الأصل…' : prepare.isError ? 'إعادة تجهيز النسخة الرسمية' : 'تجهيز النسخة الرسمية'}
-      </Button>}
-      <Button variant="outline" disabled={!url} onClick={() => open(false)}><Eye className="size-4" aria-hidden="true"/>عرض الأصل</Button>
-      <Button variant="outline" disabled={!url} onClick={() => {
-        if (!file) return;
-        const a = window.document.createElement('a'); a.href = url; a.download = file.filename;
-        window.document.body.appendChild(a); a.click(); a.remove();
-      }}><Download className="size-4" aria-hidden="true"/>تحميل الأصل</Button>
-      <Button variant="outline" disabled={!url} onClick={() => open(true)}><Printer className="size-4" aria-hidden="true"/>طباعة الأصل</Button>
+  const act = (action: OfficialAction) => {
+    setIntent(action); setActionError('');
+    if (!file || !url) { if (!prepare.isPending) prepare.mutate(); return; }
+    if (action === 'print') open(true);
+    if (action === 'download') {
+      const a = window.document.createElement('a'); a.href = url; a.download = file.filename;
+      window.document.body.appendChild(a); a.click(); a.remove();
+    }
+  };
+  return <section aria-label="النسخة الأصلية من وافق" className="min-w-0 space-y-3 rounded-xl border bg-muted/30 p-3">
+    <div className="sticky top-0 z-10 grid grid-cols-2 gap-2 rounded-lg bg-background p-2 sm:flex sm:flex-wrap">
+      <Button variant={intent === 'view' ? 'default' : 'outline'} disabled={!available || prepare.isPending} onClick={() => act('view')}><Eye className="size-4" aria-hidden="true"/>عرض الأصل</Button>
+      <Button variant="outline" disabled={!available || prepare.isPending} onClick={() => act('download')}><Download className="size-4" aria-hidden="true"/>{file ? 'تحميل الأصل' : 'تحميل PDF'}</Button>
+      <Button variant="outline" disabled={!available || prepare.isPending} onClick={() => act('print')}><Printer className="size-4" aria-hidden="true"/>طباعة الأصل</Button>
+      {file && <Button variant="ghost" disabled={!url} onClick={() => open(false)}><ExternalLink className="size-4" aria-hidden="true"/>فتح في نافذة مستقلة</Button>}
     </div>
-    {file && <p role="status" className="text-sm text-primary">النسخة الأصلية جاهزة للعرض والتحميل والطباعة.</p>}
+    {prepare.isPending && <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden="true"/>جارٍ قراءة الأصل من وافق…</p>}
+    {file && <p role="status" className="text-sm text-primary">{intent === 'download' ? 'النسخة الأصلية جاهزة؛ اضغط «تحميل الأصل» لحفظ الملف.' : intent === 'print' ? 'النسخة الأصلية جاهزة؛ اضغط «طباعة الأصل» لفتح الطباعة.' : 'النسخة الأصلية جاهزة للعرض والتحميل والطباعة.'}</p>}
     {!available && <p className="text-sm text-muted-foreground">يلزم ربط طالب فريد ونطاق عرض متحقق لإتاحة النسخة.</p>}
-    {prepare.isError && <p role="alert" className="text-sm text-destructive">{prepare.error instanceof Error ? prepare.error.message : 'تعذر تجهيز الأصل؛ حاول مرة أخرى'}</p>}
+    {prepare.isError && <div role="alert" className="space-y-2 text-sm text-destructive"><p>{prepare.error instanceof Error ? prepare.error.message : 'تعذر تجهيز الأصل؛ حاول مرة أخرى'}</p><Button variant="outline" disabled={prepare.isPending} onClick={() => prepare.mutate()}>إعادة المحاولة</Button></div>}
     {actionError && <p role="alert" className="text-sm text-destructive">{actionError}</p>}
     {file && <p className="text-xs text-muted-foreground">تفتح الطباعة النسخة الأصلية في نافذة مستقلة؛ يمكنك أيضًا طباعتها من عارض PDF بعد التحميل.</p>}
+    {file && intent === 'view' && <WafeqPdfPreview blob={file.blob}/>}
+    {children}
   </section>;
 }

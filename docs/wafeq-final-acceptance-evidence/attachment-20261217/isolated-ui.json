@@ -1,0 +1,13 @@
+{
+  "evidenceLevel": "ISOLATED_UI_EXISTING_PAIR_REAL_ORIGINAL_BYTES",
+  "authenticatedCase15": false,
+  "physicalPrint": false,
+  "checks": [
+    "desktop table, original pair only, combined filters persisted in URL",
+    "local PDF canvas renders Wafeq original with zoom; invoice download bytes match; original print window opens",
+    "linked authorized pair navigation clears old file and downloads the exact payment original",
+    "mobile cards and RTL original preview fit390px with no page overflow",
+    "actual XLSX file downloaded after fresh fixture read; filtered original pair only"
+  ],
+  "errors": []
+}

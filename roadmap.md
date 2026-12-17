@@ -15,3 +15,8 @@
 - [x] Current UI continuation: original-only prepare/view/download/print in details, keyed file lifecycle, compact RTL folds and freshly authorized Excel export;50 affected tests and isolated real-byte downloads/XLSX verified.
 - [x] Actual unauthenticated financial link and five document server functions denied; existing approved pair115/15/50/65 and posting=false reconfirmed by read only.
 - [ ] Original-org authenticated positive and child/student/branch privacy journeys remain blocked by unavailable authorized session; do not substitute administrative helper/isolated UI evidence.
+
+- [x] Attachment continuation: direct original actions and in-app zoomable PDF preview; sticky document actions, linked-pair navigation, responsive register filters and numeric Excel; preserve prior successes.
+- [x] Check affected tests, isolated actual-byte browser preview/export, actual unauthenticated refusals, and update the18-case report with each evidence level.
+
+- [ ] Original-org session acceptance, independent origin, and complete per-action audit evidence remain open; no bypass/real-user permission changes. Current report: docs/WAFEQ-ATTACHMENT-CLOSURE-20261217.md.

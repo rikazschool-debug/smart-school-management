@@ -1,0 +1,39 @@
+{
+  "realUnauthenticatedApp": true,
+  "directLinkDenied": true,
+  "serverFunctions": [
+    {
+      "name": "workspace/export source",
+      "denied": true,
+      "status": 401
+    },
+    {
+      "name": "invoice detail",
+      "denied": true,
+      "status": 401
+    },
+    {
+      "name": "payment detail",
+      "denied": true,
+      "status": 401
+    },
+    {
+      "name": "invoice original",
+      "denied": true,
+      "status": 401
+    },
+    {
+      "name": "payment original",
+      "denied": true,
+      "status": 401
+    }
+  ],
+  "inOrgPrivacy": "NOT TESTED: no authorized session and no changes to real memberships",
+  "errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "evidenceLevel": "ISOLATED_UI_DOWNLOADS_COMPARED_WITH_PREVIOUSLY_READ_ORIGINALS",
+  "newProviderRequests": 0,
+  "providerWrites": 0,
+  "financialWrites": 0,
+  "documents": [
+    {
+      "kind": "invoice",
+      "bytes": 153415,
+      "sha256": "67217cc6e5e8133adce185cd5646e3642fdeb1f3f9c74a5d1aaafdd7ee6a9296",
+      "matchesPriorOriginal": true
+    },
+    {
+      "kind": "payment",
+      "bytes": 226176,
+      "sha256": "28f3063e0c8b9a13a8a821a95956048c5a5a543c14a8464a89b332035a55d83b",
+      "matchesPriorOriginal": true
+    }
+  ]
+}

@@ -34,3 +34,9 @@ it('independently reviewed school resolves shared-branch display without alterin
  mocks.from.mockImplementation(table=>{if(table!=='wf_school_links')return original(table);const result={error:null,data:[{school_id:'school',branch_id:'branch',approved:true},{school_id:'other-school',branch_id:'branch',approved:true}]};const q={select:()=>q,eq:()=>q,then:(resolve:(v:unknown)=>unknown)=>Promise.resolve(result).then(resolve)};return q;});
  const r=await documentWorkspace('accountant',org,connection);expect(r.documents).toHaveLength(2);expect(r.documents.find(d=>d['id']==='invoice')).toMatchObject({_display_school:'school',branch:null,_accounting_branch:null});expect(r.documents.find(d=>d['id']==='payment')).toMatchObject({_display_school:'school',_display_source:'invoice_allocations'});
 });
+
+it('income account code is taken from the exact authorized account reference, never guessed',async()=>{
+ const original=mocks.from.getMockImplementation()!;
+ mocks.from.mockImplementation(table=>{if(table!=='wf_reference')return original(table);const result={error:null,data:[{resource:'invoices',external_id:'invoice',payload:{...invoice,line_items:[{account:'income',amount:115}]}},{resource:'accounts',external_id:'income',payload:{id:'income',account_code:'418',name_ar:'إيرادات النقل المدرسي'}}]};const q={select:()=>q,eq:()=>q,in:()=>q,is:()=>q,order:()=>q,range:async()=>result};return q;});
+ const r=await documentWorkspace('owner',org,connection);expect(r.documents[0]?.['line_items']).toEqual([expect.objectContaining({accountCode:'418',accountLabel:'إيرادات النقل المدرسي'})]);
+});

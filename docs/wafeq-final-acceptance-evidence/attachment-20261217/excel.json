@@ -1,0 +1,15 @@
+{
+  "evidenceLevel": "ISOLATED_UI_ACTUAL_DOWNLOADED_XLSX",
+  "rows": 2,
+  "studentNumberType": "text",
+  "financialCellType": "number",
+  "invoice": [
+    115,
+    15,
+    50,
+    65
+  ],
+  "payment": 50,
+  "inapplicablePaymentFields": "empty",
+  "RTL": true
+}
