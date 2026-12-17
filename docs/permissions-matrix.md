@@ -1431,3 +1431,5 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 | --- | --- | --- |
 | Open/close general sending and choose approved academic years (wf_posting_set, reason + audit) | yes — demo connected connection on the test backend only | no |
 - Wafeq automatic invoice on save: any user with can_edit_students; opening the sending switch is the delegation.
+
+2026-12-18 Riyadh (internal receipt preview): display-only consolidation of ReceiptsList onto the existing shared ReceiptButtons. Existing caller-bound sf_receipts and sf_student_receipts authority unchanged; receipt/collection IDs are already returned by those authorized RPCs. No table writes, provider sends, permissions, posting activation or publication.

@@ -173,6 +173,11 @@ export function ReceiptButtons({ r }: { r: Row }) { const tx = useT();
     <Button size="sm" variant="ghost" onClick={() => void receiptPdf(r).catch((e) => toast.error(arabicError(e)))}>PDF</Button>
     <Button size="sm" variant="ghost" onClick={() => printPage(tx("sf.t27", { p0: r["number"] }), receiptHtml(r, brand))}>{tx("sf.045")}</Button>
   </span><Dialog open={open} onOpenChange={setOpen}><DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-4xl overflow-y-auto sm:max-w-4xl"><DialogHeader><DialogTitle>{tx("sf.347")} {String(r["number"])}</DialogTitle></DialogHeader>
+    <dl className="grid gap-2 rounded-lg bg-muted p-3 text-xs sm:grid-cols-2" aria-label="هوية السند والتحصيل">
+      <div><dt>معرّف السند الداخلي</dt><dd className="break-all" dir="ltr">{String(r["id"] ?? "—")}</dd></div>
+      <div><dt>معرّف التحصيل المرتبط</dt><dd className="break-all" dir="ltr">{String(r["collection_id"] ?? "—")}</dd></div>
+    </dl>
+    <p className="text-xs text-muted-foreground">هذه معاينة للسند المحفوظ فقط؛ فتحها لا يسجل سدادًا ولا يرسله إلى وافق. تشابه المبلغ أو التاريخ لا يعني أن السندين عملية واحدة؛ قارن رقم السند ومعرّف التحصيل.</p>
     <div data-testid="receipt-preview" className="overflow-x-auto rounded-lg border bg-background p-3 sm:p-6"><div className="min-w-[640px]" dangerouslySetInnerHTML={{ __html: receiptHtml(r, brand) }} /></div>
     <div className="flex justify-end gap-2"><Button variant="outline" onClick={() => void receiptPdf(r).catch((e) => toast.error(arabicError(e)))}>PDF</Button><Button variant="outline" onClick={() => printPage(tx("sf.t27", { p0: r["number"] }), receiptHtml(r, brand))}>{tx("sf.045")}</Button></div>
   </DialogContent></Dialog></>;
@@ -181,7 +186,6 @@ export function ReceiptButtons({ r }: { r: Row }) { const tx = useT();
 /** Receipts register with search by number/reference/name and date/method filters. */
 export function ReceiptsList({ schoolId, yearId, yearName, allYears = true, onAllYearsChange }: { schoolId: string; yearId: string; yearName: string; allYears?: boolean; onAllYearsChange: (value: boolean) => void }) { const tx = useT();
   const [q, setQ] = useState(""); const [from, setFrom] = useState(""); const [to, setTo] = useState(""); const [method, setMethod] = useState("");
-  const [view, setView] = useState<Row | null>(null);
   const list = useQuery({ queryKey: [...SF_KEY, "receipts", schoolId, q, from, to, method, allYears ? "" : yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_receipts", { _school: schoolId, _q: q || null, _from: from || null, _to: to || null, _method: method || null, _year: allYears || !yearId ? null : yearId }); if (error) throw error; return data as Row[]; }, retry: false });
   // The authorized RPC includes carried arrears in their target year; snapshot years are labels, not access checks.
   const shown = list.data ?? []; const rs = useRowSelect(shown.length);
@@ -195,8 +199,6 @@ export function ReceiptsList({ schoolId, yearId, yearName, allYears = true, onAl
     <section className="space-y-3">
       <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-bold">{tx("sf.278")}</h2>{rs.note}
         <span className="ms-auto flex gap-1"><Button size="sm" variant="outline" onClick={() => exp("pdf")}>PDF</Button><Button size="sm" variant="outline" onClick={() => exp("xlsx")}>Excel</Button><Button size="sm" variant="outline" onClick={() => exp("print")}>{tx("sf.045")}</Button></span></div>
-      <Dialog open={!!view} onOpenChange={(o) => !o && setView(null)}><DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-4xl overflow-y-auto sm:max-w-4xl"><DialogHeader><DialogTitle>{tx("sf.347")} {String(view?.["number"] ?? "")}</DialogTitle></DialogHeader>
-        {view && <><div className="rounded-xl border bg-background p-6" dangerouslySetInnerHTML={{ __html: receiptHtml(view) }} /><div className="flex justify-end"><ReceiptButtons r={view} /></div></>}</DialogContent></Dialog>
       <div className="flex flex-wrap gap-2">
         <Input className="max-w-xs" placeholder={tx("sf.280")} value={q} onChange={(e) => setQ(e.target.value)} />
         <Input type="date" aria-label={tx("sf.281")} className="w-40" value={from} onChange={(e) => setFrom(e.target.value)} />
@@ -207,7 +209,7 @@ export function ReceiptsList({ schoolId, yearId, yearName, allYears = true, onAl
       {list.error ? <p className="text-sm text-muted-foreground">{arabicError(list.error)}</p> : <div className="overflow-x-auto rounded-2xl border bg-card">
         <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr><th className="p-2">{rs.head}</th>{RH.map((h) => <th key={h} className="whitespace-nowrap p-2 text-start">{h}</th>)}<th className="p-2" /></tr></thead>
           <tbody>{shown.map((r, i) => { const s = r["snapshot"] as Row; const st = (s["student"] ?? {}) as Row; return <tr key={r["id"]} className="border-t hover:bg-muted/30"><td className="p-2">{rs.cell(i)}</td><td className="p-2 font-mono" dir="ltr">{r["number"]}</td><td className="p-2">{s["paid_at"]}</td><td className="p-2">{st["name"]}</td><td className="p-2" dir="ltr">{st["csmart_no"] || "—"}</td><td className="p-2">{s["school"] || "—"}</td><td className="p-2">{st["stage"] || "—"}</td><td className="p-2">{[st["grade"], st["section"]].filter(Boolean).join(" / ") || "—"}</td><td className="p-2 font-semibold">{money(s["amount"])}</td><td className="p-2 font-semibold text-primary">{money(yAmt(r))}</td><td className="p-2">{METHOD_AR[s["method"]]}</td><td className="p-2" dir="ltr">{s["ref"] || "—"}</td><td className="p-2">{r["status"] === "cancelled" ? <span className="rounded bg-destructive/10 px-1 text-destructive">{tx("sf.090")}</span> : tx("sf.269")}</td>
-            <td className="p-2"><span className="flex items-center gap-1"><Button size="icon" variant="ghost" aria-label={tx("sf.283")} title={tx("sf.283")} onClick={() => setView(r)}><Eye className="size-4" /></Button><ReceiptButtons r={r} /></span></td></tr>; })}</tbody></table>
+            <td className="p-2"><ReceiptButtons r={r} /></td></tr>; })}</tbody></table>
         {!list.isLoading && !shown.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.357")}</p>}
         {shown.length > 0 && <p className="border-t p-2 text-sm">{tx("sf.358")} <b>{shown.length}</b> · {yearScoped ? tx("sf.284") : tx("sf.285")}: <b>{money(shown.reduce((a, r) => a + yAmt(r), 0))}</b></p>}
       </div>}

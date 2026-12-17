@@ -1,5 +1,11 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Internal receipt preview —18 Dec Riyadh
+- [x] Confirmed RC-000024 is the sole stored receipt for the existing500 collection; removed the register's duplicate view control and nested preview path.
+- [x] Shared preview labels receipt and collection IDs; equal-amount separate receipts remain separate. No financial write, resend, posting activation or publication.
+- [x]12 regression tests passed; build OK. Shared viewer opens one dialog and preserves distinct equal-amount receipts without write RPCs.
+- [ ] Owner signed-in page verification unavailable: user-managed Auth refuses session issuance; no credentials requested.
+
 ## Saved500 collection for synthetic0002 —closed21:57 UTC
 - [x] Confirmed exactly one500 mada collection ad5d07a0-a096-4371-8884-db2de15aa440 on student1c885d90, allocated to existing1000 obligation f301821e; not Kadi. No collection write or reversal.
 - [x] Replaced RPC-only finance-table direct reads in collection handoff and original-key recovery with caller-bound sf_get; collect/bank-approve guards remain.30 focused tests passed. Actual authenticated-role read-only transaction: direct SELECT0 rows, sf_get1 matching500, sf_can collect=true.

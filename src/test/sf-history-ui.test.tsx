@@ -76,7 +76,7 @@ it('selected-current-year register retains server-authorized carried receipt and
   expect(await screen.findByText('RC-000022')).toBeInTheDocument();
   expect(screen.getAllByText(money(40)).length).toBeGreaterThan(0);
   expect(mock.rpc.mock.calls.find(([name]) => name === 'sf_receipts')?.[1]['_year']).toBe('current');
-  fireEvent.click(screen.getAllByRole('button', { name: 'عرض السند' })[1]!);
+  fireEvent.click(screen.getByRole('button', { name: 'عرض السند' }));
   expect(await screen.findByTestId('receipt-preview')).toHaveTextContent('1449/1450');
 });
 
@@ -87,4 +87,24 @@ it('receipt RPC rejection never displays a receipt from a denied response', asyn
   render(provider(<ReceiptsList schoolId="school" yearId="current" yearName="2027/2028" allYears onAllYearsChange={() => {}} />));
   expect(await screen.findByText('غير مصرح')).toBeInTheDocument();
   expect(screen.queryByText('RC-000022')).not.toBeInTheDocument();
+});
+
+it('opens one saved preview per receipt and keeps equal-amount collections distinct without writes', async () => {
+  setup();
+  mock.rpc.mockResolvedValue({ data: [receipt, { ...receipt, id: 'receipt-two', collection_id: 'collection-two', number: 'RC-000023' }], error: null });
+  render(provider(<ReceiptsList schoolId="school" yearId="current" yearName="2027/2028" allYears onAllYearsChange={() => {}} />));
+  await screen.findByText('RC-000023');
+  const actions = screen.getAllByRole('button', { name: 'عرض السند' });
+  expect(actions).toHaveLength(2);
+  fireEvent.click(actions[0]!);
+  expect(await screen.findByTestId('receipt-preview')).toHaveTextContent('RC-000022');
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  expect(screen.getByText('collection', { exact: true })).toBeInTheDocument();
+  expect(screen.queryByText('collection-two', { exact: true })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  fireEvent.click(actions[1]!);
+  expect(await screen.findByTestId('receipt-preview')).toHaveTextContent('RC-000023');
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  expect(screen.getByText('collection-two', { exact: true })).toBeInTheDocument();
+  expect(mock.rpc.mock.calls.every(([name]) => name === 'sf_receipts')).toBe(true);
 });
