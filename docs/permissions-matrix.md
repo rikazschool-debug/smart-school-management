@@ -1352,6 +1352,10 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 - Dec17 carried receipts: server-authorized sf_receipts/sf_student_receipts remain the only receipt access gate; academic year_allowed still gates historical sf_get calls. No policy, role, grant or financial data change.
 
+## 2026-12-17 — Wafeq worker continuation follow-up
+- No role, grant, RLS or membership changed. The contact task used the existing service-only resume/worker path; the private preview gateway refused it before the app, and the previous documented worker destination was restored. Outbox remains review/current_preview_worker_gateway_401.
+- Student-file status remains session-derived and its positive authorized journey is NOT TESTED because user-managed Auth session issuance is unavailable. No impersonation, credential request or permission bypass. Test-only fixture corrections add no runtime authority.
+
 - Dec17 matching readiness: existing owner-authorized _wf_p2_readiness gate precedes scoped read-only link counts/test-record classification; no policies, permissions, student/link data or financial actions changed. Non-owner finance views retain their existing scoped indicators.
 
 ## Dec17 — Independent Wafeq document display-scope review
