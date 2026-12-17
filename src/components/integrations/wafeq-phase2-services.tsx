@@ -12,7 +12,6 @@ import { getWafeqPhase2Services, saveWafeqPhase2Service, approveWafeqPhase2Servi
 import { WAFEQ_PHASE2_ITEMS } from '@/lib/wafeq-phase2-map';
 import { p2Row, p2Rows } from '@/lib/wafeq-phase2';
 import { wafeqSearch } from '@/lib/wafeq-model';
-import { Card } from './shared';
 export function WafeqPhase2ServiceBindings({ orgId, connectionId, onDirty }: { orgId: string; connectionId: string; onDirty: (dirty: boolean) => void }) {
   const get = useServerFn(getWafeqPhase2Services), save = useServerFn(saveWafeqPhase2Service), approveMatches = useServerFn(approveWafeqPhase2ServiceMatches), cache = useQueryClient();
   const navigate = useNavigate(), search = useSearch({ strict: false }), filters = wafeqSearch(search as Record<string, unknown>);
@@ -24,7 +23,9 @@ export function WafeqPhase2ServiceBindings({ orgId, connectionId, onDirty }: { o
   const bulkMutation = useMutation({ mutationFn: () => approveMatches({ data: { orgId, connectionId, schoolId: school, yearId: year } }), onSuccess: async result => { onDirty(false); await cache.invalidateQueries({ queryKey: ['wafeq', orgId, connectionId, 'phase2-services'] }); toast.success(`اعتُمد ${result.approved} رابطًا؛ تُرك ${result.skipped} مصدرًا بلا مطابقة حتمية.`, { duration: 5000, closeButton: true }); }, onError: e => toast.error(arabicError(e), { description: 'تحقق من تطابق الصنف والفرع ثم أعد المحاولة.', duration: 5000, closeButton: true }) });
   const reset = () => { setSchool(''); setYear(''); setStage(''); setGrade(''); setSku(''); setApproved(false); onDirty(false); };
   const names = (key: string, id: unknown) => String(p2Rows(query.data?.[key]).find(r => r['id'] === id)?.['name'] ?? 'غير متحقق');
-  return <Card title="ربط الخدمات حسب الفرع والمرحلة والصف وخيار النقل">
+  return <details className="rounded-xl border bg-card shadow-sm">
+    <summary className="cursor-pointer list-none px-4 py-3 font-display text-sm font-bold">ربط الخدمات حسب الفرع والمرحلة والصف وخيار النقل<span className="float-end text-xs font-normal text-muted-foreground">عرض القسم</span></summary>
+    <div className="space-y-3 border-t p-4">
     <p className="mb-3 text-sm">حدد المصدر من هيكل العام، ثم الصنف من الخريطة المعتمدة صراحةً. حفظ المسودة لا يفعّلها؛ الاعتماد يتطلب تطابق الصنف ومعرّف الفرع الأصلي، دون تغيير الفروع الحالية أو أسعار وافق.</p>
     {query.isPending ? <LoadingState /> : query.isError ? <ErrorState message="تعذر قراءة إعداد الخدمات" /> : <>
       <form className="grid gap-3 sm:grid-cols-2" onSubmit={async e => { e.preventDefault(); if (await ask(approved ? 'اعتماد الربط المحلي بعد التحقق من المراجع الأصلية؟' : 'حفظ ربط مسودة غير فعال داخل ركاز فقط؟')) mutation.mutate(); }}>
@@ -42,5 +43,6 @@ export function WafeqPhase2ServiceBindings({ orgId, connectionId, onDirty }: { o
       {school && year && <section className="mt-4 rounded-lg border p-3" aria-label="اعتماد المطابقات الحتمية"><p className="mb-2 text-sm">يعتمد هذا الإجراء الصفوف وخيارات النقل التي لها صنف واحد مطابق في الملف المعتمد، مع إعادة قراءة كل رابط بعد حفظه. لا يغيّر الأصناف أو الفروع أو الأسعار.</p><Button type="button" variant="outline" disabled={bulkMutation.isPending} onClick={async () => { if (await ask('اعتماد جميع روابط الخدمات المطابقة لهذا العام بعد التحقق من الأصناف والفرع؟')) bulkMutation.mutate(); }}>{bulkMutation.isPending ? 'جارٍ اعتماد الروابط والتحقق منها' : 'اعتماد الروابط المطابقة لهذا العام'}</Button></section>}
       <div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr>{['المدرسة','العام','المرحلة والصف أو خيار النقل','الصنف','الحالة'].map(t => <th className="p-2 text-start" key={t}>{t}</th>)}</tr></thead><tbody>{p2Rows(query.data?.['links']).filter(l => !school || l['school_id'] === school).map(l => <tr className="border-t" key={String(l['id'])}><td className="p-2">{names('schools',l['school_id'])}</td><td className="p-2">{names('years',l['year_id'])}</td><td className="p-2">{l['kind'] === 'tuition' ? `${names('stages', l['stage_id'])} / ${names('grades',l['grade_id'])}` : `${String(l['source_transport_type'])} → ${String(l['transport_option'])}`}</td><td className="p-2"><bdi>{String(l['sku'])}</bdi></td><td className="p-2">{l['approved'] ? 'متحقق محليًا؛ يعاد فحصه عند المعاينة' : 'مسودة غير فعالة'}</td></tr>)}</tbody></table></div>
     </>}
-  </Card>;
+    </div>
+  </details>;
 }
