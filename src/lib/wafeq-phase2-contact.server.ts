@@ -2,10 +2,10 @@
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { phase2Access, phase2Read, phase2Students, phase2Lookup } from './wafeq-phase2.server';
 import {
-  contactPayloadMatches, PHASE2_ACADEMIC_YEAR_FIELD, PHASE2_CONTACT_FIELD_SPECS,
-  phase2AcademicYearField, phase2ContactFieldMap, phase2ContactFieldsReady, phase2TextField,
+  contactPayloadMatches, PHASE2_CONTACT_FIELD_SPECS,
+  phase2AcademicYearField, phase2ContactFieldMap, phase2TextField,
   studentContactPlan, studentNumberField, studentContactMissing, studentContactPayload,
-  p2Row, type P2Row, type Phase2FieldSpec,
+  p2Row, type P2Row,
 } from './wafeq-phase2';
 import { approvedRead, WAFEQ_WRITE_TEST_CONNECTIONS } from './wafeq.server';
 import { authHeaders } from './wafeq';
@@ -40,35 +40,13 @@ async function audit(actor: string, org: string, connection: string, action: str
   if (r.error) throw new Error('تعذر تسجيل تدقيق جهة الاتصال');
 }
 
-/** Reuse unique compatible definitions; create only an absent approved demo field and prove it by GET. */
-async function ensurePhase2Fields(actor: string, org: string, connection: string, initial: P2Row, approval: { id?: string }) {
-  let fields = await phase2Read(actor, org, connection, 'custom-fields', 'customers');
-  const specs: readonly Phase2FieldSpec[] = [...PHASE2_CONTACT_FIELD_SPECS, PHASE2_ACADEMIC_YEAR_FIELD];
-  for (const spec of specs) {
+/** Existing definitions only: capacity-limited fields are deferred, never created or deleted. */
+async function existingPhase2Fields(actor: string, org: string, connection: string) {
+  const fields = await phase2Read(actor, org, connection, 'custom-fields', 'customers');
+  for (const spec of PHASE2_CONTACT_FIELD_SPECS) {
     if (phase2TextField(fields, spec)) continue;
     const related = fields.filter(field => (field['name_ar'] === spec.label || field['name'] === spec.label || field['name'] === spec.name) && Array.isArray(field['apply_to']) && field['apply_to'].includes(spec.applyTo));
-    if (related.length) throw new Error(`تعريف الحقل «${spec.label}» مكرر أو غير متوافق؛ لا يُنشأ بديل`);
-    const current = await phase2Access(actor, org, connection);
-    assertSameAuthority(current, initial, approval, connection);
-    const headers = authHeaders(current['auth_method'] === 'oauth' ? { kind: 'bearer', value: String(current['access_token']) } : { kind: 'apiKey', value: String(current['api_key']) }, String(current['wafeq_organization_id']));
-    headers.set('Content-Type', 'application/json');
-    const digest = requestHash([connection, current['revision'], current['wafeq_organization_id'], spec]);
-    headers.set('X-Wafeq-Idempotency-Key', `${digest.slice(0, 8)}-${digest.slice(8, 12)}-${digest.slice(12, 16)}-${digest.slice(16, 20)}-${digest.slice(20, 32)}`);
-    await audit(actor, org, connection, 'student.contact.field.requested', { key: spec.key, apply_to: spec.applyTo });
-    const response = await fetch('https://api.wafeq.com/v1/custom-fields/', {
-      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(15000), headers,
-      body: JSON.stringify({ name: spec.name, name_ar: spec.label, apply_to: [spec.applyTo], config: { field_type: 'TEXT' }, is_active: true, is_required: false, is_line_item_field: false }),
-    });
-    if (!response.ok) {
-      await audit(actor, org, connection, response.status >= 400 && response.status < 500 ? 'student.contact.field.rejected' : 'student.contact.field.unknown', { key: spec.key, apply_to: spec.applyTo, http_status: response.status });
-      await response.body?.cancel();
-      throw new Error(`تعذر تجهيز الحقل «${spec.label}» برمز HTTP ${response.status}؛ لم تُرسل جهة الاتصال`);
-    }
-    await response.body?.cancel();
-    fields = await phase2Read(actor, org, connection, 'custom-fields', 'customers');
-    const created = phase2TextField(fields, spec);
-    if (!created) throw new Error(`لم تثبت القراءة اللاحقة تعريف الحقل «${spec.label}»`);
-    await audit(actor, org, connection, 'student.contact.field.verified', { key: spec.key, field_id: created['id'], apply_to: spec.applyTo });
+    if (related.length) throw new Error(`تعريف الحقل «${spec.label}» مكرر أو غير متوافق؛ لا يُستبدل`);
   }
   return fields;
 }
@@ -84,8 +62,11 @@ export async function executePhase2Contact(actor: string, org: string, connectio
   // Refuse another academic record carrying the same national identity in this group.
   const peers = await phase2Students(actor, org, connection, 0, String(student.national_id));
   if (peers.total !== 1 || peers.students[0]?.id !== studentId) throw new Error('هوية الطالب مشتركة بين سجلات؛ يلزم حسم التعارض دون دمج');
-  const fields = await ensurePhase2Fields(actor, org, connection, initial, approval), field = studentNumberField(fields);
-  if (!field || !phase2ContactFieldsReady(fields) || !phase2AcademicYearField(fields)) throw new Error('لم تكتمل تعريفات حقول جهة الاتصال والعام الدراسي');
+  const fields = await existingPhase2Fields(actor, org, connection), field = studentNumberField(fields);
+  if (!field) throw new Error('يلزم حقل رقم الطالب المتحقق؛ لا إرسال');
+  const syncedFields = PHASE2_CONTACT_FIELD_SPECS.filter(spec => !!phase2TextField(fields, spec)).map(spec => spec.label);
+  const deferredFields = PHASE2_CONTACT_FIELD_SPECS.filter(spec => !phase2TextField(fields, spec)).map(spec => spec.label);
+  await audit(actor, org, connection, 'student.contact.fields.existing', { synced_fields: syncedFields, deferred_fields: deferredFields, no_field_writes: true });
   const contacts = await phase2Read(actor, org, connection, 'contacts', 'customers');
   const plan = studentContactPlan(student, contacts, true, field, student.previous ?? undefined, fields);
   if (plan.action === 'blocked') throw new Error(plan.match.reason);
@@ -96,7 +77,7 @@ export async function executePhase2Contact(actor: string, org: string, connectio
     const prior = await supabaseAdmin.from('wf_phase2_contact_runs').select('id').eq('connection_id', connection).eq('student_id', studentId).order('created_at', { ascending: false }).limit(1).maybeSingle();
     if (prior.error) throw new Error('تعذر قراءة المحاولة السابقة');
     if (prior.data) await finish(prior.data.id, 'succeeded', plan.contactId);
-    return { ...result, reason: 'حُفظ الربط بعد قراءة الهوية والمراجع والبيانات الدراسية من وافق؛ لم يُرسل طلب إنشاء جديد' };
+    return { ...result, syncedFields, deferredFields, reason: 'حُفظ الربط بعد التحقق من الحقول المتاحة؛ لم يُرسل طلب إنشاء جديد، والحقول غير المتاحة مؤجلة' };
   }
   const patch = plan.action === 'repair' || plan.action === 'update';
   const payload = validateContract('contact', plan.payload!, patch ? 'PATCH' : 'POST');
@@ -131,7 +112,7 @@ export async function executePhase2Contact(actor: string, org: string, connectio
     const result = await phase2Lookup(actor, org, connection, studentId, true);
     if (!result.contactId || result.contactId !== (patch ? plan.contactId : result.contactId)) throw new Error('لم تثبت القراءة اللاحقة هوية العميل والمراجع والبيانات الدراسية');
     await finish(run, 'succeeded', result.contactId);
-    return { ...result, reason: patch ? 'حُدثت جهة الاتصال نفسها وحُفظ الربط بعد التحقق الفعلي من جميع الحقول' : 'أُنشئ العميل وحُفظ الربط بعد التحقق الفعلي من جميع الحقول' };
+    return { ...result, syncedFields, deferredFields, reason: patch ? 'حُدثت جهة الاتصال نفسها وحُفظ الربط بعد التحقق الفعلي من الحقول المتاحة؛ غير المتاح مؤجل' : 'أُنشئ العميل وحُفظ الربط بعد التحقق الفعلي من الحقول المتاحة؛ غير المتاح مؤجل' };
   } catch (error) {
     // Never recycle a claim after a timeout, connection loss, stale fence or failed readback.
     if (!rejected) await finish(run, 'unknown', null).catch(() => undefined);

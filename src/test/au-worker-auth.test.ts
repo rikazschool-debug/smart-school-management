@@ -29,3 +29,21 @@ it('refuses missing and invalid worker credentials before any queued work runs',
   expect(mocks.contacts).not.toHaveBeenCalled();
   expect(mocks.sync).not.toHaveBeenCalled();
 });
+
+it('valid scheduler credentials invoke the shared worker once without enabling financial posting', async () => {
+  mocks.rpc.mockResolvedValue({data:true,error:null});
+  mocks.render.mockResolvedValue({completed:0});
+  mocks.contacts.mockResolvedValue({completed:1,review:0,financialPostingEnabled:false});
+  mocks.sync.mockResolvedValue({completed:0,deferred:0,noBalanceChanges:true,financialPostingEnabled:false});
+  const response=await handleAutomationWorker(new Request('https://preview.test/api/public/automation/worker',{method:'POST',headers:{authorization:'Bearer synthetic-test-only'}}));
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({contacts:{completed:1,financialPostingEnabled:false},wafeq:{noBalanceChanges:true,financialPostingEnabled:false}});
+  expect(mocks.contacts).toHaveBeenCalledTimes(1);expect(mocks.sync).toHaveBeenCalledTimes(1);
+});
+it('credential-check failure and authenticated wrong method cannot execute queued work',async()=>{
+  mocks.rpc.mockResolvedValueOnce({data:null,error:{message:'unavailable'}});
+  expect((await handleAutomationWorker(new Request('https://preview.test/api/public/automation/worker',{method:'POST'}))).status).toBe(401);
+  mocks.rpc.mockResolvedValue({data:true,error:null});
+  expect((await handleAutomationWorker(new Request('https://preview.test/api/public/automation/worker',{method:'GET',headers:{authorization:'Bearer synthetic-test-only'}}))).status).toBe(405);
+  expect(mocks.render).not.toHaveBeenCalled();expect(mocks.contacts).not.toHaveBeenCalled();expect(mocks.sync).not.toHaveBeenCalled();
+});

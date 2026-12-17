@@ -1,0 +1,326 @@
+{
+  "testOnly": true,
+  "contactReadback": {
+    "student": {
+      "id": "1c885d90-4135-458c-a2b8-02c881114550",
+      "rikaz_number": "0002",
+      "student_number": "SYN-CONTACT-20261217-1555",
+      "national_id": "1999999011",
+      "school": "مدارس الضاحية الأهلية للبنات",
+      "academic_year": "2027/2028",
+      "stage": "المرحلة الابتدائية",
+      "grade": "ثاني",
+      "section": "2",
+      "guardian_name": "ولي أمر اصطناعي محدث لمزامنة وافق 1556",
+      "guardian_national_id": "1999999012",
+      "phone": "966500000011",
+      "guardian_email": "wf-contact-1556@example.test"
+    },
+    "matchingContactCount": 1,
+    "contacts": [
+      {
+        "id": "co_e2FSPpEFnhPxJLkJ8sADzo",
+        "name": "طالبة اصطناعية لمزامنة وافق 1555",
+        "code": "SYN-CONTACT-20261217-1555",
+        "external_id": "SYN-CONTACT-20261217-1555",
+        "phone": "966500000011",
+        "email": "wf-contact-1556@example.test",
+        "address": "عنوان اصطناعي لاختبار مزامنة وافق 1555",
+        "company_identification": [
+          {
+            "value": "1999999011",
+            "type": "NAT"
+          }
+        ],
+        "custom_fields": {
+          "cf_G5YFUd9WshnZEprS4YHRbJ": "مدارس الضاحية الأهلية للبنات",
+          "cf_SzMuG366FStiMZjZMqbkWC": "0002",
+          "cf_b6SqBWrpS6Pz28sn5Jd6CD": "ولي أمر اصطناعي محدث لمزامنة وافق 1556",
+          "cf_h9vxpDDhdk2J3UvLEfgmYD": "المرحلة الابتدائية",
+          "cf_hcPjTfApF8cp7TVxyhBjvo": "SYN-CONTACT-20261217-1555",
+          "cf_m9RWLWtQuiVjHS8YKVPbaV": "2027/2028",
+          "cf_mE6noWCmMha5PiqAjKB3fQ": "1999999012"
+        },
+        "created_ts": "2026-12-17T15:55:07.329825Z",
+        "modified_ts": "2026-12-17T16:42:15.642804Z"
+      }
+    ],
+    "fieldDefinitions": [
+      {
+        "id": "cf_hcPjTfApF8cp7TVxyhBjvo",
+        "name": "",
+        "name_ar": "رقم الطالب",
+        "apply_to": [
+          "CONTACTS"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_MEFdt7JtVpYjA5DFdGLosB",
+        "name": "",
+        "name_ar": "الفصل الدراسي",
+        "apply_to": [
+          "SALES"
+        ],
+        "config": {
+          "field_type": "SELECT",
+          "metadata": {
+            "choices": [
+              {
+                "value": "jcns9",
+                "label": "الأول"
+              },
+              {
+                "value": "c8ktr",
+                "label": "الثاني"
+              },
+              {
+                "value": "8glzm",
+                "label": "الثالث"
+              }
+            ]
+          }
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_h9vxpDDhdk2J3UvLEfgmYD",
+        "name": "Academic stage",
+        "name_ar": "المرحلة",
+        "apply_to": [
+          "CONTACTS"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_m9RWLWtQuiVjHS8YKVPbaV",
+        "name": "Academic year",
+        "name_ar": "العام الدراسي",
+        "apply_to": [
+          "CONTACTS"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_b6SqBWrpS6Pz28sn5Jd6CD",
+        "name": "Guardian name",
+        "name_ar": "اسم ولي الأمر",
+        "apply_to": [
+          "CONTACTS"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_JzfDwRUn9wjTa2cAs9UciC",
+        "name": "Guardian name",
+        "name_ar": "اسم ولي الأمر",
+        "apply_to": [
+          "SALES"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_mE6noWCmMha5PiqAjKB3fQ",
+        "name": "Guardian national ID",
+        "name_ar": "رقم هوية ولي الأمر",
+        "apply_to": [
+          "CONTACTS"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_VkJGwfCJY666E95F87Rg2s",
+        "name": "Guardian national ID",
+        "name_ar": "رقم هوية ولي الأمر",
+        "apply_to": [
+          "SALES"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_SzMuG366FStiMZjZMqbkWC",
+        "name": "Rikaz number",
+        "name_ar": "رقم ركاز",
+        "apply_to": [
+          "CONTACTS"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      },
+      {
+        "id": "cf_G5YFUd9WshnZEprS4YHRbJ",
+        "name": "School and branch",
+        "name_ar": "المدرسة والفرع",
+        "apply_to": [
+          "CONTACTS"
+        ],
+        "config": {
+          "field_type": "TEXT",
+          "metadata": {}
+        },
+        "is_active": true
+      }
+    ],
+    "readOnly": true
+  },
+  "pairReadOnly": {
+    "invoice": {
+      "id": "inv_9HeAfb37h2cqewvTJAvHk7",
+      "amount": 115,
+      "tax": 15,
+      "balance": 65,
+      "status": "PARTIALLY_PAID",
+      "custom_fields": {}
+    },
+    "payment": {
+      "id": "pay_P2Cn4w7BG5ggwSDzjwe2H2",
+      "amount": 50
+    },
+    "journals": [
+      {
+        "id": "jou_AttECixiBk7Ba9PEG8tr5V",
+        "rows": [
+          {
+            "account": "acc_iTgQeRsDLsxhnjQJy4oJhc",
+            "amount": 115,
+            "amount_to_bcy": 115,
+            "branch": null,
+            "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+            "cost_center": null,
+            "created_ts": "2026-12-17T08:30:09.371450Z",
+            "currency": "SAR",
+            "description": "RZ-FINAL-ACCEPT-20261216-02",
+            "id": "jli_QghLo3f9jZUdthTh7xBAFW",
+            "legacy_id": "236321534",
+            "item": null,
+            "journal": "jou_AttECixiBk7Ba9PEG8tr5V",
+            "modified_ts": "2026-12-17T08:30:09.371474Z",
+            "project": null,
+            "tax_rate": null
+          },
+          {
+            "account": "acc_YcdkCbVz3mM9aCADCXtb7w",
+            "amount": -15,
+            "amount_to_bcy": -15,
+            "branch": null,
+            "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+            "cost_center": null,
+            "created_ts": "2026-12-17T08:30:09.371443Z",
+            "currency": "SAR",
+            "description": "",
+            "id": "jli_XhKy6fPx29yW5ZNRXFEwWv",
+            "legacy_id": "236321533",
+            "item": null,
+            "journal": "jou_AttECixiBk7Ba9PEG8tr5V",
+            "modified_ts": "2026-12-17T08:30:09.371469Z",
+            "project": null,
+            "tax_rate": "tax_Ykun2b5GEeMZFZTMpvBQ32"
+          },
+          {
+            "account": "acc_5gc3LeZ9iGTLvwLZfLRTyF",
+            "amount": -100,
+            "amount_to_bcy": -100,
+            "branch": null,
+            "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+            "cost_center": null,
+            "created_ts": "2026-12-17T08:30:09.371426Z",
+            "currency": "SAR",
+            "description": "الضاحية بنات | المواصلات المدرسية | مسارين",
+            "id": "jli_hMtAyaxxcaAYxkg4H4MMe7",
+            "legacy_id": "236321532",
+            "item": "itm_4iMLShsdn2frWopiFfERLR",
+            "journal": "jou_AttECixiBk7Ba9PEG8tr5V",
+            "modified_ts": "2026-12-17T08:30:09.371463Z",
+            "project": null,
+            "tax_rate": "tax_Ykun2b5GEeMZFZTMpvBQ32"
+          }
+        ]
+      },
+      {
+        "id": "jou_TrvMqsK9VPywhjJZZ4EsT3",
+        "rows": [
+          {
+            "account": "acc_GLfxoMqWRYRHxee9vNugpr",
+            "amount": 50,
+            "amount_to_bcy": 50,
+            "branch": "br_PXkHQUgRqcUirChVrviAuL",
+            "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+            "cost_center": null,
+            "created_ts": "2026-12-17T08:42:12.390648Z",
+            "currency": "SAR",
+            "description": "تم إستلام الدفع للفاتورة رقم RZ-FINAL-ACCEPT-20261216-02",
+            "id": "jli_VWjp2hZVaqFC23yaAQaT3n",
+            "legacy_id": "236325846",
+            "item": null,
+            "journal": "jou_TrvMqsK9VPywhjJZZ4EsT3",
+            "modified_ts": "2026-12-17T08:42:12.390662Z",
+            "project": null,
+            "tax_rate": null
+          },
+          {
+            "account": "acc_iTgQeRsDLsxhnjQJy4oJhc",
+            "amount": -50,
+            "amount_to_bcy": -50,
+            "branch": null,
+            "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+            "cost_center": null,
+            "created_ts": "2026-12-17T08:42:12.390634Z",
+            "currency": "SAR",
+            "description": "Invoice payment for invoice RZ-FINAL-ACCEPT-20261216-02",
+            "id": "jli_L8fWyUCTMBPiekMUmWuAQN",
+            "legacy_id": "236325845",
+            "item": null,
+            "journal": "jou_TrvMqsK9VPywhjJZZ4EsT3",
+            "modified_ts": "2026-12-17T08:42:12.390657Z",
+            "project": null,
+            "tax_rate": null
+          }
+        ]
+      }
+    ],
+    "readOnly": true
+  },
+  "tests": {
+    "passed": 259,
+    "files": 24,
+    "failed": 0,
+    "skipped": 0
+  },
+  "stablePublicWorkerUnauthenticatedStatus": 401,
+  "scheduledAuthenticatedDispatch": "NOT TESTED",
+  "browserUnauthenticatedRoutes": "redirected to /auth",
+  "cases15and18": "PARTIAL",
+  "noFinancialDocumentsCreated": true,
+  "financialPostingEnabled": false
+}

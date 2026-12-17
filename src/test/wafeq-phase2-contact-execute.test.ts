@@ -38,8 +38,8 @@ it('an exact existing external reference may fill only a missing custom referenc
  expect(studentContactPlan(student,[{...legacy,custom_fields:{cf_student:'other'}}],true,field).action).toBe('blocked');
 });
 it('a durable prior claim or network uncertainty never repeats a POST',async()=>{
- mocks.rpc.mockResolvedValueOnce({data:{id:'run',dispatch:false,state:'unknown'},error:null});await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('محاولة سابقة');expect(mocks.fetch).not.toHaveBeenCalled();
- mocks.fetch.mockRejectedValue(new Error('network timeout'));await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('network timeout');expect(mocks.fetch).toHaveBeenCalledTimes(1);expect(mocks.rpc).toHaveBeenLastCalledWith('_wf_p2_contact_finish',expect.objectContaining({_state:'unknown'}));
+ mocks.rpc.mockImplementation(async(name)=>({data:name==='_wf_p2_contact_claim'?{id:'run',dispatch:false,state:'unknown'}:{},error:null}));await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('محاولة سابقة');expect(mocks.fetch).not.toHaveBeenCalled();
+ mocks.rpc.mockResolvedValue({data:{id:'run',dispatch:true},error:null});mocks.fetch.mockRejectedValue(new Error('network timeout'));await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('network timeout');expect(mocks.fetch).toHaveBeenCalledTimes(1);expect(mocks.rpc).toHaveBeenLastCalledWith('_wf_p2_contact_finish',expect.objectContaining({_state:'unknown'}));
 });
 it('changed student data after claiming prevents transport and leaves a non-reclaimable record',async()=>{
  mocks.students.mockResolvedValueOnce({total:1,students:[student]}).mockResolvedValueOnce({total:1,students:[student]}).mockResolvedValueOnce({total:1,students:[{...student,address:'Changed address'}]});await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('تغيرت بيانات');expect(mocks.fetch).not.toHaveBeenCalled();
@@ -48,29 +48,33 @@ it('already existing exact dual references recover by read/link only, without an
  const contact={id:'contact',...studentContactPayload(student,field,fields)};
  mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?fields:[contact]);await executePhase2Contact('owner','org','connection','student',true);expect(mocks.fetch).not.toHaveBeenCalled();expect(mocks.lookup).toHaveBeenCalledWith('owner','org','connection','student',true);
 });
-it('creates only absent compatible field definitions and proves them before the contact write',async()=>{
- const liveFields=[field];let generated=0;
- mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?liveFields:[]);
- mocks.fetch.mockImplementation(async(url,request)=>{
-  const body=JSON.parse(String(request.body));
-  if(String(url).endsWith('/custom-fields/')){expect(request.headers.get('X-Wafeq-Idempotency-Key')).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);liveFields.push({...body,id:`cf_generated_${generated++}`});return new Response('{}',{status:201});}
-  expect(String(url)).toBe('https://api.wafeq.com/v1/contacts/');return new Response('{}',{status:201});
- });
- await executePhase2Contact('owner','org','connection','student',true);
- expect(mocks.fetch.mock.calls.filter(([url])=>String(url).endsWith('/custom-fields/'))).toHaveLength(12);
- expect(liveFields).toHaveLength(13);expect(mocks.rpc).toHaveBeenCalledWith('_wf_audit',expect.objectContaining({_action:'student.contact.field.verified'}));
+it('capacity-limited fields are deferred without any field writes and update the same contact',async()=>{
+ const available=fields.filter(item=>['student_number','rikaz_number','guardian_name','guardian_national_id','school','academic_year','stage'].some(key=>item.id===`cf_contacts_${key}`)||item.id==='cf_student');
+ const current={id:'contact',...studentContactPayload(student,field,[field]),custom_fields:{cf_student:'000158',cf_other:'preserved'}};
+ mocks.students.mockResolvedValue({total:1,students:[{...student,previous:'contact'}]});
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?available:[current]);
+ const result=await executePhase2Contact('owner','org','connection','student',true);
+ expect(result.deferredFields).toContain('الصف');expect(result.syncedFields).toContain('رقم ركاز');
+ expect(mocks.fetch).toHaveBeenCalledTimes(1);const [url,request]=mocks.fetch.mock.calls[0]!;
+ expect(url).toBe('https://api.wafeq.com/v1/contacts/contact/');expect(request.method).toBe('PATCH');
+ expect(JSON.parse(request.body).custom_fields).toMatchObject({cf_student:'000158',cf_other:'preserved',cf_contacts_rikaz_number:'0002',cf_contacts_guardian_name:'Synthetic guardian'});
+ expect(JSON.parse(request.body).custom_fields).not.toHaveProperty('cf_contacts_grade');
 });
-it('a rejected field creation records only its fixed status and never sends the contact',async()=>{
- mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?[field]:[]);
- mocks.fetch.mockResolvedValue(new Response('{}',{status:400}));
- await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('HTTP 400');
- expect(mocks.fetch).toHaveBeenCalledTimes(1);
- expect(mocks.rpc).toHaveBeenCalledWith('_wf_audit',expect.objectContaining({_action:'student.contact.field.rejected',_after:{key:'rikaz_number',apply_to:'CONTACTS',http_status:400}}));
+it('missing SALES year never blocks existing CONTACTS fields or creates a definition',async()=>{
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?fields.filter(item=>item.apply_to[0]==='CONTACTS'):[]);
+ await executePhase2Contact('owner','org','connection','student',true);
+ expect(mocks.fetch).toHaveBeenCalledTimes(1);expect(mocks.fetch.mock.calls[0]![0]).toBe('https://api.wafeq.com/v1/contacts/');
+});
+it('missing canonical number or ambiguous definitions prevent every write',async()=>{
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?[]:[]);
+ await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('رقم الطالب');expect(mocks.fetch).not.toHaveBeenCalled();
+ mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?[field,field]:[]);
+ await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('مكرر');expect(mocks.fetch).not.toHaveBeenCalled();
 });
 it('a student number reserved in a different contact custom field blocks creation even without a matching identity',async()=>{
  mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?fields:[{id:'reserved',is_supplier:true,external_id:'foreign',custom_fields:{cf_student:'000158'}}]);
  await expect(executePhase2Contact('owner','org','connection','student',true)).rejects.toThrow('حقل رقم الطالب');
- expect(mocks.fetch).not.toHaveBeenCalled();expect(mocks.rpc).not.toHaveBeenCalled();
+ expect(mocks.fetch).not.toHaveBeenCalled();expect(mocks.rpc).not.toHaveBeenCalledWith('_wf_p2_contact_claim',expect.anything());
 });
 it('a custom reference reserved by another identity also blocks creation when external_id is empty',async()=>{
  mocks.read.mockImplementation(async(_a,_o,_c,path)=>path==='custom-fields'?fields:[{id:'reserved',external_id:'',custom_fields:{cf_student:'000158'},company_identification:[{type:'NAT',value:'1000000003'}]}]);

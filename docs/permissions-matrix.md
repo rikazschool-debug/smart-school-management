@@ -1392,3 +1392,9 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Excel فعلي بصفين: المال خلايا رقمية ورقم10000نص،RTL، حقول السند غير المنطبقة فارغة؛ التصدير يعيد القراءة ونفس الفلاتر.61/61 اختبارًا متأثرًا ناجحًا؛ فحص واجهة معزول ناجح1280×1800/390×844، وليس جلسة مخولة أو طباعة ورقية.
 - التطبيق الفعلي رفض الرابط وخمس واجهات لغير المسجل ب401. لا منح/RLS/قرار جديد؛ رمز الحساب من المرجع المطابق فقط. فقد المستند في قراءة جديدة يغلق تفاصيله، والضغط المتكرر لا يكرر الطلب الجاري.
 -15PARTIAL؛18يحفظ نجاحه السابق على مستوى الحدود فقط، وقبول المجموعة الأصليةPARTIAL. جلسات الأدوار/خصوصية المجموعة الأصلية/المنشأ المستقل/تدقيق جميع عمليات العرض والتصدير غير متحققة. الثمانية المتجاوزة اختباراتQA اختيارية لخدمات أخرى، لا نجاحات. لا نشر/إنتاج/ترحيل/أرصدة/مستندات/اتصال جديد/إعادة اعتماد.
+
+
+## Dec17 — final capacity-limited contact continuation
+- Same owner-checked Demo contact executor now uses existing compatible fields only; absent definitions are deferred, ambiguous/incompatible canonical definitions still refuse all writes. Financial transport remains unavailable.
+- Actual fixed synthetic contact PATCH/readback/replay and durable audit/link succeeded; no real-user grants, roles or memberships changed. Synthetic outbox correction was fenced by successful current run + freshly verified same-contact link.
+- Stable preview public alias returns application401 without a credential; `_au_worker_check` and contact claim remain non-executable by anon/authenticated. Authenticated scheduled dispatch is NOT TESTED; private credential administration unavailable. Original-org positive and child/branch privacy journeys for15/18 remain NOT TESTED, not replaced by owner helper reads.
