@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-17 — Owner-approved prepayment.step4 for10003 (05:20 UTC)
+- GET-only preflight verified the existing final invoice230+30, its single current deduction40+6, balance184, `prepayments_editable=true`, and the paid advance's exact remaining bucket60+9=69. The demo «اختبار» connection remained bound to Al-Raa and `financial_posting_enabled=false`; its only customer receipt remained115, allocated only to the prepayment invoice.
+- Official Partial Update Invoice reference states that PATCH replaces the complete `prepayments` set and is editable only before tax-authority reporting; provider `prepayments_editable=true` satisfied that gate. One PATCH to existing invoice `inv_9csopWYpX3GZmt3bW73UYo` returned200, replacing—not appending—the single deduction to100+15=115. No POST, payment, additional financial process, tax-authority action or general posting was used.
+- Five GET readbacks confirmed invoice gross230/tax30/balance115, one deduction100+15, original journal `jou_fPqbNW5mEDTAgiFTobdBQf`, no remaining available prepayment rows, original receipt `pay_jTUEC5t2iyCxnzVBoWCpDc` still115 with its sole allocation to the prepayment, no final-invoice payment allocation, and Aryam unchanged at250/150. Evidence `prepayment-step4-10003.json`.
+
 ## 2026-12-16 — Owner-approved prepayment.step3 for10003 (22:27)
 - Preflight proved the paid PREPAYMENT invoice/balance0, exclusive115 receipt, verified student/contact/branch, active revenue415 and sales15, complete duplicate absence, zero ineligibility reasons and sufficient deductible100+15 bucket. No tax-reporting blocker was present. Corrected only the unused step3 UUID shape before dispatch.
 - Exactly one POST /invoices returned201. Official inv_9csopWYpX3GZmt3bW73UYo: CREDIT_INVOICE/PARTIALLY_PAID, net200+VAT30=gross230, one deduction40+6+rounding0=46, balance184, journal jou_fPqbNW5mEDTAgiFTobdBQf. Available prepayment remaining60+9=69 and still deductible; invoices5→6, payments3→3 and0 payment allocations to the final invoice.

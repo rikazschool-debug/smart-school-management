@@ -1,0 +1,73 @@
+{
+  "approvalKey": "prepayment.step4",
+  "approvedAt": "2026-12-17T05:20:00Z",
+  "scope": "One replacement of the prepayment allocation on the existing final invoice for student 10003 in demo Al-Raa; no payment or other financial operation",
+  "provider": {
+    "connectionName": "اختبار",
+    "connectionId": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+    "environment": "demo",
+    "organization": "org_jCBmR86vFM3esU",
+    "financialPostingEnabled": false
+  },
+  "preflight": {
+    "providerReads": 3,
+    "providerWritesBeforeDispatch": 0,
+    "invoiceId": "inv_9csopWYpX3GZmt3bW73UYo",
+    "prepaymentId": "inv_Mzb6p2k3DjTmpvapHUboVs",
+    "contactId": "co_F44A7EhQa9eFEaipMbq9bd",
+    "branchId": "br_PXkHQUgRqcUirChVrviAuL",
+    "taxRateId": "tax_Ykun2b5GEeMZFZTMpvBQ32",
+    "invoiceEditable": true,
+    "issuedJournal": "jou_fPqbNW5mEDTAgiFTobdBQf",
+    "gross": "230.00",
+    "tax": "30.00",
+    "balanceBefore": "184.00",
+    "existingSingleAllocation": { "net": "40.00", "tax": "6.00", "total": "46.00" },
+    "availableIncrement": { "net": "60.00", "tax": "9.00", "total": "69.00", "deductible": true },
+    "existingReceipt": {
+      "id": "pay_jTUEC5t2iyCxnzVBoWCpDc",
+      "amount": "115.00",
+      "allocationCount": 1,
+      "allocationInvoice": "inv_Mzb6p2k3DjTmpvapHUboVs"
+    },
+    "paymentPagesComplete": true
+  },
+  "execution": {
+    "method": "PATCH",
+    "endpoint": "/v1/invoices/{id}/",
+    "target": "inv_9csopWYpX3GZmt3bW73UYo",
+    "httpStatus": 200,
+    "writeCount": 1,
+    "replacedAllocationSet": true,
+    "newPaymentCreated": false,
+    "additionalFinancialProcess": false,
+    "generalPostingEnabled": false
+  },
+  "readback": {
+    "providerReads": 5,
+    "invoice": {
+      "id": "inv_9csopWYpX3GZmt3bW73UYo",
+      "status": "PARTIALLY_PAID",
+      "gross": "230.00",
+      "tax": "30.00",
+      "balance": "115.00",
+      "journal": "jou_fPqbNW5mEDTAgiFTobdBQf",
+      "singleDeduction": {
+        "prepaymentInvoice": "inv_Mzb6p2k3DjTmpvapHUboVs",
+        "net": "100.00",
+        "tax": "15.00",
+        "total": "115.00"
+      }
+    },
+    "prepayment": { "id": "inv_Mzb6p2k3DjTmpvapHUboVs", "status": "PAID", "balance": "0.00" },
+    "availablePrepaymentRows": 0,
+    "receipt": {
+      "id": "pay_jTUEC5t2iyCxnzVBoWCpDc",
+      "amount": "115.00",
+      "allocationCount": 1,
+      "allocationInvoice": "inv_Mzb6p2k3DjTmpvapHUboVs"
+    },
+    "paymentsForFinalInvoice": 0,
+    "aryam": { "invoiceId": "inv_2c27vTz9eZHADuev6XhsJe", "status": "PARTIALLY_PAID", "gross": "250.00", "balance": "150.00", "unchanged": true }
+  }
+}
