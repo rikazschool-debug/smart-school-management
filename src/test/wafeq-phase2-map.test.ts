@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { matchStudent, studentNumberField, studentContactPayload, studentMissing, supplierContactPayload, verifyPhase2Items, phase2Term, type P2Row } from '@/lib/wafeq-phase2';
+import { matchStudent, studentNumberField, studentContactPayload, studentContactPlan, contactPayloadMatches, studentMissing, supplierContactPayload, verifyPhase2Items, phase2Term, type P2Row } from '@/lib/wafeq-phase2';
 import { WAFEQ_PHASE2_ITEMS } from '@/lib/wafeq-phase2-map';
 import { distributeDiscount, phase2CreditPreview } from '@/lib/wafeq-phase2-invoice.server';
 import { simulatePhase2Acceptance } from '@/lib/wafeq-phase2-simulation.server';
@@ -9,6 +9,24 @@ const contact: P2Row = { ...studentContactPayload(student, field), id: 'co_stude
 it('uses the same text 000158 in billing code and both references without using identity as tax registration', () => {
   expect(contact['code']).toBe('000158'); expect(contact['external_id']).toBe('000158'); expect(contact['custom_fields']).toEqual({ cf_student: '000158' }); expect(contact).not.toHaveProperty('tax_registration_number'); expect(contact).not.toHaveProperty('tax_identification_number');
 });
+it('uses an individual customer on create and verifies the party type before reusing a contact', () => {
+  const plan = studentContactPlan(student, [], true, field);
+  expect(plan).toMatchObject({ action: 'create', payload: { party_type: 'individual', is_customer: true } });
+  const business = { ...contact, party_type: 'business' };
+  expect(contactPayloadMatches(business, studentContactPayload(student, field))).toBe(false);
+  expect(studentContactPlan(student, [business], true, field, 'co_student')).toMatchObject({
+    action: 'update', contactId: 'co_student', payload: { party_type: 'individual' },
+  });
+  expect(studentContactPlan(student, [contact], true, field, 'co_student')).toMatchObject({ action: 'reuse' });
+});
+
+it('requires review before changing the party type of a contact that is also a supplier', () => {
+  const supplier = { ...contact, party_type: 'business', is_supplier: true };
+  expect(studentContactPlan(student, [supplier], true, field, 'co_student')).toMatchObject({ action: 'blocked', match: { state: 'review' } });
+  const legacySupplier = { ...supplier, external_id: '', code: '' };
+  expect(studentContactPlan(student, [legacySupplier], true, field)).toMatchObject({ action: 'blocked', match: { state: 'review' } });
+});
+
 it('requires one active CONTACTS text field and never uses SALES term fields or NUMBER types', () => {
   expect(studentNumberField([field])).toEqual(field);
   for (const changed of [{ apply_to: ['SALES'] }, { config: { field_type: 'NUMBER' } }, { is_active: false }, { is_line_item_field: true }]) expect(studentNumberField([{ ...field, ...changed }])).toBeUndefined();
