@@ -1,0 +1,69 @@
+{
+  "scope": "supplier duplicate-absence proof before supplier.step2 — GET-only, zero writes",
+  "supplier": {
+    "id": "f074843f-1a18-4dcf-b182-847d9df6c9f0",
+    "code": "SP-2026-0001",
+    "name": "مورد اختبار قبول وافق 20261216",
+    "org_id": "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074",
+    "createdBy": "owner manually through the Rikaz procurement screen",
+    "previewIdentityIsNotTheRecord": "c36440de-43ac-5cb5-8b3c-db30a5ead798"
+  },
+  "expectedExternalId": "rikaz:supplier:f074843f-1a18-4dcf-b182-847d9df6c9f0",
+  "connectionOrgMatchesSupplierOrg": true,
+  "note": "Code SP-2026-0001 also exists in another organization (6013c8cf…, a different supplier); codes are per organization, so it is not a duplicate of this record.",
+  "result": {
+    "gets": 5,
+    "writes": 0,
+    "connection": {
+      "environment": "demo",
+      "status": "connected",
+      "organization": "org_jCBmR86vFM3esU",
+      "revision": 1
+    },
+    "provider": {
+      "totalContacts": 262,
+      "uniqueIds": 262,
+      "suppliers": 0,
+      "filteredExactRef": 0,
+      "filteredPreviewRef": 0,
+      "fullScanExactRef": [],
+      "fullScanPreviewRef": [],
+      "anyRikazSupplierRef": [],
+      "nameExact": [],
+      "nameContains": [],
+      "mentionsSupplierId": []
+    },
+    "rikaz": {
+      "db": "postgres",
+      "runs": 0,
+      "links": 0,
+      "posting": false,
+      "supplier": [
+        {
+          "id": "8f1381b9-479c-4d08-83f1-31767d92fdf6",
+          "code": "SP-2026-0001",
+          "name": "مورد اختبار ألف",
+          "active": true,
+          "org_id": "6013c8cf-aadd-4849-bef8-bc7fc5af9755"
+        },
+        {
+          "id": "f074843f-1a18-4dcf-b182-847d9df6c9f0",
+          "code": "SP-2026-0001",
+          "name": "مورد اختبار قبول وافق 20261216",
+          "active": true,
+          "org_id": "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074"
+        }
+      ],
+      "readonly_tx": "off",
+      "allSupplierRuns": 0,
+      "allSupplierLinks": 0
+    },
+    "checkedAt": "2026-12-17T05:56:04.778Z"
+  },
+  "verdict": "NO_DUPLICATE — step2 ready, awaiting separate approval; step3 separate",
+  "split": {
+    "step2": "action create: one POST /v1/contacts/ then exact readback of the contact id; never saves the Rikaz link",
+    "step3": "action link: provider GET proof then _wf_p2_supplier_link in Rikaz and closing the pending attempt; never writes to the provider",
+    "tests": "src/test/wafeq-phase2-supplier-create.test.ts 5/5, wafeq-phase2-supplier-path.test.ts 4/4"
+  }
+}

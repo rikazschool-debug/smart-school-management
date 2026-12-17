@@ -301,15 +301,19 @@
     },
     {
       "approvalKey": "supplier.step1",
-      "status": "PENDING",
-      "action": "Create one independent synthetic supplier registry record with the saved preview identity",
-      "writes": 1
+      "status": "DONE_MANUALLY_BY_OWNER_READ_VERIFIED",
+      "action": "Owner created the registry record from the Rikaz screen; actual id differs from the preview identity",
+      "writes": 0,
+      "actualSupplierId": "f074843f-1a18-4dcf-b182-847d9df6c9f0",
+      "code": "SP-2026-0001"
     },
     {
       "approvalKey": "supplier.step2",
       "status": "PENDING",
-      "action": "POST one Wafeq supplier contact using the exact registry UUID external reference after duplicate absence proof",
-      "writes": 1
+      "action": "POST one Wafeq supplier contact using the exact registry UUID external reference after duplicate absence proof; readback of its id only, no Rikaz link",
+      "writes": 1,
+      "external_id": "rikaz:supplier:f074843f-1a18-4dcf-b182-847d9df6c9f0",
+      "duplicateCheck": "docs/wafeq-final-acceptance-evidence/supplier-step2-duplicate-check.json"
     },
     {
       "approvalKey": "supplier.step3",

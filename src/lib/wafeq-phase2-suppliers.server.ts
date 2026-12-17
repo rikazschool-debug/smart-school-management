@@ -1,4 +1,4 @@
-/** Independent supplier registry/read/link. No procurement document or Wafeq write transport. */
+/** Independent supplier registry/read/link. Contact creation (step 2) and link persistence (step 3) are separate owner actions; no procurement document. */
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { phase2Access, phase2Read } from './wafeq-phase2.server';
 import { p2Rows, p2Row, supplierMatch, type P2Row } from './wafeq-phase2';
@@ -34,7 +34,13 @@ export async function phase2SupplierLookup(actor: string, org: string, connectio
     const persisted=await supabaseAdmin.from('wf_phase2_supplier_links').select('supplier_id,contact_id,organization,connection_revision,verified_at').eq('id',String(r.data)).eq('org_id',org).eq('connection_id',connection).single();
     const current=await phase2Access(actor,org,connection);
     if(persisted.error||!persisted.data?.verified_at||persisted.data.supplier_id!==supplierId||persisted.data.contact_id!==match.contactId||persisted.data.organization!==fresh['wafeq_organization_id']||persisted.data.connection_revision!==fresh['revision']||current['revision']!==fresh['revision']||current['wafeq_organization_id']!==fresh['wafeq_organization_id'])throw new Error('لم تتأكد إعادة قراءة ربط المورد بنفس المرجع والاتصال؛ أعد القراءة دون إنشاء مورد آخر');
-    return {...match,id:r.data,saved:true,persistenceVerified:true,noProviderWrites:true};
+    // Step 3 closes a pending step-2 attempt only after the verified link is persisted; it never sends to the provider.
+    let runFinalized: boolean | null = null;
+    const pending=await supabaseAdmin.from('wf_phase2_supplier_runs').select('id,state').eq('connection_id',connection).eq('supplier_id',supplierId).limit(1);
+    const run=pending.error?undefined:p2Rows(pending.data)[0];
+    if(pending.error)runFinalized=false;
+    else if(run&&(run['state']==='sending'||run['state']==='unknown')){try{await supplierRpc('_wf_p2_supplier_finish',{_actor:actor,_run:String(run['id']),_state:'succeeded',_contact:match.contactId});runFinalized=true;}catch{runFinalized=false;}}
+    return {...match,reason:'حُفظ ربط المورد المتحقق في ركاز دون أي إرسال إلى وافق',id:r.data,saved:true,persistenceVerified:true,runFinalized,noProviderWrites:true};
   }
   if(action==='create')return executePhase2Supplier(actor,org,connection,supplierId);
   if(match.state!=='missing')throw new Error(match.reason);
@@ -50,14 +56,14 @@ async function supplierRpc(name: string, args: P2Row) {
   if(r.error)throw new Error('تعذر إجراء المورد؛ توجد محاولة سابقة أو تغيرت الصلاحية. استرجع النتيجة بالقراءة أولًا');
   return p2Row(r.data);
 }
-/** Real supplier creation is independent from students and restricted to an exact active registry record. */
+/** Step 2 only: creates one supplier contact for an exact active registry record and proves its identifier by read. It never saves the Rikaz link; that is the separate 'link' action (step 3). */
 export async function executePhase2Supplier(actor: string, org: string, connection: string, supplierId: string): Promise<P2Row> {
   const initial=await phase2Access(actor,org,connection);contactWriteAuthority(initial,connection);
   const registry=await phase2RegisteredSuppliers(actor,org,connection),supplier=registry.suppliers.find(s=>s.id===supplierId);
   if(!supplier)throw new Error('المورد خارج السجل المسجل والمفعّل');
   let contacts=await phase2Read(actor,org,connection,'contacts','suppliers',{external_id:`rikaz:supplier:${supplierId}`});
   const plan=supplierMatch(supplier,contacts);
-  if(plan.contactId&&['ready','linked'].includes(plan.state))return phase2SupplierLookup(actor,org,connection,supplierId,'link');
+  if(plan.contactId&&['ready','linked'].includes(plan.state))return{...plan,reason:'جهة المورد موجودة في وافق بالمرجع نفسه؛ لم تُنشأ جهة جديدة. حفظ الربط خطوة مستقلة',created:false,alreadyExists:true,linkSaved:false,noFinancialDocuments:true};
   if(plan.state!=='missing')throw new Error(plan.reason);
   const payload=validateContract('contact',{name:supplier.name,is_supplier:true,external_id:`rikaz:supplier:${supplierId}`});
   const hash=requestHash({supplierId,payload});
@@ -77,9 +83,11 @@ export async function executePhase2Supplier(actor: string, org: string, connecti
     const response=await fetch('https://api.wafeq.com/v1/contacts/',{method:'POST',redirect:'manual',signal:AbortSignal.timeout(15000),headers,body:JSON.stringify(payload)});
     if(!response.ok){rejected=response.status>=400&&response.status<500&&response.status!==408&&response.status!==429;await supplierRpc('_wf_p2_supplier_finish',{_actor:actor,_run:run,_state:rejected?'rejected':'unknown',_contact:null});throw new Error('لم يؤكد وافق إنشاء المورد؛ لن يُعاد الإرسال تلقائيًا');}
     await response.body?.cancel();
-    const linked=await phase2SupplierLookup(actor,org,connection,supplierId,'link');
-    if(!linked['persistenceVerified']||!linked['contactId'])throw new Error('لم يثبت حفظ ربط المورد وإعادة قراءته');
-    await supplierRpc('_wf_p2_supplier_finish',{_actor:actor,_run:run,_state:'succeeded',_contact:linked['contactId']});
-    return{...linked,created:true,noFinancialDocuments:true};
+    const created=supplierMatch(fresh,await phase2Read(actor,org,connection,'contacts','suppliers',{external_id:`rikaz:supplier:${supplierId}`}));
+    if(created.state!=='ready'||!created.contactId)throw new Error('لم تثبت قراءة جهة مورد واحدة مطابقة بعد الإنشاء؛ لن يُعاد الإرسال، استرجع النتيجة بالقراءة');
+    const proof=(await phase2Read(actor,org,connection,'contacts','suppliers',{},created.contactId))[0];
+    if(!proof||supplierMatch(fresh,[proof]).contactId!==created.contactId)throw new Error('لم يتطابق معرف جهة المورد عند القراءة المباشرة؛ لن يُعاد الإرسال');
+    // The attempt stays open (no retry possible) until the separately approved link step verifies and closes it.
+    return{...created,reason:'أُنشئت جهة مورد واحدة في وافق وتحقق معرفها بالقراءة؛ لم يُحفظ الربط في ركاز بعد',created:true,linkSaved:false,runState:'awaiting_link',noFinancialDocuments:true};
   }catch(error){if(!rejected)await supplierRpc('_wf_p2_supplier_finish',{_actor:actor,_run:run,_state:'unknown',_contact:null}).catch(()=>undefined);throw error;}
 }

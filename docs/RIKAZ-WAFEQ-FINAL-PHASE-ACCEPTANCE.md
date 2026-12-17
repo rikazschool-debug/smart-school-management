@@ -166,9 +166,9 @@
 | `prepayment.step2` | إنشاء سند115 واحد عبر116 ومخصص لفاتورة الخطوة1 بعد قراءتها | **EXECUTED + READBACK VERIFIED** — `pay_jTUEC5t2iyCxnzVBoWCpDc` / PAID / 0 |
 | `prepayment.step3` | إنشاء الفاتورة النهائية200+30 بخصم جزئي40+6 والمتبقي184 | **EXECUTED + READBACK VERIFIED** — `inv_9csopWYpX3GZmt3bW73UYo` / PARTIALLY_PAID / 184 |
 | `prepayment.step4` | تعديل الفاتورة النهائية فقط إلى خصم كامل100+15 والمتبقي115 بعد إثبات القابلية | **EXECUTED + READBACK VERIFIED** — `inv_9csopWYpX3GZmt3bW73UYo` / balance115 / available0 |
-| `supplier.step1` | إنشاء سجل المورد الاصطناعي المستقل بالمعرف المحفوظ | PENDING |
-| `supplier.step2` | إنشاء جهة مورد واحدة في وافق بالمرجع نفسه بعد إثبات غيابها | PENDING |
-| `supplier.step3` | حفظ الربط المتحقق بعد إعادة قراءة جهة المورد | PENDING |
+| `supplier.step1` | سجل المورد المستقل في ركاز | **أنشأه المالك يدويًا + قراءة مؤكدة** — `f074843f-1a18-4dcf-b182-847d9df6c9f0` / SP-2026-0001 (معرّف المعاينة ليس معرّف السجل) |
+| `supplier.step2` | إنشاء جهة مورد واحدة في وافق بالمرجع `rikaz:supplier:f074843f-1a18-4dcf-b182-847d9df6c9f0` والتحقق من معرفها بالقراءة فقط، دون حفظ الربط | PENDING — فحص عدم التكرار مكتمل (262 جهة، 0 مورد، 0 مطابقة بالمرجع أو الاسم؛ 5 GET و0 كتابة): `supplier-step2-duplicate-check.json` |
+| `supplier.step3` | حفظ الربط المتحقق في ركاز فقط بعد إعادة قراءة جهة المورد، بزر وتأكيد مستقلين | PENDING — بعد نجاح الخطوة2 وموافقة مستقلة |
 
 أدلة الجاهزية السابقة: `prepayment-supplier-readiness-10003.json`. أدلة التنفيذ الجديدة: `prepayment-step1-10003.json` و`prepayment-step2-10003.json` و`prepayment-step3-10003.json` ضمن `docs/wafeq-final-acceptance-evidence/`. لم تُعد الاختبارات17 الناجحة.
 
