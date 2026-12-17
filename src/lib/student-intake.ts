@@ -52,6 +52,46 @@ export const intakeSchema = z.object({
   .refine((v) => v.student.birth_date <= new Date().toISOString().slice(0, 10), { message: "تاريخ الميلاد في المستقبل", path: ["student", "birth_date"] });
 export type Intake = z.infer<typeof intakeSchema>;
 
+/** Editing an existing record: same rules as intake, but data older records never had (ID, birth date, gender, nationality) may stay empty. */
+const optNid = z.string().trim().regex(/^([12]\d{9})?$/, "رقم الهوية يتكون من 10 أرقام ويبدأ بـ 1 أو 2");
+const optCountry = z.string().refine((c) => c === "" || isCountryCode(c), "اختر من القائمة");
+export const studentEditSchema = z.object({
+  student: z.object({
+    full_name: text(120).min(5, "اكتب اسم الطالب كاملًا"), display_name: text(80),
+    name_en: text(120).regex(/^[A-Za-z .'-]*$/, "الاسم بالإنجليزية بحروف لاتينية فقط"),
+    national_id: optNid, birth_date: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, "تاريخ غير صحيح"),
+    gender: z.enum(["", "male", "female"]), nationality: optCountry,
+    csmart_no: text(20), status: z.string().min(1),
+    email: z.string().trim().max(255).refine((e) => e === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e), "بريد غير صحيح"),
+  }),
+  address: z.object({ street: text(120), district: text(80), city: text(80), country: optCountry, short: text(8).regex(/^([A-Za-z]{4}\d{4})?$/, "العنوان الوطني المختصر: 4 أحرف ثم 4 أرقام") }),
+  guardians: z.array(z.object({
+    full_name: text(120).min(5, "اكتب اسم ولي الأمر كاملًا"), national_id: optNid,
+    phone: z.string().refine((p) => p === "" || !!normPhone(p), "اكتب 9 أرقام تبدأ بـ 5 بعد 966"),
+    relationship: z.string().min(1), nationality: optCountry,
+  })),
+}).superRefine((v, ctx) => {
+  const ids = v.guardians.map((g) => g.national_id).filter(Boolean);
+  v.guardians.forEach((g, i) => {
+    if (g.national_id && g.national_id === v.student.national_id) ctx.addIssue({ code: "custom", message: "هوية ولي الأمر لا تطابق هوية الطالب", path: ["guardians", i, "national_id"] });
+    if (g.national_id && ids.indexOf(g.national_id) !== i) ctx.addIssue({ code: "custom", message: "رقم هوية مكرر بين أولياء الأمور", path: ["guardians", i, "national_id"] });
+  });
+  if (v.student.birth_date && v.student.birth_date > new Date().toISOString().slice(0, 10)) ctx.addIssue({ code: "custom", message: "تاريخ الميلاد في المستقبل", path: ["student", "birth_date"] });
+});
+export type StudentEdit = z.infer<typeof studentEditSchema>;
+export function editIssues(v: unknown): Record<string, string> {
+  const r = studentEditSchema.safeParse(v);
+  const out: Record<string, string> = {};
+  if (!r.success) for (const i of r.error.issues) { const k = i.path.join("."); if (!out[k]) out[k] = i.message; }
+  return out;
+}
+/** Only the columns whose value changed, so an edit never rewrites (or re-triggers checks on) untouched data; empty text is saved as null. */
+export function changedColumns(before: Record<string, unknown>, after: Record<string, string>): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  for (const [k, v] of Object.entries(after)) { const next = v.trim() === "" ? null : v.trim(); if (((before[k] as string | null | undefined) ?? null) !== next) out[k] = next; }
+  return out;
+}
+
 /** First validation message with its field path («student.full_name»), or null when the data is complete. */
 export function intakeIssues(v: unknown): Record<string, string> {
   const r = intakeSchema.safeParse(v);

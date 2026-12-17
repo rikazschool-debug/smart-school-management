@@ -47,3 +47,11 @@
 - [ ] Not done: full browser journey past the code step; fee/due-date rules with an approved price (demo school has none). Owner may remove the leftover «Visit us» wati.io button from the data template.
 - [ ] Verify per-student due date / single-term fees on a school with an approved grade price (needs an authorized session or the owner's first real registration).
 - [x] 19:32UTC intake wizard: wide layout + % progress on top; display name auto = first + last name; guardian mobile entered with fixed 966 prefix.
+
+## 19:47UTC owner requests
+- [x] Tax identity automatic from the student's nationality (owner decision).
+- [x] Edit student + guardian data (new fields: nationality, English name, address) from the students page.
+- [x] Explain financial period (policy D18) and where to set it.
+- [ ] Publishing: owner expects automatic; confirm before publishing.
+- [ ] Tests 15 and 18: blocked — need the owner signed in (journey in the preview, then verify from preview request logs).
+- [x] Premium Wafeq fields: deferred by owner.

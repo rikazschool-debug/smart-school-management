@@ -200,10 +200,10 @@ export function RecordForm({
 
 export function CrudTable({
   title, table, schoolId, select = "*", fields, columns, searchKeys, filter, filters, canWrite,
-  canDelete = canWrite, canCreate = canWrite, order = "created_at", defaults, extraActions, toolbar, exportable = true, searchPlaceholder, multiTags = false, onCreated, onUpdated, person, formExtra, onSave,
+  onEdit, canDelete = canWrite, canCreate = canWrite, order = "created_at", defaults, extraActions, toolbar, exportable = true, searchPlaceholder, multiTags = false, onCreated, onUpdated, person, formExtra, onSave,
 }: {
   title: string; table: string; schoolId: string; select?: string; fields: Field[]; columns: Column[];
-  searchKeys: string[]; filter?: Record<string, unknown>; filters?: FilterDef[]; canWrite: boolean; /** hide the generic «إضافة» when a screen owns its own add flow */ canCreate?: boolean;
+  searchKeys: string[]; filter?: Record<string, unknown>; filters?: FilterDef[]; canWrite: boolean; /** a screen-owned edit window instead of the generic form; its button comes first so it is never clipped */ onEdit?: (r: Row) => void; /** hide the generic «إضافة» when a screen owns its own add flow */ canCreate?: boolean;
   canDelete?: boolean; order?: string; defaults?: Row; extraActions?: (r: Row) => ReactNode;
   /** extra buttons next to «إضافة» (e.g. import) */ toolbar?: ReactNode; exportable?: boolean;
   /** search box hint; tag filter as multi-select placed after the other filters */ searchPlaceholder?: string; multiTags?: boolean;
@@ -550,8 +550,9 @@ export function CrudTable({
 
   function Actions({ r }: { r: Row }) {
     return (<>
+      {canWrite && onEdit && <Button variant="ghost" size="icon" title={tl("تعديل")} aria-label={tl("تعديل")} onClick={() => onEdit(r)}><Pencil className="size-4" /></Button>}
       {extraActions?.(r)}
-      {canWrite && <Button variant="ghost" size="icon" aria-label={tl("تعديل")} onClick={() => setEditing(r)}><Pencil className="size-4" /></Button>}
+      {canWrite && !onEdit && <Button variant="ghost" size="icon" aria-label={tl("تعديل")} onClick={() => setEditing(r)}><Pencil className="size-4" /></Button>}
       {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("حذف") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
     </>);
   }

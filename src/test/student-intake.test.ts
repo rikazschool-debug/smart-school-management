@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkAutomaticTemplate } from "@/lib/message-delivery.server";
-import { displayNameOf, localMobile } from "@/lib/student-intake";
+import { changedColumns, displayNameOf, editIssues, localMobile } from "@/lib/student-intake";
 import { termsOf, trackLabel, arabicToEnglishName, intakeCodeHash, intakeIssues, intakeTemplateParams, INTAKE_TEMPLATE_PARAMS, intakeSchema } from "@/lib/student-intake";
 import { COUNTRIES } from "@/lib/countries";
 
@@ -66,5 +66,12 @@ describe("student intake", () => {
     expect(localMobile("57056734199")).toBe("570567341");
     expect(intakeIssues({ ...valid, guardian: { ...valid.guardian, phone: "966" + localMobile("0570567341") } })["guardian.phone"]).toBeUndefined();
     expect(intakeIssues({ ...valid, guardian: { ...valid.guardian, phone: "966470567341" } })["guardian.phone"]).toBeTruthy();
+  });
+  it("edits an older record without forcing data it never had, and writes only what changed", () => {
+    const rec = { student: { full_name: "أحمد خليفة الدوسري", display_name: "", name_en: "", national_id: "", birth_date: "", gender: "", nationality: "", email: "", csmart_no: "9246", status: "active" },
+      address: { street: "", district: "", city: "", country: "", short: "" }, guardians: [{ full_name: "خليفة أحمد الدوسري", national_id: "", phone: "", relationship: "father", nationality: "" }] };
+    expect(editIssues(rec)).toEqual({});
+    expect(editIssues({ ...rec, student: { ...rec.student, national_id: "1179255318" }, guardians: [{ ...rec.guardians[0]!, national_id: "1179255318", phone: "12345" }] })).toEqual(expect.objectContaining({ "guardians.0.national_id": expect.any(String), "guardians.0.phone": expect.any(String) }));
+    expect(changedColumns({ full_name: "أ", nationality: null, email: "x@y.sa", national_id: "1179255318" }, { full_name: "أ", nationality: "SA", email: "", national_id: "1179255318" })).toEqual({ nationality: "SA", email: null });
   });
 });

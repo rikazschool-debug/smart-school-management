@@ -32,7 +32,7 @@ const empty = (schoolId: string): Form => ({
   address: { street: "", district: "", city: "", country: "SA", short: "" },
 });
 
-function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string | undefined; hint?: string; children: ReactNode }) {
+export function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string | undefined; hint?: string; children: ReactNode }) {
   return (
     <div className="min-w-0 space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
@@ -41,7 +41,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
     </div>
   );
 }
-function Block({ icon, title, five, children }: { icon: ReactNode; title: string; five?: boolean; children: ReactNode }) {
+export function Block({ icon, title, five, children }: { icon: ReactNode; title: string; five?: boolean; children: ReactNode }) {
   return (
     <section className="rounded-xl border bg-card p-4">
       <h3 className="mb-4 flex items-center gap-2 text-sm font-bold"><span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">{icon}</span>{title}</h3>
