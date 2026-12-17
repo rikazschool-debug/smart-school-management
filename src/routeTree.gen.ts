@@ -129,6 +129,7 @@ import { Route as ApiPublicAuthRequestCodeRouteImport } from './routes/api/publi
 import { Route as ApiPublicAuthSendSmsRouteImport } from './routes/api/public/auth/send-sms'
 import { Route as ApiPublicAuthStudentLoginRouteImport } from './routes/api/public/auth/student-login'
 import { Route as ApiPublicAuthVerifyCodeRouteImport } from './routes/api/public/auth/verify-code'
+import { Route as ApiPublicAutomationWorkerRouteImport } from './routes/api/public/automation/worker'
 import { Route as ApiPublicHrAttendanceRouteImport } from './routes/api/public/hr/attendance'
 import { Route as ApiPublicMaqsamRecordingRouteImport } from './routes/api/public/maqsam/recording'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -828,6 +829,12 @@ const ApiPublicAuthVerifyCodeRoute = ApiPublicAuthVerifyCodeRouteImport.update({
   path: '/api/public/auth/verify-code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAutomationWorkerRoute =
+  ApiPublicAutomationWorkerRouteImport.update({
+    id: '/api/public/automation/worker',
+    path: '/api/public/automation/worker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHrAttendanceRoute = ApiPublicHrAttendanceRouteImport.update({
   id: '/api/public/hr/attendance',
   path: '/api/public/hr/attendance',
@@ -1051,6 +1058,7 @@ export interface FileRoutesByFullPath {
   '/api/public/auth/send-sms': typeof ApiPublicAuthSendSmsRoute
   '/api/public/auth/student-login': typeof ApiPublicAuthStudentLoginRoute
   '/api/public/auth/verify-code': typeof ApiPublicAuthVerifyCodeRoute
+  '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1190,6 +1198,7 @@ export interface FileRoutesByTo {
   '/api/public/auth/send-sms': typeof ApiPublicAuthSendSmsRoute
   '/api/public/auth/student-login': typeof ApiPublicAuthStudentLoginRoute
   '/api/public/auth/verify-code': typeof ApiPublicAuthVerifyCodeRoute
+  '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1332,6 +1341,7 @@ export interface FileRoutesById {
   '/api/public/auth/send-sms': typeof ApiPublicAuthSendSmsRoute
   '/api/public/auth/student-login': typeof ApiPublicAuthStudentLoginRoute
   '/api/public/auth/verify-code': typeof ApiPublicAuthVerifyCodeRoute
+  '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -1474,6 +1484,7 @@ export interface FileRouteTypes {
     | '/api/public/auth/send-sms'
     | '/api/public/auth/student-login'
     | '/api/public/auth/verify-code'
+    | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
@@ -1613,6 +1624,7 @@ export interface FileRouteTypes {
     | '/api/public/auth/send-sms'
     | '/api/public/auth/student-login'
     | '/api/public/auth/verify-code'
+    | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
@@ -1754,6 +1766,7 @@ export interface FileRouteTypes {
     | '/api/public/auth/send-sms'
     | '/api/public/auth/student-login'
     | '/api/public/auth/verify-code'
+    | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
     | '/api/public/payments/webhook'
@@ -1803,6 +1816,7 @@ export interface RootRouteChildren {
   ApiPublicAuthSendSmsRoute: typeof ApiPublicAuthSendSmsRoute
   ApiPublicAuthStudentLoginRoute: typeof ApiPublicAuthStudentLoginRoute
   ApiPublicAuthVerifyCodeRoute: typeof ApiPublicAuthVerifyCodeRoute
+  ApiPublicAutomationWorkerRoute: typeof ApiPublicAutomationWorkerRoute
   ApiPublicHrAttendanceRoute: typeof ApiPublicHrAttendanceRoute
   ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -2659,6 +2673,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAuthVerifyCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/automation/worker': {
+      id: '/api/public/automation/worker'
+      path: '/api/public/automation/worker'
+      fullPath: '/api/public/automation/worker'
+      preLoaderRoute: typeof ApiPublicAutomationWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hr/attendance': {
       id: '/api/public/hr/attendance'
       path: '/api/public/hr/attendance'
@@ -3056,6 +3077,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAuthSendSmsRoute: ApiPublicAuthSendSmsRoute,
   ApiPublicAuthStudentLoginRoute: ApiPublicAuthStudentLoginRoute,
   ApiPublicAuthVerifyCodeRoute: ApiPublicAuthVerifyCodeRoute,
+  ApiPublicAutomationWorkerRoute: ApiPublicAutomationWorkerRoute,
   ApiPublicHrAttendanceRoute: ApiPublicHrAttendanceRoute,
   ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

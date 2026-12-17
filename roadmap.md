@@ -30,3 +30,9 @@
 - [x] Inspect official invoice/PDF read-only: existing invoice115/15/65 has empty custom_fields and no visible guardian/year/term custom fields; no document edit.
 - [ ] Actual expanded contact fields and same-contact update remain open: the 16:07 run used the previous published worker and verified only the old link; the private preview gateway refused the worker with401 before the app. The documented previous worker destination was restored and outbox is review/current_preview_worker_gateway_401; no bypass, publish or duplicate contact.
 - [ ] Authorized student-file status journey remains untested because user-managed Auth session issuance is unavailable. Provider readback still finds one contact/four field definitions;111 affected tests and build pass, including corrected execution-fixture coverage.
+
+## Final synchronization-blocker closure — test only, 2026-12-17
+- [ ] Diagnose the worker's preview-gateway401 and establish a safe current-code test path without changing scheduled destinations or bypassing authentication; require an actual logged run before closure.
+- [ ] Update only existing Demo contact co_e2FSPpEFnhPxJLkJ8sADzo, create only missing custom-field definitions, and prove all values and one-contact uniqueness by provider readback before leaving review.
+- [ ] Resolve the missing SALES academic-year field and inspect official PDF-template capabilities without creating/editing financial documents.
+- [ ] Rerun only affected acceptance/privacy/recovery checks, review cases15/18 and the01–18 evidence matrix, and leave unproven live journeys explicitly blocked.
