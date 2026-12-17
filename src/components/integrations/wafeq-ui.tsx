@@ -22,13 +22,21 @@ export function WafeqSection({
   action?: ReactNode;
 }) {
   return (
-    <details className="group rounded-xl border bg-card shadow-sm">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-        <span>{title ?? "تفاصيل القسم"}</span>
-        <ChevronDown
-          aria-hidden
-          className="size-4 shrink-0 transition-transform group-open:rotate-180"
-        />
+    <details className="wafeq-section group overflow-hidden rounded-xl border bg-card shadow-sm">
+      <summary className="wafeq-section-heading flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <ChevronDown
+              aria-hidden
+              className="size-4 transition-transform group-open:rotate-180"
+            />
+          </span>
+          <span>{title ?? "تفاصيل القسم"}</span>
+        </span>
+        <span className="shrink-0 text-xs font-medium text-muted-foreground">
+          <span className="group-open:hidden">عرض التفاصيل</span>
+          <span className="hidden group-open:inline">إخفاء التفاصيل</span>
+        </span>
       </summary>
       <div className="space-y-3 border-t p-4">
         {action && <div className="flex flex-wrap gap-2">{action}</div>}

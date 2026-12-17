@@ -386,7 +386,7 @@ body { font-family: "Cairo", system-ui, sans-serif; }
 [data-internal-page] [role="tablist"] > button:hover,
 [data-internal-page] nav[aria-label] > button:hover,
 [data-internal-page] nav[aria-label] > div > button:hover,
-[data-internal-page] nav[aria-label] > ul > li > a:hover { background: var(--card); transform: none; }
+[data-internal-page] nav[aria-label] > ul > li > a:hover { background: color-mix(in oklab, var(--primary) 12%, var(--card)); color: var(--foreground); transform: none; }
 .page-section-item[aria-current="page"],
 [data-internal-page] [role="tablist"] > :is([aria-selected="true"], [data-state="active"]),
 [data-internal-page] nav[aria-label] :is(button, a)[aria-current="page"],
@@ -430,3 +430,39 @@ body { font-family: "Cairo", system-ui, sans-serif; }
 @media (prefers-reduced-motion: reduce) {
   .page-section-item, [data-internal-page] [role="tablist"] > button, [data-internal-page] nav[aria-label] :is(button, a) { transition: none; }
 }
+
+/* Integration navigation remains lateral, independent of the generic section grid. */
+.integration-workspace { display: grid; gap: 1.25rem; align-items: start; }
+.integration-content { min-width: 0; }
+[data-internal-page] .integration-workspace nav.integration-navigation { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; background: var(--card); padding: .75rem; }
+.integration-navigation .page-section-item { min-height: 3.25rem; border-radius: .65rem; }
+@media (min-width: 64rem) {
+  .integration-workspace { grid-template-columns: 15rem minmax(0, 1fr); }
+  [data-internal-page] .integration-workspace nav.integration-navigation { position: sticky; top: 1rem; }
+}
+@media (max-width: 63.999rem) {
+  [data-internal-page] .integration-workspace nav.integration-navigation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Quiet teal feedback: no white flash, with equivalent keyboard focus. */
+[data-internal-page] details:not(:has(> summary)) { border-color: var(--border); }
+[data-internal-page] details:has(> summary) { border-color: var(--border); border-radius: .875rem; }
+[data-internal-page] details > summary, .wafeq-section > summary {
+  display: flex; align-items: center; gap: .75rem; list-style: none;
+  min-height: 3.5rem; padding: 1rem; border-radius: .875rem;
+  background: color-mix(in oklab, var(--primary) 4%, var(--card));
+  color: var(--foreground); font-weight: 700; transition: background-color 150ms;
+}
+[data-internal-page] details > summary::marker { content: ''; }
+[data-internal-page] details > summary:not(.wafeq-section-heading)::before {
+  content: '‹'; display: grid; place-items: center; width: 1.5rem; height: 1.5rem;
+  flex-shrink: 0; border-radius: .4rem; background: var(--secondary); color: var(--secondary-foreground);
+}
+[data-internal-page] details[open] > summary:not(.wafeq-section-heading)::before { transform: rotate(-90deg); }
+[data-internal-page] details > summary:hover, .wafeq-section > summary:hover {
+  background: color-mix(in oklab, var(--primary) 12%, var(--card));
+}
+[data-internal-page] details[open] > summary, .wafeq-section[open] > summary {
+  background: var(--secondary); color: var(--secondary-foreground); border-radius: .875rem .875rem 0 0;
+}
+[data-internal-page] details > summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { [data-internal-page] details > summary { transition: none; } }

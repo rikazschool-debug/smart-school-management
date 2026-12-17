@@ -1,4 +1,4 @@
-import { WafeqRecords } from "@/components/integrations/wafeq-ui";
+import { WafeqRecords, WafeqSection } from "@/components/integrations/wafeq-ui";
 import { useState, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -264,7 +264,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
         </details>
       </div>
       <details className="rounded-xl border bg-card">
-        <summary className="cursor-pointer p-4 font-bold">خيارات متقدمة</summary>
+        <summary className="cursor-pointer p-4 font-bold">التسوية والتحقق</summary>
         <div className="space-y-4 border-t p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm">
@@ -284,14 +284,22 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
               {d.enforced ? "إيقاف الإلزام" : "تفعيل الإلزام"}
             </Button>
           </div>
-          <OutletReadiness orgId={orgId} />
-          <MatchSettings orgId={orgId} />
-          <PosTariffs
-            orgId={orgId}
-            outlets={d.outlets.filter((o) => o["kind"] === "pos")}
-            methods={d.methods}
-          />
-          <PostTestRun orgId={orgId} />
+          <WafeqSection title="جاهزية حسابات المنافذ">
+            <OutletReadiness orgId={orgId} />
+          </WafeqSection>
+          <WafeqSection title="ضوابط مطابقة التسويات">
+            <MatchSettings orgId={orgId} />
+          </WafeqSection>
+          <WafeqSection title="تعرفات نقاط البيع المؤرخة">
+            <PosTariffs
+              orgId={orgId}
+              outlets={d.outlets.filter((o) => o["kind"] === "pos")}
+              methods={d.methods}
+            />
+          </WafeqSection>
+          <WafeqSection title="فحص معزول للترحيل">
+            <PostTestRun orgId={orgId} />
+          </WafeqSection>
         </div>
       </details>
       {draft && (

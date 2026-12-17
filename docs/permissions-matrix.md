@@ -1336,3 +1336,6 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Exact service-only owner finalization/collection delegates retain test backend, existing student/contact/source/organization, consumed dispatch/fence and original sf_collect authority. Neither RPC is callable by anon/authenticated, changes role grants, or enables general posting.100 payment grant names only its saved source/request hashes and permits initial attempt or read-only recovery/replay.
 - Family PARTIALLY_PAID/FINALIZED visibility requires posted journal plus existing exact child/customer/organization/branch permission; other-child and drafts remain blocked. Normal worker saves official receipt confirmation, and same-key replay returns original IDs without another financial write.
 - Dec17 2026: supplier contact creation (step2) and Rikaz link persistence (step3) split into two owner-confirmed actions; same owner/manage checks and demo-connection fence, no new grants.
+
+## Dec17 — Integration internal presentation
+- Lateral integration/banking navigation and collection settlement panels retain existing owner/delegated server authority and all destinations. Presentation-only changes; no permissions, database policies or provider settings changed. Isolated UI verification does not establish live authorized-session acceptance.

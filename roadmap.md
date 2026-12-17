@@ -174,3 +174,10 @@
 - [x] At22:14 the owner approved prepayment.step1 only. Corrected its unused idempotency-key UUID shape before dispatch, created inv_Mzb6p2k3DjTmpvapHUboVs once (201), and proved100+15=115/balance115/journal/contact/branch by GET-only recovery. Provider status is SENT; fixed the readback comparison and two focused tests pass. Aryam and the two existing payments are unchanged.
 - [x] At22:24 the owner approved prepayment.step2 only. Corrected its unused key shape before dispatch, verified zero existing/linked payments, then one POST201 created pay_jTUEC5t2iyCxnzVBoWCpDc for115 through account116 exclusively against inv_Mzb6p2k3DjTmpvapHUboVs. Readback verified its journal and one allocation; invoice=PAID/balance0, available prepayment115 deductible, payment count2→3 and invoice count5→5. Aryam unchanged.
 - [ ] prepayment.step3–step4 and supplier.step1–step3 remain pending their own approvals. No final invoice, deduction, tax-authority request, general posting, publication or GitHub/VPS work; full live acceptance12 remains NOT TESTED.
+
+# Current work — Internal interaction and integration navigation (Dec17)
+- [x] Replace white section hover with teal feedback and improve shared collapsed headers.
+- [x] Move integration destinations into lateral navigation, preserving overview default and banking route.
+- [x] Review collection duplicates; separate unique settlement tools from channel editing.
+- [x] 22 affected tests and isolated desktop/mobile visual checks pass; live route redirects to auth.
+- [ ] Authorized full-page visual verification waits on a real signed-in session; no substitute identity used.
