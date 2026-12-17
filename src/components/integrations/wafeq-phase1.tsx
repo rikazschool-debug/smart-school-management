@@ -15,6 +15,7 @@ import { ask } from '@/components/confirm';
 import { Badge, fmt, rpc } from './shared';
 import { WafeqSearchPick } from './wafeq-search-pick';
 import { WafeqConnectionSecurity } from './wafeq-security';
+import { WafeqScopes } from './wafeq-scopes';
 import { WafeqSyncMonitor } from './wafeq-sync-monitor';
 import { WafeqDocuments } from './wafeq-documents';
 import { WafeqPhase2Contacts, WafeqPhase2Items } from './wafeq-phase2';
@@ -88,6 +89,7 @@ export function WafeqPhase1Workspace({ orgId, initialMethod, renderSettings }: {
       <PageSections label="تبويبات الربط مع وافق" items={[...WAFEQ_SETUP_TABS]} value={tab} onValueChange={value => update({ wf_tab: value, wf_operation: '', wf_q: '', wf_filter: '', wf_offset: '' })} />
       {summary.isError && <ErrorState message="تعذر حساب مؤشرات الربط؛ لا تعني النتيجة عدم وجود إعدادات." />}
       {tab === 'connection' && <>
+        {id && <WafeqScopes key={id} orgId={orgId} connectionId={id} postingOnly />}
         <Card title="الاتصال والفروع">
           <dl className="grid gap-2 text-sm sm:grid-cols-2"><dt>المنشأة المتصلة</dt><dd>{String(connection?.['wafeq_organization_name'] || 'لم تُتحقق المنشأة')}</dd><dt>الاعتماد المحفوظ</dt><dd>{connection?.['credentials_saved'] ? '•••••••• — محفوظ بأمان' : 'غير مهيأ'}</dd><dt>آخر اتصال ناجح</dt><dd>{connection?.['last_test_ok'] === true ? fmt(connection['last_test_at'] as string) : 'لم يثبت نجاح آخر اختبار'}</dd><dt>آخر مزامنة</dt><dd>{fmt(connection?.['last_sync_at'] as string)}</dd></dl>
           <div className="mt-4 flex flex-wrap gap-2"><Button disabled={!enabled || busy || dirty} onClick={() => void run(async () => { const result = await test({ data: { ...base, ...(selectedOrganization ? { organizationId: selectedOrganization } : {}) } }); if ('requiresOrganization' in result && result.requiresOrganization) { setOrganizations(result.organizations); return 'اختر المنشأة وراجع تصريح القراءة في «تصريح القراءة الآمن» أدناه.'; } if (!result.ok) throw new Error(result.error); setOrganizations([]); return 'نجح اختبار الاتصال بالقراءة فقط.'; })}>اختبار الاتصال</Button><Button variant="outline" disabled={!enabled || busy || dirty || connection?.['status'] !== 'connected'} onClick={() => void refresh()}>تحديث البيانات المرجعية</Button></div>

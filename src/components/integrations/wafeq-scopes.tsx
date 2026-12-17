@@ -26,12 +26,13 @@ const NEEDS: Need[] = [
   { scope: "journals.write", label: "كتابة القيود اليدوية", ops: "التحويل بين الصناديق، الإيداع، تسويات الأجهزة، العمولات، العجز والزيادة", verified: true },
 ];
 
-export function WafeqScopes({ orgId, connectionId }: { orgId: string; connectionId: string }) {
+export function WafeqScopes({ orgId, connectionId, postingOnly = false }: { orgId: string; connectionId: string; postingOnly?: boolean }) {
   const q = useQuery({ queryKey: ["wafeq", orgId, connectionId, "scopes"], queryFn: async () => { const { data, error } = await db.rpc("wf_scope_status" as never, { _org: orgId, _conn: connectionId } as never); if (error) throw error; return data as unknown as Row; } });
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const d = q.data!; const have = new Set((d["scopes"] as string[]) ?? []);
   const missing = NEEDS.filter((n) => !have.has(n.scope));
+  if (postingOnly) return d["is_owner"] === true ? <Card title="الإرسال التلقائي إلى وافق"><PostingSwitch key={connectionId} orgId={orgId} connectionId={connectionId} d={d} /></Card> : null;
   return <Card title="صلاحيات الاتصال بوافق">
     <div className="grid gap-2 text-sm sm:grid-cols-3">
       <p>الاتصال: <b>{d["name"]}</b> — {d["status"] === "connected" ? "متصل" : String(d["status"])}</p>
@@ -40,7 +41,7 @@ export function WafeqScopes({ orgId, connectionId }: { orgId: string; connection
       <p>انتهاء التفويض: {d["token_expires_at"] ? String(d["token_expires_at"]).slice(0, 10) : "—"}</p>
       <p>الترحيل المالي العام: <b>{d["posting_enabled"] ? "مفعّل" : "معطّل"}</b></p>
     </div>
-    <PostingSwitch orgId={orgId} connectionId={connectionId} d={d} />
+    <PostingSwitch key={connectionId} orgId={orgId} connectionId={connectionId} d={d} />
     <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-muted-foreground"><th className="p-2 text-start">الصلاحية</th><th className="p-2 text-start">الوظيفة</th><th className="p-2 text-start">العمليات المتأثرة</th><th className="p-2 text-start">الحالة</th></tr></thead>
       <tbody>{NEEDS.map((n) => <tr key={n.scope} className="border-t"><td className="p-2 text-xs" dir="ltr">{n.scope}</td><td className="p-2 text-xs">{n.label}</td><td className="p-2 text-xs">{n.ops}</td>
         <td className="p-2 text-xs">{have.has(n.scope) ? "ممنوحة" : n.verified ? "ناقصة" : "ناقصة — اسمها غير مؤكد في التوثيق الرسمي"}</td></tr>)}</tbody></table></div>

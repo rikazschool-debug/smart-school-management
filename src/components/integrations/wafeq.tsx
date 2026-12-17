@@ -70,12 +70,12 @@ function useWafeqSafetyNotice() {
   useEffect(() => {
     if (shown.current) return;
     shown.current = true;
-    toast.warning('الترحيل العام وإرسال المستندات المالية معطّلان', { description: 'تظل هذه الحماية قائمة؛ لا تُرسل المستندات المالية من هذه الصفحة.', duration: 5000, closeButton: true });
+    toast.info('فتح إعدادات وافق لا يرسل مستندات مالية', { description: 'يتحكم مدير النظام في الإرسال من مفتاح الإرسال العام داخل «الاتصال والفروع».', duration: 5000, closeButton: true });
   }, []);
 }
 
 function WafeqSafetyIndicator() {
-  return <div role="status" className="inline-flex items-center gap-2 rounded-full border border-warning/40 bg-warning/15 px-3 py-1 text-xs font-medium text-warning-foreground"><span aria-hidden="true" className="size-2 rounded-full bg-warning" />الترحيل العام وإرسال المستندات المالية معطّلان</div>;
+  return <div role="status" className="inline-flex items-center gap-2 rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">فتح هذه الصفحة لا يرسل مستندات؛ حالة الإرسال تظهر في مفتاح مدير النظام.</div>;
 }
 function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; delegated: boolean; initialMethod: "api_key" | "oauth"; area: "technical" | "financial" }) {
   const cache = useQueryClient();

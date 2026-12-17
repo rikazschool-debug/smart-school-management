@@ -1,5 +1,10 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Sending switch discoverability —18 Dec Riyadh
+- [x] Mount existing owner-only posting switch in current Wafeq connection/branches tab; opening page performs reads only. Remove misleading unconditional disabled notice.
+- [x]12 focused tests passed; build OK. Database read confirms «اختبار» remains closed; no actual opening, financial send or publication.
+- [ ] Owner signed-in switch page awaits user check: user-managed Auth session issuance unavailable.
+
 ## Internal receipt preview —18 Dec Riyadh
 - [x] Confirmed RC-000024 is the sole stored receipt for the existing500 collection; removed the register's duplicate view control and nested preview path.
 - [x] Shared preview labels receipt and collection IDs; equal-amount separate receipts remain separate. No financial write, resend, posting activation or publication.

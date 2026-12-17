@@ -2790,3 +2790,9 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Removed register-specific duplicate view/dialog; all account/family/register previews use the existing shared viewer. Viewer identifies receipt and collection IDs and explains that equal amount/date do not establish duplicate payments. No row merging or amount-based deduplication.
 -12 tests passed (sf-history-ui and sf-receipt-history), including one dialog per selected saved receipt, independent equal-amount collection identity, and RPC calls restricted to sf_receipts while opening/reopening previews. Build OK after source edit.
 - Signed-in browser check unavailable: auth-session --self refused because backend is user-managed. Actual owner page not claimed as verified. No payment execution, general posting, production change or publication.
+
+## 2026-12-18 Riyadh — Sending switch on current connection page
+- User approved displaying the switch, not opening it on their behalf. Mounted existing WafeqScopes posting-only presentation at «الاتصال والفروع» in WafeqPhase1Workspace; existing wf_scope_status and wf_posting_set remain the authorities. Keyed by connection to prevent carrying selected years between connections.
+- Replaced unconditional disabled warning/indicator with a neutral page-open notice; actual open/closed state now comes from selected connection status in the switch.
+-12 tests passed (posting-switch4, connection-selection4, phase1 map4). Mocked switch tests prove read-only mount, explicit year prerequisite, confirmation cancellation without writes, selected-year-only existing RPC call and absent control for non-owner. No real opening/send was performed. Build OK.
+- Read-only database check after tests: connection «اختبار» financial_posting_enabled=false. Signed-in browser verification remains unavailable due user-managed Auth session issuance refusal already confirmed this conversation. No publication.

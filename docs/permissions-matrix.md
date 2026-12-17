@@ -1433,3 +1433,5 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Wafeq automatic invoice on save: any user with can_edit_students; opening the sending switch is the delegation.
 
 2026-12-18 Riyadh (internal receipt preview): display-only consolidation of ReceiptsList onto the existing shared ReceiptButtons. Existing caller-bound sf_receipts and sf_student_receipts authority unchanged; receipt/collection IDs are already returned by those authorized RPCs. No table writes, provider sends, permissions, posting activation or publication.
+
+2026-12-18 Riyadh (sending switch visibility): current five-tab Wafeq configuration now mounts the existing owner-only switch via wf_scope_status. Opening the page reads only; opening/closing still uses wf_posting_set with owner identity, explicit year choice, confirmation/reason, test/demo gates and audit. No grants/schema changes, activation or financial sends. Non-owner receives no posting control.
