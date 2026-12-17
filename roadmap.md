@@ -194,3 +194,7 @@
 # Current work — Single dated tariff editor (Dec17)
 - [x] Read-only external register opens the same method/device dialog; default and dated commissions clearly separated.
 - [x]19 affected tests pass; isolated desktop/mobile browser verifies read-only register and same device dialog, zero writes. Current build checked; full signed-in acceptance still waits on the owner session noted above.
+
+# Current work — Carried-arrears receipt visibility
+- [x] Removed snapshot-year client gates from both authorized receipt views; original years and server year_amount retained.
+- [x]11 affected tests and desktop/mobile isolated browser regression pass, including denied old-year account and server-authorized carried receipt. Full signed-in acceptance waits on an existing owner/staff session.

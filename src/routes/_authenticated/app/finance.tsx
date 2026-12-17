@@ -65,7 +65,7 @@ function Page() { const tx = useT();
   else if (view === "channels") body = active.orgId ? <CollectionChannels orgId={active.orgId} /> : null;
   else if (!sid) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.674")}</p>;
   else if (years.isLoading) body = <LoadingState />;
-  else if (view === 'receipts') body = <ReceiptsList schoolId={sid} yearId={yearId} yearName={yearName} readableYearNames={(years.data ?? []).map(y => String(y['name']))} allYears={search.receiptYears !== 'selected'} onAllYearsChange={all => void navigate({ search: p => ({ ...p, receiptYears: all ? 'all' : 'selected' }), replace: true })} />;
+  else if (view === 'receipts') body = <ReceiptsList schoolId={sid} yearId={yearId} yearName={yearName} allYears={search.receiptYears !== 'selected'} onAllYearsChange={all => void navigate({ search: p => ({ ...p, receiptYears: all ? 'all' : 'selected' }), replace: true })} />;
   else if (!yearId) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.675")}</p>;
   else if (view === "dashboard") body = <FinanceDashboard schoolId={sid} yearId={yearId} yearName={yearName} />;
   else if (view === "accounts" || view === "collect" || view === "statements") body = <StudentAccounts key={view} schoolId={sid} yearId={yearId} mode={view} />;

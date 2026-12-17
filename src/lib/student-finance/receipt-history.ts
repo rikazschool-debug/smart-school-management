@@ -15,11 +15,6 @@ export function receiptAcademicYears(receipt: Row): string[] {
   return [...new Set<string>(years.length ? years : snapshot['year'] ? [snapshot['year']] : receipt['fee_years'] ?? [])];
 }
 
-export function receiptInReadableYears(receipt: Row, readableNames: readonly string[]): boolean {
-  const years = receiptAcademicYears(receipt);
-  return years.length > 0 && years.every(year => readableNames.includes(year));
-}
-
 /** Read existing per-year accounts through the caller's RPC client; never manufacture collections. */
 export async function readStudentCollectionHistory(
   years: Row[],

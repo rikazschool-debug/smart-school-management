@@ -40,7 +40,7 @@ it('hides historical collections for a user without that year permission', async
 });
 it('all-years register ignores the current-year prop and switches only when its own filter changes', async () => {
   setup();
-  function Register() { const [allYears, setAllYears] = useState(true); return <ReceiptsList schoolId="school" yearId="current" yearName="2027/2028" readableYearNames={years.map(y => y.name)} allYears={allYears} onAllYearsChange={setAllYears} />; }
+  function Register() { const [allYears, setAllYears] = useState(true); return <ReceiptsList schoolId="school" yearId="current" yearName="2027/2028" allYears={allYears} onAllYearsChange={setAllYears} />; }
   render(provider(<Register />));
   expect(await screen.findByText('RC-000022')).toBeInTheDocument();
   expect(mock.rpc.mock.calls.find(([name]) => name === 'sf_receipts')?.[1]['_year']).toBeNull();
@@ -48,4 +48,43 @@ it('all-years register ignores the current-year prop and switches only when its 
   await waitFor(() => expect(screen.queryByText('RC-000022')).not.toBeInTheDocument());
   fireEvent.click(screen.getByRole('checkbox', { name: 'كل الأعوام الدراسية' }));
   expect(await screen.findByText('RC-000022')).toBeInTheDocument();
+});
+
+it('shows and opens the server-authorized carried-arrears receipt without closed-year access', async () => {
+  setup(false);
+  const original = mock.rpc.getMockImplementation()!;
+  mock.rpc.mockImplementation(async (name, args) => {
+    const result = await original(name, args);
+    if (name === 'sf_get' && args['_year'] === 'current') result.data = { ...base, collections: [{ id: 'collection', amount: 100, method: 'mada', status: 'pending_accounting', paid_at: '2026-12-16' }] };
+    return result;
+  });
+  render(provider(<StudentFinance studentId="aryam" initialYear="current" />));
+  expect(await screen.findByText('RC-000022')).toBeInTheDocument();
+  await waitFor(() => expect(mock.rpc.mock.calls.some(([name]) => name === 'year_allowed')).toBe(true));
+  expect(mock.rpc.mock.calls.some(([name, args]) => name === 'sf_get' && args['_year'] === 'old')).toBe(false);
+  fireEvent.click(screen.getByRole('button', { name: 'عرض السند' }));
+  expect(await screen.findByTestId('receipt-preview')).toHaveTextContent('1449/1450');
+  expect(screen.getByTestId('receipt-preview')).toHaveTextContent(money(150));
+  expect(mock.rpc.mock.calls.some(([name]) => name === 'sf_collect')).toBe(false);
+});
+
+it('selected-current-year register retains server-authorized carried receipt and its year-scoped amount', async () => {
+  setup(false);
+  const original = mock.rpc.getMockImplementation()!;
+  mock.rpc.mockImplementation(async (name, args) => name === 'sf_receipts' ? { data: [{ ...receipt, year_amount: 40 }], error: null } : original(name, args));
+  render(provider(<ReceiptsList schoolId="school" yearId="current" yearName="2027/2028" allYears={false} onAllYearsChange={() => {}} />));
+  expect(await screen.findByText('RC-000022')).toBeInTheDocument();
+  expect(screen.getAllByText(money(40)).length).toBeGreaterThan(0);
+  expect(mock.rpc.mock.calls.find(([name]) => name === 'sf_receipts')?.[1]['_year']).toBe('current');
+  fireEvent.click(screen.getAllByRole('button', { name: 'عرض السند' })[1]!);
+  expect(await screen.findByTestId('receipt-preview')).toHaveTextContent('1449/1450');
+});
+
+it('receipt RPC rejection never displays a receipt from a denied response', async () => {
+  setup(false);
+  const original = mock.rpc.getMockImplementation()!;
+  mock.rpc.mockImplementation(async (name, args) => name === 'sf_receipts' ? { data: null, error: { message: 'غير مصرح' } } : original(name, args));
+  render(provider(<ReceiptsList schoolId="school" yearId="current" yearName="2027/2028" allYears onAllYearsChange={() => {}} />));
+  expect(await screen.findByText('غير مصرح')).toBeInTheDocument();
+  expect(screen.queryByText('RC-000022')).not.toBeInTheDocument();
 });

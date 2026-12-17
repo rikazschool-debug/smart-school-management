@@ -22,7 +22,7 @@ import { WafeqStudentInvoices } from "./wafeq-invoices";
 import { useServerFn } from '@tanstack/react-start';
 import { processRecordedStudentCollection } from '@/lib/wafeq-financial.functions';
 import { completeCollectionHandoff, recordCollectionOnce } from '@/lib/student-finance/collection-handoff';
-import { readStudentCollectionHistory, receiptAcademicYears, receiptInReadableYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
+import { readStudentCollectionHistory, receiptAcademicYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 export type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
@@ -109,7 +109,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
               <GatewayDetails row={c} />
               {!!c["wafeq_id"] && <p className="text-xs">سند وافق المحفوظ: <bdi>{String(c["wafeq_id"])}</bdi></p>}
             </div>
-            {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"] && receiptInReadableYears(x, history.data?.readableNames ?? f.years.filter(y => y['id'] === year).map(y => String(y['name'])))); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><span className="text-xs">{tx('sf.063')}: <bdi>{receiptAcademicYears(r).map(receiptYearLabel).join('، ')}</bdi></span><ReceiptButtons r={r} /></div> : <span className="text-xs">{(c['fee_years'] ?? []).map(receiptYearLabel).join('، ')}</span>; })()}
+            {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"]); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><span className="text-xs">{tx('sf.063')}: <bdi>{receiptAcademicYears(r).map(receiptYearLabel).join('، ')}</bdi></span><ReceiptButtons r={r} /></div> : <span className="text-xs">{(c['fee_years'] ?? []).map(receiptYearLabel).join('، ')}</span>; })()}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-2 empty:hidden">
           {c["method"] === "bank" && <TransferFiles files={(tq.data ?? []).filter((x) => x.collection_id === c["id"])} />}

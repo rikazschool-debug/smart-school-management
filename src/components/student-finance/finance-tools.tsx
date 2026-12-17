@@ -23,7 +23,7 @@ import { Eye } from "lucide-react";
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
 import { gatewayPayment, receiptIssuer, receiptReferences } from "@/lib/student-finance/gateway-payment";
-import { receiptAcademicYears, receiptInReadableYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
+import { receiptAcademicYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
 
 const STATE: Record<string, string> = lazyMap(() => ({ new: tx("sf.230"), exists: tx("sf.231"), partial: tx("sf.232"), no_price: tx("sf.233") }));
 
@@ -179,11 +179,12 @@ export function ReceiptButtons({ r }: { r: Row }) { const tx = useT();
 }
 
 /** Receipts register with search by number/reference/name and date/method filters. */
-export function ReceiptsList({ schoolId, yearId, yearName, readableYearNames, allYears = true, onAllYearsChange }: { schoolId: string; yearId: string; yearName: string; readableYearNames: string[]; allYears?: boolean; onAllYearsChange: (value: boolean) => void }) { const tx = useT();
+export function ReceiptsList({ schoolId, yearId, yearName, allYears = true, onAllYearsChange }: { schoolId: string; yearId: string; yearName: string; allYears?: boolean; onAllYearsChange: (value: boolean) => void }) { const tx = useT();
   const [q, setQ] = useState(""); const [from, setFrom] = useState(""); const [to, setTo] = useState(""); const [method, setMethod] = useState("");
   const [view, setView] = useState<Row | null>(null);
   const list = useQuery({ queryKey: [...SF_KEY, "receipts", schoolId, q, from, to, method, allYears ? "" : yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_receipts", { _school: schoolId, _q: q || null, _from: from || null, _to: to || null, _method: method || null, _year: allYears || !yearId ? null : yearId }); if (error) throw error; return data as Row[]; }, retry: false });
-  const shown = (list.data ?? []).filter(r => receiptInReadableYears(r, readableYearNames)); const rs = useRowSelect(shown.length);
+  // The authorized RPC includes carried arrears in their target year; snapshot years are labels, not access checks.
+  const shown = list.data ?? []; const rs = useRowSelect(shown.length);
   const yearScoped = !allYears && !!yearId;
   // a receipt paying two years shows its full amount, but year totals use only the part belonging to the selected year (server year_amount)
   const yAmt = (r: Row) => (r["status"] === "cancelled" ? 0 : num(r["year_amount"] ?? (r["snapshot"] as Row)["amount"]));

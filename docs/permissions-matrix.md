@@ -1345,3 +1345,5 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Dec17 collection form refinement: default POS commission inputs use existing sf_outlet_save fields; dated tariff panel uses original sf_pos_tariff_* authority on existing outlets. No automatic tariff save, employee-grant rewrite, balance change or provider action introduced; UI verification isolated only.
 
 - Dec17 single tariff editor: external register is read-only; existing owner-only device dialog retains sf_pos_tariff_save/end authority unchanged. No new permission or financial/provider write.
+
+- Dec17 carried receipts: server-authorized sf_receipts/sf_student_receipts remain the only receipt access gate; academic year_allowed still gates historical sf_get calls. No policy, role, grant or financial data change.
