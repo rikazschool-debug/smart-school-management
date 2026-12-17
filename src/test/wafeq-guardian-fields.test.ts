@@ -1,0 +1,11 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+const read=vi.hoisted(()=>vi.fn());
+vi.mock('@/lib/wafeq-phase2.server',()=>({phase2Read:read}));
+import {applyInvoiceGuardianFields} from '@/lib/wafeq-guardian-fields.server';
+const definitions=['اسم ولي الأمر','رقم هوية ولي الأمر'].map((name_ar,i)=>({id:`cf_sales${i}`,name_ar,is_active:true,apply_to:['SALES'],config:{field_type:'TEXT'}}));
+beforeEach(()=>{read.mockReset();read.mockResolvedValue(definitions);});
+function preview(){return {operation:'invoice.create',source:{student_id:'student'},payload:{custom_fields:{'اسم ولي الأمر':'Guardian','رقم هوية ولي الأمر':'SyntheticID',cf_other:'retain'}},blockers:[] as string[]};}
+it('worker invoices use actual SALES IDs and preserve unrelated fields',async()=>{const p=preview();await applyInvoiceGuardianFields('owner','org','connection',p);expect(p.payload.custom_fields).toEqual({cf_sales0:'Guardian',cf_sales1:'SyntheticID',cf_other:'retain'});expect(p.blockers).toEqual([]);expect(read).toHaveBeenCalledWith('owner','org','connection','custom-fields','customers',{},undefined,{student:'student',action:'preview'});});
+it('missing or unverified definitions block instead of sending labels Wafeq will drop',async()=>{read.mockResolvedValue([]);const p=preview();await applyInvoiceGuardianFields('owner','org','connection',p);expect(p.blockers).toEqual(['guardian_sales_fields_unverified']);expect(p.payload.custom_fields['اسم ولي الأمر']).toBe('Guardian');});
+it('reference read failures also fail closed',async()=>{read.mockRejectedValue(Error('offline'));const p=preview();await applyInvoiceGuardianFields('owner','org','connection',p);expect(p.blockers).toEqual(['guardian_sales_fields_unverified']);});
+it('a payment never reads or changes invoice custom fields',async()=>{const p={...preview(),operation:'payment.create'};await applyInvoiceGuardianFields('owner','org','connection',p);expect(read).not.toHaveBeenCalled();expect(p.payload.custom_fields['اسم ولي الأمر']).toBe('Guardian');});

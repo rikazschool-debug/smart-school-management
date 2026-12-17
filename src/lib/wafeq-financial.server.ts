@@ -12,11 +12,13 @@ import { createDurableWafeqAlternateFetch } from './wafeq-durable-alternate.serv
 import { provePaymentSource, preflightStudentPayment } from './wafeq/payment-proof';
 import { safeWafeqOperationCode } from './wafeq-operation-errors';
 import { applyServiceItem, sendsRemovedServiceItem } from './wafeq-service-item.server';
+import { applyInvoiceGuardianFields } from './wafeq-guardian-fields.server';
 export { stagePlannedWafeqJourney } from './wafeq-journey.server';
 async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error(safeWafeqOperationCode(r.error.message));return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow, invoiceDependenciesStaged = false) {
  const preview=buildSourcePreview(projection['source'] as JsonRow,projection['mapping_snapshot'] as JsonRow);
  await applyServiceItem(connection, preview);
+ await applyInvoiceGuardianFields(actor,org,connection,preview);
  if (invoiceDependenciesStaged) preview.blockers = preview.blockers.filter(blocker => blocker !== 'invoice_dependency_unresolved');
  const id=await rpc('_wf_stage_preview',{_actor:actor,_org:org,_connection:connection,_type:preview.source['source_type'],_id:preview.source['id'],_source_hash:projection['source_hash'],_operation:preview.operation,_request:{...preview.payload,_simulation_blockers:preview.blockers,_document_kind:preview.kind},_mapping:preview.mappingSnapshot});
  return {id,blockers:preview.blockers,simulationOnly:true,realPostingEnabled:false};
@@ -67,6 +69,7 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   const preview = buildSourcePreview(projected['source'] as JsonRow, projected['mapping_snapshot'] as JsonRow);
   // The sent invoice carries the owner-approved per-grade item of the finance preview, never one Wafeq removed.
   await applyServiceItem(connection, preview);
+  await applyInvoiceGuardianFields(actor,org,connection,preview);
   if (bindings.length) preview.blockers = preview.blockers.filter(blocker => blocker !== 'invoice_dependency_unresolved');
   nodes.push({ key, source_type: preview.source['source_type'], source_id: preview.source['id'], source_hash: projected['source_hash'], operation: preview.operation,
    request: { ...preview.payload, _simulation_blockers: preview.blockers, _document_kind: preview.kind }, mapping: preview.mappingSnapshot, dependencies, bindings });

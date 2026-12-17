@@ -40694,6 +40694,20 @@ export type Database = {
         Args: { _actor: string; _proof: Json; _request: Json }
         Returns: undefined
       }
+      _wf_issued_invoice_repair: {
+        Args: {
+          _action: string
+          _actor: string
+          _connection: string
+          _document?: Json
+          _fence?: number
+          _fields?: Json
+          _id: string
+          _org: string
+          _revision?: number
+        }
+        Returns: Json
+      }
       _wf_mapping_save: {
         Args: { _actor: string; _id: string; _org: string; _p: Json }
         Returns: string
