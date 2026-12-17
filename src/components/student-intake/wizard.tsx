@@ -241,6 +241,7 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
               <div className="space-y-1"><p className="font-bold">أُرسلت البيانات ورمز التأكيد إلى واتساب ولي الأمر</p><p className="text-sm text-muted-foreground">الجوال <span dir="ltr" className="font-mono">{challenge.masked}</span> — صلاحية الرمز {INTAKE_CODE_MINUTES} دقائق</p></div>
               <div className="space-y-2"><Label htmlFor="si-otp">رمز التأكيد</Label>
                 <div dir="ltr" className="flex justify-center"><InputOTP id="si-otp" maxLength={6} value={code} onChange={setCode} inputMode="numeric" autoFocus><InputOTPGroup>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} />)}</InputOTPGroup></InputOTP></div>
+                <p className="text-center text-xs text-muted-foreground">يظهر الرمز على جوال ولي الأمر فقط، ولا يظهر في واتساب ويب أو الأجهزة المرتبطة.</p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
                 <Button variant="ghost" disabled={busy} onClick={() => { setChallenge(null); setStep(0); }}>تعديل البيانات</Button>
