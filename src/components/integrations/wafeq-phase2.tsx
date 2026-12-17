@@ -42,6 +42,7 @@ import {
   type P2Row,
 } from "@/lib/wafeq-phase2";
 import { wafeqSearch } from "@/lib/wafeq-model";
+import { WafeqMatchingReadinessValues } from "./wafeq-matching-readiness";
 type Scope = { orgId: string; connectionId: string };
 function usePhase2Filters() {
   const search = useSearch({ strict: false }),
@@ -123,13 +124,7 @@ export function WafeqPhase2Contacts({
           <ErrorState message="تعذر التحقق من عدد الطلاب الجاهزين" />
         ) : (
           readiness.data && (
-            <p role="status">
-              جاهزون من حيث البيانات: {String(readiness.data["ready"])} من{" "}
-              {String(readiness.data["total"])}؛ العنوان الاختياري غير محفوظ لـ
-              {String(readiness.data["missingAddress"])}؛ بلا رقم:{" "}
-              {String(readiness.data["missingNumber"])}؛ تعارضات:{" "}
-              {String(readiness.data["conflicts"])}. الجاهزية ليست إثبات ربط في وافق.
-            </p>
+            <WafeqMatchingReadinessValues data={readiness.data} />
           )
         )}
 

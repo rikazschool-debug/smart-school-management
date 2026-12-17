@@ -53,6 +53,24 @@ export const getWafeqRegisteredSuppliers = createServerFn({ method: 'POST' }).mi
 export const lookupWafeqRegisteredSupplier = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({ supplierId: z.string().uuid(), action: z.enum(['preview','link','simulate','create']) })).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2-suppliers.server'); return JSON.stringify(await s.phase2SupplierLookup(context.userId,data.orgId,data.connectionId,data.supplierId,data.action)); });
 
 export const syncWafeqStudentReferences = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2.server'); await s.phase2Access(context.userId,data.orgId,data.connectionId); const { supabaseAdmin } = await import('@/integrations/supabase/client.server'); const r = await supabaseAdmin.rpc('_wf_p2_ref_sync_batch',{_actor:context.userId,_org:data.orgId,_connection:data.connectionId}); if(r.error)throw new Error('تعذر تثبيت المراجع؛ تحقق من تفرد أرقام C-Smart وثباتها'); return r.data; });
-export const getWafeqPhase2Readiness = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2.server'); await s.phase2Access(context.userId,data.orgId,data.connectionId); const { supabaseAdmin } = await import('@/integrations/supabase/client.server'); const r = await supabaseAdmin.rpc('_wf_p2_readiness',{_actor:context.userId,_org:data.orgId,_connection:data.connectionId}); if(r.error)throw new Error('تعذر قراءة جاهزية الطلاب'); return r.data; });
+export const getWafeqPhase2Readiness = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope).handler(async ({ data, context }) => {
+  const s = await import('./wafeq-phase2.server');
+  await s.phase2Access(context.userId, data.orgId, data.connectionId);
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  // Existing SQL authorization requires the owner before any aggregate reads below.
+  const r = await supabaseAdmin.rpc('_wf_p2_readiness', { _actor: context.userId, _org: data.orgId, _connection: data.connectionId });
+  if (r.error) throw new Error('تعذر قراءة جاهزية الطلاب');
+  const { MATCHING_TEST_STUDENTS, incompleteMatchingTestRecords } = await import('./wafeq-matching-readiness');
+  const connection = await supabaseAdmin.from('wf_connections').select('wafeq_organization_id').eq('org_id', data.orgId).eq('id', data.connectionId).single();
+  if (connection.error || !connection.data.wafeq_organization_id) throw new Error('تعذر إثبات منشأة الاتصال');
+  const links = () => supabaseAdmin.from('wf_customer_links').select('id', { count: 'exact', head: true }).eq('org_id', data.orgId).eq('connection_id', data.connectionId).eq('party_kind', 'student').eq('status', 'linked').is('ended_at', null);
+  const [linked, documented, tests] = await Promise.all([
+    links(),
+    links().not('verified_at', 'is', null).eq('wafeq_organization_id', connection.data.wafeq_organization_id),
+    supabaseAdmin.from('students').select('id,csmart_no,national_id,schools!inner(org_id)').in('id', [...MATCHING_TEST_STUDENTS]).eq('schools.org_id', data.orgId),
+  ]);
+  if (linked.error || documented.error || tests.error || linked.count == null || documented.count == null) throw new Error('تعذر قراءة مؤشرات المطابقة');
+  return { ...r.data as Record<string, unknown>, linked: linked.count, documented: documented.count, undocumented: linked.count - documented.count, incompleteTestRecords: incompleteMatchingTestRecords(tests.data ?? []) };
+});
 export const executeWafeqStudentContact = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({studentId:z.string().uuid(),confirmed:z.literal(true)})).handler(async ({data,context})=>{ const s=await import('./wafeq-phase2-contact.server'); return s.executePhase2Contact(context.userId,data.orgId,data.connectionId,data.studentId,data.confirmed); });
 export const executeWafeqPhase2CourseItem = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({ sku: z.enum(['DHB-COURSE-ACH','DHB-COURSE-APT']), confirmed: z.literal(true) })).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2-items.server'); return s.executePhase2CourseItem(context.userId, data.orgId, data.connectionId, data.sku, data.confirmed); });

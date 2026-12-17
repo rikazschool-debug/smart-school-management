@@ -1,3 +1,9 @@
+# Current work — Matching readiness correction (Dec17)
+- [x] Read-confirmed261 linked/260 documented; Ahmad9246 already verified;259 data-ready and2 incomplete test records. No student/link/provider writes.
+- [x] Separate live stored readiness/test-data/link-verification metrics in both Wafeq matching interfaces; update acceptance supplier and prepayment evidence.
+- [x]11 affected tests and isolated desktop/mobile readiness component checks pass; build OK, zero operational writes.
+- [ ] Actual signed-in owner/accountant/guardian acceptance and case15 remain open pending their authorized evidence.
+
 # Current work — Wafeq interface redesign
 - [x] Unified payment method/outlet dialog with readback, identical-method reuse, partial-save recovery and unknown-result retry refusal.
 - [x] Independent collection permissions, read-only financial authority and compact method/outlet cards.
@@ -7,7 +13,8 @@
 
 # Current work — Wafeq final acceptance (Dec16)
 - [x] Owner-approved prepayment.step3 only: inv_9csopWYpX3GZmt3bW73UYo for10003 is PARTIALLY_PAID, gross230, exact40+6=46 deduction, balance184, remaining advance60+9=69; one provider POST, no new payment/Aryam change/general posting.
-- [ ] prepayment.step4 full100+15 deduction remains NOT TESTED and requires separate approval plus fresh editable/eligibility/bucket proof. Supplier steps, direct-Wafeq pair15 and authorized-browser journeys remain separately pending.
+- [x] Saved prepayment.step4 evidence proves full115 deduction, balance115/available0 without another receipt; supplier registry/contact/link read-verified. Do not repeat either workflow.
+- [ ] Direct-Wafeq pair15, authorized owner/accountant/guardian journeys and final functional closure await their actual evidence.
 
 # Current work — Academic year 2027/2028 setup (Dec16)
 - [x] Added nine second sections (18 sections/540 seats total) and explicitly fictional approved tuition for 2027/2028: SAR1000/term elementary and SAR1200/term middle. Existing51 placements and51 obligations totalingSAR397500 remain unchanged; the12-slot draft is unchanged.

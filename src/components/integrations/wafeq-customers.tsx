@@ -9,6 +9,7 @@ import { selectCls } from "@/components/ui/native-select";
 import { ask, askText } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
+import { WafeqMatchingReadiness } from "./wafeq-matching-readiness";
 
 /** «مطابقة وربط العملاء»: Rikaz students (the only accounting customer model) ↔ synced Wafeq customers.
  * Suggestions come only from strong identifiers (Rikaz reference, national ID, mobile, email) — never the name. */
@@ -112,14 +113,15 @@ export function WafeqCustomerMatching({
         {list.error && !showStudents && (
           <ErrorState message={arabicError(list.error)} onRetry={() => void list.refetch()} />
         )}
+        {owner && <WafeqMatchingReadiness orgId={orgId} connectionId={connectionId} />}
         {d && (
           <div className="flex flex-wrap gap-2 text-xs">
             <span className="rounded-full bg-muted px-3 py-1">
               الطلاب: {String(d["total"] ?? 0)}
             </span>
-            <span className="rounded-full bg-muted px-3 py-1">
+            {!owner && <span className="rounded-full bg-muted px-3 py-1">
               جاهزون من حيث البيانات: {String((d["counts"] as Row)?.["ready"] ?? "—")}
-            </span>
+            </span>}
             <span className="rounded-full bg-muted px-3 py-1">
               مرتبطون فعليًا: {String((d["counts"] as Row)?.["linked"] ?? 0)}
             </span>
@@ -127,7 +129,7 @@ export function WafeqCustomerMatching({
               غير مرتبطين: {String((d["counts"] as Row)?.["unmatched"] ?? 0)}
             </span>
             <span className="rounded-full bg-muted px-3 py-1">
-              ناقصون: {String((d["counts"] as Row)?.["missing"] ?? "—")}
+              نواقص معاينة المطابقة: {String((d["counts"] as Row)?.["missing"] ?? "—")}
             </span>
             <span className="rounded-full bg-muted px-3 py-1">
               متعارضون: {String((d["counts"] as Row)?.["conflict"] ?? 0)}

@@ -1347,3 +1347,5 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Dec17 single tariff editor: external register is read-only; existing owner-only device dialog retains sf_pos_tariff_save/end authority unchanged. No new permission or financial/provider write.
 
 - Dec17 carried receipts: server-authorized sf_receipts/sf_student_receipts remain the only receipt access gate; academic year_allowed still gates historical sf_get calls. No policy, role, grant or financial data change.
+
+- Dec17 matching readiness: existing owner-authorized _wf_p2_readiness gate precedes scoped read-only link counts/test-record classification; no policies, permissions, student/link data or financial actions changed. Non-owner finance views retain their existing scoped indicators.
