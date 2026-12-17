@@ -185,3 +185,8 @@
 # Current work — Main sidebar integration placement correction
 - [x] Move ten integration destinations under the existing main sidebar entry; remove second sidebar from content and banking.
 - [x] Three navigation tests, isolated nested-menu browser check and build log pass. Full authorized app check still waits on a real session.
+
+# Current work — Collection form and section refinement
+- [x] Present POS commissions directly in the unified dialog; organize method, outlet and accounting input panels with persistent actions.
+- [x] Improve collection section summaries and record/action presentation; preserve all existing saves and authority.
+- [x]20 affected tests and isolated actual-component desktop/mobile form checks pass; full authenticated page remains unavailable.

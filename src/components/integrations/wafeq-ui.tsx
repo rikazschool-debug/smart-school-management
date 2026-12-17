@@ -7,7 +7,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useState, type ReactNode } from "react";
-import { ChevronDown, Ellipsis } from "lucide-react";
+import { ChevronDown, Ellipsis, Layers, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
@@ -16,29 +16,39 @@ export function WafeqSection({
   title,
   children,
   action,
+  description,
+  icon: Icon = Layers,
 }: {
   title?: string;
   children: ReactNode;
   action?: ReactNode;
+  description?: string;
+  icon?: LucideIcon;
 }) {
   return (
-    <details className="wafeq-section group overflow-hidden rounded-xl border bg-card shadow-sm">
+    <details className="wafeq-section group/wafeq overflow-hidden rounded-2xl border bg-card shadow-sm">
       <summary className="wafeq-section-heading flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
         <span className="flex min-w-0 items-center gap-3">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-            <ChevronDown
-              aria-hidden
-              className="size-4 transition-transform group-open:rotate-180"
-            />
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary/10 bg-primary/5 text-primary">
+            <Icon aria-hidden className="size-5" />
           </span>
-          <span>{title ?? "تفاصيل القسم"}</span>
+          <span className="min-w-0">
+            <span className="block text-sm font-bold sm:text-base">{title ?? "تفاصيل القسم"}</span>
+            {description && (
+              <span className="mt-1 block text-xs font-normal leading-5 text-muted-foreground">
+                {description}
+              </span>
+            )}
+          </span>
         </span>
-        <span className="shrink-0 text-xs font-medium text-muted-foreground">
-          <span className="group-open:hidden">عرض التفاصيل</span>
-          <span className="hidden group-open:inline">إخفاء التفاصيل</span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
+          <ChevronDown
+            aria-hidden
+            className="size-4 transition-transform group-open/wafeq:rotate-180"
+          />
         </span>
       </summary>
-      <div className="space-y-3 border-t p-4">
+      <div className="space-y-4 border-t bg-muted/15 p-4 sm:p-5">
         {action && <div className="flex flex-wrap gap-2">{action}</div>}
         {children}
       </div>

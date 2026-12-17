@@ -1,10 +1,10 @@
-import { WafeqRecords, WafeqSection } from "@/components/integrations/wafeq-ui";
+import { WafeqRecords, WafeqSection, WafeqActions } from "@/components/integrations/wafeq-ui";
 import { useState, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { prepareWafeqSyntheticCollections } from "@/lib/wafeq.functions";
 import { toast } from "sonner";
-import { Plus } from "lucide-react";
+import { Plus, CreditCard, Landmark, Settings2, ShieldCheck, WalletCards } from "lucide-react";
 import { db, type Row } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -98,16 +98,39 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
   };
   const filtered = d.methods.filter((x) => `${x["name"]} ${x["code"]}`.includes(search));
   return (
-    <div dir="rtl" className="space-y-4">
+    <div dir="rtl" className="collection-workspace space-y-5">
+      <header className="grid gap-4 rounded-2xl border bg-card p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <WalletCards aria-hidden className="size-6" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold">إدارة وسائل القبض والتسوية</h2>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              وسيلة الدفع، منفذها وعمولاتها في نموذج واحد. صلاحيات الاستخدام تُدار بشكل مستقل.
+            </p>
+          </div>
+        </div>
+        <Button
+          className="h-11"
+          onClick={() => edit({ code: "", name: "", base_method: "cash", school_ids: [] })}
+        >
+          <Plus aria-hidden className="size-4" />
+          إضافة وسيلة قبض
+        </Button>
+      </header>
       <div className="grid gap-3 sm:grid-cols-3" aria-label="ملخص القبض">
         {[
           ["وسائل القبض", d.methods.length],
           ["المنافذ", d.outlets.length],
           ["اختيار منفذ مصرح", d.enforced ? "إلزامي" : "اختياري"],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-xl border bg-card p-4">
-            <p className="text-xs text-muted-foreground">{label}</p>
-            <strong className="text-xl">{value}</strong>
+          <div
+            key={label}
+            className="flex items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3"
+          >
+            <p className="text-sm text-muted-foreground">{label}</p>
+            <strong className="text-xl text-primary">{value}</strong>
           </div>
         ))}
       </div>
@@ -130,16 +153,11 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
       <div hidden={tab !== "channels"}>
         <details className="rounded-xl border bg-card">
           <summary className="cursor-pointer p-4 font-bold">
-            وسائل ومنافذ القبض · {d.methods.length} وسيلة
+            <WalletCards aria-hidden className="size-5 shrink-0 text-primary" />
+            <span className="min-w-0 flex-1">وسائل ومنافذ القبض · {d.methods.length} وسيلة</span>
           </summary>
           <div className="space-y-4 border-t p-4">
             <div className="flex flex-wrap gap-2">
-              <Button
-                onClick={() => edit({ code: "", name: "", base_method: "cash", school_ids: [] })}
-              >
-                <Plus className="size-4" />
-                إضافة وسيلة قبض
-              </Button>
               <Button variant="outline" onClick={() => setShow(!show)}>
                 {show ? "إخفاء الوسائل" : "عرض الوسائل"}
               </Button>
@@ -163,34 +181,29 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
                             {x["used"]} عملية
                           </p>
                         </div>
-                        <details>
-                          <summary className="cursor-pointer rounded-md border px-3 py-2 text-sm">
-                            الإجراءات
-                          </summary>
-                          <div className="grid gap-2 py-2">
-                            <Button size="sm" variant="outline" onClick={() => edit(x)}>
-                              تعديل الوسيلة
+                        <WafeqActions>
+                          <Button size="sm" variant="outline" onClick={() => edit(x)}>
+                            تعديل الوسيلة
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={m.isPending}
+                            onClick={() =>
+                              m.mutate({
+                                fn: "sf_method_save",
+                                args: { _org: orgId, _p: { id: x["id"], active: !x["active"] } },
+                              })
+                            }
+                          >
+                            {x["active"] ? "تعطيل" : "تفعيل"}
+                          </Button>
+                          {Number(x["used"]) === 0 && (
+                            <Button size="sm" variant="ghost" onClick={() => del("method", x)}>
+                              حذف الوسيلة
                             </Button>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              disabled={m.isPending}
-                              onClick={() =>
-                                m.mutate({
-                                  fn: "sf_method_save",
-                                  args: { _org: orgId, _p: { id: x["id"], active: !x["active"] } },
-                                })
-                              }
-                            >
-                              {x["active"] ? "تعطيل" : "تفعيل"}
-                            </Button>
-                            {Number(x["used"]) === 0 && (
-                              <Button size="sm" variant="ghost" onClick={() => del("method", x)}>
-                                حذف الوسيلة
-                              </Button>
-                            )}
-                          </div>
-                        </details>
+                          )}
+                        </WafeqActions>
                       </div>
                       {d.outlets
                         .filter((o) => (o["methods"] as string[]).includes(x["id"]))
@@ -205,42 +218,40 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
                                 {d.schools.find((sc) => sc["id"] === o["school_id"])?.["name"]} ·{" "}
                                 {KIND[o["kind"]]} · {o["active"] ? "مفعّل" : "معطّل"}
                               </p>
+                              {o["kind"] === "pos" && (
+                                <p className="mt-1 text-xs text-primary">
+                                  العمولة الافتراضية: {o["fee_pct"] ?? "غير محددة"}% · ثابت{" "}
+                                  {o["fee_fixed"] ?? "غير محدد"} ر.س · ضريبة{" "}
+                                  {o["fee_vat_pct"] ?? "غير محددة"}%
+                                </p>
+                              )}
                             </div>
-                            <details>
-                              <summary className="cursor-pointer rounded-md border px-3 py-2 text-sm">
-                                إجراءات المنفذ
-                              </summary>
-                              <div className="grid gap-2 py-2">
-                                <Button size="sm" variant="outline" onClick={() => edit(x, o)}>
-                                  تعديل المنفذ
+                            <WafeqActions label="إجراءات المنفذ">
+                              <Button size="sm" variant="outline" onClick={() => edit(x, o)}>
+                                تعديل المنفذ
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                disabled={m.isPending}
+                                onClick={() =>
+                                  m.mutate({
+                                    fn: "sf_outlet_save",
+                                    args: {
+                                      _org: orgId,
+                                      _p: { id: o["id"], active: !o["active"] },
+                                    },
+                                  })
+                                }
+                              >
+                                {o["active"] ? "تعطيل المنفذ" : "تفعيل المنفذ"}
+                              </Button>
+                              {Number(o["used"]) === 0 && (
+                                <Button size="sm" variant="ghost" onClick={() => del("outlet", o)}>
+                                  حذف المنفذ
                                 </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  disabled={m.isPending}
-                                  onClick={() =>
-                                    m.mutate({
-                                      fn: "sf_outlet_save",
-                                      args: {
-                                        _org: orgId,
-                                        _p: { id: o["id"], active: !o["active"] },
-                                      },
-                                    })
-                                  }
-                                >
-                                  {o["active"] ? "تعطيل المنفذ" : "تفعيل المنفذ"}
-                                </Button>
-                                {Number(o["used"]) === 0 && (
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    onClick={() => del("outlet", o)}
-                                  >
-                                    حذف المنفذ
-                                  </Button>
-                                )}
-                              </div>
-                            </details>
+                              )}
+                            </WafeqActions>
                           </div>
                         ))}
                     </article>
@@ -256,7 +267,10 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
       </div>
       <div hidden={tab !== "permissions"}>
         <details className="rounded-xl border bg-card">
-          <summary className="cursor-pointer p-4 font-bold">صلاحيات القبض</summary>
+          <summary className="cursor-pointer p-4 font-bold">
+            <ShieldCheck aria-hidden className="size-5 shrink-0 text-primary" />
+            صلاحيات القبض
+          </summary>
           <div className="border-t p-4">
             <MethodPermissions orgId={orgId} d={d} />
             <PermStatus orgId={orgId} />
@@ -264,7 +278,10 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
         </details>
       </div>
       <details className="rounded-xl border bg-card">
-        <summary className="cursor-pointer p-4 font-bold">التسوية والتحقق</summary>
+        <summary className="cursor-pointer p-4 font-bold">
+          <Settings2 aria-hidden className="size-5 shrink-0 text-primary" />
+          التسوية والتحقق
+        </summary>
         <div className="space-y-4 border-t p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm">
@@ -284,20 +301,34 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
               {d.enforced ? "إيقاف الإلزام" : "تفعيل الإلزام"}
             </Button>
           </div>
-          <WafeqSection title="جاهزية حسابات المنافذ">
+          <WafeqSection
+            title="جاهزية حسابات المنافذ"
+            icon={Landmark}
+            description="التحقق من اكتمال ربط حسابات القبض والعمولات"
+          >
             <OutletReadiness orgId={orgId} />
           </WafeqSection>
-          <WafeqSection title="ضوابط مطابقة التسويات">
+          <WafeqSection
+            title="ضوابط مطابقة التسويات"
+            description="نطاق الأيام والفروق المسموحة للمطابقة البنكية"
+          >
             <MatchSettings orgId={orgId} />
           </WafeqSection>
-          <WafeqSection title="تعرفات نقاط البيع المؤرخة">
+          <WafeqSection
+            title="تعرفات نقاط البيع المؤرخة"
+            icon={CreditCard}
+            description="تعرفة مستقلة لكل جهاز ووسيلة، بتاريخ سريان محدد"
+          >
             <PosTariffs
               orgId={orgId}
               outlets={d.outlets.filter((o) => o["kind"] === "pos")}
               methods={d.methods}
             />
           </WafeqSection>
-          <WafeqSection title="فحص معزول للترحيل">
+          <WafeqSection
+            title="فحص معزول للترحيل"
+            description="أدوات الفحص التجريبي؛ لا تفعّل الترحيل العام"
+          >
             <PostTestRun orgId={orgId} />
           </WafeqSection>
         </div>
@@ -337,11 +368,14 @@ function Checks({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      <div className="flex max-h-32 flex-wrap gap-2 overflow-y-auto rounded-lg border p-2">
+      <div className="grid max-h-40 gap-2 overflow-y-auto rounded-xl border bg-muted/20 p-3 sm:grid-cols-2">
         {options
           .filter((o) => String(o["name"]).includes(query))
           .map((o) => (
-            <label key={o["id"]} className="flex items-center gap-1 text-xs">
+            <label
+              key={o["id"]}
+              className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm has-[:checked]:border-primary/30 has-[:checked]:bg-secondary/50"
+            >
               <input
                 type="checkbox"
                 checked={value.includes(o["id"])}
@@ -620,6 +654,8 @@ function ChannelDialog({
       <Input
         id={`ou-${k}`}
         dir={ltr ? "ltr" : undefined}
+        inputMode={k.startsWith("fee_") ? "decimal" : ltr ? "text" : undefined}
+        placeholder={k.startsWith("fee_") ? "مثال: 0.00" : undefined}
         value={outlet[k] ?? ""}
         onChange={(e) => setOutlet(k, e.target.value)}
       />
@@ -652,324 +688,388 @@ function ChannelDialog({
     >
       <DialogContent
         dir="rtl"
-        className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto"
+        className="channel-editor flex max-h-[92dvh] w-[calc(100%-1rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border bg-card p-0 shadow-xl sm:w-[calc(100%-3rem)]"
       >
-        <DialogHeader>
+        <DialogHeader className="shrink-0 border-b bg-secondary/40 px-5 py-5 sm:px-6">
           <DialogTitle>
             {initial["id"] ? "تعديل وسيلة القبض ومنفذها" : "إضافة وسيلة قبض"}
           </DialogTitle>
           <DialogDescription>
-            الوسيلة والمنفذ في خطوة واحدة؛ صلاحيات الموظفين في شاشة مستقلة.
+            حدّد وسيلة الدفع، ثم المنفذ والحسابات. عمولات نقاط البيع تظهر مباشرة عند اختيار
+            البطاقات.
           </DialogDescription>
         </DialogHeader>
-        <fieldset disabled={pending || !!saved.current.method} className="space-y-3">
-          <legend className="mb-3 font-bold">وسيلة القبض</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1">
-              <Label htmlFor="mm-code">الرمز</Label>
-              <Input
-                id="mm-code"
-                dir="ltr"
-                disabled={!!method["id"]}
-                value={method["code"]}
-                onChange={(e) => setMethod("code", e.target.value)}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="mm-name">اسم الوسيلة المخصص داخل ركاز *</Label>
-              <Input
-                id="mm-name"
-                required
-                value={method["name"]}
-                onChange={(e) => setMethod("name", e.target.value)}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="mm-category">فئة الدفع</Label>
-              <select
-                id="mm-category"
-                disabled={locked}
-                className={selectCls("w-full")}
-                value={cfg.category ?? ""}
-                onChange={(e) => changeConfig({ category: e.target.value })}
-              >
-                <option value="">اختر الفئة</option>
-                {Object.entries(PAYMENT_CATEGORIES).map(([k, l]) => (
-                  <option key={k} value={k}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="mm-type">نوع الدفع</Label>
-              <select
-                id="mm-type"
-                disabled={locked || !cfg.category}
-                className={selectCls("w-full")}
-                value={cfg.type ?? ""}
-                onChange={(e) => changeConfig({ ...cfg, type: e.target.value })}
-              >
-                <option value="">اختر النوع</option>
-                {Object.entries(PAYMENT_TYPES[cfg.category ?? ""] ?? {}).map(([k, l]) => (
-                  <option key={k} value={k}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {cfg.category === "cards" && (
+        <div className="channel-editor-body min-h-0 flex-1 space-y-5 overflow-y-auto bg-muted/30 p-4 sm:p-6">
+          <fieldset
+            disabled={pending || !!saved.current.method}
+            className="channel-input-panel space-y-4"
+          >
+            <legend className="channel-input-legend">
+              <CreditCard aria-hidden className="size-5 text-primary" />
+              وسيلة القبض
+            </legend>
+            <p className="text-xs leading-6 text-muted-foreground">
+              الاسم الظاهر للموظفين وتصنيف الدفع والفروع التي يمكنها استخدامه.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor="mm-network">شبكة البطاقة</Label>
+                <Label htmlFor="mm-code">الرمز</Label>
+                <Input
+                  id="mm-code"
+                  dir="ltr"
+                  disabled={!!method["id"]}
+                  value={method["code"]}
+                  onChange={(e) => setMethod("code", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="mm-name">اسم الوسيلة المخصص داخل ركاز *</Label>
+                <Input
+                  id="mm-name"
+                  required
+                  value={method["name"]}
+                  onChange={(e) => setMethod("name", e.target.value)}
+                />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="mm-category">فئة الدفع</Label>
                 <select
-                  id="mm-network"
+                  id="mm-category"
                   disabled={locked}
                   className={selectCls("w-full")}
-                  value={cfg.network ?? ""}
-                  onChange={(e) => changeConfig({ ...cfg, network: e.target.value })}
+                  value={cfg.category ?? ""}
+                  onChange={(e) => changeConfig({ category: e.target.value })}
                 >
-                  <option value="">اختر الشبكة</option>
-                  {Object.entries(CARD_NETWORKS).map(([k, l]) => (
+                  <option value="">اختر الفئة</option>
+                  {Object.entries(PAYMENT_CATEGORIES).map(([k, l]) => (
                     <option key={k} value={k}>
                       {l}
                     </option>
                   ))}
                 </select>
               </div>
-            )}
-            {["cards", "wallets", "gateways", "deferred"].includes(cfg.category ?? "") && (
               <div className="space-y-1">
-                <Label htmlFor="mm-provider">مزود الدفع {cfg.category !== "cards" && "*"}</Label>
-                <Input
-                  id="mm-provider"
-                  disabled={locked}
-                  value={cfg.provider ?? ""}
-                  onChange={(e) => changeConfig({ ...cfg, provider: e.target.value })}
-                />
-              </div>
-            )}
-            {["wallets", "gateways", "deferred"].includes(cfg.category ?? "") && (
-              <div className="space-y-1">
-                <Label htmlFor="mm-settlement">أيام التسوية المتفق عليها</Label>
-                <Input
-                  id="mm-settlement"
-                  type="number"
-                  min={0}
-                  max={365}
-                  value={cfg.settlement_days ?? ""}
-                  onChange={(e) => {
-                    const next = { ...cfg };
-                    if (e.target.value === "") delete next.settlement_days;
-                    else next.settlement_days = Number(e.target.value);
-                    changeConfig(next);
-                  }}
-                />
-              </div>
-            )}
-            {cfg.category === "deferred" && (
-              <div className="space-y-1">
-                <Label htmlFor="mm-terms">شروط الاستحقاق *</Label>
-                <Input
-                  id="mm-terms"
-                  value={cfg.due_terms ?? ""}
-                  onChange={(e) => changeConfig({ ...cfg, due_terms: e.target.value })}
-                />
-              </div>
-            )}
-
-            <Checks
-              label="الفروع المسموح بها (بلا اختيار = جميع الفروع)"
-              options={d.schools}
-              value={method["school_ids"] as string[]}
-              onChange={(x) => setMethod("school_ids", x)}
-            />
-          </div>
-        </fieldset>
-        <label className="grid gap-1 text-sm">
-          المنفذ المرتبط
-          <select
-            aria-label="المنفذ المرتبط"
-            className={selectCls("w-full")}
-            disabled={pending || !!saved.current.outlet || !!initialOutlet}
-            value={outlet["id"] ?? ""}
-            onChange={(e) => {
-              setDirty(true);
-              setOutletState(d.outlets.find((o) => o["id"] === e.target.value) ?? blank());
-            }}
-          >
-            <option value="">إضافة منفذ جديد</option>
-            {d.outlets
-              .filter(
-                (o) => o["kind"] === kind || (o["methods"] as string[]).includes(initial["id"]),
-              )
-              .map((o) => (
-                <option key={o["id"]} value={o["id"]}>
-                  {o["name"]}
-                </option>
-              ))}
-          </select>
-        </label>
-        <fieldset disabled={pending || !!saved.current.outlet} className="space-y-3">
-          <legend className="mb-3 font-bold">بيانات المنفذ · {KIND[effective["kind"]]}</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1">
-              <Label htmlFor="ou-code">الرمز</Label>
-              <Input
-                id="ou-code"
-                dir="ltr"
-                disabled={!!outlet["id"]}
-                value={outlet["code"]}
-                onChange={(e) => setOutlet("code", e.target.value)}
-              />
-            </div>
-            {f("name", "اسم المنفذ")}
-            <div className="space-y-1">
-              <Label htmlFor="ou-school">المدرسة أو الفرع</Label>
-              <select
-                id="ou-school"
-                disabled={Number(outlet["used"] ?? 0) > 0}
-                className={selectCls("w-full")}
-                value={outlet["school_id"] ?? ""}
-                onChange={(e) => setOutlet("school_id", e.target.value)}
-              >
-                {d.schools.map((s) => (
-                  <option key={s["id"]} value={s["id"]}>
-                    {s["name"]}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="ou-resp">الموظف المسؤول</Label>
-              <select
-                id="ou-resp"
-                className={selectCls("w-full")}
-                value={outlet["responsible_user"] ?? ""}
-                onChange={(e) => setOutlet("responsible_user", e.target.value)}
-              >
-                <option value="">—</option>
-                {d.staff.map((s) => (
-                  <option key={s["id"]} value={s["id"]}>
-                    {s["name"]}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="ou-starts">تاريخ بدء الاستخدام</Label>
-              <Input
-                id="ou-starts"
-                type="date"
-                value={outlet["starts"] ?? ""}
-                onChange={(e) => setOutlet("starts", e.target.value)}
-              />
-            </div>
-            {effective["kind"] === "pos" && (
-              <>
-                {f("tid", "رقم الجهاز TID", true)}
-                {f("mid", "رقم التاجر MID", true)}
-              </>
-            )}
-            {(effective["kind"] === "pos" || effective["kind"] === "bank_account") && (
-              <div className="space-y-1 sm:col-span-2">
-                <Label htmlFor="ou-bacc">الحساب البنكي في قسم البنوك (للمطابقة)</Label>
+                <Label htmlFor="mm-type">نوع الدفع</Label>
                 <select
-                  id="ou-bacc"
+                  id="mm-type"
+                  disabled={locked || !cfg.category}
                   className={selectCls("w-full")}
-                  value={outlet["bank_account_id"] ?? ""}
-                  onChange={(e) => setOutlet("bank_account_id", e.target.value)}
+                  value={cfg.type ?? ""}
+                  onChange={(e) => changeConfig({ ...cfg, type: e.target.value })}
                 >
-                  <option value="">غير مرتبط</option>
-                  {(d.bank_accounts ?? []).map((b) => (
-                    <option key={b["id"]} value={b["id"]}>
-                      {b["name"]}
-                      {b["masked"] ? ` — ${b["masked"]}` : ""}
+                  <option value="">اختر النوع</option>
+                  {Object.entries(PAYMENT_TYPES[cfg.category ?? ""] ?? {}).map(([k, l]) => (
+                    <option key={k} value={k}>
+                      {l}
                     </option>
                   ))}
                 </select>
               </div>
-            )}
-            {(effective["kind"] === "pos" || effective["kind"] === "bank_account") && (
-              <>
-                {f("bank_name", "البنك")}
-                {f("bank_account_ref", "الحساب البنكي المرتبط")}
-              </>
-            )}
-            <div className="space-y-1 sm:col-span-2">
-              <Label htmlFor="ou-acc">الحساب المقابل في وافق</Label>
-              <select
-                id="ou-acc"
-                className={selectCls("w-full")}
-                value={outlet["wafeq_account_id"] ?? ""}
-                onChange={(e) => setOutlet("wafeq_account_id", e.target.value)}
-              >
-                <option value="">غير محدد</option>
-                {d.accounts.map((a) => (
-                  <option key={`${a["connection"]}-${a["id"]}`} value={a["id"]}>
-                    {a["code"] ? `${a["code"]} — ` : ""}
-                    {a["name"]} ({a["connection"]})
+              {cfg.category === "cards" && (
+                <div className="space-y-1">
+                  <Label htmlFor="mm-network">شبكة البطاقة</Label>
+                  <select
+                    id="mm-network"
+                    disabled={locked}
+                    className={selectCls("w-full")}
+                    value={cfg.network ?? ""}
+                    onChange={(e) => changeConfig({ ...cfg, network: e.target.value })}
+                  >
+                    <option value="">اختر الشبكة</option>
+                    {Object.entries(CARD_NETWORKS).map(([k, l]) => (
+                      <option key={k} value={k}>
+                        {l}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              {["cards", "wallets", "gateways", "deferred"].includes(cfg.category ?? "") && (
+                <div className="space-y-1">
+                  <Label htmlFor="mm-provider">مزود الدفع {cfg.category !== "cards" && "*"}</Label>
+                  <Input
+                    id="mm-provider"
+                    disabled={locked}
+                    value={cfg.provider ?? ""}
+                    onChange={(e) => changeConfig({ ...cfg, provider: e.target.value })}
+                  />
+                </div>
+              )}
+              {["wallets", "gateways", "deferred"].includes(cfg.category ?? "") && (
+                <div className="space-y-1">
+                  <Label htmlFor="mm-settlement">أيام التسوية المتفق عليها</Label>
+                  <Input
+                    id="mm-settlement"
+                    type="number"
+                    min={0}
+                    max={365}
+                    value={cfg.settlement_days ?? ""}
+                    onChange={(e) => {
+                      const next = { ...cfg };
+                      if (e.target.value === "") delete next.settlement_days;
+                      else next.settlement_days = Number(e.target.value);
+                      changeConfig(next);
+                    }}
+                  />
+                </div>
+              )}
+              {cfg.category === "deferred" && (
+                <div className="space-y-1">
+                  <Label htmlFor="mm-terms">شروط الاستحقاق *</Label>
+                  <Input
+                    id="mm-terms"
+                    value={cfg.due_terms ?? ""}
+                    onChange={(e) => changeConfig({ ...cfg, due_terms: e.target.value })}
+                  />
+                </div>
+              )}
+
+              <Checks
+                label="الفروع المسموح بها (بلا اختيار = جميع الفروع)"
+                options={d.schools}
+                value={method["school_ids"] as string[]}
+                onChange={(x) => setMethod("school_ids", x)}
+              />
+            </div>
+          </fieldset>
+          <label className="grid gap-1 text-sm">
+            المنفذ المرتبط
+            <select
+              aria-label="المنفذ المرتبط"
+              className={selectCls("w-full")}
+              disabled={pending || !!saved.current.outlet || !!initialOutlet}
+              value={outlet["id"] ?? ""}
+              onChange={(e) => {
+                setDirty(true);
+                setOutletState(d.outlets.find((o) => o["id"] === e.target.value) ?? blank());
+              }}
+            >
+              <option value="">إضافة منفذ جديد</option>
+              {d.outlets
+                .filter(
+                  (o) => o["kind"] === kind || (o["methods"] as string[]).includes(initial["id"]),
+                )
+                .map((o) => (
+                  <option key={o["id"]} value={o["id"]}>
+                    {o["name"]}
                   </option>
                 ))}
-              </select>
-              <p className="text-xs text-muted-foreground">
-                الحسابات من المراجع المتزامنة مع وافق (المفعّل لها السداد). لا يُعتمد أي حساب
-                تلقائيًا للترحيل.
-              </p>
-            </div>
-            <details className="sm:col-span-2 rounded-lg border p-3">
-              <summary className="cursor-pointer text-sm font-medium">
-                الإعدادات المالية المتقدمة
-              </summary>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {" "}
-                {effective["kind"] === "pos" && (
-                  <>
+            </select>
+          </label>
+          <fieldset
+            disabled={pending || !!saved.current.outlet}
+            className="channel-input-panel space-y-4"
+          >
+            <legend className="channel-input-legend">
+              <Landmark aria-hidden className="size-5 text-primary" />
+              بيانات المنفذ · {KIND[effective["kind"]]}
+            </legend>
+            <p className="text-xs leading-6 text-muted-foreground">
+              أدخل بيانات الفرع والجهاز والحساب الذي يستقبل التحصيل.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1">
+                <Label htmlFor="ou-code">الرمز</Label>
+                <Input
+                  id="ou-code"
+                  dir="ltr"
+                  disabled={!!outlet["id"]}
+                  value={outlet["code"]}
+                  onChange={(e) => setOutlet("code", e.target.value)}
+                />
+              </div>
+              {f("name", "اسم المنفذ")}
+              <div className="space-y-1">
+                <Label htmlFor="ou-school">المدرسة أو الفرع</Label>
+                <select
+                  id="ou-school"
+                  disabled={Number(outlet["used"] ?? 0) > 0}
+                  className={selectCls("w-full")}
+                  value={outlet["school_id"] ?? ""}
+                  onChange={(e) => setOutlet("school_id", e.target.value)}
+                >
+                  {d.schools.map((s) => (
+                    <option key={s["id"]} value={s["id"]}>
+                      {s["name"]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="ou-resp">الموظف المسؤول</Label>
+                <select
+                  id="ou-resp"
+                  className={selectCls("w-full")}
+                  value={outlet["responsible_user"] ?? ""}
+                  onChange={(e) => setOutlet("responsible_user", e.target.value)}
+                >
+                  <option value="">—</option>
+                  {d.staff.map((s) => (
+                    <option key={s["id"]} value={s["id"]}>
+                      {s["name"]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="ou-starts">تاريخ بدء الاستخدام</Label>
+                <Input
+                  id="ou-starts"
+                  type="date"
+                  value={outlet["starts"] ?? ""}
+                  onChange={(e) => setOutlet("starts", e.target.value)}
+                />
+              </div>
+              {effective["kind"] === "pos" && (
+                <>
+                  {f("tid", "رقم الجهاز TID", true)}
+                  {f("mid", "رقم التاجر MID", true)}
+                </>
+              )}
+              {(effective["kind"] === "pos" || effective["kind"] === "bank_account") && (
+                <div className="space-y-1 sm:col-span-2">
+                  <Label htmlFor="ou-bacc">الحساب البنكي في قسم البنوك (للمطابقة)</Label>
+                  <select
+                    id="ou-bacc"
+                    className={selectCls("w-full")}
+                    value={outlet["bank_account_id"] ?? ""}
+                    onChange={(e) => setOutlet("bank_account_id", e.target.value)}
+                  >
+                    <option value="">غير مرتبط</option>
+                    {(d.bank_accounts ?? []).map((b) => (
+                      <option key={b["id"]} value={b["id"]}>
+                        {b["name"]}
+                        {b["masked"] ? ` — ${b["masked"]}` : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              {(effective["kind"] === "pos" || effective["kind"] === "bank_account") && (
+                <>
+                  {f("bank_name", "البنك")}
+                  {f("bank_account_ref", "الحساب البنكي المرتبط")}
+                </>
+              )}
+              <div className="space-y-1 sm:col-span-2">
+                <Label htmlFor="ou-acc">الحساب المقابل في وافق</Label>
+                <select
+                  id="ou-acc"
+                  className={selectCls("w-full")}
+                  value={outlet["wafeq_account_id"] ?? ""}
+                  onChange={(e) => setOutlet("wafeq_account_id", e.target.value)}
+                >
+                  <option value="">غير محدد</option>
+                  {d.accounts.map((a) => (
+                    <option key={`${a["connection"]}-${a["id"]}`} value={a["id"]}>
+                      {a["code"] ? `${a["code"]} — ` : ""}
+                      {a["name"]} ({a["connection"]})
+                    </option>
+                  ))}
+                </select>
+                <p className="text-xs text-muted-foreground">
+                  الحسابات من المراجع المتزامنة مع وافق (المفعّل لها السداد). لا يُعتمد أي حساب
+                  تلقائيًا للترحيل.
+                </p>
+              </div>
+              {effective["kind"] === "pos" && (
+                <section
+                  aria-labelledby="pos-commission-heading"
+                  className="sm:col-span-2 rounded-xl border border-primary/20 bg-secondary/30 p-4"
+                >
+                  <div className="mb-4 flex items-start gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                      <Settings2 aria-hidden className="size-5" />
+                    </span>
+                    <div>
+                      <h3 id="pos-commission-heading" className="font-bold">
+                        عمولات جهاز نقاط البيع
+                      </h3>
+                      <p className="mt-1 text-xs leading-6 text-muted-foreground">
+                        عمولة الجهاز الافتراضية؛ التعرفة المؤرخة الخاصة بالوسيلة لها الأولوية عند
+                        وجودها. لا تغيّر هذه الإعدادات العمليات السابقة.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-3">
                     {f("fee_pct", "نسبة العمولة %", true)}
                     {f("fee_fixed", "عمولة ثابتة لكل عملية", true)}
                     {f("fee_vat_pct", "ضريبة العمولة %", true)}
+                  </div>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     {accSel("fee_wafeq_account", "حساب العمولة في وافق")}
                     {accSel("fee_vat_wafeq_account", "حساب ضريبة العمولة في وافق")}
-                  </>
-                )}
-                {effective["kind"] === "cash_box" && (
-                  <>
+                  </div>
+                </section>
+              )}
+              {effective["kind"] === "cash_box" && (
+                <section
+                  aria-label="حسابات فروقات الصندوق"
+                  className="sm:col-span-2 rounded-xl border bg-muted/30 p-4"
+                >
+                  <h3 className="mb-3 text-sm font-bold">حسابات فروقات الصندوق</h3>
+                  <div className="grid gap-4 sm:grid-cols-2">
                     {accSel("shortage_wafeq_account", "حساب عجز الصندوق في وافق")}
                     {accSel("surplus_wafeq_account", "حساب زيادة الصندوق في وافق")}
-                  </>
+                  </div>
+                </section>
+              )}
+            </div>
+          </fieldset>
+          {effective["kind"] === "pos" && outlet["id"] && (
+            <WafeqSection title="التعرفات المؤرخة لهذا الجهاز">
+              <PosTariffs
+                orgId={orgId}
+                outlets={[outlet]}
+                methods={d.methods.filter((x) =>
+                  ((outlet["methods"] as string[]) ?? []).includes(x["id"]),
                 )}
-              </div>
-            </details>
+              />
+            </WafeqSection>
+          )}
+          {invalidStaff && (
+            <p role="alert" className="text-sm text-destructive">
+              الفرع المختار لا يتوافق مع صلاحيات الموظفين الحالية. راجع الفرع دون تعديل صلاحياتهم
+              هنا.
+            </p>
+          )}
+          {message && (
+            <Button variant="outline" disabled={pending} onClick={() => verify.mutate()}>
+              التحقق من نتيجة الحفظ
+            </Button>
+          )}
+          {message && (
+            <p role="status" className="rounded-lg border p-3 text-sm">
+              {message}
+            </p>
+          )}
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t bg-card px-5 py-4 sm:px-6">
+          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+            <ShieldCheck aria-hidden className="size-4 text-primary" />
+            يتم التحقق من الوسيلة والمنفذ بعد الحفظ
+          </p>
+          <div className="flex gap-2">
+            <Button
+              className="h-11 min-w-28"
+              disabled={!methodOk || !outletOk || pending || saved.current.uncertain}
+              onClick={() => m.mutate()}
+            >
+              {pending
+                ? "جارٍ الحفظ والتحقق"
+                : saved.current.method
+                  ? "استكمال الحفظ والتحقق"
+                  : "حفظ"}
+            </Button>
+            <Button
+              className="h-11"
+              variant="outline"
+              disabled={pending}
+              onClick={() => void close()}
+            >
+              إلغاء
+            </Button>
           </div>
-        </fieldset>
-        {invalidStaff && (
-          <p role="alert" className="text-sm text-destructive">
-            الفرع المختار لا يتوافق مع صلاحيات الموظفين الحالية. راجع الفرع دون تعديل صلاحياتهم هنا.
-          </p>
-        )}
-        {message && (
-          <Button variant="outline" disabled={pending} onClick={() => verify.mutate()}>
-            التحقق من نتيجة الحفظ
-          </Button>
-        )}
-        {message && (
-          <p role="status" className="rounded-lg border p-3 text-sm">
-            {message}
-          </p>
-        )}
-        <div className="flex gap-2">
-          <Button
-            disabled={!methodOk || !outletOk || pending || saved.current.uncertain}
-            onClick={() => m.mutate()}
-          >
-            {pending
-              ? "جارٍ الحفظ والتحقق"
-              : saved.current.method
-                ? "استكمال الحفظ والتحقق"
-                : "حفظ"}
-          </Button>
-          <Button variant="outline" disabled={pending} onClick={() => void close()}>
-            إلغاء
-          </Button>
         </div>
       </DialogContent>
     </Dialog>

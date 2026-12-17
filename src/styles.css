@@ -454,3 +454,14 @@ body { font-family: "Cairo", system-ui, sans-serif; }
 }
 [data-internal-page] details > summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { [data-internal-page] details > summary { transition: none; } }
+
+/* Collection input hierarchy: readable groups, comfortable controls, persistent dialog actions. */
+.channel-input-panel { min-width: 0; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); padding: 1.25rem; }
+.channel-input-legend { display: flex; align-items: center; gap: .625rem; padding-inline: .5rem; font-size: .9375rem; font-weight: 700; color: var(--foreground); }
+.channel-editor-body :is(input:not([type=checkbox]), select) { width: 100%; min-height: 2.75rem; height: 2.75rem; border-radius: .625rem; border-color: var(--input); background: var(--card); box-shadow: none; }
+.channel-editor-body :is(input, select):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.channel-editor-body label { line-height: 1.65; }
+.channel-editor-body input[type=checkbox] { accent-color: var(--primary); width: 1rem; height: 1rem; flex-shrink: 0; }
+.collection-workspace > details, .collection-workspace > div > details { overflow: hidden; border-radius: 1rem; box-shadow: var(--section-elevation); }
+.collection-workspace details > summary { padding: 1.15rem 1.25rem; min-height: 4.25rem; }
+@media (max-width: 40rem) { .channel-input-panel { padding: 1rem; } .channel-editor-body { overscroll-behavior: contain; } }

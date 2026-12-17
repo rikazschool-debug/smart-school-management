@@ -223,16 +223,73 @@ it("setup failures stay visible without inventing empty channels", async () => {
   await screen.findByText("تعذر الاتصال");
   expect(screen.queryByRole("button", { name: "إضافة وسيلة قبض" })).not.toBeInTheDocument();
 });
-it('missing relationship readback does not report success and retry only reads saved records',async()=>{
- const original=mocks.rpc.getMockImplementation()!;
- mocks.rpc.mockImplementation(async(name,args)=>{const result=await original(name,args);if(name==='sf_channels_setup'&&store.outlets.length>1){result.data.outlets[1].methods=[];}return result;});
- await open();const d=add();fill(d);fireEvent.click(d.getByRole('button',{name:'حفظ'}));await screen.findByText(/لم يُثبت الربط بعد/);expect(mocks.success).not.toHaveBeenCalled();
- fireEvent.click(d.getByRole('button',{name:'استكمال الحفظ والتحقق'}));await waitFor(()=>expect(mocks.error).toHaveBeenCalledTimes(2));expect(mocks.rpc.mock.calls.filter(([name])=>name==='sf_method_save')).toHaveLength(1);expect(mocks.rpc.mock.calls.filter(([name])=>name==='sf_outlet_save')).toHaveLength(1);
+it("missing relationship readback does not report success and retry only reads saved records", async () => {
+  const original = mocks.rpc.getMockImplementation()!;
+  mocks.rpc.mockImplementation(async (name, args) => {
+    const result = await original(name, args);
+    if (name === "sf_channels_setup" && store.outlets.length > 1) {
+      result.data.outlets[1].methods = [];
+    }
+    return result;
+  });
+  await open();
+  const d = add();
+  fill(d);
+  fireEvent.click(d.getByRole("button", { name: "حفظ" }));
+  await screen.findByText(/لم يُثبت الربط بعد/);
+  expect(mocks.success).not.toHaveBeenCalled();
+  fireEvent.click(d.getByRole("button", { name: "استكمال الحفظ والتحقق" }));
+  await waitFor(() => expect(mocks.error).toHaveBeenCalledTimes(2));
+  expect(mocks.rpc.mock.calls.filter(([name]) => name === "sf_method_save")).toHaveLength(1);
+  expect(mocks.rpc.mock.calls.filter(([name]) => name === "sf_outlet_save")).toHaveLength(1);
 });
-it('conflicting existing method is refused rather than cloned',async()=>{
- await open();const d=add();fill(d);fireEvent.change(d.getByLabelText(/اسم الوسيلة المخصص/),{target:{value:'صندوق مخصص'}});fireEvent.click(d.getByRole('button',{name:'حفظ'}));await screen.findByText(/توجد وسيلة بهذا الاسم أو الرمز/);expect(mocks.rpc.mock.calls.some(([name])=>name==='sf_method_save'||name==='sf_outlet_save')).toBe(false);expect(mocks.success).not.toHaveBeenCalled();
+it("conflicting existing method is refused rather than cloned", async () => {
+  await open();
+  const d = add();
+  fill(d);
+  fireEvent.change(d.getByLabelText(/اسم الوسيلة المخصص/), { target: { value: "صندوق مخصص" } });
+  fireEvent.click(d.getByRole("button", { name: "حفظ" }));
+  await screen.findByText(/توجد وسيلة بهذا الاسم أو الرمز/);
+  expect(
+    mocks.rpc.mock.calls.some(([name]) => name === "sf_method_save" || name === "sf_outlet_save"),
+  ).toBe(false);
+  expect(mocks.success).not.toHaveBeenCalled();
 });
-it('existing branch grants remain unchanged and block an incompatible outlet move',async()=>{
- store.schools.push({id:'other-branch',name:'فرع آخر'});store.outlets[0]!.used=0;
- await open();fireEvent.click(screen.getByRole('button',{name:'عرض الوسائل'}));fireEvent.click(screen.getByText('إجراءات المنفذ',{selector:'summary'}));fireEvent.click(screen.getByRole('button',{name:'تعديل المنفذ'}));const d=within(screen.getByRole('dialog'));fireEvent.change(d.getByLabelText('المدرسة أو الفرع'),{target:{value:'other-branch'}});expect(d.getByRole('button',{name:'حفظ'})).toBeDisabled();expect(d.getByText(/الفرع المختار لا يتوافق/)).toBeVisible();expect(mocks.rpc.mock.calls.some(([name])=>name==='sf_outlet_save')).toBe(false);expect(store.outlets[0]!.users).toEqual(['employee']);
+it("existing branch grants remain unchanged and block an incompatible outlet move", async () => {
+  store.schools.push({ id: "other-branch", name: "فرع آخر" });
+  store.outlets[0]!.used = 0;
+  await open();
+  fireEvent.click(screen.getByRole("button", { name: "عرض الوسائل" }));
+  fireEvent.click(screen.getByRole("button", { name: "إجراءات المنفذ" }));
+  fireEvent.click(screen.getByRole("button", { name: "تعديل المنفذ" }));
+  const d = within(screen.getByRole("dialog"));
+  fireEvent.change(d.getByLabelText("المدرسة أو الفرع"), { target: { value: "other-branch" } });
+  expect(d.getByRole("button", { name: "حفظ" })).toBeDisabled();
+  expect(d.getByText(/الفرع المختار لا يتوافق/)).toBeVisible();
+  expect(mocks.rpc.mock.calls.some(([name]) => name === "sf_outlet_save")).toBe(false);
+  expect(store.outlets[0]!.users).toEqual(["employee"]);
+});
+
+it("POS commission fields are directly available during addition and persist in the existing outlet payload", async () => {
+  await open();
+  const d = add();
+  fill(d);
+  fireEvent.change(d.getByLabelText("فئة الدفع"), { target: { value: "cards" } });
+  fireEvent.change(d.getByLabelText("نوع الدفع"), { target: { value: "debit" } });
+  fireEvent.change(d.getByLabelText("شبكة البطاقة"), { target: { value: "mada" } });
+  fireEvent.change(d.getByLabelText("نسبة العمولة %"), { target: { value: "2.25" } });
+  fireEvent.change(d.getByLabelText("عمولة ثابتة لكل عملية"), { target: { value: "1.50" } });
+  fireEvent.change(d.getByLabelText("ضريبة العمولة %"), { target: { value: "15" } });
+  fireEvent.click(d.getByRole("button", { name: "حفظ" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(mocks.rpc).toHaveBeenCalledWith("sf_outlet_save", {
+    _org: "isolated",
+    _p: expect.objectContaining({
+      kind: "pos",
+      fee_pct: "2.25",
+      fee_fixed: "1.50",
+      fee_vat_pct: "15",
+    }),
+  });
+  expect(mocks.rpc.mock.calls.filter(([name]) => name === "sf_outlet_save")).toHaveLength(1);
 });
