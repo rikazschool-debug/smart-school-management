@@ -89,13 +89,13 @@ export function studentContactPayload(s: P2Row, field: P2Row, fields: P2Row[] = 
   const identity = [{ type: String(s['national_id']).startsWith('1') ? 'NAT' : 'IQA', value: s['national_id'] }];
   const otherIdentities = p2Rows(current['company_identification']).filter(item => !['NAT', 'IQA'].includes(String(item['type'])));
   return {
-    name: s['name'], code: s['student_number'], external_id: s['student_number'], is_customer: true,
+    name: s['name'], code: s['student_number'], external_id: s['student_number'], is_customer: true, party_type: 'individual',
     ...(typeof s['address'] === 'string' && s['address'].trim() ? { address: s['address'] } : {}),
     phone: s['phone'], ...(email ? { email } : {}), company_identification: [...otherIdentities, ...identity], custom_fields: customFields,
   };
 }
 export function contactPayloadMatches(contact: P2Row, payload: P2Row) {
-  for (const key of ['name', 'code', 'external_id', 'is_customer', 'phone', 'email', 'address']) {
+  for (const key of ['name', 'code', 'external_id', 'is_customer', 'party_type', 'phone', 'email', 'address']) {
     if (Object.hasOwn(payload, key) && contact[key] !== payload[key]) return false;
   }
   const expectedIdentity = p2Rows(payload['company_identification']).filter(item => ['NAT', 'IQA'].includes(String(item['type'])));
@@ -138,6 +138,9 @@ export function studentContactPlan(student: P2Row, contacts: P2Row[], complete: 
   if (match.contactId && ['linked','ready'].includes(match.state)) {
     const current = contacts.find(contact => contact['id'] === match.contactId);
     if (!current) return { action: 'blocked' as const, match };
+    if (current['is_supplier'] === true && current['party_type'] !== 'individual') {
+      return { action: 'blocked' as const, match: { ...match, state: 'review' as const, reason: 'الجهة مسجلة كمورد؛ يلزم مراجعة نوعها دون تغيير تلقائي' } };
+    }
     const payload = studentContactPayload(student, field, fields, current);
     return contactPayloadMatches(current, payload)
       ? { action: 'reuse' as const, match, contactId: match.contactId }
@@ -147,6 +150,9 @@ export function studentContactPlan(student: P2Row, contacts: P2Row[], complete: 
   const legacy = contacts.filter(c => contactIdentity(c).includes(student['national_id']));
   const old = legacy[0], number = student['student_number'], key = String(field['id']);
   if (previous || legacy.length !== 1 || !old || !old['id'] || ['external_id', 'code'].some(k => old[k] && old[k] !== number) || p2Row(old['custom_fields'])[key] && p2Row(old['custom_fields'])[key] !== number) return { action: 'blocked' as const, match };
+  if (old['is_supplier'] === true && old['party_type'] !== 'individual') {
+    return { action: 'blocked' as const, match: { ...match, state: 'review' as const, reason: 'الجهة مسجلة كمورد؛ يلزم مراجعة نوعها دون تغيير تلقائي' } };
+  }
   return { action: 'repair' as const, match, contactId: String(old['id']), payload: studentContactPayload(student, field, fields, old) };
 }
 /** Supplier identity is the selected registry record, never a similar name or a student's reference. */
