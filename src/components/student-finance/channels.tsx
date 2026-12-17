@@ -315,14 +315,25 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
             <MatchSettings orgId={orgId} />
           </WafeqSection>
           <WafeqSection
-            title="تعرفات نقاط البيع المؤرخة"
+            title="سجل تعرفات نقاط البيع المؤرخة"
             icon={CreditCard}
-            description="تعرفة مستقلة لكل جهاز ووسيلة، بتاريخ سريان محدد"
+            description="مراجعة التعرفات وسريانها؛ الإدخال من نموذج الوسيلة والجهاز فقط"
           >
             <PosTariffs
               orgId={orgId}
               outlets={d.outlets.filter((o) => o["kind"] === "pos")}
               methods={d.methods}
+              readOnly
+              onEdit={(outlet) => {
+                const method = d.methods.find((x) =>
+                  ((outlet["methods"] as string[]) ?? []).includes(x["id"]),
+                );
+                if (method) edit(method, outlet);
+                else
+                  toast.warning(
+                    "الجهاز بلا وسيلة مرتبطة؛ اربط وسيلة من نموذج إضافة وسيلة قبض أولًا.",
+                  );
+              }}
             />
           </WafeqSection>
           <WafeqSection
@@ -1016,6 +1027,13 @@ function ChannelDialog({
               )}
             </div>
           </fieldset>
+          {effective["kind"] === "pos" && !outlet["id"] && (
+            <div className="rounded-xl border bg-secondary/30 p-4 text-sm leading-7">
+              <h3 className="font-bold">التعرفة المؤرخة</h3>
+              احفظ الوسيلة والجهاز أولًا، ثم افتح تعديل الجهاز لإضافة تعرفة بتاريخ سريان. الحفظ
+              الحالي يحفظ العمولة الافتراضية فقط، ولا ينشئ تعرفة مؤرخة تلقائيًا.
+            </div>
+          )}
           {effective["kind"] === "pos" && outlet["id"] && (
             <WafeqSection title="التعرفات المؤرخة لهذا الجهاز">
               <PosTariffs
@@ -1285,10 +1303,14 @@ function PosTariffs({
   orgId,
   outlets,
   methods,
+  readOnly = false,
+  onEdit,
 }: {
   orgId: string;
   outlets: Row[];
   methods: Row[];
+  readOnly?: boolean;
+  onEdit?: (outlet: Row) => void;
 }) {
   const qc = useQueryClient();
   const key = [...SF_KEY, "pos-tariffs", orgId];
@@ -1318,7 +1340,15 @@ function PosTariffs({
     },
     onError: (e) => toast.error(arabicError(e)),
   });
-  if (!outlets.length) return null;
+  if (!outlets.length)
+    return (
+      <p className="text-sm text-muted-foreground">
+        لا توجد أجهزة نقاط بيع محفوظة. أضف وسيلة وجهازًا أولًا.
+      </p>
+    );
+  const tariffs = (q.data ?? []).filter((t) =>
+    outlets.some((o) => t["outlet_id"] === o["id"] || t["outlet"] === o["name"]),
+  );
   const mName = (id: string) => methods.find((x) => x["id"] === id)?.["name"] ?? "—";
   const inp = (k: string, l: string, type = "number") => (
     <div className="space-y-1">
@@ -1333,8 +1363,11 @@ function PosTariffs({
     </div>
   );
   return (
-    <section aria-labelledby="ch-pt" className="space-y-3 rounded-2xl border bg-card p-4">
-      <h3 id="ch-pt" className="font-bold">
+    <section
+      aria-labelledby={readOnly ? "ch-pt-register" : "ch-pt-editor"}
+      className="space-y-3 rounded-2xl border bg-card p-4"
+    >
+      <h3 id={readOnly ? "ch-pt-register" : "ch-pt-editor"} className="font-bold">
         تعرفات عمولة أجهزة نقاط البيع
       </h3>
       <p className="text-xs text-muted-foreground">
@@ -1342,6 +1375,13 @@ function PosTariffs({
         عملية وقت تسجيلها، فلا يتغير ماضي العمولات عند تعديل التعرفة. بدون تعرفة تُستخدم عمولة
         الجهاز الافتراضية.
       </p>
+      {q.error && <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />}
+      {q.isLoading && <LoadingState />}
+      {readOnly && (
+        <p className="text-sm text-muted-foreground">
+          هذا سجل مراجعة فقط. لإضافة تعرفة أو إنهائها، افتح نموذج الوسيلة والجهاز.
+        </p>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <caption className="p-2 text-start text-xs font-bold">الأجهزة المسجلة ووسائلها</caption>
@@ -1353,6 +1393,7 @@ function PosTariffs({
                 "الوسائل المرتبطة",
                 "العمولة الافتراضية",
                 "التعرفات المسجلة",
+                ...(readOnly ? ["إدارة التعرفة"] : []),
               ].map((h) => (
                 <th key={h} className="p-2 text-start">
                   {h}
@@ -1378,70 +1419,79 @@ function PosTariffs({
                     ).length
                   }
                 </td>
+                {readOnly && (
+                  <td className="p-2">
+                    <Button size="sm" variant="outline" onClick={() => onEdit?.(o)}>
+                      فتح نموذج الوسيلة والجهاز
+                    </Button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="grid gap-2 sm:grid-cols-4">
-        <div className="space-y-1">
-          <Label htmlFor="pt-o">الجهاز</Label>
-          <select
-            id="pt-o"
-            className={selectCls("w-full")}
-            value={String(v["outlet_id"])}
-            onChange={(e) => setV({ ...v, outlet_id: e.target.value })}
-          >
-            {outlets
-              .filter((o) => o["active"])
-              .map((o) => (
-                <option key={o["id"]} value={o["id"]}>
-                  {o["name"]}
+      {!readOnly && (
+        <div className="channel-input-panel grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1">
+            <Label htmlFor="pt-o">الجهاز</Label>
+            <select
+              id="pt-o"
+              className={selectCls("w-full")}
+              value={String(v["outlet_id"])}
+              onChange={(e) => setV({ ...v, outlet_id: e.target.value })}
+            >
+              {outlets
+                .filter((o) => o["active"])
+                .map((o) => (
+                  <option key={o["id"]} value={o["id"]}>
+                    {o["name"]}
+                  </option>
+                ))}
+            </select>
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="pt-m">الوسيلة</Label>
+            <select
+              id="pt-m"
+              className={selectCls("w-full")}
+              value={String(v["method_id"])}
+              onChange={(e) => setV({ ...v, method_id: e.target.value })}
+            >
+              <option value="">كل الوسائل</option>
+              {methods.map((x) => (
+                <option key={x["id"]} value={x["id"]}>
+                  {x["name"]}
                 </option>
               ))}
-          </select>
+            </select>
+          </div>
+          {inp("fee_pct", "النسبة %")}
+          {inp("fee_fixed", "مبلغ ثابت لكل عملية")}
+          {inp("min_fee", "الحد الأدنى")}
+          {inp("max_fee", "الحد الأقصى")}
+          {inp("vat_pct", "ضريبة العمولة %")}
+          <label className="flex items-end gap-2 pb-2 text-sm">
+            <input
+              type="checkbox"
+              checked={!!v["vat_inclusive"]}
+              onChange={(e) => setV({ ...v, vat_inclusive: e.target.checked })}
+            />{" "}
+            العمولة شاملة الضريبة
+          </label>
+          {inp("starts", "يسري من", "date")}
+          {inp("ends", "حتى (اختياري)", "date")}
+          <div className="flex items-end">
+            <Button
+              disabled={m.isPending || !v["outlet_id"] || !v["starts"]}
+              onClick={() => m.mutate({ fn: "sf_pos_tariff_save", args: { _org: orgId, _p: v } })}
+            >
+              إضافة تعرفة
+            </Button>
+          </div>
         </div>
-        <div className="space-y-1">
-          <Label htmlFor="pt-m">الوسيلة</Label>
-          <select
-            id="pt-m"
-            className={selectCls("w-full")}
-            value={String(v["method_id"])}
-            onChange={(e) => setV({ ...v, method_id: e.target.value })}
-          >
-            <option value="">كل الوسائل</option>
-            {methods.map((x) => (
-              <option key={x["id"]} value={x["id"]}>
-                {x["name"]}
-              </option>
-            ))}
-          </select>
-        </div>
-        {inp("fee_pct", "النسبة %")}
-        {inp("fee_fixed", "مبلغ ثابت لكل عملية")}
-        {inp("min_fee", "الحد الأدنى")}
-        {inp("max_fee", "الحد الأقصى")}
-        {inp("vat_pct", "ضريبة العمولة %")}
-        <label className="flex items-end gap-2 pb-2 text-sm">
-          <input
-            type="checkbox"
-            checked={!!v["vat_inclusive"]}
-            onChange={(e) => setV({ ...v, vat_inclusive: e.target.checked })}
-          />{" "}
-          العمولة شاملة الضريبة
-        </label>
-        {inp("starts", "يسري من", "date")}
-        {inp("ends", "حتى (اختياري)", "date")}
-        <div className="flex items-end">
-          <Button
-            disabled={m.isPending || !v["outlet_id"] || !v["starts"]}
-            onClick={() => m.mutate({ fn: "sf_pos_tariff_save", args: { _org: orgId, _p: v } })}
-          >
-            إضافة تعرفة
-          </Button>
-        </div>
-      </div>
-      {(q.data ?? []).length ? (
+      )}
+      {tariffs.length ? (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -1463,7 +1513,7 @@ function PosTariffs({
               </tr>
             </thead>
             <tbody>
-              {(q.data ?? []).map((t) => (
+              {tariffs.map((t) => (
                 <tr key={t["id"]} className="border-t text-xs">
                   <td className="p-2">{t["outlet"]}</td>
                   <td className="p-2">{t["method"] ?? "كل الوسائل"}</td>
@@ -1479,7 +1529,7 @@ function PosTariffs({
                     {t["starts"]} → {t["ends"] ?? "مفتوحة"}
                   </td>
                   <td className="p-2">
-                    {!t["ends"] && (
+                    {!readOnly && !t["ends"] && (
                       <Button
                         size="sm"
                         variant="outline"

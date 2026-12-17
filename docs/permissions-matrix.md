@@ -1343,3 +1343,5 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Dec17 sidebar correction: integration children render only under the already-visible integrations NavKey in the original main menu. No new visibility grants or role checks; banking destination unchanged.
 
 - Dec17 collection form refinement: default POS commission inputs use existing sf_outlet_save fields; dated tariff panel uses original sf_pos_tariff_* authority on existing outlets. No automatic tariff save, employee-grant rewrite, balance change or provider action introduced; UI verification isolated only.
+
+- Dec17 single tariff editor: external register is read-only; existing owner-only device dialog retains sf_pos_tariff_save/end authority unchanged. No new permission or financial/provider write.

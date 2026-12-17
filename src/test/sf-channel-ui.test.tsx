@@ -293,3 +293,73 @@ it("POS commission fields are directly available during addition and persist in 
   });
   expect(mocks.rpc.mock.calls.filter(([name]) => name === "sf_outlet_save")).toHaveLength(1);
 });
+
+it("external tariff register opens the single device editor without a tariff write", async () => {
+  Object.assign(store.methods[0]!, {
+    base_method: "mada",
+    config: { category: "cards", type: "debit", network: "mada" },
+  });
+  Object.assign(store.outlets[0]!, { kind: "pos", fee_pct: 2 });
+  await open();
+  fireEvent.click(screen.getByText("التسوية والتحقق", { selector: "summary" }));
+  fireEvent.click(screen.getByText("سجل تعرفات نقاط البيع المؤرخة"));
+  expect(screen.queryByRole("button", { name: "إضافة تعرفة" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "فتح نموذج الوسيلة والجهاز" }));
+  const d = within(screen.getByRole("dialog"));
+  fireEvent.click(d.getByText("التعرفات المؤرخة لهذا الجهاز"));
+  expect(d.getByRole("button", { name: "إضافة تعرفة" })).toBeVisible();
+  expect(d.getByLabelText("الجهاز")).toHaveValue("desk");
+  expect(
+    mocks.rpc.mock.calls.some(
+      ([name]) => name === "sf_pos_tariff_save" || name === "sf_pos_tariff_end",
+    ),
+  ).toBe(false);
+});
+
+it("device editor tariff history excludes other devices and retains its original end action", async () => {
+  Object.assign(store.methods[0]!, {
+    base_method: "mada",
+    config: { category: "cards", type: "debit", network: "mada" },
+  });
+  Object.assign(store.outlets[0]!, { kind: "pos" });
+  const original = mocks.rpc.getMockImplementation()!;
+  mocks.rpc.mockImplementation(async (name, args) =>
+    name === "sf_pos_tariff_list"
+      ? {
+          data: [
+            {
+              id: "own-tariff",
+              outlet_id: "desk",
+              outlet: "منفذ اختبار",
+              fee_pct: 2,
+              starts: "2026-12-17",
+            },
+            {
+              id: "other-tariff",
+              outlet_id: "another",
+              outlet: "جهاز آخر غير مختار",
+              fee_pct: 9,
+              starts: "2026-12-17",
+            },
+          ],
+          error: null,
+        }
+      : original(name, args),
+  );
+  await open();
+  fireEvent.click(screen.getByText("التسوية والتحقق", { selector: "summary" }));
+  fireEvent.click(screen.getByText("سجل تعرفات نقاط البيع المؤرخة"));
+  await screen.findByText("2%");
+  expect(screen.queryByRole("button", { name: /^إنهاء$/ })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "فتح نموذج الوسيلة والجهاز" }));
+  const d = within(screen.getByRole("dialog"));
+  fireEvent.click(d.getByText("التعرفات المؤرخة لهذا الجهاز"));
+  await waitFor(() => expect(d.getByText("2%")).toBeVisible());
+  expect(d.queryByText("جهاز آخر غير مختار")).not.toBeInTheDocument();
+  expect(d.getByRole("button", { name: /^إنهاء$/ })).toBeVisible();
+  expect(
+    mocks.rpc.mock.calls.some(
+      ([name]) => name === "sf_pos_tariff_save" || name === "sf_pos_tariff_end",
+    ),
+  ).toBe(false);
+});
