@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-18 Riyadh — Invoice academic and guardian fields
+- Official fenced GET of Demo «اختبار» returned12 definitions: SALES year cf_M2t4Cp8vFjJkt3xPrxANYV is NUMBER/line-item; new term cf_SbuuPTQWaUyBGMmtgU5mYs is TEXT/line-item; existing term cf_MEFdt7JtVpYjA5DFdGLosB is SELECT/document. Guardian SALES TEXT fields remain cf_JzfDwRUn9wjTa2cAs9UciC and cf_VkJGwfCJY666E95F87Rg2s. Definitions unchanged.
+- Shared invoiceAcademicFields handles document and line scopes independently from the original obligation year/calendar, preserving source amounts and other custom fields. Ordinary staging and phase-two previews use it; validated invoice line custom_fields now survive transport. Duplicate/inactive/incompatible fields block; a full year is never coerced into NUMBER. Guardian notes duplication removed from future source invoices; no prior invoice/operation snapshot edited.
+-182 tests passed in7 affected files. Actual read-only preview of synthetic0002 proved guardian IDs, document term jcns9, line term «الأول», no notes, and the numeric year incompatibility; provider writes0, no staging, invoice/payment creation, posting change or publication. Actual sending/printed layout not exercised. Full-year text versus numeric start-year awaits owner choice.
+
 ## 2026-12-17 — Search observer preview crash
 - User stack points to the added useQuery in useStudentSearch during hmr_patch_174; query-core's useBaseQuery reads its observer from React state. Combined index and RLS-bound identity reads in one versioned query, restoring the original single-query hook layout and one loading/error/refetch lifecycle across all finance search consumers. No financial or access changes.
 -16 focused tests passed, including branch-change/re-render observer lifecycle and exact0002 account selection. Build OK. Restarted supervised preview once; fresh Chromium /app/finance request reached working sign-in screen with no page errors and interactive role tabs. Signed-in finance runtime acceptance remains unavailable under user-managed Auth; this unsigned check does not certify the account screen.

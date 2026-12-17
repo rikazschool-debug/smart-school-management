@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-18 (invoice fields): no permissions, policies or sending authority changed. Ordinary staging keeps existing connection authorization and per-student fenced reference GET; source year/calendar reads are exact school/year-scoped after that authorization. Shared preview maps only current SALES document/line definitions. NUMBER academic year remains blocked until owner chooses its representation; no provider definition or existing document writes.
+
 2026-12-17 (issued1000/receipt500 closure): service-only _wf_issued_invoice_repair is a fixed-operation exception for the already issued synthetic0002 invoice on approved Demo «اختبار». Existing owner/MOCK/test-scope gates, revision/fence/lease checks, one immutable field-PATCH audit and exact issued original/guardian field readback are required. No general grant, owner impersonation session, new invoice/collection, production or posting activation. The approved existing500 used the original scoped worker, not a new sending authority.
 
 2026-12-17 (saved collection handoff): sf_collections has RLS enabled with no direct SELECT policy. Handoff and original-key recovery now read only through caller-bound sf_get; exact collection/student identity and sf_can collect (bank-only approve fallback) remain mandatory before privileged processing. No grants/policies/role changes or posting activation. Authenticated read-only transaction confirmed the existing500 is visible through sf_get but not direct SELECT.

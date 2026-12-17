@@ -1,5 +1,6 @@
 import { buildSourcePreview, money, moneyText, validateContract, type JsonRow } from './wafeq/financial';
-import { contactIdentity, p2Row, p2Rows, PHASE2_ACADEMIC_YEAR_FIELD, phase2AcademicYearField, phase2Term, phase2TermField, studentMissing, type P2Row } from './wafeq-phase2';
+import { contactIdentity, p2Row, p2Rows, studentMissing, type P2Row } from './wafeq-phase2';
+import {invoiceAcademicFields} from './wafeq/invoice-academic-fields';
 export function distributeDiscount(gross: string[], discount: { kind: 'fixed' | 'percent'; value: string }) {
   const amounts = gross.map(money), total = amounts.reduce((a, b) => a + b, 0n);
   if (total <= 0n || amounts.some(a => a < 0n)) throw new Error('invalid_discount_base');
@@ -19,12 +20,6 @@ export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student
   preview.blockers.push(...studentMissing(student).map(label => `بيانات ناقصة: ${label}`));
   const link = p2Row(snapshot['linked_student_customer']);
   if (!link['verified_at'] || link['student_number'] !== student['student_number'] || link['wafeq_organization_id'] !== snapshot['wafeq_organization_id']) preview.blockers.push('يلزم ربط الطالب بالمرجعين والتحقق من المنشأة');
-  const term = phase2Term(phase2TermField(fields), Number(source['term']), enabledTerms);
-  if (!term) {
-    const related = fields.filter(field => (field['name_ar'] === 'الفصل الدراسي' || field['name'] === 'الفصل الدراسي' || field['name'] === 'Academic term') && Array.isArray(field['apply_to']) && field['apply_to'].includes('SALES'));
-    if (related.length || !enabledTerms.includes(Number(source['term'])) || ![1, 2, 3].includes(Number(source['term']))) preview.blockers.push('يلزم حقل الفصل الدراسي وخيار مطابق لتقويم العام');
-    else deferredFields.push('الفصل الدراسي');
-  }
   const lines = p2Rows(preview.payload['line_items']);
   if (lines.some(l => !l['item'])) preview.blockers.push('يلزم ربط الصنف بكل بند');
   const guardianFields: P2Row = {};
@@ -38,21 +33,15 @@ export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student
     }
     else preview.blockers.push(`تعريف الحقل «${label}» مكرر أو غير متوافق`);
   }
-  const academicYearField = phase2AcademicYearField(fields), academicYear = academicYearName.trim();
-  if (!academicYear) preview.blockers.push('يلزم اسم العام الدراسي من الاستحقاق الأصلي');
-  if (!academicYearField) {
-    const spec = PHASE2_ACADEMIC_YEAR_FIELD;
-    const related = fields.filter(field => (field['name_ar'] === spec.label || field['name'] === spec.label || field['name'] === spec.name) && Array.isArray(field['apply_to']) && field['apply_to'].includes('SALES'));
-    if (related.length) preview.blockers.push('تعريف حقل العام الدراسي مكرر أو غير متوافق');
-    else deferredFields.push('العام الدراسي');
-  }
-  const academicYearFields = academicYearField && academicYear ? { [String(academicYearField['id'])]: academicYear } : {};
+  const academicYear = academicYearName.trim();
   delete preview.payload['notes'];
   preview.payload['status'] = 'DRAFT';
-  preview.payload['custom_fields'] = { ...guardianFields, ...academicYearFields, ...term };
+  preview.payload['custom_fields'] = guardianFields;
   const label = source['service_label'] ?? (source['kind'] === 'tuition' ? 'رسوم دراسية' : source['kind'] === 'transport' ? 'مواصلات مدرسية' : source['kind']);
   const termLabel = ['الأول', 'الثاني', 'الثالث'][Number(source['term']) - 1] ?? 'غير متحقق';
   preview.payload['line_items'] = lines.map(l => ({ ...l, description: `${String(label)}${source['grade_label'] ? ` | ${source['grade_label']}` : ''}\nالفصل الدراسي ${termLabel}` }));
+  const academicFields=invoiceAcademicFields(preview.payload,fields,academicYear,Number(source['term']),enabledTerms);
+  preview.blockers.push(...academicFields.blockers);deferredFields.push(...academicFields.deferredFields);
   return { ...preview, blockers: [...new Set(preview.blockers)], studentNumber: student['student_number'], studentName: student['name'], academicYear, deferredFields: [...new Set(deferredFields)] };
 }
 export function phase2CreditPreview(original: JsonRow, amount: string, reason: string, date: string, number: string, lineIndex?: number) {

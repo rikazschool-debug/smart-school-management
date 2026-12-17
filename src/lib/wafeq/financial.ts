@@ -56,7 +56,8 @@ export function validateContract(kind: DocumentKind, input: JsonRow, method: 'PO
  if (out['line_items'] !== undefined) {
   const lines = list(out['line_items']); if (!lines.length) throw new Error('lines_required');
   out['line_items'] = lines.map(l=> {
-   const safe = Object.fromEntries(Object.entries(l).filter(([k])=>lineAllowed.has(k) && (k !== 'discount' || kind === 'invoice')));
+   const safe = Object.fromEntries(Object.entries(l).filter(([k])=>(lineAllowed.has(k) || k === 'custom_fields' && kind === 'invoice') && (k !== 'discount' || kind === 'invoice')));
+   if (safe['custom_fields'] !== undefined && (safe['custom_fields'] === null || typeof safe['custom_fields'] !== 'object' || Array.isArray(safe['custom_fields']) || Object.entries(row(safe['custom_fields'])).some(([key,value])=>!/^cf_[A-Za-z0-9_]+$/.test(key) || !['string','number'].includes(typeof value) || typeof value === 'number' && !Number.isFinite(value)))) throw new Error('invalid_line_custom_fields');
    if (prepayment && safe['discount'] !== undefined) throw new Error('prepayment_discount_or_recognition_forbidden');
    if (safe['discount'] !== undefined && (typeof safe['discount'] !== 'number' || !Number.isFinite(safe['discount']) || safe['discount'] < 0 || safe['discount'] > 100)) throw new Error('invalid_line_discount');
    for (const key of kind === 'journal' ? ['account','amount','amount_to_bcy','currency','description'] : ['description','quantity','unit_amount']) if (!present(safe[key])) throw new Error(`line_required:${key}`);
@@ -156,7 +157,6 @@ export function buildSourcePreview(source: JsonRow, snapshot: JsonRow): Financia
   payload={...common,...(issueMode==='draft_only'?{status:'DRAFT'}:{}),contact:customer['contact_id'],invoice_date:source['date'],invoice_due_date:source['date'],invoice_number:documentNumber(numbering['invoice_prefix']??numbering['invoice_number']),tax_amount_type:tax['tax_amount_type'],line_items:[{description:String(source['kind']),quantity:1,unit_amount:gross,account:service['account_id'],...(service['item_id']?{item:service['item_id']}:{}),...(selectedTax?{tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{tax_exemption_reason:selectedTax.exemptionReason}:{}),...(link['cost_center_id']?{cost_center:link['cost_center_id']}: {})}],...(discountTotal>0n&&discountAccounts.length===1?{discount_amount:moneyText(discountTotal),discount_account:discountAccounts[0],...(selectedTax?{discount_tax_rate:selectedTax.taxRateId}:service['tax_rate_id']?{discount_tax_rate:service['tax_rate_id']}:{}),...(selectedTax?.exemptionReason?{discount_tax_exemption_reason:selectedTax.exemptionReason}:{})}:{}),...(selectedTax?{_tax_snapshot:{...taxSnapshot(selectedTax),discount_amount:moneyText(discountTotal),discount_ids:discounts.map(d=>String(d['discount_id']??''))}}:{})};
   if(source['guardian_name'] || source['guardian_national_id']) {
    if(!source['guardian_name'] || !source['guardian_national_id']) blockers.push('guardian_invoice_fields_required');
-   payload['notes']=`ولي الأمر: ${String(source['guardian_name']??'—')} — هوية: ${String(source['guardian_national_id']??'—')}`;
    if(kind!=='simplified') payload['custom_fields']={'اسم ولي الأمر':source['guardian_name']??'', 'رقم هوية ولي الأمر':source['guardian_national_id']??''};
    else blockers.push('guardian_separate_fields_require_standard_invoice');
   } else if(source['synthetic']===true) blockers.push('guardian_invoice_fields_required');

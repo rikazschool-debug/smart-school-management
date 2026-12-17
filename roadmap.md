@@ -1,5 +1,10 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Invoice academic and guardian fields —18 Dec Riyadh
+- [x] Official GET verified12 definitions; shared original year/term mapping supports separate document/line scopes in preview and worker. Future guardian data uses independent fields without notes duplication.
+- [x]182 focused tests passed; build OK. Actual read-only0002 preview proved guardian IDs and both term fields, and identified numeric year mismatch; no financial sends, prior-document edits or publication.
+- [ ] Numeric line-item year requires owner choice: full academic-year text versus start year only.
+
 ## Edit open sending scope —18 Dec Riyadh
 - [x] Existing owner switch edits schools/years with saved selections prechecked, cancel and explicit confirmation/reason; one enabled update, never temporary closure.
 - [x]15 focused tests passed; build OK. No actual scope change, financial send or publication.

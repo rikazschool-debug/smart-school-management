@@ -1,6 +1,7 @@
 /** Fixed public diagnostics only; never echo SQL or provider response prose. */
 const messages: Record<string, string> = {
  guardian_sales_fields_unverified: 'لم تُرسل الفاتورة: تعذر التحقق من حقلي ولي الأمر المخصصين لفواتير البيع في وافق.',
+ invoice_academic_source_unverified: 'لم تُرسل الفاتورة: تعذر التحقق من العام والفصل الأصليين للاستحقاق.',
  operation_terminal_failure: 'لم يُرسل طلب إلى وافق: العملية متوقفة نهائيًا بسبب رفض سابق. لا تُعد المحاولة؛ يلزم فحص الرفض السابق.',
  service_item_binding_required: 'لم يُرسل طلب إلى وافق: لا يوجد صنف خدمة معتمد لصف الطالب في هذا العام، أو أن الصنف المرتبط لم يعد موجودًا في وافق.',
  service_item_removed: 'لم يُرسل طلب إلى وافق: صنف الخدمة في الخريطة المحاسبية حُذف من وافق؛ حدّث ربط الخدمة أولًا.',
