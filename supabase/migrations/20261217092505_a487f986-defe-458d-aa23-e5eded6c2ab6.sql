@@ -1,0 +1,5 @@
+DO $$ BEGIN IF NOT EXISTS(SELECT 1 FROM public.wf_connections WHERE id='b95a27b8-6adc-4f04-b752-1b8e1d7850f5' AND environment='demo' AND wafeq_organization_id='org_jCBmR86vFM3esU' AND NOT financial_posting_enabled) THEN RAISE EXCEPTION 'isolated_wafeq_test_required'; END IF; END $$;
+ALTER FUNCTION public._perm_valid(text,text,text) RENAME TO _wf_perm_valid_before_document_review;
+CREATE FUNCTION public._perm_valid(_section text,_action text,_scope text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT CASE WHEN _section='wafeq' AND _action='branch_propose' THEN _scope IS NULL OR _scope IN('branch','org') WHEN _section='wafeq' AND _action='branch_approve' THEN _scope IS NULL OR _scope='org' ELSE public._wf_perm_valid_before_document_review(_section,_action,_scope) END $$;
+REVOKE ALL ON FUNCTION public._wf_perm_valid_before_document_review(text,text,text),public._perm_valid(text,text,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public._wf_perm_valid_before_document_review(text,text,text),public._perm_valid(text,text,text) TO service_role;

@@ -1,0 +1,20 @@
+{
+  "focusedTests": {
+    "passed": 25,
+    "failed": 0,
+    "files": [
+      "wafeq-document-permission-validity.test.ts",
+      "wafeq-document-review.test.ts"
+    ]
+  },
+  "previousFullSuite": {
+    "passed": 2410,
+    "skipped": 8,
+    "rerun": false
+  },
+  "browserRealAuthenticatedRefusals": 35,
+  "rlsAndDirectReviewRefusals": 14,
+  "targetPositiveJourney": "NOT TESTED",
+  "scopeApproval": "NOT SAVED",
+  "newProviderFinancialDocuments": 0
+}

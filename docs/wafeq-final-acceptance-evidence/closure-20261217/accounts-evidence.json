@@ -1,0 +1,145 @@
+{
+  "run": "3d959145",
+  "createdAt": "2026-12-17T09:23:59.457Z",
+  "finishedAt": "2026-12-17T09:26:11.520Z",
+  "isolatedOrg": "1e45a8d1-f42c-48d3-97aa-df9cf86832f8",
+  "schools": [
+    "116b73b2-baf8-46e5-b93a-206930efaa13",
+    "1779883d-5e6f-4b53-8366-51616928e0ec"
+  ],
+  "accounts": [
+    {
+      "role": "owner",
+      "id": "d3dca059-7c5a-49cc-9830-2f939dc5836e",
+      "authenticated": true
+    },
+    {
+      "role": "approver",
+      "id": "1feeafbe-cafc-4d66-a66d-b0ef82504685",
+      "authenticated": true
+    },
+    {
+      "role": "accountant",
+      "id": "ffbee5b3-b3b0-4513-af81-83817159ed4c",
+      "authenticated": true
+    },
+    {
+      "role": "principal",
+      "id": "a11f1345-46c2-480b-8fff-f8876d493d54",
+      "authenticated": true
+    },
+    {
+      "role": "guardian",
+      "id": "7eff05cf-ba8e-4179-84d2-c00272cd5b3c",
+      "authenticated": true
+    },
+    {
+      "role": "otherSchool",
+      "id": "a25330b4-f3a9-4d7b-8427-abdf2c46fc5a",
+      "authenticated": true
+    },
+    {
+      "role": "stranger",
+      "id": "b0a0d5b0-04a8-4295-a3df-3d39dd5db763",
+      "authenticated": true
+    }
+  ],
+  "membershipMethod": "create_organization / invite_member / accept_invitation; owner-only perm_apply",
+  "approverScope": "org",
+  "checks": [
+    {
+      "role": "owner",
+      "test": "foreign_reference_read",
+      "result": "PASS",
+      "rows": 0,
+      "denied": true
+    },
+    {
+      "role": "owner",
+      "test": "service_only_review_refusal",
+      "result": "PASS",
+      "code": "42501"
+    },
+    {
+      "role": "approver",
+      "test": "foreign_reference_read",
+      "result": "PASS",
+      "rows": 0,
+      "denied": true
+    },
+    {
+      "role": "approver",
+      "test": "service_only_review_refusal",
+      "result": "PASS",
+      "code": "42501"
+    },
+    {
+      "role": "accountant",
+      "test": "foreign_reference_read",
+      "result": "PASS",
+      "rows": 0,
+      "denied": true
+    },
+    {
+      "role": "accountant",
+      "test": "service_only_review_refusal",
+      "result": "PASS",
+      "code": "42501"
+    },
+    {
+      "role": "principal",
+      "test": "foreign_reference_read",
+      "result": "PASS",
+      "rows": 0,
+      "denied": true
+    },
+    {
+      "role": "principal",
+      "test": "service_only_review_refusal",
+      "result": "PASS",
+      "code": "42501"
+    },
+    {
+      "role": "guardian",
+      "test": "foreign_reference_read",
+      "result": "PASS",
+      "rows": 0,
+      "denied": true
+    },
+    {
+      "role": "guardian",
+      "test": "service_only_review_refusal",
+      "result": "PASS",
+      "code": "42501"
+    },
+    {
+      "role": "otherSchool",
+      "test": "foreign_reference_read",
+      "result": "PASS",
+      "rows": 0,
+      "denied": true
+    },
+    {
+      "role": "otherSchool",
+      "test": "service_only_review_refusal",
+      "result": "PASS",
+      "code": "42501"
+    },
+    {
+      "role": "stranger",
+      "test": "foreign_reference_read",
+      "result": "PASS",
+      "rows": 0,
+      "denied": true
+    },
+    {
+      "role": "stranger",
+      "test": "service_only_review_refusal",
+      "result": "PASS",
+      "code": "42501"
+    }
+  ],
+  "realAccountsUsed": 0,
+  "targetMembershipWrites": 0,
+  "providerWrites": 0
+}

@@ -5,5 +5,8 @@
 - [x] Future sync-run new/updated document IDs saved after page persistence and open authorized details; old logs are not guessed/backfilled.
 - [x] Existing case15 live GET and provider-PDF availability verified;115/15/50/65, one invoice and one payment, local collections/receipts/events unchanged and posting=false.
 - [x] Acceptance/evidence/permission reports updated; full2410-test pass (8 existing skips) and latest focused59-test pass recorded; build OK.
-- [ ] Existing pair display-scope proposal/approval and actual role-session viewing/details/download/export checks: require authorized sessions unavailable on user-managed Auth; no impersonation or accounts created.
-- [ ] Full case15 closure and live activation: await saved authorized display scope, actual role/PDF checks and independent origin evidence. No new financial documents, production change, publishing or general posting.
+- [x] Final round: seven fresh synthetic Auth identities in a separate registered org; owner-only RPC invitations/grants,14 RLS/direct-RPC refusals and35 real-browser list/detail/PDF refusals; all temporary identities/org cleaned up.
+- [x] New acceptance-discovered delegation fault fixed only on test: permission validator now accepts proposal scopes and organization-only approval without changing existing user grants;25 affected tests pass.
+- [x] Complete unfiltered journal GET checks prove invoice115/115 and payment50/50 balanced; cached115/50/65 and posting=false reconfirmed; eight optional provider skips and all18 acceptance rows reviewed. Final evidence/report saved.
+- [ ] Existing pair display-scope proposal/approval and positive role-session viewing/details/download/export checks: wait for genuine authorized owner/delegate action at the preview finance sync page. Separate-org negative sessions do not satisfy this.
+- [ ] Full case15 closure: await saved display scope, authorized PDF/export/UI and in-org child/branch refusal checks, and independent origin evidence. No new financial documents, production change, publishing or general posting; activation is not part of this task.

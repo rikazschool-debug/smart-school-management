@@ -1,0 +1,8 @@
+{
+  "finishedAt": "2026-12-17T09:30:38.643Z",
+  "org": "1e45a8d1-f42c-48d3-97aa-df9cf86832f8",
+  "syntheticAccountsRemoved": 7,
+  "realAccountsChanged": 0,
+  "targetOrgChanged": false,
+  "method": "registered TestRun.purgeOrg; Auth Admin deletion of exact newly-created synthetic identities"
+}

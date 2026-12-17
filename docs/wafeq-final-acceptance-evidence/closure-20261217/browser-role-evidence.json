@@ -1,0 +1,202 @@
+{
+  "checks": [
+    {
+      "extraChecks": [
+        {
+          "name": "readWafeqStudentInvoiceDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentInvoice",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "readWafeqStudentDocumentDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentDocument",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        }
+      ],
+      "role": "owner",
+      "identityVerified": true,
+      "actualServerRequestDenied": true,
+      "documentPayloadReturned": false
+    },
+    {
+      "extraChecks": [
+        {
+          "name": "readWafeqStudentInvoiceDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentInvoice",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "readWafeqStudentDocumentDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentDocument",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        }
+      ],
+      "role": "approver",
+      "identityVerified": true,
+      "actualServerRequestDenied": true,
+      "documentPayloadReturned": false
+    },
+    {
+      "extraChecks": [
+        {
+          "name": "readWafeqStudentInvoiceDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentInvoice",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "readWafeqStudentDocumentDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentDocument",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        }
+      ],
+      "role": "accountant",
+      "identityVerified": true,
+      "actualServerRequestDenied": true,
+      "documentPayloadReturned": false
+    },
+    {
+      "extraChecks": [
+        {
+          "name": "readWafeqStudentInvoiceDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentInvoice",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "readWafeqStudentDocumentDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentDocument",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        }
+      ],
+      "role": "principal",
+      "identityVerified": true,
+      "actualServerRequestDenied": true,
+      "documentPayloadReturned": false
+    },
+    {
+      "extraChecks": [
+        {
+          "name": "readWafeqStudentInvoiceDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentInvoice",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "readWafeqStudentDocumentDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentDocument",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        }
+      ],
+      "role": "guardian",
+      "identityVerified": true,
+      "actualServerRequestDenied": true,
+      "documentPayloadReturned": false
+    },
+    {
+      "extraChecks": [
+        {
+          "name": "readWafeqStudentInvoiceDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentInvoice",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "readWafeqStudentDocumentDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentDocument",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        }
+      ],
+      "role": "otherSchool",
+      "identityVerified": true,
+      "actualServerRequestDenied": true,
+      "documentPayloadReturned": false
+    },
+    {
+      "extraChecks": [
+        {
+          "name": "readWafeqStudentInvoiceDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentInvoice",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "readWafeqStudentDocumentDetail",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        },
+        {
+          "name": "downloadWafeqStudentDocument",
+          "denied": true,
+          "message": "تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة"
+        }
+      ],
+      "role": "stranger",
+      "identityVerified": true,
+      "actualServerRequestDenied": true,
+      "documentPayloadReturned": false
+    }
+  ],
+  "positiveCase15Journey": "NOT TESTED",
+  "scope": "seven synthetic authenticated identities, separate org, real app server refusal"
+}

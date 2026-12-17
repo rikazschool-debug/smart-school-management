@@ -1,0 +1,175 @@
+{
+  "startedAt": "2026-12-17T09:25:45.990Z",
+  "finishedAt": "2026-12-17T09:25:46.880Z",
+  "journals": [
+    {
+      "id": "jou_AttECixiBk7Ba9PEG8tr5V",
+      "complete": true,
+      "count": 3,
+      "lines": [
+        {
+          "id": "jli_QghLo3f9jZUdthTh7xBAFW",
+          "journal": "jou_AttECixiBk7Ba9PEG8tr5V",
+          "account": "acc_iTgQeRsDLsxhnjQJy4oJhc",
+          "accountCode": "112",
+          "branch": null,
+          "amount": 115,
+          "keys": [
+            "account",
+            "amount",
+            "amount_to_bcy",
+            "branch",
+            "contact",
+            "cost_center",
+            "created_ts",
+            "currency",
+            "description",
+            "id",
+            "legacy_id",
+            "item",
+            "journal",
+            "modified_ts",
+            "project",
+            "tax_rate"
+          ]
+        },
+        {
+          "id": "jli_XhKy6fPx29yW5ZNRXFEwWv",
+          "journal": "jou_AttECixiBk7Ba9PEG8tr5V",
+          "account": "acc_YcdkCbVz3mM9aCADCXtb7w",
+          "accountCode": "218",
+          "branch": null,
+          "amount": -15,
+          "keys": [
+            "account",
+            "amount",
+            "amount_to_bcy",
+            "branch",
+            "contact",
+            "cost_center",
+            "created_ts",
+            "currency",
+            "description",
+            "id",
+            "legacy_id",
+            "item",
+            "journal",
+            "modified_ts",
+            "project",
+            "tax_rate"
+          ]
+        },
+        {
+          "id": "jli_hMtAyaxxcaAYxkg4H4MMe7",
+          "journal": "jou_AttECixiBk7Ba9PEG8tr5V",
+          "account": "acc_5gc3LeZ9iGTLvwLZfLRTyF",
+          "accountCode": "418",
+          "branch": null,
+          "amount": -100,
+          "keys": [
+            "account",
+            "amount",
+            "amount_to_bcy",
+            "branch",
+            "contact",
+            "cost_center",
+            "created_ts",
+            "currency",
+            "description",
+            "id",
+            "legacy_id",
+            "item",
+            "journal",
+            "modified_ts",
+            "project",
+            "tax_rate"
+          ]
+        }
+      ],
+      "debitTotal": "115",
+      "creditTotal": "115",
+      "difference": "0",
+      "balanced": true,
+      "result": "PASS"
+    },
+    {
+      "id": "jou_TrvMqsK9VPywhjJZZ4EsT3",
+      "complete": true,
+      "count": 2,
+      "lines": [
+        {
+          "id": "jli_VWjp2hZVaqFC23yaAQaT3n",
+          "journal": "jou_TrvMqsK9VPywhjJZZ4EsT3",
+          "account": "acc_GLfxoMqWRYRHxee9vNugpr",
+          "accountCode": "1111",
+          "branch": "br_PXkHQUgRqcUirChVrviAuL",
+          "amount": 50,
+          "keys": [
+            "account",
+            "amount",
+            "amount_to_bcy",
+            "branch",
+            "contact",
+            "cost_center",
+            "created_ts",
+            "currency",
+            "description",
+            "id",
+            "legacy_id",
+            "item",
+            "journal",
+            "modified_ts",
+            "project",
+            "tax_rate"
+          ]
+        },
+        {
+          "id": "jli_L8fWyUCTMBPiekMUmWuAQN",
+          "journal": "jou_TrvMqsK9VPywhjJZZ4EsT3",
+          "account": "acc_iTgQeRsDLsxhnjQJy4oJhc",
+          "accountCode": "112",
+          "branch": null,
+          "amount": -50,
+          "keys": [
+            "account",
+            "amount",
+            "amount_to_bcy",
+            "branch",
+            "contact",
+            "cost_center",
+            "created_ts",
+            "currency",
+            "description",
+            "id",
+            "legacy_id",
+            "item",
+            "journal",
+            "modified_ts",
+            "project",
+            "tax_rate"
+          ]
+        }
+      ],
+      "debitTotal": "50",
+      "creditTotal": "50",
+      "difference": "0",
+      "balanced": true,
+      "result": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "at": "2026-12-17T09:25:46.571Z",
+      "method": "GET",
+      "path": "/v1/journal-line-items/",
+      "status": 200
+    },
+    {
+      "at": "2026-12-17T09:25:46.880Z",
+      "method": "GET",
+      "path": "/v1/journal-line-items/",
+      "status": 200
+    }
+  ],
+  "providerWrites": 0
+}

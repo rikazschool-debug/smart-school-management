@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-17T09:31:21.251Z",
+  "connection": {
+    "name": "اختبار",
+    "environment": "demo",
+    "status": "connected",
+    "wafeq_organization_id": "org_jCBmR86vFM3esU",
+    "financial_posting_enabled": false,
+    "revision": 1
+  },
+  "documents": [
+    {
+      "recordId": "df96ead0-3793-4b19-92b2-e374a0eaa053",
+      "resource": "invoices",
+      "externalId": "inv_9HeAfb37h2cqewvTJAvHk7",
+      "syncedAt": "2026-12-17T08:54:07.871513+00:00",
+      "number": "RZ-FINAL-ACCEPT-20261216-02",
+      "reference": "RZ-DIRECT-ACCEPT-20261216-01",
+      "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+      "currency": "SAR",
+      "status": "PARTIALLY_PAID",
+      "amount": 115,
+      "tax": 15,
+      "balance": 65,
+      "paid": 50,
+      "branch": null,
+      "copies": 1
+    },
+    {
+      "recordId": "11920c99-88f4-44cb-9695-4d0f38f02525",
+      "resource": "payments",
+      "externalId": "pay_P2Cn4w7BG5ggwSDzjwe2H2",
+      "syncedAt": "2026-12-17T08:54:11.610843+00:00",
+      "reference": "RZ-DIRECT-PAY-20261217-01",
+      "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+      "currency": "SAR",
+      "amount": 50,
+      "paidThroughAccount": "acc_GLfxoMqWRYRHxee9vNugpr",
+      "allocations": [
+        {
+          "amount": 50,
+          "invoice": "inv_9HeAfb37h2cqewvTJAvHk7",
+          "created_ts": "2026-12-17T08:42:11.997435Z",
+          "modified_ts": "2026-12-17T08:42:11.997460Z",
+          "amount_to_pcy": 50
+        }
+      ],
+      "copies": 1
+    }
+  ],
+  "providerWrites": 0,
+  "localFinancialWrites": 0
+}

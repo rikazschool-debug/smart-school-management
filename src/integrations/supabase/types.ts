@@ -40851,6 +40851,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      _wf_perm_valid_before_document_review: {
+        Args: { _action: string; _scope: string; _section: string }
+        Returns: boolean
+      }
       _wf_perm_valid_before03: {
         Args: { _action: string; _scope: string; _section: string }
         Returns: boolean
