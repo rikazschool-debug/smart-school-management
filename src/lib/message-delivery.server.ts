@@ -13,7 +13,8 @@ type Row = {
 };
 const EXPECTED = {
   rikaz_login_otp: ["1"],
-  rikaz_student_intake_confirm: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
+  rikaz_student_intake_confirm: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+  rikaz_student_intake_otp: ["1"],
   rikaz_guardian_account_ready: ["1", "2"],
   rikaz_event_update: ["name", "2", "3", "4"],
 } as const;
@@ -44,7 +45,7 @@ export function checkAutomaticTemplate(
     throw Error("Template unavailable");
   const cat = String(raw["category"] ?? "").toUpperCase();
   if (
-    name === "rikaz_login_otp"
+    name === "rikaz_login_otp" || name === "rikaz_student_intake_otp"
       ? cat !== "AUTHENTICATION"
       : cat === "AUTHENTICATION"
   )

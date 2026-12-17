@@ -43,5 +43,6 @@
 - [x] Wizard (basic data → guardian WhatsApp code → academic data → review → save) opened from the existing «إضافة طالب» button; searchable nationalities; English name suggested from Arabic.
 - [x] Owner answers 18:24UTC: due date entered per student; one/two terms decides fees (unchosen term voided); «النوع» from student gender.
 - [x] scripts/student-intake-e2e.ts on the demo school: 15/15 (code, refusals, exact-payload save, guardian link, placement, no replay). Fee rules NOT exercised there (no approved price in demo school).
-- [ ] Owner creates WATI template rikaz_student_intake_confirm (11 variables) and gets it approved; until then «التالي» stops with a clear message. Then real send + full browser journey.
+- [x] 19:26UTC: both WATI templates approved; data via Utility rikaz_student_intake_confirm (10 vars, no code), code via Authentication rikaz_student_intake_otp. Real send to the owner-named test phone + verify + save: scripts/student-intake-live.ts 12/12, all four messages DELIVERED.
+- [ ] Not done: full browser journey past the code step; fee/due-date rules with an approved price (demo school has none). Owner may remove the leftover «Visit us» wati.io button from the data template.
 - [ ] Verify per-student due date / single-term fees on a school with an approved grade price (needs an authorized session or the owner's first real registration).

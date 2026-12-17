@@ -3,9 +3,12 @@ import { z } from "zod";
 import { countryName, isCountryCode, nationalityName } from "./countries";
 import { normPhone } from "./people-import";
 
+/** Utility template: the registered data only, never the code. */
 export const INTAKE_TEMPLATE = "rikaz_student_intake_confirm";
-/** Variables of the approved WATI template, in order. The last one is the confirmation code. */
-export const INTAKE_TEMPLATE_PARAMS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"] as const;
+/** Authentication template: the confirmation code only, as its single variable. */
+export const INTAKE_OTP_TEMPLATE = "rikaz_student_intake_otp";
+/** Variables of the approved data template, in order. */
+export const INTAKE_TEMPLATE_PARAMS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] as const;
 export const INTAKE_CODE_MINUTES = 10;
 /** Which terms' tuition the new student is charged for. */
 export const TERM_CHOICES = [["both", "فصلان دراسيان", [1, 2]], ["first", "فصل واحد — الفصل الأول", [1]], ["second", "فصل واحد — الفصل الثاني", [2]]] as const;
@@ -62,9 +65,9 @@ export function addressLine(a: Intake["address"]): string {
 }
 
 /** Template values in INTAKE_TEMPLATE_PARAMS order; WhatsApp rejects empty values, so blanks become «—». */
-export function intakeTemplateParams(v: Intake, school: string, code: string): Record<string, string> {
+export function intakeTemplateParams(v: Intake, school: string): Record<string, string> {
   const vals = [v.guardian.full_name, school, v.student.full_name, v.student.national_id, v.student.birth_date, genderLabel(v.student.gender),
-    nationalityName(v.student.nationality), v.guardian.national_id, relationLabel(v.guardian.relationship), addressLine(v.address), code];
+    nationalityName(v.student.nationality), v.guardian.national_id, relationLabel(v.guardian.relationship), addressLine(v.address)];
   return Object.fromEntries(INTAKE_TEMPLATE_PARAMS.map((k, i) => [k, (vals[i] ?? "").replace(/\s+/g, " ").trim() || "—"]));
 }
 

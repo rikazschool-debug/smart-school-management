@@ -1,6 +1,6 @@
 // New-student intake: the guardian confirms the registered data with a WhatsApp code before the student is saved.
 // The confirmed data and the hashed code live in the service-only student_intake_challenges table; SQL student_intake_verify/_save own the rest.
-import { INTAKE_CODE_MINUTES, INTAKE_TEMPLATE, intakeCodeHash, intakeTemplateParams, type Intake } from "./student-intake";
+import { INTAKE_CODE_MINUTES, INTAKE_OTP_TEMPLATE, INTAKE_TEMPLATE, intakeCodeHash, intakeTemplateParams, type Intake } from "./student-intake";
 import { normPhone } from "./people-import";
 
 type Caller = { supabase: { from: (t: string) => any; rpc: (f: never, a: never) => any }; userId: string }; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -43,10 +43,16 @@ export async function sendIntakeCode(ctx: Caller, v: Intake): Promise<IntakeSend
   const baseUrl = process.env["WATI_API_BASE_URL"], token = process.env["WATI_API_TOKEN"];
   if (!baseUrl || !token) { await mark("failed"); return { error: "خدمة واتساب غير مهيأة" }; }
   const { automaticTemplate, sendAutomatic } = await import("./message-delivery.server");
-  try { await automaticTemplate(INTAKE_TEMPLATE, baseUrl, token); }
-  catch { await mark("waiting_template"); return { error: `قالب واتساب «${INTAKE_TEMPLATE}» غير موجود أو غير معتمد بعد في واتي، أو أن متغيراته لا تطابق المطلوب` }; }
-  const sent = await sendAutomatic(baseUrl, token, INTAKE_TEMPLATE, phone, `rk-intake-${id}`, intakeTemplateParams(v, schoolName, code));
+  // Both templates must be approved before anything is sent, so the guardian never gets a code without the data (or the reverse).
+  for (const t of [INTAKE_TEMPLATE, INTAKE_OTP_TEMPLATE] as const) {
+    try { await automaticTemplate(t, baseUrl, token); }
+    catch { await mark("waiting_template"); return { error: `قالب واتساب «${t}» غير موجود أو غير معتمد بعد في واتي، أو أن متغيراته لا تطابق المطلوب` }; }
+  }
+  // 1) the registered data (Utility, no code) 2) the code alone (Authentication)
+  const info = await sendAutomatic(baseUrl, token, INTAKE_TEMPLATE, phone, `rk-intake-${id}`, intakeTemplateParams(v, schoolName));
+  if (info.status !== "accepted") { await mark(info.status); return { error: "تعذّر إرسال بيانات الطالب عبر واتساب إلى جوال ولي الأمر. تحقق من الرقم ثم أعد المحاولة" }; }
+  const sent = await sendAutomatic(baseUrl, token, INTAKE_OTP_TEMPLATE, phone, `rk-intake-otp-${id}`, { "1": code });
   await mark(sent.status);
-  if (sent.status !== "accepted") return { error: "تعذّر إرسال رسالة واتساب إلى جوال ولي الأمر. تحقق من الرقم ثم أعد المحاولة" };
+  if (sent.status !== "accepted") return { error: "أُرسلت بيانات الطالب، لكن تعذّر إرسال رمز التأكيد. أعد المحاولة بعد قليل" };
   return { challenge: id, masked: mask(phone) };
 }

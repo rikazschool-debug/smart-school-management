@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { checkAutomaticTemplate } from "@/lib/message-delivery.server";
 import { termsOf, trackLabel, arabicToEnglishName, intakeCodeHash, intakeIssues, intakeTemplateParams, INTAKE_TEMPLATE_PARAMS, intakeSchema } from "@/lib/student-intake";
 import { COUNTRIES } from "@/lib/countries";
 
@@ -18,11 +19,11 @@ describe("student intake", () => {
   it("refuses a guardian ID equal to the student ID", () => {
     expect(intakeIssues({ ...valid, guardian: { ...valid.guardian, national_id: valid.student.national_id } })["guardian.national_id"]).toBeTruthy();
   });
-  it("fills every template variable in order with the code last", () => {
-    const p = intakeTemplateParams(intakeSchema.parse({ ...valid, address: { street: "", district: "", city: "", country: "", short: "" } }), "مدرسة الاختبار", "123456");
+  it("fills every data-template variable in order and never carries the code", () => {
+    const p = intakeTemplateParams(intakeSchema.parse({ ...valid, address: { street: "", district: "", city: "", country: "", short: "" } }), "مدرسة الاختبار");
     expect(Object.keys(p)).toEqual([...INTAKE_TEMPLATE_PARAMS]);
     expect(p["1"]).toBe("محمد عبدالله القحطاني"); expect(p["2"]).toBe("مدرسة الاختبار"); expect(p["6"]).toBe("أنثى"); expect(p["7"]).toBe("سعودي"); expect(p["9"]).toBe("أب");
-    expect(p["10"]).toBe("—"); expect(p["11"]).toBe("123456");
+    expect(p["10"]).toBe("—"); expect(p["11"]).toBeUndefined(); expect(Object.keys(p)).toHaveLength(10);
     expect(Object.values(p).every((x) => x.length > 0)).toBe(true);
   });
   it("hashes the code with the same formula as the database", async () => {
@@ -43,5 +44,14 @@ describe("student intake", () => {
     expect(new Set(COUNTRIES.map((c) => c.code)).size).toBe(COUNTRIES.length);
     expect(COUNTRIES.length).toBeGreaterThan(180);
     expect(COUNTRIES.every((c) => /^[A-Z]{2}$/.test(c.code) && c.country && c.nationality)).toBe(true);
+  });
+  it("accepts the data template only as Utility without a code variable, and the code template only as Authentication", () => {
+    const data = { name: "rikaz_student_intake_confirm", status: "approved", category: "UTILITY", header: { type: "none" }, body_original: "{{1}} {{2}} {{3}} {{4}} {{5}} {{6}} {{7}} {{8}} {{9}} {{10}}", buttons: [] };
+    const otp = { name: "rikaz_student_intake_otp", status: "approved", category: "AUTHENTICATION", body_original: "{{1}} هو رمز التحقق الخاص بك.", buttons: [{ type: "copy_code" }] };
+    expect(checkAutomaticTemplate(data, "rikaz_student_intake_confirm")).toBe(true);
+    expect(checkAutomaticTemplate(otp, "rikaz_student_intake_otp")).toBe(true);
+    expect(() => checkAutomaticTemplate({ ...data, body_original: data.body_original + " {{11}}" }, "rikaz_student_intake_confirm")).toThrow();
+    expect(() => checkAutomaticTemplate({ ...data, category: "AUTHENTICATION" }, "rikaz_student_intake_confirm")).toThrow();
+    expect(() => checkAutomaticTemplate({ ...otp, category: "UTILITY" }, "rikaz_student_intake_otp")).toThrow();
   });
 });
