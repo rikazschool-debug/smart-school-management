@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), identities: [
   { id: 'trial', full_name: 'طالبة اصطناعية لمزامنة وافق 1555', student_no: '0002', csmart_no: 'SYN-CONTACT-20261217-1555', is_synthetic: true },
@@ -26,4 +26,17 @@ it('exact synthetic number opens the same existing account, excludes Kadi and ne
   fireEvent.click(within(trial).getByRole('button', { name: 'فتح حساب طالبة التجربة' }));
   expect(await screen.findByTestId('opened-finance')).toHaveTextContent('trial');
   expect(mocks.rpc.mock.calls.every(([name]) => name === 'sf_report' || name === 'sf_search_index')).toBe(true);
+});
+it('search observer survives re-renders and branch changes with a stable single-query lifecycle', async () => {
+  mocks.rpc.mockImplementation(async (name: string) => ({ data: name === 'sf_report' ? { students: [] } : {}, error: null }));
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const view = render(<QueryClientProvider client={client}><StudentAccounts schoolId="school-a" yearId="year" /></QueryClientProvider>);
+  await screen.findByRole('textbox');
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: '0002' } });
+  await screen.findByTestId('synthetic-student-match');
+  view.rerender(<QueryClientProvider client={client}><StudentAccounts schoolId="school-b" yearId="year" /></QueryClientProvider>);
+  await screen.findByTestId('synthetic-student-match');
+  await waitFor(() => expect(client.getQueryCache().find({ queryKey: ['sf', 'student-search-v2', 'school-b'] })?.state.status).toBe('success'));
+  expect(client.getQueryCache().find({ queryKey: ['sf', 'student-search-v2', 'school-a'] })?.getObserversCount()).toBe(0);
+  expect(client.getQueryCache().find({ queryKey: ['sf', 'student-search-v2', 'school-b'] })?.getObserversCount()).toBe(1);
 });

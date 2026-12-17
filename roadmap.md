@@ -1,6 +1,7 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
 ## Exact student search —21:29 UTC
+- [x] Combined finance search reads into one query lifecycle, restored original hook layout, restarted stale preview;16 focused tests and fresh unsigned browser check passed. Signed-in finance check unavailable.
 - [x] Prefer exact Rikaz student numbers over incidental national-ID matches; display the number beside each account.
 - [x] Show an RLS-readable exact synthetic match separately from report totals and open its existing finance account.
 - [x]15 focused tests passed, including mounted account-screen search/open without payment writes; latest build OK. Authorized browser session unavailable for user-managed Auth; live visual acceptance awaits the owner.

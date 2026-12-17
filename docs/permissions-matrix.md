@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-17 (search observer recovery): shared finance search reads now use one query lifecycle; same RLS-bound identity read and sf_search_index guard. No roles, policies, school access, synthetic visibility or financial writes changed.
+
 2026-12-17 (exact finance student search): existing caller-bound students SELECT supplies Rikaz numbers and synthetic identity only where current RLS allows it. Exact synthetic matches open the existing sf_get account separately from sf_report totals; no policy, role, collection, posting, invoice or receipt authority changes.
 
 2026-12-17 (Wafeq contact continuity): no role, membership, user grant, school link or financial-posting authority changed. Contact field setup and create/update remain inside the existing owner-approved demo connection and protected worker; each student claim is serialized and unknown/rejected writes stay stopped. Student-file sync status first reads the student through the caller's RLS-bound client, then returns only generic state/time; direct authenticated execution of the new definer helper was revoked and the linter confirmed no new finding. One synthetic base contact was created and read back, but expanded fields and same-contact update are not claimed as live acceptance. No invoice/payment write or production change.

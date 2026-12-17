@@ -1,5 +1,9 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-17 — Search observer preview crash
+- User stack points to the added useQuery in useStudentSearch during hmr_patch_174; query-core's useBaseQuery reads its observer from React state. Combined index and RLS-bound identity reads in one versioned query, restoring the original single-query hook layout and one loading/error/refetch lifecycle across all finance search consumers. No financial or access changes.
+-16 focused tests passed, including branch-change/re-render observer lifecycle and exact0002 account selection. Build OK. Restarted supervised preview once; fresh Chromium /app/finance request reached working sign-in screen with no page errors and interactive role tabs. Signed-in finance runtime acceptance remains unavailable under user-managed Auth; this unsigned check does not certify the account screen.
+
 ## 2026-12-17 — Exact Rikaz number in finance search
 - Confirmed student0002 is the isolated invoice1000 source; Kadi has no student_no and her national ID contains0002. Existing finance search omitted student_no and matched substrings; sf_report intentionally excludes synthetic students.
 - Caller-bound identity reads now prefer exact Rikaz-number matches (including Arabic digits, preserving zeros). Account rows display the number; an exact RLS-readable synthetic match opens its existing StudentFinance account outside report totals. No changed balances, students, collections, provider calls, posting gates or publication. Kadi's500 collection remains untouched.
