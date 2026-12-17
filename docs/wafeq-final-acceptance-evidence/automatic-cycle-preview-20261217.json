@@ -1,0 +1,38 @@
+{
+  "testOnly": true,
+  "actualReadonlyPreview": {
+    "studentNumber": "SYN-CONTACT-20261217-1555",
+    "sourceId": "f301821e-0dc4-46f1-be8b-700a2d9848fd",
+    "approvedTotal": 1000,
+    "yearName": "2027/2028",
+    "term": 1,
+    "status": "DRAFT",
+    "blockers": [
+      "mapping:policy.D18",
+      "financial_period_unapproved_or_closed",
+      "source_due_date_required",
+      "tax_identity_verification_required",
+      "required:invoice_date"
+    ],
+    "deferredFields": [
+      "العام الدراسي"
+    ],
+    "realSendAllowed": false
+  },
+  "isolatedTests": {
+    "passed": 93,
+    "files": 12
+  },
+  "postCatalogTests": {
+    "passed": 20,
+    "files": 3
+  },
+  "schedulerSqlRuns": "succeeded; authenticated current callback not proven",
+  "authenticatedSessions": "unavailable: user-managed Supabase",
+  "newFinancialOperations": 0,
+  "newCollections": 0,
+  "newContactRuns": 0,
+  "financialPostingEnabled": false,
+  "cases15and18": "PARTIAL",
+  "fullAutomaticCycle": "NOT PROVEN"
+}

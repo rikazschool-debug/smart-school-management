@@ -65,5 +65,34 @@ it.each(['tuition', 'transport'])('prepares %s invoice year, term and guardian f
   expect(preview.payload['status']).toBe('DRAFT');
   expect(preview).toMatchObject({ simulationOnly: true, realPostingEnabled: false });
   const missingYear = phase2InvoicePreview(source, { mappings: [] }, student, fields.filter(field => field['id'] !== 'cf_academic_year'), [1, 2], '2026/2027');
-  expect(missingYear.blockers).toContain('يلزم حقل العام الدراسي واسم العام من الاستحقاق الأصلي');
+  expect(missingYear.deferredFields).toContain('العام الدراسي');
+  expect(missingYear.blockers).toEqual(preview.blockers);
+  expect(missingYear.academicYear).toBe('2026/2027');
+  expect(missingYear.payload['custom_fields']).not.toHaveProperty('cf_academic_year');
+});
+
+it('defers unavailable Premium fields without changing amounts, tax, draft policy or trusted source checks',()=>{
+ const source={source_type:'sf_obligations',id:'source',student_id:'student-one',school_id:'school',kind:'transport',term:2,amount:'100',approved_gross:'100',status:'approved',date:'2027-02-01'};
+ const baseline=phase2InvoicePreview(source,{mappings:[]},student,[termField,textField(PHASE2_ACADEMIC_YEAR_FIELD)],[1,2],'2026/2027');
+ const limited=phase2InvoicePreview(source,{mappings:[]},student,[],[1,2],'2026/2027');
+ expect(limited.deferredFields).toEqual(expect.arrayContaining(['العام الدراسي','الفصل الدراسي','اسم ولي الأمر','رقم هوية ولي الأمر']));
+ expect(limited.blockers).toEqual(baseline.blockers);
+ expect(limited.payload['status']).toBe('DRAFT');expect(limited.payload['custom_fields']).toEqual({});
+ expect(limited.payload['line_items']).toEqual(baseline.payload['line_items']);
+ expect(limited).toMatchObject({simulationOnly:true,realPostingEnabled:false});
+});
+it('missing authoritative year and unavailable calendar term still block, even without Premium fields',()=>{
+ const source={source_type:'sf_obligations',id:'source',student_id:'student-one',school_id:'school',kind:'transport',term:3,amount:'100',approved_gross:'100',status:'approved',date:'2027-02-01'};
+ const limited=phase2InvoicePreview(source,{mappings:[]},student,[],[1,2],'');
+ expect(limited.blockers).toContain('يلزم اسم العام الدراسي من الاستحقاق الأصلي');
+ expect(limited.blockers).toContain('يلزم حقل الفصل الدراسي وخيار مطابق لتقويم العام');
+});
+it('ambiguous or incompatible existing SALES year definitions are not silently deferred',()=>{
+ const source={source_type:'sf_obligations',id:'source',student_id:'student-one',school_id:'school',kind:'transport',term:2,amount:'100',approved_gross:'100',status:'approved',date:'2027-02-01'};
+ const year=textField(PHASE2_ACADEMIC_YEAR_FIELD);
+ for(const definitions of [[year,year],[{...year,config:{field_type:'NUMBER'}}]]) {
+  const result=phase2InvoicePreview(source,{mappings:[]},student,[termField,...definitions],[1,2],'2026/2027');
+  expect(result.blockers).toContain('تعريف حقل العام الدراسي مكرر أو غير متوافق');
+  expect(result.deferredFields).not.toContain('العام الدراسي');
+ }
 });

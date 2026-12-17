@@ -1,5 +1,5 @@
 import { buildSourcePreview, money, moneyText, validateContract, type JsonRow } from './wafeq/financial';
-import { contactIdentity, p2Row, p2Rows, phase2AcademicYearField, phase2Term, phase2TermField, studentMissing, type P2Row } from './wafeq-phase2';
+import { contactIdentity, p2Row, p2Rows, PHASE2_ACADEMIC_YEAR_FIELD, phase2AcademicYearField, phase2Term, phase2TermField, studentMissing, type P2Row } from './wafeq-phase2';
 export function distributeDiscount(gross: string[], discount: { kind: 'fixed' | 'percent'; value: string }) {
   const amounts = gross.map(money), total = amounts.reduce((a, b) => a + b, 0n);
   if (total <= 0n || amounts.some(a => a < 0n)) throw new Error('invalid_discount_base');
@@ -11,24 +11,41 @@ export function distributeDiscount(gross: string[], discount: { kind: 'fixed' | 
   for (let i = 0; remainder > 0n; i = (i + 1) % allocations.length) if (allocations[i]! < amounts[i]!) { allocations[i] = allocations[i]! + 1n; remainder--; }
   return allocations.map(moneyText);
 }
-/** Uses the established source/tax resolver; all extra phase-two checks are blockers, never authority. */
+/** Source/tax/identity checks remain mandatory; absent optional provider fields are explicitly deferred. */
 export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student: P2Row, fields: P2Row[], enabledTerms: number[], academicYearName: string) {
   const preview = buildSourcePreview(source, snapshot);
+  const deferredFields: string[] = [];
   if (preview.kind !== 'invoice') preview.blockers.push('يلزم مسار الفاتورة القياسية المسودة دون سداد');
   preview.blockers.push(...studentMissing(student).map(label => `بيانات ناقصة: ${label}`));
   const link = p2Row(snapshot['linked_student_customer']);
   if (!link['verified_at'] || link['student_number'] !== student['student_number'] || link['wafeq_organization_id'] !== snapshot['wafeq_organization_id']) preview.blockers.push('يلزم ربط الطالب بالمرجعين والتحقق من المنشأة');
   const term = phase2Term(phase2TermField(fields), Number(source['term']), enabledTerms);
-  if (!term) preview.blockers.push('يلزم حقل الفصل الدراسي وخيار مطابق لتقويم العام');
+  if (!term) {
+    const related = fields.filter(field => (field['name_ar'] === 'الفصل الدراسي' || field['name'] === 'الفصل الدراسي' || field['name'] === 'Academic term') && Array.isArray(field['apply_to']) && field['apply_to'].includes('SALES'));
+    if (related.length || !enabledTerms.includes(Number(source['term'])) || ![1, 2, 3].includes(Number(source['term']))) preview.blockers.push('يلزم حقل الفصل الدراسي وخيار مطابق لتقويم العام');
+    else deferredFields.push('الفصل الدراسي');
+  }
   const lines = p2Rows(preview.payload['line_items']);
   if (lines.some(l => !l['item'])) preview.blockers.push('يلزم ربط الصنف بكل بند');
   const guardianFields: P2Row = {};
   for (const [label, value] of [['اسم ولي الأمر', student['guardian_name']], ['رقم هوية ولي الأمر', student['guardian_national_id']]] as const) {
     const valid = fields.filter(f => f['name_ar'] === label && f['is_active'] !== false && !f['is_line_item_field'] && Array.isArray(f['apply_to']) && f['apply_to'].includes('SALES') && p2Row(f['config'])['field_type'] === 'TEXT');
     if (valid.length === 1 && value) guardianFields[String(valid[0]!['id'])] = value;
+    else if (!valid.length) {
+      const related = fields.filter(field => field['name_ar'] === label && Array.isArray(field['apply_to']) && field['apply_to'].includes('SALES'));
+      if (related.length) preview.blockers.push(`تعريف الحقل «${label}» مكرر أو غير متوافق`);
+      else deferredFields.push(label);
+    }
+    else preview.blockers.push(`تعريف الحقل «${label}» مكرر أو غير متوافق`);
   }
   const academicYearField = phase2AcademicYearField(fields), academicYear = academicYearName.trim();
-  if (!academicYearField || !academicYear) preview.blockers.push('يلزم حقل العام الدراسي واسم العام من الاستحقاق الأصلي');
+  if (!academicYear) preview.blockers.push('يلزم اسم العام الدراسي من الاستحقاق الأصلي');
+  if (!academicYearField) {
+    const spec = PHASE2_ACADEMIC_YEAR_FIELD;
+    const related = fields.filter(field => (field['name_ar'] === spec.label || field['name'] === spec.label || field['name'] === spec.name) && Array.isArray(field['apply_to']) && field['apply_to'].includes('SALES'));
+    if (related.length) preview.blockers.push('تعريف حقل العام الدراسي مكرر أو غير متوافق');
+    else deferredFields.push('العام الدراسي');
+  }
   const academicYearFields = academicYearField && academicYear ? { [String(academicYearField['id'])]: academicYear } : {};
   delete preview.payload['notes'];
   preview.payload['status'] = 'DRAFT';
@@ -36,7 +53,7 @@ export function phase2InvoicePreview(source: JsonRow, snapshot: JsonRow, student
   const label = source['service_label'] ?? (source['kind'] === 'tuition' ? 'رسوم دراسية' : source['kind'] === 'transport' ? 'مواصلات مدرسية' : source['kind']);
   const termLabel = ['الأول', 'الثاني', 'الثالث'][Number(source['term']) - 1] ?? 'غير متحقق';
   preview.payload['line_items'] = lines.map(l => ({ ...l, description: `${String(label)}${source['grade_label'] ? ` | ${source['grade_label']}` : ''}\nالفصل الدراسي ${termLabel}` }));
-  return { ...preview, blockers: [...new Set(preview.blockers)], studentNumber: student['student_number'], studentName: student['name'] };
+  return { ...preview, blockers: [...new Set(preview.blockers)], studentNumber: student['student_number'], studentName: student['name'], academicYear, deferredFields: [...new Set(deferredFields)] };
 }
 export function phase2CreditPreview(original: JsonRow, amount: string, reason: string, date: string, number: string, lineIndex?: number) {
   if (!['SENT', 'FINALIZED'].includes(String(original['status'])) || !original['id'] || !original['contact'] || !original['branch'] || !reason.trim()) throw new Error('issued_original_required');
@@ -76,6 +93,7 @@ export function combinePhase2Previews(previews: P2Row[], edits: InvoiceLineEdit[
   const first = previews[0]!, head = p2Row(first['payload']), original = p2Row(first['source']);
   const mixedPricing = previews.some(p => p2Row(p['payload'])['tax_amount_type'] !== head['tax_amount_type']);
   const blockers = previews.flatMap(p => Array.isArray(p['blockers']) ? p['blockers'].map(String) : []);
+  const deferredFields = [...new Set(previews.flatMap(p => Array.isArray(p['deferredFields']) ? p['deferredFields'].map(String) : []))];
   const ids = previews.map(p => String(p2Row(p['source'])['id']));
   if (new Set(ids).size !== ids.length) throw new Error('لا يجوز تكرار الاستحقاق في الفاتورة');
   if (previews.some(p => ['contact', 'branch', 'currency'].some(k => p2Row(p['payload'])[k] !== head[k]) || ['school_id', 'year_id', 'term', 'student_id'].some(k => p2Row(p['source'])[k] !== original[k]))) throw new Error('بنود الفاتورة يجب أن تخص الطالب والفرع والعام والفصل والعملة نفسها');
@@ -121,5 +139,5 @@ export function combinePhase2Previews(previews: P2Row[], edits: InvoiceLineEdit[
   // Approved phase-two rule: mixed-tax discounts stay on their own service through native line percentages.
   const { discount_amount: _amount, discount_account: _account, discount_tax_rate: _rate, discount_tax_exemption_reason: _reason, discount_cost_center: _center, ...originalHeader } = head;
   const header = { ...originalHeader, ...(mixedPricing ? { tax_amount_type: 'TAX_EXCLUSIVE' } : {}) };
-  return { studentName: first['studentName'], studentNumber: first['studentNumber'], branchName: first['branchName'], yearName: first['yearName'], term: first['term'], sourceIds: ids, payload: { ...header, ...(headerDiscount ? { discount_amount: moneyText(totals.savedDiscount + totals.extraDiscount), discount_account: firstLine['discount_account'], discount_tax_rate: firstLine['tax_rate'], ...(firstLine['tax_exemption_reason'] ? { discount_tax_exemption_reason: firstLine['tax_exemption_reason'] } : {}) } : {}), status: 'DRAFT', external_id: `rikaz:phase2:${ids.sort().join(':')}`, line_items: detail.map(({ provider_unit_amount: providerUnit, sourceId: _id, gross: _g, savedDiscount: _s, lineDiscount: _l, invoiceDiscount: _i, net: _n, tax: _t, total: _total, rate: _r, eligible: _e, discount_amount: _da, discount_account: _dac, discount_tax_rate: _dtr, discount_tax_exemption_reason: _dte, ...line }) => ({ ...line, unit_amount: providerUnit, discount: headerDiscount ? 0 : line.discount })) }, lines: detail, totals: Object.fromEntries(Object.entries(totals).map(([k,v]) => [k, moneyText(v)])), blockers: [...new Set(blockers)], realSendAllowed: false };
+  return { studentName: first['studentName'], studentNumber: first['studentNumber'], branchName: first['branchName'], yearName: first['yearName'], term: first['term'], sourceIds: ids, deferredFields, payload: { ...header, ...(headerDiscount ? { discount_amount: moneyText(totals.savedDiscount + totals.extraDiscount), discount_account: firstLine['discount_account'], discount_tax_rate: firstLine['tax_rate'], ...(firstLine['tax_exemption_reason'] ? { discount_tax_exemption_reason: firstLine['tax_exemption_reason'] } : {}) } : {}), status: 'DRAFT', external_id: `rikaz:phase2:${ids.sort().join(':')}`, line_items: detail.map(({ provider_unit_amount: providerUnit, sourceId: _id, gross: _g, savedDiscount: _s, lineDiscount: _l, invoiceDiscount: _i, net: _n, tax: _t, total: _total, rate: _r, eligible: _e, discount_amount: _da, discount_account: _dac, discount_tax_rate: _dtr, discount_tax_exemption_reason: _dte, ...line }) => ({ ...line, unit_amount: providerUnit, discount: headerDiscount ? 0 : line.discount })) }, lines: detail, totals: Object.fromEntries(Object.entries(totals).map(([k,v]) => [k, moneyText(v)])), blockers: [...new Set(blockers)], realSendAllowed: false };
 }

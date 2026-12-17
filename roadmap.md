@@ -9,3 +9,10 @@
 - [ ] Contact grade/section/relationship/birth/gender and SALES academic-year field: defer until the other plan is connected, per owner. Existing invoice/PDF remains unchanged.
 - [ ] Cases15/18: authorized positive role sessions, same-org child/student/branch privacy and complete per-action audit evidence unavailable; independent provider-origin evidence also absent. No real-user permission changes or credential requests.
 - [ ] Live full accounting-cycle acceptance: new invoices/payments/journals/refunds and bank operations require separate explicit approval; isolated passes cannot close it. Existing balances/numbers/documents, production and general posting remain untouched.
+
+## Automatic full-cycle verification —16:53UTC
+- [x] Reviewed current contact, obligation preview, collection handoff, guarded financial transport and original scheduler runs; no completed financial records replayed.
+- [x] Fix missing Premium SALES year/term fields as explicit deferrals; carry notices through multi-line/shared UI. Actual existing1000-source preview read still blocked by policy.D18,financial period,dates and tax identity; no source data changed. Targeted tests pass.
+- [ ] Authorized new synthetic student/contact UI creation and automatic follow-up: blocked by unavailable authorized session/current scheduler callback. Do not substitute manual executor for autonomous proof.
+- [ ] New Demo invoice and receipt/full-cycle proof: waits for separate explicit approval of an exact qualified synthetic preview; general posting remains false.
+- [ ] Current scheduler callback repair: supported external scheduler connection needed for user-managed backend; no hand-authored pg_net HTTP callbacks or authentication bypass. Existing SQL cron kept unchanged.

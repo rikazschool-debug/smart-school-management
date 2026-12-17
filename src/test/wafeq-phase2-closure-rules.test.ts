@@ -76,3 +76,10 @@ it('a saved service draft stays unusable until exact current item and explicit l
   expect(serviceCoverage('school','year',[grade],[],[{...binding,approved:false}],'org',1,[item])[0]?.state).toBe('draft');
   expect(serviceCoverage('school','year',[grade],[],[binding],'org',1,[item])[0]?.state).toBe('verified');
 });
+it('multi-line preview preserves deferred fields without changing draft or financial approval gates',()=>{
+ const previews=['one','two'].map((id)=>({source:{id,student_id:'student',school_id:'historic',year_id:'year',term:1,approved_gross:'100'},payload:{...payload,branch:'historic',tax_amount_type:'TAX_EXCLUSIVE'},blockers:[],deferredFields:['العام الدراسي']}));
+ const result=combinePhase2Previews(previews,[],undefined,[{id:'tax',rate:15,tax_type:'SALES'}]);
+ expect(result.deferredFields).toEqual(['العام الدراسي']);expect(result.blockers).toEqual([]);
+ expect(result.payload.status).toBe('DRAFT');expect(result.realSendAllowed).toBe(false);
+ expect(result.totals).toMatchObject({tax:'30.00',total:'230.00'});
+});

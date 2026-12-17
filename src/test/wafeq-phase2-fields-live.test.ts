@@ -37,7 +37,7 @@ it('unavailable calendar terms do not renumber later terms or implicitly enable 
   expect(phase2CalendarTerms([{ available: true }, { available: true }, { available: true }, { available: true }])).toEqual([1, 2, 3]);
 });
 it('catalog reports actual field readiness only after complete fenced GETs and never writes to Wafeq', async () => {
-  expect(await phase2Catalog('owner', 'org', 'connection')).toMatchObject({ studentFieldReady: true, studentFieldId: number['id'], termFieldReady: true, termFieldId: term['id'], noProviderWrites: true });
+  expect(await phase2Catalog('owner', 'org', 'connection')).toMatchObject({ studentFieldReady: true, studentFieldId: number['id'], termFieldReady: true, termFieldId: term['id'], academicYearFieldReady: false, academicYearFieldReason: expect.stringContaining('مؤجل'), noProviderWrites: true });
   expect(mocks.fetch.mock.calls).toHaveLength(2);
   expect(mocks.fetch.mock.calls.every(([, init]) => init.method === 'GET')).toBe(true);
 });

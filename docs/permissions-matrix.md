@@ -1400,3 +1400,9 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Stable preview public alias returns application401 without a credential; `_au_worker_check` and contact claim remain non-executable by anon/authenticated. Authenticated scheduled dispatch is NOT TESTED; private credential administration unavailable. Original-org positive and child/branch privacy journeys for15/18 remain NOT TESTED, not replaced by owner helper reads.
 
 - Legacy approved-draft guardian-field correction now defers missing SALES definitions before provider writes; its original owner/draft/fence guards stay intact.19 isolated tests pass; no actual draft invoked or changed.
+
+
+## Dec17 16:53 — automatic-cycle review
+- Optional absent SALES fields no longer block previews alone; source year/calendar, student/contact scope, duplicate definitions, tax and pricing checks and disabled real-send authority remain mandatory. No RLS/grants changed.
+- Shared student/family invoice preview carries deferred-field notices; family issued-document-only guards unchanged. Actual anonymous browser redirects verified, authenticated15/18 remain NOT TESTED due to user-managed session refusal.
+- Recorded collection requires accountant bank approval before Wafeq dispatch, and retains financial_posting_enabled=false fence; no collection or provider financial document created. Existing SQLcron success is not current authenticated callback proof.

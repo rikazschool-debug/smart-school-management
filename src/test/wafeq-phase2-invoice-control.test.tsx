@@ -33,3 +33,13 @@ it('shows the actual extra-fee name and normalizes the official fractional VAT r
   const taxCell = await screen.findByText((_, element) => element?.tagName === 'TD' && element.textContent?.includes('32.61 · 15%') === true);
   expect(taxCell).not.toHaveTextContent('0.15%'); expect(screen.getByText('32.61')).toBeInTheDocument();
 });
+it('optional deferred fields do not hide source blockers or enable a real financial send',async()=>{
+ mocks.preview.mockResolvedValue(JSON.stringify({studentName:'طالب',studentNumber:'000158',payload:{currency:'SAR'},deferredFields:['العام الدراسي'],blockers:['يلزم ربط الطالب بالمرجعين والتحقق من المنشأة']}));
+ show();fireEvent.click(await screen.findByRole('button',{name:'إرسال الفاتورة إلى وافق'}));
+ fireEvent.click(screen.getByRole('checkbox',{name:'رسوم دراسية — الفصل 1'}));
+ fireEvent.click(screen.getByRole('button',{name:'معاينة مسودة الفاتورة'}));
+ await screen.findByText(/حقول وافق المؤجلة: العام الدراسي/);
+ await screen.findByText('يلزم ربط الطالب بالمرجعين والتحقق من المنشأة');
+ expect(screen.getByRole('button',{name:'إرسال المسودة — غير مصرح في هذه المرحلة'})).toBeDisabled();
+ expect(mocks.download).not.toHaveBeenCalled();
+});
