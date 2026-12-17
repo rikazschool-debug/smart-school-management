@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkAutomaticTemplate } from "@/lib/message-delivery.server";
+import { displayNameOf, localMobile } from "@/lib/student-intake";
 import { termsOf, trackLabel, arabicToEnglishName, intakeCodeHash, intakeIssues, intakeTemplateParams, INTAKE_TEMPLATE_PARAMS, intakeSchema } from "@/lib/student-intake";
 import { COUNTRIES } from "@/lib/countries";
 
@@ -53,5 +54,17 @@ describe("student intake", () => {
     expect(() => checkAutomaticTemplate({ ...data, body_original: data.body_original + " {{11}}" }, "rikaz_student_intake_confirm")).toThrow();
     expect(() => checkAutomaticTemplate({ ...data, category: "AUTHENTICATION" }, "rikaz_student_intake_confirm")).toThrow();
     expect(() => checkAutomaticTemplate({ ...otp, category: "UTILITY" }, "rikaz_student_intake_otp")).toThrow();
+  });
+  it("suggests the display name from the first and last name", () => {
+    expect(displayNameOf("سارة محمد عبدالله القحطاني")).toBe("سارة القحطاني");
+    expect(displayNameOf("عبد الله محمد آل سعود")).toBe("عبد الله آل سعود");
+    expect(displayNameOf("سارة")).toBe("سارة");
+    expect(displayNameOf("")).toBe("");
+  });
+  it("keeps the 9 digits after the fixed 966 prefix", () => {
+    for (const x of ["0570567341", "570567341", "966570567341", "+966 57 056 7341", "00966570567341", "٠٥٧٠٥٦٧٣٤١"]) expect(localMobile(x)).toBe("570567341");
+    expect(localMobile("57056734199")).toBe("570567341");
+    expect(intakeIssues({ ...valid, guardian: { ...valid.guardian, phone: "966" + localMobile("0570567341") } })["guardian.phone"]).toBeUndefined();
+    expect(intakeIssues({ ...valid, guardian: { ...valid.guardian, phone: "966470567341" } })["guardian.phone"]).toBeTruthy();
   });
 });

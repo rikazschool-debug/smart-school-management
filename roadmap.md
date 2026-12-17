@@ -46,3 +46,4 @@
 - [x] 19:26UTC: both WATI templates approved; data via Utility rikaz_student_intake_confirm (10 vars, no code), code via Authentication rikaz_student_intake_otp. Real send to the owner-named test phone + verify + save: scripts/student-intake-live.ts 12/12, all four messages DELIVERED.
 - [ ] Not done: full browser journey past the code step; fee/due-date rules with an approved price (demo school has none). Owner may remove the leftover «Visit us» wati.io button from the data template.
 - [ ] Verify per-student due date / single-term fees on a school with an approved grade price (needs an authorized session or the owner's first real registration).
+- [x] 19:32UTC intake wizard: wide layout + % progress on top; display name auto = first + last name; guardian mobile entered with fixed 966 prefix.

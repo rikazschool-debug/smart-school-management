@@ -39,7 +39,7 @@ export const intakeSchema = z.object({
   guardian: z.object({
     full_name: text(120).min(5, "اكتب اسم ولي الأمر كاملًا"),
     national_id: nid,
-    phone: z.string().refine((p) => !!normPhone(p), "جوال سعودي صحيح مثل 05xxxxxxxx"),
+    phone: z.string().refine((p) => !!normPhone(p), "اكتب 9 أرقام تبدأ بـ 5 بعد 966"),
     relationship: z.enum(["father", "mother", "brother", "sister", "other"]),
     nationality: country,
   }),
@@ -103,6 +103,21 @@ function word(w: string): string {
   if (w.startsWith("ال") && w.length > 3) return "Al" + word(w.slice(2)).toLowerCase();
   const chars = [...w];
   return cap(chars.map((c, i) => (c === "و" && i > 0 && i < chars.length - 1 ? "o" : c === "ي" && i > 0 ? "i" : LETTERS[c] ?? "")).join(""));
+}
+/** Suggested display name: first and last name («عبد الله» and «آل/أبو/بن X» stay together). */
+export function displayNameOf(full: string): string {
+  const w = full.trim().split(/\s+/).filter(Boolean);
+  if (w.length < 2) return w.join(" ");
+  const first = w[0] === "عبد" && w.length > 2 ? `${w[0]} ${w[1]}` : w[0]!;
+  const prev = w[w.length - 2]!, last = ["آل", "ال", "أبو", "ابو", "بن"].includes(prev) && w.length > 2 ? `${prev} ${w[w.length - 1]}` : w[w.length - 1]!;
+  return first === last || first.endsWith(last) ? first : `${first} ${last}`;
+}
+/** The 9 digits typed after the fixed 966 prefix; a pasted 05…, 5…, 966… or 00966… number is reduced to them. */
+export function localMobile(input: string): string {
+  let d = input.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632)).replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("966")) d = d.slice(3);
+  return d.replace(/^0+/, "").slice(0, 9);
 }
 /** A suggested Latin spelling of an Arabic name; the registrar can correct it before sending. */
 export function arabicToEnglishName(name: string): string {

@@ -16,7 +16,7 @@ import { formatAcademicYear } from "@/lib/academic-year";
 import { autoAccounts } from "@/lib/accounts.functions";
 import { countryName, nationalityName } from "@/lib/countries";
 import { arabicError } from "@/lib/session";
-import { addressLine, arabicToEnglishName, genderLabel, intakeIssues, INTAKE_CODE_MINUTES, RELATIONS, relationLabel, TERM_CHOICES, termChoiceLabel, termsOf, trackLabel, type Intake } from "@/lib/student-intake";
+import { addressLine, arabicToEnglishName, displayNameOf, genderLabel, intakeIssues, INTAKE_CODE_MINUTES, localMobile, RELATIONS, relationLabel, TERM_CHOICES, termChoiceLabel, termsOf, trackLabel, type Intake } from "@/lib/student-intake";
 import { sendStudentIntakeCode } from "@/lib/student-intake.functions";
 import { CountrySelect } from "./country-select";
 
@@ -41,28 +41,35 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
     </div>
   );
 }
-function Block({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+function Block({ icon, title, five, children }: { icon: ReactNode; title: string; five?: boolean; children: ReactNode }) {
   return (
     <section className="rounded-xl border bg-card p-4">
       <h3 className="mb-4 flex items-center gap-2 text-sm font-bold"><span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">{icon}</span>{title}</h3>
-      <div className="grid gap-4 sm:grid-cols-2">{children}</div>
+      <div className={`grid gap-4 sm:grid-cols-2 ${five ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>{children}</div>
     </section>
   );
 }
+/** Progress = finished steps out of all steps; every step shows the percentage reached once it is finished. */
 function Stepper({ step }: { step: number }) {
+  const pct = Math.round((Math.min(step, STEPS.length) / STEPS.length) * 100);
   return (
-    <div dir="rtl" aria-label="تقدّم التسجيل">
-      <ol className="grid grid-cols-4 gap-2">
+    <div dir="rtl" aria-label="تقدّم التسجيل" className="rounded-xl border bg-card p-4">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <span className="text-sm font-bold">نسبة التقدّم</span>
+        <span className="text-2xl font-bold text-primary" dir="ltr">{pct}%</span>
+      </div>
+      <div className="h-2.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
+      </div>
+      <ol className="mt-4 grid grid-cols-4 gap-2">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === step ? "step" : undefined} className="min-w-0 text-center">
             <span className={`mx-auto grid size-8 place-items-center rounded-full text-sm font-bold ${i < step ? "bg-primary text-primary-foreground" : i === step ? "bg-primary/15 text-primary ring-2 ring-primary" : "bg-muted text-muted-foreground"}`}>{i < step ? <Check className="size-4" /> : i + 1}</span>
             <span className={`mt-1 block truncate text-xs ${i === step ? "font-bold text-foreground" : "text-muted-foreground"}`}>{s}</span>
+            <span className={`block text-xs ${i < step ? "font-bold text-primary" : "text-muted-foreground"}`} dir="ltr">{Math.round(((i + 1) / STEPS.length) * 100)}%</span>
           </li>
         ))}
       </ol>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(((step + 1) / STEPS.length) * 100)}>
-        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
-      </div>
     </div>
   );
 }
@@ -78,6 +85,7 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
   const [step, setStep] = useState(0);
   const [f, setF] = useState<Form>(() => empty(schoolId));
   const [enTouched, setEnTouched] = useState(false);
+  const [dnTouched, setDnTouched] = useState(false);
   const [shown, setShown] = useState(false);
   const [busy, setBusy] = useState(false);
   const [challenge, setChallenge] = useState<{ id: string; masked: string } | null>(null);
@@ -122,7 +130,7 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
   const sectionName = sections.data?.find((s) => s["id"] === section)?.["name"] ?? "";
   const dueText = chosen.map((t) => `${t === 1 ? "الفصل الأول" : "الفصل الثاني"}: ${(t === 1 ? due1 : due2) || "—"}`).join(" — ");
 
-  function reset() { setStep(0); setF(empty(schoolId)); setEnTouched(false); setShown(false); setChallenge(null); setCode(""); setWait(0); setYear(""); setStage(""); setGrade(""); setSection(""); setTerms(""); setDue1(""); setDue2(""); setDone(null); }
+  function reset() { setStep(0); setF(empty(schoolId)); setEnTouched(false); setDnTouched(false); setShown(false); setChallenge(null); setCode(""); setWait(0); setYear(""); setStage(""); setGrade(""); setSection(""); setTerms(""); setDue1(""); setDue2(""); setDone(null); }
   function close() { if (busy) return; reset(); onClose(); }
 
   async function sendCode() {
@@ -165,10 +173,11 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) close(); }}>
-      <DialogContent dir="rtl" className="max-h-[94vh] w-[96vw] max-w-3xl overflow-y-auto sm:max-w-3xl">
+      <DialogContent dir="rtl" className="max-h-[94vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl">
         <DialogHeader><DialogTitle>إضافة طالب جديد</DialogTitle><DialogDescription>تُحفظ بيانات الطالب بعد تأكيد ولي الأمر عبر واتساب.</DialogDescription></DialogHeader>
         {done ? (
-          <div className="space-y-4 py-6 text-center">
+          <div className="space-y-4 py-2 text-center">
+            <Stepper step={STEPS.length} />
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-primary/10 text-primary"><BadgeCheck className="size-8" /></span>
             <p className="text-lg font-bold">تم حفظ الطالب</p>
             <p className="text-sm text-muted-foreground">رقم الطالب: <span className="font-mono text-base font-bold text-foreground" dir="ltr">{done.no}</span></p>
@@ -183,10 +192,10 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
             {step === 0 && <div className="space-y-4">
               <Block icon={<UserRound className="size-4" />} title="بيانات الطالب">
                 <Field id="si-name" label="اسم الطالب" error={err("student.full_name")}>
-                  <Input id="si-name" value={f.student.full_name} aria-invalid={!!err("student.full_name")} onChange={(e) => { const v = e.target.value; setS(enTouched ? { full_name: v } : { full_name: v, name_en: arabicToEnglishName(v) }); }} />
+                  <Input id="si-name" value={f.student.full_name} aria-invalid={!!err("student.full_name")} onChange={(e) => { const v = e.target.value; setS({ full_name: v, ...(enTouched ? {} : { name_en: arabicToEnglishName(v) }), ...(dnTouched ? {} : { display_name: displayNameOf(v) }) }); }} />
                 </Field>
-                <Field id="si-display" label="الاسم المعروض" error={err("student.display_name")} hint="اختياري — الاسم المختصر الذي يظهر في القوائم">
-                  <Input id="si-display" value={f.student.display_name} onChange={(e) => setS({ display_name: e.target.value })} />
+                <Field id="si-display" label="الاسم المعروض" error={err("student.display_name")} hint="يُكتب تلقائيًا من الاسم الأول والأخير ويمكن تعديله">
+                  <Input id="si-display" value={f.student.display_name} onChange={(e) => { setDnTouched(e.target.value !== ""); setS({ display_name: e.target.value }); }} />
                 </Field>
                 <Field id="si-en" label="الاسم بالإنجليزية" error={err("student.name_en")} hint="يُقترح تلقائيًا من الاسم العربي ويمكن تصحيحه">
                   <Input id="si-en" dir="ltr" value={f.student.name_en} aria-invalid={!!err("student.name_en")} onChange={(e) => { setEnTouched(e.target.value !== ""); setS({ name_en: e.target.value }); }} />
@@ -207,7 +216,7 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
                   <CountrySelect id="si-nat" mode="nationality" value={f.student.nationality} onChange={(c) => setS({ nationality: c })} invalid={!!err("student.nationality")} />
                 </Field>
               </Block>
-              <Block icon={<Users className="size-4" />} title="بيانات ولي الأمر">
+              <Block icon={<Users className="size-4" />} title="بيانات ولي الأمر" five>
                 <Field id="si-gname" label="اسم ولي الأمر" error={err("guardian.full_name")}>
                   <Input id="si-gname" value={f.guardian.full_name} aria-invalid={!!err("guardian.full_name")} onChange={(e) => setG({ full_name: e.target.value })} />
                 </Field>
@@ -215,7 +224,10 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
                   <Input id="si-gnid" dir="ltr" inputMode="numeric" maxLength={10} value={f.guardian.national_id} aria-invalid={!!err("guardian.national_id")} onChange={(e) => setG({ national_id: e.target.value.replace(/\D/g, "") })} />
                 </Field>
                 <Field id="si-gphone" label="جوال ولي الأمر" error={err("guardian.phone")} hint="يُرسل إليه رمز التأكيد عبر واتساب">
-                  <Input id="si-gphone" dir="ltr" inputMode="tel" placeholder="05xxxxxxxx" value={f.guardian.phone} aria-invalid={!!err("guardian.phone")} onChange={(e) => setG({ phone: e.target.value })} />
+                  <div dir="ltr" className="flex">
+                    <span className="grid shrink-0 place-items-center rounded-s-md border border-e-0 bg-muted px-3 font-mono text-sm text-muted-foreground">966</span>
+                    <Input id="si-gphone" dir="ltr" inputMode="numeric" maxLength={16} placeholder="5xxxxxxxx" className="rounded-s-none font-mono" value={localMobile(f.guardian.phone)} aria-invalid={!!err("guardian.phone")} onChange={(e) => { const d = localMobile(e.target.value); setG({ phone: d ? "966" + d : "" }); }} />
+                  </div>
                 </Field>
                 <Field id="si-grel" label="صلة القرابة" error={err("guardian.relationship")}>
                   <select id="si-grel" className={selectCls("w-full")} value={f.guardian.relationship} onChange={(e) => setG({ relationship: e.target.value })}>{RELATIONS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
@@ -224,7 +236,7 @@ export function StudentIntakeWizard({ schoolId, open, onClose }: { schoolId: str
                   <CountrySelect id="si-gnat" mode="nationality" value={f.guardian.nationality} onChange={(c) => setG({ nationality: c })} invalid={!!err("guardian.nationality")} />
                 </Field>
               </Block>
-              <Block icon={<MapPin className="size-4" />} title="بيانات العنوان">
+              <Block icon={<MapPin className="size-4" />} title="بيانات العنوان" five>
                 <Field id="si-street" label="اسم الشارع" error={err("address.street")}><Input id="si-street" value={f.address.street} onChange={(e) => setA({ street: e.target.value })} /></Field>
                 <Field id="si-district" label="الحي" error={err("address.district")}><Input id="si-district" value={f.address.district} onChange={(e) => setA({ district: e.target.value })} /></Field>
                 <Field id="si-city" label="المدينة" error={err("address.city")}><Input id="si-city" value={f.address.city} onChange={(e) => setA({ city: e.target.value })} /></Field>
