@@ -181,3 +181,7 @@
 - [x] Review collection duplicates; separate unique settlement tools from channel editing.
 - [x] 22 affected tests and isolated desktop/mobile visual checks pass; live route redirects to auth.
 - [ ] Authorized full-page visual verification waits on a real signed-in session; no substitute identity used.
+
+# Current work — Main sidebar integration placement correction
+- [x] Move ten integration destinations under the existing main sidebar entry; remove second sidebar from content and banking.
+- [x] Three navigation tests, isolated nested-menu browser check and build log pass. Full authorized app check still waits on a real session.

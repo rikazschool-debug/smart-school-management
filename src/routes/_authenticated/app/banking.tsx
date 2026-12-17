@@ -4,7 +4,6 @@ import { ForbiddenState, PageHeader } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { BankingPage, BANK_TABS, type BankTab } from "@/components/banking/page";
 import { useSession } from "@/lib/session";
-import { IntegrationSections } from "@/components/integrations/sections";
 
 export const Route = createFileRoute("/_authenticated/app/banking")({
   validateSearch: (s: Record<string, unknown>): { tab?: BankTab } =>
@@ -62,14 +61,11 @@ function BankingRoutePage() {
           </Link>
         </Button>
       </div>
-      <div className="integration-workspace" dir="rtl">
-        <IntegrationSections value="banking" />
-        <div className="integration-content space-y-4">
-          <p className="text-sm text-muted-foreground" role="status">
-            مجموعة العمل الحالية: {active.orgName} — الحسابات المعروضة تخص هذه المجموعة فقط.
-          </p>
-          <BankingPage orgId={active.orgId} tab={tab ?? "overview"} />
-        </div>
+      <div className="space-y-4" dir="rtl">
+        <p className="text-sm text-muted-foreground" role="status">
+          مجموعة العمل الحالية: {active.orgName} — الحسابات المعروضة تخص هذه المجموعة فقط.
+        </p>
+        <BankingPage orgId={active.orgId} tab={tab ?? "overview"} />
       </div>
     </div>
   );

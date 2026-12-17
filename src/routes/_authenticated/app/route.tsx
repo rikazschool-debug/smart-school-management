@@ -5,6 +5,7 @@ import { ConfirmHost } from "@/components/confirm";
 import { SchoolLogo } from "@/components/school-logo";
 import { useOrgLogo } from "@/components/org-logo";
 import { ExportBrandSync } from "@/components/export-brand-sync";
+import { IntegrationSections, INT_TABS } from "@/components/integrations/sections";
 import { NavigationSection } from "@/components/navigation-section";
 import { navigationGroups } from "@/lib/navigation-groups";
 import { selectCls } from "@/components/ui/native-select";
@@ -336,7 +337,7 @@ function Shell() {
           const content = <div className="space-y-0.5">
               {g.keys.map((k) => {
                 const n = NAV[k];
-                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance"].includes(k) ||
+                const hasSubmenu = ["collaboration", "procurement", "admissions", "finance", "family_finance", "integrations"].includes(k) ||
                   (k === "evaluation" && evStaff) || (k === "support" && inSupport && !platformHelp && (active.role === "platform_admin" || !!sCaps.data)) ||
                   (k === "calls" && (mqSecs.length > 0 || !!mqCaps.data?.owner)) || (k === "classrooms" && path.startsWith("/app/classrooms/section/")) ||
                   (k === "events" && !["guardian", "student"].includes(active.role));
@@ -354,6 +355,7 @@ function Shell() {
                     <SectionBadge n={secCount(k)} label={n.label} />
                   </Link>;
                 const submenu = <>
+                  {k === "integrations" && <IntegrationSections value={cleanPath === "/app/banking" ? "banking" : INT_TABS.find(t => t.k === supTab)?.k ?? "overview"} onPick={() => setOpen(false)} />}
                   {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} wafeq={owner || !!sp?.["wafeq.view"]} studentFinance={owner || !!sp?.["student_finance.view"]} /></div>}
                   {k === "family_finance" && <FamilyFinanceNav current={path.startsWith("/app/family-finance") ? famChild || null : undefined} onPick={() => setOpen(false)} />}

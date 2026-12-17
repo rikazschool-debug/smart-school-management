@@ -431,18 +431,6 @@ body { font-family: "Cairo", system-ui, sans-serif; }
   .page-section-item, [data-internal-page] [role="tablist"] > button, [data-internal-page] nav[aria-label] :is(button, a) { transition: none; }
 }
 
-/* Integration navigation remains lateral, independent of the generic section grid. */
-.integration-workspace { display: grid; gap: 1.25rem; align-items: start; }
-.integration-content { min-width: 0; }
-[data-internal-page] .integration-workspace nav.integration-navigation { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; background: var(--card); padding: .75rem; }
-.integration-navigation .page-section-item { min-height: 3.25rem; border-radius: .65rem; }
-@media (min-width: 64rem) {
-  .integration-workspace { grid-template-columns: 15rem minmax(0, 1fr); }
-  [data-internal-page] .integration-workspace nav.integration-navigation { position: sticky; top: 1rem; }
-}
-@media (max-width: 63.999rem) {
-  [data-internal-page] .integration-workspace nav.integration-navigation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 /* Quiet teal feedback: no white flash, with equivalent keyboard focus. */
 [data-internal-page] details:not(:has(> summary)) { border-color: var(--border); }
 [data-internal-page] details:has(> summary) { border-color: var(--border); border-radius: .875rem; }

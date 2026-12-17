@@ -1339,3 +1339,5 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 
 ## Dec17 — Integration internal presentation
 - Lateral integration/banking navigation and collection settlement panels retain existing owner/delegated server authority and all destinations. Presentation-only changes; no permissions, database policies or provider settings changed. Isolated UI verification does not establish live authorized-session acceptance.
+
+- Dec17 sidebar correction: integration children render only under the already-visible integrations NavKey in the original main menu. No new visibility grants or role checks; banking destination unchanged.
