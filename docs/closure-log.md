@@ -2796,3 +2796,9 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Replaced unconditional disabled warning/indicator with a neutral page-open notice; actual open/closed state now comes from selected connection status in the switch.
 -12 tests passed (posting-switch4, connection-selection4, phase1 map4). Mocked switch tests prove read-only mount, explicit year prerequisite, confirmation cancellation without writes, selected-year-only existing RPC call and absent control for non-owner. No real opening/send was performed. Build OK.
 - Read-only database check after tests: connection «اختبار» financial_posting_enabled=false. Signed-in browser verification remains unavailable due user-managed Auth session issuance refusal already confirmed this conversation. No publication.
+
+## 2026-12-18 Riyadh — Edit permitted schools/years without closing sending
+- Added owner-only «تعديل المدارس والأعوام المسموح إرسالها» on an open connection. Editor preselects all saved years, retains saved entries omitted by refreshed options, and offers cancel without writes. Existing shared switch covers current connection page and legacy scope view.
+- Explicit confirmation/reason saves the full selected set via one existing wf_posting_set call with _enable=true; no temporary disable, financial execution, or new grant. Confirmation names removed school/years; empty selection cannot save.
+-15 tests passed: posting-switch7, connection-selection4, phase1 map4. New mocked interaction tests prove adding second school keeps first selected, cancel restores saved choices without RPC write, and removing a school keeps the remaining one enabled in the submitted scope. Build OK.
+- No actual connection scope change, financial send or publication. Actual signed-in owner page remains unverified because user-managed Auth session issuance is unavailable, as confirmed earlier this conversation.

@@ -1,5 +1,10 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Edit open sending scope —18 Dec Riyadh
+- [x] Existing owner switch edits schools/years with saved selections prechecked, cancel and explicit confirmation/reason; one enabled update, never temporary closure.
+- [x]15 focused tests passed; build OK. No actual scope change, financial send or publication.
+- [ ] Actual signed-in owner editor awaits user check; user-managed Auth session issuance unavailable.
+
 ## Sending switch discoverability —18 Dec Riyadh
 - [x] Mount existing owner-only posting switch in current Wafeq connection/branches tab; opening page performs reads only. Remove misleading unconditional disabled notice.
 - [x]12 focused tests passed; build OK. Database read confirms «اختبار» remains closed; no actual opening, financial send or publication.

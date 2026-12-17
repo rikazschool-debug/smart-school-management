@@ -59,24 +59,30 @@ function PostingSwitch({ orgId, connectionId, d }: { orgId: string; connectionId
   const options = (d["year_options"] as YearOption[] | undefined) ?? [];
   const approved = (d["posting_years"] as YearOption[] | undefined) ?? [];
   const [years, setYears] = useState<string[]>([]);
+  const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   if (d["is_owner"] !== true) return null;
   const label = (y: YearOption) => `${y.school} — ${formatAcademicYear(y.name)}`;
+  // Retain saved years even if a later reference refresh omits them from new choices.
+  const choices = [...options, ...approved.filter(y => !options.some(o => o.id === y.id))];
   const set = async (enable: boolean) => {
     if (busy || (enable && !years.length)) return;
-    const picked = options.filter((y) => years.includes(y.id)).map(label).join("، ");
+    const updating = enable && on && editing;
+    const picked = choices.filter((y) => years.includes(y.id)).map(label).join("، ");
+    const removed = approved.filter(y => !years.includes(y.id)).map(label).join("، ");
     const confirmed = await ask(enable
-      ? `سيُفتح إرسال فواتير وسدادات الطلاب إلى وافق عبر الاتصال «${String(d["name"])}» للأعوام: ${picked}. المستندات المرسلة لا تُحذف من وافق بسهولة.`
-      : `سيُغلق الإرسال العام إلى وافق عبر الاتصال «${String(d["name"])}». ما أُرسل سابقًا يبقى كما هو.`, { ok: enable ? "فتح الإرسال" : "إغلاق الإرسال", destructive: enable });
+      ? updating ? `سيبقى الإرسال مفتوحًا عبر الاتصال «${String(d["name"])}» للأعوام: ${picked}.${removed ? ` سيتوقف الإرسال للأعوام المحذوفة من الاختيار: ${removed}.` : ""} المستندات المرسلة سابقًا تبقى كما هي.` : `سيُفتح إرسال فواتير وسدادات الطلاب إلى وافق عبر الاتصال «${String(d["name"])}» للأعوام: ${picked}. المستندات المرسلة لا تُحذف من وافق بسهولة.`
+      : `سيُغلق الإرسال العام إلى وافق عبر الاتصال «${String(d["name"])}». ما أُرسل سابقًا يبقى كما هو.`, { ok: updating ? "حفظ التعديل" : enable ? "فتح الإرسال" : "إغلاق الإرسال", destructive: enable });
     if (!confirmed) return;
-    const reason = await askText(enable ? "سبب فتح الإرسال" : "سبب إغلاق الإرسال", { required: true });
+    const reason = await askText(updating ? "سبب تعديل المدارس والأعوام" : enable ? "سبب فتح الإرسال" : "سبب إغلاق الإرسال", { required: true });
     if (!reason) return;
     setBusy(true);
     const { error } = await db.rpc("wf_posting_set" as never, { _org: orgId, _connection: connectionId, _enable: enable, _years: enable ? years : [], _reason: reason } as never);
     setBusy(false);
     if (error) { toast.error(arabicError(error), { duration: 5000, closeButton: true }); return; }
-    toast.success(enable ? "فُتح الإرسال للأعوام المحددة" : "أُغلق الإرسال العام", { duration: 5000, closeButton: true });
+    toast.success(updating ? "حُدثت المدارس والأعوام دون إغلاق الإرسال" : enable ? "فُتح الإرسال للأعوام المحددة" : "أُغلق الإرسال العام", { duration: 5000, closeButton: true });
     setYears([]);
+    setEditing(false);
     await cache.invalidateQueries({ queryKey: ["wafeq", orgId] });
   };
   return <section aria-label="مفتاح الإرسال العام" className="space-y-3 rounded-xl border p-4 text-sm">
@@ -87,7 +93,14 @@ function PostingSwitch({ orgId, connectionId, d }: { orgId: string; connectionId
     {on ? <>
       <p>الأعوام المسموح إرسالها: <b>{approved.length ? approved.map(label).join("، ") : "—"}</b></p>
       <p className="text-xs text-muted-foreground">تُرسل فواتير وسدادات الطلاب لهذه الأعوام فقط؛ أي مستند لعام آخر يبقى موقوفًا.</p>
-      <Button variant="outline" disabled={busy} onClick={() => void set(false)}>إغلاق الإرسال</Button>
+      {editing ? <>
+        <p className="text-xs text-muted-foreground">المدارس والأعوام الحالية محددة مسبقًا. أضف المدرسة الجديدة مع إبقاء الحالية محددة؛ لا يتغير الإرسال حتى تحفظ وتؤكد. إزالة اختيار توقف إرساله بعد الحفظ فقط.</p>
+        <fieldset className="space-y-2"><legend className="font-medium">المدارس والأعوام المسموح إرسالها</legend><div className="flex flex-wrap gap-x-5 gap-y-2">{choices.map(y => <label key={y.id} className="flex items-center gap-2"><input type="checkbox" disabled={busy} checked={years.includes(y.id)} onChange={e => setYears(e.target.checked ? [...years, y.id] : years.filter(id => id !== y.id))} />{label(y)}</label>)}</div></fieldset>
+        <div className="flex flex-wrap gap-2"><Button disabled={busy || !years.length} onClick={() => void set(true)}>حفظ المدارس والأعوام دون إغلاق الإرسال</Button><Button variant="outline" disabled={busy} onClick={() => { setEditing(false); setYears([]); }}>إلغاء التعديل</Button></div>
+      </> : <div className="flex flex-wrap gap-2">
+        {d["environment"] === "demo" && d["status"] === "connected" && <Button variant="outline" disabled={busy} onClick={() => { setYears(approved.map(y => y.id)); setEditing(true); }}>تعديل المدارس والأعوام المسموح إرسالها</Button>}
+        <Button variant="outline" disabled={busy} onClick={() => void set(false)}>إغلاق الإرسال</Button>
+      </div>}
     </> : d["environment"] !== "demo" || d["status"] !== "connected" ? <p className="text-xs text-muted-foreground">يُفتح الإرسال لاتصال تجريبي متصل فقط.</p> : <>
       <p className="text-xs text-muted-foreground">افتح الإرسال بعد نجاح تجربة الفاتورة والسداد. اختر الأعوام الدراسية التي تُرسل مستنداتها؛ غير المحدد يبقى موقوفًا.</p>
       {options.length ? <fieldset className="space-y-2"><legend className="font-medium">الأعوام المسموح إرسالها</legend><div className="flex flex-wrap gap-x-5 gap-y-2">{options.map((y) => <label key={y.id} className="flex items-center gap-2"><input type="checkbox" checked={years.includes(y.id)} onChange={(e) => setYears(e.target.checked ? [...years, y.id] : years.filter((id) => id !== y.id))} />{label(y)}</label>)}</div></fieldset>
