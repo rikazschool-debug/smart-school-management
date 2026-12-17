@@ -1,5 +1,12 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Saved500 collection for synthetic0002 —21:44 UTC
+- [x] Confirmed exactly one500 mada collection ad5d07a0-a096-4371-8884-db2de15aa440 on student1c885d90, allocated to existing1000 obligation f301821e; not Kadi. No collection write or reversal.
+- [x] Replaced RPC-only finance-table direct reads in collection handoff and original-key recovery with caller-bound sf_get; collect/bank-approve guards remain.30 focused tests passed. Actual authenticated-role read-only transaction: direct SELECT0 rows, sf_get1 matching500, sf_can collect=true.
+- [x] GET-only Wafeq proof: unique existing invoice inv_Akdvrb5e85muWvmRWDNArr is SENT, amount/balance1000, journal present; provider writes0. General posting remains false.
+- [ ] Receipt continuation blocked: invoice operation1a9aaaca remains unknown/no local official ID; staging the saved payment refused journey_plan_changed while rebuilding that existing dependency. No payment operation committed. Preserve invoice plan and reconcile exact issued original before payment execution; never blind resend or open general posting.
+- [ ] Signed-in live handoff unavailable: user-managed Auth session issuance refused. Component tests cover recovery, but owner's actual page remains unverified.
+
 ## Exact student search —21:29 UTC
 - [x] Combined finance search reads into one query lifecycle, restored original hook layout, restarted stale preview;16 focused tests and fresh unsigned browser check passed. Signed-in finance check unavailable.
 - [x] Prefer exact Rikaz student numbers over incidental national-ID matches; display the number beside each account.

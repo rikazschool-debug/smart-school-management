@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-17 (saved collection handoff): sf_collections has RLS enabled with no direct SELECT policy. Handoff and original-key recovery now read only through caller-bound sf_get; exact collection/student identity and sf_can collect (bank-only approve fallback) remain mandatory before privileged processing. No grants/policies/role changes or posting activation. Authenticated read-only transaction confirmed the existing500 is visible through sf_get but not direct SELECT.
+
 2026-12-17 (search observer recovery): shared finance search reads now use one query lifecycle; same RLS-bound identity read and sf_search_index guard. No roles, policies, school access, synthetic visibility or financial writes changed.
 
 2026-12-17 (exact finance student search): existing caller-bound students SELECT supplies Rikaz numbers and synthetic identity only where current RLS allows it. Exact synthetic matches open the existing sf_get account separately from sf_report totals; no policy, role, collection, posting, invoice or receipt authority changes.

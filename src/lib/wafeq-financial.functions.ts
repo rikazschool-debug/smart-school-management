@@ -4,17 +4,21 @@ import { z } from 'zod';
 const scope=z.object({orgId:z.string().uuid(),connectionId:z.string().uuid()});
 const source=scope.extend({sourceType:z.enum(['sf_obligations','sf_collections','pc_expenses','sf_carries','sf_credit_moves','students','guardians','pc_requests','pc_disb','pc_custodies','pc_refunds','pc_moves']),sourceId:z.string().uuid()});
 export const processRecordedStudentCollection=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid(),collectionId:z.string().uuid()})).handler(async({data,context})=>{
- const saved=await context.supabase.from('sf_collections').select('id,org_id,school_id,method').eq('id',data.collectionId).eq('student_id',data.studentId).single();
- if(saved.error) throw new Error('السداد غير متاح ضمن حساب الطالب');
- const allowed=await context.supabase.rpc('sf_can',{_school:saved.data.school_id,_action:'collect'});
+ // Finance tables are RPC-only (RLS has no direct SELECT policy). Read the
+ // caller-authorized account before resolving the exact saved collection.
+ const account=await context.supabase.rpc('sf_get',{_student:data.studentId});
+ const finance=account.data as unknown as {collections?:Record<string,unknown>[]}|null;
+ const saved=finance?.collections?.find(c=>c['id']===data.collectionId&&c['student_id']===data.studentId);
+ if(account.error || !saved || typeof saved['school_id']!=='string' || typeof saved['org_id']!=='string') throw new Error('السداد غير متاح ضمن حساب الطالب');
+ const allowed=await context.supabase.rpc('sf_can',{_school:saved['school_id'],_action:'collect'});
  if(allowed.error) throw new Error('غير مصرح بمعالجة هذا السداد');
  if(allowed.data!==true) {
-  if(saved.data.method!=='bank') throw new Error('غير مصرح بمعالجة هذا السداد');
-  const approval=await context.supabase.rpc('sf_can',{_school:saved.data.school_id,_action:'approve'});
+  if(saved['method']!=='bank') throw new Error('غير مصرح بمعالجة هذا السداد');
+  const approval=await context.supabase.rpc('sf_can',{_school:saved['school_id'],_action:'approve'});
   if(approval.error || approval.data!==true) throw new Error('غير مصرح بمعالجة هذا السداد');
  }
  const {processRecordedCollection}=await import('./wafeq-financial.server');
- return processRecordedCollection(context.userId,saved.data.org_id,data.collectionId);
+ return processRecordedCollection(context.userId,saved['org_id'],data.collectionId);
 });
 /** After a student is saved: issue their invoices automatically when sending is open for their year. */
 export const issueSavedStudentInvoices=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid()})).handler(async({data,context})=>{

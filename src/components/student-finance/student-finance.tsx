@@ -247,13 +247,20 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const rows = open.filter((o) => amounts[o.id]).map((o) => ({ obligation_id: o.id, amount: Number(amounts[o.id]) }));
   const ok = channelOk && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
   const total = rows.reduce((s, r) => s + r.amount, 0);
+  const findRecorded = async () => {
+    const r=await db.rpc('sf_get',{_student:studentId});
+    const account=r.data as unknown as {collections?:Row[]}|null;
+    const matches=account?.collections?.filter(c=>c['student_id']===studentId&&c['request_key']===key)??[];
+    const id=matches[0]?.['id'];
+    return {data:matches.length===1&&typeof id==='string'?{id}:null,error:r.error??(matches.length>1?new Error('collection_identity_conflict'):null)};
+  };
   const m = useMutation({
     mutationFn: async () => {
       if(!channelOk)throw new Error("وسيلة القبض غير متاحة؛ تحقق من المنفذ والصلاحيات أولًا");
       // a bank transfer is recorded like any payment (balance + receipt at once) and also queued for the accountant's review; other methods need no review
       const data = await recordCollectionOnce({
         record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }),
-        findExisting: async () => {const r=await db.from('sf_collections').select('id').eq('student_id',studentId).eq('request_key',key).maybeSingle();return {data:r.data,error:r.error};},
+        findExisting: findRecorded,
       });
       // the transfer image is optional and attached after the payment exists; a failed upload never undoes the payment
       if (v.method === "bank" && transfer.length) { const failed = await attachTransfer(String(data), transfer); if (failed) toast.error(failed); }
@@ -265,7 +272,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
     },
     onSuccess: (result) => { saveRecovery('recorded', result.collectionId); setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success(result.receipt ? tx("sf.t48", { p0: String(result.receipt["number"]) }) : tx("sf.612")); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){saveRecovery('uncertain');setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
   });
-  if(uncertain) return <Dialog open onOpenChange={()=>{}}><DialogContent dir="rtl"><DialogHeader><DialogTitle>نتيجة السداد غير محسومة</DialogTitle></DialogHeader><p>لا يُسمح بتسجيله مرة أخرى قبل التحقق من النتيجة الأصلية.</p><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.from('sf_collections').select('id').eq('student_id',studentId).eq('request_key',key).maybeSingle();if(r.error)throw r.error;if(r.data){
+  if(uncertain) return <Dialog open onOpenChange={()=>{}}><DialogContent dir="rtl"><DialogHeader><DialogTitle>نتيجة السداد غير محسومة</DialogTitle></DialogHeader><p>لا يُسمح بتسجيله مرة أخرى قبل التحقق من النتيجة الأصلية.</p><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await findRecorded();if(r.error)throw r.error;if(r.data){
       const id=r.data.id;
       const result=await completeCollectionHandoff(id,{
         notify:()=>notify({data:{studentId,collectionId:id}}),
