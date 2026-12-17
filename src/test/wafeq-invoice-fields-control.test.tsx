@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 const mocks=vi.hoisted(()=>({rpc:vi.fn(),correct:vi.fn(),ask:vi.fn(),execute:vi.fn()}));
 vi.mock('@tanstack/react-router',()=>({useSearch:()=>({}),useNavigate:()=>vi.fn()}));
 vi.mock('@tanstack/react-start',()=>({useServerFn:(fn:unknown)=>fn}));
-vi.mock('@/lib/wafeq-financial.functions',()=>({inspectWafeqTestPayment:vi.fn(),finalizeWafeqTestInvoice:vi.fn(),correctWafeqInvoiceFields:mocks.correct,executeApprovedWafeqTestOperation:mocks.execute,prepareWafeqPreview:vi.fn(),simulateWafeqOperation:vi.fn()}));
+vi.mock('@/lib/wafeq-financial.functions',()=>({requalifyWafeqRejectedInvoice:vi.fn(),inspectWafeqTestPayment:vi.fn(),finalizeWafeqTestInvoice:vi.fn(),correctWafeqInvoiceFields:mocks.correct,executeApprovedWafeqTestOperation:mocks.execute,prepareWafeqPreview:vi.fn(),simulateWafeqOperation:vi.fn()}));
 vi.mock('@/components/confirm',()=>({ask:mocks.ask,askText:vi.fn()}));
 vi.mock('@/components/integrations/shared',()=>({Card:({title,children}:{title:string;children:React.ReactNode})=><section aria-label={title}>{children}</section>,rpc:mocks.rpc,fmt:()=>''}));
 vi.mock('@/lib/connection-test-policy',()=>({isConnectionTestClient:()=>true}));

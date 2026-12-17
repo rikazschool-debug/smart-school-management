@@ -4,13 +4,30 @@ import { API_BASE, authHeaders, retryAfter, type Auth } from './wafeq';
 import { FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from './wafeq/financial';
 import type { FinancialProvider } from './wafeq/worker';
 export type WafeqResponseDiagnostic = { method: string; resource: string; status: number; code: string | null; fields: string[] };
-/** Keep only public error codes and field names, never provider prose or credentials. */
-function rejectionDiagnostic(raw: string) {
+/** Keep only public error codes and the names of fields this request itself sent, never provider prose or credentials. */
+const PUBLIC_CODES = ['payment_changed', 'permission_denied', 'insufficient_scope', 'invalid_credentials', 'validation_error', 'not_found', 'sales_line_tax_rate_type', 'vat_trn_required', 'required', 'invalid', 'does_not_exist', 'unique', 'null', 'blank'];
+export function rejectionDiagnostic(raw: string, sent: JsonRow = {}) {
   let body: JsonRow = {};
   try { const parsed: unknown = JSON.parse(raw); if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) body = parsed as JsonRow; } catch { /* Non-JSON rejection still retains HTTP status. */ }
-  const codes = ['payment_changed', 'permission_denied', 'insufficient_scope', 'invalid_credentials', 'validation_error', 'not_found'];
-  const fields = ['amount', 'currency', 'date', 'contact', 'paid_through_account', 'invoice_payments', 'payment_fees', 'payment_fees_account'];
-  return { code: codes.includes(String(body['code'])) ? String(body['code']) : null, fields: fields.filter(key => Object.hasOwn(body, key)) };
+  const isRow = (v: unknown): v is JsonRow => !!v && typeof v === 'object' && !Array.isArray(v);
+  const fields = new Set<string>();
+  const walk = (errors: JsonRow, request: JsonRow, prefix: string, depth: number) => {
+    for (const key of Object.keys(request)) {
+      if (key.startsWith('_') || !Object.hasOwn(errors, key)) continue;
+      fields.add(prefix + key);
+      if (depth >= 2) continue;
+      const nestedErrors = errors[key], nestedRequest = request[key];
+      const errorRows = Array.isArray(nestedErrors) ? nestedErrors.filter(isRow) : isRow(nestedErrors) ? [nestedErrors] : [];
+      const requestRow = Array.isArray(nestedRequest) ? nestedRequest.find(isRow) : isRow(nestedRequest) ? nestedRequest : undefined;
+      if (requestRow && key !== 'custom_fields') for (const row of errorRows) walk(row, requestRow, `${prefix}${key}.`, depth + 1);
+    }
+  };
+  // Some rejections nest the field errors under `errors`; both shapes are read against the sent payload only.
+  // Payment field names stay reported even when the request left them out (a missing field is itself the rejection).
+  const known: JsonRow = { ...Object.fromEntries(['amount', 'currency', 'date', 'contact', 'paid_through_account', 'invoice_payments', 'payment_fees', 'payment_fees_account'].map(key => [key, true])), ...sent };
+  walk(body, known, '', 0);
+  if (isRow(body['errors'])) walk(body['errors'], known, '', 0);
+  return { code: PUBLIC_CODES.includes(String(body['code'])) ? String(body['code']) : null, fields: [...fields].sort() };
 }
 export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boolean>, fetchImpl: typeof fetch = fetch, observe?: (diagnostic: WafeqResponseDiagnostic) => Promise<void>): FinancialProvider {
   const urlFor = (kind: DocumentKind, id?: string) => {
@@ -26,7 +43,7 @@ export function createWafeqHttpProvider(auth: Auth, authorize: () => Promise<boo
     const raw = await response.text();
     if (raw.length > 1_000_000) throw new Error('response_too_large');
     if (method !== 'GET') {
-      const diagnostic = { method, resource: new URL(url).pathname.split('/')[2] ?? '', status: response.status, ...rejectionDiagnostic(response.ok ? '{}' : raw) };
+      const diagnostic = { method, resource: new URL(url).pathname.split('/')[2] ?? '', status: response.status, ...rejectionDiagnostic(response.ok ? '{}' : raw, payload) };
       console.info('[wafeq-write-response]', diagnostic);
       if (observe) await observe(diagnostic);
     }

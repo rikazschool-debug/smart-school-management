@@ -76,3 +76,8 @@
 - [ ] After the trial succeeds: owner opens the switch for 2027/2028 on «اختبار», then send remaining invoices (250 dues) and verify. Switch UI not yet seen in the browser on the owner's org.
 - [x] «إضافة ربط جديد» shows the chosen service's fields directly (browser check 5/5 on the demo owner; saving a real Wafeq connection not exercised).
 - [ ] Intake form: automatic invoice issue (+ payment) from add-student — waiting for the owner's answer on how the invoice/payment should be triggered.
+
+- [x] Wafeq refused the 1000 invoice (HTTP 400): cause = mapping tuition item removed in Wafeq; worker now uses the approved per-grade item, holds any invoice whose item is removed, and logs rejected field names.
+- [ ] Owner: press «اعتماد إعادة إرسال واحدة» on the 1000 invoice, then «تنفيذ الاختبار المصرح»; then the 500 payment; then open the sending switch for 2027/2028.
+- [ ] Owner: link a Wafeq transport item for «round_trip» in الضاحية بنات 2027/2028 (2 transport invoices, 4,800 SAR, are held: mapping item removed in Wafeq, no service link).
+- [ ] Pre-existing: 2 failing tests in src/test/wafeq-phase2-link-readback.test.ts (unrelated to this change).

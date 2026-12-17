@@ -40690,6 +40690,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_invoice_once_requalify: {
+        Args: { _actor: string; _proof: Json; _request: Json }
+        Returns: undefined
+      }
       _wf_mapping_save: {
         Args: { _actor: string; _id: string; _org: string; _p: Json }
         Returns: string

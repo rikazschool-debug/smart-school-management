@@ -3,7 +3,7 @@ import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/r
 import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
 const mocks=vi.hoisted(()=>({rpc:vi.fn(),existing:vi.fn(),eq:vi.fn(),notify:vi.fn(),ask:vi.fn(),warning:vi.fn()}));
 vi.mock('@tanstack/react-start',()=>({useServerFn:(fn:unknown)=>fn}));
-vi.mock('@/lib/wafeq-financial.functions',()=>({processRecordedStudentCollection:mocks.notify}));
+vi.mock('@/lib/wafeq-financial.functions',()=>({requalifyWafeqRejectedInvoice:vi.fn(),processRecordedStudentCollection:mocks.notify}));
 vi.mock('@/components/confirm',()=>({ask:mocks.ask,askText:vi.fn()}));
 vi.mock('sonner',()=>({toast:{success:vi.fn(),error:vi.fn(),info:vi.fn(),warning:mocks.warning}}));
 vi.mock('@/components/crud-page',()=>({db:{rpc:mocks.rpc,auth:{getUser:async()=>({data:{user:null}})},from:()=>{const q={select:()=>q,eq:(...args:unknown[])=>{mocks.eq(...args);return q;},maybeSingle:mocks.existing};return q;}}}));

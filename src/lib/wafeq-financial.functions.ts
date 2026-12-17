@@ -43,6 +43,12 @@ export const executeApprovedWafeqTestOperation=createServerFn({method:'POST'}).m
  const {runApprovedWafeqTestOperation}=await import('./wafeq-financial.server');
  return runApprovedWafeqTestOperation(context.userId,data.orgId,data.connectionId,data.operationId);
 });
+/** Owner approval of one resend for the single rejected test invoice; nothing is sent here. */
+export const requalifyWafeqRejectedInvoice=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope.extend({operationId:z.string().uuid()})).handler(async({data,context})=>{
+ if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('التنفيذ الاختباري غير متاح خارج قاعدة الاختبار');
+ const {requalifyRejectedWafeqInvoice}=await import('./wafeq-financial.server');
+ return requalifyRejectedWafeqInvoice(context.userId,data.orgId,data.connectionId,data.operationId);
+});
 export const inspectWafeqTestPayment=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(scope.extend({operationId:z.string().uuid()})).handler(async({data,context})=>{
  const { inspectExistingWafeqPayment }=await import('./wafeq-financial.server');
  return inspectExistingWafeqPayment(context.userId,data.orgId,data.connectionId,data.operationId);

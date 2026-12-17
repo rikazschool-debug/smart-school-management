@@ -11,10 +11,12 @@ import { createWafeqAlternateFetch } from './wafeq-alternate.server';
 import { createDurableWafeqAlternateFetch } from './wafeq-durable-alternate.server';
 import { provePaymentSource, preflightStudentPayment } from './wafeq/payment-proof';
 import { safeWafeqOperationCode } from './wafeq-operation-errors';
+import { applyServiceItem, sendsRemovedServiceItem } from './wafeq-service-item.server';
 export { stagePlannedWafeqJourney } from './wafeq-journey.server';
 async function rpc(fn:string,args:JsonRow):Promise<any>{const r=await supabaseAdmin.rpc(fn as never,args as never);if(r.error)throw new Error(safeWafeqOperationCode(r.error.message));return r.data;}
 export async function stageFinancialPreview(actor:string,org:string,connection:string,projection:JsonRow, invoiceDependenciesStaged = false) {
  const preview=buildSourcePreview(projection['source'] as JsonRow,projection['mapping_snapshot'] as JsonRow);
+ await applyServiceItem(connection, preview);
  if (invoiceDependenciesStaged) preview.blockers = preview.blockers.filter(blocker => blocker !== 'invoice_dependency_unresolved');
  const id=await rpc('_wf_stage_preview',{_actor:actor,_org:org,_connection:connection,_type:preview.source['source_type'],_id:preview.source['id'],_source_hash:projection['source_hash'],_operation:preview.operation,_request:{...preview.payload,_simulation_blockers:preview.blockers,_document_kind:preview.kind},_mapping:preview.mappingSnapshot});
  return {id,blockers:preview.blockers,simulationOnly:true,realPostingEnabled:false};
@@ -61,8 +63,10 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   });
   source={...source,allocations};
  }
- const add = (key: string, projected: JsonRow, dependencies: string[] = [], bindings: JsonRow[] = []) => {
+ const add = async (key: string, projected: JsonRow, dependencies: string[] = [], bindings: JsonRow[] = []) => {
   const preview = buildSourcePreview(projected['source'] as JsonRow, projected['mapping_snapshot'] as JsonRow);
+  // The sent invoice carries the owner-approved per-grade item of the finance preview, never one Wafeq removed.
+  await applyServiceItem(connection, preview);
   if (bindings.length) preview.blockers = preview.blockers.filter(blocker => blocker !== 'invoice_dependency_unresolved');
   nodes.push({ key, source_type: preview.source['source_type'], source_id: preview.source['id'], source_hash: projected['source_hash'], operation: preview.operation,
    request: { ...preview.payload, _simulation_blockers: preview.blockers, _document_kind: preview.kind }, mapping: preview.mappingSnapshot, dependencies, bindings });
@@ -73,7 +77,7 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
    const obligation = String(allocation['obligation_id']);
    if (!dependencyKeys.has(obligation)) {
     const key = `invoice:${obligation}`; dependencyKeys.set(obligation, key);
-    add(key, await project('sf_obligations', obligation));
+    await add(key, await project('sf_obligations', obligation));
    }
   }
  }
@@ -81,7 +85,7 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   const dependency = dependencyKeys.get(String(allocation['obligation_id']));
   return dependency ? [{ path: `invoice_payments[${index}].invoice`, dependency }] : [];
  });
- const preview = add('root', {...projection,source}, [...dependencyKeys.values()], bindings);
+ const preview = await add('root', {...projection,source}, [...dependencyKeys.values()], bindings);
  const ids = await rpc('_wf_stage_journey', { _actor: actor, _org: org, _connection: connection, _nodes: nodes, _event: event ?? null });
  return { id: ids['root'], blockers: preview.blockers, simulationOnly: true, realPostingEnabled: false, dependencies: [...dependencyKeys.values()].map(key => ids[key]), externalPostingEnabled: false };
 }
@@ -268,7 +272,7 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
    if(!targetIds.length) continue;
   } else await prepareWafeqOutbox(actor, org, connection.id);
   await rpc('_wf_fin_recover_expired', { _actor: actor, _org: org, _connection: connection.id });
-  let pending = supabaseAdmin.from('wf_operations').select('id,state,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).or('state.eq.unknown,and(attempts.lt.5,or(last_error.is.null,last_error.neq.dead_letter))');
+  let pending = supabaseAdmin.from('wf_operations').select('id,state,operation,request_payload,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).or('state.eq.unknown,and(attempts.lt.5,or(last_error.is.null,last_error.neq.dead_letter))');
   if(targetIds) pending=pending.in('id',targetIds);
   const queue=await pending.order('created_at').limit(20);
   if (queue.error) throw new Error('worker_queue_unavailable');
@@ -276,6 +280,11 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
    try {
    // Owner-approved scope: only student documents of the approved academic years leave Rikaz.
    if (!postingYearAllowed(connection.posting_year_ids as string[] | null, item.source_type, await sourceYears(item.source_type, item.source_id))) { deferred++; continue; }
+   // A request staged before Wafeq removed its service item is never sent; it waits for a fresh preview.
+   if (item.operation === 'invoice.create' && item.state !== 'unknown' && await sendsRemovedServiceItem(connection.id, (item.request_payload ?? {}) as JsonRow)) {
+    await rpc('_wf_audit', { _org: org, _connection: connection.id, _actor: actor, _action: 'worker.pre_send_refused', _before: null, _after: { operation_id: item.id, stage: 'before_claim', code: 'service_item_removed', provider_request_sent: false }, _reason: null });
+    deferred++; continue;
+   }
    if (item.state === 'blocked') await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection.id, _id: item.id });
    const claim = await rpc(item.state === 'unknown' ? '_wf_fin_recovery_claim' : '_wf_fin_claim', { _actor: actor, _org: org, _connection: connection.id, _id: item.id });
    const secret = await wafeqSecret(connection.id);
@@ -347,6 +356,14 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
   }
   await rpc('_wf_fin_resolve', { _actor: actor, _org: org, _connection: connection, _id: id });
  }
+ if (!(stored.data.state === 'unknown')) {
+  const ready = await supabaseAdmin.from('wf_operations').select('operation,request_payload').eq('id', id).eq('connection_id', connection).single();
+  if (ready.error) throw new Error('test_operation_unavailable');
+  if (ready.data.operation === 'invoice.create' && await sendsRemovedServiceItem(connection, (ready.data.request_payload ?? {}) as JsonRow)) {
+   await rpc('_wf_audit', { _org: org, _connection: connection, _actor: actor, _action: 'worker.pre_send_refused', _before: null, _after: { operation_id: id, stage: 'before_claim', code: 'service_item_removed', provider_request_sent: false }, _reason: null });
+   throw new Error('service_item_removed');
+  }
+ }
  const secret = await wafeqSecret(connection);
  const recovering = stored.data.state === 'unknown';
  const claim = await rpc(recovering ? '_wf_fin_recovery_claim' : '_wf_fin_claim', { _actor: actor, _org: org, _connection: connection, _id: id });
@@ -388,6 +405,37 @@ async function checkStudentPayment(actor: string, org: string, connection: strin
  await preflightStudentPayment(provider, request.payload, request.organization, proof.contact);
 }
 
+/** One owner-approved resend of the single rejected test invoice. SQL fixes the operation, scope, proof freshness,
+ * what may change (the service item only) and the sending budget; this function only gathers the read-only proof. */
+export async function requalifyRejectedWafeqInvoice(actor: string, org: string, connection: string, id: string) {
+ if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ let organization = '';
+ const authorize = async () => {
+  const allowed = await rpc('_wf_test_operation_allowed', { _actor: actor, _org: org, _connection: connection, _id: id });
+  const current = await supabaseAdmin.from('wf_connections').select('environment,status,financial_posting_enabled,wafeq_organization_id').eq('id', connection).eq('org_id', org).single();
+  if (current.error) return false;
+  organization = String(current.data.wafeq_organization_id ?? '');
+  return allowed === true && current.data.environment === 'demo' && current.data.status === 'connected' && !current.data.financial_posting_enabled && !!organization;
+ };
+ if (!await authorize()) throw new Error('scoped_test_operation_required');
+ const stored = await supabaseAdmin.from('wf_operations').select('source_type,source_id,operation,state,last_error,wafeq_id,request_payload').eq('id', id).eq('connection_id', connection).single();
+ if (stored.error || stored.data.operation !== 'invoice.create' || stored.data.source_type !== 'sf_obligations' || stored.data.state !== 'failed' || stored.data.last_error !== 'dead_letter' || stored.data.wafeq_id) throw new Error('existing_rejected_invoice_required');
+ const projection = await rpc('_wf_source_projection', { _actor: actor, _org: org, _connection: connection, _type: 'sf_obligations', _id: stored.data.source_id });
+ const preview = buildSourcePreview(projection.source as JsonRow, projection.mapping_snapshot as JsonRow);
+ await applyServiceItem(connection, preview);
+ if (preview.blockers.length) throw new Error(preview.blockers.find(code => code.startsWith('service_item_')) ?? 'policy_or_dependency_missing');
+ const old = stored.data.request_payload as JsonRow;
+ const lines = preview.payload['line_items'] as JsonRow[];
+ const request: JsonRow = { ...old, line_items: lines };
+ const secret = await wafeqSecret(connection);
+ const provider = createWafeqHttpProvider(secret['auth_method'] === 'oauth' ? { kind: 'bearer', value: String(secret['access_token'] ?? '') } : { kind: 'apiKey', value: String(secret['api_key'] ?? '') }, authorize);
+ // Read-only: the rejected invoice must be provably absent in Wafeq before it may be sent once more.
+ const found = await provider.search('invoice', String(old['external_id'] ?? ''), organization);
+ if (!found.complete) throw new Error('invoice_absence_unproven');
+ if (found.documents.length) throw new Error('invoice_already_exists');
+ await rpc('_wf_invoice_once_requalify', { _actor: actor, _proof: { duplicateSearchComplete: true, noExistingInvoice: true, verifiedAt: new Date(Date.now() - 3000).toISOString() }, _request: request });
+ return { operationId: id, itemId: String(lines[0]?.['item'] ?? ''), requalified: true as const, externalSend: false as const };
+}
 /** Read-only current-source/provider preview; never claims, resolves, resets or dispatches. */
 export async function inspectExistingWafeqPayment(actor: string, org: string, connection: string, id: string) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
