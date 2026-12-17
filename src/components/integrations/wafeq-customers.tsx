@@ -17,6 +17,7 @@ const rpc = async (fn: string, args: Row) => { const { data, error } = await db.
 
 export function WafeqCustomerMatching({ orgId, connectionId, owner, customers }: { orgId: string; connectionId: string; owner: boolean; customers: Row[] }) {
   const qc = useQueryClient(); const [q, setQ] = useState(""); const [filter, setFilter] = useState("all"); const [page, setPage] = useState(0);
+  const [showStudents, setShowStudents] = useState(false);
   const key = ["wafeq", orgId, connectionId, "customer-matches", q, filter, page];
   const list = useQuery({ queryKey: key, queryFn: () => rpc("wf_customer_matches", { _org: orgId, _conn: connectionId, _q: q || null, _filter: filter, _limit: 50, _offset: page * 50 }) });
   const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => rpc(fn, args), onSuccess: () => { toast.success("تم الحفظ"); void qc.invalidateQueries({ queryKey: ["wafeq", orgId, connectionId, "customer-matches"] }); }, onError: (e) => toast.error(arabicError(e)) });
@@ -27,13 +28,16 @@ export function WafeqCustomerMatching({ orgId, connectionId, owner, customers }:
     else if (!(await ask(`ربط «${r["name"]}» بعميل وافق؟ أساس الربط: ${BASIS[basis]}`))) return;
     m.mutate({ fn: "wf_customer_link", args: { _org: orgId, _conn: connectionId, _kind: r["kind"], _party: r["id"], _contact: contact || null, _basis: basis, _reason: reason } });
   };
-  return <section className="space-y-3 rounded-2xl border bg-card p-4" aria-labelledby="wcm">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h3 id="wcm" className="font-bold">مطابقة وربط العملاء</h3>
-      <span className="text-sm">نموذج العميل المحاسبي: <b>الطالب</b></span></div>
+  return <details className="rounded-2xl border bg-card" aria-labelledby="wcm">
+    <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 p-4 font-bold"><span id="wcm">مطابقة وربط العملاء</span><span className="text-xs font-normal text-muted-foreground">{d ? `${String(d['total'] ?? 0)} طالبًا · ${String((d['counts'] as Row)?.['linked'] ?? 0)} مرتبط فعليًا` : 'تُحمّل المؤشرات عند الفتح'}</span>
+      <span className="text-sm">نموذج العميل المحاسبي: <b>الطالب</b></span></summary>
+    <div className="space-y-3 p-4 pt-0">
     <p className="text-xs text-muted-foreground">كل طالب عميل مستقل في وافق، ويبقى العميل نفسه عند الترقية أو الانتقال داخل المنشأة المحاسبية. المطابقة بمرجع ركاز أو هوية الطالب فقط — لا بالاسم ولا بهوية ولي الأمر أو جواله، ولا يُنشأ طالب أكاديمي من عملاء وافق. «إنشاء عميل جديد» يُسجّل طلبًا يُرسل عند تفعيل الترحيل فقط.</p>
-    {d && <div className="flex flex-wrap gap-2 text-xs">{FILTERS.map(([k, l]) => <button key={k} type="button" onClick={() => { setFilter(k); setPage(0); }} className={`rounded-full border px-3 py-1 ${filter === k ? "bg-primary text-primary-foreground" : ""}`}>{l} ({String((d["counts"] as Row)?.[k] ?? 0)})</button>)}
-      <span className="rounded-full bg-muted px-3 py-1">عملاء وافق المتزامنون: {String(d["wafeq_customers"])} — غير مرتبطين: {String(d["wafeq_unlinked"])}</span></div>}
-    <Input placeholder="بحث باسم الطالب أو هويته أو مرجعه أو باسم ولي الأمر أو هويته" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
+    {d && <div className="flex flex-wrap gap-2 text-xs"><span className="rounded-full bg-muted px-3 py-1">الطلاب: {String(d['total'] ?? 0)}</span><span className="rounded-full bg-muted px-3 py-1">جاهزون من حيث البيانات: {String((d['counts'] as Row)?.['ready'] ?? '—')}</span><span className="rounded-full bg-muted px-3 py-1">مرتبطون فعليًا: {String((d['counts'] as Row)?.['linked'] ?? 0)}</span><span className="rounded-full bg-muted px-3 py-1">غير مرتبطين: {String((d['counts'] as Row)?.['unmatched'] ?? 0)}</span><span className="rounded-full bg-muted px-3 py-1">ناقصون: {String((d['counts'] as Row)?.['missing'] ?? '—')}</span><span className="rounded-full bg-muted px-3 py-1">متعارضون: {String((d['counts'] as Row)?.['conflict'] ?? 0)}</span><span className="rounded-full bg-muted px-3 py-1">عملاء وافق المتزامنون: {String(d['wafeq_customers'])} — غير مرتبطين: {String(d['wafeq_unlinked'])}</span></div>}
+    <div className="flex flex-wrap items-center gap-2"><Button variant="outline" disabled={!d || list.isFetching} onClick={() => { setFilter('all'); setPage(0); setShowStudents(false); void list.refetch(); }}>معاينة المطابقة الجماعية (قراءة فقط)</Button><Button variant="outline" onClick={() => setShowStudents(v => !v)}>{showStudents ? 'إخفاء الطلاب' : 'عرض الطلاب'}</Button></div>
+    {d && <p role="status" className="rounded-lg border bg-muted/40 p-3 text-sm">نتيجة المعاينة: {String(d['total'] ?? 0)} طالبًا في النتائج الحالية؛ هذه المعاينة لا تحفظ أي ربط.</p>}
+    {showStudents && <><div className="flex flex-wrap gap-2 text-xs">{FILTERS.map(([k, l]) => <button key={k} type="button" onClick={() => { setFilter(k); setPage(0); }} className={`rounded-full border px-3 py-1 ${filter === k ? "bg-primary text-primary-foreground" : ""}`}>{l} ({String((d?.["counts"] as Row)?.[k] ?? 0)})</button>)}</div>
+    <Input placeholder="بحث برقم الطالب أو مرجعه أو هويته" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
     {list.isLoading ? <LoadingState rows={3} /> : list.error ? <ErrorState message={arabicError(list.error)} onRetry={() => void list.refetch()} /> : <>
       <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["الطالب", "مرجع ركاز", "هوية الطالب", "ولي الأمر", "هوية ولي الأمر", "المدرسة", "الحالة", "عميل وافق", "آخر مزامنة", "إجراء"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
         <tbody>{((d?.["rows"] as Row[]) ?? []).map((r) => <MatchRow key={r["id"]} r={r} customers={customers} busy={m.isPending} onLink={link}
@@ -41,7 +45,9 @@ export function WafeqCustomerMatching({ orgId, connectionId, owner, customers }:
         {!((d?.["rows"] as Row[]) ?? []).length && <p className="p-6 text-center text-sm text-muted-foreground">لا توجد سجلات في هذا التصنيف.</p>}</div>
       <div className="flex items-center justify-between text-xs"><span>{String(d?.["total"] ?? 0)} سجل</span><div className="flex gap-2"><Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>السابق</Button><Button size="sm" variant="outline" disabled={(page + 1) * 50 >= Number(d?.["total"] ?? 0)} onClick={() => setPage(page + 1)}>التالي</Button></div></div>
     </>}
-  </section>;
+    </>}
+    </div>
+  </details>;
 }
 
 function MatchRow({ r, customers, busy, onLink, onUnlink }: { r: Row; customers: Row[]; busy: boolean; onLink: (r: Row, contact: string, basis: string) => void; onUnlink: () => void }) {
@@ -51,9 +57,9 @@ function MatchRow({ r, customers, busy, onLink, onUnlink }: { r: Row; customers:
   return <tr className="border-t align-top"><td className="p-2 font-medium">{r["name"]}</td><td className="p-2 text-[10px]" dir="ltr">{String(r["ref"] ?? "").slice(0, 13)}…</td><td className="p-2 text-xs" dir="ltr">{r["nid"] ?? "—"}</td><td className="p-2 text-xs">{r["guardian_name"] ?? "—"}</td><td className="p-2 text-xs" dir="ltr">{r["guardian_nid"] ?? "—"}</td><td className="p-2 text-xs">{r["school"]}</td>
     <td className="p-2 text-xs">{status}{r["basis"] ? <span className="block text-muted-foreground">{BASIS[r["basis"]]}</span> : null}</td>
     <td className="p-2 text-xs">{r["linked_name"] ?? (r["status"] === "pending_create" ? "سيُنشأ عند تفعيل الترحيل" : sug.map((s) => <span key={s["id"]} className="block">{s["name"]} <span className="text-muted-foreground">({BASIS[s["basis"]]}{s["taken"] ? " — مرتبط بطالب آخر" : ""}{s["shared"] ? " — مقترح لأكثر من طالب" : ""})</span></span>))}{r["wafeq_contact_id"] ? <span className="block text-[10px] text-muted-foreground" dir="ltr">{r["wafeq_contact_id"]}</span> : null}</td><td className="p-2 text-xs">{r["synced_at"] ? String(r["synced_at"]).slice(0, 10) : "—"}</td>
-    <td className="p-2"><div className="flex flex-wrap gap-1">{r["status"] ? <Button size="sm" variant="outline" disabled={busy} onClick={onUnlink}>فك الربط</Button> : <>
-      {sug.filter((s) => !s["taken"] && !s["shared"]).map((s) => <Button key={s["id"]} size="sm" disabled={busy} onClick={() => onLink(r, s["id"], s["basis"])}>اعتماد المقترح</Button>)}
-      <select aria-label="ربط يدوي بعميل" className={selectCls("max-w-44")} value={manual} onChange={(e) => setManual(e.target.value)}><option value="">ربط يدوي…</option>{customers.map((c) => <option key={c["external_id"] ?? c["id"]} value={c["external_id"] ?? c["id"]}>{c["name_ar"] ?? c["name"] ?? c["display_name"] ?? c["id"]}</option>)}</select>
-      {manual && <Button size="sm" variant="outline" disabled={busy} onClick={() => onLink(r, manual, "manual")}>ربط</Button>}
-      <Button size="sm" variant="ghost" disabled={busy} onClick={() => onLink(r, "", "create")}>إنشاء عميل جديد</Button></>}</div></td></tr>;
+    <td className="p-2"><details className="relative"><summary className="cursor-pointer rounded-md border px-3 py-1 text-center text-sm">الإجراءات</summary><div className="absolute end-0 z-10 mt-1 grid min-w-48 gap-2 rounded-lg border bg-card p-2 shadow-md">{r["status"] ? <Button size="sm" variant="outline" disabled={busy} onClick={onUnlink}>فك الربط</Button> : <>
+      {sug.filter((s) => !s["taken"] && !s["shared"]).map((s) => <Button key={s["id"]} size="sm" disabled={busy} onClick={() => onLink(r, s["id"], s["basis"])}>فحص/اعتماد المقترح</Button>)}
+      <label className="grid gap-1 text-xs">اختيار عميل للربط اليدوي<select aria-label="ربط يدوي بعميل" className={selectCls("w-full")} value={manual} onChange={(e) => setManual(e.target.value)}><option value="">اختر عميلًا</option>{customers.map((c) => <option key={c["external_id"] ?? c["id"]} value={c["external_id"] ?? c["id"]}>{c["name_ar"] ?? c["name"] ?? c["display_name"] ?? c["id"]}</option>)}</select></label>
+      {manual && <Button size="sm" variant="outline" disabled={busy} onClick={() => onLink(r, manual, "manual")}>ربط يدوي</Button>}
+      <Button size="sm" variant="ghost" disabled={busy} onClick={() => onLink(r, "", "create")}>إنشاء/استكمال العميل</Button></>}</div></details></td></tr>;
 }
