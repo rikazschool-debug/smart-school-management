@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "id": "inv_9HeAfb37h2cqewvTJAvHk7",
+      "method": "GET",
+      "status": 200,
+      "at": "2026-12-17T09:10:23.348Z",
+      "contentType": "application/pdf",
+      "bytes": 91042,
+      "pdfSignature": true,
+      "sha256": "eb367629af9203d4ccdf47e84db148d318f01dbbf3501b2cc1edffe9730c6995"
+    },
+    {
+      "id": "pay_P2Cn4w7BG5ggwSDzjwe2H2",
+      "method": "GET",
+      "status": 200,
+      "at": "2026-12-17T09:10:25.067Z",
+      "contentType": "application/pdf",
+      "bytes": 226176,
+      "pdfSignature": true,
+      "sha256": "2b677ccc855fb651e6e8583495c24618fcbb7aefc42df75f6a7abb990ba72f04"
+    }
+  ],
+  "providerWrites": 0,
+  "appUserDownload": "NOT TESTED"
+}

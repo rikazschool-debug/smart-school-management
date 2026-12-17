@@ -1,0 +1,26 @@
+{
+  "readAt": "2026-12-17T09:10:47.906Z",
+  "sf_obligations": {
+    "count": 1,
+    "total": 1000,
+    "updatedSinceStart": 0
+  },
+  "sf_collections": {
+    "count": 0,
+    "total": 0,
+    "updatedSinceStart": 0
+  },
+  "sf_receipts": {
+    "count": 0,
+    "total": 0,
+    "updatedSinceStart": 0
+  },
+  "eventsSinceStart": 0,
+  "documentOperations": 0,
+  "approvals": [],
+  "paymentAccount": {
+    "id": "acc_GLfxoMqWRYRHxee9vNugpr",
+    "code": "1111",
+    "name": "الخزينة"
+  }
+}

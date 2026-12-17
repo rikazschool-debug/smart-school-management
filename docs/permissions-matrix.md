@@ -1349,3 +1349,10 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 - Dec17 carried receipts: server-authorized sf_receipts/sf_student_receipts remain the only receipt access gate; academic year_allowed still gates historical sf_get calls. No policy, role, grant or financial data change.
 
 - Dec17 matching readiness: existing owner-authorized _wf_p2_readiness gate precedes scoped read-only link counts/test-record classification; no policies, permissions, student/link data or financial actions changed. Non-owner finance views retain their existing scoped indicators.
+
+## Dec17 — Independent Wafeq document display-scope review
+- `wafeq.branch_propose` + school `student_finance.view`: propose only for a same-connection verified student contact in the selected permitted school. No automatic approval or provider write.
+- Owner or explicit `wafeq.branch_approve` scope `org`: approve/reject display scope independently; no role granted by installation. Original accounting branch remains untouched.
+- All review RPC overloads and internal scope projections are service-only; authenticated server functions derive the actor from the verified session, never the request payload. SQL retains actor/organization/connection/revision/contact/school checks and audits every decision.
+- Staff lists/detail/download remain scoped; family requires exact verified child and issued documents. Proposal-only scope never authorizes download; payment allocations must all belong to permitted invoices. Changes in scope or permissions during a read fail closed.
+- Actual signed-in role journeys remain NOT TESTED; isolated SQL and server/HTTP-mocked checks are not live role acceptance.

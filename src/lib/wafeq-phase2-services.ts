@@ -73,7 +73,7 @@ export function familyIssuedDocument(document: P2Row) {
 }
 export function readableDocument(document: P2Row, contact: string, family: boolean, branchIds: string[], organization: string) {
   const docContact = String(p2Row(document['contact'])['id'] ?? document['contact']);
-  const branch = String(p2Row(document['branch'])['id'] ?? document['branch']);
+  const branch = String(document['_display_branch'] ?? p2Row(document['branch'])['id'] ?? document['branch']);
   const explicitOrg = document['organization'] ?? document['organization_id'];
   const docOrg = explicitOrg ? String(p2Row(explicitOrg)['id'] ?? explicitOrg) : organization;
   return docContact === contact && docOrg === organization && branchIds.includes(branch) && (!family || familyIssuedDocument(document));

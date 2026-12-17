@@ -28,7 +28,7 @@ it('credit read failure does not erase authorized invoices or masquerade as no c
 });
 it('a payment read failure remains explicit and does not hide permitted invoices',async()=>{
  const previous=mocks.fetch.getMockImplementation()!;mocks.fetch.mockImplementation(async(url:string,init:unknown)=>String(url).includes('/payments/')?new Response('blocked',{status:403}):previous(url,init));
- const result=await phase2Documents('guardian','org','connection','student');expect(result.invoices).toEqual([document]);expect(result.paymentError).toContain('تعذر قراءة سندات');
+ const result=await phase2Documents('guardian','org','connection','student');expect(result.invoices).toEqual([{...document,_accounting_branch:'branch',_branch_evidence:{branchId:'branch',source:'document',journalId:'',reason:'فرع صريح في المستند الأصلي'},_display_branch:'branch',_display_school:null,_display_source:'document'}]);expect(result.paymentError).toContain('تعذر قراءة سندات');
 });
 it('direct Wafeq payments are shown only through authorized invoices and detail rechecks changed ownership',async()=>{
  const previous=mocks.fetch.getMockImplementation()!,payment={id:'payment',contact:'contact',journal:'journal',invoice_payments:[{invoice:'issued',amount:'20'}]};let changed=false;
@@ -54,4 +54,17 @@ it('payment allocation changes during download prevent returning its bytes',asyn
  const previous=mocks.fetch.getMockImplementation()!;let changed=false;
  mocks.fetch.mockImplementation(async(url:string,init:unknown)=>{if(String(url).includes('/payments/payment/download/'))changed=true;if(String(url).includes('/payments/')&&!String(url).includes('/download/'))return new Response(JSON.stringify({count:1,next:null,results:[{id:'payment',contact:'contact',journal:'journal',invoice_payments:[{invoice:changed?'sibling':'issued',amount:'20'}]}]}));return previous(url,init);});
  await expect(phase2Download('guardian','org','connection','student','payment','payment')).rejects.toThrow('تغيرت صلاحية');
+});
+it('approved display scope exposes an existing branch-null invoice without rewriting its accounting branch',async()=>{
+ const connection='b95a27b8-6adc-4f04-b752-1b8e1d7850f5';currentDoc={...document,branch:null,journal:'journal'};
+ const previous=mocks.rpc.getMockImplementation()!;
+ mocks.rpc.mockImplementation(async(name:string,args:unknown)=>name==='_wf_secret'?{data:{...secret,read_approval:{...secret.read_approval,connection}},error:null}:name==='_wf_document_scopes'?{data:[{resource:'invoices',external_id:'issued',branch_id:'branch',state:'approved'}],error:null}:previous(name,args));
+ const r=await phase2Documents('guardian','org',connection,'student');
+ expect(r.invoices).toHaveLength(1);expect(r.invoices[0]).toMatchObject({id:'issued',branch:null,_display_branch:'branch',_display_source:'approved_display_scope'});
+});
+it('proposed-only scope never authorizes a branch-null invoice or its official download',async()=>{
+ const connection='b95a27b8-6adc-4f04-b752-1b8e1d7850f5';currentDoc={...document,branch:null};const previous=mocks.rpc.getMockImplementation()!;
+ mocks.rpc.mockImplementation(async(name:string,args:unknown)=>name==='_wf_secret'?{data:{...secret,read_approval:{...secret.read_approval,connection}},error:null}:name==='_wf_document_scopes'?{data:[{resource:'invoices',external_id:'issued',branch_id:'branch',state:'proposed'}],error:null}:previous(name,args));
+ const r=await phase2Documents('guardian','org',connection,'student');expect(r.invoices).toHaveLength(0);
+ await expect(phase2Download('guardian','org',connection,'student','issued')).rejects.toThrow('خارج نطاق');expect(mocks.fetch.mock.calls.some(([url])=>String(url).includes('/download/'))).toBe(false);
 });

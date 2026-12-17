@@ -29,3 +29,7 @@ describe('Wafeq reference sync counts', () => {
     expect(syncSummary(stats)).toContain('الضرائب: انتهى تصريح القراءة');
   });
 });
+it('returns exact new/updated IDs for persisted-run diagnostics without payloads or unchanged documents',()=>{
+ const stat=fresh(),changes=classifyReferenceRows([{id:'new-invoice',contact:'private',amount:115},{id:'updated-invoice',modified_ts:'2026-12-17T08:00:00Z'},{id:'unchanged-invoice'}],{'updated-invoice':{m:null,r:false},'unchanged-invoice':{m:null,r:false}},stat);
+ expect(changes).toEqual([{id:'new-invoice',change:'new'},{id:'updated-invoice',change:'updated'}]);expect(JSON.stringify(changes)).not.toContain('private');expect(stat).toMatchObject({new:1,updated:1,unchanged:1});
+});

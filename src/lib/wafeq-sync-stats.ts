@@ -1,5 +1,5 @@
 import { RESOURCE_LABELS } from './wafeq-model';
-export type SyncStat = { new?: number; updated?: number; unchanged?: number; removed?: number; failed?: number; reason?: string };
+export type SyncStat = { new?: number; updated?: number; unchanged?: number; removed?: number; failed?: number; reason?: string; documents?: {id:string;change:'new'|'updated'}[]; documentsTruncated?: boolean };
 export function wafeqSyncPresentation(state: unknown, documentId: unknown) {
   const value = String(state ?? '');
   const label = value === 'succeeded' && documentId ? 'تمت المزامنة' : value === 'pending' ? 'جاهز للإرسال' : value === 'processing' ? 'قيد الإرسال' : value === 'failed' ? 'فشل الإرسال' : ['unknown', 'needs_review'].includes(value) ? 'يحتاج مراجعة' : 'غير مرتبط';

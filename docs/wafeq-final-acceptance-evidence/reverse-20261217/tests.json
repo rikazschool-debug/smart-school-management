@@ -1,0 +1,19 @@
+{
+  "fullSuite": {
+    "passed": 2410,
+    "passingFiles": 296,
+    "skippedTests": 8,
+    "skippedFiles": 2,
+    "startedAt": "2026-12-17T09:16:14Z",
+    "durationSeconds": 131.42
+  },
+  "latestFocused": {
+    "passed": 59,
+    "files": 6,
+    "startedAt": "2026-12-17T09:18:52Z",
+    "durationSeconds": 2.99
+  },
+  "actualSignedInRoleJourneys": "NOT TESTED",
+  "case15": "PARTIAL",
+  "noProviderFinancialWrites": true
+}

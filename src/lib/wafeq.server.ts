@@ -131,18 +131,20 @@ const resourceMap = {
 } as const;
 export type SyncResource = keyof typeof resourceMap;
 const FULL_READ_REFERENCES = new Set(['branches','accounts','bank_accounts','payment_accounts','cost_centers','tax_rates','customers','suppliers','items']);
-export type SyncStat = { new: number; updated: number; unchanged: number; removed: number; failed: number; reason?: string };
+export type SyncStat = { new: number; updated: number; unchanged: number; removed: number; failed: number; reason?: string; documents?: {id:string;change:'new'|'updated'}[]; documentsTruncated?: boolean };
 type SnapshotRow = { m: string | null; r: boolean; p?: Row };
 /** Counts actual content changes too; a provider edit cannot hide behind an unchanged/missing modified timestamp. */
 export function classifyReferenceRows(rows: Row[], before: Record<string, SnapshotRow>, stat: SyncStat) {
+  const changes: {id:string;change:'new'|'updated'}[]=[];
   for (const row of rows) {
     const prev = before[String(row['id'])];
     const modified = row['modified_ts'] ? Date.parse(String(row['modified_ts'])) : NaN;
     const contentChanged = prev?.p !== undefined && requestHash(prev.p) !== requestHash(row);
-    if (!prev) stat.new++;
-    else if (prev.r || contentChanged || (Number.isFinite(modified) && (!prev.m || Date.parse(prev.m) !== modified))) stat.updated++;
+    if (!prev) { stat.new++; changes.push({id:String(row['id']),change:'new'}); }
+    else if (prev.r || contentChanged || (Number.isFinite(modified) && (!prev.m || Date.parse(prev.m) !== modified))) { stat.updated++; changes.push({id:String(row['id']),change:'updated'}); }
     else stat.unchanged++;
   }
+  return changes;
 }
 export async function syncReferences(actor: string, connection: string, resources: SyncResource[], fetchImpl: typeof fetch = fetch, trigger = 'manual') {
   const secret: Row = { ...(await wafeqSecret(connection)), connection_id: connection };
@@ -176,11 +178,12 @@ export async function syncReferences(actor: string, connection: string, resource
       await client.sync(resource as Reference, 100, full ? undefined : { since, until }, async page => {
         const orgId = String(secret["wafeq_organization_id"]);
         const normalized = (page as Row[]).map(row => normalizeWafeqReference({...row,id:String(row["id"] ?? (resource === "financial_settings" ? orgId : ""))}));
-        classifyReferenceRows(normalized as Row[], before, stat);
+        const pageChanges=classifyReferenceRows(normalized as Row[], before, stat);
         if (full) { for (const r of normalized as Row[]) seen.push(String(r['id'])); }
         await recheckRead(actor, connection, secret, resource, 'sync');
         const approval = approvedRead(secret, connection, resource);
         count += await rpc<number>('_wf_reference_page', {_actor:actor,_connection:connection,_revision:secret['revision'],_organization:orgId,_approval_id:approval.id,_approval_resource:resource,_resource:key,_rows:normalized,_checkpoint:since});
+        if(['invoices','payments','credit_notes','debit_notes'].includes(key)) { const all=[...(stat.documents ?? []),...pageChanges];stat.documents=all.slice(0,1000);if(all.length>1000)stat.documentsTruncated=true; }
       });
       await recheckRead(actor, connection, secret, resource, 'sync');
       const approval = approvedRead(secret, connection, resource);

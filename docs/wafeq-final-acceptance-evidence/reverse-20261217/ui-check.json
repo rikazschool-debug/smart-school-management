@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-17",
+  "environment": "isolated actual React component in sandbox browser",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 1800
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "passed": [
+    "Arabic partial-payment status",
+    "net100 tax15 total115 paid50 remaining65",
+    "line_amount display",
+    "unknown source retained",
+    "named school proposal form",
+    "XLSX download",
+    "search empty state",
+    "no horizontal overflow",
+    "new sync-run document ID opens permitted details"
+  ],
+  "operationalWrites": 0,
+  "actualSignedInRoleJourneys": "NOT TESTED",
+  "reason": "user-managed Supabase cannot mint sandbox sessions",
+  "screenshotsLocation": "/tmp/browser/wafeq-final",
+  "screenshotsCommitted": false
+}

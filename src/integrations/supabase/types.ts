@@ -33540,6 +33540,83 @@ export type Database = {
           },
         ]
       }
+      wf_document_scopes: {
+        Row: {
+          branch_id: string
+          connection_id: string
+          contact_id: string
+          created_at: string
+          decided_by: string | null
+          external_id: string
+          org_id: string
+          organization: string
+          proposed_by: string
+          reason: string
+          resource: string
+          revision: number
+          school_id: string
+          state: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          branch_id: string
+          connection_id: string
+          contact_id: string
+          created_at?: string
+          decided_by?: string | null
+          external_id: string
+          org_id: string
+          organization: string
+          proposed_by: string
+          reason: string
+          resource: string
+          revision: number
+          school_id: string
+          state: string
+          updated_at?: string
+        }
+        Update: {
+          branch_id?: string
+          connection_id?: string
+          contact_id?: string
+          created_at?: string
+          decided_by?: string | null
+          external_id?: string
+          org_id?: string
+          organization?: string
+          proposed_by?: string
+          reason?: string
+          resource?: string
+          revision?: number
+          school_id?: string
+          state?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wf_document_scopes_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_document_scopes_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wf_document_scopes_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wf_findings: {
         Row: {
           connection_id: string
@@ -40295,6 +40372,63 @@ export type Database = {
         Returns: undefined
       }
       _wf_digits: { Args: { _t: string }; Returns: string }
+      _wf_doc_context: {
+        Args: { _actor: string; _connection: string; _org: string }
+        Returns: {
+          api_key_cipher: string | null
+          archive_reason: string | null
+          archived_at: string | null
+          auth_method: string
+          created_at: string
+          created_by: string
+          disabled_reason: string | null
+          environment: string
+          financial_posting_enabled: boolean
+          id: string
+          last_sync_at: string | null
+          last_sync_error: string | null
+          last_sync_ok: boolean | null
+          last_test_at: string | null
+          last_test_error: string | null
+          last_test_ok: boolean | null
+          name: string
+          oauth_access_cipher: string | null
+          oauth_client_id: string | null
+          oauth_client_secret_cipher: string | null
+          oauth_refresh_cipher: string | null
+          org_id: string
+          read_approval: Json | null
+          refresh_expires_at: string | null
+          refresh_lease: string | null
+          refresh_lease_until: string | null
+          revision: number
+          scopes: string[]
+          status: string
+          sync_enabled: boolean
+          token_expires_at: string | null
+          token_generation: number
+          updated_at: string
+          wafeq_organization_id: string | null
+          wafeq_organization_name: string | null
+          webhook_cipher: string | null
+          webhook_config: NonNullable<Json>
+        }
+        SetofOptions: {
+          from: "*"
+          to: "wf_connections"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      _wf_document_scopes: {
+        Args: {
+          _actor: string
+          _connection: string
+          _org: string
+          _student?: string
+        }
+        Returns: Json
+      }
       _wf_event_claim: {
         Args: {
           _actor: string
@@ -40708,6 +40842,10 @@ export type Database = {
       _wf_payment_once_requalify: {
         Args: { _actor: string; _proof: Json }
         Returns: undefined
+      }
+      _wf_perm_catalog_before_document_review: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       _wf_perm_catalog_before03: {
         Args: Record<PropertyKey, never>
@@ -48129,6 +48267,54 @@ export type Database = {
         Returns: undefined
       }
       wf_details: { Args: { _connection: string; _org: string }; Returns: Json }
+      wf_document_scope_decide:
+        | {
+            Args: {
+              _actor: string
+              _approve: boolean
+              _connection: string
+              _external: string
+              _org: string
+              _reason: string
+              _resource: string
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              _approve: boolean
+              _connection: string
+              _external: string
+              _org: string
+              _reason: string
+              _resource: string
+            }
+            Returns: undefined
+          }
+      wf_document_scope_propose:
+        | {
+            Args: {
+              _actor: string
+              _connection: string
+              _external: string
+              _org: string
+              _reason: string
+              _resource: string
+              _school: string
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              _connection: string
+              _external: string
+              _org: string
+              _reason: string
+              _resource: string
+              _school: string
+            }
+            Returns: undefined
+          }
       wf_finding_resolve: {
         Args: { _finding: string; _org: string; _resolution: string }
         Returns: undefined

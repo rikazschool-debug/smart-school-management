@@ -1,0 +1,133 @@
+{
+  "startedAt": "2026-12-17T09:01:32.781Z",
+  "finishedAt": "2026-12-17T09:01:35.665Z",
+  "connection": {
+    "id": "b95a27b8-6adc-4f04-b752-1b8e1d7850f5",
+    "name": "اختبار",
+    "environment": "demo",
+    "status": "connected",
+    "financial_posting_enabled": false,
+    "wafeq_organization_id": "org_jCBmR86vFM3esU",
+    "revision": 1
+  },
+  "invoice": {
+    "id": "inv_9HeAfb37h2cqewvTJAvHk7",
+    "number": "RZ-FINAL-ACCEPT-20261216-02",
+    "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+    "branch": null,
+    "status": "PARTIALLY_PAID",
+    "total": "115.00",
+    "tax": "15.00",
+    "net": "100.00",
+    "paid": "50.00",
+    "balance": "65.00",
+    "paidSource": "الإجمالي ناقص المتبقي",
+    "issues": []
+  },
+  "payment": {
+    "id": "pay_P2Cn4w7BG5ggwSDzjwe2H2",
+    "reference": "RZ-DIRECT-PAY-20261217-01",
+    "contact": "co_H86JBytfAb9LJTXdw4mn2s",
+    "amount": 50,
+    "account": "acc_GLfxoMqWRYRHxee9vNugpr",
+    "allocations": [
+      {
+        "amount": 50,
+        "amount_to_pcy": 50,
+        "created_ts": "2026-12-17T08:42:11.997435Z",
+        "invoice": "inv_9HeAfb37h2cqewvTJAvHk7",
+        "modified_ts": "2026-12-17T08:42:11.997460Z"
+      }
+    ]
+  },
+  "reconciliation": {
+    "state": "matched",
+    "issues": [],
+    "allocated": "50.00",
+    "origin": "غير محدد",
+    "amounts": {
+      "total": "115.00",
+      "tax": "15.00",
+      "net": "100.00",
+      "paid": "50.00",
+      "balance": "65.00",
+      "paidSource": "الإجمالي ناقص المتبقي",
+      "issues": []
+    },
+    "localPostingRequired": false
+  },
+  "journalEvidence": [
+    {
+      "documentId": "inv_9HeAfb37h2cqewvTJAvHk7",
+      "rows": 3,
+      "related": 3,
+      "evidence": {
+        "branchId": null,
+        "source": "missing",
+        "journalId": "jou_AttECixiBk7Ba9PEG8tr5V",
+        "reason": "لا يوجد دليل فرع مكتمل في المستند والقيد"
+      },
+      "branches": [
+        ""
+      ]
+    },
+    {
+      "documentId": "pay_P2Cn4w7BG5ggwSDzjwe2H2",
+      "rows": 2,
+      "related": 2,
+      "evidence": {
+        "branchId": null,
+        "source": "missing",
+        "journalId": "jou_TrvMqsK9VPywhjJZZ4EsT3",
+        "reason": "لا يوجد دليل فرع مكتمل في المستند والقيد"
+      },
+      "branches": [
+        "br_PXkHQUgRqcUirChVrviAuL",
+        ""
+      ]
+    }
+  ],
+  "duplicates": {
+    "invoice": 1,
+    "payment": 1
+  },
+  "requests": [
+    {
+      "at": "2026-12-17T09:01:33.429Z",
+      "method": "GET",
+      "path": "/v1/invoices/inv_9HeAfb37h2cqewvTJAvHk7/",
+      "status": 200
+    },
+    {
+      "at": "2026-12-17T09:01:33.879Z",
+      "method": "GET",
+      "path": "/v1/payments/pay_P2Cn4w7BG5ggwSDzjwe2H2/",
+      "status": 200
+    },
+    {
+      "at": "2026-12-17T09:01:34.229Z",
+      "method": "GET",
+      "path": "/v1/journal-line-items/",
+      "status": 200
+    },
+    {
+      "at": "2026-12-17T09:01:34.575Z",
+      "method": "GET",
+      "path": "/v1/journal-line-items/",
+      "status": 200
+    },
+    {
+      "at": "2026-12-17T09:01:35.127Z",
+      "method": "GET",
+      "path": "/v1/invoices/",
+      "status": 200
+    },
+    {
+      "at": "2026-12-17T09:01:35.665Z",
+      "method": "GET",
+      "path": "/v1/payments/",
+      "status": 200
+    }
+  ],
+  "providerWrites": 0
+}
