@@ -172,7 +172,7 @@ export function invoiceIssueText(r: InvoiceIssue): string {
     case "held": return `أُرسل ${r.sent} من ${r.total} من فواتير الطالب إلى وافق، والباقي موقوف للمراجعة في عمليات وافق.`;
     case "closed": return "الفاتورة محفوظة ولم تُرسل إلى وافق: إرسال الفواتير مغلق حاليًا.";
     case "year_not_approved": return "الفاتورة محفوظة ولم تُرسل إلى وافق: العام الدراسي غير معتمد للإرسال.";
-    case "waiting_authority": return "الفاتورة محفوظة وتنتظر الإرسال إلى وافق من حساب مخوّل بخدمة وافق.";
+    case "waiting_authority": return "الفاتورة محفوظة ولم تُرسل إلى وافق: من فتح الإرسال لم يعد مخوّلًا بخدمة وافق.";
     case "none": return "";
   }
 }

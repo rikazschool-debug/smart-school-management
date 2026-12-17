@@ -1422,3 +1422,4 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 | Action | Org owner (مدير النظام) | Everyone else |
 | --- | --- | --- |
 | Open/close general sending and choose approved academic years (wf_posting_set, reason + audit) | yes — demo connected connection on the test backend only | no |
+- Wafeq automatic invoice on save: any user with can_edit_students; opening the sending switch is the delegation.

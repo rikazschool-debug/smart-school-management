@@ -163,15 +163,24 @@ export async function issueStudentInvoices(actor:string,org:string,studentId:str
  if(rows.error) throw new Error('worker_queue_unavailable');
  const open=rows.data.filter(o=>!o.wafeq_id && !['cancelled','void','reversed'].includes(String(o.status)));
  if(!open.length) return {state:'none' as const,total:0,sent:0};
- const connections=await supabaseAdmin.from('wf_connections').select('financial_posting_enabled,posting_year_ids,status,environment').eq('org_id',org);
+ const connections=await supabaseAdmin.from('wf_connections').select('id,financial_posting_enabled,posting_year_ids,status,environment').eq('org_id',org);
  if(connections.error) throw new Error('worker_connections_unavailable');
  const live=connections.data.filter(c=>c.financial_posting_enabled && c.status==='connected' && c.environment==='demo');
  if(!live.length) return {state:'closed' as const,total:open.length,sent:0};
  const targets=open.filter(o=>live.some(c=>postingYearAllowed(c.posting_year_ids as string[]|null,'sf_obligations',[o.year_id as string|null])));
  if(!targets.length) return {state:'year_not_approved' as const,total:open.length,sent:0};
- const allowed=await supabaseAdmin.rpc('_wf_allowed' as never,{_org:org,_actor:actor,_action:'manage'} as never);
- if(allowed.error || allowed.data!==true) return {state:'waiting_authority' as const,total:open.length,sent:0};
- await runExternalWafeqWorker(actor,org,undefined,targets.map(o=>String(o.id)));
+ // Owner decision (Dec 17 2026): opening the switch delegates sending to whoever saves the student. The worker runs under
+ // the still-authorized owner who opened it, and the registrar who saved the student is recorded in the audit trail.
+ const holds=async(user:string)=>{const r=await supabaseAdmin.rpc('_wf_allowed' as never,{_org:org,_actor:user,_action:'manage'} as never);return !r.error && r.data===true;};
+ let authority=actor;
+ if(!await holds(actor)) {
+  const opened=await supabaseAdmin.from('wf_audit').select('actor,connection_id').eq('org_id',org).eq('action','posting.enabled').in('connection_id',live.map(c=>String(c.id))).order('created_at',{ascending:false}).limit(1);
+  const opener=opened.error?null:opened.data[0]?.actor as string|null|undefined;
+  if(!opener || !await holds(opener)) return {state:'waiting_authority' as const,total:open.length,sent:0};
+  authority=opener;
+  for(const c of live) await rpc('_wf_audit',{_org:org,_connection:c.id,_actor:actor,_action:'worker.student_save_handoff',_before:null,_after:{student_id:studentId,obligation_ids:targets.map(o=>o.id),delegated_by:opener},_reason:null});
+ }
+ await runExternalWafeqWorker(authority,org,undefined,targets.map(o=>String(o.id)));
  const after=await supabaseAdmin.from('sf_obligations').select('id,wafeq_id').in('id',targets.map(o=>String(o.id)));
  const sent=after.error?0:after.data.filter(o=>!!o.wafeq_id).length;
  return {state:sent===targets.length?'sent' as const:'held' as const,total:open.length,sent};

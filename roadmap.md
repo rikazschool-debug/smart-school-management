@@ -61,7 +61,7 @@
 - [x] Read-only preview of obligation f301821e (student 0002): due 2026-12-17, Saudi verified, blockers = none, invoice 1000 SAR DRAFT, VATEX-SA-EDU. Nothing staged or sent.
 - [ ] Owner: Wafeq operations → «معاينة المصدر المحفوظ» then «تنفيذ الاختبار المصرح» on the 1000 invoice (saved operation snapshot is still the old blocked one).
 - [ ] Then: issue the invoice («اعتماد الفاتورة التجريبية الموجودة» — not verified for this student), record the 500 collection, preview and execute the payment.
-- [x] Automatic invoice on student save (owner chose «تلقائي عند الحفظ»): wired, held while sending is closed / year not approved / caller lacks Wafeq authority. Real send untested until the 0002 trial succeeds.
+- [x] Automatic invoice on student save (owner chose «تلقائي عند الحفظ»): wired, any registrar sends under the owner switch (logged by name); held while sending is closed or year not approved. Real send untested until the 0002 trial succeeds.
 - [x] 20:10UTC critical finding fixed: archived gradebooks readable only via live assignment (test DB).
 
 ## 20:24UTC owner requests
