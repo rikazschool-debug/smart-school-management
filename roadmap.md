@@ -1,5 +1,11 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Exact student search —21:29 UTC
+- [x] Prefer exact Rikaz student numbers over incidental national-ID matches; display the number beside each account.
+- [x] Show an RLS-readable exact synthetic match separately from report totals and open its existing finance account.
+- [x]15 focused tests passed, including mounted account-screen search/open without payment writes; latest build OK. Authorized browser session unavailable for user-managed Auth; live visual acceptance awaits the owner.
+- [ ] Kadi's saved500 correction waits for an explicit reversal decision; do not move it to student0002.
+
 - [x] Existing Demo contact updated by the owner-checked executor and verified by complete GET: same contact, number0002, guardian name/identity, school, year2027/2028, stage and original C-Smart references. Replay reused it without another write.
 - [x] Respect current Premium capacity: no field create/delete or upgrade request. Missing contact fields and SALES year are explicitly deferred; ten definitions preserved.
 - [x] Existing synthetic outbox marked succeeded only after saved successful run and fresh verified same-contact link; old gateway-review reason replaced with deferred-field explanation.

@@ -36,8 +36,11 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
     const sum = (k: keyof Balance, kind?: string) => obs.filter((o) => !kind || o.kind === kind).reduce((a, o) => a + num(o.balance[k]), 0);
     return { id: String(s["id"]), name: String(s["name"]), nid: String(s["national_id"] ?? ""), grade: String(s["grade"] ?? ""), placed: !!s["placed"], previous: num(s["previous"]), prevCredit: num(s["previous_credit"]), tuition: sum("gross", "tuition"), transport: sum("gross", "transport"), discount: sum("discount"), net: sum("net"), recorded: sum("recorded"), remaining: sum("remaining"), credit: sum("credit"), overdue: !!s["overdue"], exempt: !!s["exempt_transport"] || obs.some((o) => o.status === "exempt"), transportActive: !!s["transport_active"], hasObs: obs.length > 0, feesUnset: !!s["fees_unset"], graduated: s["student_status"] === "graduated" };
   }), [q.data]);
-  if (q.isLoading) return <LoadingState />;
+  if (q.isLoading || match.pending) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
+  if (match.error) return <ErrorState message="تعذر تحميل أرقام الطلاب؛ البحث متوقف لتجنب اختيار طالب آخر." onRetry={() => void match.refetch()} />;
+  const exactTrials = match.exact(search).filter(student => student.is_synthetic && !rows.some(row => row.id === student.id));
+  const numberFor = (id: string) => match.identities.find(student => student.id === id)?.student_no;
   const shown = rows.filter((r) => match(search, r.id, r.name, r.nid)
     && (!st || (st === "due" ? r.remaining + r.previous > 0 : state(r) === st))
     && (!flag || (flag === "previous" ? r.previous > 0 : flag === "credit" ? r.credit + r.prevCredit > 0 : flag === "overdue" ? r.overdue : flag === "exempt" ? r.exempt : flag === "transport" ? r.transportActive : flag === "no_transport" ? !r.transportActive : flag === "none" ? !r.hasObs : true)));
@@ -72,11 +75,16 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
           <Button size="sm" variant="ghost" onClick={() => setSel(new Set(shown.map((r) => r.id)))}>{tx("sf.m11", { p0: shown.length })}</Button>
           <Button size="sm" variant="ghost" onClick={() => setSel(new Set())}>{tx("sf.044")}</Button></span></div>}
       <p className="text-xs text-muted-foreground">{tx("sf.m12", { p0: shown.length })}</p>
+      {exactTrials.map(student => <div key={student.id} className="rounded-xl border border-primary/30 bg-primary/5 p-3" data-testid="synthetic-student-match">
+        <p className="font-semibold">رقم ركاز: <bdi>{student.student_no}</bdi> — {student.full_name}</p>
+        <p className="mt-1 text-sm text-muted-foreground">طالبة تجربة؛ سجلها منفصل ولا يدخل في إجماليات الطلاب. افتح حسابها لمراجعة الفاتورة والسداد قبل تسجيل أي مبلغ.</p>
+        <Button className="mt-2" variant="outline" onClick={() => setOpen({ id: student.id, name: `${student.student_no} — ${student.full_name}`, pay: false })}>فتح حساب طالبة التجربة</Button>
+      </div>)}
       <div className="overflow-x-auto rounded-2xl border bg-card">
         <table className="w-full min-w-[1100px] text-sm"><thead className="bg-muted/50 text-xs"><tr><th className="w-8 p-2"><input type="checkbox" aria-label={tx("sf.551")} checked={allPage} onChange={() => setSel((x) => { const n = new Set(x); pageIds.forEach((id) => (allPage ? n.delete(id) : n.add(id))); return n; })} /></th>{[...H.slice(0, 10), tx("sf.089")].map((h, i) => <th key={h} className={`p-2 ${i > 1 && i < 10 ? "text-end" : "text-start"}`}>{h}</th>)}</tr></thead>
           <tbody>{pageRows.map((r) => <tr key={r.id} className={"border-t hover:bg-muted/30 " + (sel.has(r.id) ? "bg-primary/5" : "")}>
             <td className="p-2"><input type="checkbox" aria-label={tx("sf.t03", { p0: r.name })} checked={sel.has(r.id)} onChange={() => toggle(r.id)} /></td>
-            <td className="sticky right-0 bg-card p-2"><button className="font-semibold text-primary hover:underline" onClick={() => setOpen({ id: r.id, name: r.name, pay: false })}>{r.name}</button>{r.overdue && <span className="ms-2 rounded bg-destructive/10 px-1 text-[11px] text-destructive">{tx("sf.299")}</span>}</td>
+            <td className="sticky right-0 bg-card p-2"><button className="font-semibold text-primary hover:underline" onClick={() => setOpen({ id: r.id, name: r.name, pay: false })}>{r.name}</button><p className="text-xs text-muted-foreground">رقم ركاز: <bdi>{numberFor(r.id) ?? 'غير مسجل'}</bdi></p>{r.overdue && <span className="ms-2 rounded bg-destructive/10 px-1 text-[11px] text-destructive">{tx("sf.299")}</span>}</td>
             <td className="p-2 text-xs">{r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))}{r.feesUnset && !r.graduated && <span className="ms-1 rounded-full bg-warning/15 px-1.5 py-0.5 text-[11px]">رسوم العام غير مهيّأة</span>}</td>
             {/* «رصيد سابق» opens the student's carried items directly (same school and year) */}
             <td className="p-2 text-end tabular-nums">{r.previous > 0 || r.prevCredit > 0 ? <button type="button" data-testid="row-previous" aria-label={`${tl("تفاصيل الرصيد السابق")}: ${r.name}`} onClick={() => setPrev({ studentId: r.id, amount: r.previous, name: r.name })} className={"rounded underline decoration-dotted underline-offset-4 hover:text-primary " + (r.previous > 0 ? "font-semibold text-destructive" : "")}>{money(r.previous)}</button> : money(r.previous)}</td>

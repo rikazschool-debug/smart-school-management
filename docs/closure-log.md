@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-17 — Exact Rikaz number in finance search
+- Confirmed student0002 is the isolated invoice1000 source; Kadi has no student_no and her national ID contains0002. Existing finance search omitted student_no and matched substrings; sf_report intentionally excludes synthetic students.
+- Caller-bound identity reads now prefer exact Rikaz-number matches (including Arabic digits, preserving zeros). Account rows display the number; an exact RLS-readable synthetic match opens its existing StudentFinance account outside report totals. No changed balances, students, collections, provider calls, posting gates or publication. Kadi's500 collection remains untouched.
+-15 focused tests passed (search4, mounted account screen1, preserved collection handoff10); build OK. Mounted real StudentAccounts with isolated reads selected0002, excluded Kadi and opened the same trial identity without any collection call. Auth-session command refused token minting for user-managed Auth; signed-in live browser acceptance remains unverified. Live SELECT confirmed the synthetic student's unchanged0002 identity and school.
+
 ## 2026-12-17 — Wafeq UI workflow redesign
 - Shared channel setup replaced separate add forms with one method/outlet dialog using unchanged authenticated sf_method_save and sf_outlet_save contracts. Validates both before writing, reuses identical methods, retains saved IDs after partial failure, refuses unknown-result retries, and reads both saved names/identities/relationship before success. Configuration omits employee grants.
 - Separate collection-permission tab edits existing method/outlet user lists; financial authority is read-only from sf_perm_status. Both matching screens hide rosters until requested and use one portal action menu; suppliers share one functional section with independent create/link confirmations. Service, mapping and policy edits use dialogs; Wafeq-specific sections collapse by default and technical simulations are advanced.
