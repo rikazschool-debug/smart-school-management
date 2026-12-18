@@ -1,5 +1,16 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Wafeq acceptance rerun —18 Dec2026
+- [x] Fix queued read-authority failure so only the unavailable connection is deferred; preserve unexpected errors, eight-attempt ceiling and service-only access. Four PGlite regression checks pass; forward migrations apply to test only.
+- [x] Prevent a stale sync finish from crashing the scheduler;21/21 actual test-backend sync/recovery checks and39/39 security checks pass with the alternate provider.
+- [x] Restore existing revoke/delete controls and connection audit in current five-tab setup, and disable archived settings; backend lifecycle33/33 previously verified. Browser lifecycle rerun remains in progress below.
+- [x] Latest regression1023/1023 in109 files, plus3 import-invoice checks; isolated final55/55, foundation27/27 and financial47/47. These are separate runs, not one inflated total.
+- [x] Official read-only check: backlog0 for approved2027/2028;252 successful invoice operations,252 source IDs,252 provider invoice IDs. No new financial send, no pending50 collection execution, no publication.
+- [x] Lifecycle browser reproduced reads of a just-deleted connection; evict its cached overview/details and clear selection before refresh.23 affected tests pass; clean full browser rerun remains in progress.
+- [ ] Finish current full browser/lifecycle reruns; retain exact failed steps rather than claiming positive display/export acceptance.
+- [ ] Complete500-source10/20-user load: first run timed out; diagnostic rerun in progress. Do not report performance acceptance before both cases finish.
+- [ ] Remaining real-role acceptance15/18 needs legitimate target-group sessions; latest-code autonomous deployment and further exact live scenarios await separate approval. No impersonation, scope widening or publication.
+
 ## Selected security fixes —18 Dec 2026,22:00 UTC
 - [x] Fixed only the nine requested findings: server-derived full-balance checkout, no phone disclosure, membership-derived assistant identity, bank-draft allowlists, approved webhook origins, platform-only organization activation, active-membership teacher visibility, staff approved quick replies, and server-derived staff template variables.
 - [x]243 focused tests in23 files passed, including direct PGlite proof for both payment RPCs, the bank allowlist, organization activation and immediate teacher revocation. Latest build OK. All nine active finding IDs were marked fixed; no other finding was changed or ignored.

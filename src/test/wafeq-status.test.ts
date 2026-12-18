@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const {rpc,from} = vi.hoisted(() => ({rpc:vi.fn(),from:vi.fn()}));
 vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: { rpc, from } }));
-import { syncAccountingEvents } from '../lib/wafeq-status.server';
+import { runWafeqSyncWorker, syncAccountingEvents } from '../lib/wafeq-status.server';
 const connection='22222222-2222-4222-8222-222222222222';
 const approval={id:'approval',connection,revision:1,organization:'demo',resources:['organization','customers'],expiresAt:'2099-01-01T00:00:00Z',origin:'https://rikaz.test'};
 const secret={org_id:'org',environment:'demo',status:'connected',revision:1,wafeq_organization_id:'demo',read_approval:approval,auth_method:'api_key',api_key:'synthetic'};
@@ -34,5 +34,18 @@ describe('current external event state reader',()=>{
   expect(await syncAccountingEvents('actor', 'org', connection, network)).toEqual({ processed: 0, needsReview: 1, noBalanceChanges: true });
   expect(network).not.toHaveBeenCalled();
   expect(rpc).toHaveBeenCalledWith('_wf_event_read_finish_fenced', expect.objectContaining({ _event_id: 'event', _resource: 'organization', _matched: false }));
+ });
+});
+
+describe('scheduled sync fencing', () => {
+ it('a stale finish is deferred without crashing the whole scheduler', async () => {
+  let claims = 0;
+  rpc.mockImplementation((name: string) => {
+   if (name === '_wf_sync_claim') return Promise.resolve({ data: claims++ === 0 ? { connection, org: 'org', actor: 'actor', resources: [], lease: 'old-lease' } : null, error: null });
+   if (name === '_wf_connection_authorize') return Promise.resolve({ data: null, error: { message: 'approval_changed' } });
+   if (name === '_wf_sync_finish') return Promise.resolve({ data: null, error: { message: 'sync_fence_changed' } });
+   return Promise.resolve({ data: null, error: null });
+  });
+  await expect(runWafeqSyncWorker(1)).resolves.toEqual({ completed: 0, deferred: 1, noBalanceChanges: true, financialPostingEnabled: false });
  });
 });

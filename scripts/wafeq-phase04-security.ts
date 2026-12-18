@@ -104,6 +104,7 @@ try {
   await must(admin.rpc('_wf_read_revoke', base));
   check('owner revocation ends continuous reads and is audited', (await must(admin.from('wf_connections').select('read_approval').eq('id', connection).single())).read_approval === null && !!(await admin.rpc('_wf_read_check', { _actor: f.owner, _connection: connection, _revision: 3, _organization: externalOrg, _resource: 'accounts', _action: 'sync' })).error);
   const audit = await must(client.rpc('wf_audit_list', { _org: org, _connection: connection })); check('owner approval and revocation are in immutable audit', JSON.stringify(audit).includes('read.approve') && JSON.stringify(audit).includes('read.revoke'));
+  mkdirSync('/tmp/wafeq-v4-v2/evidence', { recursive: true });
   writeFileSync('/tmp/wafeq-v4-v2/evidence/database-security.json', JSON.stringify({ passed: checks.length, checks, externalWafeqRequests: 0 }, null, 2));
   console.log(`DATABASE SECURITY ${checks.length}/${checks.length}`);
   if (!process.argv.includes('--keep')) await cleanup(f);

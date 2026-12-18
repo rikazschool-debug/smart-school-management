@@ -89,7 +89,11 @@ export async function runWafeqSyncWorker(limit = 5) {
       await rpc('_wf_sync_finish', { _connection: connection, _lease: claim['lease'], _ok: result.ok, _error: result.ok ? null : 'retryAfterSeconds' in result && Number(result.retryAfterSeconds) > 0 ? `retry_after:${Number(result.retryAfterSeconds)}` : 'error' in result ? String(result.error).slice(0, 250) : 'sync_deferred' });
       if (result.ok) completed++; else deferred++;
     } catch {
-      await rpc('_wf_sync_finish', { _connection: connection, _lease: claim['lease'], _ok: false, _error: 'sync_failed' });
+      try {
+        await rpc('_wf_sync_finish', { _connection: connection, _lease: claim['lease'], _ok: false, _error: 'sync_failed' });
+      } catch {
+        // A newer claim owns the queue row now; a stale reader must not crash the scheduler.
+      }
       deferred++;
     }
   }

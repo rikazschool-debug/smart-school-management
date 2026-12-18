@@ -2,14 +2,17 @@ import {createFixture,custody,purchase,expense,user,must,admin,cleanup,dir,file,
 import {stageWafeqSourceJourney,runSimulationWafeqWorker} from '../src/lib/wafeq-financial.server';
 import {writeFileSync} from 'node:fs';
 let f:Fixture|undefined;const results:any[]=[];
-try{f=await createFixture('multi-document-load');const fixture=f;
+try{f=await createFixture('multi-document-load');const fixture=f;console.log('LOAD_STAGE fixture-ready');
  // One real generated supplier is deliberately mapped by the synthetic fixture owner, rather than fabricated.
  const contact=await must(admin.rpc('_wf_alt_request',{_actor:f.owner.id,_org:f.org,_connection:f.connection,_organization:'synthetic-'+f.org,_resource:'contacts',_method:'POST',_id:null,_payload:{name:'مورد اختبار وافق',is_supplier:true,external_id:'four-load-supplier'},_token:key(),_offset:0,_limit:100})) as any;
  await must(admin.from('wf_mappings').update({value:{account_id:'synthetic-accounts-1',tax_rate_id:'synthetic-tax-rates-1',contact_id:contact.body.id}}).eq('connection_id',f.connection).eq('category','expense').eq('key','default'));
- const funded=await custody(f,20000);const actors=[];for(let n=0;n<20;n++){const a=await user(f.run);f.actors.push(a);await must(admin.from('memberships').insert({org_id:f.org,user_id:a.id,role:'org_owner',is_active:true}));actors.push(a);}
+ console.log('LOAD_STAGE supplier-ready');
+ const funded=await custody(f,20000);console.log('LOAD_STAGE custody-funded');const actors=[];for(let n=0;n<20;n++){const a=await user(f.run);f.actors.push(a);await must(admin.from('memberships').insert({org_id:f.org,user_id:a.id,role:'org_owner',is_active:true}));actors.push(a);}
+ console.log('LOAD_STAGE twenty-actors-ready');
  for(const concurrency of (process.argv.includes('--20-only')?[20]:[10,20])){
   const secret=concurrency===10?'synthetic_four__rate_limit':'synthetic_four__lost_response';await must(admin.rpc('_wf_connection_save',{_actor:f.owner.id,_org:f.org,_id:f.connection,_p:{name:'اختبار حمل متعدد المستندات',environment:'demo',auth_method:'api_key'},_api_key:secret}));const c=await must(admin.from('wf_connections').select('revision').eq('id',f.connection).single());await must(admin.rpc('_wf_record_test',{_actor:f.owner.id,_connection:f.connection,_revision:c.revision,_ok:true,_state:'connected',_error:null,_organization:{id:'synthetic-'+f.org,name:'Synthetic load'}}));
   const before=await admin.from('wf_operations').select('id',{count:'exact',head:true}).eq('connection_id',f.connection);if(before.error)throw before.error;const baseline=before.count??0;const times:number[]=[];let failures=0;const graphs:string[]=[];const started=performance.now();
+  console.log('LOAD_STAGE prepare-sources',concurrency);
   const inputs:{source:string;refund:string}[]=new Array(500);const prepStart=performance.now();
   // Source creation is fixture preparation, not financial worker load. Bound operational writers
   // so this test measures 10/20 accounting users rather than contention in the custody entry forms.
@@ -17,6 +20,7 @@ try{f=await createFixture('multi-document-load');const fixture=f;
    const order=await purchase(fixture,funded.id,20);const source=await expense(fixture,funded.id,10,{purchase_request_id:order,invoice_no:`MULTI-${concurrency}-${index}`,description:`مصدر حمل ${concurrency}-${index}`,tax_invoice:index%5===0,lines:[{description:'مواد',amount:10,taxable:index%5===0}]});
    const refund=await must(fixture.holder.client.rpc('pc_refund_create',{_expense:source,_amount:5,_reason:'رد جزء من مشتريات الحمل',_key:key()})) as string;await file(fixture,'refund',refund,fixture.holder);await must(fixture.accountant.client.rpc('pc_refund_decide',{_id:refund,_collect:true,_reason:null}));inputs[index]={source,refund};
   }}));const fixturePreparationMs=performance.now()-prepStart;
+  console.log('LOAD_STAGE sources-ready',concurrency);
   await Promise.all(actors.slice(0,concurrency).map(async(a,worker)=>{
    for(let index=worker;index<inputs.length;index+=concurrency){const t=performance.now();try{
     const {source,refund}=inputs[index]!;

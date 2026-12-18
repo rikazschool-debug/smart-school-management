@@ -110,7 +110,7 @@ try{
  for(const kind of ['tuition','transport']) await db.query("insert into sf_prices(id,school_id,year_id,kind,status) values(gen_random_uuid(),$1,$2,$3,'approved')",[s1,year,kind]);
  const general=rate('VAT on Sales'),citizen=rate('Zero-Rated Domestic Sales');
  const value={account_id:account('417')!.external_id,tax_rate_id:general.external_id,citizen_tax_rate_id:citizen.external_id,citizen_exemption_reason:'VATEX-SA-EDU',tax_schema_version:2};
- const save=(key:string,v:any,approved=true)=>one('select _wf_mapping_save($1,$2,null,$3) id',[owner,org,{connection_id:c,school_id:s1,year_id:year,category:'revenue',key,value:v,approved}]);
+ const save=(key:string,v:any,approved=true)=>one('select _wf_mapping_save($1,$2,null,$3) id',[owner,org,{connection_id:c,school_id:s1,year_id:year,category:'revenue',key,value:v,approved,effective_from:'2026-01-01'}]);
  const mapping=(await save('revenue.tuition',value)).id;check('actual references accept explicit tuition mapping',!!mapping);
  check('overlapping revenue mapping refused',await refused('select _wf_mapping_save($1,$2,null,$3)',[owner,org,{connection_id:c,school_id:s1,year_id:year,category:'revenue',key:'revenue.tuition',value,approved:true}]));
  check('transport cannot use citizen education tax',await refused('select _wf_mapping_save($1,$2,null,$3)',[owner,org,{connection_id:c,school_id:s1,year_id:year,category:'revenue',key:'revenue.transport',value:{...value,account_id:account('418')!.external_id},approved:true}]));
@@ -129,11 +129,11 @@ try{
 
  await db.query('update wf_reference set removed_at=null where connection_id=$1',[c]);
  const branch=real.find(r=>r.resource==='branches')!.external_id;
- await db.query('insert into wf_school_links(connection_id,school_id,branch_id,approved,created_by) values($1,$2,$3,true,$4)',[c,s1,branch,owner]);
+ await db.query("insert into wf_school_links(connection_id,school_id,branch_id,approved,created_by,effective_from) values($1,$2,$3,true,$4,'2026-01-01')",[c,s1,branch,owner]);
  const policies:any={D02:{customer_type:'student'},D03:{invoice_type:'standard'},D04:{currency:'SAR'},D05:{tax_amount_type:'TAX_EXCLUSIVE'},D06:{issue_mode:'draft_only'},D08:{discount_mode:'approved_rikaz_source'},D17:{invoice_prefix:'LOCAL'},D18:{period_open:true},D21:{recognition_mode:'approved_obligation'}};
- for(const [key,value] of Object.entries(policies)) await db.query("insert into wf_mappings(connection_id,category,key,value,approved,created_by) values($1,'policy',$2,$3,true,$4)",[c,key,value,owner]);
+ for(const [key,value] of Object.entries(policies)) await db.query("insert into wf_mappings(connection_id,category,key,value,approved,created_by,effective_from) values($1,'policy',$2,$3,true,$4,'2026-01-01')",[c,key,value,owner]);
  await db.query("insert into wf_reference(connection_id,resource,external_id,payload) values($1,'customers','synthetic-contact',$2)",[c,{id:'synthetic-contact',name:'Local only'}]);
- await db.query("insert into wf_mappings(connection_id,school_id,category,key,value,approved,created_by) values($1,$2,'revenue',$3,$4,true,$5)",[c,s1,'customer.'+student,{contact_id:'synthetic-contact'},owner]);
+ await db.query("insert into wf_mappings(connection_id,school_id,category,key,value,approved,created_by,effective_from) values($1,$2,'revenue',$3,$4,true,$5,'2026-01-01')",[c,s1,'customer.'+student,{contact_id:'synthetic-contact'},owner]);
  await db.query("insert into sf_obligations(id,student_id,school_id,year_id,term,kind,original,amount,status,due_date,accounting_confirmed) values($1,$2,$3,$4,1,'tuition',1000,1000,'pending','2026-12-14',false)",[ob,student,s1,year]);
  await db.query("select wf_tax_identity_set($1,$2,$3,'saudi','Local tax acceptance')",[org,c,student]);
  const projection=(await one("select _wf_source_projection($1,$2,$3,'sf_obligations',$4) p",[owner,org,c,ob])).p;

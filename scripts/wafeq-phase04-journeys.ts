@@ -43,7 +43,9 @@ try {
  const parent = await must(admin.auth.admin.createUser({ email: `wf-parent-${crypto.randomUUID()}@rikaz.test`, password: `Wf-${crypto.randomUUID()}`, email_confirm: true }));
  if (!parent.user) throw new Error('guardian_account_missing');
  run.addUser(parent.user.id);
- const kids = await must(admin.from('students').insert([1, 2].map(n => ({ school_id: school, full_name: `ابن رحلة ${n}`, status: 'active' }))).select('id'));
+ const kids = [] as { id: string }[];
+ // Fixture setup follows the app's row-by-row intake path; a multi-row Auth/numbering stress test is separate.
+ for (const n of [1, 2]) kids.push(await must(admin.from('students').insert({ school_id: school, full_name: `ابن رحلة ${n}`, status: 'active' }).select('id').single()));
  const guardian = await must(admin.from('guardians').insert({ school_id: school, full_name: 'ولي أمر رحلة وافق', user_id: parent.user.id }).select('id').single());
  await must(admin.from('student_guardians').insert(kids.map(kid => ({ school_id: school, student_id: kid.id, guardian_id: guardian.id, relationship: 'father', verified: true, can_follow: true }))));
  const obligations = await must(admin.from('sf_obligations').insert(kids.map((kid, index) => ({ school_id: school, student_id: kid.id, year_id: year.id, term: 1, kind: 'tuition', price_snapshot: { synthetic: true }, original: index ? 80 : 100, amount: index ? 80 : 100, status: 'pending', due_date: '2026-12-13' }))).select('id,amount'));

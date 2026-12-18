@@ -1462,3 +1462,15 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 | WhatsApp staff templates | Server conversation contact/branch values | Staff-supplied template variable text |
 
 No new role grant or privileged browser path was introduced. Database proofs used isolated PGlite and synthetic fixtures; no real user permission or data was changed.
+
+## Wafeq acceptance rerun —18 Dec2026
+| Path | Authority retained | Verified boundary |
+|---|---|---|
+| Sync queue claim | service_role only; owner read approval and current connection/org checks | Unavailable authority deferred alone; next valid connection continues; unexpected failures remain visible; eight-attempt ceiling |
+| Current setup revoke/delete | Existing authenticated owner server functions and database guards | Reuse only; delete shown only for can_delete; archived settings read-only; no new grant |
+| Current connection audit | Existing wf_audit_list scoped to caller organization/connection | Read-only; no secret return or edit path |
+| Financial rerun | Existing saved posting/year/owner gates | Read-only official evidence this turn; existing50 remains unconfirmed and not sent |
+
+Positive target-group15/18 browser acceptance and latest-code autonomous deployment remain unverified; isolated role tests never replace them. No permissions were added to real users.
+
+Deletion clears only the removed connection from the current caller cache; it never changes permission checks or suppresses genuine access denials. Full clean browser rerun remains separate from backend lifecycle acceptance.
