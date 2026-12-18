@@ -247,13 +247,88 @@ export async function recoverSimulationWafeqOperation(actor: string, org: string
  const recovered = await rpc('_wf_sim_resolve', { _actor: actor, _org: org, _connection: connection, _id: id, _fence: stored.data.fence, _document: document });
  return { recovered: recovered === true, simulationOnly: true, realPostingEnabled: false };
 }
-/** Installed real worker entry. The database's hard-false posting constraint stays authoritative. */
-export async function runExternalWafeqWorker(actor: string, org: string, recordedCollectionId?:string, obligationIds?: string[]) {
+type InvoiceBatchScope = { connection: { id: string; org_id: string; financial_posting_enabled: boolean; posting_year_ids: string[] | null; status: string; environment: string }; schoolIds: string[] };
+/** Owner-only invoice scope: the exact open demo connection, approved year and its approved branch links. */
+async function invoiceBatchScope(actor: string, org: string, connection: string, yearId: string): Promise<InvoiceBatchScope> {
+ if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection, _action: 'manage' });
+ if (await rpc('_wf_owner', { _org: org, _actor: actor }) !== true) throw new Error('owner_required');
+ const current = await supabaseAdmin.from('wf_connections').select('id,org_id,financial_posting_enabled,posting_year_ids,status,environment').eq('id', connection).eq('org_id', org).single();
+ if (current.error || !current.data.financial_posting_enabled || current.data.status !== 'connected' || current.data.environment !== 'demo') throw new Error('financial_posting_disabled');
+ if (!postingYearAllowed(current.data.posting_year_ids as string[] | null, 'sf_obligations', [yearId])) throw new Error('posting_year_not_approved');
+ const links = await supabaseAdmin.from('wf_school_links').select('school_id').eq('connection_id', connection).eq('approved', true).is('cancelled_at', null);
+ if (links.error) throw new Error('worker_queue_unavailable');
+ const schoolIds = links.data.map(link => String(link.school_id));
+ const year = schoolIds.length ? await supabaseAdmin.from('academic_years').select('id').eq('id', yearId).in('school_id', schoolIds).maybeSingle() : { data: null, error: null };
+ if (year.error || !year.data) throw new Error('posting_year_not_approved');
+ return { connection: current.data, schoolIds };
+}
+/** Read a bounded, exact backlog; this Supabase project disables PostgREST aggregate functions. */
+export async function readWafeqInvoiceBacklog(actor: string, org: string, connection: string, yearId: string) {
+ const scope = await invoiceBatchScope(actor, org, connection, yearId);
+ const result = await supabaseAdmin.from('sf_obligations').select('id,amount', { count: 'exact' }).eq('year_id', yearId).in('school_id', scope.schoolIds).eq('status', 'pending').is('wafeq_id', null).limit(10000);
+ if (result.error) throw new Error('worker_queue_unavailable');
+ if (result.count != null && result.count > result.data.length) throw new Error('backlog_incomplete_read');
+ const ids = result.data.map(row => String(row.id));
+ const successful = ids.length ? await supabaseAdmin.from('wf_operations').select('source_id').eq('connection_id', connection).eq('source_type', 'sf_obligations').eq('operation', 'invoice.create').eq('state', 'succeeded').not('wafeq_id', 'is', null).in('source_id', ids) : { data: [], error: null };
+ if (successful.error) throw new Error('worker_queue_unavailable');
+ const issued = new Set(successful.data.map(row => String(row.source_id)));
+ const waiting = result.data.filter(row => !issued.has(String(row.id)));
+ return { pending: waiting.length, amount: waiting.reduce((sum, row) => sum + Number(row.amount ?? 0), 0), yearId, connectionId: connection };
+}
+/** One cursor-bound DRAFT-invoice batch. Prior successes are reused, terminal failures stay held, and no payment is staged. */
+export async function processWafeqInvoiceBatch(actor: string, org: string, connection: string, yearId: string, cursor: string | null, reason: string, limit = 10) {
+ const scope = await invoiceBatchScope(actor, org, connection, yearId);
+ const size = Math.max(1, Math.min(Math.trunc(limit), 10));
+ let query = supabaseAdmin.from('sf_obligations').select('id,amount,student_id,school_id').eq('year_id', yearId).in('school_id', scope.schoolIds).eq('status', 'pending').is('wafeq_id', null).order('id');
+ if (cursor) query = query.gt('id', cursor);
+ const selected = await query.limit(size);
+ if (selected.error) throw new Error('worker_queue_unavailable');
+ const rows = selected.data;
+ const sourceIds = rows.map(row => String(row.id));
+ const prior = sourceIds.length ? await supabaseAdmin.from('wf_operations').select('source_id,state,wafeq_id,last_error').eq('connection_id', connection).eq('source_type', 'sf_obligations').eq('operation', 'invoice.create').in('source_id', sourceIds) : { data: [], error: null };
+ if (prior.error) throw new Error('worker_queue_unavailable');
+ const priorSuccess = new Map(prior.data.filter(item => item.state === 'succeeded' && item.wafeq_id).map(item => [String(item.source_id), item]));
+ const targets = sourceIds.filter(id => !priorSuccess.has(id));
+ if (targets.length) await runExternalWafeqWorker(actor, org, undefined, targets, { connectionId: connection, prepareSources: false, limit: size });
+ const after = sourceIds.length ? await supabaseAdmin.from('wf_operations').select('source_id,state,wafeq_id,last_error').eq('connection_id', connection).eq('source_type', 'sf_obligations').eq('operation', 'invoice.create').in('source_id', sourceIds) : { data: [], error: null };
+ if (after.error) throw new Error('worker_queue_unavailable');
+ const items = rows.map(row => {
+  const sourceId = String(row.id), existing = priorSuccess.get(sourceId), current = after.data.find(item => String(item.source_id) === sourceId && item.state === 'succeeded' && item.wafeq_id) ?? after.data.find(item => String(item.source_id) === sourceId);
+  const succeeded = !!(existing || (current?.state === 'succeeded' && current.wafeq_id));
+  return { sourceId, amount: Number(row.amount), state: succeeded ? 'succeeded' : String(current?.state ?? 'held'), documentId: existing?.wafeq_id ?? current?.wafeq_id ?? null, code: succeeded ? null : safeWafeqOperationCode(String(current?.last_error ?? 'policy_or_dependency_missing')), reused: !!existing };
+ });
+ const sent = items.filter(item => item.state === 'succeeded' && !item.reused).length;
+ const review = items.filter(item => item.state !== 'succeeded').length;
+ const nextCursor = rows.length ? String(rows[rows.length - 1]!.id) : cursor;
+ const done = rows.length < size;
+ const audit = await supabaseAdmin.rpc('_wf_audit' as never, { _org: org, _connection: connection, _actor: actor, _action: 'worker.invoice_batch', _before: null, _after: { year_id: yearId, scanned: items.length, sent, review, done }, _reason: reason } as never);
+ return { items, scanned: items.length, sent, review, done, nextCursor, auditRecorded: !audit.error };
+}
+/** Existing scheduler: recover/process already-staged financial operations only; new facts still use their source handoff. */
+export async function runScheduledWafeqFinancialWorker(limit = 5) {
+ if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ const live = await supabaseAdmin.from('wf_connections').select('id,org_id').eq('financial_posting_enabled', true).eq('status', 'connected').eq('environment', 'demo');
+ if (live.error) throw new Error('worker_connections_unavailable');
+ let processed = 0, deferred = 0;
+ for (const connection of live.data) {
+  const opened = await supabaseAdmin.from('wf_audit').select('actor').eq('org_id', connection.org_id).eq('connection_id', connection.id).eq('action', 'posting.enabled').order('created_at', { ascending: false }).limit(1).maybeSingle();
+  if (opened.error || !opened.data?.actor || await rpc('_wf_owner', { _org: connection.org_id, _actor: opened.data.actor }) !== true) { deferred++; continue; }
+  try {
+   const result = await runExternalWafeqWorker(String(opened.data.actor), String(connection.org_id), undefined, undefined, { connectionId: String(connection.id), prepareSources: false, limit });
+   processed += result.processed; deferred += 'deferred' in result ? result.deferred : 0;
+  } catch { deferred++; }
+ }
+ return { enabled: true as const, connections: live.data.length, processed, deferred, stagedSourcesOnly: true };
+}
+
+/** Installed real worker entry. The database posting gate and owner-approved years stay authoritative. */
+export async function runExternalWafeqWorker(actor: string, org: string, recordedCollectionId?:string, obligationIds?: string[], options?: { connectionId?: string; prepareSources?: boolean; limit?: number }) {
  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
  const listed = await supabaseAdmin.from('wf_connections').select('id,revision,financial_posting_enabled,posting_year_ids,status,environment,wafeq_organization_id').eq('org_id', org);
  if (listed.error) throw new Error('worker_connections_unavailable');
- const connections = listed.data.filter(c => c.financial_posting_enabled && c.status === 'connected' && c.environment === 'demo');
- if (!isConnectionTestBackend(process.env['SUPABASE_URL']) || !connections.length) return { enabled: false as const, processed: 0, reason: 'financial_posting_disabled' };
+ const connections = listed.data.filter(c => c.financial_posting_enabled && c.status === 'connected' && c.environment === 'demo' && (!options?.connectionId || c.id === options.connectionId));
+ if (!connections.length) return { enabled: false as const, processed: 0, deferred: 0, reason: 'financial_posting_disabled' };
  let processed = 0;
  let deferred = 0;
  for (const connection of connections) {
@@ -266,18 +341,18 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
    try {const target=await stageWafeqSourceJourney(actor,org,connection.id,'sf_collections',recordedCollectionId,event.data.id);targetIds=[target.id,...target.dependencies].filter((id):id is string=>typeof id==='string');}
    catch {deferred++;continue;}
   } else if (obligationIds) {
-   // Student-save handoff visits only that student's own invoices; a source that cannot be staged stays held.
+   // Student-save and bulk handoffs visit only their selected invoices; a source that cannot be staged stays held.
    targetIds=[];
    for (const obligation of obligationIds) {
     try { targetIds.push(String((await stageWafeqSourceJourney(actor,org,connection.id,'sf_obligations',obligation)).id)); }
     catch { deferred++; }
    }
    if(!targetIds.length) continue;
-  } else await prepareWafeqOutbox(actor, org, connection.id);
+  } else if (options?.prepareSources !== false) await prepareWafeqOutbox(actor, org, connection.id);
   await rpc('_wf_fin_recover_expired', { _actor: actor, _org: org, _connection: connection.id });
   let pending = supabaseAdmin.from('wf_operations').select('id,state,operation,request_payload,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).or('state.eq.unknown,and(attempts.lt.5,or(last_error.is.null,last_error.neq.dead_letter))');
   if(targetIds) pending=pending.in('id',targetIds);
-  const queue=await pending.order('created_at').limit(20);
+  const queue=await pending.order('created_at').limit(Math.max(1, Math.min(options?.limit ?? 20, 20)));
   if (queue.error) throw new Error('worker_queue_unavailable');
   for (const item of queue.data) {
    try {

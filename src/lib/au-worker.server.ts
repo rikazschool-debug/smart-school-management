@@ -31,7 +31,9 @@ export async function handleAutomationWorker(request: Request) {
     const msgs = await dispatchAuMessages(20);
     const contacts = await runWafeqContactAutoWorker(10);
     const wafeq = await runWafeqSyncWorker(5);
-    return Response.json({ files, msgs, contacts, wafeq });
+    const { runScheduledWafeqFinancialWorker } = await import('./wafeq-financial.server');
+    const financial = await runScheduledWafeqFinancialWorker(5);
+    return Response.json({ files, msgs, contacts, wafeq, financial });
   } catch {
     return Response.json({ reason: "deferred" }, { status: 503 });
   }

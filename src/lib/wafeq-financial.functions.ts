@@ -91,6 +91,15 @@ export const prepareWafeqOutboxOperations=createServerFn({method:'POST'}).middle
  const {prepareWafeqOutbox}=await import('./wafeq-financial.server');
  return prepareWafeqOutbox(context.userId,data.orgId,data.connectionId);
 });
+const invoiceYear=scope.extend({yearId:z.string().uuid()});
+export const getWafeqInvoiceBacklog=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(invoiceYear).handler(async({data,context})=>{
+ const {readWafeqInvoiceBacklog}=await import('./wafeq-financial.server');
+ return readWafeqInvoiceBacklog(context.userId,data.orgId,data.connectionId,data.yearId);
+});
+export const sendWafeqInvoiceBatch=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(invoiceYear.extend({cursor:z.string().uuid().nullable(),reason:z.string().trim().min(3).max(500),limit:z.number().int().min(1).max(10).default(10)})).handler(async({data,context})=>{
+ const {processWafeqInvoiceBatch}=await import('./wafeq-financial.server');
+ return processWafeqInvoiceBatch(context.userId,data.orgId,data.connectionId,data.yearId,data.cursor,data.reason,data.limit);
+});
 const pair=z.object({leftOrg:z.string().uuid(),leftConnection:z.string().uuid(),rightOrg:z.string().uuid(),rightConnection:z.string().uuid(),key:z.string().regex(/^[A-Za-z0-9_.:-]{1,128}$/),leftNodes:z.array(z.record(z.string(),z.unknown())).min(1).max(100),rightNodes:z.array(z.record(z.string(),z.unknown())).min(1).max(100)});
 export const approveWafeqPair=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(pair).handler(async({data,context})=>{
  const {approveWafeqPairSide}=await import('./wafeq-pairs.server'); return approveWafeqPairSide(context.userId,data);

@@ -1,5 +1,14 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Complete remaining Wafeq integration —18 Dec Riyadh
+- [x] Repair the two customer-link readback tests without weakening current payload/persistence proof (fixture now carries the required name/type/phone; 4/4 readback tests pass).
+- [x] Add owner-confirmed cursor-paged DRAFT invoice batches for the exact open connection/year, with per-row results, audit and no successful-operation replay.
+- [x] Review synthetic0004 and the incomplete legacy synthetic contacts without inventing identity/C-Smart data or touching genuine students (0004 remains review/held with no contact run; incomplete legacy identity remains unchanged).
+- [x] Run staged financial recovery in the existing authenticated scheduler, restricted to the opener/open years; latest-code callback proof is covered by worker tests, while live scheduler execution is recorded separately.
+- [ ] Close acceptance15/18 with actual isolated authorized role sessions for display/PDF/export and same-org child/branch privacy; retain independent-origin evidence limits (external user-managed Auth still prevents claiming this).
+- [ ] Recheck the live backlog and process only qualified records in small batches; no duplicate invoice/payment or prior-document rewrite (first live DRAFT1000 passed; remaining run in progress).
+- [ ] Run affected regression/browser/provider-read checks, update evidence, and publish only after the fixes pass.
+
 ## Excel student import with intake fields and automatic Wafeq invoices —18 Dec Riyadh
 - [x] Expanded the student workbook with intake identity/nationality/address/guardian fields, term choice and per-term due dates; legacy blank terms retain both and blank nationality follows the owner's ID rule.
 - [x] Applied term/date choices only to newly created students or placements; caller-bound edit/place/enrollment checks precede the service-only writer, which refuses paid/accounting-linked changes. Re-import skips financial writes.
