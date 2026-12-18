@@ -6,8 +6,9 @@
 - [x] Review synthetic0004 and the incomplete legacy synthetic contacts without inventing identity/C-Smart data or touching genuine students (0004 remains review/held with no contact run; incomplete legacy identity remains unchanged).
 - [x] Run staged financial recovery in the existing authenticated scheduler, restricted to the opener/open years; latest-code callback proof is covered by worker tests, while live scheduler execution is recorded separately.
 - [ ] Close acceptance15/18 with actual isolated authorized role sessions for display/PDF/export and same-org child/branch privacy; retain independent-origin evidence limits (external user-managed Auth still prevents claiming this).
-- [ ] Recheck the live backlog and process only qualified records in small batches; no duplicate invoice/payment or prior-document rewrite (first live DRAFT1000 passed; remaining run in progress).
-- [ ] Run affected regression/browser/provider-read checks, update evidence, and publish only after the fixes pass.
+- [x] Live backlog finished: first invoice plus248 batch sends =249 new invoices; all250 pending2027/2028 sources have successful official operations, amount611300 SAR; remaining0, duplicate source/document IDs0. Older blocked operation outside this backlog preserved.
+- [x] All Wafeq regression tests1002/1002 and affected checks112/112 passed; initial official DRAFT readback and final source/operation integrity verified. Signed-in browser acceptance remains blocked as above.
+- [ ] Publish latest fixes only after explicit approval; autonomous latest-code scheduler and advanced live financial scenarios remain separately unverified.
 
 ## Excel student import with intake fields and automatic Wafeq invoices —18 Dec Riyadh
 - [x] Expanded the student workbook with intake identity/nationality/address/guardian fields, term choice and per-term due dates; legacy blank terms retain both and blank nationality follows the owner's ID rule.
