@@ -3,7 +3,7 @@
 ## Invoice academic and guardian fields —18 Dec Riyadh
 - [x] Official GET verified12 definitions; shared original year/term mapping supports separate document/line scopes in preview and worker. Future guardian data uses independent fields without notes duplication.
 - [x]182 focused tests passed; build OK. Actual read-only0002 preview proved guardian IDs and both term fields, and identified numeric year mismatch; no financial sends, prior-document edits or publication.
-- [ ] Numeric line-item year requires owner choice: full academic-year text versus start year only.
+- [x] Owner changed the SALES line-item year to TEXT and chose the full original year. Official GET plus read-only0002 preview proved 2027/2028 in cf_M2t4Cp8vFjJkt3xPrxANYV, both term fields and separate guardian fields with no academic blockers; provider writes0, no sends or publication.
 
 ## Edit open sending scope —18 Dec Riyadh
 - [x] Existing owner switch edits schools/years with saved selections prechecked, cancel and explicit confirmation/reason; one enabled update, never temporary closure.
