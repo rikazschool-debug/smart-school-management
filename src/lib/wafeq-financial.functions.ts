@@ -20,6 +20,27 @@ export const processRecordedStudentCollection=createServerFn({method:'POST'}).mi
  const {processRecordedCollection}=await import('./wafeq-financial.server');
  return processRecordedCollection(context.userId,saved['org_id'],data.collectionId);
 });
+/** Per-imported-student fee choices: caller-bound permissions and placement are proved before the service-only writer. */
+export const prepareImportedStudentFees=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({
+ studentId:z.string().uuid(),yearId:z.string().uuid(),
+ terms:z.array(z.number().int().min(1).max(2)).min(1).max(2).refine(v=>new Set(v).size===v.length),
+ due1:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),due2:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+})).handler(async({data,context})=>{
+ if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('إعداد رسوم الاستيراد متاح في بيئة الاختبار فقط');
+ const student=await context.supabase.from('students').select('id,school_id').eq('id',data.studentId).single();
+ if(student.error) throw new Error('الطالب غير متاح');
+ const [edit,place,enrollment]=await Promise.all([
+  context.supabase.rpc('can_edit_students',{_school:student.data.school_id}),
+  context.supabase.rpc('can_place_students',{_school:student.data.school_id}),
+  context.supabase.from('enrollments').select('id').eq('student_id',data.studentId).eq('school_id',student.data.school_id).eq('year_id',data.yearId).eq('status','active').maybeSingle(),
+ ]);
+ if(edit.error||place.error||edit.data!==true||place.data!==true) throw new Error('غير مصرح');
+ if(enrollment.error||!enrollment.data) throw new Error('الطالب غير مسكّن في هذا العام');
+ const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+ const saved=await supabaseAdmin.rpc('_student_import_fees' as never,{_student:data.studentId,_year:data.yearId,_terms:data.terms,_due1:data.due1,_due2:data.due2} as never);
+ if(saved.error) throw new Error(saved.error.message);
+ return saved.data as {fees:number;skipped:number};
+});
 /** After a student is saved: issue their invoices automatically when sending is open for their year. */
 export const issueSavedStudentInvoices=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid()})).handler(async({data,context})=>{
  const student=await context.supabase.from('students').select('id,school_id,schools!inner(org_id)').eq('id',data.studentId).single();

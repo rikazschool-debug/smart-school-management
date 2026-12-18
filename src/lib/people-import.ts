@@ -1,6 +1,7 @@
 // Pure helpers for student/teacher Excel import and single add (shared rules, unit-tested in people-import.test.ts).
 // Reads ministry-style reports (titles, merged cells, two-line headers, one sheet per section) and the blank Rikaz templates.
 import * as XLSX from "xlsx";
+import { COUNTRIES } from "./countries";
 
 export type PKind = "students" | "teachers";
 export type Field = { key: string; label: string; required?: boolean; hint: string; syn: string[] };
@@ -10,16 +11,27 @@ export const FIELDS: Record<IKind, Field[]> = {
   students: [
     { key: "full_name", label: "اسم الطالب", required: true, hint: "مطلوب — الاسم بالعربية", syn: ["اسم الطالب", "الاسم الكامل", "الاسم", "الإسم", "اسم الطالبة"] },
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
+    { key: "name_en", label: "الاسم بالإنجليزية", hint: "اختياري — حروف لاتينية؛ فارغ = يُقترح من الاسم العربي", syn: ["الاسم بالإنجليزية", "الاسم الانجليزي", "English name", "name en"] },
     { key: "national_id", label: "رقم الهوية", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["رقم الهوية", "رقمها", "الهوية", "السجل المدني", "رقم السجل المدني", "رقم الهوية/الإقامة"] },
     { key: "csmart_no", label: "رقم الطالب الداخلي — C‑Smart", hint: "يُكتب نصًا وتُحفظ الأصفار الأولى — مطلوب لدخول الطالب", syn: ["رقم الطالب الداخلي — C‑Smart", "رقم الطالب الداخلي", "رقم الطالب", "رقم C-Smart", "رقم سي سمارت", "C-Smart", "csmart"] },
     { key: "birth_date", label: "تاريخ الميلاد", hint: "ميلادي YYYY-MM-DD أو DD/MM/YYYY", syn: ["تاريخ الميلاد", "تاريخ الولادة", "date of birth"] },
-    { key: "gender", label: "الجنس", hint: "ذكر / أنثى", syn: ["الجنس", "النوع"] },
+    { key: "gender", label: "الجنس", hint: "ذكر / أنثى — ويُحدد منه النوع بنين/بنات تلقائيًا", syn: ["الجنس", "النوع"] },
+    { key: "nationality", label: "جنسية الطالب", hint: "مثل سعودي أو SA؛ فارغ = تُحدد من رقم الهوية وفق القاعدة المعتمدة", syn: ["جنسية الطالب", "الجنسية", "nationality"] },
     { key: "grade", label: "الصف", hint: "اسم الصف كما في ركاز", syn: ["الصف"] },
     { key: "section", label: "الفصل", hint: "اسم الشعبة كما في ركاز", syn: ["الفصل", "الشعبة"] },
+    { key: "terms", label: "الفصول المطلوبة", hint: "فصلان / الفصل الأول / الفصل الثاني؛ فارغ = فصلان", syn: ["الفصول المطلوبة", "الفصول الدراسية", "اختيار الفصول", "terms"] },
+    { key: "due1", label: "استحقاق الفصل الأول", hint: "YYYY-MM-DD؛ فارغ = التاريخ المعتمد لسعر الصف", syn: ["استحقاق الفصل الأول", "تاريخ استحقاق الفصل الأول", "due 1", "due1"] },
+    { key: "due2", label: "استحقاق الفصل الثاني", hint: "YYYY-MM-DD؛ فارغ = التاريخ المعتمد لسعر الصف", syn: ["استحقاق الفصل الثاني", "تاريخ استحقاق الفصل الثاني", "due 2", "due2"] },
+    { key: "addr_street", label: "الشارع", hint: "اختياري", syn: ["الشارع", "اسم الشارع", "street"] },
+    { key: "addr_district", label: "الحي", hint: "اختياري", syn: ["الحي", "المنطقة", "district"] },
+    { key: "addr_city", label: "المدينة", hint: "اختياري", syn: ["المدينة", "city"] },
+    { key: "addr_country", label: "الدولة", hint: "مثل السعودية أو SA", syn: ["الدولة", "بلد الإقامة", "country"] },
+    { key: "addr_short", label: "العنوان الوطني المختصر", hint: "اختياري — 4 أحرف لاتينية ثم 4 أرقام", syn: ["العنوان الوطني المختصر", "العنوان المختصر", "short address"] },
     { key: "guardian_name", label: "اسم ولي الأمر", hint: "مطلوب — يُضاف ولي الأمر ويُربط بالطالب تلقائيًا", syn: ["اسم ولي الأمر", "ولي الأمر", "اسم ولي الامر"] },
     { key: "guardian_id", label: "هوية ولي الأمر", hint: "مطلوب مع اسم ولي الأمر — 10 أرقام", syn: ["هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر"] },
     { key: "guardian_phone", label: "جوال ولي الأمر", hint: "اختياري — 05XXXXXXXX، يلزم لرمز الدخول ورسالة الجوال", syn: ["جوال ولي الأمر", "رقم جوال ولي الأمر", "جوال ولي الامر"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
+    { key: "guardian_nationality", label: "جنسية ولي الأمر", hint: "مثل سعودي أو SA", syn: ["جنسية ولي الأمر", "جنسية ولي الامر", "guardian nationality"] },
   ],
   guardians: [
     { key: "full_name", label: "اسم ولي الأمر", required: true, hint: "مطلوب", syn: ["اسم ولي الأمر", "ولي الأمر", "اسم ولي الامر", "الاسم"] },
@@ -132,6 +144,36 @@ export function parseDate(s: string): { v: string | null; err?: string; hijri?: 
   return { v: iso };
 }
 
+/** Fee due dates may be future dates, unlike birth dates. */
+export function parseDueDate(s: string): { v: string | null; err?: string } {
+  const t = s.trim();
+  if (!t) return { v: null };
+  const mt = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!mt) return { v: null, err: "استخدم YYYY-MM-DD" };
+  const y = Number(mt[1]), m = Number(mt[2]), d = Number(mt[3]);
+  const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  const dt = new Date(`${iso}T00:00:00Z`);
+  if (y < 2000 || y > 2200 || Number.isNaN(dt.getTime()) || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return { v: null, err: "تاريخ غير صالح" };
+  return { v: iso };
+}
+
+/** Blank keeps the legacy two-term import; explicit choices match the manual intake. */
+export function importTerms(value: unknown): number[] | null {
+  const v = norm(value);
+  if (!v || ["both", "فصلان", "الفصلان", "فصلين", "الفصلين", "كلاهما", "1,2", "1،2", "1+2"].includes(v)) return [1, 2];
+  if (["1", "first", "الاول", "الفصل الاول"].includes(v)) return [1];
+  if (["2", "second", "الثاني", "الفصل الثاني"].includes(v)) return [2];
+  return null;
+}
+
+/** ISO code, Arabic nationality or country text accepted by the intake pickers. */
+export function importCountry(value: unknown, mode: "nationality" | "country"): string | null {
+  const v = norm(value);
+  if (!v) return null;
+  const found = COUNTRIES.find((c) => norm(c.code) === v || norm(mode === "nationality" ? c.nationality : c.country) === v);
+  return found?.code ?? null;
+}
+
 export type RawRow = { sheet: string; line: number; values: Record<string, string>; formulas: string[] };
 export type Parsed = { rows: RawRow[]; mapping: Record<string, number>; headers: string[]; sheets: number; problems: string[] };
 
@@ -237,7 +279,14 @@ export function templateBook(kind: IKind): XLSX.WorkBook {
   for (let r = 1; r <= 1000; r++) f.forEach((_, c) => { const a = XLSX.utils.encode_cell({ r, c }); ws[a] = { t: "s", v: "", z: "@" }; });
   ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: 1000, c: f.length - 1 } });
   ws["!cols"] = f.map(() => ({ wch: 22 }));
-  const help = XLSX.utils.aoa_to_sheet([["العمود", "الوصف"], ...f.map((c) => [c.label, c.hint])]);
+  const extra = kind === "students" ? [
+    ["رقم ركاز", "يُولَّد تلقائيًا عند الحفظ؛ لا تضفه إلى الملف"],
+    ["الاسم المعروض والاسم بالإنجليزية", "يُقترحان تلقائيًا من اسم الطالب عند تركهما فارغين"],
+    ["العام الدراسي", "يُؤخذ من العام المحدد في أعلى صفحة الطلاب قبل الرفع"],
+    ["فاتورة وافق", "تُعالج تلقائيًا بعد حفظ الرسوم وفق مفتاح الإرسال والعام المسموح؛ النتيجة تظهر لكل طالب"],
+  ] : [];
+  const help = XLSX.utils.aoa_to_sheet([["العمود", "الوصف"], ...f.map((c) => [c.label, c.hint]), ...extra]);
+  help["!cols"] = [{ wch: 34 }, { wch: 100 }];
   const wb = XLSX.utils.book_new();
   wb.Workbook = { Views: [{ RTL: true }] };
   XLSX.utils.book_append_sheet(wb, ws, "البيانات");
@@ -268,6 +317,8 @@ export function sectionSuggestion(label: string): string | null {
 export type CheckedRow = RawRow & {
   data: Record<string, string | null>; errors: string[]; notes: string[];
   existingId?: string; section?: { id: string; year_id: string } | null; department_id?: string | null;
+  /** Tuition terms chosen in the file; blank legacy files retain both terms. */
+  terms?: number[];
   /** set when the file's grade/section has no exact match and no explicit choice yet */
   unmatchedSection?: { key: string; grade: string; section: string };
 };
@@ -323,6 +374,14 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
     if (nid) { if (seenId.has(nid)) e.push("رقم الهوية مكرر في الملف"); seenId.add(nid); }
     if (kind === "students") {
       if (!nid) e.push("رقم الهوية مطلوب (يدخل به الطالب)");
+      data["name_en"] = (v["name_en"] ?? "").replace(/\s+/g, " ").trim() || null;
+      if (data["name_en"] && !/^[A-Za-z .'-]+$/.test(data["name_en"]!)) e.push("الاسم بالإنجليزية بحروف لاتينية فقط");
+      if ((data["name_en"] ?? "").length > 120) e.push("الاسم بالإنجليزية طويل (حتى 120 حرفًا)");
+      const nationalityText = (v["nationality"] ?? "").trim();
+      const nationality = importCountry(nationalityText, "nationality");
+      if (nationalityText && !nationality) e.push("جنسية الطالب غير معروفة؛ اكتبها كما في قائمة الجنسيات أو رمزها مثل SA");
+      // Owner's approved import rule: ID starting 1 = Saudi, otherwise Yemeni when the column is blank.
+      data["nationality"] = nationality ?? (nid ? (nid.startsWith("1") ? "SA" : "YE") : null);
       const cs = normCsmart(v["csmart_no"]);
       if (cs === "") e.push("رقم C‑Smart: أرقام أو حروف لاتينية أو شرطة فقط");
       data["csmart_no"] = cs || null;
@@ -359,6 +418,25 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
           out.section = { id: sec.id, year_id: sec.year_id };
         } else out.section = { id: sec.id, year_id: sec.year_id };
       }
+      const terms = importTerms(v["terms"]);
+      if (!terms) e.push("الفصول المطلوبة: فصلان أو الفصل الأول أو الفصل الثاني");
+      else out.terms = terms;
+      for (const [key, term] of [["due1", 1], ["due2", 2]] as const) {
+        const due = parseDueDate(v[key] ?? "");
+        if (due.err) e.push(`${key === "due1" ? "استحقاق الفصل الأول" : "استحقاق الفصل الثاني"}: ${due.err}`);
+        data[key] = due.v;
+        if (due.v && terms && !terms.includes(term)) e.push(`أدخلت تاريخًا للفصل ${term === 1 ? "الأول" : "الثاني"} وهو غير محدد ضمن الفصول المطلوبة`);
+      }
+      const lengths = { addr_street: 120, addr_district: 80, addr_city: 80 } as const;
+      for (const [key, max] of Object.entries(lengths)) {
+        data[key] = (v[key] ?? "").replace(/\s+/g, " ").trim() || null;
+        if ((data[key] ?? "").length > max) e.push(`${FIELDS.students.find((f) => f.key === key)?.label ?? key}: حتى ${max} حرفًا`);
+      }
+      const countryText = (v["addr_country"] ?? "").trim();
+      data["addr_country"] = importCountry(countryText, "country");
+      if (countryText && !data["addr_country"]) e.push("الدولة غير معروفة؛ اكتبها كما في القائمة أو رمزها مثل SA");
+      data["addr_short"] = (v["addr_short"] ?? "").trim().toUpperCase() || null;
+      if (data["addr_short"] && !/^[A-Z]{4}\d{4}$/.test(data["addr_short"]!)) e.push("العنوان الوطني المختصر: 4 أحرف لاتينية ثم 4 أرقام");
       const gName = (v["guardian_name"] ?? "").trim(), gPhoneRaw = v["guardian_phone"] ?? "", gId = latinDigits(v["guardian_id"]).replace(/\D/g, "");
       if (gName || gPhoneRaw || gId) {
         const gp = normPhone(gPhoneRaw);
@@ -368,6 +446,9 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         if (!gId) e.push("هوية ولي الأمر مطلوبة");
         else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أرقام");
         data["guardian_name"] = gName || null; data["guardian_phone"] = gp; data["guardian_id"] = gId || null;
+        const guardianNationalityText = (v["guardian_nationality"] ?? "").trim();
+        data["guardian_nationality"] = importCountry(guardianNationalityText, "nationality");
+        if (guardianNationalityText && !data["guardian_nationality"]) e.push("جنسية ولي الأمر غير معروفة؛ اكتبها كما في قائمة الجنسيات أو رمزها مثل SA");
         const rel = norm(v["relationship"]); data["relationship"] = rel ? REL[rel] ?? null : "father";
         if (rel && !data["relationship"]) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");
       }

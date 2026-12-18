@@ -1,5 +1,11 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Excel student import with intake fields and automatic Wafeq invoices —18 Dec Riyadh
+- [x] Expanded the student workbook with intake identity/nationality/address/guardian fields, term choice and per-term due dates; legacy blank terms retain both and blank nationality follows the owner's ID rule.
+- [x] Applied term/date choices only to newly created students or placements; caller-bound edit/place/enrollment checks precede the service-only writer, which refuses paid/accounting-linked changes. Re-import skips financial writes.
+- [x] Reused the saved-student Wafeq invoice path sequentially, with per-row fee/invoice outcomes and both columns in the downloaded Excel report.
+- [x]33 focused tests passed. Actual isolated browser import saved one synthetic student's intake fields and one-term100SAR/due2027-09-15, downloaded the result workbook, made zero provider requests and no browser errors; re-import reused the student and skipped fee/invoice writes. Eight DB readbacks passed. Test orgs retired, no real students, provider sends or publication.
+
 ## Invoice academic and guardian fields —18 Dec Riyadh
 - [x] Official GET verified12 definitions; shared original year/term mapping supports separate document/line scopes in preview and worker. Future guardian data uses independent fields without notes duplication.
 - [x]182 focused tests passed; build OK. Actual read-only0002 preview proved guardian IDs and both term fields, and identified numeric year mismatch; no financial sends, prior-document edits or publication.

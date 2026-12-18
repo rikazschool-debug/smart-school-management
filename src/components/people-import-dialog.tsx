@@ -20,13 +20,16 @@ import { selectCls } from "@/components/ui/native-select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { arabicError } from "@/lib/session";
 import { provisionAccounts } from "@/lib/accounts.functions";
+import { issueSavedStudentInvoices, prepareImportedStudentFees } from "@/lib/wafeq-financial.functions";
+import { arabicToEnglishName, displayNameOf } from "@/lib/student-intake";
+import { importedInvoiceStage } from "@/lib/student-import-invoice";
 import { FIELDS, csmartKey, norm, parseWorkbook, sectionSuggestion, templateBook, validate, type CheckedRow, type Lookups, type PKind, type RawRow } from "@/lib/people-import";
 import { ACCOUNT_STATE } from "@/components/guardian-quick-add";
 import { GuardianSourcePick } from "@/components/guardian-source-pick";
 import { useT, t as tt } from "@/i18n";
 
 type Stage = { ok: boolean; msg: string } | null;
-type Result = { key: string; line: string; name: string; academic: Stage; placement: Stage; guardian: Stage; account: Stage; guardianAccount: Stage; row: CheckedRow };
+type Result = { key: string; line: string; name: string; academic: Stage; placement: Stage; guardian: Stage; account: Stage; guardianAccount: Stage; fees: Stage; invoice: Stage; feeCount?: number; financeNew?: boolean; row: CheckedRow };
 const TITLE: Record<PKind, string> = { get students() { return tt("w28.1012"); }, get teachers() { return tt("w28.1013"); } };
 
 type SecOpt = { id: string; label: string };
@@ -196,6 +199,8 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
   const yearId = (useWorkspaceYear(schoolId)?.year?.id as string | undefined) ?? null;
   const qc = useQueryClient();
   const provision = useServerFn(provisionAccounts);
+  const issueInvoice = useServerFn(issueSavedStudentInvoices);
+  const prepareFees = useServerFn(prepareImportedStudentFees);
   const fields = FIELDS[kind];
   const [open, setOpen] = useState<"import" | "single" | null>(null);
   const [buf, setBuf] = useState<ArrayBuffer | null>(null);
@@ -246,14 +251,15 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
     const out: Result[] = [];
     for (const r of list) {
       const key = `${r.sheet}:${r.line}`;
-      const res: Result = { key, line: `${r.sheet} · ${r.line}`, name: String(r.data["full_name"] ?? ""), academic: null, placement: null, guardian: null, account: null, guardianAccount: null, row: r };
+      const res: Result = { key, line: `${r.sheet} · ${r.line}`, name: String(r.data["full_name"] ?? ""), academic: null, placement: null, guardian: null, account: null, guardianAccount: null, fees: null, invoice: null, financeNew: !r.existingId, row: r };
+      if (prev?.find((p) => p.key === key)?.financeNew) res.financeNew = true;
       out.push(res);
       if (r.errors.length) { res.academic = { ok: false, msg: r.errors.join(tt("w28.443")) }; continue; }
       const d = r.data;
       let id = r.existingId ?? null;
       if (!id) {
         const payload: Row = kind === "students"
-          ? { school_id: schoolId, full_name: d["full_name"], display_name: d["display_name"] ?? null, national_id: d["national_id"], csmart_no: d["csmart_no"] ?? null, birth_date: d["birth_date"], gender: d["gender"], status: "active" }
+          ? { school_id: schoolId, full_name: d["full_name"], display_name: d["display_name"] || displayNameOf(String(d["full_name"] ?? "")), name_en: d["name_en"] || arabicToEnglishName(String(d["full_name"] ?? "")), national_id: d["national_id"], nationality: d["nationality"], csmart_no: d["csmart_no"] ?? null, birth_date: d["birth_date"], gender: d["gender"], addr_street: d["addr_street"], addr_district: d["addr_district"], addr_city: d["addr_city"], addr_country: d["addr_country"], addr_short: d["addr_short"], status: "active" }
           : { school_id: schoolId, full_name: d["full_name"], display_name: d["display_name"] ?? null, national_id: (lookups as { nidLocked?: boolean } | undefined)?.nidLocked ? null : d["national_id"], phone: d["phone"], email: d["email"], specialization: d["specialization"], department_id: r.department_id ?? null, status: "active" };
         const ins = await db.from(kind).insert(payload).select("id").single();
         if (ins.error) {
@@ -284,12 +290,27 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
           else {
             const en = await db.from("enrollments").insert({ student_id: id, section_id: r.section.id, year_id: r.section.year_id, school_id: schoolId });
             res.placement = en.error ? { ok: false, msg: arabicError(en.error) } : { ok: true, msg: tt("w28.1039") };
+            if (!en.error) res.financeNew = true;
           }
         }
         if (d["guardian_name"] && (d["guardian_id"] || d["guardian_phone"])) {
           const g = await db.rpc("upsert_student_guardian", { _student: id, _name: d["guardian_name"], _phone: d["guardian_phone"] ?? "", _national_id: d["guardian_id"] ?? "", _relationship: d["relationship"] ?? "father" });
           if (g.error) res.guardian = { ok: false, msg: arabicError(g.error) };
-          else { const gg = (g.data as Row[])[0] ?? {}; (res as Result & { gid?: string }).gid = gg["guardian_id"]; res.guardian = { ok: true, msg: gg["created"] ? tt("w28.1040") : tt("w28.1041") }; }
+          else {
+            const gg = (g.data as Row[])[0] ?? {}; const gid = String(gg["guardian_id"] ?? ""); (res as Result & { gid?: string }).gid = gid;
+            res.guardian = { ok: true, msg: gg["created"] ? tt("w28.1040") : tt("w28.1041") };
+            if (gid && d["guardian_nationality"]) {
+              const nat = await db.from("guardians").update({ nationality: d["guardian_nationality"] }).eq("id", gid).is("nationality", null);
+              if (nat.error) res.guardian = { ok: false, msg: `رُبط ولي الأمر، وتعذّر حفظ جنسيته: ${arabicError(nat.error)}` };
+            }
+          }
+        }
+        if (r.section && res.placement?.ok && res.financeNew) {
+          try {
+            const saved = await prepareFees({ data: { studentId: id!, yearId: r.section.year_id, terms: r.terms ?? [1, 2], due1: d["due1"] ?? null, due2: d["due2"] ?? null } });
+            res.feeCount = Number(saved.fees ?? 0);
+            res.fees = { ok: true, msg: res.feeCount ? `حُفظت ${res.feeCount} من رسوم الفصول المختارة وتواريخها` : "لم تُنشأ رسوم: تحقق من سعر الصف المعتمد" };
+          } catch (error) { res.fees = { ok: false, msg: arabicError(error) }; }
         }
       }
     }
@@ -308,6 +329,15 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
     };
     await apply(accKind, ids, (x, s) => { x.account = s; }, (x) => (x.row as CheckedRow & { savedId?: string }).savedId);
     if (gids.length) await apply("guardian", gids, (x, s) => { x.guardianAccount = s; }, (x) => (x as Result & { gid?: string }).gid);
+    if (kind === "students") {
+      // Sequential, one saved student at a time: the existing owner/year/authority gates and idempotency stay authoritative.
+      for (const x of out) {
+        const id = (x.row as CheckedRow & { savedId?: string }).savedId;
+        if (!id || !x.financeNew || !x.academic?.ok || !x.placement?.ok || x.fees?.ok === false) continue;
+        if (!x.feeCount) { x.invoice = { ok: false, msg: "لم تُرسل فاتورة: لا توجد رسوم منشأة؛ راجع سعر الصف ثم أعد المحاولة." }; continue; }
+        x.invoice = await importedInvoiceStage(id, async (studentId) => issueInvoice({ data: { studentId } }));
+      }
+    }
     const merged = prev ? prev.map((p) => out.find((o) => o.key === p.key) ?? p) : out;
     setResults(merged); setBusy(false);
     qc.invalidateQueries();
@@ -315,7 +345,7 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
     toast.success(tt("w28.1043", { p0: merged.length - failed, failed }));
     return merged;
   }
-  const hasFailure = (x: Result) => [x.academic, x.placement, x.guardian, x.account, x.guardianAccount].some((s) => s && !s.ok);
+  const hasFailure = (x: Result) => [x.academic, x.placement, x.guardian, x.account, x.guardianAccount, x.fees, x.invoice].some((s) => s && !s.ok);
 
   async function retry() {
     if (!results) return;
@@ -327,8 +357,8 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
   function downloadReport() {
     if (!results) return;
     const s = (x: Stage) => (x ? `${x.ok ? "✓" : "✗"} ${x.msg}` : "—");
-    const head = kind === "students" ? [tt("w28.825"), tt("w28.970"), tt("w28.1044"), tt("w28.1020"), tt("w28.362"), tt("w28.1045"), tt("w28.1046")] : [tt("w28.825"), tt("w28.970"), tt("w28.1044"), tt("w28.1047")];
-    const body = results.map((x) => kind === "students" ? [x.line, x.name, s(x.academic), s(x.placement), s(x.guardian), s(x.account), s(x.guardianAccount)] : [x.line, x.name, s(x.academic), s(x.account)]);
+    const head = kind === "students" ? [tt("w28.825"), tt("w28.970"), tt("w28.1044"), tt("w28.1020"), tt("w28.362"), "الرسوم", tt("w28.1045"), tt("w28.1046"), "فاتورة وافق"] : [tt("w28.825"), tt("w28.970"), tt("w28.1044"), tt("w28.1047")];
+    const body = results.map((x) => kind === "students" ? [x.line, x.name, s(x.academic), s(x.placement), s(x.guardian), s(x.fees), s(x.account), s(x.guardianAccount), s(x.invoice)] : [x.line, x.name, s(x.academic), s(x.account)]);
     const ws = XLSX.utils.aoa_to_sheet([head, ...body]); const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
     XLSX.utils.book_append_sheet(wb, ws, tt("w28.830")); XLSX.writeFile(wb, tt("w28.1048", { p0: TITLE[kind] }));
   }
@@ -456,13 +486,13 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
               <div className="max-h-80 overflow-auto rounded-lg border">
                 <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr>
                   <th className="p-1.5 text-start">{tt("w28.861")}</th><th className="p-1.5 text-start">{tt("w28.970")}</th><th className="p-1.5 text-start">{tt("w28.1044")}</th>
-                  {kind === "students" && <><th className="p-1.5 text-start">{tt("w28.1020")}</th><th className="p-1.5 text-start">{tt("w28.362")}</th></>}
-                  <th className="p-1.5 text-start">{tt("w28.1047")}</th>{kind === "students" && <th className="p-1.5 text-start">{tt("w28.1046")}</th>}
+                  {kind === "students" && <><th className="p-1.5 text-start">{tt("w28.1020")}</th><th className="p-1.5 text-start">{tt("w28.362")}</th><th className="p-1.5 text-start">الرسوم</th></>}
+                  <th className="p-1.5 text-start">{tt("w28.1047")}</th>{kind === "students" && <><th className="p-1.5 text-start">{tt("w28.1046")}</th><th className="p-1.5 text-start">فاتورة وافق</th></>}
                 </tr></thead>
                   <tbody>{results.map((x) => (
                     <tr key={x.key} className="border-t"><td className="whitespace-nowrap p-1.5">{x.line}</td><td className="p-1.5">{x.name}</td><td className="p-1.5">{stageCell(x.academic)}</td>
-                      {kind === "students" && <><td className="p-1.5">{stageCell(x.placement)}</td><td className="p-1.5">{stageCell(x.guardian)}</td></>}
-                      <td className="p-1.5">{stageCell(x.account)}</td>{kind === "students" && <td className="p-1.5">{stageCell(x.guardianAccount)}</td>}
+                      {kind === "students" && <><td className="p-1.5">{stageCell(x.placement)}</td><td className="p-1.5">{stageCell(x.guardian)}</td><td className="p-1.5">{stageCell(x.fees)}</td></>}
+                      <td className="p-1.5">{stageCell(x.account)}</td>{kind === "students" && <><td className="p-1.5">{stageCell(x.guardianAccount)}</td><td className="p-1.5">{stageCell(x.invoice)}</td></>}
                     </tr>))}</tbody></table>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -470,7 +500,7 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
                 <Button variant="outline" size="sm" onClick={downloadReport}>{tt("w28.839")}</Button>
                 <Button size="sm" variant="ghost" onClick={() => { reset(); setSingle({}); }}>{open === "single" ? tt("w28.1082") : tt("w28.1083")}</Button>
               </div>
-              <p className="text-xs text-muted-foreground">{tt("w28.1084")}</p>
+              <p className="text-xs text-muted-foreground">{tt("w28.1084")} {kind === "students" && "لا يعني تعذّر فاتورة وافق فشل حفظ الطالب؛ أعد المحاولة بعد معالجة السبب ولن تتكرر الفاتورة التي نجحت."}</p>
             </div>
           )}
         </DialogContent>

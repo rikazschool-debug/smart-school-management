@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
-import { FIELDS, normPhone, parseDate, parseWorkbook, strongEnough, templateBook, validate, type Lookups } from "./people-import";
+import { FIELDS, importCountry, importTerms, normPhone, parseDate, parseDueDate, parseWorkbook, strongEnough, templateBook, validate, type Lookups } from "./people-import";
 import { verifyAuthHook, watiStatus } from "./wati-otp";
 
 const buf = (wb: XLSX.WorkBook) => XLSX.write(wb, { type: "array", bookType: "xlsx" }) as ArrayBuffer;
@@ -135,6 +135,48 @@ describe("validation rules (import and single add)", () => {
   it("teacher needs a valid mobile; same mobile twice is rejected", () => {
     const r = validate("teachers", [raw({ full_name: "م1", phone: "0501111111" }), raw({ full_name: "م2", phone: "501111111" }), raw({ full_name: "م3" })], empty);
     expect(r[0]!.errors).toEqual([]); expect(r[1]!.errors.join()).toMatch(/مكرر/); expect(r[2]!.errors.join()).toMatch(/الجوال مطلوب/);
+  });
+  it("student template matches intake identity, guardian, address, terms and due-date fields", () => {
+    const t = XLSX.read(buf(templateBook("students")), { type: "array" });
+    const headers = XLSX.utils.sheet_to_json<string[]>(t.Sheets["البيانات"]!, { header: 1, blankrows: false })[0] ?? [];
+    for (const label of ["الاسم بالإنجليزية", "جنسية الطالب", "الفصول المطلوبة", "استحقاق الفصل الأول", "استحقاق الفصل الثاني", "الشارع", "الحي", "المدينة", "الدولة", "العنوان الوطني المختصر", "جنسية ولي الأمر"]) expect(headers).toContain(label);
+    const help = XLSX.utils.sheet_to_json<string[]>(t.Sheets["تعليمات"]!, { header: 1 }).flat().join(" ");
+    expect(help).toContain("فاتورة وافق");
+    expect(help).toContain("رقم ركاز");
+  });
+  it("new workbook columns parse and validate with explicit term and address choices", () => {
+    const row = raw({ full_name: "طالبة اختبار كاملة", national_id: "1000000051", name_en: "Synthetic Student", nationality: "سعودي", terms: "الفصل الأول", due1: "2027-09-15", addr_city: "الرياض", addr_country: "السعودية", addr_short: "RRRD2929", guardian_name: "ولي أمر اختبار", guardian_id: "1000000052", guardian_nationality: "مصري" });
+    const checked = validate("students", [row], empty)[0]!;
+    expect(checked.errors).toEqual([]);
+    expect(checked.terms).toEqual([1]);
+    expect(checked.data["due1"]).toBe("2027-09-15");
+    expect(checked.data["nationality"]).toBe("SA");
+    expect(checked.data["guardian_nationality"]).toBe("EG");
+    expect(checked.data["addr_country"]).toBe("SA");
+    expect(checked.data["addr_short"]).toBe("RRRD2929");
+  });
+  it("legacy blank terms retain both and blank nationality follows the owner's ID rule", () => {
+    const saudi = validate("students", [raw({ full_name: "طالب أ", national_id: "1000000053" })], empty)[0]!;
+    const yemeni = validate("students", [raw({ full_name: "طالب ب", national_id: "2000000053" })], empty)[0]!;
+    expect(saudi.terms).toEqual([1, 2]);
+    expect(saudi.data["nationality"]).toBe("SA");
+    expect(yemeni.data["nationality"]).toBe("YE");
+  });
+  it("rejects an invalid due date, a date for an unchosen term and a malformed short address", () => {
+    const badDate = validate("students", [raw({ full_name: "طالب أ", national_id: "1000000054", due1: "2027-02-30" })], empty)[0]!;
+    const wrongTerm = validate("students", [raw({ full_name: "طالب أ", national_id: "1000000054", terms: "الفصل الثاني", due1: "2027-09-15" })], empty)[0]!;
+    const badAddress = validate("students", [raw({ full_name: "طالب أ", national_id: "1000000054", addr_short: "123" })], empty)[0]!;
+    expect(badDate.errors.join()).toMatch(/تاريخ غير صالح/);
+    expect(wrongTerm.errors.join()).toMatch(/غير محدد ضمن الفصول/);
+    expect(badAddress.errors.join()).toMatch(/4 أحرف/);
+  });
+  it("parses country labels and supported term choices without guessing unknown values", () => {
+    expect(importCountry("يمني", "nationality")).toBe("YE");
+    expect(importCountry("اليمن", "country")).toBe("YE");
+    expect(importTerms("فصلان")).toEqual([1, 2]);
+    expect(importTerms("الفصل الثاني")).toEqual([2]);
+    expect(importTerms("ثلاثة فصول")).toBeNull();
+    expect(parseDueDate("2027-12-17").v).toBe("2027-12-17");
   });
 });
 

@@ -39922,6 +39922,16 @@ export type Database = {
         Args: { _staff: string; _student: string }
         Returns: boolean
       }
+      _student_import_fees: {
+        Args: {
+          _due1: string
+          _due2: string
+          _student: string
+          _terms: number[]
+          _year: string
+        }
+        Returns: Json
+      }
       _student_ok: {
         Args: { _student: string; _teacher: string }
         Returns: boolean
