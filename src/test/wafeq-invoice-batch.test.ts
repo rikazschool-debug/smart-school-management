@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-const m = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), tables: {} as Record<string, unknown>, enabled: true, cursor: null as string | null }));
+const m = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), tables: {} as Record<string, unknown>, testBackend: true, enabled: true, cursor: null as string | null }));
 vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: { rpc: m.rpc, from: m.from } }));
-vi.mock('@/lib/connection-test-policy', () => ({ isConnectionTestBackend: () => true }));
+vi.mock('@/lib/connection-test-policy', () => ({ isConnectionTestBackend: () => m.testBackend }));
 import { processWafeqInvoiceBatch, readWafeqInvoiceBacklog, runScheduledWafeqFinancialWorker } from '@/lib/wafeq-financial.server';
 const year = 'year-1', connection = 'connection-1', org = 'org-1', actor = 'owner-1';
 beforeEach(() => {
- vi.clearAllMocks(); m.enabled = true; m.cursor = null;
+ vi.clearAllMocks(); m.enabled = true; m.cursor = null; m.testBackend = true;
  m.tables = {
   wf_connections: { id: connection, org_id: org, financial_posting_enabled: true, posting_year_ids: [year], status: 'connected', environment: 'demo' },
   wf_school_links: [{ school_id: 'school-1' }], academic_years: { id: year },
@@ -48,5 +48,35 @@ describe('owner-confirmed invoice batches', () => {
   m.tables['wf_connections'] = [];
   expect(await runScheduledWafeqFinancialWorker()).toMatchObject({ connections: 0, processed: 0, stagedSourcesOnly: true });
   expect(m.rpc).not.toHaveBeenCalled();
+ });
+ it('outside the test backend pauses only financial work without touching data', async () => {
+  m.testBackend = false;
+  expect(await runScheduledWafeqFinancialWorker()).toMatchObject({ enabled: false, processed: 0, reason: 'wafeq_test_backend_required' });
+  expect(m.from).not.toHaveBeenCalled(); expect(m.rpc).not.toHaveBeenCalled();
+  await expect(processWafeqInvoiceBatch(actor, org, connection, year, null, 'اعتماد الدفعة')).rejects.toThrow('wafeq_test_backend_required');
+  expect(m.from).not.toHaveBeenCalled();
+ });
+ it('a nonowner cannot read candidates or send an invoice batch', async () => {
+  m.rpc.mockResolvedValue({ data: false, error: null });
+  await expect(processWafeqInvoiceBatch(actor, org, connection, year, null, 'اعتماد الدفعة')).rejects.toThrow('owner_required');
+  expect(m.from).not.toHaveBeenCalled();
+ });
+ it('an unapproved year cannot send even when the connection is open', async () => {
+  m.tables['wf_connections'] = { ...(m.tables['wf_connections'] as object), posting_year_ids: ['another-year'] };
+  await expect(processWafeqInvoiceBatch(actor, org, connection, year, null, 'اعتماد الدفعة')).rejects.toThrow('posting_year_not_approved');
+  expect(m.from.mock.calls.map(([table]) => table)).not.toContain('sf_obligations');
+ });
+ it('scheduler holds connections with no recorded opening owner', async () => {
+  m.tables['wf_connections'] = [{ id: connection, org_id: org }];
+  m.tables['wf_audit'] = null;
+  expect(await runScheduledWafeqFinancialWorker()).toMatchObject({ connections: 1, processed: 0, deferred: 1 });
+  expect(m.rpc).not.toHaveBeenCalled();
+ });
+ it('scheduler holds an opener who no longer has owner authority', async () => {
+  m.tables['wf_connections'] = [{ id: connection, org_id: org }];
+  m.tables['wf_audit'] = { actor };
+  m.rpc.mockResolvedValue({ data: false, error: null });
+  expect(await runScheduledWafeqFinancialWorker()).toMatchObject({ processed: 0, deferred: 1 });
+  expect(m.rpc.mock.calls.map(([name]) => name)).toEqual(['_wf_owner']);
  });
 });

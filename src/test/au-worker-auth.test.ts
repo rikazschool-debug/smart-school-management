@@ -50,3 +50,14 @@ it('credential-check failure and authenticated wrong method cannot execute queue
   expect((await handleAutomationWorker(new Request('https://preview.test/api/public/automation/worker',{method:'GET',headers:{authorization:'Bearer synthetic-test-only'}}))).status).toBe(405);
   expect(mocks.render).not.toHaveBeenCalled();expect(mocks.contacts).not.toHaveBeenCalled();expect(mocks.sync).not.toHaveBeenCalled();expect(mocks.financial).not.toHaveBeenCalled();
 });
+it('a paused test-only financial worker preserves successful shared scheduler work', async () => {
+  mocks.rpc.mockResolvedValue({ data: true, error: null });
+  mocks.render.mockResolvedValue({ completed: 0 });
+  mocks.contacts.mockResolvedValue({ completed: 0 });
+  mocks.sync.mockResolvedValue({ completed: 0 });
+  mocks.financial.mockResolvedValue({ enabled: false, connections: 0, processed: 0, deferred: 0, stagedSourcesOnly: true, reason: 'wafeq_test_backend_required' });
+  const response = await handleAutomationWorker(new Request('https://preview.test/api/public/automation/worker', { method: 'POST', headers: { authorization: 'Bearer synthetic-test-only' } }));
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ wafeq: { completed: 0 }, financial: { enabled: false, processed: 0 } });
+  expect(mocks.sync).toHaveBeenCalledTimes(1);
+});

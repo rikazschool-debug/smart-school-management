@@ -1,5 +1,13 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Final100% acceptance request —18 Dec2026
+- [x] Re-run all Wafeq tests plus scheduler/import checks:1014/1014 in109 files. Includes tax/discount, partial payments, draft guard, prepayment, corrections, reciprocal journeys, duplicate recovery, transport errors, permissions and downloads; isolated proof is not live acceptance.
+- [x] Repair test-only financial scheduler fallback: non-test backend pauses finance without failing unrelated successful automation;5 new gate/owner/year tests plus shared-worker regression pass.
+- [x] Fresh official GET: first batch invoice DRAFT/balance1000; current backlog0, duplicate successful source/document references0. Four actual unsigned browser checks pass with no page errors or financial writes.
+- [ ] Actual authorized owner/accountant/guardian/student display, download and same-org privacy require legitimate sessions; self-session issuance refused for external user-managed Auth. Do not impersonate or widen access.
+- [ ] Latest-code autonomous scheduled execution requires an approved continuous isolated deployment and supported scheduler destination; no publication or destination change authorized this turn.
+- [ ] Additional live invoice/payment/credit/POS/supplier cases require exact synthetic records, amounts and separate approvals; preserve all existing documents and balances.
+
 ## Complete remaining Wafeq integration —18 Dec Riyadh
 - [x] Repair the two customer-link readback tests without weakening current payload/persistence proof (fixture now carries the required name/type/phone; 4/4 readback tests pass).
 - [x] Add owner-confirmed cursor-paged DRAFT invoice batches for the exact open connection/year, with per-row results, audit and no successful-operation replay.

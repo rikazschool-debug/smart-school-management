@@ -307,7 +307,7 @@ export async function processWafeqInvoiceBatch(actor: string, org: string, conne
 }
 /** Existing scheduler: recover/process already-staged financial operations only; new facts still use their source handoff. */
 export async function runScheduledWafeqFinancialWorker(limit = 5) {
- if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('wafeq_test_backend_required');
+ if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) return { enabled: false as const, connections: 0, processed: 0, deferred: 0, stagedSourcesOnly: true, reason: 'wafeq_test_backend_required' };
  const live = await supabaseAdmin.from('wf_connections').select('id,org_id').eq('financial_posting_enabled', true).eq('status', 'connected').eq('environment', 'demo');
  if (live.error) throw new Error('worker_connections_unavailable');
  let processed = 0, deferred = 0;
