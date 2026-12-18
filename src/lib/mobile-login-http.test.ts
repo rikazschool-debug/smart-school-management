@@ -147,7 +147,7 @@ describe("bounded public mobile login HTTP contract", () => {
       const r = await mobileLoginHandler(req({ nid: student.nid, portal }), "request-code", s);
       expect(r.status).toBe(200);
       expect(s.requestIdCode).toHaveBeenCalledWith({ nid: student.nid, portal });
-      expect(await r.json()).toEqual({ challenge, masked: "••••••001" });
+      expect(await r.json()).toEqual({ challenge });
     },
   );
   it("requires both a canonical challenge UUID and exactly six OTP digits", async () => {

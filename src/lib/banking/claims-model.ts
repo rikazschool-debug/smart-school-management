@@ -20,6 +20,26 @@ export interface ClaimAllocation {
   kind: AllocationKind;
   amount: string;
 }
+const CLAIM_TEXT_KEYS = ["account_id", "request_key", "amount", "transfer_date", "transfer_time", "sender_bank", "payer_name", "claimed_ref", "payer_account", "guardian_note", "remainder_kind", "remainder_student_id", "claim_id"] as const;
+const ALLOCATION_TEXT_KEYS = ["student_id", "obligation_id", "year_id", "kind", "amount"] as const;
+
+/** Bind the browser payload to the claim contract before it reaches the draft RPC. */
+export function allowlistClaimPayload(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("بيانات الطلب غير صالحة");
+  const source = value as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const key of CLAIM_TEXT_KEYS) if (typeof source[key] === "string") out[key] = source[key];
+  if (typeof source["base_revision"] === "number" && Number.isInteger(source["base_revision"])) out["base_revision"] = source["base_revision"];
+  if (!Array.isArray(source["allocations"])) throw new Error("توزيع الطلب غير صالح");
+  out["allocations"] = source["allocations"].map((line: unknown) => {
+    if (!line || typeof line !== "object" || Array.isArray(line)) throw new Error("توزيع الطلب غير صالح");
+    const input = line as Record<string, unknown>, clean: Record<string, unknown> = {};
+    for (const key of ALLOCATION_TEXT_KEYS) if (typeof input[key] === "string") clean[key] = input[key];
+    return clean;
+  });
+  return out;
+}
+
 export interface ClaimPayload {
   account_id: string;
   request_key: string;

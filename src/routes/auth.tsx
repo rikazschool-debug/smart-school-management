@@ -255,7 +255,7 @@ function IdLogin({ onDone, title, portal }: { onDone: () => void; title: string;
   const verFn = useServerFn(verifyIdCode);
   const [nid, setNid] = useState("");
   const [code, setCode] = useState("");
-  const [ch, setCh] = useState<{ id: string; masked: string } | null>(null);
+  const [ch, setCh] = useState<{ id: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   async function send() {
@@ -263,7 +263,7 @@ function IdLogin({ onDone, title, portal }: { onDone: () => void; title: string;
     try {
       const r = await reqFn({ data: { nid, portal } });
       if ("error" in r && r.error) setMsg(r.error);
-      else if ("challenge" in r && r.challenge) { setCh({ id: r.challenge, masked: r.masked ?? "" }); setCode(""); }
+      else if ("challenge" in r && r.challenge) { setCh({ id: r.challenge }); setCode(""); }
     } catch { setMsg(idLoginMessage("server")); } finally { setBusy(false); }
   }
   async function verify() {
@@ -280,7 +280,7 @@ function IdLogin({ onDone, title, portal }: { onDone: () => void; title: string;
     <div className="space-y-3 rounded-xl border bg-card p-4">
       <h1 className="font-display text-xl">{title}</h1>
       <div className="space-y-1.5"><Label htmlFor="idl-nid">{t("auth.nationalId")}</Label><Input id="idl-nid" dir="ltr" inputMode="numeric" maxLength={10} value={nid} disabled={!!ch} onChange={(e) => setNid(e.target.value)} /></div>
-      {ch && <div className="space-y-1.5"><Label htmlFor="idl-code">{t("auth.codeSentTo", { masked: ch.masked })}</Label><Input id="idl-code" dir="ltr" inputMode="numeric" maxLength={6} autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} /></div>}
+      {ch && <div className="space-y-1.5"><Label htmlFor="idl-code">{t("auth.codeSent")}</Label><Input id="idl-code" dir="ltr" inputMode="numeric" maxLength={6} autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} /></div>}
       {msg && <p role="alert" className="text-sm text-destructive">{msg}</p>}
       {!ch ? <Button type="button" className="w-full" disabled={busy} onClick={send}>{t("auth.sendCode")}</Button> : (
         <div className="flex gap-2">

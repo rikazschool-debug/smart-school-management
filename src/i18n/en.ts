@@ -76,6 +76,7 @@ export const en: Dict = {
   "auth.nationalId": "National ID or iqama number",
   "auth.studentNo": "Internal student number — C-Smart",
   "auth.codeSentTo": "The code sent on WhatsApp to {masked}",
+  "auth.codeSent": "The verification code was sent to the WhatsApp number registered on your account",
   "auth.sendCode": "Send code",
   "auth.confirmSignIn": "Confirm sign-in",
   "auth.resend": "Resend",

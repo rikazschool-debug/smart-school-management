@@ -1,5 +1,13 @@
 # Current work — final Wafeq closure, test only (17 Dec 2026)
 
+## Selected security fixes —18 Dec 2026,22:00 UTC
+- [x] Fixed only the nine requested findings: server-derived full-balance checkout, no phone disclosure, membership-derived assistant identity, bank-draft allowlists, approved webhook origins, platform-only organization activation, active-membership teacher visibility, staff approved quick replies, and server-derived staff template variables.
+- [x]243 focused tests in23 files passed, including direct PGlite proof for both payment RPCs, the bank allowlist, organization activation and immediate teacher revocation. Latest build OK. All nine active finding IDs were marked fixed; no other finding was changed or ignored.
+- [x] Three fixes applied to the test database; the matching VPS payment change is a forward migration only. No real student/payment/document change, provider send, production activation or publication.
+- [x] Public guardian/staff sign-in browser checks passed with no runtime/console errors or phone disclosure; screenshots inspected.
+- [ ] Positive signed-in owner/staff/guardian visual acceptance requires legitimate sessions; no impersonation or session issuance.
+- [ ] Optional SMS fallback for ID sign-in is absent in the current implementation and awaits the owner's separate decision; WhatsApp behavior was not changed by the phone-disclosure fix.
+
 ## Final100% acceptance request —18 Dec2026
 - [x] Re-run all Wafeq tests plus scheduler/import checks:1014/1014 in109 files. Includes tax/discount, partial payments, draft guard, prepayment, corrections, reciprocal journeys, duplicate recovery, transport errors, permissions and downloads; isolated proof is not live acceptance.
 - [x] Repair test-only financial scheduler fallback: non-test backend pauses finance without failing unrelated successful automation;5 new gate/owner/year tests plus shared-worker regression pass.

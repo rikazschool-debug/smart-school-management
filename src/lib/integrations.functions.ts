@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { hmacHex, webhookUrlOk } from "@/lib/api-gateway";
+import { hmacHex, webhookDispatchUrl } from "@/lib/api-gateway";
 
 type Claimed = { id: string; url: string; secret: string; event: string; attempt: number; payload: unknown };
 
@@ -22,15 +22,17 @@ export const dispatchWebhooks = createServerFn({ method: "POST" })
     if (c.error) throw new Error("تعذر تجهيز الإرسال");
     const rows = (c.data ?? []) as unknown as Claimed[];
     let delivered = 0, failed = 0;
+    const allowedOrigins = (process.env["RIKAZ_WEBHOOK_ALLOWED_ORIGINS"] ?? "").split(",").map((value) => value.trim()).filter(Boolean);
     await Promise.all(rows.map(async (d) => {
       let ok = false, code: number | null = null, error: string | null = null;
-      if (!webhookUrlOk(d.url)) error = "رابط غير مسموح";
+      const target = webhookDispatchUrl(d.url, allowedOrigins);
+      if (!target) error = "الوجهة غير معتمدة في قائمة الإرسال";
       else {
         try {
           const body = JSON.stringify(d.payload);
           const ts = Math.floor(Date.now() / 1000).toString();
           const sig = await hmacHex(d.secret, `${ts}.${body}`);
-          const res = await fetch(d.url, {
+          const res = await fetch(target, {
             method: "POST", body, redirect: "manual", signal: AbortSignal.timeout(10_000),
             headers: { "Content-Type": "application/json", "User-Agent": "Rikaz-Webhooks/1", "X-Rikaz-Event": d.event, "X-Rikaz-Delivery": d.id, "X-Rikaz-Attempt": String(d.attempt), "X-Rikaz-Timestamp": ts, "X-Rikaz-Signature": `sha256=${sig}` },
           });

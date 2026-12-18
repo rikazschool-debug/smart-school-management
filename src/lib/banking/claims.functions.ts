@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { allowlistClaimPayload } from "./claims-model";
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 type RpcClient = { rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }> };
@@ -27,7 +28,7 @@ function proofKind(bytes: Uint8Array): { extension: string; mime: string } {
   throw new Error("محتوى المرفق ليس PDF أو JPG أو PNG أو WebP صالحًا");
 }
 async function saveClaim(form: FormData) {
-  const payload = JSON.parse(requiredText(form, "payload")) as Record<string, unknown>;
+  const payload = allowlistClaimPayload(JSON.parse(requiredText(form, "payload")));
   const files = dataFiles(form);
   if (files.length > 3) throw new Error("الحد الأقصى ثلاثة مرفقات");
   let total = 0;

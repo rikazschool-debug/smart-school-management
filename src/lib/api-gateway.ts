@@ -1,6 +1,18 @@
 /** Shared, browser-safe helpers for the public Rikaz API (gateway + webhook sender). */
 
 /** Same rule as SQL _api_url_ok: https only, named public host, default port, no credentials, no internal names or IP literals. */
+export function webhookDispatchUrl(raw: string, allowedOrigins: readonly string[]): string | null {
+  if (!webhookUrlOk(raw)) return null;
+  const target = new URL(raw);
+  const allowed = new Set(allowedOrigins.flatMap((value) => {
+    try {
+      const origin = new URL(value.trim());
+      return origin.origin === value.trim().replace(/\/$/, "") && origin.protocol === "https:" ? [origin.origin] : [];
+    } catch { return []; }
+  }));
+  return allowed.has(target.origin) ? target.toString() : null;
+}
+
 export function webhookUrlOk(raw: string): boolean {
   if (!raw || raw.length > 500) return false;
   let u: URL;

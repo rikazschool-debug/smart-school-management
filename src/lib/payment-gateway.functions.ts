@@ -33,11 +33,11 @@ export const testPaymentGateway=createServerFn({method:"POST"}).middleware([requ
     return {ok:true,text:data.payment?"دفعة محاكاة متحقق منها — لا تحصيل فعلي":g.config.simulated?"نجح اختبار الاتصال — مزوّد محاكى":"نجح اختبار الاتصال الموثّق؛ لم تُنفّذ دفعة"};
   } catch(e) {const text=e instanceof Error?e.message:"تعذّر الاختبار";await supabaseAdmin.from("pg_gateways").update({last_test_ok:false,last_error:text}).eq("id",data.gatewayId).eq("revision",g.row.revision);return {ok:false,text};}
 });
-export const startGuardianPayment=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid(),obligationId:z.string().uuid(),amount:z.number().positive(),key:z.string().uuid(),origin:z.string().url()})).handler(async({data,context})=>{
+export const startGuardianPayment=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator(z.object({studentId:z.string().uuid(),obligationId:z.string().uuid(),key:z.string().uuid(),origin:z.string().url()})).handler(async({data,context})=>{
   const s=await import("./payment-gateway.server");s.paymentEnvironment();
   // Origin is used only for the explicitly simulated hosted page, never an external API destination.
   const {getRequest}=await import("@tanstack/react-start/server");const origin=s.paymentPublicOrigin(getRequest().url);if(new URL(data.origin).origin!==origin) throw new Error("عنوان عودة غير مسموح");
-  const r=await context.supabase.rpc((s.productionEnvironment()?"pg_begin_live":"pg_begin") as never,{_student:data.studentId,_obligation:data.obligationId,_amount:data.amount,_key:data.key} as never);if(r.error) throw new Error(r.error.message);
+  const r=await context.supabase.rpc((s.productionEnvironment()?"pg_begin_live":"pg_begin") as never,{_student:data.studentId,_obligation:data.obligationId,_amount:null,_key:data.key} as never);if(r.error) throw new Error(r.error.message);
   const row=r.data as {id?:string}|null;if(!row?.id) throw new Error("تعذّر إنشاء طلب الدفع");return s.createHosted(row.id,origin);
 });
 export const verifyGuardianPayment=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator(z.object({requestId:z.string().uuid(),simulation:z.enum(["paid","failed","cancelled"]).optional()})).handler(async({data,context})=>{

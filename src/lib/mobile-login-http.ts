@@ -1,5 +1,5 @@
 type Portal = "guardian" | "staff";
-type Result = { error?: string; token?: string; challenge?: string; masked?: string };
+type Result = { error?: string; token?: string; challenge?: string };
 type Service = {
   requestIdCode: (data: { nid: string; portal: Portal; conn?: string | undefined }) => Promise<Result>;
   verifyIdCode: (data: { challenge: string; code: string; portal: Portal; conn?: string | undefined }) => Promise<Result>;
@@ -161,7 +161,7 @@ async function handleMobileLoginPost(
   if (result.error) return reply({ error: result.error }, 400);
   // Only return existing public DTO fields, never database rows or phone numbers.
   if (path === "request-code" && result.challenge)
-    return reply({ challenge: result.challenge, masked: result.masked ?? "" }, 200);
+    return reply({ challenge: result.challenge }, 200);
   if (path !== "request-code" && result.token) return reply({ token: result.token }, 200);
   return reply({ error: "تعذّر إتمام الدخول. حاول مرة أخرى." }, 500);
 }

@@ -48,7 +48,7 @@ export function Sanad({ schoolId, role, roleLabel }: { schoolId: string | null; 
     const next = [...msgs, { role: "user" as const, text: t }];
     setMsgs(next); setQ(""); setBusy(true);
     try {
-      const r = await ask({ data: { schoolId, roleLabel, messages: next } });
+      const r = await ask({ data: { schoolId, messages: next } });
       setMsgs([...next, { role: "model", text: "error" in r && r.error ? `⚠️ ${r.error}` : (r as { text: string }).text }]);
     } catch { setMsgs([...next, { role: "model", text: `⚠️ ${tl("تعذر الوصول إلى المساعد")}` }]); }
     finally { setBusy(false); }

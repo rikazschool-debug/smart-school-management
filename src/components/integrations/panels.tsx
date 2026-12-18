@@ -155,7 +155,7 @@ export function WebhooksTab({ orgId }: { orgId: string }) {
   const liveKeys = (keys.data ?? []).filter((k) => k["status"] !== "revoked");
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">{tr("ws24.panels.218")}</div>
+      <div className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">{tr("ws24.panels.218")} لا يُرسل ركاز البيانات إلا إلى وجهات HTTPS المعتمدة في قائمة الإرسال الخادمية.</div>
       <div className="flex flex-wrap justify-end gap-2">
         <Button variant="outline" disabled={busy} onClick={sendNow}><Send className="ms-1 h-4 w-4" />{busy ? tr("ws24.panels.156") : tr("ws24.panels.157")}</Button>
         <Button disabled={!liveKeys.length} onClick={() => setEdit({ id: null, name: "", key_id: liveKeys[0]?.["id"] ?? "", url: "https://", events: [], include_data: false })}><Plus className="ms-1 h-4 w-4" />{tr("ws24.panels.168")}</Button>

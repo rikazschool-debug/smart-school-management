@@ -36625,6 +36625,7 @@ export type Database = {
         Args: { _action: string; _school: string }
         Returns: boolean
       }
+      _bank_claim_payload_allowlist: { Args: { _p: Json }; Returns: Json }
       _bank_claim_rate_guard: { Args: { _user: string }; Returns: undefined }
       _bank_claim_validate: { Args: { _p: Json }; Returns: Json }
       _bank_conn_bump: { Args: { _conn: string }; Returns: undefined }

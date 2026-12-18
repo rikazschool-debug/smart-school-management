@@ -358,7 +358,7 @@ function Thread({ id, owner }: { id: string; owner: boolean }) {
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [t.data?.messages?.length]);
   const [sending, setSending] = useState(false);
-  const doSend = async (p: { text?: string; file?: { name: string; mime: string; b64: string; caption?: string; voice?: boolean } }) => {
+  const doSend = async (p: { text?: string; reply?: string; file?: { name: string; mime: string; b64: string; caption?: string; voice?: boolean } }) => {
     if (!t.data?.conversation?.window_open && !(await ask(tr("ws24.whatsapp.1428")))) return false;
     setSending(true);
     try {
@@ -409,7 +409,7 @@ function Thread({ id, owner }: { id: string; owner: boolean }) {
         ))}
         <div ref={end} />
       </div>
-      <ActionBar conv={id} windowOpen={!!c.window_open} />
+      <ActionBar conv={id} windowOpen={!!c.window_open} owner={owner} />
       <Composer conv={id} sending={sending} owner={owner} onSend={doSend} />
     </div>
     <ContactCard conv={id} />

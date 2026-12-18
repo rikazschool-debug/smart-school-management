@@ -1,11 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { ROLE_LABELS } from "@/lib/roles";
-
-const KNOWN_LABELS = new Set<string>(Object.values(ROLE_LABELS));
+import { sanadIdentity } from "@/lib/sanad-identity";
 
 type Msg = { role: "user" | "model"; text: string };
-type In = { schoolId: string | null; roleLabel: string; messages: Msg[] };
+type In = { schoolId: string | null; roleLabel?: string; messages: Msg[] };
 
 /**
  * «سند»: answers only from records the caller can read. Every read uses the caller's
@@ -17,8 +15,6 @@ export const askSanad = createServerFn({ method: "POST" })
     if (!Array.isArray(d?.messages) || !d.messages.length) throw new Error("لا يوجد سؤال");
     return {
       schoolId: typeof d.schoolId === "string" ? d.schoolId : null,
-      // only a known role label reaches the instructions; anything else is dropped
-      roleLabel: KNOWN_LABELS.has(String(d.roleLabel ?? "")) ? String(d.roleLabel) : "",
       messages: d.messages.slice(-12).map((m) => ({ role: m.role === "model" ? "model" : "user", text: String(m.text ?? "").slice(0, 2000) }) as Msg),
     };
   })
@@ -76,10 +72,8 @@ export const askSanad = createServerFn({ method: "POST" })
     let tokens: string[] = [];
     const nameScore = (n: unknown) => { const v = norm(String(n ?? "")); return tokens.filter((t) => v.includes(t)).length; };
     const mem = await sb.from("memberships").select("role,org_id").eq("user_id", context.userId).eq("is_active", true);
-    const roles = ((mem.data as { role: string }[] | null) ?? []).map((m) => m.role);
+    const { staff, roleLabel } = sanadIdentity((mem.data as { role: string }[] | null) ?? []);
     const orgs = [...new Set(((mem.data as { org_id: string | null }[] | null) ?? []).map((m) => m.org_id).filter(Boolean) as string[])];
-    // family mode whenever the caller holds only guardian/student roles; data access itself stays RLS-bound either way
-    const staff = roles.some((r) => r !== "guardian" && r !== "student") || !roles.length;
     // an amount named in the question ("فوق 10 الف", "أكثر من 5000") → a server-computed list, so the model never has to add up balances; year names (1447/1448) are not amounts
     const amountAsked = (() => { const q = norm(userQs[0] ?? "").replace(/1[34]\d\d\s*\/\s*1[34]\d\d/g, " ").replace(/\b1[34]\d\d\s*(هـ|ه)?\b(?!\s*(الف|الاف|ريال))/g, " ").replace(/(\d)[,٬](?=\d{3}(?!\d))/g, "$1"); const m = q.match(/(\d+(?:[.,]\d+)?)\s*(الف|الاف|k)?/i); if (!m) return null; const v = Number(m[1]!.replace(",", ".")) * (m[2] ? 1000 : 1); return v > 0 ? v : null; })();
     // the academic year named in the question ("1447/1448", "العام السابق"); otherwise the current year
@@ -154,7 +148,7 @@ export const askSanad = createServerFn({ method: "POST" })
       pick("حصص الجدول", sc(sb.from("timetable_slots").select("day,period_id,section_id,teacher_id,course_id", { count: "exact" }).limit(120))),
     ]);
     const facts = Object.fromEntries(parts.filter(Boolean) as [string, unknown][]);
-    const system = `أنت «سند»، مساعد منصة ركاز لإدارة المدارس. المستخدم الحالي: ${data.roleLabel || "مستخدم"}.
+    const system = `أنت «سند»، مساعد منصة ركاز لإدارة المدارس. المستخدم الحالي: ${roleLabel}.
 القواعد:
 - أجب بالعربية فقط، بإيجاز ووضوح، واستخدم قوائم نقطية (-) و**الغامق** فقط، دون جداول.
 - أجب فقط عن بيانات المستخدم الواردة في «السجلات المتاحة» أدناه، أو عن كيفية استخدام أقسام منصة ركاز.

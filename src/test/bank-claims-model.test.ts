@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allocationSummary, claimDecimal, claimMinor, safeSpreadsheetCell, validateClaimPayload, type ClaimPayload } from "@/lib/banking/claims-model";
+import { allocationSummary, allowlistClaimPayload, claimDecimal, claimMinor, safeSpreadsheetCell, validateClaimPayload, type ClaimPayload } from "@/lib/banking/claims-model";
 
 const payload = (): ClaimPayload => ({
   account_id: "a", request_key: crypto.randomUUID(), amount: "10000.00", transfer_date: "2026-12-09", remainder_kind: "unassigned",
@@ -19,6 +19,20 @@ describe("phase 05 proposed transfer allocation", () => {
   it("preserves long references and leading zeros", () => { const p = payload(); p.claimed_ref = "000123456789012345678901234567890"; expect(validateClaimPayload(p, "2026-12-09").total).toBe(1000000n); expect(p.claimed_ref).toBe("000123456789012345678901234567890"); });
   it("accepts two different transfers with the same amount and date", () => { const a = payload(), b = payload(); expect(validateClaimPayload(a, "2026-12-09").total).toBe(validateClaimPayload(b, "2026-12-09").total); expect(a.request_key).not.toBe(b.request_key); });
   it("requires at least one child", () => { const p = payload(); p.allocations = []; expect(() => validateClaimPayload(p, "2026-12-09")).toThrow("ابنًا"); });
+});
+describe("claim draft input allowlist", () => {
+  it("drops unrecognized top-level and allocation fields", () => {
+    const clean = allowlistClaimPayload({ ...payload(), is_admin: true, protected_state: "approved", allocations: [{ student_id: "s1", kind: "tuition", amount: "5000.00", student_ids: ["other"], approved: true }] });
+    expect(clean).not.toHaveProperty("is_admin");
+    expect(clean).not.toHaveProperty("protected_state");
+    expect(clean["allocations"]).toEqual([{ student_id: "s1", kind: "tuition", amount: "5000.00" }]);
+  });
+  it("keeps the completion revision but no object-valued field", () => {
+    const clean = allowlistClaimPayload({ ...payload(), claim_id: "c1", base_revision: 3, guardian_note: { injected: true } });
+    expect(clean["claim_id"]).toBe("c1");
+    expect(clean["base_revision"]).toBe(3);
+    expect(clean).not.toHaveProperty("guardian_note");
+  });
 });
 describe("claim export safety", () => {
   it.each(["=1+1", "+SUM(A1:A2)", "-10+2", "@cmd", "\t=1+1"])("neutralizes formula %s", value => expect(safeSpreadsheetCell(value)).toBe("'" + value));

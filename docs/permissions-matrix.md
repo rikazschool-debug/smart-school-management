@@ -1447,3 +1447,18 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 2026-12-18 final batch evidence:249 new test-backend DRAFT invoices; all250 approved-year pending sources have unique successful provider operations,611300 SAR, remaining0. No payment/finalization, scope widening or successful-operation replay. Full Wafeq tests1002/1002; actual signed-in15/18 acceptance remains unverified.
 
 2026-12-18 final100% verification: non-test financial scheduler returns disabled without reads/writes; it cannot block unrelated successful automation. Batch authority stays test-only owner/manage + exact approved year. New missing/revoked opening owner and unapproved-year regressions pass.1014 tests/4 unsigned browser checks pass; positive same-org role/privacy and latest-code scheduled live acceptance remain unverified. No grants/session impersonation/provider writes/publication.
+
+## 2026-12-18 Riyadh — selected security authority corrections
+| Area | Authorized behavior now | Explicitly denied |
+| --- | --- | --- |
+| Guardian payment intent | Server computes full remaining balance from the verified obligation | Browser-supplied amount/partial intent; different-amount replay |
+| ID sign-in | Generic challenge-sent result | Returning any part of the user's phone number |
+| Sanad | Active memberships determine role labels and family/staff mode | Client-selected role label |
+| Bank transfer claim | Only documented draft/allocation fields survive server allowlisting | Extra root/allocation fields, including protected-state attempts |
+| Manual webhooks | Existing safe public HTTPS plus exact server-approved origin | Empty allowlist, lookalike hosts, unapproved destinations, automatic sending |
+| Organization activation | Platform admin or service administration only | Organization owner changing active/inactive state |
+| Teacher student visibility | Active, unsuspended teacher membership in the assigned school | Deactivated/suspended membership through assignment history |
+| WhatsApp staff replies | Active owner-managed quick reply selected by ID | Staff arbitrary text, attachments or voice notes |
+| WhatsApp staff templates | Server conversation contact/branch values | Staff-supplied template variable text |
+
+No new role grant or privileged browser path was introduced. Database proofs used isolated PGlite and synthetic fixtures; no real user permission or data was changed.

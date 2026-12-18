@@ -1,9 +1,9 @@
 import { ensureGuardianLoginEmail } from "@/lib/guardian-activation.server";
 // Sign-in by national ID / iqama. Public endpoints (no session yet): every check runs in service-only SQL (_idl_*),
-// errors returned to the browser are generic, and the phone number is only shown masked. Success returns a one-time
+// errors returned to the browser are generic, and no part of the phone number leaves the server. Success returns a one-time
 // magic-link token hash for an EXISTING account — no account is ever created here.
 import { sendWatiOtp } from "@/lib/wati-otp";
-import { idLoginMessage, maskPhone } from "@/lib/id-login";
+import { idLoginMessage } from "@/lib/id-login";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -113,7 +113,7 @@ export async function requestIdCode(data: { nid: string; portal: Portal; conn?: 
     } as never,
   );
   if (!sent) return { error: idLoginMessage("send_failed") };
-  return { challenge: res.challenge, masked: maskPhone(res.phone) };
+  return { challenge: res.challenge };
 }
 
 export async function verifyIdCode(data: { challenge: string; code: string; portal: Portal; conn?: string | undefined }) {

@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireWatiInboxAuth } from "./wati-inbox-auth.server";
 import { inboxPolicy, currentInboxMessage } from "./wati-inbox-policy";
 import { waTplCheck, waTplFromWati, type WaTpl } from "@/lib/wa-template";
+import { staffQuickReply, waTemplateValues } from "@/lib/wa-outbound";
 
 /**
  * WhatsApp inbox (WATI v3) for the platform-run support desk. Every function first re-checks the caller through their own
@@ -197,12 +198,13 @@ export const waSyncAssign = createServerFn({ method: "POST" })
     return r;
   });
 
-type SendIn = { conv: string; key: string; text?: string; file?: { name: string; mime: string; b64: string; caption?: string; voice?: boolean } };
+type SendIn = { conv: string; key: string; text?: string; reply?: string; file?: { name: string; mime: string; b64: string; caption?: string; voice?: boolean } };
 export const waSend = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
   .inputValidator((d: SendIn) => {
     if (!UUID.test(d.conv) || !/^[\w-]{8,64}$/.test(d.key)) throw new Error("bad");
-    if (!d.file && !(d.text && d.text.trim() && d.text.length <= 4000)) throw new Error("النص مطلوب (حتى 4000 حرف)");
+    if (d.reply && !UUID.test(d.reply)) throw new Error("bad");
+    if (!d.file && !d.reply && !(d.text && d.text.trim() && d.text.length <= 4000)) throw new Error("اختر ردًا معتمدًا");
     if (d.file && (d.file.b64.length > Math.ceil(MAX_UP * 4 / 3) + 8 || !d.file.name || d.file.name.length > 200)) throw new Error("الملف أكبر من 5 ميغابايت");
     return d;
   })
@@ -214,11 +216,23 @@ export const waSend = createServerFn({ method: "POST" })
     if ((pre.data as unknown as { access: string }).access !== "owner") await pullAssign(a, 10);
     const ref = await context.supabase.rpc("wa_conv_ref" as never, { _conv: data.conv } as never);
     if (ref.error) throw new Error("لم تعد هذه المحادثة مسندة إليك في WATI");
-    const conv = ref.data as unknown as { wati_conv_id: string };
+    const conv = ref.data as unknown as { wati_conv_id: string; access: string };
+    const owner = conv.access === "owner";
+    let file = data.file, outboundText = data.text;
+    if (!owner) {
+      if (data.file || !data.reply) throw new Error("الموظف يرسل ردًا نصيًا معتمدًا فقط");
+      const [quick, me] = await Promise.all([
+        context.supabase.rpc("wa_quick_list0" as never),
+        context.supabase.rpc("wa_me" as never),
+      ]);
+      if (quick.error || me.error) throw new Error("تعذّر التحقق من الرد المعتمد");
+      outboundText = staffQuickReply(quick.data, data.reply, (me.data as { name?: string | null } | null)?.name ?? null);
+      file = undefined;
+    }
     const local = `wa-${data.key}`;
-    const kind = data.file ? (data.file.mime.startsWith("image/") ? "image" : "document") : "text";
+    const kind = file ? (file.mime.startsWith("image/") ? "image" : "document") : "text";
     const conv2 = ref.data as unknown as { wa_id: string };
-    const cl = await a.rpc("_wa_out_claim" as never, { _local: local, _conv: data.conv, _kind: kind, _body: data.file ? (data.file.caption ?? null) : data.text, _file: data.file?.name ?? null, _user: context.userId } as never);
+    const cl = await a.rpc("_wa_out_claim" as never, { _local: local, _conv: data.conv, _kind: kind, _body: file ? (file.caption ?? null) : outboundText, _file: file?.name ?? null, _user: context.userId } as never);
     if (cl.error) throw new Error("تعذّر حفظ الرسالة");
     const claim = cl.data as unknown as { claimed: boolean; status: string };
     if (!claim.claimed) return { status: claim.status, duplicate: true };
@@ -226,21 +240,21 @@ export const waSend = createServerFn({ method: "POST" })
     try {
       const c = cfg();
       let res: Response;
-      if (data.file) {
+      if (file) {
         const fd = new FormData();
         fd.set("target", conv.wati_conv_id);
-        if (data.file.caption) fd.set("caption", data.file.caption);
-        const bin = Uint8Array.from(atob(data.file.b64), (ch) => ch.charCodeAt(0));
-        fd.set("file", new Blob([bin], { type: data.file.mime || "application/octet-stream" }), data.file.name);
-        if (data.file.voice) {
+        if (file.caption) fd.set("caption", file.caption);
+        const bin = Uint8Array.from(atob(file.b64), (ch) => ch.charCodeAt(0));
+        fd.set("file", new Blob([bin], { type: file.mime || "application/octet-stream" }), file.name);
+        if (file.voice) {
           // WATI documents voice notes only on the legacy v1 route (audio/ogg + voice=true)
-          const fv = new FormData(); fv.set("file", new Blob([bin], { type: "audio/ogg" }), data.file.name);
+          const fv = new FormData(); fv.set("file", new Blob([bin], { type: "audio/ogg" }), file.name);
           res = await fetch(`${c.origin}/${tenant()}/api/v1/sendSessionFile/${encodeURIComponent(conv2.wa_id)}?voice=true`, { method: "POST", headers: { Authorization: c.auth, "User-Agent": "Rikaz/1.0" }, body: fv, signal: AbortSignal.timeout(30_000) });
         } else
         res = await fetch(`${c.origin}/api/ext/v3/conversations/messages/file`, { method: "POST", headers: { Authorization: c.auth, "User-Agent": "Rikaz/1.0" }, body: fd, signal: AbortSignal.timeout(30_000) });
       } else {
         res = await fetch(`${c.origin}/api/ext/v3/conversations/messages/text`, { method: "POST", headers: { Authorization: c.auth, "User-Agent": "Rikaz/1.0", "Content-Type": "application/json" },
-          body: JSON.stringify({ target: conv.wati_conv_id, text: data.text }), signal: AbortSignal.timeout(15_000) });
+          body: JSON.stringify({ target: conv.wati_conv_id, text: outboundText }), signal: AbortSignal.timeout(15_000) });
       }
       const text = await res.text().catch(() => "");
       if (!res.ok) { status = "failed"; err = `WATI ${res.status}: ${text.slice(0, 200)}`; }
@@ -248,7 +262,7 @@ export const waSend = createServerFn({ method: "POST" })
         const j = (() => { try { return JSON.parse(text) as Record<string, unknown>; } catch { return null; } })();
         const m = (j?.["message"] ?? j) as Record<string, unknown> | null;
         wid = (m?.["id"] as string | undefined) ?? null; wamid = (m?.["whatsapp_message_id"] as string | undefined) ?? (m?.["whatsappMessageId"] as string | undefined) ?? null;
-        if (!wid && data.file?.voice) { if (j?.["result"] !== true) { status = "failed"; err = `WATI: ${text.slice(0, 160)}`; } }
+        if (!wid && file?.voice) { if (j?.["result"] !== true) { status = "failed"; err = `WATI: ${text.slice(0, 160)}`; } }
         else if (!wid) { status = "unknown"; err = `no_id: ${text.slice(0, 160)}`; }
       }
     } catch (e) { status = "unknown"; err = e instanceof Error ? e.message.slice(0, 160) : "network"; }
@@ -445,7 +459,7 @@ async function liveTemplates() {
 async function caps(sb: unknown, conv: string) {
   const r = await (sb as { rpc: (f: never, a: never) => PromiseLike<{ data: unknown; error: unknown }> }).rpc("wa_act_caps" as never, { _conv: conv } as never);
   if (r.error) throw new Error("غير مصرح");
-  return r.data as { template: boolean; bot: boolean };
+  return r.data as { template: boolean; bot: boolean; contact_name?: string | null; bot_branch?: string | null };
 }
 async function begin(sb: unknown, a: { conv: string; kind: "template" | "bot"; ref: string; label: string; params: unknown; key: string }) {
   const r = await (sb as { rpc: (f: never, a: never) => PromiseLike<{ data: unknown; error: { message?: string } | null }> })
@@ -454,10 +468,16 @@ async function begin(sb: unknown, a: { conv: string; kind: "template" | "bot"; r
   return r.data as { id: string; repeat: boolean; status: string; error?: string };
 }
 /** Non-owners: re-read the WATI assignment first so a chat transferred away cannot be acted on. */
-async function freshAccess(sb: unknown, conv: string) {
-  const pre = await (sb as { rpc: (f: never, a: never) => PromiseLike<{ data: unknown; error: unknown }> }).rpc("wa_conv_ref" as never, { _conv: conv } as never);
+async function freshAccess(sb: unknown, conv: string): Promise<boolean> {
+  const client = sb as { rpc: (f: never, a?: never) => PromiseLike<{ data: unknown; error: unknown }> };
+  const pre = await client.rpc("wa_conv_ref" as never, { _conv: conv } as never);
   if (pre.error) throw new Error("غير مصرح");
-  if ((pre.data as { access: string }).access !== "owner") await pullAssign(await admin(), 10);
+  const owner = (pre.data as { access: string }).access === "owner";
+  if (owner) return true;
+  await pullAssign(await admin(), 10);
+  const fresh = await client.rpc("wa_conv_ref" as never, { _conv: conv } as never);
+  if (fresh.error) throw new Error("لم تعد هذه المحادثة مسندة إليك في WATI");
+  return (fresh.data as { access: string }).access === "owner";
 }
 
 export const waTemplates = createServerFn({ method: "POST" })
@@ -471,16 +491,18 @@ export const waTemplates = createServerFn({ method: "POST" })
 
 export const waSendTemplate = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
-  .inputValidator((d: { conv: string; key: string; name: string; values: Record<string, string> }) => {
-    if (!UUID.test(d.conv) || !/^[\w-]{8,64}$/.test(d.key) || !/^[\w.-]{1,200}$/.test(d.name) || typeof d.values !== "object" || !d.values) throw new Error("bad");
-    if (Object.keys(d.values).length > 40) throw new Error("bad");
-    return d;
+  .inputValidator((d: { conv: string; key: string; name: string; values?: Record<string, string> }) => {
+    if (!UUID.test(d.conv) || !/^[\w-]{8,64}$/.test(d.key) || !/^[\w.-]{1,200}$/.test(d.name)) throw new Error("bad");
+    const values = d.values ?? {};
+    if (typeof values !== "object" || !values || Object.keys(values).length > 40) throw new Error("bad");
+    return { ...d, values };
   })
   .handler(async ({ data, context }) => {
-    await freshAccess(context.supabase, data.conv);
+    const owner = await freshAccess(context.supabase, data.conv);
+    const actionCaps = await caps(context.supabase, data.conv);
     const tpl = (await liveTemplates()).find((t) => t.name === data.name);
     if (!tpl) throw new Error("القالب غير متاح للإرسال (غير معتمد في WATI أو قالب مصادقة)");
-    const vals = Object.fromEntries(Object.entries(data.values).map(([k, v]) => [k, String(v ?? "").trim()]));
+    const vals = waTemplateValues(owner, tpl, data.values, { name: actionCaps.contact_name ?? null, branch: actionCaps.bot_branch ?? null });
     const bad = waTplCheck(tpl, vals); if (bad) throw new Error(bad);
     const params = tpl.vars.map((v) => ({ name: v.name, value: vals[v.name]! }));
     const b = await begin(context.supabase, { conv: data.conv, kind: "template", ref: tpl.name, label: `${tpl.name}${tpl.language ? ` (${tpl.language})` : ""}`, params, key: data.key });

@@ -94,10 +94,10 @@ const toB64 = async (b: Blob) => { const buf = new Uint8Array(await b.arrayBuffe
 const VOICE_MIME = () => (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported?.("audio/ogg;codecs=opus") ? "audio/ogg;codecs=opus" : null);
 
 /** Composer with two clearly separate modes: «رد واتساب» (goes to the customer) and «ملاحظة داخلية» (Rikaz only, never sent). */
-export function Composer({ conv, sending, onSend, owner }: { conv: string; sending: boolean; owner: boolean; onSend: (p: { text?: string; file?: SendFile }) => Promise<boolean> }) {
+export function Composer({ conv, sending, onSend, owner }: { conv: string; sending: boolean; owner: boolean; onSend: (p: { text?: string; reply?: string; file?: SendFile }) => Promise<boolean> }) {
   const qc = useQueryClient();
   const [mode, setMode] = useState<"reply" | "note">("reply");
-  const [text, setText] = useState(""); const [busy, setBusy] = useState(false);
+  const [text, setText] = useState(""); const [selectedReply, setSelectedReply] = useState(""); const [busy, setBusy] = useState(false);
   const [qr, setQr] = useState(false); const [manage, setManage] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const quick = useQuery({ queryKey: ["wa-quick"], queryFn: () => rpc("wa_quick_list0") });
@@ -115,7 +115,7 @@ export function Composer({ conv, sending, onSend, owner }: { conv: string; sendi
       catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
       return;
     }
-    if (await onSend({ text: fillOperator(body, myName) })) setText("");
+    if (await onSend(owner ? { text: fillOperator(body, myName) } : { reply: selectedReply })) { setText(""); setSelectedReply(""); }
   };
   const sendFile = async (f: File) => {
     if (f.size > 5 * 1024 * 1024) { toast.error(tr("ws24.whatsappextr.1328")); return; }
@@ -152,13 +152,13 @@ export function Composer({ conv, sending, onSend, owner }: { conv: string; sendi
           <button role="tab" aria-selected={!note} onClick={() => setMode("reply")} className={`flex items-center gap-1 rounded px-3 py-1 ${!note ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}><MessageSquareText className="size-4" />{tr("ws24.whatsappextr.1354")}</button>
           <button role="tab" aria-selected={note} onClick={() => setMode("note")} className={`flex items-center gap-1 rounded px-3 py-1 ${note ? "bg-warning text-warning-foreground" : "text-muted-foreground"}`}><StickyNote className="size-4" />{tr("ws24.whatsappextr.1355")}</button>
         </div>
-        <span className="text-xs text-muted-foreground">{note ? tr("ws24.whatsappextr.1332") : tr("ws24.whatsappextr.1333")}</span>
+        <span className="text-xs text-muted-foreground">{note ? tr("ws24.whatsappextr.1332") : owner ? tr("ws24.whatsappextr.1333") : "يرسل الموظف ردودًا نصية اعتمدها مدير النظام فقط"}</span>
       </div>
       {qr && !note && (
         <div className="mb-2 max-h-48 overflow-y-auto rounded-md border bg-background">
           <div className="flex items-center justify-between border-b px-2 py-1 text-xs"><span className="flex items-center gap-1 font-bold">{tr("ws24.whatsappextr.1336")} <RikazOnly /></span>{owner && <button className="text-primary" onClick={() => setManage(true)}>{tr("ws24.whatsappextr.1356")}</button>}</div>
           {!list.length ? <p className="p-2 text-xs text-muted-foreground">{tr("ws24.whatsappextr.1357")}{owner ? tr("ws24.whatsappextr.1334") : "."}</p> :
-            list.map((q) => <button key={q.id} onClick={() => { setText(fillOperator(q.body, myName)); setQr(false); }} className="block w-full border-b p-2 text-end text-sm last:border-0 hover:bg-muted"><b>{q.title}</b><span className="block truncate text-xs text-muted-foreground">{q.body}</span></button>)}
+            list.map((q) => <button key={q.id} onClick={() => { setText(fillOperator(q.body, myName)); setSelectedReply(owner ? "" : q.id); setQr(false); }} className="block w-full border-b p-2 text-end text-sm last:border-0 hover:bg-muted"><b>{q.title}</b><span className="block truncate text-xs text-muted-foreground">{q.body}</span></button>)}
         </div>)}
       {manage && <QuickManage list={quick.data ?? []} onClose={() => { setManage(false); void qc.invalidateQueries({ queryKey: ["wa-quick"] }); }} />}
       {recSec !== null ? (
@@ -170,13 +170,13 @@ export function Composer({ conv, sending, onSend, owner }: { conv: string; sendi
       ) : (
         <div className="flex items-end gap-2">
           {!note && <>
-            <input ref={fileRef} type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void sendFile(f); }} />
+            {owner && <><input ref={fileRef} type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void sendFile(f); }} />
             <Button size="icon" variant="outline" disabled={sending} onClick={() => fileRef.current?.click()} aria-label={tr("ws24.support.1040")}><Paperclip className="size-4" /></Button>
-            <Button size="icon" variant="outline" disabled={sending} onClick={() => void startRec()} aria-label={tr("ws24.whatsappextr.1335")}><Mic className="size-4" /></Button>
+            <Button size="icon" variant="outline" disabled={sending} onClick={() => void startRec()} aria-label={tr("ws24.whatsappextr.1335")}><Mic className="size-4" /></Button></>}
             <Button size="icon" variant={qr ? "secondary" : "outline"} onClick={() => setQr((x) => !x)} aria-label={tr("ws24.whatsappextr.1336")}><Zap className="size-4" /></Button>
           </>}
-          <Textarea rows={2} value={text} onChange={(e) => { setText(e.target.value); if (!note && e.target.value === "/") setQr(true); }} placeholder={note ? tr("ws24.whatsappextr.1337") : tr("ws24.whatsappextr.1338")} className={`flex-1 ${note ? "border-warning" : ""}`} />
-          <Button disabled={sending || busy || !text.trim()} variant={note ? "secondary" : "default"} onClick={() => void sendText()}>{note ? <><StickyNote className="size-4" />{tr("ws24.handling.946")}</> : <><Send className="size-4" />{tr("ws24.whatsappextr.1361")}</>}</Button>
+          <Textarea rows={2} value={text} readOnly={!owner && !note} onChange={(e) => { if (!owner && !note) return; setText(e.target.value); if (!note && e.target.value === "/") setQr(true); }} placeholder={note ? tr("ws24.whatsappextr.1337") : owner ? tr("ws24.whatsappextr.1338") : "اختر ردًا معتمدًا من قائمة الردود السريعة"} className={`flex-1 ${note ? "border-warning" : ""}`} />
+          <Button disabled={sending || busy || !text.trim() || (!note && !owner && !selectedReply)} variant={note ? "secondary" : "default"} onClick={() => void sendText()}>{note ? <><StickyNote className="size-4" />{tr("ws24.handling.946")}</> : <><Send className="size-4" />{tr("ws24.whatsappextr.1361")}</>}</Button>
         </div>
       )}
     </div>

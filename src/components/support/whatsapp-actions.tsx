@@ -20,7 +20,7 @@ const CAT: Record<string, string> = { get UTILITY() { return tr("ws24.whatsappac
 const HDR: Record<string, string> = { get image() { return tr("ws24.whatsappacti.1247"); }, get video() { return tr("ws24.whatsappacti.1248"); }, get document() { return tr("ws24.whatsappacti.1249"); }, get text() { return tr("ws24.whatsappacti.1250"); } };
 
 /** «إرسال قالب» / «تشغيل بوت» above the composer; each button shows only when wa_act_caps allows it (the server re-checks). */
-export function ActionBar({ conv, windowOpen }: { conv: string; windowOpen: boolean }) {
+export function ActionBar({ conv, windowOpen, owner }: { conv: string; windowOpen: boolean; owner: boolean }) {
   const qc = useQueryClient();
   const c = useQuery({ queryKey: ["wa-card", conv, "acts"], queryFn: async () => { const r = await supabase.rpc("wa_act_caps" as never, { _conv: conv } as never); if (r.error) throw r.error; return r.data as Row; } });
   const log = useQuery({ queryKey: ["wa-card", conv, "alog"], queryFn: async () => { const r = await supabase.rpc("wa_act_log" as never, { _conv: conv } as never); if (r.error) throw r.error; return r.data as Row[]; } });
@@ -40,13 +40,13 @@ export function ActionBar({ conv, windowOpen }: { conv: string; windowOpen: bool
             <div className="text-muted-foreground">{x.by} · {when(x.at)}</div>{x.error && x.status !== "accepted" && <div className="text-destructive">{x.error}</div>}</li>)}</ul></details>}
       </div>
       {un && <div className="rounded-md border border-warning/40 bg-warning/10 p-2 text-xs">{un.kind === "bot" ? tr("ws24.whatsappacti.1253") : tr("ws24.whatsappacti.1254")} «{un.ref_label}{tr("ws24.whatsappacti.1288")}</div>}
-      {dlg === "tpl" && <TemplateDialog conv={conv} caps={c.data} onClose={() => setDlg("")} onDone={done} />}
+      {dlg === "tpl" && <TemplateDialog conv={conv} caps={c.data} owner={owner} onClose={() => setDlg("")} onDone={done} />}
       {dlg === "bot" && <BotDialog conv={conv} caps={c.data} windowOpen={windowOpen} onClose={() => setDlg("")} onDone={done} />}
     </div>
   );
 }
 
-function TemplateDialog({ conv, caps, onClose, onDone }: { conv: string; caps: Row; onClose: () => void; onDone: () => void }) {
+function TemplateDialog({ conv, caps, owner, onClose, onDone }: { conv: string; caps: Row; owner: boolean; onClose: () => void; onDone: () => void }) {
   const list = useServerFn(waTemplates); const send = useServerFn(waSendTemplate); const sync = useServerFn(waSync);
   const q = useQuery({ queryKey: ["wa-tpls", conv], queryFn: () => list({ data: { conv } }), staleTime: 60_000 });
   const [s, setS] = useState(""); const [pick, setPick] = useState<WaTpl | null>(null);
@@ -90,9 +90,9 @@ function TemplateDialog({ conv, caps, onClose, onDone }: { conv: string; caps: R
                 </div>
                 {pick.vars.length > 0 ? <div className="space-y-2">{pick.vars.map((v) => (
                   <label key={v.name} className="block text-xs"><span className="mb-0.5 block font-medium"><code dir="ltr">{`{{${v.name}}}`}</code>{v.where === "header" ? tr("ws24.whatsappacti.1267") : v.where === "button" ? tr("ws24.whatsappacti.1268") : ""}</span>
-                    <Input value={vals[v.name] ?? ""} dir={v.where === "body" ? undefined : "ltr"} maxLength={1000} placeholder={v.sample ? tr("ws24.whatsappacti.1269", { sample: v.sample }) : ""} onChange={(e) => setVals((p) => ({ ...p, [v.name]: e.target.value }))} /></label>))}</div>
+                    <Input value={vals[v.name] ?? ""} readOnly={!owner} dir={v.where === "body" ? undefined : "ltr"} maxLength={1000} placeholder={v.sample ? tr("ws24.whatsappacti.1269", { sample: v.sample }) : ""} onChange={(e) => { if (owner) setVals((p) => ({ ...p, [v.name]: e.target.value })); }} /></label>))}</div>
                   : <p className="text-xs text-muted-foreground">{tr("ws24.whatsappacti.1293")}</p>}
-                <p className="text-[11px] text-muted-foreground">{tr("ws24.whatsappacti.1294")}</p>
+                <p className="text-[11px] text-muted-foreground">{owner ? tr("ws24.whatsappacti.1294") : "تُملأ المتغيرات من بيانات المحادثة المعتمدة فقط؛ القوالب ذات القيم اليدوية غير متاحة للموظف."}</p>
                 <div className="flex gap-2"><Button className="flex-1" disabled={busy || missing.length > 0} onClick={() => void go()}>{busy ? tr("ws24.panels.156") : missing.length ? tr("ws24.whatsappacti.1270", { length: missing.length }) : tr("ws24.whatsappacti.1271")}</Button>
                   <Button variant="ghost" onClick={onClose}>{tr("ws24.keys.31")}</Button></div>
               </div>)}
