@@ -1474,3 +1474,5 @@ No new role grant or privileged browser path was introduced. Database proofs use
 Positive target-group15/18 browser acceptance and latest-code autonomous deployment remain unverified; isolated role tests never replace them. No permissions were added to real users.
 
 Deletion clears only the removed connection from the current caller cache; it never changes permission checks or suppresses genuine access denials. Full clean browser rerun remains separate from backend lifecycle acceptance.
+
+Synthetic owner full browser journey17/17 now verifies existing connection/sync/preview/simulation/export paths without provider calls; it does not certify target-group15/18 permissions or private child downloads.

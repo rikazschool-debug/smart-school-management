@@ -7,7 +7,8 @@
 - [x] Latest regression1023/1023 in109 files, plus3 import-invoice checks; isolated final55/55, foundation27/27 and financial47/47. These are separate runs, not one inflated total.
 - [x] Official read-only check: backlog0 for approved2027/2028;252 successful invoice operations,252 source IDs,252 provider invoice IDs. No new financial send, no pending50 collection execution, no publication.
 - [x] Lifecycle browser reproduced reads of a just-deleted connection; evict its cached overview/details and clear selection before refresh.23 affected tests pass; clean full browser rerun remains in progress.
-- [ ] Finish current full browser/lifecycle reruns; retain exact failed steps rather than claiming positive display/export acceptance.
+- [x] Full alternate-provider browser journey17/17 passed: connection, sync, original pickers, scoped policies, saved preview, simulation, reload/replay identity, Excel download,390px no-overflow and audit; zero browser/runtime errors or provider calls. Screenshots inspected. This does not close real-group15/18.
+- [ ] Clean lifecycle browser rerun: earlier nine action checks passed, final clean run timed out; registered cleanup retry retired its org, account cleanup completion remains unconfirmed.
 - [ ] Complete500-source10/20-user load: first run timed out; diagnostic rerun in progress. Do not report performance acceptance before both cases finish.
 - [ ] Remaining real-role acceptance15/18 needs legitimate target-group sessions; latest-code autonomous deployment and further exact live scenarios await separate approval. No impersonation, scope widening or publication.
 
