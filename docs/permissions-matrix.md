@@ -1476,3 +1476,5 @@ Positive target-group15/18 browser acceptance and latest-code autonomous deploym
 Deletion clears only the removed connection from the current caller cache; it never changes permission checks or suppresses genuine access denials. Full clean browser rerun remains separate from backend lifecycle acceptance.
 
 Synthetic owner full browser journey17/17 now verifies existing connection/sync/preview/simulation/export paths without provider calls; it does not certify target-group15/18 permissions or private child downloads.
+
+Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 simulated documents without duplicates;20-owner source staging failed48 journeys on statement timeout. No authorization or connection-lock change was made to hide the failure; cumulative query statistics do not prove a sole cause. This does not close performance or real-role acceptance.
