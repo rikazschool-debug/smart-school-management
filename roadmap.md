@@ -23,6 +23,7 @@
 ## Final100% acceptance request —18 Dec2026
 - [x] Re-run all Wafeq tests plus scheduler/import checks:1014/1014 in109 files. Includes tax/discount, partial payments, draft guard, prepayment, corrections, reciprocal journeys, duplicate recovery, transport errors, permissions and downloads; isolated proof is not live acceptance.
 - [x] Repair test-only financial scheduler fallback: non-test backend pauses finance without failing unrelated successful automation;5 new gate/owner/year tests plus shared-worker regression pass.
+- [x] Wake the existing scheduler for eligible staged financial work even when other queues are empty; require enabled connected demo scope, nonempty approved years, no blockers/terminal failure and a due retry. Six isolated SQL checks plus the due-filter regression pass; all Wafeq tests1018/1018 pass. Current eligible wake count0 and both legacy blocked operations remain attempts0 with no provider IDs.
 - [x] Fresh official GET: first batch invoice DRAFT/balance1000; current backlog0, duplicate successful source/document references0. Four actual unsigned browser checks pass with no page errors or financial writes.
 - [ ] Actual authorized owner/accountant/guardian/student display, download and same-org privacy require legitimate sessions; self-session issuance refused for external user-managed Auth. Do not impersonate or widen access.
 - [ ] Latest-code autonomous scheduled execution requires an approved continuous isolated deployment and supported scheduler destination; no publication or destination change authorized this turn.

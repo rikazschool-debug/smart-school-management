@@ -350,7 +350,7 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
    if(!targetIds.length) continue;
   } else if (options?.prepareSources !== false) await prepareWafeqOutbox(actor, org, connection.id);
   await rpc('_wf_fin_recover_expired', { _actor: actor, _org: org, _connection: connection.id });
-  let pending = supabaseAdmin.from('wf_operations').select('id,state,operation,request_payload,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).or('state.eq.unknown,and(attempts.lt.5,or(last_error.is.null,last_error.neq.dead_letter))');
+  let pending = supabaseAdmin.from('wf_operations').select('id,state,operation,request_payload,source_type,source_id,dependency_ids').eq('connection_id', connection.id).in('state', ['blocked', 'pending', 'failed', 'unknown']).or('state.eq.unknown,and(attempts.lt.5,or(last_error.is.null,last_error.neq.dead_letter))').or(`next_retry_at.is.null,next_retry_at.lte.${new Date().toISOString()}`);
   if(targetIds) pending=pending.in('id',targetIds);
   const queue=await pending.order('created_at').limit(Math.max(1, Math.min(options?.limit ?? 20, 20)));
   if (queue.error) throw new Error('worker_queue_unavailable');

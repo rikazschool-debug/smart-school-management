@@ -1478,3 +1478,5 @@ Deletion clears only the removed connection from the current caller cache; it ne
 Synthetic owner full browser journey17/17 now verifies existing connection/sync/preview/simulation/export paths without provider calls; it does not certify target-group15/18 permissions or private child downloads.
 
 Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 simulated documents without duplicates;20-owner source staging failed48 journeys on statement timeout. No authorization or connection-lock change was made to hide the failure; cumulative query statistics do not prove a sole cause. This does not close performance or real-role acceptance.
+
+2026-12-19 scheduler authority: financial-only wake is service-only and limited to enabled connected demo connections with nonempty owner-approved years, no blockers/terminal failure and due retries. Collections require every allocated year; null/empty lists never wake. Worker queries exclude future retries before claim. Six isolated SQL checks plus due-filter regression pass; current eligible rows0 and legacy250/150 operations remain untouched. No new browser privilege, grant or provider write.

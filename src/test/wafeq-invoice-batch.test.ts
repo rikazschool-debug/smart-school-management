@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-const m = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), tables: {} as Record<string, unknown>, testBackend: true, enabled: true, cursor: null as string | null }));
+const m = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), tables: {} as Record<string, unknown>, testBackend: true, enabled: true, cursor: null as string | null, ors: [] as string[][] }));
 vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: { rpc: m.rpc, from: m.from } }));
 vi.mock('@/lib/connection-test-policy', () => ({ isConnectionTestBackend: () => m.testBackend }));
 import { processWafeqInvoiceBatch, readWafeqInvoiceBacklog, runScheduledWafeqFinancialWorker } from '@/lib/wafeq-financial.server';
 const year = 'year-1', connection = 'connection-1', org = 'org-1', actor = 'owner-1';
 beforeEach(() => {
- vi.clearAllMocks(); m.enabled = true; m.cursor = null; m.testBackend = true;
+ vi.clearAllMocks(); m.enabled = true; m.cursor = null; m.testBackend = true; m.ors = [];
  m.tables = {
   wf_connections: { id: connection, org_id: org, financial_posting_enabled: true, posting_year_ids: [year], status: 'connected', environment: 'demo' },
   wf_school_links: [{ school_id: 'school-1' }], academic_years: { id: year },
@@ -16,6 +16,7 @@ beforeEach(() => {
  m.from.mockImplementation((table: string) => {
   const q: Record<string, unknown> = {}; let filtered: unknown;
   for (const method of ['select', 'eq', 'in', 'is', 'order']) q[method] = () => q;
+  q['or'] = (...args: string[]) => { m.ors.push(args); return q; };
   q['not'] = (column: string, operator: string, value: unknown) => { if (table === 'wf_operations' && column === 'wafeq_id' && operator === 'is' && value === null) filtered = (m.tables[table] as { wafeq_id: unknown }[]).filter(row => row.wafeq_id != null); return q; };
   q['gt'] = (_column: string, value: string) => { m.cursor = value; return q; };
   q['limit'] = () => q;
@@ -78,5 +79,13 @@ describe('owner-confirmed invoice batches', () => {
   m.rpc.mockResolvedValue({ data: false, error: null });
   expect(await runScheduledWafeqFinancialWorker()).toMatchObject({ processed: 0, deferred: 1 });
   expect(m.rpc.mock.calls.map(([name]) => name)).toEqual(['_wf_owner']);
+ });
+ it('scheduled queue excludes future retries before claiming any operation', async () => {
+  m.tables['wf_connections'] = [{ id: connection, org_id: org, financial_posting_enabled: true, posting_year_ids: [year], status: 'connected', environment: 'demo' }];
+  m.tables['wf_audit'] = { actor };
+  m.tables['wf_operations'] = [];
+  expect(await runScheduledWafeqFinancialWorker()).toMatchObject({ enabled: true, connections: 1, processed: 0, deferred: 0 });
+  expect(m.ors.flat().some(value => value.startsWith('next_retry_at.is.null,next_retry_at.lte.'))).toBe(true);
+  expect(m.rpc.mock.calls.map(([name]) => name)).not.toContain('_wf_fin_claim');
  });
 });
