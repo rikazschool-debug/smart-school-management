@@ -199,6 +199,7 @@ function Shell() {
   useEffect(() => { setOpenGroup(null); }, [path]);
   const supTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["tab"] ?? "") });
   const sfView = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["v"] ?? "") });
+  const wfTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["wf_tab"] ?? "") });
   const famChild = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["c"] ?? "") });
   const evTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["tab"] ?? "summary") });
   const ownerInSchool = useOwnerInSchool();
@@ -357,7 +358,7 @@ function Shell() {
                 const submenu = <>
                   {k === "integrations" && <IntegrationSections value={cleanPath === "/app/banking" ? "banking" : INT_TABS.find(t => t.k === supTab)?.k ?? "overview"} onPick={() => setOpen(false)} />}
                   {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
-                  {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} wafeq={owner || !!sp?.["wafeq.view"]} studentFinance={owner || !!sp?.["student_finance.view"]} /></div>}
+                  {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} wafeqPanel={wfTab} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} wafeq={owner || !!sp?.["wafeq.view"]} studentFinance={owner || !!sp?.["student_finance.view"]} /></div>}
                   {k === "family_finance" && <FamilyFinanceNav current={path.startsWith("/app/family-finance") ? famChild || null : undefined} onPick={() => setOpen(false)} />}
                   {k === "procurement" && (
                     <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">

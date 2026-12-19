@@ -1,3 +1,8 @@
+# Wafeq main-sidebar sections —19 Dec2026
+- [x] Owner request: every accounting-integration panel is a child of the existing Wafeq entry in the application sidebar; no duplicate in-page destination/panel navigation.
+- [x] Ten links cover Follow-up, five setup panels, Customers/suppliers and three operations/reconciliation panels. Legacy wf_tab values normalize to the same active link; connection/school/year/branch filters survive and an open operation detail closes on panel change.
+- [x] Evidence: three focused sidebar tests plus the full Wafeq suite 1044/1044 in113 files; real SfNav+Router browser journey4/4 at1280×1800 and390×844, keyboard order and no overflow, zero application/provider requests; build OK. Presentation only; no permission, data, provider or publishing change. Real signed-in account acceptance remains unavailable.
+
 # Wafeq full experience redesign —19 Dec2026
 - [x] Read-only baseline before/after identical: «اختبار» b95a27b8, org «الراء» org_jCBmR86vFM3esU, demo, connected, revision1, last test OK (14 Dec), read approval fixed until 13 Jan 2027, sync enabled, general posting ON for one approved year, 4 links, 15 mappings, 259 operations. Only last_sync_at moved (scheduled read sync). Posting ON differs from the attachment's assumption; shown as-is, untouched.
 - [x] One compact scope header on both workspaces (connection, school, four independent states, single cross-link); light single collapse component; safety toast/duplicate badges removed.

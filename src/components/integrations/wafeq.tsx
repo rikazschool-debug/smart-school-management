@@ -19,8 +19,8 @@ import { WafeqOAuthRedirectField } from './wafeq-oauth-redirect';
 import { WafeqMappingManager, WafeqSchoolLinks, WafeqSetupProgress } from './wafeq-setup';
 import { WafeqTaxIdentityManager } from './wafeq-tax-identity';
 import { setupConnectionReady } from '@/lib/wafeq-phase1';
-import { WafeqWorkspaceHeader, WafeqFinanceNavigation, WafeqUnavailableConnection, WafeqSchoolPicker, useWafeqConnectionScope } from './wafeq-workspace-context';
-import { financePanel, financeDestination } from './wafeq-workspace-state';
+import { WafeqWorkspaceHeader, WafeqUnavailableConnection, WafeqSchoolPicker, useWafeqConnectionScope } from './wafeq-workspace-context';
+import { financePanel } from './wafeq-workspace-state';
 import { WafeqFollowUp } from './wafeq-follow-up';
 import { WafeqPhase2Contacts, WafeqPhase2Items } from './wafeq-phase2';
 import { WafeqPhase2ServiceBindings } from './wafeq-phase2-services';
@@ -143,9 +143,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
     {overview.isPending ? <LoadingState /> : overview.isError ? <ErrorState message="تعذر تحميل اتصالات وافق" onRetry={() => void overview.refetch()} /> : <>
       <WafeqWorkspaceHeader area={area} connection={connection} connections={connections} schools={rows(overview.data?.schools)} filters={filters} disabled={busy} delegated={delegated} monitor={monitor.data} pending={!delegated && monitor.isPending} failed={monitor.isError || delegated} onConnection={v => { setSelected(v); setCreating(false); setOrganizations([]); setOrganizationId(''); }} onSchool={wf_school=>update({wf_school,wf_connection:connectionId,wf_doc_school:'',wf_doc_student:'',wf_q:'',wf_filter:'',wf_offset:'',wf_detail:''})}/>
       {scope.unavailable && <WafeqUnavailableConnection />}
-      {technical ? <PageSections label="أقسام الاتصال" items={sections} value={section} onValueChange={setSection} /> : <WafeqFinanceNavigation panel={section} onChange={setSection} />}
-      <div className={!technical && ['setup','operations'].includes(financeDestination(section)) ? 'grid min-w-0 items-start gap-4 lg:grid-cols-[240px_minmax(0,1fr)]' : ''}>
-      {!technical && ['setup','operations'].includes(financeDestination(section)) && <WafeqFinanceNavigation panel={section} onChange={setSection} subOnly/>}
+      {technical && <PageSections label="أقسام الاتصال" items={sections} value={section} onValueChange={setSection} />}
       <div className="min-w-0 space-y-4">
       {'oauth' in search && search.oauth && <p role={search.oauth === 'connected' || search.oauth === 'select_organization' ? 'status' : 'alert'} className="rounded-lg border p-3 text-sm">{oauthMessage(search.oauth)}</p>}
       {section === "connection" ? <>
@@ -198,7 +196,7 @@ function Workspace({ orgId, delegated, initialMethod, area }: { orgId: string; d
         {section === "operations" && <>{!delegated && connection?.status !== 'archived' && <WafeqBulkInvoices orgId={orgId} connectionId={connectionId} />}<WafeqOperations key={connectionId} orgId={orgId} connectionId={connectionId} schools={rows(overview.data?.schools)} delegated={delegated} preparation={<>{!delegated && <div className="space-y-3 rounded-lg border p-3"><h3 className="font-semibold">تحضير الوقائع المالية المحفوظة</h3><p className="mb-3 text-sm">يستخدم أحداث المستحقات والتحصيلات الحالية فقط؛ لا ينشئ تحصيلًا أو سندًا جديدًا، ولا يرسل إلى وافق. الإعدادات غير المعتمدة تبقى محجوبة.</p><Button variant="outline" disabled={busy} onClick={() => void run(async () => { const r = await prepareOutbox({ data: base }); return `تحضير الطابور: ${r.prepared} جاهزة للمحاكاة، ${r.needsReview} تحتاج مراجعة؛ لا إرسال خارجي.`; })}>تحضير الطابور دون إرسال</Button></div>}</>} /></>}
         {section === "audit" && <>{audit.isPending ? <LoadingState /> : audit.isError ? <ErrorState message="تعذر تحميل التدقيق" onRetry={() => void audit.refetch()} /> : <SafeList title="سجل التدقيق" data={Array.isArray(audit.data) ? audit.data : rows(audit.data?.items)} />}<SafeList title="أحداث الاتصال" data={rows(d.events)} /></>}
       </>}
-      </div></div>
+      </div>
     </>}
   </div>;
   function saveMapping(p: Row) { return run(async () => { if (delegated) return null; if (!await ask(p.approved ? "اعتماد هذا التعيين صراحة بصفة المالك؟" : "حفظ التعيين دون اعتماد؟")) return null; await rpc("wf_mapping_save", { _org: orgId, _id: p.id ?? null, _p: { ...p, connection_id: connectionId } }); return "حُفظ التعيين"; }); }

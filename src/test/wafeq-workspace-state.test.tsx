@@ -4,7 +4,7 @@ const m = vi.hoisted(() => ({ session: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getSession: m.session } } }));
 vi.mock('@tanstack/react-router', () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span> }));
 import { changedConnectionFilters, connectionPreferenceKey, financeDestination, financePanel, resolveWorkspaceConnection } from '@/components/integrations/wafeq-workspace-state';
-import { useWafeqConnectionScope, WafeqFinanceNavigation } from '@/components/integrations/wafeq-workspace-context';
+import { useWafeqConnectionScope } from '@/components/integrations/wafeq-workspace-context';
 import { WafeqFollowUp } from '@/components/integrations/wafeq-follow-up';
 const connections = [{ id:'verified',name:'اختبار',environment:'demo',status:'connected',last_test_ok:true,wafeq_organization_id:'org-demo' }, {id:'pending',name:'test',status:'pending'}];
 afterEach(() => { cleanup(); localStorage.clear(); vi.clearAllMocks(); });
@@ -41,10 +41,6 @@ it('explicit selection updates only the display preference and survives reopenin
 it('a revoked preference displays an error rather than opening a different scope', async () => {
  m.session.mockResolvedValue({data:{session:{user:{id:'user'}}}});localStorage.setItem(connectionPreferenceKey('user','org'),'revoked');
  render(<Scope/>);expect(await screen.findByText('unavailable')).toBeVisible();expect(localStorage.getItem(connectionPreferenceKey('user','org'))).toBe('revoked');
-});
-it('mobile destination changes open accounting directly without a wide tab strip', () => {
- const change=vi.fn();render(<WafeqFinanceNavigation panel="overview" onChange={change}/>);
- fireEvent.change(screen.getByLabelText('وجهة التكامل المحاسبي'),{target:{value:'setup'}});expect(change).toHaveBeenCalledWith('accounts');
 });
 it('actionable readiness uses the same list/count and sends school and missing-key to its panel', () => {
  const open=vi.fn();render(<WafeqFollowUp data={{missing_setup:[{code:'revenue.tuition',school_id:'school',label:'ربط الرسوم'}],missing_policies:[]}} findings={[]} schools={[{id:'school',name:'مدرسة اختبار'}]} pending={false} failed={false} onOpen={open}/>);

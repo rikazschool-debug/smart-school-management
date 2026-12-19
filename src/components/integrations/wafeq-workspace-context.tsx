@@ -4,12 +4,10 @@ import { supabase } from '@/integrations/supabase/client';
 import type { WafeqRow } from '@/lib/wafeq-display';
 import { STATUS_LABELS, type WafeqFilters } from '@/lib/wafeq-model';
 import { SELECT } from '@/components/ui/native-select';
-import { Button } from '@/components/ui/button';
 import { fmt } from './shared';
 import { readApprovalIsCurrent } from '@/lib/wafeq/read-approval-duration';
 import { WAFEQ_LOGO } from '@/lib/wafeq-model';
-import { PageSections } from '@/components/ui/page-sections';
-import { ACCOUNTING_PANELS, FINANCE_DESTINATIONS, OPERATION_PANELS, connectionPreferenceKey, financeDestination, resolveWorkspaceConnection } from './wafeq-workspace-state';
+import { connectionPreferenceKey, resolveWorkspaceConnection } from './wafeq-workspace-state';
 
 export function useWafeqConnectionScope(orgId: string, connections: WafeqRow[], explicit?: string, adding = false) {
   const [preference, setPreference] = useState<{ org: string; key: string; saved: string }>({ org: '', key: '', saved: '' });
@@ -66,16 +64,6 @@ export function WafeqCrossLink({ area, filters, connectionId, panel = 'overview'
   const cls = 'inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-ring';
   return area === 'technical' ? <Link className={cls} to="/app/finance" search={{ ...filters, v: 'wafeq', wf_connection: connectionId, wf_tab: panel }}>{children ?? 'فتح التكامل المحاسبي'}</Link> : <Link className={cls} to="/app/integrations" search={{ ...filters, tab: 'services', svc: 'wafeq', wf_connection: connectionId, wf_tab: panel === 'overview' ? 'connection' : panel }}>{children ?? 'فتح إعدادات الاتصال'}</Link>;
 }
-export function WafeqFinanceNavigation({ panel, onChange, subOnly = false }: { panel: string; onChange: (tab: string) => void; subOnly?: boolean }) {
-  const destination = financeDestination(panel);
-  const panels = destination === 'setup' ? ACCOUNTING_PANELS : destination === 'operations' ? OPERATION_PANELS : [];
-  if (subOnly) return <nav aria-label="لوحات الوجهة" className="min-w-0 space-y-2"><label className="grid gap-1 text-sm lg:hidden">لوحة الوجهة<select className={SELECT} value={panel} onChange={e => onChange(e.target.value)}>{panels.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}</select></label><div className="hidden space-y-1 rounded-xl border bg-card p-2 lg:block">{panels.map(p => <Button className="h-auto min-h-11 w-full justify-start whitespace-normal text-start" key={p.value} variant={p.value === panel ? 'secondary' : 'ghost'} aria-current={p.value === panel ? 'page' : undefined} onClick={() => onChange(p.value)}>{p.label}</Button>)}</div></nav>;
-  return <div className="space-y-3">
-    <label className="grid gap-1 text-sm sm:hidden">وجهة التكامل المحاسبي<select className={SELECT} value={destination} onChange={e => onChange(e.target.value === 'setup' ? 'accounts' : e.target.value)}>{FINANCE_DESTINATIONS.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}</select></label>
-    <div className="hidden sm:block"><PageSections label="وجهات التكامل المحاسبي" items={FINANCE_DESTINATIONS} value={destination} onValueChange={v => onChange(v === 'setup' ? 'accounts' : v)} /></div>
-  </div>;
-}
-
 export function WafeqSchoolPicker({ schools, value, onChange }: { schools: WafeqRow[]; value: string; onChange: (id: string) => void }) {
   return <label className="grid max-w-xl gap-1 text-sm">نطاق المدرسة<select className={SELECT} value={value} onChange={e=>onChange(e.target.value)}><option value="">كل المدارس المصرح بها</option>{value&&!schools.some(s=>s['id']===value)&&<option value={value}>مدرسة غير متاحة — اختر نطاقًا جديدًا</option>}{schools.map(s=><option key={String(s['id'])} value={String(s['id'])}>{String(s['name'])}</option>)}</select></label>;
 }

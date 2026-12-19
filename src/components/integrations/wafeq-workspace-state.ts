@@ -28,6 +28,17 @@ export const ACCOUNTING_PANELS = [
 export const OPERATION_PANELS = [
   { value: 'operations', label: 'العمليات' }, { value: 'sync', label: 'المستندات والفروقات' }, { value: 'audit', label: 'التدقيق المالي' },
 ];
+export const WAFEQ_SIDEBAR_GROUPS = [
+  { heading: '', items: [{ value: 'overview', label: 'المتابعة' }] },
+  { heading: 'الإعداد المحاسبي', items: ACCOUNTING_PANELS },
+  { heading: '', items: [{ value: 'customers', label: 'العملاء والموردون' }] },
+  { heading: 'العمليات والمطابقة', items: OPERATION_PANELS },
+] as const;
+/** Main-sidebar navigation keeps the authorized scope and filters, but closes an open operation detail. */
+export function wafeqSidebarSearch(previous: Record<string, unknown>, panel: string) {
+  const kept = Object.fromEntries(Object.entries(previous).filter(([key]) => key.startsWith('wf_') || key === 'y' || key === 'b'));
+  return { ...kept, v: 'wafeq', wf_tab: panel, wf_detail: '' };
+}
 export function financePanel(tab?: string) {
   if (tab === 'contacts') return 'customers';
   if (tab === 'receipts') return 'payments';
