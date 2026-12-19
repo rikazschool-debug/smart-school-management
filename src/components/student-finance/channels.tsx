@@ -80,7 +80,6 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
   });
   const [draft, setDraft] = useState<{ method: Row; outlet?: Row } | null>(null);
   const [tab, setTab] = useState("channels"),
-    [show, setShow] = useState(false),
     [search, setSearch] = useState("");
   if (q.isLoading) return <LoadingState />;
   if (q.error || !q.data)
@@ -151,19 +150,8 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
         ))}
       </div>
       <div hidden={tab !== "channels"}>
-        <details className="rounded-xl border bg-card">
-          <summary className="cursor-pointer p-4 font-bold">
-            <WalletCards aria-hidden className="size-5 shrink-0 text-primary" />
-            <span className="min-w-0 flex-1">وسائل ومنافذ القبض · {d.methods.length} وسيلة</span>
-          </summary>
-          <div className="space-y-4 border-t p-4">
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={() => setShow(!show)}>
-                {show ? "إخفاء الوسائل" : "عرض الوسائل"}
-              </Button>
-            </div>
-            {show && (
-              <>
+        <WafeqSection title={`وسائل ومنافذ القبض · ${d.methods.length} وسيلة`} icon={WalletCards}>
+          <div className="space-y-4">
                 <Input
                   aria-label="بحث وسائل القبض"
                   placeholder="بحث بالاسم أو الرمز"
@@ -260,29 +248,19 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
                 {!filtered.length && (
                   <p className="text-sm text-muted-foreground">لا توجد وسائل مطابقة.</p>
                 )}
-              </>
-            )}
           </div>
-        </details>
+        </WafeqSection>
       </div>
       <div hidden={tab !== "permissions"}>
-        <details className="rounded-xl border bg-card">
-          <summary className="cursor-pointer p-4 font-bold">
-            <ShieldCheck aria-hidden className="size-5 shrink-0 text-primary" />
-            صلاحيات القبض
-          </summary>
-          <div className="border-t p-4">
+        <WafeqSection title="صلاحيات القبض" icon={ShieldCheck}>
+          <div className="space-y-4">
             <MethodPermissions orgId={orgId} d={d} />
             <PermStatus orgId={orgId} />
           </div>
-        </details>
+        </WafeqSection>
       </div>
-      <details className="rounded-xl border bg-card">
-        <summary className="cursor-pointer p-4 font-bold">
-          <Settings2 aria-hidden className="size-5 shrink-0 text-primary" />
-          التسوية والتحقق
-        </summary>
-        <div className="space-y-4 border-t p-4">
+      <WafeqSection title="التسوية والتحقق" icon={Settings2}>
+        <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm">
               إلزام اختيار منفذ مصرح له؛ الحوالات وحدها تحتاج اعتماد المحاسب.
@@ -343,7 +321,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
             <PostTestRun orgId={orgId} />
           </WafeqSection>
         </div>
-      </details>
+      </WafeqSection>
       {draft && (
         <ChannelDialog
           key={`${draft.method["id"] ?? "new"}:${draft.outlet?.["id"] ?? "new"}`}

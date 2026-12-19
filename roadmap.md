@@ -1,3 +1,9 @@
+# Wafeq non-accordion internal presentation —19 Dec2026
+- [x] Replace Wafeq accordions with always-visible work cards: heading/description/action header, separated technical detail panels and contained scrolling for long records.
+- [x] Apply to main sections, document details/filters/related records, service links, customer/supplier advanced options, collection channels, historical links, findings and synchronization records; preserve all handlers, dialogs, drafts and permissions.
+- [x] Browser4/4 on real presentation components with synthetic content: zero details/summary, document evidence visible, contained long records,390px no overflow; screenshots inspected.
+- [x] Final full Wafeq+collection regression1058/1058 in114 files and latest platform build OK. Presentation only; no data, provider, configuration, permission or publication change. Real signed-in account acceptance remains unavailable.
+
 # Wafeq main-sidebar sections —19 Dec2026
 - [x] Owner request: every accounting-integration panel is a child of the existing Wafeq entry in the application sidebar; no duplicate in-page destination/panel navigation.
 - [x] Ten links cover Follow-up, five setup panels, Customers/suppliers and three operations/reconciliation panels. Legacy wf_tab values normalize to the same active link; connection/school/year/branch filters survive and an open operation detail closes on panel change.

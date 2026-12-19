@@ -1,4 +1,4 @@
-import { WafeqSection as Card, WafeqActions } from "./wafeq-ui";
+import { WafeqSection as Card, WafeqActions, WafeqDetailPanel } from "./wafeq-ui";
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { wafeqSearch } from '@/lib/wafeq-model';
 import { useState } from "react";
@@ -353,8 +353,7 @@ function MatchRow({
                     فحص/اعتماد المقترح
                   </Button>
                 ))}
-              <details className="rounded-lg border p-2">
-                <summary className="cursor-pointer text-xs">خيارات متقدمة — الربط اليدوي</summary>
+              <WafeqDetailPanel title="خيارات متقدمة — الربط اليدوي">
                 <label className="grid gap-1 text-xs">
                   اختيار عميل للربط اليدوي
                   <select
@@ -381,7 +380,7 @@ function MatchRow({
                     ربط يدوي
                   </Button>
                 )}
-              </details>
+              </WafeqDetailPanel>
               <Button
                 size="sm"
                 variant="ghost"

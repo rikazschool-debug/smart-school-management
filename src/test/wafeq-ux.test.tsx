@@ -83,9 +83,6 @@ function mount(node: React.ReactNode) {
     </QueryClientProvider>,
   );
 }
-function expand(text: string) {
-  fireEvent.click(screen.getByText(text, { selector: "summary span" }));
-}
 it("phase-two primary list opens directly, uses one menu, preserves C-Smart and never writes on preview", async () => {
   mount(<WafeqPhase2Contacts orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
   await waitFor(() => expect(m.ready).toHaveBeenCalled());
@@ -100,7 +97,7 @@ it("phase-two primary list opens directly, uses one menu, preserves C-Smart and 
   expect(await screen.findByText("000158")).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "الإجراءات" }));
   expect(await screen.findByRole("button", { name: "حفظ الربط المتحقق" })).toBeVisible();
-  expect(screen.getByRole("button", { name: "تعديل المرجع", hidden: true })).not.toBeVisible();
+  expect(screen.getByRole("button", { name: "تعديل المرجع" })).toBeVisible();
   expect(m.execute).not.toHaveBeenCalled();
   expect(m.save).not.toHaveBeenCalled();
   expect(m.lookup).not.toHaveBeenCalled();
@@ -115,7 +112,6 @@ it("canceling student link confirmation performs no write", async () => {
 });
 it("supplier creation and local linking remain separate independently confirmed actions", async () => {
   mount(<WafeqPhase2Contacts orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
-  expand("الموردون");
   fireEvent.click(screen.getByRole("button", { name: "قراءة سجل الموردين للربط" }));
   const supplierRow = (await screen.findByText(/مورد اختبار · SP/)).parentElement!;
   fireEvent.click(within(supplierRow).getByRole("button", { name: "الإجراءات" }));
@@ -136,12 +132,11 @@ it("financial matching shows the roster directly and keeps only one action menu 
   expect(await screen.findByRole("button", { name: "فك الربط" })).toBeVisible();
   expect(m.rpc.mock.calls.every(([name]) => name === "wf_customer_matches")).toBe(true);
 });
-it("service editor and heavy list start hidden and opening a dialog performs no write", async () => {
+it("service editor and record list are visible directly and opening a dialog performs no write", async () => {
   mount(<WafeqPhase2ServiceBindings orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
   await waitFor(() => expect(m.services).toHaveBeenCalled());
-  fireEvent.click(screen.getByText(/ربط الخدمات حسب الفرع/, { selector: "summary" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  expect(await screen.findByRole("table")).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "إضافة ربط خدمة" }));
   const dialog = await screen.findByRole("dialog");
   expect(within(dialog).getByLabelText("المدرسة")).toBeVisible();

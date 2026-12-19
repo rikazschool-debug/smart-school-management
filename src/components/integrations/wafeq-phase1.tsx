@@ -1,5 +1,5 @@
 import { Card as PlainCard } from './shared';
-import { WafeqSection as Card } from './wafeq-ui';
+import { WafeqSection as Card, WafeqDetailPanel } from './wafeq-ui';
 import { useEffect, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { arabicError } from '@/lib/session';
@@ -139,7 +139,7 @@ export function BranchEditor({ schools, links, connection, branches, today, disa
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" disabled={disabled || saving} checked={draft.approved} onChange={e => change({ ...draft, approved: e.target.checked })} />راجعت الربط وأفعّله للاستخدام</label>
       <div className="flex gap-2"><Button type="submit" disabled={!valid || disabled || saving}>حفظ التغييرات</Button><Button type="button" variant="outline" disabled={saving} onClick={cancel}>إلغاء</Button></div>
     </form>}
-    {links.some(l => l['cancelled_at']) && <details className="mt-3"><summary>الروابط التاريخية</summary>{links.filter(l => l['cancelled_at']).map(l => <p key={String(l['id'])} className="mt-2 text-sm">{String(schools.find(s => s['id'] === l['school_id'])?.['name'] ?? 'فرع سابق')} — محفوظ للتاريخ ولا يُستخدم</p>)}</details>}
+    {links.some(l => l['cancelled_at']) && <WafeqDetailPanel title="الروابط التاريخية" className="mt-3"><div className="max-h-48 space-y-2 overflow-y-auto">{links.filter(l => l['cancelled_at']).map(l => <p key={String(l['id'])} className="text-sm">{String(schools.find(s => s['id'] === l['school_id'])?.['name'] ?? 'فرع سابق')} — محفوظ للتاريخ ولا يُستخدم</p>)}</div></WafeqDetailPanel>}
   </Card>;
 }
 type Resource = 'customers' | 'suppliers' | 'items' | 'tax_rates' | 'payment_accounts';

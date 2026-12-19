@@ -1,4 +1,4 @@
-import { WafeqSection as Card, WafeqActions, WafeqRecords } from "./wafeq-ui";
+import { WafeqSection as Card, WafeqActions, WafeqDetailPanel, WafeqRecords } from "./wafeq-ui";
 import {
   Dialog,
   DialogContent,
@@ -319,11 +319,8 @@ export function WafeqPhase2Contacts({
                                 >
                                   إنشاء أو استكمال العميل فعليًا
                                 </Button>
-                                <details className="rounded-lg border p-2">
-                                  <summary className="cursor-pointer text-xs">
-                                    خيارات متقدمة
-                                  </summary>
-                                  <div className="mt-2 grid gap-2">
+                                <WafeqDetailPanel title="خيارات متقدمة">
+                                  <div className="grid gap-2">
                                     <Button
                                       size="sm"
                                       variant="outline"
@@ -411,7 +408,7 @@ export function WafeqPhase2Contacts({
                                       استرجاع محاكاة العميل
                                     </Button>
                                   </div>
-                                </details>
+                                </WafeqDetailPanel>
                               </WafeqActions>
                             </td>
                           </tr>
@@ -701,8 +698,7 @@ export function WafeqPhase2Items({ orgId, connectionId }: Scope) {
         الأسعار من إعدادات ركاز، والأصناف من وافق للقراءة فقط. لا يعتمد تشابه الأسماء؛ أي اختلاف في
         معرّف الخريطة أو الرمز يمنع استخدام الصنف.
       </p>
-      <details>
-        <summary className="cursor-pointer text-xs">خيارات متقدمة — المحاكاة</summary>
+      <WafeqDetailPanel title="خيارات متقدمة — المحاكاة">
         <Button
           variant="outline"
           disabled={simulation.isPending}
@@ -721,7 +717,7 @@ export function WafeqPhase2Items({ orgId, connectionId }: Scope) {
             ))}
           </div>
         )}
-      </details>
+      </WafeqDetailPanel>
       <div className="my-3 grid gap-2 sm:grid-cols-2">
         <Input aria-label="بحث خريطة الأصناف" value={q} onChange={(e) => setQ(e.target.value)} />
         <select
@@ -1011,8 +1007,7 @@ function WafeqRegisteredSuppliers({ orgId, connectionId }: Scope) {
                   >
                     الخطوة 3: حفظ الربط في ركاز فقط
                   </Button>
-                  <details>
-                    <summary className="cursor-pointer text-xs">خيارات متقدمة</summary>
+                  <WafeqDetailPanel title="خيارات متقدمة">
                     <Button
                       variant="outline"
                       disabled={action.isPending}
@@ -1020,7 +1015,7 @@ function WafeqRegisteredSuppliers({ orgId, connectionId }: Scope) {
                     >
                       محاكاة المورد المسجل
                     </Button>
-                  </details>
+                  </WafeqDetailPanel>
                 </WafeqActions>
               </div>
             ))}

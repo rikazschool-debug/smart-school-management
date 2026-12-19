@@ -20,11 +20,11 @@ it('opening and searching operations invoke only the scoped list and preserve fi
  expect(m.rpc.mock.calls.every(([name])=>name==='wf_operations_list')).toBe(true);
  expect(m.prepare).not.toHaveBeenCalled();expect(m.simulate).not.toHaveBeenCalled();expect(m.execute).not.toHaveBeenCalled();expect(m.inspect).not.toHaveBeenCalled();
 });
-it('opening unknown detail and collapsing source facts never sends and restricted staff have no write tools',async()=>{
+it('opening unknown detail shows source facts directly and restricted staff have no write tools',async()=>{
  m.search={wf_school:'s',wf_detail:'op'};mount(true);
  const detail=await screen.findByRole('dialog',{name:'تفاصيل العملية'});expect(detail).toBeVisible();
  expect(await screen.findByText(/لا تعِد الإرسال عندما تكون النتيجة غير مؤكدة/)).toBeVisible();
- fireEvent.click(screen.getByLabelText('تفاصيل المصدر والمعرّفات'));
+ expect(screen.getByText('تفاصيل المصدر والمعرّفات')).toBeVisible();
  expect(screen.queryByRole('button',{name:'تشغيل محاكاة آمنة'})).not.toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:'العودة إلى العمليات'}));
  const call=m.navigate.mock.calls[0]![0];expect(call.search(m.search)).toMatchObject({wf_school:'s'});expect(call.search(m.search)).not.toHaveProperty('wf_detail');

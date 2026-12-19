@@ -5,7 +5,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { WafeqRecords } from "./wafeq-ui";
+import { WafeqRecords, WafeqSection } from "./wafeq-ui";
 import { useState } from "react";
 import { toast } from "sonner";
 import { arabicError } from "@/lib/session";
@@ -153,12 +153,8 @@ export function WafeqPhase2ServiceBindings({
   const names = (key: string, id: unknown) =>
     String(p2Rows(query.data?.[key]).find((r) => r["id"] === id)?.["name"] ?? "غير متحقق");
   return (
-    <details className="rounded-xl border bg-card shadow-sm">
-      <summary className="cursor-pointer list-none px-4 py-3 font-display text-sm font-bold">
-        ربط الخدمات حسب الفرع والمرحلة والصف وخيار النقل
-        <span className="float-end text-xs font-normal text-muted-foreground">عرض القسم</span>
-      </summary>
-      <div className="space-y-3 border-t p-4">
+    <WafeqSection title="ربط الخدمات حسب الفرع والمرحلة والصف وخيار النقل" description="حفظ المسودة لا يفعّلها؛ تظل المراجع والروابط ظاهرة للمراجعة.">
+      <div className="space-y-3">
         <p className="text-xs text-muted-foreground">
           اربط مصدر الخدمة بصنف معتمد؛ حفظ المسودة لا يفعّلها.
         </p>
@@ -514,6 +510,6 @@ export function WafeqPhase2ServiceBindings({
           </>
         )}
       </div>
-    </details>
+    </WafeqSection>
   );
 }

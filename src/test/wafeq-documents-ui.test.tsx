@@ -11,7 +11,7 @@ beforeEach(()=>{cleanup();vi.clearAllMocks();});
 import {WafeqDocuments,WafeqDocumentDetails} from '@/components/integrations/wafeq-documents';
 it('presents reliable derived paid and line totals without inventing source or branch',()=>{
  const details=render(<WafeqDocumentDetails document={{resource:'invoices',amount:115,tax_amount:15,balance:65,status:'PARTIALLY_PAID',line_items:[{description:'خدمة اختبار',quantity:1,unit_amount:100,tax_amount:15,line_amount:115}]}}/>);
- const summary=within(details.container.querySelector('dl')!);expect(summary.getByText('50.00',{exact:true})).toBeVisible();expect(summary.getByText('65.00',{exact:true})).toBeVisible();expect(screen.getByText('مدفوعة جزئيًا',{exact:true})).toBeVisible();fireEvent.click(screen.getByText('المطابقة ومصدر المستند',{exact:true}));expect(screen.getByText('غير محدد',{exact:true})).toBeVisible();fireEvent.click(screen.getByText('البنود والضريبة',{exact:true}));expect(screen.getByText('115',{exact:true})).toBeVisible();
+ const summary=within(details.container.querySelector('dl')!);expect(summary.getByText('50.00',{exact:true})).toBeVisible();expect(summary.getByText('65.00',{exact:true})).toBeVisible();expect(screen.getByText('مدفوعة جزئيًا',{exact:true})).toBeVisible();expect(screen.getByText('غير محدد',{exact:true})).toBeVisible();expect(screen.getByText('115',{exact:true})).toBeVisible();expect(details.container.querySelector('details')).not.toBeInTheDocument();
 });
 it('proposal-only capability offers independent proposal, never approval or automatic mutation',async()=>{
  mock.get.mockResolvedValue(JSON.stringify({documents:[],owner:false,canPropose:true,canApprove:false,schools:[{id:'school',name:'مدرسة الاختبار'}]}));
@@ -82,7 +82,6 @@ it('repeated original action while loading starts only one authorized request',a
 it('a document removed by a fresh authorized read closes its details and cached original',async()=>{
  mock.get.mockResolvedValueOnce(JSON.stringify({documents:[doc]})).mockResolvedValueOnce(JSON.stringify({documents:[]}));
  const qc=client();render(<QueryClientProvider client={qc}><WafeqDocuments orgId="org" connectionId="connection"/></QueryClientProvider>);
- fireEvent.click(screen.getByText('المستندات والمطابقة العكسية',{exact:true}));
  const table=await screen.findByRole('table',{name:'المستندات المقروءة من وافق'});fireEvent.click(within(table).getByRole('button',{name:'عرض تفاصيل المستند'}));expect(screen.getByRole('dialog')).toBeVisible();
  await qc.invalidateQueries({queryKey:['wafeq','org','connection','documents']});await waitFor(()=>expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });

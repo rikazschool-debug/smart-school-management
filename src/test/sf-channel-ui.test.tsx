@@ -79,7 +79,7 @@ async function open() {
     </QueryClientProvider>,
   );
   await screen.findByText("وسائل ومنافذ القبض · 1 وسيلة");
-  fireEvent.click(screen.getByText("وسائل ومنافذ القبض · 1 وسيلة"));
+  expect(screen.getByLabelText("بحث وسائل القبض")).toBeVisible();
 }
 function add() {
   fireEvent.click(screen.getByRole("button", { name: "إضافة وسيلة قبض" }));
@@ -196,10 +196,9 @@ it("canceled close keeps unsaved input and performs no write", async () => {
 it("independent permissions filter branch staff and save existing method/outlet grants only", async () => {
   await open();
   fireEvent.click(screen.getByRole("tab", { name: "صلاحيات القبض" }));
-  fireEvent.click(screen.getByText("صلاحيات القبض", { selector: "summary" }));
   fireEvent.change(screen.getByLabelText("وسيلة القبض وصلاحياتها"), { target: { value: "cash" } });
   fireEvent.change(screen.getByLabelText("منفذ صلاحيات الوسيلة"), { target: { value: "desk" } });
-  const section = screen.getByRole("heading", { name: "صلاحيات القبض" }).closest("section")!;
+  const section = screen.getByLabelText("وسيلة القبض وصلاحياتها").closest("section")!;
   expect(within(section).queryByLabelText("موظف فرع آخر")).not.toBeInTheDocument();
   fireEvent.click(within(section).getByLabelText("موظف مصرح"));
   fireEvent.click(within(section).getByRole("button", { name: "حفظ الصلاحيات" }));
@@ -259,7 +258,6 @@ it("existing branch grants remain unchanged and block an incompatible outlet mov
   store.schools.push({ id: "other-branch", name: "فرع آخر" });
   store.outlets[0]!.used = 0;
   await open();
-  fireEvent.click(screen.getByRole("button", { name: "عرض الوسائل" }));
   fireEvent.click(screen.getByRole("button", { name: "إجراءات المنفذ" }));
   fireEvent.click(screen.getByRole("button", { name: "تعديل المنفذ" }));
   const d = within(screen.getByRole("dialog"));
@@ -301,12 +299,10 @@ it("external tariff register opens the single device editor without a tariff wri
   });
   Object.assign(store.outlets[0]!, { kind: "pos", fee_pct: 2 });
   await open();
-  fireEvent.click(screen.getByText("التسوية والتحقق", { selector: "summary" }));
-  fireEvent.click(screen.getByText("سجل تعرفات نقاط البيع المؤرخة"));
+  expect(screen.getByText("سجل تعرفات نقاط البيع المؤرخة")).toBeVisible();
   expect(screen.queryByRole("button", { name: "إضافة تعرفة" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "فتح نموذج الوسيلة والجهاز" }));
   const d = within(screen.getByRole("dialog"));
-  fireEvent.click(d.getByText("التعرفات المؤرخة لهذا الجهاز"));
   expect(d.getByRole("button", { name: "إضافة تعرفة" })).toBeVisible();
   expect(d.getByLabelText("الجهاز")).toHaveValue("desk");
   expect(
@@ -347,13 +343,11 @@ it("device editor tariff history excludes other devices and retains its original
       : original(name, args),
   );
   await open();
-  fireEvent.click(screen.getByText("التسوية والتحقق", { selector: "summary" }));
-  fireEvent.click(screen.getByText("سجل تعرفات نقاط البيع المؤرخة"));
+  expect(screen.getByText("سجل تعرفات نقاط البيع المؤرخة")).toBeVisible();
   await screen.findByText("2%");
   expect(screen.queryByRole("button", { name: /^إنهاء$/ })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "فتح نموذج الوسيلة والجهاز" }));
   const d = within(screen.getByRole("dialog"));
-  fireEvent.click(d.getByText("التعرفات المؤرخة لهذا الجهاز"));
   await waitFor(() => expect(d.getByText("2%")).toBeVisible());
   expect(d.queryByText("جهاز آخر غير مختار")).not.toBeInTheDocument();
   expect(d.getByRole("button", { name: /^إنهاء$/ })).toBeVisible();

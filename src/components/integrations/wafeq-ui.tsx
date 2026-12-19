@@ -7,20 +7,19 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { ChevronDown, Ellipsis, type LucideIcon } from "lucide-react";
+import { Ellipsis, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const ExpandedWafeqContent = createContext(false);
 
-/** Content remains mounted when collapsed so drafts and existing readers retain their state. */
+/** Directly visible work cards: headings and actions stay clear without accordion interaction. */
 export function WafeqSection({
   title,
   children,
   action,
   description,
   icon: Icon,
-  defaultOpen = false,
   count,
 }: {
   title?: string;
@@ -28,38 +27,34 @@ export function WafeqSection({
   action?: ReactNode;
   description?: string;
   icon?: LucideIcon;
+  /** Kept for link/caller compatibility; every section is intentionally visible. */
   defaultOpen?: boolean;
   count?: number;
 }) {
   const inside = useContext(ExpandedWafeqContent);
-  if (inside) return <section className="space-y-3 border-t pt-4"><h3 className="font-semibold">{title ?? "تفاصيل القسم"}</h3>{description && <p className="text-xs text-muted-foreground">{description}</p>}{action}{children}</section>;
-  return (
-    <details open={defaultOpen || undefined} className="wafeq-section group/wafeq overflow-hidden rounded-xl border bg-card">
-      <summary aria-label={title ?? "تفاصيل القسم"} className="wafeq-section-heading flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="flex min-w-0 items-center gap-3">
-          {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
-          <span className="min-w-0">
-            <span className="block text-sm font-bold sm:text-base">{title ?? "تفاصيل القسم"}{count !== undefined && <span className="ms-2 rounded-full bg-muted px-2 py-1 text-xs">{count}</span>}</span>
-            {description && (
-              <span className="mt-1 block text-xs font-normal leading-5 text-muted-foreground">
-                {description}
-              </span>
-            )}
-          </span>
-        </span>
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
-          <ChevronDown
-            aria-hidden
-            className="size-4 transition-transform group-open/wafeq:rotate-180"
-          />
-        </span>
-      </summary>
-      <div className="space-y-4 border-t p-4">
-        {action && <div className="flex flex-wrap gap-2">{action}</div>}
-        <ExpandedWafeqContent.Provider value={true}>{children}</ExpandedWafeqContent.Provider>
+  const heading = <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+    <div className="flex min-w-0 items-start gap-3">
+      {Icon && <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Icon aria-hidden className="size-4" /></span>}
+      <div className="min-w-0">
+        <h3 className="text-sm font-bold leading-6 sm:text-base">{title ?? "تفاصيل القسم"}{count !== undefined && <span className="ms-2 rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{count}</span>}</h3>
+        {description && <p className="mt-1 text-xs font-normal leading-5 text-muted-foreground">{description}</p>}
       </div>
-    </details>
-  );
+    </div>
+    {action && <div className="flex max-w-full flex-wrap gap-2">{action}</div>}
+  </div>;
+  if (inside) return <section className="space-y-3 rounded-lg border bg-muted/10 p-4">{heading}<div className="space-y-3">{children}</div></section>;
+  return <section className="wafeq-section scroll-mt-24 overflow-hidden rounded-xl border bg-card shadow-xs">
+    <div className="border-b bg-muted/30 px-4 py-3 sm:px-5">{heading}</div>
+    <div className="space-y-4 p-4 sm:p-5"><ExpandedWafeqContent.Provider value={true}>{children}</ExpandedWafeqContent.Provider></div>
+  </section>;
+}
+
+/** Smaller always-visible area for technical evidence, filters and advanced options. */
+export function WafeqDetailPanel({ title, children, className = '' }: { title: ReactNode; children: ReactNode; className?: string }) {
+  return <section className={`min-w-0 overflow-hidden rounded-lg border bg-muted/10 ${className}`}>
+    <h4 className="border-b bg-muted/30 px-3 py-2 text-sm font-semibold leading-6">{title}</h4>
+    <div className="min-w-0 p-3">{children}</div>
+  </section>;
 }
 export function WafeqActions({
   children,
@@ -86,22 +81,8 @@ export function WafeqActions({
     </Popover>
   );
 }
-export function WafeqRecords({
-  children,
-  label = "عرض السجلات",
-}: {
-  children: ReactNode;
-  label?: string;
-}) {
-  const [show, setShow] = useState(false);
-  return (
-    <div className="space-y-3">
-      <Button variant="outline" onClick={() => setShow(!show)}>
-        {show ? "إخفاء السجلات" : label}
-      </Button>
-      {show && children}
-    </div>
-  );
+export function WafeqRecords({ children }: { children: ReactNode; label?: string }) {
+  return <div className="max-h-[32rem] overflow-y-auto rounded-lg border bg-muted/10 p-3">{children}</div>;
 }
 
 export function WafeqEditor({

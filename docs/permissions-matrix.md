@@ -1496,3 +1496,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - 19 Dec 2026 Wafeq reorganization: no capability changed. Owner-only tools (contact execution, service bindings, collection channels, queue preparation, bulk invoices, lifecycle, read approval) stay owner-only in their new finance/advanced locations; delegated wafeq.view users still see read-only finance panels and no connection management link.
 
 - 19 Dec 2026 Wafeq main-sidebar sections: presentation only. The same ten authorized finance panels moved into the existing SfNav Wafeq entry; no role, grant, RLS, RPC, connection or posting authority changed. Owner and delegated wafeq.view visibility still comes from the existing shell checks, and every page/action re-checks its own authority.
+
+- 19 Dec 2026 Wafeq non-accordion presentation: always-visible cards and contained record scrolling change no capability, visibility rule, draft guard or action authority. All existing owner/delegated checks and server confirmations remain unchanged; no data, provider or publishing action.

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
-import { WafeqSection as Card } from './wafeq-ui';
+import { WafeqSection as Card, WafeqDetailPanel } from './wafeq-ui';
 import { db, type Row } from '@/components/crud-page';
 import { Button } from '@/components/ui/button';
 import { SELECT } from '@/components/ui/native-select';
@@ -65,7 +65,7 @@ export function WafeqBulkInvoices({ orgId, connectionId }: { orgId: string; conn
    {backlog.isPending ? <LoadingState rows={1} /> : backlog.isError ? <ErrorState message="تعذر عدّ المستحقات الحالية" onRetry={() => void backlog.refetch()} /> : <p role="status" className="text-sm">بانتظار فاتورة ناجحة: <b>{backlog.data?.pending ?? 0}</b> مستحقًا، بإجمالي <b>{money.format(backlog.data?.amount ?? 0)}</b> ريالًا.</p>}
    <div className="flex flex-wrap gap-2"><Button disabled={busy || !backlog.data?.pending} onClick={() => void start()}>{busy ? 'جارٍ إرسال المسودات…' : 'إرسال فواتير المستحقات الحالية'}</Button>{busy && <Button variant="outline" onClick={() => { stop.current = true; }}>إيقاف بعد الدفعة الحالية</Button>}</div>
    {progress && <p data-testid="wafeq-bulk-progress" role="status" className="rounded-lg bg-muted p-3 text-sm">فُحص {progress.scanned}؛ أُرسلت {progress.sent} فاتورة جديدة؛ تحتاج {progress.review} إلى مراجعة.{progress.done ? ' اكتملت كل الصفوف.' : ''}</p>}
-   {!!reviews.length && <details className="text-sm"><summary>السجلات الموقوفة للمراجعة ({reviews.length})</summary><ul className="mt-2 grid gap-1">{reviews.map((review, index) => <li key={`${index}-${review}`} className="break-all text-xs">{review}</li>)}</ul></details>}
+   {!!reviews.length && <WafeqDetailPanel title={`السجلات الموقوفة للمراجعة (${reviews.length})`}><ul className="grid max-h-56 gap-1 overflow-y-auto">{reviews.map((review, index) => <li key={`${index}-${review}`} className="break-all text-xs">{review}</li>)}</ul></WafeqDetailPanel>}
    <p className="text-xs text-muted-foreground">كل دفعة تعيد استخدام العملية المحفوظة وتتخطى النجاح السابق. السجل الناقص يبقى موقوفًا ولا يمنع حفظ بقية النتائج.</p>
   </>}
  </Card>;
