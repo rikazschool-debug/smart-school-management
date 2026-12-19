@@ -56,7 +56,7 @@ it('does not request a file without verified student identity and display scope'
 it('export rereads current authorized rows and includes tax; refusal produces no spreadsheet',async()=>{
  mock.get.mockResolvedValueOnce(JSON.stringify({documents:[doc]})).mockRejectedValueOnce(new Error('permission revoked'));
  render(<QueryClientProvider client={client()}><WafeqDocuments orgId="org" connectionId="connection"/></QueryClientProvider>);
- fireEvent.click(screen.getByText('المستندات والمطابقة العكسية',{exact:true}));fireEvent.click(await screen.findByRole('button',{name:'تصدير المستندات المعروضة'}));await waitFor(()=>expect(mock.get).toHaveBeenCalledTimes(2));await waitFor(()=>expect(screen.getByText('تعذر قراءة المستندات؛ تحقق من صلاحية الاتصال والمراجعة')).toBeVisible());expect(mock.export).not.toHaveBeenCalled();
+ fireEvent.click(await screen.findByRole('button',{name:'تصدير المستندات المعروضة'}));await waitFor(()=>expect(mock.get).toHaveBeenCalledTimes(2));await waitFor(()=>expect(screen.getByText('تعذر قراءة المستندات؛ تحقق من صلاحية الاتصال والمراجعة')).toBeVisible());expect(mock.export).not.toHaveBeenCalled();
 });
 it('export accepts only freshly authorized current child rows, preserving 115/15/50/65',async()=>{
  mock.get.mockResolvedValue(JSON.stringify({documents:[doc]}));render(<QueryClientProvider client={client()}><WafeqDocuments orgId="org" connectionId="connection"/></QueryClientProvider>);

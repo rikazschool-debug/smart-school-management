@@ -90,7 +90,7 @@ it("phase-two matching waits for user request, uses one menu, preserves C-Smart 
   mount(<WafeqPhase2Contacts orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
   await waitFor(() => expect(m.ready).toHaveBeenCalled());
   expect(m.roster).not.toHaveBeenCalled();
-  expand("الطلاب والعملاء");
+  // The primary panel opens on entry; no click is needed to reach its controls.
   fireEvent.click(screen.getByRole("button", { name: "معاينة المطابقة" }));
   await waitFor(() =>
     expect(m.roster).toHaveBeenCalledWith({
