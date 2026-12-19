@@ -1,3 +1,11 @@
+# Wafeq continuation —19 Dec2026
+- [x] SELECT-only baseline comparison identical; connection, links, mappings and collection settings preserved.
+- [x] Individual-school readiness, exact authorized source repair editors, distinct discount identities, protected drafts and scoped return links.
+- [x] Final1234/1234 in131 files; browser17/17 isolated current components, desktop/mobile/keyboard, zero unseeded app/provider requests; actual protected-page check passes. Evidence and limitations in closure log.
+- [ ] Live signed-in preview acceptance blocked: external user-managed Auth cannot issue a session; no credentials requested. Five live items not exercised with a real session.
+- [ ] Exact historical list-scroll restoration across device histories unverified; school/connection/filter restoration verified.
+- [ ] Publication waits for separate approval. No financial send or settings change.
+
 # Wafeq complete usability attachment —19 Dec2026
 - [x] Five-step setup guide with saved/verified evidence, no-connection start, true independent read/setup/posting states and numeric direct-link restoration.
 - [x] Single collection editor; searchable scoped method/outlet table, preserved round-trip links, permissions, default/dated commissions and settlement tools; Wafeq base-method mapping separated from operational outlet account.

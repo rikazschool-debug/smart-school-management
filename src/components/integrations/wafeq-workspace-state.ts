@@ -61,5 +61,6 @@ export function readinessTarget(code: string) {
   if (key.includes('payment')) return 'payments';
   if (key.includes('service') || key.includes('item') || key.includes('revenue')) return 'services';
   if (key.includes('customer') || key.includes('contact')) return 'customers';
+  if (key.includes('credit') || key.includes('obligation')) return 'customers';
   return 'accounts';
 }

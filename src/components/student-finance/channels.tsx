@@ -21,6 +21,7 @@ import { ask, askText } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { SF_KEY } from "@/lib/student-finance/labels";
+import { collectionTarget } from './channel-workspace-state';
 import {
   PAYMENT_CATEGORIES,
   PAYMENT_TYPES,
@@ -64,7 +65,7 @@ const call = async (fn: string, args: Row) => {
 };
 
 export type ChannelFilters = { tab?: string; q?: string; school?: string; type?: string; state?: string; method?: string; outlet?: string };
-export function CollectionChannels({ orgId, filters: controlledFilters, onFilters, renderWafeqLink, navigation, onDirty }: { orgId: string; filters?: ChannelFilters; onFilters?: (values: ChannelFilters) => void; renderWafeqLink?: (method: Row, outlet?: Row) => ReactNode; navigation?: ReactNode; onDirty?: ((dirty: boolean) => void) | undefined }) {
+export function CollectionChannels({ orgId, filters: controlledFilters, onFilters, renderWafeqLink, navigation, onDirty, autoOpen = false }: { orgId: string; filters?: ChannelFilters; onFilters?: (values: ChannelFilters) => void; renderWafeqLink?: (method: Row, outlet?: Row) => ReactNode; navigation?: ReactNode; onDirty?: ((dirty: boolean) => void) | undefined; autoOpen?: boolean }) {
   const [localFilters, setLocalFilters] = useState<ChannelFilters>({});
   const filters = controlledFilters ?? localFilters;
   const qc = useQueryClient();
@@ -85,6 +86,16 @@ export function CollectionChannels({ orgId, filters: controlledFilters, onFilter
   const [localTab, setTab] = useState("channels"), [localSearch, setSearch] = useState("");
   const tab = filters?.tab ?? localTab, search = filters?.q ?? localSearch;
   const change = (values: ChannelFilters) => { setLocalFilters(current => ({ ...current, ...values })); if (values.tab) setTab(values.tab); if (values.q !== undefined) setSearch(values.q); onFilters?.(values); };
+  const openedTarget = useRef('');
+  useEffect(() => {
+    if (!autoOpen || !q.data || q.isError || (!filters.method && !filters.outlet)) return;
+    const signature = `${orgId}:${filters.school ?? ''}:${filters.method ?? ''}:${filters.outlet ?? ''}`;
+    if (openedTarget.current === signature) return;
+    const target = collectionTarget(q.data.methods, q.data.outlets, filters.school ?? '', filters.method ?? '', filters.outlet ?? '');
+    if (!target.targetMethod) return;
+    openedTarget.current = signature;
+    setDraft({ method: target.targetMethod, ...(target.targetOutlet ? {outlet: target.targetOutlet} : {}) });
+  }, [autoOpen, q.data, q.isError, orgId, filters.school, filters.method, filters.outlet]);
   if (q.isLoading) return <LoadingState />;
   if (q.error || !q.data)
     return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -101,8 +112,7 @@ export function CollectionChannels({ orgId, filters: controlledFilters, onFilter
   };
   const matchingOutlet = (o: Row) => (!filters?.school || o["school_id"] === filters.school) && (!filters?.state || String(o["active"] === true) === filters.state);
   const filtered = d.methods.filter((x) => `${x["name"]} ${x["code"]}`.toLowerCase().includes(search.toLowerCase()) && (!filters?.type || x["base_method"] === filters.type) && (!filters?.school || (x["school_ids"] as string[] ?? []).includes(filters.school) || d.outlets.some(o => matchingOutlet(o) && (o["methods"] as string[]).includes(x["id"]))) && (!filters?.state || String(x["active"] === true) === filters.state));
-  const targetOutlet = d.outlets.find(o => o["id"] === filters?.outlet);
-  const targetMethod = d.methods.find(x => x["id"] === filters?.method || (!!targetOutlet && (targetOutlet["methods"] as string[]).includes(x["id"])));
+  const { targetMethod, targetOutlet } = collectionTarget(d.methods, d.outlets, filters.school ?? '', filters.method ?? '', filters.outlet ?? '');
 
   return (
     <div dir="rtl" className="collection-workspace space-y-5">
@@ -159,7 +169,7 @@ export function CollectionChannels({ orgId, filters: controlledFilters, onFilter
       </div>
       {navigation}
       {(filters?.method || filters?.outlet) && <section aria-label="السجل المطلوب" className="space-y-3 rounded-xl border border-primary/30 bg-secondary/30 p-4">
-        {targetMethod ? <><h3 className="font-bold">{targetOutlet?.["name"] ?? targetMethod["name"]}</h3><p className="text-sm">{targetMethod["name"]} · {targetOutlet ? d.schools.find(sc => sc["id"] === targetOutlet["school_id"])?.["name"] : "وسيلة قبض"}</p><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => edit(targetMethod, targetOutlet)}>فتح إعداد الوسيلة أو المنفذ</Button>{renderWafeqLink?.(targetMethod, targetOutlet)}<Button variant="ghost" onClick={() => change({ method: '', outlet: '' })}>إغلاق السجل المحدد</Button></div></> : <p role="alert">السجل المطلوب غير متاح في نطاقك؛ لم يُفتح سجل بديل.</p>}
+        {targetMethod ? <><h3 className="font-bold">{String(targetOutlet?.["name"] ?? targetMethod["name"])}</h3><p className="text-sm">{String(targetMethod["name"])} · {targetOutlet ? d.schools.find(sc => sc["id"] === targetOutlet["school_id"])?.["name"] : "وسيلة قبض"}</p><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => edit(targetMethod, targetOutlet)}>فتح إعداد الوسيلة أو المنفذ</Button>{renderWafeqLink?.(targetMethod, targetOutlet)}<Button variant="ghost" onClick={() => change({ method: '', outlet: '' })}>إغلاق السجل المحدد</Button></div></> : <p role="alert">السجل المطلوب غير متاح في نطاقك؛ لم يُفتح سجل بديل.</p>}
       </section>}
       <div hidden={tab !== "channels"}>
         <WafeqSection title={`وسائل ومنافذ القبض · ${d.methods.length} وسيلة`} icon={WalletCards}>

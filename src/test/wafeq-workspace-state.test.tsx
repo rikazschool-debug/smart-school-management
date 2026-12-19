@@ -44,7 +44,7 @@ it('a revoked preference displays an error rather than opening a different scope
 });
 it('actionable readiness uses the same list/count and sends school and missing-key to its panel', () => {
  const open=vi.fn();render(<WafeqFollowUp data={{missing_setup:[{code:'revenue.tuition',school_id:'school',label:'ربط الرسوم'}],missing_policies:[]}} findings={[]} schools={[{id:'school',name:'مدرسة اختبار'}]} pending={false} failed={false} onOpen={open}/>);
- expect(screen.getByText('ربط الرسوم')).toBeVisible();fireEvent.click(screen.getByRole('button',{name:'فتح المعالجة'}));expect(open).toHaveBeenCalledWith('services','school','revenue.tuition');
+ expect(screen.getByText('ربط الرسوم')).toBeVisible();fireEvent.click(screen.getByRole('button',{name:'فتح المعالجة'}));expect(open).toHaveBeenCalledWith('services','school','revenue.tuition','','');
 });
 it('loading and failed readiness never claim there are no missing items', () => {
  const view=render(<WafeqFollowUp findings={[]} schools={[]} pending failed={false} onOpen={vi.fn()}/>);expect(screen.getByRole('status')).toHaveTextContent('جارٍ التحقق');

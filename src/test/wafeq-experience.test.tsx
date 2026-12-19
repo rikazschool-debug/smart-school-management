@@ -41,6 +41,6 @@ it('blocking requirements precede findings, unauthorized school requirements are
 it('five visible issues expand without a write and restricted staff see the responsible role', () => {
  const open=vi.fn();render(<WafeqFollowUp data={{missing_setup:Array.from({length:7},(_,i)=>({code:`payment.${i}`,school_id:'s',label:`نقص ${i}`})),missing_policies:[]}} schools={[{id:'s',name:'مدرسة اختبار'}]} findings={[]} pending={false} failed={false} delegated onOpen={open}/>);
  expect(screen.getAllByRole('listitem')).toHaveLength(5);
- expect(screen.getAllByText('يتطلب مدير النظام')).toHaveLength(5);
+ expect(screen.getAllByText('صلاحية عرض فقط؛ المعالجة تتطلب مدير النظام')).toHaveLength(5);
  fireEvent.click(screen.getByRole('button',{name:'عرض الكل (7)'}));expect(screen.getAllByRole('listitem')).toHaveLength(7);expect(open).not.toHaveBeenCalled();
 });

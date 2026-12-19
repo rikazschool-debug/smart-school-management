@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-19 (Wafeq continuation): presentation-only school readiness and exact-source repair drafts reuse the existing caller-authorized catalog and mapping/channel/branch editors. Opening a target never saves, approves, assigns an account or changes a grant. Explicit missing/mismatched method/outlet IDs fail closed; restricted staff retain view-only messaging. No schema, RLS, role, server, worker, schedule or posting changes.
+
 2026-12-19 (Wafeq experience redesign): no role, grant, policy, RPC or sending authority changed. Restricted staff see «يتطلب مدير النظام» instead of setup shortcuts; every existing action keeps its own server check and confirmation. Presentation only, preview only.
 
 2026-12-18 (invoice fields): no permissions, policies or sending authority changed. Ordinary staging keeps existing connection authorization and per-student fenced reference GET; source year/calendar reads are exact school/year-scoped after that authorization. Shared preview maps only current SALES document/line definitions. After the owner changed the year definition to TEXT, a read-only actual preview maps the exact full source year2027/2028; incompatible NUMBER definitions remain blocked. No provider definition, existing document or sending-authority writes.

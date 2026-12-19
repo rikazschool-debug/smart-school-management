@@ -1,6 +1,6 @@
 import { WafeqSection as Card, WafeqEditor, WafeqActions } from './wafeq-ui';
-import { useState } from 'react';
-import { useSearch } from '@tanstack/react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useSearch } from '@tanstack/react-router';
 import { wafeqSearch } from '@/lib/wafeq-model';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -16,6 +16,7 @@ import { compatibleMappingOptions, mappingCategory, mappingFields, mappingValues
 import { PRIVATE_EDUCATION_CITIZEN_REASON, TAX_SCHEMA_VERSION } from '@/lib/wafeq/tax';
 import { cancelWafeqSchoolLink, getWafeqSetupSources, setWafeqMappingState } from '@/lib/wafeq.functions';
 import { WafeqSearchPick, type SearchOption } from './wafeq-search-pick';
+import { repairKind, resolveMappingRepair } from './wafeq-repair-target';
 
 type Row = any;
 const list = (value: unknown): Row[] => Array.isArray(value) ? value.filter(item => item && typeof item === 'object') : [];
@@ -48,7 +49,7 @@ export function WafeqSetupProgress({ readiness }: { readiness: Row }) {
   return <Card title="اكتمال الإعداد المحاسبي">
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm"><span>{Number(readiness?.setup_done ?? 0)} من {Number(readiness?.setup_required ?? 0)} عناصر مكتملة</span><strong aria-label={`نسبة اكتمال الإعداد ${percent}%`}>{percent}%</strong></div>
     <div role="progressbar" aria-label="نسبة اكتمال الإعداد" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} className="mt-2 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary transition-[width]" style={{ width: `${percent}%` }} /></div>
-    {readiness?.setup_complete === true ? <p className="mt-3 text-sm text-success">الإعداد مكتمل، لكن الترحيل يبقى معطّلًا حتى اعتماد واختبار قبول منفصلين.</p> : <div className="mt-3"><p className="mb-2 text-sm font-semibold">العناصر الناقصة</p>{missing.length ? <ul className="grid max-h-56 gap-1 overflow-auto text-sm text-muted-foreground">{missing.map((item, index) => <li key={`${item.code}:${item.school_id ?? ''}:${index}`}>• {String(item.label ?? 'عنصر يحتاج مراجعة')}</li>)}</ul> : <p className="text-sm text-muted-foreground">راجع السياسات المحاسبية غير المعتمدة.</p>}</div>}
+    {readiness?.setup_complete === true ? <p className="mt-3 text-sm text-success">الإعداد مكتمل. حالة الإرسال مستقلة وتظهر في موجز الاتصال من المصدر الحالي.</p> : <div className="mt-3"><p className="mb-2 text-sm font-semibold">العناصر الناقصة</p>{missing.length ? <ul className="grid max-h-56 gap-1 overflow-auto text-sm text-muted-foreground">{missing.map((item, index) => <li key={`${item.code}:${item.school_id ?? ''}:${index}`}>• {String(item.label ?? 'عنصر يحتاج مراجعة')}</li>)}</ul> : <p className="text-sm text-muted-foreground">راجع السياسات المحاسبية غير المعتمدة.</p>}</div>}
   </Card>;
 }
 
@@ -60,7 +61,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   const requestedSchool = schools.some(s => s.id === filters.wf_school) ? filters.wf_school : '';
   const requestedKey = filters.wf_filter?.startsWith('missing:') ? filters.wf_filter.slice(8).replace(/^mapping:/, '') : '';
   const getSources = useServerFn(getWafeqSetupSources); const changeState = useServerFn(setWafeqMappingState);
-  const [kind, setKind] = useState<MappingKind>(kinds[0]!);
+  const [kind, setKind] = useState<MappingKind>(repairKind(requestedKey, kinds) ?? kinds[0]!);
   const [schoolId, setSchoolId] = useState(String(requestedSchool || schools[0]?.id || ''));
   const [yearId, setYearId] = useState('');
   const [source, setSource] = useState('');
@@ -68,6 +69,8 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   const [approved, setApproved] = useState(false);
   const [editing, setEditing] = useState('');
   const [editorOpen,setEditorOpen]=useState(false);
+  const [repairMessage, setRepairMessage] = useState('');
+  const openedRepair = useRef('');
   const catalog = useQuery({
     queryKey: ['wafeq-setup', orgId, connectionId, kind, schoolId, yearId], enabled: !!schoolId,
     queryFn: () => getSources({ data: { orgId, connectionId, kind, schoolId, yearId: yearId || null } }),
@@ -88,6 +91,31 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
     setEditing(String(mapping.id)); setKind(nextKind); setSchoolId(String(mapping.school_id ?? schools[0]?.id ?? '')); setYearId('');
     setSource(String(mapping.key)); setValues({ ...(mapping.value ?? {}) }); setApproved(mapping.approved === true);
   }
+  useEffect(() => {
+    if (!requestedKey || !requestedSchool) return;
+    const targetKind = repairKind(requestedKey, kinds);
+    if (!targetKind) { setRepairMessage('البند لا يخص هذا المحرر؛ لم يُفتح تعيين آخر.'); return; }
+    if (kind !== targetKind) { setKind(targetKind); setSchoolId(requestedSchool); return; }
+    if (schoolId !== requestedSchool) { setSchoolId(requestedSchool); return; }
+    if (catalog.isPending) return;
+    const signature = `${connectionId}:${requestedSchool}:${requestedKey}`;
+    if (openedRepair.current === signature) return;
+    if (catalog.isError) { setRepairMessage('تعذر قراءة البند المطلوب؛ لم يُفتح تعيين آخر.'); return; }
+    const target = resolveMappingRepair(requestedKey, requestedSchool, kinds, mappings, sources);
+    if (target.state === 'unavailable' || target.state === 'ambiguous') {
+      setRepairMessage(target.state === 'ambiguous' ? 'أكثر من تعيين للسجل نفسه؛ راجع التعيينات المعروضة دون اختيار تلقائي.' : 'البند لم يعد متاحًا ضمن المصادر المصرح بها؛ عد إلى المتابعة لتحديث حالته.');
+      return;
+    }
+    openedRepair.current = signature;
+    if (disabled) { setRepairMessage('المعالجة تتطلب مدير النظام؛ صلاحيتك الحالية للعرض فقط.'); return; }
+    if (target.state === 'existing') {
+      load(target.mapping);
+      setRepairMessage(target.mapping['approved'] === true ? 'يوجد تعيين معتمد لهذا البند؛ راجع سبب النقص وحالته الحالية قبل التعديل.' : 'فُتح التعيين المطلوب بقيمه المحفوظة، دون حفظ أو اعتماد جديد.');
+    } else {
+      setEditing(''); setSource(requestedKey); setValues({}); setApproved(false); setEditorOpen(true);
+      setRepairMessage('فُتح مصدر البند المطلوب فقط؛ اختر الحساب بنفسك ثم احفظ واعتمد صراحة.');
+    }
+  }, [requestedKey, requestedSchool, kind, schoolId, catalog.isPending, catalog.isError, catalog.data, mappings, disabled, connectionId]);
   async function action(mapping: Row, action: 'disable' | 'enable' | 'cancel') {
     if (action === 'enable') {
       await run(async () => { if (await ask('إعادة تفعيل هذا التعيين؟')) await changeState({ data: { orgId, id: String(mapping.id), action, reason: 'إعادة تفعيل معتمدة من مدير النظام' } }); }, 'أُعيد تفعيل التعيين'); return;
@@ -103,6 +131,8 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
     const value = values[field.key] ?? ''; return value ? fieldOptions(field).some(option => option.id === value) : !field.required;
   });
   return <div className="space-y-4">
+    {requestedKey && <Link className="inline-flex min-h-11 items-center rounded-md border px-4 text-sm focus-visible:ring-2 focus-visible:ring-ring" to="/app/finance" resetScroll={false} search={((prev: Record<string, unknown>) => ({ ...prev, v: 'wafeq', wf_tab: 'overview', wf_filter: '' })) as never}>العودة إلى النواقص</Link>}
+    {repairMessage && <p role="status" className="rounded-lg border p-3 text-sm">{repairMessage}</p>}
     {kinds.includes('receivable') && <Button variant="outline" disabled={disabled} onClick={() => reset('receivable')}>تعيين ذمم الأرصدة الافتتاحية</Button>}
     <Card title="التعيينات المحفوظة" defaultOpen count={filtered.length} action={<Button variant="outline" size="sm" disabled={disabled} onClick={() => reset()}><Plus className="size-4" />{kinds.length === 1 && kinds[0] === 'payment' ? 'تعيين حساب وافق' : 'تعيين جديد'}</Button>}>
       {!filtered.length ? <EmptyState title="لا توجد تعيينات في هذا القسم" hint="أنشئ تعيينًا واختر مصدره ومراجعه، ثم اعتمده صراحة عندما تراجعه الجهة المخولة." /> : <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/50"><tr>{['النوع', 'المصدر', 'المدرسة', 'المراجع المختارة', 'الحالة', 'إجراءات'].map(label => <th key={label} className="p-2 text-start">{label}</th>)}</tr></thead><tbody>{filtered.map(mapping => {
@@ -115,7 +145,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
         </WafeqActions></td></tr>;
       })}</tbody></table></div>}
     </Card>
-    <WafeqEditor open={editorOpen} onOpenChange={setEditorOpen} disabled={disabled} title={editing ? 'تعديل التعيين' : 'إضافة تعيين'}>
+    <WafeqEditor open={editorOpen} onOpenChange={setEditorOpen} disabled={disabled} title={`${editing ? 'تعديل التعيين' : 'إضافة تعيين'} — ${source ? mappingSourceLabel({ key: source, source_label: sources.find(s => s.key === source)?.label }) : MAPPING_LABELS[kind]} — ${schoolName(schoolId)}`}>
       <form className="grid gap-4 lg:grid-cols-2" onSubmit={event => { event.preventDefault(); if (!disabled && valid) void onSave({ id: editing || null, category: mappingCategory(kind), key: source, school_id: schoolId, year_id: yearId || null, value: mappingValues(kind, source, kind === 'revenue' ? { ...values, tax_schema_version: TAX_SCHEMA_VERSION, ...(source === 'revenue.tuition' && values['citizen_tax_rate_id'] ? { citizen_exemption_reason: PRIVATE_EDUCATION_CITIZEN_REASON } : {}) } : values), approved }); }}>
         <label className="grid gap-1 text-sm"><span>نوع التعيين</span><select aria-label="نوع التعيين" className={SELECT} disabled={disabled || !!editing} value={kind} onChange={event => reset(event.target.value as MappingKind)}>{kinds.map(item => <option key={item} value={item}>{MAPPING_LABELS[item]}</option>)}</select></label>
         <label className="grid gap-1 text-sm"><span>المدرسة أو الفرع</span><select aria-label="المدرسة أو الفرع" className={SELECT} disabled={disabled || !!editing} required value={schoolId} onChange={event => { const next = event.target.value; void (async () => { if ((source || Object.keys(values).length || approved) && !await ask('ترك مسودة التعيين وتغيير المدرسة؟ لن تنتقل القيم إلى المدرسة الأخرى.')) return; setSchoolId(next); setSource(''); setYearId(''); setValues({}); setApproved(false); })(); }}><option value="">اختر…</option>{schools.map(school => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label>

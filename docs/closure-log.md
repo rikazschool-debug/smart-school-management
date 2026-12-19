@@ -1,5 +1,27 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+
+## 2026-12-19 — Wafeq usability continuation (preview only)
+- Existing connection shows «جاهزية ربط المدرسة» with independent connection/read/link/mapping states. All-schools asks for individual selection, never a failed link. Selected linked-school message and action update from returned data; posting remains separate in the shared header. Full guide stays on first setup/explicit steps; step4 opens accounting and step3 opens the exact branch record.
+- Exact repair links reuse the current authorized catalog and saved mappings. General extra revenue, opening receivable, bank payment and both distinct sibling-discount keys open their own scoped editor. No account default, save or approval on opening. Unavailable/ambiguous sources do not open another mapping. Duplicate same-key/school/reason rows deduplicate only in display/count; separate discount identities retain a reference description. Return preserves connection/school/filters; route updates avoid forced scroll resets, but exact prior list-scroll restoration across all device histories is not proven.
+
+| Function | Canonical destination / existing editor | This turn evidence |
+| --- | --- | --- |
+| Methods/outlets/default commissions/dated settings | Finance → Setup/follow-up → Collection methods/outlets | Cash and Mada links now open exact outlet editor directly; return opens base-method Wafeq mapping |
+| Payment mapping | Wafeq → Accounting setup → Collection linkage | Row displays school/method/outlet, operational account separately, mapped account and state; direct mapping link |
+| General extra fees | Wafeq → Fees/services/items → mapping editor | Exact revenue.extra source, no default account/save |
+| Opening receivables | Wafeq → Accounts → mapping editor | Exact receivable.opening source |
+| Bank mapping | Wafeq → Collection linkage → mapping editor | Exact payment.bank source |
+| Same-name sibling discounts | Wafeq → Accounts → mapping editor | discount.first/discount.second isolated keys remain distinct |
+| Cash sessions / POS settlements | Existing boxes/settlements views | Existing independent tools retained; no new duplicate editor |
+| Dues initialization and missing dues | Existing single initialization destination with two modes | Prior unified destination retained; branch payment links independent |
+
+- Read-only before/after connection «اختبار» b95a27b8-6adc-4f04-b752-1b8e1d7850f5, organization «الراء» org_jCBmR86vFM3esU: Demo/connected/revision1, fixed read approval through2027-01-13, sync enabled and financial posting enabled,4 links/15 mappings/5 methods/1 outlet. All recorded fields including last_sync_at identical this turn. No secrets in report. Baseline SELECT-only; no provider calls or configuration writes.
+- Final regression:1234/1234 across131 files (all Wafeq+affected finance/collection files); first full run exposed one old callback expectation, updated to include optional method/outlet identities, then full rerun passed. New exact-editor test proves opening has zero save/state-change/catalog requests with seeded authorized source.
+- Browser17/17 on actual current components at localhost8080 in isolated seeded Router: all-schools/selected school, five repair keys and returns, readiness completion update, unlinked branch draft, first connection auth-specific fields, cash/Mada direct editor roundtrips, unsaved school-switch refusal, expiry/error simulation, restricted accountant unknown payment,390px RTL/no overflow and keyboard sidebar. Final screenshots inspected. Zero unseeded app requests and zero provider requests. These are component/URL acceptance, NOT live authenticated role acceptance.
+- Actual protected finance page redirects unsigned caller to sign-in without page errors. Self-session issuance again refused by user-managed Auth; five live preview findings were not read or clicked through an authenticated session. No credentials requested, no live settings saves. Preview served the changed component source and rendered new readiness/editor states; exact remote deployment commit identity not claimed.
+- Limits: existing page-local search/exports and returned-event-only timeline unchanged; no independent per-outlet Wafeq mapping added. First connection/branch creation and financial approvals remain isolated existing tests, not live saves. No production publication; waits for separate approval. No new editor duplication removed this turn: prior canonical channel/dues consolidation retained.
+
 ## 2026-12-18 — Final100% request verification
 -1014/1014 tests passed in109 files: all current Wafeq files, shared automation authorization and student-import invoice handoff. Five new financial gates test non-test pause, owner refusal, unapproved year, missing opening owner and revoked opener; shared scheduler regression proves unrelated successful work still returns200 when financial processing is paused.
 - Fixed a newly found integration fault: runScheduledWafeqFinancialWorker previously threw outside the test backend, which caused handleAutomationWorker to return503 after successful unrelated work. It now returns an explicit disabled result without database/provider calls; invoice batch writes still reject non-test execution. No production database change.
