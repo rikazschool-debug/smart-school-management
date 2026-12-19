@@ -357,3 +357,31 @@ it("device editor tariff history excludes other devices and retains its original
     ),
   ).toBe(false);
 });
+
+it('a method with two outlets displays both and opens the explicitly requested outlet without a write', async () => {
+  store.outlets.push({ ...store.outlets[0]!, id: 'desk-two', code: 'OU2', name: 'منفذ ثانٍ محدد' });
+  render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><CollectionChannels orgId="isolated" filters={{outlet:'desk-two',method:'cash',school:'branch'}} /></QueryClientProvider>);
+  await screen.findByLabelText('السجل المطلوب');
+  // The requested record is a labelled section; opening its editor must use that exact outlet.
+  const section=screen.getByLabelText('السجل المطلوب');expect(section).toHaveTextContent('منفذ ثانٍ محدد');
+  expect(screen.getByRole('table',{name:'وسائل القبض ومنافذها'})).toHaveTextContent('منفذ اختبار');
+  fireEvent.click(within(section).getByRole('button',{name:'فتح إعداد الوسيلة أو المنفذ'}));
+  expect(within(screen.getByRole('dialog')).getByLabelText('اسم المنفذ')).toHaveValue('منفذ ثانٍ محدد');
+  expect(mocks.rpc.mock.calls.every(([name])=>!['sf_method_save','sf_outlet_save'].includes(name))).toBe(true);
+});
+
+it('search and school/type/status filters use the current method/outlet table and remain read-only', async () => {
+  const change=vi.fn();const view=render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><CollectionChannels orgId="isolated" filters={{school:'branch'}} onFilters={change}/></QueryClientProvider>);
+  await screen.findByRole('table',{name:'وسائل القبض ومنافذها'});
+  fireEvent.change(screen.getByLabelText('نوع وسيلة القبض'),{target:{value:'mada'}});expect(change).toHaveBeenCalledWith({type:'mada'});
+  view.rerender(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><CollectionChannels orgId="isolated" filters={{school:'branch',type:'mada'}} onFilters={change}/></QueryClientProvider>);
+  expect(await screen.findByText('لا توجد وسائل مطابقة.')).toBeVisible();
+  expect(mocks.rpc.mock.calls.every(([name])=>!['sf_method_save','sf_outlet_save','sf_collect'].includes(name))).toBe(true);
+});
+
+it('a changed outlet marks its navigation draft immediately without saving', async () => {
+  const dirty=vi.fn();render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><CollectionChannels orgId="isolated" filters={{outlet:'desk',method:'cash'}} onDirty={dirty}/></QueryClientProvider>);
+  const section=await screen.findByLabelText('السجل المطلوب');fireEvent.click(within(section).getByRole('button',{name:'فتح إعداد الوسيلة أو المنفذ'}));
+  dirty.mockClear();fireEvent.change(within(screen.getByRole('dialog')).getByLabelText('اسم المنفذ'),{target:{value:'مسودة فورية'}});
+  expect(dirty).toHaveBeenCalledWith(true);expect(mocks.rpc.mock.calls.every(([name])=>!['sf_method_save','sf_outlet_save'].includes(name))).toBe(true);
+});

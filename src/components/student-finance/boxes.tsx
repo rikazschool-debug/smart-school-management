@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,7 +21,7 @@ const call = async (fn: string, args: Row) => { const { data, error } = await db
 const STATUS: Record<string, string> = { closed: "بانتظار اعتماد التسليم", approved: "تسليم معتمد", rejected: "تسليم مرفوض" };
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
 
-export function CashBoxes({ schoolId }: { schoolId: string }) {
+export function CashBoxes({ schoolId, canConfigure = false }: { schoolId: string; canConfigure?: boolean }) {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: [...SF_KEY, "boxes", schoolId], queryFn: () => call("sf_box_list", { _school: schoolId }) });
   const m = useMutation({ mutationFn: ({ fn, args }: { fn: string; args: Row }) => call(fn, args), onSuccess: () => void qc.invalidateQueries({ queryKey: SF_KEY }), onError: (e) => toast.error(arabicError(e)) });
@@ -30,6 +31,7 @@ export function CashBoxes({ schoolId }: { schoolId: string }) {
   const d = q.data!; const outlets = (d["outlets"] as Row[]) ?? [];
   const boxes = outlets.filter((o) => o["kind"] === "cash_box"); const pos = outlets.filter((o) => o["kind"] === "pos");
   return <div className="space-y-6">
+    {canConfigure && <p className="rounded-xl border bg-card p-4 text-sm">هذه الشاشة لجلسات الصناديق وتسويات الأجهزة. إعداد الوسائل والمنافذ والعمولات في <Link className="inline-flex min-h-11 items-center px-2 font-semibold text-primary underline" to="/app/finance" search={((prev: Record<string, unknown>) => ({ ...prev, v: "channels", ch_school: schoolId, ch_tab: "channels" })) as never}>وسائل ومنافذ القبض</Link>.</p>}
     <section className="space-y-2" aria-labelledby="bx"><h3 id="bx" className="font-bold">الصناديق النقدية</h3>
       {!boxes.length && <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">لا توجد صناديق مهيأة لهذا الفرع.</p>}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{boxes.map((b) => { const open = b["open"] as Row | null; return <div key={b["id"]} className="rounded-2xl border bg-card p-4">

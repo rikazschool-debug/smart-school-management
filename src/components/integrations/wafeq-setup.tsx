@@ -104,7 +104,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   });
   return <div className="space-y-4">
     {kinds.includes('receivable') && <Button variant="outline" disabled={disabled} onClick={() => reset('receivable')}>تعيين ذمم الأرصدة الافتتاحية</Button>}
-    <Card title="التعيينات المحفوظة" defaultOpen count={filtered.length} action={<Button variant="outline" size="sm" disabled={disabled} onClick={() => reset()}><Plus className="size-4" />تعيين جديد</Button>}>
+    <Card title="التعيينات المحفوظة" defaultOpen count={filtered.length} action={<Button variant="outline" size="sm" disabled={disabled} onClick={() => reset()}><Plus className="size-4" />{kinds.length === 1 && kinds[0] === 'payment' ? 'تعيين حساب وافق' : 'تعيين جديد'}</Button>}>
       {!filtered.length ? <EmptyState title="لا توجد تعيينات في هذا القسم" hint="أنشئ تعيينًا واختر مصدره ومراجعه، ثم اعتمده صراحة عندما تراجعه الجهة المخولة." /> : <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/50"><tr>{['النوع', 'المصدر', 'المدرسة', 'المراجع المختارة', 'الحالة', 'إجراءات'].map(label => <th key={label} className="p-2 text-start">{label}</th>)}</tr></thead><tbody>{filtered.map(mapping => {
         const state = mappingState(mapping);
         return <tr key={mapping.id} className="border-t align-top"><td className="p-2">{MAPPING_LABELS[mappingKindOf(mapping)]}</td><td className="p-2 font-medium">{mappingSourceLabel(mapping)}</td><td className="p-2">{schoolName(String(mapping.school_id ?? ''))}</td><td className="max-w-80 p-2 text-xs text-muted-foreground">{targetSummary(mapping, refs)}</td><td className="p-2">{stateBadge(mapping)}</td><td className="p-2"><WafeqActions>

@@ -24,7 +24,7 @@ it('opening unknown detail shows source facts directly and restricted staff have
  m.search={wf_school:'s',wf_detail:'op'};mount(true);
  const detail=await screen.findByRole('dialog',{name:'تفاصيل العملية'});expect(detail).toBeVisible();
  expect(await screen.findByText(/لا تعِد الإرسال عندما تكون النتيجة غير مؤكدة/)).toBeVisible();
- expect(screen.getByText('تفاصيل المصدر والمعرّفات')).toBeVisible();
+ expect(screen.getByRole('button',{name:'تفاصيل المصدر والمعرّفات'})).toBeVisible();fireEvent.click(screen.getByRole('button',{name:'تفاصيل المصدر والمعرّفات'}));expect(screen.getByText(/المصدر:/)).toBeVisible();
  expect(screen.queryByRole('button',{name:'تشغيل محاكاة آمنة'})).not.toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:'العودة إلى العمليات'}));
  const call=m.navigate.mock.calls[0]![0];expect(call.search(m.search)).toMatchObject({wf_school:'s'});expect(call.search(m.search)).not.toHaveProperty('wf_detail');

@@ -71,7 +71,7 @@ export function WafeqNewConnectionForm({ orgId, method }: { orgId: string; metho
     <div className="flex flex-wrap gap-2">
       <Button type="submit" disabled={busy || !complete}>{savedId ? "حفظ التعديل" : method === "api_key" ? "حفظ واختبار الاتصال" : "حفظ الاتصال"}</Button>
       {savedId && method === "oauth" && <Button type="button" variant="outline" disabled={busy} onClick={() => void authorize()}>بدء التفويض</Button>}
-      {savedId && <Button type="button" variant="outline" disabled={busy} onClick={() => void navigate({ to: "/app/integrations", search: { tab: "services", svc: "wafeq" } })}>متابعة إعداد الاتصال</Button>}
+      {savedId && <Button type="button" variant="outline" disabled={busy} onClick={() => void navigate({ to: "/app/integrations", search: { tab: "services", svc: "wafeq", wf_connection: savedId, wf_step: "2" } })}>متابعة إعداد الاتصال</Button>}
     </div>
   </form>;
 }

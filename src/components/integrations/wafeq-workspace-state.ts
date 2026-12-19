@@ -21,7 +21,7 @@ export const FINANCE_DESTINATIONS = [
 export const ACCOUNTING_PANELS = [
   { value: 'accounts', label: 'الحسابات ومراكز التكلفة' },
   { value: 'services', label: 'الرسوم والخدمات والأصناف' },
-  { value: 'payments', label: 'وسائل القبض والمنافذ والتسويات' },
+  { value: 'payments', label: 'ربط القبض بوافق' },
   { value: 'tax', label: 'الضرائب والأهلية' },
   { value: 'policies', label: 'السياسات والفترات' },
 ];
@@ -36,7 +36,7 @@ export const WAFEQ_SIDEBAR_GROUPS = [
 ] as const;
 /** Main-sidebar navigation keeps the authorized scope and filters, but closes an open operation detail. */
 export function wafeqSidebarSearch(previous: Record<string, unknown>, panel: string) {
-  const kept = Object.fromEntries(Object.entries(previous).filter(([key]) => key.startsWith('wf_') || key === 'y' || key === 'b'));
+  const kept = Object.fromEntries(Object.entries(previous).filter(([key]) => key.startsWith('wf_') || key.startsWith('ch_') || key === 'dues_tab' || key === 'y' || key === 'b'));
   return { ...kept, v: 'wafeq', wf_tab: panel, wf_detail: '' };
 }
 export function financePanel(tab?: string) {
@@ -57,6 +57,7 @@ export function readinessTarget(code: string) {
   if (key === 'school_link') return 'schools';
   if (key.includes('policy') || /^d\d\d$/.test(key)) return 'policies';
   if (key.includes('tax')) return 'tax';
+  if (key.includes('outlet') || key.includes('channel_setup') || key.includes('method_setup')) return 'channels';
   if (key.includes('payment')) return 'payments';
   if (key.includes('service') || key.includes('item') || key.includes('revenue')) return 'services';
   if (key.includes('customer') || key.includes('contact')) return 'customers';

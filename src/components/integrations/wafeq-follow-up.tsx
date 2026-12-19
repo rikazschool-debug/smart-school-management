@@ -10,12 +10,12 @@ export function followUpIssues(data: WafeqRow | undefined, findings: WafeqRow[],
   const setup = rows(data?.['missing_setup']).filter(allowed);
   const policies = Array.isArray(data?.['missing_policies']) ? data['missing_policies'] as string[] : [];
   return [
-    ...setup.map(item => { const code = String(item['key'] ?? item['code'] ?? ''); const panel = readinessTarget(code); return { code, school: String(item['school_id'] ?? ''), label: String(item['label'] ?? 'تعيين يحتاج مراجعة'), panel, priority: panel === 'connection' ? 0 : panel === 'schools' ? 1 : 2, effect: 'يوقف تجهيز العمليات التي تحتاج هذا الربط', next: 'راجع التعيين واعتمده ضمن المدرسة المختارة' }; }),
+    ...setup.map(item => { const code = String(item['key'] ?? item['code'] ?? ''); const panel = readinessTarget(code); return { code, school: String(item['school_id'] ?? ''), label: String(item['label'] ?? 'تعيين يحتاج مراجعة'), panel, priority: panel === 'connection' ? 0 : panel === 'schools' ? 1 : 2, effect: 'يوقف تجهيز العمليات التي تحتاج هذا الربط', next: panel === 'channels' ? 'استكمل إعداد الوسيلة أو المنفذ في ركاز' : panel === 'payments' ? 'عيّن حساب وافق للوسيلة الأساسية ضمن المدرسة المختارة' : 'راجع التعيين واعتمده ضمن المدرسة المختارة' }; }),
     ...policies.filter(code => !setup.some(item => String(item['key'] ?? item['code']).includes(code))).map(code => ({ code, school: '', label: POLICY_LABELS[code as PolicyCode] ?? 'سياسة غير معتمدة', panel: 'policies', priority: 3, effect: 'يوقف العمليات التي تتطلب هذه السياسة', next: 'راجع القرار والفترة واعتمد السياسة' })),
     ...findings.filter(f => f['status'] !== 'resolved' && allowed(f)).map(f => ({ code: `finding:${String(f['id'])}`, school: String(f['school_id'] ?? ''), label: 'فرق مطابقة يحتاج مراجعة', panel: 'sync', priority: 4, effect: 'تحتاج نتيجة المستند إلى مراجعة', next: 'قارن المستند والمصدر وسجل معالجة الفرق' })),
   ].sort((a,b) => a.priority - b.priority);
 }
-export function WafeqFollowUp({ data, findings, schools, pending, failed, onOpen, delegated = false }: { data?: WafeqRow; findings: WafeqRow[]; schools: WafeqRow[]; pending: boolean; failed: boolean; onOpen: (panel: string, school: string, code: string) => void; delegated?: boolean }) {
+export function WafeqFollowUp({ data, findings, schools, pending, failed, onOpen, delegated = false }: { data?: WafeqRow | undefined; findings: WafeqRow[]; schools: WafeqRow[]; pending: boolean; failed: boolean; onOpen: (panel: string, school: string, code: string) => void; delegated?: boolean }) {
   const [all, setAll] = useState(false);
   const issues = followUpIssues(data, findings, schools);
   const known = data && (Array.isArray(data['missing_setup']) || Array.isArray(data['missing_policies']));

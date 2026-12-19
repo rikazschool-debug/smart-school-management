@@ -1,5 +1,5 @@
 import { WafeqRecords, WafeqSection, WafeqActions } from "@/components/integrations/wafeq-ui";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { prepareWafeqSyntheticCollections } from "@/lib/wafeq.functions";
@@ -63,7 +63,10 @@ const call = async (fn: string, args: Row) => {
   return data as unknown;
 };
 
-export function CollectionChannels({ orgId }: { orgId: string }) {
+export type ChannelFilters = { tab?: string; q?: string; school?: string; type?: string; state?: string; method?: string; outlet?: string };
+export function CollectionChannels({ orgId, filters: controlledFilters, onFilters, renderWafeqLink, navigation, onDirty }: { orgId: string; filters?: ChannelFilters; onFilters?: (values: ChannelFilters) => void; renderWafeqLink?: (method: Row, outlet?: Row) => ReactNode; navigation?: ReactNode; onDirty?: ((dirty: boolean) => void) | undefined }) {
+  const [localFilters, setLocalFilters] = useState<ChannelFilters>({});
+  const filters = controlledFilters ?? localFilters;
   const qc = useQueryClient();
   const key = [...SF_KEY, "channels", orgId];
   const q = useQuery({
@@ -79,8 +82,9 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
     onError: (e) => toast.error(arabicError(e), { duration: 5000, closeButton: true }),
   });
   const [draft, setDraft] = useState<{ method: Row; outlet?: Row } | null>(null);
-  const [tab, setTab] = useState("channels"),
-    [search, setSearch] = useState("");
+  const [localTab, setTab] = useState("channels"), [localSearch, setSearch] = useState("");
+  const tab = filters?.tab ?? localTab, search = filters?.q ?? localSearch;
+  const change = (values: ChannelFilters) => { setLocalFilters(current => ({ ...current, ...values })); if (values.tab) setTab(values.tab); if (values.q !== undefined) setSearch(values.q); onFilters?.(values); };
   if (q.isLoading) return <LoadingState />;
   if (q.error || !q.data)
     return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -95,7 +99,11 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
     )
       m.mutate({ fn: "sf_channel_delete", args: { _org: orgId, _kind: kind, _id: r["id"] } });
   };
-  const filtered = d.methods.filter((x) => `${x["name"]} ${x["code"]}`.includes(search));
+  const matchingOutlet = (o: Row) => (!filters?.school || o["school_id"] === filters.school) && (!filters?.state || String(o["active"] === true) === filters.state);
+  const filtered = d.methods.filter((x) => `${x["name"]} ${x["code"]}`.toLowerCase().includes(search.toLowerCase()) && (!filters?.type || x["base_method"] === filters.type) && (!filters?.school || (x["school_ids"] as string[] ?? []).includes(filters.school) || d.outlets.some(o => matchingOutlet(o) && (o["methods"] as string[]).includes(x["id"]))) && (!filters?.state || String(x["active"] === true) === filters.state));
+  const targetOutlet = d.outlets.find(o => o["id"] === filters?.outlet);
+  const targetMethod = d.methods.find(x => x["id"] === filters?.method || (!!targetOutlet && (targetOutlet["methods"] as string[]).includes(x["id"])));
+
   return (
     <div dir="rtl" className="collection-workspace space-y-5">
       <header className="grid gap-4 rounded-2xl border bg-card p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
@@ -104,19 +112,19 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
             <WalletCards aria-hidden className="size-6" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-lg font-bold">إدارة وسائل القبض والتسوية</h2>
+            <h2 className="text-lg font-bold">وسائل ومنافذ القبض</h2>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               وسيلة الدفع، منفذها وعمولاتها في نموذج واحد. صلاحيات الاستخدام تُدار بشكل مستقل.
             </p>
           </div>
         </div>
-        <Button
+        {tab === "channels" && <Button
           className="h-11"
           onClick={() => edit({ code: "", name: "", base_method: "cash", school_ids: [] })}
         >
           <Plus aria-hidden className="size-4" />
           إضافة وسيلة قبض
-        </Button>
+        </Button>}
       </header>
       <div className="grid gap-3 sm:grid-cols-3" aria-label="ملخص القبض">
         {[
@@ -143,12 +151,16 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
             role="tab"
             aria-selected={tab === value}
             variant={tab === value ? "default" : "outline"}
-            onClick={() => setTab(value!)}
+            onClick={() => change({ tab: value! })}
           >
             {label}
           </Button>
         ))}
       </div>
+      {navigation}
+      {(filters?.method || filters?.outlet) && <section aria-label="السجل المطلوب" className="space-y-3 rounded-xl border border-primary/30 bg-secondary/30 p-4">
+        {targetMethod ? <><h3 className="font-bold">{targetOutlet?.["name"] ?? targetMethod["name"]}</h3><p className="text-sm">{targetMethod["name"]} · {targetOutlet ? d.schools.find(sc => sc["id"] === targetOutlet["school_id"])?.["name"] : "وسيلة قبض"}</p><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => edit(targetMethod, targetOutlet)}>فتح إعداد الوسيلة أو المنفذ</Button>{renderWafeqLink?.(targetMethod, targetOutlet)}<Button variant="ghost" onClick={() => change({ method: '', outlet: '' })}>إغلاق السجل المحدد</Button></div></> : <p role="alert">السجل المطلوب غير متاح في نطاقك؛ لم يُفتح سجل بديل.</p>}
+      </section>}
       <div hidden={tab !== "channels"}>
         <WafeqSection title={`وسائل ومنافذ القبض · ${d.methods.length} وسيلة`} icon={WalletCards}>
           <div className="space-y-4">
@@ -156,95 +168,24 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
                   aria-label="بحث وسائل القبض"
                   placeholder="بحث بالاسم أو الرمز"
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => change({ q: e.target.value })}
                 />
-                <div className="grid gap-3 md:grid-cols-2">
-                  {filtered.map((x) => (
-                    <article key={x["id"]} className="min-w-0 space-y-3 rounded-xl border p-4">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <h3 className="font-bold">{x["name"]}</h3>
-                          <p className="text-xs text-muted-foreground">
-                            {BASE[x["base_method"]]} · {x["active"] ? "مفعّلة" : "معطّلة"} ·{" "}
-                            {x["used"]} عملية
-                          </p>
-                        </div>
-                        <WafeqActions>
-                          <Button size="sm" variant="outline" onClick={() => edit(x)}>
-                            تعديل الوسيلة
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            disabled={m.isPending}
-                            onClick={() =>
-                              m.mutate({
-                                fn: "sf_method_save",
-                                args: { _org: orgId, _p: { id: x["id"], active: !x["active"] } },
-                              })
-                            }
-                          >
-                            {x["active"] ? "تعطيل" : "تفعيل"}
-                          </Button>
-                          {Number(x["used"]) === 0 && (
-                            <Button size="sm" variant="ghost" onClick={() => del("method", x)}>
-                              حذف الوسيلة
-                            </Button>
-                          )}
-                        </WafeqActions>
-                      </div>
-                      {d.outlets
-                        .filter((o) => (o["methods"] as string[]).includes(x["id"]))
-                        .map((o) => (
-                          <div
-                            key={o["id"]}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 p-3"
-                          >
-                            <div>
-                              <p className="text-sm font-medium">{o["name"]}</p>
-                              <p className="text-xs text-muted-foreground">
-                                {d.schools.find((sc) => sc["id"] === o["school_id"])?.["name"]} ·{" "}
-                                {KIND[o["kind"]]} · {o["active"] ? "مفعّل" : "معطّل"}
-                              </p>
-                              {o["kind"] === "pos" && (
-                                <p className="mt-1 text-xs text-primary">
-                                  العمولة الافتراضية: {o["fee_pct"] ?? "غير محددة"}% · ثابت{" "}
-                                  {o["fee_fixed"] ?? "غير محدد"} ر.س · ضريبة{" "}
-                                  {o["fee_vat_pct"] ?? "غير محددة"}%
-                                </p>
-                              )}
-                            </div>
-                            <WafeqActions label="إجراءات المنفذ">
-                              <Button size="sm" variant="outline" onClick={() => edit(x, o)}>
-                                تعديل المنفذ
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                disabled={m.isPending}
-                                onClick={() =>
-                                  m.mutate({
-                                    fn: "sf_outlet_save",
-                                    args: {
-                                      _org: orgId,
-                                      _p: { id: o["id"], active: !o["active"] },
-                                    },
-                                  })
-                                }
-                              >
-                                {o["active"] ? "تعطيل المنفذ" : "تفعيل المنفذ"}
-                              </Button>
-                              {Number(o["used"]) === 0 && (
-                                <Button size="sm" variant="ghost" onClick={() => del("outlet", o)}>
-                                  حذف المنفذ
-                                </Button>
-                              )}
-                            </WafeqActions>
-                          </div>
-                        ))}
-                    </article>
-                  ))}
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <label className="grid gap-1 text-sm">تصفية المدرسة<select className={selectCls("w-full")} value={filters?.school ?? ''} onChange={e => change({ school: e.target.value })}><option value="">كل المدارس</option>{d.schools.map(sc => <option key={sc["id"]} value={sc["id"]}>{sc["name"]}</option>)}</select></label>
+                  <label className="grid gap-1 text-sm">نوع وسيلة القبض<select className={selectCls("w-full")} value={filters?.type ?? ''} onChange={e => change({ type: e.target.value })}><option value="">كل الأنواع</option>{Object.entries(BASE).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label>
+                  <label className="grid gap-1 text-sm">حالة الوسيلة<select className={selectCls("w-full")} value={filters?.state ?? ''} onChange={e => change({ state: e.target.value })}><option value="">كل الحالات</option><option value="true">مفعّلة</option><option value="false">معطّلة</option></select></label>
                 </div>
+                <div className="overflow-x-auto rounded-xl border"><table aria-label="وسائل القبض ومنافذها" className="w-full min-w-[700px] text-sm"><thead className="bg-muted/40"><tr>{['الوسيلة والحالة','المنافذ والمدارس','الإجراءات'].map(label => <th key={label} className="p-3 text-start">{label}</th>)}</tr></thead><tbody>
+                  {filtered.map(x => <tr key={x["id"]} className="border-t align-top">
+                    <td className="p-3"><h3 className="font-bold">{x["name"]}</h3><p className="text-xs text-muted-foreground">{BASE[x["base_method"]]} · {x["active"] ? "مفعّلة" : "معطّلة"} · {x["used"]} عملية</p><bdi className="text-xs">{x["code"]}</bdi></td>
+                    <td className="space-y-3 p-3">{d.outlets.filter(o => matchingOutlet(o) && (o["methods"] as string[]).includes(x["id"])).map(o => <div key={o["id"]} className="rounded-lg bg-muted/30 p-3">
+                      <p className="font-medium">{o["name"]}</p><p className="text-xs text-muted-foreground">{d.schools.find(sc => sc["id"] === o["school_id"])?.["name"]} · {KIND[o["kind"]]} · {o["active"] ? "مفعّل" : "معطّل"}</p>
+                      {o["kind"] === "pos" && <p className="my-1 text-xs text-primary">العمولة الافتراضية: {o["fee_pct"] ?? "غير محددة"}% · ثابت {o["fee_fixed"] ?? "غير محدد"} ر.س · ضريبة {o["fee_vat_pct"] ?? "غير محددة"}%</p>}
+                      <div className="mt-2 flex flex-wrap gap-2"><WafeqActions label="إجراءات المنفذ"><Button size="sm" variant="outline" onClick={() => edit(x,o)}>تعديل المنفذ</Button><Button size="sm" variant="outline" disabled={m.isPending} onClick={() => m.mutate({ fn: "sf_outlet_save", args: { _org: orgId, _p: { id: o["id"], active: !o["active"] } } })}>{o["active"] ? "تعطيل المنفذ" : "تفعيل المنفذ"}</Button>{Number(o["used"]) === 0 && <Button size="sm" variant="ghost" onClick={() => del("outlet",o)}>حذف المنفذ</Button>}</WafeqActions>{renderWafeqLink?.(x,o)}</div>
+                    </div>)}{!d.outlets.some(o => (o["methods"] as string[]).includes(x["id"])) && <p className="text-muted-foreground">وسيلة قبض تحتاج إعداد منفذ</p>}</td>
+                    <td className="p-3"><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={() => edit(x)}>إدارة المنافذ</Button><WafeqActions><Button size="sm" variant="outline" onClick={() => edit(x)}>تعديل الوسيلة</Button><Button size="sm" variant="outline" onClick={() => edit(x,{ code: '', name: '', school_id: filters?.school || d.schools[0]?.["id"] || '', methods: [], users: [] })}>إضافة منفذ</Button><Button size="sm" variant="outline" disabled={m.isPending} onClick={() => m.mutate({ fn: "sf_method_save", args: { _org: orgId, _p: { id: x["id"], active: !x["active"] } } })}>{x["active"] ? "تعطيل" : "تفعيل"}</Button>{Number(x["used"]) === 0 && <Button size="sm" variant="ghost" onClick={() => del("method",x)}>حذف الوسيلة</Button>}</WafeqActions>{renderWafeqLink?.(x)}</div></td>
+                  </tr>)}
+                </tbody></table></div>
                 {!filtered.length && (
                   <p className="text-sm text-muted-foreground">لا توجد وسائل مطابقة.</p>
                 )}
@@ -284,7 +225,7 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
             icon={Landmark}
             description="التحقق من اكتمال ربط حسابات القبض والعمولات"
           >
-            <OutletReadiness orgId={orgId} />
+            <OutletReadiness orgId={orgId} onEdit={id => { const outlet = d.outlets.find(o => o["id"] === id); const method = d.methods.find(x => ((outlet?.["methods"] as string[]) ?? []).includes(x["id"])); if(method && outlet) edit(method, outlet); else toast.warning('المنفذ غير متاح أو بلا وسيلة مرتبطة؛ راجع جدول وسائل القبض.'); }} />
           </WafeqSection>
           <WafeqSection
             title="ضوابط مطابقة التسويات"
@@ -329,7 +270,8 @@ export function CollectionChannels({ orgId }: { orgId: string }) {
           d={d}
           initial={draft.method}
           {...(draft.outlet ? { initialOutlet: draft.outlet } : {})}
-          onClose={() => setDraft(null)}
+          onDirty={onDirty}
+          onClose={() => { setDraft(null); onDirty?.(false); }}
         />
       )}
     </div>
@@ -388,12 +330,14 @@ function ChannelDialog({
   initial,
   initialOutlet,
   onClose,
+  onDirty,
 }: {
   d: Setup;
   orgId: string;
   initial: Row;
   initialOutlet?: Row;
   onClose: () => void;
+  onDirty?: ((dirty: boolean) => void) | undefined;
 }) {
   const qc = useQueryClient();
   const [method, setMethodState] = useState<Row>(initial),
@@ -417,17 +361,18 @@ function ChannelDialog({
   );
   const [dirty, setDirty] = useState(false),
     [message, setMessage] = useState("");
+  useEffect(() => { onDirty?.(dirty); }, [dirty, onDirty]);
   const saved = useRef<{ method?: string; outlet?: string; uncertain?: boolean }>({});
   const setMethod = (k: string, x: unknown) => {
-    setDirty(true);
+    onDirty?.(true); setDirty(true);
     setMethodState((v) => ({ ...v, [k]: x }));
   };
   const setOutlet = (k: string, x: unknown) => {
-    setDirty(true);
+    onDirty?.(true); setDirty(true);
     setOutletState((v) => ({ ...v, [k]: x }));
   };
   const changeConfig = (next: PaymentConfig) => {
-    setDirty(true);
+    onDirty?.(true); setDirty(true);
     setCfg(next);
   };
   const locked =
@@ -1083,13 +1028,15 @@ const ISSUE: Record<string, string> = {
   surplus_account_missing: "حساب زيادة الصندوق غير محدد أو غير صالح",
 };
 /** Server check (sf_outlet_readiness): posting to Wafeq stays blocked for an outlet while any issue remains. */
-function OutletReadiness({ orgId }: { orgId: string }) {
+function OutletReadiness({ orgId, onEdit }: { orgId: string; onEdit: (id: string) => void }) {
   const q = useQuery({
     queryKey: [...SF_KEY, "outlet-ready", orgId],
     queryFn: async () =>
       (await call("sf_outlet_readiness", { _org: orgId })) as { ready: boolean; outlets: Row[] },
   });
-  if (q.isLoading || q.error || !q.data) return null;
+  if (q.isLoading) return <p role="status">جارٍ التحقق من جاهزية المنافذ…</p>;
+  if (q.error) return <ErrorState message="تعذر التحقق من جاهزية المنافذ" onRetry={() => void q.refetch()} />;
+  if (!q.data) return <p role="alert">تعذر التحقق من جاهزية المنافذ.</p>;
   const bad = q.data.outlets.filter((o) => (o["issues"] as string[]).length);
   return (
     <section
@@ -1108,6 +1055,7 @@ function OutletReadiness({ orgId }: { orgId: string }) {
           {bad.map((o) => (
             <li key={o["id"]}>
               <b>{o["name"]}</b>: {(o["issues"] as string[]).map((i) => ISSUE[i] ?? i).join("، ")}
+              <Button variant="outline" className="ms-2" onClick={() => onEdit(String(o["id"]))}>فتح إعداد المنفذ</Button>
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { channelSearch } from "@/components/student-finance/channel-workspace-state";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AppliedDiscounts, TransportAccounts, Adjustments } from "@/components/student-finance/pages";
 import { ReportsCatalog } from "@/components/student-finance/reports";
@@ -14,20 +15,22 @@ import { FinPaySettings } from "@/components/family/fin-pay-settings";
 import { CashBoxes } from "@/components/student-finance/boxes";
 import { OutletReport } from "@/components/student-finance/outlet-report";
 import { PostingReport } from "@/components/student-finance/posting-report";
-import { CollectionChannels } from "@/components/student-finance/channels";
+import { CollectionChannelPage } from "@/components/student-finance/channel-navigation";
+import { DuesSetup } from "@/components/student-finance/dues-setup";
 import { StudentAccounts } from "@/components/student-finance/student-accounts";
 import { CarryForward } from "@/components/student-finance/carry";
-import { Arrears, FinanceDashboard, BulkSetup, BusOccupancy, PendingCreation, ReceiptsList } from "@/components/student-finance/finance-tools";
+import { Arrears, FinanceDashboard, BusOccupancy, ReceiptsList } from "@/components/student-finance/finance-tools";
 import { SF_OWNER_VIEWS, SF_GROUPS, SF_VIEWS, SF_VIEW_LABEL, defaultYearId, useFinanceYears, type SfView } from "@/components/student-finance/finance-shell";
 import { t as tx, useT } from "@/i18n";
 import { fy } from "@/components/student-finance/sf-i18n";
 
 import { WafeqWorkspace } from "@/components/integrations/wafeq";
 import { wafeqSearch, type WafeqFilters } from "@/lib/wafeq-model";
-type Search = { v?: SfView; y?: string; b?: string; receiptYears?: string } & WafeqFilters;
+type Search = { v?: SfView; y?: string; b?: string; receiptYears?: string } & WafeqFilters & ReturnType<typeof channelSearch>;
 export const Route = createFileRoute("/_authenticated/app/finance")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     ...wafeqSearch(s),
+    ...channelSearch(s),
     ...(typeof s["v"] === "string" && (SF_VIEWS as string[]).includes(s["v"]) ? { v: s["v"] as SfView } : {}),
     ...(typeof s["y"] === "string" && s["y"] ? { y: s["y"] } : {}),
     ...(typeof s["b"] === "string" && s["b"] ? { b: s["b"] } : {}),
@@ -62,14 +65,14 @@ function Page() { const tx = useT();
   if (view === "wafeq") body = active.orgId ? <WafeqWorkspace orgId={active.orgId} delegated={!owner} area="financial" /> : null;
   else if (view === "previous") body = active.orgId ? <CarryForward orgId={active.orgId} /> : null;
   else if (view === "pay") body = active.orgId ? <FinPaySettings orgId={active.orgId} /> : null;
-  else if (view === "channels") body = active.orgId ? <CollectionChannels orgId={active.orgId} /> : null;
+  else if (view === "channels") body = active.orgId ? <CollectionChannelPage orgId={active.orgId} /> : null;
   else if (!sid) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.674")}</p>;
   else if (years.isLoading) body = <LoadingState />;
   else if (view === 'receipts') body = <ReceiptsList schoolId={sid} yearId={yearId} yearName={yearName} allYears={search.receiptYears !== 'selected'} onAllYearsChange={all => void navigate({ search: p => ({ ...p, receiptYears: all ? 'all' : 'selected' }), replace: true })} />;
   else if (!yearId) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.675")}</p>;
   else if (view === "dashboard") body = <FinanceDashboard schoolId={sid} yearId={yearId} yearName={yearName} />;
   else if (view === "accounts" || view === "collect" || view === "statements") body = <StudentAccounts key={view} schoolId={sid} yearId={yearId} mode={view} />;
-  else if (view === "boxes") body = <CashBoxes schoolId={sid} />;
+  else if (view === "boxes") body = <CashBoxes schoolId={sid} canConfigure={owner} />;
   else if (view === "outlet_report") body = <OutletReport schoolId={sid} />;
   else if (view === "posting_report") body = <PostingReport schoolId={sid} />;
   else if (view === "arrears") body = <Arrears schoolId={sid} yearId={yearId} />;
@@ -78,12 +81,11 @@ function Page() { const tx = useT();
   else if (view === "transport") body = <TransportAccounts schoolId={sid} yearId={yearId} />;
   else if (view === "adjustments") body = <Adjustments schoolId={sid} yearId={yearId} />;
   else if (view === "buses") body = <BusOccupancy schoolId={sid} yearId={yearId} />;
-  else if (view === "pending") body = <PendingCreation schoolId={sid} yearId={yearId} />;
-  else if (view === "bulk") body = <BulkSetup schoolId={sid} yearId={yearId} />;
+  else if (view === "pending" || view === "bulk") body = <DuesSetup schoolId={sid} yearId={yearId} mode={search.dues_tab || (view === "bulk" ? "bulk" : "missing")} />;
   const ys = years.data ?? [];
   return (
     <div className="space-y-5">
-      <PageHeader eyebrow={tx("sf.380")} title={view === "wafeq" ? "التكامل المحاسبي — وافق" : SF_VIEW_LABEL[view]} desc={`${group ? `${group} · ` : ""}${SF_VIEW_LABEL[view]}`} />
+      {view !== "wafeq" && <PageHeader eyebrow={tx("sf.380")} title={SF_VIEW_LABEL[view]} desc={`${group ? `${group} · ` : ""}${SF_VIEW_LABEL[view]}`} />}
       <SchoolExportBrand schoolId={sid} name={owner ? String((schools.data ?? []).find((x) => x["id"] === sid)?.["name"] ?? "") : active.schoolName} />
       {s.isLoading ? <LoadingState /> : s.data?.finance?.["enabled"] === false ? <SectionLocked /> : <>
         {!yearless && <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card px-3 py-2">

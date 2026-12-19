@@ -7,7 +7,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { Ellipsis, type LucideIcon } from "lucide-react";
+import { ChevronDown, Ellipsis, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
@@ -21,17 +21,21 @@ export function WafeqSection({
   description,
   icon: Icon,
   count,
+  collapsible = false,
 }: {
   title?: string;
   children: ReactNode;
   action?: ReactNode;
   description?: string;
   icon?: LucideIcon;
-  /** Kept for link/caller compatibility; every section is intentionally visible. */
+  /** Primary content stays visible; only additional evidence may collapse. */
+  collapsible?: boolean;
   defaultOpen?: boolean;
   count?: number;
 }) {
   const inside = useContext(ExpandedWafeqContent);
+  const [expanded, setExpanded] = useState(false);
+  const canCollapse = collapsible && !inside;
   const heading = <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
     <div className="flex min-w-0 items-start gap-3">
       {Icon && <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Icon aria-hidden className="size-4" /></span>}
@@ -44,8 +48,8 @@ export function WafeqSection({
   </div>;
   if (inside) return <section className="space-y-3 rounded-lg border bg-muted/10 p-4">{heading}<div className="space-y-3">{children}</div></section>;
   return <section className="wafeq-section scroll-mt-24 overflow-hidden rounded-xl border bg-card shadow-xs">
-    <div className="border-b bg-muted/30 px-4 py-3 sm:px-5">{heading}</div>
-    <div className="space-y-4 p-4 sm:p-5"><ExpandedWafeqContent.Provider value={true}>{children}</ExpandedWafeqContent.Provider></div>
+    <div className="border-b bg-muted/30 px-4 py-3 sm:px-5">{canCollapse ? <button type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)} className="flex min-h-11 w-full items-center justify-between gap-3 text-start focus-visible:ring-2 focus-visible:ring-ring"><span className="font-bold">{title ?? "تفاصيل القسم"}</span><ChevronDown aria-hidden className={`size-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}/></button> : heading}{canCollapse && description && <p className="text-xs text-muted-foreground">{description}</p>}{canCollapse && action}</div>
+    <div hidden={canCollapse && !expanded} className="space-y-4 p-4 sm:p-5"><ExpandedWafeqContent.Provider value={true}>{children}</ExpandedWafeqContent.Provider></div>
   </section>;
 }
 

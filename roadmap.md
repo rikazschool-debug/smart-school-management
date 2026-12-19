@@ -1,3 +1,14 @@
+# Wafeq complete usability attachment —19 Dec2026
+- [x] Five-step setup guide with saved/verified evidence, no-connection start, true independent read/setup/posting states and numeric direct-link restoration.
+- [x] Single collection editor; searchable scoped method/outlet table, preserved round-trip links, permissions, default/dated commissions and settlement tools; Wafeq base-method mapping separated from operational outlet account.
+- [x] Dues setup unified with missing/bulk modes; independent branch payment links and cash sessions preserved; legacy URLs remain valid.
+- [x] Compact headers, larger desktop operations area, issues first on mobile, targeted repairs and optional single-level diagnostic collapse with mounted content.
+- [x] Isolated browser14/14: cash/mada exact-record round trips, no-connection fields, restricted accountant invoice/payment status, expiry/failure/invalid scope, immediate draft-leave confirmation, keyboard and390px; zero app/provider requests. Screenshots inspected.
+- [x] Read-only before/after: connection/settings/links/mappings/methods/outlets unchanged; only scheduled last_sync_at advanced. No database/server/worker edits, real configuration changes, external test sync, financial send or publication.
+- [x] Final full Wafeq+affected finance suite1199/1199 in129 files after last changes; new connection-form3/3 separately. Latest build OK.
+- [ ] Real signed-in owner/accountant journey unavailable: external user-managed Auth refuses session issuance. No credentials requested; mock save/permissions evidence is not live acceptance.
+- [ ] Publication waits for separate owner approval. Existing50-row/page-local filters, returned-event chronology, legacy unique customer manual/unlink tools and non-per-outlet mapping model remain intentionally unchanged; limitations documented in docs/closure-log.md.
+
 # Wafeq non-accordion internal presentation —19 Dec2026
 - [x] Replace Wafeq accordions with always-visible work cards: heading/description/action header, separated technical detail panels and contained scrolling for long records.
 - [x] Apply to main sections, document details/filters/related records, service links, customer/supplier advanced options, collection channels, historical links, findings and synchronization records; preserve all handlers, dialogs, drafts and permissions.

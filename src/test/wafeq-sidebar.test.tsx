@@ -24,7 +24,7 @@ it('lists every accounting destination and panel directly in the main sidebar', 
 it('marks the normalized legacy panel active and closes the drawer on selection', () => {
   const pick = vi.fn();
   render(<WafeqSidebarSections current="receipts" onPick={pick} itemCls="item" />);
-  expect(screen.getByRole('link', { name: 'وسائل القبض والمنافذ والتسويات' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'ربط القبض بوافق' })).toHaveAttribute('aria-current', 'page');
   expect(screen.getByRole('link', { name: 'المتابعة' })).not.toHaveAttribute('aria-current');
   fireEvent.click(screen.getByRole('link', { name: 'التدقيق المالي' }));
   expect(pick).toHaveBeenCalledOnce();
