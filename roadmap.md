@@ -1,3 +1,11 @@
+# Wafeq workspace reorganization —19 Dec2026
+- [x] Read-only baseline before/after identical: «اختبار» b95a27b8 connected, org_jCBmR86vFM3esU, revision1, 4 links, 15 mappings, 259 operations (latest 18 Dec); «test» c97f7b09 pending. General posting was already ON before this work (attachment assumed OFF); left untouched, reported to the owner.
+- [x] Shared connection/school context for both workspaces; explicit ID > per-user+group display preference > existing verified default; unavailable IDs never fall back.
+- [x] Services UI = connection/branches + sync/log, advanced diagnostics and lifecycle collapsed; contacts/services/receipts moved to finance with their existing tools.
+- [x] Finance = Follow-up / Accounting setup / Customers & suppliers / Operations & reconciliation; actionable missing list opens the filtered panel; one operations table; Excel scope stated; mobile selector; draft guard via shared confirmation.
+- [x] Tests: 11 new workspace checks; isolated browser journey 10/10 on real components with synthetic cached data, zero app requests and zero provider calls; screenshots inspected. Full Wafeq suite result recorded in closure log.
+- [ ] Not done/verified: signed-in owner/accountant check on real data (user-managed Auth cannot issue a session); keyboard-only traversal and expired-read-approval state were not exercised in the browser; server-side student roster and operation-status filters stay page-local because the existing services take no such argument (would need an RPC change, out of scope). Not published.
+
 # Current work — final Wafeq closure, isolated acceptance (19 Dec 2026)
 
 ## Approved publication and isolated accounts —19 Dec2026

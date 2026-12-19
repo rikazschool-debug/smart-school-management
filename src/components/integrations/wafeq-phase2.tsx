@@ -50,7 +50,7 @@ function usePhase2Filters() {
     filters = wafeqSearch(search as Record<string, unknown>);
   const update = (values: Record<string, string>) =>
     void navigate({
-      to: "/app/integrations",
+      to: search.v === "wafeq" ? "/app/finance" : "/app/integrations",
       search: ((prev: Record<string, unknown>) => ({ ...prev, ...values })) as never,
       replace: true,
     });
@@ -110,7 +110,7 @@ export function WafeqPhase2Contacts({
   });
   const run = (work: () => Promise<unknown>) => action.mutate(work);
   const ready = catalog.data?.["studentFieldReady"] === true;
-  const rows = p2Rows(roster.data?.["students"]).filter((s) =>
+  const rows = p2Rows(roster.data?.["students"]).filter(s => !filters.wf_school || s["school_id"] === filters.wf_school).filter((s) =>
     filters.wf_filter === "match:address"
       ? !String(s["address"] ?? "").trim()
       : !filters.wf_filter?.startsWith("match:") ||
@@ -119,7 +119,7 @@ export function WafeqPhase2Contacts({
   );
   return (
     <div className="space-y-4">
-      <Card title="الطلاب والعملاء">
+      <Card title="الطلاب والعملاء" defaultOpen>{filters.wf_school && <p className="text-xs text-muted-foreground">تصفية المدرسة تخص الصفحة الحالية من قائمة الطلاب؛ البحث والترقيم من المصدر الحالي.</p>}
         {readiness.isError ? (
           <ErrorState message="تعذر التحقق من عدد الطلاب الجاهزين" />
         ) : (
@@ -129,7 +129,7 @@ export function WafeqPhase2Contacts({
         )}
 
         <p className="text-xs text-muted-foreground">
-          المطابقة برقم C-Smart أو هوية الطالب الموثقة؛ المعاينة لا تنشئ عميلًا ولا تحفظ ربطًا.
+          المطابقة برقم C-Smart أو هوية الطالب الموثقة؛ المعاينة لا تنشئ عميلًا ولا تحفظ ربطًا. حفظ الربط داخل ركاز مختلف عن إنشاء جهة اتصال في وافق؛ كل إجراء يحتاج تأكيده المستقل.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button

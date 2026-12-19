@@ -13,7 +13,7 @@ import { READ_APPROVAL_DURATIONS, type ReadApprovalDuration } from '@/lib/wafeq/
 import { fmt } from './shared';
 
 type Row = Record<string, unknown>;
-type Props = { orgId: string; connectionId: string; revision: number; organization: string; organizations: Row[]; selectedOrganization: string; onSelectOrganization: (v: string) => void; events: Row[]; disabled: boolean; readOnly?: boolean; run: (work: () => Promise<unknown>, message?: string) => Promise<void> };
+type Props = { orgId: string; connectionId: string; revision: number; organization: string; organizations: Row[]; selectedOrganization: string; onSelectOrganization: (v: string) => void; events: Row[]; disabled: boolean; readOnly?: boolean; webhookOnly?: boolean; run: (work: () => Promise<unknown>, message?: string) => Promise<void> };
 export function WafeqConnectionSecurity(p: Props) {
   const get = useServerFn(getWafeqSecurity), approve = useServerFn(approveWafeqRead), revoke = useServerFn(revokeWafeqRead), setup = useServerFn(setupWafeqWebhook), manualSave = useServerFn(saveWafeqWebhookSecret);
   const base = { orgId: p.orgId, connectionId: p.connectionId };
@@ -28,7 +28,7 @@ export function WafeqConnectionSecurity(p: Props) {
   const receiver = typeof window === 'undefined' ? '' : `${window.location.origin}/api/public/wafeq/webhook?connection=${encodeURIComponent(p.connectionId)}`;
   const selected = p.organization || p.selectedOrganization;
   return <div className="space-y-4">
-    <Card title="تصريح القراءة الآمن">
+    {!p.webhookOnly && <Card title="تصريح القراءة الآمن">
       <p className="mb-3 text-sm">اعتماد قراءة لهذا الاتصال وإصداره والموارد المختارة فقط، للمدة التي يختارها مدير النظام. لا يتيح إنشاء مستندات أو إرسالًا ضريبيًا، وتستمر المزامنة التلقائية طوال مدته.</p>
       <label className="mb-3 grid max-w-xs gap-1 text-sm">مدة تصريح القراءة<select className={SELECT} value={duration} disabled={p.disabled} onChange={e => setDuration(e.target.value as ReadApprovalDuration)}>{READ_APPROVAL_DURATIONS.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
       <p className="mb-3 text-sm">{q.isPending ? 'جارٍ التحقق من تصريح القراءة…' : q.isError ? 'تعذر التحقق من تصريح القراءة؛ لا تعني هذه النتيجة عدم وجوده.' : approval ? approval['duration'] === 'until_revoked' && approval['expiresAt'] === null ? 'تصريح مستمر حتى الإلغاء؛ لا يمنح أي صلاحية كتابة أو ترحيل.' : `تصريح محفوظ حتى ${fmt(approval['expiresAt'] as string)}؛ قد ينتهي أو يُلغى عند تغيير الاتصال.` : 'لا يوجد تصريح قراءة محفوظ لهذا الاتصال. حساب مدير النظام يمنح التصريح، ولا يتجاوز اشتراطه.'}</p>
@@ -37,7 +37,7 @@ export function WafeqConnectionSecurity(p: Props) {
       <fieldset className="mt-3 grid gap-2 sm:grid-cols-2"><legend className="mb-2 text-sm font-semibold">موارد القراءة المصرح بها</legend>{resources.map(resource => <label key={resource} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={selectedResources.includes(resource)} disabled={p.disabled || !selected} onChange={e => setResources(v => e.target.checked ? [...v, resource] : v.filter(x => x !== resource))} />{RESOURCE_LABELS[resource as keyof typeof RESOURCE_LABELS]}</label>)}</fieldset>
       <Button className="mt-3" disabled={p.disabled || !selected || !selectedResources.length} onClick={() => void p.run(async () => { if (await ask(`أؤكد أن المنشأة المختارة تجريبية ومأذون بقراءتها؛ اعتماد الموارد المحددة لمدة ${span}؟`)) { await approve({ data: { ...base, revision: p.revision, organization: selected, resources: [...new Set(['organizations', 'oauth', ...selectedResources])], duration } }); return 'حُفظ التصريح المحدد؛ أعد اختبار هوية المنشأة قبل استيراد المراجع.'; } return null; })}>اعتماد المنشأة والموارد</Button>
       <p className="mt-2 text-xs text-muted-foreground">لا نطلب معرف منشأة يدويًا، ولا نزيد صلاحيات المفتاح. نجاح قراءة مورد لا يثبت صلاحيات الكتابة.</p>
-    </Card>
+    </Card>}
     {!p.readOnly && <Card title="إدارة Webhook">
       <p className="mb-3 text-sm">اختياري: عدم إعداده لا يمنع اختبار الاتصال أو المزامنة اليدوية المصرح بها.</p>
       <label className="grid min-w-0 gap-1 text-sm">رابط الاستقبال<Input readOnly dir="ltr" value={receiver} /></label>

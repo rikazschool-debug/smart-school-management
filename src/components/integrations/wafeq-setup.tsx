@@ -1,5 +1,7 @@
 import { WafeqSection as Card, WafeqEditor, WafeqActions } from './wafeq-ui';
 import { useState } from 'react';
+import { useSearch } from '@tanstack/react-router';
+import { wafeqSearch } from '@/lib/wafeq-model';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Pencil, Plus } from 'lucide-react';
@@ -54,9 +56,12 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   orgId: string; connectionId: string; kinds: MappingKind[]; mappings: Row[]; schools: Row[]; refs: Refs; disabled: boolean;
   onSave: (payload: Row) => Promise<void>; run: Run;
 }) {
+  const filters = wafeqSearch(useSearch({strict:false}) as Record<string, unknown>);
+  const requestedSchool = schools.some(s => s.id === filters.wf_school) ? filters.wf_school : '';
+  const requestedKey = filters.wf_filter?.startsWith('missing:') ? filters.wf_filter.slice(8).replace(/^mapping:/, '') : '';
   const getSources = useServerFn(getWafeqSetupSources); const changeState = useServerFn(setWafeqMappingState);
   const [kind, setKind] = useState<MappingKind>(kinds[0]!);
-  const [schoolId, setSchoolId] = useState(String(schools[0]?.id ?? ''));
+  const [schoolId, setSchoolId] = useState(String(requestedSchool || schools[0]?.id || ''));
   const [yearId, setYearId] = useState('');
   const [source, setSource] = useState('');
   const [values, setValues] = useState<Record<string, string>>({});
@@ -69,7 +74,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   });
   const sources: WafeqSetupItem[] = list(catalog.data?.items).map(item => ({ ...item, id: String(item.key ?? item.id), label: String(item.label) }));
   const years = list(catalog.data?.years);
-  const filtered = mappings.filter(mapping => kinds.includes(mappingKindOf(mapping)));
+  const filtered = mappings.filter(mapping => kinds.includes(mappingKindOf(mapping)) && (!requestedSchool || mapping.school_id === requestedSchool) && (!requestedKey || String(mapping.key) === requestedKey));
   const schoolName = (id: string) => String(schools.find(school => school.id === id)?.name ?? 'كل المدارس / ربط سابق');
   const sourceOptions: SearchOption[] = sources.map(item => ({ id: String(item.key), label: item.label, secondary: item.secondary, keywords: `${item.label} ${item.secondary ?? ''}` }));
 
@@ -99,7 +104,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
   });
   return <div className="space-y-4">
     {kinds.includes('receivable') && <Button variant="outline" disabled={disabled} onClick={() => reset('receivable')}>تعيين ذمم الأرصدة الافتتاحية</Button>}
-    <Card title="التعيينات المحفوظة" action={<Button variant="outline" size="sm" disabled={disabled} onClick={() => reset()}><Plus className="size-4" />تعيين جديد</Button>}>
+    <Card title="التعيينات المحفوظة" defaultOpen count={filtered.length} action={<Button variant="outline" size="sm" disabled={disabled} onClick={() => reset()}><Plus className="size-4" />تعيين جديد</Button>}>
       {!filtered.length ? <EmptyState title="لا توجد تعيينات في هذا القسم" hint="أنشئ تعيينًا واختر مصدره ومراجعه، ثم اعتمده صراحة عندما تراجعه الجهة المخولة." /> : <div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-[850px] text-sm"><thead className="bg-muted/50"><tr>{['النوع', 'المصدر', 'المدرسة', 'المراجع المختارة', 'الحالة', 'إجراءات'].map(label => <th key={label} className="p-2 text-start">{label}</th>)}</tr></thead><tbody>{filtered.map(mapping => {
         const state = mappingState(mapping);
         return <tr key={mapping.id} className="border-t align-top"><td className="p-2">{MAPPING_LABELS[mappingKindOf(mapping)]}</td><td className="p-2 font-medium">{mappingSourceLabel(mapping)}</td><td className="p-2">{schoolName(String(mapping.school_id ?? ''))}</td><td className="max-w-80 p-2 text-xs text-muted-foreground">{targetSummary(mapping, refs)}</td><td className="p-2">{stateBadge(mapping)}</td><td className="p-2"><WafeqActions>
@@ -113,7 +118,7 @@ export function WafeqMappingManager({ orgId, connectionId, kinds, mappings, scho
     <WafeqEditor open={editorOpen} onOpenChange={setEditorOpen} disabled={disabled} title={editing ? 'تعديل التعيين' : 'إضافة تعيين'}>
       <form className="grid gap-4 lg:grid-cols-2" onSubmit={event => { event.preventDefault(); if (!disabled && valid) void onSave({ id: editing || null, category: mappingCategory(kind), key: source, school_id: schoolId, year_id: yearId || null, value: mappingValues(kind, source, kind === 'revenue' ? { ...values, tax_schema_version: TAX_SCHEMA_VERSION, ...(source === 'revenue.tuition' && values['citizen_tax_rate_id'] ? { citizen_exemption_reason: PRIVATE_EDUCATION_CITIZEN_REASON } : {}) } : values), approved }); }}>
         <label className="grid gap-1 text-sm"><span>نوع التعيين</span><select aria-label="نوع التعيين" className={SELECT} disabled={disabled || !!editing} value={kind} onChange={event => reset(event.target.value as MappingKind)}>{kinds.map(item => <option key={item} value={item}>{MAPPING_LABELS[item]}</option>)}</select></label>
-        <label className="grid gap-1 text-sm"><span>المدرسة أو الفرع</span><select aria-label="المدرسة أو الفرع" className={SELECT} disabled={disabled || !!editing} required value={schoolId} onChange={event => { setSchoolId(event.target.value); setSource(''); setYearId(''); setApproved(false); }}><option value="">اختر…</option>{schools.map(school => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label>
+        <label className="grid gap-1 text-sm"><span>المدرسة أو الفرع</span><select aria-label="المدرسة أو الفرع" className={SELECT} disabled={disabled || !!editing} required value={schoolId} onChange={event => { const next = event.target.value; void (async () => { if ((source || Object.keys(values).length || approved) && !await ask('ترك مسودة التعيين وتغيير المدرسة؟ لن تنتقل القيم إلى المدرسة الأخرى.')) return; setSchoolId(next); setSource(''); setYearId(''); setValues({}); setApproved(false); })(); }}><option value="">اختر…</option>{schools.map(school => <option key={school.id} value={school.id}>{school.name}</option>)}</select></label>
         <label className="grid gap-1 text-sm"><span>السنة الدراسية لتضييق النتائج</span><select aria-label="السنة الدراسية" className={SELECT} disabled={disabled || !schoolId} value={yearId} onChange={event => { setYearId(event.target.value); setSource(''); setApproved(false); }}><option value="">كل الأعوام</option>{years.map(year => <option key={year.id} value={year.id}>{year.name}</option>)}</select></label>
         <WafeqSearchPick label="المصدر في ركاز" value={source} currentLabel={editing ? mappingSourceLabel(filtered.find(mapping => mapping.id === editing) ?? {}) : undefined} options={sourceOptions} disabled={disabled || !schoolId} emptyText={catalog.data?.empty_reason ?? 'لا توجد مصادر'} onChange={value => { setSource(value); setApproved(false); }} />
         {catalog.isPending && <div className="lg:col-span-2"><LoadingState rows={1} /></div>}

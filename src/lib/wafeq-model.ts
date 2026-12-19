@@ -61,7 +61,7 @@ export type WafeqFilters = {wf_connection?:string;wf_tab?:string;wf_school?:stri
 export function wafeqSearch(s:Record<string,unknown>):WafeqFilters {
  return Object.fromEntries(['wf_connection','wf_tab','wf_school','wf_from','wf_to','wf_operation','wf_offset','wf_q','wf_filter','wf_doc_q','wf_doc_type','wf_doc_school','wf_doc_student','wf_doc_status','wf_doc_from','wf_doc_to','wf_doc_reconciliation','wf_doc_scope','wf_doc_sort'].flatMap(k=>typeof s[k]==='string'&&s[k]?[[k,s[k]]]:[]));
 }
-export function wafeqDestination(tab:string|undefined):'technical'|'financial' {return tab&&FINANCE_SECTIONS.some(x=>x.value===tab)&&tab!=='overview'?'financial':'technical';}
+export function wafeqDestination(tab:string|undefined):'technical'|'financial' {return tab&&([...FINANCE_SECTIONS.map(x=>x.value),'contacts','services','receipts','setup','tax'].includes(tab))&&tab!=='overview'?'financial':'technical';}
 export const POLICY_GROUPS: {label:string;codes:PolicyCode[]}[] = [
  {label:'سياسات العملاء',codes:['D01','D02','D03','D15']}, {label:'سياسات الفوترة',codes:['D06','D07','D08','D14','D17']},
  {label:'سياسات الإيرادات',codes:['D21']}, {label:'سياسات التحصيل',codes:['D19','D22']}, {label:'سياسات الضرائب',codes:['D05']},

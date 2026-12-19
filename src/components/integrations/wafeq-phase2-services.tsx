@@ -43,7 +43,7 @@ export function WafeqPhase2ServiceBindings({
   const coverageFilter = filters.wf_filter?.startsWith("service:")
     ? filters.wf_filter.slice(8)
     : "";
-  const [school, setSchool] = useState(""),
+  const [school, setSchool] = useState(filters.wf_school ?? ""),
     [year, setYear] = useState(""),
     [stage, setStage] = useState(""),
     [grade, setGrade] = useState(""),
@@ -205,11 +205,10 @@ export function WafeqPhase2ServiceBindings({
                       value={school}
                       required
                       onChange={(e) => {
-                        setSchool(e.target.value);
-                        setYear("");
-                        setStage("");
-                        setGrade("");
-                        change();
+                        const next=e.target.value;
+                        void (async()=>{ if(dirty&&!await ask("ترك مسودة الخدمة وتغيير المدرسة؟ لن تنتقل القيم إلى المدرسة الأخرى."))return;
+                          setSchool(next);setYear("");setStage("");setGrade("");setSku("");change();
+                        })();
                       }}
                     >
                       <option value="">اختر المدرسة</option>
@@ -421,7 +420,7 @@ export function WafeqPhase2ServiceBindings({
                   value={coverageFilter}
                   onChange={(e) =>
                     void navigate({
-                      to: "/app/integrations",
+                      to: search.v === "wafeq" ? "/app/finance" : "/app/integrations",
                       search: ((prev: Record<string, unknown>) => ({
                         ...prev,
                         wf_filter: e.target.value ? `service:${e.target.value}` : "",

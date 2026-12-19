@@ -40,11 +40,13 @@ export function WafeqCustomerMatching({
   connectionId,
   owner,
   customers,
+  title,
 }: {
   orgId: string;
   connectionId: string;
   owner: boolean;
   customers: Row[];
+  title?: string;
 }) {
   const qc = useQueryClient();
   const [q, setQ] = useState("");
@@ -95,7 +97,7 @@ export function WafeqCustomerMatching({
   return (
     <details className="rounded-2xl border bg-card" aria-labelledby="wcm">
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 p-4 font-bold">
-        <span id="wcm">مطابقة وربط العملاء</span>
+        <span id="wcm">{title ?? "مطابقة وربط العملاء"}</span>
         <span className="text-xs font-normal text-muted-foreground">
           {d
             ? `${String(d["total"] ?? 0)} طالبًا · ${String((d["counts"] as Row)?.["linked"] ?? 0)} مرتبط فعليًا`
