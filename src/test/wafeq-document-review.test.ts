@@ -17,6 +17,7 @@ beforeAll(async()=>{
  CREATE FUNCTION perm_catalog() RETURNS jsonb LANGUAGE sql AS $$SELECT '{"sections":[{"key":"wafeq","actions":["view"]}]}'::jsonb$$;
  INSERT INTO organizations(id) VALUES('${org}');INSERT INTO schools VALUES('${school}','${org}',true);INSERT INTO wf_connections VALUES('${connection}','${org}',1,'org_jCBmR86vFM3esU','demo','connected',false);INSERT INTO students VALUES('${school}','${school}');INSERT INTO wf_school_links VALUES('${school}','${connection}','${school}','br-proven',true);INSERT INTO wf_reference VALUES('${school}','${connection}','invoices','inv-existing','{"id":"inv-existing","contact":"co-existing","branch":null,"amount":115,"balance":65}',null);INSERT INTO wf_customer_links VALUES('${connection}','${org}','student','${school}',null,now(),'org_jCBmR86vFM3esU','co-existing');`);
  await db.exec(readFileSync(new URL('../../db/wafeq-document-review.sql',import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../../supabase/migrations/20261219090446_3e8b1a6f-0472-4e98-a451-216eb4107446.sql',import.meta.url),'utf8'));
 },30000);
 afterAll(()=>db.close());
 async function actor(id:string){await db.query("SELECT set_config('test.actor',$1,false)",[id]);}
@@ -48,3 +49,19 @@ it('scope read never follows a changed customer identity',async()=>{
  const r=await db.query<{scope:unknown[]}>('SELECT _wf_document_scopes($1,$2,$3,null) scope',[actors.owner,org,connection]);expect(r.rows[0]?.scope).toEqual([]);
 });
 it('paid status cannot silently contradict the remaining balance',()=>{expect(documentAmounts({...invoice,status:'PAID'}).issues).toContain('حالة السداد لا تطابق إجمالي المستند والمتبقي');});
+it('opening financial sending preserves approved document reads without permitting review writes',async()=>{
+ await db.exec(`UPDATE wf_connections SET revision=1,financial_posting_enabled=true; UPDATE wf_reference SET payload=payload||'{"contact":"co-existing"}'::jsonb`);
+ try {
+  const r=await db.query<{scope:unknown[]}>('SELECT _wf_document_scopes($1,$2,$3,null) scope',[actors.owner,org,connection]);
+  expect(r.rows[0]?.scope).toHaveLength(1);
+  await actor(actors.owner);await expect(propose()).rejects.toThrow('document_test_scope_required');await expect(decide()).rejects.toThrow('document_test_scope_required');
+ } finally {await db.exec('UPDATE wf_connections SET financial_posting_enabled=false');}
+});
+it('the read-only scope still refuses inactive organizations and archived connections',async()=>{
+ await db.exec('UPDATE organizations SET is_active=false');
+ try {await expect(db.query('SELECT _wf_document_scopes($1,$2,$3,null)',[actors.owner,org,connection])).rejects.toThrow('document_test_scope_required');}
+ finally {await db.exec('UPDATE organizations SET is_active=true');}
+ await db.exec("UPDATE wf_connections SET status='archived'");
+ try {await expect(db.query('SELECT _wf_document_scopes($1,$2,$3,null)',[actors.owner,org,connection])).rejects.toThrow('document_test_scope_required');}
+ finally {await db.exec("UPDATE wf_connections SET status='connected'");}
+});

@@ -13,6 +13,7 @@ beforeEach(()=>{
 });
 it('owner reviews unresolved documents with precise student/amount facts, never writes economic data',async()=>{
  const r=await documentWorkspace('owner',org,connection);expect(r.documents).toHaveLength(2);expect(r.documents[0]).toMatchObject({studentNumber:'10000',_accounting_branch:null,reconciliation:{state:'matched',allocated:'50.00'}});expect(mocks.rpc.mock.calls.some(([n])=>/collect|stage|decide|propose/.test(n))).toBe(false);
+ expect(mocks.rpc).not.toHaveBeenCalledWith('_wf_doc_context',expect.anything());
 });
 it('school accountant cannot see unresolved accounting documents just because the customer is a student at that school',async()=>{expect((await documentWorkspace('accountant',org,connection)).documents).toEqual([]);});
 it('approved invoice display scope allows its same-child payment by allocations without changing either original',async()=>{

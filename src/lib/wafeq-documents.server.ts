@@ -15,10 +15,9 @@ export function decorateDocument(d:DocumentRow,resource:string,scopes:DocumentRo
 }
 export async function documentWorkspace(actor:string,org:string,connection:string) {
  await call('_wf_connection_authorize',{_actor:actor,_org:org,_connection:connection,_action:'view'});
- await call('_wf_doc_context',{_actor:actor,_org:org,_connection:connection});
+ const scopes=documentRows(await call('_wf_document_scopes',{_actor:actor,_org:org,_connection:connection}));
  const owner=await call('_wf_owner',{_actor:actor,_org:org})===true;
  const approve=owner || await call('perm_scope',{_org:org,_user:actor,_section:'wafeq',_action:'branch_approve'})==='org';
- const scopes=await approvedDocumentScopes(actor,org,connection);
  const [conn,schoolResult,linkResult]=await Promise.all([
   supabaseAdmin.from('wf_connections').select('revision,wafeq_organization_id').eq('id',connection).eq('org_id',org).single(),
   supabaseAdmin.from('schools').select('id,name').eq('org_id',org),
