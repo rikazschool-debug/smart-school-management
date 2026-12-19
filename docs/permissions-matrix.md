@@ -1482,3 +1482,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-19 scheduler authority: financial-only wake is service-only and limited to enabled connected demo connections with nonempty owner-approved years, no blockers/terminal failure and due retries. Collections require every allocated year; null/empty lists never wake. Worker queries exclude future retries before claim. Six isolated SQL checks plus due-filter regression pass; current eligible rows0 and legacy250/150 operations remain untouched. No new browser privilege, grant or provider write.
 
 - 2026-12-19: Wafeq archived-connection screen fix and staging lock change alter no capability; `wf_scope_status` still refuses archived connections and all staging helpers remain service-only.
+
+- 2026-12-19 isolated role acceptance: no application grants changed. Registered test-only accountant received student_finance.view + people_family.view in its branch; guardian/student remained self/verified-link only.32 SQL +43 actual browser checks prove scope/refusal, not positive official-document downloads. All trial identities retired after checks.

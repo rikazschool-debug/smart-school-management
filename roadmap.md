@@ -1,4 +1,12 @@
-# Current work — final Wafeq closure, test only (17 Dec 2026)
+# Current work — final Wafeq closure, isolated acceptance (19 Dec 2026)
+
+## Approved publication and isolated accounts —19 Dec2026
+- [x] User approved publication; publish scheduled and expected published URL returned HTTP200. This proves availability, not deployment-version identity or latest-code scheduler execution.
+- [x] Five isolated test Auth accounts:32/32 installed authorization checks; owner reads all three synthetic students, read-only accountant reads two in own branch, guardian/student read their own student only, stranger reads none. Family modification and forged helper calls refused; no operations created.
+- [x] Actual app browser43/43: five identities confirmed,15 connection-scope checks,15 direct document authorization checks and8 forbidden download requests; no page/console errors or browser provider calls. Screenshots inspected. No linked provider documents: positive official document display/download remains untested, not closed by these checks.
+- [x] Registered cleanup retired all three attempted synthetic groups and removed/parked test identities; protected history retained.13 download +10 invoice-batch +6 scheduler regression checks pass; build OK.
+- [ ] Positive case15 official invoice/payment display and PDF still needs separately approved matching provider records; isolated-account approval alone supplies no official document.
+- [ ] Latest-code autonomous worker execution remains unproven: published URL available and scheduler10/10 without failures, but no eligible financial operation was executed. No new financial sends approved.
 
 ## Wafeq acceptance rerun —18 Dec2026
 - [x] Fix queued read-authority failure so only the unavailable connection is deferred; preserve unexpected errors, eight-attempt ceiling and service-only access. Four PGlite regression checks pass; forward migrations apply to test only.
