@@ -2927,3 +2927,9 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Evidence: 11/11 new workspace tests; isolated browser journey 10/10 (implicit default, school carried both ways, missing item opens its panel with school+key, single operations table, mobile selector without overflow, unavailable connection, restricted accountant, unavailable school, draft guard) with 0 application requests and 0 provider calls. This is component+router evidence with synthetic data, not a signed-in acceptance.
 - Not verified: real signed-in owner/accountant screens, keyboard-only traversal, expired read approval in the browser.
 - Full Wafeq suite after the reorganization: 1026/1028 on first run; the two failures were test steps that clicked a now default-open primary panel (documents register, student matching) and so closed it. Steps updated to the approved open-on-entry behaviour; affected files rerun 29/29. No handler or permission change.
+
+## 19 Dec 2026 — Wafeq full experience redesign (presentation only, preview)
+- Scope: wafeq-ui/workspace-context/follow-up/operations/phase1/customers/phase2/sync-monitor and wafeq.tsx, new wafeq-operation-presentation.ts, wf_detail URL key. No database, RPC, worker, sending rule, connection setting or provider write.
+- Baseline before/after by read-only query: identical except last_sync_at (scheduled read sync 10:04 → 10:15 UTC). General posting is ON (one approved year) — reported, not changed.
+- Evidence: isolated browser journey 16/16 (owner and restricted modes, synthetic cache, zero app/provider requests), 10 new unit checks, 14 updated control checks; full Wafeq suite on the final version 1038/1038 in 111 files (first run 1024/1038: 14 control tests still clicked the old inline details; updated to open the new panel, then full rerun).
+- Limits: no real signed-in session; page-local reference/status filtering; timeline limited to events the list service returns.

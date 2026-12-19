@@ -79,7 +79,7 @@ export function WafeqPhase2Contacts({
     offset = Math.max(0, Math.min(1000000, Number(filters.wf_offset) || 0));
   const setOffset = (value: number) => update({ wf_offset: String(value) });
   const [preview, setPreview] = useState(false);
-  const [showStudents, setShowStudents] = useState(false);
+  const [showStudents, setShowStudents] = useState(true);
   const [draft, setDraft] = useState<{ student: P2Row; number: string; address: string }>();
   const catalog = useQuery({
     queryKey: ["wafeq", orgId, connectionId, "phase2-catalog"],

@@ -1,4 +1,6 @@
-import { WafeqActions } from "./wafeq-ui";
+import { WafeqSection as Card, WafeqActions } from "./wafeq-ui";
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { wafeqSearch } from '@/lib/wafeq-model';
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -49,10 +51,11 @@ export function WafeqCustomerMatching({
   title?: string;
 }) {
   const qc = useQueryClient();
-  const [q, setQ] = useState("");
-  const [filter, setFilter] = useState("all");
-  const [page, setPage] = useState(0);
-  const [showStudents, setShowStudents] = useState(false);
+  const filters = wafeqSearch(useSearch({strict:false}) as Record<string,unknown>), navigate = useNavigate();
+  const q = filters.wf_q ?? '', filter = filters.wf_filter?.startsWith('customer:') ? filters.wf_filter.slice(9) : 'all', page = Math.max(0,Math.floor((Number(filters.wf_offset)||0)/50));
+  const update = (values: Record<string,string>) => void navigate({to:'/app/finance',search:((prev:Record<string,unknown>)=>({...prev,...values})) as never});
+  const setQ = (v:string) => update({wf_q:v,wf_offset:''}), setFilter = (v:string) => update({wf_filter:`customer:${v}`,wf_offset:''}), setPage = (v:number) => update({wf_offset:String(v*50)});
+  const [showStudents, setShowStudents] = useState(!title);
   const key = ["wafeq", orgId, connectionId, "customer-matches", q, filter, page];
   const list = useQuery({
     queryKey: key,
@@ -95,18 +98,8 @@ export function WafeqCustomerMatching({
     });
   };
   return (
-    <details className="rounded-2xl border bg-card" aria-labelledby="wcm">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 p-4 font-bold">
-        <span id="wcm">{title ?? "مطابقة وربط العملاء"}</span>
-        <span className="text-xs font-normal text-muted-foreground">
-          {d
-            ? `${String(d["total"] ?? 0)} طالبًا · ${String((d["counts"] as Row)?.["linked"] ?? 0)} مرتبط فعليًا`
-            : "تُحمّل المؤشرات عند الفتح"}
-        </span>
-        <span className="text-sm">
-          نموذج العميل المحاسبي: <b>الطالب</b>
-        </span>
-      </summary>
+    <Card title={title ?? 'مطابقة وربط العملاء'} defaultOpen={!title}>
+      <p className="text-xs text-muted-foreground">{d ? `${String(d['total'] ?? 0)} طالبًا ضمن النطاق المصرح` : 'جارٍ قراءة الطلاب'} · نموذج العميل المحاسبي: الطالب</p>
       <div className="space-y-3 p-4 pt-0">
         <p className="text-xs text-muted-foreground">
           عميل مستقل لكل طالب؛ المطابقة بمرجع ركاز أو هوية الطالب فقط، لا بالاسم أو بيانات ولي
@@ -270,7 +263,7 @@ export function WafeqCustomerMatching({
           </>
         )}
       </div>
-    </details>
+    </Card>
   );
 }
 

@@ -13,7 +13,6 @@ it('current live-field readiness permits explicit student lookup, never automati
   mocks.roster.mockResolvedValue(JSON.stringify({ total: 1, students: [{ id: 'student', name: 'طالب اختباري', school: 'مدرسة اختبارية', student_number: '000158', national_id: '1000000001', address: '', guardian_name: 'ولي أمر اختباري', guardian_national_id: '1000000002', phone: '0500000000' }] }));
   mocks.lookup.mockResolvedValue({ state: 'missing', reason: 'غير موجود بعد اكتمال البحث' });
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqPhase2Contacts orgId="org" connectionId="connection" onDirty={vi.fn()} /></QueryClientProvider>);
-  fireEvent.click(await screen.findByRole('button', { name: 'عرض الطلاب' }));
   fireEvent.click(await screen.findByRole('button', { name: /^الإجراءات$/ }));
   const lookup = await screen.findByRole('button', { name: /^فحص المطابقة$/ });
   await waitFor(() => expect(lookup).toBeEnabled());

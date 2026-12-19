@@ -86,10 +86,10 @@ function mount(node: React.ReactNode) {
 function expand(text: string) {
   fireEvent.click(screen.getByText(text, { selector: "summary span" }));
 }
-it("phase-two matching waits for user request, uses one menu, preserves C-Smart and never writes on preview", async () => {
+it("phase-two primary list opens directly, uses one menu, preserves C-Smart and never writes on preview", async () => {
   mount(<WafeqPhase2Contacts orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
   await waitFor(() => expect(m.ready).toHaveBeenCalled());
-  expect(m.roster).not.toHaveBeenCalled();
+  await waitFor(() => expect(m.roster).toHaveBeenCalledWith({ data: {orgId:"isolated",connectionId:"test",q:"",offset:0,preview:false} }));
   // The primary panel opens on entry; no click is needed to reach its controls.
   fireEvent.click(screen.getByRole("button", { name: "معاينة المطابقة" }));
   await waitFor(() =>
@@ -97,12 +97,6 @@ it("phase-two matching waits for user request, uses one menu, preserves C-Smart 
       data: { orgId: "isolated", connectionId: "test", q: "", offset: 0, preview: true },
     }),
   );
-  expect(
-    within(
-      screen.getByText("الطلاب والعملاء", { selector: "summary span" }).closest("details")!,
-    ).queryByRole("table"),
-  ).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "عرض الطلاب" }));
   expect(await screen.findByText("000158")).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "الإجراءات" }));
   expect(await screen.findByRole("button", { name: "حفظ الربط المتحقق" })).toBeVisible();
@@ -113,8 +107,6 @@ it("phase-two matching waits for user request, uses one menu, preserves C-Smart 
 });
 it("canceling student link confirmation performs no write", async () => {
   mount(<WafeqPhase2Contacts orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
-  expand("الطلاب والعملاء");
-  fireEvent.click(screen.getByRole("button", { name: "عرض الطلاب" }));
   await screen.findByText("000158");
   fireEvent.click(screen.getByRole("button", { name: "الإجراءات" }));
   fireEvent.click(await screen.findByRole("button", { name: "حفظ الربط المتحقق" }));
@@ -125,8 +117,8 @@ it("supplier creation and local linking remain separate independently confirmed 
   mount(<WafeqPhase2Contacts orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
   expand("الموردون");
   fireEvent.click(screen.getByRole("button", { name: "قراءة سجل الموردين للربط" }));
-  await screen.findByText(/مورد اختبار · SP/);
-  fireEvent.click(screen.getByRole("button", { name: "الإجراءات" }));
+  const supplierRow = (await screen.findByText(/مورد اختبار · SP/)).parentElement!;
+  fireEvent.click(within(supplierRow).getByRole("button", { name: "الإجراءات" }));
   fireEvent.click(
     await screen.findByRole("button", { name: "الخطوة 2: إنشاء جهة المورد في وافق فقط" }),
   );
@@ -134,12 +126,9 @@ it("supplier creation and local linking remain separate independently confirmed 
   expect(m.supplierLookup).not.toHaveBeenCalled();
   expect(screen.getByRole("button", { name: "الخطوة 3: حفظ الربط في ركاز فقط" })).toBeVisible();
 });
-it("financial matching also hides the roster and keeps only one action menu per student", async () => {
+it("financial matching shows the roster directly and keeps only one action menu per student", async () => {
   mount(<WafeqCustomerMatching orgId="isolated" connectionId="test" owner customers={[]} />);
   await waitFor(() => expect(m.rpc).toHaveBeenCalled());
-  fireEvent.click(screen.getByText("مطابقة وربط العملاء"));
-  expect(screen.queryByRole("table")).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "عرض الطلاب" }));
   expect(await screen.findByRole("table")).toBeVisible();
   expect(screen.getAllByRole("button", { name: "الإجراءات" })).toHaveLength(1);
   expect(screen.queryByRole("button", { name: "فك الربط" })).not.toBeInTheDocument();

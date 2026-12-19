@@ -5,6 +5,9 @@ import type { WafeqRow } from '@/lib/wafeq-display';
 import { STATUS_LABELS, type WafeqFilters } from '@/lib/wafeq-model';
 import { SELECT } from '@/components/ui/native-select';
 import { Button } from '@/components/ui/button';
+import { fmt } from './shared';
+import { readApprovalIsCurrent } from '@/lib/wafeq/read-approval-duration';
+import { WAFEQ_LOGO } from '@/lib/wafeq-model';
 import { PageSections } from '@/components/ui/page-sections';
 import { ACCOUNTING_PANELS, FINANCE_DESTINATIONS, OPERATION_PANELS, connectionPreferenceKey, financeDestination, resolveWorkspaceConnection } from './wafeq-workspace-state';
 
@@ -31,24 +34,45 @@ export function useWafeqConnectionScope(orgId: string, connections: WafeqRow[], 
   return { ...resolved, loaded };
 }
 export function WafeqConnectionIdentity({ connection }: { connection: WafeqRow }) {
-  return <dl aria-label="سياق اتصال وافق" className="grid gap-3 rounded-xl border bg-muted/20 p-4 text-sm sm:grid-cols-3">
-    <div><dt className="text-muted-foreground">الاتصال</dt><dd className="mt-1 font-semibold">{String(connection['name'] ?? '—')} · {STATUS_LABELS[String(connection['status']) as keyof typeof STATUS_LABELS] ?? 'غير متحقق'}</dd><dd className="break-all text-xs text-muted-foreground"><bdi>{String(connection['id'] ?? '')}</bdi></dd></div>
-    <div><dt className="text-muted-foreground">المنشأة</dt><dd className="mt-1 font-semibold">{String(connection['wafeq_organization_name'] || connection['wafeq_organization_id'] || 'لم تُتحقق المنشأة')}</dd></div>
-    <div><dt className="text-muted-foreground">البيئة / الإرسال العام</dt><dd className="mt-1"><bdi>{String(connection['environment'] ?? '—')}</bdi> · {connection['financial_posting_enabled'] === true ? 'مفتوح ضمن النطاق المعتمد' : 'مغلق'}</dd></div>
-  </dl>;
+  return <p className="text-xs text-muted-foreground">{String(connection['name'] ?? '—')} · {String(connection['wafeq_organization_name'] || 'لم تُتحقق المنشأة')} · {connection['environment'] === 'demo' ? 'بيئة تجريبية' : connection['environment'] === 'live' ? 'بيئة الإنتاج' : 'بيئة اختبار'} · آخر مزامنة: {fmt(connection['last_sync_at'] as string | null)}</p>;
+}
+export function approvalPresentation(monitor?: WafeqRow, pending = false, failed = false, now = Date.now()) {
+  if (pending) return 'جارٍ التحقق';
+  if (failed || !monitor) return 'تعذر التحقق';
+  const approval = { duration: monitor['approval_duration'], expiresAt: monitor['approval_expires_at'] };
+  if (readApprovalIsCurrent(approval, now)) return approval.duration === 'until_revoked' ? 'ساري حتى الإلغاء' : 'ساري';
+  return typeof approval.expiresAt === 'string' && Number.isFinite(Date.parse(approval.expiresAt)) ? 'منتهٍ — يتطلب مدير النظام' : 'غير متاح — يتطلب مدير النظام';
+}
+export function WafeqWorkspaceHeader({ area, connection, connections, schools, filters, onConnection, onSchool, disabled, delegated = false, monitor, pending, failed }: {
+  area: 'technical' | 'financial'; connection?: WafeqRow | undefined; connections: WafeqRow[]; schools: WafeqRow[]; filters: WafeqFilters;
+  onConnection: (id: string) => void; onSchool: (id: string) => void; disabled?: boolean; delegated?: boolean; monitor?: WafeqRow | undefined; pending?: boolean; failed?: boolean;
+}) {
+  const status = String(connection?.['status'] ?? '');
+  const read = approvalPresentation(monitor, pending, failed);
+  const posting = connection?.['financial_posting_enabled'];
+  return <header data-testid="wafeq-workspace-header" className="space-y-4 rounded-xl border border-primary/20 bg-card p-4 sm:p-5">
+    <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><p className="mb-1 text-xs font-medium text-muted-foreground">{area === 'technical' ? 'مركز التكاملات / وافق' : 'المالية / وافق'}</p><h2 className="text-xl font-bold">{area === 'technical' ? 'إدارة اتصال وافق' : 'التكامل المحاسبي — وافق'}</h2></div><img src={WAFEQ_LOGO} alt="وافق" className="h-8 w-24 object-contain" /></div>
+    <div className="grid items-end gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"><label className="grid gap-1 text-sm">الاتصال<select className={SELECT} disabled={disabled} value={String(connection?.['id'] ?? '')} onChange={e => onConnection(e.target.value)}><option value="">اختر الاتصال</option>{connections.map(c => <option key={String(c['id'])} value={String(c['id'])}>{String(c['name'])}</option>)}</select></label><WafeqSchoolPicker schools={schools} value={filters.wf_school ?? ''} onChange={onSchool}/>{connection && !delegated && <WafeqCrossLink area={area} filters={filters} connectionId={String(connection['id'])}/>}</div>
+    {connection && <><WafeqConnectionIdentity connection={connection}/><dl aria-label="حالات الربط المستقلة" className="grid gap-3 border-t pt-3 sm:grid-cols-4">{[
+      { label: 'الاتصال', value: STATUS_LABELS[status as keyof typeof STATUS_LABELS] ?? 'تعذر التحقق', ok: status === 'connected' },
+      { label: 'تصريح القراءة', value: read, ok: read.startsWith('ساري') },
+      { label: 'آخر اختبار', value: connection['last_test_ok'] === true ? 'نجح' : connection['last_test_ok'] === false ? 'لم ينجح' : 'تعذر التحقق', ok: connection['last_test_ok'] === true },
+      { label: 'الإرسال المالي', value: posting === true ? 'مفتوح ضمن النطاق المعتمد' : posting === false ? 'مغلق' : 'تعذر التحقق', ok: posting === true },
+    ].map(item => <div key={item.label}><dt className="text-xs text-muted-foreground">{item.label}</dt><dd className="mt-1 flex items-center gap-2 text-sm font-medium"><span aria-hidden className={`size-2 shrink-0 rounded-full ${item.ok ? 'bg-success' : 'bg-muted-foreground'}`}/>{item.value}</dd></div>)}</dl><p className="text-xs text-muted-foreground">فتح الصفحات والبحث لا يرسل مستندات مالية.{delegated ? ' إدارة الاتصال والتعيينات تتطلب مدير النظام.' : ''}</p></>}
+  </header>;
 }
 export function WafeqUnavailableConnection() { return <p role="alert" className="rounded-xl border border-destructive/30 p-4 text-sm text-destructive">الاتصال المطلوب أو المحفوظ غير متاح أو غير مصرح به. اختر اتصالًا جديدًا؛ لم يتم التبديل إلى اتصال آخر.</p>; }
 export function WafeqCrossLink({ area, filters, connectionId, panel = 'overview', children }: { area: 'technical' | 'financial'; filters: WafeqFilters; connectionId: string; panel?: string; children?: React.ReactNode }) {
   const cls = 'inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-ring';
   return area === 'technical' ? <Link className={cls} to="/app/finance" search={{ ...filters, v: 'wafeq', wf_connection: connectionId, wf_tab: panel }}>{children ?? 'فتح التكامل المحاسبي'}</Link> : <Link className={cls} to="/app/integrations" search={{ ...filters, tab: 'services', svc: 'wafeq', wf_connection: connectionId, wf_tab: panel === 'overview' ? 'connection' : panel }}>{children ?? 'فتح إعدادات الاتصال'}</Link>;
 }
-export function WafeqFinanceNavigation({ panel, onChange }: { panel: string; onChange: (tab: string) => void }) {
+export function WafeqFinanceNavigation({ panel, onChange, subOnly = false }: { panel: string; onChange: (tab: string) => void; subOnly?: boolean }) {
   const destination = financeDestination(panel);
   const panels = destination === 'setup' ? ACCOUNTING_PANELS : destination === 'operations' ? OPERATION_PANELS : [];
+  if (subOnly) return <nav aria-label="لوحات الوجهة" className="min-w-0 space-y-2"><label className="grid gap-1 text-sm lg:hidden">لوحة الوجهة<select className={SELECT} value={panel} onChange={e => onChange(e.target.value)}>{panels.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}</select></label><div className="hidden space-y-1 rounded-xl border bg-card p-2 lg:block">{panels.map(p => <Button className="h-auto min-h-11 w-full justify-start whitespace-normal text-start" key={p.value} variant={p.value === panel ? 'secondary' : 'ghost'} aria-current={p.value === panel ? 'page' : undefined} onClick={() => onChange(p.value)}>{p.label}</Button>)}</div></nav>;
   return <div className="space-y-3">
     <label className="grid gap-1 text-sm sm:hidden">وجهة التكامل المحاسبي<select className={SELECT} value={destination} onChange={e => onChange(e.target.value === 'setup' ? 'accounts' : e.target.value)}>{FINANCE_DESTINATIONS.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}</select></label>
     <div className="hidden sm:block"><PageSections label="وجهات التكامل المحاسبي" items={FINANCE_DESTINATIONS} value={destination} onValueChange={v => onChange(v === 'setup' ? 'accounts' : v)} /></div>
-    {!!panels.length && <nav aria-label="لوحات الوجهة" className="flex flex-wrap gap-2">{panels.map(p => <Button key={p.value} variant={p.value === panel ? 'secondary' : 'outline'} aria-current={p.value === panel ? 'page' : undefined} onClick={() => onChange(p.value)}>{p.label}</Button>)}</nav>}
   </div>;
 }
 

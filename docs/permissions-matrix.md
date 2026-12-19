@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-19 (Wafeq experience redesign): no role, grant, policy, RPC or sending authority changed. Restricted staff see «يتطلب مدير النظام» instead of setup shortcuts; every existing action keeps its own server check and confirmation. Presentation only, preview only.
+
 2026-12-18 (invoice fields): no permissions, policies or sending authority changed. Ordinary staging keeps existing connection authorization and per-student fenced reference GET; source year/calendar reads are exact school/year-scoped after that authorization. Shared preview maps only current SALES document/line definitions. After the owner changed the year definition to TEXT, a read-only actual preview maps the exact full source year2027/2028; incompatible NUMBER definitions remain blocked. No provider definition, existing document or sending-authority writes.
 
 2026-12-17 (issued1000/receipt500 closure): service-only _wf_issued_invoice_repair is a fixed-operation exception for the already issued synthetic0002 invoice on approved Demo «اختبار». Existing owner/MOCK/test-scope gates, revision/fence/lease checks, one immutable field-PATCH audit and exact issued original/guardian field readback are required. No general grant, owner impersonation session, new invoice/collection, production or posting activation. The approved existing500 used the original scoped worker, not a new sending authority.

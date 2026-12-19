@@ -7,7 +7,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { ChevronDown, Ellipsis, Layers, type LucideIcon } from "lucide-react";
+import { ChevronDown, Ellipsis, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
@@ -19,7 +19,7 @@ export function WafeqSection({
   children,
   action,
   description,
-  icon: Icon = Layers,
+  icon: Icon,
   defaultOpen = false,
   count,
 }: {
@@ -32,14 +32,12 @@ export function WafeqSection({
   count?: number;
 }) {
   const inside = useContext(ExpandedWafeqContent);
-  if (inside) return <section className="space-y-3 rounded-xl border bg-card p-4"><h3 className="font-semibold">{title ?? "تفاصيل القسم"}</h3>{description && <p className="text-xs text-muted-foreground">{description}</p>}{action}{children}</section>;
+  if (inside) return <section className="space-y-3 border-t pt-4"><h3 className="font-semibold">{title ?? "تفاصيل القسم"}</h3>{description && <p className="text-xs text-muted-foreground">{description}</p>}{action}{children}</section>;
   return (
-    <details open={defaultOpen || undefined} className="wafeq-section group/wafeq overflow-hidden rounded-2xl border bg-card shadow-sm">
-      <summary className="wafeq-section-heading flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+    <details open={defaultOpen || undefined} className="wafeq-section group/wafeq overflow-hidden rounded-xl border bg-card">
+      <summary aria-label={title ?? "تفاصيل القسم"} className="wafeq-section-heading flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-bold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
         <span className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary/10 bg-primary/5 text-primary">
-            <Icon aria-hidden className="size-5" />
-          </span>
+          {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
           <span className="min-w-0">
             <span className="block text-sm font-bold sm:text-base">{title ?? "تفاصيل القسم"}{count !== undefined && <span className="ms-2 rounded-full bg-muted px-2 py-1 text-xs">{count}</span>}</span>
             {description && (
@@ -56,7 +54,7 @@ export function WafeqSection({
           />
         </span>
       </summary>
-      <div className="space-y-4 border-t bg-muted/15 p-4 sm:p-5">
+      <div className="space-y-4 border-t p-4">
         {action && <div className="flex flex-wrap gap-2">{action}</div>}
         <ExpandedWafeqContent.Provider value={true}>{children}</ExpandedWafeqContent.Provider>
       </div>
