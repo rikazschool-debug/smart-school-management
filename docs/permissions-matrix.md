@@ -1484,3 +1484,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - 2026-12-19: Wafeq archived-connection screen fix and staging lock change alter no capability; `wf_scope_status` still refuses archived connections and all staging helpers remain service-only.
 
 - 2026-12-19 isolated role acceptance: no application grants changed. Registered test-only accountant received student_finance.view + people_family.view in its branch; guardian/student remained self/verified-link only.32 SQL +43 actual browser checks prove scope/refusal, not positive official-document downloads. All trial identities retired after checks.
+
+- 2026-12-19 official synthetic read closure: no grants, memberships, sessions or student links changed. Official existing invoice/payment/PDF GET proof is administrative only; separate isolated accounts remain unable to read the protected original group. Published worker refuses missing credential401; autonomous scheduled financial handler calls do not authorize a new send. Positive signed-in access to the originally linked synthetic student awaits narrowly approved account linkage.
