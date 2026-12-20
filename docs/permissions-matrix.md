@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-20 (student role reconciliation, test DB): attendance approval notices go only to holders of effective attendance.approve in that school (owner included, deny wins, one notice per person). A vice principal holding another role no longer inherits attendance/gate base rights from the vice role; the other role's own rights and explicit grants remain. Placement (people_family.place) stays independent of record edit and unchanged. Display labels only: وكيل المدرسة / وكيل شؤون الطلاب / الموجّه الطلابي.
+
 2026-12-19 (Wafeq continuation): presentation-only school readiness and exact-source repair drafts reuse the existing caller-authorized catalog and mapping/channel/branch editors. Opening a target never saves, approves, assigns an account or changes a grant. Explicit missing/mismatched method/outlet IDs fail closed; restricted staff retain view-only messaging. No schema, RLS, role, server, worker, schedule or posting changes.
 
 2026-12-19 (Wafeq experience redesign): no role, grant, policy, RPC or sending authority changed. Restricted staff see «يتطلب مدير النظام» instead of setup shortcuts; every existing action keeps its own server check and confirmation. Presentation only, preview only.

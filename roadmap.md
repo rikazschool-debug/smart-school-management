@@ -236,9 +236,11 @@
 - [ ] Production activation: awaits separately approved deployment of application and VPS migration; genuine import acceptance not available here.
 
 ## 20 Dec 2026 — student role reconciliation (test only)
-- [ ] Display labels, attendance approval UI and role regression.
-- [ ] Effective approver routing for escalation/pickup/delegate/tick, isolated role tests and cleanup.
-- [ ] Review placement parity read-only; preserve current grants/denials.
-- [ ] Arabic findings, before/after matrix, evidence and limitations.
+- [x] Display labels, attendance approval UI and role regression.
+- [x] Effective approver routing for escalation/pickup/delegate/tick, isolated role tests and cleanup.
+- [x] Review placement parity read-only; preserve current grants/denials.
+- [x] Arabic findings, before/after matrix, evidence and limitations.
 - [ ] Production definition comparison: needs a read-capable production connection; no production writes or publication authorized.
 - [ ] User acceptance before any behavior/misconduct development or next phase.
+- [x] Mixed vice+other role no longer opens attendance approval/gate; tick-status hidden from view-only. 38/38 isolated, 58/58 UI, vice-att 11/11, placement 24/24, perm6 20/20.
+- [ ] lesson-att-e2e not run: its fixture stops at sections insert (grade not offered in year) before any check; fixture needs updating.
