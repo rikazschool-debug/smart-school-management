@@ -76,7 +76,7 @@ export function validateContract(kind: DocumentKind, input: JsonRow, method: 'PO
  }
  if(out['prepayments']!==undefined){if(!Array.isArray(out['prepayments']))throw new Error('invalid_prepayments');out['prepayments']=list(out['prepayments']).map(a=>{if(!a['prepayment_invoice']||money(a['amount'])<=0n||!Object.hasOwn(a,'tax_rate')||(a['tax_rate']!==null&&typeof a['tax_rate']!=='string'))throw new Error('invalid_prepayment');return {prepayment_invoice:a['prepayment_invoice'],amount:a['amount'],tax_rate:a['tax_rate']};});}
  // Only the official prepayment cycle may create a finalized invoice here. Ordinary source journeys stay DRAFT-only.
- const officialFinalizedCycle = kind === 'invoice' && out['status'] === 'FINALIZED' && (prepayment || list(out['prepayments']).length > 0);
+ const officialFinalizedCycle = kind === 'invoice' && out['status'] === 'FINALIZED' && (prepayment || list(out['prepayments']).length > 0 || (method === 'PATCH' && Object.keys(out).length === 1));
  if(out['status']!==undefined && out['status']!=='DRAFT' && !officialFinalizedCycle) throw new Error('posting_disabled');
   if(input['_tax_snapshot'] !== undefined) out['_tax_snapshot'] = input['_tax_snapshot'];
  return out;

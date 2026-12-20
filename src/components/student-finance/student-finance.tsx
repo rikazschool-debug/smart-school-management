@@ -18,10 +18,12 @@ import { channelSelection, collectionNeedsEvidence, type CollectionChannel } fro
 import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, paymentState, lazyMap, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 import { GatewayDetails } from "./gateway-details";
+import { CollectionProgress } from "./collection-progress";
 import { WafeqStudentInvoices } from "./wafeq-invoices";
 import { useServerFn } from '@tanstack/react-start';
 import { processRecordedStudentCollection } from '@/lib/wafeq-financial.functions';
 import { completeCollectionHandoff, recordCollectionOnce } from '@/lib/student-finance/collection-handoff';
+import { distributeCollection } from "@/lib/student-finance/allocation";
 import { readStudentCollectionHistory, receiptAcademicYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
@@ -108,6 +110,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span>{c["method_snapshot"]?.["name"] ?? METHOD_LABEL[c["method"]]}</span><span className="tabular-nums" dir="ltr">{c["paid_at"]}</span>{c["ref"] && <span>{tx("sf.637")} <bdi>{c["ref"]}</bdi></span>}</div>
               <GatewayDetails row={c} />
               {!!c["wafeq_id"] && <p className="text-xs">سند وافق المحفوظ: <bdi>{String(c["wafeq_id"])}</bdi></p>}
+              {f.caps["collect"] && <CollectionProgress studentId={studentId} collectionId={String(c["id"])} />}
             </div>
             {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"]); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><span className="text-xs">{tx('sf.063')}: <bdi>{receiptAcademicYears(r).map(receiptYearLabel).join('، ')}</bdi></span><ReceiptButtons r={r} /></div> : <span className="text-xs">{(c['fee_years'] ?? []).map(receiptYearLabel).join('، ')}</span>; })()}
           </div>
@@ -202,6 +205,16 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const open = [...f.obligations, ...(f.previous ?? []).map((p) => p.obligation)].filter((o, i, all) => o.status === "pending" && num(o.balance.remaining) > 0 && all.findIndex((x) => x.id === o.id) === i);
   const [amounts, setAmounts] = useState<Record<string, string>>({});
   const [v, setV] = useState({ method: "cash", paid_at: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }), ref: "", payer: "", notes: "", collection_confirmed:false });
+  const [distributionAmount, setDistributionAmount] = useState("");
+  const [distribution, setDistribution] = useState<ReturnType<typeof distributeCollection> | null>(null);
+  const [payerName, setPayerName] = useState("");
+  const payers = useQuery({ queryKey: [...SF_KEY,"payers",studentId], queryFn: async () => {
+    const result = await db.rpc("sf_payers_for" as never,{_student:studentId} as never);
+    if (result.error) throw result.error;
+    const value = (result.data ?? {}) as { saved?: {id:string;name:string}[]; default_name?: string|null };
+    return { saved: Array.isArray(value.saved) ? value.saved : [], default_name: value.default_name ?? null };
+  } });
+  useEffect(() => { if (payers.data?.default_name) setPayerName(name => name || payers.data!.default_name!); }, [payers.data]);
   const [receipt, setReceipt] = useState<Row | null>(null);
   const [recordedId, setRecordedId] = useState(''), [receiptBusy, setReceiptBusy] = useState(false);
   const [uncertain, setUncertain] = useState(false);
@@ -245,7 +258,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const needsEvidence=collectionNeedsEvidence(chMethod?.config??{});
   const channelOk = recoveryReady && selected.ok && (!needsEvidence || (v.collection_confirmed && !!v.ref.trim()));
   const rows = open.filter((o) => amounts[o.id]).map((o) => ({ obligation_id: o.id, amount: Number(amounts[o.id]) }));
-  const ok = channelOk && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
+  const ok = channelOk && payerName.trim().length <= 160 && (!distribution || distribution.canConfirm) && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
   const total = rows.reduce((s, r) => s + r.amount, 0);
   const findRecorded = async () => {
     const r=await db.rpc('sf_get',{_student:studentId});
@@ -259,7 +272,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
       if(!channelOk)throw new Error("وسيلة القبض غير متاحة؛ تحقق من المنفذ والصلاحيات أولًا");
       // a bank transfer is recorded like any payment (balance + receipt at once) and also queued for the accountant's review; other methods need no review
       const data = await recordCollectionOnce({
-        record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }),
+        record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(payerName.trim() ? { payer_name: payerName.trim() } : {}), ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }),
         findExisting: findRecorded,
       });
       // the transfer image is optional and attached after the payment exists; a failed upload never undoes the payment
@@ -291,6 +304,11 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
       </DialogContent>
     </Dialog>
   );
+  const overdue = (o: Obligation) => prevYear.has(o.id) || (!!(o as Obligation & { due_date?:string }).due_date && String((o as Obligation & {due_date?:string}).due_date) < v.paid_at);
+  const distribute = () => { try {
+    const preview = distributeCollection(distributionAmount,open.map(o => ({id:o.id,kind:o.kind,remaining:String(o.balance.remaining),overdue:overdue(o)})));
+    setDistribution(preview); setAmounts(Object.fromEntries(preview.rows.filter(row => Number(row.allocated)>0).map(row=>[row.id,row.allocated])));
+  } catch(e) { setDistribution(null); toast.error(arabicError(e)); } };
   const remainingAll = open.reduce((s, o) => s + num(o.balance.remaining), 0);
   return (
     <Dialog open onOpenChange={(o) => !o && !m.isPending && finish(false)}>
@@ -302,11 +320,17 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
           <div className="grid grid-cols-2 gap-4 border-b pb-4"><div><p className="text-xs text-muted-foreground">{tx("sf.643")}</p><p className="mt-1 text-lg font-bold tabular-nums">{money(remainingAll)}</p></div><div className="border-s ps-4"><p className="text-xs text-muted-foreground">{tx("sf.644")}</p><p className="mt-1 text-lg font-bold tabular-nums text-primary">{money(total)}</p></div></div>
           <section className="space-y-2">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><h4 className="min-w-0 text-sm font-bold">{tx("sf.645")}</h4>
-              <Button size="sm" variant="outline" onClick={() => setAmounts(Object.fromEntries(open.map((o) => [o.id, String(o.balance.remaining)])))}>{tx("sf.646")}</Button></div>
+              <Button size="sm" variant="outline" onClick={() => { setDistribution(null); setAmounts(Object.fromEntries(open.map((o) => [o.id, String(o.balance.remaining)]))); }}>{tx("sf.646")}</Button></div>
+            <div className="flex flex-wrap items-end gap-2 rounded-lg bg-muted/30 p-3">
+              <label className="grid gap-1 text-sm">مبلغ السداد<Input aria-label="مبلغ توزيع السداد" inputMode="decimal" dir="ltr" value={distributionAmount} onChange={e => {setDistributionAmount(e.target.value);setDistribution(null);setAmounts({});}} /></label>
+              <Button type="button" variant="outline" onClick={distribute}>توزيع مبلغ السداد</Button>
+              <p className="w-full text-xs text-muted-foreground">المتأخر أولًا، ثم النقل، ثم الدراسة، ثم الكتب وباقي الرسوم. كل بند يدخل مرة واحدة.</p>
+              {distribution && !distribution.canConfirm && <p role="alert" className="text-sm text-destructive">الفرق الزائد {distribution.excess}؛ عدّل المبلغ قبل التأكيد، فلا توجد سياسة رصيد دائن معتمدة لهذا الإجراء.</p>}
+            </div>
             <div className="divide-y rounded-lg border bg-card">
-              {open.map((o) => <div key={o.id} className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)}</p>{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: fy(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:w-56"><div className="min-w-0"><Input aria-label={tx("sf.t49", { p0: obLabel(o) })} className="h-11 w-full text-end tabular-nums" dir="ltr" type="number" min={0} step="0.01" placeholder="0.00" value={amounts[o.id] ?? ""} onChange={(e) => setAmounts({ ...amounts, [o.id]: e.target.value })} /></div><Button size="sm" variant="secondary" className="h-11 shrink-0" onClick={() => setAmounts({ ...amounts, [o.id]: String(o.balance.remaining) })}>{tx("sf.647")}</Button></div>
+              {open.map((o) => <div key={o.id} className={"grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center " + (overdue(o) ? "rounded-lg border border-destructive/40 bg-destructive/5" : "")}>
+                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)} {overdue(o) && <span className="ms-2 rounded-full bg-destructive/10 px-2 py-0.5 text-xs text-destructive">متأخر</span>}</p>{distribution && <p className="text-xs">المخصص {distribution.rows.find(r=>r.id===o.id)?.allocated} · المتبقي بعد السداد {distribution.rows.find(r=>r.id===o.id)?.after}</p>}{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: fy(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:w-56"><div className="min-w-0"><Input aria-label={tx("sf.t49", { p0: obLabel(o) })} className="h-11 w-full text-end tabular-nums" dir="ltr" type="number" min={0} step="0.01" placeholder="0.00" value={amounts[o.id] ?? ""} onChange={(e) => { setDistribution(null); setAmounts({ ...amounts, [o.id]: e.target.value }); }} /></div><Button size="sm" variant="secondary" className="h-11 shrink-0" onClick={() => { setDistribution(null); setAmounts({ ...amounts, [o.id]: String(o.balance.remaining) }); }}>{tx("sf.647")}</Button></div>
               </div>)}
               {!open.length && <p className="p-4 text-center text-sm text-muted-foreground">{tx("sf.648")}</p>}
             </div>
@@ -327,6 +351,13 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
               </> : !ch.isPending&&!ch.isError&&ch.data&&!ch.data.configured ? <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} value={v.method} onChange={(e) => setV({ ...v, method: e.target.value })}>{METHODS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select></div> : null}
               <div className="space-y-1"><Label htmlFor="cd">{tx("sf.258")}</Label><Input id="cd" className="h-11" dir="ltr" type="date" value={v.paid_at} onChange={(e) => setV({ ...v, paid_at: e.target.value })} /></div>
               <div className="space-y-1"><Label htmlFor="cr">{tx("sf.m_refno")} {v.method === "cash" && <span className="text-muted-foreground">{tx("sf.651")}</span>}</Label><Input id="cr" className="h-11" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /></div>
+              <div className="space-y-2 sm:col-span-2"><Label htmlFor="payer-name">اسم المسدد</Label>
+                <Input id="payer-name" maxLength={160} value={payerName} onChange={e=>setPayerName(e.target.value)} />
+                <div className="flex flex-wrap gap-2"><select aria-label="مسدد محفوظ" className={selectCls()} value="" onChange={e=>setPayerName(e.target.value)}><option value="">اختر مسددًا محفوظًا</option>{(payers.data?.saved ?? []).map(p=><option key={p.id} value={p.name}>{p.name}</option>)}</select>
+                <Button type="button" variant="outline" disabled={!payerName.trim()} onClick={async()=>{const result=await db.rpc("sf_payer_save" as never,{_student:studentId,_name:payerName.trim()} as never);if(result.error)toast.error(arabicError(result.error));else {void payers.refetch();toast.success("حُفظ المسدد للاستخدام لاحقًا");}}}>حفظ المسدد</Button></div>
+                <p className="text-xs text-muted-foreground">يثبّت الاسم مع السداد، ولا يغيّر ولي الأمر أو العميل المحاسبي.</p>
+                {payers.error && <p role="alert" className="text-xs text-destructive">تعذر جلب المسددين؛ يمكنك إدخال الاسم دون تغيير بيانات الأسرة.</p>}
+              </div>
               <div className="space-y-1"><Label htmlFor="cp">{tx("sf.265")}</Label><Input id="cp" value={v.payer} readOnly disabled className="h-11 bg-muted" /></div>
               {v.method === "bank" && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900 sm:col-span-2">يتغيّر الرصيد ويصدر سند القبض فور التسجيل، ثم تُرسل الحوالة لمراجعة المحاسب. إذا رفضها المحاسب يُلغى السند ويعود المبلغ إلى رصيد الطالب.</p>}
               {v.method === "bank" && <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed p-2 text-xs sm:col-span-2"><span className="text-muted-foreground">{tx("sf.652")}</span>

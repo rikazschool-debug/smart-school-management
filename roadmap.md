@@ -251,3 +251,14 @@
 - [x] Role regressions 38/38, vice 11/11, placement 24/24, perm6 20/20, focused units 27/27; updated final report.
 - [ ] Historic vice administrative daily correction/missing-student routing: waits on independent owner policy decision; diagnostic only, no policy changes.
 - [x] Owner approved keeping current vice placement unchanged; no publishing or production writes.
+
+## 20 Dec — Excel issuance / recorded settlement / official Wafeq documents
+- [x] Excel import creates dues only; imported dues are held (flag + queue trigger) until «إصدار الفواتير».
+- [x] «إصدار الفواتير» for selected students: preview (new/existing/stopped), draft simulation only; real issue button waits for owner approval.
+- [x] Payment path uses existing invoices only; enabled worker approves a draft then pays; three separate states per collection.
+- [x] Payer name (default guardian, saved payers, frozen on receipt), priority distribution, overdue row (browser 6/6 desktop+390px).
+- [x] «حسابات الطلاب ← الفواتير», Rikaz-design official receipt and statement (print/PDF/Excel).
+- [x] Tests: full suite 2708 passed, 1 unrelated pre-existing failure (mobile-login-cors); Wafeq read-only comparison 25/25 (46 GET, 0 writes).
+- [ ] Not exercised: real draft issue / real invoice approval on payment (needs separate sending approval); bank-transfer browser journey; invoice register in the browser (no session for a Wafeq-linked school).
+- [ ] Wafeq payment read returns no receipt number, customer name or payment-method name: owner decision needed on which official field is the receipt number.
+- [ ] Production: migrations applied to the test backend only.

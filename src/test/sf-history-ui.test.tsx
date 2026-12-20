@@ -5,6 +5,7 @@ import { useState } from 'react';
 const mock = vi.hoisted(() => ({ rpc: vi.fn() }));
 vi.mock('@/components/crud-page', () => ({ db: { rpc: mock.rpc } }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock('@/components/student-finance/collection-progress',()=>({CollectionProgress:()=>null}));
 vi.mock('@/lib/wafeq-financial.functions', () => ({requalifyWafeqRejectedInvoice:vi.fn(), processRecordedStudentCollection: vi.fn() }));
 vi.mock('@/components/student-finance/wafeq-invoices', () => ({ WafeqStudentInvoices: () => null }));
 vi.mock('@/components/student-finance/statement', () => ({ StatementButton: () => null }));

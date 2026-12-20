@@ -1509,3 +1509,8 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 
 
 - 20 Dec 2026 student Excel fee preparation: available on configured backends only after the caller passes RLS student read, can_edit_students, can_place_students and exact active school/year enrollment checks. _student_import_fees stays service-role-only; authenticated/anon/public cannot execute it directly. VPS parity retains paid/accounting protection and audit. No Wafeq sending authority, owner/year switch, simulation restrictions or production data changed.
+
+## 2026-12-20 — المسددون وإصدار الفواتير
+- أسماء المسددين (sf_payers): القراءة والحفظ لمن يملك تحصيل حسابات الطلاب في مدرسة الطالب فقط.
+- «إصدار الفواتير» للطلاب المحددين: عرض حسابات الطلاب + صلاحية إدارة ربط وافق على الاتصال ونطاق المدرسة؛ الإرسال الفعلي مغلق حتى موافقة منفصلة.
+- «الفواتير» في حسابات الطلاب: عرض حسابات الطلاب للمدرسة، وكل طالب يمر بفحص قراءة مستندات وافق الخاص به.

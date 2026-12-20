@@ -20,13 +20,10 @@ describe('trusted source dependency staging',()=>{
   await expect(runExternalWafeqWorker('actor','org')).rejects.toThrow('wafeq_test_backend_required');
   expect(rpc).not.toHaveBeenCalled();vi.unstubAllEnvs();
  });
- it('links unresolved invoice facts before the collection without inventing an external ID',async()=>{
-  const child='child-operation';
-  rpc.mockImplementation((fn,args)=>Promise.resolve({data:fn==='_wf_source_projection'?{source:{id:args._id,source_type:args._type,school_id:'school',amount:'10',date:'2026-12-13',method:'cash',status:'pending_accounting',allocations:args._type==='sf_collections'?[{obligation_id:'obligation',school_id:'school',amount:'10'}]:[]},mapping_snapshot:{},source_hash:'trusted-database-hash'}:fn==='_wf_stage_journey'?{'invoice:obligation':child,root:'payment-operation'}:null,error:null}));
-  const result=await stageWafeqSourceJourney('actor','org','connection','sf_collections','collection','event');
-  expect(result.dependencies).toEqual([child]);
-  expect(rpc).toHaveBeenCalledWith('_wf_stage_journey',expect.objectContaining({_event:'event',_nodes:expect.arrayContaining([expect.objectContaining({key:'root',dependencies:['invoice:obligation'],bindings:[{path:'invoice_payments[0].invoice',dependency:'invoice:obligation'}]})])}));
-  expect(result.realPostingEnabled).toBe(false);
+ it('a payment never creates its invoice: an allocation without an original invoice stops with the reason',async()=>{
+  rpc.mockImplementation((fn,args)=>Promise.resolve({data:fn==='_wf_source_projection'?{source:{id:args._id,source_type:args._type,school_id:'school',amount:'10',date:'2026-12-13',method:'cash',status:'pending_accounting',allocations:[{obligation_id:'obligation',school_id:'school',amount:'10'}]},mapping_snapshot:{},source_hash:'trusted-database-hash'}:true,error:null}));
+  await expect(stageWafeqSourceJourney('actor','org','connection','sf_collections','collection','event')).rejects.toThrow('payment_original_invoice_required');
+  expect(rpc.mock.calls.some(([fn])=>fn==='_wf_stage_journey')).toBe(false);
  });
  it('failed source projection never stages a dependency or parent',async()=>{
   rpc.mockImplementation(fn=>Promise.resolve(fn==='_wf_source_projection'?{data:null,error:{message:'denied'}}:{data:null,error:null}));

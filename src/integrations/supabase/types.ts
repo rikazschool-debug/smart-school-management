@@ -26638,6 +26638,9 @@ export type Database = {
           created_at: string
           due_date: string | null
           id: string
+          invoice_manual_connection_id: string | null
+          invoice_manual_requested_at: string | null
+          invoice_manual_required: boolean
           kind: string
           manual_override: boolean
           original: number
@@ -26658,6 +26661,9 @@ export type Database = {
           created_at?: string
           due_date?: string | null
           id?: string
+          invoice_manual_connection_id?: string | null
+          invoice_manual_requested_at?: string | null
+          invoice_manual_required?: boolean
           kind: string
           manual_override?: boolean
           original: number
@@ -26677,6 +26683,9 @@ export type Database = {
           created_at?: string
           due_date?: string | null
           id?: string
+          invoice_manual_connection_id?: string | null
+          invoice_manual_requested_at?: string | null
+          invoice_manual_required?: boolean
           kind?: string
           manual_override?: boolean
           original?: number
@@ -26691,6 +26700,13 @@ export type Database = {
           year_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "sf_obligations_invoice_manual_connection_id_fkey"
+            columns: ["invoice_manual_connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sf_obligations_price_id_fkey"
             columns: ["price_id"]
@@ -26969,6 +26985,49 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_payers: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          school_id: string
+          student_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          school_id: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          school_id?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_payers_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_payers_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
             referencedColumns: ["id"]
           },
         ]
@@ -28071,6 +28130,7 @@ export type Database = {
           education_tax_verified_at: string | null
           education_tax_verified_by: string | null
           email: string | null
+          excel_invoice_manual: boolean
           full_name: string
           gender: string | null
           id: string
@@ -28106,6 +28166,7 @@ export type Database = {
           education_tax_verified_at?: string | null
           education_tax_verified_by?: string | null
           email?: string | null
+          excel_invoice_manual?: boolean
           full_name: string
           gender?: string | null
           id?: string
@@ -28140,6 +28201,7 @@ export type Database = {
           education_tax_verified_at?: string | null
           education_tax_verified_by?: string | null
           email?: string | null
+          excel_invoice_manual?: boolean
           full_name?: string
           gender?: string | null
           id?: string
@@ -41211,6 +41273,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_request_student_invoices: {
+        Args: {
+          _actor: string
+          _connection: string
+          _ids: string[]
+          _org: string
+          _school: string
+          _year: string
+        }
+        Returns: undefined
+      }
       _wf_resolve_dependency_json: {
         Args: { _ids: Json; _value: Json }
         Returns: Json
@@ -47119,6 +47192,11 @@ export type Database = {
         }
         Returns: undefined
       }
+      sf_payer_save: {
+        Args: { _name: string; _student: string }
+        Returns: string
+      }
+      sf_payers_for: { Args: { _student: string }; Returns: Json }
       sf_pending_creation: {
         Args: { _school: string; _year: string }
         Returns: Json

@@ -1,3 +1,4 @@
+import { InvoiceRegister } from "@/components/student-finance/invoice-register";
 import { channelSearch } from "@/components/student-finance/channel-workspace-state";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AppliedDiscounts, TransportAccounts, Adjustments } from "@/components/student-finance/pages";
@@ -26,10 +27,12 @@ import { fy } from "@/components/student-finance/sf-i18n";
 
 import { WafeqWorkspace } from "@/components/integrations/wafeq";
 import { wafeqSearch, type WafeqFilters } from "@/lib/wafeq-model";
-type Search = { v?: SfView; y?: string; b?: string; receiptYears?: string } & WafeqFilters & ReturnType<typeof channelSearch>;
+type Search = { inv_q?:string;inv_from?:string;inv_to?:string;inv_status?:string;inv_page?:number; v?: SfView; y?: string; b?: string; receiptYears?: string } & WafeqFilters & ReturnType<typeof channelSearch>;
 export const Route = createFileRoute("/_authenticated/app/finance")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     ...wafeqSearch(s),
+    ...Object.fromEntries(["inv_q","inv_from","inv_to","inv_status"].filter(k=>typeof s[k]==="string").map(k=>[k,s[k]])),
+    ...(Number.isFinite(Number(s["inv_page"])) ? {inv_page:Math.max(0,Math.trunc(Number(s["inv_page"])))} : {}),
     ...channelSearch(s),
     ...(typeof s["v"] === "string" && (SF_VIEWS as string[]).includes(s["v"]) ? { v: s["v"] as SfView } : {}),
     ...(typeof s["y"] === "string" && s["y"] ? { y: s["y"] } : {}),
@@ -70,6 +73,7 @@ function Page() { const tx = useT();
   else if (years.isLoading) body = <LoadingState />;
   else if (view === 'receipts') body = <ReceiptsList schoolId={sid} yearId={yearId} yearName={yearName} allYears={search.receiptYears !== 'selected'} onAllYearsChange={all => void navigate({ search: p => ({ ...p, receiptYears: all ? 'all' : 'selected' }), replace: true })} />;
   else if (!yearId) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.675")}</p>;
+  else if (view === "invoices") body = <InvoiceRegister key={sid+yearId} schoolId={sid} yearId={yearId}/>;
   else if (view === "dashboard") body = <FinanceDashboard schoolId={sid} yearId={yearId} yearName={yearName} />;
   else if (view === "accounts" || view === "collect" || view === "statements") body = <StudentAccounts key={view} schoolId={sid} yearId={yearId} mode={view} />;
   else if (view === "boxes") body = <CashBoxes schoolId={sid} canConfigure={owner} />;

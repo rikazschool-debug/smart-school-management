@@ -1,5 +1,9 @@
 /** Fixed public diagnostics only; never echo SQL or provider response prose. */
 const messages: Record<string, string> = {
+ import_invoice_manual_required: 'فواتير الاستيراد تنتظر إجراء إصدار الفواتير؛ لا تُرسل تلقائيًا.',
+ payment_original_invoice_required: 'السداد ينتظر الفاتورة الأصلية؛ استخدم إصدار الفواتير للمستحق غير المرتبط.',
+ invoice_finalize_unknown: 'بانتظار التحقق من وافق: لم يُحسم اعتماد الفاتورة؛ لا يعاد طلب الاعتماد أو السداد.',
+
  guardian_sales_fields_unverified: 'لم تُرسل الفاتورة: تعذر التحقق من حقلي ولي الأمر المخصصين لفواتير البيع في وافق.',
  invoice_academic_source_unverified: 'لم تُرسل الفاتورة: تعذر التحقق من العام والفصل الأصليين للاستحقاق.',
  operation_terminal_failure: 'لم يُرسل طلب إلى وافق: العملية متوقفة نهائيًا بسبب رفض سابق. لا تُعد المحاولة؛ يلزم فحص الرفض السابق.',

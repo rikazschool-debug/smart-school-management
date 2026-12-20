@@ -3013,3 +3013,9 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Read-only definitions/grants: new attendance helpers service-only with fixed search_path; key attendance/guidance/membership tables retain RLS with no anonymous SELECT. Archived deep/security/dependency scans are stale, not evidence of a fully secure current release.
 - Historic daily administrative correction/exception and missing-student notice routing remain distinct from attendance.approve. The final report records the isolated diagnostic, not a security acceptance for that policy. No next development phase started.
 - Post-migration role run repeated successfully: 38/38 with all 4 browser roles, synthetic org retired and accounts released. Before/after full security issue text was identical; latest build OK, browser page/console checks clean.
+
+## 2026-12-20 — إصدار فواتير Excel يدويًا، مسار السداد، مستندات وافق بتصميم ركاز (بيئة الاختبار فقط)
+- الاختبارات: المجموعة الكاملة 2708 ناجحة، وتعثر واحد سابق غير مرتبط (mobile-login-cors). اختبارات جديدة: sf-allocation 4، wafeq-payment-invoice-approval 6، wafeq-official-documents 4، wafeq-collection-progress 6، wafeq-selected-invoices 8.
+- المتصفح (منشأة اصطناعية معزولة ثم أزيلت): شاشة السداد 6/6 على 1280 و390.
+- قراءة وافق فقط للطالب الاصطناعي 0002: 25/25، 46 طلب GET وصفر كتابات، إعدادات الإرسال دون تغيير.
+- لم يُختبر: الإصدار الفعلي والاعتماد الفعلي عند السداد (بانتظار موافقة الإرسال)، رحلة الحوالة في المتصفح، شاشة الفواتير في المتصفح.
