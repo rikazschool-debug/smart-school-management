@@ -13,7 +13,7 @@ import { PasswordInput, passwordScore } from "@/components/password-input";
 import { createStaffAccount } from "@/lib/accounts.functions";
 import { strongEnough } from "@/lib/people-import";
 import { arabicError } from "@/lib/session";
-import { NAV_BY_ROLE, NAV_LABELS, ROLE_LABELS, type Role } from "@/lib/roles";
+import { NAV_BY_ROLE, NAV_LABELS, permissionRoleLabel, ROLE_LABELS, type Role } from "@/lib/roles";
 import { PermTree, type PermCatalog, type Grant as TGrant } from "@/components/perm-tree";
 import { Diff, draftOverrides, toGrants, type Effective } from "@/components/perm-person";
 import { LoadingState, ErrorState } from "@/components/states";
@@ -190,9 +190,9 @@ export function StaffWizard({ org, school, grantText, onDone, onCancel, catalog 
                     const gs = (t["grants"] as Grant[]) ?? [];
                     return (
                       <div key={t["id"]} className={"rounded-lg p-2 " + (r ? "bg-primary/5 ring-1 ring-primary/30" : "")}>
-                        <label className="flex items-center gap-2"><input type="checkbox" className="accent-primary" aria-label={t["name"]} checked={!!r}
+                        <label className="flex items-center gap-2"><input type="checkbox" className="accent-primary" aria-label={permissionRoleLabel(t)} checked={!!r}
                           onChange={(e) => setRows(e.target.checked ? [...rows, { role_id: t["id"], all: true, school_ids: [], limit: "" }] : rows.filter((x) => x.role_id !== t["id"]))} />
-                          <span className="font-medium">{t["name"]}</span>{!t["system"] && <span className="text-xs text-muted-foreground">{tt("w28.1632")}</span>}</label>
+                          <span className="font-medium">{permissionRoleLabel(t)}</span>{!t["system"] && <span className="text-xs text-muted-foreground">{tt("w28.1632")}</span>}</label>
                         <div className="ms-6 mt-1 flex flex-wrap gap-x-3 gap-y-1">
                           {gs.map((g) => { const sec = catalog.sections.find((x) => x.key === g.section); return (
                             <label key={g.section + g.action} className="flex items-center gap-1 text-[11px] text-muted-foreground"><input type="checkbox" disabled checked={!!r} />{sec?.label} ← {sec?.labels?.[g.action] ?? catalog.actions[g.action] ?? g.action} ({catalog.scopes[g.scope] ?? g.scope})</label>); })}
@@ -236,7 +236,7 @@ export function StaffWizard({ org, school, grantText, onDone, onCancel, catalog 
           <div><p className="mb-1 font-semibold">{tt("w28.1641")}</p>
             {!rows.length ? <p className="text-muted-foreground">{tt("w28.1642")}</p> : (
               <ul className="space-y-2">{rows.map((r) => { const t = live.find((x) => x["id"] === r.role_id); return (
-                <li key={r.role_id} className="rounded-lg bg-secondary/40 p-2"><span className="font-semibold">{t?.["name"]}</span>
+                <li key={r.role_id} className="rounded-lg bg-secondary/40 p-2"><span className="font-semibold">{permissionRoleLabel(t)}</span>
                   <span className="block text-xs">{tt("w28.1633")} {r.all ? tt("w28.1634") : r.school_ids.map(sname).join(tt("w28.443"))}{r.limit && tt("w28.1643", { limit: r.limit })}</span>
                   <span className="block text-xs text-muted-foreground">{grantText((t?.["grants"] as Grant[]) ?? []) || tt("w28.1644")}</span></li>); })}</ul>
             )}</div>

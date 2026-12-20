@@ -35626,6 +35626,12 @@ export type Database = {
         Returns: string
       }
       _att_announce_section: { Args: { _student: string }; Returns: string }
+      _att_approval_recipients: {
+        Args: { _school: string }
+        Returns: {
+          user_id: string
+        }[]
+      }
       _att_build_review: {
         Args: { _actor: string; _date: string; _now?: string; _school: string }
         Returns: Json
@@ -35677,6 +35683,15 @@ export type Database = {
       _att_expected: {
         Args: { _date: string; _school: string }
         Returns: string[]
+      }
+      _att_nonvice_base: {
+        Args: {
+          _action: string
+          _school: string
+          _section: string
+          _uid: string
+        }
+        Returns: boolean
       }
       _att_notify_guardians: {
         Args: {

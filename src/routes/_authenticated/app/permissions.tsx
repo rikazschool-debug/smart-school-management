@@ -11,7 +11,7 @@ import { selectCls } from "@/components/ui/native-select";
 import { askText } from "@/components/confirm";
 import { PeoplePicker } from "@/components/people-picker";
 import { arabicError, useSession } from "@/lib/session";
-import { ROLE_LABELS, type Role } from "@/lib/roles";
+import { permissionRoleLabel, ROLE_LABELS, type Role } from "@/lib/roles";
 import { PermTree } from "@/components/perm-tree";
 import { PersonPanel, confirmDiscard } from "@/components/perm-person";
 import { StaffWizard } from "@/components/staff-wizard";
@@ -134,7 +134,7 @@ function Roles({ org }: { org: string }) {
         <Button size="sm" onClick={() => setEdit({ id: null, name: "", description: "", grants: [] })}>{tr("ws24.permissions.1593")}</Button>
         <select aria-label={tr("ws24.permissions.1551")} className={selectCls("min-w-0")} value="" onChange={(e) => { const r = roles.data!.find((x) => x["id"] === e.target.value); if (r) setEdit({ id: null, name: tr("ws24.permissions.1552", { v0: r["name"] }), description: r["description"] ?? "", grants: r["grants"] as Grant[] }); }}>
           <option value="">{tr("ws24.permissions.1594")}</option>
-          {roles.data!.filter((r) => r["system"]).map((r) => <option key={r["id"]} value={r["id"]}>{r["name"]}</option>)}
+          {roles.data!.filter((r) => r["system"]).map((r) => <option key={r["id"]} value={r["id"]}>{permissionRoleLabel(r)}</option>)}
         </select>
       </div>
       <p className="mb-3 text-xs text-muted-foreground">{tr("ws24.permissions.1595")}</p>
@@ -142,7 +142,7 @@ function Roles({ org }: { org: string }) {
         {roles.data!.map((r) => (
           <li key={r["id"]} className="flex flex-wrap items-center gap-3 p-3 text-sm">
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold">{r["name"]} <span className="text-xs font-normal text-muted-foreground">{r["system"] ? tr("ws24.permissions.1553") : tr("ws24.permissions.1554")}{r["archived"] ? tr("ws24.permissions.1555") : ""} • {r["holders"]} {tr("ws24.permissions.1596")}</span></span>
+              <span className="block font-semibold">{permissionRoleLabel(r)} <span className="text-xs font-normal text-muted-foreground">{r["system"] ? tr("ws24.permissions.1553") : tr("ws24.permissions.1554")}{r["archived"] ? tr("ws24.permissions.1555") : ""} • {r["holders"]} {tr("ws24.permissions.1596")}</span></span>
               <span className="block text-xs text-muted-foreground">{grantText(c, r["grants"] as Grant[]) || tr("ws24.permissions.1556")}</span>
             </span>
             {r["system"] ? (
@@ -187,7 +187,7 @@ function People({ org, school, initialUser = null }: { org: string; school: stri
   const tabs = [
     { key: "all", label: tr("ws24.calls.755"), n: all.length },
     ...BASE_TABS.map((r) => ({ key: `base:${r}`, label: ROLE_LABELS[r], n: peopleForTab(all, `base:${r}`).length })).filter((t) => t.n > 0),
-    ...roles.data!.filter((r) => !r["archived"]).map((r) => ({ key: `role:${r["id"]}`, label: r["name"] as string, n: Number(r["holders"]), extra: true })),
+    ...roles.data!.filter((r) => !r["archived"]).map((r) => ({ key: `role:${r["id"]}`, label: permissionRoleLabel(r), n: Number(r["holders"]), extra: true })),
   ];
   const cur = tabs.find((t) => t.key === tab) ?? tabs[0]!;
   const branchNames = [...new Set(all.flatMap((p) => p.base.map((b) => b.school).filter(Boolean)))] as string[];
@@ -380,7 +380,7 @@ function UsersBySection({ org, c }: { org: string; c: Catalog }) {
           <select aria-label={tr("ws24.members.1485")} className={selectCls("w-44")} value={role} onChange={(e) => setRole(e.target.value)}>
             <option value="">{tr("ws24.permissions.1609")}</option>
             {BASE_TABS.map((r) => <option key={r} value={`base:${r}`}>{ROLE_LABELS[r]}</option>)}
-            {roles.data!.filter((r) => !r["archived"]).map((r) => <option key={r["id"]} value={r["id"]}>{r["name"]}</option>)}
+            {roles.data!.filter((r) => !r["archived"]).map((r) => <option key={r["id"]} value={r["id"]}>{permissionRoleLabel(r)}</option>)}
           </select>
           {branches.length > 1 && <select aria-label={tr("ws24.calls.666")} className={selectCls("w-40")} value={branch} onChange={(e) => setBranch(e.target.value)}><option value="">{tr("ws24.calls.754")}</option>{branches.map((b) => <option key={b}>{b}</option>)}</select>}
           <select aria-label={tr("ws24.permissions.1569")} className={selectCls("w-40")} value={state} onChange={(e) => setState(e.target.value)}><option value="">{tr("ws24.calls.757")}</option>{Object.entries(ST).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>

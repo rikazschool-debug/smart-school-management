@@ -234,3 +234,11 @@
 - [x] Stage VPS parity migration with the service-only protected writer; no production application or data modification.
 - [x] Backend, isolated SQL, parser and invoice regression: 56/56 across 6 files; latest build OK.
 - [ ] Production activation: awaits separately approved deployment of application and VPS migration; genuine import acceptance not available here.
+
+## 20 Dec 2026 — student role reconciliation (test only)
+- [ ] Display labels, attendance approval UI and role regression.
+- [ ] Effective approver routing for escalation/pickup/delegate/tick, isolated role tests and cleanup.
+- [ ] Review placement parity read-only; preserve current grants/denials.
+- [ ] Arabic findings, before/after matrix, evidence and limitations.
+- [ ] Production definition comparison: needs a read-capable production connection; no production writes or publication authorized.
+- [ ] User acceptance before any behavior/misconduct development or next phase.
