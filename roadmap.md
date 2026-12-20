@@ -243,4 +243,11 @@
 - [ ] Production definition comparison: needs a read-capable production connection; no production writes or publication authorized.
 - [ ] User acceptance before any behavior/misconduct development or next phase.
 - [x] Mixed vice+other role no longer opens attendance approval/gate; tick-status hidden from view-only. 38/38 isolated, 58/58 UI, vice-att 11/11, placement 24/24, perm6 20/20.
-- [ ] lesson-att-e2e not run: its fixture stops at sections insert (grade not offered in year) before any check; fixture needs updating.
+- [x] lesson-att fixture repaired; final expanded run 56/56 incl. 3 browser sessions and substitute read fix (test-only migration). Historic vice daily administrative exception documented separately, awaiting a policy decision.
+
+## 20 Dec 2026 — daily attendance verification continuation (test only)
+- [x] Repair isolated lesson-att fixture; 56/56 final, 3 browser accounts and official-row readback.
+- [x] Classify 1724 security notices in Arabic report + CSV; 340 INFO/1384 WARN; 530 separate performance notices. No general fixes.
+- [x] Role regressions 38/38, vice 11/11, placement 24/24, perm6 20/20, focused units 27/27; updated final report.
+- [ ] Historic vice administrative daily correction/missing-student routing: waits on independent owner policy decision; diagnostic only, no policy changes.
+- [x] Owner approved keeping current vice placement unchanged; no publishing or production writes.
