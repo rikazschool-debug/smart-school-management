@@ -2,7 +2,7 @@
 import copy,json,pathlib,tempfile,unittest
 from policy import make_manifest,target_migrations,sql_analysis,ReleaseError,read_sql,digest,migration_transaction
 from pglast import parse_sql
-from banking_paths import configure,FINANCE_VERSIONS,ADMIN_VERSIONS,INSTALL_GUARD,CLOSED_GUARD,INSTALL_PATCH_GUARD,CLOSED_PATCH_GUARD
+from banking_paths import configure,FINANCE_VERSIONS,ADMIN_VERSIONS,TEST_AUTH_SOURCES,INSTALL_GUARD,CLOSED_GUARD,INSTALL_PATCH_GUARD,CLOSED_PATCH_GUARD
 
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 class BankingPathsTests(unittest.TestCase):
@@ -17,13 +17,14 @@ class BankingPathsTests(unittest.TestCase):
     def test_all_bank_paths_are_exact_and_targeted(self):
         m=make_manifest(ROOT,'1'*40)
         cloud={x['version']for x in target_migrations(m,'cloud')};vps={x['version']for x in target_migrations(m,'vps')}
-        self.assertTrue((FINANCE_VERSIONS|ADMIN_VERSIONS)<=cloud)
-        self.assertFalse((FINANCE_VERSIONS|ADMIN_VERSIONS)&vps)
+        self.assertTrue((FINANCE_VERSIONS|ADMIN_VERSIONS|set(TEST_AUTH_SOURCES))<=cloud)
+        self.assertFalse((FINANCE_VERSIONS|ADMIN_VERSIONS|set(TEST_AUTH_SOURCES))&vps)
         self.assertEqual(len(m['migration_lineage']),2)
         for row in m['banking_migration_paths']:
             item=next(x for x in m['migrations']if x['version']==row['version'])
             old=read_sql(ROOT/item['path']);new=read_sql(ROOT/row['replay_path'])
             if row['version']in FINANCE_VERSIONS:self.assertEqual(new,old.replace(INSTALL_GUARD,CLOSED_GUARD).replace(INSTALL_PATCH_GUARD,CLOSED_PATCH_GUARD))
+            elif row['version']in TEST_AUTH_SOURCES:self.assertEqual(new,old)
             else:self.assertEqual(new.strip(),'SELECT 1;')
     def test_sync_foundation_precedes_catchup_in_both_targets(self):
         m=make_manifest(ROOT,'1'*40)

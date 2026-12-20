@@ -13,6 +13,7 @@ const bodies = {
   "student-login": { nid: "1012345678", csmart: "00Ab-7" },
 };
 const mockService = () => ({
+  // A legacy service field must never escape the current phone-free HTTP DTO.
   requestIdCode: vi.fn(async () => ({ challenge, masked: "synthetic-only" })),
   verifyIdCode: vi.fn(async () => ({ token: "synthetic-only" })),
   studentSignIn: vi.fn(async () => ({ token: "synthetic-only" })),
@@ -155,11 +156,14 @@ describe("exact-origin mobile login CORS, with no real identity/provider calls",
       expect(r.headers.get("vary")).toBe("Origin");
       expect(r.headers.get("cache-control")).toBe("no-store");
       expect(loader).toHaveBeenCalledTimes(1);
-      expect(await r.json()).toEqual(
+      const dto = await r.json();
+      expect(dto).toEqual(
         path === "request-code"
-          ? { challenge, masked: "synthetic-only" }
+          ? { challenge }
           : { token: "synthetic-only" },
       );
+      expect(dto).not.toHaveProperty("masked");
+      expect(dto).not.toHaveProperty("phone");
     },
   );
 

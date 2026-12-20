@@ -5,5 +5,21 @@
     "schema_replacement": "20261128111936",
     "schema_sha256": "66deb8037cfc46cb27840ee904ae189a093c88aac0cd39cd9c879d72ff6858f2",
     "schema_statements": 6
+  },
+  {
+    "version": "20261215095905",
+    "source_sha256": "afc6ffb61eb561a567b419ade26f4076349330b3148a9b001e4201690bcc9248",
+    "schema_replacement": "20261220063342",
+    "schema_sha256": "fe6565a32aab1aab44eb91d6916d4aa6b51035f8fc03e0b3d50f85156950886d",
+    "schema_statements": 2,
+    "schema_offset": 1
+  },
+  {
+    "version": "20261217092505",
+    "source_sha256": "57df9edb499a54e47356cf2bea67bceff0b3dfa38e5f76f85a5d342985086f6e",
+    "schema_replacement": "20261220063344",
+    "schema_sha256": "660434dbde2a28ef9a96da8e11d7fb81da8a2804087aa3b0113c0c1b422ac0dd",
+    "schema_statements": 4,
+    "schema_offset": 1
   }
 ]
