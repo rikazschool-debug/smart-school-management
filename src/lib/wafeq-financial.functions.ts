@@ -26,7 +26,6 @@ export const prepareImportedStudentFees=createServerFn({method:'POST'}).middlewa
  terms:z.array(z.number().int().min(1).max(2)).min(1).max(2).refine(v=>new Set(v).size===v.length),
  due1:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),due2:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
 })).handler(async({data,context})=>{
- if(process.env['SUPABASE_URL']!=='https://czoaudsfbinpkwqsmhrd.supabase.co')throw new Error('إعداد رسوم الاستيراد متاح في بيئة الاختبار فقط');
  const student=await context.supabase.from('students').select('id,school_id').eq('id',data.studentId).single();
  if(student.error) throw new Error('الطالب غير متاح');
  const [edit,place,enrollment]=await Promise.all([
@@ -38,7 +37,10 @@ export const prepareImportedStudentFees=createServerFn({method:'POST'}).middlewa
  if(enrollment.error||!enrollment.data) throw new Error('الطالب غير مسكّن في هذا العام');
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
  const saved=await supabaseAdmin.rpc('_student_import_fees' as never,{_student:data.studentId,_year:data.yearId,_terms:data.terms,_due1:data.due1,_due2:data.due2} as never);
- if(saved.error) throw new Error(saved.error.message);
+ if(saved.error) {
+  if(saved.error.code==='PGRST202'||saved.error.code==='42883') throw new Error('لم يكتمل تحديث خدمة رسوم الاستيراد؛ الطالب محفوظ ولم تُرسل فاتورته. يلزم تحديث الخدمة قبل إعادة المحاولة.');
+  throw new Error(saved.error.message);
+ }
  return saved.data as {fees:number;skipped:number};
 });
 /** After a student is saved: issue their invoices automatically when sending is open for their year. */

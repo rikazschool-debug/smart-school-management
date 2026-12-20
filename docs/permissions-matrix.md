@@ -1502,3 +1502,6 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - 19 Dec 2026 Wafeq non-accordion presentation: always-visible cards and contained record scrolling change no capability, visibility rule, draft guard or action authority. All existing owner/delegated checks and server confirmations remain unchanged; no data, provider or publishing action.
 
 - 19 Dec 2026 complete Wafeq usability: no capabilities, RPCs or RLS changed. Collection editing stays owner-only at finance channels; Wafeq payment mapping is separate and delegated wafeq.view remains read-only. Dues missing/bulk modes retain owner-only access; cash-session and settlement caps are untouched. Target links preserve scopes without granting access.
+
+
+- 20 Dec 2026 student Excel fee preparation: available on configured backends only after the caller passes RLS student read, can_edit_students, can_place_students and exact active school/year enrollment checks. _student_import_fees stays service-role-only; authenticated/anon/public cannot execute it directly. VPS parity retains paid/accounting protection and audit. No Wafeq sending authority, owner/year switch, simulation restrictions or production data changed.

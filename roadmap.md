@@ -228,3 +228,9 @@
 - [ ] Owner: press «اعتماد إعادة إرسال واحدة» on the 1000 invoice, then «تنفيذ الاختبار المصرح»; then the 500 payment; then open the sending switch for 2027/2028.
 - [x] Transport «round_trip» linked to DHG-TRN-RT-BASE for 2027/2028 (owner said yes, Dec 18 00:11 Riyadh); 2/2 transport invoices covered.
 - [ ] Pre-existing: 2 failing tests in src/test/wafeq-phase2-link-readback.test.ts (unrelated to this change).
+
+## 20 Dec 2026 — Excel student fees outside test backend
+- [x] Remove only the local-fees test-URL restriction; retain caller edit/place/exact-year checks and all Wafeq sending gates.
+- [x] Stage VPS parity migration with the service-only protected writer; no production application or data modification.
+- [x] Backend, isolated SQL, parser and invoice regression: 56/56 across 6 files; latest build OK.
+- [ ] Production activation: awaits separately approved deployment of application and VPS migration; genuine import acceptance not available here.
