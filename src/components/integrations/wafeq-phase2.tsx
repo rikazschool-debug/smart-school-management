@@ -632,6 +632,7 @@ export function WafeqPhase2Contacts({
         <section>
           <h3 className="font-bold">محاكاة المورد</h3>
           <form
+            data-wafeq-filters
             className="grid gap-3"
             onSubmit={(e) => {
               e.preventDefault();
@@ -843,6 +844,7 @@ function WafeqPhase2Suppliers({ orgId, connectionId }: Scope) {
         البحث للقراءة فقط؛ المورد مستقل عن الطلاب والمطابقة بمرجعه المسجل.
       </p>
       <form
+        data-wafeq-filters
         className="flex flex-wrap gap-2"
         onSubmit={(e) => {
           e.preventDefault();

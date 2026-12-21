@@ -64,3 +64,8 @@ export function readinessTarget(code: string) {
   if (key.includes('credit') || key.includes('obligation')) return 'customers';
   return 'accounts';
 }
+
+/** Filters/simulations and independently managed dialogs are not workspace editor drafts. */
+export function isWafeqEditorChange(target: HTMLElement) {
+  return !!target.closest("form") && !target.closest("[data-wafeq-filters], [data-wafeq-managed-draft]");
+}

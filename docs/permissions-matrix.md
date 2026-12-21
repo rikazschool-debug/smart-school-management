@@ -1558,3 +1558,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (settlement beneath student details): Presentation-only shared receipt column/table changes. Existing authorized source reads, exact payer linkage, amounts and print gates unchanged.
 
 2026-12-21 (statement identity): Existing caller-bound student/verified-guardian identity reader reused after authorized statement read. No grants, policies, financial sources or scope changes.
+
+2026-12-21 (Project monitoring payment applicability/draft guard): Existing sf_get per-student authorization remains mandatory before service projection. No new permissions, RLS, role, schema or sending authority. Untracked local/history payments are not classified as failed Wafeq journeys; tracked failures retain their warnings. Supplier filters/simulation do not mark editor drafts; proposal editing retains protection until saved/closed.

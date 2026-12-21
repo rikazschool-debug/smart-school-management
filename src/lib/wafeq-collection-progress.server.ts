@@ -12,6 +12,9 @@ export async function collectionWafeqProgress(org: string, collectionId: string)
   const pay = await supabaseAdmin.from('wf_operations').select('state').eq('source_type', 'sf_collections').eq('source_id', collectionId).eq('operation', 'payment.create').maybeSingle();
   const transfer = c.data.method === 'bank' ? await supabaseAdmin.from('sf_pending_transfers').select('status').eq('collection_id', collectionId).maybeSingle() : null;
   if (dues.error || ops.error || pay.error || transfer?.error) throw new Error('تعذر قراءة حالة الربط');
+  // A school connection alone does not put historical/local payments in a Wafeq journey.
+  // Require a saved official identity or an actual tracked operation, including blocked attempts.
+  if (!c.data.wafeq_id && !dues.data.some(d => !!d.wafeq_id) && !ops.data.length && !pay.data) return null;
   return collectionProgress({
     collection: { status: String(c.data.status), method: String(c.data.method), wafeq_id: c.data.wafeq_id as string | null, accounting_confirmed: c.data.accounting_confirmed === true },
     transferApproved: transfer ? transfer.data?.status === 'approved' : null,

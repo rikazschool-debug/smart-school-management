@@ -375,3 +375,10 @@
 - [x] Check collection save, both receipt handlers, register/search, account cards, student cards/details and screen/print/PDF template; refresh old account/register cache keys.
 - [x]36 focused tests and RPC-derived isolated browser card/detail/template checks pass.
 - [ ] Real signed-in/published acceptance unavailable: user-managed Auth refuses session issuance; publication still waits for separate approval.
+
+# Project monitoring —21 Dec2026
+- [x] Verify false Wafeq stops and supplier-search dirty capture in the current code.
+- [x] Limit status reads to on-demand and tracked Wafeq journeys; separate filters/simulation from editor drafts, manage document proposal lifecycle.
+- [x]61 regression tests (32 directly focused) and isolated browser supplier search/simulation, proposal save, on-demand neutral/tracked payment checks pass; evidence recorded.
+- [ ] Actual signed-in journey unavailable; requires existing user session.
+- [ ] Monitoring finding status cannot be claimed/resolved outside the Lovable editor.

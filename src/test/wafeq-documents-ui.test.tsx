@@ -85,3 +85,15 @@ it('a document removed by a fresh authorized read closes its details and cached 
  const table=await screen.findByRole('table',{name:'المستندات المقروءة من وافق'});fireEvent.click(within(table).getByRole('button',{name:'عرض تفاصيل المستند'}));expect(screen.getByRole('dialog')).toBeVisible();
  await qc.invalidateQueries({queryKey:['wafeq','org','connection','documents']});await waitFor(()=>expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });
+
+it('clears the managed proposal draft after save, close and unmount, not after a failed save',async()=>{
+ mock.get.mockResolvedValue(JSON.stringify({documents:[],canPropose:true,schools:[{id:'school',name:'مدرسة الاختبار'}]}));
+ const dirty=vi.fn(); const view=render(<QueryClientProvider client={client()}><WafeqDocuments orgId="org" connectionId="connection" onDirty={dirty}/></QueryClientProvider>);
+ const open=await screen.findByRole('button',{name:'اقتراح نطاق لمستند معلوم'});fireEvent.click(open);expect(dirty).toHaveBeenLastCalledWith(false);
+ fireEvent.change(screen.getByLabelText('معرف المستند في وافق'),{target:{value:'inv'}});expect(dirty).toHaveBeenLastCalledWith(true);
+ fireEvent.change(screen.getByLabelText('المدرسة المقترحة'),{target:{value:'school'}});fireEvent.change(screen.getByLabelText('سبب المراجعة ودليل نطاق العرض'),{target:{value:'دليل اختبار'}});
+ mock.propose.mockRejectedValueOnce(new Error('رفض الحفظ'));fireEvent.click(screen.getByRole('button',{name:'حفظ الاقتراح دون اعتماد'}));await waitFor(()=>expect(mock.propose).toHaveBeenCalledTimes(1));expect(dirty).toHaveBeenLastCalledWith(true);
+ mock.propose.mockResolvedValue(undefined);await waitFor(()=>expect(screen.getByRole('button',{name:'حفظ الاقتراح دون اعتماد'})).toBeEnabled());fireEvent.click(screen.getByRole('button',{name:'حفظ الاقتراح دون اعتماد'}));await waitFor(()=>expect(screen.queryByRole('heading',{name:'اقتراح نطاق عرض المستند'})).not.toBeInTheDocument());expect(dirty).toHaveBeenLastCalledWith(false);
+ fireEvent.click(open);fireEvent.change(screen.getByLabelText('معرف المستند في وافق'),{target:{value:'inv2'}});expect(dirty).toHaveBeenLastCalledWith(true);fireEvent.keyDown(screen.getByRole('dialog'),{key:'Escape'});await waitFor(()=>expect(dirty).toHaveBeenLastCalledWith(false));
+ view.unmount();expect(dirty).toHaveBeenLastCalledWith(false);
+});
