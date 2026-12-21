@@ -110,9 +110,9 @@ describe('statement in the Rikaz design from Wafeq movements', () => {
   it('uses the same order, references and exact amounts on screen, print/PDF and Excel', () => {
     const rows = statementExportRows(lines);
     expect(rows).toEqual([['2026-12-17', 'فاتورة', 'INV-1', 'رسوم', '1000.00', '0.00', '1000.00'], ['2026-12-20', 'سند قبض', 'PAY-0007', 'سداد', '0.00', '500.05', '499.95']]);
-    const html = officialStatementHtml({ ...who, period: 'من البداية — حتى آخر حركة', opening: '0.00', closing: '499.95', providerClosing: '499.95', matched: true, lines });
+    const html = officialStatementHtml({ ...who, guardianName: 'ولي أمر تجريبي', period: 'من البداية — حتى آخر حركة', opening: '0.00', closing: '499.95', providerClosing: '499.95', matched: true, lines });
     expect(html.indexOf('INV-1')).toBeLessThan(html.indexOf('PAY-0007'));
     for (const row of rows) for (const cell of row) expect(html).toContain(cell);
-    expect(html).toContain('0002'); expect(html).toContain('499.95');
+    expect(html).toContain('0002'); expect(html).toContain('499.95'); expect(html).toContain('اسم ولي الأمر'); expect(html).toContain('ولي أمر تجريبي');
   });
 });

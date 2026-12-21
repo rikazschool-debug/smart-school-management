@@ -3300,3 +3300,8 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 - Moved the existing settlement block into the student column directly below student identity, as marked by the owner. Wafeq payment details stay alongside; fee description and totals follow.
 - Lightened the fee table with horizontal separators, restrained headers and clearer amount alignment. Shared screen/print/PDF presentation only; no financial sources, payer values or permissions changed.
 - Verification: 31 focused tests pass; isolated shared-template browser confirms same-column settlement beneath student, readable desktop/mobile layout without overflow and one-page A4 output. Build checks pass. Synthetic fixture only; actual signed-in receipt not exercised, no publication.
+
+## 2026-12-21 — Student and guardian identity on Wafeq statements
+- Added caller-authorized canonical student number and verified guardian name to both statement entry paths and shared print/PDF/Excel output. Preserves leading zeros and explicit unavailable/ambiguous guardian notices.
+- Reuses existing receipt identity reader after Wafeq statement authorization; no privileged identity read, financial changes, provider writes or publication.
+- Verification: 27 focused tests passed, including both actual statement components with source identity and a caller missing student number. Isolated shared-template browser confirms canonical 0009309 and guardian in screen/print while amounts remain unchanged; screenshots inspected. Build checks pass. Real signed-in user journey not exercised; no publication.

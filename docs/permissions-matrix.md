@@ -1556,3 +1556,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (statement-first settlement layout): Shared receipt markup/CSS reorders and lightens existing verified content only. No source reads, permissions, financial values, provider actions or print gates changed.
 
 2026-12-21 (settlement beneath student details): Presentation-only shared receipt column/table changes. Existing authorized source reads, exact payer linkage, amounts and print gates unchanged.
+
+2026-12-21 (statement identity): Existing caller-bound student/verified-guardian identity reader reused after authorized statement read. No grants, policies, financial sources or scope changes.
