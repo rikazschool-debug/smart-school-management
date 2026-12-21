@@ -3051,3 +3051,9 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Receipt register now shows C-Smart before the empty legacy number and opens Wafeq statement beside each receipt using its same connection. No contact matching, visibility policy or sending change.
 - Signed-in check unavailable: user-managed Auth cannot provide a sandbox session. Actual missing-receipt list in user session remains unverified.
 - Focused11/11 in2 files; isolated actual-component browser1280×1800/390×844 passed canonical-number search, receipt and same-row statement, no horizontal document overflow; build OK. User-signed-in receipt screen and published parity remain unchecked.
+
+## 21 Dec 2026 — Receipt rows only and all-provider comparison
+- Removed the rejected account-statement button from receipt-register rows. Canonical C-Smart display retained.
+- Complete authorized owner GET-only read of current connection returns9 payments over7 contacts; every payment maps to a linked student and every per-student read returns the same count without scope/payment errors.5 payments belong to real students (9152,9277,10000,10003,10021);4 belong to synthetic test students intentionally excluded by existing receipt-register isolation. Every linked student belongs to Dahia girls.23 GET, no provider writes. This does not establish parity with another provider organization or the user published session.
+- Existing historical screenshot described Elite girls, unlike this verified source school. Current image pair is not attached in this turn; discrepancy remains open pending exact current screen scope or missing receipt references. No access/branch/link/sending changes.
+- Focused11/11 passed; isolated desktop/mobile browser verifies removal of statement button, retention of receipt detail and all four search modes; build OK. Actual signed-in discrepancy remains open.

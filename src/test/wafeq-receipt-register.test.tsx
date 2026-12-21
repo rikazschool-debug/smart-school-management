@@ -48,6 +48,6 @@ it('displays the linked canonical student number even when the legacy number is 
   expect(screen.getByText('9277')).toBeTruthy();
   fireEvent.change(screen.getByRole('textbox', { name: 'بحث في سندات وافق' }), { target: { value: '9277' } });
   expect(screen.getByText(student.full_name)).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'كشف حساب وافق' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'كشف حساب وافق' })).toBeNull();
   expect(screen.getByRole('button', { name: 'عرض السند' })).toBeTruthy();
 });

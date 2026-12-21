@@ -1522,3 +1522,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - 21 Dec 2026 direct Wafeq receipt register: existing RLS-bound branch student/guardian identity index supplies search labels only. Every connection/document/detail read still uses authenticated per-student contact/branch/approval fences. Automatic all-student enumeration is bounded to two concurrent identities; revoked/unlinked/partial sources are explicitly incomplete, never a broader organization payment list. No membership, RLS, RPC, sending, settings or settled-record changes.
 
 - 21 Dec 2026 Jawhara receipt verification: canonical number display and same-row statement entry reuse existing identity/connection authorization. No RLS, role, scope, financial posting or source-data changes.
+
+- 21 Dec 2026 receipt-only correction: removed statement navigation, retaining per-student receipt fences and existing synthetic exclusion. Full provider comparison is owner-authorized diagnostic only; no broader list access or posting changes.

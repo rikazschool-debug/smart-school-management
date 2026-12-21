@@ -288,3 +288,9 @@
 - [x] Show canonical C-Smart number when legacy number is empty; direct Wafeq statement entry beside receipt.
 - [ ] Verify user-visible missing receipts in the signed-in/published screen: no session available; compare missing official receipt numbers and selected school/connection.
 - [x] Focused11/11; isolated desktop/mobile canonical-number search, receipt and same-connection statement checks passed; platform build OK.
+
+## 21 Dec — Receipt-only rows and complete comparison
+- [x] Remove rejected statement button from receipt rows; retain receipt-only actions and canonical number.
+- [x] Live complete current-connection comparison:9 payments, all linked and readable;5 real-student payments and4 synthetic payments intentionally excluded by existing isolation. All belong to Dahia girls.23 GET, no writes.
+- [ ] User screenshot discrepancy: current signed-in/published school/organization cannot be verified here; needs the two current receipt-list images or missing official references. No scope widening or test-data exposure.
+- [x] Focused11/11; desktop/mobile isolated browser passes no statement button, receipt detail and four search paths; build OK.
