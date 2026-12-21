@@ -321,3 +321,8 @@
 - [x] Add exact linked frozen payer/payment details and per-fee description without replacing official Wafeq facts.
 - [x] Add blank stamp/signature space shared by screen/print/PDF.
 - [x] Focused receipt regressions and isolated desktop/mobile screen/print checks passed; no financial writes or publishing.
+
+## Receipt layout correction —21 Dec
+- [x] Remove invoice table and rejected settlement copy; rename signature while preserving verified payer/fee details.
+- [x] Show explicitly current remaining Wafeq invoice balance on both receipt display/print paths; incomplete reads remain unavailable, never zero.
+- [x] 46 receipt regressions passed; isolated desktop/mobile rendering and A4 print checks passed. Actual user session/live balance not checked; no financial writes or publishing.

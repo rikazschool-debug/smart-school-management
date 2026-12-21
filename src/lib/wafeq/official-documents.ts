@@ -1,5 +1,5 @@
 /** View models for Rikaz-designed documents whose financial facts come only from verified Wafeq reads. */
-import { wafeqVisibleReference } from './statement';
+import { wafeqVisibleReference, wafeqStatementControl } from './statement';
 import { money, moneyText } from './money';
 type Row = Record<string, unknown>;
 const row = (v: unknown): Row => v && typeof v === 'object' && !Array.isArray(v) ? v as Row : {};
@@ -7,6 +7,12 @@ const rows = (v: unknown): Row[] => Array.isArray(v) ? v.map(row) : [];
 const idOf = (v: unknown) => String(row(v)['id'] ?? (typeof v === 'string' ? v : ''));
 const text = (v: unknown) => v === null || v === undefined || v === '' ? null : String(v);
 export const UNAVAILABLE = 'غير متاح من وافق';
+/** Current issued-invoice balance, not the student's historical balance at receipt time. */
+export function receiptRemaining(documents: Row | undefined): string | null {
+  if (!documents || !['invoices', 'payments', 'credits'].every(key => Array.isArray(documents[key])) || documents['branchScopeNotice']) return null;
+  const control = wafeqStatementControl({ invoices: rows(documents['invoices']), payments: rows(documents['payments']), credits: rows(documents['credits']), paymentError: text(documents['paymentError']), creditError: text(documents['creditError']), paymentScopeNotice: text(documents['paymentScopeNotice']) });
+  return control.missing.length ? null : control.totalDue;
+}
 export type ReceiptSettlement = { payerName: string | null; method: string | null; reference: string | null; notes: string | null; lines: { description: string; amount: string }[] };
 /** Only an exact, confirmed same-student payment link may contribute frozen settlement facts. */
 export function receiptSettlement(payment: Row, collection: Row, snapshot: Row): ReceiptSettlement | null {
@@ -21,7 +27,7 @@ export function receiptSettlement(payment: Row, collection: Row, snapshot: Row):
 }
 export type OfficialReceipt = {
   confirmed: boolean; number: string | null; documentId: string | null; date: string | null; customer: string | null; amount: string | null; currency: string | null;
-  method: string | null; allocations: { invoice: string; amount: string | null; description?: string }[]; payerName: string | null; missing: string[]; settlement?: ReceiptSettlement | null;
+  method: string | null; allocations: { invoice: string; amount: string | null; description?: string }[]; payerName: string | null; missing: string[]; settlement?: ReceiptSettlement | null; remaining?: string | null;
 };
 /** A payment is official only with its own id and a posted journal; otherwise the Wafeq number stays empty. */
 export function officialReceipt(payment: Row | null, invoices: Row[], _rikazPayer: string | null = null): OfficialReceipt {

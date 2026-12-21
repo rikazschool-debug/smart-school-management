@@ -13,7 +13,7 @@ import { prepareOfficialDocumentPrint } from '@/lib/official-document-print';
 import { printPage, exportPagePdf, exportXlsx } from '@/lib/export';
 import { supabase } from '@/integrations/supabase/client';
 const db = supabase as unknown as { from: (t: string) => { select: (c: string) => { eq: (k: string, v: string) => { maybeSingle: () => Promise<{ data: unknown; error: unknown }> } } }; rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> };
-import { officialReceipt, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
+import { officialReceipt, receiptRemaining, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
 import { officialReceiptHtml, officialStatementHtml } from './wafeq-official-docs';
 import { documentAmounts, DOCUMENT_STATUS } from '@/lib/wafeq-documents';
 import { useSession } from '@/lib/session';
@@ -72,7 +72,7 @@ export function WafeqStudentInvoices({ studentId, obligations }: { studentId: st
   const openRikazReceipt = async (paymentId: string) => {
     if (!base) return;
     const detail = p2Row(JSON.parse(await otherDetail({ data: { ...base, kind: 'payment', documentId: paymentId } })));
-    let model = officialReceipt(detail, p2Rows(documents?.['invoices']), null);
+    let model = { ...officialReceipt(detail, p2Rows(documents?.['invoices']), null), remaining: receiptRemaining(documents) };
     if (model.confirmed && !model.number) {
       const number = await client.fetchQuery({ queryKey: ['wafeq', 'receipt-number', user.id, active?.key, studentId, base.connectionId, paymentId], staleTime: 30 * 60_000, gcTime: 60 * 60_000, retry: false, queryFn: async () => receiptNumberFromPdf((await downloadOther({ data: { ...base, kind: 'payment', documentId: paymentId } })).base64) });
       if (number) model = { ...model, number, missing: model.missing.filter(key => key !== 'number') };

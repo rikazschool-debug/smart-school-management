@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-21 (receipt layout correction): no roles, permissions, SQL, RPCs or posting authority changed. Current remaining issued-invoice balance derives only from the already authorized complete Wafeq document read; errors or hidden branch/payment scope show unavailable, never a local fallback. Both shared receipt paths use the same projection.
+
 2026-12-20 continuation (test only): owner approved retaining existing vice-principal student placement unchanged. Daily-sheet administrative exception/correction uses the historic can_manage_school rule, independent of attendance.approve; do not infer that absence-approval denial blocks every daily-sheet action. A narrowly scoped test-only _la_read correction lets the active assigned daily-sheet taker/substitute read that same slot/date through details and mark policies; cancellation withdraws this added read path. Existing readers, writers and vice administrative authority remain unchanged.
 
 2026-12-20 (student role reconciliation, test DB): attendance approval notices go only to holders of effective attendance.approve in that school (owner included, deny wins, one notice per person). A vice principal holding another role no longer inherits attendance/gate base rights from the vice role; the other role's own rights and explicit grants remain. Placement (people_family.place) stays independent of record edit and unchanged. Display labels only: وكيل المدرسة / وكيل شؤون الطلاب / الموجّه الطلابي.

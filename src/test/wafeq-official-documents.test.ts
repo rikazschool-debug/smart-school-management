@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { officialReceipt, receiptSettlement, statementExportRows } from '@/lib/wafeq/official-documents';
+import { officialReceipt, receiptRemaining, receiptSettlement, statementExportRows } from '@/lib/wafeq/official-documents';
 import { officialReceiptHtml, officialStatementHtml } from '@/components/student-finance/wafeq-official-docs';
 const payment = { id: 'pay_1', payment_number: 'PAY-0007', reference: 'ref', date: '2026-12-20', amount: '500.05', currency: 'SAR', journal: 'jou_1', contact: { id: 'c1', name: 'الطالبة أ' }, paid_through_account: { id: 'acc', name_ar: 'مدى — الضاحية' }, invoice_payments: [{ invoice: 'inv_1', amount: '300.05' }, { invoice: { id: 'inv_2', invoice_number: 'INV-2' }, amount: '200.00' }] };
 const invoices = [{ id: 'inv_1', invoice_number: 'INV-1' }];
@@ -13,7 +13,7 @@ describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
     const r = officialReceipt({ ...payment, rikaz_settlement: settlement }, invoices);
     expect(r.number).toBe('PAY-0007'); expect(r.amount).toBe('500.05'); expect(r.customer).toBe('الطالبة أ');
     const html = officialReceiptHtml(r, who);
-    expect(html).toContain('المسدد المحفوظ'); expect(html).toContain('مكان الختم'); expect(html).toContain('توقيع المستلم'); expect(html).toContain('رسوم الزي'); expect(html).toContain('POS-123');
+    expect(html).toContain('المسدد المحفوظ'); expect(html).toContain('مكان الختم'); expect(html).toContain('التوقيع'); expect(html).toContain('رسوم الزي'); expect(html).toContain('POS-123');
   });
   it('refuses another payment, an unconfirmed or reversed collection and an incomplete distribution', () => {
     for (const c of [{ ...collection, wafeq_id: 'other' }, { ...collection, accounting_confirmed: false }, { ...collection, status: 'reversed' }, { ...collection, amount: '500.00' }]) expect(receiptSettlement(payment, c, snapshot)).toBeNull();
@@ -28,11 +28,21 @@ describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
     const settlement = receiptSettlement(payment, collection, { allocations: [{ kind: 'extra:fee-id', label: 'الزي المدرسي الصيفي', amount: payment.amount }] });
     expect(settlement?.lines).toEqual([{ description: 'الزي المدرسي الصيفي', amount: '500.05' }]);
   });
-  it('shows verified invoice descriptions alongside their official allocation, not guessed fee categories', () => {
+  it('retains verified invoice descriptions in the model without rendering the removed invoice section', () => {
     const r = officialReceipt(payment, [{ ...invoices[0], line_items: [{ description: 'رسوم دراسية — الفصل الأول' }] }]);
     expect(r.allocations[0]?.description).toBe('رسوم دراسية — الفصل الأول');
-    expect(officialReceiptHtml(r, who)).toContain('رسوم دراسية — الفصل الأول');
-    expect(officialReceiptHtml(r, who)).toContain('لا تتوفر بيانات سداد مرتبطة');
+    expect(officialReceiptHtml(r, who)).not.toContain('لا تتوفر بيانات سداد مرتبطة');
+    expect(officialReceiptHtml(r, who)).not.toContain('بيانات السداد المسجلة في ركاز');
+    expect(officialReceiptHtml(r, who)).not.toContain('<th style="'+ 'unused' +'">الفاتورة</th>');
+  });
+  it('shows current remaining issued invoice balances from complete Wafeq reads only', () => {
+    const documents = { invoices: [{ id: 'i1', status: 'PARTIALLY_PAID', currency: 'SAR', balance: '9900.00' }, { id: 'draft', status: 'DRAFT', currency: 'SAR', balance: '500.00' }], payments: [], credits: [] };
+    expect(receiptRemaining(documents)).toBe('9900.00');
+    expect(receiptRemaining({ ...documents, invoices: [{ ...documents.invoices[0], balance: '0.00' }] })).toBe('0.00');
+    for (const problem of [undefined, { ...documents, invoices: undefined }, { ...documents, paymentError: 'failed' }, { ...documents, creditError: 'failed' }, { ...documents, paymentScopeNotice: 'hidden' }, { ...documents, branchScopeNotice: 'hidden' }, { ...documents, invoices: [{ ...documents.invoices[0], balance: null }] }]) expect(receiptRemaining(problem)).toBeNull();
+    const html = officialReceiptHtml({ ...officialReceipt(payment, invoices), remaining: receiptRemaining(documents) }, who);
+    expect(html).toContain('9900.00'); expect(html).toContain('المبلغ المتبقي');
+    expect(html).toContain('الرصيد الحالي حسب آخر قراءة من وافق');
   });
   it('copies every financial field from Wafeq unchanged', () => {
     const r = officialReceipt(payment, invoices, 'عمّ الطالبة');
@@ -40,7 +50,7 @@ describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
     expect(officialReceiptHtml(r, who)).not.toContain('عمّ الطالبة');
     expect(r.allocations).toEqual([{ invoice: 'INV-1', amount: '300.05' }, { invoice: 'INV-2', amount: '200.00' }]);
     const html = officialReceiptHtml(r, who);
-    for (const value of ['PAY-0007', '2026-12-20', '500.05', 'ريال سعودي', 'مدى — الضاحية', 'INV-1', '300.05', 'INV-2', '200.00', '0002', 'العميل في وافق']) expect(html).toContain(value);
+    for (const value of ['PAY-0007', '2026-12-20', '500.05', 'ريال سعودي', 'مدى — الضاحية', '0002', 'العميل في وافق']) expect(html).toContain(value);
   });
   it('leaves the Wafeq number empty and says waiting until the payment is confirmed', () => {
     for (const p of [null, { ...payment, journal: null }]) {

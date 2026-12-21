@@ -9,7 +9,7 @@ import { LoadingState, ErrorState } from '@/components/states';
 import { getWafeqStudentConnections, readWafeqStudentStatement, readWafeqStudentDocuments, readWafeqStudentDocumentDetail } from '@/lib/wafeq-phase2.functions';
 import { p2Row, p2Rows } from '@/lib/wafeq-phase2';
 import { wafeqStatementDateView, wafeqVisibleReference } from '@/lib/wafeq/statement';
-import { officialReceipt, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
+import { officialReceipt, receiptRemaining, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
 import { exportPagePdf, exportXlsx, printPage } from '@/lib/export';
 import { useSession } from '@/lib/session';
 import { useWafeqReceiptNumber } from './wafeq-receipt-number';
@@ -36,7 +36,7 @@ export function WafeqAccountDocuments({ students, mode = 'statement', paymentId,
   const invalidPeriod = !!from && !!to && from > to;
   const view = mode === 'statement' && statement && statement['status'] !== 'incomplete' && !invalidPeriod ? wafeqStatementDateView(String(statement['opening']), p2Rows(statement['lines']).map(l => ({ id: String(l['id']), date: String(l['date']), kind: String(l['kind']), reference: String(l['reference'] ?? ''), description: String(l['description'] ?? ''), debit: String(l['debit']), credit: String(l['credit']), balance: String(l['balance']) })), from, to) : null;
   const lines: OfficialStatementLine[] = (view?.lines ?? []).map(l => ({ date: l.date, kind: kinds[l.kind ?? 'adjustment'] ?? kinds['adjustment']!, reference: wafeqVisibleReference(l.reference), description: l.description || 'لم يُرجع وافق بيانًا لهذه الحركة', debit: l.debit, credit: l.credit, balance: l.balance }));
-  const rawModel = receipt.data ? officialReceipt(receipt.data, p2Rows(source.data?.['invoices'])) : null;
+  const rawModel = receipt.data ? { ...officialReceipt(receipt.data, p2Rows(source.data?.['invoices'])), remaining: receiptRemaining(source.data) } : null;
   const identity = { student: student?.name ?? '', school: '', studentNumber: student?.number ?? null };
   const title = `${mode === 'statement' ? 'كشف حساب وافق' : 'سند قبض وافق'} — ${student?.name ?? ''}`;
   const statementHtml = () => officialStatementHtml({ ...identity, period: `${from || 'من البداية'} — ${to || 'حتى آخر حركة'}`, opening: view?.opening ?? '', closing: view?.closing ?? '', providerClosing: String(statement?.['providerClosing'] ?? ''), matched: statement?.['status'] === 'matched', lines });
