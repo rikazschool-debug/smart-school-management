@@ -1,4 +1,4 @@
-import { fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from "./core";
+import { latinNumberLocale, fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from "./core";
 
 /** Communication batch (ws/23): chat, circulars, collaboration, notifications, virtual classes. Registered with one import line in dict.ts. */
 const ar: Dict = {
@@ -1756,19 +1756,19 @@ export function timeLabel(iso: string): string {
   const d = new Date(iso);
   if (getLang() === "ar") {
     return d.toDateString() === new Date().toDateString()
-      ? d.toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" })
-      : d.toLocaleDateString("ar", { day: "numeric", month: "short" });
+      ? d.toLocaleTimeString("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit" })
+      : d.toLocaleDateString("ar-u-nu-latn", { day: "numeric", month: "short" });
   }
   const dayKey = { day: "numeric", month: "numeric", year: "numeric" } as const;
   return fmtDate(d, dayKey) === fmtDate(new Date(), dayKey) ? fmtTime(d) : fmtDate(d, { day: "numeric", month: "short" });
 }
 /** Date + time. In Arabic this is exactly the old toLocaleString(arLocale) call; English uses en-GB. */
 export function fmtDateTime(d: Date | string | number, arLocale = "ar", riyadh = false): string {
-  if (getLang() === "ar") return new Date(d).toLocaleString(arLocale, riyadh ? { timeZone: "Asia/Riyadh" } : undefined);
+  if (getLang() === "ar") return new Date(d).toLocaleString(latinNumberLocale(arLocale), riyadh ? { timeZone: "Asia/Riyadh" } : undefined);
   return fmtDate(d, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 }
-/** Date only. In Arabic this is exactly the old toLocaleDateString(arLocale) call; English uses en-GB. */
+/** Date only. In Arabic this is exactly the old toLocaleDateString(latinNumberLocale(arLocale)) call; English uses en-GB. */
 export function fmtDateOnly(d: Date | string | number, arLocale = "ar"): string {
-  if (getLang() === "ar") return new Date(d).toLocaleDateString(arLocale);
+  if (getLang() === "ar") return new Date(d).toLocaleDateString(latinNumberLocale(arLocale));
   return fmtDate(d);
 }

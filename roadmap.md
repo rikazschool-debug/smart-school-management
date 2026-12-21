@@ -309,3 +309,10 @@
 - [x]43 focused tests passed;259-student/three-page regression returns all5 receipts including the final student; cache navigation, four searches and refresh passed in desktop/mobile isolated browser.
 - [x] Renewed live GET-only comparison:9 Wafeq payments,5 real-student receipts and4 isolated synthetic receipts, no unlinked or filtered-out real payments;23 GET, no financial writes.
 - [ ] Actual signed-in/published receipt screen remains unverified: user-managed Auth cannot provide a sandbox session. Not published; no additional screenshots or credentials required for the code correction.
+
+## 21 Dec — Rikaz receipt design and stable fast reads
+- [x] Render verified Wafeq receipt data in Rikaz design, retrieve official serial without substituting references.
+- [x] Cache complete register and receipt reads across navigation; remove progressive list presentation and repeated detail reads.
+- [x] Label SAR below amounts as ريال سعودي; standardize Western digits in formatting across pages.
+- [x]123 focused tests and isolated desktop/mobile rendering, printing and actual PDF downloads passed; financial writes and scope unchanged.
+- [ ] Actual signed-in screen and provider latency cannot be checked: user-managed Auth supplies no sandbox session.

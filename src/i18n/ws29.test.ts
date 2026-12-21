@@ -9,7 +9,7 @@ const iso = "2026-11-30T09:15:00Z";
 describe("ws29", () => {
   it("Arabic output is unchanged", () => {
     setLangMemory("ar");
-    expect(fmtDT(iso)).toBe(new Date(iso).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }));
+    expect(fmtDT(iso)).toBe(new Date(iso).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }));
     expect(fmtDT(null)).toBe("—");
     expect(riyadhDT(iso)).toMatch(/\(الرياض\)$/);
     expect(translate("{n} مكالمة", { n: 5 })).toBe("5 مكالمة");

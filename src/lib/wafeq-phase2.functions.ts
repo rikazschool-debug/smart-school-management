@@ -20,7 +20,7 @@ export const getWafeqStudentConnections = createServerFn({ method: 'POST' }).mid
   return permitted;
 });
 /** Discover only verified linked identities; document reads still enforce their own live fences. */
-export const getWafeqReceiptConnections = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ schoolId: z.string().uuid(), studentIds: z.array(z.string().uuid()).min(1).max(100) })).handler(async ({ data, context }) => {
+export const getWafeqReceiptConnections = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ schoolId: z.string().uuid(), studentIds: z.array(z.string().uuid()).min(1).max(1000) })).handler(async ({ data, context }) => {
   const { isConnectionTestBackend } = await import('./connection-test-policy');
   if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('قراءة وافق غير متاحة في هذه البيئة');
   const school = await context.supabase.from('schools').select('org_id').eq('id', data.schoolId).single();

@@ -36,8 +36,8 @@ export function timeLabel(iso: string) {
   const d = new Date(iso);
   const now = new Date();
   return d.toDateString() === now.toDateString()
-    ? d.toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString("ar", { day: "numeric", month: "short" });
+    ? d.toLocaleTimeString("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit" })
+    : d.toLocaleDateString("ar-u-nu-latn", { day: "numeric", month: "short" });
 }
 
 /** Opens a stored file through a short-lived signed URL; access is re-checked by the server on every request. */

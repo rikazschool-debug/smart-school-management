@@ -3072,3 +3072,156 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - Renewed live current-connection comparison:9 payments across7 contacts;5 belong to actual students (9152,9277,10000,10003,10021),4 to existing isolated synthetic students. All exact per-student reads agree, no excluded real payments,23 GET and no writes.262 verified links confirm why merely skipping unlinked students would not solve the owner's delay.
 -43 focused tests in7 files passed, including259 students over3 pages with5 receipts and the final student's receipt; permission refusal, scoped discovery, owner index failure, cache/invalidation, original PDF and existing document controls covered. Desktop1280x1800/mobile390x844 isolated real-component browser verifies complete list, four searches, navigation cache and refresh. Fixture startup module resolution corrected with project node_modules symlink; no app dependency changes.
 - User-managed Supabase Auth refuses sandbox session minting; actual signed-in/published screen remains unverified. No source-data changes, financial sends or publication.
+
+## 21 Dec 2026 — Rikaz receipt presentation, complete cached list and Western digits
+- Owner rule: Wafeq supplies every financial receipt fact and the exact official serial; Rikaz supplies the presentation, with «ريال سعودي» beneath SAR amounts. Receipt/statement buttons remain distinct. All displayed numbers use 0–9 without changing stored values or calendars.
+- Register uses one complete result (bounded1000-student discovery chunks; two paying identities at a time), not incremental visible pages. Source/expanded detail/serial caches are scoped by user, active capacity, student and connection; complete list by school and sorted authorized identities. Freshness30min/retention60min, no automatic navigation/focus refetch; explicit refresh and existing collection invalidation remain. No browser/device persistent financial store.
+- phase2Documents parallelizes independent invoice/credit/payment reads and expands contact/account/journal, preserving all before/after read consent, link, branch and allocation fences. Expanded verified payment objects seed detail cache so opening a listed receipt avoids its redundant detail read.
+- Wafeq JSON omits some official serials and reference is a different field. Authorized original PDF selectable text supplies a unique SYS-CUS-PAY serial only; no OCR, ID/amount matching, reference substitution, guessed serial or financial write. Text-only extraction replaces expensive rasterization for this flow; original-document tools remain explicit original tools. Missing required fields block print/export.
+- Read receipt entry points: student accounts (student-accounts.tsx/statement.tsx), ordinary collection completion (student-finance.tsx), staff and historical receipts (finance-tools.tsx/previous-detail.tsx), family receipts (family-finance.tsx), all through WafeqAccountDocuments. The separately built invoice-document viewer (wafeq-invoices.tsx) receives the same serial/text/currency/template correction. Integration WafeqOfficialDocument explicitly requests the original; not changed into a local financial source. Collection-handoff.ts, collection-progress.ts and wafeq-financial.server.ts retain their recorded/approved/confirmed distinction; no past settlement, sending gate, source data or permission changes.
+-123 focused tests passed across28 files; isolated desktop1280×1800/mobile390×844 checks complete list, four searches, navigation/reopening cache, actual authorized Nasser PDF serial SYS-CUS-PAY-10 extraction, Rikaz markup, print popup and real PDF downloads. Native numeric/date inputs use English language and shared Calendar Latin numerals. User-managed Auth refuses sandbox session minting; actual signed-in screen and live-provider latency remain unverified; no publish.
+
+### Numeric surface code audit
+Read formatting call sites across the following files. Direct Arabic formatters now request Latin digits; shared localeOf/lo/loc/lc/arLoc keep language/calendar and request Latin digits, translated display strings normalize digits without modifying source records. Raw numeric DTOs/server/SQL are not reformatted or rewritten. Files listed here are code-read, not claims of a browser visit to every page.
+- `src/components/confirm.tsx` — 30; direct/shared formatting call sites read.
+- `src/components/crud-page.tsx` — 622; direct/shared formatting call sites read.
+- `src/components/notification-toasts.tsx` — 51; direct/shared formatting call sites read.
+- `src/components/owner-portal.tsx` — 198; direct/shared formatting call sites read.
+- `src/components/placement-history.tsx` — 8; direct/shared formatting call sites read.
+- `src/components/staff-directory-filter.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/staff-directory.tsx` — 24; direct/shared formatting call sites read.
+- `src/components/student-withdraw.tsx` — 73; direct/shared formatting call sites read.
+- `src/components/work-today.tsx` — 56; direct/shared formatting call sites read.
+- `src/i18n/core.ts` — 46, 47, 49, 51, 52; direct/shared formatting call sites read.
+- `src/i18n/ws22.ts` — 12, 971; direct/shared formatting call sites read.
+- `src/i18n/ws23.ts` — 1759, 1760, 1765, 1767, 1770, 1772; direct/shared formatting call sites read.
+- `src/i18n/ws25-fmt.ts` — 8, 12; direct/shared formatting call sites read.
+- `src/i18n/ws26.ts` — 4; direct/shared formatting call sites read.
+- `src/i18n/ws27-labels.ts` — 24, 59; direct/shared formatting call sites read.
+- `src/i18n/ws28.ts` — 4950; direct/shared formatting call sites read.
+- `src/i18n/ws29.ts` — 492, 498; direct/shared formatting call sites read.
+- `src/lib/attendance.ts` — 22; direct/shared formatting call sites read.
+- `src/lib/au-files.server.ts` — 26, 27; direct/shared formatting call sites read.
+- `src/lib/comm.tsx` — 39, 40; direct/shared formatting call sites read.
+- `src/lib/continuation.ts` — 7; direct/shared formatting call sites read.
+- `src/lib/export.ts` — 17, 34; direct/shared formatting call sites read.
+- `src/lib/homework.ts` — 32; direct/shared formatting call sites read.
+- `src/lib/hr-sheet.ts` — 75; direct/shared formatting call sites read.
+- `src/lib/month.ts` — 13; direct/shared formatting call sites read.
+- `src/lib/people-import.ts` — 117; direct/shared formatting call sites read.
+- `src/lib/presence.tsx` — 71, 81; direct/shared formatting call sites read.
+- `src/lib/wa-time.ts` — 6; direct/shared formatting call sites read.
+- `src/lib/wafeq-display.ts` — 40; direct/shared formatting call sites read.
+- `src/routes/auth.tsx` — 133; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/admin.index.tsx` — 299; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/communication.tsx` — 146; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/family-visits.tsx` — 198, 199, 285; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/guardians.tsx` — 157; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hr.tsx` — 410, 515; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hr_.contracts.tsx` — 214, 309; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hr_.performance.tsx` — 211; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hub.tsx` — 40; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/members.tsx` — 206, 230; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/permissions.tsx` — 277; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/pickup.tsx` — 158; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/platform.tsx` — 65, 113; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/results.tsx` — 52; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/schools.tsx` — 178; direct/shared formatting call sites read.
+- `src/lib/student-finance/labels.ts` — 24; direct/shared formatting call sites read.
+- `src/components/admin/shared.tsx` — 47, 155, 156; direct/shared formatting call sites read.
+- `src/components/admissions/internal-transfer.tsx` — 27, 28; direct/shared formatting call sites read.
+- `src/components/admissions/page.tsx` — 28; direct/shared formatting call sites read.
+- `src/components/attendance/field-test-guide.tsx` — 34; direct/shared formatting call sites read.
+- `src/components/attendance/lessons.tsx` — 225, 235, 271; direct/shared formatting call sites read.
+- `src/components/attendance/scanner.tsx` — 43; direct/shared formatting call sites read.
+- `src/components/attendance/tick-status.tsx` — 7; direct/shared formatting call sites read.
+- `src/components/automation/auto-reports.tsx` — 17; direct/shared formatting call sites read.
+- `src/components/automation/lib.ts` — 16, 17; direct/shared formatting call sites read.
+- `src/components/automation/page.tsx` — 201; direct/shared formatting call sites read.
+- `src/components/banking/financial-workspace.tsx` — 35, 157; direct/shared formatting call sites read.
+- `src/components/banking/import-wizard.tsx` — 63; direct/shared formatting call sites read.
+- `src/components/banking/matching.tsx` — 21, 22; direct/shared formatting call sites read.
+- `src/components/banking/reconciliation.tsx` — 23; direct/shared formatting call sites read.
+- `src/components/banking/sync-panel.tsx` — 34; direct/shared formatting call sites read.
+- `src/components/comm/classes.tsx` — 105; direct/shared formatting call sites read.
+- `src/components/comm/new-chat.tsx` — 143; direct/shared formatting call sites read.
+- `src/components/dashboard/branches.tsx` — 11; direct/shared formatting call sites read.
+- `src/components/dashboard/central-hr.tsx` — 68; direct/shared formatting call sites read.
+- `src/components/dashboard/follow-up.tsx` — 32; direct/shared formatting call sites read.
+- `src/components/dashboard/home.tsx` — 35; direct/shared formatting call sites read.
+- `src/components/dashboard/kit.tsx` — 118, 119; direct/shared formatting call sites read.
+- `src/components/dashboard/week-calendar.tsx` — 38; direct/shared formatting call sites read.
+- `src/components/education/desk.tsx` — 28; direct/shared formatting call sites read.
+- `src/components/education/plan-board.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/education/plan-detail.tsx` — 25; direct/shared formatting call sites read.
+- `src/components/education/plan-wizard.tsx` — 22; direct/shared formatting call sites read.
+- `src/components/education/teacher-plan.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/evaluation/charts.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/events/calendar.tsx` — 91; direct/shared formatting call sites read.
+- `src/components/events/shared.tsx` — 93, 94; direct/shared formatting call sites read.
+- `src/components/family-visits/shared.tsx` — 104; direct/shared formatting call sites read.
+- `src/components/family/child-overview.tsx` — 136, 151, 154; direct/shared formatting call sites read.
+- `src/components/family/requests.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/family/student-day.tsx` — 13; direct/shared formatting call sites read.
+- `src/components/family/timetable-view.tsx` — 16; direct/shared formatting call sites read.
+- `src/components/gifted/nomination-wizard.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/grades/gradebook.tsx` — 71; direct/shared formatting call sites read.
+- `src/components/grades/sheet.tsx` — 28; direct/shared formatting call sites read.
+- `src/components/guidance/agenda.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/guidance/case-run.tsx` — 24, 25; direct/shared formatting call sites read.
+- `src/components/guidance/cases.tsx` — 24, 114, 153; direct/shared formatting call sites read.
+- `src/components/guidance/programs.tsx` — 21, 66; direct/shared formatting call sites read.
+- `src/components/guidance/referral-wizard.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/guidance/referrals.tsx` — 93; direct/shared formatting call sites read.
+- `src/components/guidance/reports.tsx` — 84; direct/shared formatting call sites read.
+- `src/components/health/health-file.tsx` — 38; direct/shared formatting call sites read.
+- `src/components/hr/assets.tsx` — 15; direct/shared formatting call sites read.
+- `src/components/hr/attendance.tsx` — 25; direct/shared formatting call sites read.
+- `src/components/hr/contracts-shared.ts` — 26; direct/shared formatting call sites read.
+- `src/components/hr/doc-date-picker.tsx` — 14, 44, 46, 49; direct/shared formatting call sites read.
+- `src/components/hr/money.tsx` — 29; direct/shared formatting call sites read.
+- `src/components/hr/p8-self.tsx` — 64; direct/shared formatting call sites read.
+- `src/components/hr/pd-hours.tsx` — 17, 18; direct/shared formatting call sites read.
+- `src/components/integrations/new-connection.tsx` — 49; direct/shared formatting call sites read.
+- `src/components/integrations/shared.tsx` — 56; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-bulk-invoices.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-documents.tsx` — 100; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-phase1.tsx` — 77; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-phase2-services.tsx` — 176; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-ui.tsx` — 81, 132; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq.tsx` — 169; direct/shared formatting call sites read.
+- `src/components/maintenance/need-panel.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/maintenance/shared.ts` — 56, 57; direct/shared formatting call sites read.
+- `src/components/org-docs/archive-model.ts` — 8; direct/shared formatting call sites read.
+- `src/components/people/person-card.tsx` — 32; direct/shared formatting call sites read.
+- `src/components/platform/platform-notices.tsx` — 75; direct/shared formatting call sites read.
+- `src/components/platform/signup-requests.tsx` — 37; direct/shared formatting call sites read.
+- `src/components/procurement/needs.tsx` — 22; direct/shared formatting call sites read.
+- `src/components/procurement/shared.tsx` — 72, 75, 90, 95; direct/shared formatting call sites read.
+- `src/components/properties/page.tsx` — 28, 153; direct/shared formatting call sites read.
+- `src/components/reports/core.ts` — 14; direct/shared formatting call sites read.
+- `src/components/reports/more.ts` — 75, 83; direct/shared formatting call sites read.
+- `src/components/student-finance/boxes.tsx` — 22, 39; direct/shared formatting call sites read.
+- `src/components/student-finance/channels.tsx` — 635; direct/shared formatting call sites read.
+- `src/components/student-finance/outlet-report.tsx` — 18; direct/shared formatting call sites read.
+- `src/components/student-finance/pages.tsx` — 134; direct/shared formatting call sites read.
+- `src/components/student-finance/sf-i18n.ts` — 22, 23, 36, 37, 39; direct/shared formatting call sites read.
+- `src/components/student-finance/student-finance.tsx` — 86, 127, 206, 404; direct/shared formatting call sites read.
+- `src/components/student-finance/wafeq-invoices.tsx` — 94, 101; direct/shared formatting call sites read.
+- `src/components/supervision/dash.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/supervision/forms-model.ts` — 36; direct/shared formatting call sites read.
+- `src/components/supervision/forms.tsx` — 25; direct/shared formatting call sites read.
+- `src/components/supervision/lo-actions.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/supervision/model.ts` — 82; direct/shared formatting call sites read.
+- `src/components/supervision/pd-model.ts` — 70; direct/shared formatting call sites read.
+- `src/components/supervision/pf-model.ts` — 32; direct/shared formatting call sites read.
+- `src/components/supervision/pf.tsx` — 20, 31; direct/shared formatting call sites read.
+- `src/components/supervision/res.tsx` — 54; direct/shared formatting call sites read.
+- `src/components/support/whatsapp-actions.tsx` — 130; direct/shared formatting call sites read.
+- `src/components/support/whatsapp-transfer.tsx` — 17; direct/shared formatting call sites read.
+- `src/components/ui/calendar.tsx` — 36, 158; direct/shared formatting call sites read.
+- `src/components/ui/chart.tsx` — 225; direct/shared formatting call sites read.
+- `src/components/ui/sidebar.tsx` — 229, 237, 238, 241; direct/shared formatting call sites read.
+- `src/components/automation/designer/designer.tsx` — 304; direct/shared formatting call sites read.
+
+- Completed full suite:2738 passed,8 skipped,1 failure in untouched mobile-login-cors.test.ts (expects obsolete masked field while mobile-login-http.ts intentionally returns challenge only). Both files match HEAD; no sign-in/privacy behavior changed to satisfy an unrelated test. All123 change-focused regressions pass. Final receipt downloads are valid single-page PDFs on desktop/mobile; no user-provided payment was recorded or retried.

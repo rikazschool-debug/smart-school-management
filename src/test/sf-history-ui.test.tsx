@@ -2,8 +2,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const mocks=vi.hoisted(()=>({get:vi.fn(),statement:vi.fn(),documents:vi.fn(),receipt:vi.fn(),rpc:vi.fn(),xlsx:vi.fn(),pdf:vi.fn(),print:vi.fn()}));
+vi.mock('@/lib/session',()=>({useSession:()=>({user:{id:'user'},active:{key:'school-context'}})}));
 vi.mock('@tanstack/react-start',()=>({useServerFn:(fn:unknown)=>fn}));
-vi.mock('@/lib/wafeq-phase2.functions',()=>({getWafeqStudentConnections:mocks.get,readWafeqStudentStatement:mocks.statement,readWafeqStudentDocuments:mocks.documents,readWafeqStudentDocumentDetail:mocks.receipt}));
+vi.mock('@/lib/wafeq-phase2.functions',()=>({getWafeqStudentConnections:mocks.get,readWafeqStudentStatement:mocks.statement,readWafeqStudentDocuments:mocks.documents,readWafeqStudentDocumentDetail:mocks.receipt,downloadWafeqStudentDocument:vi.fn()}));
 vi.mock('@/components/student-finance/student-finance',()=>({StudentFinance:()=>null}));
 vi.mock('@/components/crud-page',()=>({db:{rpc:mocks.rpc}}));
 vi.mock('@/lib/export',()=>({exportXlsx:mocks.xlsx,exportPagePdf:mocks.pdf,printPage:mocks.print}));
@@ -45,5 +46,5 @@ it('reopening and refreshing a statement re-reads Wafeq rather than keeping the 
 });
 it('an unconfirmed Wafeq receipt is not printable as an official payment',async()=>{
  mocks.documents.mockResolvedValue(JSON.stringify({payments:[{...payments[0],journal:null}],invoices:[]}));mocks.receipt.mockResolvedValue(JSON.stringify({...payments[0],journal:null}));
- show(<WafeqAccountDocuments students={[students[0]!]} mode="receipts" />);fireEvent.click(screen.getByRole('button',{name:'سندات القبض من وافق'}));await screen.findByText('PAY-1');fireEvent.click(screen.getByRole('button',{name:'عرض سند وافق'}));await screen.findByTestId('wafeq-receipt-preview');expect(screen.queryByRole('button',{name:'PDF'})).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:'طباعة'})).not.toBeInTheDocument();
+ show(<WafeqAccountDocuments students={[students[0]!]} mode="receipts" />);fireEvent.click(screen.getByRole('button',{name:'سندات القبض من وافق'}));await screen.findByText('PAY-1');fireEvent.click(screen.getByRole('button',{name:'عرض سند وافق'}));await screen.findByText('بانتظار تأكيد وافق؛ لا يُتاح طبع سند مؤكد.');expect(screen.queryByRole('button',{name:'PDF'})).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:'طباعة'})).not.toBeInTheDocument();
 });

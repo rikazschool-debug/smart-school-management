@@ -193,11 +193,12 @@ export async function phase2Documents(actor: string, org: string, connection: st
   const { approvedDocumentScopes, decorateDocument } = await import('./wafeq-documents.server');
   const scopes = await approvedDocumentScopes(actor, org, connection, studentId);
   const keep = (i: P2Row) => readableDocument(i, String(contactId), caps['family'] === true, branches, String(secret['wafeq_organization_id']));
-  const invoices = await phase2Read(actor, org, connection, 'invoices', 'invoices', { contact: String(contactId) }, undefined, scope);
-  let credits: P2Row[] = [], creditError: string | null = null;
-  try { credits = await phase2Read(actor, org, connection, 'credit-notes', 'creditNotes', { contact: String(contactId) }, undefined, scope); } catch { creditError = 'تعذر قراءة الإشعارات الدائنة؛ ليست نتيجة فارغة مؤكدة'; }
-  let payments: P2Row[] = [], paymentError: string | null = null;
-  try { payments = await phase2Read(actor, org, connection, 'payments', 'payments', { contact: String(contactId) }, undefined, scope); } catch { paymentError = 'تعذر قراءة سندات وافق؛ تحقق من تصريح قراءة المدفوعات، ولا تعني النتيجة عدم وجودها'; }
+  const [invoices, creditRead, paymentRead] = await Promise.all([
+    phase2Read(actor, org, connection, 'invoices', 'invoices', { contact: String(contactId) }, undefined, scope),
+    phase2Read(actor, org, connection, 'credit-notes', 'creditNotes', { contact: String(contactId) }, undefined, scope).then(rows => ({ rows, error: null as string | null })).catch(() => ({ rows: [] as P2Row[], error: 'تعذر قراءة الإشعارات الدائنة؛ ليست نتيجة فارغة مؤكدة' })),
+    phase2Read(actor, org, connection, 'payments', 'payments', { contact: String(contactId), expand: 'contact,paid_through_account,journal' }, undefined, scope).then(rows => ({ rows, error: null as string | null })).catch(() => ({ rows: [] as P2Row[], error: 'تعذر قراءة سندات وافق؛ تحقق من تصريح قراءة المدفوعات، ولا تعني النتيجة عدم وجودها' })),
+  ]);
+  const credits = creditRead.rows, creditError = creditRead.error, payments = paymentRead.rows, paymentError = paymentRead.error;
   const freshCaps = p2Row(await rpc('_wf_p2_authorize', { _actor: actor, _org: org, _connection: connection, _student: studentId, _action: 'read' }));
   const fresh = await supabaseAdmin.from('wf_customer_links').select('wafeq_contact_id,verified_at,wafeq_organization_id').eq('org_id', org).eq('connection_id', connection).eq('party_id', studentId).eq('party_kind', 'student').is('ended_at', null).single();
   if (fresh.error || !fresh.data.verified_at || fresh.data.wafeq_contact_id !== contactId || fresh.data.wafeq_organization_id !== secret['wafeq_organization_id']) throw new Error('تغير ربط الطالب أثناء القراءة');

@@ -19,7 +19,7 @@ export function lazyList<T>(f: () => T[]): T[] {
 
 /** Amount with the currency in the current language («ر.س» / «SAR»); Latin digits in both. */
 export const money = (v: unknown) => getLang() === "ar"
-  ? `${num(v).toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tx("sf.sar")}`
+  ? `${num(v).toLocaleString("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tx("sf.sar")}`
   : `${num(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tx("sf.sar")}`;
 const BASE_KIND = lazyMap(() => ({ tuition: tx("sf.052"), transport: tx("sf.053"), both: tx("sf.kboth") })) as Record<string, string>;
 /** Extra-fee dues use kind «extra:<fee id>»; they read as «رسوم إضافية» wherever only the kind is known. */
@@ -32,9 +32,9 @@ export const PRICE_STATUS: Record<string, string> = lazyMap(() => ({ draft: tx("
 export const DISCOUNT_STATUS: Record<string, string> = lazyMap(() => ({ active: tx("sf.388"), scheduled: tx("sf.dscheduled"), expired: tx("sf.dexpired"), disabled: tx("sf.ddisabled") }));
 export const COLLECTION_STATUS: Record<string, string> = lazyMap(() => ({ pending_accounting: tx("sf.cpending"), reversed: tx("sf.399") }));
 export const TERM_LABEL = (t: number) => (t === 1 ? tx("sf.095") : tx("sf.096"));
-/** Arabic output is exactly what the pages produced before (ar-SA); only English uses en-GB. */
-export const fmtDateTime = (d: Date | string | number) => new Date(d).toLocaleString(getLang() === "ar" ? "ar-SA" : "en-GB", { timeZone: "Asia/Riyadh" });
-export const fmtDateShort = (d: Date | string | number) => new Date(d).toLocaleDateString(getLang() === "ar" ? "ar-SA" : "en-GB", { timeZone: "Asia/Riyadh" });
+/** Preserve language and calendar; display Western digits everywhere. */
+export const fmtDateTime = (d: Date | string | number) => new Date(d).toLocaleString(getLang() === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { timeZone: "Asia/Riyadh" });
+export const fmtDateShort = (d: Date | string | number) => new Date(d).toLocaleDateString(getLang() === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { timeZone: "Asia/Riyadh" });
 /** Gregorian Latin-digit stamp with an explicit style (receipts, adjustment logs). */
 export const fmtStamp = (d: Date | string | number, dateStyle: "short" | "medium") => new Date(d).toLocaleString(getLang() === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { timeZone: "Asia/Riyadh", dateStyle, timeStyle: "short" });
 /** Name sort that follows the interface language. */

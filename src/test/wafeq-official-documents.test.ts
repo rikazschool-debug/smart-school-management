@@ -11,7 +11,7 @@ describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
     expect(officialReceiptHtml(r, who)).not.toContain('عمّ الطالبة');
     expect(r.allocations).toEqual([{ invoice: 'INV-1', amount: '300.05' }, { invoice: 'INV-2', amount: '200.00' }]);
     const html = officialReceiptHtml(r, who);
-    for (const value of ['PAY-0007', '2026-12-20', '500.05', 'SAR', 'مدى — الضاحية', 'INV-1', '300.05', 'INV-2', '200.00', '0002', 'العميل في وافق']) expect(html).toContain(value);
+    for (const value of ['PAY-0007', '2026-12-20', '500.05', 'ريال سعودي', 'مدى — الضاحية', 'INV-1', '300.05', 'INV-2', '200.00', '0002', 'العميل في وافق']) expect(html).toContain(value);
   });
   it('leaves the Wafeq number empty and says waiting until the payment is confirmed', () => {
     for (const p of [null, { ...payment, journal: null }]) {

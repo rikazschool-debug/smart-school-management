@@ -87,7 +87,7 @@ export function calcLine(amount: number, taxable: boolean, rate: number, inclusi
 }
 
 /** Date and time in the active language (Latin digits, Riyadh time). Replaces the Arabic-only admin formatter. */
-export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(getLang() === "ar" ? "ar-SA" : "en-GB", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(getLang() === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 
 /** Dates inside printed/PDF documents: Latin digits, year-first, 24h — the rule statementHtml already uses.
  *  An ar-SA date+time string reorders itself inside an RTL paragraph (the time lands to the left of the date),

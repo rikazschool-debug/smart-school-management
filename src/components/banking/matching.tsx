@@ -18,8 +18,8 @@ import { CLASS_LABELS, FACTOR_LABELS, MATCH_STATUS_LABELS, MATCH_TABS, MATCH_TAB
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- RPC rows are untyped jsonb
 type J = any;
 const rpc = async <T,>(fn: string, args: Record<string, unknown>): Promise<T> => { const { data, error } = await db.rpc(fn as never, args as never); if (error) throw error; return data as T; };
-const money = (v: unknown) => v == null ? "—" : new Intl.NumberFormat("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(v));
-const when = (v: unknown) => v ? new Date(String(v)).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—";
+const money = (v: unknown) => v == null ? "—" : new Intl.NumberFormat("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(v));
+const when = (v: unknown) => v ? new Date(String(v)).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—";
 const errText = (e: unknown) => { const m = (e as Error)?.message ?? ""; return m.includes("conflict") ? "يوجد تعارض: ارفض الاقتراحات المنافسة أولًا" : m.includes("reason") ? "السبب مطلوب" : m.includes("not allowed") ? "لا تملك صلاحية هذا الإجراء" : m.includes("exceeds") || m.includes("fully matched") ? "المبلغ يتجاوز المتاح في الحركة أو الطلب" : m.includes("changed") ? "تغير الاقتراح، أعد التحميل" : m || "تعذر تنفيذ الإجراء"; };
 const classVariant = (c: string) => c === "strong" ? "default" : c === "conflict" ? "destructive" : "outline";
 

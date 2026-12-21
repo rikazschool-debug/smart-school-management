@@ -6,48 +6,43 @@ import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { selectCls } from '@/components/ui/native-select';
 import { LoadingState, ErrorState } from '@/components/states';
-import { getWafeqStudentConnections, readWafeqStudentStatement, readWafeqStudentDocuments, readWafeqStudentDocumentDetail, downloadWafeqStudentDocument } from '@/lib/wafeq-phase2.functions';
+import { getWafeqStudentConnections, readWafeqStudentStatement, readWafeqStudentDocuments, readWafeqStudentDocumentDetail } from '@/lib/wafeq-phase2.functions';
 import { p2Row, p2Rows } from '@/lib/wafeq-phase2';
 import { wafeqStatementDateView, wafeqVisibleReference } from '@/lib/wafeq/statement';
 import { officialReceipt, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
 import { exportPagePdf, exportXlsx, printPage } from '@/lib/export';
-import { prepareOfficialDocumentPrint } from '@/lib/official-document-print';
-import { officialStatementHtml } from './wafeq-official-docs';
+import { useSession } from '@/lib/session';
+import { useWafeqReceiptNumber } from './wafeq-receipt-number';
+import { officialReceiptHtml, officialStatementHtml } from './wafeq-official-docs';
 
-export type AccountingStudent = { id: string; name: string };
+export type AccountingStudent = { id: string; name: string; number?: string | null };
 const kinds: Record<string, string> = { invoice: 'فاتورة', payment: 'سند قبض', credit: 'إشعار دائن', adjustment: 'قيد أو تسوية' };
 /** Same authorized GET-only source for every entry. Identity choices never supply financial values. */
 export function WafeqAccountDocuments({ students, mode = 'statement', paymentId, label, preferredConnectionId }: { students: AccountingStudent[]; mode?: 'statement' | 'receipts'; paymentId?: string; label?: string; preferredConnectionId?: string }) {
+  const { user, active } = useSession();
   const [open, setOpen] = useState(false), [studentId, setStudentId] = useState(students[0]?.id ?? ''), [connectionId, setConnectionId] = useState('');
   const [from, setFrom] = useState(''), [to, setTo] = useState(''), [receiptId, setReceiptId] = useState(''), [fileError, setFileError] = useState('');
-  const getConnections = useServerFn(getWafeqStudentConnections), readStatement = useServerFn(readWafeqStudentStatement), readDocuments = useServerFn(readWafeqStudentDocuments), readReceipt = useServerFn(readWafeqStudentDocumentDetail), downloadReceipt = useServerFn(downloadWafeqStudentDocument);
+  const getConnections = useServerFn(getWafeqStudentConnections), readStatement = useServerFn(readWafeqStudentStatement), readDocuments = useServerFn(readWafeqStudentDocuments), readReceipt = useServerFn(readWafeqStudentDocumentDetail);
   const student = students.find(s => s.id === studentId);
-  const connections = useQuery({ queryKey: ['wafeq', 'account-doc-connections', studentId], enabled: open && !!student, queryFn: () => getConnections({ data: { studentId } }), retry: false, staleTime: 0 });
+  const connections = useQuery({ queryKey: ['wafeq', 'account-doc-connections', user.id, active?.key, studentId], enabled: open && !!student, queryFn: () => getConnections({ data: { studentId } }), retry: false, staleTime: 30 * 60_000, gcTime: 60 * 60_000, refetchOnWindowFocus: false });
   const allowed = connections.data ?? [];
   const connection = allowed.find(c => c.id === connectionId) ?? (!connectionId && allowed.length === 1 ? allowed[0] : undefined);
   const base = connection && student ? { orgId: connection.orgId, connectionId: connection.id, studentId } : undefined;
-  const source = useQuery({ queryKey: ['wafeq', 'account-doc-source', mode, studentId, connection?.id], enabled: open && !!base, queryFn: async () => p2Row(JSON.parse(await (mode === 'statement' ? readStatement : readDocuments)({ data: base! }))), retry: false, staleTime: 0, refetchOnMount: 'always' });
+  const source = useQuery({ queryKey: ['wafeq', 'account-doc-source', user.id, active?.key, mode, studentId, connection?.id], enabled: open && !!base, queryFn: async () => p2Row(JSON.parse(await (mode === 'statement' ? readStatement : readDocuments)({ data: base! }))), retry: false, staleTime: mode === 'statement' ? 0 : 30 * 60_000, gcTime: 60 * 60_000, refetchOnMount: mode === 'statement' ? 'always' : false, refetchOnWindowFocus: false });
   const selectedReceipt = receiptId || paymentId || '';
   const receipts = p2Rows(source.data?.['payments']);
-  const receipt = useQuery({ queryKey: ['wafeq', 'account-doc-receipt', studentId, connection?.id, selectedReceipt], enabled: open && mode === 'receipts' && !!base && !!selectedReceipt && receipts.some(p => p['id'] === selectedReceipt), queryFn: async () => p2Row(JSON.parse(await readReceipt({ data: { ...base!, kind: 'payment', documentId: selectedReceipt } }))), retry: false, staleTime: 0, refetchOnMount: 'always' });
+  const receipt = useQuery({ queryKey: ['wafeq', 'account-doc-receipt', user.id, active?.key, studentId, connection?.id, selectedReceipt], enabled: open && mode === 'receipts' && !!base && !!selectedReceipt , queryFn: async () => p2Row(JSON.parse(await readReceipt({ data: { ...base!, kind: 'payment', documentId: selectedReceipt } }))), retry: false, staleTime: mode === 'statement' ? 0 : 30 * 60_000, gcTime: 60 * 60_000, refetchOnMount: mode === 'statement' ? 'always' : false, refetchOnWindowFocus: false });
   const statement = source.data;
   const invalidPeriod = !!from && !!to && from > to;
   const view = mode === 'statement' && statement && statement['status'] !== 'incomplete' && !invalidPeriod ? wafeqStatementDateView(String(statement['opening']), p2Rows(statement['lines']).map(l => ({ id: String(l['id']), date: String(l['date']), kind: String(l['kind']), reference: String(l['reference'] ?? ''), description: String(l['description'] ?? ''), debit: String(l['debit']), credit: String(l['credit']), balance: String(l['balance']) })), from, to) : null;
   const lines: OfficialStatementLine[] = (view?.lines ?? []).map(l => ({ date: l.date, kind: kinds[l.kind ?? 'adjustment'] ?? kinds['adjustment']!, reference: wafeqVisibleReference(l.reference), description: l.description || 'لم يُرجع وافق بيانًا لهذه الحركة', debit: l.debit, credit: l.credit, balance: l.balance }));
-  const model = receipt.data ? officialReceipt(receipt.data, p2Rows(source.data?.['invoices'])) : null;
-  const identity = { student: student?.name ?? '', school: '', studentNumber: null };
+  const rawModel = receipt.data ? officialReceipt(receipt.data, p2Rows(source.data?.['invoices'])) : null;
+  const identity = { student: student?.name ?? '', school: '', studentNumber: student?.number ?? null };
   const title = `${mode === 'statement' ? 'كشف حساب وافق' : 'سند قبض وافق'} — ${student?.name ?? ''}`;
   const statementHtml = () => officialStatementHtml({ ...identity, period: `${from || 'من البداية'} — ${to || 'حتى آخر حركة'}`, opening: view?.opening ?? '', closing: view?.closing ?? '', providerClosing: String(statement?.['providerClosing'] ?? ''), matched: statement?.['status'] === 'matched', lines });
-  const officialFile = useQuery({ queryKey: ['wafeq', 'account-doc-original', studentId, connection?.id, selectedReceipt], enabled: open && mode === 'receipts' && !!base && !!model?.confirmed, retry: false, staleTime: 0, refetchOnWindowFocus: false, queryFn: async () => {
-    const file = await downloadReceipt({ data: { ...base!, kind: 'payment', documentId: selectedReceipt } });
-    return { ...file, html: await prepareOfficialDocumentPrint(file.base64) };
-  } });
-  const downloadOriginal = () => {
-    const file = officialFile.data; if (!file) return;
-    const bytes = Uint8Array.from(atob(file.base64), char => char.charCodeAt(0));
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    const a = document.createElement('a'); a.href = url; a.download = file.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30_000);
-  };
+  const officialNumber = useWafeqReceiptNumber(base ? { ...base, documentId: selectedReceipt } : undefined, open && mode === 'receipts' && !!rawModel?.confirmed && !rawModel.number);
+  const model = rawModel && officialNumber.data ? { ...rawModel, number: officialNumber.data, missing: rawModel.missing.filter(key => key !== 'number') } : rawModel;
+  const receiptHtml = () => officialReceiptHtml(officialNumber.isFetching && model ? { ...model, missing: model.missing.filter(key => key !== 'number') } : model!, identity);
   const reset = () => { setFrom(''); setTo(''); setReceiptId(''); setFileError(''); };
   const files = (html: () => string, excel: () => void) => <div className="flex flex-wrap gap-2"><Button size="sm" onClick={() => void exportPagePdf(title, html()).catch(() => setFileError('تعذر تجهيز PDF من بيانات وافق'))}>PDF</Button><Button size="sm" variant="outline" onClick={excel}>Excel</Button><Button size="sm" variant="outline" onClick={() => { try { printPage(title, html()); } catch { setFileError('تعذر فتح الطباعة؛ اسمح بالنوافذ المنبثقة ثم أعد المحاولة.'); } }}>طباعة</Button></div>;
   return <><Button size="sm" variant="outline" disabled={!students.length} onClick={() => { reset(); setStudentId(students[0]?.id ?? ''); setConnectionId(preferredConnectionId ?? ''); setOpen(true); }}>{label ?? (mode === 'statement' ? 'كشف الحساب' : 'سندات القبض من وافق')}</Button>
@@ -56,8 +51,8 @@ export function WafeqAccountDocuments({ students, mode = 'statement', paymentId,
       {students.length > 1 && <label className="grid gap-2 text-sm">الطالب<select aria-label="طالب كشف وافق" className={selectCls('w-full')} value={studentId} onChange={e => { setStudentId(e.target.value); setConnectionId(''); reset(); }}>{students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>}
       {connections.isPending ? <LoadingState /> : connections.error ? <ErrorState message="تعذر قراءة الاتصالات المصرح بها؛ لا يوجد كشف محلي بديل." onRetry={() => void connections.refetch()} /> : !allowed.length ? <p role="alert">لا يوجد اتصال وافق متاح لهذا الطالب ضمن صلاحياتك؛ كشف الحساب والسندات غير متاحين.</p> : <>
         <label className="grid gap-2 text-sm">اتصال وافق<select aria-label="اتصال كشف وافق" className={selectCls('w-full')} value={connection?.id ?? ''} onChange={e => { setConnectionId(e.target.value); reset(); }}><option value="">اختر الاتصال</option>{allowed.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-        {base && <Button size="sm" variant="outline" disabled={source.isFetching} onClick={() => { setReceiptId(''); void source.refetch(); }}>تحديث من وافق</Button>}
-        {base && source.isFetching ? <LoadingState /> : source.error ? <ErrorState message="تعذرت قراءة وافق؛ لا يُعرض رصيد أو سند محلي بديل." onRetry={() => void source.refetch()} /> : source.data && mode === 'statement' ? <>
+        {base && <Button size="sm" variant="outline" disabled={source.isFetching} onClick={() => { void source.refetch(); if (mode === 'receipts' && selectedReceipt) { void receipt.refetch(); if (!rawModel?.number) void officialNumber.refetch(); } }}>تحديث من وافق</Button>}
+        {base && source.isPending ? <LoadingState /> : source.error ? <ErrorState message="تعذرت قراءة وافق؛ لا يُعرض رصيد أو سند محلي بديل." onRetry={() => void source.refetch()} /> : source.data && mode === 'statement' ? <>
           {statement?.['status'] === 'incomplete' ? <p role="alert">كشف وافق غير مكتمل؛ تعذر إثبات جميع الحركات أو نطاقها. لا يُعرض رصيد صفري بديلًا.</p> : <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[['افتتاحي الفترة', view?.opening], ['ختامي الفترة', view?.closing], ['رصيد مستندات وافق', statement?.['providerClosing']], ['دفعات غير مخصصة', statement?.['unallocated']]].map(([name, value]) => <div key={String(name)} className="rounded-xl border bg-card p-3"><p className="text-xs text-muted-foreground">{String(name)}</p><p className="mt-2 font-bold"><bdi>{value == null ? 'غير متاح' : String(value)}</bdi></p></div>)}</div>
             <p role={statement?.['status'] === 'matched' ? 'status' : 'alert'}>{statement?.['status'] === 'matched' ? 'رصيد القيود مطابق لمستندات وافق.' : 'يوجد فرق بين القيود ومستندات وافق؛ راجع الفرق قبل اعتماد الكشف.'}</p>
@@ -69,8 +64,13 @@ export function WafeqAccountDocuments({ students, mode = 'statement', paymentId,
           {!!source.data['paymentScopeNotice'] && <p role="alert">توجد سندات لا يمكن إثبات نطاقها؛ لم تُعرض.</p>}
           {!receipts.length && !source.data['paymentError'] && <p>لم يُرجع وافق سندات يمكن إثبات ارتباطها بهذا الطالب؛ لا توجد سندات محلية بديلة.</p>}
           {!!paymentId && !receipts.some(p => p['id'] === paymentId) && <p role="alert">سند وافق المطلوب غير متاح في القراءة المصرح بها؛ لا تُستخدم أرقام سندات ركاز بدلًا منه.</p>}
-          <div className="space-y-2">{receipts.map(p => <div key={String(p['id'])} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3"><div><p>سند وافق: <bdi>{wafeqVisibleReference(p['payment_number'] ?? p['reference']) || 'رقم السند غير متاح من وافق'}</bdi></p><p className="text-sm text-muted-foreground"><bdi>{String(p['date'] ?? 'غير متاح')} · {String(p['amount'] ?? 'غير متاح')} {String(p['currency'] ?? '')}</bdi></p></div><Button size="sm" variant="outline" onClick={() => setReceiptId(String(p['id']))}>عرض سند وافق</Button></div>)}</div>
-          {receipt.isFetching ? <LoadingState /> : receipt.error ? <ErrorState message="تعذرت قراءة سند وافق؛ لا يوجد سند محلي بديل." onRetry={() => void receipt.refetch()} /> : model && <>{!model.confirmed ? <p role="alert">بانتظار تأكيد وافق؛ لا يُتاح طبع سند مؤكد.</p> : officialFile.isPending ? <p role="status">جارٍ تجهيز سند وافق الأصلي بكامل حقوله…</p> : officialFile.error ? <ErrorState message="تعذر تجهيز سند وافق الأصلي؛ لا تُطبع نسخة محلية ناقصة بدلًا منه." onRetry={() => void officialFile.refetch()} /> : officialFile.data && <><p>النسخة الأصلية الصادرة من وافق، بما فيها رقم السند وبيانات العميل والتحصيل.</p><div data-testid="wafeq-receipt-preview" className="wafeq-original-preview overflow-x-auto rounded-xl border p-4"><style>{`.wafeq-original-preview .official-print-page{width:100%;height:auto;min-height:0;margin:0}.wafeq-original-preview .official-print-page img{max-width:100%;max-height:none;height:auto}`}</style><div dangerouslySetInnerHTML={{ __html: officialFile.data.html }} /></div><div className="flex flex-wrap gap-2"><Button size="sm" onClick={downloadOriginal}>PDF</Button><Button size="sm" variant="outline" onClick={() => { try { printPage(officialFile.data!.filename, officialFile.data!.html); } catch { setFileError('تعذر فتح الطباعة؛ اسمح بالنوافذ المنبثقة ثم أعد المحاولة.'); } }}>طباعة</Button></div></>}</>}
+          <div className="space-y-2">{receipts.map(p => <div key={String(p['id'])} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3"><div><p>سند وافق: <bdi>{wafeqVisibleReference(p['payment_number']) || (p['id'] === selectedReceipt ? officialNumber.data : '') || 'رقم السند غير متاح من وافق'}</bdi></p><p className="text-sm text-muted-foreground"><bdi>{String(p['date'] ?? 'غير متاح')} · {String(p['amount'] ?? 'غير متاح')}</bdi><span className="block text-xs">{p['currency'] === 'SAR' ? 'ريال سعودي' : String(p['currency'] ?? '')}</span></p></div><Button size="sm" variant="outline" onClick={() => setReceiptId(String(p['id']))}>عرض سند وافق</Button></div>)}</div>
+          {receipt.isPending && !!selectedReceipt ? <LoadingState /> : receipt.error ? <ErrorState message="تعذرت قراءة سند وافق؛ لا يوجد سند محلي بديل." onRetry={() => void receipt.refetch()} /> : model && <>{!model.confirmed ? <p role="alert">بانتظار تأكيد وافق؛ لا يُتاح طبع سند مؤكد.</p> : <>
+            {officialNumber.isFetching && <p role="status">جارٍ قراءة الرقم الرسمي للسند من وافق…</p>}
+            <div data-testid="wafeq-receipt-preview" className="overflow-x-auto rounded-xl border bg-card p-4"><div dangerouslySetInnerHTML={{ __html: receiptHtml() }} /></div>
+            {!officialNumber.isFetching && !model.missing.length && files(receiptHtml, () => exportXlsx({ title, note: 'المصدر: وافق', filters: [] }, ['رقم السند','التاريخ','العميل','طريقة السداد','المبلغ','العملة'], [[model.number ?? '',model.date ?? '',model.customer ?? '',model.method ?? '',model.amount ?? '',model.currency === 'SAR' ? 'ريال سعودي' : model.currency ?? '']]))}
+          </>}</>}
+
 
         </> : null}
       </>}

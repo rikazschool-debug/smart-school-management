@@ -83,7 +83,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
       </div>
 
       {year && <PreviousBalances prev={prev} canSetup={!!f.caps["setup"]} onCredit={(p, refund) => setCreditFor({ p, refund })} />}
-      {f.credit_moves?.length > 0 && <Section title={tx("sf.586")}>{f.credit_moves.map((m) => <div key={m["id"]} className="flex flex-wrap gap-2 text-xs"><b>{m["kind"] === "refund" ? tx("sf.587") : tx("sf.588")}</b><span>{money(m["amount"])}</span><span className="text-muted-foreground">{new Date(m["created_at"]).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh" })}</span>{m["reason"] && <span className="text-muted-foreground">— {m["reason"]}</span>}</div>)}</Section>}
+      {f.credit_moves?.length > 0 && <Section title={tx("sf.586")}>{f.credit_moves.map((m) => <div key={m["id"]} className="flex flex-wrap gap-2 text-xs"><b>{m["kind"] === "refund" ? tx("sf.587") : tx("sf.588")}</b><span>{money(m["amount"])}</span><span className="text-muted-foreground">{new Date(m["created_at"]).toLocaleDateString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</span>{m["reason"] && <span className="text-muted-foreground">— {m["reason"]}</span>}</div>)}</Section>}
 
       <div className="grid gap-x-6 gap-y-2 md:grid-cols-2">
       <Section title={tx("sf.257")} count={f.transport.length}>{f.transport.length ? f.transport.map((t) => <div key={t["id"]} className="flex flex-wrap gap-2 text-xs"><b>{TERM_LABEL(t["term"])}</b>{t["active"] ? <><span>{TRANSPORT_LABEL[t["transport_type"]]}</span><span>{tx("sf.243")} {t["bus"]?.code ?? "—"} ({t["bus"]?.plate ?? ""})</span><span>{tx("sf.032")} {t["starts"]}</span></> : <span className="text-muted-foreground">{tx("sf.068")}</span>}<span className="w-full break-words">العنوان: {t["address"] || "—"}</span>{t["exempt"] && <span className="rounded bg-muted px-1">{tx("sf.293")}</span>}</div>) : <EmptyDetail text={tx("sf.589")} />}</Section>
@@ -124,7 +124,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
       {f.events.length > 0 && <Section title={tx("sf.604")} count={f.events.length}>
         <ol className="ms-2 border-s border-border">{[...f.events].reverse().slice(0, 30).map((e) => <li key={e["id"]} className="relative ps-5 py-3 first:pt-1 last:pb-1">
           <span aria-hidden className="absolute -start-1 top-4 size-2 rounded-full bg-primary ring-4 ring-background" />
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span className="text-sm font-medium">{EVENT_LABEL[e["action"]] ?? e["action"]}</span><time className="text-xs tabular-nums text-muted-foreground" dateTime={e["created_at"]}>{new Date(e["created_at"]).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" })}</time></div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span className="text-sm font-medium">{EVENT_LABEL[e["action"]] ?? e["action"]}</span><time className="text-xs tabular-nums text-muted-foreground" dateTime={e["created_at"]}>{new Date(e["created_at"]).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</time></div>
           {e["reason"] && <p className="mt-1 break-words text-xs text-muted-foreground">{e["reason"]}</p>}
         </li>)}</ol>
       </Section>}

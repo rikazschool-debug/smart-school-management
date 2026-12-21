@@ -4,6 +4,7 @@ import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
 const mocks=vi.hoisted(()=>({connections:vi.fn(),read:vi.fn(),statement:vi.fn(),detail:vi.fn(),download:vi.fn(),preparePrint:vi.fn(),print:vi.fn()}));
 vi.mock('@/lib/official-document-print',()=>({prepareOfficialDocumentPrint:mocks.preparePrint}));
 vi.mock('@/lib/export',()=>({printPage:mocks.print}));
+vi.mock('@/lib/session',()=>({useSession:()=>({user:{id:'user'},active:{key:'scope'}})}));
 vi.mock('@tanstack/react-start',()=>({useServerFn:(fn:unknown)=>fn}));
 vi.mock('@/lib/wafeq-phase2.functions',()=>{
  const names=['simulateWafeqMultiInvoice','readWafeqMultiInvoiceSimulation','downloadWafeqStudentDocument','getWafeqScopedStudentReference','readWafeqStudentDocumentDetail','getWafeqStudentConnections','readWafeqStudentInvoiceDetail','previewWafeqMultiInvoice','readWafeqStudentDocuments','readWafeqStudentStatement','downloadWafeqStudentInvoice','simulateWafeqStudentCredit','lookupWafeqScopedStudent','saveWafeqScopedStudentReference'];

@@ -4,10 +4,11 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 vi.mock('@/lib/session', () => ({ useSession: () => ({ user: { id: 'user' }, active: { key: 'school-context' } }) }));
-const mocks = vi.hoisted(() => ({ connections: vi.fn(), documents: vi.fn() }));
+const mocks = vi.hoisted(() => ({ connections: vi.fn(), documents: vi.fn(), download: vi.fn(), number: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqReceiptConnections: mocks.connections, readWafeqStudentDocuments: mocks.documents }));
+vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqReceiptConnections: mocks.connections, readWafeqStudentDocuments: mocks.documents, downloadWafeqStudentDocument: mocks.download }));
 vi.mock('@/components/student-finance/wafeq-account-documents', () => ({ WafeqAccountDocuments: ({ label }: { label?: string }) => <button>{label ?? 'عرض السند'}</button> }));
+vi.mock('@/lib/wafeq/receipt-number', () => ({ receiptNumberFromPdf: mocks.number }));
 import { WafeqReceiptRegister } from '@/components/student-finance/wafeq-receipt-register';
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 function setup(count = 12, linkedIds?: string[]) {
@@ -17,11 +18,11 @@ function setup(count = 12, linkedIds?: string[]) {
   const matches = (q: string, id: unknown) => { const s = students.find(s => s.id === id); return q === `ولي ${id}` || !!s && (s.full_name.includes(q) || s.student_no === q); };
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqReceiptRegister schoolId="school" students={students} matches={matches} /></QueryClientProvider>);
 }
-it('loads every authorized student automatically across batches without a student selector', async () => {
+it('loads every authorized student automatically in one completed result without a student selector', async () => {
   setup(259, ['student-0', 'student-99', 'student-150', 'student-201', 'student-258']);
   await waitFor(() => expect(screen.getByRole('status').textContent).toBe('5 سند من وافق'));
   expect(mocks.documents).toHaveBeenCalledTimes(5);
-  expect(mocks.connections).toHaveBeenCalledTimes(3);
+  expect(mocks.connections).toHaveBeenCalledTimes(1);
   expect(screen.queryByRole('combobox')).toBeNull();
   expect(screen.getAllByText('رسوم دراسية')).toHaveLength(5);
   expect(screen.getByText('RC-student-258')).toBeTruthy();
@@ -71,4 +72,30 @@ it('retains receipts across section navigation and refreshes after settlement in
   await client.invalidateQueries({ queryKey: ['wafeq'] });
   expect(mocks.documents.mock.calls.length).toBeGreaterThan(calls);
   await waitFor(() => expect(screen.getByRole('status').textContent).toBe('2 سند من وافق'));
+});
+
+it('does not publish a progressively incomplete list while a later student is still being read', async () => {
+  let finish!: () => void;
+  const gate = new Promise<void>(resolve => { finish = resolve; });
+  setup(2);
+  const original = mocks.documents.getMockImplementation()!;
+  mocks.documents.mockImplementation(async (args) => { if (args.data.studentId === 'student-1') await gate; return original(args); });
+  await waitFor(() => expect(mocks.documents).toHaveBeenCalledTimes(2));
+  expect(screen.queryByText('RC-student-0')).toBeNull();
+  expect(screen.getByRole('status').textContent).toBe('جارٍ قراءة قائمة السندات كاملة من وافق…');
+  finish();
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('2 سند من وافق'));
+});
+it('retrieves and searches the official serial from Wafeq PDF rather than displaying a payment reference', async () => {
+  setup(1);
+  mocks.documents.mockResolvedValueOnce(JSON.stringify({ invoices: [], payments: [{ id: 'pay-source', reference: 'RZ-DIRECT-REFERENCE', amount: '500', date: '2026-12-21', currency: 'SAR' }] }));
+  mocks.download.mockResolvedValueOnce({ base64: 'authorized-source' });
+  mocks.number.mockResolvedValueOnce('SYS-CUS-PAY-10');
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('1 سند من وافق'));
+  expect(screen.getByText('SYS-CUS-PAY-10')).toBeTruthy();
+  expect(screen.queryByText('RZ-DIRECT-REFERENCE')).toBeNull();
+  expect(screen.getByText('ريال سعودي')).toBeTruthy();
+  fireEvent.change(screen.getByRole('textbox', { name: 'بحث في سندات وافق' }), { target: { value: 'SYS-CUS-PAY-10' } });
+  expect(screen.getByText('طالب 0')).toBeTruthy();
+  expect(mocks.download).toHaveBeenCalledWith({ data: { studentId: 'student-0', orgId: 'org', connectionId: 'connection', documentId: 'pay-source', kind: 'payment' } });
 });

@@ -17,7 +17,7 @@ type Info = {
   need: { id: string; ref: string; status: string; estimate: number | null; spent: number | null } | null;
 };
 const NEED_STATUS: Record<string, string> = lazyI18n(() => ({ draft: tr("ws22.mt.needpanel.1"), awaiting_assignment: tr("ws22.mt.needpanel.2"), in_progress: tr("ws22.mt.needpanel.3"), closed: tr("ws22.mt.needpanel.4"), closed_partial: tr("ws22.mt.needpanel.5"), cancelled: tr("ws22.mt.needpanel.6") }));
-const money = (n: number | null | undefined) => (n == null ? "—" : tr("ws22.mt.needpanel.7", { toLocaleString: Number(n).toLocaleString(getLang() === "ar" ? "ar-SA" : "en-GB") }));
+const money = (n: number | null | undefined) => (n == null ? "—" : tr("ws22.mt.needpanel.7", { toLocaleString: Number(n).toLocaleString(getLang() === "ar" ? "ar-SA-u-nu-latn" : "en-GB") }));
 
 /** Purchase need linked to a maintenance request. Maintenance staff only suggest items; the principal creates the need; money flows through procurement. */
 

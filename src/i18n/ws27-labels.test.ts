@@ -43,11 +43,11 @@ describe("ws/27 label adapters: Arabic output stays identical to the shared orig
   it("locale helpers reproduce the original locale strings under ar", () => {
     expect(localeOf()).toBe("ar-SA-u-nu-latn");
     expect(localeOf(undefined, true)).toBe("ar-SA-u-ca-gregory-nu-latn");
-    expect(localeArSA()).toBe("ar-SA");
+    expect(localeArSA()).toBe("ar-SA-u-nu-latn");
     // Call sites that used plain "ar-SA" must format identically through localeArSA().
     const opts: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit" };
-    expect(new Date(TS).toLocaleTimeString(localeArSA(), opts)).toBe(new Date(TS).toLocaleTimeString("ar-SA", opts));
-    expect(new Date(TS).toLocaleString(localeArSA())).toBe(new Date(TS).toLocaleString("ar-SA"));
+    expect(new Date(TS).toLocaleTimeString(localeArSA(), opts)).toBe(new Date(TS).toLocaleTimeString("ar-SA-u-nu-latn", opts));
+    expect(new Date(TS).toLocaleString(localeArSA())).toBe(new Date(TS).toLocaleString("ar-SA-u-nu-latn"));
   });
 });
 

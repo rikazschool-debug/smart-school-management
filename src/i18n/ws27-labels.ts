@@ -20,8 +20,8 @@ import { UNAV_KIND } from "@/lib/timetable-model";
 
 const isAr = () => getLang() === "ar";
 
-/** For call sites whose original locale was plain "ar-SA": ar keeps "ar-SA" (Hijri, Arabic digits); en uses the batch locale. */
-export const localeArSA = () => (isAr() ? "ar-SA" : localeOf());
+/** Preserve language and calendar; display Western digits everywhere. */
+export const localeArSA = () => (isAr() ? "ar-SA-u-nu-latn" : localeOf());
 
 const EN_DAY_STATUS: Record<string, string> = {
   present: "Present",
