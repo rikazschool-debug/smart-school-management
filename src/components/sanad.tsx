@@ -24,9 +24,11 @@ import { askSanad, executeSanadCollection } from "@/lib/sanad.functions";
 import type {
   SanadCollectionPreview,
   SanadMessage,
+  SanadActionPreview,
   SanadReply,
   SanadToolView,
 } from "@/lib/sanad-contract";
+import { SanadPlacementCard } from "./sanad-placement-card";
 import { useWorkspaceYear } from "@/lib/workspace-year";
 
 type ChatMessage = {
@@ -34,7 +36,7 @@ type ChatMessage = {
   role: "user" | "assistant";
   text: string;
   tools: SanadToolView[];
-  action: SanadCollectionPreview | null;
+  action: SanadActionPreview | null;
 };
 type Execution = {
   status: string;
@@ -209,10 +211,12 @@ function CollectionCard({ preview }: { preview: SanadCollectionPreview }) {
 }
 
 export function Sanad({
+  orgId,
   schoolId,
   role,
   roleLabel,
 }: {
+  orgId: string;
   schoolId: string | null;
   role: string;
   roleLabel: string;
@@ -227,13 +231,14 @@ export function Sanad({
   const textarea = useRef<HTMLTextAreaElement | null>(null);
   useEffect(() => {
     setMessages([]);
-  }, [schoolId, role, yearId]);
+  }, [orgId, schoolId, role, yearId]);
   useEffect(() => {
     if (open && !busy) textarea.current?.focus();
   }, [open, busy]);
   const mutation = useMutation({
     mutationFn: async (input: {
       data: {
+        orgId: string;
         schoolId: string | null;
         yearId: string | null;
         roleLabel: string;
@@ -256,7 +261,13 @@ export function Sanad({
     setBusy(true);
     try {
       const reply = await mutation.mutateAsync({
-        data: { schoolId, yearId, roleLabel, messages: [...history, { role: "user", text }] },
+        data: {
+          orgId,
+          schoolId,
+          yearId,
+          roleLabel,
+          messages: [...history, { role: "user", text }],
+        },
       });
       setMessages([
         ...next,
@@ -342,7 +353,7 @@ export function Sanad({
                   className="justify-start p-2 text-start"
                   icon={<Bot className="size-8" />}
                   title="مرحبًا، أنا سند"
-                  description="أقرأ السجلات المسموح بها عبر أدوات ظاهرة. السداد التجريبي يحتاج معاينة وتأكيدًا مستقلًا، والمحادثة غير محفوظة."
+                  description="أقرأ السجلات المسموح بها عبر أدوات ظاهرة. السداد والتسكين التجريبيان يحتاجان معاينة وتأكيدًا مستقلًا، والمحادثة غير محفوظة."
                 >
                   <div className="mt-2 flex flex-wrap justify-center gap-2">
                     {suggestions.map((s) => (
@@ -380,7 +391,12 @@ export function Sanad({
                       ))}
                     </div>
                   )}
-                  {message.action && <CollectionCard preview={message.action} />}
+                  {message.action &&
+                    ("kind" in message.action ? (
+                      <SanadPlacementCard preview={message.action} />
+                    ) : (
+                      <CollectionCard preview={message.action} />
+                    ))}
                 </Message>
               ))}
               {busy && (

@@ -49,7 +49,7 @@ export class TestRun {
     const ids = (ss ?? []).map((x) => x.id as string);
     const foreign = ids.filter((id) => !this.schools.has(id));
     if (foreign.length) throw new Error(`[${this.label} ${this.id}] refusing purge of org ${orgId}: schools not created by this run: ${foreign.join(",")}`);
-    const bySchool = ["sanad_actions", "grade_results", "gradebooks", "grade_periods", "grade_plans", "homework", "files", "post_comments", "classroom_posts", "substitutions", "teacher_absences", "timetable_slots", "timetables", "teacher_unavailability", "teacher_loads", "vice_scopes", "supervisor_teachers", "rooms", "periods", "school_day_settings", "file_policies",
+    const bySchool = ["sanad_placements", "sanad_actions", "grade_results", "gradebooks", "grade_periods", "grade_plans", "homework", "files", "post_comments", "classroom_posts", "substitutions", "teacher_absences", "timetable_slots", "timetables", "teacher_unavailability", "teacher_loads", "vice_scopes", "supervisor_teachers", "rooms", "periods", "school_day_settings", "file_policies",
       "circulars", "comm_settings", "classrooms", "enrollments", "student_guardians", "teacher_assignments", "courses", "students", "guardians", "teachers", "subjects", "departments", "sections", "grades", "stages", "terms", "academic_years"];
     // service-only SQL purge handles owner-only guards and append-only HR rows in one transaction
     const pr = await this.admin.rpc("_purge_test_org", { _org: orgId, _confirm: "purge:" + orgId });

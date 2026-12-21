@@ -1,6 +1,11 @@
-import { GatewayError, streamResponse, type ResponsesInputItem } from "@lovable.dev/ai-gateway";
+import {
+  GatewayError,
+  streamChatCompletion,
+  type GeminiChatMessage,
+} from "@lovable.dev/ai-gateway";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { SanadCollectionPreview, SanadMessage, SanadToolView } from "./sanad-contract";
+import type { SanadActionPreview, SanadMessage, SanadToolView } from "./sanad-contract";
+import { SANAD_ACADEMIC_TOOLS } from "./sanad-academic.server";
 import { runSanadTool, sanadToolError, type SanadContext } from "./sanad-tools.server";
 
 const nullableString = { type: ["string", "null"] } as const;
@@ -111,6 +116,7 @@ const tools = [
       additionalProperties: false,
     },
   },
+  ...SANAD_ACADEMIC_TOOLS.map((tool) => ({ type: "function" as const, ...tool })),
 ];
 
 function instructions(ctx: SanadContext) {
@@ -121,13 +127,13 @@ function instructions(ctx: SanadContext) {
 البحث: عند تعدد الطلاب أو عدم التطابق اطلب الاسم أو رقم ركاز/C-Smart. لا تختر طالبًا من تشابه اسم وحده.
 التنفيذ: الأداة prepare_collection تنشئ معاينة فقط. اطلب البيانات الناقصة فقط. اسم المسدد إلزامي إن لم يوجد افتراضي محفوظ. لا تستخدم اسم ولي الأمر كمسدد بلا تأكيد. عند ظهور المعاينة قل بوضوح إنها بانتظار تأكيد المستخدم، ولا تقل «تم السداد». لا يوجد لديك أي أداة تنفيذ؛ التنفيذ يتم من زر مستقل بعد التأكيد ويعيد فحص الصلاحية.
 النطاق الحالي: schoolId=${ctx.schoolId ?? "group"} وyearId=${ctx.yearId ?? "unselected"}. مرر null ليستخدم الخادم السياق الحالي؛ لا تخترع معرفات.
-إن لم توجد أداة آمنة للطلب، اذكر أنه غير مدعوم حاليًا وما البديل داخل ركاز. لا تدّعي دعم إضافة طالب أو حضور أو جداول أو نقل أو HR أو تصدير قبل توفر أداة فعلية.`;
+إن لم توجد أداة آمنة للطلب، اذكر أنه غير مدعوم حاليًا وما البديل داخل ركاز. الأدوات الأكاديمية تقرأ الشعب والتسكين والجدول المنشور وإحصاءات الإرشاد المحجوبة حسب الصلاحية. prepare_placement معاينة فقط لا تنفذ إلا بالتأكيد المستقل. لا تدّعي دعم إضافة طالب أو كتابة حضور أو تعديل جداول أو نقل فروع أو HR أو تصدير.`;
 }
-function inputMessage(message: SanadMessage): ResponsesInputItem {
+function inputMessage(message: SanadMessage): GeminiChatMessage {
   return {
     role: message.role === "model" ? "assistant" : "user",
     content: message.text.slice(0, 5000),
-  } as ResponsesInputItem;
+  };
 }
 function safeError(error: unknown) {
   if (error instanceof GatewayError) {
@@ -145,43 +151,56 @@ export async function runSanadAgent(
   db: SupabaseClient,
   messages: SanadMessage[],
   ctx: SanadContext,
-): Promise<{ text: string; tools: SanadToolView[]; action: SanadCollectionPreview | null }> {
+): Promise<{ text: string; tools: SanadToolView[]; action: SanadActionPreview | null }> {
   const views: SanadToolView[] = [];
-  let action: SanadCollectionPreview | null = null;
-  let input = messages.slice(-12).map(inputMessage);
+  let action: SanadActionPreview | null = null;
+  let input: GeminiChatMessage[] = [
+    { role: "system", content: instructions(ctx) },
+    ...messages.slice(-12).map(inputMessage),
+  ];
   try {
     for (let round = 0; round < 3; round++) {
-      const stream = await streamResponse({
-        model: "openai/gpt-6-astra",
-        instructions: instructions(ctx),
-        input,
-        tools,
+      const stream = await streamChatCompletion({
+        model: "google/gemini-3-flash-preview",
+        messages: input,
+        tools: tools.map((tool) => ({
+          type: "function" as const,
+          function: { name: tool.name, description: tool.description, parameters: tool.parameters },
+        })),
         tool_choice: "auto",
       });
       let text = "";
-      const calls: Array<{ call_id: string; name: string; arguments: string }> = [];
+      const pending = new Map<number, { call_id: string; name: string; arguments: string }>();
       for await (const event of stream) {
-        if (event.type === "response.output_text.delta") text += event.delta;
-        if (event.type === "response.output_item.done" && event.item.type === "function_call") {
-          calls.push({
-            call_id: event.item.call_id,
-            name: event.item.name,
-            arguments: event.item.arguments,
-          });
+        for (const choice of event.choices) {
+          text += choice.delta.content ?? "";
+          for (const call of choice.delta.tool_calls ?? []) {
+            const current = pending.get(call.index) ?? { call_id: "", name: "", arguments: "" };
+            if (call.id) current.call_id = call.id;
+            if (call.function?.name) current.name += call.function.name;
+            if (call.function?.arguments) current.arguments += call.function.arguments;
+            pending.set(call.index, current);
+          }
         }
       }
+      const calls = [...pending.values()];
       if (!calls.length)
         return { text: text.trim() || "لم يصل رد نصي. لم تُنفذ أي عملية.", tools: views, action };
       if (views.length + calls.length > 8) throw new Error("too_many_tools");
-      const next: ResponsesInputItem[] = [...input];
-      const outputs: ResponsesInputItem[] = [];
+      const next: GeminiChatMessage[] = [
+        ...input,
+        {
+          role: "assistant",
+          content: text || null,
+          tool_calls: calls.map((call) => ({
+            type: "function",
+            id: call.call_id,
+            function: { name: call.name, arguments: call.arguments },
+          })),
+        },
+      ];
+      const outputs: GeminiChatMessage[] = [];
       for (const call of calls) {
-        next.push({
-          type: "function_call",
-          call_id: call.call_id,
-          name: call.name,
-          arguments: call.arguments,
-        } as ResponsesInputItem);
         let parsed: Record<string, unknown> = {};
         let result;
         try {
@@ -196,16 +215,19 @@ export async function runSanadAgent(
         views.push(result.view);
         if (result.action) action = result.action;
         outputs.push({
-          type: "function_call_output",
-          call_id: call.call_id,
-          output: JSON.stringify(result.output).slice(0, 24000),
-        } as ResponsesInputItem);
+          role: "tool",
+          tool_call_id: call.call_id,
+          content:
+            JSON.stringify(result.output).length > 24000
+              ? JSON.stringify({ error: "النتيجة كبيرة؛ ضيق نطاق الطلب" })
+              : JSON.stringify(result.output),
+        });
       }
       input = [...next, ...outputs];
     }
     return {
       text: action
-        ? "المعاينة جاهزة. راجع البيانات ثم استخدم زر التأكيد؛ لم يُسجل السداد بعد."
+        ? "المعاينة جاهزة. راجع البيانات ثم استخدم زر التأكيد؛ لم يُنفذ التغيير بعد."
         : "تمت القراءات المطلوبة. اطلب توضيحًا إذا احتجت.",
       tools: views,
       action,

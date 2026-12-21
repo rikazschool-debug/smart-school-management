@@ -518,7 +518,7 @@ function Shell() {
           </PageMetaProvider>
           <ConfirmHost />
         </main>
-        <Sanad schoolId={active.schoolId ?? null} role={active.role} roleLabel={ROLE_LABELS[active.role] ?? ""} />
+        {active.orgId && <Sanad orgId={active.orgId} schoolId={active.schoolId ?? null} role={active.role} roleLabel={ROLE_LABELS[active.role] ?? ""} />}
       </div>
     </div>
   );

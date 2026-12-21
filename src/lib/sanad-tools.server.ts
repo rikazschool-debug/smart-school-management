@@ -1,3 +1,5 @@
+import { sanadScope } from "./sanad-scope.server";
+import { runSanadAcademic, SANAD_ACADEMIC_TOOLS } from "./sanad-academic.server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { distributeCollection } from "./student-finance/allocation";
 import {
@@ -9,11 +11,13 @@ import {
   SANAD_METHODS,
   SANAD_METHOD_LABELS,
   type SanadCollectionPreview,
+  type SanadActionPreview,
   type SanadToolView,
 } from "./sanad-contract";
 import { KIND_LABEL, TERM_LABEL } from "./student-finance/labels";
 
 export type SanadContext = {
+  orgId?: string;
   userId: string;
   schoolId: string | null;
   yearId: string | null;
@@ -22,7 +26,7 @@ export type SanadContext = {
 export type SanadToolResult = {
   output: unknown;
   view: SanadToolView;
-  action?: SanadCollectionPreview;
+  action?: SanadActionPreview;
 };
 type Args = Record<string, unknown>;
 type Student = {
@@ -70,6 +74,11 @@ const titles: Record<string, string> = {
   student_homework: "قراءة الواجبات",
   school_finance_summary: "قراءة ملخص الرسوم",
   prepare_collection: "تجهيز معاينة السداد",
+  school_sections: "قراءة الشعب",
+  student_placement: "قراءة تسكين الطالب",
+  student_schedule: "قراءة الجدول المنشور",
+  guidance_summary: "قراءة إحصاءات الإرشاد",
+  prepare_placement: "تجهيز معاينة التسكين",
 };
 const obj = (value: unknown): Record<string, unknown> =>
   value && typeof value === "object" && !Array.isArray(value)
@@ -104,7 +113,7 @@ async function audit(
     _count: count,
   });
 }
-async function student(db: SupabaseClient, id: string) {
+async function student(db: SupabaseClient, id: string, ctx: SanadContext) {
   const { data, error } = await db
     .from("students")
     .select("id,full_name,student_no,csmart_no,school_id,is_synthetic")
@@ -112,7 +121,9 @@ async function student(db: SupabaseClient, id: string) {
     .maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) throw new Error("الطالب غير موجود أو خارج نطاق صلاحيتك");
-  return data as Student;
+  const row = data as Student;
+  await sanadScope(db, ctx, row.school_id);
+  return row;
 }
 async function account(db: SupabaseClient, studentId: string, yearId: string | null) {
   return obj(await rpc(db, "sf_get", { _student: studentId, _year: yearId })) as Account;
@@ -172,13 +183,15 @@ async function findStudents(db: SupabaseClient, args: Args, ctx: SanadContext) {
   const escaped = query.replace(/[\\%,()"]/g, " ").trim();
   if (!escaped) throw new Error("اكتب اسم الطالب أو رقمه");
   const schoolId = str(args["schoolId"]) || ctx.schoolId;
-  const columns = "id,full_name,student_no,csmart_no,school_id,is_synthetic";
+  if (schoolId) await sanadScope(db, ctx, schoolId);
+  const columns = "id,full_name,student_no,csmart_no,school_id,is_synthetic,schools!inner(org_id)";
   let exact = db
     .from("students")
     .select(columns)
     .or(`student_no.eq.${escaped},csmart_no.eq.${escaped}`)
     .limit(8);
   if (schoolId) exact = exact.eq("school_id", schoolId);
+  if (ctx.orgId) exact = exact.eq("schools.org_id", ctx.orgId);
   const exactResult = await exact;
   if (exactResult.error) throw new Error(exactResult.error.message);
   let rows = (exactResult.data ?? []) as Student[];
@@ -191,16 +204,23 @@ async function findStudents(db: SupabaseClient, args: Args, ctx: SanadContext) {
       .order("full_name")
       .limit(8);
     if (schoolId) byName = byName.eq("school_id", schoolId);
+    if (ctx.orgId) byName = byName.eq("schools.org_id", ctx.orgId);
     const nameResult = await byName;
     if (nameResult.error) throw new Error(nameResult.error.message);
     rows = (nameResult.data ?? []) as Student[];
   }
   await audit(db, schoolId || null, "find_students", null, "completed", rows.length);
-  return { students: rows.map(publicStudent), count: rows.length, exactNumber };
+  return {
+    students: rows.map(publicStudent),
+    count: rows.length,
+    exactNumber,
+    limitedTo: 8,
+    note: "العدد هو عدد النتائج المعروضة وليس إجمالي طلاب المدرسة",
+  };
 }
 async function studentAccount(db: SupabaseClient, args: Args, ctx: SanadContext) {
   const id = required(args, "studentId");
-  const row = await student(db, id);
+  const row = await student(db, id, ctx);
   const value = await account(db, id, ctx.yearId);
   await audit(
     db,
@@ -212,13 +232,28 @@ async function studentAccount(db: SupabaseClient, args: Args, ctx: SanadContext)
   );
   return { ...accountFacts(value), student: publicStudent(row) };
 }
-async function familyAccounts(db: SupabaseClient) {
-  const data = obj(await rpc(db, "sf_family", {}));
-  const children = Array.isArray(data["children"]) ? data["children"].map(obj) : [];
+async function familyAccounts(db: SupabaseClient, ctx: SanadContext) {
+  if (ctx.schoolId) await sanadScope(db, ctx);
+  const data = obj(await rpc(db, "sf_family", ctx.yearId ? { _year: ctx.yearId } : {}));
+  let children = (Array.isArray(data["children"]) ? data["children"].map(obj) : []).filter(
+    (child) => !ctx.schoolId || obj(child["student"])["school_id"] === ctx.schoolId,
+  );
+  if (ctx.orgId && children.length) {
+    const schools = await db.from("schools").select("id").eq("org_id", ctx.orgId);
+    if (schools.error) throw new Error("تعذر تحديد مدارس المجموعة");
+    const allowed = new Set((schools.data ?? []).map((row) => row.id));
+    children = children.filter((child) => allowed.has(str(obj(child["student"])["school_id"])));
+  }
   const result = children.map((child) => {
     const value = child as Account;
+    const childStudent = obj(value.student);
     return {
-      student: value.student,
+      student: {
+        id: str(childStudent["id"]),
+        name: str(childStudent["full_name"]) || str(childStudent["name"]),
+        number: str(childStudent["csmart_no"]) || str(childStudent["student_no"]),
+        schoolId: str(childStudent["school_id"]),
+      },
       yearKey: value.year_key,
       summary: value.summary,
       openFees: openObligations(value).map((f) => ({
@@ -243,12 +278,15 @@ async function familyAccounts(db: SupabaseClient) {
 async function attendance(db: SupabaseClient, args: Args, ctx: SanadContext) {
   const studentId = str(args["studentId"]);
   const schoolId = studentId
-    ? (await student(db, studentId)).school_id
+    ? (await student(db, studentId, ctx)).school_id
     : str(args["schoolId"]) || ctx.schoolId;
   if (!schoolId && !studentId) throw new Error("حدد الطالب أو المدرسة");
+  const scope = await sanadScope(db, ctx, schoolId, null, true);
   let q = db
     .from("attendance_days")
     .select("student_id,date,status,late_minutes")
+    .gte("date", scope.start)
+    .lte("date", scope.end)
     .order("date", { ascending: false })
     .limit(20);
   if (studentId) q = q.eq("student_id", studentId);
@@ -268,27 +306,33 @@ async function attendance(db: SupabaseClient, args: Args, ctx: SanadContext) {
 async function homework(db: SupabaseClient, args: Args, ctx: SanadContext) {
   const studentId = str(args["studentId"]);
   const schoolId = studentId
-    ? (await student(db, studentId)).school_id
+    ? (await student(db, studentId, ctx)).school_id
     : str(args["schoolId"]) || ctx.schoolId;
   if (!schoolId) throw new Error("حدد المدرسة أولًا");
-  const { data, error } = await db
+  const scope = await sanadScope(db, ctx, schoolId, null, true);
+  let q = db
     .from("homework")
-    .select("id,title,due_at,status,created_at")
+    .select("id,title,due_at,status,created_at,homework_targets!inner(student_id,removed_at)")
     .eq("school_id", schoolId)
+    .eq("year_id", scope.year)
     .order("created_at", { ascending: false })
     .limit(15);
+  if (studentId)
+    q = q.eq("homework_targets.student_id", studentId).is("homework_targets.removed_at", null);
+  const { data, error } = await q;
   if (error) throw new Error(error.message);
   await audit(db, schoolId, "student_homework", studentId || null, "completed", data?.length ?? 0);
   return {
     homework: data ?? [],
     count: data?.length ?? 0,
-    note: "هذه واجبات المدرسة المصرح بها؛ درجة طالب محدد تُقرأ من حسابه المدرسي لا من رسومه.",
+    note: "هذه الواجبات المستهدفة المصرح بها في العام المحدد، وليست إثباتًا على التسليم أو الدرجة.",
   };
 }
 async function financeSummary(db: SupabaseClient, args: Args, ctx: SanadContext) {
   const schoolId = str(args["schoolId"]) || ctx.schoolId;
   const yearId = str(args["yearId"]) || ctx.yearId;
   if (!schoolId || !yearId) throw new Error("يلزم تحديد المدرسة والعام الدراسي");
+  await sanadScope(db, ctx, schoolId, yearId, true);
   const data = await rpc(db, "sf_dashboard", { _school: schoolId, _year: yearId });
   await audit(db, schoolId, "school_finance_summary", null, "completed", 1);
   return data;
@@ -299,7 +343,7 @@ async function prepareCollection(
   ctx: SanadContext,
 ): Promise<{ output: unknown; action: SanadCollectionPreview | null }> {
   const studentId = required(args, "studentId");
-  const row = await student(db, studentId);
+  const row = await student(db, studentId, ctx);
   const value = await account(db, studentId, ctx.yearId);
   const amount = Number(args["amount"]);
   if (amount <= 0 || !Number.isFinite(amount) || Math.round(amount * 100) !== amount * 100)
@@ -435,17 +479,17 @@ async function prepareCollection(
   };
 }
 
-export async function runSanadTool(
+async function runSanadToolUnchecked(
   db: SupabaseClient,
   name: string,
   args: Args,
   ctx: SanadContext,
 ): Promise<SanadToolResult> {
   let output: unknown;
-  let action: SanadCollectionPreview | undefined;
+  let action: SanadActionPreview | undefined;
   if (name === "find_students") output = await findStudents(db, args, ctx);
   else if (name === "student_account") output = await studentAccount(db, args, ctx);
-  else if (name === "family_accounts") output = await familyAccounts(db);
+  else if (name === "family_accounts") output = await familyAccounts(db, ctx);
   else if (name === "student_attendance") output = await attendance(db, args, ctx);
   else if (name === "student_homework") output = await homework(db, args, ctx);
   else if (name === "school_finance_summary") output = await financeSummary(db, args, ctx);
@@ -453,6 +497,19 @@ export async function runSanadTool(
     const result = await prepareCollection(db, args, ctx);
     output = result.output;
     action = result.action === null ? undefined : result.action;
+  } else if (SANAD_ACADEMIC_TOOLS.some((tool) => tool.name === name)) {
+    const result = await runSanadAcademic(db, name, args, ctx);
+    output = result.output;
+    action = result.action;
+    if (name !== "prepare_placement")
+      await audit(
+        db,
+        ctx.schoolId,
+        name,
+        str(args["studentId"]) || null,
+        "completed",
+        Number(obj(output)["count"] ?? 1),
+      );
   } else throw new Error("الأداة غير مدعومة");
   const count = typeof obj(output)["count"] === "number" ? Number(obj(output)["count"]) : 1;
   return {
@@ -461,7 +518,10 @@ export async function runSanadTool(
     view: {
       id: crypto.randomUUID(),
       name,
-      title: titles[name] ?? name,
+      title:
+        titles[name] ??
+        SANAD_ACADEMIC_TOOLS.find((tool) => tool.name === name)?.description.split(".")[0] ??
+        name,
       status: "completed",
       summary:
         name === "prepare_collection"
@@ -471,14 +531,49 @@ export async function runSanadTool(
   };
 }
 
+export async function runSanadTool(
+  db: SupabaseClient,
+  name: string,
+  args: Args,
+  ctx: SanadContext,
+): Promise<SanadToolResult> {
+  try {
+    return await runSanadToolUnchecked(db, name, args, ctx);
+  } catch (error) {
+    // Audit no private error text; an unauthorized audit scope must not hide the original refusal.
+    try {
+      await audit(
+        db,
+        ctx.schoolId,
+        /^[a-z_]+$/.test(name) ? name : "unknown_tool",
+        null,
+        "error",
+        0,
+      );
+    } catch {
+      /* no authorized audit scope */
+    }
+    throw error;
+  }
+}
+
 export function sanadToolError(name: string, error: unknown): SanadToolResult {
-  const message = error instanceof Error ? error.message : "تعذرت العملية";
+  const raw = error instanceof Error ? error.message : "تعذرت العملية";
+  const message =
+    /[a-f0-9]{8}-[a-f0-9-]{27,}|permission denied|relation |column |function |constraint|invalid input/i.test(
+      raw,
+    )
+      ? "الطلب غير متاح في نطاق صلاحيتك أو تعذرت قراءة السجل؛ لم تُنفذ عملية"
+      : raw;
   return {
     output: { error: message },
     view: {
       id: crypto.randomUUID(),
       name,
-      title: titles[name] ?? name,
+      title:
+        titles[name] ??
+        SANAD_ACADEMIC_TOOLS.find((tool) => tool.name === name)?.description.split(".")[0] ??
+        name,
       status: "error",
       summary: message,
     },

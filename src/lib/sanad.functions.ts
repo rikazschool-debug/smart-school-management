@@ -5,6 +5,7 @@ import type { SanadReply } from "./sanad-contract";
 
 const messageSchema = z.object({ role: z.enum(["user", "model"]), text: z.string().max(5000) });
 const askSchema = z.object({
+  orgId: z.string().uuid(),
   schoolId: z.string().uuid().nullable(),
   yearId: z.string().uuid().nullable().optional(),
   roleLabel: z.string().max(100).optional(),
@@ -15,11 +16,24 @@ export const askSanad = createServerFn({ method: "POST" })
   .inputValidator((data) => askSchema.parse(data))
   .handler(async ({ data, context }): Promise<SanadReply> => {
     const { runSanadAgent } = await import("./sanad-agent.server");
+    const { sanadIdentity } = await import("./sanad-identity");
+    let q = context.supabase
+      .from("memberships")
+      .select("role")
+      .eq("user_id", context.userId)
+      .eq("is_active", true);
+    if (data.orgId) q = q.eq("org_id", data.orgId);
+    if (data.schoolId) q = q.or(`school_id.eq.${data.schoolId},school_id.is.null`);
+    const memberships = await q;
+    if (memberships.error || !memberships.data?.length)
+      throw new Error("لا توجد عضوية نشطة في النطاق المحدد");
+    const identity = sanadIdentity(memberships.data);
     return runSanadAgent(context.supabase, data.messages, {
+      ...(data.orgId ? { orgId: data.orgId } : {}),
       userId: context.userId,
       schoolId: data.schoolId,
       yearId: data.yearId ?? null,
-      roleLabel: data.roleLabel ?? "مستخدم ركاز",
+      roleLabel: identity.roleLabel,
     });
   });
 
@@ -89,5 +103,38 @@ export const executeSanadCollection = createServerFn({ method: "POST" })
         bank || receipt?.status === "pending"
           ? "تم تسجيل التحويل وهو بانتظار اعتماد المحاسب."
           : "تم تسجيل السداد وإصدار السند الداخلي في ركاز؛ لا يُعد سند وافق رسميًا.",
+    };
+  });
+
+export const executeSanadPlacement = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => z.object({ actionId: z.string().uuid() }).parse(data))
+  .handler(async ({ data, context }) => {
+    const { isConnectionTestBackend } = await import("./connection-test-policy");
+    if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
+      throw new Error("التنفيذ متاح في بيئة الاختبار فقط");
+    const r = await context.supabase.rpc("sanad_placement_execute", { _action: data.actionId });
+    if (r.error)
+      return { status: "failed", message: "رُفض التسكين؛ تحقق من الصلاحية والعام وبيانات الطالب." };
+    const value = r.data as { status: string; enrollmentId?: string; replayed?: boolean };
+    if (value.status !== "succeeded" || !value.enrollmentId)
+      return {
+        status: "failed",
+        message: "لم يُنفذ التغيير. المعاينة قديمة أو الشعبة غير متاحة؛ التسكين السابق محفوظ.",
+      };
+    const verified = await context.supabase
+      .from("enrollments")
+      .select("id,section_id")
+      .eq("id", value.enrollmentId)
+      .maybeSingle();
+    if (verified.error || !verified.data)
+      return {
+        status: "unknown",
+        message: "تعذر قراءة نتيجة التسكين؛ لا تبدأ عملية أخرى قبل مراجعة سجل الطالب.",
+      };
+    return {
+      status: "succeeded",
+      replayed: value.replayed === true,
+      message: "تم التسكين وتحقق سند من ظهوره في سجل الطالب.",
     };
   });

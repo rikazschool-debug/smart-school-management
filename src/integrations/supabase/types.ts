@@ -24851,6 +24851,101 @@ export type Database = {
           },
         ]
       }
+      sanad_placements: {
+        Row: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at: string
+          enrollment_id: string | null
+          error_code: string | null
+          executed_at: string | null
+          expires_at: string
+          id: string
+          org_id: string
+          school_id: string
+          section_id: string
+          status: string
+          student_id: string
+          year_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at?: string
+          enrollment_id?: string | null
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at?: string
+          id?: string
+          org_id: string
+          school_id: string
+          section_id: string
+          status?: string
+          student_id: string
+          year_id: string
+        }
+        Update: {
+          actor?: string
+          before_state?: NonNullable<Json>
+          created_at?: string
+          enrollment_id?: string | null
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at?: string
+          id?: string
+          org_id?: string
+          school_id?: string
+          section_id?: string
+          status?: string
+          student_id?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_placements_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       school_day_settings: {
         Row: {
           day_end: string | null
@@ -46873,6 +46968,16 @@ export type Database = {
           _tool: string
         }
         Returns: undefined
+      }
+      sanad_placement_execute: { Args: { _action: string }; Returns: Json }
+      sanad_placement_prepare: {
+        Args: {
+          _school: string
+          _section: string
+          _student: string
+          _year: string
+        }
+        Returns: Json
       }
       save_attendance_policy: {
         Args: {

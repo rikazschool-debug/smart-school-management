@@ -1,10 +1,17 @@
+# Sanad continuation — 21 Dec 2026
+- [x] Requested Gemini through the existing gateway; real-model tool and browser acceptance.
+- [x] Organization/school/explicit-year boundaries and scoped academic read tools.
+- [x] Durable confirmed same-school placement via student_place; execution/replay/stale/capacity/refusal evidence.
+- [x] Final 49/49 isolated checks, 32/32 unit/regression checks, 8/8 real Gemini browser; scoped ESLint 0/0, build OK, fixture retired.
+- Remaining academic packages are explicitly unimplemented in the report; no blanket completion claim. New finance/HR/transport writes and production wait on independent approval.
+
 # Sanad agent — 21 Dec 2026
 - [x] Scoped read tools and audit; exact student-number precedence.
 - [x] Confirmed synthetic-student collection with retry identity; no Wafeq sending.
 - [x] Rebuilt chat with tool progress, previews and execution result.
 - [x] Real test-database execution (14/14), real-model browser journey (7/7) and targeted regression checks (31/31).
 - [ ] Execution for real students remains intentionally preview-only pending a separately approved non-test rollout.
-- [ ] Non-finance write tools and general exports are not implemented; attendance/homework tools are read-only.
+- [ ] Other academic write tools and general exports remain unimplemented; placement is implemented, attendance/homework remain read-only.
 
 # Audit items 6 and 8 — 21 Dec 2026
 - [x] Item 8: six route files export only Route; shared labels/helpers moved to components/lib.

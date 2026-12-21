@@ -16,6 +16,8 @@ const env = Object.fromEntries(
 );
 const URL = env.VITE_SUPABASE_URL,
   PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+if (URL !== "https://czoaudsfbinpkwqsmhrd.supabase.co" || process.env["SUPABASE_URL"] !== URL)
+  throw new Error("Sanad acceptance is test-only");
 const shim =
   (key: string) =>
   (input: RequestInfo | URL, init: RequestInit = {}) => {
@@ -60,9 +62,23 @@ async function makeUser(tag: string) {
   const c = client();
   const session = must(await c.auth.signInWithPassword({ email, password }), "sign in");
   tracker.addUser(session.user.id);
-  return { c, id: session.user.id };
+  return { c, id: session.user.id, email };
 }
 let org = "";
+let kept = false;
+if (process.argv.includes("--teardown")) {
+  const fx = JSON.parse(readFileSync("/tmp/browser/sanad-academic/fixture.json", "utf8")) as {
+    org: string;
+    school: string;
+    schools?: string[];
+    users: string[];
+  };
+  for (const school of fx.schools ?? [fx.school]) tracker.addSchool(school);
+  await tracker.purgeOrg(fx.org);
+  for (const id of fx.users) await admin.auth.admin.deleteUser(id);
+  console.log("SANAD_FIXTURE_RETIRED_AND_USERS_REMOVED");
+  process.exit(0);
+}
 try {
   const owner = await makeUser("owner");
   const outsider = await makeUser("outsider");
@@ -189,7 +205,13 @@ try {
     "price",
   );
   must(await owner.c.rpc("sf_create_tuition", { _student: studentId, _year: year }), "tuition");
-  const ctx = { userId: owner.id, schoolId: school, yearId: year, roleLabel: "مدير النظام" };
+  const ctx = {
+    orgId: org,
+    userId: owner.id,
+    schoolId: school,
+    yearId: year,
+    roleLabel: "مدير النظام",
+  };
 
   const found = await runSanadTool(
     owner.c,
@@ -381,6 +403,455 @@ try {
       ).data?.length,
     denied,
   );
+
+  // Same-school academic action, persisted preview, idempotency and safe rejection.
+  const target = must(
+    await owner.c
+      .from("sections")
+      .insert({
+        school_id: school,
+        grade_id: grade,
+        year_id: year,
+        term_id: term,
+        name: "ب",
+        capacity: 1,
+      })
+      .select("id")
+      .single(),
+    "target section",
+  ).id;
+  const sectionRead = await runSanadTool(owner.c, "school_sections", {}, ctx);
+  check(
+    "section tool reads both actual offered sections",
+    (sectionRead.output as { count: number }).count === 2,
+    sectionRead.output,
+  );
+  const placeRead = await runSanadTool(owner.c, "student_placement", { studentId }, ctx);
+  check(
+    "placement read reflects the existing enrollment",
+    JSON.stringify(placeRead.output).includes(section),
+    placeRead.output,
+  );
+  const placed = await runSanadTool(
+    owner.c,
+    "prepare_placement",
+    { studentId, sectionId: target },
+    ctx,
+  );
+  const placement = placed.action;
+  if (!placement || !("kind" in placement)) throw new Error("placement preview missing");
+  check(
+    "placement preview does not change enrollment",
+    must(
+      await admin
+        .from("enrollments")
+        .select("section_id")
+        .eq("student_id", studentId)
+        .eq("status", "active")
+        .single(),
+      "prior enrollment",
+    ).section_id === section,
+  );
+  const executed = must(
+    await owner.c.rpc("sanad_placement_execute", { _action: placement.actionId }),
+    "execute placement",
+  ) as { status: string; enrollmentId: string };
+  check(
+    "confirmed placement executes through canonical RPC and appears in Rikaz",
+    executed.status === "succeeded" &&
+      must(
+        await owner.c
+          .from("enrollments")
+          .select("section_id")
+          .eq("id", executed.enrollmentId)
+          .single(),
+        "new enrollment",
+      ).section_id === target,
+    executed,
+  );
+  const replay = must(
+    await owner.c.rpc("sanad_placement_execute", { _action: placement.actionId }),
+    "replay placement",
+  ) as { enrollmentId: string; replayed: boolean };
+  check(
+    "placement retry returns original enrollment with no duplicate",
+    replay.replayed &&
+      replay.enrollmentId === executed.enrollmentId &&
+      must(
+        await admin
+          .from("enrollments")
+          .select("id")
+          .eq("student_id", studentId)
+          .eq("status", "active"),
+        "active count",
+      ).length === 1,
+    replay,
+  );
+  check(
+    "another actor cannot execute the placement preview",
+    !!(await outsider.c.rpc("sanad_placement_execute", { _action: placement.actionId })).error,
+  );
+  const stale = must(
+    await owner.c.rpc("sanad_placement_prepare", {
+      _student: studentId,
+      _section: section,
+      _school: school,
+      _year: year,
+    }),
+    "stale preview",
+  ) as { actionId: string };
+  must(
+    await owner.c.rpc("student_place", { _student: studentId, _section: section }),
+    "change after preview",
+  );
+  const staleResult = must(
+    await owner.c.rpc("sanad_placement_execute", { _action: stale.actionId }),
+    "stale execution",
+  ) as { status: string; code: string };
+  check(
+    "changed enrollment invalidates preview without undoing newer placement",
+    staleResult.status === "failed" &&
+      staleResult.code === "preview_stale" &&
+      must(
+        await admin
+          .from("enrollments")
+          .select("section_id")
+          .eq("student_id", studentId)
+          .eq("status", "active")
+          .single(),
+        "stale state",
+      ).section_id === section,
+    staleResult,
+  );
+  const fullPreview = must(
+    await owner.c.rpc("sanad_placement_prepare", {
+      _student: studentId,
+      _section: target,
+      _school: school,
+      _year: year,
+    }),
+    "capacity preview",
+  ) as { actionId: string };
+  const blocker = must(
+    await owner.c
+      .from("students")
+      .insert({
+        school_id: school,
+        full_name: `طالب سعة اصطناعي ${stamp}`,
+        is_synthetic: true,
+        status: "active",
+      })
+      .select("id")
+      .single(),
+    "capacity student",
+  ).id;
+  must(
+    await owner.c.rpc("student_place", { _student: blocker, _section: target }),
+    "fill capacity",
+  );
+  const fullResult = must(
+    await owner.c.rpc("sanad_placement_execute", { _action: fullPreview.actionId }),
+    "capacity refusal",
+  ) as { status: string };
+  check(
+    "capacity failure rolls back and preserves prior active enrollment",
+    fullResult.status === "failed" &&
+      must(
+        await admin
+          .from("enrollments")
+          .select("section_id")
+          .eq("student_id", studentId)
+          .eq("status", "active")
+          .single(),
+        "capacity state",
+      ).section_id === section,
+    fullResult,
+  );
+  const noYear = await runSanadTool(owner.c, "school_sections", {}, { ...ctx, yearId: null }).catch(
+    (error) => error,
+  );
+  check("academic reads never silently select a year", noYear instanceof Error, noYear);
+  const mismatch = await runSanadTool(
+    owner.c,
+    "find_students",
+    { query: studentNumber, schoolId: crypto.randomUUID() },
+    ctx,
+  ).catch((error) => error);
+  check("tools reject a school override even for the owner", mismatch instanceof Error, mismatch);
+  const expired = must(
+    await owner.c.rpc("sanad_placement_prepare", {
+      _student: studentId,
+      _section: section,
+      _school: school,
+      _year: year,
+    }),
+    "expired preview",
+  ) as { actionId: string };
+  must(
+    await admin
+      .from("sanad_placements")
+      .update({ expires_at: "2000-01-01T00:00:00Z" })
+      .eq("id", expired.actionId),
+    "expire preview",
+  );
+  const expiredResult = must(
+    await owner.c.rpc("sanad_placement_execute", { _action: expired.actionId }),
+    "expired refusal",
+  ) as { status: string; code: string };
+  check(
+    "expired preview refuses execution",
+    expiredResult.status === "failed" && expiredResult.code === "preview_expired",
+    expiredResult,
+  );
+  const unavailablePreview = must(
+    await owner.c.rpc("sanad_placement_prepare", {
+      _student: studentId,
+      _section: section,
+      _school: school,
+      _year: year,
+    }),
+    "availability preview",
+  ) as { actionId: string };
+  must(
+    await owner.c.from("academic_years").update({ available: false }).eq("id", year),
+    "hide test year",
+  );
+  const unavailableResult = await owner.c.rpc("sanad_placement_execute", {
+    _action: unavailablePreview.actionId,
+  });
+  must(
+    await owner.c.from("academic_years").update({ available: true }).eq("id", year),
+    "restore test year",
+  );
+  check("year availability is rechecked after preview", !!unavailableResult.error);
+  const branchB = must(
+    await owner.c.rpc("org_school_save", {
+      _org: org,
+      _id: null,
+      _name: "فرع سند الثاني",
+      _code: null,
+      _city: null,
+      _stage_type: null,
+    }),
+    "second branch",
+  ) as string;
+  tracker.addSchool(branchB);
+  const branchStudent = must(
+    await owner.c
+      .from("students")
+      .insert({
+        school_id: branchB,
+        full_name: `طالب فرع ب اصطناعي ${stamp}`,
+        is_synthetic: true,
+        status: "active",
+      })
+      .select("id,csmart_no,student_no")
+      .single(),
+    "branch student",
+  );
+  const wrongBranch = await runSanadTool(
+    owner.c,
+    "student_account",
+    { studentId: branchStudent.id },
+    ctx,
+  ).catch((error) => error);
+  check(
+    "owner cannot leak another branch through the active school's account tool",
+    wrongBranch instanceof Error,
+    wrongBranch,
+  );
+  check(
+    "cross-branch placement is refused by the SQL guard",
+    !!(
+      await owner.c.rpc("sanad_placement_prepare", {
+        _student: branchStudent.id,
+        _section: section,
+        _school: school,
+        _year: year,
+      })
+    ).error,
+  );
+  const branchSearch = await runSanadTool(
+    owner.c,
+    "find_students",
+    { query: branchStudent.csmart_no || branchStudent.student_no },
+    ctx,
+  );
+  check(
+    "active branch search excludes an authorized other-branch student",
+    (branchSearch.output as { count: number }).count === 0,
+    branchSearch.output,
+  );
+  for (const tag of [
+    "principal",
+    "vice_principal",
+    "teacher",
+    "counselor",
+    "guardian",
+    "student",
+    "accountant",
+  ] as const) {
+    const u = await makeUser(tag);
+    must(
+      await admin.from("memberships").insert({
+        user_id: u.id,
+        org_id: org,
+        school_id: school,
+        role: tag === "accountant" ? "teacher" : tag,
+      }),
+      `membership ${tag}`,
+    );
+    if (tag === "guardian") {
+      const g = must(
+        await admin
+          .from("guardians")
+          .insert({ school_id: school, full_name: "ولي سند الاصطناعي", user_id: u.id })
+          .select("id")
+          .single(),
+        "guardian",
+      ).id;
+      must(
+        await admin.from("student_guardians").insert({
+          school_id: school,
+          student_id: realStudent,
+          guardian_id: g,
+          relationship: "father",
+          verified: true,
+          can_follow: true,
+        }),
+        "guardian link",
+      );
+      const own = await runSanadTool(
+        u.c,
+        "student_account",
+        { studentId: realStudent },
+        { ...ctx, userId: u.id },
+      );
+      check(
+        "linked guardian can read only the child's real authorized account",
+        JSON.stringify(own.output).includes(realStudent),
+        own.output,
+      );
+      const otherFamily = must(
+        await owner.c
+          .from("students")
+          .insert({
+            school_id: school,
+            full_name: `طالب أسرة أخرى اصطناعي ${stamp}`,
+            is_synthetic: false,
+            status: "active",
+          })
+          .select("id")
+          .single(),
+        "other family student",
+      ).id;
+      const other = await runSanadTool(
+        u.c,
+        "student_account",
+        { studentId: otherFamily },
+        { ...ctx, userId: u.id },
+      ).catch((error) => error);
+      check(
+        "guardian cannot read another family's child in the same school",
+        other instanceof Error,
+        other,
+      );
+    }
+    if (tag === "accountant")
+      must(
+        await owner.c.rpc("perm_apply", {
+          _org: org,
+          _user: u.id,
+          _changes: {
+            overrides: ["view", "collect"].map((action) => ({
+              section: "student_finance",
+              action,
+              effect: "grant",
+              scope: "branch",
+            })),
+          },
+          _reason: "اختبار سند الاصطناعي",
+        }),
+        "accountant grants",
+      );
+    const r = await u.c.rpc("sanad_placement_prepare", {
+      _student: studentId,
+      _section: section,
+      _school: school,
+      _year: year,
+    });
+    check(
+      `${tag} retains existing placement authority without new defaults`,
+      tag === "vice_principal" ? !r.error : !!r.error,
+      r.error?.message ?? r.data,
+    );
+    check(
+      `${tag} cannot execute owner's preview`,
+      !!(await u.c.rpc("sanad_placement_execute", { _action: placement.actionId })).error,
+    );
+    if (tag === "principal") {
+      must(
+        await owner.c.rpc("perm_apply", {
+          _org: org,
+          _user: u.id,
+          _changes: {
+            overrides: [
+              { section: "people_family", action: "place", effect: "grant", scope: "branch" },
+            ],
+          },
+          _reason: "تفويض اختبار التسكين",
+        }),
+        "placement grant",
+      );
+      const delegated = must(
+        await u.c.rpc("sanad_placement_prepare", {
+          _student: studentId,
+          _section: section,
+          _school: school,
+          _year: year,
+        }),
+        "delegated preview",
+      ) as { actionId: string };
+      must(
+        await owner.c.rpc("perm_apply", {
+          _org: org,
+          _user: u.id,
+          _changes: {
+            overrides: [
+              { section: "people_family", action: "place", effect: "deny", scope: "branch" },
+            ],
+          },
+          _reason: "سحب تفويض اختبار التسكين",
+        }),
+        "placement revoke",
+      );
+      check(
+        "permission revocation after preview blocks confirmation",
+        !!(await u.c.rpc("sanad_placement_execute", { _action: delegated.actionId })).error,
+      );
+    }
+  }
+  const reads = await Promise.all(
+    ["student_attendance", "student_homework", "student_schedule"].map((name) =>
+      runSanadTool(owner.c, name, { studentId }, ctx),
+    ),
+  );
+  check(
+    "actual attendance homework and published schedule read paths complete",
+    reads.every((r) => r.view.status === "completed"),
+    reads.map((r) => r.output),
+  );
+  check(
+    "placement outcomes are audited",
+    must(
+      await admin
+        .from("sanad_audit")
+        .select("id")
+        .eq("school_id", school)
+        .eq("tool", "placement.execute"),
+      "placement audits",
+    ).length >= 4,
+  );
   const wafeq = must(
     await admin.from("wf_operations").select("id").eq("school_id", school),
     "wafeq operations",
@@ -401,11 +872,47 @@ try {
       reply,
     );
   }
+  if (process.argv.includes("--keep") && failed === 0) {
+    const browserSection = must(
+      await owner.c
+        .from("sections")
+        .insert({
+          school_id: school,
+          grade_id: grade,
+          year_id: year,
+          term_id: term,
+          name: "ج-سند",
+          capacity: 30,
+        })
+        .select("id")
+        .single(),
+      "browser section",
+    ).id;
+    const { mkdirSync, writeFileSync } = await import("node:fs");
+    mkdirSync("/tmp/browser/sanad-academic", { recursive: true });
+    writeFileSync(
+      "/tmp/browser/sanad-academic/fixture.json",
+      JSON.stringify({
+        org,
+        school,
+        schools: [...tracker.schools],
+        year,
+        studentId,
+        studentNumber,
+        studentName,
+        browserSection,
+        users: [...tracker.users],
+        owner: { id: owner.id, email: owner.email, password },
+      }),
+    );
+    kept = true;
+    console.log("ISOLATED_FIXTURE_READY_FOR_BROWSER");
+  }
 } catch (error) {
   failed++;
   console.error("SANAD-E2E-ERROR", error);
 } finally {
-  if (org) {
+  if (org && !kept) {
     const purged = await tracker.purgeOrg(org);
     console.log(
       "CLEANUP",
@@ -414,7 +921,8 @@ try {
         : "protected financial history retired; Sanad preview/audit rows removed",
     );
   }
-  for (const id of tracker.users) await admin.auth.admin.deleteUser(id).catch(() => undefined);
+  if (!kept)
+    for (const id of tracker.users) await admin.auth.admin.deleteUser(id).catch(() => undefined);
 }
 console.log(`RESULT ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

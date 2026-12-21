@@ -34,10 +34,22 @@ export type SanadCollectionPreview = {
   executable: boolean;
   reason: string | null;
 };
+export type SanadPlacementPreview = {
+  kind: "placement";
+  actionId: string;
+  studentId: string;
+  studentName: string;
+  studentNumber: string;
+  schoolName: string;
+  sectionName: string;
+  previousSection: string;
+  executable: boolean;
+};
+export type SanadActionPreview = SanadCollectionPreview | SanadPlacementPreview;
 export type SanadReply = {
   text: string;
   tools: SanadToolView[];
-  action: SanadCollectionPreview | null;
+  action: SanadActionPreview | null;
 };
 export type SanadMessage = { role: "user" | "model"; text: string };
 export const SANAD_METHODS = [
