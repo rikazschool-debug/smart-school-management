@@ -1,14 +1,27 @@
 /** View models for Rikaz-designed documents whose financial facts come only from verified Wafeq reads. */
 import { wafeqVisibleReference } from './statement';
+import { money, moneyText } from './money';
 type Row = Record<string, unknown>;
 const row = (v: unknown): Row => v && typeof v === 'object' && !Array.isArray(v) ? v as Row : {};
 const rows = (v: unknown): Row[] => Array.isArray(v) ? v.map(row) : [];
 const idOf = (v: unknown) => String(row(v)['id'] ?? (typeof v === 'string' ? v : ''));
 const text = (v: unknown) => v === null || v === undefined || v === '' ? null : String(v);
 export const UNAVAILABLE = 'غير متاح من وافق';
+export type ReceiptSettlement = { payerName: string | null; method: string | null; reference: string | null; notes: string | null; lines: { description: string; amount: string }[] };
+/** Only an exact, confirmed same-student payment link may contribute frozen settlement facts. */
+export function receiptSettlement(payment: Row, collection: Row, snapshot: Row): ReceiptSettlement | null {
+  if (![payment['amount'], collection['amount'], ...rows(snapshot['allocations']).map(a => a['amount'])].every(v => /^(?:\d+)(?:\.\d{1,2})?$/.test(String(v ?? '')))) return null;
+  if (!payment['id'] || collection['wafeq_id'] !== payment['id'] || collection['accounting_confirmed'] !== true || collection['status'] === 'reversed' || money(collection['amount']) !== money(payment['amount'])) return null;
+  const labels: Record<string, string> = { tuition: 'رسوم دراسية', transport: 'رسوم مواصلات', uniform: 'رسوم الزي', books: 'رسوم الكتب' };
+  const allocations = rows(snapshot['allocations']);
+  const lines = allocations.map(a => ({ description: [a['carried'] === true ? 'رسوم مرحلة من عام سابق' : null, text(a['label']) ?? labels[String(a['kind'])] ?? 'بند رسوم غير مسمى', text(a['year']), a['term'] ? `الفصل ${String(a['term'])}` : null].filter(Boolean).join(' — '), amount: moneyText(money(a['amount'])) }));
+  // Never certify a partial or mismatched local distribution as the allocation of this receipt.
+  if (allocations.some(a => a['amount'] == null) || allocations.reduce((total, a) => total + money(a['amount']), 0n) !== money(payment['amount'])) return null;
+  return { payerName: text(snapshot['payer_name']) ?? text(row(collection['payload'])['payer_name']), method: text(row(collection['method_snapshot'])['name']) ?? text(snapshot['method']), reference: text(snapshot['ref']), notes: text(snapshot['notes']), lines };
+}
 export type OfficialReceipt = {
   confirmed: boolean; number: string | null; documentId: string | null; date: string | null; customer: string | null; amount: string | null; currency: string | null;
-  method: string | null; allocations: { invoice: string; amount: string | null }[]; payerName: string | null; missing: string[];
+  method: string | null; allocations: { invoice: string; amount: string | null; description?: string }[]; payerName: string | null; missing: string[]; settlement?: ReceiptSettlement | null;
 };
 /** A payment is official only with its own id and a posted journal; otherwise the Wafeq number stays empty. */
 export function officialReceipt(payment: Row | null, invoices: Row[], _rikazPayer: string | null = null): OfficialReceipt {
@@ -19,8 +32,8 @@ export function officialReceipt(payment: Row | null, invoices: Row[], _rikazPaye
     confirmed: true, documentId: String(payment['id']), number: text(wafeqVisibleReference(payment['payment_number'])), date: text(payment['date']),
     customer: text(row(payment['contact'])['name']), amount: text(payment['amount']), currency: text(payment['currency']),
     method: text(account['name_ar']) ?? text(account['name']) ?? text(account['name_en']),
-    allocations: rows(payment['invoice_payments']).map(a => { const id = idOf(a['invoice']); const invoice = invoices.find(i => i['id'] === id); return { invoice: text(wafeqVisibleReference(row(a['invoice'])['invoice_number'] ?? invoice?.['invoice_number'])) ?? UNAVAILABLE, amount: text(a['amount']) }; }),
-    payerName: text(payment['payer_name']), missing: [],
+    allocations: rows(payment['invoice_payments']).map(a => { const id = idOf(a['invoice']); const invoice = invoices.find(i => i['id'] === id); const descriptions = rows(invoice?.['line_items'] ?? row(a['invoice'])['line_items']).map(l => text(l['description'])).filter(Boolean).join('؛ '); return { invoice: text(wafeqVisibleReference(row(a['invoice'])['invoice_number'] ?? invoice?.['invoice_number'])) ?? UNAVAILABLE, amount: text(a['amount']), ...(descriptions ? { description: descriptions } : {}) }; }),
+    payerName: text(payment['payer_name']), missing: [], settlement: payment['rikaz_settlement'] as ReceiptSettlement | null ?? null,
   };
   for (const [key, value] of [['number', model.number], ['date', model.date], ['customer', model.customer], ['amount', model.amount], ['currency', model.currency], ['method', model.method]] as const) if (!value) model.missing.push(key);
   return model;

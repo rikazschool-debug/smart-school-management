@@ -316,3 +316,8 @@
 - [x] Label SAR below amounts as ريال سعودي; standardize Western digits in formatting across pages.
 - [x]123 focused tests and isolated desktop/mobile rendering, printing and actual PDF downloads passed; financial writes and scope unchanged.
 - [ ] Actual signed-in screen and provider latency cannot be checked: user-managed Auth supplies no sandbox session.
+
+# Receipt settlement supplement —21 Dec2026
+- [x] Add exact linked frozen payer/payment details and per-fee description without replacing official Wafeq facts.
+- [x] Add blank stamp/signature space shared by screen/print/PDF.
+- [x] Focused receipt regressions and isolated desktop/mobile screen/print checks passed; no financial writes or publishing.

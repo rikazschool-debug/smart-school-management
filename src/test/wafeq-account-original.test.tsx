@@ -12,7 +12,7 @@ import {WafeqAccountDocuments} from '@/components/student-finance/wafeq-account-
 afterEach(()=>{cleanup();vi.clearAllMocks();});
 async function open(){
  mocks.connections.mockResolvedValue([{id:'connection',orgId:'org',name:'اتصال'}]);
- const payment={id:'payment',journal:'journal',contact:{id:'contact',name:'ناصر من وافق'},paid_through_account:{name:'صندوق المدرسة'},reference:'',amount:'500',currency:'SAR',date:'2026-12-21'};
+ const payment={id:'payment',journal:'journal',contact:{id:'contact',name:'ناصر من وافق'},paid_through_account:{name:'صندوق المدرسة'},reference:'',amount:'500',currency:'SAR',date:'2026-12-21',rikaz_settlement:{payerName:'بدر يعقوب',method:'mada',reference:'POS-9152',notes:null,lines:[{description:'رسوم دراسية — 2026/2027 — الفصل 1',amount:'500.00'}]}};
  mocks.documents.mockResolvedValue(JSON.stringify({payments:[payment],invoices:[]}));mocks.detail.mockResolvedValue(JSON.stringify(payment));
  render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><WafeqAccountDocuments students={[{id:'nasser',name:'ناصر بدر'}]} mode="receipts" paymentId="payment" /></QueryClientProvider>);
  fireEvent.click(screen.getByRole('button',{name:'سندات القبض من وافق'}));
@@ -25,11 +25,16 @@ it('renders and prints verified Wafeq fields in Rikaz design with the exact seri
  expect(preview.textContent).toContain('SYS-CUS-PAY-10');
  expect(preview.textContent).toContain('ناصر من وافق');
  expect(preview.textContent).toContain('ريال سعودي');
+ expect(preview.textContent).toContain('بدر يعقوب');
+ expect(preview.textContent).toContain('رسوم دراسية — 2026/2027 — الفصل 1');
+ expect(preview.textContent).toContain('مكان الختم');
  expect(preview.querySelector('article.receipt-paper')).toBeTruthy();
  expect(preview.querySelector('.official-print-page')).toBeNull();
  fireEvent.click(screen.getByRole('button',{name:'طباعة'}));
  expect(mocks.print.mock.calls[0]?.[1]).toContain('SYS-CUS-PAY-10');
  expect(mocks.print.mock.calls[0]?.[1]).toContain('receipt-paper');
+ expect(mocks.print.mock.calls[0]?.[1]).toContain('بدر يعقوب');
+ expect(mocks.print.mock.calls[0]?.[1]).toContain('مكان الختم');
  expect(mocks.download).toHaveBeenCalledTimes(1);
  fireEvent.click(screen.getByRole('button',{name:'Close'}));
  fireEvent.click(screen.getByRole('button',{name:'سندات القبض من وافق'}));

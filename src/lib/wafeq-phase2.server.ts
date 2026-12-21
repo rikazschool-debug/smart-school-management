@@ -9,6 +9,40 @@ import { additionalWorkbookItems, unmappedWorkbookItems } from './wafeq-phase2-w
 import { phase2JournalStatement, studentReceivableRows } from './wafeq-phase2-ledger';
 import { wafeqStatementControl, wafeqStatementMovementDetail } from './wafeq/statement';
 import { money } from './wafeq/financial';
+import { receiptSettlement } from './wafeq/official-documents';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '@/integrations/supabase/types';
+/** Official reads finish first; additional frozen facts remain caller-RLS-bound and exactly linked. */
+export async function supplementReceiptPayments(client: SupabaseClient<Database>, org: string, connection: string, student: string, payments: P2Row[]) {
+  if (!payments.length) return payments;
+  const ids = payments.map(p => String(p['id']));
+  const collections = await client.from('sf_collections').select('id,wafeq_id,accounting_confirmed,status,amount,payload,method_snapshot,school_id,paid_at').eq('org_id', org).eq('student_id', student).eq('accounting_confirmed', true).neq('status', 'reversed').in('wafeq_id', ids);
+  if (collections.error || !collections.data.length) return payments;
+  const collectionIds = collections.data.map(c => c.id);
+  const [receipts, operations] = await Promise.all([
+    client.from('sf_receipts').select('collection_id,snapshot').eq('org_id', org).eq('student_id', student).in('collection_id', collectionIds),
+    supabaseAdmin.from('wf_operations').select('source_id,wafeq_id').eq('connection_id', connection).eq('source_type', 'sf_collections').eq('operation', 'payment.create').eq('state', 'succeeded').in('source_id', collectionIds).in('wafeq_id', ids),
+  ]);
+  if (receipts.error || operations.error) return payments;
+  const extraIds = [...new Set(receipts.data.flatMap(r => p2Rows(p2Row(r.snapshot)['allocations']).map(a => String(a['kind'] ?? '')).filter(kind => /^extra:[0-9a-f-]{36}$/i.test(kind)).map(kind => kind.slice(6))))];
+  const extraFees = extraIds.length ? await client.from('sf_extra_fees').select('id,name').in('id', extraIds) : null;
+  const years = await client.from('academic_years').select('name,start_date,end_date,school_id').in('school_id', [...new Set(collections.data.map(c => c.school_id))]);
+  return payments.map(payment => {
+    const candidates = collections.data.filter(c => c.wafeq_id === payment['id'] && operations.data.some(o => o.source_id === c.id && o.wafeq_id === payment['id']));
+    const collection = candidates.length === 1 ? candidates[0] : undefined;
+    const receipt = collection && receipts.data.find(r => r.collection_id === collection.id);
+    if (!collection || !receipt) return payment;
+    const snapshot = p2Row(receipt.snapshot);
+    snapshot['allocations'] = p2Rows(snapshot['allocations']).map(a => ({ ...a, label: a['label'] ?? extraFees?.data?.find(f => `extra:${f.id}` === a['kind'])?.name }));
+    const current = years.data?.filter(y => y.school_id === collection.school_id && y.start_date && y.end_date && y.start_date <= collection.paid_at && y.end_date >= collection.paid_at);
+    if (current?.length === 1) snapshot['allocations'] = p2Rows(snapshot['allocations']).map(a => {
+      const original = years.data?.filter(y => y.school_id === collection.school_id && y.name === a['year']);
+      return { ...a, carried: original?.length === 1 && !!original[0]?.start_date && !!current[0]?.start_date && original[0].start_date < current[0].start_date };
+    });
+    const settlement = receiptSettlement(payment, collection, snapshot);
+    return settlement ? { ...payment, rikaz_settlement: settlement } : payment;
+  });
+}
 async function rpc(name: string, args: P2Row) { const r = await supabaseAdmin.rpc(name as never, args as never); if (r.error) throw new Error('تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة'); return r.data as unknown; }
 export type Phase2Scope = { student: string; action: 'read' | 'preview' | 'reference' };
 export async function phase2Access(actor: string, org: string, connection: string, scope?: Phase2Scope) {

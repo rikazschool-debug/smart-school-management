@@ -1,10 +1,39 @@
 import { describe, expect, it } from 'vitest';
-import { officialReceipt, statementExportRows } from '@/lib/wafeq/official-documents';
+import { officialReceipt, receiptSettlement, statementExportRows } from '@/lib/wafeq/official-documents';
 import { officialReceiptHtml, officialStatementHtml } from '@/components/student-finance/wafeq-official-docs';
 const payment = { id: 'pay_1', payment_number: 'PAY-0007', reference: 'ref', date: '2026-12-20', amount: '500.05', currency: 'SAR', journal: 'jou_1', contact: { id: 'c1', name: 'الطالبة أ' }, paid_through_account: { id: 'acc', name_ar: 'مدى — الضاحية' }, invoice_payments: [{ invoice: 'inv_1', amount: '300.05' }, { invoice: { id: 'inv_2', invoice_number: 'INV-2' }, amount: '200.00' }] };
 const invoices = [{ id: 'inv_1', invoice_number: 'INV-1' }];
 const who = { school: 'مدارس الضاحية الأهلية للبنات', student: 'الطالبة أ', studentNumber: '0002' };
 describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
+  const collection = { wafeq_id: payment.id, accounting_confirmed: true, amount: payment.amount, status: 'pending_accounting', payload: { payer_name: 'عمّ الطالبة' } };
+  const snapshot = { payer_name: 'المسدد المحفوظ', ref: 'POS-123', method: 'mada', notes: 'دفعة جزئية', allocations: [{ kind: 'tuition', year: '2025/2026', carried: true, term: 1, amount: '300.05' }, { kind: 'uniform', year: '2026/2027', amount: '200.00' }] };
+  it('adds the frozen payer and exact per-fee settlement without replacing official financial facts', () => {
+    const settlement = receiptSettlement(payment, collection, snapshot);
+    expect(settlement).toMatchObject({ payerName: 'المسدد المحفوظ', reference: 'POS-123', lines: [{ description: 'رسوم مرحلة من عام سابق — رسوم دراسية — 2025/2026 — الفصل 1', amount: '300.05' }, { description: 'رسوم الزي — 2026/2027', amount: '200.00' }] });
+    const r = officialReceipt({ ...payment, rikaz_settlement: settlement }, invoices);
+    expect(r.number).toBe('PAY-0007'); expect(r.amount).toBe('500.05'); expect(r.customer).toBe('الطالبة أ');
+    const html = officialReceiptHtml(r, who);
+    expect(html).toContain('المسدد المحفوظ'); expect(html).toContain('مكان الختم'); expect(html).toContain('توقيع المستلم'); expect(html).toContain('رسوم الزي'); expect(html).toContain('POS-123');
+  });
+  it('refuses another payment, an unconfirmed or reversed collection and an incomplete distribution', () => {
+    for (const c of [{ ...collection, wafeq_id: 'other' }, { ...collection, accounting_confirmed: false }, { ...collection, status: 'reversed' }, { ...collection, amount: '500.00' }]) expect(receiptSettlement(payment, c, snapshot)).toBeNull();
+    expect(receiptSettlement(payment, collection, { ...snapshot, allocations: snapshot.allocations.slice(0, 1) })).toBeNull();
+    expect(receiptSettlement(payment, collection, { allocations: [{ amount: 'bad' }] })).toBeNull();
+  });
+  it('does not invent a payer or call current-year tuition carried fees', () => {
+    const settlement = receiptSettlement(payment, { ...collection, payload: {} }, { allocations: [{ kind: 'tuition', year: '2026/2027', amount: payment.amount }] });
+    expect(settlement?.payerName).toBeNull(); expect(settlement?.lines[0]?.description).toBe('رسوم دراسية — 2026/2027');
+  });
+  it('uses the named extra fee without treating every extra fee as uniform or tuition', () => {
+    const settlement = receiptSettlement(payment, collection, { allocations: [{ kind: 'extra:fee-id', label: 'الزي المدرسي الصيفي', amount: payment.amount }] });
+    expect(settlement?.lines).toEqual([{ description: 'الزي المدرسي الصيفي', amount: '500.05' }]);
+  });
+  it('shows verified invoice descriptions alongside their official allocation, not guessed fee categories', () => {
+    const r = officialReceipt(payment, [{ ...invoices[0], line_items: [{ description: 'رسوم دراسية — الفصل الأول' }] }]);
+    expect(r.allocations[0]?.description).toBe('رسوم دراسية — الفصل الأول');
+    expect(officialReceiptHtml(r, who)).toContain('رسوم دراسية — الفصل الأول');
+    expect(officialReceiptHtml(r, who)).toContain('لا تتوفر بيانات سداد مرتبطة');
+  });
   it('copies every financial field from Wafeq unchanged', () => {
     const r = officialReceipt(payment, invoices, 'عمّ الطالبة');
     expect(r).toMatchObject({ confirmed: true, number: 'PAY-0007', date: '2026-12-20', customer: 'الطالبة أ', amount: '500.05', currency: 'SAR', method: 'مدى — الضاحية', payerName: null, missing: [] });
