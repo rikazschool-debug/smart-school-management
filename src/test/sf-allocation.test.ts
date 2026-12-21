@@ -31,3 +31,10 @@ describe('payment amount distribution', () => {
     expect(r.rows.map(x => [x.id, x.allocated])).toEqual([['transport', '400.00'], ['current-past-due', '0.00']]);
   });
 });
+describe('approved excess as student credit', () => {
+  it('allocates 500 to the invoices and shows exactly 100 as credit for 600 received', () => {
+    const r = distributeCollection('600', [{ id: 'tuition', kind: 'tuition', remaining: '500.00', carried: false }], true);
+    expect(r).toMatchObject({ received: '600.00', allocated: '500.00', excess: '100.00', canConfirm: true });
+    expect(r.rows).toEqual([expect.objectContaining({ id: 'tuition', allocated: '500.00', after: '0.00' })]);
+  });
+});

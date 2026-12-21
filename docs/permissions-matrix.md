@@ -1,5 +1,7 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-21 (receipt identity and excess credit, test DB): no role or grant changed. Guardian name/ID on receipts come only from the caller's own RLS read (verified, can_follow link); nothing is read with privileged access, and an unreadable or ambiguous guardian stays unavailable. New authenticated RPC sf_collection_credit_status requires the existing collect permission for that school and returns only ready/reason. sf_collect keeps its guards and accepts an excess only with an approved Wafeq credit policy (D10/D22); bank transfers still need accountant approval.
+
 2026-12-21 (receipt layout correction): no roles, permissions, SQL, RPCs or posting authority changed. Current remaining issued-invoice balance derives only from the already authorized complete Wafeq document read; errors or hidden branch/payment scope show unavailable, never a local fallback. Both shared receipt paths use the same projection.
 
 2026-12-20 continuation (test only): owner approved retaining existing vice-principal student placement unchanged. Daily-sheet administrative exception/correction uses the historic can_manage_school rule, independent of attendance.approve; do not infer that absence-approval denial blocks every daily-sheet action. A narrowly scoped test-only _la_read correction lets the active assigned daily-sheet taker/substitute read that same slot/date through details and mark policies; cancellation withdraws this added read path. Existing readers, writers and vice administrative authority remain unchanged.

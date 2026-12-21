@@ -342,3 +342,12 @@
 ## Receipt table typography —21 Dec2026
 - [x] Removed rejected invoice explanation; clearer fee table with15px descriptions,20px paid amounts and36px total/34px remaining; source values unchanged.
 - [x]19 receipt tests pass; desktop/mobile verify removed note and15/20/36px fonts; linked and external-source receipts fit one A4 page. Synthetic fixtures only, no live receipt acceptance or publication.
+
+## 21 Dec 08:06 — manual-invoice continuation
+- [x] Receipt: caller-RLS student/guardian identity (leading zeros kept, guardian separate from payer, several/denied guardians never guessed), exact two-decimal money, matching «غير مكتملة» with named missing field. 4 new tests, isolated browser 1280/390, one A4 page.
+- [x] Excess as student credit: preview (received/allocated/credit), sf_collect extension applied to the test backend only (600 = 500 allocations + 100 credit, same-key replay = one collection, bank review carries the full amount, receipt snapshot keeps credit_amount). 6 PGlite tests, isolated dialog browser check 4/4.
+- [x] Contacts/discounts/credit notes: existing paths re-run unchanged inside the 1311/1311 Wafeq + student-finance suite (142 files); no new provider write.
+- [ ] Credit confirmation is blocked on «اختبار»: no approved D10 (remainder mode) or D22 mapping exists; the owner must approve it in accounting setup. Not invented here.
+- [ ] Wafeq-side credit display for a real 600/500 collection needs an actual send (separate approval); statement already shows Wafeq «دفعات غير مخصصة».
+- [ ] Signed-in browser acceptance (Excel upload, manual issue, two-student invoices, transfer journey): user-managed Auth cannot issue a sandbox session.
+- [ ] Production: db/sf-collection-excess.sql not applied; not published.

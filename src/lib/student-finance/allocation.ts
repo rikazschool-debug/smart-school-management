@@ -7,7 +7,7 @@ export function cents(value: string | number): bigint {
   return BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
 }
 export function amountText(value: bigint) { return `${value / 100n}.${String(value % 100n).padStart(2, '0')}`; }
-export function distributeCollection(value: string, dues: AllocationDue[]) {
+export function distributeCollection(value: string, dues: AllocationDue[], allowCredit = false) {
   let available = cents(value);
   const rank = (due: AllocationDue) => due.carried ? 0 : due.kind === 'transport' ? 1 : due.kind === 'tuition' ? 2 : 3;
   const unique = dues.filter((due, index) => dues.findIndex(other => other.id === due.id) === index);
@@ -16,5 +16,5 @@ export function distributeCollection(value: string, dues: AllocationDue[]) {
     available -= allocated;
     return { ...due, allocated: amountText(allocated), after: amountText(remaining - allocated) };
   });
-  return { rows, excess: amountText(available), canConfirm: available === 0n && cents(value) > 0n };
+  return { rows, excess: amountText(available), allocated: amountText(cents(value) - available), received: amountText(cents(value)), canConfirm: (available === 0n || allowCredit) && cents(value) > 0n };
 }

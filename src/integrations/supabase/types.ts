@@ -47058,6 +47058,10 @@ export type Database = {
         Args: { _p: Json; _request_key: string; _student: string }
         Returns: string
       }
+      sf_collection_credit_status: {
+        Args: { _school: string; _student: string }
+        Returns: Json
+      }
       sf_collection_lines: {
         Args: { _school: string; _year: string }
         Returns: Json

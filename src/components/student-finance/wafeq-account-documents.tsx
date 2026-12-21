@@ -9,7 +9,7 @@ import { LoadingState, ErrorState } from '@/components/states';
 import { getWafeqStudentConnections, readWafeqStudentStatement, readWafeqStudentDocuments, readWafeqStudentDocumentDetail } from '@/lib/wafeq-phase2.functions';
 import { p2Row, p2Rows } from '@/lib/wafeq-phase2';
 import { wafeqStatementDateView, wafeqVisibleReference } from '@/lib/wafeq/statement';
-import { officialReceipt, receiptRemaining, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
+import { officialReceipt, receiptMoney, receiptRemaining, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
 import { exportPagePdf, exportXlsx, printPage } from '@/lib/export';
 import { useSession } from '@/lib/session';
 import { useWafeqReceiptNumber } from './wafeq-receipt-number';
@@ -64,11 +64,11 @@ export function WafeqAccountDocuments({ students, mode = 'statement', paymentId,
           {!!source.data['paymentScopeNotice'] && <p role="alert">توجد سندات لا يمكن إثبات نطاقها؛ لم تُعرض.</p>}
           {!receipts.length && !source.data['paymentError'] && <p>لم يُرجع وافق سندات يمكن إثبات ارتباطها بهذا الطالب؛ لا توجد سندات محلية بديلة.</p>}
           {!!paymentId && !receipts.some(p => p['id'] === paymentId) && <p role="alert">سند وافق المطلوب غير متاح في القراءة المصرح بها؛ لا تُستخدم أرقام سندات ركاز بدلًا منه.</p>}
-          <div className="space-y-2">{receipts.map(p => <div key={String(p['id'])} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3"><div><p>سند وافق: <bdi>{wafeqVisibleReference(p['payment_number']) || (p['id'] === selectedReceipt ? officialNumber.data : '') || 'رقم السند غير متاح من وافق'}</bdi></p><p className="text-sm text-muted-foreground"><bdi>{String(p['date'] ?? 'غير متاح')} · {String(p['amount'] ?? 'غير متاح')}</bdi><span className="block text-xs">{p['currency'] === 'SAR' ? 'ريال سعودي' : String(p['currency'] ?? '')}</span></p></div><Button size="sm" variant="outline" onClick={() => setReceiptId(String(p['id']))}>عرض سند وافق</Button></div>)}</div>
+          <div className="space-y-2">{receipts.map(p => <div key={String(p['id'])} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3"><div><p>سند وافق: <bdi>{wafeqVisibleReference(p['payment_number']) || (p['id'] === selectedReceipt ? officialNumber.data : '') || 'رقم السند غير متاح من وافق'}</bdi></p><p className="text-sm text-muted-foreground"><bdi>{String(p['date'] ?? 'غير متاح')} · {receiptMoney(p['amount']) ?? 'غير متاح'}</bdi><span className="block text-xs">{p['currency'] === 'SAR' ? 'ريال سعودي' : String(p['currency'] ?? '')}</span></p></div><Button size="sm" variant="outline" onClick={() => setReceiptId(String(p['id']))}>عرض سند وافق</Button></div>)}</div>
           {receipt.isPending && !!selectedReceipt ? <LoadingState /> : receipt.error ? <ErrorState message="تعذرت قراءة سند وافق؛ لا يوجد سند محلي بديل." onRetry={() => void receipt.refetch()} /> : model && <>{!model.confirmed ? <p role="alert">بانتظار تأكيد وافق؛ لا يُتاح طبع سند مؤكد.</p> : <>
             {officialNumber.isFetching && <p role="status">جارٍ قراءة الرقم الرسمي للسند من وافق…</p>}
             <div data-testid="wafeq-receipt-preview" className="overflow-x-auto rounded-xl border bg-card p-4"><div dangerouslySetInnerHTML={{ __html: receiptHtml() }} /></div>
-            {!officialNumber.isFetching && !model.missing.length && files(receiptHtml, () => exportXlsx({ title, note: 'المصدر: وافق', filters: [] }, ['رقم السند','التاريخ','العميل','طريقة السداد','المبلغ','العملة'], [[model.number ?? '',model.date ?? '',model.customer ?? '',model.method ?? '',model.amount ?? '',model.currency === 'SAR' ? 'ريال سعودي' : model.currency ?? '']]))}
+            {!officialNumber.isFetching && !model.missing.length && files(receiptHtml, () => exportXlsx({ title, note: 'المصدر: وافق', filters: [] }, ['رقم السند','التاريخ','العميل','طريقة السداد','المبلغ','العملة'], [[model.number ?? '',model.date ?? '',model.customer ?? '',model.method ?? '',receiptMoney(model.amount) ?? '',model.currency === 'SAR' ? 'ريال سعودي' : model.currency ?? '']]))}
           </>}</>}
 
 

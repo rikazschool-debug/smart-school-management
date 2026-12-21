@@ -206,6 +206,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const [v, setV] = useState({ method: "cash", paid_at: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }), ref: "", payer: "", notes: "", collection_confirmed:false });
   const [distributionAmount, setDistributionAmount] = useState("");
   const [distribution, setDistribution] = useState<ReturnType<typeof distributeCollection> | null>(null);
+  const creditStatus = useQuery({ queryKey: [...SF_KEY, 'credit-status', studentId, String(f.student['school_id'])], queryFn: async () => { const r = await db.rpc('sf_collection_credit_status' as never, { _student: studentId, _school: f.student['school_id'] } as never); if (r.error) throw r.error; return r.data as unknown as { ready: boolean; reason: string | null }; }, retry: false });
   const [payerName, setPayerName] = useState("");
   const [newPayer, setNewPayer] = useState(false);
   const [cashReference, setCashReference] = useState(false);
@@ -260,8 +261,9 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const needsEvidence=collectionNeedsEvidence(chMethod?.config??{});
   const channelOk = recoveryReady && selected.ok && (!needsEvidence || (v.collection_confirmed && !!v.ref.trim()));
   const rows = open.filter((o) => amounts[o.id]).map((o) => ({ obligation_id: o.id, amount: Number(amounts[o.id]) }));
-  const ok = channelOk && payerName.trim().length <= 160 && (!distribution || distribution.canConfirm) && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
-  const total = rows.reduce((s, r) => s + r.amount, 0);
+  const creditAmount = distribution ? Number(distribution.excess) : 0;
+  const ok = channelOk && (creditAmount === 0 || creditStatus.data?.ready === true) && payerName.trim().length <= 160 && (!distribution || distribution.canConfirm) && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
+  const total = rows.reduce((s, r) => s + r.amount, 0) + creditAmount;
   const findRecorded = async () => {
     const r=await db.rpc('sf_get',{_student:studentId});
     const account=r.data as unknown as {collections?:Row[]}|null;
@@ -272,9 +274,10 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const m = useMutation({
     mutationFn: async () => {
       if(!channelOk)throw new Error("وسيلة القبض غير متاحة؛ تحقق من المنفذ والصلاحيات أولًا");
+      if (creditAmount > 0 && creditStatus.data?.ready !== true) throw new Error(creditStatus.data?.reason ?? 'تعذر التحقق من معالجة الرصيد الدائن في وافق');
       // a bank transfer is recorded like any payment (balance + receipt at once) and also queued for the accountant's review; other methods need no review
       const data = await recordCollectionOnce({
-        record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(payerName.trim() ? { payer_name: payerName.trim() } : {}), ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }),
+        record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(payerName.trim() ? { payer_name: payerName.trim() } : {}), ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), ...(creditAmount > 0 && distribution ? { credit_amount: distribution.excess, received_amount: distribution.received } : {}), allocations: rows } }),
         findExisting: findRecorded,
       });
       // the transfer image is optional and attached after the payment exists; a failed upload never undoes the payment
@@ -300,7 +303,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   if (receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد في ركاز</DialogTitle></DialogHeader><p>هذا تأكيد تسجيل داخلي وليس سند قبض رسميًا. السند وأرقامه ومبالغه تُقرأ من وافق فقط بعد تأكيده.</p><WafeqAccountDocuments students={[{id:studentId,name:String(f.student["name"])}]} mode="receipts" {...(officialReceiptId?{paymentId:officialReceiptId}:{})} /><Button onClick={()=>finish(true)}>إغلاق</Button></DialogContent></Dialog>;
   const carried = (o: Obligation) => prevYear.has(o.id);
   const distribute = () => { try {
-    const preview = distributeCollection(distributionAmount,open.map(o => ({id:o.id,kind:o.kind,remaining:String(o.balance.remaining),carried:carried(o)})));
+    const preview = distributeCollection(distributionAmount,open.map(o => ({id:o.id,kind:o.kind,remaining:String(o.balance.remaining),carried:carried(o)})),true);
     setDistribution(preview); setAmounts(Object.fromEntries(preview.rows.filter(row => Number(row.allocated)>0).map(row=>[row.id,row.allocated])));
   } catch(e) { setDistribution(null); toast.error(arabicError(e)); } };
   const remainingAll = open.reduce((s, o) => s + num(o.balance.remaining), 0);
@@ -319,7 +322,8 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
               <label className="grid gap-2 text-sm font-medium">مبلغ السداد<Input className="h-11 bg-background" aria-label="مبلغ توزيع السداد" inputMode="decimal" dir="ltr" placeholder="0.00" value={distributionAmount} onChange={e => {setDistributionAmount(e.target.value);setDistribution(null);setAmounts({});}} /></label>
               <Button className="h-11" type="button" variant="outline" onClick={distribute}>توزيع مبلغ السداد</Button>
               <p className="text-xs leading-6 text-muted-foreground sm:col-span-2">الرسوم المرحلة من العام السابق أولًا، ثم النقل، ثم الدراسة، ثم باقي الرسوم. تجاوز موعد الاستحقاق وحده لا يجعل رسوم العام الحالي رسومًا مرحلة.</p>
-              {distribution && !distribution.canConfirm && <p role="alert" className="text-sm text-destructive">الفرق الزائد {distribution.excess}؛ عدّل المبلغ قبل التأكيد، فلا توجد سياسة رصيد دائن معتمدة لهذا الإجراء.</p>}
+              {distribution && <p className="text-sm font-semibold sm:col-span-2">المستلم {distribution.received} · المخصص للفواتير {distribution.allocated} · الرصيد الدائن {distribution.excess}</p>}
+              {creditAmount > 0 && creditStatus.data?.ready !== true && <p role="alert" className="text-sm text-destructive sm:col-span-2">{creditStatus.data?.reason ?? 'تعذر التحقق من معالجة الرصيد الدائن في وافق'}؛ المعاينة متاحة، والتأكيد متوقف دون تغيير أي مبلغ.</p>}
             </div>
             <div className="divide-y rounded-lg border bg-card">
               {open.map((o) => <div key={o.id} className={"grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center " + (carried(o) ? "rounded-lg border border-destructive/40 bg-destructive/5" : "")}>
