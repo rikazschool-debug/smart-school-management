@@ -1548,3 +1548,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (Layla receipt cache): freshness only; existing caller/capacity/school/roster/connection keys and per-student Wafeq read fences remain unchanged. External-payment detection does not create collections or widen access.
 
 2026-12-21 (frozen receipt payer): display/search uses only existing authorized Wafeq payments plus the existing exact-linked caller-RLS settlement supplement. No guardian/collector substitution, new reads, grants, financial writes or payer-record changes.
+
+2026-12-21 (alternate receipt detail payer): Existing payment-detail response uses shared verified-settlement payer projection. Credit views, read authority, financial values and printing gates unchanged; no additional permissions or writes.

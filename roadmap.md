@@ -363,3 +363,8 @@
 - [x] Display/search frozen payer in register and account receipt list; shared model prefers verified settlement name, preserving earlier receipt names and unchanged selection.
 - [x]31 focused tests and isolated browser payer cells/search/receipt-template checks pass. No payments or publication.
 - [ ] Actual signed-in screen remains unverified; requires user's existing session.
+
+## 21 Dec — Alternate student receipt detail
+- [x] Correct omitted payer field in existing «عرض سند وافق» detail path; place a single clear name in top Rikaz receipt payment panel.
+- [x]31 focused tests and isolated browser checks exercise both detail/template buttons for both frozen payer names.
+- [ ] Actual signed-in/published screen unverified; user's current screen or session is required. No publication or financial writes.
