@@ -279,6 +279,12 @@
 
 # Wafeq receipt register —21 Dec2026
 - [x] Verified technical-ID fallback and exact tuition/payment wording from Wafeq (13 GET, no writes).
-- [ ] Exact reported9900 movement needs the student/school identity: student9277 absent from approved diagnostic school.
+- [x] Corrected diagnostic lookup: Jawhara has csmart_no9277 and empty student_no in Dahia girls; live Wafeq read returns one500 payment, no filtered-out payments, statement9900 matched (8 GET, no writes).
 - [x] Direct authorized Wafeq receipt register, automatic bounded reads, searchable by student/guardian/receipt/student number, no student prerequisite.
 - [x] Full1220/1220 in133 files and focused31/31; desktop/mobile isolated browser search/detail/long-reference passes; evidence and signed-in/printing limitations documented.
+
+## 21 Dec — Jawhara receipt verification
+- [x] Exact student/contact live comparison, no financial writes or scope widening.
+- [x] Show canonical C-Smart number when legacy number is empty; direct Wafeq statement entry beside receipt.
+- [ ] Verify user-visible missing receipts in the signed-in/published screen: no session available; compare missing official receipt numbers and selected school/connection.
+- [x] Focused11/11; isolated desktop/mobile canonical-number search, receipt and same-connection statement checks passed; platform build OK.

@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const mocks = vi.hoisted(() => ({ connections: vi.fn(), documents: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqStudentConnections: mocks.connections, readWafeqStudentDocuments: mocks.documents }));
-vi.mock('@/components/student-finance/wafeq-account-documents', () => ({ WafeqAccountDocuments: () => <button>عرض السند</button> }));
+vi.mock('@/components/student-finance/wafeq-account-documents', () => ({ WafeqAccountDocuments: ({ label }: { label?: string }) => <button>{label ?? 'عرض السند'}</button> }));
 import { WafeqReceiptRegister } from '@/components/student-finance/wafeq-receipt-register';
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 function setup(count = 12) {
@@ -38,4 +38,16 @@ it('marks a partial provider read explicitly instead of a complete empty result'
   mocks.documents.mockResolvedValueOnce(JSON.stringify({ payments: [], paymentError: 'unavailable' }));
   await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('القائمة غير مكتملة'));
   expect(screen.queryByText('لا توجد سندات مطابقة للبحث.')).toBeNull();
+});
+it('displays the linked canonical student number even when the legacy number is empty', async () => {
+  const student = { id: 'jawhara', full_name: 'الجوهرة وليد عبدالرزاق الحربي', student_no: null, csmart_no: '9277', is_synthetic: false };
+  mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org' }]);
+  mocks.documents.mockResolvedValue(JSON.stringify({ invoices: [], payments: [{ id: 'pay-jawhara', amount: '500', date: '2026-12-20' }] }));
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqReceiptRegister schoolId="school" students={[student]} matches={(q) => q === student.csmart_no || student.full_name.includes(q)} /></QueryClientProvider>);
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('1 سند من وافق'));
+  expect(screen.getByText('9277')).toBeTruthy();
+  fireEvent.change(screen.getByRole('textbox', { name: 'بحث في سندات وافق' }), { target: { value: '9277' } });
+  expect(screen.getByText(student.full_name)).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'كشف حساب وافق' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'عرض السند' })).toBeTruthy();
 });
