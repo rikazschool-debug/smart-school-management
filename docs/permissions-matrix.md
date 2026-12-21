@@ -1560,3 +1560,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (statement identity): Existing caller-bound student/verified-guardian identity reader reused after authorized statement read. No grants, policies, financial sources or scope changes.
 
 2026-12-21 (Project monitoring payment applicability/draft guard): Existing sf_get per-student authorization remains mandatory before service projection. No new permissions, RLS, role, schema or sending authority. Untracked local/history payments are not classified as failed Wafeq journeys; tracked failures retain their warnings. Supplier filters/simulation do not mark editor drafts; proposal editing retains protection until saved/closed.
+
+2026-12-21 (platform-wide audit): No role/RLS/RPC grants or runtime authorization changed. Public mobile request-code DTO continues to expose challenge only; the obsolete test expectation for masked identity was removed. Unsigned endpoint refusals and signed-out route guards do not certify positive authenticated role isolation; external advisor warnings require individual analysis, not blanket grant changes.

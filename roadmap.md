@@ -382,3 +382,10 @@
 - [x]61 regression tests (32 directly focused) and isolated browser supplier search/simulation, proposal save, on-demand neutral/tracked payment checks pass; evidence recorded.
 - [ ] Actual signed-in journey unavailable; requires existing user session.
 - [ ] Monitoring finding status cannot be claimed/resolved outside the Lovable editor.
+
+# Platform-wide audit —21 Dec2026
+- [x] Review latest build/runtime evidence, public desktop/mobile pages, signed-out route guards, unsigned integration endpoints, basic security, dependencies and external database advisors.
+- [x] Identify the obsolete mobile-login privacy test expectation and correct it without changing the public response or weakening origin checks.
+- [x] Final whole-platform rerun: 2784 passed, 0 failed, 8 skipped external-acceptance cases, 349 files; recorded in docs/platform-audit-2026-12-21.md.
+- [ ] Deep security scan requires the Lovable editor; not started outside it.
+- [ ] Positive role journeys and external-provider acceptance need legitimate sessions and isolated approved fixtures; no impersonation or production writes.

@@ -157,7 +157,7 @@ describe("exact-origin mobile login CORS, with no real identity/provider calls",
       expect(loader).toHaveBeenCalledTimes(1);
       expect(await r.json()).toEqual(
         path === "request-code"
-          ? { challenge, masked: "synthetic-only" }
+          ? { challenge }
           : { token: "synthetic-only" },
       );
     },
