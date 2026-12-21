@@ -326,3 +326,7 @@
 - [x] Remove invoice table and rejected settlement copy; rename signature while preserving verified payer/fee details.
 - [x] Show explicitly current remaining Wafeq invoice balance on both receipt display/print paths; incomplete reads remain unavailable, never zero.
 - [x] 46 receipt regressions passed; isolated desktop/mobile rendering and A4 print checks passed. Actual user session/live balance not checked; no financial writes or publishing.
+
+## Receipt visual refinement —21 Dec2026
+- [x] Shared Rikaz receipt template: prominent payment/current balance strip, clear student/payment panels, quieter dividers, organized fee table and signature/stamp areas; source facts and conditional supplement unchanged.
+- [x] 15 receipt regression tests pass; isolated desktop/mobile rendering without horizontal overflow and A4 print checks pass. Synthetic fixture only, no live signed-in account acceptance or publication.
