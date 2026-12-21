@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { officialReceipt, receiptRemaining, receiptSettlement, statementExportRows } from '@/lib/wafeq/official-documents';
+import { officialReceipt, receiptFeeLines, receiptRemaining, receiptSettlement, statementExportRows } from '@/lib/wafeq/official-documents';
 import { officialReceiptHtml, officialStatementHtml } from '@/components/student-finance/wafeq-official-docs';
 const payment = { id: 'pay_1', payment_number: 'PAY-0007', reference: 'ref', date: '2026-12-20', amount: '500.05', currency: 'SAR', journal: 'jou_1', contact: { id: 'c1', name: 'الطالبة أ' }, paid_through_account: { id: 'acc', name_ar: 'مدى — الضاحية' }, invoice_payments: [{ invoice: 'inv_1', amount: '300.05' }, { invoice: { id: 'inv_2', invoice_number: 'INV-2' }, amount: '200.00' }] };
 const invoices = [{ id: 'inv_1', invoice_number: 'INV-1' }];
@@ -7,6 +7,25 @@ const who = { school: 'مدارس الضاحية الأهلية للبنات', s
 describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
   const collection = { wafeq_id: payment.id, accounting_confirmed: true, amount: payment.amount, status: 'pending_accounting', payload: { payer_name: 'عمّ الطالبة' } };
   const snapshot = { payer_name: 'المسدد المحفوظ', ref: 'POS-123', method: 'mada', notes: 'دفعة جزئية', allocations: [{ kind: 'tuition', year: '2025/2026', carried: true, term: 1, amount: '300.05' }, { kind: 'uniform', year: '2026/2027', amount: '200.00' }] };
+  it('shows Wafeq tuition and bus descriptions without a local settlement link', () => {
+    const r = officialReceipt(payment, [{ id: 'inv_1', line_items: [{ description: 'رسوم دراسية — الفصل الأول' }] }, { id: 'inv_2', line_items: [{ description: 'رسوم باص — الفصل الأول' }] }]);
+    expect(receiptFeeLines(r)).toEqual([{ description: 'رسوم دراسية — الفصل الأول', amount: '300.05', source: 'invoice' }, { description: 'رسوم باص — الفصل الأول', amount: '200.00', source: 'invoice' }]);
+    const html = officialReceiptHtml(r, who);
+    expect(html).toContain('رسوم دراسية — الفصل الأول'); expect(html).toContain('رسوم باص — الفصل الأول');
+  });
+  it('does not divide a partial mixed invoice payment among fee kinds', () => {
+    const r = officialReceipt({ ...payment, invoice_payments: [{ invoice: 'inv_1', amount: '500.05' }] }, [{ id: 'inv_1', line_items: [{ description: 'رسوم دراسية', amount: '9000' }, { description: 'رسوم مواصلات', amount: '1000' }] }]);
+    expect(receiptFeeLines(r)).toEqual([{ description: 'رسوم دراسية؛ رسوم مواصلات', amount: '500.05', source: 'invoice' }]);
+  });
+  it('uses exact linked settlement breakdown ahead of invoice descriptions', () => {
+    const settlement = receiptSettlement(payment, collection, snapshot)!;
+    const r = officialReceipt({ ...payment, rikaz_settlement: settlement }, [{ id: 'inv_1', line_items: [{ description: 'وصف عام' }] }]);
+    expect(receiptFeeLines(r)).toEqual(settlement.lines.map(line => ({ ...line, source: 'settlement' })));
+  });
+  it('makes unknown fee descriptions explicit without guessing tuition or transport', () => {
+    const r = officialReceipt({ ...payment, invoice_payments: [] }, []);
+    expect(receiptFeeLines(r)).toEqual([{ description: 'لم يرد بيان يحدد نوع الرسوم لهذا السند من المصدر', amount: '500.05', source: 'unknown' }]);
+  });
   it('adds the frozen payer and exact per-fee settlement without replacing official financial facts', () => {
     const settlement = receiptSettlement(payment, collection, snapshot);
     expect(settlement).toMatchObject({ payerName: 'المسدد المحفوظ', reference: 'POS-123', lines: [{ description: 'رسوم مرحلة من عام سابق — رسوم دراسية — 2025/2026 — الفصل 1', amount: '300.05' }, { description: 'رسوم الزي — 2026/2027', amount: '200.00' }] });

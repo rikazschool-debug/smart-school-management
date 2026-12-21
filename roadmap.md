@@ -334,3 +334,7 @@
 ## Receipt formal layout —21 Dec2026
 - [x] Move amount summary below student/payment/payer data and fee breakdown; restrained formal borders, white section headings and pale payment total.
 - [x] 15 receipt regressions pass; desktop/mobile checks prove details and fee breakdown above amounts, no horizontal overflow, and A4 print fits one page. Synthetic fixture only; live account not exercised.
+
+## Receipt fee statement correction —21 Dec2026
+- [x] Always-visible fee statement: exact settlement lines first, otherwise exact linked Wafeq invoice descriptions and payment allocations; unknown types explicit, mixed-invoice allocations never split by guess.
+- [x] Redesigned formal receipt with clearer type, flat data sections and prominent statement, totals below details.19 tests pass; two source cases on desktop/mobile and one-page A4 verified. Live user receipt not exercised; no financial writes or publication.

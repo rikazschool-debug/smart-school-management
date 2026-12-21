@@ -29,6 +29,12 @@ export type OfficialReceipt = {
   confirmed: boolean; number: string | null; documentId: string | null; date: string | null; customer: string | null; amount: string | null; currency: string | null;
   method: string | null; allocations: { invoice: string; amount: string | null; description?: string }[]; payerName: string | null; missing: string[]; settlement?: ReceiptSettlement | null; remaining?: string | null;
 };
+/** Prefer exact settled fee amounts; otherwise show the linked invoice's descriptions as one allocation, never guessed per-fee amounts. */
+export function receiptFeeLines(receipt: OfficialReceipt): { description: string; amount: string | null; source: 'settlement' | 'invoice' | 'unknown' }[] {
+  if (receipt.settlement?.lines.length) return receipt.settlement.lines.map(line => ({ ...line, source: 'settlement' }));
+  if (receipt.allocations.length) return receipt.allocations.map(line => ({ description: line.description || 'لم يرد وصف الرسوم في وافق لهذا الجزء من السداد', amount: line.amount, source: line.description ? 'invoice' : 'unknown' }));
+  return [{ description: 'لم يرد بيان يحدد نوع الرسوم لهذا السند من المصدر', amount: receipt.amount, source: 'unknown' }];
+}
 /** A payment is official only with its own id and a posted journal; otherwise the Wafeq number stays empty. */
 export function officialReceipt(payment: Row | null, invoices: Row[], _rikazPayer: string | null = null): OfficialReceipt {
   const posted = !!payment && !!text(payment['id']) && !!idOf(payment['journal']);
