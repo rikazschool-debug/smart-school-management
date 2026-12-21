@@ -338,3 +338,7 @@
 ## Receipt fee statement correction —21 Dec2026
 - [x] Always-visible fee statement: exact settlement lines first, otherwise exact linked Wafeq invoice descriptions and payment allocations; unknown types explicit, mixed-invoice allocations never split by guess.
 - [x] Redesigned formal receipt with clearer type, flat data sections and prominent statement, totals below details.19 tests pass; two source cases on desktop/mobile and one-page A4 verified. Live user receipt not exercised; no financial writes or publication.
+
+## Receipt table typography —21 Dec2026
+- [x] Removed rejected invoice explanation; clearer fee table with15px descriptions,20px paid amounts and36px total/34px remaining; source values unchanged.
+- [x]19 receipt tests pass; desktop/mobile verify removed note and15/20/36px fonts; linked and external-source receipts fit one A4 page. Synthetic fixtures only, no live receipt acceptance or publication.

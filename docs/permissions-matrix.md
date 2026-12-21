@@ -1540,3 +1540,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (details-first formal receipt): Presentation-only reordering and styling in the shared receipt template; source reads, authorization, settlement proof and print gating unchanged.
 
 2026-12-21 (fee statement restoration): Client-safe projection uses only already-authorized receipt settlement and exact linked Wafeq invoice descriptions. No new reads, scope/grant changes or guessed amounts; statement remains visible even without a local settlement link.
+
+2026-12-21 (receipt table readability): Copy/style-only shared receipt template changes; exact source/allocation, authorized reads and print gates unchanged.
