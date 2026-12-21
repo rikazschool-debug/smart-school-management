@@ -2,6 +2,8 @@
 import { createHash } from 'node:crypto';
 import { resourcePayload } from './writable-fields';
 import { resolveSourceTax, taxSnapshot } from './tax';
+import { money, moneyText } from './money';
+export { money, moneyText } from './money';
 export const FINANCIAL_CONTRACTS = {
  contact: { path: '/contacts/', required: ['name'], reference: 'contacts_create' },
  item: { path: '/items/', required: ['name'], reference: 'items_create' },
@@ -19,19 +21,12 @@ export const FINANCIAL_CONTRACTS = {
 } as const;
 export type DocumentKind = keyof typeof FINANCIAL_CONTRACTS;
 export type JsonRow = Record<string, unknown>;
-export function money(value: unknown): bigint {
- const s = typeof value === 'number' || typeof value === 'string' ? String(value) : '';
- if (!/^-?\d+(\.\d{1,2})?$/.test(s)) throw new Error('invalid_money');
- const negative = s.startsWith('-'); const [whole = '', fraction = ''] = s.replace(/^-/, '').split('.');
- return (BigInt(whole) * 100n + BigInt(fraction.padEnd(2,'0'))) * (negative ? -1n : 1n);
-}
 function canonical(value: unknown): string {
  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
  if (value !== null && typeof value === 'object') return `{${Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>`${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`;
  return JSON.stringify(value) ?? 'null';
 }
 export function requestHash(value: unknown): string { return createHash('sha256').update(canonical(value)).digest('hex'); }
-export function moneyText(value: bigint): string { const abs=value<0n?-value:value; return `${value<0n?'-':''}${abs/100n}.${String(abs%100n).padStart(2,'0')}`; }
 export function permanentIdentity(connection: string, type: string, id: string, operation: string): string {
  if (![connection,type,id,operation].every(x=>x && !/[\r\n]/.test(x))) throw new Error('invalid_identity');
  // Request keys, event IDs and provider retention windows deliberately excluded.

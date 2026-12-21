@@ -61,3 +61,5 @@
 
 - Payments use existing invoices only: stageWafeqSourceJourney refuses a collection whose allocation has no original invoice (payment_original_invoice_required) and never stages an invoice from a payment. The owner-enabled worker (not the single scoped trial) approves a DRAFT original through one durable `journey.invoice_finalize.update` operation per obligation+connection, reads it back, then sends the payment; an undecided approval keeps the payment resumable (retry) and is recovered by read only. Why: owner decision Dec 20 2026. Tests: wafeq-payment-invoice-approval.test.ts, wafeq-financial-server.test.ts.
 - Selected-student invoice issue lives in ../wafeq-selected-invoices.server.ts: official read first (existing draft/approved invoice of the same source is reused), prior attempts and failed reads are «بانتظار التحقق من وافق», never new. Test: wafeq-selected-invoices.test.ts.
+
+- Browser statements import exact decimal helpers from money.ts; financial.ts re-exports them for server contracts but retains crypto-backed identities. Why: statement display must not import node:crypto.

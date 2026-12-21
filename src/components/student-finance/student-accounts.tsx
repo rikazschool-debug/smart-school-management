@@ -51,8 +51,6 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
   const data = picked.map((r) => [r.name, (r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))) + (r.feesUnset && !r.graduated ? " · رسوم العام غير مهيّأة" : ""), money(r.previous), money(r.tuition), money(r.transport), money(r.discount), money(r.net), money(r.recorded), money(r.remaining), money(r.credit + r.prevCredit), STATE[state(r)] ?? ""]);
   const meta = { totals: true, title: mode === "collect" ? tx("sf.217") : tx("sf.214"), filters: [search, st === "due" ? tx("sf.548") : STATE[st] ?? "", flag, sel.size ? tx("sf.t42", { p0: picked.length }) : ""].filter(Boolean) };
   const pageRows = shown.slice(page * PAGE, page * PAGE + PAGE);
-  const loadFin = (id: string) => async () => { const { data: d, error } = await db.rpc("sf_get", { _student: id, _year: yearId }); if (error) throw error; return [d as Row]; };
-  const loadMany = async () => (await Promise.all(picked.map((r) => loadFin(r.id)()))).flat();
   const pageIds = pageRows.map((r) => r.id); const allPage = pageIds.length > 0 && pageIds.every((id) => sel.has(id));
   return (
     <section className="space-y-3">
@@ -71,7 +69,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
       </div>
       {sel.size > 0 && <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-sm">
         <b>{tx("sf.t42", { p0: picked.length })}</b><span className="text-xs text-muted-foreground">{tx("sf.562")}</span>
-        <span className="ms-auto flex gap-2">{picked.length > 0 && <StatementButton title={tx("sf.t43", { p0: picked.length })} load={loadMany} />}
+        <span className="ms-auto flex gap-2">{picked.length > 0 && <StatementButton students={picked.map(r=>({id:r.id,name:r.name}))} />}
           <Button size="sm" variant="ghost" onClick={() => setSel(new Set(shown.map((r) => r.id)))}>{tx("sf.m11", { p0: shown.length })}</Button>
           <Button size="sm" variant="ghost" onClick={() => setSel(new Set())}>{tx("sf.044")}</Button></span></div>}
       <p className="text-xs text-muted-foreground">{tx("sf.m12", { p0: shown.length })}</p>
@@ -94,7 +92,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
             <td className="p-2"><span className="flex gap-1">
               <Button size="sm" variant="ghost" aria-label={tx("sf.t44", { p0: r.name })} onClick={() => setOpen({ id: r.id, name: r.name, pay: false })}><Eye className="size-4" /></Button>
               {r.remaining + r.previous > 0 && <Button size="sm" variant={mode === "collect" ? "default" : "ghost"} onClick={() => setOpen({ id: r.id, name: r.name, pay: true })}><CreditCard className="size-4" /> {tx("sf.563")}</Button>}
-              {mode === "statements" && <StatementButton title={tx("sf.t07", { p0: r.name })} load={loadFin(r.id)} />}
+              {mode === "statements" && <StatementButton students={[{id:r.id,name:r.name}]} />}
             </span></td></tr>)}</tbody></table>
         {!shown.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.564")}</p>}
       </div>

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Bus, CreditCard, Percent, Receipt, RotateCcw, History, Users, Wallet, CircleCheck, type LucideIcon } from "lucide-react";
@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { selectCls } from "@/components/ui/native-select";
 import { ask, askText } from "@/components/confirm";
 import { LoadingState, ErrorState } from "@/components/states";
-import { ReceiptButtons, receiptLines } from "./finance-tools";
+import { WafeqAccountDocuments } from "./wafeq-account-documents";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
 import { SF_KEY, num, validAllocation, type Obligation } from "@/lib/student-finance/labels";
@@ -24,7 +24,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { processRecordedStudentCollection } from '@/lib/wafeq-financial.functions';
 import { completeCollectionHandoff, recordCollectionOnce } from '@/lib/student-finance/collection-handoff';
 import { distributeCollection } from "@/lib/student-finance/allocation";
-import { readStudentCollectionHistory, receiptAcademicYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
+import { readStudentCollectionHistory, receiptYearLabel } from '@/lib/student-finance/receipt-history';
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 export type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
@@ -44,7 +44,6 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
   const [started, setStarted] = useState(false);
   useEffect(() => { if (startCollect && !started && year !== undefined && q.data?.caps["collect"]) { setStarted(true); setDlg("collect"); } }, [startCollect, started, q.data, year]);
   const tq = useQuery({ queryKey: [...SF_KEY, "transfer-files", studentId], queryFn: async () => { const { data, error } = await db.rpc("sf_transfer_files", { _student: studentId }); if (error) throw error; return data as TransferFile[]; }, retry: false });
-  const rq = useQuery({ queryKey: [...SF_KEY, "student-receipts", studentId], queryFn: async () => { const { data, error } = await db.rpc("sf_student_receipts", { _student: studentId }); if (error) throw error; return data as Row[]; }, retry: false });
   const history = useQuery({ enabled: !!q.data, queryKey: [...SF_KEY, 'collection-history', studentId, q.data?.years], queryFn: () => readStudentCollectionHistory(q.data!.years,
     async id => { const result = await db.rpc('year_allowed', { _year: id }); if (result.error) throw result.error; return result.data === true; },
     async id => { const result = await db.rpc('sf_get', { _student: studentId, _year: id }); if (result.error) throw result.error; return result.data as Fin; }), retry: false });
@@ -65,7 +64,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
     <div dir="rtl" className="space-y-4 text-start">
       <div className="flex flex-wrap items-center gap-2">
         <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={year ?? ""} onChange={(e) => setYear(e.target.value)}>{f.years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}<option value="">{tx("sf.631")}</option></select>
-        <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
+        <StatementButton students={[{ id: studentId, name: String(f.student["name"]) }]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
         <WafeqStudentInvoices key={studentId} studentId={studentId} obligations={f.obligations} />
         <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{tx("sf.632")}</span>
       </div>
@@ -112,7 +111,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
               {!!c["wafeq_id"] && <p className="text-xs">سند وافق المحفوظ: <bdi>{String(c["wafeq_id"])}</bdi></p>}
               {f.caps["collect"] && <CollectionProgress studentId={studentId} collectionId={String(c["id"])} />}
             </div>
-            {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"]); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><span className="text-xs">{tx('sf.063')}: <bdi>{receiptAcademicYears(r).map(receiptYearLabel).join('، ')}</bdi></span><ReceiptButtons r={r} /></div> : <span className="text-xs">{(c['fee_years'] ?? []).map(receiptYearLabel).join('، ')}</span>; })()}
+            <WafeqAccountDocuments mode="receipts" students={[{id:studentId,name:String(f.student["name"])}]} {...(typeof c["wafeq_id"] === 'string' && c["wafeq_id"] ? {paymentId:c["wafeq_id"]}:{})} />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-2 empty:hidden">
           {c["method"] === "bank" && <TransferFiles files={(tq.data ?? []).filter((x) => x.collection_id === c["id"])} />}
@@ -286,7 +285,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
         readReceipt: async () => {const r=await db.rpc("sf_student_receipts",{_student:studentId});return {data:r.data as Row[] | null,error:r.error};},
       });
     },
-    onSuccess: (result) => { saveRecovery('recorded', result.collectionId); setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success(result.receipt ? tx("sf.t48", { p0: String(result.receipt["number"]) }) : tx("sf.612")); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){saveRecovery('uncertain');setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
+    onSuccess: (result) => { saveRecovery('recorded', result.collectionId); setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success("سُجل السداد في ركاز؛ تأكيد السند من وافق مستقل"); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){saveRecovery('uncertain');setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
   });
   if(uncertain) return <Dialog open onOpenChange={()=>{}}><DialogContent dir="rtl"><DialogHeader><DialogTitle>نتيجة السداد غير محسومة</DialogTitle></DialogHeader><p>لا يُسمح بتسجيله مرة أخرى قبل التحقق من النتيجة الأصلية.</p><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await findRecorded();if(r.error)throw r.error;if(r.data){
       const id=r.data.id;
@@ -297,16 +296,8 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
       saveRecovery('recorded',id);setRecordedId(id);setOfficialReceiptId(result.officialDocumentId??'');setReceipt(result.receipt);setUncertain(false);
       result.warnings.forEach(w=>toast.warning(w));void qc.invalidateQueries({queryKey:SF_KEY});void qc.invalidateQueries({queryKey:['wafeq']});
     }else toast.warning('لم تظهر نتيجة مؤكدة بعد؛ لا تُعد تسجيل السداد.');}catch{toast.warning('تعذر التحقق؛ لم يُرسل سداد آخر.');}finally{setReceiptBusy(false);}}}>تحقق من السداد المسجل</Button></DialogContent></Dialog>;
-  if (recordedId && !receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد بالفعل</DialogTitle></DialogHeader><p>{officialReceiptId ? 'حُفظ سند وافق؛ يمكنك عرضه وطباعة نسخته الرسمية دون إعادة تسجيل السداد.' : 'تعذرت قراءة نسخة السند الآن. لا تُعد تسجيل السداد؛ أعد قراءة السند الموجود فقط.'}</p><bdi>{recordedId}</bdi>{officialReceiptId && <><p>سند وافق: <bdi>{officialReceiptId}</bdi></p><WafeqStudentInvoices studentId={studentId} obligations={f.obligations} /></>}<div className="flex gap-2"><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.rpc('sf_student_receipts',{_student:studentId});if(r.error)throw r.error;const saved=(r.data as Row[] | null)?.find(x=>x['collection_id']===recordedId);if(saved)setReceipt(saved);else toast.info('لم تظهر نسخة السند بعد؛ يبقى السداد محفوظًا.');}catch(e){toast.error(arabicError(e));}finally{setReceiptBusy(false);}}}>إعادة قراءة السند</Button><Button variant="outline" onClick={()=>finish(true)}>إغلاق</Button></div></DialogContent></Dialog>;
-  if (receipt) return (
-    <Dialog open onOpenChange={(o) => !o && finish(true)}>
-      <DialogContent dir="rtl" className="max-w-xl">
-        <DialogHeader><DialogTitle>{tx("sf.m_rcpt")} {String(receipt["number"])}</DialogTitle></DialogHeader>
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-xl border bg-card p-3 text-sm">{receiptLines(receipt).map(([a, b], i) => <Fragment key={i}><dt className="text-muted-foreground">{a}</dt><dd className="font-medium">{b}</dd></Fragment>)}{v.method === "bank" && <><dt className="text-muted-foreground">{tx("sf.641")}</dt><dd className="font-medium">{transfer.length ? transfer.map((x) => x.name).join(tx("sf.011")) : tx("sf.613")}</dd></>}</dl>
-        <div className="flex gap-2"><ReceiptButtons r={receipt} /><Button className="ms-auto" onClick={()=>finish(true)}>{tx("sf.642")}</Button></div>
-      </DialogContent>
-    </Dialog>
-  );
+  if (recordedId && !receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد بالفعل</DialogTitle></DialogHeader><p>{officialReceiptId ? 'حُفظ سند وافق؛ يمكنك عرضه وطباعة نسخته الرسمية دون إعادة تسجيل السداد.' : 'تعذرت قراءة نسخة السند الآن. لا تُعد تسجيل السداد؛ أعد قراءة السند الموجود فقط.'}</p><bdi>{recordedId}</bdi>{officialReceiptId && <><p>سند وافق: <bdi>{officialReceiptId}</bdi></p></>}<WafeqAccountDocuments mode="receipts" students={[{id:studentId,name:String(f.student["name"])}]} {...(officialReceiptId?{paymentId:officialReceiptId}:{})} /><div className="flex gap-2"><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.rpc('sf_student_receipts',{_student:studentId});if(r.error)throw r.error;const saved=(r.data as Row[] | null)?.find(x=>x['collection_id']===recordedId);if(saved)setReceipt(saved);else toast.info('لم تظهر نسخة السند بعد؛ يبقى السداد محفوظًا.');}catch(e){toast.error(arabicError(e));}finally{setReceiptBusy(false);}}}>إعادة قراءة السند</Button><Button variant="outline" onClick={()=>finish(true)}>إغلاق</Button></div></DialogContent></Dialog>;
+  if (receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد في ركاز</DialogTitle></DialogHeader><p>هذا تأكيد تسجيل داخلي وليس سند قبض رسميًا. السند وأرقامه ومبالغه تُقرأ من وافق فقط بعد تأكيده.</p><WafeqAccountDocuments students={[{id:studentId,name:String(f.student["name"])}]} mode="receipts" {...(officialReceiptId?{paymentId:officialReceiptId}:{})} /><Button onClick={()=>finish(true)}>إغلاق</Button></DialogContent></Dialog>;
   const carried = (o: Obligation) => prevYear.has(o.id);
   const distribute = () => { try {
     const preview = distributeCollection(distributionAmount,open.map(o => ({id:o.id,kind:o.kind,remaining:String(o.balance.remaining),carried:carried(o)})));

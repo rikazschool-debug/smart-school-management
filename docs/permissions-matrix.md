@@ -1516,3 +1516,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - «الفواتير» في حسابات الطلاب: عرض حسابات الطلاب للمدرسة، وكل طالب يمر بفحص قراءة مستندات وافق الخاص به.
 
 - 21 Dec 2026 collection presentation: no permission/RLS/RPC change. Payer selection/save retains existing collect authority, channel discovery/evidence still fails closed, and collection idempotent recovery/transfer review unchanged. Carried allocation preview uses existing authorized previous-year rows only.
+
+- 21 Dec 2026 Wafeq-only statements/receipts: every staff/family/selected-student entry reads through existing authenticated per-student Wafeq connection/branch/contact fences. No grant, RLS, role, sending gate or production policy changed. Multi-student selection reads separately; missing connection/scope/reads provides no local financial fallback. Internal collection/recovery permissions remain unchanged.

@@ -12,7 +12,7 @@ export function officialReceiptHtml(r: OfficialReceipt, o: { school: string; stu
   <div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px"><div style="font-size:22px;font-weight:700;color:#1f2a44">سند قبض</div>
   <div style="border:2px solid ${r.confirmed ? G : "#b54708"};color:${r.confirmed ? G : "#b54708"};border-radius:999px;padding:4px 16px;font-weight:700;font-size:12px">${state}</div></div>
   <div style="display:flex;gap:12px;margin-bottom:14px">
-  ${box("بيانات الطالب", [["اسم الطالب", o.student], ["رقم الطالب", o.studentNumber], ["العميل في وافق", r.customer], ...(r.payerName ? [["المسدد المسجّل في ركاز", r.payerName] as [string, unknown]] : [])])}
+  ${box("بيانات الطالب", [["اسم الطالب", o.student], ["رقم الطالب", o.studentNumber], ["العميل في وافق", r.customer], ...(r.payerName ? [["المسدد في وافق", r.payerName] as [string, unknown]] : [])])}
   ${box("بيانات السداد من وافق", [["رقم السند", r.confirmed ? r.number : ""], ["التاريخ", r.date], ["طريقة السداد", r.method], ["العملة", r.currency], ["المدرسة", o.school]])}</div>
   <table style="width:100%;border-collapse:collapse;border:1px solid #d9e2df"><thead><tr><th style="${TH};width:40px">#</th><th style="${TH}">الفاتورة</th><th style="${TH};text-align:left">المبلغ المخصص</th></tr></thead>
   <tbody>${r.allocations.map((a, i) => `<tr><td style="${TD}">${i + 1}</td><td style="${TD}"><bdi dir="ltr">${h(a.invoice)}</bdi></td><td style="${TD};text-align:left;font-weight:700"><bdi dir="ltr">${h(a.amount ?? UNAVAILABLE)}</bdi></td></tr>`).join("") || `<tr><td colspan="3" style="${TD};text-align:center;color:#888">لم يُرجع وافق تخصيصات لهذا السند</td></tr>`}</tbody>

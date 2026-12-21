@@ -269,3 +269,10 @@
 - [x] Payer dropdown before selected read-only field, explicit new-name entry/save; cash reference opt-in, non-cash/evidence reference visible.
 - [x] Focused tests 38/38; isolated real-component browser desktop/mobile passed selection/save, carried allocation, reference visibility, excess block and fit. No actual collections/provider writes.
 - [ ] Published/signed-in operational acceptance awaits separate approval/access; not published.
+
+## 21 Dec — Wafeq-only statements and receipts
+- [x] Replace shared local statement entry with a direct authorized Wafeq reader for staff/family/selected students.
+- [x] Route receipt display/printing to Wafeq only; retain internal collection recording and permissions unchanged.
+- [x] Resolve descriptions from exact official journal/invoice references and test missing/ambiguous cases.
+- [x] Full regression1270/1270 in137 files; latest focused157/157, browser desktop/mobile and Excel download, build OK; no financial sends, production changes or publication.
+- [ ] Real signed-in user navigation and production availability are unverified; test-backend reader remains test-only, no publication authorized.

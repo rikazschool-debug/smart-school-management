@@ -4,7 +4,7 @@ import { db, type Row } from "@/components/crud-page";
 import { LoadingState } from "@/components/states";
 import { selectCls } from "@/components/ui/native-select";
 import { Input } from "@/components/ui/input";
-import { ReceiptButtons } from "./finance-tools";
+import { WafeqAccountDocuments } from "./wafeq-account-documents";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
 import { SF_KEY, num, type Obligation } from "@/lib/student-finance/labels";
@@ -74,7 +74,7 @@ export function FamilyFinance({ child, onChild }: { child?: string | null; onChi
       <section className="space-y-3" data-testid="family-summary">
         <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">{tx("sf.092")}</h2><p className="text-xs text-muted-foreground">{tl("ملخص الأسرة")}</p></div>
           <span className="flex flex-wrap gap-2">{yearsList.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={shownYear} onChange={(e) => setYear(e.target.value)}>{yearsList.map((y) => <option key={y} value={y}>{fy(y)}</option>)}</select> : shownYear && <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{fy(shownYear)}</span>}
-            {kids.length > 1 && <StatementButton fins={kids} title={tx("sf.064")} />}</span></div>
+            {kids.length > 1 && <StatementButton students={kids.map(k=>({id:String(k.student["id"]),name:String(k.student["name"])}))} title={tx("sf.064")} />}</span></div>
         {!kids.length ? <p className="text-sm text-muted-foreground">{tx("sf.093")}</p> : <>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">{kpis.map(([l, v], i) => i === 8 ? <button key={l} type="button" data-testid="family-previous" onClick={() => setPrev({ studentId: null, amount: prevRem })} className={tile + " text-start transition-colors hover:border-primary"}><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold tabular-nums text-primary underline decoration-dotted underline-offset-4">{v}</div></button> : <div key={l} className={tile}><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold tabular-nums">{v}</div></div>)}</div>
           <p className="text-xs text-muted-foreground">{tx("sf.m02", { p0: latest ? fmtDateTime(latest) : "—" })}</p>
@@ -142,7 +142,7 @@ function ChildTable({ f }: { f: Fin }) { const tx = useT();
   return <div className="space-y-2 border-t p-3">
     <WafeqStudentInvoices key={String(f.student["id"])} studentId={String(f.student["id"])} obligations={[]} />
     <PayNow key={String(f.student["id"])} studentId={String(f.student["id"])} obligations={os} />
-    <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
+    <StatementButton students={[{id:String(f.student["id"]),name:String(f.student["name"])}]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
     <p className="text-xs text-muted-foreground">{tx("sf.071")}: {tr ? tx("sf.t08", { p0: TRANSPORT_LABEL[String(tr["transport_type"])] ?? "—" }) : tx("sf.068")} · {tx("sf.519")}: {os.length ? [1, 2].map((t) => `${TERM_LABEL(t)}: ${paymentState(cell("tuition", t))}`).join(" · ") : tx("sf.065")}</p>
     {f.transport.filter((t) => t["active"] !== false).map((t) => <p key={t["id"]} className="break-words text-xs">{TERM_LABEL(t["term"])} · العنوان: {t["address"] || "—"}</p>)}
     {!os.length ? <p className="text-sm text-muted-foreground">{f.student["placed"] === false ? tx("sf.069") : tx("sf.070")}</p> : <div className="overflow-x-auto"><table className="w-full text-xs"><thead className="bg-muted/50"><tr><th className="p-2 text-start">{tx("sf.094")}</th><th className="p-2 text-start">{tx("sf.095")}</th><th className="p-2 text-start">{tx("sf.096")}</th><th className="p-2 text-start">{tx("sf.097")}</th></tr></thead><tbody>
@@ -156,29 +156,6 @@ function ChildTable({ f }: { f: Fin }) { const tx = useT();
   </div>;
 }
 
-function FamilyReceipts({ kids, single = false }: { kids: Fin[]; single?: boolean }) { const tx = useT();
-  const ids = kids.map((k) => String(k.student["id"]));
-  const q = useQuery({ queryKey: [...SF_KEY, "family-receipts", ids.join(",")], enabled: ids.length > 0, retry: false,
-    queryFn: async () => (await Promise.all(ids.map(async (id) => { const { data, error } = await db.rpc("sf_student_receipts", { _student: id }); if (error) throw error; return data as Row[]; }))).flat() });
-  const [kid, setKid] = useState(""); const [st, setSt] = useState(""); const [s, setS] = useState("");
-  const rows = (q.data ?? []).filter((r) => { return (single || !kid || r["student_id"] === kid) && (!st || r["status"] === st) && (!s || String(r["number"]).includes(s)); })
-    .sort((a, b) => String(b["issued_at"]).localeCompare(String(a["issued_at"])));
-  return <section className="space-y-3">
-    <h2 className="text-lg font-bold">{tx("sf.099")}{single && kids[0] ? ` — ${String(kids[0].student["name"])}` : ""}</h2>
-    <p className="text-xs text-muted-foreground">{tx("sf.100")}</p>
-    <div className="flex flex-wrap gap-2">
-      {!single && <select aria-label={tx("sf.083")} className={selectCls("min-w-40", true)} value={kid} onChange={(e) => setKid(e.target.value)}><option value="">{tx("sf.101")}</option>{kids.map((k) => <option key={String(k.student["id"])} value={String(k.student["id"])}>{String(k.student["name"])}</option>)}</select>}
-      <select aria-label={tx("sf.084")} className={selectCls("min-w-32", true)} value={st} onChange={(e) => setSt(e.target.value)}><option value="">{tx("sf.102")}</option><option value="valid">{tx("sf.091")}</option><option value="cancelled">{tx("sf.090")}</option></select>
-      <Input className="w-40" placeholder={tx("sf.085")} value={s} onChange={(e) => setS(e.target.value)} />
-    </div>
-    {q.isLoading ? <LoadingState /> : q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : !rows.length ? <p className="text-sm text-muted-foreground">{tx("sf.103")}</p> :
-      <div className="overflow-x-auto rounded-xl border"><table className="w-full text-xs"><thead className="bg-muted/50"><tr>{[tx("sf.085"), tx("sf.086"), tx("sf.031"), tx("sf.035"), tx("sf.087"), tx("sf.088"), tx("sf.084"), tx("sf.089")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead><tbody>
-        {rows.map((r) => { const sn = r["snapshot"] as Row; const items = (sn["allocations"] as Row[] | undefined) ?? [];
-          return <tr key={String(r["id"])} className="border-t"><td className="p-2 font-mono">{String(r["number"])}</td><td className="p-2">{String((sn["student"] as Row | undefined)?.["name"] ?? "")}</td>
-            <td className="p-2">{sn["paid_at"] ? fmtDateShort(String(sn["paid_at"])) : "—"}</td>
-            <td className="p-2">{items.map((i) => `${KIND_LABEL[String(i["kind"])] ?? ""} ${i["term"] ? TERM_LABEL(Number(i["term"])) : ""}`).join(tx("sf.011")) || "—"}</td>
-            <td className="p-2">{money(sn["amount"])}</td><td className="p-2"><div className="space-y-2"><span>{METHOD_LABEL[String(sn["method"])] ?? "—"}</span><GatewayDetails row={sn} /></div></td>
-            <td className="p-2">{r["status"] === "cancelled" ? tx("sf.090") : tx("sf.091")}</td><td className="p-2"><ReceiptButtons r={r} /></td></tr>; })}
-      </tbody></table></div>}
-  </section>;
+function FamilyReceipts({ kids, single = false }: { kids: Fin[]; single?: boolean }) {
+  return <section className="space-y-3"><h2 className="text-lg font-bold">سندات القبض من وافق{single && kids[0] ? ` — ${String(kids[0].student["name"])}` : ''}</h2><p className="text-sm text-muted-foreground">السندات الرسمية ومبالغها وأرقامها من وافق فقط.</p><WafeqAccountDocuments mode="receipts" students={kids.map(k=>({id:String(k.student["id"]),name:String(k.student["name"])}))} /></section>;
 }

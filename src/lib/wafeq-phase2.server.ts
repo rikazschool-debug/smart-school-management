@@ -7,7 +7,7 @@ import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
 import { serviceBinding, readableDocument, readableStudentPayment, familyIssuedDocument, extraFeeMapping, mappedExtraItemProof, WAFEQ_PHASE2_BRANCHES } from './wafeq-phase2-services';
 import { additionalWorkbookItems, unmappedWorkbookItems } from './wafeq-phase2-workbook';
 import { phase2JournalStatement, studentReceivableRows } from './wafeq-phase2-ledger';
-import { wafeqStatementControl, wafeqStatementMovementKind } from './wafeq/statement';
+import { wafeqStatementControl, wafeqStatementMovementDetail } from './wafeq/statement';
 import { money } from './wafeq/financial';
 async function rpc(name: string, args: P2Row) { const r = await supabaseAdmin.rpc(name as never, args as never); if (r.error) throw new Error('تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة'); return r.data as unknown; }
 export type Phase2Scope = { student: string; action: 'read' | 'preview' | 'reference' };
@@ -245,8 +245,9 @@ export async function phase2StudentStatement(actor: string, org: string, connect
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) missing.add('statement_journal_date_missing');
     if (currency !== 'SAR') missing.add('statement_base_currency_unverified');
     try { money(amount); } catch { missing.add('statement_journal_amount_invalid'); }
-    const reference = String(journal['reference'] || journal['id'] || row['journal'] || '');
-    return { id: String(row['id'] ?? ''), date, order: String(journal['created_ts'] ?? row['created_ts'] ?? ''), description: String(row['description'] ?? ''), amount: String(amount ?? ''), reference, kind: wafeqStatementMovementKind(reference, documents) };
+    const references = [journal['id'], journal['reference'], typeof row['journal'] === 'string' ? row['journal'] : null].filter((value): value is string => typeof value === 'string' && !!value);
+    const detail = wafeqStatementMovementDetail(references, String(row['description'] ?? journal['description'] ?? ''), documents);
+    return { id: String(row['id'] ?? ''), date, order: String(journal['created_ts'] ?? row['created_ts'] ?? ''), ...detail, amount: String(amount ?? '') };
   }).sort((a, b) => a.date.localeCompare(b.date) || a.order.localeCompare(b.order) || a.id.localeCompare(b.id));
   const statement = phase2JournalStatement({ opening: '0.00', providerClosing: control.providerClosing, complete: missing.size === 0, ...(missing.size ? { missing: [...missing] } : {}), lines });
   return { ...statement, totalDue: statement.status === 'incomplete' ? null : control.totalDue, unallocated: statement.status === 'incomplete' ? null : control.unallocated, movementCount: lines.length, source: 'wafeq_journal_line_items', controlSource: 'wafeq_issued_documents', realRead: true, lastBalanceReadAt: statement.status === 'incomplete' ? null : new Date().toISOString(), noProviderWrites: true };
