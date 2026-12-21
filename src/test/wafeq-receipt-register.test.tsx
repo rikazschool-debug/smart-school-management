@@ -86,6 +86,25 @@ it('does not publish a progressively incomplete list while a later student is st
   finish();
   await waitFor(() => expect(screen.getByRole('status').textContent).toBe('2 سند من وافق'));
 });
+it('refreshes an aged cached register on return and bypasses fresh per-student document caches', async () => {
+  const student = { id: 'layla', full_name: 'ليلى جاسم محمد رشيدان', student_no: null, csmart_no: '9309', is_synthetic: false };
+  mocks.connections.mockResolvedValue([{ studentId: student.id, id: 'connection', orgId: 'org' }]);
+  mocks.documents.mockResolvedValue(JSON.stringify({ invoices: [], payments: [] }));
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const tree = (show: boolean) => <QueryClientProvider client={client}>{show && <WafeqReceiptRegister schoolId="school" students={[student]} matches={() => true} />}</QueryClientProvider>;
+  const view = render(tree(true));
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('0 سند من وافق'));
+  view.rerender(tree(false));
+  const key = client.getQueryCache().findAll({ queryKey: ['wafeq', 'receipt-register'] })[0]!.queryKey;
+  client.setQueryData(key, client.getQueryData(key), { updatedAt: Date.now() - 61_000 });
+  mocks.documents.mockResolvedValue(JSON.stringify({ invoices: [], payments: [{ id: 'payment-layla', payment_number: 'SYS-CUS-PAY-11', amount: '1000.00', date: '2026-12-21' }] }));
+  view.rerender(tree(true));
+  await waitFor(() => expect(screen.getByText('SYS-CUS-PAY-11')).toBeTruthy());
+  expect(screen.getByText('9309')).toBeTruthy();
+  expect(screen.getByText('1000.00')).toBeTruthy();
+  expect(mocks.documents).toHaveBeenCalledTimes(2);
+  client.clear();
+});
 it('retrieves and searches the official serial from Wafeq PDF rather than displaying a payment reference', async () => {
   setup(1);
   mocks.documents.mockResolvedValueOnce(JSON.stringify({ invoices: [], payments: [{ id: 'pay-source', reference: 'RZ-DIRECT-REFERENCE', amount: '500', date: '2026-12-21', currency: 'SAR' }] }));

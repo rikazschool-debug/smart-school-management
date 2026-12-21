@@ -351,3 +351,9 @@
 - [ ] Wafeq-side credit display for a real 600/500 collection needs an actual send (separate approval); statement already shows Wafeq «دفعات غير مخصصة».
 - [ ] Signed-in browser acceptance (Excel upload, manual issue, two-student invoices, transfer journey): user-managed Auth cannot issue a sandbox session.
 - [ ] Production: db/sf-collection-excess.sql not applied; not published.
+
+## 21 Dec — Layla9309 missing receipt
+- [x] GET-only Wafeq proof: 1000 payment dated today; existing authorized student-document path returns it with no scope/error notice. No new payment sent.
+- [x] Correct stale cached absence: 60-second mount/focus freshness with retained rows and immediate navigation reuse; actual refresh bypasses old student-document cache.
+- [x]14 focused tests and isolated browser regression pass; actual app sign-in limitation confirmed. No publishing or financial/source changes.
+- [ ] Actual signed-in screen remains unverified; requires the user's existing session.

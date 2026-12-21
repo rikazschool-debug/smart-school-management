@@ -21,8 +21,8 @@ export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId
   const connections = useServerFn(getWafeqReceiptConnections), documents = useServerFn(readWafeqStudentDocuments);
   const client = useQueryClient(), download = useServerFn(downloadWafeqStudentDocument);
   const source = useQuery({
-    queryKey: ['wafeq', 'receipt-register', 'complete-v3', user.id, active?.key, schoolId, students.map(s => s.id).sort()],
-    enabled: students.length > 0, retry: false, staleTime: 30 * 60_000, gcTime: 60 * 60_000, refetchOnMount: false, refetchOnWindowFocus: false,
+    queryKey: ['wafeq', 'receipt-register', 'complete-v4', user.id, active?.key, schoolId, students.map(s => s.id).sort()],
+    enabled: students.length > 0, retry: false, staleTime: 60_000, gcTime: 60 * 60_000, refetchOnMount: true, refetchOnWindowFocus: true,
     queryFn: async ({ signal }) => {
       const rows: ReceiptRow[] = [], unavailable: string[] = [];
       for (let cursor = 0; cursor < students.length; cursor += 1000) {
@@ -35,7 +35,7 @@ export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId
           if (!student) throw new Error('الطالب خارج نطاق القائمة');
           try {
               signal.throwIfAborted();
-              const doc = await client.fetchQuery({ queryKey: ['wafeq', 'account-doc-source', user.id, active?.key, 'receipts', student.id, connection.id], staleTime: 30 * 60_000, gcTime: 60 * 60_000, queryFn: async () => p2Row(JSON.parse(await documents({ data: { studentId: student.id, connectionId: connection.id, orgId: connection.orgId } }))) });
+              const doc = await client.fetchQuery({ queryKey: ['wafeq', 'account-doc-source', user.id, active?.key, 'receipts', student.id, connection.id], staleTime: 0, gcTime: 60 * 60_000, queryFn: async () => p2Row(JSON.parse(await documents({ data: { studentId: student.id, connectionId: connection.id, orgId: connection.orgId } }))) });
               if (doc['paymentError'] || doc['paymentScopeNotice']) unavailable.push(student.id);
               const invoices = p2Rows(doc['invoices']), payments = p2Rows(doc['payments']);
               for (const payment of payments) {
