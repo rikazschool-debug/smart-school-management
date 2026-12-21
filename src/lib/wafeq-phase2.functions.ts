@@ -19,6 +19,42 @@ export const getWafeqStudentConnections = createServerFn({ method: 'POST' }).mid
   for (const c of r.data) { const a = await supabaseAdmin.rpc('_wf_p2_authorize', { _actor: context.userId, _org: c.org_id, _connection: c.id, _student: data.studentId, _action: 'read' }); if (!a.error) { const caps = a.data as unknown as Record<string, boolean>; permitted.push({ id: c.id, name: c.name, orgId: c.org_id, canPreview: caps['can_preview'] === true, canReference: caps['can_reference'] === true, canDiscount: caps['can_discount'] === true, family: caps['family'] === true }); } }
   return permitted;
 });
+/** Discover only verified linked identities; document reads still enforce their own live fences. */
+export const getWafeqReceiptConnections = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ schoolId: z.string().uuid(), studentIds: z.array(z.string().uuid()).min(1).max(100) })).handler(async ({ data, context }) => {
+  const { isConnectionTestBackend } = await import('./connection-test-policy');
+  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('قراءة وافق غير متاحة في هذه البيئة');
+  const school = await context.supabase.from('schools').select('org_id').eq('id', data.schoolId).single();
+  const students = await context.supabase.from('students').select('id').eq('school_id', data.schoolId).in('id', data.studentIds);
+  if (school.error || students.error) throw new Error('تعذر قراءة نطاق الطلاب');
+  if (!students.data.length) return [];
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const connections = await supabaseAdmin.from('wf_connections').select('id,org_id,wafeq_organization_id').eq('org_id', school.data.org_id).eq('status', 'connected').eq('environment', 'demo');
+  if (connections.error) throw new Error('تعذر قراءة اتصالات وافق');
+  const permitted: { studentId: string; id: string; orgId: string }[] = [];
+  const owner = await supabaseAdmin.rpc('_wf_owner', { _org: school.data.org_id, _actor: context.userId });
+  if (owner.error) throw new Error('تعذر التحقق من صلاحية قراءة وافق');
+  for (const connection of connections.data) {
+    // Only the owner already authorized for organization-wide reads may use this fast path.
+    // Delegated users retain the individual student read path; no wider provider read is attempted.
+    let receiptContacts: Set<string> | null = null;
+    if (owner.data === true) {
+      const { phase2Read } = await import('./wafeq-phase2.server');
+      const payments = await phase2Read(context.userId, connection.org_id, connection.id, 'payments', 'payments');
+      receiptContacts = new Set(payments.map(payment => {
+        const contact = payment['contact'];
+        return String(contact && typeof contact === 'object' && !Array.isArray(contact) ? (contact as Record<string, unknown>)['id'] ?? '' : contact ?? '');
+      }));
+    }
+    const links = await supabaseAdmin.from('wf_customer_links').select('party_id,wafeq_contact_id').eq('org_id', connection.org_id).eq('connection_id', connection.id).eq('wafeq_organization_id', connection.wafeq_organization_id ?? '').eq('party_kind', 'student').eq('status', 'linked').is('ended_at', null).not('verified_at', 'is', null).in('party_id', students.data.map(student => student.id));
+    if (links.error) throw new Error('تعذر قراءة روابط وافق');
+    for (const studentId of new Set(links.data.filter(link => !receiptContacts || receiptContacts.has(link.wafeq_contact_id ?? '')).map(link => link.party_id))) {
+      if (!studentId) continue;
+      const access = await supabaseAdmin.rpc('_wf_p2_authorize', { _actor: context.userId, _org: connection.org_id, _connection: connection.id, _student: studentId, _action: 'read' });
+      if (!access.error) permitted.push({ studentId, id: connection.id, orgId: connection.org_id });
+    }
+  }
+  return permitted;
+});
 export const simulateWafeqPhase2 = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2.server'); await s.phase2Access(context.userId, data.orgId, data.connectionId); const { simulatePhase2Acceptance } = await import('./wafeq-phase2-simulation.server'); return simulatePhase2Acceptance(); });
 export const simulateWafeqSupplier = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({ name: z.string().trim().min(1).max(200) })).handler(async ({ data, context }) => {
   const s = await import('./wafeq-phase2.server'); await s.phase2Access(context.userId, data.orgId, data.connectionId);

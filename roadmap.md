@@ -302,3 +302,10 @@
 - [x] Focused26/26, cache remount/invalidation verified; live expanded detail and original PDF source verified. Desktop/mobile original render/download checks passed; actual signed-in navigation still unavailable.
 - [x] Original authorized Wafeq PDF verifies SYS-CUS-PAY-10/customer/paid-through account116. Shared receipt viewer renders and prints that original instead of reconstructed missing fields; JSON reference stays blank, no invented legacy ID.
 - [ ] Signed-in user receipt-register visibility remains unverified (no session).
+
+## 21 Dec — Complete receipt-register loading
+- [x] Advance automatic pagination whenever a new page is appended, not only when fetching flags change; discard old-format cached partial pages with a versioned key.
+- [x] Discover verified links in batches of100 RLS-readable school students. Owner fast path enumerates the complete authorized Wafeq payment index and reads documents only for exact paying contacts; delegated readers keep individual-student fences.
+- [x]43 focused tests passed;259-student/three-page regression returns all5 receipts including the final student; cache navigation, four searches and refresh passed in desktop/mobile isolated browser.
+- [x] Renewed live GET-only comparison:9 Wafeq payments,5 real-student receipts and4 isolated synthetic receipts, no unlinked or filtered-out real payments;23 GET, no financial writes.
+- [ ] Actual signed-in/published receipt screen remains unverified: user-managed Auth cannot provide a sandbox session. Not published; no additional screenshots or credentials required for the code correction.

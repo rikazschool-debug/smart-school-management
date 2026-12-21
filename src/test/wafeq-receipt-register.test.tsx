@@ -6,23 +6,25 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 vi.mock('@/lib/session', () => ({ useSession: () => ({ user: { id: 'user' }, active: { key: 'school-context' } }) }));
 const mocks = vi.hoisted(() => ({ connections: vi.fn(), documents: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqStudentConnections: mocks.connections, readWafeqStudentDocuments: mocks.documents }));
+vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqReceiptConnections: mocks.connections, readWafeqStudentDocuments: mocks.documents }));
 vi.mock('@/components/student-finance/wafeq-account-documents', () => ({ WafeqAccountDocuments: ({ label }: { label?: string }) => <button>{label ?? 'عرض السند'}</button> }));
 import { WafeqReceiptRegister } from '@/components/student-finance/wafeq-receipt-register';
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
-function setup(count = 12) {
+function setup(count = 12, linkedIds?: string[]) {
   const students = Array.from({ length: count }, (_, i) => ({ id: `student-${i}`, full_name: `طالب ${i}`, student_no: `${9000 + i}`, csmart_no: null, is_synthetic: false }));
-  mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org' }]);
+  mocks.connections.mockImplementation(async ({ data }) => data.studentIds.filter((id: string) => !linkedIds || linkedIds.includes(id)).map((studentId: string) => ({ studentId, id: 'connection', orgId: 'org' })));
   mocks.documents.mockImplementation(async ({ data }) => JSON.stringify({ invoices: [{ id: `invoice-${data.studentId}`, line_items: [{ description: 'رسوم دراسية' }] }], payments: [{ id: `pay-${data.studentId}`, payment_number: `RC-${data.studentId}`, amount: '100', date: '2026-12-21', currency: 'SAR', invoice_payments: [{ invoice: `invoice-${data.studentId}` }] }] }));
   const matches = (q: string, id: unknown) => { const s = students.find(s => s.id === id); return q === `ولي ${id}` || !!s && (s.full_name.includes(q) || s.student_no === q); };
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqReceiptRegister schoolId="school" students={students} matches={matches} /></QueryClientProvider>);
 }
 it('loads every authorized student automatically across batches without a student selector', async () => {
-  setup();
-  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('12 سند من وافق'));
-  expect(mocks.documents).toHaveBeenCalledTimes(12);
+  setup(259, ['student-0', 'student-99', 'student-150', 'student-201', 'student-258']);
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('5 سند من وافق'));
+  expect(mocks.documents).toHaveBeenCalledTimes(5);
+  expect(mocks.connections).toHaveBeenCalledTimes(3);
   expect(screen.queryByRole('combobox')).toBeNull();
-  expect(screen.getAllByText('رسوم دراسية')).toHaveLength(12);
+  expect(screen.getAllByText('رسوم دراسية')).toHaveLength(5);
+  expect(screen.getByText('RC-student-258')).toBeTruthy();
 });
 it('searches by student, guardian, receipt and student number on the complete Wafeq register', async () => {
   setup(2);
@@ -42,7 +44,7 @@ it('marks a partial provider read explicitly instead of a complete empty result'
 });
 it('displays the linked canonical student number even when the legacy number is empty', async () => {
   const student = { id: 'jawhara', full_name: 'الجوهرة وليد عبدالرزاق الحربي', student_no: null, csmart_no: '9277', is_synthetic: false };
-  mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org' }]);
+  mocks.connections.mockResolvedValue([{ studentId: student.id, id: 'connection', orgId: 'org' }]);
   mocks.documents.mockResolvedValue(JSON.stringify({ invoices: [], payments: [{ id: 'pay-jawhara', amount: '500', date: '2026-12-20' }] }));
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqReceiptRegister schoolId="school" students={[student]} matches={(q) => q === student.csmart_no || student.full_name.includes(q)} /></QueryClientProvider>);
   await waitFor(() => expect(screen.getByRole('status').textContent).toBe('1 سند من وافق'));
@@ -55,7 +57,7 @@ it('displays the linked canonical student number even when the legacy number is 
 
 it('retains receipts across section navigation and refreshes after settlement invalidation', async () => {
   const student = { id: 'nasser', full_name: 'ناصر بدر', student_no: null, csmart_no: '9152', is_synthetic: false };
-  mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org' }]);
+  mocks.connections.mockResolvedValue([{ studentId: student.id, id: 'connection', orgId: 'org' }]);
   mocks.documents.mockResolvedValue(JSON.stringify({ invoices: [], payments: [{ id: 'payment-nasser', amount: '500' }] }));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const tree = (show: boolean) => <QueryClientProvider client={client}>{show && <WafeqReceiptRegister schoolId="school" students={[student]} matches={() => true} />}</QueryClientProvider>;

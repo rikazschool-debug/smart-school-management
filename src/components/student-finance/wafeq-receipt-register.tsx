@@ -4,7 +4,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/session';
 import { Input } from '@/components/ui/input';
-import { getWafeqStudentConnections, readWafeqStudentDocuments } from '@/lib/wafeq-phase2.functions';
+import { getWafeqReceiptConnections, readWafeqStudentDocuments } from '@/lib/wafeq-phase2.functions';
 import { p2Row, p2Rows, type P2Row } from '@/lib/wafeq-phase2';
 import { normalizeStudentSearch, type StudentSearchIdentity } from '@/lib/student-finance/search';
 import { wafeqVisibleReference, wafeqStatementMovementDetail } from '@/lib/wafeq/statement';
@@ -16,19 +16,19 @@ type ReceiptRow = { student: StudentSearchIdentity; connectionId: string; paymen
 export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId: string; students: StudentSearchIdentity[]; matches: (query: string, id: unknown, ...fallback: unknown[]) => boolean }) {
   const { user, active } = useSession();
   const [search, setSearch] = useState('');
-  const connections = useServerFn(getWafeqStudentConnections), documents = useServerFn(readWafeqStudentDocuments);
+  const connections = useServerFn(getWafeqReceiptConnections), documents = useServerFn(readWafeqStudentDocuments);
   const source = useInfiniteQuery({
-    queryKey: ['wafeq', 'receipt-register', user.id, active?.key, schoolId, students.map(s => s.id)],
+    queryKey: ['wafeq', 'receipt-register', 'linked-v2', user.id, active?.key, schoolId, students.map(s => s.id)],
     initialPageParam: 0, enabled: students.length > 0, retry: false, staleTime: 2 * 60_000, gcTime: 10 * 60_000, refetchOnMount: true, refetchOnWindowFocus: false,
     queryFn: async ({ pageParam, signal }) => {
-      const page = students.slice(pageParam, pageParam + 10), rows: ReceiptRow[] = [], unavailable: string[] = [];
-      for (let offset = 0; offset < page.length; offset += 2) {
+      const page = students.slice(pageParam, pageParam + 100), rows: ReceiptRow[] = [], unavailable: string[] = [];
+      const allowed = await connections({ data: { schoolId, studentIds: page.map(student => student.id) } });
+      for (let offset = 0; offset < allowed.length; offset += 2) {
         signal.throwIfAborted();
-        await Promise.all(page.slice(offset, offset + 2).map(async student => {
+        await Promise.all(allowed.slice(offset, offset + 2).map(async connection => {
+          const student = page.find(student => student.id === connection.studentId);
+          if (!student) throw new Error('الطالب خارج نطاق القائمة');
           try {
-            const allowed = await connections({ data: { studentId: student.id } });
-            if (!allowed.length) unavailable.push(student.id);
-            for (const connection of allowed) {
               signal.throwIfAborted();
               const doc = p2Row(JSON.parse(await documents({ data: { studentId: student.id, connectionId: connection.id, orgId: connection.orgId } })));
               if (doc['paymentError'] || doc['paymentScopeNotice']) unavailable.push(student.id);
@@ -37,7 +37,6 @@ export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId
                 const detail = wafeqStatementMovementDetail([String(payment['id'])], '', { invoices, payments, credits: [] });
                 rows.push({ student, connectionId: connection.id, payment, description: detail.description });
               }
-            }
           } catch { signal.throwIfAborted(); unavailable.push(student.id); }
         }));
       }
@@ -45,7 +44,7 @@ export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId
     },
     getNextPageParam: page => page.next,
   });
-  useEffect(() => { if (source.hasNextPage && !source.isFetching && !source.isError) void source.fetchNextPage(); }, [source.hasNextPage, source.isFetching, source.isError, source.fetchNextPage]);
+  useEffect(() => { if (source.hasNextPage && !source.isFetching && !source.isError) void source.fetchNextPage(); }, [source.data?.pages.length, source.hasNextPage, source.isFetching, source.isError, source.fetchNextPage]);
   const rows = [...new Map((source.data?.pages.flatMap(p => p.rows) ?? []).map(r => [`${r.connectionId}:${String(r.payment['id'])}`, r])).values()];
   const query = normalizeStudentSearch(search);
   const filtered = rows.filter(r => !query || matches(search, r.student.id) || normalizeStudentSearch(String(r.payment['payment_number'] ?? r.payment['reference'] ?? '')).includes(query));
