@@ -118,3 +118,15 @@ it('retrieves and searches the official serial from Wafeq PDF rather than displa
   expect(screen.getByText('طالب 0')).toBeTruthy();
   expect(mocks.download).toHaveBeenCalledWith({ data: { studentId: 'student-0', orgId: 'org', connectionId: 'connection', documentId: 'pay-source', kind: 'payment' } });
 });
+
+it('shows and searches each frozen payer without replacing it with the guardian', async () => {
+  setup(2);
+  mocks.documents.mockImplementation(async ({ data }) => JSON.stringify({ invoices: [], payments: [{ id: `pay-${data.studentId}`, payment_number: `RC-${data.studentId}`, amount: '100', rikaz_settlement: { payerName: data.studentId === 'student-0' ? 'ام ليلي' : 'جاسم محمد رشيدان', lines: [] } }] }));
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('2 سند من وافق'));
+  expect(screen.getByRole('columnheader', { name: 'اسم المسدد' })).toBeTruthy();
+  expect(screen.getByText('ام ليلي')).toBeTruthy();
+  expect(screen.getByText('جاسم محمد رشيدان')).toBeTruthy();
+  fireEvent.change(screen.getByRole('textbox', { name: 'بحث في سندات وافق' }), { target: { value: 'ام ليلي' } });
+  expect(screen.getByText('RC-student-0')).toBeTruthy();
+  expect(screen.queryByText('RC-student-1')).toBeNull();
+});

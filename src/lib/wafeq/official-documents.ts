@@ -19,6 +19,10 @@ export function receiptRemaining(documents: Row | undefined): string | null {
   return control.missing.length ? null : control.totalDue;
 }
 export type ReceiptSettlement = { payerName: string | null; method: string | null; reference: string | null; notes: string | null; lines: { description: string; amount: string }[] };
+/** Use the verified frozen settlement payer; never substitute the guardian or collector. */
+export function receiptPayerName(payment: Row): string | null {
+  return text(row(payment['rikaz_settlement'])['payerName']) ?? text(payment['payer_name']);
+}
 /** Only an exact, confirmed same-student payment link may contribute frozen settlement facts. */
 export function receiptSettlement(payment: Row, collection: Row, snapshot: Row): ReceiptSettlement | null {
   if (![payment['amount'], collection['amount'], ...rows(snapshot['allocations']).map(a => a['amount'])].every(v => /^(?:\d+)(?:\.\d{1,2})?$/.test(String(v ?? '')))) return null;
@@ -56,7 +60,7 @@ export function officialReceipt(payment: Row | null, invoices: Row[], _rikazPaye
     customer: text(row(payment['contact'])['name']), amount: text(payment['amount']), currency: text(payment['currency']),
     method: text(account['name_ar']) ?? text(account['name']) ?? text(account['name_en']),
     allocations: rows(payment['invoice_payments']).map(a => { const id = idOf(a['invoice']); const invoice = invoices.find(i => i['id'] === id); const descriptions = rows(invoice?.['line_items'] ?? row(a['invoice'])['line_items']).map(l => text(l['description'])).filter(Boolean).join('؛ '); return { invoice: text(wafeqVisibleReference(row(a['invoice'])['invoice_number'] ?? invoice?.['invoice_number'])) ?? UNAVAILABLE, amount: text(a['amount']), ...(descriptions ? { description: descriptions } : {}) }; }),
-    payerName: text(payment['payer_name']), missing: [], settlement: payment['rikaz_settlement'] as ReceiptSettlement | null ?? null,
+    payerName: receiptPayerName(payment), missing: [], settlement: payment['rikaz_settlement'] as ReceiptSettlement | null ?? null,
     ...(payment['rikaz_identity'] ? { identity: payment['rikaz_identity'] as ReceiptIdentity } : {}),
   };
   for (const [key, value] of [['number', model.number], ['date', model.date], ['customer', model.customer], ['amount', model.amount], ['currency', model.currency], ['method', model.method]] as const) if (!value) model.missing.push(key);

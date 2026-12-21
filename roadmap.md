@@ -357,3 +357,9 @@
 - [x] Correct stale cached absence: 60-second mount/focus freshness with retained rows and immediate navigation reuse; actual refresh bypasses old student-document cache.
 - [x]14 focused tests and isolated browser regression pass; actual app sign-in limitation confirmed. No publishing or financial/source changes.
 - [ ] Actual signed-in screen remains unverified; requires the user's existing session.
+
+## 21 Dec — Payer name visibility
+- [x] Confirm live frozen payer names: 100.00 = ام ليلي;1000.00 = جاسم محمد رشيدان; exact successful operations and GET-only supplement verified.
+- [x] Display/search frozen payer in register and account receipt list; shared model prefers verified settlement name, preserving earlier receipt names and unchanged selection.
+- [x]31 focused tests and isolated browser payer cells/search/receipt-template checks pass. No payments or publication.
+- [ ] Actual signed-in screen remains unverified; requires user's existing session.

@@ -34,6 +34,14 @@ describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
     const html = officialReceiptHtml(r, who);
     expect(html).toContain('المسدد المحفوظ'); expect(html).toContain('مكان الختم'); expect(html).toContain('التوقيع'); expect(html).toContain('رسوم الزي'); expect(html).toContain('POS-123');
   });
+  it('keeps each receipts frozen payer distinct from the guardian and later payer choices', () => {
+    for (const payerName of ['ام ليلي', 'جاسم محمد رشيدان']) {
+      const settlement = receiptSettlement(payment, collection, { ...snapshot, payer_name: payerName });
+      const r = officialReceipt({ ...payment, payer_name: 'اسم قديم من المصدر', rikaz_settlement: settlement }, invoices);
+      expect(r.payerName).toBe(payerName);
+      expect(officialReceiptHtml(r, who)).toContain(payerName);
+    }
+  });
   it('refuses another payment, an unconfirmed or reversed collection and an incomplete distribution', () => {
     for (const c of [{ ...collection, wafeq_id: 'other' }, { ...collection, accounting_confirmed: false }, { ...collection, status: 'reversed' }, { ...collection, amount: '500.00' }]) expect(receiptSettlement(payment, c, snapshot)).toBeNull();
     expect(receiptSettlement(payment, collection, { ...snapshot, allocations: snapshot.allocations.slice(0, 1) })).toBeNull();
