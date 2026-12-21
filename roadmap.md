@@ -1,3 +1,11 @@
+# Sanad agent — 21 Dec 2026
+- [x] Scoped read tools and audit; exact student-number precedence.
+- [x] Confirmed synthetic-student collection with retry identity; no Wafeq sending.
+- [x] Rebuilt chat with tool progress, previews and execution result.
+- [x] Real test-database execution (14/14), real-model browser journey (7/7) and targeted regression checks (31/31).
+- [ ] Execution for real students remains intentionally preview-only pending a separately approved non-test rollout.
+- [ ] Non-finance write tools and general exports are not implemented; attendance/homework tools are read-only.
+
 # Audit items 6 and 8 — 21 Dec 2026
 - [x] Item 8: six route files export only Route; shared labels/helpers moved to components/lib.
 - [x] Item 6 (test only): single Wafeq environment decision, discovery never crosses deployments, all gates kept; review in docs/wafeq-production-readiness-2026-12-21.md.

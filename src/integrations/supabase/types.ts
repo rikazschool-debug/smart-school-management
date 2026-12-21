@@ -24721,6 +24721,136 @@ export type Database = {
           },
         ]
       }
+      sanad_actions: {
+        Row: {
+          actor: string
+          collection_id: string | null
+          created_at: string
+          error_code: string | null
+          executed_at: string | null
+          expires_at: string
+          id: string
+          org_id: string
+          payload: NonNullable<Json>
+          request_key: string
+          school_id: string
+          status: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          collection_id?: string | null
+          created_at?: string
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at: string
+          id?: string
+          org_id: string
+          payload: NonNullable<Json>
+          request_key: string
+          school_id: string
+          status?: string
+          student_id: string
+        }
+        Update: {
+          actor?: string
+          collection_id?: string | null
+          created_at?: string
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at?: string
+          id?: string
+          org_id?: string
+          payload?: NonNullable<Json>
+          request_key?: string
+          school_id?: string
+          status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_actions_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_actions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_actions_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_actions_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sanad_audit: {
+        Row: {
+          actor: string
+          created_at: string
+          id: number
+          item_count: number
+          org_id: string | null
+          result: string
+          school_id: string | null
+          target_id: string | null
+          tool: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          created_at?: string
+          id?: never
+          item_count?: number
+          org_id?: string | null
+          result: string
+          school_id?: string | null
+          target_id?: string | null
+          tool: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          id?: never
+          item_count?: number
+          org_id?: string | null
+          result?: string
+          school_id?: string | null
+          target_id?: string | null
+          tool?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_audit_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_audit_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       school_day_settings: {
         Row: {
           day_end: string | null
@@ -46729,6 +46859,21 @@ export type Database = {
       }
       run_file_cleanup: { Args: Record<PropertyKey, never>; Returns: Json }
       sanad_alerts_tick: { Args: Record<PropertyKey, never>; Returns: number }
+      sanad_collection_execute: { Args: { _action: string }; Returns: Json }
+      sanad_collection_prepare: {
+        Args: { _p: Json; _student: string }
+        Returns: Json
+      }
+      sanad_log: {
+        Args: {
+          _count?: number
+          _result: string
+          _school: string
+          _target: string
+          _tool: string
+        }
+        Returns: undefined
+      }
       save_attendance_policy: {
         Args: {
           _effective_from: string
