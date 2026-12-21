@@ -403,3 +403,13 @@
 - [x] Test-only read RPC applies reference/status/school/date/type filters before count/paging; all matching Excel pages, typed values, incomplete export refusal.
 - [x] Isolated signed-in browser 8/8 (two synthetic branches, 2027/2028), live test-backend 15/15, real-SQL search beyond first 50 (121 rows) and typed Excel; fixture retired. Not exercised with a real owner/accountant account or on real Wafeq operations in the browser.
 - [ ] Production promotion/publication requires separate approval; do not start other audit items.
+
+# Audit items 9 and 10 —21 Dec2026 (test only)
+- [x] Full ESLint first completed run: 1701 files, 76709 errors (72090 formatting / 4619 other rule violations), 320 warnings, no fatal parse errors. Profile identifies Prettier as 98.7% of rule time. Generated/cache/vendor exclusions verified; rules unchanged.
+- [x] Correct four recent explicit-any violations and format only the recent audit-years script; lint 0/0, unchanged transpiled runtime AST 1/1. New lint-scope tests 17/17. Final whole-project result still being recorded below; old source debt is not silently fixed or hidden.
+- [x] Reconcile v8, HR handoff/historical inventory/execution log and homework brief with approved finance/HR/transport scope; retain dated evidence and separate Demo acceptance from production activation.
+- [x] HR performance 39/39: RLS-bound employee read limited to the current school and two review event keys. Legacy query returned 1000/3004 notifications (both events happened to be present this run); historical failure not literally reproduced. No runtime/SQL change.
+- [x] Browser 8/8: public join/tracking invalid-link states and five signed-out guards with awaited URL assertions; no page errors. Legitimate signed-in acceptance unavailable (external Auth session issuance refused).
+- [x] Final full ESLint after corrections: 1701 files, 76644 errors (72029 formatting / 4615 other), 320 warnings, 0 fatal, 0 non-format errors on lines changed on 21 Dec. HR performance rerun 39/39; build OK. Details: docs/platform-audit-items-9-10-2026-12-21.md.
+- [ ] Lint still fails: legacy formatting (98.8% of rule time) and 4615 legacy rule violations need a separately approved staged cleanup; 6 rules-of-hooks, 3 constant-condition and 2 unsafe-finally cases deserve individual review first.
+- [ ] Signed-in acceptance of the six reorganized pages needs a legitimate session; production/Wafeq activation and publication need separate approval.

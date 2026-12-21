@@ -1,5 +1,11 @@
 # HR execution log (requirements → packages → screens → services → tests)
 
+## Current-reference note — 21 December 2026
+
+HR is in the approved scope; [current handoff](../hr-handoff.md) and [updated v8](../rikaz-scope-v8.md) supersede the original deferral. The package table and dated entries below are historical snapshots, not a current instruction to remove or rebuild implemented modules. Later P3/P8/P9/P10 entries override earlier «مخطط / not started» for the same work. Operational acceptance and production enablement remain separate from recorded tests.
+
+Audit follow-up: the affected performance suite passed 39/39 on 21 December after its notification assertion was restricted to the current review's two event keys and school using the employee's RLS-bound client. The old pooled-user query returned 1000 of 3004 notifications; it was not a complete or isolated event check. No HR runtime, notification SQL, payroll or permission change was made.
+
 Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنفيذ → متصل بالخدمات → اختبارات الأدوار ناجحة → مقبول تشغيليًا → مفعّل.
 
 | Package | Content | Status | Blocked by | Evidence |

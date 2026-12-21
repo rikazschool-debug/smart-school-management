@@ -1,5 +1,7 @@
 # HR — P0 inventory (real state, 2026-11-04)
 
+Historical snapshot of P0, not the current platform state. As of the 21 December documentation review, [the updated handoff](../hr-handoff.md), [v8 scope](../rikaz-scope-v8.md) and later entries in [the execution log](execution-log.md) supersede the original deferral and «nothing built» statements below. Keep these dated inventory values as historical evidence; do not remove implemented modules or infer production readiness from them.
+
 Reference: user-uploaded «مخطط الموارد البشرية لمنصة ركاز» v1.0. This file records what EXISTS in Rikaz today, checked against the code and the live database, and the reuse decision per area. Nothing below is built yet unless marked.
 
 ## 1. HRMS / ERPNext reality
