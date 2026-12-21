@@ -208,6 +208,8 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const [distributionAmount, setDistributionAmount] = useState("");
   const [distribution, setDistribution] = useState<ReturnType<typeof distributeCollection> | null>(null);
   const [payerName, setPayerName] = useState("");
+  const [newPayer, setNewPayer] = useState(false);
+  const [cashReference, setCashReference] = useState(false);
   const payers = useQuery({ queryKey: [...SF_KEY,"payers",studentId], queryFn: async () => {
     const result = await db.rpc("sf_payers_for" as never,{_student:studentId} as never);
     if (result.error) throw result.error;
@@ -215,6 +217,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
     return { saved: Array.isArray(value.saved) ? value.saved : [], default_name: value.default_name ?? null };
   } });
   useEffect(() => { if (payers.data?.default_name) setPayerName(name => name || payers.data!.default_name!); }, [payers.data]);
+  const payerOptions = [...new Set([payers.data?.default_name, ...(payers.data?.saved ?? []).map(p => p.name), ...(!newPayer && payerName ? [payerName] : [])].filter((name): name is string => !!name))];
   const [receipt, setReceipt] = useState<Row | null>(null);
   const [recordedId, setRecordedId] = useState(''), [receiptBusy, setReceiptBusy] = useState(false);
   const [uncertain, setUncertain] = useState(false);
@@ -304,39 +307,39 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
       </DialogContent>
     </Dialog>
   );
-  const overdue = (o: Obligation) => prevYear.has(o.id) || (!!(o as Obligation & { due_date?:string }).due_date && String((o as Obligation & {due_date?:string}).due_date) < v.paid_at);
+  const carried = (o: Obligation) => prevYear.has(o.id);
   const distribute = () => { try {
-    const preview = distributeCollection(distributionAmount,open.map(o => ({id:o.id,kind:o.kind,remaining:String(o.balance.remaining),overdue:overdue(o)})));
+    const preview = distributeCollection(distributionAmount,open.map(o => ({id:o.id,kind:o.kind,remaining:String(o.balance.remaining),carried:carried(o)})));
     setDistribution(preview); setAmounts(Object.fromEntries(preview.rows.filter(row => Number(row.allocated)>0).map(row=>[row.id,row.allocated])));
   } catch(e) { setDistribution(null); toast.error(arabicError(e)); } };
   const remainingAll = open.reduce((s, o) => s + num(o.balance.remaining), 0);
   return (
     <Dialog open onOpenChange={(o) => !o && !m.isPending && finish(false)}>
-      <DialogContent dir="rtl" className="max-h-[92dvh] w-[96vw] max-w-3xl gap-0 overflow-y-auto p-0 sm:max-w-3xl">
+      <DialogContent dir="rtl" className="flex max-h-[92dvh] w-[96vw] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-4xl">
         <DialogHeader className="border-b bg-muted/30 px-4 py-5 pe-12 sm:px-6 sm:pe-12">
           <DialogTitle className="flex min-w-0 items-center gap-3 text-lg"><span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><CreditCard className="size-5" /></span><span className="min-w-0 break-words">{tx("sf.635")}<span className="mt-1 block text-sm font-normal text-muted-foreground">{f.student["name"]}</span></span></DialogTitle>
         </DialogHeader>
-        <div className="space-y-6 px-4 py-5 sm:px-6">
-          <div className="grid grid-cols-2 gap-4 border-b pb-4"><div><p className="text-xs text-muted-foreground">{tx("sf.643")}</p><p className="mt-1 text-lg font-bold tabular-nums">{money(remainingAll)}</p></div><div className="border-s ps-4"><p className="text-xs text-muted-foreground">{tx("sf.644")}</p><p className="mt-1 text-lg font-bold tabular-nums text-primary">{money(total)}</p></div></div>
-          <section className="space-y-2">
+        <div className="min-h-0 space-y-5 overflow-y-auto bg-muted/20 px-4 py-5 sm:px-6">
+          <div className="grid grid-cols-2 gap-3"><div className="rounded-xl border bg-card p-4"><p className="text-xs text-muted-foreground">{tx("sf.643")}</p><p className="mt-2 text-xl font-bold tabular-nums">{money(remainingAll)}</p></div><div className="rounded-xl border border-primary/20 bg-primary/5 p-4"><p className="text-xs text-muted-foreground">{tx("sf.644")}</p><p className="mt-2 text-xl font-bold tabular-nums text-primary">{money(total)}</p></div></div>
+          <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-5">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><h4 className="min-w-0 text-sm font-bold">{tx("sf.645")}</h4>
               <Button size="sm" variant="outline" onClick={() => { setDistribution(null); setAmounts(Object.fromEntries(open.map((o) => [o.id, String(o.balance.remaining)]))); }}>{tx("sf.646")}</Button></div>
-            <div className="flex flex-wrap items-end gap-2 rounded-lg bg-muted/30 p-3">
-              <label className="grid gap-1 text-sm">مبلغ السداد<Input aria-label="مبلغ توزيع السداد" inputMode="decimal" dir="ltr" value={distributionAmount} onChange={e => {setDistributionAmount(e.target.value);setDistribution(null);setAmounts({});}} /></label>
-              <Button type="button" variant="outline" onClick={distribute}>توزيع مبلغ السداد</Button>
-              <p className="w-full text-xs text-muted-foreground">المتأخر أولًا، ثم النقل، ثم الدراسة، ثم الكتب وباقي الرسوم. كل بند يدخل مرة واحدة.</p>
+            <div className="grid gap-3 rounded-xl bg-muted/40 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <label className="grid gap-2 text-sm font-medium">مبلغ السداد<Input className="h-11 bg-background" aria-label="مبلغ توزيع السداد" inputMode="decimal" dir="ltr" placeholder="0.00" value={distributionAmount} onChange={e => {setDistributionAmount(e.target.value);setDistribution(null);setAmounts({});}} /></label>
+              <Button className="h-11" type="button" variant="outline" onClick={distribute}>توزيع مبلغ السداد</Button>
+              <p className="text-xs leading-6 text-muted-foreground sm:col-span-2">الرسوم المرحلة من العام السابق أولًا، ثم النقل، ثم الدراسة، ثم باقي الرسوم. تجاوز موعد الاستحقاق وحده لا يجعل رسوم العام الحالي رسومًا مرحلة.</p>
               {distribution && !distribution.canConfirm && <p role="alert" className="text-sm text-destructive">الفرق الزائد {distribution.excess}؛ عدّل المبلغ قبل التأكيد، فلا توجد سياسة رصيد دائن معتمدة لهذا الإجراء.</p>}
             </div>
             <div className="divide-y rounded-lg border bg-card">
-              {open.map((o) => <div key={o.id} className={"grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center " + (overdue(o) ? "rounded-lg border border-destructive/40 bg-destructive/5" : "")}>
-                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)} {overdue(o) && <span className="ms-2 rounded-full bg-destructive/10 px-2 py-0.5 text-xs text-destructive">متأخر</span>}</p>{distribution && <p className="text-xs">المخصص {distribution.rows.find(r=>r.id===o.id)?.allocated} · المتبقي بعد السداد {distribution.rows.find(r=>r.id===o.id)?.after}</p>}{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: fy(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
+              {open.map((o) => <div key={o.id} className={"grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center " + (carried(o) ? "rounded-lg border border-destructive/40 bg-destructive/5" : "")}>
+                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)} {carried(o) && <span className="ms-2 inline-block rounded-full bg-destructive/10 px-2 py-0.5 text-xs text-destructive">مرحلة من عام سابق</span>}</p>{distribution && <p className="text-xs">المخصص {distribution.rows.find(r=>r.id===o.id)?.allocated} · المتبقي بعد السداد {distribution.rows.find(r=>r.id===o.id)?.after}</p>}{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: fy(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:w-56"><div className="min-w-0"><Input aria-label={tx("sf.t49", { p0: obLabel(o) })} className="h-11 w-full text-end tabular-nums" dir="ltr" type="number" min={0} step="0.01" placeholder="0.00" value={amounts[o.id] ?? ""} onChange={(e) => { setDistribution(null); setAmounts({ ...amounts, [o.id]: e.target.value }); }} /></div><Button size="sm" variant="secondary" className="h-11 shrink-0" onClick={() => { setDistribution(null); setAmounts({ ...amounts, [o.id]: String(o.balance.remaining) }); }}>{tx("sf.647")}</Button></div>
               </div>)}
               {!open.length && <p className="p-4 text-center text-sm text-muted-foreground">{tx("sf.648")}</p>}
             </div>
             <p className="text-[11px] text-muted-foreground">{tx("sf.649")}</p>
           </section>
-          <section className="space-y-3 border-t pt-5">
+          <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-5">
             <h4 className="text-sm font-bold">{tx("sf.650")}</h4>
             {recoveryError&&<p role="alert" className="text-sm text-destructive">تعذر حفظ معرف استعادة السداد مؤقتًا؛ التسجيل متوقف لحماية العملية من التكرار.</p>}
             {ch.isPending&&<p role="status" className="text-sm">جارٍ قراءة وسائل ومنافذ القبض المصرح بها…</p>}
@@ -350,12 +353,12 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
                 <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} disabled={!outlet} value={chMethod?.id ?? ""} onChange={(e) => {setMethodId(e.target.value);setV(x=>({...x,collection_confirmed:false}));}}>{(outlet?.methods.length ?? 0) !== 1 && <option value="">اختر الوسيلة</option>}{(outlet?.methods ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
               </> : !ch.isPending&&!ch.isError&&ch.data&&!ch.data.configured ? <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} value={v.method} onChange={(e) => setV({ ...v, method: e.target.value })}>{METHODS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select></div> : null}
               <div className="space-y-1"><Label htmlFor="cd">{tx("sf.258")}</Label><Input id="cd" className="h-11" dir="ltr" type="date" value={v.paid_at} onChange={(e) => setV({ ...v, paid_at: e.target.value })} /></div>
-              <div className="space-y-1"><Label htmlFor="cr">{tx("sf.m_refno")} {v.method === "cash" && <span className="text-muted-foreground">{tx("sf.651")}</span>}</Label><Input id="cr" className="h-11" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /></div>
-              <div className="space-y-2 sm:col-span-2"><Label htmlFor="payer-name">اسم المسدد</Label>
-                <Input id="payer-name" maxLength={160} value={payerName} onChange={e=>setPayerName(e.target.value)} />
-                <div className="flex flex-wrap gap-2"><select aria-label="مسدد محفوظ" className={selectCls()} value="" onChange={e=>setPayerName(e.target.value)}><option value="">اختر مسددًا محفوظًا</option>{(payers.data?.saved ?? []).map(p=><option key={p.id} value={p.name}>{p.name}</option>)}</select>
-                <Button type="button" variant="outline" disabled={!payerName.trim()} onClick={async()=>{const result=await db.rpc("sf_payer_save" as never,{_student:studentId,_name:payerName.trim()} as never);if(result.error)toast.error(arabicError(result.error));else {void payers.refetch();toast.success("حُفظ المسدد للاستخدام لاحقًا");}}}>حفظ المسدد</Button></div>
-                <p className="text-xs text-muted-foreground">يثبّت الاسم مع السداد، ولا يغيّر ولي الأمر أو العميل المحاسبي.</p>
+              {(v.method !== "cash" || needsEvidence || cashReference) ? <div className="space-y-2"><Label htmlFor="cr">{tx("sf.m_refno")}</Label><Input id="cr" className="h-11" dir="ltr" placeholder="مرجع عملية التحصيل" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /><p className="text-xs text-muted-foreground">مرجع التحصيل، وليس رقم سند القبض؛ رقم السند يصدر بعد التسجيل.</p></div> : <div className="flex items-end"><Button type="button" variant="ghost" size="sm" onClick={()=>setCashReference(true)}>إضافة مرجع للسداد النقدي (اختياري)</Button></div>}
+              <div className="space-y-3 rounded-xl border bg-muted/20 p-4 sm:col-span-2"><Label htmlFor="payer-select">اختيار المسدد</Label>
+                <select id="payer-select" className={selectCls("h-11 w-full bg-background")} value={newPayer ? "__new__" : payerName} onChange={e=>{const isNew=e.target.value==="__new__";setNewPayer(isNew);setPayerName(isNew?"":e.target.value);}}><option value="">اختر المسدد</option>{payerOptions.map(name=><option key={name} value={name}>{name}</option>)}<option value="__new__">إضافة مسدد جديد</option></select>
+                <div className="grid gap-2"><Label htmlFor="payer-name">اسم المسدد</Label><Input id="payer-name" className={"h-11 " + (!newPayer ? "bg-muted/40" : "bg-background")} readOnly={!newPayer} placeholder={newPayer ? "أدخل اسم المسدد الجديد" : "يظهر الاسم بعد اختياره من القائمة"} maxLength={160} value={payerName} onChange={e=>setPayerName(e.target.value)} /></div>
+                {newPayer && <Button type="button" variant="outline" disabled={!payerName.trim()} onClick={async()=>{const result=await db.rpc("sf_payer_save" as never,{_student:studentId,_name:payerName.trim()} as never);if(result.error)toast.error(arabicError(result.error));else {setNewPayer(false);void payers.refetch();toast.success("حُفظ المسدد للاستخدام لاحقًا");}}}>حفظ المسدد</Button>}
+                <p className="text-xs leading-5 text-muted-foreground">يثبّت الاسم المختار في السند، دون تغيير ولي الأمر أو العميل المحاسبي.</p>
                 {payers.error && <p role="alert" className="text-xs text-destructive">تعذر جلب المسددين؛ يمكنك إدخال الاسم دون تغيير بيانات الأسرة.</p>}
               </div>
               <div className="space-y-1"><Label htmlFor="cp">{tx("sf.265")}</Label><Input id="cp" value={v.payer} readOnly disabled className="h-11 bg-muted" /></div>
@@ -367,7 +370,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
             </div>
           </section>
         </div>
-        <div className="sticky bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t bg-background px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-6">
+        <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t bg-background px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-6">
           <div><div className="text-xs text-muted-foreground">{tx("sf.653")}</div><div className="text-xl font-bold text-primary">{money(total)}</div>
             {!ok && rows.length > 0 && <div className="text-xs text-destructive">{tx("sf.654")}</div>}</div>
           <Button variant="ghost" className="h-11 shrink-0" disabled={m.isPending} onClick={onClose}>{tx("sf.528")}</Button>

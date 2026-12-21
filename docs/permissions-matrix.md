@@ -1514,3 +1514,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - أسماء المسددين (sf_payers): القراءة والحفظ لمن يملك تحصيل حسابات الطلاب في مدرسة الطالب فقط.
 - «إصدار الفواتير» للطلاب المحددين: عرض حسابات الطلاب + صلاحية إدارة ربط وافق على الاتصال ونطاق المدرسة؛ الإرسال الفعلي مغلق حتى موافقة منفصلة.
 - «الفواتير» في حسابات الطلاب: عرض حسابات الطلاب للمدرسة، وكل طالب يمر بفحص قراءة مستندات وافق الخاص به.
+
+- 21 Dec 2026 collection presentation: no permission/RLS/RPC change. Payer selection/save retains existing collect authority, channel discovery/evidence still fails closed, and collection idempotent recovery/transfer review unchanged. Carried allocation preview uses existing authorized previous-year rows only.

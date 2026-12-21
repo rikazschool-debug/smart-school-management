@@ -3019,3 +3019,10 @@ Actual read-only re-synchronization on the existing connection succeeded: organi
 - المتصفح (منشأة اصطناعية معزولة ثم أزيلت): شاشة السداد 6/6 على 1280 و390.
 - قراءة وافق فقط للطالب الاصطناعي 0002: 25/25، 46 طلب GET وصفر كتابات، إعدادات الإرسال دون تغيير.
 - لم يُختبر: الإصدار الفعلي والاعتماد الفعلي عند السداد (بانتظار موافقة الإرسال)، رحلة الحوالة في المتصفح، شاشة الفواتير في المتصفح.
+
+## 21 Dec 2026 — collection dialog correction and organization
+- Carried-fee priority/red badge now uses only sf_get.previous obligation IDs, not current-year due dates; exact-cent allocation, deduplication and excess refusal retained.
+- Payer selected from known/default/saved names before displaying in a read-only field; explicit new-name option preserves sf_payer_save and frozen payload payer_name.
+- Reference no longer always visible for cash: optional reveal. Other methods and required evidence remain visible; reference is distinguished from the generated receipt number.
+- Summary cards, distinct fee/payment cards, fixed header/footer and internally scrolling body; desktop 1280×1800 and phone 390×844 inspected.
+- 38/38 focused tests; isolated browser uses the actual StudentFinance with stubbed dependencies, not live sessions or actual financial writes. Screenshots /tmp/browser/collection-redesign. No DB, provider, production, permissions or publication changes.

@@ -262,3 +262,10 @@
 - [ ] Not exercised: real draft issue / real invoice approval on payment (needs separate sending approval); bank-transfer browser journey; invoice register in the browser (no session for a Wafeq-linked school).
 - [ ] Wafeq payment read returns no receipt number, customer name or payment-method name: owner decision needed on which official field is the receipt number.
 - [ ] Production: migrations applied to the test backend only.
+
+## 21 Dec — collection dialog organization
+- [x] Clear summary cards, separate fee/payment panels, fixed actions and contained scrolling.
+- [x] Carried fees only derive from previous-year carry records; current-year past due dates no longer receive carry priority/badge.
+- [x] Payer dropdown before selected read-only field, explicit new-name entry/save; cash reference opt-in, non-cash/evidence reference visible.
+- [x] Focused tests 38/38; isolated real-component browser desktop/mobile passed selection/save, carried allocation, reference visibility, excess block and fit. No actual collections/provider writes.
+- [ ] Published/signed-in operational acceptance awaits separate approval/access; not published.
