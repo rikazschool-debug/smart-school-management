@@ -1,0 +1,41 @@
+// @vitest-environment jsdom
+import React from 'react';
+import { afterEach, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+const mocks = vi.hoisted(() => ({ connections: vi.fn(), documents: vi.fn() }));
+vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqStudentConnections: mocks.connections, readWafeqStudentDocuments: mocks.documents }));
+vi.mock('@/components/student-finance/wafeq-account-documents', () => ({ WafeqAccountDocuments: () => <button>عرض السند</button> }));
+import { WafeqReceiptRegister } from '@/components/student-finance/wafeq-receipt-register';
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
+function setup(count = 12) {
+  const students = Array.from({ length: count }, (_, i) => ({ id: `student-${i}`, full_name: `طالب ${i}`, student_no: `${9000 + i}`, csmart_no: null, is_synthetic: false }));
+  mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org' }]);
+  mocks.documents.mockImplementation(async ({ data }) => JSON.stringify({ invoices: [{ id: `invoice-${data.studentId}`, line_items: [{ description: 'رسوم دراسية' }] }], payments: [{ id: `pay-${data.studentId}`, payment_number: `RC-${data.studentId}`, amount: '100', date: '2026-12-21', currency: 'SAR', invoice_payments: [{ invoice: `invoice-${data.studentId}` }] }] }));
+  const matches = (q: string, id: unknown) => { const s = students.find(s => s.id === id); return q === `ولي ${id}` || !!s && (s.full_name.includes(q) || s.student_no === q); };
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><WafeqReceiptRegister schoolId="school" students={students} matches={matches} /></QueryClientProvider>);
+}
+it('loads every authorized student automatically across batches without a student selector', async () => {
+  setup();
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('12 سند من وافق'));
+  expect(mocks.documents).toHaveBeenCalledTimes(12);
+  expect(screen.queryByRole('combobox')).toBeNull();
+  expect(screen.getAllByText('رسوم دراسية')).toHaveLength(12);
+});
+it('searches by student, guardian, receipt and student number on the complete Wafeq register', async () => {
+  setup(2);
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('2 سند من وافق'));
+  const input = screen.getByRole('textbox', { name: 'بحث في سندات وافق' });
+  for (const q of ['طالب 1', 'ولي student-1', 'RC-student-1', '9001']) {
+    fireEvent.change(input, { target: { value: q } });
+    expect(screen.getByText('RC-student-1')).toBeTruthy();
+    expect(screen.queryByText('RC-student-0')).toBeNull();
+  }
+});
+it('marks a partial provider read explicitly instead of a complete empty result', async () => {
+  setup(1);
+  mocks.documents.mockResolvedValueOnce(JSON.stringify({ payments: [], paymentError: 'unavailable' }));
+  await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('القائمة غير مكتملة'));
+  expect(screen.queryByText('لا توجد سندات مطابقة للبحث.')).toBeNull();
+});

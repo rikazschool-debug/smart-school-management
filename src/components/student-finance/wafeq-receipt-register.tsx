@@ -1,0 +1,61 @@
+import { useEffect, useState } from 'react';
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { getWafeqStudentConnections, readWafeqStudentDocuments } from '@/lib/wafeq-phase2.functions';
+import { p2Row, p2Rows, type P2Row } from '@/lib/wafeq-phase2';
+import { normalizeStudentSearch, type StudentSearchIdentity } from '@/lib/student-finance/search';
+import { wafeqVisibleReference, wafeqStatementMovementDetail } from '@/lib/wafeq/statement';
+import { WafeqAccountDocuments } from './wafeq-account-documents';
+
+type ReceiptRow = { student: StudentSearchIdentity; connectionId: string; payment: P2Row; description: string };
+
+/** Bounded, fresh authorized reads; never substitute a local collection for a missing payment. */
+export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId: string; students: StudentSearchIdentity[]; matches: (query: string, id: unknown, ...fallback: unknown[]) => boolean }) {
+  const [search, setSearch] = useState('');
+  const connections = useServerFn(getWafeqStudentConnections), documents = useServerFn(readWafeqStudentDocuments);
+  const source = useInfiniteQuery({
+    queryKey: ['wafeq', 'receipt-register', schoolId, students.map(s => s.id)],
+    initialPageParam: 0, enabled: students.length > 0, retry: false, staleTime: 0, refetchOnMount: 'always',
+    queryFn: async ({ pageParam, signal }) => {
+      const page = students.slice(pageParam, pageParam + 10), rows: ReceiptRow[] = [], unavailable: string[] = [];
+      for (let offset = 0; offset < page.length; offset += 2) {
+        signal.throwIfAborted();
+        await Promise.all(page.slice(offset, offset + 2).map(async student => {
+          try {
+            const allowed = await connections({ data: { studentId: student.id } });
+            if (!allowed.length) unavailable.push(student.id);
+            for (const connection of allowed) {
+              signal.throwIfAborted();
+              const doc = p2Row(JSON.parse(await documents({ data: { studentId: student.id, connectionId: connection.id, orgId: connection.orgId } })));
+              if (doc['paymentError'] || doc['paymentScopeNotice']) unavailable.push(student.id);
+              const invoices = p2Rows(doc['invoices']), payments = p2Rows(doc['payments']);
+              for (const payment of payments) {
+                const detail = wafeqStatementMovementDetail([String(payment['id'])], '', { invoices, payments, credits: [] });
+                rows.push({ student, connectionId: connection.id, payment, description: detail.description });
+              }
+            }
+          } catch { signal.throwIfAborted(); unavailable.push(student.id); }
+        }));
+      }
+      return { rows, unavailable: [...new Set(unavailable)], next: pageParam + page.length < students.length ? pageParam + page.length : undefined, scanned: page.length };
+    },
+    getNextPageParam: page => page.next,
+  });
+  useEffect(() => { if (source.hasNextPage && !source.isFetching && !source.isError) void source.fetchNextPage(); }, [source.hasNextPage, source.isFetching, source.isError, source.fetchNextPage]);
+  const rows = [...new Map((source.data?.pages.flatMap(p => p.rows) ?? []).map(r => [`${r.connectionId}:${String(r.payment['id'])}`, r])).values()];
+  const query = normalizeStudentSearch(search);
+  const filtered = rows.filter(r => !query || matches(search, r.student.id) || normalizeStudentSearch(String(r.payment['payment_number'] ?? r.payment['reference'] ?? '')).includes(query));
+  filtered.sort((a, b) => String(b.payment['date'] ?? '').localeCompare(String(a.payment['date'] ?? '')));
+  const scanned = source.data?.pages.reduce((n, p) => n + p.scanned, 0) ?? 0;
+  const unavailable = new Set(source.data?.pages.flatMap(p => p.unavailable) ?? []).size;
+  return <div className="space-y-3">
+    <div className="flex flex-wrap items-end gap-3"><label className="grid min-w-0 flex-1 gap-1 text-sm">بحث في سندات وافق<Input aria-label="بحث في سندات وافق" placeholder="اسم الطالب أو ولي الأمر أو رقم السند أو رقم الطالب" value={search} onChange={e => setSearch(e.target.value)} /></label><Button size="sm" variant="outline" disabled={source.isFetching} onClick={() => void source.refetch()}>تحديث من وافق</Button></div>
+    <p role="status" className="text-sm text-muted-foreground">{source.isFetching || source.hasNextPage ? `جارٍ جلب جميع السندات من وافق — تمت مراجعة ${scanned} من ${students.length} طالب؛ نتائج البحث تكتمل بانتهاء القراءة.` : `${filtered.length} سند من وافق`}</p>
+    {!!unavailable && <p role="alert" className="text-sm">تعذر استكمال قراءة سندات {unavailable} طالب ضمن الاتصال أو الربط المصرح به؛ القائمة غير مكتملة، ولا تُستبدل بسندات محلية.</p>}
+    {source.isError && <p role="alert">تعذر استكمال قراءة وافق. <Button size="sm" variant="outline" onClick={() => void source.refetch()}>إعادة المحاولة</Button></p>}
+    <div className="overflow-x-auto rounded-xl border"><table className="w-full min-w-[760px] text-sm"><thead className="bg-muted"><tr>{['رقم السند من وافق', 'التاريخ', 'الطالب', 'رقم الطالب', 'بيان السداد من وافق', 'المبلغ', ''].map(h => <th key={h} className="p-3 text-start">{h}</th>)}</tr></thead><tbody>{filtered.map(r => <tr className="border-t" key={`${r.connectionId}:${String(r.payment['id'])}`}><td className="max-w-52 break-all p-3"><bdi>{wafeqVisibleReference(r.payment['payment_number'] ?? r.payment['reference']) || 'رقم السند غير متاح من وافق'}</bdi></td><td className="p-3"><bdi>{String(r.payment['date'] ?? 'غير متاح')}</bdi></td><td className="p-3">{r.student.full_name}</td><td className="p-3"><bdi>{r.student.student_no ?? 'غير متاح'}</bdi></td><td className="max-w-80 whitespace-pre-line p-3">{r.description || 'لم يُرجع وافق بيانًا لهذا السند'}</td><td className="p-3 tabular-nums"><bdi>{String(r.payment['amount'] ?? 'غير متاح')} {String(r.payment['currency'] ?? '')}</bdi></td><td className="p-3"><WafeqAccountDocuments mode="receipts" students={[{ id: r.student.id, name: r.student.full_name }]} paymentId={String(r.payment['id'])} preferredConnectionId={r.connectionId} label="عرض السند" /></td></tr>)}</tbody></table></div>
+    {!filtered.length && !source.isFetching && !source.hasNextPage && !source.isError && <p>{unavailable ? 'لم تصل سندات مطابقة في القراءة المكتملة؛ توجد قراءات متعذرة أعلاه.' : search ? 'لا توجد سندات مطابقة للبحث.' : 'لم يُرجع وافق سندات للطلاب المصرح بهم.'}</p>}
+  </div>;
+}

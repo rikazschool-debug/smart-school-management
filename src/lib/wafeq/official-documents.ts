@@ -1,4 +1,5 @@
 /** View models for Rikaz-designed documents whose financial facts come only from verified Wafeq reads. */
+import { wafeqVisibleReference } from './statement';
 type Row = Record<string, unknown>;
 const row = (v: unknown): Row => v && typeof v === 'object' && !Array.isArray(v) ? v as Row : {};
 const rows = (v: unknown): Row[] => Array.isArray(v) ? v.map(row) : [];
@@ -15,10 +16,10 @@ export function officialReceipt(payment: Row | null, invoices: Row[], _rikazPaye
   if (!payment || !posted) return { confirmed: false, number: null, documentId: null, date: null, customer: null, amount: null, currency: null, method: null, allocations: [], payerName: null, missing: ['payment_unconfirmed'] };
   const account = row(payment['paid_through_account']);
   const model: OfficialReceipt = {
-    confirmed: true, documentId: String(payment['id']), number: text(payment['payment_number']) ?? text(payment['reference']), date: text(payment['date']),
+    confirmed: true, documentId: String(payment['id']), number: text(wafeqVisibleReference(payment['payment_number'] ?? payment['reference'])), date: text(payment['date']),
     customer: text(row(payment['contact'])['name']), amount: text(payment['amount']), currency: text(payment['currency']),
     method: text(account['name_ar']) ?? text(account['name']) ?? text(account['name_en']),
-    allocations: rows(payment['invoice_payments']).map(a => { const id = idOf(a['invoice']); const invoice = invoices.find(i => i['id'] === id); return { invoice: text(row(a['invoice'])['invoice_number']) ?? text(invoice?.['invoice_number']) ?? id, amount: text(a['amount']) }; }),
+    allocations: rows(payment['invoice_payments']).map(a => { const id = idOf(a['invoice']); const invoice = invoices.find(i => i['id'] === id); return { invoice: text(wafeqVisibleReference(row(a['invoice'])['invoice_number'] ?? invoice?.['invoice_number'])) ?? UNAVAILABLE, amount: text(a['amount']) }; }),
     payerName: text(payment['payer_name']), missing: [],
   };
   for (const [key, value] of [['number', model.number], ['date', model.date], ['customer', model.customer], ['amount', model.amount], ['currency', model.currency], ['method', model.method]] as const) if (!value) model.missing.push(key);

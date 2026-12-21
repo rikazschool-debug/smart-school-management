@@ -245,7 +245,7 @@ export async function phase2StudentStatement(actor: string, org: string, connect
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) missing.add('statement_journal_date_missing');
     if (currency !== 'SAR') missing.add('statement_base_currency_unverified');
     try { money(amount); } catch { missing.add('statement_journal_amount_invalid'); }
-    const references = [journal['id'], journal['reference'], typeof row['journal'] === 'string' ? row['journal'] : null].filter((value): value is string => typeof value === 'string' && !!value);
+    const references = [journal['id'], journal['reference'], typeof row['journal'] === 'string' ? row['journal'] : null, journal['description'], row['description']].filter((value): value is string => typeof value === 'string' && !!value);
     const detail = wafeqStatementMovementDetail(references, String(row['description'] ?? journal['description'] ?? ''), documents);
     return { id: String(row['id'] ?? ''), date, order: String(journal['created_ts'] ?? row['created_ts'] ?? ''), ...detail, amount: String(amount ?? '') };
   }).sort((a, b) => a.date.localeCompare(b.date) || a.order.localeCompare(b.order) || a.id.localeCompare(b.id));

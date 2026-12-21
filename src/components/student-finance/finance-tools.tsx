@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { StudentFinance } from "./student-finance";
 import { useStudentSearch } from "./search";
 import { WafeqAccountDocuments } from "./wafeq-account-documents";
+import { WafeqReceiptRegister } from "./wafeq-receipt-register";
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
 
@@ -92,7 +93,7 @@ export function ReceiptButtons({ r }: { r: Row }) {
 /** Receipts register with search by number/reference/name and date/method filters. */
 export function ReceiptsList({ schoolId }: { schoolId: string; yearId: string; yearName: string; allYears?: boolean; onAllYearsChange: (value: boolean) => void }) {
   const students = useStudentSearch(schoolId);
-  return <section className="space-y-3"><h2 className="text-lg font-bold">سندات القبض من وافق</h2><p className="text-sm text-muted-foreground">اختر الطالب لقراءة سنداته الرسمية مباشرة من وافق في كل الفترات؛ لا تُستخدم سندات ركاز بديلًا.</p>{students.error?<p role="alert">تعذر قراءة الطلاب المصرح لك بعرضهم.</p>:<WafeqAccountDocuments mode="receipts" students={students.identities.filter(s=>!s.is_synthetic).map(s=>({id:s.id,name:s.full_name}))} />}</section>;
+  return <section className="space-y-3"><h2 className="text-lg font-bold">سندات القبض من وافق</h2><p className="text-sm text-muted-foreground">جميع سندات الطلاب المصرح بها من وافق مباشرة، دون اختيار طالب، وفي كل الفترات.</p>{students.error?<p role="alert">تعذر قراءة الطلاب المصرح لك بعرضهم.</p>:students.pending?<p role="status">جارٍ قراءة الطلاب المصرح بهم…</p>:<WafeqReceiptRegister schoolId={schoolId} students={students.identities.filter(s=>!s.is_synthetic)} matches={students} />}</section>;
 }
 
 const PENDING_REASON: Record<string, string> = lazyMap(() => ({ no_price: tx("sf.286"), failed: tx("sf.287"), not_created: tx("sf.288") }));

@@ -42,3 +42,12 @@ it('does not invent tuition for an unknown or ambiguous journal identity',()=>{
  const docs={...documents,invoices:[{...documents.invoices[0]!,journal:'same'},{id:'other',journal:'same',line_items:[{description:'لا تعرض وصف طالب آخر'}]}]};
  expect(wafeqStatementMovementDetail(['same'],'وصف القيد',docs)).toMatchObject({kind:'adjustment',description:'وصف القيد'});
 });
+it('uses exact allocated invoice descriptions for payments without inventing an official number', () => {
+ const docs = { ...documents, invoices: [{ ...documents.invoices[0]!, line_items: [{ description: 'الرسوم الدراسية — الفصل الأول' }] }], payments: [{ ...documents.payments[0]!, reference: '', journal: 'jou_1' }] };
+ expect(wafeqStatementMovementDetail(['jou_1'], 'Invoice payment for invoice INV-1', docs)).toEqual({ kind: 'payment', reference: '', description: 'الرسوم الدراسية — الفصل الأول' });
+ expect(wafeqStatementMovementDetail(['jou_unknown'], 'jou_unknown', docs)).toEqual({ kind: 'adjustment', reference: '', description: '' });
+});
+it('retains a long real Wafeq invoice number without abbreviating or renumbering it', () => {
+ const number = 'RZ-TEST-f301821e-0dc4-46f1-be8b-700a2d9848fd';
+ expect(wafeqStatementMovementDetail(['jou_1'], '', { ...documents, invoices: [{ id: 'inv_1', invoice_number: number, journal: 'jou_1' }] }).reference).toBe(number);
+});

@@ -26,6 +26,15 @@ describe('receipt in the Rikaz design from the confirmed Wafeq payment', () => {
     expect(r.missing).toEqual(['customer', 'method']);
     expect(officialReceiptHtml(r, who)).toContain('حقول غير متاحة من المصدر');
   });
+  it('never displays technical payment and invoice IDs as official document numbers', () => {
+    const r = officialReceipt({ ...payment, payment_number: null, reference: 'pay_technical', invoice_payments: [{ invoice: 'inv_missing', amount: '500.05' }] }, []);
+    expect(r.number).toBeNull();
+    expect(r.missing).toContain('number');
+    expect(r.allocations[0]?.invoice).toBe('غير متاح من وافق');
+    const html = officialReceiptHtml(r, who);
+    expect(html).not.toContain('pay_technical');
+    expect(html).not.toContain('inv_missing');
+  });
 });
 describe('statement in the Rikaz design from Wafeq movements', () => {
   const lines = [

@@ -276,3 +276,9 @@
 - [x] Resolve descriptions from exact official journal/invoice references and test missing/ambiguous cases.
 - [x] Full regression1270/1270 in137 files; latest focused157/157, browser desktop/mobile and Excel download, build OK; no financial sends, production changes or publication.
 - [ ] Real signed-in user navigation and production availability are unverified; test-backend reader remains test-only, no publication authorized.
+
+# Wafeq receipt register —21 Dec2026
+- [x] Verified technical-ID fallback and exact tuition/payment wording from Wafeq (13 GET, no writes).
+- [ ] Exact reported9900 movement needs the student/school identity: student9277 absent from approved diagnostic school.
+- [x] Direct authorized Wafeq receipt register, automatic bounded reads, searchable by student/guardian/receipt/student number, no student prerequisite.
+- [x] Full1220/1220 in133 files and focused31/31; desktop/mobile isolated browser search/detail/long-reference passes; evidence and signed-in/printing limitations documented.
