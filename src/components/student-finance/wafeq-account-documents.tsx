@@ -6,12 +6,13 @@ import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { selectCls } from '@/components/ui/native-select';
 import { LoadingState, ErrorState } from '@/components/states';
-import { getWafeqStudentConnections, readWafeqStudentStatement, readWafeqStudentDocuments, readWafeqStudentDocumentDetail } from '@/lib/wafeq-phase2.functions';
+import { getWafeqStudentConnections, readWafeqStudentStatement, readWafeqStudentDocuments, readWafeqStudentDocumentDetail, downloadWafeqStudentDocument } from '@/lib/wafeq-phase2.functions';
 import { p2Row, p2Rows } from '@/lib/wafeq-phase2';
 import { wafeqStatementDateView, wafeqVisibleReference } from '@/lib/wafeq/statement';
 import { officialReceipt, statementExportRows, type OfficialStatementLine } from '@/lib/wafeq/official-documents';
 import { exportPagePdf, exportXlsx, printPage } from '@/lib/export';
-import { officialReceiptHtml, officialStatementHtml } from './wafeq-official-docs';
+import { prepareOfficialDocumentPrint } from '@/lib/official-document-print';
+import { officialStatementHtml } from './wafeq-official-docs';
 
 export type AccountingStudent = { id: string; name: string };
 const kinds: Record<string, string> = { invoice: 'فاتورة', payment: 'سند قبض', credit: 'إشعار دائن', adjustment: 'قيد أو تسوية' };
@@ -19,7 +20,7 @@ const kinds: Record<string, string> = { invoice: 'فاتورة', payment: 'سن�
 export function WafeqAccountDocuments({ students, mode = 'statement', paymentId, label, preferredConnectionId }: { students: AccountingStudent[]; mode?: 'statement' | 'receipts'; paymentId?: string; label?: string; preferredConnectionId?: string }) {
   const [open, setOpen] = useState(false), [studentId, setStudentId] = useState(students[0]?.id ?? ''), [connectionId, setConnectionId] = useState('');
   const [from, setFrom] = useState(''), [to, setTo] = useState(''), [receiptId, setReceiptId] = useState(''), [fileError, setFileError] = useState('');
-  const getConnections = useServerFn(getWafeqStudentConnections), readStatement = useServerFn(readWafeqStudentStatement), readDocuments = useServerFn(readWafeqStudentDocuments), readReceipt = useServerFn(readWafeqStudentDocumentDetail);
+  const getConnections = useServerFn(getWafeqStudentConnections), readStatement = useServerFn(readWafeqStudentStatement), readDocuments = useServerFn(readWafeqStudentDocuments), readReceipt = useServerFn(readWafeqStudentDocumentDetail), downloadReceipt = useServerFn(downloadWafeqStudentDocument);
   const student = students.find(s => s.id === studentId);
   const connections = useQuery({ queryKey: ['wafeq', 'account-doc-connections', studentId], enabled: open && !!student, queryFn: () => getConnections({ data: { studentId } }), retry: false, staleTime: 0 });
   const allowed = connections.data ?? [];
@@ -37,7 +38,16 @@ export function WafeqAccountDocuments({ students, mode = 'statement', paymentId,
   const identity = { student: student?.name ?? '', school: '', studentNumber: null };
   const title = `${mode === 'statement' ? 'كشف حساب وافق' : 'سند قبض وافق'} — ${student?.name ?? ''}`;
   const statementHtml = () => officialStatementHtml({ ...identity, period: `${from || 'من البداية'} — ${to || 'حتى آخر حركة'}`, opening: view?.opening ?? '', closing: view?.closing ?? '', providerClosing: String(statement?.['providerClosing'] ?? ''), matched: statement?.['status'] === 'matched', lines });
-  const receiptHtml = () => officialReceiptHtml(model!, identity);
+  const officialFile = useQuery({ queryKey: ['wafeq', 'account-doc-original', studentId, connection?.id, selectedReceipt], enabled: open && mode === 'receipts' && !!base && !!model?.confirmed, retry: false, staleTime: 0, refetchOnWindowFocus: false, queryFn: async () => {
+    const file = await downloadReceipt({ data: { ...base!, kind: 'payment', documentId: selectedReceipt } });
+    return { ...file, html: await prepareOfficialDocumentPrint(file.base64) };
+  } });
+  const downloadOriginal = () => {
+    const file = officialFile.data; if (!file) return;
+    const bytes = Uint8Array.from(atob(file.base64), char => char.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    const a = document.createElement('a'); a.href = url; a.download = file.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  };
   const reset = () => { setFrom(''); setTo(''); setReceiptId(''); setFileError(''); };
   const files = (html: () => string, excel: () => void) => <div className="flex flex-wrap gap-2"><Button size="sm" onClick={() => void exportPagePdf(title, html()).catch(() => setFileError('تعذر تجهيز PDF من بيانات وافق'))}>PDF</Button><Button size="sm" variant="outline" onClick={excel}>Excel</Button><Button size="sm" variant="outline" onClick={() => { try { printPage(title, html()); } catch { setFileError('تعذر فتح الطباعة؛ اسمح بالنوافذ المنبثقة ثم أعد المحاولة.'); } }}>طباعة</Button></div>;
   return <><Button size="sm" variant="outline" disabled={!students.length} onClick={() => { reset(); setStudentId(students[0]?.id ?? ''); setConnectionId(preferredConnectionId ?? ''); setOpen(true); }}>{label ?? (mode === 'statement' ? 'كشف الحساب' : 'سندات القبض من وافق')}</Button>
@@ -60,7 +70,8 @@ export function WafeqAccountDocuments({ students, mode = 'statement', paymentId,
           {!receipts.length && !source.data['paymentError'] && <p>لم يُرجع وافق سندات يمكن إثبات ارتباطها بهذا الطالب؛ لا توجد سندات محلية بديلة.</p>}
           {!!paymentId && !receipts.some(p => p['id'] === paymentId) && <p role="alert">سند وافق المطلوب غير متاح في القراءة المصرح بها؛ لا تُستخدم أرقام سندات ركاز بدلًا منه.</p>}
           <div className="space-y-2">{receipts.map(p => <div key={String(p['id'])} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3"><div><p>سند وافق: <bdi>{wafeqVisibleReference(p['payment_number'] ?? p['reference']) || 'رقم السند غير متاح من وافق'}</bdi></p><p className="text-sm text-muted-foreground"><bdi>{String(p['date'] ?? 'غير متاح')} · {String(p['amount'] ?? 'غير متاح')} {String(p['currency'] ?? '')}</bdi></p></div><Button size="sm" variant="outline" onClick={() => setReceiptId(String(p['id']))}>عرض سند وافق</Button></div>)}</div>
-          {receipt.isFetching ? <LoadingState /> : receipt.error ? <ErrorState message="تعذرت قراءة سند وافق؛ لا يوجد سند محلي بديل." onRetry={() => void receipt.refetch()} /> : model && <>{!model.confirmed && <p role="alert">بانتظار تأكيد وافق؛ لا يُتاح طبع سند مؤكد.</p>}<div data-testid="wafeq-receipt-preview" className="overflow-x-auto rounded-xl border p-4"><div className="min-w-[640px]" dangerouslySetInnerHTML={{ __html: receiptHtml() }} /></div>{model.confirmed && files(receiptHtml, () => exportXlsx({ title, note: 'المصدر: وافق', filters: [] }, ['رقم السند','التاريخ','المبلغ','العملة','الفاتورة','المخصص'], model.allocations.map(a => [model.number ?? '',model.date ?? '',model.amount ?? '',model.currency ?? '',a.invoice,a.amount ?? ''])))}</>}
+          {receipt.isFetching ? <LoadingState /> : receipt.error ? <ErrorState message="تعذرت قراءة سند وافق؛ لا يوجد سند محلي بديل." onRetry={() => void receipt.refetch()} /> : model && <>{!model.confirmed ? <p role="alert">بانتظار تأكيد وافق؛ لا يُتاح طبع سند مؤكد.</p> : officialFile.isPending ? <p role="status">جارٍ تجهيز سند وافق الأصلي بكامل حقوله…</p> : officialFile.error ? <ErrorState message="تعذر تجهيز سند وافق الأصلي؛ لا تُطبع نسخة محلية ناقصة بدلًا منه." onRetry={() => void officialFile.refetch()} /> : officialFile.data && <><p>النسخة الأصلية الصادرة من وافق، بما فيها رقم السند وبيانات العميل والتحصيل.</p><div data-testid="wafeq-receipt-preview" className="wafeq-original-preview overflow-x-auto rounded-xl border p-4"><style>{`.wafeq-original-preview .official-print-page{width:100%;height:auto;min-height:0;margin:0}.wafeq-original-preview .official-print-page img{max-width:100%;max-height:none;height:auto}`}</style><div dangerouslySetInnerHTML={{ __html: officialFile.data.html }} /></div><div className="flex flex-wrap gap-2"><Button size="sm" onClick={downloadOriginal}>PDF</Button><Button size="sm" variant="outline" onClick={() => { try { printPage(officialFile.data!.filename, officialFile.data!.html); } catch { setFileError('تعذر فتح الطباعة؛ اسمح بالنوافذ المنبثقة ثم أعد المحاولة.'); } }}>طباعة</Button></div></>}</>}
+
         </> : null}
       </>}
       {fileError && <p role="alert">{fileError}</p>}

@@ -68,3 +68,17 @@ it('proposed-only scope never authorizes a branch-null invoice or its official d
  const r=await phase2Documents('guardian','org',connection,'student');expect(r.invoices).toHaveLength(0);
  await expect(phase2Download('guardian','org',connection,'student','issued')).rejects.toThrow('خارج نطاق');expect(mocks.fetch.mock.calls.some(([url])=>String(url).includes('/download/'))).toBe(false);
 });
+
+it('expands the authorized payment customer, account and journal without replacing a blank official number',async()=>{
+ const previous=mocks.fetch.getMockImplementation()!;
+ const payment={id:'payment',contact:'contact',journal:'journal',reference:'',invoice_payments:[{invoice:'issued',amount:'500'}]};
+ mocks.fetch.mockImplementation(async(url:string,init:unknown)=>{
+  if(String(url).includes('/payments/payment/')) return new Response(JSON.stringify({...payment,contact:{id:'contact',name:'ناصر بدر'},paid_through_account:{id:'account',name_ar:'حساب التحصيل من وافق'},journal:{id:'journal'}}));
+  if(String(url).includes('/payments/')) return new Response(JSON.stringify({count:1,next:null,results:[payment]}));
+  return previous(url,init);
+ });
+ const detail=await phase2DocumentDetail('guardian','org','connection','student','payment','payment');
+ expect(detail).toMatchObject({contact:{id:'contact',name:'ناصر بدر'},paid_through_account:{name_ar:'حساب التحصيل من وافق'},reference:''});
+ const call=mocks.fetch.mock.calls.find(([url])=>String(url).includes('/payments/payment/'))!;
+ expect(new URL(String(call[0])).searchParams.get('expand')).toBe('contact,paid_through_account,journal');
+});

@@ -296,7 +296,7 @@ export async function phase2DocumentDetail(actor: string, org: string, connectio
   const list = kind === 'credit' ? allowed.credits : allowed.payments;
   if (!list.some(d => d['id'] === id)) throw new Error('المستند خارج نطاق الطالب');
   const scope: Phase2Scope = { student: studentId, action: 'read' };
-  const detail = (await phase2Read(actor, org, connection, kind === 'credit' ? 'credit-notes' : 'payments', kind === 'credit' ? 'creditNotes' : 'payments', {}, id, scope))[0];
+  const detail = (await phase2Read(actor, org, connection, kind === 'credit' ? 'credit-notes' : 'payments', kind === 'credit' ? 'creditNotes' : 'payments', kind === 'payment' ? { expand: 'contact,paid_through_account,journal' } : {}, id, scope))[0];
   const current = await phase2Documents(actor, org, connection, studentId);
   const original = (kind === 'credit' ? current.credits : current.payments).find(d => d['id'] === id);
   if (!detail || !original || detail['id'] !== id || String(p2Row(detail['contact'])['id'] ?? detail['contact']) !== String(p2Row(original['contact'])['id'] ?? original['contact'])) throw new Error('تغيرت ملكية المستند أثناء القراءة');

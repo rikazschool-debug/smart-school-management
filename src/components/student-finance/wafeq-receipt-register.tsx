@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Button } from '@/components/ui/button';
+import { useSession } from '@/lib/session';
 import { Input } from '@/components/ui/input';
 import { getWafeqStudentConnections, readWafeqStudentDocuments } from '@/lib/wafeq-phase2.functions';
 import { p2Row, p2Rows, type P2Row } from '@/lib/wafeq-phase2';
@@ -13,11 +14,12 @@ type ReceiptRow = { student: StudentSearchIdentity; connectionId: string; paymen
 
 /** Bounded, fresh authorized reads; never substitute a local collection for a missing payment. */
 export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId: string; students: StudentSearchIdentity[]; matches: (query: string, id: unknown, ...fallback: unknown[]) => boolean }) {
+  const { user, active } = useSession();
   const [search, setSearch] = useState('');
   const connections = useServerFn(getWafeqStudentConnections), documents = useServerFn(readWafeqStudentDocuments);
   const source = useInfiniteQuery({
-    queryKey: ['wafeq', 'receipt-register', schoolId, students.map(s => s.id)],
-    initialPageParam: 0, enabled: students.length > 0, retry: false, staleTime: 0, refetchOnMount: 'always',
+    queryKey: ['wafeq', 'receipt-register', user.id, active?.key, schoolId, students.map(s => s.id)],
+    initialPageParam: 0, enabled: students.length > 0, retry: false, staleTime: 2 * 60_000, gcTime: 10 * 60_000, refetchOnMount: true, refetchOnWindowFocus: false,
     queryFn: async ({ pageParam, signal }) => {
       const page = students.slice(pageParam, pageParam + 10), rows: ReceiptRow[] = [], unavailable: string[] = [];
       for (let offset = 0; offset < page.length; offset += 2) {
@@ -52,7 +54,7 @@ export function WafeqReceiptRegister({ schoolId, students, matches }: { schoolId
   const unavailable = new Set(source.data?.pages.flatMap(p => p.unavailable) ?? []).size;
   return <div className="space-y-3">
     <div className="flex flex-wrap items-end gap-3"><label className="grid min-w-0 flex-1 gap-1 text-sm">بحث في سندات وافق<Input aria-label="بحث في سندات وافق" placeholder="اسم الطالب أو ولي الأمر أو رقم السند أو رقم الطالب" value={search} onChange={e => setSearch(e.target.value)} /></label><Button size="sm" variant="outline" disabled={source.isFetching} onClick={() => void source.refetch()}>تحديث من وافق</Button></div>
-    <p role="status" className="text-sm text-muted-foreground">{source.isFetching || source.hasNextPage ? `جارٍ جلب جميع السندات من وافق — تمت مراجعة ${scanned} من ${students.length} طالب؛ نتائج البحث تكتمل بانتهاء القراءة.` : `${filtered.length} سند من وافق`}</p>
+    <p role="status" className="text-sm text-muted-foreground">{!source.data && source.isFetching || source.hasNextPage ? `جارٍ جلب جميع السندات من وافق — تمت مراجعة ${scanned} من ${students.length} طالب؛ نتائج البحث تكتمل بانتهاء القراءة.` : `${filtered.length} سند من وافق${source.isFetching ? ' — جارٍ تحديث القائمة؛ النتائج السابقة معروضة' : ''}`}</p>
     {!!unavailable && <p role="alert" className="text-sm">تعذر استكمال قراءة سندات {unavailable} طالب ضمن الاتصال أو الربط المصرح به؛ القائمة غير مكتملة، ولا تُستبدل بسندات محلية.</p>}
     {source.isError && <p role="alert">تعذر استكمال قراءة وافق. <Button size="sm" variant="outline" onClick={() => void source.refetch()}>إعادة المحاولة</Button></p>}
     <div className="overflow-x-auto rounded-xl border"><table className="w-full min-w-[760px] text-sm"><thead className="bg-muted"><tr>{['رقم السند من وافق', 'التاريخ', 'الطالب', 'رقم الطالب', 'بيان السداد من وافق', 'المبلغ', ''].map(h => <th key={h} className="p-3 text-start">{h}</th>)}</tr></thead><tbody>{filtered.map(r => <tr className="border-t" key={`${r.connectionId}:${String(r.payment['id'])}`}><td className="max-w-52 break-all p-3"><bdi>{wafeqVisibleReference(r.payment['payment_number'] ?? r.payment['reference']) || 'رقم السند غير متاح من وافق'}</bdi></td><td className="p-3"><bdi>{String(r.payment['date'] ?? 'غير متاح')}</bdi></td><td className="p-3">{r.student.full_name}</td><td className="p-3"><bdi>{r.student.csmart_no ?? r.student.student_no ?? 'غير متاح'}</bdi></td><td className="max-w-80 whitespace-pre-line p-3">{r.description || 'لم يُرجع وافق بيانًا لهذا السند'}</td><td className="p-3 tabular-nums"><bdi>{String(r.payment['amount'] ?? 'غير متاح')} {String(r.payment['currency'] ?? '')}</bdi></td><td className="p-3"><WafeqAccountDocuments mode="receipts" students={[{ id: r.student.id, name: r.student.full_name }]} paymentId={String(r.payment['id'])} preferredConnectionId={r.connectionId} label="عرض السند" /></td></tr>)}</tbody></table></div>

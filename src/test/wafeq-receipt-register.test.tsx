@@ -3,6 +3,7 @@ import React from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+vi.mock('@/lib/session', () => ({ useSession: () => ({ user: { id: 'user' }, active: { key: 'school-context' } }) }));
 const mocks = vi.hoisted(() => ({ connections: vi.fn(), documents: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock('@/lib/wafeq-phase2.functions', () => ({ getWafeqStudentConnections: mocks.connections, readWafeqStudentDocuments: mocks.documents }));
@@ -50,4 +51,22 @@ it('displays the linked canonical student number even when the legacy number is 
   expect(screen.getByText(student.full_name)).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'كشف حساب وافق' })).toBeNull();
   expect(screen.getByRole('button', { name: 'عرض السند' })).toBeTruthy();
+});
+
+it('retains receipts across section navigation and refreshes after settlement invalidation', async () => {
+  const student = { id: 'nasser', full_name: 'ناصر بدر', student_no: null, csmart_no: '9152', is_synthetic: false };
+  mocks.connections.mockResolvedValue([{ id: 'connection', orgId: 'org' }]);
+  mocks.documents.mockResolvedValue(JSON.stringify({ invoices: [], payments: [{ id: 'payment-nasser', amount: '500' }] }));
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const tree = (show: boolean) => <QueryClientProvider client={client}>{show && <WafeqReceiptRegister schoolId="school" students={[student]} matches={() => true} />}</QueryClientProvider>;
+  const view = render(tree(true));
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('1 سند من وافق'));
+  const calls = mocks.documents.mock.calls.length;
+  view.rerender(tree(false)); view.rerender(tree(true));
+  expect(screen.getByText('ناصر بدر')).toBeTruthy();
+  expect(mocks.documents).toHaveBeenCalledTimes(calls);
+  mocks.documents.mockResolvedValue(JSON.stringify({ invoices: [], payments: [{ id: 'payment-nasser', amount: '500' }, { id: 'new-payment-nasser', amount: '100' }] }));
+  await client.invalidateQueries({ queryKey: ['wafeq'] });
+  expect(mocks.documents.mock.calls.length).toBeGreaterThan(calls);
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('2 سند من وافق'));
 });

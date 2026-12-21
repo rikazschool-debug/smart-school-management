@@ -294,3 +294,11 @@
 - [x] Live complete current-connection comparison:9 payments, all linked and readable;5 real-student payments and4 synthetic payments intentionally excluded by existing isolation. All belong to Dahia girls.23 GET, no writes.
 - [ ] User screenshot discrepancy: current signed-in/published school/organization cannot be verified here; needs the two current receipt-list images or missing official references. No scope widening or test-data exposure.
 - [x] Focused11/11; desktop/mobile isolated browser passes no statement button, receipt detail and four search paths; build OK.
+
+## 21 Dec — Nasser receipt fields and cached list
+- [x] Live Nasser9152 read: posted500 on21Dec; same authorized receipt visible; blank reference and customer/account IDs. Expanded GET returns actual customer/account names.
+- [x] Expand customer/account/journal for authorized receipt detail, preserve exact ownership/allocation/read checks.
+- [x] Session/capacity/school-scoped2-minute freshness and10-minute in-memory retention; settlement invalidation/manual refresh retained.
+- [x] Focused26/26, cache remount/invalidation verified; live expanded detail and original PDF source verified. Desktop/mobile original render/download checks passed; actual signed-in navigation still unavailable.
+- [x] Original authorized Wafeq PDF verifies SYS-CUS-PAY-10/customer/paid-through account116. Shared receipt viewer renders and prints that original instead of reconstructed missing fields; JSON reference stays blank, no invented legacy ID.
+- [ ] Signed-in user receipt-register visibility remains unverified (no session).

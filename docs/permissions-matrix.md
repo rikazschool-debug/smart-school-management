@@ -1524,3 +1524,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - 21 Dec 2026 Jawhara receipt verification: canonical number display and same-row statement entry reuse existing identity/connection authorization. No RLS, role, scope, financial posting or source-data changes.
 
 - 21 Dec 2026 receipt-only correction: removed statement navigation, retaining per-student receipt fences and existing synthetic exclusion. Full provider comparison is owner-authorized diagnostic only; no broader list access or posting changes.
+
+- 21 Dec 2026 Nasser receipt: expanded official details retain exact contact/organization/allocation authorization and before/after read fences. Original PDF uses existing authorized download. Cache keys include user, active capacity and school; existing context resets/sign-out clearing retained. No scope, grant, sending or source writes.
