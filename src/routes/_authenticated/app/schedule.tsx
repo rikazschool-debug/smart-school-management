@@ -21,7 +21,7 @@ import { anyPermission, workspacePages } from "@/lib/workspace-perms";
 import { SubstitutionsTab } from "@/components/schedule/substitutions-tab";
 import { SettingsTab } from "@/components/schedule/settings-tab";
 import { GeneratePanel } from "@/components/schedule/generate-panel";
-import { todayISO, useCurrentTimetable, useDaySetup, useSlots, weekDates } from "@/lib/schedule";
+import { byCell, todayISO, useCurrentTimetable, useDaySetup, useSlots, weekDates } from "@/lib/schedule";
 import { dayNamesL, slotLabelL } from "@/i18n/ws27-labels";
 import { tr, useT } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
@@ -99,8 +99,6 @@ function ScheduleExport({ rows, school, title, week, subBySlot, filters = [] }: 
   return <ExportButtons title={title} school={school} filters={filters} headers={[tr("w27.0045"), tr("w27.0046"), tr("w27.0047"), tr("w27.0048"), tr("w27.0049"), tr("w27.0050"), tr("w27.0051"), tr("w27.0052"), tr("w27.0032")]}
     rows={() => sorted.map((s) => { const l = slotLabelL(s); const sub = week && subBySlot?.get(`${s["id"]}|${week[s["day"]]}`); return [dayNamesL()[s["day"]], s["periods"]?.name ?? "", tr("w27.0053", { p0: String(s["periods"]?.start_time ?? "").slice(0, 5), p1: String(s["periods"]?.end_time ?? "").slice(0, 5) }), l.subject, l.section, l.teacher, sub ? (sub["teachers"]?.full_name ?? tr("w27.0054")) : "", l.room ?? "", s["pinned"] ? tr("w27.0055") : ""]; })} />;
 }
-/** day|period -> slots, so each grid cell is a lookup instead of a scan over every slot */
-export const byCell = (slots: Row[]) => { const m = new Map<string, Row[]>(); for (const s of slots) { const k = `${s["day"]}|${s["period_id"]}`; const l = m.get(k); l ? l.push(s) : m.set(k, [s]); } return m; };
 const NONE: Row[] = [];
 const applyFilter = (slots: Row[], f: string) =>
   !f ? slots : f.startsWith("s:") ? slots.filter((s) => s["section_id"] === f.slice(2)) : f.startsWith("r:") ? slots.filter((s) => s["room_id"] === f.slice(2)) : slots.filter((s) => s["teacher_id"] === f.slice(2));

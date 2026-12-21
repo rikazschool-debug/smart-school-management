@@ -11,24 +11,25 @@ export const readWafeqStudentDocuments = createServerFn({ method: 'POST' }).midd
 export const readWafeqStudentStatement = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({ studentId: z.string().uuid() })).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2.server'); const statement = await s.phase2StudentStatement(context.userId, data.orgId, data.connectionId, data.studentId); const { readReceiptIdentity } = await import('./wafeq-receipt-identity.server'); return JSON.stringify({ ...statement, identity: await readReceiptIdentity(context.supabase, data.studentId) }); });
 export const downloadWafeqStudentInvoice = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({ studentId: z.string().uuid(), invoiceId: z.string().regex(/^[A-Za-z0-9_-]{1,200}$/) })).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2.server'); return s.phase2Download(context.userId, data.orgId, data.connectionId, data.studentId, data.invoiceId); });
 export const getWafeqStudentConnections = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ studentId: z.string().uuid() })).handler(async ({ data, context }) => {
-  const { isConnectionTestBackend } = await import('./connection-test-policy'); if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) return [];
+  const { wafeqDiscoveryEnvironment } = await import('./wafeq/environment'); const environment = wafeqDiscoveryEnvironment(process.env['SUPABASE_URL']); if (!environment) return [];
   const student = await context.supabase.from('students').select('school_id').eq('id', data.studentId).single(); if (student.error) return [];
   const school = await context.supabase.from('schools').select('org_id').eq('id', student.data.school_id).single(); if (school.error) return [];
-  const { supabaseAdmin } = await import('@/integrations/supabase/client.server'); const r = await supabaseAdmin.from('wf_connections').select('id,name,org_id').eq('org_id', school.data.org_id).eq('status', 'connected').eq('environment', 'demo');
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server'); const r = await supabaseAdmin.from('wf_connections').select('id,name,org_id').eq('org_id', school.data.org_id).eq('status', 'connected').eq('environment', environment);
   if (r.error) return []; const permitted = [];
   for (const c of r.data) { const a = await supabaseAdmin.rpc('_wf_p2_authorize', { _actor: context.userId, _org: c.org_id, _connection: c.id, _student: data.studentId, _action: 'read' }); if (!a.error) { const caps = a.data as unknown as Record<string, boolean>; permitted.push({ id: c.id, name: c.name, orgId: c.org_id, canPreview: caps['can_preview'] === true, canReference: caps['can_reference'] === true, canDiscount: caps['can_discount'] === true, family: caps['family'] === true }); } }
   return permitted;
 });
 /** Discover only verified linked identities; document reads still enforce their own live fences. */
 export const getWafeqReceiptConnections = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ schoolId: z.string().uuid(), studentIds: z.array(z.string().uuid()).min(1).max(1000) })).handler(async ({ data, context }) => {
-  const { isConnectionTestBackend } = await import('./connection-test-policy');
-  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('قراءة وافق غير متاحة في هذه البيئة');
+  const { wafeqDiscoveryEnvironment } = await import('./wafeq/environment');
+  const environment = wafeqDiscoveryEnvironment(process.env['SUPABASE_URL']);
+  if (!environment) throw new Error('قراءة وافق غير متاحة في هذه البيئة');
   const school = await context.supabase.from('schools').select('org_id').eq('id', data.schoolId).single();
   const students = await context.supabase.from('students').select('id').eq('school_id', data.schoolId).in('id', data.studentIds);
   if (school.error || students.error) throw new Error('تعذر قراءة نطاق الطلاب');
   if (!students.data.length) return [];
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const connections = await supabaseAdmin.from('wf_connections').select('id,org_id,wafeq_organization_id').eq('org_id', school.data.org_id).eq('status', 'connected').eq('environment', 'demo');
+  const connections = await supabaseAdmin.from('wf_connections').select('id,org_id,wafeq_organization_id').eq('org_id', school.data.org_id).eq('status', 'connected').eq('environment', environment);
   if (connections.error) throw new Error('تعذر قراءة اتصالات وافق');
   const permitted: { studentId: string; id: string; orgId: string }[] = [];
   const owner = await supabaseAdmin.rpc('_wf_owner', { _org: school.data.org_id, _actor: context.userId });
@@ -112,12 +113,15 @@ export const executeWafeqStudentContact = createServerFn({ method: 'POST' }).mid
 export const executeWafeqPhase2CourseItem = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(scope.extend({ sku: z.enum(['DHB-COURSE-ACH','DHB-COURSE-APT']), confirmed: z.literal(true) })).handler(async ({ data, context }) => { const s = await import('./wafeq-phase2-items.server'); return s.executePhase2CourseItem(context.userId, data.orgId, data.connectionId, data.sku, data.confirmed); });
 
 export const getWafeqStudentSyncStatus = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ studentId: z.string().uuid() })).handler(async ({ data, context }) => {
+  const { wafeqDiscoveryEnvironment } = await import('./wafeq/environment');
+  const environment = wafeqDiscoveryEnvironment(process.env['SUPABASE_URL']);
+  if (!environment) throw new Error('قراءة وافق غير متاحة في هذه البيئة');
   const student = await context.supabase.from('students').select('id,school_id,updated_at').eq('id', data.studentId).maybeSingle();
   if (student.error || !student.data) throw new Error('تعذر قراءة حالة مزامنة الطالب');
   const school = await context.supabase.from('schools').select('org_id').eq('id', student.data.school_id).single();
   if (school.error) throw new Error('تعذر قراءة حالة مزامنة الطالب');
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const connections = await supabaseAdmin.from('wf_connections').select('id').eq('org_id', school.data.org_id).eq('environment', 'demo').eq('status', 'connected');
+  const connections = await supabaseAdmin.from('wf_connections').select('id').eq('org_id', school.data.org_id).eq('environment', environment).eq('status', 'connected');
   if (connections.error) throw new Error('تعذر قراءة حالة مزامنة الطالب');
   const ids = connections.data.map(connection => connection.id);
   if (!ids.length) return { state: 'not_started', reason: '', updated_at: student.data.updated_at, hasVerifiedLink: false };

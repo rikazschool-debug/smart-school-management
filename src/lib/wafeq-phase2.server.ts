@@ -1,7 +1,7 @@
 import { supabaseAdmin } from '@/integrations/supabase/client.server';
 import { authHeaders } from './wafeq';
 import { approvedRead, wafeqSecret } from './wafeq.server';
-import { isConnectionTestBackend } from './connection-test-policy';
+import { requireWafeqTestDemo } from './wafeq/environment';
 import { matchStudent, p2Row, p2Rows, studentNumberField, phase2TermField, phase2Term, phase2CalendarTerms, studentReferenceEvidence, studentMatchCategory, verifyPhase2Items, phase2AcademicYearField, contactPayloadMatches, studentContactPayload, type P2Row } from './wafeq-phase2';
 import { phase2InvoicePreview } from './wafeq-phase2-invoice.server';
 import { serviceBinding, readableDocument, readableStudentPayment, familyIssuedDocument, extraFeeMapping, mappedExtraItemProof, WAFEQ_PHASE2_BRANCHES } from './wafeq-phase2-services';
@@ -50,11 +50,12 @@ export async function supplementReceiptPayments(client: SupabaseClient<Database>
 async function rpc(name: string, args: P2Row) { const r = await supabaseAdmin.rpc(name as never, args as never); if (r.error) throw new Error('تعذر الإجراء؛ تحقق من الصلاحية والمرجع والمنشأة'); return r.data as unknown; }
 export type Phase2Scope = { student: string; action: 'read' | 'preview' | 'reference' };
 export async function phase2Access(actor: string, org: string, connection: string, scope?: Phase2Scope) {
-  if (!isConnectionTestBackend(process.env['SUPABASE_URL'])) throw new Error('بيئة الاختبار فقط');
+  requireWafeqTestDemo(process.env['SUPABASE_URL'], 'demo', 'بيئة الاختبار فقط');
   if (scope) await rpc('_wf_p2_authorize', { _actor: actor, _org: org, _connection: connection, _student: scope.student, _action: scope.action });
   else { await rpc('_wf_connection_authorize', { _actor: actor, _org: org, _connection: connection, _action: 'manage' }); if (await rpc('_wf_owner', { _org: org, _actor: actor }) !== true) throw new Error('مدير النظام فقط'); }
   const secret = await wafeqSecret(connection);
-  if (secret['org_id'] !== org || secret['environment'] !== 'demo' || secret['status'] !== 'connected' || !secret['wafeq_organization_id']) throw new Error('يلزم اتصال متحقق في بيئة الاختبار');
+  if (secret['org_id'] !== org || secret['status'] !== 'connected' || !secret['wafeq_organization_id']) throw new Error('يلزم اتصال متحقق في بيئة الاختبار');
+  requireWafeqTestDemo(process.env['SUPABASE_URL'], secret['environment'], 'يلزم اتصال متحقق في بيئة الاختبار');
   return secret;
 }
 /** Strict GET-only, rechecked before and after every page. No provider write capability. */

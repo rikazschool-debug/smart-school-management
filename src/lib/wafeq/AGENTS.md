@@ -63,3 +63,5 @@
 - Selected-student invoice issue lives in ../wafeq-selected-invoices.server.ts: official read first (existing draft/approved invoice of the same source is reused), prior attempts and failed reads are «بانتظار التحقق من وافق», never new. Test: wafeq-selected-invoices.test.ts.
 
 - Browser statements import exact decimal helpers from money.ts; financial.ts re-exports them for server contracts but retains crypto-backed identities. Why: statement display must not import node:crypto.
+
+- Backend/provider environment pairing is decided only in environment.ts (test backend + Demo is the sole open read plane); discovery handlers take their environment filter from it. Opening production requires a coordinated change with _wf_read_check and _wf_p2_authorize, never one side alone. Why: a single-sided change either stays refused or mixes deployments. Test: src/test/wafeq-environment-policy.test.ts.

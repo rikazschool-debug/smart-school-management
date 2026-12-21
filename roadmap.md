@@ -1,3 +1,10 @@
+# Audit items 6 and 8 — 21 Dec 2026
+- [x] Item 8: six route files export only Route; shared labels/helpers moved to components/lib.
+- [x] Item 6 (test only): single Wafeq environment decision, discovery never crosses deployments, all gates kept; review in docs/wafeq-production-readiness-2026-12-21.md.
+- [ ] Item 6 production closure waits on owner approval: live connection on the production backend, coordinated server+SQL gate change, per-role live read acceptance, separate approval for any financial sending.
+- [ ] Signed-in journeys for the six pages unverified (external Auth cannot issue a sandbox session).
+- [ ] Items 9 and 10 not started by instruction.
+
 # Wafeq continuation —19 Dec2026
 - [x] SELECT-only baseline comparison identical; connection, links, mappings and collection settings preserved.
 - [x] Individual-school readiness, exact authorized source repair editors, distinct discount identities, protected drafts and scoped return links.

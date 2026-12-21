@@ -1,4 +1,4 @@
-import { isConnectionTestBackend } from '../connection-test-policy';
+import { requireWafeqTestDemo } from './environment';
 import { REFERENCE_PATHS } from './index';
 import { readApprovalIsCurrent, type ReadApprovalDuration } from './read-approval-duration';
 
@@ -15,7 +15,8 @@ export interface ReadApproval {
 export interface ReadContext { connection: string; revision: number; organization: string; environment: unknown; status: unknown }
 /** Only call with the service-only database result, never browser input. */
 export function requireDatabaseReadApproval(context: ReadContext, resource: string, backend: string | undefined, approval: unknown, now = Date.now()): ReadApproval {
-  if (!isConnectionTestBackend(backend) || context.environment !== 'demo' || context.status === 'disabled') throw new Error('wafeq_test_demo_only');
+  requireWafeqTestDemo(backend, context.environment);
+  if (context.status === 'disabled') throw new Error('wafeq_test_demo_only');
   if (!approval || typeof approval !== 'object' || Array.isArray(approval)) throw new Error('wafeq_read_approval_required');
   const a = approval as Record<string, unknown>;
   if (typeof a['id'] !== 'string' || a['connection'] !== context.connection || a['revision'] !== context.revision || !Array.isArray(a['resources']) || !a['resources'].includes(resource) || !readApprovalIsCurrent(a, now) || typeof a['origin'] !== 'string') throw new Error('wafeq_read_approval_required');
@@ -28,7 +29,8 @@ export function requireDatabaseReadApproval(context: ReadContext, resource: stri
 /** Deployment-owned approval, never supplied by a browser or inferred from a Demo label. */
 export function requireReadApproval(context: ReadContext, resource: string, backend: string | undefined, approvals: string | undefined, now = Date.now()): ReadApproval {
   if (resource !== 'oauth' && !(resource in REFERENCE_PATHS)) throw new Error('wafeq_read_resource_only');
-  if (!isConnectionTestBackend(backend) || context.environment !== 'demo' || context.status === 'disabled') throw new Error('wafeq_test_demo_only');
+  requireWafeqTestDemo(backend, context.environment);
+  if (context.status === 'disabled') throw new Error('wafeq_test_demo_only');
   let records: unknown;
   try { records = JSON.parse(approvals ?? '[]'); } catch { throw new Error('wafeq_read_approval_required'); }
   if (!Array.isArray(records)) throw new Error('wafeq_read_approval_required');

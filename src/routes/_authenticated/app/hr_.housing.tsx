@@ -15,6 +15,7 @@ import { exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { Pill } from "@/components/hr/money";
 import { Extensions, today, useExt, usePeople, type Ext } from "@/components/hr/extensions";
+import { HOUSING_KIND } from "@/components/hr/housing";
 import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
@@ -27,7 +28,7 @@ type Occ = { stay_id: string; employee_id: string; employee: string; employee_no
 type Unit = { id: string; label: string; capacity: number; active: boolean; occupants: Occ[] };
 type Prop = { id: string; name: string; kind: string; address: string | null; notes: string | null; active: boolean; school_id: string; school: string; can_manage: boolean; units: Unit[] };
 type Hist = { id: string; employee: string; employee_no: string; property: string; unit: string; school: string; start_date: string; end_date: string | null; end_kind: string | null; end_reason: string | null; by: string; closed_by: string | null };
-export const KIND: Record<string, string> = lz({ building: "hou.26", apartment: "hou.27", compound: "hou.28", house: "hou.29" });
+const KIND = HOUSING_KIND;
 const END: Record<string, string> = lz({ vacated: "hou.16", moved: "hou.30" });
 
 function Page() {

@@ -1564,3 +1564,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (platform-wide audit): No role/RLS/RPC grants or runtime authorization changed. Public mobile request-code DTO continues to expose challenge only; the obsolete test expectation for masked identity was removed. Unsigned endpoint refusals and signed-out route guards do not certify positive authenticated role isolation; external advisor warnings require individual analysis, not blanket grant changes.
 
 2026-12-21 (audit items 4/5): No role capability changed. Year lists everywhere now require available + year_allowed (Finance previously omitted the availability filter). Wafeq operation search reuses the existing connection/school view checks through wf_checked_call; the internal reader is service-only.
+
+2026-12-21 (audit items 6/8): No role capability, RLS, grant or SQL changed. Wafeq environment checks are centralised in one helper with the same outcome (test backend + Demo only); production reads and all financial sending remain closed. Six route files only moved shared labels/helpers; page guards unchanged.
