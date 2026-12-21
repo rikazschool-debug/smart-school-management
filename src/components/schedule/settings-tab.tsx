@@ -17,7 +17,7 @@ import { anyPermission } from "@/lib/workspace-perms";
 import { dayNamesL, unavKindL } from "@/i18n/ws27-labels";
 import { tr, useT } from "@/i18n";
 import { arrow } from "@/i18n/ws27";
-import { useWorkspaceYear } from "@/lib/workspace-year";
+import { useSchoolYear } from "@/lib/workspace-year";
 
 type Ctx = AppContext & { schoolId: string };
 const sel = selectCls("w-full");
@@ -36,12 +36,12 @@ function Group({ title, hint, children, open }: { title: string; hint?: string; 
 }
 
 export function useYearTerm(S: string) {
-  const scope = useWorkspaceYear(S);
+  const scope = useSchoolYear(S);
   const years = useQuery({
-    queryKey: ["tt-years", S, scope?.year?.id],
+    queryKey: ["tt-years", S, scope.year?.id, scope.years], enabled: !scope.loading && !scope.error,
     queryFn: async () => {
       const [y, t] = await Promise.all([
-        db.from("academic_years").select("id, name, is_current, start_date").eq("school_id", S).order("start_date", { ascending: false }),
+        Promise.resolve({data: scope.years, error: scope.error}),
         db.from("terms").select("id, name, year_id, start_date").eq("school_id", S).order("start_date"),
       ]);
       if (y.error) throw y.error;
@@ -61,7 +61,7 @@ export function SettingsTab({ ctx }: { ctx: Ctx }) { useT();
   const yt = useYearTerm(S);
   const [year, setYear] = useState("");
   const [term, setTerm] = useState("");
-  const y = year || yt.data?.years.find((x) => x["is_current"])?.["id"] || yt.data?.years[0]?.["id"] || "";
+  const y = year || yt.data?.years[0]?.["id"] || "";
   if (yt.isLoading) return <LoadingState />;
   if (yt.error) return <ErrorState message={arabicError(yt.error)} />;
   const terms = (yt.data?.terms ?? []).filter((t) => t["year_id"] === y);

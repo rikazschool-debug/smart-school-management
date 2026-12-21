@@ -12,7 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { selectCls } from "@/components/ui/native-select";
 import { supabase } from "@/integrations/supabase/client";
 import { arabicError } from "@/lib/session";
-import { selectedAcademicYearId } from "@/lib/academic-year";
+import { useSchoolYear } from "@/lib/workspace-year";
 
 /** mode «course»: the course add form — several sections at once, teacher optional.
  *  mode «assign»: teacher required. With canApprove the assignments are approved at once (decide_assignment),
@@ -44,7 +44,8 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
       return { teachers: t.data as Row[], subjects: s.data as Row[], years: y.data as Row[], sections: sec.data as Row[], courses: co.data as Row[] };
     },
   });
-  const yearId = selectedAcademicYearId(data.data?.years ?? [], year);
+  const scope = useSchoolYear(schoolId, year || undefined);
+  const yearId = scope.year?.id ?? "";
   const groups = useMemo(() => {
     const m = new Map<string, { label: string; order: number; items: Row[] }>();
     for (const s of data.data?.sections ?? []) {
@@ -112,9 +113,9 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
                 <option value="">— اختر المقرر —</option>{data.data?.subjects.map((t) => <option key={t["id"]} value={t["id"]}>{t["name"]}</option>)}
               </select></div>
             <div className="space-y-1"><Label htmlFor="ma-y">السنة الدراسية</Label>
-              <select id="ma-y" className={sel} value={yearId} onChange={(e) => { setYear(e.target.value); setPicked(new Set()); }}>
+              <select id="ma-y" className={sel} value={yearId} onChange={(e) => { setYear(e.target.value); scope.select(e.target.value); setPicked(new Set()); }}>
                 <option value="">— اختر السنة الدراسية —</option>
-                {data.data?.years.map((t) => <option key={t["id"]} value={t["id"]}>{t["name"]}{t["is_current"] ? " (الحالية)" : ""}</option>)}
+                {scope.years.map((t) => <option key={t["id"]} value={t["id"]}>{t["name"]}{t["is_current"] ? " (الحالية)" : ""}</option>)}
               </select></div>
             <div className="space-y-1"><Label htmlFor="ma-p">الحصص الأسبوعية{isCourse ? "" : " (للمقررات الجديدة)"}</Label><Input id="ma-p" type="number" min={0} value={periods} onChange={(e) => setPeriods(e.target.value)} /></div>
             {teacher && <><div className="space-y-1"><Label htmlFor="ma-st">بداية السريان *</Label><Input id="ma-st" type="date" value={start} onChange={(e) => setStart(e.target.value)} /></div>

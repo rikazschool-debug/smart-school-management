@@ -4,7 +4,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AppliedDiscounts, TransportAccounts, Adjustments } from "@/components/student-finance/pages";
 import { ReportsCatalog } from "@/components/student-finance/reports";
 import { useQuery } from "@tanstack/react-query";
-import { useWorkspaceYear } from "@/lib/workspace-year";
+import { useSchoolYear } from "@/lib/workspace-year";
 import { SchoolExportBrand } from "@/components/student-finance/school-brand";
 import { db, type Row } from "@/components/crud-page";
 import { ForbiddenState, LoadingState, PageHeader } from "@/components/states";
@@ -21,7 +21,7 @@ import { DuesSetup } from "@/components/student-finance/dues-setup";
 import { StudentAccounts } from "@/components/student-finance/student-accounts";
 import { CarryForward } from "@/components/student-finance/carry";
 import { Arrears, FinanceDashboard, BusOccupancy, ReceiptsList } from "@/components/student-finance/finance-tools";
-import { SF_OWNER_VIEWS, SF_GROUPS, SF_VIEWS, SF_VIEW_LABEL, defaultYearId, useFinanceYears, type SfView } from "@/components/student-finance/finance-shell";
+import { SF_OWNER_VIEWS, SF_GROUPS, SF_VIEWS, SF_VIEW_LABEL, type SfView } from "@/components/student-finance/finance-shell";
 import { t as tx, useT } from "@/i18n";
 import { fy } from "@/components/student-finance/sf-i18n";
 
@@ -52,16 +52,15 @@ function Page() { const tx = useT();
   const isOwner = active?.role === "org_owner";
   const perms = useSchoolPerms(!isOwner ? active?.schoolId ?? null : null);
   const sid = !isOwner ? active?.schoolId ?? null : search.b && (schools.data ?? []).some((x) => x["id"] === search.b) ? search.b : (active?.schoolId ?? String(schools.data?.[0]?.["id"] ?? "")) || null;
-  const years = useFinanceYears(search.v === "wafeq" ? null : sid);
-  const scope = useWorkspaceYear(sid);
+  const scope = useSchoolYear(search.v === "wafeq" ? null : sid, search.y);
   if (!active) return null;
   const owner = active.role === "org_owner";
   // granted staff (perm student_finance.view) use only their active branch; sf_* RPCs re-check every read/action
   if (!owner && !perms) return <LoadingState />;
   if (!owner && !(search.v === "wafeq" ? perms?.["wafeq.view"] : perms?.["student_finance.view"])) return <ForbiddenState />;
   const view: SfView = search.v && (owner || !SF_OWNER_VIEWS.includes(search.v)) ? search.v : "dashboard";
-  const yearId = scope ? scope.year?.id ?? "" : search.y ? (years.data ?? []).some((y) => y["id"] === search.y) ? search.y : "" : defaultYearId(years.data);
-  const yearName = String((years.data ?? []).find((y) => y["id"] === yearId)?.["name"] ?? "");
+  const yearId = scope.year?.id ?? "";
+  const yearName = String(scope.years.find((y) => y["id"] === yearId)?.["name"] ?? "");
   const group = (() => { const l = SF_GROUPS.find((g) => g.items.some((i) => i[0] === view))?.label; return l ? tx(l) : undefined; })();
   const yearless = view === "previous" || view === "pay" || view === "wafeq" || view === "channels" || view === "posting_report";
   let body: React.ReactNode = null;
@@ -70,7 +69,8 @@ function Page() { const tx = useT();
   else if (view === "pay") body = active.orgId ? <FinPaySettings orgId={active.orgId} /> : null;
   else if (view === "channels") body = active.orgId ? <CollectionChannelPage orgId={active.orgId} /> : null;
   else if (!sid) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.674")}</p>;
-  else if (years.isLoading) body = <LoadingState />;
+  else if (scope.loading) body = <LoadingState />;
+  else if (scope.error) body = <p role="alert">تعذر التحقق من الأعوام المتاحة. أعد المحاولة دون تغيير العام.</p>;
   else if (view === 'receipts') body = <ReceiptsList schoolId={sid} yearId={yearId} yearName={yearName} allYears={search.receiptYears !== 'selected'} onAllYearsChange={all => void navigate({ search: p => ({ ...p, receiptYears: all ? 'all' : 'selected' }), replace: true })} />;
   else if (!yearId) body = <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.675")}</p>;
   else if (view === "invoices") body = <InvoiceRegister key={sid+yearId} schoolId={sid} yearId={yearId}/>;
@@ -86,7 +86,7 @@ function Page() { const tx = useT();
   else if (view === "adjustments") body = <Adjustments schoolId={sid} yearId={yearId} />;
   else if (view === "buses") body = <BusOccupancy schoolId={sid} yearId={yearId} />;
   else if (view === "pending" || view === "bulk") body = <DuesSetup schoolId={sid} yearId={yearId} mode={search.dues_tab || (view === "bulk" ? "bulk" : "missing")} />;
-  const ys = years.data ?? [];
+  const ys = scope.years;
   return (
     <div className="space-y-5">
       {view !== "wafeq" && <PageHeader eyebrow={tx("sf.380")} title={SF_VIEW_LABEL[view]} desc={`${group ? `${group} · ` : ""}${SF_VIEW_LABEL[view]}`} />}
@@ -98,7 +98,8 @@ function Page() { const tx = useT();
             {!sid && <option value="">{tx("sf.676")}</option>}
             {(schools.data ?? []).map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}{x["is_active"] === false ? tx("sf.673") : ""}</option>)}</select>}
           {sid && ys.length > 0 && <><span className="ms-2 text-sm font-semibold">{tx("sf.063")}</span>
-          {!scope && ys.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-44", true)} value={yearId} onChange={(e) => void navigate({ search: (p: Search) => ({ ...p, y: e.target.value }), replace: true })}>
+          {ys.length > 0 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-44", true)} value={yearId} onChange={(e) => { scope.select(e.target.value); void navigate({ search: (p: Search) => ({ ...p, y: e.target.value }), replace: true }); }}>
+            {!yearId && <option value="">العام المختار غير متاح في هذا الفرع</option>}
             {ys.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}</select>
             : <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{fy(yearName)}</span>}
           <span className="text-xs text-muted-foreground">{tx("sf.677")}</span></>}

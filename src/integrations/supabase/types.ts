@@ -40860,6 +40860,21 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_operations_search: {
+        Args: {
+          _connection: string
+          _from?: string
+          _offset?: number
+          _operation?: string
+          _org: string
+          _q?: string
+          _school?: string
+          _state?: string
+          _to?: string
+          _until?: string
+        }
+        Returns: Json
+      }
       _wf_owner: { Args: { _actor: string; _org: string }; Returns: boolean }
       _wf_p2_authorize: {
         Args: {
@@ -48621,6 +48636,21 @@ export type Database = {
           _org: string
           _school?: string
           _to?: string
+        }
+        Returns: Json
+      }
+      wf_operations_search: {
+        Args: {
+          _connection: string
+          _from?: string
+          _offset?: number
+          _operation?: string
+          _org: string
+          _q?: string
+          _school?: string
+          _state?: string
+          _to?: string
+          _until?: string
         }
         Returns: Json
       }

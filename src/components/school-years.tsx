@@ -8,6 +8,9 @@ import { ask } from "@/components/confirm";
 import { Button } from "@/components/ui/button";
 import { selectCls } from "@/components/ui/native-select";
 import { ErrorState, LoadingState } from "@/components/states";
+import { schoolYearsQuery } from "@/lib/school-years";
+import { useSchoolYear } from "@/lib/workspace-year";
+import { useSession } from "@/lib/session";
 import { arabicError } from "@/lib/session";
 import { displayAcademicYear } from "@/lib/academic-year";
 import { useT, t as tr } from "@/i18n";
@@ -21,29 +24,20 @@ export function YearBadge({ status }: { status: string }) {
 }
 
 export function useSchoolYears(school: string | null | undefined) {
-  return useQuery({
-    queryKey: ["school-years", school], enabled: !!school,
-    queryFn: async () => {
-      const { data, error } = await db.from("academic_years").select("id,name,start_date,end_date,status,is_current,approved_at").eq("school_id", school as string).eq("available", true).order("start_date", { ascending: false }); if (error) throw error;
-      // closed years show only to people the owner granted (year_allowed: person beats role; owner always)
-      const rows = data as Row[];
-      const ok = await Promise.all(rows.map(async (y) => y["status"] !== "closed" || !!(await db.rpc("year_allowed" as never, { _year: y["id"] } as never)).data));
-      return rows.filter((_, i) => ok[i]);
-    },
-  });
+  const { user } = useSession();
+  return useQuery(schoolYearsQuery(user.id, school ?? null));
 }
 
 /** Year shown on a school's pages: the one in `value`, otherwise the school's approved current year. */
 export function YearPicker({ school, value, onChange }: { school: string; value: string | undefined; onChange: (id: string) => void }) { const t = useT();
-  const q = useSchoolYears(school);
-  const rows = q.data ?? [];
-  const cur = rows.find((y) => y["is_current"]) ?? rows[0];
-  const v = value && rows.some((y) => y["id"] === value) ? value : String(cur?.["id"] ?? "");
-  const sel = rows.find((y) => y["id"] === v);
-  if (q.isLoading || !rows.length) return null;
+  const scope = useSchoolYear(school, value);
+  const rows = scope.years;
+  const v = scope.year?.id ?? "";  const sel = rows.find((y) => y["id"] === v);
+  if (scope.loading || !rows.length) return null;
   return <div className="flex flex-wrap items-center gap-2">
     <label htmlFor="view-year" className="text-sm font-semibold">{t("ws25.co.school_years.4")}</label>
-    <select id="view-year" className={selectCls("min-w-[11rem]")} value={v} onChange={(e) => onChange(e.target.value)}>
+    <select id="view-year" className={selectCls("min-w-[11rem]")} value={v} onChange={(e) => { scope.select(e.target.value); onChange(e.target.value); }}>
+      {!v && <option value="">العام المختار غير متاح</option>}
       {rows.map((y) => <option key={y["id"]} value={y["id"]}>{displayAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]] ?? ""}</option>)}
     </select>
     {sel && <YearBadge status={sel["status"]} />}
@@ -145,7 +139,7 @@ export function YearAccess({ org }: { org: string }) { const t = useT();
   const run = async (yearsArg: string[], user: string, lv: string) => {
     const { error } = await db.rpc("year_access_level" as never, { _school: school, _years: yearsArg, _user: user, _level: lv } as never);
     if (error) { toast.error(arabicError(error)); return false; }
-    void qc.invalidateQueries({ queryKey: ["ya-list", school] }); void qc.invalidateQueries({ queryKey: ["school-years"] }); return true;
+    void qc.invalidateQueries({ queryKey: ["ya-list", school] }); void qc.invalidateQueries({ queryKey: ["workspace-years"] }); return true;
   };
   const submit = async () => {
     if (!years.length) return void toast.error(t("ws25.co.school_years.28"));

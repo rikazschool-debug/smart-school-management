@@ -389,3 +389,10 @@
 - [x] Final whole-platform rerun: 2784 passed, 0 failed, 8 skipped external-acceptance cases, 349 files; recorded in docs/platform-audit-2026-12-21.md.
 - [ ] Deep security scan requires the Lovable editor; not started outside it.
 - [ ] Positive role journeys and external-provider acceptance need legitimate sessions and isolated approved fixtures; no impersonation or production writes.
+
+# Audit items 4 and 5 —21 Dec2026 (test only)
+- [x] Read current year queries, installed SQL and test data; preserve historical balances and integration policies.
+- [x] Shared caller-bound available/allowed years and retained explicit branch selection; Finance, home, transport, school picker, setup and multi-assignment reuse it.
+- [x] Test-only read RPC applies reference/status/school/date/type filters before count/paging; all matching Excel pages, typed values, incomplete export refusal.
+- [x] Isolated signed-in browser 8/8 (two synthetic branches, 2027/2028), live test-backend 15/15, real-SQL search beyond first 50 (121 rows) and typed Excel; fixture retired. Not exercised with a real owner/accountant account or on real Wafeq operations in the browser.
+- [ ] Production promotion/publication requires separate approval; do not start other audit items.

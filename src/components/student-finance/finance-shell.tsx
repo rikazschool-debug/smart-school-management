@@ -1,5 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { db, type Row } from "@/components/crud-page";
+import type { Row } from "@/components/crud-page";
+import { useSession } from "@/lib/session";
+import { schoolYearsQuery } from "@/lib/school-years";
+import { resolveWorkspaceYear, type WorkspaceYear } from "@/lib/workspace-year-model";
 import { t as tx } from "@/i18n";
 import { lazyMap } from "./sf-i18n";
 
@@ -23,13 +26,7 @@ export const SF_VIEW_LABEL = lazyMap(() => ({ ...Object.fromEntries(ITEMS.map(([
 
 /** Academic years of the branch from the academic structure (no separate year registry). */
 export function useFinanceYears(schoolId: string | null) {
-  return useQuery({ enabled: !!schoolId, queryKey: ["sf-years", schoolId], refetchInterval: 10_000, queryFn: async () => {
-    if (!schoolId) return [];
-    const { data, error } = await db.from("academic_years").select("id,name,is_current,start_date").eq("school_id", schoolId).order("start_date", { ascending: false });
-    if (error) throw error;
-    const rows = data as Row[];
-    const allowed = await Promise.all(rows.map(async (row) => { const result = await db.rpc("year_allowed", { _year: row["id"] }); if (result.error) throw result.error; return result.data === true; }));
-    return rows.filter((_, index) => allowed[index]);
-  } });
+  const { user } = useSession();
+  return useQuery(schoolYearsQuery(user.id, schoolId));
 }
-export const defaultYearId = (years: Row[] | undefined) => String((years?.find((y) => y["is_current"]) ?? years?.[0])?.["id"] ?? "");
+export const defaultYearId = (years: Row[] | undefined) => resolveWorkspaceYear((years ?? []) as WorkspaceYear[])?.id ?? "";

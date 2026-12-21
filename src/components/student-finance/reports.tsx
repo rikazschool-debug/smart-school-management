@@ -182,6 +182,6 @@ function ReportView({ rep, schoolId, yearId, onBack }: { rep: Rep; schoolId: str
       <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-xs"><thead className="bg-muted/50"><tr><th className="p-2">{rs.head}</th>{rep.headers.map((h) => <th key={h} className="whitespace-nowrap p-2 text-start">{h}</th>)}<th className="p-2" /></tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className="border-t hover:bg-muted/30"><td className="p-2">{rs.cell(i)}</td>{r.cells.map((c, j) => <td key={j} className="p-2">{c}</td>)}<td className="p-2">{r.sid && <Button size="sm" variant="outline" onClick={() => setOpen(r)}>{tx("sf.525")}</Button>}</td></tr>)}</tbody></table>
         {!rows.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.526")}</p>}</div></>}
-    <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}><DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl"><DialogHeader><DialogTitle>{open?.name}</DialogTitle></DialogHeader>{open?.sid && <StudentFinance studentId={open.sid} />}</DialogContent></Dialog>
+    <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}><DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl"><DialogHeader><DialogTitle>{open?.name}</DialogTitle></DialogHeader>{open?.sid && <StudentFinance studentId={open.sid} initialYear={yearId} />}</DialogContent></Dialog>
   </section>;
 }
