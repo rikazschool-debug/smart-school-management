@@ -1554,3 +1554,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (actual frozen payer read boundary): sf_collections/sf_receipts are private RPC-only tables (RLS, no authenticated SELECT). Receipt supplementation now uses existing session-bound sf_get + sf_student_receipts, never admin finance reads. Keeps exact org/student/payment/collection and succeeded same-connection operation checks; no new grants, policy changes or write authority. Both authenticated document/detail handlers share this path.
 
 2026-12-21 (statement-first settlement layout): Shared receipt markup/CSS reorders and lightens existing verified content only. No source reads, permissions, financial values, provider actions or print gates changed.
+
+2026-12-21 (settlement beneath student details): Presentation-only shared receipt column/table changes. Existing authorized source reads, exact payer linkage, amounts and print gates unchanged.
