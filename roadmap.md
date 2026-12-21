@@ -330,3 +330,7 @@
 ## Receipt visual refinement —21 Dec2026
 - [x] Shared Rikaz receipt template: prominent payment/current balance strip, clear student/payment panels, quieter dividers, organized fee table and signature/stamp areas; source facts and conditional supplement unchanged.
 - [x] 15 receipt regression tests pass; isolated desktop/mobile rendering without horizontal overflow and A4 print checks pass. Synthetic fixture only, no live signed-in account acceptance or publication.
+
+## Receipt formal layout —21 Dec2026
+- [x] Move amount summary below student/payment/payer data and fee breakdown; restrained formal borders, white section headings and pale payment total.
+- [x] 15 receipt regressions pass; desktop/mobile checks prove details and fee breakdown above amounts, no horizontal overflow, and A4 print fits one page. Synthetic fixture only; live account not exercised.

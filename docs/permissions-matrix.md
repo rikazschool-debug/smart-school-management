@@ -1536,3 +1536,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (receipt settlement supplement): Wafeq document reads retain existing student/contact/branch fences. Additional frozen payer/ref/notes/allocation facts use the caller's RLS client for sf_collections/sf_receipts and require one exact same-student/org Wafeq ID plus a same-connection succeeded payment.create operation. No match, denied read, reversal or unequal amount/distribution leaves the supplement unavailable. No grants, schema, posting or financial writes changed.
 
 2026-12-21 (receipt visual refinement): Shared screen/print template only. Wafeq financial values, exact-link settlement requirements, current-balance rules, branding and existing read/print authority unchanged; no permission, data or provider changes.
+
+2026-12-21 (details-first formal receipt): Presentation-only reordering and styling in the shared receipt template; source reads, authorization, settlement proof and print gating unchanged.

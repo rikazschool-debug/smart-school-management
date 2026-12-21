@@ -3244,3 +3244,8 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 - Elevated receipt amount and current remaining invoice balance into a unified two-tone summary; student/payment data use spaced label/value panels rather than dense bordered cells. Verified payer and fee descriptions retain their existing conditional data, with quieter fee rows and deliberate signature/stamp spaces.
 - Shared template serves the existing receipt screen and print paths. No financial logic, source values, missing-field rules, authorization, branding service or provider calls changed.
 - 15 regression tests in three receipt files pass. Isolated actual template at1280x1800 and390x844 passed exact payer/fees/amount/remaining/signature checks and no-horizontal-overflow check; screenshots inspected and A4 PDFs generated. Fixtures are synthetic; real signed-in user account not exercised. No database writes, financial sends or publication.
+
+## 2026-12-21 — Details-first formal receipt
+- User correction: student/payment/payer panels and verified fee breakdown precede total/current remaining balance; signature and stamp remain below amounts. Replaced dashboard-style dark summary with pale total/white balance, restrained square borders and white section headings.
+- Existing financial facts, conditional settlement proof, current-balance rules, missing fields and shared branding unchanged. No data or provider writes or publication.
+- 15 receipt tests pass. Isolated real template at1280x1800 and390x844 verified data/fee blocks above amounts and amounts above signatures, no horizontal overflow, exact source values and one-page A4 output. Screenshots inspected. Synthetic content only; actual signed-in account not exercised.
