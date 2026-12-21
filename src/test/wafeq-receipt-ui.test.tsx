@@ -27,7 +27,10 @@ it('prepares the existing official PDF before its synchronous print click withou
 it('shows the independent150 statement control and preserves250 as the opening of the payment-day filter',async()=>{render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><WafeqStudentInvoices studentId={studentId} obligations={[]} /></QueryClientProvider>);fireEvent.click(await screen.findByRole('button',{name:'عرض مستندات وافق'}));fireEvent.click(screen.getByRole('button',{name:'كشف حساب وافق'}));const statement=await screen.findByLabelText('كشف حساب الطالب في وافق');expect(statement.textContent).toContain('الرصيد الختامي مطابق لرصيد مستندات وافق');expect(mocks.statement).toHaveBeenCalledWith({data:{studentId,connectionId,orgId}});fireEvent.change(screen.getByLabelText('كشف وافق من تاريخ'),{target:{value:'2026-12-16'}});fireEvent.change(screen.getByLabelText('كشف وافق إلى تاريخ'),{target:{value:'2026-12-16'}});expect(statement.textContent).toContain('افتتاحي الفترة 250.00');expect(statement.textContent).toContain('ختامي الفترة 150.00');expect(screen.getByRole('row',{name:/SYS-CUS-PAY-3/})).toBeInTheDocument();expect(screen.queryByRole('row',{name:/INV-250/})).not.toBeInTheDocument();});
 it.each(['ام ليلي','جاسم محمد رشيدان'])('shows frozen payer %s in the existing receipt detail button',async(payerName)=>{
  mocks.detail.mockResolvedValue(JSON.stringify({...receipt,rikaz_settlement:{payerName,lines:[]}}));
- fireEvent.click(await openDocuments());
+ mocks.read.mockResolvedValue(JSON.stringify({invoices:[],credits:[],payments:[{...receipt,rikaz_settlement:{payerName,lines:[]}}]}));
+ const button = await openDocuments();
+ expect(button.parentElement?.textContent).toContain(`اسم المسدد: ${payerName}`);
+ fireEvent.click(button);
  const title=await screen.findByRole('heading',{name:'تفاصيل سند وافق'});
  expect(title.parentElement?.textContent).toContain(`اسم المسدد: ${payerName}`);
 });

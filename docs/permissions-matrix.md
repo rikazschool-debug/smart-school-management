@@ -1550,3 +1550,5 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-21 (frozen receipt payer): display/search uses only existing authorized Wafeq payments plus the existing exact-linked caller-RLS settlement supplement. No guardian/collector substitution, new reads, grants, financial writes or payer-record changes.
 
 2026-12-21 (alternate receipt detail payer): Existing payment-detail response uses shared verified-settlement payer projection. Credit views, read authority, financial values and printing gates unchanged; no additional permissions or writes.
+
+2026-12-21 (actual frozen payer read boundary): sf_collections/sf_receipts are private RPC-only tables (RLS, no authenticated SELECT). Receipt supplementation now uses existing session-bound sf_get + sf_student_receipts, never admin finance reads. Keeps exact org/student/payment/collection and succeeded same-connection operation checks; no new grants, policy changes or write authority. Both authenticated document/detail handlers share this path.

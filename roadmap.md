@@ -368,3 +368,10 @@
 - [x] Correct omitted payer field in existing «عرض سند وافق» detail path; place a single clear name in top Rikaz receipt payment panel.
 - [x]31 focused tests and isolated browser checks exercise both detail/template buttons for both frozen payer names.
 - [ ] Actual signed-in/published screen unverified; user's current screen or session is required. No publication or financial writes.
+
+# Receipt payer source correction —21 Dec2026
+- [x] Confirm actual saved9309 names, matching operations and private-table read restrictions with SELECT-only inspection.
+- [x] Replace unauthorized table reads with existing caller-authorized finance RPCs; preserve exact linkage, permissions and settled records.
+- [x] Check collection save, both receipt handlers, register/search, account cards, student cards/details and screen/print/PDF template; refresh old account/register cache keys.
+- [x]36 focused tests and RPC-derived isolated browser card/detail/template checks pass.
+- [ ] Real signed-in/published acceptance unavailable: user-managed Auth refuses session issuance; publication still waits for separate approval.
