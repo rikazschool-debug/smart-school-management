@@ -1,7 +1,7 @@
 import { WAFEQ_PHASE2_ITEMS } from './wafeq-phase2-map';
 import { WAFEQ_WORKBOOK_ADDITIONAL } from './wafeq-phase2-workbook';
 import { p2Row, type P2Row } from './wafeq-phase2';
-import { money } from './wafeq/financial';
+import { money } from './wafeq/money';
 export const ORIGINAL_BRANCHES = { DHB: 'br_cDY2eGjheTXXkRaPN5tXoc', DHG: 'br_bhDpZ7MTuYeSsj9pv2FWg4', AJY: 'br_UvTqqAd37eZLzd3ErTg6vP', QAN: 'br_PAwMrUQ4stQfCZCJAfpow2' } as const;
 // Verified existing phase-one links, not replacements or school-link writes.
 export const WAFEQ_PHASE2_BRANCHES = { DHB: 'br_EzCPeqNu7EVPLympkWD7WH', DHG: 'br_PXkHQUgRqcUirChVrviAuL', AJY: 'br_FfTzYcDxGLzNWWFKPraxUT', QAN: 'br_Sk6MtzZAjvE8SAgjGBejj2' } as const;

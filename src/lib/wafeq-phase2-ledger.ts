@@ -1,4 +1,4 @@
-import { money, moneyText } from './wafeq/financial';
+import { money, moneyText } from './wafeq/money';
 import { p2Row, type P2Row } from './wafeq-phase2';
 
 /** Contact-tagged revenue, VAT and bank lines are not the student's receivable balance. */
