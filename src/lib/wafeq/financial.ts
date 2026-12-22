@@ -1,7 +1,5 @@
 /** Pure Accounting API contracts. No transport, keys, or operational ledger writes. */
 import { createHash } from 'node:crypto';
-import { money, moneyText } from './money';
-export { money, moneyText } from './money';
 import { resourcePayload } from './writable-fields';
 import { resolveSourceTax, taxSnapshot } from './tax';
 import { money, moneyText } from './money';
