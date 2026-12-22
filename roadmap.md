@@ -2,8 +2,9 @@
 - [x] Reused the existing custom gateway and canonical payment confirmation; no saved gateway exists in the test database and no C-Pay protocol was guessed.
 - [x] Added a browser-only Callback bound to the saved request and gateway; it redirects without confirming payment, and POST remains assigned to the signed Webhook.
 - [x] Final synthetic suite 76/76 in 5 files; local HTTP 4/4; build OK. Evidence: docs/cpay-technical-readiness-2026-12-22.md.
-- [ ] Official C-Pay Webhook signature/payload and Callback method/field contract still await the user's provider documentation. Merchant identity is already held by the user and is not extracted from Rikaz.
-- [ ] The app.kalmalki.com URLs are not externally ready: exact saved gateway ID, compatible provider contract and separately approved publication remain required. No production, payment or Wafeq writes.
+- [x] Reviewed https://docs.classera.com/en/C-Pay; added separate local cpay-test routes and read-only Inquiry with synthetic tests. Existing generic payment routes unchanged.
+- [ ] C-Pay-specific collection binding (MerchantId/InvoiceNo → existing request/student/obligation/school and CPayTransactionId separate from OrderId) is not installed; verified notifications return error 7 and never collect. No parallel ledger or guessed mapping.
+- [ ] Resolve exact documented conflicts: signature hex PHP vs String(44)/long samples; callback query canonicalization unspecified; status 3 absent from reference; example MessageTypeId 25/26 vs reference 17/18 and 7/8. Test credentials and separately approved isolated publication also required. app.kalmalki.com is production and is not a test URL.
 
 # Sanad substitutes and guidance — current approved batch
 - [x] Inspect native substitute and confidential guidance procedures and existing confirmation engine.

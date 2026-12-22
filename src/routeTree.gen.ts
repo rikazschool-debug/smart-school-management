@@ -149,6 +149,8 @@ import { Route as AuthenticatedAppClassroomsSectionIdRouteImport } from './route
 import { Route as AuthenticatedAppVirtualClassesRoomIdRouteImport } from './routes/_authenticated/app/virtual-classes.room.$id'
 import { Route as ApiIntegrationsAdmsV1EventsRouteImport } from './routes/api/integrations/adms/v1/events'
 import { Route as ApiPublicBankNotifyTokenRouteImport } from './routes/api/public/bank/notify.$token'
+import { Route as ApiPublicPaymentsCpayTestCallbackRouteImport } from './routes/api/public/payments/cpay-test/callback'
+import { Route as ApiPublicPaymentsCpayTestWebhookRouteImport } from './routes/api/public/payments/cpay-test/webhook'
 import { Route as ApiPublicWafeqOauthCallbackRouteImport } from './routes/api/public/wafeq/oauth/callback'
 
 const IndexRoute = IndexRouteImport.update({
@@ -944,6 +946,18 @@ const ApiPublicBankNotifyTokenRoute =
     path: '/api/public/bank/notify/$token',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsCpayTestCallbackRoute =
+  ApiPublicPaymentsCpayTestCallbackRouteImport.update({
+    id: '/api/public/payments/cpay-test/callback',
+    path: '/api/public/payments/cpay-test/callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicPaymentsCpayTestWebhookRoute =
+  ApiPublicPaymentsCpayTestWebhookRouteImport.update({
+    id: '/api/public/payments/cpay-test/webhook',
+    path: '/api/public/payments/cpay-test/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicWafeqOauthCallbackRoute =
   ApiPublicWafeqOauthCallbackRouteImport.update({
     id: '/api/public/wafeq/oauth/callback',
@@ -1090,6 +1104,8 @@ export interface FileRoutesByFullPath {
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/payments/cpay-test/callback': typeof ApiPublicPaymentsCpayTestCallbackRoute
+  '/api/public/payments/cpay-test/webhook': typeof ApiPublicPaymentsCpayTestWebhookRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
@@ -1231,6 +1247,8 @@ export interface FileRoutesByTo {
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/payments/cpay-test/callback': typeof ApiPublicPaymentsCpayTestCallbackRoute
+  '/api/public/payments/cpay-test/webhook': typeof ApiPublicPaymentsCpayTestWebhookRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
@@ -1375,6 +1393,8 @@ export interface FileRoutesById {
   '/_authenticated/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/payments/cpay-test/callback': typeof ApiPublicPaymentsCpayTestCallbackRoute
+  '/api/public/payments/cpay-test/webhook': typeof ApiPublicPaymentsCpayTestWebhookRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/_authenticated/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
@@ -1519,6 +1539,8 @@ export interface FileRouteTypes {
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/payments/cpay-test/callback'
+    | '/api/public/payments/cpay-test/webhook'
     | '/api/public/wafeq/oauth/callback'
     | '/app/admin/meetings/'
   fileRoutesByTo: FileRoutesByTo
@@ -1660,6 +1682,8 @@ export interface FileRouteTypes {
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/payments/cpay-test/callback'
+    | '/api/public/payments/cpay-test/webhook'
     | '/api/public/wafeq/oauth/callback'
     | '/app/admin/meetings'
   id:
@@ -1803,6 +1827,8 @@ export interface FileRouteTypes {
     | '/_authenticated/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/payments/cpay-test/callback'
+    | '/api/public/payments/cpay-test/webhook'
     | '/api/public/wafeq/oauth/callback'
     | '/_authenticated/app/admin/meetings/'
   fileRoutesById: FileRoutesById
@@ -1842,6 +1868,8 @@ export interface RootRouteChildren {
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
   ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
+  ApiPublicPaymentsCpayTestCallbackRoute: typeof ApiPublicPaymentsCpayTestCallbackRoute
+  ApiPublicPaymentsCpayTestWebhookRoute: typeof ApiPublicPaymentsCpayTestWebhookRoute
   ApiPublicWafeqOauthCallbackRoute: typeof ApiPublicWafeqOauthCallbackRoute
 }
 
@@ -2827,6 +2855,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBankNotifyTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/cpay-test/callback': {
+      id: '/api/public/payments/cpay-test/callback'
+      path: '/api/public/payments/cpay-test/callback'
+      fullPath: '/api/public/payments/cpay-test/callback'
+      preLoaderRoute: typeof ApiPublicPaymentsCpayTestCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/cpay-test/webhook': {
+      id: '/api/public/payments/cpay-test/webhook'
+      path: '/api/public/payments/cpay-test/webhook'
+      fullPath: '/api/public/payments/cpay-test/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsCpayTestWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/wafeq/oauth/callback': {
       id: '/api/public/wafeq/oauth/callback'
       path: '/api/public/wafeq/oauth/callback'
@@ -3111,6 +3153,9 @@ const rootRouteChildren: RootRouteChildren = {
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
   ApiPublicBankNotifyTokenRoute: ApiPublicBankNotifyTokenRoute,
+  ApiPublicPaymentsCpayTestCallbackRoute:
+    ApiPublicPaymentsCpayTestCallbackRoute,
+  ApiPublicPaymentsCpayTestWebhookRoute: ApiPublicPaymentsCpayTestWebhookRoute,
   ApiPublicWafeqOauthCallbackRoute: ApiPublicWafeqOauthCallbackRoute,
 }
 export const routeTree = rootRouteImport
