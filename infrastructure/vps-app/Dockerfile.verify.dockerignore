@@ -5,6 +5,7 @@
 !vite.config.ts
 !vitest.config.ts
 !tsconfig.json
+!eslint.config.js
 !src/
 !src/**
 !public/
@@ -22,7 +23,14 @@
 !scripts/
 !scripts/lib/
 !scripts/lib/cleanup-policy.ts
+!scripts/restore-test-backup.ts
 !infrastructure/
+!infrastructure/cpay-test/
+!infrastructure/cpay-test/runtime.env.example
+!infrastructure/cpay-test/compose.review.yml
+!infrastructure/cpay-test/nginx.review.conf
+!infrastructure/cpay-test/CODEX-HANDOFF.ar.md
+!infrastructure/cpay-test/README.ar.md
 !infrastructure/vps-app/
 !infrastructure/vps-app/Dockerfile.verify
 !infrastructure/vps-app/Dockerfile.verify.dockerignore
