@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-22 — C-Pay Hostinger receiver preparation (not deployed)
+- Prepared independent Compose/environment/Nginx review files reusing existing Node/Nitro runtime and C-Pay handlers; test backend pinned, no production network/env, proxy path allowlist, no signature/query logs.
+- Read-only banking resolution returns 2.25.3.1, not proof of C-Pay hosting. No SSH or Hostinger connection available; server inspection, DNS destination, resource/cost approval, Docker/Nginx startup and external HTTPS remain unverified. No deployment, DNS/database changes, certificates, payments or Wafeq sending.
+- New configuration checks: 12/12 static assertions (YAML, pinned test backend, loopback port, separate env, container permissions, route allowlist and TLS) pass. Docker/Nginx are unavailable here, so runtime/TLS issuance was not exercised. Latest platform build OK; previously successful payment tests not rerun.
+
 ## 2026-12-22 — Sanad native academic writing (test only; incomplete stage)
 - Preserved Gemini, the existing chat, collection/payer/receipt/placement paths and original role authority. New academic writes use caller-owned persisted 15-minute previews, exact payload/snapshot, canonical procedure validation in a rolled-back subtransaction, then independent real execution and authorized readback. New writes require active synthetic test sandboxes without Wafeq connections; no direct assistant table writes, production activation, publication or financial provider send.
 - Actually exercised homework create/edit/publish/published revision, grade/history; exam draft/edit/publish/preliminary/review/approve/result publication; daily attendance/approved correction; individual local promotion to 2027/2028 and two-school internal transfer/acceptance. Model-facing schemas derive from the same input validators, avoiding omitted exam count while retaining partial, reasoned published amendments.

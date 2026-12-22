@@ -1,0 +1,54 @@
+# REVIEW ONLY. Do not run before host inspection and explicit deployment approval.
+# Invoke from repository root; reuse the existing Node/Nitro image, not the live app.
+name: rikaz-cpay-test
+services:
+  receiver:
+    image: ${CPAY_TEST_IMAGE:?set an independently reviewed immutable image tag}
+    build:
+      context: ../..
+      dockerfile: infrastructure/vps-app/Dockerfile
+      args:
+        VITE_SUPABASE_URL: https://czoaudsfbinpkwqsmhrd.supabase.co
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${CPAY_TEST_PUBLIC_KEY:?test publishable key required}
+    env_file:
+      - /etc/rikaz-cpay-test/runtime.env
+    environment:
+      SUPABASE_URL: https://czoaudsfbinpkwqsmhrd.supabase.co
+      RIKAZ_PAYMENT_RUNTIME: test
+      HOST: 0.0.0.0
+      PORT: '3000'
+    # Candidate only: inspection must confirm 3210 is free before approval.
+    ports:
+      - '127.0.0.1:3210:3000'
+    command:
+      - /bin/sh
+      - -ec
+      - >-
+        test "$${SUPABASE_URL}" = 'https://czoaudsfbinpkwqsmhrd.supabase.co' &&
+        test "$${RIKAZ_PAYMENT_RUNTIME}" = test &&
+        test -n "$${SUPABASE_SERVICE_ROLE_KEY}" &&
+        test "$${RIKAZ_ISOLATED_STACK:-0}" != 1 &&
+        exec node .output/server/index.mjs
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 1.0
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/public/payments/cpay-test/callback',{signal:AbortSignal.timeout(8000)}).then(r=>process.exit(r.status===400?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: '10m', max-file: '3'}

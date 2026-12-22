@@ -1,3 +1,8 @@
+# C-Pay receiver hosting — current 22 Dec 2026
+- [x] Prepared review-only independent VPS Compose/env/Nginx for cpay.kalmalki.com using existing runtime/handlers; Hostinger DNS unchanged. See infrastructure/cpay-test/README.ar.md.
+- [ ] Confirm actual server/IP, free loopback port, resources and TLS compatibility: awaits authorized server access or operator report. Banking DNS alone is not hosting evidence.
+- [ ] Deployment/DNS/TLS and external acceptance await final configuration approval, server access, Sandbox credentials and provider conflict resolution; no publishing or payment activation.
+
 # C-Pay Callback and Webhook — 22 Dec 2026
 - [x] Reused the existing custom gateway and canonical payment confirmation; no saved gateway exists in the test database and no C-Pay protocol was guessed.
 - [x] Added a browser-only Callback bound to the saved request and gateway; it redirects without confirming payment, and POST remains assigned to the signed Webhook.
