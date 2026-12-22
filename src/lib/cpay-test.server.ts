@@ -70,8 +70,9 @@ export async function cpayApplyVerifiedPayment(
   info: z.infer<typeof infoSchema>,
   guid: string,
   hash: string,
+  gatewayOverride?: string,
 ) {
-  const gatewayId = process.env["CPAY_TEST_GATEWAY_ID"];
+  const gatewayId = gatewayOverride ?? process.env["CPAY_TEST_GATEWAY_ID"];
   if (!gatewayId) throw new Error("C-Pay test gateway not configured");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const result = await supabaseAdmin.rpc("_cpay_test_confirm", {
@@ -266,15 +267,19 @@ export async function cpayTestInquiry(
   );
 }
 
-export async function cpayRecoverRequest(requestId: string, transport: typeof fetch = fetch) {
+export async function cpayRecoverRequest(
+  requestId: string,
+  transport: typeof fetch = fetch,
+  stored?: { settings: CpayTestSettings; token: string; gatewayId: string },
+) {
   cpayTestEnvironment("http://localhost/api/public/payments/cpay-test/inquiry");
-  const settings = cpaySettings();
-  const token = process.env["CPAY_TEST_ACCESS_TOKEN"];
+  const settings = stored?.settings ?? cpaySettings();
+  const token = stored?.token ?? process.env["CPAY_TEST_ACCESS_TOKEN"];
   if (!token || !settings.hexProfileConfirmed)
     throw new Error("إعداد استعلام C-Pay التجريبي غير مكتمل");
   const { paymentRequest } = await import("./payment-gateway.server");
   const r = await paymentRequest(requestId);
-  if (r.gateway_id !== process.env["CPAY_TEST_GATEWAY_ID"])
+  if (r.gateway_id !== (stored?.gatewayId ?? process.env["CPAY_TEST_GATEWAY_ID"]))
     throw new Error("بوابة اختبار غير مطابقة");
   const order = Number(r.transaction_id);
   if (!Number.isSafeInteger(order) || order <= 0) throw new Error("رقم طلب C-Pay غير متاح");
@@ -295,5 +300,6 @@ export async function cpayRecoverRequest(requestId: string, transport: typeof fe
     p,
     crypto.randomUUID(),
     createHash("sha256").update(JSON.stringify(response)).digest("hex"),
+    stored?.gatewayId,
   );
 }

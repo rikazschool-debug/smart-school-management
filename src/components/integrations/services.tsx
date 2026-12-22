@@ -17,6 +17,7 @@ import { CustomConnectionCards, NewConnection } from "./new-connection";
 import { tr } from "@/i18n";
 import { PaymentGatewayCards } from "./payment-gateway";
 import { WafeqCard, WafeqWorkspace } from "./wafeq";
+import { CpayCard, CpayWorkspace } from "./cpay";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -38,17 +39,19 @@ export function useServices(orgId: string) {
   return useQuery({ queryKey: ["int-services", orgId], queryFn: () => fn({ data: { orgId } }) as Promise<Row> });
 }
 
-export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | undefined }) {
+export function ServicesTab({ orgId, svc, cp }: { orgId: string; svc?: ServiceKey | undefined; cp?: string | undefined }) {
   const navigate = useNavigate();
   const q = useServices(orgId);
   const fq = useFingerprint(orgId);
   const open = (k?: ServiceKey) => navigate({ to: "/app/integrations", search: k ? { tab: "services", svc: k } : { tab: "services" } });
   if (svc === "wafeq") return <div className="space-y-4"><Button variant="outline" size="sm" onClick={() => open()}><ArrowRight className="size-4 rtl:rotate-0 ltr:rotate-180" /> {tr("w31.back")}</Button><WafeqWorkspace orgId={orgId} /></div>;
+  if (svc === "cpay") return <div className="space-y-4"><Button variant="outline" size="sm" onClick={() => open()}><ArrowRight className="size-4 rtl:rotate-0 ltr:rotate-180" /> {tr("w31.back")}</Button><CpayWorkspace orgId={orgId} tab={cp} onTab={(t) => void navigate({ to: "/app/integrations", search: { tab: "services", svc: "cpay", cp: t } })} /></div>;
   if (q.isLoading) return <LoadingState />;
   if (q.error || !q.data) return <ErrorState message={tr("w31.loadError")} onRetry={() => void q.refetch()} />;
   const st = states(q.data);
   const ready = (service: ServiceKey, method: string) => {
     if (service === "wafeq") return <WafeqWorkspace orgId={orgId} initialMethod={method === "oauth" ? "oauth" : "api_key"} />;
+    if (service === "cpay") return <CpayWorkspace orgId={orgId} />;
     if (service === "fingerprint") return <FingerprintPanel key={method} org={orgId} initialMethod={method === "direct_push" ? "legacy_push" : "adms_bridge"} />;
     return <div className="space-y-4"><ServiceCard k={service} s={q.data} state={st[service]} />{service === "maqsam" ? <MqSettingsPanel orgId={orgId} /> : <WatiPanel orgId={orgId} s={q.data.wati} />}</div>;
   };
@@ -76,6 +79,7 @@ export function ServicesTab({ orgId, svc }: { orgId: string; svc?: ServiceKey | 
         {(["maqsam", "wati"] as const).map((k) => <ServiceCard key={k} k={k} s={q.data} state={st[k]} onManage={() => open(k)} />)}
         <FingerprintCard st={fq.data} onManage={() => open("fingerprint")} />
         <WafeqCard orgId={orgId} onManage={() => open("wafeq")} />
+        <CpayCard orgId={orgId} onManage={() => open("cpay")} />
         <CustomConnectionCards orgId={orgId} />
         <PaymentGatewayCards orgId={orgId} />
       </div>

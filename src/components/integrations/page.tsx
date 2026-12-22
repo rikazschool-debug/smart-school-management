@@ -11,16 +11,18 @@ export function IntegrationsPage({
   orgId,
   tab,
   svc,
+  cp,
 }: {
   orgId: string;
   tab: IntTab;
   svc?: ServiceKey | undefined;
+  cp?: string | undefined;
 }) {
   return (
     <div className="space-y-4" dir="rtl">
       {tab === "overview" && <OverviewTab orgId={orgId} />}
       {tab === "banking" && <BankingPage orgId={orgId} tab="overview" />}
-      {tab === "services" && <ServicesTab orgId={orgId} svc={svc} />}
+      {tab === "services" && <ServicesTab orgId={orgId} svc={svc} cp={cp} />}
       {tab === "keys" && <KeysTab orgId={orgId} />}
       {tab === "resources" && <ResourcesTab orgId={orgId} />}
       {tab === "logs" && <LogsTab orgId={orgId} />}

@@ -1,3 +1,10 @@
+# C-Pay management section — 22 Dec 2026
+- [x] C-Pay card + six-section management page under connected services, Arabic/English, owner-only, Sandbox only; reuses the existing gateway store and encrypted keys. SQL+server 32/32, UI 15/15, build OK.
+- [ ] Owner: enter Sandbox MerchantId/ProductId and the four keys in the page, and tick the signature confirmation only after C-Pay confirms hex HMAC; then run the connection test. Awaits C-Pay data.
+- [ ] Receiver URLs on cpay.kalmalki.com: DNS now points to 2.25.3.1 but HTTPS has no certificate/virtual host (checked 22 Dec); publishing the isolated receiver awaits server access and explicit approval. Do not send the URLs to C-Pay before that.
+- [ ] School activation and real payment-link creation stay closed until the connection test, a verified Sandbox payment and C-Pay's answers on the documented conflicts.
+- [ ] Signed-in visual check (desktop + phone) by the owner; not available from here.
+
 # C-Pay receiver hosting — current 22 Dec 2026
 - [x] Prepared review-only independent VPS Compose/env/Nginx for cpay.kalmalki.com using existing runtime/handlers; Hostinger DNS unchanged. See infrastructure/cpay-test/README.ar.md.
 - [ ] Confirm actual server/IP, free loopback port, resources and TLS compatibility: awaits authorized server access or operator report. Banking DNS alone is not hosting evidence.

@@ -9168,7 +9168,10 @@ export type Database = {
         Row: {
           created_at: string
           gateway_id: string
+          merchant_email: string | null
           merchant_id: number
+          merchant_name: string | null
+          merchant_phone: string | null
           org_id: string
           product_id: number
           school_id: string
@@ -9178,7 +9181,10 @@ export type Database = {
         Insert: {
           created_at?: string
           gateway_id: string
+          merchant_email?: string | null
           merchant_id: number
+          merchant_name?: string | null
+          merchant_phone?: string | null
           org_id: string
           product_id: number
           school_id: string
@@ -9187,7 +9193,10 @@ export type Database = {
         Update: {
           created_at?: string
           gateway_id?: string
+          merchant_email?: string | null
           merchant_id?: number
+          merchant_name?: string | null
+          merchant_phone?: string | null
           org_id?: string
           product_id?: number
           school_id?: string
@@ -37696,6 +37705,22 @@ export type Database = {
         }
         Returns: undefined
       }
+      _cpay_test_config_save: {
+        Args: {
+          _actor: string
+          _cipher: string
+          _config: Json
+          _email: string
+          _gateway: string
+          _merchant: number
+          _name: string
+          _org: string
+          _phone: string
+          _product: number
+          _school: string
+        }
+        Returns: string
+      }
       _cpay_test_confirm: {
         Args: {
           _amount: number
@@ -37711,6 +37736,10 @@ export type Database = {
         }
         Returns: Json
       }
+      _cpay_test_event: {
+        Args: { _actor: string; _event: string; _gateway: string }
+        Returns: undefined
+      }
       _cpay_test_merchant_save: {
         Args: {
           _actor: string
@@ -37721,10 +37750,25 @@ export type Database = {
         }
         Returns: undefined
       }
+      _cpay_test_merchant_save_v2: {
+        Args: {
+          _actor: string
+          _email: string
+          _gateway: string
+          _merchant: number
+          _name: string
+          _phone: string
+          _product: number
+          _school: string
+        }
+        Returns: undefined
+      }
       _cpay_test_order_get: {
         Args: { _gateway: string; _order: number }
         Returns: Json
       }
+      _cpay_workspace: { Args: { _actor: string; _org: string }; Returns: Json }
+      _cpay_workspace_read: { Args: { _org: string }; Returns: Json }
       _cr_eligible: {
         Args: { _campaign: string; _student: string }
         Returns: boolean
