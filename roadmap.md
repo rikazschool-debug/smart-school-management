@@ -1,3 +1,10 @@
+# Sanad final-stage continuation — 22 Dec 2026
+- [x] Response fault rechecked: 24/24 real checks (real Gemini fee summary + search); no current blocking fault reproduced.
+- [x] New caller-scoped reads: teacher search, a teacher's approved published timetable, guidance access, authorized referral/case lists (edu_find, year dates, minimized fields).
+- [x] Evidence: 48/48 real checks twice (8 roles, foreign-school refusal, revoked counselor, real-Gemini injection refusal, zero collections/Wafeq), 48/48 unit, browser 8/8 desktop+390px. One earlier run stopped at 40 because Gemini did not complete the guidance read; cause not identified, not reproduced in two reruns.
+- [ ] Not built (final stage NOT complete): timetable edits, substitutes/duties/visits, conflict detection, guidance referral/session/follow-up/program writes, student data edit, reports and Excel/PDF export, transport/HR/invoice/statement reads. Accountant role and a populated timetable were not exercised in this run.
+- [ ] Production: not ready; real-student execution, signed-in acceptance on the owner's own account and publication await separate approval.
+
 # Sanad audit-scope fault — 22 Dec 2026
 - [x] Confirm screenshot sanad_log_scope against installed SQL and server RPC failures; platform authority was missing from audit only.
 - [x] Apply forward test-only audit fix through existing is_org_owner, keeping caller/data permissions and unknown-school rejection.

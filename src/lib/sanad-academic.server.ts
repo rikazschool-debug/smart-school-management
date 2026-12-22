@@ -2,8 +2,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { SanadContext } from "./sanad-tools.server";
 import type { SanadPlacementPreview } from "./sanad-contract";
 import { sanadScope } from "./sanad-scope.server";
+import { readSanadWorkspace, SANAD_WORKSPACE_READ_TOOLS } from "./sanad-workspace-read.server";
 
 export const SANAD_ACADEMIC_TOOLS = [
+  ...SANAD_WORKSPACE_READ_TOOLS,
   {
     name: "school_sections",
     description: "اقرأ الشعب المتاحة في المدرسة والعام الحاليين قبل اختيار شعبة للتسكين.",
@@ -55,6 +57,8 @@ export async function runSanadAcademic(
   ctx: SanadContext,
 ): Promise<{ output: unknown; action?: SanadPlacementPreview }> {
   const scope = await sanadScope(db, ctx, null, null, true);
+  if (SANAD_WORKSPACE_READ_TOOLS.some((tool) => tool.name === name))
+    return readSanadWorkspace(db, name, args, scope);
   if (name === "school_sections") {
     const r = await db
       .from("sections")
