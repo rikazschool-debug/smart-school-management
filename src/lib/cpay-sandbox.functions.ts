@@ -61,10 +61,8 @@ export const cpaySandboxReadiness = createServerFn({ method: "POST" })
     cpayTestEnvironment(getRequest().url);
     const settings = cpaySettings();
     return {
-      incomingKeyReady: !!settings.incomingKey,
-      outgoingKeyReady: !!settings.outgoingKey,
+      productKeyReady: !!settings.productKey,
       tokenReady: !!settings.token,
-      signatureProfileConfirmed: settings.hexProfileConfirmed,
       inquiryAccessReady: !!process.env["CPAY_TEST_ACCESS_TOKEN"],
       gatewayConfigured: !!process.env["CPAY_TEST_GATEWAY_ID"],
     };

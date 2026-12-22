@@ -39,8 +39,7 @@ export type CpayGateway = {
   };
   credentials?: {
     secretKey: boolean;
-    incomingKey: boolean;
-    outgoingKey: boolean;
+    productKey: boolean;
     tokenKey: boolean;
   };
   receiverBound?: boolean;
@@ -58,6 +57,8 @@ export type CpayOperation = {
   amount: number;
   currency: string;
   status: "pending" | "paid" | "failed" | "cancelled";
+  provider_status?:
+    "approved" | "rejected" | "refunded" | "paid" | "partially_refunded" | "not_paid" | null;
   transaction_id: string | null;
   checkout_url: string | null;
   collection_id: string | null;
@@ -92,9 +93,11 @@ export type CpayWorkspaceData = {
   runtime?: { encryptionReady: boolean; gatewayConfigured: boolean; inquiryAccessReady: boolean };
 };
 
-export function cpayGatewayConfig(
-  signatureConfirmed: boolean,
-): GatewayConfig & { provider: "cpay"; signatureProfile: string; receiverOrigin: string } {
+export function cpayGatewayConfig(): GatewayConfig & {
+  provider: "cpay";
+  signatureProfile: string;
+  receiverOrigin: string;
+} {
   return {
     provider: CPAY_PROVIDER,
     name: CPAY_TITLE,
@@ -128,17 +131,25 @@ export function cpayGatewayConfig(
     extraBody: "{}",
     returnUrlField: "CallbackUrl",
     idempotencyHeader: "",
-    signatureProfile: signatureConfirmed ? "confirmed-php-hex" : "unconfirmed",
+    signatureProfile: "cpay-hmac-sha256-hex64",
     receiverOrigin: CPAY_RECEIVER_ORIGIN,
   };
 }
 
 export function cpayCredentialsReady(g: CpayGateway | undefined) {
   const c = g?.credentials;
-  return !!(c?.secretKey && c.incomingKey && c.outgoingKey && c.tokenKey);
+  return !!(c?.secretKey && c.productKey && c.tokenKey);
 }
 
 export function cpayOperationState(o: CpayOperation) {
+  if (o.provider_status === "refunded" || o.provider_status === "partially_refunded")
+    return o.provider_status;
+  if (
+    o.provider_status === "approved" ||
+    o.provider_status === "rejected" ||
+    o.provider_status === "not_paid"
+  )
+    return o.provider_status;
   if (o.status === "paid" && o.collection_id) return "matched";
   if (o.status === "paid") return "review";
   return o.status;

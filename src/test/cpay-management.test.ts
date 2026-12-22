@@ -58,8 +58,7 @@ import {
 const local = "http://localhost:8080/_serverFn/x";
 const keys = {
   secretKey: "synthetic-secret-key",
-  incomingKey: "synthetic-incoming",
-  outgoingKey: "synthetic-outgoing",
+  productKey: "synthetic-product-hmac",
   tokenKey: "synthetic-token-key",
 };
 const saved = (
@@ -85,7 +84,7 @@ const tokenResponse = (
       GUID: new Headers(init?.headers).get("GUID") ?? "",
       MessageTypeId: "2",
       ErrorCode: "1",
-      Signature: cpaySign(body, keys.incomingKey),
+      Signature: cpaySign(body, keys.productKey),
       ...change,
     },
   });
@@ -105,7 +104,7 @@ beforeEach(() => {
 
 describe("C-Pay management model", () => {
   it("fits the existing gateway shape, stays Sandbox and can never be activated through the generic path", () => {
-    const c = gatewaySchema.parse(cpayGatewayConfig(false));
+    const c = gatewaySchema.parse(cpayGatewayConfig());
     expect(c.environment).toBe("test");
     expect(c.simulated).toBe(false);
     expect(c.verification).toBe("unsupported");
@@ -115,8 +114,7 @@ describe("C-Pay management model", () => {
       "/api/PaymentInquiry/",
       "/api/GenerateToken",
     ]);
-    expect(cpayGatewayConfig(false).signatureProfile).toBe("unconfirmed");
-    expect(cpayGatewayConfig(true).signatureProfile).toBe("confirmed-php-hex");
+    expect(cpayGatewayConfig().signatureProfile).toBe("cpay-hmac-sha256-hex64");
   });
   it("offers only the cpay.kalmalki.com test receivers, never the production host", () => {
     expect(CPAY_CALLBACK_URL).toBe(
@@ -127,9 +125,9 @@ describe("C-Pay management model", () => {
     );
     expect(CPAY_CALLBACK_URL + CPAY_WEBHOOK_URL).not.toContain("app.kalmalki.com");
   });
-  it("needs all four keys and separates a paid request with no collection from a matched one", () => {
+  it("needs the three documented keys and separates payment, refund and reconciliation states", () => {
     const g = {
-      credentials: { secretKey: true, incomingKey: true, outgoingKey: true, tokenKey: false },
+      credentials: { secretKey: true, productKey: true, tokenKey: false },
     } as CpayGateway;
     expect(cpayCredentialsReady(g)).toBe(false);
     expect(cpayCredentialsReady({ ...g, credentials: { ...g.credentials!, tokenKey: true } })).toBe(
@@ -148,10 +146,8 @@ describe("C-Pay management model", () => {
 });
 
 describe("C-Pay documented GenerateToken connection test", () => {
-  it("sends nothing while the signature profile is unconfirmed or a key is missing", async () => {
+  it("sends nothing while a required key or merchant is missing", async () => {
     const transport = vi.fn<typeof fetch>();
-    state.gateway.mockResolvedValue(saved({ signatureProfile: "unconfirmed" }));
-    await expect(cpayGenerateToken("gw-1", undefined, transport)).rejects.toThrow("غير مؤكدة");
     state.gateway.mockResolvedValue(saved({}, { ...keys, secretKey: "" }));
     await expect(cpayGenerateToken("gw-1", undefined, transport)).rejects.toThrow("غير مكتملة");
     state.gateway.mockResolvedValue(saved());
@@ -159,7 +155,7 @@ describe("C-Pay documented GenerateToken connection test", () => {
     await expect(cpayGenerateToken("gw-1", undefined, transport)).rejects.toThrow("اربط تاجر");
     expect(transport).not.toHaveBeenCalled();
   });
-  it("signs type 1 with the outgoing key and accepts only the GUID-matched signed type 2 answer", async () => {
+  it("signs type 1 with the product key and accepts only the GUID-matched signed type 2 answer", async () => {
     const transport = vi
       .fn<typeof fetch>()
       .mockImplementation(async (_u, init) => tokenResponse(init));
@@ -171,7 +167,7 @@ describe("C-Pay documented GenerateToken connection test", () => {
     expect(h.get("MessageTypeId")).toBe("1");
     expect(init?.redirect).toBe("manual");
     expect(JSON.parse(String(init?.body))).toEqual({ ProductId: 7, SecretKey: keys.secretKey });
-    expect(cpayVerify(String(init?.body), h.get("Signature"), keys.outgoingKey)).toBe(true);
+    expect(cpayVerify(String(init?.body), h.get("Signature"), keys.productKey)).toBe(true);
   });
   it.each([
     ["forged signature", { Signature: "a".repeat(64) }, "التوقيع"],
@@ -222,8 +218,7 @@ describe("C-Pay saved configuration and workspace reads", () => {
     merchantName: "تاجر",
     merchantEmail: "",
     merchantPhone: "",
-    signatureConfirmed: true,
-    secrets: { secretKey: "", incomingKey: "", outgoingKey: "", tokenKey: "" },
+    secrets: { secretKey: "", productKey: "", tokenKey: "" },
   };
   it("keeps the stored ciphertext when no key is typed, so a merchant edit never resets the tested revision", async () => {
     await cpaySaveConfiguration("owner", input, local);
@@ -282,14 +277,11 @@ describe("C-Pay saved configuration and workspace reads", () => {
     const data = await cpayWorkspaceRead("owner", "org-1", local);
     expect(data.gateways[0]?.credentials).toEqual({
       secretKey: true,
-      incomingKey: true,
-      outgoingKey: true,
+      productKey: true,
       tokenKey: true,
     });
     expect(data.gateways[0]?.receiverBound).toBe(false);
-    expect(JSON.stringify(data)).not.toMatch(
-      /synthetic-(secret|incoming|outgoing|token)|existing-cipher/,
-    );
+    expect(JSON.stringify(data)).not.toMatch(/synthetic-(secret|product|token)|existing-cipher/);
     expect(state.rpc).toHaveBeenCalledWith("_cpay_workspace", { _actor: "owner", _org: "org-1" });
   });
   it("is refused on the production host and runtime before any read", async () => {
@@ -335,7 +327,7 @@ describe("C-Pay management SQL on the installed migrations", () => {
     student = id(7),
     obligation = id(9);
   const config = (over: Record<string, unknown> = {}) =>
-    JSON.stringify({ ...cpayGatewayConfig(true), ...over });
+    JSON.stringify({ ...cpayGatewayConfig(), ...over });
   const save = (
     o: {
       actor?: string;
@@ -395,6 +387,8 @@ describe("C-Pay management SQL on the installed migrations", () => {
       "20261222113404_f800b1d9-58c6-4b48-a7bc-f4bf0368da61.sql",
       "20261222113520_6448fac0-8f6a-46e5-91f7-3b46e2e6ab93.sql",
       "20261222114517_88a6379e-1930-4163-b984-39a4e47af4f3.sql",
+      "20261222141915_2e6dd4fa-fe28-4731-ba63-a63df6393184.sql",
+      "20261222142127_6e5ea112-3a02-421d-9465-7eff729ad5b5.sql",
     ])
       await db.exec(readFileSync("supabase/migrations/" + file, "utf8"));
     await db.query("insert into organizations values($1),($2)", [org, foreign]);

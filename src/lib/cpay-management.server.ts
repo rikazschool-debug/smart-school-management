@@ -31,11 +31,13 @@ async function cpayGateway(gatewayId: string) {
 
 export async function cpayStoredSettings(gatewayId: string): Promise<CpayTestSettings> {
   const g = await cpayGateway(gatewayId);
+  const legacyIncoming = text(g.credentials["incomingKey"]);
+  const legacyOutgoing = text(g.credentials["outgoingKey"]);
   return {
-    incomingKey: text(g.credentials["incomingKey"]),
-    outgoingKey: text(g.credentials["outgoingKey"]),
+    productKey:
+      text(g.credentials["productKey"]) ||
+      (legacyIncoming && legacyIncoming === legacyOutgoing ? legacyIncoming : ""),
     token: text(g.credentials["tokenKey"]),
-    hexProfileConfirmed: g.raw["signatureProfile"] === "confirmed-php-hex",
   };
 }
 
@@ -46,10 +48,8 @@ export async function cpayReceiverSettings(): Promise<CpayTestSettings> {
   if (!id) return fallback;
   const stored = await cpayStoredSettings(id);
   return {
-    incomingKey: stored.incomingKey || fallback.incomingKey,
-    outgoingKey: stored.outgoingKey || fallback.outgoingKey,
+    productKey: stored.productKey || fallback.productKey,
     token: stored.token || fallback.token,
-    hexProfileConfirmed: stored.hexProfileConfirmed || fallback.hexProfileConfirmed,
   };
 }
 
@@ -64,9 +64,7 @@ export async function cpayGenerateToken(
   const g = await cpayGateway(gatewayId);
   const settings = await cpayStoredSettings(gatewayId);
   const secretKey = text(g.credentials["secretKey"]);
-  if (!settings.hexProfileConfirmed)
-    throw new Error("صيغة التوقيع غير مؤكدة من C-Pay؛ لم يُرسل أي طلب");
-  if (!settings.incomingKey || !settings.outgoingKey || !secretKey)
+  if (!settings.productKey || !secretKey)
     throw new Error("مفاتيح C-Pay غير مكتملة؛ لم يُرسل أي طلب");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   let query = supabaseAdmin
@@ -90,7 +88,7 @@ export async function cpayGenerateToken(
         GUID: guid,
         MessageTypeId: "1",
         TimeStamp: stamp(),
-        Signature: cpaySign(body, settings.outgoingKey),
+        Signature: cpaySign(body, settings.productKey),
       },
       body,
       redirect: "manual",
@@ -112,7 +110,7 @@ export async function cpayGenerateToken(
   if (
     response.headers.get("GUID") !== guid ||
     response.headers.get("MessageTypeId") !== "2" ||
-    !cpayVerify(raw, response.headers.get("Signature"), settings.incomingKey)
+    !cpayVerify(raw, response.headers.get("Signature"), settings.productKey)
   )
     throw new Error("رد C-Pay لم يجتز التحقق من المعرّف أو التوقيع");
   let parsed: { AccessToken: string };
@@ -122,6 +120,15 @@ export async function cpayGenerateToken(
     throw new Error("رد C-Pay لا يحتوي رمز وصول صالحًا");
   }
   return { accessToken: parsed.AccessToken, settings };
+}
+
+/** Mandatory signed inquiry for a bound receiver notification; no browser or notification value is trusted. */
+export async function cpayReceiverInquiry(orderId: number) {
+  const gatewayId = process.env["CPAY_TEST_GATEWAY_ID"];
+  if (!gatewayId) throw new Error("C-Pay test gateway not configured");
+  const { accessToken, settings } = await cpayGenerateToken(gatewayId);
+  const { cpayTestInquiry } = await import("./cpay-test.server");
+  return cpayTestInquiry(orderId, accessToken, settings);
 }
 
 export async function cpayWorkspaceRead(
@@ -141,14 +148,16 @@ export async function cpayWorkspaceRead(
   for (const g of data.gateways) {
     try {
       const c = (await cpayGateway(g.id)).credentials;
+      const legacyIncoming = text(c["incomingKey"]);
+      const legacyOutgoing = text(c["outgoingKey"]);
       g.credentials = {
         secretKey: !!text(c["secretKey"]),
-        incomingKey: !!text(c["incomingKey"]),
-        outgoingKey: !!text(c["outgoingKey"]),
+        productKey:
+          !!text(c["productKey"]) || !!(legacyIncoming && legacyIncoming === legacyOutgoing),
         tokenKey: !!text(c["tokenKey"]),
       };
     } catch {
-      g.credentials = { secretKey: false, incomingKey: false, outgoingKey: false, tokenKey: false };
+      g.credentials = { secretKey: false, productKey: false, tokenKey: false };
     }
     g.receiverBound = !!bound && bound === g.id;
   }
@@ -169,8 +178,7 @@ export type CpaySaveInput = {
   merchantName: string;
   merchantEmail: string;
   merchantPhone: string;
-  signatureConfirmed: boolean;
-  secrets: { secretKey: string; incomingKey: string; outgoingKey: string; tokenKey: string };
+  secrets: { secretKey: string; productKey: string; tokenKey: string };
 };
 export async function cpaySaveConfiguration(
   actor: string,
@@ -189,12 +197,16 @@ export async function cpaySaveConfiguration(
   }
   const s = input.secrets;
   // A blank field keeps the saved value; re-encrypting only on a real change keeps the gateway revision stable.
-  if (!cipher || s.secretKey || s.incomingKey || s.outgoingKey || s.tokenKey)
+  const legacyIncoming = text(previous["incomingKey"]);
+  const legacyOutgoing = text(previous["outgoingKey"]);
+  const previousProduct =
+    text(previous["productKey"]) ||
+    (legacyIncoming && legacyIncoming === legacyOutgoing ? legacyIncoming : "");
+  if (!cipher || s.secretKey || s.productKey || s.tokenKey)
     cipher = await encryptCredentials(
       {
         secretKey: s.secretKey || text(previous["secretKey"]),
-        incomingKey: s.incomingKey || text(previous["incomingKey"]),
-        outgoingKey: s.outgoingKey || text(previous["outgoingKey"]),
+        productKey: s.productKey || previousProduct,
         tokenKey: s.tokenKey || text(previous["tokenKey"]),
       },
       input.orgId,
@@ -206,7 +218,7 @@ export async function cpaySaveConfiguration(
       _actor: actor,
       _org: input.orgId,
       _gateway: input.gatewayId,
-      _config: cpayGatewayConfig(input.signatureConfirmed),
+      _config: cpayGatewayConfig(),
       _cipher: cipher,
       _school: input.schoolId,
       _merchant: input.merchantId,

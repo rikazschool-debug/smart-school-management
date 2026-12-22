@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import {
   cpaySign,
   cpayVerify,
+  cpayCallbackCanonical,
   cpayTestWebhook,
   cpayTestCallback,
   cpayRecoverRequest,
@@ -113,20 +114,19 @@ beforeAll(async () => {
       "utf8",
     ),
   );
-  await db.exec(
-    readFileSync(
-      "supabase/migrations/20261222103815_9582b4cc-074e-4263-97f9-bde07225f74a.sql",
-      "utf8",
-    ),
-  );
+  for (const file of [
+    "20261222103815_9582b4cc-074e-4263-97f9-bde07225f74a.sql",
+    "20261222141915_2e6dd4fa-fe28-4731-ba63-a63df6393184.sql",
+    "20261222142127_6e5ea112-3a02-421d-9465-7eff729ad5b5.sql",
+  ]) {
+    await db.exec(readFileSync("supabase/migrations/" + file, "utf8"));
+  }
 }, 30000);
 beforeEach(async () => {
   vi.stubEnv("SUPABASE_URL", "https://czoaudsfbinpkwqsmhrd.supabase.co");
   vi.stubEnv("RIKAZ_PAYMENT_RUNTIME", "test");
   vi.stubEnv("CPAY_TEST_GATEWAY_ID", gateway);
-  vi.stubEnv("CPAY_TEST_SIGNATURE_PROFILE", "confirmed-php-hex");
-  vi.stubEnv("CPAY_TEST_INCOMING_HMAC", "synthetic-incoming");
-  vi.stubEnv("CPAY_TEST_OUTGOING_HMAC", "synthetic-outgoing");
+  vi.stubEnv("CPAY_TEST_PRODUCT_HMAC", "synthetic-product-hmac");
   vi.stubEnv("CPAY_TEST_TOKEN_KEY", "synthetic-token");
   vi.stubEnv("CPAY_TEST_ACCESS_TOKEN", "synthetic-access");
   adapters.rpc.mockImplementation(async (name: string, args: Record<string, unknown>) => {
@@ -141,7 +141,7 @@ beforeEach(async () => {
       (await db.query("select * from pg_requests where id=$1", [requestId])).rows[0],
   );
   await db.exec(
-    `BEGIN;INSERT INTO organizations VALUES('${org}'),('${foreign}');INSERT INTO schools VALUES('${school}','${org}',true),('${school2}','${org}',true);INSERT INTO students VALUES('${student}','${school}'),('${student2}','${school2}');INSERT INTO sf_obligations VALUES('${obligation}','${student}','${school}','pending'),('${obligation2}','${student2}','${school2}','pending');INSERT INTO qa_owners VALUES('${org}','${owner}');INSERT INTO pg_gateways(id,org_id,config,credential_cipher,configured_by) VALUES('${gateway}','${org}','{"environment":"test","name":"Synthetic gateway","auth":"header"}','synthetic-encrypted-not-provider','${owner}');INSERT INTO pg_school_gateways(school_id,gateway_id,org_id,environment,is_default) VALUES('${school}','${gateway}','${org}','test',true),('${school2}','${gateway}','${org}','test',true);INSERT INTO pg_requests(id,org_id,school_id,student_id,obligation_id,gateway_id,gateway_revision,guardian_id,amount,request_key,transaction_id) VALUES('${request}','${org}','${school}','${student}','${obligation}','${gateway}',1,'${owner}',100,'${id(20)}','101'),('${request2}','${org}','${school2}','${student2}','${obligation2}','${gateway}',1,'${owner}',100,'${id(21)}','102');`,
+    `BEGIN;INSERT INTO organizations VALUES('${org}'),('${foreign}');INSERT INTO schools VALUES('${school}','${org}',true),('${school2}','${org}',true);INSERT INTO students VALUES('${student}','${school}'),('${student2}','${school2}');INSERT INTO sf_obligations VALUES('${obligation}','${student}','${school}','pending'),('${obligation2}','${student2}','${school2}','pending');INSERT INTO qa_owners VALUES('${org}','${owner}');INSERT INTO pg_gateways(id,org_id,config,credential_cipher,configured_by) VALUES('${gateway}','${org}','{"provider":"cpay","environment":"test","name":"Synthetic gateway","auth":"header"}','synthetic-encrypted-not-provider','${owner}');INSERT INTO pg_school_gateways(school_id,gateway_id,org_id,environment,is_default) VALUES('${school}','${gateway}','${org}','test',true),('${school2}','${gateway}','${org}','test',true);INSERT INTO pg_requests(id,org_id,school_id,student_id,obligation_id,gateway_id,gateway_revision,guardian_id,amount,request_key,transaction_id) VALUES('${request}','${org}','${school}','${student}','${obligation}','${gateway}',1,'${owner}',100,'${id(20)}','101'),('${request2}','${org}','${school2}','${student2}','${obligation2}','${gateway}',1,'${owner}',100,'${id(21)}','102');`,
   );
   await rpc("_cpay_test_merchant_save", [owner, gateway, school, 1, 7]);
   await rpc("_cpay_test_merchant_save", [owner, gateway, school2, 2, 7]);
@@ -190,7 +190,7 @@ describe.sequential(
       { amount: 99 },
       { amount: 100.001 },
       { due: 99 },
-      { status: 3 },
+      { status: 5 },
     ])("refuses incorrect provider values %j", async (changes) => {
       await expect(confirm(changes)).rejects.toThrow();
       expect(await count()).toBe(0);
@@ -229,17 +229,38 @@ describe.sequential(
       await expect(confirm({ tx: 9002, guid: id(31) })).rejects.toThrow("transaction_conflict");
       expect(await count()).toBe(1);
     });
-    it("pending does not collect and a subsequent paid event can collect", async () => {
-      expect(await confirm({ status: 2 })).toMatchObject({ status: "pending" });
+    it("approved does not collect and a subsequent paid Inquiry can collect", async () => {
+      expect(await confirm({ status: 3 })).toMatchObject({ status: "approved" });
       expect(await count()).toBe(0);
       expect(await confirm({ guid: id(31), status: 10 })).toMatchObject({ status: "paid" });
       expect(await count()).toBe(1);
     });
-    it("settled is accepted without creating a second collection", async () => {
-      await confirm();
-      expect(await confirm({ status: 5, guid: id(31) })).toMatchObject({ duplicate: true });
-      expect(await count()).toBe(1);
+    it("settled status 5 is no longer accepted as paid", async () => {
+      await expect(confirm({ status: 5 })).rejects.toThrow("unknown_status");
+      expect(await count()).toBe(0);
     });
+    it.each([
+      [4, "rejected"],
+      [14, "not_paid"],
+    ])("status %s records %s without collection", async (status, expected) => {
+      expect(await confirm({ status })).toMatchObject({ status: expected });
+      expect(await count()).toBe(0);
+    });
+    it.each([7, 13])(
+      "refund status %s preserves the original collection and receipt details",
+      async (status) => {
+        await confirm();
+        const before = (await db.query("select id,details from sf_collections")).rows;
+        expect(await confirm({ status, guid: id(31), hash: "b".repeat(64) })).toMatchObject({
+          status: status === 7 ? "refunded" : "partially_refunded",
+        });
+        expect((await db.query("select id,details from sf_collections")).rows).toEqual(before);
+        expect(await count()).toBe(1);
+        await expect(confirm({ status: 10, guid: id(32), hash: "c".repeat(64) })).rejects.toThrow(
+          "refund_conflict",
+        );
+      },
+    );
     it("binding is immutable", async () => {
       await expect(rpc("_cpay_test_bind", [request, 1, "OTHER", 101])).rejects.toThrow("immutable");
     });
@@ -339,18 +360,25 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
         MessageTypeId: "17",
         TimeStamp: "2026-12-22 10:00:00",
         TokenKey: "synthetic-token",
-        Signature: forged ? "a".repeat(64) : cpaySign(raw, "synthetic-incoming"),
+        Signature: forged ? "a".repeat(64) : cpaySign(raw, "synthetic-product-hmac"),
       },
     });
   }
-  it("handler: signed Webhook traverses the original SQL confirmer and deduplicates", async () => {
-    const first = await cpayTestWebhook(notification());
+  const inquiry = vi.fn(async (orderId: number) => ({
+    PaymentInfo: { ...paymentInfo, OrderId: orderId },
+  }));
+  it("handler: signed Webhook requires Inquiry, traverses the original SQL confirmer and deduplicates", async () => {
+    const first = await cpayTestWebhook(notification(), undefined, inquiry);
     expect(first.headers.get("ErrorCode")).toBe("1");
     expect(await count()).toBe(1);
     const body = await first.text();
-    expect(cpayVerify(body, first.headers.get("Signature"), "synthetic-outgoing")).toBe(true);
+    expect(cpayVerify(body, first.headers.get("Signature"), "synthetic-product-hmac")).toBe(true);
     expect(JSON.parse(body)).toMatchObject({ InvoiceNo: "INV1", PaidAmount: 100 });
-    expect((await cpayTestWebhook(notification())).headers.get("ErrorCode")).toBe("1");
+    expect(inquiry).toHaveBeenCalledTimes(1);
+    expect(
+      (await cpayTestWebhook(notification(), undefined, inquiry)).headers.get("ErrorCode"),
+    ).toBe("1");
+    expect(inquiry).toHaveBeenCalledTimes(1);
     expect(await count()).toBe(1);
   });
   it("handler: forged Webhook never reaches the SQL collection", async () => {
@@ -358,15 +386,35 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
     expect(await count()).toBe(0);
   });
   it("handler: signed wrong-school invoice receives a rejection without collecting", async () => {
-    const result = await cpayTestWebhook(notification({ MerchantId: 2 }));
+    const result = await cpayTestWebhook(notification({ MerchantId: 2 }), undefined, inquiry);
     expect(result.status).toBe(200);
     expect(result.headers.get("ErrorCode")).toBe("7");
     expect(await count()).toBe(0);
   });
-  it("handler: Callback resolves the durable order and never collects browser success", async () => {
+  it("handler: mismatched signed Inquiry never reaches SQL confirmation", async () => {
+    const mismatched = vi.fn(async () => ({
+      PaymentInfo: { ...paymentInfo, OrderId: 101, PaidAmount: 99 },
+    }));
+    const result = await cpayTestWebhook(notification(), undefined, mismatched);
+    expect(result.headers.get("ErrorCode")).toBe("7");
+    expect(await count()).toBe(0);
+    expect(
+      (await db.query<{ n: number }>("select count(*)::int n from cpay_test_notifications")).rows[0]
+        ?.n,
+    ).toBe(0);
+  });
+  it("handler: signed Callback resolves the durable order and never collects browser success", async () => {
+    const params = new URLSearchParams({
+      OrderId: "101",
+      PaidAmount: "999.000",
+      PaymentStatusId: "10",
+      ErrorCode: "1",
+      ErrorDesc: "Success",
+    });
+    params.set("Signature", cpaySign(cpayCallbackCanonical(params), "synthetic-product-hmac"));
     const result = await cpayTestCallback(
       new Request(
-        "http://localhost:8080/api/public/payments/cpay-test/callback?OrderId=101&PaidAmount=999&PaymentStatusId=10&ErrorCode=1&ErrorDesc=Success&Signature=unverified&gateway=foreign",
+        `http://localhost:8080/api/public/payments/cpay-test/callback?${params}&gateway=foreign`,
       ),
     );
     expect(result.status).toBe(200);
@@ -383,7 +431,7 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
           GUID: h.get("GUID") ?? "",
           MessageTypeId: "8",
           ErrorCode: "1",
-          Signature: cpaySign(raw, "synthetic-incoming"),
+          Signature: cpaySign(raw, "synthetic-product-hmac"),
         },
       });
     });
@@ -404,7 +452,7 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
           GUID: h.get("GUID") ?? "",
           MessageTypeId: "8",
           ErrorCode: "1",
-          Signature: cpaySign(raw, "synthetic-incoming"),
+          Signature: cpaySign(raw, "synthetic-product-hmac"),
         },
       });
     });

@@ -77,9 +77,9 @@ const ready: CpayWorkspaceData = {
         name: "C-Pay",
         environment: "test",
         baseUrl: "https://cpay-stg.classera.com",
-        signatureProfile: "confirmed-php-hex",
+        signatureProfile: "cpay-hmac-sha256-hex64",
       },
-      credentials: { secretKey: true, incomingKey: true, outgoingKey: true, tokenKey: true },
+      credentials: { secretKey: true, productKey: true, tokenKey: true },
       receiverBound: false,
       merchants: [
         {
@@ -198,7 +198,7 @@ describe("C-Pay management page", () => {
     fireEvent.click(within(tabs).getByRole("tab", { name: "عمليات الدفع" }));
     expect(onTab).toHaveBeenCalledWith("operations");
     expect(screen.getByText("مطابقة ومسجلة").nextElementSibling).toHaveTextContent("1");
-    expect(screen.getAllByText("محفوظ ومشفّر")).toHaveLength(4);
+    expect(screen.getAllByText("محفوظ ومشفّر")).toHaveLength(3);
     expect(screen.getByText("غير مفعّل للسداد")).toBeInTheDocument();
   });
   it("starts from an empty state that leads to setup", async () => {
@@ -208,7 +208,7 @@ describe("C-Pay management page", () => {
     fireEvent.click(await screen.findByRole("button", { name: "إعداد C-Pay التجريبي" }));
     expect(onTab).toHaveBeenCalledWith("settings");
   });
-  it("saves merchant, keys and the signature confirmation, then clears the typed keys", async () => {
+  it("saves merchant contact data before keys arrive and clears any typed keys", async () => {
     fns.workspace.mockResolvedValue(empty);
     fns.save.mockResolvedValue({ id: "g1" });
     ui(<Page start="settings" />);
@@ -223,7 +223,7 @@ describe("C-Pay management page", () => {
     const key = screen.getByLabelText("TokenKey للتحقق من الإشعارات") as HTMLInputElement;
     expect(key.type).toBe("password");
     fireEvent.change(key, { target: { value: "typed-token" } });
-    fireEvent.click(screen.getByRole("checkbox"));
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
     fireEvent.click(save);
     await waitFor(() => expect(fns.save).toHaveBeenCalledTimes(1));
     expect(fns.save.mock.calls[0]![0].data).toEqual({
@@ -235,8 +235,7 @@ describe("C-Pay management page", () => {
       merchantName: "تاجر ب",
       merchantEmail: "",
       merchantPhone: "",
-      signatureConfirmed: true,
-      secrets: { secretKey: "", outgoingKey: "", incomingKey: "", tokenKey: "typed-token" },
+      secrets: { secretKey: "", productKey: "", tokenKey: "typed-token" },
     });
     expect(await screen.findByRole("status")).toHaveTextContent("دون تفعيل السداد");
     expect((screen.getByLabelText("TokenKey للتحقق من الإشعارات") as HTMLInputElement).value).toBe(
@@ -265,19 +264,19 @@ describe("C-Pay management page", () => {
     fireEvent.click(await screen.findByRole("button", { name: "اختبار الاتصال" }));
     expect(await screen.findByText(/لم يجتز اختبار الاتصال: رفض C-Pay/)).toBeInTheDocument();
   });
-  it("keeps the connection test closed until C-Pay confirms the signature profile", async () => {
+  it("keeps the connection test closed until the three keys and a merchant are saved", async () => {
     fns.workspace.mockResolvedValue({
       ...ready,
       gateways: [
         {
           ...ready.gateways[0]!,
-          config: { ...ready.gateways[0]!.config, signatureProfile: "unconfirmed" },
+          credentials: { secretKey: true, productKey: false, tokenKey: true },
         },
       ],
     });
     ui(<Page start="settings" />);
     expect(await screen.findByRole("button", { name: "اختبار الاتصال" })).toBeDisabled();
-    expect(screen.getByText(/يتاح اختبار الاتصال بعد حفظ المفاتيح الأربعة/)).toBeInTheDocument();
+    expect(screen.getByText(/يتاح اختبار الاتصال بعد حفظ SecretKey/)).toBeInTheDocument();
   });
   it("lists both receiver URLs, copies them and reports an unpublished host as unreachable", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -306,6 +305,40 @@ describe("C-Pay management page", () => {
     expect(await screen.findByText("تعذّر الوصول أو لم يُنشر المسار")).toBeInTheDocument();
     expect(screen.getByText("الخادم يستجيب — هذا لا يثبت جاهزية التحصيل")).toBeInTheDocument();
     expect(screen.getByText("503")).toBeInTheDocument();
+  });
+  it("copies exactly the five saved C-Pay registration values without keys", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    ui(<Page start="receivers" />);
+    const button = await screen.findByRole("button", { name: "نسخ بيانات التسجيل الخمسة" });
+    expect(button).toBeEnabled();
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith(
+        [
+          "Merchant Name: تاجر أ",
+          "Email Address: a@example.test",
+          "Phone Number: +966500000000",
+          "Webhook URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook",
+          "Callback URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/callback",
+        ].join("\n"),
+      ),
+    );
+    expect(writeText.mock.calls[0]![0]).not.toContain("synthetic");
+  });
+  it("does not invent missing merchant registration contacts", async () => {
+    fns.workspace.mockResolvedValue({
+      ...ready,
+      gateways: [
+        {
+          ...ready.gateways[0]!,
+          merchants: [{ ...ready.gateways[0]!.merchants[0]!, merchant_email: null }],
+        },
+      ],
+    });
+    ui(<Page start="receivers" />);
+    expect(await screen.findByRole("button", { name: "نسخ بيانات التسجيل الخمسة" })).toBeDisabled();
+    expect(screen.getByText(/احفظ اسم التاجر وبريده وهاتفه/)).toBeInTheDocument();
   });
   it("filters payments by text and status, opens pending links safely and inquires only pending payments", async () => {
     fns.inquire.mockResolvedValue({ ok: true, status: "paid", duplicate: false, text: "" });
@@ -337,6 +370,15 @@ describe("C-Pay management page", () => {
     expect(screen.queryByText("طالب 1")).not.toBeInTheDocument();
     expect(screen.getByText("مسجل ومرتبط")).toBeInTheDocument();
     expect(screen.getByText("لا يوجد تحصيل مرتبط")).toBeInTheDocument();
+  });
+  it("shows a refund for reconciliation without deleting or changing the original collection", async () => {
+    fns.workspace.mockResolvedValue({
+      ...ready,
+      operations: [op("4", { status: "paid", collection_id: "c4", provider_status: "refunded" })],
+    });
+    ui(<Page start="reconciliation" />);
+    expect(await screen.findByText("مسترد بالكامل")).toBeInTheDocument();
+    expect(screen.getByText("مسجل ومرتبط")).toBeInTheDocument();
   });
   it("shows notifications, replays, audit and the owner-only rule", async () => {
     ui(<Page start="logs" />);

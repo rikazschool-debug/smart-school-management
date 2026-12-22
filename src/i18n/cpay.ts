@@ -3,12 +3,12 @@ import { registerDict } from "./core";
 const ar: Record<string, string> = {
   "cpay.environmentLabel": "البيئة",
   "cpay.saveFailed": "تعذّر حفظ الإعداد؛ راجع الحقول",
-  "cpay.testNeeds": "يتاح اختبار الاتصال بعد حفظ المفاتيح الأربعة وربط تاجر وتأكيد صيغة التوقيع.",
+  "cpay.testNeeds": "يتاح اختبار الاتصال بعد حفظ SecretKey ومفتاح HMAC للمنتج وTokenKey وربط تاجر.",
   "cpay.notChecked": "لم يُفحص بعد",
   "cpay.copyFailed": "تعذّر النسخ؛ انسخ الرابط يدويًا",
   "cpay.inquiryFailed": "تعذّر تنفيذ الاستعلام",
   "cpay.linksNote": "تُنشأ روابط السداد من حساب ولي الأمر بعد تفعيل المدرسة، وتظهر هنا مع حالتها.",
-  "cpay.noPaid": "لا توجد مدفوعات ناجحة للمطابقة بعد.",
+  "cpay.noPaid": "لا توجد مدفوعات ناجحة أو حالات استرداد للمطابقة بعد.",
   "cpay.noEvents": "لا توجد أحداث مسجلة بعد.",
   "cpay.title": "C-Pay – كلاسيرا للدفع الإلكتروني",
   "cpay.description": "إدارة الربط التجريبي والتجار وروابط السداد والإشعارات من مكان واحد.",
@@ -50,15 +50,11 @@ const ar: Record<string, string> = {
   "cpay.merchantEmail": "بريد التاجر",
   "cpay.merchantPhone": "هاتف التاجر",
   "cpay.secretKey": "SecretKey لإنشاء رمز الوصول",
-  "cpay.outgoingKey": "مفتاح توقيع الطلبات الصادرة",
-  "cpay.incomingKey": "مفتاح التحقق من ردود وإشعارات C-Pay",
+  "cpay.productKey": "مفتاح HMAC للمنتج — توقيع وتحقق",
   "cpay.tokenKey": "TokenKey للتحقق من الإشعارات",
   "cpay.keepSecrets": "اترك أي مفتاح فارغًا للاحتفاظ بقيمته المحفوظة. القيم لا تظهر بعد الحفظ.",
   "cpay.secretSaved": "محفوظ ومشفّر",
   "cpay.secretMissing": "غير محفوظ",
-  "cpay.signatureConfirm":
-    "أؤكد أن فريق C-Pay اعتمد صيغة HMAC-SHA256 hex المطابقة لمثال PHP لهذا الحساب.",
-  "cpay.signatureNeeded": "لا يبدأ الاتصال أو استقبال الإشعارات قبل تأكيد صيغة التوقيع مع C-Pay.",
   "cpay.addMerchant": "إضافة ربط مدرسة",
   "cpay.editMerchant": "تعديل بيانات التاجر",
   "cpay.active": "مفعّل للسداد",
@@ -72,7 +68,11 @@ const ar: Record<string, string> = {
   "cpay.callback": "Callback GET — عودة المتصفح فقط",
   "cpay.webhook": "Webhook POST — الإشعار الموقّع",
   "cpay.copy": "نسخ",
-  "cpay.copied": "تم نسخ الرابط",
+  "cpay.copied": "تم النسخ",
+  "cpay.copyRegistration": "نسخ بيانات التسجيل الخمسة",
+  "cpay.merchantForRegistration": "التاجر المرسل إلى C-Pay",
+  "cpay.registrationNote": "ينسخ الزر اسم التاجر وبريده وهاتفه والرابطين فقط، دون أي مفاتيح.",
+  "cpay.registrationNeedsMerchant": "احفظ اسم التاجر وبريده وهاتفه أولًا؛ لا تُنشأ بيانات بديلة.",
   "cpay.checkReceivers": "التحقق من الوصول الخارجي",
   "cpay.checking": "جارٍ التحقق…",
   "cpay.notPublished":
@@ -81,7 +81,7 @@ const ar: Record<string, string> = {
   "cpay.unreachable": "تعذّر الوصول أو لم يُنشر المسار",
   "cpay.httpStatus": "حالة HTTP",
   "cpay.receiverNote":
-    "لا يعتمد السداد من Callback. الإشعار الصحيح والمبلغ والطالب والفاتورة والمدرسة تُطابَق قبل أي تسجيل، مع منع تكرار GUID والمعاملة.",
+    "لا يعتمد السداد من Callback أو الإشعار وحده. يسبق التسجيل Payment Inquiry موقّع ومطابق للمبلغ والطالب والفاتورة والمدرسة، مع منع تكرار GUID والمعاملة.",
   "cpay.noOperations": "لا توجد عمليات C-Pay محفوظة في بيئة الاختبار.",
   "cpay.search": "ابحث باسم الطالب أو رقمه أو رقم الفاتورة أو الطلب",
   "cpay.allStatuses": "كل الحالات",
@@ -99,6 +99,11 @@ const ar: Record<string, string> = {
   "cpay.inquiryDone": "اكتمل استعلام C-Pay والتحقق من الربط",
   "cpay.collection": "التحصيل في ركاز",
   "cpay.review": "يحتاج مراجعة",
+  "cpay.approved": "معتمد — غير محصّل",
+  "cpay.rejected": "مرفوض بسبب خطأ",
+  "cpay.refunded": "مسترد بالكامل",
+  "cpay.partiallyRefunded": "مسترد جزئيًا",
+  "cpay.notPaid": "غير مدفوع",
   "cpay.recorded": "مسجل ومرتبط",
   "cpay.notRecorded": "لا يوجد تحصيل مرتبط",
   "cpay.feeKind": "نوع الرسوم",
@@ -115,7 +120,7 @@ const ar: Record<string, string> = {
   "cpay.ownerOnly":
     "الإعداد والاختبار والاستعلام متاحة لمدير النظام فقط، وتُراجع الصلاحية على الخادم في كل مرة.",
   "cpay.noSecrets":
-    "لا تعرض الصفحة المفاتيح أو النص المشفّر أو بيانات البطاقات. آخر 500 عملية وإشعار وحدث كحد أقصى.",
+    "لا تعرض الصفحة المفاتيح أو النص المشفّر أو بيانات البطاقات. تظهر آخر 500 عملية و200 إشعار و200 حدث كحد أقصى.",
   "cpay.latestError": "آخر خطأ مسجل",
   "cpay.currency": "ر.س",
 };
@@ -123,13 +128,13 @@ const en: Record<string, string> = {
   "cpay.environmentLabel": "Environment",
   "cpay.saveFailed": "Could not save; review the fields",
   "cpay.testNeeds":
-    "The connection test opens after the four keys are saved, a merchant is linked and the signature profile is confirmed.",
+    "The connection test opens after SecretKey, the product HMAC key and TokenKey are saved and a merchant is linked.",
   "cpay.notChecked": "Not checked yet",
   "cpay.copyFailed": "Copy failed; copy the URL manually",
   "cpay.inquiryFailed": "Inquiry could not run",
   "cpay.linksNote":
     "Payment links are created from the guardian account once the school is enabled, and appear here with their status.",
-  "cpay.noPaid": "No successful payments to reconcile yet.",
+  "cpay.noPaid": "No successful payments or refunds to reconcile yet.",
   "cpay.noEvents": "No events recorded yet.",
   "cpay.title": "C-Pay – Classera electronic payments",
   "cpay.description":
@@ -173,17 +178,12 @@ const en: Record<string, string> = {
   "cpay.merchantEmail": "Merchant email",
   "cpay.merchantPhone": "Merchant phone",
   "cpay.secretKey": "SecretKey for access-token generation",
-  "cpay.outgoingKey": "Outgoing request signing key",
-  "cpay.incomingKey": "C-Pay response and notification verification key",
+  "cpay.productKey": "Product HMAC key — sign and verify",
   "cpay.tokenKey": "TokenKey for notification verification",
   "cpay.keepSecrets":
     "Leave a key blank to keep its saved value. Values are never shown after saving.",
   "cpay.secretSaved": "Saved and encrypted",
   "cpay.secretMissing": "Not saved",
-  "cpay.signatureConfirm":
-    "I confirm that C-Pay approved HMAC-SHA256 hex matching the PHP example for this account.",
-  "cpay.signatureNeeded":
-    "Connection and notification receipt stay closed until C-Pay confirms the signature profile.",
   "cpay.addMerchant": "Add school link",
   "cpay.editMerchant": "Edit merchant details",
   "cpay.active": "Payments enabled",
@@ -197,7 +197,12 @@ const en: Record<string, string> = {
   "cpay.callback": "Callback GET — browser return only",
   "cpay.webhook": "Webhook POST — signed notification",
   "cpay.copy": "Copy",
-  "cpay.copied": "URL copied",
+  "cpay.copied": "Copied",
+  "cpay.copyRegistration": "Copy five registration values",
+  "cpay.merchantForRegistration": "Merchant to send to C-Pay",
+  "cpay.registrationNote": "Copies only merchant name, email, phone and both URLs; never any keys.",
+  "cpay.registrationNeedsMerchant":
+    "Save merchant name, email and phone first; no substitute values are created.",
   "cpay.checkReceivers": "Check external access",
   "cpay.checking": "Checking…",
   "cpay.notPublished":
@@ -206,7 +211,7 @@ const en: Record<string, string> = {
   "cpay.unreachable": "Unreachable or not published",
   "cpay.httpStatus": "HTTP status",
   "cpay.receiverNote":
-    "Callback never confirms payment. A valid notification, amount, student, invoice and school are matched before recording, with GUID and transaction replay protection.",
+    "Neither Callback nor a notification alone confirms payment. A signed, matching Payment Inquiry precedes recording, with amount, student, invoice, school, GUID and transaction replay checks.",
   "cpay.noOperations": "No C-Pay payments are saved in the test environment.",
   "cpay.search": "Search student name/number, invoice or order",
   "cpay.allStatuses": "All statuses",
@@ -224,6 +229,11 @@ const en: Record<string, string> = {
   "cpay.inquiryDone": "C-Pay inquiry and binding verification completed",
   "cpay.collection": "Rikaz collection",
   "cpay.review": "Needs review",
+  "cpay.approved": "Approved — not collected",
+  "cpay.rejected": "Rejected with error",
+  "cpay.refunded": "Fully refunded",
+  "cpay.partiallyRefunded": "Partially refunded",
+  "cpay.notPaid": "Not paid",
   "cpay.recorded": "Recorded and linked",
   "cpay.notRecorded": "No linked collection",
   "cpay.feeKind": "Fee type",
@@ -240,7 +250,7 @@ const en: Record<string, string> = {
   "cpay.ownerOnly":
     "Only the system manager can configure, test and inquire. The server checks authority on every call.",
   "cpay.noSecrets":
-    "The page never displays keys, ciphertext or card data. At most the latest 500 payments, notifications and events are shown.",
+    "The page never displays keys, ciphertext or card data. At most the latest 500 payments and 200 notifications and 200 events are shown.",
   "cpay.latestError": "Latest recorded error",
   "cpay.currency": "SAR",
 };

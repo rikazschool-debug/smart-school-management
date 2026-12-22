@@ -32,11 +32,9 @@ export const saveCpayConfiguration = createServerFn({ method: "POST" })
         .trim()
         .max(25)
         .regex(/^[+0-9 ]*$/),
-      signatureConfirmed: z.boolean(),
       secrets: z.object({
         secretKey: secret,
-        incomingKey: secret,
-        outgoingKey: secret,
+        productKey: secret,
         tokenKey: secret,
       }),
     }),

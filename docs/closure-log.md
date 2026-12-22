@@ -1,5 +1,13 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-22 — C-Pay official protocol and isolated handoff
+- Adopted the official single product HMAC key with lowercase hex64, signed alphabetical financial Callback JSON, Webhook 17/18 and mandatory Payment Inquiry 7/8 before collection. Status 10 alone is paid; 3 is approved without collection; 4/7/13/14 are rejection/refund/not-paid states. Refunds remain reconciliation-only, preserve the original receipt and never execute accounting or refund writes.
+- Test-only merchant/order/student/invoice/school matching, amount/currency/transaction checks and replay prevention stay inside `_pg_confirm` and its existing owner/activation/revision/amount guards. No Wafeq sending, parallel ledger, real payment or school activation.
+- Test database functions `_cpay_test_notification_order`, `_cpay_test_confirm` and `_cpay_workspace_read` are service_role only with explicit REVOKE. No new browser grant.
+- Registration copy now emits exactly `Merchant Name`, `Email Address`, `Phone Number`, Webhook URL and Callback URL from the saved merchant, without keys or substitute contact data.
+- Evidence: 145/145 focused tests; 9/9 isolated browser groups covering six sections, save/copy/test/inquiry, Arabic/English and 390px mobile; build OK. Browser correction caught and fixed the two registration labels; no page-level mobile overflow after the real Tailwind styling was applied.
+- Prepared `infrastructure/cpay-test/CODEX-HANDOFF.ar.md` and runtime review files. Not closed: server inspection, approved deployment, TLS/external access, Sandbox credentials and real-provider acceptance. No DNS modification or production publication.
+
 ## 2026-12-22 — C-Pay Hostinger receiver preparation (not deployed)
 - Prepared independent Compose/environment/Nginx review files reusing existing Node/Nitro runtime and C-Pay handlers; test backend pinned, no production network/env, proxy path allowlist, no signature/query logs.
 - Read-only banking resolution returns 2.25.3.1, not proof of C-Pay hosting. No SSH or Hostinger connection available; server inspection, DNS destination, resource/cost approval, Docker/Nginx startup and external HTTPS remain unverified. No deployment, DNS/database changes, certificates, payments or Wafeq sending.

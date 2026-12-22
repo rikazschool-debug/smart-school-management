@@ -335,15 +335,9 @@ function Overview({ data, onSetup }: { data: CpayWorkspaceData; onSetup: () => v
           </dl>
           <ul className="mt-3 text-sm">
             {check(!!g.credentials?.secretKey, t("cpay.secretKey"))}
-            {check(!!g.credentials?.outgoingKey, t("cpay.outgoingKey"))}
-            {check(!!g.credentials?.incomingKey, t("cpay.incomingKey"))}
+            {check(!!g.credentials?.productKey, t("cpay.productKey"))}
             {check(!!g.credentials?.tokenKey, t("cpay.tokenKey"))}
           </ul>
-          {g.config.signatureProfile !== "confirmed-php-hex" && (
-            <p className="mt-3 rounded-lg bg-warning/10 p-2 text-xs text-warning-foreground">
-              {t("cpay.signatureNeeded")}
-            </p>
-          )}
         </Panel>
         <Panel title={t("cpay.merchants")}>
           <MerchantList merchants={g.merchants} />
@@ -406,7 +400,7 @@ const EMPTY = {
   merchantEmail: "",
   merchantPhone: "",
 };
-const NO_SECRETS = { secretKey: "", outgoingKey: "", incomingKey: "", tokenKey: "" };
+const NO_SECRETS = { secretKey: "", productKey: "", tokenKey: "" };
 function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
   const t = useT(),
     qc = useQueryClient(),
@@ -415,7 +409,6 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
     testFn = useServerFn(testCpayConnection);
   const [form, setForm] = useState(EMPTY);
   const [secrets, setSecrets] = useState(NO_SECRETS);
-  const [confirmed, setConfirmed] = useState(g?.config.signatureProfile === "confirmed-php-hex");
   const [busy, setBusy] = useState(false),
     [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const set = (k: keyof typeof EMPTY, v: string) => setForm((f) => ({ ...f, [k]: v }));
@@ -441,7 +434,6 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
           merchantName: form.merchantName,
           merchantEmail: form.merchantEmail,
           merchantPhone: form.merchantPhone,
-          signatureConfirmed: confirmed,
           secrets,
         },
       });
@@ -507,11 +499,7 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
       </p>
     </div>
   );
-  const canTest =
-    !!g &&
-    cpayCredentialsReady(g) &&
-    g.config.signatureProfile === "confirmed-php-hex" &&
-    g.merchants.length > 0;
+  const canTest = !!g && cpayCredentialsReady(g) && g.merchants.length > 0;
   return (
     <div className="space-y-4">
       <Panel title={t("cpay.settings")}>
@@ -562,25 +550,10 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
         </div>
         <div className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
           {secretField("secretKey")}
-          {secretField("outgoingKey")}
-          {secretField("incomingKey")}
+          {secretField("productKey")}
           {secretField("tokenKey")}
         </div>
         <p className="mt-2 text-xs text-muted-foreground">{t("cpay.keepSecrets")}</p>
-        <label className="mt-4 flex items-start gap-2 rounded-lg border border-border p-3 text-sm">
-          <input
-            type="checkbox"
-            className="mt-1"
-            checked={confirmed}
-            onChange={(e) => setConfirmed(e.target.checked)}
-          />
-          <span>{t("cpay.signatureConfirm")}</span>
-        </label>
-        {!confirmed && (
-          <p className="mt-2 rounded-lg bg-warning/10 p-2 text-xs text-warning-foreground">
-            {t("cpay.signatureNeeded")}
-          </p>
-        )}
         <div className="mt-4 flex flex-wrap gap-2">
           <Button disabled={busy || !valid} onClick={() => void save()}>
             <Save className="size-4" />
@@ -628,16 +601,39 @@ function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | u
   const t = useT(),
     fn = useServerFn(checkCpayReceivers);
   const [busy, setBusy] = useState(false);
+  const [merchantKey, setMerchantKey] = useState("");
   const [res, setRes] = useState<{ callback: Probe; webhook: Probe; checkedAt: string } | null>(
     null,
   );
-  const copy = async (url: string) => {
+  const merchants = gateway?.merchants ?? [];
+  const merchant = merchants.find((m) => m.school_id === merchantKey) ?? merchants[0];
+  const registrationComplete = !!(
+    merchant?.merchant_name &&
+    merchant.merchant_email &&
+    merchant.merchant_phone
+  );
+  const copy = async (value: string) => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(value);
       toast.success(t("cpay.copied"));
     } catch {
       toast.error(t("cpay.copyFailed"));
     }
+  };
+  const copyRegistration = async () => {
+    if (!merchant || !registrationComplete) {
+      toast.error(t("cpay.registrationNeedsMerchant"));
+      return;
+    }
+    await copy(
+      [
+        `Merchant Name: ${merchant.merchant_name}`,
+        `Email Address: ${merchant.merchant_email}`,
+        `Phone Number: ${merchant.merchant_phone}`,
+        `Webhook URL: ${CPAY_WEBHOOK_URL}`,
+        `Callback URL: ${CPAY_CALLBACK_URL}`,
+      ].join("\n"),
+    );
   };
   const run = async () => {
     setBusy(true);
@@ -698,6 +694,37 @@ function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | u
         {row("callback", CPAY_CALLBACK_URL)}
         {row("webhook", CPAY_WEBHOOK_URL)}
       </div>
+      <div className="mt-4 rounded-lg border border-border bg-muted/20 p-3">
+        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+          <div className="space-y-1">
+            <Label htmlFor="cpay-registration-merchant">{t("cpay.merchantForRegistration")}</Label>
+            <select
+              id="cpay-registration-merchant"
+              className={selectCls("w-full")}
+              value={merchant?.school_id ?? ""}
+              onChange={(e) => setMerchantKey(e.target.value)}
+            >
+              {!merchants.length && <option value="">{t("cpay.none")}</option>}
+              {merchants.map((m) => (
+                <option key={m.school_id} value={m.school_id}>
+                  {m.school_name} — {m.merchant_name || m.merchant_id}
+                </option>
+              ))}
+            </select>
+          </div>
+          <Button
+            variant="outline"
+            disabled={!registrationComplete}
+            onClick={() => void copyRegistration()}
+          >
+            <Copy className="size-4" />
+            {t("cpay.copyRegistration")}
+          </Button>
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">
+          {t(registrationComplete ? "cpay.registrationNote" : "cpay.registrationNeedsMerchant")}
+        </p>
+      </div>
       {res && (
         <p className="mt-3 text-xs text-muted-foreground">
           {t("cpay.time")}: {fmt(res.checkedAt)}
@@ -722,6 +749,11 @@ function StatusBadge({ o }: { o: CpayOperation }) {
     pending: ["cpay.pending", TONE.warn],
     failed: ["cpay.failedPayments", TONE.bad],
     cancelled: ["cpay.failedPayments", TONE.bad],
+    approved: ["cpay.approved", TONE.info],
+    rejected: ["cpay.rejected", TONE.bad],
+    refunded: ["cpay.refunded", TONE.info],
+    partially_refunded: ["cpay.partiallyRefunded", TONE.info],
+    not_paid: ["cpay.notPaid", TONE.muted],
   } as const;
   const [k, cls] = map[s];
   return <Badge cls={cls}>{t(k)}</Badge>;
@@ -740,8 +772,14 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
       (o) =>
         (!status ||
           (status === "failed"
-            ? o.status === "failed" || o.status === "cancelled"
-            : o.status === status)) &&
+            ? o.status === "failed" || o.status === "cancelled" || o.provider_status === "rejected"
+            : status === "paid"
+              ? o.status === "paid" &&
+                o.provider_status !== "refunded" &&
+                o.provider_status !== "partially_refunded"
+              : ["approved", "refunded", "partially_refunded", "not_paid"].includes(status)
+                ? cpayOperationState(o) === status
+                : o.status === status)) &&
         (!needle ||
           [o.student_name, o.student_number, o.invoice_no, o.order_id, o.transaction_id].some((v) =>
             String(v ?? "")
@@ -785,7 +823,11 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
           <option value="">{t("cpay.allStatuses")}</option>
           <option value="paid">{t("cpay.paid")}</option>
           <option value="pending">{t("cpay.pending")}</option>
+          <option value="approved">{t("cpay.approved")}</option>
           <option value="failed">{t("cpay.failedPayments")}</option>
+          <option value="refunded">{t("cpay.refunded")}</option>
+          <option value="partially_refunded">{t("cpay.partiallyRefunded")}</option>
+          <option value="not_paid">{t("cpay.notPaid")}</option>
         </select>
       </div>
       {!rows.length ? (
@@ -853,7 +895,12 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
 
 function Reconciliation({ data }: { data: CpayWorkspaceData }) {
   const t = useT(),
-    paid = data.operations.filter((o) => o.status === "paid");
+    paid = data.operations.filter(
+      (o) =>
+        o.status === "paid" ||
+        o.provider_status === "refunded" ||
+        o.provider_status === "partially_refunded",
+    );
   return (
     <Panel title={t("cpay.reconciliation")}>
       {!paid.length ? (
@@ -868,6 +915,7 @@ function Reconciliation({ data }: { data: CpayWorkspaceData }) {
               t("cpay.feeKind"),
               t("cpay.invoice"),
               t("cpay.amount"),
+              t("cpay.paymentStatus"),
               t("cpay.collection"),
             ]}
           >
@@ -880,6 +928,9 @@ function Reconciliation({ data }: { data: CpayWorkspaceData }) {
                 <Td ltr>{o.invoice_no ?? "—"}</Td>
                 <Td>
                   <span dir="ltr">{money(o.amount)}</span> {t("cpay.currency")}
+                </Td>
+                <Td>
+                  <StatusBadge o={o} />
                 </Td>
                 <Td>
                   <Badge cls={o.collection_id ? TONE.ok : TONE.warn}>

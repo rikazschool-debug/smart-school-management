@@ -33,10 +33,8 @@ vi.mock("@/lib/cpay-test.server", () => ({
   cpayTestEnvironment: state.environment,
   cpayRecoverRequest: state.recover,
   cpaySettings: () => ({
-    incomingKey: "synthetic-private-incoming",
-    outgoingKey: "synthetic-private-outgoing",
+    productKey: "synthetic-private-product",
     token: "synthetic-token",
-    hexProfileConfirmed: false,
   }),
 }));
 import {
@@ -125,9 +123,8 @@ describe("C-Pay authenticated server-handler authority (framework middleware is 
   it("readiness returns presence only, never provider keys", async () => {
     const result = await call(cpaySandboxReadiness, { orgId: "synthetic-org" });
     expect(result).toMatchObject({
-      incomingKeyReady: true,
-      outgoingKeyReady: true,
-      signatureProfileConfirmed: false,
+      productKeyReady: true,
+      tokenReady: true,
     });
     expect(JSON.stringify(result)).not.toContain("synthetic-private");
   });

@@ -1,23 +1,12 @@
-# C-Pay management section — 22 Dec 2026
-- [x] C-Pay card + six-section management page under connected services, Arabic/English, owner-only, Sandbox only; reuses the existing gateway store and encrypted keys. SQL+server 32/32, UI 15/15, build OK.
-- [ ] Owner: enter Sandbox MerchantId/ProductId and the four keys in the page, and tick the signature confirmation only after C-Pay confirms hex HMAC; then run the connection test. Awaits C-Pay data.
-- [ ] Receiver URLs on cpay.kalmalki.com: DNS now points to 2.25.3.1 but HTTPS has no certificate/virtual host (checked 22 Dec); publishing the isolated receiver awaits server access and explicit approval. Do not send the URLs to C-Pay before that.
-- [ ] School activation and real payment-link creation stay closed until the connection test, a verified Sandbox payment and C-Pay's answers on the documented conflicts.
-- [ ] Signed-in visual check (desktop + phone) by the owner; not available from here.
-
-# C-Pay receiver hosting — current 22 Dec 2026
-- [x] Prepared review-only independent VPS Compose/env/Nginx for cpay.kalmalki.com using existing runtime/handlers; Hostinger DNS unchanged. See infrastructure/cpay-test/README.ar.md.
-- [ ] Confirm actual server/IP, free loopback port, resources and TLS compatibility: awaits authorized server access or operator report. Banking DNS alone is not hosting evidence.
-- [ ] Deployment/DNS/TLS and external acceptance await final configuration approval, server access, Sandbox credentials and provider conflict resolution; no publishing or payment activation.
-
-# C-Pay Callback and Webhook — 22 Dec 2026
-- [x] Reused the existing custom gateway and canonical payment confirmation; no saved gateway exists in the test database and no C-Pay protocol was guessed.
-- [x] Added a browser-only Callback bound to the saved request and gateway; it redirects without confirming payment, and POST remains assigned to the signed Webhook.
-- [x] Final synthetic suite 76/76 in 5 files; local HTTP 4/4; build OK. Evidence: docs/cpay-technical-readiness-2026-12-22.md.
-- [x] Reviewed https://docs.classera.com/en/C-Pay; added separate local cpay-test routes and read-only Inquiry with synthetic tests. Existing generic payment routes unchanged.
-- [x] Installed service-only durable merchant-school/order bindings on the test backend, with immutable invoice/order identity, transaction uniqueness, GUID/body replay checks and canonical _pg_confirm delegation. Webhook and authenticated Inquiry use it; Callback never collects. New SQL 25/25, handler→SQL 6/6, cross-merchant invoice isolation 1/1, authority 10/10 and changed earlier cases 4/4 pass; original collector is a local test double, not real-provider acceptance.
-- [x] Prepared owner-only Sandbox configuration/readiness and proposed HTTPS receiver deployment procedure in docs/cpay-sandbox-deployment-2026-12-22.md. No secrets, real merchant, real payment or external deployment added.
-- [ ] Resolve exact documented conflicts: signature hex PHP vs String(44)/long samples; callback query canonicalization unspecified; status 3 absent from reference; example MessageTypeId 25/26 vs reference 17/18 and 7/8. Test credentials and separately approved isolated publication also required. app.kalmalki.com is production and is not a test URL.
+# C-Pay official protocol and test receiver — current 22 Dec 2026
+- [x] Owner-only card + six-section management page, Arabic/English and mobile; three encrypted credential fields, merchant-only save and exact five-value registration copy without secrets.
+- [x] One product HMAC key with lowercase hex64; signed financial Callback JSON; Webhook 17/18; mandatory signed Payment Inquiry 7/8 before collection.
+- [x] Official statuses 3/4/7/10/13/14; only 10 is collectible. Refunds are reconciliation-only and preserve the original receipt without accounting/refund execution.
+- [x] Durable merchant/order/student/invoice/school binding, amount/currency/transaction matching and GUID/transaction replay prevention through canonical `_pg_confirm`; no parallel ledger or Wafeq sending.
+- [x] Focused evidence 145/145 and isolated browser 9/9 (six sections, save/copy/test/inquiry, Arabic/English, 390px mobile); build OK. Signed-in app-shell visual check remains unavailable for the externally managed auth backend.
+- [x] Independent runtime/Nginx/environment review and Codex handoff in infrastructure/cpay-test for cpay.kalmalki.com; Hostinger DNS unchanged by the agent.
+- [ ] Inspect the authorized server, then obtain explicit deployment approval before starting the receiver or TLS. External HTTPS and provider acceptance are not complete.
+- [ ] Owner/C-Pay: enter Sandbox MerchantId/ProductId, SecretKey, product HMAC key and TokenKey, then run connection and synthetic provider acceptance. No real payment or school activation.
 
 # Sanad substitutes and guidance — current approved batch
 - [x] Inspect native substitute and confidential guidance procedures and existing confirmation engine.

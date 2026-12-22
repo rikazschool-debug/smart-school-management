@@ -37763,6 +37763,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      _cpay_test_notification_order: {
+        Args: {
+          _gateway: string
+          _guid: string
+          _hash: string
+          _invoice: string
+          _merchant: number
+        }
+        Returns: Json
+      }
       _cpay_test_order_get: {
         Args: { _gateway: string; _order: number }
         Returns: Json
