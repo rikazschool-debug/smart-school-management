@@ -18,17 +18,25 @@ export const ROLE_LABELS: Record<Role, string> = trLabels({
   platform_admin: "أدمن المنصة",
   org_owner: "مدير النظام",
   principal: "مدير المدرسة",
-  vice_principal: "الوكيل",
+  vice_principal: "وكيل المدرسة",
   dept_head: "رئيس القسم",
   supervisor: "المشرف التربوي",
-  student_affairs: "شؤون الطلاب والقبول",
+  student_affairs: "وكيل شؤون الطلاب",
   teacher: "المعلم",
   guardian: "ولي الأمر",
   student: "الطالب",
-  counselor: "المرشد الطلابي",
+  counselor: "الموجّه الطلابي",
   nurse: "التوجيه الصحي",
   security: "الأمن والاستقبال",
 });
+
+/** Display system templates by their existing role ID; never rename a custom template or persist the label. */
+export function permissionRoleLabel(row?: Record<string, unknown>): string {
+  if (!row) return "—";
+  const role = row["base_role"];
+  return row["system"] === true && (role === "vice_principal" || role === "student_affairs" || role === "counselor")
+    ? ROLE_LABELS[role] : String(row["name"] ?? "—");
+}
 
 export type NavKey =
   | "student_guidance"
@@ -324,8 +332,8 @@ export function commTabLabel(role: Role, t: CommTab): string {
   return tl(L[t]);
 }
 export function commTitle(role: Role): { title: string; desc: string } {
-  if (role === "student") return { title: tl("التواصل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.") };
-  if (role === "guardian") return { title: tl("التواصل مع المدرسة"), desc: tl("إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.") };
+  if (role === "student") return { title: tl("التواصل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو الموجّه الطلابي. مجموعة فصلك داخل الفصل الافتراضي.") };
+  if (role === "guardian") return { title: tl("التواصل مع المدرسة"), desc: tl("إدارة مدرسة الابن والموجّه الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.") };
   return { title: tl("التواصل"), desc: tl("لا يطّلع أحد على محادثة لست طرفًا فيها.") };
 }
 /** Roles that start family conversations from the teacher side. */
@@ -380,6 +388,14 @@ export function attTabsWith(role: Role, p?: SchoolPerms): AttTab[] {
     if (p["attendance.follow"] || p["attendance.approve"]) add(["today", "records", "followup"]);
     if (p["attendance.approve"]) add(["pickups", "cards"]);
     if (p["attendance.view"] || p["attendance.record"]) add(["today", "records"]);
+    const reads = !!p["attendance.view"] || !!p["attendance.record"] || !!p["attendance.approve"] || !!p["attendance.follow"] || !!p["gate.operate"];
+    t = t.filter((k) => {
+      if (k === "today" || k === "records") return reads;
+      if (k === "followup") return !!p["attendance.follow"] || !!p["attendance.approve"];
+      if (k === "cards") return !!p["attendance.approve"];
+      if (k === "pickups") return role === "teacher" || !!p["attendance.approve"] || !!p["gate.operate"];
+      return true;
+    });
   }
   return t;
 }
@@ -387,7 +403,7 @@ export function canScanWith(role: Role, p?: SchoolPerms) {
   return p && role !== "org_owner" ? !!p["gate.scan"] : canScanAttendance(role);
 }
 export function canApproveAttendanceWith(role: Role, p?: SchoolPerms) {
-  return p && role !== "org_owner" ? !!p["attendance.approve"] : canManage(role) || role === "student_affairs";
+  return role === "org_owner" || (p ? !!p["attendance.approve"] : false);
 }
 export function canCreateGroupWith(role: Role, p?: SchoolPerms) {
   return role === "org_owner" || (p ? !!p["groups.create"] : canCreateGroup(role));

@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { selectCls } from "@/components/ui/native-select";
 import { ErrorState, LoadingState } from "@/components/states";
 import { TransportDialog, type Fin } from "@/components/student-finance/student-finance";
-import { defaultYearId, useFinanceYears } from "@/components/student-finance/finance-shell";
+import { useSchoolYear } from "@/lib/workspace-year";
 import { arabicError, useSession } from "@/lib/session";
 import { CR_KEY, crRpc } from "@/lib/continuation";
 import { SF_KEY } from "@/lib/student-finance/labels";
@@ -25,9 +25,8 @@ export function TransportStudentAdd() {
 function StudentPicker({ schools, initialSchool, onClose }: { schools: Row[]; initialSchool: string; onClose: () => void }) {
   const qc = useQueryClient();
   const [school, setSchool] = useState(schools.some((s) => s["id"] === initialSchool) ? initialSchool : String(schools[0]?.["id"] ?? ""));
-  const years = useFinanceYears(school);
-  const [yearChoice, setYearChoice] = useState("");
-  const year = yearChoice || defaultYearId(years.data);
+  const years = useSchoolYear(school);
+  const year = years.year?.id ?? "";
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const [student, setStudent] = useState("");
@@ -42,9 +41,9 @@ function StudentPicker({ schools, initialSchool, onClose }: { schools: Row[]; in
   const reset = () => { setStudent(""); setAssign(false); };
   if (assign && detail.data && detail.data.caps["transport"] && student && year) return <TransportDialog f={detail.data} studentId={student} yearId={year} onClose={() => setAssign(false)} onDone={() => { void qc.invalidateQueries({ queryKey: CR_KEY }); void qc.invalidateQueries({ queryKey: SF_KEY }); onClose(); }} />;
   return <Dialog open onOpenChange={(value) => !value && onClose()}><DialogContent dir="rtl" className="max-h-[90vh] overflow-y-auto"><DialogHeader><DialogTitle>إضافة طالب إلى المواصلات</DialogTitle></DialogHeader>
-    <select aria-label="المدرسة" className={selectCls("w-full")} value={school} onChange={(e) => { setSchool(e.target.value); setYearChoice(""); setSearch(""); reset(); }}>{schools.map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
-    <select aria-label="العام الدراسي" className={selectCls("w-full")} value={year} onChange={(e) => { setYearChoice(e.target.value); reset(); }}><option value="">اختر العام الدراسي</option>{years.data?.map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(String(y["name"]))}</option>)}</select>
-    {years.error && <ErrorState message={arabicError(years.error)} />}
+    <select aria-label="المدرسة" className={selectCls("w-full")} value={school} onChange={(e) => { setSchool(e.target.value); setSearch(""); reset(); }}>{schools.map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
+    <select aria-label="العام الدراسي" className={selectCls("w-full")} value={year} onChange={(e) => { years.select(e.target.value); reset(); }}><option value="">اختر العام الدراسي</option>{years.years.map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(String(y["name"]))}</option>)}</select>
+    {!!years.error && <ErrorState message={arabicError(years.error)} />}
     <Input aria-label="البحث عن طالب بالاسم" placeholder="اسم الطالب المسجل" value={search} onChange={(e) => { setSearch(e.target.value); reset(); }} />
     {results.isFetching && <LoadingState />}{results.error && <ErrorState message={arabicError(results.error)} />}
     {!student && <div className="max-h-60 space-y-1 overflow-y-auto">{results.data?.map((s) => <Button key={s["id"]} variant="ghost" className="h-auto w-full justify-start whitespace-normal text-start" onClick={() => setStudent(String(s["id"]))}><span>{s["full_name"]}<span className="ms-2 text-xs text-muted-foreground">{s["national_id"]}</span></span></Button>)}{query && !results.isFetching && results.data?.length === 0 && <p className="py-4 text-sm text-muted-foreground">لا يوجد طالب مسجل بهذا الاسم في المدرسة المحددة</p>}</div>}

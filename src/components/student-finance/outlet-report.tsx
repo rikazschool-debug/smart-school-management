@@ -15,7 +15,7 @@ const METHOD: Record<string, string> = { cash: "نقدي", mada: "مدى", credi
 const KIND: Record<string, string> = { cash_box: "صندوق نقدي", pos: "جهاز نقاط بيع", bank_account: "حساب بنكي", e_payment: "دفع إلكتروني", other: "أخرى" };
 const BOX: Record<string, string> = { open: "مفتوح", closed: "مغلق بانتظار الاعتماد", approved: "معتمد", rejected: "مرفوض" };
 const HIST = "عمليات تاريخية غير مرتبطة بمنفذ";
-const money = (n: unknown) => `${Number(n ?? 0).toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
+const money = (n: unknown) => `${Number(n ?? 0).toLocaleString("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
 type Data = { collections: Row[]; boxes: Row[]; pos: Row[] };
 
 export function OutletReport({ schoolId }: { schoolId: string }) {

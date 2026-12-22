@@ -1,5 +1,5 @@
 // Generated dictionary for web batch 28. Keys are w28.<n>; add new strings at the end.
-import { registerDict, translate, localeOf } from "./core";
+import { latinNumberLocale, registerDict, translate, localeOf } from "./core";
 
 /** Web batch 28: admin, dashboard, people, family, admissions, org-docs, school-map, reports and public site. */
 const ar = {
@@ -221,12 +221,12 @@ const ar = {
   "w28.215": "تاريخ",
   "w28.216": "رقم",
   "w28.217": "مدير المدرسة",
-  "w28.218": "الوكيل",
+  "w28.218": "وكيل المدرسة",
   "w28.219": "رئيس القسم",
   "w28.220": "المشرف",
-  "w28.221": "شؤون الطلاب",
+  "w28.221": "وكيل شؤون الطلاب",
   "w28.222": "المعلم",
-  "w28.223": "المرشد",
+  "w28.223": "الموجّه الطلابي",
   "w28.224": "التوجيه الصحي",
   "w28.225": "الأمن",
   "w28.226": "بدأ التنفيذ",
@@ -4947,7 +4947,7 @@ registerDict("en", en);
 /** Label translator for module-level Arabic constants: Arabic stays as is, English comes from this dictionary. */
 export const tw = (s: string): string => { const k = "w28:" + s; const r = translate(k); return r === k ? s : r; };
 /** Locale for formatting: Arabic keeps exactly the locale the code used before (`arLocale`), English uses en-GB. */
-export const lo = (arLocale: string): string => (localeOf() === "en-GB" ? "en-GB" : arLocale);
+export const lo = (arLocale: string): string => (localeOf() === "en-GB" ? "en-GB" : latinNumberLocale(arLocale));
 
 registerDict("en", {
   "w28:رقم الهوية": "National ID",

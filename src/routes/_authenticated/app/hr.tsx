@@ -407,7 +407,7 @@ function SelfAccessCard({ e, org, canEdit, onDone }: { e: HrEmp; org: string; ca
     onSuccess: (_d, on) => { toast.success(on ? t("hr.home.onToast") : t("hr.home.offToast")); onDone(); },
     onError: (x) => { if ((x as Error).message !== "أُلغي") toast.error(arabicError(x)); },
   });
-  const when = (s?: string | null) => (s ? (getLang() === "ar" ? new Date(s).toLocaleString("ar-SA", { dateStyle: "medium", timeStyle: "short" }) : fmtDate(s, { dateStyle: "medium", timeStyle: "short" })) : "");
+  const when = (s?: string | null) => (s ? (getLang() === "ar" ? new Date(s).toLocaleString("ar-SA-u-nu-latn", { dateStyle: "medium", timeStyle: "short" }) : fmtDate(s, { dateStyle: "medium", timeStyle: "short" })) : "");
   return (
     <div className="rounded-lg border bg-secondary/30 p-3 text-sm" aria-label={t("hr.home.accAria")}>
       <p className="mb-1 font-bold">{t("hr.home.accTitle")}</p>

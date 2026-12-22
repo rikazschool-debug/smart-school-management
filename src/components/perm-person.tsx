@@ -10,7 +10,7 @@ import { ask, askText } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { PermTree, type Grant, type PermCatalog } from "@/components/perm-tree";
 import { arabicError } from "@/lib/session";
-import { ROLE_LABELS, type Role } from "@/lib/roles";
+import { permissionRoleLabel, ROLE_LABELS, type Role } from "@/lib/roles";
 import { tr } from "@/i18n";
 import { arw } from "@/i18n/ws24";
 
@@ -93,13 +93,17 @@ export function PersonPanel({ org, user, name, c, roles }: { org: string; user: 
   }
   const live = roles.filter((r) => !r["archived"]);
   const sname = (id: string) => schools.data?.find((s) => s["id"] === id)?.["name"] ?? "—";
+  const roleName = (id: string, fallback = "—") => {
+    const template = roles.find((r) => r["id"] === id);
+    return template ? permissionRoleLabel(template) : fallback;
+  };
 
   return (
     <div className="space-y-4 text-sm">
       <div>
         <p className="text-base font-bold">{name}</p>
         <p className="text-xs text-muted-foreground">{tr("ws24.permperson.482")} {e.base_roles.map((b) => `${ROLE_LABELS[b.role as Role] ?? b.role}${b.school ? ` — ${b.school}` : ""}`).join(tr("ws24.panels.201")) || "—"}</p>
-        <p className="text-xs text-muted-foreground">{tr("ws24.permperson.483")} {e.roles.map((r) => r.name).join(tr("ws24.panels.201")) || tr("ws24.permperson.470")}</p>
+        <p className="text-xs text-muted-foreground">{tr("ws24.permperson.483")} {e.roles.map((r) => roleName(r.id, r.name)).join(tr("ws24.panels.201")) || tr("ws24.permperson.470")}</p>
         <p className="text-xs text-muted-foreground">{tr("ws24.permperson.484")}</p>
       </div>
       {e.is_owner ? <p className="rounded-lg bg-secondary/50 p-3">{tr("ws24.permperson.485")}</p> : (<>
@@ -108,12 +112,12 @@ export function PersonPanel({ org, user, name, c, roles }: { org: string; user: 
           <ul className="space-y-1">
             {e.roles.map((r) => { const gone = drop.includes(r.id); return (
               <li key={r.id} className={"flex flex-wrap items-center gap-2 rounded-lg border px-2 py-1 " + (gone ? "border-destructive/40 bg-destructive/5 line-through" : "")}>
-                <span className="min-w-0 flex-1">{r.name}<span className="ms-2 text-xs text-muted-foreground">{r.school_ids?.length ? r.school_ids.map(sname).join(tr("ws24.panels.201")) : tr("ws24.permperson.471")}{r.approval_limit != null && tr("ws24.permperson.472", { approval_limit: r.approval_limit })}</span></span>
+                <span className="min-w-0 flex-1">{roleName(r.id, r.name)}<span className="ms-2 text-xs text-muted-foreground">{r.school_ids?.length ? r.school_ids.map(sname).join(tr("ws24.panels.201")) : tr("ws24.permperson.471")}{r.approval_limit != null && tr("ws24.permperson.472", { approval_limit: r.approval_limit })}</span></span>
                 <Button size="sm" variant="ghost" onClick={() => { setDrop(gone ? drop.filter((x) => x !== r.id) : [...drop, r.id]); setPreview(null); }}>{gone ? tr("ws24.permperson.473") : tr("ws24.permperson.474")}</Button>
               </li>); })}
             {add.map((a) => (
               <li key={a.role_id} className="flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-2 py-1">
-                <span className="min-w-0 flex-1">{live.find((r) => r["id"] === a.role_id)?.["name"]} <span className="text-xs text-muted-foreground">{tr("ws24.permperson.487")} {a.school_ids?.length ? a.school_ids.map(sname).join(tr("ws24.panels.201")) : tr("ws24.permperson.471")}</span></span>
+                <span className="min-w-0 flex-1">{roleName(a.role_id)} <span className="text-xs text-muted-foreground">{tr("ws24.permperson.487")} {a.school_ids?.length ? a.school_ids.map(sname).join(tr("ws24.panels.201")) : tr("ws24.permperson.471")}</span></span>
                 <Button size="sm" variant="ghost" onClick={() => { setAdd(add.filter((x) => x.role_id !== a.role_id)); setPreview(null); }}>{tr("ws24.permperson.488")}</Button>
               </li>
             ))}
@@ -122,7 +126,7 @@ export function PersonPanel({ org, user, name, c, roles }: { org: string; user: 
           <div className="mt-2 space-y-2 rounded-lg border border-dashed p-2">
             <div className="flex flex-wrap gap-2">
               <select aria-label={tr("ws24.permperson.475")} className={selectCls("min-w-0 flex-1")} value={pick} onChange={(ev) => setPick(ev.target.value)}>
-                <option value="">{tr("ws24.permperson.490")}</option>{live.filter((r) => !e.roles.some((x) => x.id === r["id"]) && !add.some((x) => x.role_id === r["id"])).map((r) => <option key={r["id"]} value={r["id"]}>{r["name"]}</option>)}
+                <option value="">{tr("ws24.permperson.490")}</option>{live.filter((r) => !e.roles.some((x) => x.id === r["id"]) && !add.some((x) => x.role_id === r["id"])).map((r) => <option key={r["id"]} value={r["id"]}>{permissionRoleLabel(r)}</option>)}
               </select>
               <Input className="w-36" inputMode="decimal" placeholder={tr("ws24.permperson.476")} aria-label={tr("ws24.permperson.476")} value={limit} onChange={(ev) => setLimit(ev.target.value)} />
               <Button size="sm" variant="outline" disabled={!pick} onClick={() => { setAdd([...add, { role_id: pick, school_ids: scopeIds.length ? scopeIds : null, limit: limit ? Number(limit) : null }]); setPick(""); setLimit(""); setScopeIds([]); setPreview(null); }}><Plus className="size-4" />{tr("ws24.panels.199")}</Button>

@@ -7,6 +7,9 @@ import { readFileSync } from "fs";
 import { TestRun } from "./lib/test-run";
 const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\n").filter((l) => l.includes("=")).map((l) => { const i = l.indexOf("="); return [l.slice(0, i), l.slice(i + 1).replace(/^"|"$/g, "")]; }));
 const URL = env.VITE_SUPABASE_URL, PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+if (URL !== "https://czoaudsfbinpkwqsmhrd.supabase.co" || process.env.SUPABASE_URL !== URL) {
+  throw new Error("HR performance acceptance runs on the approved test backend only");
+}
 const shim = (key: string) => (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); };
 const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
 const tr = new TestRun(admin, "hpf");
@@ -90,8 +93,40 @@ try {
   const my2 = ((await emp.c.rpc("hr_pf_my", { _org: org })).data as any).items[0];
   check("employee sees resolution; published total unchanged", my2.resolution === "amended" && Number(my2.final_total) === 95 && Number(my2.total) === 92, my2);
   check("other org sees nothing", ((await stranger.c.rpc("hr_pf_list", { _org: org, _f: {} })).data ?? []).length === 0);
-  const nts = (await admin.from("notifications").select("title").eq("user_id", emp.id)).data!.map((x: any) => x.title);
-  check("employee notified on publish + resolution", nts.includes("نُشرت نتيجة تقييم أدائك") && nts.includes("صدرت نتيجة اعتراضك على تقييم الأداء"), nts);
+  // Pooled users retain notifications from earlier suites. Scope this assertion to
+  // the current school and exact review event keys before PostgREST pagination.
+  const keys = [`hr-pf-pub:${R}`, `hr-pf-res:${R}`];
+  const legacy = await admin
+    .from("notifications")
+    .select("dedupe_key", { count: "exact" })
+    .eq("user_id", emp.id);
+  console.log(
+    "notification isolation",
+    JSON.stringify({
+      legacyReturned: legacy.data?.length ?? null,
+      legacyTotal: legacy.count,
+      legacyIncludesCurrentEvents: keys.every((key) =>
+        legacy.data?.some((n) => n.dedupe_key === key),
+      ),
+    }),
+  );
+  const nts = await emp.c
+    .from("notifications")
+    .select("title,dedupe_key,school_id,user_id,kind")
+    .eq("user_id", emp.id)
+    .eq("school_id", A)
+    .eq("kind", "hr")
+    .in("dedupe_key", keys);
+  check(
+    "employee notified on publish + resolution",
+    !nts.error &&
+      nts.data?.length === 2 &&
+      nts.data.some((n) => n.dedupe_key === keys[0] && n.title === "نُشرت نتيجة تقييم أدائك") &&
+      nts.data.some(
+        (n) => n.dedupe_key === keys[1] && n.title === "صدرت نتيجة اعتراضك على تقييم الأداء",
+      ),
+    nts.error ?? nts.data,
+  );
   const ev = (await admin.from("hr_events").select("action").eq("entity_id", R)).data!.map((x: any) => x.action);
   check("full trail logged", ["assign", "submit", "return", "review_ok", "publish", "object", "amend"].every((a) => ev.includes(a)), ev);
   check("no payroll effect", (await admin.from("hr_decisions").select("id").eq("org_id", org)).data!.length === 0);

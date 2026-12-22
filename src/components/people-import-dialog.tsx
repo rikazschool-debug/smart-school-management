@@ -20,9 +20,8 @@ import { selectCls } from "@/components/ui/native-select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { arabicError } from "@/lib/session";
 import { provisionAccounts } from "@/lib/accounts.functions";
-import { issueSavedStudentInvoices, prepareImportedStudentFees } from "@/lib/wafeq-financial.functions";
+import { prepareImportedStudentFees } from "@/lib/wafeq-financial.functions";
 import { arabicToEnglishName, displayNameOf } from "@/lib/student-intake";
-import { importedInvoiceStage } from "@/lib/student-import-invoice";
 import { FIELDS, csmartKey, norm, parseWorkbook, sectionSuggestion, templateBook, validate, type CheckedRow, type Lookups, type PKind, type RawRow } from "@/lib/people-import";
 import { ACCOUNT_STATE } from "@/components/guardian-quick-add";
 import { GuardianSourcePick } from "@/components/guardian-source-pick";
@@ -199,7 +198,6 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
   const yearId = (useWorkspaceYear(schoolId)?.year?.id as string | undefined) ?? null;
   const qc = useQueryClient();
   const provision = useServerFn(provisionAccounts);
-  const issueInvoice = useServerFn(issueSavedStudentInvoices);
   const prepareFees = useServerFn(prepareImportedStudentFees);
   const fields = FIELDS[kind];
   const [open, setOpen] = useState<"import" | "single" | null>(null);
@@ -259,7 +257,7 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
       let id = r.existingId ?? null;
       if (!id) {
         const payload: Row = kind === "students"
-          ? { school_id: schoolId, full_name: d["full_name"], display_name: d["display_name"] || displayNameOf(String(d["full_name"] ?? "")), name_en: d["name_en"] || arabicToEnglishName(String(d["full_name"] ?? "")), national_id: d["national_id"], nationality: d["nationality"], csmart_no: d["csmart_no"] ?? null, birth_date: d["birth_date"], gender: d["gender"], addr_street: d["addr_street"], addr_district: d["addr_district"], addr_city: d["addr_city"], addr_country: d["addr_country"], addr_short: d["addr_short"], status: "active" }
+          ? { school_id: schoolId, excel_invoice_manual: true, full_name: d["full_name"], display_name: d["display_name"] || displayNameOf(String(d["full_name"] ?? "")), name_en: d["name_en"] || arabicToEnglishName(String(d["full_name"] ?? "")), national_id: d["national_id"], nationality: d["nationality"], csmart_no: d["csmart_no"] ?? null, birth_date: d["birth_date"], gender: d["gender"], addr_street: d["addr_street"], addr_district: d["addr_district"], addr_city: d["addr_city"], addr_country: d["addr_country"], addr_short: d["addr_short"], status: "active" }
           : { school_id: schoolId, full_name: d["full_name"], display_name: d["display_name"] ?? null, national_id: (lookups as { nidLocked?: boolean } | undefined)?.nidLocked ? null : d["national_id"], phone: d["phone"], email: d["email"], specialization: d["specialization"], department_id: r.department_id ?? null, status: "active" };
         const ins = await db.from(kind).insert(payload).select("id").single();
         if (ins.error) {
@@ -288,6 +286,9 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
           if (cur.data?.["section_id"] === r.section.id) res.placement = { ok: true, msg: tt("w28.1037") };
           else if (cur.data) res.placement = { ok: false, msg: tt("w28.1038") };
           else {
+            // Import provenance is set before the placement creates dues: those dues wait for «إصدار الفواتير». Existing dues are never rewritten.
+            const mark = await db.from("students").update({ excel_invoice_manual: true }).eq("id", id);
+            if (mark.error) { res.placement = { ok: false, msg: arabicError(mark.error) }; continue; }
             const en = await db.from("enrollments").insert({ student_id: id, section_id: r.section.id, year_id: r.section.year_id, school_id: schoolId });
             res.placement = en.error ? { ok: false, msg: arabicError(en.error) } : { ok: true, msg: tt("w28.1039") };
             if (!en.error) res.financeNew = true;
@@ -329,14 +330,8 @@ export function PeopleImport({ kind, schoolId, onSingle }: { kind: PKind; school
     };
     await apply(accKind, ids, (x, s) => { x.account = s; }, (x) => (x.row as CheckedRow & { savedId?: string }).savedId);
     if (gids.length) await apply("guardian", gids, (x, s) => { x.guardianAccount = s; }, (x) => (x as Result & { gid?: string }).gid);
-    if (kind === "students") {
-      // Sequential, one saved student at a time: the existing owner/year/authority gates and idempotency stay authoritative.
-      for (const x of out) {
-        const id = (x.row as CheckedRow & { savedId?: string }).savedId;
-        if (!id || !x.financeNew || !x.academic?.ok || !x.placement?.ok || x.fees?.ok === false) continue;
-        if (!x.feeCount) { x.invoice = { ok: false, msg: "لم تُرسل فاتورة: لا توجد رسوم منشأة؛ راجع سعر الصف ثم أعد المحاولة." }; continue; }
-        x.invoice = await importedInvoiceStage(id, async (studentId) => issueInvoice({ data: { studentId } }));
-      }
+    if (kind === "students") for (const x of out) {
+      x.invoice = { ok: true, msg: "لا تُصدر فواتير عند الاستيراد؛ حدّد الطلاب ثم اختر إصدار الفواتير من الإجراءات." };
     }
     const merged = prev ? prev.map((p) => out.find((o) => o.key === p.key) ?? p) : out;
     setResults(merged); setBusy(false);

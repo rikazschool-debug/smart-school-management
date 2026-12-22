@@ -1,0 +1,2 @@
+ALTER TABLE public.cpay_test_orders DROP CONSTRAINT cpay_test_orders_gateway_id_invoice_no_key;
+ALTER TABLE public.cpay_test_orders ADD CONSTRAINT cpay_test_orders_merchant_invoice_key UNIQUE(gateway_id,merchant_id,invoice_no);

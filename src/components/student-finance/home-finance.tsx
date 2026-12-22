@@ -5,14 +5,13 @@ import { Bars, Panel } from "@/components/dashboard/kit";
 import { SF_KEY } from "@/lib/student-finance/labels";
 import { money, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
-import { useWorkspaceYear } from "@/lib/workspace-year";
+import { useSchoolYear } from "@/lib/workspace-year";
 
 /** Finance KPIs on the branch home: rendered only when sf_can(view) is true; numbers are sf_dashboard (same query as the finance dashboard), never recomputed here. */
 export function HomeFinance({ schoolId }: { schoolId: string }) { const tx = useT();
-  const scope = useWorkspaceYear(schoolId);
+  const scope = useSchoolYear(schoolId);
   const can = useQuery({ queryKey: [...SF_KEY, "can-view", schoolId], queryFn: async () => { const { data, error } = await db.rpc("sf_can", { _school: schoolId, _action: "view" }); return !error && data === true; }, retry: false });
-  const year = useQuery({ enabled: can.data === true && !scope, queryKey: ["current-year", schoolId], queryFn: async () => { const { data } = await db.from("academic_years").select("id,name").eq("school_id", schoolId).eq("is_current", true).maybeSingle(); return (data ?? null) as Row | null; } });
-  const selectedYear = scope ? scope.year : year.data;
+  const selectedYear = scope.year;
   const yid = selectedYear?.["id"] as string | undefined;
   const q = useQuery({ enabled: !!yid, queryKey: [...SF_KEY, "dashboard", schoolId, yid], queryFn: async () => { const { data, error } = await db.rpc("sf_dashboard", { _school: schoolId, _year: yid }); if (error) throw error; return data as Row; }, retry: false });
   if (can.data !== true || !yid || q.error) return null;

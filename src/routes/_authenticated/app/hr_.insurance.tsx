@@ -15,6 +15,7 @@ import { exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { Pill, sar } from "@/components/hr/money";
 import { Extensions, today, useExt, usePeople, type Ext } from "@/components/hr/extensions";
+import { INSURANCE_STATUS, INSURANCE_RELATIONSHIP, type InsuranceMember } from "@/components/hr/insurance";
 import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
@@ -26,9 +27,9 @@ export const Route = createFileRoute("/_authenticated/app/hr_/insurance")({
 type Cls = { id: string; name: string; coverage: string | null; annual_limit: number | null };
 type Pol = { id: string; policy_no: string; company_id: string; company: string; start_date: string; end_date: string; alert_days: number; renewal_of: string | null; renewed: boolean; state: string; classes: Cls[]; members: number };
 type Ov = { can_org: boolean; integration: string; companies: { id: string; name: string; contact: string | null; active: boolean }[]; policies: Pol[] };
-export type Member = { id: string; kind: string; employee_id: string; employee: string; employee_no?: string; school?: string; policy_id: string; policy_no: string; company: string; class: string; coverage: string | null; annual_limit: number | null; dep_name: string | null; dep_relation: string | null; dep_national_id: string | null; dep_birth: string | null; member_no: string | null; start_date: string; end_date: string; end_reason: string | null; status: string; sensitive: boolean };
-export const IN_ST: Record<string, string> = lz({ active: "ins.41", expiring: "ins.42", pending: "ins.43", expired: "ins.44", ended: "ins.45" });
-export const REL: Record<string, string> = lz({ spouse: "ins.46", son: "ins.47", daughter: "ins.48", father: "ins.49", mother: "ins.50", other: "ins.51" });
+type Member = InsuranceMember;
+const IN_ST = INSURANCE_STATUS;
+const REL = INSURANCE_RELATIONSHIP;
 const tone = (s: string) => (s === "active" ? "ok" : s === "expiring" || s === "pending" ? "wait" : "muted") as "ok" | "wait" | "muted";
 
 function Page() {

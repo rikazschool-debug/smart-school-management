@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AttHubNav, ATT_TAB_CLS } from "@/components/attendance/hub-nav";
 import { useState } from "react";
 import { TickStatus } from "@/components/attendance/tick-status";
-import { PageHeader } from "@/components/states";
+import { ForbiddenState, LoadingState, PageHeader } from "@/components/states";
 import { RequireSchool } from "@/components/require-school";
 import { CompareTab, CardsTab, FollowupTab, PickupsTab, RecordsTab, TodayTab } from "@/components/attendance/staff";
 import { SettingsTab } from "@/components/attendance/calls-settings";
@@ -37,9 +37,11 @@ function Att({ ctx }: { ctx: AppContext & { schoolId: string } }) { useT();
   const [picked, setTab] = useState<AttTab | null>(null);
   // tabs depend on permissions that load after the first render; fall back to the first allowed tab
   const tab: AttTab = picked && (tabs as AttTab[]).includes(picked) ? picked : tabs[0] ?? "today";
-  // UI mirrors SQL: approvals = managers + policy approver roles (default vice principal, student affairs); gate = student affairs/managers/security
+  // Effective permission only; a policy role or the active display role is not approval authority.
   const canApprove = canApproveAttendanceWith(ctx.role, perms);
-  const gate = perms && ctx.role !== "org_owner" ? !!perms["gate.operate"] || canApprove : ctx.role !== "teacher" && ctx.role !== "counselor";
+  const gate = ctx.role === "org_owner" || !!perms?.["gate.operate"] || canApprove;
+  if (!perms && ctx.role !== "org_owner") return <LoadingState />;
+  if (!tabs.length) return <ForbiddenState />;
   return (
     <>
       <PageHeader title={ctx.role === "teacher" && !ops.asst ? tr("w27.0014") : tr("w27.0015")} desc={tr("w27.0016")} />
@@ -50,7 +52,7 @@ function Att({ ctx }: { ctx: AppContext & { schoolId: string } }) { useT();
         </div>
       )}
       {tab === "lessons" && (ctx.role === "teacher" ? <LessonsTab /> : <LessonsSchoolTab schoolId={ctx.schoolId} />)}
-      {tab === "today" && <><TickStatus schoolId={ctx.schoolId} /><TodayTab ctx={ctx} canApprove={canApprove} canRecord={!canApprove && !!perms?.["attendance.record"]} /></>}
+      {tab === "today" && <>{gate && <TickStatus schoolId={ctx.schoolId} />}<TodayTab ctx={ctx} canApprove={canApprove} canRecord={!canApprove && !!perms?.["attendance.record"]} /></>}
             {tab === "pickups" && <PickupsTab ctx={ctx} canApprove={canApprove} gate={gate} />}
             {tab === "cards" && <CardsTab ctx={ctx} />}
       {tab === "records" && <RecordsTab ctx={ctx} canCorrect={gate} />}

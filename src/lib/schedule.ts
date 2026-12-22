@@ -96,3 +96,15 @@ export function slotLabel(s: Row) {
     room: s["rooms"]?.name ?? "",
   };
 }
+
+/** day|period -> slots, so each grid cell is a lookup instead of a scan over every slot. */
+export const byCell = (slots: Row[]) => {
+  const m = new Map<string, Row[]>();
+  for (const s of slots) {
+    const k = `${s["day"]}|${s["period_id"]}`;
+    const l = m.get(k);
+    if (l) l.push(s);
+    else m.set(k, [s]);
+  }
+  return m;
+};

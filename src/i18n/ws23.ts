@@ -1,4 +1,4 @@
-import { fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from "./core";
+import { latinNumberLocale, fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from "./core";
 
 /** Communication batch (ws/23): chat, circulars, collaboration, notifications, virtual classes. Registered with one import line in dict.ts. */
 const ar: Dict = {
@@ -682,7 +682,7 @@ const ar: Dict = {
   "ws23.nc.1": "محادثة جديدة",
   "ws23.nc.2": "مع ولي أمر",
   "ws23.nc.3": "مع زميل أو الإدارة",
-  "ws23.nc.4": "المحادثات الخاصة مع الطلاب وأولياء الأمور متوقفة. التواصل العام عبر «مجموعة الفصل» داخل الفصل الرقمي، والأمور الفردية مع إدارة المدرسة أو الوكيل أو المرشد الطلابي.",
+  "ws23.nc.4": "المحادثات الخاصة مع الطلاب وأولياء الأمور متوقفة. التواصل العام عبر «مجموعة الفصل» داخل الفصل الرقمي، والأمور الفردية مع إدارة المدرسة أو الوكيل أو الموجّه الطلابي.",
   "ws23.nc.5": "فُتحت المحادثة لكن تعذر إرسال الرسالة: ",
   "ws23.nc.6": "{p0} — شعبة {p1} ({p2})",
   "ws23.nc.7": "الطالب",
@@ -705,14 +705,14 @@ const ar: Dict = {
   "ws23.nc.24": "بخصوص:",
   "ws23.nc.25": "التواصل مع المدرسة عبر",
   "ws23.nc.26": "إدارة المدرسة",
-  "ws23.nc.27": "والمرشد الطلابي. للتواصل مع المعلمين استخدم «مجموعة الفصل» داخل الفصل الافتراضي.",
+  "ws23.nc.27": "والموجّه الطلابي. للتواصل مع المعلمين استخدم «مجموعة الفصل» داخل الفصل الافتراضي.",
   "ws23.nc.28": "الابن/الابنة",
   "ws23.nc.29": "لا يوجد أبناء موثّقون في هذه المدرسة",
   "ws23.nc.30": "تغيير الابن يحذف نص الرسالة المكتوب حتى لا يصل لجهة تخص ابنًا آخر. متابعة؟",
   "ws23.nc.31": "تبديل الابن",
   "ws23.nc.32": "لا توجد جهة إدارية مسموحة في مدرسة هذا الابن حاليًا.",
   "ws23.nc.33": "بدء التواصل",
-  "ws23.nc.34": "راسل إدارة مدرستك أو المرشد الطلابي. للتواصل مع المعلمين استخدم «مجموعة الفصل» داخل فصلك الافتراضي.",
+  "ws23.nc.34": "راسل إدارة مدرستك أو الموجّه الطلابي. للتواصل مع المعلمين استخدم «مجموعة الفصل» داخل فصلك الافتراضي.",
   "ws23.nc.35": "لا توجد جهة إدارية متاحة في مدرستك حاليًا",
   "ws23.nc.36": "المراسلة المعتادة",
   "ws23.nc.37": "خدمة العملاء — أي مدرسة وأي شخص",
@@ -852,14 +852,14 @@ const ar: Dict = {
   "ws23.prio.urgent": "عاجل",
   "ws23.role.org_owner": "مدير النظام",
   "ws23.role.principal": "مدير المدرسة",
-  "ws23.role.vice_principal": "الوكيل",
+  "ws23.role.vice_principal": "وكيل المدرسة",
   "ws23.role.dept_head": "رئيس قسم",
   "ws23.role.supervisor": "مشرف تربوي",
-  "ws23.role.student_affairs": "شؤون الطلاب",
+  "ws23.role.student_affairs": "وكيل شؤون الطلاب",
   "ws23.role.teacher": "معلم",
   "ws23.role.guardian": "ولي أمر",
   "ws23.role.student": "طالب",
-  "ws23.role.counselor": "مرشد",
+  "ws23.role.counselor": "الموجّه الطلابي",
   "ws23.role.nurse": "التوجيه الصحي",
   "ws23.role.security": "الأمن",
 };
@@ -1756,19 +1756,19 @@ export function timeLabel(iso: string): string {
   const d = new Date(iso);
   if (getLang() === "ar") {
     return d.toDateString() === new Date().toDateString()
-      ? d.toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" })
-      : d.toLocaleDateString("ar", { day: "numeric", month: "short" });
+      ? d.toLocaleTimeString("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit" })
+      : d.toLocaleDateString("ar-u-nu-latn", { day: "numeric", month: "short" });
   }
   const dayKey = { day: "numeric", month: "numeric", year: "numeric" } as const;
   return fmtDate(d, dayKey) === fmtDate(new Date(), dayKey) ? fmtTime(d) : fmtDate(d, { day: "numeric", month: "short" });
 }
 /** Date + time. In Arabic this is exactly the old toLocaleString(arLocale) call; English uses en-GB. */
 export function fmtDateTime(d: Date | string | number, arLocale = "ar", riyadh = false): string {
-  if (getLang() === "ar") return new Date(d).toLocaleString(arLocale, riyadh ? { timeZone: "Asia/Riyadh" } : undefined);
+  if (getLang() === "ar") return new Date(d).toLocaleString(latinNumberLocale(arLocale), riyadh ? { timeZone: "Asia/Riyadh" } : undefined);
   return fmtDate(d, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 }
-/** Date only. In Arabic this is exactly the old toLocaleDateString(arLocale) call; English uses en-GB. */
+/** Date only. In Arabic this is exactly the old toLocaleDateString(latinNumberLocale(arLocale)) call; English uses en-GB. */
 export function fmtDateOnly(d: Date | string | number, arLocale = "ar"): string {
-  if (getLang() === "ar") return new Date(d).toLocaleDateString(arLocale);
+  if (getLang() === "ar") return new Date(d).toLocaleDateString(latinNumberLocale(arLocale));
   return fmtDate(d);
 }

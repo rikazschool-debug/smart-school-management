@@ -1,10 +1,18 @@
-# HR (الموارد البشرية) — handoff point (not started)
+# الموارد البشرية — مرجع الاستمرار المحدث
 
-State today: HR shows «تحت الإنشاء» (owner card + area `hr` with `soon: true` in perm_catalog). No HR tables or RPCs exist.
+آخر تحديث: 21 ديسمبر 2026. يحل هذا النص محل نقطة التسليم القديمة «not started»؛ أُدرجت الموارد البشرية في النطاق بقرار 4 نوفمبر، ولا يصح اعتبار العقود والرواتب والإجازات والحضور وحدات مؤجلة على أساس تلك الملاحظة.
 
-Ready to reuse:
-- People/accounts: memberships, staff_logins, account_setup, perm_* (add HR sections under area `hr`, follow the ev_* pattern: _perm_valid + _perm_base mirroring current rules + catalog labels; section tick = view only).
-- Evaluation outputs are readable per person (ev_m_person, ev_teacher_file) — HR must read them through RPCs that keep "no self view" and branch scope.
-- Notifications via _notify with dedupe keys; scheduled work on existing cron jobs; files via rikaz-files + create_post_file.
+## المراجع وحالة العمل
 
-Out of scope until the owner decides (memory: Core): salaries, contracts, attendance fingerprint, finance links. First step next round: owner workshop on HR scope (records, leave, documents?) before any schema.
+- [نطاق ركاز v8 المحدث](rikaz-scope-v8.md): الوحدات المعتمدة وحدود التنفيذ.
+- [سجل تنفيذ HR](hr/execution-log.md): أدلة المراحل بتاريخها؛ «not started» داخل مرحلة قديمة ليس حكمًا على الحالة الحالية.
+- [سجل الإغلاق](closure-log.md) و[مصفوفة الصلاحيات](permissions-matrix.md): الأدلة وحقوق كل دور. وجود صفحات السكن والتأمين والأداء ودوال `hr_*` لا يعني نجاح كل رحلة إنتاجية.
+
+## قواعد ثابتة
+
+- تُستكمل حزم HR المعتمدة دون إعادة بناء الموجود أو حذف وظائفه. ملف المعلم أكاديمي، ويرتبط بملف الموظف دون تكرار الأشخاص أو الحسابات.
+- الرواتب تمر HR ← المالية ← الإدارة على النسخة المراجعة؛ لا يوصف الراتب بأنه مدفوع قبل إثبات الربط المالي والدفع. لا تُخترع سياسة أو استحقاقات مفقودة.
+- إجازة المعلم: اعتماد المدير المباشر ثم HR، وتغطية الحصص للوكيل وفق الصلاحيات الحالية.
+- الملف الذاتي منفصل عن إدارة موظفي المؤسسة؛ لا يمنح المعلم أو مدير المدرسة صلاحية HR إدارية تلقائية.
+- الإشعارات عبر `_notify` بمفتاح الحدث، والمستندات عبر مسارات الملفات الخاصة المصرح بها؛ لا مصدر موازٍ للرواتب أو الأرصدة.
+- HR ضمن المنصة، لكنه ليس إضافة إلى نطاق موصل وافق الطلابي. تفعيل إنتاجي أو إرسال مالي يحتاج موافقة مستقلة؛ هذا التحديث وثائقي فقط.

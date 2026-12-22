@@ -35,6 +35,11 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   const projection = await rpc('_wf_source_projection', { _actor: actor, _org: org, _connection: connection, _type: type, _id: id });
   return projection;
  };
+ if (sourceType === 'sf_obligations') {
+  const imported = await supabaseAdmin.from('sf_obligations').select('invoice_manual_required,invoice_manual_requested_at,invoice_manual_connection_id').eq('id', sourceId).eq('status', 'pending').maybeSingle();
+  if (imported.error) throw new Error('worker_queue_unavailable');
+  if (imported.data?.invoice_manual_required && (!imported.data.invoice_manual_requested_at || imported.data.invoice_manual_connection_id !== connection)) throw new Error('import_invoice_manual_required');
+ }
  const projection = await project(sourceType, sourceId);
  if (sourceType === 'sf_collections' && projection.source.wafeq_id && projection.source.accounting_confirmed === true) {
   const saved = await supabaseAdmin.from('wf_operations').select('id,wafeq_id').eq('connection_id',connection).eq('source_type',sourceType).eq('source_id',sourceId).eq('operation','payment.create').eq('state','succeeded').eq('wafeq_id',projection.source.wafeq_id).single();
@@ -76,6 +81,8 @@ export async function stageWafeqSourceJourney(actor: string, org: string, connec
   return preview;
  };
  if (sourceType === 'sf_collections') {
+  // Payments may use existing invoices only. Invoice creation is a separate explicit action.
+  if (allocations.some(a => !a['wafeq_id'])) throw new Error('payment_original_invoice_required');
   for (const allocation of allocations) if (!allocation['wafeq_id'] && allocation['obligation_id']) {
    const obligation = String(allocation['obligation_id']);
    if (!dependencyKeys.has(obligation)) {
@@ -166,9 +173,9 @@ export async function processRecordedCollection(actor:string,org:string,collecti
  * opened sending for their academic year and the caller holds Wafeq authority; otherwise they stay held. */
 export async function issueStudentInvoices(actor:string,org:string,studentId:string) {
  if(!isConnectionTestBackend(process.env['SUPABASE_URL'])) return {state:'closed' as const,total:0,sent:0};
- const rows=await supabaseAdmin.from('sf_obligations').select('id,year_id,wafeq_id,status,school_id,schools!inner(org_id)').eq('student_id',studentId).eq('schools.org_id',org);
+ const rows=await supabaseAdmin.from('sf_obligations').select('id,year_id,wafeq_id,status,school_id,invoice_manual_required,schools!inner(org_id)').eq('student_id',studentId).eq('schools.org_id',org);
  if(rows.error) throw new Error('worker_queue_unavailable');
- const open=rows.data.filter(o=>!o.wafeq_id && !['cancelled','void','reversed'].includes(String(o.status)));
+ const open=rows.data.filter(o=>!o.invoice_manual_required && !o.wafeq_id && !['cancelled','void','reversed'].includes(String(o.status)));
  if(!open.length) return {state:'none' as const,total:0,sent:0};
  const connections=await supabaseAdmin.from('wf_connections').select('id,financial_posting_enabled,posting_year_ids,status,environment').eq('org_id',org);
  if(connections.error) throw new Error('worker_connections_unavailable');
@@ -356,6 +363,10 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
   if (queue.error) throw new Error('worker_queue_unavailable');
   for (const item of queue.data) {
    try {
+   if (item.source_type === 'sf_obligations') {
+    const imported = await supabaseAdmin.from('sf_obligations').select('invoice_manual_required,invoice_manual_requested_at,invoice_manual_connection_id').eq('id',item.source_id).single();
+    if (imported.error || (imported.data.invoice_manual_required && (!imported.data.invoice_manual_requested_at || imported.data.invoice_manual_connection_id !== connection.id))) { deferred++; continue; }
+   }
    // Owner-approved scope: only student documents of the approved academic years leave Rikaz.
    if (!postingYearAllowed(connection.posting_year_ids as string[] | null, item.source_type, await sourceYears(item.source_type, item.source_id))) { deferred++; continue; }
    // A request staged before Wafeq removed its service item is never sent; it waits for a fresh preview.
@@ -377,11 +388,12 @@ export async function runExternalWafeqWorker(actor: string, org: string, recorde
    if (!(kind in FINANCIAL_CONTRACTS)) throw new Error('worker_contract_unavailable');
    const request: DispatchRequest = { kind, method: String(claim.operation).endsWith('.update') ? 'PATCH' : 'POST', payload: Object.fromEntries(Object.entries(raw).filter(([key]) => !key.startsWith('_'))), idempotencyKey: String(claim.idempotency_key), organization: String(claim.organization), ...(raw['_original_document_id'] ? { documentId: String(raw['_original_document_id']) } : {}) };
    if (kind === 'payment' && item.source_type === 'sf_collections' && item.state !== 'unknown') {
-    try { await checkStudentPayment(actor, org, connection.id, item.source_id, provider, request); }
+    try { await checkStudentPayment(actor, org, connection.id, item.source_id, provider, request, true); }
     catch (cause) {
      const code = safeWafeqOperationCode(cause instanceof Error ? cause.message : '');
      await rpc('_wf_audit', { _org: org, _connection: connection.id, _actor: actor, _action: 'worker.pre_send_refused', _before: null, _after: { operation_id: item.id, code, provider_request_sent: false }, _reason: null });
-     await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection.id, _id: item.id, _revision: claim.revision, _fence: claim.fence, _outcome: 'needs_review', _document: null, _retry_seconds: 0 });
+     // An undecided invoice approval keeps the payment resumable: the next run verifies Wafeq by read before anything else.
+     await rpc('_wf_fin_finish', { _actor: actor, _org: org, _connection: connection.id, _id: item.id, _revision: claim.revision, _fence: claim.fence, _outcome: code === 'invoice_finalize_unknown' ? 'retry' : 'needs_review', _document: null, _retry_seconds: code === 'invoice_finalize_unknown' ? 120 : 0 });
      deferred++; continue;
     }
    }
@@ -473,13 +485,19 @@ export async function runApprovedWafeqTestOperation(actor: string, org: string, 
  return { operationId: id, outcome: outcome.outcome, code: safeWafeqOperationCode(String(outcome.result['code'] ?? '')), documentId: typeof outcome.result['documentId'] === 'string' ? outcome.result['documentId'] : null, replay: false, externalSend: outcome.result['noExternalRequest'] !== true, generalPostingEnabled: false };
 }
 
-async function checkStudentPayment(actor: string, org: string, connection: string, sourceId: string, provider: import('./wafeq/worker').FinancialProvider, request: DispatchRequest) {
+async function checkStudentPayment(actor: string, org: string, connection: string, sourceId: string, provider: import('./wafeq/worker').FinancialProvider, request: DispatchRequest, finalizeDrafts = false) {
  const projection = await rpc('_wf_source_projection', { _actor: actor, _org: org, _connection: connection, _type: 'sf_collections', _id: sourceId });
  const source=projection.source as JsonRow;
  const obligationIds=(Array.isArray(source['allocations'])?source['allocations'] as JsonRow[]:[]).map(a=>String(a['obligation_id']));
  const dependencies = await supabaseAdmin.from('wf_operations').select('source_type,source_id,state,wafeq_id').eq('connection_id', connection).eq('source_type','sf_obligations').eq('operation','invoice.create').eq('state','succeeded').in('source_id', obligationIds);
  if (dependencies.error) throw new Error('dependencies_incomplete');
  const proof = provePaymentSource(request.payload, projection.source, projection.mapping_snapshot, dependencies.data);
+ // Only the owner-enabled worker approves a draft before its payment; the single scoped trial keeps its explicit approval step.
+ if(finalizeDrafts) {
+ const {finalizePaymentOriginals}=await import('./wafeq-payment-finalization.server');
+ const resolvedSource={...source,allocations:(Array.isArray(source['allocations'])?source['allocations'] as JsonRow[]:[]).map(a=>({...a,wafeq_id:a['wafeq_id']??dependencies.data.find(d=>d.source_id===a['obligation_id'])?.wafeq_id}))};
+ await finalizePaymentOriginals(actor,org,connection,provider,request.payload,request.organization,proof.contact,resolvedSource);
+ }
  await preflightStudentPayment(provider, request.payload, request.organization, proof.contact);
 }
 

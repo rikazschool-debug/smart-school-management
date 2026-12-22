@@ -1,0 +1,11 @@
+alter table public.sf_obligations add column invoice_manual_connection_id uuid references public.wf_connections(id);
+create index sf_obligations_manual_connection_idx on public.sf_obligations(invoice_manual_connection_id);
+create or replace function public._wf_import_invoice_guard() returns trigger language plpgsql security definer set search_path=public as $$begin if new.source_type='sf_obligations' and new.state='processing' and exists(select 1 from sf_obligations o where o.id::text=new.source_id and o.invoice_manual_required and (o.invoice_manual_requested_at is null or o.invoice_manual_connection_id is distinct from new.connection_id)) then raise exception 'import_invoice_manual_required'; end if; return new; end$$;
+create or replace function public._wf_request_student_invoices(_actor uuid,_org uuid,_connection uuid,_school uuid,_year uuid,_ids uuid[]) returns void language plpgsql security definer set search_path=public as $$begin
+ perform _wf_connection_authorize(_actor,_org,_connection,'manage');
+ if not _wf_school_allowed(_org,_actor,_school,'view') or not exists(select 1 from schools where id=_school and org_id=_org) then raise exception 'invoice_scope_denied' using errcode='42501'; end if;
+ if cardinality(_ids) not between 1 and 100 or exists(select 1 from unnest(_ids) x where not exists(select 1 from sf_obligations o where o.id=x and o.school_id=_school and o.year_id=_year and o.status='pending')) then raise exception 'invoice_source_scope_changed'; end if;
+ if exists(select 1 from sf_obligations where id=any(_ids) and invoice_manual_connection_id is not null and invoice_manual_connection_id<>_connection) then raise exception 'invoice_connection_conflict'; end if;
+ update sf_obligations set invoice_manual_requested_at=coalesce(invoice_manual_requested_at,now()),invoice_manual_connection_id=_connection where id=any(_ids);
+ perform _wf_audit(_org,_connection,_actor,'invoice.manual_requested',null,jsonb_build_object('school_id',_school,'year_id',_year,'obligation_ids',_ids),null);
+end$$;

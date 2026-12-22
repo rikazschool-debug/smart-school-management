@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ ask: vi.fn(), rpc: vi.fn(), provision: vi.fn(), canPlace: true }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: () => mocks.provision }));
+vi.mock("@/components/student-finance/selected-invoices", () => ({ SelectedStudentInvoices: () => null }));
 vi.mock("@/lib/accounts.functions", () => ({ provisionAccounts: vi.fn() }));
 vi.mock("@/components/confirm", () => ({ ask: mocks.ask, askText: vi.fn() }));
 vi.mock("@/lib/session", () => ({ arabicError: (error: unknown) => String(error) }));

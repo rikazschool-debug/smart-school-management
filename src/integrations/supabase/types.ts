@@ -9164,6 +9164,166 @@ export type Database = {
           },
         ]
       }
+      cpay_test_merchants: {
+        Row: {
+          created_at: string
+          gateway_id: string
+          merchant_email: string | null
+          merchant_id: number
+          merchant_name: string | null
+          merchant_phone: string | null
+          org_id: string
+          product_id: number
+          school_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gateway_id: string
+          merchant_email?: string | null
+          merchant_id: number
+          merchant_name?: string | null
+          merchant_phone?: string | null
+          org_id: string
+          product_id: number
+          school_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          gateway_id?: string
+          merchant_email?: string | null
+          merchant_id?: number
+          merchant_name?: string | null
+          merchant_phone?: string | null
+          org_id?: string
+          product_id?: number
+          school_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cpay_test_merchants_gateway_id_fkey"
+            columns: ["gateway_id"]
+            isOneToOne: false
+            referencedRelation: "pg_gateways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cpay_test_merchants_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cpay_test_merchants_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cpay_test_notifications: {
+        Row: {
+          body_hash: string
+          created_at: string
+          gateway_id: string
+          guid: string
+          request_id: string
+          result: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body_hash: string
+          created_at?: string
+          gateway_id: string
+          guid: string
+          request_id: string
+          result: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          body_hash?: string
+          created_at?: string
+          gateway_id?: string
+          guid?: string
+          request_id?: string
+          result?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cpay_test_notifications_gateway_id_fkey"
+            columns: ["gateway_id"]
+            isOneToOne: false
+            referencedRelation: "pg_gateways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cpay_test_notifications_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "pg_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cpay_test_orders: {
+        Row: {
+          cpay_transaction_id: number | null
+          created_at: string
+          gateway_id: string
+          gateway_revision: number
+          invoice_no: string
+          merchant_id: number
+          order_id: number
+          request_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cpay_transaction_id?: number | null
+          created_at?: string
+          gateway_id: string
+          gateway_revision: number
+          invoice_no: string
+          merchant_id: number
+          order_id: number
+          request_id: string
+          updated_at?: string
+        }
+        Update: {
+          cpay_transaction_id?: number | null
+          created_at?: string
+          gateway_id?: string
+          gateway_revision?: number
+          invoice_no?: string
+          merchant_id?: number
+          order_id?: number
+          request_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cpay_test_orders_gateway_id_merchant_id_fkey"
+            columns: ["gateway_id", "merchant_id"]
+            isOneToOne: false
+            referencedRelation: "cpay_test_merchants"
+            referencedColumns: ["gateway_id", "merchant_id"]
+          },
+          {
+            foreignKeyName: "cpay_test_orders_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "pg_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cr_campaigns: {
         Row: {
           created_at: string
@@ -24721,6 +24881,305 @@ export type Database = {
           },
         ]
       }
+      sanad_academic_actions: {
+        Row: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at: string
+          expires_at: string
+          id: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          result: Json | null
+          school_id: string
+          status: string
+          target_id: string
+          updated_at: string
+          year_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          result?: Json | null
+          school_id: string
+          status?: string
+          target_id: string
+          updated_at?: string
+          year_id: string
+        }
+        Update: {
+          actor?: string
+          before_state?: NonNullable<Json>
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string
+          org_id?: string
+          payload?: NonNullable<Json>
+          result?: Json | null
+          school_id?: string
+          status?: string
+          target_id?: string
+          updated_at?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_academic_actions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_academic_actions_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_academic_actions_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sanad_actions: {
+        Row: {
+          actor: string
+          collection_id: string | null
+          created_at: string
+          error_code: string | null
+          executed_at: string | null
+          expires_at: string
+          id: string
+          org_id: string
+          payload: NonNullable<Json>
+          request_key: string
+          school_id: string
+          status: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          collection_id?: string | null
+          created_at?: string
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at: string
+          id?: string
+          org_id: string
+          payload: NonNullable<Json>
+          request_key: string
+          school_id: string
+          status?: string
+          student_id: string
+        }
+        Update: {
+          actor?: string
+          collection_id?: string | null
+          created_at?: string
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at?: string
+          id?: string
+          org_id?: string
+          payload?: NonNullable<Json>
+          request_key?: string
+          school_id?: string
+          status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_actions_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_actions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_actions_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_actions_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sanad_audit: {
+        Row: {
+          actor: string
+          created_at: string
+          id: number
+          item_count: number
+          org_id: string | null
+          result: string
+          school_id: string | null
+          target_id: string | null
+          tool: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          created_at?: string
+          id?: never
+          item_count?: number
+          org_id?: string | null
+          result: string
+          school_id?: string | null
+          target_id?: string | null
+          tool: string
+        }
+        Update: {
+          actor?: string
+          created_at?: string
+          id?: never
+          item_count?: number
+          org_id?: string | null
+          result?: string
+          school_id?: string | null
+          target_id?: string | null
+          tool?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_audit_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_audit_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sanad_placements: {
+        Row: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at: string
+          enrollment_id: string | null
+          error_code: string | null
+          executed_at: string | null
+          expires_at: string
+          id: string
+          org_id: string
+          school_id: string
+          section_id: string
+          status: string
+          student_id: string
+          year_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at?: string
+          enrollment_id?: string | null
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at?: string
+          id?: string
+          org_id: string
+          school_id: string
+          section_id: string
+          status?: string
+          student_id: string
+          year_id: string
+        }
+        Update: {
+          actor?: string
+          before_state?: NonNullable<Json>
+          created_at?: string
+          enrollment_id?: string | null
+          error_code?: string | null
+          executed_at?: string | null
+          expires_at?: string
+          id?: string
+          org_id?: string
+          school_id?: string
+          section_id?: string
+          status?: string
+          student_id?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_placements_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_placements_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       school_day_settings: {
         Row: {
           day_end: string | null
@@ -26638,6 +27097,9 @@ export type Database = {
           created_at: string
           due_date: string | null
           id: string
+          invoice_manual_connection_id: string | null
+          invoice_manual_requested_at: string | null
+          invoice_manual_required: boolean
           kind: string
           manual_override: boolean
           original: number
@@ -26658,6 +27120,9 @@ export type Database = {
           created_at?: string
           due_date?: string | null
           id?: string
+          invoice_manual_connection_id?: string | null
+          invoice_manual_requested_at?: string | null
+          invoice_manual_required?: boolean
           kind: string
           manual_override?: boolean
           original: number
@@ -26677,6 +27142,9 @@ export type Database = {
           created_at?: string
           due_date?: string | null
           id?: string
+          invoice_manual_connection_id?: string | null
+          invoice_manual_requested_at?: string | null
+          invoice_manual_required?: boolean
           kind?: string
           manual_override?: boolean
           original?: number
@@ -26691,6 +27159,13 @@ export type Database = {
           year_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "sf_obligations_invoice_manual_connection_id_fkey"
+            columns: ["invoice_manual_connection_id"]
+            isOneToOne: false
+            referencedRelation: "wf_connections"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sf_obligations_price_id_fkey"
             columns: ["price_id"]
@@ -26969,6 +27444,49 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sf_payers: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          school_id: string
+          student_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          school_id: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          school_id?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_payers_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_payers_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
             referencedColumns: ["id"]
           },
         ]
@@ -28071,6 +28589,7 @@ export type Database = {
           education_tax_verified_at: string | null
           education_tax_verified_by: string | null
           email: string | null
+          excel_invoice_manual: boolean
           full_name: string
           gender: string | null
           id: string
@@ -28106,6 +28625,7 @@ export type Database = {
           education_tax_verified_at?: string | null
           education_tax_verified_by?: string | null
           email?: string | null
+          excel_invoice_manual?: boolean
           full_name: string
           gender?: string | null
           id?: string
@@ -28140,6 +28660,7 @@ export type Database = {
           education_tax_verified_at?: string | null
           education_tax_verified_by?: string | null
           email?: string | null
+          excel_invoice_manual?: boolean
           full_name?: string
           gender?: string | null
           id?: string
@@ -35626,6 +36147,12 @@ export type Database = {
         Returns: string
       }
       _att_announce_section: { Args: { _student: string }; Returns: string }
+      _att_approval_recipients: {
+        Args: { _school: string }
+        Returns: {
+          user_id: string
+        }[]
+      }
       _att_build_review: {
         Args: { _actor: string; _date: string; _now?: string; _school: string }
         Returns: Json
@@ -35677,6 +36204,15 @@ export type Database = {
       _att_expected: {
         Args: { _date: string; _school: string }
         Returns: string[]
+      }
+      _att_nonvice_base: {
+        Args: {
+          _action: string
+          _school: string
+          _section: string
+          _uid: string
+        }
+        Returns: boolean
       }
       _att_notify_guardians: {
         Args: {
@@ -37160,6 +37696,89 @@ export type Database = {
         }[]
       }
       _course_title: { Args: { _course: string }; Returns: string }
+      _cpay_test_bind: {
+        Args: {
+          _invoice: string
+          _merchant: number
+          _order: number
+          _request: string
+        }
+        Returns: undefined
+      }
+      _cpay_test_config_save: {
+        Args: {
+          _actor: string
+          _cipher: string
+          _config: Json
+          _email: string
+          _gateway: string
+          _merchant: number
+          _name: string
+          _org: string
+          _phone: string
+          _product: number
+          _school: string
+        }
+        Returns: string
+      }
+      _cpay_test_confirm: {
+        Args: {
+          _amount: number
+          _due: number
+          _gateway: string
+          _guid: string
+          _hash: string
+          _invoice: string
+          _merchant: number
+          _product: number
+          _status: number
+          _transaction: number
+        }
+        Returns: Json
+      }
+      _cpay_test_event: {
+        Args: { _actor: string; _event: string; _gateway: string }
+        Returns: undefined
+      }
+      _cpay_test_merchant_save: {
+        Args: {
+          _actor: string
+          _gateway: string
+          _merchant: number
+          _product: number
+          _school: string
+        }
+        Returns: undefined
+      }
+      _cpay_test_merchant_save_v2: {
+        Args: {
+          _actor: string
+          _email: string
+          _gateway: string
+          _merchant: number
+          _name: string
+          _phone: string
+          _product: number
+          _school: string
+        }
+        Returns: undefined
+      }
+      _cpay_test_notification_order: {
+        Args: {
+          _gateway: string
+          _guid: string
+          _hash: string
+          _invoice: string
+          _merchant: number
+        }
+        Returns: Json
+      }
+      _cpay_test_order_get: {
+        Args: { _gateway: string; _order: number }
+        Returns: Json
+      }
+      _cpay_workspace: { Args: { _actor: string; _org: string }; Returns: Json }
+      _cpay_workspace_read: { Args: { _org: string }; Returns: Json }
       _cr_eligible: {
         Args: { _campaign: string; _student: string }
         Returns: boolean
@@ -40783,6 +41402,21 @@ export type Database = {
         }
         Returns: undefined
       }
+      _wf_operations_search: {
+        Args: {
+          _connection: string
+          _from?: string
+          _offset?: number
+          _operation?: string
+          _org: string
+          _q?: string
+          _school?: string
+          _state?: string
+          _to?: string
+          _until?: string
+        }
+        Returns: Json
+      }
       _wf_owner: { Args: { _actor: string; _org: string }; Returns: boolean }
       _wf_p2_authorize: {
         Args: {
@@ -41193,6 +41827,17 @@ export type Database = {
           _lease: string
           _revision: number
           _tokens: Json
+        }
+        Returns: undefined
+      }
+      _wf_request_student_invoices: {
+        Args: {
+          _actor: string
+          _connection: string
+          _ids: string[]
+          _org: string
+          _school: string
+          _year: string
         }
         Returns: undefined
       }
@@ -46625,7 +47270,37 @@ export type Database = {
         Returns: undefined
       }
       run_file_cleanup: { Args: Record<PropertyKey, never>; Returns: Json }
+      sanad_academic_execute: { Args: { _action: string }; Returns: Json }
+      sanad_academic_prepare: {
+        Args: { _kind: string; _p: Json; _school: string; _year: string }
+        Returns: Json
+      }
       sanad_alerts_tick: { Args: Record<PropertyKey, never>; Returns: number }
+      sanad_collection_execute: { Args: { _action: string }; Returns: Json }
+      sanad_collection_prepare: {
+        Args: { _p: Json; _student: string }
+        Returns: Json
+      }
+      sanad_log: {
+        Args: {
+          _count?: number
+          _result: string
+          _school: string
+          _target: string
+          _tool: string
+        }
+        Returns: undefined
+      }
+      sanad_placement_execute: { Args: { _action: string }; Returns: Json }
+      sanad_placement_prepare: {
+        Args: {
+          _school: string
+          _section: string
+          _student: string
+          _year: string
+        }
+        Returns: Json
+      }
       save_attendance_policy: {
         Args: {
           _effective_from: string
@@ -46970,6 +47645,10 @@ export type Database = {
         Args: { _p: Json; _request_key: string; _student: string }
         Returns: string
       }
+      sf_collection_credit_status: {
+        Args: { _school: string; _student: string }
+        Returns: Json
+      }
       sf_collection_lines: {
         Args: { _school: string; _year: string }
         Returns: Json
@@ -47104,6 +47783,11 @@ export type Database = {
         }
         Returns: undefined
       }
+      sf_payer_save: {
+        Args: { _name: string; _student: string }
+        Returns: string
+      }
+      sf_payers_for: { Args: { _student: string }; Returns: Json }
       sf_pending_creation: {
         Args: { _school: string; _year: string }
         Returns: Json
@@ -48524,6 +49208,21 @@ export type Database = {
           _org: string
           _school?: string
           _to?: string
+        }
+        Returns: Json
+      }
+      wf_operations_search: {
+        Args: {
+          _connection: string
+          _from?: string
+          _offset?: number
+          _operation?: string
+          _org: string
+          _q?: string
+          _school?: string
+          _state?: string
+          _to?: string
+          _until?: string
         }
         Returns: Json
       }

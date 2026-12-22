@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { wafeqStatementControl, wafeqStatementDateView, wafeqStatementMovementKind } from '@/lib/wafeq/statement';
+import { wafeqStatementControl, wafeqStatementDateView, wafeqStatementMovementKind, wafeqStatementMovementDetail } from '@/lib/wafeq/statement';
 
 const documents = {
   invoices: [{ id: 'inv_1', invoice_number: 'INV-1', status: 'PARTIALLY_PAID', currency: 'SAR', balance: '150.00' }],
@@ -31,4 +31,23 @@ it('classifies only exact official references and preserves the opening balance 
   expect(wafeqStatementDateView('0.00', lines, '2026-12-16', '2026-12-16')).toMatchObject({ opening: '250.00', closing: '150.00' });
   expect(wafeqStatementDateView('0.00', lines, '2026-12-15', '2026-12-15')).toMatchObject({ opening: '250.00', closing: '250.00', lines: [] });
   expect(() => wafeqStatementDateView('0.00', lines, '2026-12-17', '2026-12-16')).toThrow('invalid_statement_period');
+});
+
+it('uses tuition wording from the exact Wafeq invoice instead of the journal reference',()=>{
+ const docs={...documents,invoices:[{...documents.invoices[0]!,journal:'journal-1',line_items:[{description:'رسوم دراسية | الطفولة المبكرة | الثاني\nالفصل الدراسي 1'}]}]};
+ expect(wafeqStatementMovementDetail(['journal-1'],'INV-1',docs)).toEqual({kind:'invoice',reference:'INV-1',description:'رسوم دراسية | الطفولة المبكرة | الثاني\nالفصل الدراسي 1'});
+});
+it('does not invent tuition for an unknown or ambiguous journal identity',()=>{
+ expect(wafeqStatementMovementDetail(['unknown'],'وصف القيد الأصلي',documents)).toEqual({kind:'adjustment',reference:'unknown',description:'وصف القيد الأصلي'});
+ const docs={...documents,invoices:[{...documents.invoices[0]!,journal:'same'},{id:'other',journal:'same',line_items:[{description:'لا تعرض وصف طالب آخر'}]}]};
+ expect(wafeqStatementMovementDetail(['same'],'وصف القيد',docs)).toMatchObject({kind:'adjustment',description:'وصف القيد'});
+});
+it('uses exact allocated invoice descriptions for payments without inventing an official number', () => {
+ const docs = { ...documents, invoices: [{ ...documents.invoices[0]!, line_items: [{ description: 'الرسوم الدراسية — الفصل الأول' }] }], payments: [{ ...documents.payments[0]!, reference: '', journal: 'jou_1' }] };
+ expect(wafeqStatementMovementDetail(['jou_1'], 'Invoice payment for invoice INV-1', docs)).toEqual({ kind: 'payment', reference: '', description: 'الرسوم الدراسية — الفصل الأول' });
+ expect(wafeqStatementMovementDetail(['jou_unknown'], 'jou_unknown', docs)).toEqual({ kind: 'adjustment', reference: '', description: '' });
+});
+it('retains a long real Wafeq invoice number without abbreviating or renumbering it', () => {
+ const number = 'RZ-TEST-f301821e-0dc4-46f1-be8b-700a2d9848fd';
+ expect(wafeqStatementMovementDetail(['jou_1'], '', { ...documents, invoices: [{ id: 'inv_1', invoice_number: number, journal: 'jou_1' }] }).reference).toBe(number);
 });

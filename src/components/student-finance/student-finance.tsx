@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Bus, CreditCard, Percent, Receipt, RotateCcw, History, Users, Wallet, CircleCheck, type LucideIcon } from "lucide-react";
@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { selectCls } from "@/components/ui/native-select";
 import { ask, askText } from "@/components/confirm";
 import { LoadingState, ErrorState } from "@/components/states";
-import { ReceiptButtons, receiptLines } from "./finance-tools";
+import { WafeqAccountDocuments } from "./wafeq-account-documents";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
 import { SF_KEY, num, validAllocation, type Obligation } from "@/lib/student-finance/labels";
@@ -18,11 +18,13 @@ import { channelSelection, collectionNeedsEvidence, type CollectionChannel } fro
 import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, paymentState, lazyMap, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 import { GatewayDetails } from "./gateway-details";
+import { CollectionProgress } from "./collection-progress";
 import { WafeqStudentInvoices } from "./wafeq-invoices";
 import { useServerFn } from '@tanstack/react-start';
 import { processRecordedStudentCollection } from '@/lib/wafeq-financial.functions';
 import { completeCollectionHandoff, recordCollectionOnce } from '@/lib/student-finance/collection-handoff';
-import { readStudentCollectionHistory, receiptAcademicYears, receiptYearLabel } from '@/lib/student-finance/receipt-history';
+import { distributeCollection } from "@/lib/student-finance/allocation";
+import { readStudentCollectionHistory, receiptYearLabel } from '@/lib/student-finance/receipt-history';
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 export type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
@@ -42,7 +44,6 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
   const [started, setStarted] = useState(false);
   useEffect(() => { if (startCollect && !started && year !== undefined && q.data?.caps["collect"]) { setStarted(true); setDlg("collect"); } }, [startCollect, started, q.data, year]);
   const tq = useQuery({ queryKey: [...SF_KEY, "transfer-files", studentId], queryFn: async () => { const { data, error } = await db.rpc("sf_transfer_files", { _student: studentId }); if (error) throw error; return data as TransferFile[]; }, retry: false });
-  const rq = useQuery({ queryKey: [...SF_KEY, "student-receipts", studentId], queryFn: async () => { const { data, error } = await db.rpc("sf_student_receipts", { _student: studentId }); if (error) throw error; return data as Row[]; }, retry: false });
   const history = useQuery({ enabled: !!q.data, queryKey: [...SF_KEY, 'collection-history', studentId, q.data?.years], queryFn: () => readStudentCollectionHistory(q.data!.years,
     async id => { const result = await db.rpc('year_allowed', { _year: id }); if (result.error) throw result.error; return result.data === true; },
     async id => { const result = await db.rpc('sf_get', { _student: studentId, _year: id }); if (result.error) throw result.error; return result.data as Fin; }), retry: false });
@@ -63,7 +64,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
     <div dir="rtl" className="space-y-4 text-start">
       <div className="flex flex-wrap items-center gap-2">
         <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={year ?? ""} onChange={(e) => setYear(e.target.value)}>{f.years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}<option value="">{tx("sf.631")}</option></select>
-        <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
+        <StatementButton students={[{ id: studentId, name: String(f.student["name"]) }]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
         <WafeqStudentInvoices key={studentId} studentId={studentId} obligations={f.obligations} />
         <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{tx("sf.632")}</span>
       </div>
@@ -82,7 +83,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
       </div>
 
       {year && <PreviousBalances prev={prev} canSetup={!!f.caps["setup"]} onCredit={(p, refund) => setCreditFor({ p, refund })} />}
-      {f.credit_moves?.length > 0 && <Section title={tx("sf.586")}>{f.credit_moves.map((m) => <div key={m["id"]} className="flex flex-wrap gap-2 text-xs"><b>{m["kind"] === "refund" ? tx("sf.587") : tx("sf.588")}</b><span>{money(m["amount"])}</span><span className="text-muted-foreground">{new Date(m["created_at"]).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh" })}</span>{m["reason"] && <span className="text-muted-foreground">— {m["reason"]}</span>}</div>)}</Section>}
+      {f.credit_moves?.length > 0 && <Section title={tx("sf.586")}>{f.credit_moves.map((m) => <div key={m["id"]} className="flex flex-wrap gap-2 text-xs"><b>{m["kind"] === "refund" ? tx("sf.587") : tx("sf.588")}</b><span>{money(m["amount"])}</span><span className="text-muted-foreground">{new Date(m["created_at"]).toLocaleDateString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</span>{m["reason"] && <span className="text-muted-foreground">— {m["reason"]}</span>}</div>)}</Section>}
 
       <div className="grid gap-x-6 gap-y-2 md:grid-cols-2">
       <Section title={tx("sf.257")} count={f.transport.length}>{f.transport.length ? f.transport.map((t) => <div key={t["id"]} className="flex flex-wrap gap-2 text-xs"><b>{TERM_LABEL(t["term"])}</b>{t["active"] ? <><span>{TRANSPORT_LABEL[t["transport_type"]]}</span><span>{tx("sf.243")} {t["bus"]?.code ?? "—"} ({t["bus"]?.plate ?? ""})</span><span>{tx("sf.032")} {t["starts"]}</span></> : <span className="text-muted-foreground">{tx("sf.068")}</span>}<span className="w-full break-words">العنوان: {t["address"] || "—"}</span>{t["exempt"] && <span className="rounded bg-muted px-1">{tx("sf.293")}</span>}</div>) : <EmptyDetail text={tx("sf.589")} />}</Section>
@@ -108,8 +109,9 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span>{c["method_snapshot"]?.["name"] ?? METHOD_LABEL[c["method"]]}</span><span className="tabular-nums" dir="ltr">{c["paid_at"]}</span>{c["ref"] && <span>{tx("sf.637")} <bdi>{c["ref"]}</bdi></span>}</div>
               <GatewayDetails row={c} />
               {!!c["wafeq_id"] && <p className="text-xs">سند وافق المحفوظ: <bdi>{String(c["wafeq_id"])}</bdi></p>}
+              {f.caps["collect"] && <CollectionProgress studentId={studentId} collectionId={String(c["id"])} />}
             </div>
-            {(() => { const r = rq.data?.find((x) => x["collection_id"] === c["id"]); return r ? <div className="flex flex-wrap items-center gap-2"><span className="rounded-md bg-muted px-2 py-1 font-mono text-xs" dir="ltr">{r["number"]}</span><span className="text-xs">{tx('sf.063')}: <bdi>{receiptAcademicYears(r).map(receiptYearLabel).join('، ')}</bdi></span><ReceiptButtons r={r} /></div> : <span className="text-xs">{(c['fee_years'] ?? []).map(receiptYearLabel).join('، ')}</span>; })()}
+            <WafeqAccountDocuments mode="receipts" students={[{id:studentId,name:String(f.student["name"])}]} {...(typeof c["wafeq_id"] === 'string' && c["wafeq_id"] ? {paymentId:c["wafeq_id"]}:{})} />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-2 empty:hidden">
           {c["method"] === "bank" && <TransferFiles files={(tq.data ?? []).filter((x) => x.collection_id === c["id"])} />}
@@ -122,7 +124,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
       {f.events.length > 0 && <Section title={tx("sf.604")} count={f.events.length}>
         <ol className="ms-2 border-s border-border">{[...f.events].reverse().slice(0, 30).map((e) => <li key={e["id"]} className="relative ps-5 py-3 first:pt-1 last:pb-1">
           <span aria-hidden className="absolute -start-1 top-4 size-2 rounded-full bg-primary ring-4 ring-background" />
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span className="text-sm font-medium">{EVENT_LABEL[e["action"]] ?? e["action"]}</span><time className="text-xs tabular-nums text-muted-foreground" dateTime={e["created_at"]}>{new Date(e["created_at"]).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" })}</time></div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"><span className="text-sm font-medium">{EVENT_LABEL[e["action"]] ?? e["action"]}</span><time className="text-xs tabular-nums text-muted-foreground" dateTime={e["created_at"]}>{new Date(e["created_at"]).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</time></div>
           {e["reason"] && <p className="mt-1 break-words text-xs text-muted-foreground">{e["reason"]}</p>}
         </li>)}</ol>
       </Section>}
@@ -202,6 +204,20 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const open = [...f.obligations, ...(f.previous ?? []).map((p) => p.obligation)].filter((o, i, all) => o.status === "pending" && num(o.balance.remaining) > 0 && all.findIndex((x) => x.id === o.id) === i);
   const [amounts, setAmounts] = useState<Record<string, string>>({});
   const [v, setV] = useState({ method: "cash", paid_at: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }), ref: "", payer: "", notes: "", collection_confirmed:false });
+  const [distributionAmount, setDistributionAmount] = useState("");
+  const [distribution, setDistribution] = useState<ReturnType<typeof distributeCollection> | null>(null);
+  const creditStatus = useQuery({ queryKey: [...SF_KEY, 'credit-status', studentId, String(f.student['school_id'])], queryFn: async () => { const r = await db.rpc('sf_collection_credit_status' as never, { _student: studentId, _school: f.student['school_id'] } as never); if (r.error) throw r.error; return r.data as unknown as { ready: boolean; reason: string | null }; }, retry: false });
+  const [payerName, setPayerName] = useState("");
+  const [newPayer, setNewPayer] = useState(false);
+  const [cashReference, setCashReference] = useState(false);
+  const payers = useQuery({ queryKey: [...SF_KEY,"payers",studentId], queryFn: async () => {
+    const result = await db.rpc("sf_payers_for" as never,{_student:studentId} as never);
+    if (result.error) throw result.error;
+    const value = (result.data ?? {}) as { saved?: {id:string;name:string}[]; default_name?: string|null };
+    return { saved: Array.isArray(value.saved) ? value.saved : [], default_name: value.default_name ?? null };
+  } });
+  useEffect(() => { if (payers.data?.default_name) setPayerName(name => name || payers.data!.default_name!); }, [payers.data]);
+  const payerOptions = [...new Set([payers.data?.default_name, ...(payers.data?.saved ?? []).map(p => p.name), ...(!newPayer && payerName ? [payerName] : [])].filter((name): name is string => !!name))];
   const [receipt, setReceipt] = useState<Row | null>(null);
   const [recordedId, setRecordedId] = useState(''), [receiptBusy, setReceiptBusy] = useState(false);
   const [uncertain, setUncertain] = useState(false);
@@ -245,8 +261,9 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const needsEvidence=collectionNeedsEvidence(chMethod?.config??{});
   const channelOk = recoveryReady && selected.ok && (!needsEvidence || (v.collection_confirmed && !!v.ref.trim()));
   const rows = open.filter((o) => amounts[o.id]).map((o) => ({ obligation_id: o.id, amount: Number(amounts[o.id]) }));
-  const ok = channelOk && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
-  const total = rows.reduce((s, r) => s + r.amount, 0);
+  const creditAmount = distribution ? Number(distribution.excess) : 0;
+  const ok = channelOk && (creditAmount === 0 || creditStatus.data?.ready === true) && payerName.trim().length <= 160 && (!distribution || distribution.canConfirm) && rows.length > 0 && rows.every((r) => validAllocation(r.amount, num(open.find((o) => o.id === r.obligation_id)?.balance.remaining)));
+  const total = rows.reduce((s, r) => s + r.amount, 0) + creditAmount;
   const findRecorded = async () => {
     const r=await db.rpc('sf_get',{_student:studentId});
     const account=r.data as unknown as {collections?:Row[]}|null;
@@ -257,9 +274,10 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const m = useMutation({
     mutationFn: async () => {
       if(!channelOk)throw new Error("وسيلة القبض غير متاحة؛ تحقق من المنفذ والصلاحيات أولًا");
+      if (creditAmount > 0 && creditStatus.data?.ready !== true) throw new Error(creditStatus.data?.reason ?? 'تعذر التحقق من معالجة الرصيد الدائن في وافق');
       // a bank transfer is recorded like any payment (balance + receipt at once) and also queued for the accountant's review; other methods need no review
       const data = await recordCollectionOnce({
-        record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), allocations: rows } }),
+        record: async () => await db.rpc((v.method === "bank" ? "sf_transfer_submit" : "sf_collect") as "sf_collect", { _student: studentId, _request_key: key, _p: { ...v, ...(payerName.trim() ? { payer_name: payerName.trim() } : {}), ...(useChannels && outlet && chMethod ? { outlet_id: outlet.id, method_id: chMethod.id } : {}), ...(creditAmount > 0 && distribution ? { credit_amount: distribution.excess, received_amount: distribution.received } : {}), allocations: rows } }),
         findExisting: findRecorded,
       });
       // the transfer image is optional and attached after the payment exists; a failed upload never undoes the payment
@@ -270,7 +288,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
         readReceipt: async () => {const r=await db.rpc("sf_student_receipts",{_student:studentId});return {data:r.data as Row[] | null,error:r.error};},
       });
     },
-    onSuccess: (result) => { saveRecovery('recorded', result.collectionId); setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success(result.receipt ? tx("sf.t48", { p0: String(result.receipt["number"]) }) : tx("sf.612")); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){saveRecovery('uncertain');setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
+    onSuccess: (result) => { saveRecovery('recorded', result.collectionId); setUncertain(false); setRecordedId(result.collectionId); setOfficialReceiptId(result.officialDocumentId ?? ''); void qc.invalidateQueries({queryKey:SF_KEY}); void qc.invalidateQueries({queryKey:['wafeq']}); if (v.method === "bank") toast.info("أُرسلت الحوالة لمراجعة المحاسب"); toast.success("سُجل السداد في ركاز؛ تأكيد السند من وافق مستقل"); result.warnings.forEach(w=>toast.warning(w)); if (result.receipt) setReceipt(result.receipt); }, onError: (e) => {if(e instanceof Error && e.message==='collection_result_unknown'){saveRecovery('uncertain');setUncertain(true);toast.warning('نتيجة التسجيل غير محسومة. تحقق من السداد المسجل دون إعادة إرساله.');}else toast.error(arabicError(e));},
   });
   if(uncertain) return <Dialog open onOpenChange={()=>{}}><DialogContent dir="rtl"><DialogHeader><DialogTitle>نتيجة السداد غير محسومة</DialogTitle></DialogHeader><p>لا يُسمح بتسجيله مرة أخرى قبل التحقق من النتيجة الأصلية.</p><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await findRecorded();if(r.error)throw r.error;if(r.data){
       const id=r.data.id;
@@ -281,38 +299,42 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
       saveRecovery('recorded',id);setRecordedId(id);setOfficialReceiptId(result.officialDocumentId??'');setReceipt(result.receipt);setUncertain(false);
       result.warnings.forEach(w=>toast.warning(w));void qc.invalidateQueries({queryKey:SF_KEY});void qc.invalidateQueries({queryKey:['wafeq']});
     }else toast.warning('لم تظهر نتيجة مؤكدة بعد؛ لا تُعد تسجيل السداد.');}catch{toast.warning('تعذر التحقق؛ لم يُرسل سداد آخر.');}finally{setReceiptBusy(false);}}}>تحقق من السداد المسجل</Button></DialogContent></Dialog>;
-  if (recordedId && !receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد بالفعل</DialogTitle></DialogHeader><p>{officialReceiptId ? 'حُفظ سند وافق؛ يمكنك عرضه وطباعة نسخته الرسمية دون إعادة تسجيل السداد.' : 'تعذرت قراءة نسخة السند الآن. لا تُعد تسجيل السداد؛ أعد قراءة السند الموجود فقط.'}</p><bdi>{recordedId}</bdi>{officialReceiptId && <><p>سند وافق: <bdi>{officialReceiptId}</bdi></p><WafeqStudentInvoices studentId={studentId} obligations={f.obligations} /></>}<div className="flex gap-2"><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.rpc('sf_student_receipts',{_student:studentId});if(r.error)throw r.error;const saved=(r.data as Row[] | null)?.find(x=>x['collection_id']===recordedId);if(saved)setReceipt(saved);else toast.info('لم تظهر نسخة السند بعد؛ يبقى السداد محفوظًا.');}catch(e){toast.error(arabicError(e));}finally{setReceiptBusy(false);}}}>إعادة قراءة السند</Button><Button variant="outline" onClick={()=>finish(true)}>إغلاق</Button></div></DialogContent></Dialog>;
-  if (receipt) return (
-    <Dialog open onOpenChange={(o) => !o && finish(true)}>
-      <DialogContent dir="rtl" className="max-w-xl">
-        <DialogHeader><DialogTitle>{tx("sf.m_rcpt")} {String(receipt["number"])}</DialogTitle></DialogHeader>
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-xl border bg-card p-3 text-sm">{receiptLines(receipt).map(([a, b], i) => <Fragment key={i}><dt className="text-muted-foreground">{a}</dt><dd className="font-medium">{b}</dd></Fragment>)}{v.method === "bank" && <><dt className="text-muted-foreground">{tx("sf.641")}</dt><dd className="font-medium">{transfer.length ? transfer.map((x) => x.name).join(tx("sf.011")) : tx("sf.613")}</dd></>}</dl>
-        <div className="flex gap-2"><ReceiptButtons r={receipt} /><Button className="ms-auto" onClick={()=>finish(true)}>{tx("sf.642")}</Button></div>
-      </DialogContent>
-    </Dialog>
-  );
+  if (recordedId && !receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد بالفعل</DialogTitle></DialogHeader><p>{officialReceiptId ? 'حُفظ سند وافق؛ يمكنك عرضه وطباعة نسخته الرسمية دون إعادة تسجيل السداد.' : 'تعذرت قراءة نسخة السند الآن. لا تُعد تسجيل السداد؛ أعد قراءة السند الموجود فقط.'}</p><bdi>{recordedId}</bdi>{officialReceiptId && <p>تأكد ارتباط سند في وافق؛ يُعرض رقمه الرسمي عند فتح السند.</p>}<WafeqAccountDocuments mode="receipts" students={[{id:studentId,name:String(f.student["name"])}]} {...(officialReceiptId?{paymentId:officialReceiptId}:{})} /><div className="flex gap-2"><Button disabled={receiptBusy} onClick={async()=>{setReceiptBusy(true);try{const r=await db.rpc('sf_student_receipts',{_student:studentId});if(r.error)throw r.error;const saved=(r.data as Row[] | null)?.find(x=>x['collection_id']===recordedId);if(saved)setReceipt(saved);else toast.info('لم تظهر نسخة السند بعد؛ يبقى السداد محفوظًا.');}catch(e){toast.error(arabicError(e));}finally{setReceiptBusy(false);}}}>إعادة قراءة السند</Button><Button variant="outline" onClick={()=>finish(true)}>إغلاق</Button></div></DialogContent></Dialog>;
+  if (receipt) return <Dialog open onOpenChange={o=>!o&&finish(true)}><DialogContent dir="rtl"><DialogHeader><DialogTitle>سُجل السداد في ركاز</DialogTitle></DialogHeader><p>هذا تأكيد تسجيل داخلي وليس سند قبض رسميًا. السند وأرقامه ومبالغه تُقرأ من وافق فقط بعد تأكيده.</p><WafeqAccountDocuments students={[{id:studentId,name:String(f.student["name"])}]} mode="receipts" {...(officialReceiptId?{paymentId:officialReceiptId}:{})} /><Button onClick={()=>finish(true)}>إغلاق</Button></DialogContent></Dialog>;
+  const carried = (o: Obligation) => prevYear.has(o.id);
+  const distribute = () => { try {
+    const preview = distributeCollection(distributionAmount,open.map(o => ({id:o.id,kind:o.kind,remaining:String(o.balance.remaining),carried:carried(o)})),true);
+    setDistribution(preview); setAmounts(Object.fromEntries(preview.rows.filter(row => Number(row.allocated)>0).map(row=>[row.id,row.allocated])));
+  } catch(e) { setDistribution(null); toast.error(arabicError(e)); } };
   const remainingAll = open.reduce((s, o) => s + num(o.balance.remaining), 0);
   return (
     <Dialog open onOpenChange={(o) => !o && !m.isPending && finish(false)}>
-      <DialogContent dir="rtl" className="max-h-[92dvh] w-[96vw] max-w-3xl gap-0 overflow-y-auto p-0 sm:max-w-3xl">
+      <DialogContent dir="rtl" className="flex max-h-[92dvh] w-[96vw] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-4xl">
         <DialogHeader className="border-b bg-muted/30 px-4 py-5 pe-12 sm:px-6 sm:pe-12">
           <DialogTitle className="flex min-w-0 items-center gap-3 text-lg"><span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><CreditCard className="size-5" /></span><span className="min-w-0 break-words">{tx("sf.635")}<span className="mt-1 block text-sm font-normal text-muted-foreground">{f.student["name"]}</span></span></DialogTitle>
         </DialogHeader>
-        <div className="space-y-6 px-4 py-5 sm:px-6">
-          <div className="grid grid-cols-2 gap-4 border-b pb-4"><div><p className="text-xs text-muted-foreground">{tx("sf.643")}</p><p className="mt-1 text-lg font-bold tabular-nums">{money(remainingAll)}</p></div><div className="border-s ps-4"><p className="text-xs text-muted-foreground">{tx("sf.644")}</p><p className="mt-1 text-lg font-bold tabular-nums text-primary">{money(total)}</p></div></div>
-          <section className="space-y-2">
+        <div className="min-h-0 space-y-5 overflow-y-auto bg-muted/20 px-4 py-5 sm:px-6">
+          <div className="grid grid-cols-2 gap-3"><div className="rounded-xl border bg-card p-4"><p className="text-xs text-muted-foreground">{tx("sf.643")}</p><p className="mt-2 text-xl font-bold tabular-nums">{money(remainingAll)}</p></div><div className="rounded-xl border border-primary/20 bg-primary/5 p-4"><p className="text-xs text-muted-foreground">{tx("sf.644")}</p><p className="mt-2 text-xl font-bold tabular-nums text-primary">{money(total)}</p></div></div>
+          <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-5">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><h4 className="min-w-0 text-sm font-bold">{tx("sf.645")}</h4>
-              <Button size="sm" variant="outline" onClick={() => setAmounts(Object.fromEntries(open.map((o) => [o.id, String(o.balance.remaining)])))}>{tx("sf.646")}</Button></div>
+              <Button size="sm" variant="outline" onClick={() => { setDistribution(null); setAmounts(Object.fromEntries(open.map((o) => [o.id, String(o.balance.remaining)]))); }}>{tx("sf.646")}</Button></div>
+            <div className="grid gap-3 rounded-xl bg-muted/40 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <label className="grid gap-2 text-sm font-medium">مبلغ السداد<Input className="h-11 bg-background" aria-label="مبلغ توزيع السداد" inputMode="decimal" dir="ltr" placeholder="0.00" value={distributionAmount} onChange={e => {setDistributionAmount(e.target.value);setDistribution(null);setAmounts({});}} /></label>
+              <Button className="h-11" type="button" variant="outline" onClick={distribute}>توزيع مبلغ السداد</Button>
+              <p className="text-xs leading-6 text-muted-foreground sm:col-span-2">الرسوم المرحلة من العام السابق أولًا، ثم النقل، ثم الدراسة، ثم باقي الرسوم. تجاوز موعد الاستحقاق وحده لا يجعل رسوم العام الحالي رسومًا مرحلة.</p>
+              {distribution && <p className="text-sm font-semibold sm:col-span-2">المستلم {distribution.received} · المخصص للفواتير {distribution.allocated} · الرصيد الدائن {distribution.excess}</p>}
+              {creditAmount > 0 && creditStatus.data?.ready !== true && <p role="alert" className="text-sm text-destructive sm:col-span-2">{creditStatus.data?.reason ?? 'تعذر التحقق من معالجة الرصيد الدائن في وافق'}؛ المعاينة متاحة، والتأكيد متوقف دون تغيير أي مبلغ.</p>}
+            </div>
             <div className="divide-y rounded-lg border bg-card">
-              {open.map((o) => <div key={o.id} className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)}</p>{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: fy(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:w-56"><div className="min-w-0"><Input aria-label={tx("sf.t49", { p0: obLabel(o) })} className="h-11 w-full text-end tabular-nums" dir="ltr" type="number" min={0} step="0.01" placeholder="0.00" value={amounts[o.id] ?? ""} onChange={(e) => setAmounts({ ...amounts, [o.id]: e.target.value })} /></div><Button size="sm" variant="secondary" className="h-11 shrink-0" onClick={() => setAmounts({ ...amounts, [o.id]: String(o.balance.remaining) })}>{tx("sf.647")}</Button></div>
+              {open.map((o) => <div key={o.id} className={"grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center " + (carried(o) ? "rounded-lg border border-destructive/40 bg-destructive/5" : "")}>
+                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)} {carried(o) && <span className="ms-2 inline-block rounded-full bg-destructive/10 px-2 py-0.5 text-xs text-destructive">مرحلة من عام سابق</span>}</p>{distribution && <p className="text-xs">المخصص {distribution.rows.find(r=>r.id===o.id)?.allocated} · المتبقي بعد السداد {distribution.rows.find(r=>r.id===o.id)?.after}</p>}{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: fy(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:w-56"><div className="min-w-0"><Input aria-label={tx("sf.t49", { p0: obLabel(o) })} className="h-11 w-full text-end tabular-nums" dir="ltr" type="number" min={0} step="0.01" placeholder="0.00" value={amounts[o.id] ?? ""} onChange={(e) => { setDistribution(null); setAmounts({ ...amounts, [o.id]: e.target.value }); }} /></div><Button size="sm" variant="secondary" className="h-11 shrink-0" onClick={() => { setDistribution(null); setAmounts({ ...amounts, [o.id]: String(o.balance.remaining) }); }}>{tx("sf.647")}</Button></div>
               </div>)}
               {!open.length && <p className="p-4 text-center text-sm text-muted-foreground">{tx("sf.648")}</p>}
             </div>
             <p className="text-[11px] text-muted-foreground">{tx("sf.649")}</p>
           </section>
-          <section className="space-y-3 border-t pt-5">
+          <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-5">
             <h4 className="text-sm font-bold">{tx("sf.650")}</h4>
             {recoveryError&&<p role="alert" className="text-sm text-destructive">تعذر حفظ معرف استعادة السداد مؤقتًا؛ التسجيل متوقف لحماية العملية من التكرار.</p>}
             {ch.isPending&&<p role="status" className="text-sm">جارٍ قراءة وسائل ومنافذ القبض المصرح بها…</p>}
@@ -326,7 +348,14 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
                 <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} disabled={!outlet} value={chMethod?.id ?? ""} onChange={(e) => {setMethodId(e.target.value);setV(x=>({...x,collection_confirmed:false}));}}>{(outlet?.methods.length ?? 0) !== 1 && <option value="">اختر الوسيلة</option>}{(outlet?.methods ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
               </> : !ch.isPending&&!ch.isError&&ch.data&&!ch.data.configured ? <div className="space-y-1"><Label htmlFor="cm">{tx("sf.088")}</Label><select id="cm" className={selectCls("h-11 w-full")} value={v.method} onChange={(e) => setV({ ...v, method: e.target.value })}>{METHODS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select></div> : null}
               <div className="space-y-1"><Label htmlFor="cd">{tx("sf.258")}</Label><Input id="cd" className="h-11" dir="ltr" type="date" value={v.paid_at} onChange={(e) => setV({ ...v, paid_at: e.target.value })} /></div>
-              <div className="space-y-1"><Label htmlFor="cr">{tx("sf.m_refno")} {v.method === "cash" && <span className="text-muted-foreground">{tx("sf.651")}</span>}</Label><Input id="cr" className="h-11" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /></div>
+              {(v.method !== "cash" || needsEvidence || cashReference) ? <div className="space-y-2"><Label htmlFor="cr">{tx("sf.m_refno")}</Label><Input id="cr" className="h-11" dir="ltr" placeholder="مرجع عملية التحصيل" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /><p className="text-xs text-muted-foreground">مرجع التحصيل، وليس رقم سند القبض؛ رقم السند يصدر بعد التسجيل.</p></div> : <div className="flex items-end"><Button type="button" variant="ghost" size="sm" onClick={()=>setCashReference(true)}>إضافة مرجع للسداد النقدي (اختياري)</Button></div>}
+              <div className="space-y-3 rounded-xl border bg-muted/20 p-4 sm:col-span-2"><Label htmlFor="payer-select">اختيار المسدد</Label>
+                <select id="payer-select" className={selectCls("h-11 w-full bg-background")} value={newPayer ? "__new__" : payerName} onChange={e=>{const isNew=e.target.value==="__new__";setNewPayer(isNew);setPayerName(isNew?"":e.target.value);}}><option value="">اختر المسدد</option>{payerOptions.map(name=><option key={name} value={name}>{name}</option>)}<option value="__new__">إضافة مسدد جديد</option></select>
+                <div className="grid gap-2"><Label htmlFor="payer-name">اسم المسدد</Label><Input id="payer-name" className={"h-11 " + (!newPayer ? "bg-muted/40" : "bg-background")} readOnly={!newPayer} placeholder={newPayer ? "أدخل اسم المسدد الجديد" : "يظهر الاسم بعد اختياره من القائمة"} maxLength={160} value={payerName} onChange={e=>setPayerName(e.target.value)} /></div>
+                {newPayer && <Button type="button" variant="outline" disabled={!payerName.trim()} onClick={async()=>{const result=await db.rpc("sf_payer_save" as never,{_student:studentId,_name:payerName.trim()} as never);if(result.error)toast.error(arabicError(result.error));else {setNewPayer(false);void payers.refetch();toast.success("حُفظ المسدد للاستخدام لاحقًا");}}}>حفظ المسدد</Button>}
+                <p className="text-xs leading-5 text-muted-foreground">يثبّت الاسم المختار في السند، دون تغيير ولي الأمر أو العميل المحاسبي.</p>
+                {payers.error && <p role="alert" className="text-xs text-destructive">تعذر جلب المسددين؛ يمكنك إدخال الاسم دون تغيير بيانات الأسرة.</p>}
+              </div>
               <div className="space-y-1"><Label htmlFor="cp">{tx("sf.265")}</Label><Input id="cp" value={v.payer} readOnly disabled className="h-11 bg-muted" /></div>
               {v.method === "bank" && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900 sm:col-span-2">يتغيّر الرصيد ويصدر سند القبض فور التسجيل، ثم تُرسل الحوالة لمراجعة المحاسب. إذا رفضها المحاسب يُلغى السند ويعود المبلغ إلى رصيد الطالب.</p>}
               {v.method === "bank" && <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed p-2 text-xs sm:col-span-2"><span className="text-muted-foreground">{tx("sf.652")}</span>
@@ -336,7 +365,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
             </div>
           </section>
         </div>
-        <div className="sticky bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t bg-background px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-6">
+        <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t bg-background px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-6">
           <div><div className="text-xs text-muted-foreground">{tx("sf.653")}</div><div className="text-xl font-bold text-primary">{money(total)}</div>
             {!ok && rows.length > 0 && <div className="text-xs text-destructive">{tx("sf.654")}</div>}</div>
           <Button variant="ghost" className="h-11 shrink-0" disabled={m.isPending} onClick={onClose}>{tx("sf.528")}</Button>

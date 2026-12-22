@@ -6,7 +6,23 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/dist-ssr/**",
+      "**/.output/**",
+      "**/.vinxi/**",
+      "**/.oj-cache/**",
+      "**/.tanstack/**",
+      "**/.nitro/**",
+      "**/.wrangler/**",
+      "src/routeTree.gen.ts",
+      "src/integrations/supabase/types.ts",
+      "bridge/service/web/vendor/xlsx.full.min.js",
+      "bridge/service/web/vendor/jspdf.umd.min.js",
+      "bridge/service/web/vendor/html-to-image.js",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

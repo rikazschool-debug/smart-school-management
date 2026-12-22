@@ -1,4 +1,4 @@
-import { RikazLogo } from "@/components/logo";
+import { JoinShell } from "@/components/events/join-shell";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -50,10 +50,10 @@ function JoinPage() { const t = useT();
   useEffect(() => { key.current = newClientKey(); }, []);
   useEffect(() => { if (q.data?.form && !fields) { setFields(q.data.form.fields); setVersion(q.data.form.version); } }, [q.data, fields]);
 
-  if (q.isLoading) return <Shell><p className="text-muted-foreground">{t("w28.373")}</p></Shell>;
-  if (q.error || !q.data || q.data.error) return <Shell><p className="text-destructive">{t("w28.2283")}</p><Button className="mt-3" variant="outline" onClick={() => q.refetch()}>{t("w28.180")}</Button></Shell>;
+  if (q.isLoading) return <JoinShell><p className="text-muted-foreground">{t("w28.373")}</p></JoinShell>;
+  if (q.error || !q.data || q.data.error) return <JoinShell><p className="text-destructive">{t("w28.2283")}</p><Button className="mt-3" variant="outline" onClick={() => q.refetch()}>{t("w28.180")}</Button></JoinShell>;
   const d = q.data;
-  if (!d.item) return <Shell><h1 className="text-xl font-bold">{t("w28.2284")}</h1><p className="mt-2 text-muted-foreground">{STATE_MSG[d.state] ?? STATE_MSG["invalid"]}</p></Shell>;
+  if (!d.item) return <JoinShell><h1 className="text-xl font-bold">{t("w28.2284")}</h1><p className="mt-2 text-muted-foreground">{STATE_MSG[d.state] ?? STATE_MSG["invalid"]}</p></JoinShell>;
   const it = d.item;
   const trackUrl = done?.track && typeof window !== "undefined" ? `${window.location.origin}/join/track/${done.track}` : null;
 
@@ -76,7 +76,7 @@ function JoinPage() { const t = useT();
   }
 
   return (
-    <Shell>
+    <JoinShell>
       <p className="text-xs text-muted-foreground">{it.org} · {it.school}</p>
       <h1 className="mt-1 text-2xl font-bold">{it.title}</h1>
       <dl className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
@@ -129,19 +129,8 @@ function JoinPage() { const t = useT();
         </div>
       )}
       <p className="mt-6 text-center text-xs text-muted-foreground">{t("w28.2309")} {fmtD(new Date().toISOString())}</p>
-    </Shell>
+    </JoinShell>
   );
 }
 
 function Row({ k, v }: { k: string; v: string }) { return <div className="flex gap-2"><dt className="text-muted-foreground">{k}:</dt><dd className="font-medium">{v}</dd></div>; }
-
-export function Shell({ children }: { children: React.ReactNode }) { const t = useT();
-  return (
-    <div dir="rtl" className="min-h-screen bg-background px-4 py-8">
-      <main className="relative mx-auto max-w-2xl rounded-2xl border bg-card p-5 shadow-sm sm:p-8">
-        <p className="mb-4 flex items-center gap-2 font-display text-lg text-primary"><RikazLogo className="size-8" />  {t("w28.1542")}</p>
-        {children}
-      </main>
-    </div>
-  );
-}

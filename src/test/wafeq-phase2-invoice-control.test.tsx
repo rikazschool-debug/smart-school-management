@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({ connections: vi.fn(), preview: vi.fn(), read: vi.fn(), download: vi.fn(), credit: vi.fn() }));
+vi.mock('@/lib/session',()=>({useSession:()=>({user:{id:'user'},active:{key:'scope'}})}));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock('@/lib/wafeq-phase2.functions', () => ({ simulateWafeqMultiInvoice: mocks.preview, readWafeqMultiInvoiceSimulation: mocks.read, downloadWafeqStudentDocument: mocks.download, getWafeqScopedStudentReference: mocks.read, readWafeqStudentDocumentDetail: mocks.read, getWafeqStudentConnections: mocks.connections, previewWafeqMultiInvoice: mocks.preview, readWafeqStudentInvoiceDetail: mocks.read, lookupWafeqScopedStudent: mocks.read, saveWafeqScopedStudentReference: mocks.read, readWafeqStudentDocuments: mocks.read, readWafeqStudentStatement: mocks.read, downloadWafeqStudentInvoice: mocks.download, simulateWafeqStudentCredit: mocks.credit }));
 vi.mock('@/components/confirm', () => ({ ask: vi.fn(), askText: vi.fn() }));

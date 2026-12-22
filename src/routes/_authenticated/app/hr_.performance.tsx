@@ -16,6 +16,7 @@ import { exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { Pill } from "@/components/hr/money";
 import { Extensions, useExt, usePeople, type Ext } from "@/components/hr/extensions";
+import { PERFORMANCE_STATUS, type PerformanceCriterion } from "@/components/hr/performance";
 import { localeOf } from "@/i18n";
 import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
@@ -25,13 +26,13 @@ export const Route = createFileRoute("/_authenticated/app/hr_/performance")({
   component: Page,
 });
 
-export type Crit = { key: string; label: string; weight: number; max: number };
+type Crit = PerformanceCriterion;
 type Setup = { caps: Record<"view" | "assign" | "review" | "publish" | "evidence" | "export", boolean>; forms: { id: string; name: string; category: string; active: boolean; version: number; criteria: Crit[] }[]; cycles: { id: string; name: string; period_start: string; period_end: string; status: string }[]; schools: { id: string; name: string }[] };
 type Src = { source: string; ref: string; date: string; label: string; summary: string };
 type Rev = { id: string; cycle: string; cycle_id: string; employee_id: string; employee: string; employee_no: string; school: string; form: string; criteria: Crit[]; evaluator: string; status: string; scores: Record<string, number>; total: number | null; comments: string | null;
   evidence: Src[] | null; evidence_hidden: boolean; sources: Src[] | null; reviewer: string | null; review_note: string | null; publisher: string | null; published_at: string | null; published_total: number | null; objection: string | null; resolution: string | null; resolution_note: string | null; resolved_by: string | null; final_total: number | null;
   can: { evaluate: boolean; review: boolean; publish: boolean; resolve: boolean }; events?: { at: string; action: string; reason: string | null; by: string }[] };
-export const PF_ST: Record<string, string> = lz({ assigned: "prf.50", submitted: "prf.51", returned: "prf.52", reviewed: "prf.53", published: "prf.54", acknowledged: "prf.55", objected: "prf.56", resolved: "prf.57" });
+const PF_ST = PERFORMANCE_STATUS;
 const CAT: Record<string, string> = lz({ teacher: "prf.58", admin: "prf.59", support: "prf.60", staff: "prf.61" });
 const ACT: Record<string, string> = lz({ assign: "prf.62", save: "prf.31", submit: "prf.32", return: "prf.63", review_ok: "prf.42", publish: "prf.64", ack: "prf.65", object: "prf.66", amend: "prf.67", uphold: "prf.46" });
 

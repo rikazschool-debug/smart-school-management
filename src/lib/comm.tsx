@@ -11,8 +11,8 @@ export const KIND_LABEL: Record<string, string> = trLabels({ family: "تواصل
 export const GROUP_TYPE_LABEL: Record<string, string> = trLabels({ committee: "لجنة", department: "قسم", team: "فريق عمل", custom: "مجموعة مخصصة", section: "مجموعة فصل (قديمة)", class: "مجموعة الشعبة", course: "مجموعة مادة (مؤرشفة)" });
 export const PRIORITY_LABEL: Record<string, string> = trLabels({ normal: "عادي", important: "مهم", urgent: "عاجل" });
 export const ROLE_AR: Record<string, string> = trLabels({
-  org_owner: "مدير النظام", principal: "مدير المدرسة", vice_principal: "الوكيل", dept_head: "رئيس قسم", supervisor: "مشرف تربوي",
-  student_affairs: "شؤون الطلاب", teacher: "معلم", guardian: "ولي أمر", student: "طالب", counselor: "مرشد", nurse: "التوجيه الصحي", security: "الأمن",
+  org_owner: "مدير النظام", principal: "مدير المدرسة", vice_principal: "وكيل المدرسة", dept_head: "رئيس قسم", supervisor: "مشرف تربوي",
+  student_affairs: "وكيل شؤون الطلاب", teacher: "معلم", guardian: "ولي أمر", student: "طالب", counselor: "الموجّه الطلابي", nurse: "التوجيه الصحي", security: "الأمن",
 });
 
 const URL_RE = /(https?:\/\/[^\s<>"']+)/g;
@@ -36,8 +36,8 @@ export function timeLabel(iso: string) {
   const d = new Date(iso);
   const now = new Date();
   return d.toDateString() === now.toDateString()
-    ? d.toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString("ar", { day: "numeric", month: "short" });
+    ? d.toLocaleTimeString("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit" })
+    : d.toLocaleDateString("ar-u-nu-latn", { day: "numeric", month: "short" });
 }
 
 /** Opens a stored file through a short-lived signed URL; access is re-checked by the server on every request. */

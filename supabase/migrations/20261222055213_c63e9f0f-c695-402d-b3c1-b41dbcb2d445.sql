@@ -1,0 +1,9 @@
+do $$ declare d text; begin
+ d:=pg_get_functiondef('private._sanad_academic_state(text,jsonb,uuid,uuid)'::regprocedure);
+ if position('and to_year_id=_year for update' in d)=0 then raise exception 'expected_state_contract_missing'; end if;
+ d:=replace(d,'and to_year_id=_year for update','and (to_year_id is null or to_year_id=_year) for update');
+ d:=replace(d,'dest:=_school; sec:=(_p->>''sectionId'')::uuid;','dest:=_school; sec:=(_p->>''sectionId'')::uuid; if not exists(select 1 from academic_years where id=_year and is_current and status=''current'') then raise exception ''transfer_current_year_required''; end if;');
+ d:=replace(d,'if not found then raise exception ''section_scope_invalid''; end if;','if not found then raise exception ''section_scope_invalid''; end if; if _kind=''promotion'' and exists(select 1 from sections x where x.id=sec and x.capacity is not null and (select count(*) from enrollments e where e.section_id=x.id and e.status=''active'')>=x.capacity) then raise exception ''section_capacity_full''; end if;');
+ d:=replace(d,'if sl.id is null then raise exception ''attendance_slot_invalid''; end if;','if sl.id is null then raise exception ''attendance_slot_invalid''; end if; if _kind=''attendance_open'' then if nullif(trim(_p->>''reason''),'''') is not null then if not can_manage_school(_school) then raise exception ''attendance_not_authorized'' using errcode=''42501''; end if; elsif not _la_mine(sl.id,(_p->>''date'')::date) then raise exception ''attendance_not_authorized'' using errcode=''42501''; end if; elsif _la_writer(sh) is null then raise exception ''attendance_not_authorized'' using errcode=''42501''; end if;');
+ execute d;
+end $$;

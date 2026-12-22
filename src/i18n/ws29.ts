@@ -489,7 +489,7 @@ const TZ = "Asia/Riyadh";
 /** Date + time in the Riyadh zone. Arabic is exactly the old `fmt` from admin/shared (ar-SA, medium/short); English uses en-GB. */
 export const fmtDT = (d?: string | null): string => {
   if (!d) return "—";
-  if (getLang() === "ar") return new Date(d).toLocaleString("ar-SA", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" });
+  if (getLang() === "ar") return new Date(d).toLocaleString("ar-SA-u-nu-latn", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" });
   return `${fmtDate(d, { day: "numeric", month: "short", year: "numeric" })}, ${fmtTime(d)}`;
 };
 /** Same as supervision `riyadhText` in Arabic (Gregorian ar-SA, Latin digits, "(الرياض)"); English adds "(Riyadh)". */

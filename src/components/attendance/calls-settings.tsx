@@ -14,7 +14,7 @@ import { arabicError, type AppContext } from "@/lib/session";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
 import { riyadhToday } from "@/lib/attendance";
 import { hmL } from "@/i18n/ws27-labels";
-import { getLang, tr, useT } from "@/i18n";
+import { getLang, tl, tr, useT } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
 
 type Ctx = AppContext & { schoolId: string };
@@ -166,6 +166,7 @@ export function SettingsTab({ ctx }: { ctx: Ctx }) { useT();
           {field("extra_days", tr("w27.0331"), <Input dir="ltr" disabled={!can("extra_days")} value={f["extra_days"]} onChange={(e) => setF({ ...f, extra_days: e.target.value })} />)}
         </div>
         {fieldset("approver_roles", tr("w27.0332"), <div className="flex flex-wrap gap-3">{APPROVERS.map((r) => <label key={r} className="flex items-center gap-1 text-sm"><input type="checkbox" disabled={!can("approver_roles")} checked={f["approver_roles"].includes(r)} onChange={(e) => setF({ ...f, approver_roles: e.target.checked ? [...f["approver_roles"], r] : f["approver_roles"].filter((x: string) => x !== r) })} />{ROLE_LABELS[r]}</label>)}</div>)}
+        <p className="text-sm text-muted-foreground">{tl("إدراج وكيل المدرسة في السياسة لا يمنحه اعتماد المواظبة تلقائيًا؛ يحتاج تفويضًا مستقلًا من مدير النظام. إشعارات الاعتماد تصل للمخولين فعليًا في المدرسة فقط، والمنع الصريح مقدّم على المنح.")}</p>
         {owner && scope === "org" && <div className="space-y-1"><Label>{tr("w27.0333")}</Label><div className="flex flex-wrap gap-3">{KEYS.map(([k, l]) => <label key={k} className="flex items-center gap-1 text-sm"><input type="checkbox" checked={f["principal_editable"].includes(k)} onChange={(e) => setF({ ...f, principal_editable: e.target.checked ? [...f["principal_editable"], k] : f["principal_editable"].filter((x: string) => x !== k) })} />{l}</label>)}</div></div>}
         <Button onClick={save}>{tr("w27.0334")}</Button>
       </section>

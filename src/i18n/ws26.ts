@@ -2,8 +2,8 @@ import { getLang, localeOf, registerDict, type Dict } from "./core";
 
 /** Date/time locale for the current language (Arabic keeps its previous look; English uses en-GB). */
 export const loc = (gregorian = false) => localeOf(getLang(), gregorian);
-/** Arabic keeps the exact legacy locale string "ar-SA-u-ca-gregory" (no forced digits); English uses en-GB. */
-export const locGregoryAr = () => (getLang() === "ar" ? "ar-SA-u-ca-gregory" : "en-GB");
+/** Preserve language and calendar; display Western digits everywhere. */
+export const locGregoryAr = () => (getLang() === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB");
 
 /** Lazy table: re-evaluates on every access so module-level label maps follow the current language. */
 export const lz = <T extends object>(f: () => T): T => {

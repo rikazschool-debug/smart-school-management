@@ -1,4 +1,4 @@
-import { getLang } from "@/i18n";
+import { getLang, latinNumberLocale } from "@/i18n";
 
 /**
  * Module-level tables hold translated labels. Build them lazily per language so a
@@ -27,7 +27,7 @@ export function lazy<T extends object>(build: () => T): T {
   });
 }
 
-/** Locale for dates/numbers: Arabic keeps the exact original locale string (digits/calendar unchanged); English uses en-GB. */
-export const arLoc = (arabic: string): string => (getLang() === "ar" ? arabic : "en-GB");
+/** Preserve language and calendar; display Western digits everywhere. */
+export const arLoc = (arabic: string): string => (getLang() === "ar" ? latinNumberLocale(arabic) : "en-GB");
 /** Arrow that points from the title toward its target in the current reading direction. */
 export const flowArrow = (): string => (getLang() === "ar" ? "←" : "→");

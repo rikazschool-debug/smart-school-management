@@ -25,7 +25,7 @@ const STATUS: Record<string, string> = { vacant: "شاغر", rented: "مؤجَّ
 const STATUS_CLS: Record<string, string> = { vacant: "bg-amber-100 text-amber-800", rented: "bg-emerald-100 text-emerald-800", owner_use: "bg-sky-100 text-sky-800", maintenance: "bg-rose-100 text-rose-800" };
 const PERIOD: Record<string, string> = { monthly: "شهري", quarterly: "ربع سنوي", semiannual: "نصف سنوي", yearly: "سنوي" };
 const ACTION: Record<string, string> = { create: "إضافة", update: "تعديل", archive: "أرشفة", restore: "استعادة" };
-const money = (n: number | null) => n == null ? "—" : new Intl.NumberFormat("ar-SA", { maximumFractionDigits: 2 }).format(n) + " ر.س";
+const money = (n: number | null) => n == null ? "—" : new Intl.NumberFormat("ar-SA-u-nu-latn", { maximumFractionDigits: 2 }).format(n) + " ر.س";
 const KEY = ["pr_properties"];
 
 export function PropertiesPage() {
@@ -150,7 +150,7 @@ function HistorySheet({ p, onClose }: { p: Prop | null; onClose: () => void }) {
   return <Sheet open={!!p} onOpenChange={(o) => { if (!o) onClose(); }}>
     <SheetContent side="left" dir="rtl" className="w-full overflow-y-auto sm:max-w-md">
       <SheetHeader><SheetTitle>سجل العقار {p?.code}</SheetTitle></SheetHeader>
-      {q.isLoading ? <LoadingState /> : <ul className="mt-4 space-y-2">{(q.data ?? []).map((e, i) => <li key={i} className="rounded-lg border p-3 text-sm"><span className="font-semibold">{ACTION[e.action] ?? e.action}</span> · {e.actor || "—"}<div className="text-xs text-muted-foreground">{new Date(e.at).toLocaleString("ar-SA")}</div></li>)}</ul>}
+      {q.isLoading ? <LoadingState /> : <ul className="mt-4 space-y-2">{(q.data ?? []).map((e, i) => <li key={i} className="rounded-lg border p-3 text-sm"><span className="font-semibold">{ACTION[e.action] ?? e.action}</span> · {e.actor || "—"}<div className="text-xs text-muted-foreground">{new Date(e.at).toLocaleString("ar-SA-u-nu-latn")}</div></li>)}</ul>}
     </SheetContent>
   </Sheet>;
 }

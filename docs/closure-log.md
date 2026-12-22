@@ -1,5 +1,42 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-22 — C-Pay official protocol and isolated handoff
+- Adopted the official single product HMAC key with lowercase hex64, signed alphabetical financial Callback JSON, Webhook 17/18 and mandatory Payment Inquiry 7/8 before collection. Status 10 alone is paid; 3 is approved without collection; 4/7/13/14 are rejection/refund/not-paid states. Refunds remain reconciliation-only, preserve the original receipt and never execute accounting or refund writes.
+- Test-only merchant/order/student/invoice/school matching, amount/currency/transaction checks and replay prevention stay inside `_pg_confirm` and its existing owner/activation/revision/amount guards. No Wafeq sending, parallel ledger, real payment or school activation.
+- Test database functions `_cpay_test_notification_order`, `_cpay_test_confirm` and `_cpay_workspace_read` are service_role only with explicit REVOKE. No new browser grant.
+- Registration copy now emits exactly `Merchant Name`, `Email Address`, `Phone Number`, Webhook URL and Callback URL from the saved merchant, without keys or substitute contact data.
+- Evidence: 145/145 focused tests; 9/9 isolated browser groups covering six sections, save/copy/test/inquiry, Arabic/English and 390px mobile; build OK. Browser correction caught and fixed the two registration labels; no page-level mobile overflow after the real Tailwind styling was applied.
+- Prepared `infrastructure/cpay-test/CODEX-HANDOFF.ar.md` and runtime review files. Not closed: server inspection, approved deployment, TLS/external access, Sandbox credentials and real-provider acceptance. No DNS modification or production publication.
+
+## 2026-12-22 — C-Pay Hostinger receiver preparation (not deployed)
+- Prepared independent Compose/environment/Nginx review files reusing existing Node/Nitro runtime and C-Pay handlers; test backend pinned, no production network/env, proxy path allowlist, no signature/query logs.
+- Read-only banking resolution returns 2.25.3.1, not proof of C-Pay hosting. No SSH or Hostinger connection available; server inspection, DNS destination, resource/cost approval, Docker/Nginx startup and external HTTPS remain unverified. No deployment, DNS/database changes, certificates, payments or Wafeq sending.
+- New configuration checks: 12/12 static assertions (YAML, pinned test backend, loopback port, separate env, container permissions, route allowlist and TLS) pass. Docker/Nginx are unavailable here, so runtime/TLS issuance was not exercised. Latest platform build OK; previously successful payment tests not rerun.
+
+## 2026-12-22 — Sanad native academic writing (test only; incomplete stage)
+- Preserved Gemini, the existing chat, collection/payer/receipt/placement paths and original role authority. New academic writes use caller-owned persisted 15-minute previews, exact payload/snapshot, canonical procedure validation in a rolled-back subtransaction, then independent real execution and authorized readback. New writes require active synthetic test sandboxes without Wafeq connections; no direct assistant table writes, production activation, publication or financial provider send.
+- Actually exercised homework create/edit/publish/published revision, grade/history; exam draft/edit/publish/preliminary/review/approve/result publication; daily attendance/approved correction; individual local promotion to 2027/2028 and two-school internal transfer/acceptance. Model-facing schemas derive from the same input validators, avoiding omitted exam count while retaining partial, reasoned published amendments.
+- Evidence: previous Sanad path **49/49**; real-Gemini academic action journey **109/109**; substitute/manager/concurrent-confirmation/year-revocation/capacity/selection/private-dispatcher boundaries **20/20**; focused Vitest **41/41** in 6 files. Combined role evidence covers 9 distinct roles and two isolated schools; it is not all-platform role certification. Zero Wafeq operations. Final real Gemini browser **9/9**, desktop/mobile screenshots inspected, no page errors; scoped ESLint **0/0** and latest build OK. Cleanup readback: memberships/previews/audits/provider operations=0; 20 shared test accounts parked, active fixture accounts=0; immutable financial history retained. Details in docs/sanad-academic-writes-2026-12-22.md.
+- Initial failures: full published-revision payload had to become the native partial change plus note; generic model tool omitted required count (24/2 stopped run); an erroneous fee assertion assumed no enrollment-triggered tuition. Corrected contracts/expectations, never native authority or financial behavior. Promotion now compares original fee IDs/amounts exactly before/after/replay.
+- Not complete: guardian-confirmed new-student intake, atomic reusable general student edit, cross-school promotion approval journey, timetable/substitution/duty/counseling writes, general academic export, HR/transport scope and production. Substitution is tested as attendance authority, not added as a new assistant action. Details and remaining acceptance: docs/sanad-academic-writes-2026-12-22.md.
+
+## 2026-12-21 — Sanad Gemini and academic continuation (test only)
+- Extended commit 056159486 without rebuilding the chat or duplicating the successful collection path. The inspected executive agent was using GPT-6 Astra; it now uses workspace-listed Gemini 3 Flash Preview through the Gateway SDK Chat Completions stream. Automation’s separate Gemini registry-draft path is untouched.
+- The server derives role labels from live memberships and restricts organization/school/explicit year. School/year overrides and unavailable years are refused. Attendance uses the selected year’s actual dates; student homework uses active targets. Family outputs omit unnecessary national ID/contact fields and children outside the selected group. Added authorized section/placement/published-active-timetable reads and existing restricted guidance statistics, never private case reads.
+- Added sanad_placements guarded invoker facades/private helpers on the test database only. Independent confirmation calls canonical student_place and reads back enrollment. Synthetic active sandbox, original permission/year authority, stale state, availability, expiry and capacity are rechecked. Retries return the original enrollment. No role defaults, vice placement, student intake/WhatsApp, existing finance/Wafeq source or sending gate changed.
+- Final evidence: isolated RPC/tool journey 49/49 (8 roles, 2 branches, linked guardian and other-family denial, permission and availability revocation, capacity rollback, stale/expired preview, action ownership/replay, existing 100.00 collection/payer/receipt and zero Wafeq operations). Targeted Vitest 32/32; final real Gemini browser 8/8 (explicit scope, tool search, preview, no pre-confirm write, mobile card, actual placement/readback, no duplicate button, new chat, no errors). Scoped ESLint 0/0; latest build OK. Initial failures were test assumptions/fixtures: vice already allowed, flagged synthetic student intentionally hidden from guardian, service identity unable to change owner-only year design; no policies widened to make them pass.
+- Cleanup verified: final synthetic org retired, 0 memberships, 0 placement previews, 0 Sanad audit rows, 0 Wafeq operations. Immutable financial history preserved; test users released. Not published.
+- Not complete: student intake/edit/promotion/inter-school transfer, attendance/homework/exam/grade/timetable/substitution/duty/counseling write tools and academic exports; comprehensive transport/HR reads. Attendance/homework/timetable fixture reads had no populated academic records, so populated-result acceptance is not claimed. Guidance small-cell and full teacher/historical-year matrices remain uncertified. New finance/HR/transport writes and any production activation require independent approval. Details: docs/sanad-continuation-2026-12-21.md.
+
+
+## 2026-12-21 — Sanad scoped agent and confirmed synthetic collection (test only)
+- Replaced the floating Sanad chat with the AI Elements conversation, message, prompt-input, tool and shimmer primitives. Composer focus returns after a response; the dialog stays within a 390px viewport; new chat clears transient messages; no persistent chat table was added.
+- Sanad uses the AI Gateway Responses stream and explicit tools for student search/account/family/attendance/homework/school-finance reads and collection preview. Tool traces expose status and bounded summaries rather than silent execution or unrestricted record dumps. Read calls run with the caller's RLS-bound client; no admin key is used.
+- Exact student_no/csmart_no matches are returned before name matches. Finance previews reuse sf_get obligations, distributeCollection, sf_my_channels/channelSelection and sf_payers_for; they retain the entered payer name separately from guardian identity and refuse excess without a credit decision. No student/attendance/homework/timetable/transport/HR write tool or general export tool was claimed.
+- Added sanad_actions/sanad_audit, private prepare/execute helpers and SECURITY INVOKER public facades on the test DB. Confirmed execution is durable/idempotent and reuses sf_collect/sf_transfer_submit only for synthetic students in an active synthetic sandbox with no Wafeq connection. Replay returns the original result without duplicating payment. Real students are preview-only. Wafeq automation, mappings, documents and sending are untouched.
+- Evidence: scripts/sanad-agent-e2e.ts = 14/14, including a real 100.00 cash collection, exact stored payer and receipt snapshot, same-key replay, one collection only, non-synthetic preview denial, outsider denial, persisted audits and zero Wafeq operations. Browser = 7/7 with real model tool calls, exact 100.00 preview/payer/fee lines, no real-student execute button, keyboard focus, mobile bounds and no page/console errors. Targeted Vitest = 31/31. Latest build entries OK; final private-schema migration introduced no new linter warnings.
+- Not covered: execution from the browser for a synthetic student (covered by the real RPC journey), non-finance write modules, persistent conversation history, live/Wafeq sending and production activation. No production data, login flow, permission default or publication changed.
+
 
 ## 2026-12-19 — Wafeq usability continuation (preview only)
 - Existing connection shows «جاهزية ربط المدرسة» with independent connection/read/link/mapping states. All-schools asks for individual selection, never a failed link. Selected linked-school message and action update from returned data; posting remains separate in the shared header. Full guide stays on first setup/explicit steps; step4 opens accounting and step3 opens the exact branch record.
@@ -3014,3 +3051,402 @@ The original multi-row synthetic student fixture conflicted with the newer stude
 ## 22 Dec 2026 — Preserve the pending browser boundary fix before continuing PR 31
 
 The isolated real browser failed before rendering connected services: client-side phase-two ledger/service helpers imported financial.ts, which imports node:crypto. The pending correction moves the exact existing money/moneyText arithmetic to a dependency-free module and re-exports it from financial.ts for existing server callers. Browser helpers import only that module. Server hashing, signatures, transport, credentials and authorization remain unchanged. The pre-pause isolated run passed 134 financial/client-boundary regression tests, including a Node-crypto refusal mock; actual browser acceptance and all checks must be rerun on the merged latest source. This entry records preserved work, not production publication.
+
+## 20 Dec 2026 — Student role reconciliation (test DB only)
+- Labels: vice_principal «وكيل المدرسة», student_affairs «وكيل شؤون الطلاب», counselor «الموجّه الطلابي»; display only, system permission templates shown by base_role, custom template names untouched.
+- Migrations 20261220094138, 20261220094428 and the mixed-role guard: _att_approval_recipients feeds escalate_absence, create_pickup_request, _pickup_delegate_set, att_tick and pickup_arrived; _att_nonvice_base replaces the vice-only exemption in _perm_base_pre332. No placement, record-edit or guidance change.
+- Evidence: student-role-reconciliation-e2e 38/38 (incl. 4 browser accounts), UI/guidance 58/58, vice-att 11/11, placement-perm 24/24, perm6 20/20. lesson-att-e2e did not run (fixture stops before checks). Report: docs/student-role-reconciliation-2026-12-20.md.
+- Limits: production function definitions and grants not readable from here (migration list only); nothing published or promoted; behavior/misconduct work not started.
+
+## 20 Dec 2026 — Daily attendance verification and security classification (test only)
+- Owner approved keeping current vice placement unchanged. No production write or publication. A single test-only migration 20261220110141 corrects active-substitute read via _la_read for the same daily slot/date; existing readers and writer rules remain.
+- Lesson fixture now uses owner-approved year and explicit offered grade; test backend mismatch refuses execution. Cleanup is current-run registered only; the historical prefix cleanup was refused with 926 foreign notifications, never bypassed.
+- Re-run: roles 38/38 (incl. 4 real-session browser controls), vice-att 11/11, placement 24/24, perm6 20/20, six focused unit files 27/27. Final lesson 56/56 incl. 3 browser sessions and official-row readback; total latest scoped checks 176/176 (not adding repeated runs).
+- Live linter: 1724 security notices = 340 INFO + 1384 WARN (1 extension, 2 anonymous definer calls, 1381 authenticated definer calls); separately 530 performance notices. Full per-item classification saved in docs/student-role-security-classification-2026-12-20.csv. No findings fixed/ignored or broad security changes.
+- Read-only definitions/grants: new attendance helpers service-only with fixed search_path; key attendance/guidance/membership tables retain RLS with no anonymous SELECT. Archived deep/security/dependency scans are stale, not evidence of a fully secure current release.
+- Historic daily administrative correction/exception and missing-student notice routing remain distinct from attendance.approve. The final report records the isolated diagnostic, not a security acceptance for that policy. No next development phase started.
+- Post-migration role run repeated successfully: 38/38 with all 4 browser roles, synthetic org retired and accounts released. Before/after full security issue text was identical; latest build OK, browser page/console checks clean.
+
+## 2026-12-20 — إصدار فواتير Excel يدويًا، مسار السداد، مستندات وافق بتصميم ركاز (بيئة الاختبار فقط)
+- الاختبارات: المجموعة الكاملة 2708 ناجحة، وتعثر واحد سابق غير مرتبط (mobile-login-cors). اختبارات جديدة: sf-allocation 4، wafeq-payment-invoice-approval 6، wafeq-official-documents 4، wafeq-collection-progress 6، wafeq-selected-invoices 8.
+- المتصفح (منشأة اصطناعية معزولة ثم أزيلت): شاشة السداد 6/6 على 1280 و390.
+- قراءة وافق فقط للطالب الاصطناعي 0002: 25/25، 46 طلب GET وصفر كتابات، إعدادات الإرسال دون تغيير.
+- لم يُختبر: الإصدار الفعلي والاعتماد الفعلي عند السداد (بانتظار موافقة الإرسال)، رحلة الحوالة في المتصفح، شاشة الفواتير في المتصفح.
+
+## 21 Dec 2026 — collection dialog correction and organization
+- Carried-fee priority/red badge now uses only sf_get.previous obligation IDs, not current-year due dates; exact-cent allocation, deduplication and excess refusal retained.
+- Payer selected from known/default/saved names before displaying in a read-only field; explicit new-name option preserves sf_payer_save and frozen payload payer_name.
+- Reference no longer always visible for cash: optional reveal. Other methods and required evidence remain visible; reference is distinguished from the generated receipt number.
+- Summary cards, distinct fee/payment cards, fixed header/footer and internally scrolling body; desktop 1280×1800 and phone 390×844 inspected.
+- 38/38 focused tests; isolated browser uses the actual StudentFinance with stubbed dependencies, not live sessions or actual financial writes. Screenshots /tmp/browser/collection-redesign. No DB, provider, production, permissions or publication changes.
+
+## 21 Dec 2026 — Wafeq-only statements and receipt documents
+- Every existing StatementButton (account/student list/selected students/guardian/child) now opens WafeqAccountDocuments and reads Wafeq immediately. Multi-student results remain separate, not a local ledger aggregate. Connection/read failure and incomplete data show no substitute zero or local document.
+- All receipt viewers/register/family/previous-balance/collection-success entries read Wafeq documents only. Removed local receipt HTML/print/PDF implementation; local collections remain operational facts, not official receipts. Payer snapshots no longer fill official receipt fields; absent provider fields remain unavailable. Unconfirmed payments cannot print as confirmed receipts.
+- Actual approved test-synthetic student 0002: before change the journal description was the invoice reference; the official invoice line had «رسوم دراسية | الطفولة المبكرة | الثاني\nالفصل الدراسي 1». Exact official journal-to-invoice matching now displays that same source text and official invoice number. Unknown/ambiguous references retain source journal prose, never guessed tuition or another student's description. Independent document balance check unchanged. Each diagnostic run:13 GET, zero provider writes.
+- Browser runtime revealed node:crypto imported through statement money helpers; extracted the identical exact-decimal helpers to browser-safe wafeq/money.ts and re-exported from financial contracts. Contract identity/hash logic unchanged.
+- Focused checks 178/178 in11 files (includes127 financial contracts); desktop1280×1800 and phone390×844 on actual StudentFinance/shared reader in a stubbed environment pass direct button, tuition, period opening, receipt details, failed/incomplete/missing scope, no fallback, fit and Excel download. Screenshots /tmp/browser/wafeq-only inspected; actual /auth renders. This is not signed-in live navigation acceptance.
+- No database migration, financial write, production change, sending switch change or publication. Existing Wafeq read backend remains test-only; unavailable outside it is explicit, not silently local. Full Wafeq/finance regression result recorded below when finished.
+- Full Wafeq/affected student-finance regression:1270/1270 in137 files; after the final no-receipt recovery and unconfirmed-print guard, focused157/157 in6 files passed. Latest platform build OK. Browser Excel downloads verified on both sizes; PDF/physical printing not exercised this turn.
+
+## 21 Dec 2026 — Direct Wafeq receipts register and readable document identity
+- Rule: every official receipt/movement uses Wafeq facts; the branch receipt register displays all authorized receipts without choosing a student; technical IDs are not document numbers. Original official numbers remain unchanged, including long RZ-TEST numbers, wrapped in the screen/print layout.
+- Read coverage: finance receipt register violated the rule by opening a student chooser (fixed); shared account reader and Wafeq invoice-document list used technical identity fallbacks (fixed); official receipt model and print/Excel projection used missing invoice IDs (fixed); collection recovery labelled a payment ID as a receipt number (fixed). Student account, selected-student and previous-balance statement wrappers use the shared reader; family/child receipt entries also use it and inherit the numeric-display fix. Family selection remains limited to the existing family context, not the branch register.
+- Source/background coverage: phase2StudentStatement + phase2Documents read with unchanged exact contact/branch/approval fences; the statement resolver now also matches exact document numbers in journal prose and uses exact allocated invoice line descriptions for payment prose. Unknown/ambiguous movements never guess by amount. Worker/collection-progress read path inspected: IDs remain internal proof/recovery identifiers, no official-number mutation. No change to paid/sent/refunded records, RPCs, RLS, settings, fixture data or sending.
+- Register reads fresh per-student official documents in batches of ten, at most two students concurrently; continues automatically through all authorized branch identities. Search uses the existing RLS-bound identity/guardian search index plus official receipt numbers; partial/blocked reads and in-progress search results are explicit. No local financial fallback. Receipt detail preserves its source connection.
+- GET-only live evidence for approved synthetic student0002:13 Wafeq GETs, zero writes; four movements still match380.00. Invoice and three payments now show exact tuition/term source wording; the payment API returned no human receipt number, so no pay_* substitute is shown. The actual long invoice number is the source number, not an ID fallback. Student9277 was not found in the approved diagnostic school; the reported9900 movement is not identified or verified.
+- Focused27/27 in5 files; isolated actual-component browser at1280×1800 and390×844 passes automatic12-student enumeration over two batches, all four search modes, opening receipt detail and page fit. Screenshots under /tmp/browser/wafeq-register inspected. Actual localhost application renders; signed-in live finance acceptance and physical PDF/printing are unverified, not claimed.
+- Final focused31/31 in6 files after updating the obsolete receipt-ID display expectation; additional desktop/mobile statement checks pass the full long official invoice number, source tuition and independent balance control. Existing failed test expected pay_* as visible prose; corrected to missing-number wording while retaining the exact documentId sent to the authorized detail reader.
+- Final full Wafeq/student-finance regression1220/1220 in133 files passes after the final changes; latest platform build OK. No production publication or provider financial writes.
+
+## 21 Dec 2026 — Jawhara exact receipt read
+- Corrected earlier diagnosis: query csmart_no9277, not student_no9277. Jawhara Walid is in Dahia girls with an active verified contact on the current test connection. Complete live authorized GET comparison: one payment500 dated2026-12-20, one visible, no excluded payment/scope error; statement10400 debit less500 credit equals9900, matched. Eight Wafeq GETs, no financial writes. This is not proof about another Wafeq organization or published session.
+- Receipt register now shows C-Smart before the empty legacy number and opens Wafeq statement beside each receipt using its same connection. No contact matching, visibility policy or sending change.
+- Signed-in check unavailable: user-managed Auth cannot provide a sandbox session. Actual missing-receipt list in user session remains unverified.
+- Focused11/11 in2 files; isolated actual-component browser1280×1800/390×844 passed canonical-number search, receipt and same-row statement, no horizontal document overflow; build OK. User-signed-in receipt screen and published parity remain unchecked.
+
+## 21 Dec 2026 — Receipt rows only and all-provider comparison
+- Removed the rejected account-statement button from receipt-register rows. Canonical C-Smart display retained.
+- Complete authorized owner GET-only read of current connection returns9 payments over7 contacts; every payment maps to a linked student and every per-student read returns the same count without scope/payment errors.5 payments belong to real students (9152,9277,10000,10003,10021);4 belong to synthetic test students intentionally excluded by existing receipt-register isolation. Every linked student belongs to Dahia girls.23 GET, no provider writes. This does not establish parity with another provider organization or the user published session.
+- Existing historical screenshot described Elite girls, unlike this verified source school. Current image pair is not attached in this turn; discrepancy remains open pending exact current screen scope or missing receipt references. No access/branch/link/sending changes.
+- Focused11/11 passed; isolated desktop/mobile browser verifies removal of statement button, retention of receipt detail and all four search modes; build OK. Actual signed-in discrepancy remains open.
+
+## 21 Dec 2026 — Nasser original receipt and cached register
+- Live GET-only Nasser9152 read: payment500 dated21Dec2026 exists and passes the current authorized student read. Initial detail returns contact/account IDs and blank reference; expand=contact,paid_through_account,journal returns the actual customer name and payment-account name while preserving ownership/allocation checks.
+- Authorized original Wafeq PDF downloaded and text-read without OCR: serial SYS-CUS-PAY-10, customer Nasser Badr, received500SAR, paid-through account116. The official number is present in PDF but absent from reference/payment_number JSON; legacy_id was not substituted.
+- Shared receipt viewer now prepares/renders/downloads/prints the already-authorized original PDF, including its serial/customer/account; no rebuilt incomplete receipt is offered on failure. Invoice and statement paths unchanged.
+- Receipt register uses user/capacity/school identity-scoped2-minute freshness,10-minute memory retention, background refresh without hiding rows and existing Wafeq invalidation after settlement. No persistent local store or additional ledger.
+- Focused32/32 in6 files passed. Isolated desktop/mobile actual shared reader renders and downloads a clearly marked synthetic PDF fixture (bytes checked); separate browser rasterization of Nasser’s actual authorized PDF succeeded. Isolated Vite symlink resolution initially served worker?url as raw JS; fixed test-server preserveSymlinks, no app change for that fixture-only issue. Physical print and user-signed-in navigation remain unverified.
+- In-page original preview scales to the available screen width; paper print retains unmodified A4 page layout.
+
+## 21 Dec 2026 — Complete receipt loading rather than a slow partial roster
+- Previous register probed each student separately (two identities at a time), including students with no payments; pagination effect did not depend on completed page count. Added completed-page dependency and a versioned cache key to restart old incomplete reads without losing the new register's navigation cache.
+- Authenticated getWafeqReceiptConnections discovers only verified same-organization/connection links among at most100 caller-readable students in the selected school. Every returned identity passes _wf_p2_authorize and all document/detail/download fences remain in force. Owner-only fast path uses existing complete phase2Read payments enumeration to select exact paying contact IDs; delegated readers never attempt an organization-wide provider read. Discovery failures remain errors, not certified empty results.
+- Renewed live current-connection comparison:9 payments across7 contacts;5 belong to actual students (9152,9277,10000,10003,10021),4 to existing isolated synthetic students. All exact per-student reads agree, no excluded real payments,23 GET and no writes.262 verified links confirm why merely skipping unlinked students would not solve the owner's delay.
+-43 focused tests in7 files passed, including259 students over3 pages with5 receipts and the final student's receipt; permission refusal, scoped discovery, owner index failure, cache/invalidation, original PDF and existing document controls covered. Desktop1280x1800/mobile390x844 isolated real-component browser verifies complete list, four searches, navigation cache and refresh. Fixture startup module resolution corrected with project node_modules symlink; no app dependency changes.
+- User-managed Supabase Auth refuses sandbox session minting; actual signed-in/published screen remains unverified. No source-data changes, financial sends or publication.
+
+## 21 Dec 2026 — Rikaz receipt presentation, complete cached list and Western digits
+- Owner rule: Wafeq supplies every financial receipt fact and the exact official serial; Rikaz supplies the presentation, with «ريال سعودي» beneath SAR amounts. Receipt/statement buttons remain distinct. All displayed numbers use 0–9 without changing stored values or calendars.
+- Register uses one complete result (bounded1000-student discovery chunks; two paying identities at a time), not incremental visible pages. Source/expanded detail/serial caches are scoped by user, active capacity, student and connection; complete list by school and sorted authorized identities. Freshness30min/retention60min, no automatic navigation/focus refetch; explicit refresh and existing collection invalidation remain. No browser/device persistent financial store.
+- phase2Documents parallelizes independent invoice/credit/payment reads and expands contact/account/journal, preserving all before/after read consent, link, branch and allocation fences. Expanded verified payment objects seed detail cache so opening a listed receipt avoids its redundant detail read.
+- Wafeq JSON omits some official serials and reference is a different field. Authorized original PDF selectable text supplies a unique SYS-CUS-PAY serial only; no OCR, ID/amount matching, reference substitution, guessed serial or financial write. Text-only extraction replaces expensive rasterization for this flow; original-document tools remain explicit original tools. Missing required fields block print/export.
+- Read receipt entry points: student accounts (student-accounts.tsx/statement.tsx), ordinary collection completion (student-finance.tsx), staff and historical receipts (finance-tools.tsx/previous-detail.tsx), family receipts (family-finance.tsx), all through WafeqAccountDocuments. The separately built invoice-document viewer (wafeq-invoices.tsx) receives the same serial/text/currency/template correction. Integration WafeqOfficialDocument explicitly requests the original; not changed into a local financial source. Collection-handoff.ts, collection-progress.ts and wafeq-financial.server.ts retain their recorded/approved/confirmed distinction; no past settlement, sending gate, source data or permission changes.
+-123 focused tests passed across28 files; isolated desktop1280×1800/mobile390×844 checks complete list, four searches, navigation/reopening cache, actual authorized Nasser PDF serial SYS-CUS-PAY-10 extraction, Rikaz markup, print popup and real PDF downloads. Native numeric/date inputs use English language and shared Calendar Latin numerals. User-managed Auth refuses sandbox session minting; actual signed-in screen and live-provider latency remain unverified; no publish.
+
+### Numeric surface code audit
+Read formatting call sites across the following files. Direct Arabic formatters now request Latin digits; shared localeOf/lo/loc/lc/arLoc keep language/calendar and request Latin digits, translated display strings normalize digits without modifying source records. Raw numeric DTOs/server/SQL are not reformatted or rewritten. Files listed here are code-read, not claims of a browser visit to every page.
+- `src/components/confirm.tsx` — 30; direct/shared formatting call sites read.
+- `src/components/crud-page.tsx` — 622; direct/shared formatting call sites read.
+- `src/components/notification-toasts.tsx` — 51; direct/shared formatting call sites read.
+- `src/components/owner-portal.tsx` — 198; direct/shared formatting call sites read.
+- `src/components/placement-history.tsx` — 8; direct/shared formatting call sites read.
+- `src/components/staff-directory-filter.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/staff-directory.tsx` — 24; direct/shared formatting call sites read.
+- `src/components/student-withdraw.tsx` — 73; direct/shared formatting call sites read.
+- `src/components/work-today.tsx` — 56; direct/shared formatting call sites read.
+- `src/i18n/core.ts` — 46, 47, 49, 51, 52; direct/shared formatting call sites read.
+- `src/i18n/ws22.ts` — 12, 971; direct/shared formatting call sites read.
+- `src/i18n/ws23.ts` — 1759, 1760, 1765, 1767, 1770, 1772; direct/shared formatting call sites read.
+- `src/i18n/ws25-fmt.ts` — 8, 12; direct/shared formatting call sites read.
+- `src/i18n/ws26.ts` — 4; direct/shared formatting call sites read.
+- `src/i18n/ws27-labels.ts` — 24, 59; direct/shared formatting call sites read.
+- `src/i18n/ws28.ts` — 4950; direct/shared formatting call sites read.
+- `src/i18n/ws29.ts` — 492, 498; direct/shared formatting call sites read.
+- `src/lib/attendance.ts` — 22; direct/shared formatting call sites read.
+- `src/lib/au-files.server.ts` — 26, 27; direct/shared formatting call sites read.
+- `src/lib/comm.tsx` — 39, 40; direct/shared formatting call sites read.
+- `src/lib/continuation.ts` — 7; direct/shared formatting call sites read.
+- `src/lib/export.ts` — 17, 34; direct/shared formatting call sites read.
+- `src/lib/homework.ts` — 32; direct/shared formatting call sites read.
+- `src/lib/hr-sheet.ts` — 75; direct/shared formatting call sites read.
+- `src/lib/month.ts` — 13; direct/shared formatting call sites read.
+- `src/lib/people-import.ts` — 117; direct/shared formatting call sites read.
+- `src/lib/presence.tsx` — 71, 81; direct/shared formatting call sites read.
+- `src/lib/wa-time.ts` — 6; direct/shared formatting call sites read.
+- `src/lib/wafeq-display.ts` — 40; direct/shared formatting call sites read.
+- `src/routes/auth.tsx` — 133; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/admin.index.tsx` — 299; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/communication.tsx` — 146; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/family-visits.tsx` — 198, 199, 285; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/guardians.tsx` — 157; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hr.tsx` — 410, 515; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hr_.contracts.tsx` — 214, 309; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hr_.performance.tsx` — 211; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/hub.tsx` — 40; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/members.tsx` — 206, 230; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/permissions.tsx` — 277; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/pickup.tsx` — 158; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/platform.tsx` — 65, 113; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/results.tsx` — 52; direct/shared formatting call sites read.
+- `src/routes/_authenticated/app/schools.tsx` — 178; direct/shared formatting call sites read.
+- `src/lib/student-finance/labels.ts` — 24; direct/shared formatting call sites read.
+- `src/components/admin/shared.tsx` — 47, 155, 156; direct/shared formatting call sites read.
+- `src/components/admissions/internal-transfer.tsx` — 27, 28; direct/shared formatting call sites read.
+- `src/components/admissions/page.tsx` — 28; direct/shared formatting call sites read.
+- `src/components/attendance/field-test-guide.tsx` — 34; direct/shared formatting call sites read.
+- `src/components/attendance/lessons.tsx` — 225, 235, 271; direct/shared formatting call sites read.
+- `src/components/attendance/scanner.tsx` — 43; direct/shared formatting call sites read.
+- `src/components/attendance/tick-status.tsx` — 7; direct/shared formatting call sites read.
+- `src/components/automation/auto-reports.tsx` — 17; direct/shared formatting call sites read.
+- `src/components/automation/lib.ts` — 16, 17; direct/shared formatting call sites read.
+- `src/components/automation/page.tsx` — 201; direct/shared formatting call sites read.
+- `src/components/banking/financial-workspace.tsx` — 35, 157; direct/shared formatting call sites read.
+- `src/components/banking/import-wizard.tsx` — 63; direct/shared formatting call sites read.
+- `src/components/banking/matching.tsx` — 21, 22; direct/shared formatting call sites read.
+- `src/components/banking/reconciliation.tsx` — 23; direct/shared formatting call sites read.
+- `src/components/banking/sync-panel.tsx` — 34; direct/shared formatting call sites read.
+- `src/components/comm/classes.tsx` — 105; direct/shared formatting call sites read.
+- `src/components/comm/new-chat.tsx` — 143; direct/shared formatting call sites read.
+- `src/components/dashboard/branches.tsx` — 11; direct/shared formatting call sites read.
+- `src/components/dashboard/central-hr.tsx` — 68; direct/shared formatting call sites read.
+- `src/components/dashboard/follow-up.tsx` — 32; direct/shared formatting call sites read.
+- `src/components/dashboard/home.tsx` — 35; direct/shared formatting call sites read.
+- `src/components/dashboard/kit.tsx` — 118, 119; direct/shared formatting call sites read.
+- `src/components/dashboard/week-calendar.tsx` — 38; direct/shared formatting call sites read.
+- `src/components/education/desk.tsx` — 28; direct/shared formatting call sites read.
+- `src/components/education/plan-board.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/education/plan-detail.tsx` — 25; direct/shared formatting call sites read.
+- `src/components/education/plan-wizard.tsx` — 22; direct/shared formatting call sites read.
+- `src/components/education/teacher-plan.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/evaluation/charts.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/events/calendar.tsx` — 91; direct/shared formatting call sites read.
+- `src/components/events/shared.tsx` — 93, 94; direct/shared formatting call sites read.
+- `src/components/family-visits/shared.tsx` — 104; direct/shared formatting call sites read.
+- `src/components/family/child-overview.tsx` — 136, 151, 154; direct/shared formatting call sites read.
+- `src/components/family/requests.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/family/student-day.tsx` — 13; direct/shared formatting call sites read.
+- `src/components/family/timetable-view.tsx` — 16; direct/shared formatting call sites read.
+- `src/components/gifted/nomination-wizard.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/grades/gradebook.tsx` — 71; direct/shared formatting call sites read.
+- `src/components/grades/sheet.tsx` — 28; direct/shared formatting call sites read.
+- `src/components/guidance/agenda.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/guidance/case-run.tsx` — 24, 25; direct/shared formatting call sites read.
+- `src/components/guidance/cases.tsx` — 24, 114, 153; direct/shared formatting call sites read.
+- `src/components/guidance/programs.tsx` — 21, 66; direct/shared formatting call sites read.
+- `src/components/guidance/referral-wizard.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/guidance/referrals.tsx` — 93; direct/shared formatting call sites read.
+- `src/components/guidance/reports.tsx` — 84; direct/shared formatting call sites read.
+- `src/components/health/health-file.tsx` — 38; direct/shared formatting call sites read.
+- `src/components/hr/assets.tsx` — 15; direct/shared formatting call sites read.
+- `src/components/hr/attendance.tsx` — 25; direct/shared formatting call sites read.
+- `src/components/hr/contracts-shared.ts` — 26; direct/shared formatting call sites read.
+- `src/components/hr/doc-date-picker.tsx` — 14, 44, 46, 49; direct/shared formatting call sites read.
+- `src/components/hr/money.tsx` — 29; direct/shared formatting call sites read.
+- `src/components/hr/p8-self.tsx` — 64; direct/shared formatting call sites read.
+- `src/components/hr/pd-hours.tsx` — 17, 18; direct/shared formatting call sites read.
+- `src/components/integrations/new-connection.tsx` — 49; direct/shared formatting call sites read.
+- `src/components/integrations/shared.tsx` — 56; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-bulk-invoices.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-documents.tsx` — 100; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-phase1.tsx` — 77; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-phase2-services.tsx` — 176; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq-ui.tsx` — 81, 132; direct/shared formatting call sites read.
+- `src/components/integrations/wafeq.tsx` — 169; direct/shared formatting call sites read.
+- `src/components/maintenance/need-panel.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/maintenance/shared.ts` — 56, 57; direct/shared formatting call sites read.
+- `src/components/org-docs/archive-model.ts` — 8; direct/shared formatting call sites read.
+- `src/components/people/person-card.tsx` — 32; direct/shared formatting call sites read.
+- `src/components/platform/platform-notices.tsx` — 75; direct/shared formatting call sites read.
+- `src/components/platform/signup-requests.tsx` — 37; direct/shared formatting call sites read.
+- `src/components/procurement/needs.tsx` — 22; direct/shared formatting call sites read.
+- `src/components/procurement/shared.tsx` — 72, 75, 90, 95; direct/shared formatting call sites read.
+- `src/components/properties/page.tsx` — 28, 153; direct/shared formatting call sites read.
+- `src/components/reports/core.ts` — 14; direct/shared formatting call sites read.
+- `src/components/reports/more.ts` — 75, 83; direct/shared formatting call sites read.
+- `src/components/student-finance/boxes.tsx` — 22, 39; direct/shared formatting call sites read.
+- `src/components/student-finance/channels.tsx` — 635; direct/shared formatting call sites read.
+- `src/components/student-finance/outlet-report.tsx` — 18; direct/shared formatting call sites read.
+- `src/components/student-finance/pages.tsx` — 134; direct/shared formatting call sites read.
+- `src/components/student-finance/sf-i18n.ts` — 22, 23, 36, 37, 39; direct/shared formatting call sites read.
+- `src/components/student-finance/student-finance.tsx` — 86, 127, 206, 404; direct/shared formatting call sites read.
+- `src/components/student-finance/wafeq-invoices.tsx` — 94, 101; direct/shared formatting call sites read.
+- `src/components/supervision/dash.tsx` — 19; direct/shared formatting call sites read.
+- `src/components/supervision/forms-model.ts` — 36; direct/shared formatting call sites read.
+- `src/components/supervision/forms.tsx` — 25; direct/shared formatting call sites read.
+- `src/components/supervision/lo-actions.tsx` — 20; direct/shared formatting call sites read.
+- `src/components/supervision/model.ts` — 82; direct/shared formatting call sites read.
+- `src/components/supervision/pd-model.ts` — 70; direct/shared formatting call sites read.
+- `src/components/supervision/pf-model.ts` — 32; direct/shared formatting call sites read.
+- `src/components/supervision/pf.tsx` — 20, 31; direct/shared formatting call sites read.
+- `src/components/supervision/res.tsx` — 54; direct/shared formatting call sites read.
+- `src/components/support/whatsapp-actions.tsx` — 130; direct/shared formatting call sites read.
+- `src/components/support/whatsapp-transfer.tsx` — 17; direct/shared formatting call sites read.
+- `src/components/ui/calendar.tsx` — 36, 158; direct/shared formatting call sites read.
+- `src/components/ui/chart.tsx` — 225; direct/shared formatting call sites read.
+- `src/components/ui/sidebar.tsx` — 229, 237, 238, 241; direct/shared formatting call sites read.
+- `src/components/automation/designer/designer.tsx` — 304; direct/shared formatting call sites read.
+
+- Completed full suite:2738 passed,8 skipped,1 failure in untouched mobile-login-cors.test.ts (expects obsolete masked field while mobile-login-http.ts intentionally returns challenge only). Both files match HEAD; no sign-in/privacy behavior changed to satisfy an unrelated test. All123 change-focused regressions pass. Final receipt downloads are valid single-page PDFs on desktop/mobile; no user-provided payment was recorded or retried.
+
+## 2026-12-21 — Receipt payer, fee statement and blank stamp
+- Official Wafeq serial, amount, customer and payment account remain unchanged. Rikaz template adds an explicitly attributed frozen settlement section (chosen payer, recorded method, payment reference, notes), a per-fee paid-amount table, and empty stamp/signature areas shared by screen, print and PDF.
+- The caller-RLS collection/receipt read attaches only a unique same-student/org confirmed Wafeq payment ID backed by a succeeded same-connection payment.create operation. Exact decimal totals must match; missing/invalid/partial amounts, reversed collections and unproven links cannot manufacture supplementary payment facts.
+- Tuition/transport/uniform/books labels and exact named extra-fee lookup identify the paid item. Historical year/term stay visible; a previous-year badge requires an authorized original-year start before the single academic year covering the actual payment date. No due-date inference. Wafeq invoice descriptions appear alongside their own allocation, without dividing a partial invoice payment among invoice lines by guesswork.
+- Focused tests cover immutable official values, frozen payer precedence, missing payer, prior/current year, exact extra names, matching/sum rejection, caller scope and same-connection operation proof. Isolated template checked at1280x1800 and390x844; payer, fee amounts and stamp visible, A4 print PDFs generated. Shared component test verifies identical payer/stamp in print markup. Fixture content is synthetic, not a real payment.
+- Real signed-in user account and live supplement linkage were not exercised. No database writes, payment creation/retry, provider write, configuration change or publication.
+
+
+## 2026-12-21 — Receipt layout and current remaining invoice balance
+- Renamed signature to «التوقيع»; removed invoice-allocation table, rejected settlement heading and absent-link paragraph. Verified payer and fee-amount details remain conditional on the existing exact-link proof; blank stamp remains.
+- Shared account-document and invoice-dialog receipt paths now include current remaining issued-invoice balance from the same authorized Wafeq document read, using the existing document control. It is explicitly current, not a frozen balance on the receipt date. Missing arrays, branch scope notices, payment/credit failures, hidden payment scope or invalid invoice balances cannot render a substitute zero. No new provider calls, permission changes or local financial fallback.
+- 46 tests in 7 receipt files pass, including current balance, genuine zero, incomplete reads, component display and identical print data. Isolated template at 1280x1800 and 390x844 verified retained payer/fees, removed invoice table/copy, signature and 9900.00 remaining; A4 PDFs generated. Fixture names and amounts are synthetic. Latest build entry passes.
+- No actual signed-in user session/live remaining balance exercised; no financial or database writes, payment retry or publishing.
+
+## 2026-12-21 — Rikaz receipt visual refinement
+- Elevated receipt amount and current remaining invoice balance into a unified two-tone summary; student/payment data use spaced label/value panels rather than dense bordered cells. Verified payer and fee descriptions retain their existing conditional data, with quieter fee rows and deliberate signature/stamp spaces.
+- Shared template serves the existing receipt screen and print paths. No financial logic, source values, missing-field rules, authorization, branding service or provider calls changed.
+- 15 regression tests in three receipt files pass. Isolated actual template at1280x1800 and390x844 passed exact payer/fees/amount/remaining/signature checks and no-horizontal-overflow check; screenshots inspected and A4 PDFs generated. Fixtures are synthetic; real signed-in user account not exercised. No database writes, financial sends or publication.
+
+## 2026-12-21 — Details-first formal receipt
+- User correction: student/payment/payer panels and verified fee breakdown precede total/current remaining balance; signature and stamp remain below amounts. Replaced dashboard-style dark summary with pale total/white balance, restrained square borders and white section headings.
+- Existing financial facts, conditional settlement proof, current-balance rules, missing fields and shared branding unchanged. No data or provider writes or publication.
+- 15 receipt tests pass. Isolated real template at1280x1800 and390x844 verified data/fee blocks above amounts and amounts above signatures, no horizontal overflow, exact source values and one-page A4 output. Screenshots inspected. Synthetic content only; actual signed-in account not exercised.
+
+## 2026-12-21 — Restore fee descriptions independently of local settlement
+- Confirmed template defect: fee table existed only inside r.settlement, although officialReceipt already carried exact linked Wafeq invoice descriptions. Removing invoice section had suppressed these descriptions for external/unlinked payments.
+- receiptFeeLines prioritizes exact settlement lines, otherwise retains each Wafeq invoice-payment allocation with its invoice descriptions; a partial mixed-invoice payment remains one amount and an explicit note forbids interpretation as guessed per-fee allocation. Unknown descriptions remain visible and named. No invoice table restored.
+- Shared receipt template now always shows «البيان — المبلغ يخص». Flat sections, stronger type and a dark statement heading replace card-heavy layout; student/payer data precede statement and totals/signature/stamp.
+-19 tests in three receipt files pass, including tuition/bus without a settlement, mixed-invoice partial payment, exact settlement precedence and unavailable description. Isolated real template on1280x1800 and390x844 verified linked settlement and Wafeq-only description paths, exact values, removed invoice section and one-page A4 outputs. Screenshots inspected; synthetic fixtures only, no live signed-in receipt acceptance. No financial/provider/database writes or publication.
+
+## 2026-12-21 — Receipt table readability
+- Removed the rejected invoice-source/distribution explanatory sentence from shared receipt markup without changing source selection or allocation rules.
+- Fee descriptions15px, table payment amounts20px with a subtle separate column, total36px and current remaining34px; clearer header/dividers and print spacing keep signature/stamp on the same A4 fixture page.
+-19 receipt tests pass. Browser checks at1280x1800 and390x844 verified both settlement and external-invoice description paths, note absence, computed15/20/36px sizes and exact source values. Four A4 PDFs each one page, screenshots inspected. Synthetic data only; live signed-in receipt not checked. No financial/data/provider changes or publication.
+
+## 2026-12-21 — Receipt identity, unified money and approved excess credit (test only)
+- Receipt identity is read with the caller's RLS client (src/lib/wafeq-receipt-identity.server.ts): student name/number with leading zeros, school, and the single verified followed guardian's name/ID. Several guardians, none, or a denied read leave the fields unavailable with a named reason and mark matching «غير مكتملة»; the payer stays in its own unchanged field. Screen, print and PDF share one template.
+- All receipt amounts render through receiptMoney (exact cents, 500 → 500.00, never rounded; invalid → unavailable).
+- Excess: owner-approved Dec21. sf_collect accepts credit_amount + received_amount only when received = allocations + credit and sf_collection_credit_status finds one connected approved school connection with approved D10 advance (or unallocated + D22 credit_note). Otherwise the whole collection is refused. sf_transfer_submit review amount follows the recorded collection; receipt snapshot stores credit_amount. Applied to the test backend via migration 20261221081617; source db/sf-collection-excess.sql. Existing worker already maps the remainder to Wafeq credit_notes.
+- Evidence: PGlite 6/6 (600/500, replay, mismatch, over-allocation, D22, bank review, snapshot); unit 10 new/changed; isolated real-component browser at 1280 and 390: dialog 4/4 (blocked without policy with zero requests; one request with 500/100.00/600.00 and unchanged payer) and receipt 2/2 with one-page A4. Full Wafeq + student-finance suite 1311/1311 in 142 files. Synthetic fixtures only.
+- Read-only finding: connection «اختبار» has no approved D10/D22 mapping, so credit confirmation is currently blocked there by design.
+- Not proven: real Wafeq write/readback of a credit, signed-in browser journeys (no session for user-managed Auth), production. Linter: sf_collection_credit_status is an intentional guarded (_sf_guard collect) authenticated RPC, same pattern as other sf_* RPCs. No provider writes, settings changes or publication.
+
+## 2026-12-21 — Layla receipt visibility after external payment
+- GET-only live read verified student 9309 has one Wafeq payment of 1000 dated 2026-12-21, created at 08:26:44; phase2Documents returns that same payment with no payment error or scope notice. The local collection read was not established by that combined-query output; a subsequent single query confirmed the linked collection (see payer verification below). No financial write or replacement receipt was attempted.
+- The register retained complete-v3 results for 30 minutes and disabled remount/focus revalidation, so an external Wafeq payment could leave a cached absence visible. Version complete-v4 refreshes aged results on mount/focus after 60 seconds, retains prior rows during refresh and preserves immediate navigation reuse. Each actual register refresh bypasses per-student document freshness to avoid reusing a cached empty result.
+- 14 focused tests pass, including external-payment/aged-cache regression and unchanged immediate-navigation reuse. Isolated browser at 1280x1800 verifies a new authorized payment appears after returning to an aged empty register. Actual 8080 app requires sign-in; the user's live screen was not exercised. No grants, posting settings, payer selection or source financial records changed; not published.
+
+## 2026-12-21 — Frozen payer name in receipt register and document
+- Separate single queries confirm Layla9309's two collections and receipt snapshots: 1000.00 with payer جاسم محمد رشيدان, 100.00 with payer ام ليلي. Both have exact same-connection succeeded payment.create proofs and accounting_confirmed=true. GET-only phase2Documents plus supplement diagnostic returns both names unchanged. Diagnostic used the privileged client for read comparison only; production supplement remains caller-RLS-bound.
+- The register omitted the payer column/search, and officialReceipt.payerName used only provider payer_name although the verified settlement had the chosen name. Shared receiptPayerName prioritizes the already-verified frozen settlement then explicit provider payer, never guardian/collector/current saved-payer choices. Register and account receipt list now show it; shared HTML preserves the settlement name for screen/print/PDF. Versioned caches discard older projections; financial records and payer selector untouched.
+-31 focused tests pass. Isolated browser verifies both payer cells, exact payer-name search and the real receipt template name. Actual8080 application remains sign-in-only; user's signed-in screen not exercised. No new payment, provider write or publication.
+
+## 2026-12-21 — Payer name in the alternate student receipt detail
+- Confirmed remaining path: WafeqStudentInvoices «عرض سند وافق» renders otherView without any payer field, unlike the register/account document path corrected previously. Added the shared frozen payer projection to payment details only; credit-note details unchanged.
+- Shared Rikaz receipt HTML now shows one explicit «اسم المسدد» inside the top payment-data panel, rather than a conditional lower settlement field. Missing names stay «غير مسجل» and never become the guardian or collector. No financial source or selection changes.
+-31 focused tests pass including both payer names through the existing receipt-detail button. Python browser at1280x1800 exercises both real WafeqStudentInvoices buttons («عرض سند وافق» and «سند القبض بتصميم ركاز») for two isolated fixtures; confirms exact payer and single name label. Actual8080 application requires sign-in; user's signed-in/published screen remains unverified. No publication or payment writes.
+
+## 2026-12-21 — Receipt statement-first settlement layout
+- Moved the existing verified «بيانات المسدد والسداد» block below the fee-description table and before totals. Lightened the shared table header, row fills and dividers while preserving readable fee and amount typography.
+- Shared Rikaz screen/print/PDF template only; Wafeq values, payer identity, exact settlement linkage, remaining-balance rules, authorization and print gates are unchanged. No data, financial provider or publication action.
+- 31 focused receipt tests pass. Isolated real-template browser checks at1280x1800 and390x844 confirm description → settlement → amounts, exact synthetic payer/fee values, no mobile horizontal overflow and one-page A4 PDF; desktop/mobile screenshots inspected with no page/console errors. Real signed-in account not exercised.
+
+## 2026-12-21 — Fix the actual receipt payer read boundary
+- Rule: every receipt displays the payer frozen on that exact collection, never the current selection, guardian or collector. Reviewed CollectDialog save, the installed sf_get/sf_student_receipts/_sf_receipt_json functions, both authenticated phase-two document/detail handlers, shared supplement, register/search, account document cards, student document cards/details and shared screen/print/PDF HTML.
+- Read-only evidence for student9309: two confirmed collections and succeeded same-connection payment.create operations; snapshots retain «ام ليلي» (100.00) and «جاسم محمد رشيدان» (1000.00). Both public tables have RLS enabled, no policies, and no authenticated SELECT grants. Previous direct client table reads therefore could not supply these names, despite successful administrative reads and mocked UI checks.
+- Replaced private collection/receipt table SELECT with existing caller-bound sf_get and sf_student_receipts RPCs. Retained exact org/student/collection/payment/amount/succeeded-connection proof; private finance rows never use admin access. Existing public year/extra-fee reads remain caller-bound. No grants, policies, settings, settled rows or financial sends changed.
+- Updated shared account/register cache versions and added payer to the student receipt card as well as its existing detail/template.36 focused tests pass, including unavailable private SELECT, both exact names, denied RPCs, wrong organization/student and absent operation proof. Python browser at1280x1800 consumes fixtures produced by the actual supplement using RPC-only access, and exercises both cards, detail buttons and Rikaz HTML previews.
+- Actual8080 application remains sign-in-only; self-session issuance refused for this user-managed Auth provider. Real user/published receipt journey not exercised; isolated checks are not live acceptance. No publication.
+
+## 2026-12-21 — Settlement beneath student details
+- Moved the existing settlement block into the student column directly below student identity, as marked by the owner. Wafeq payment details stay alongside; fee description and totals follow.
+- Lightened the fee table with horizontal separators, restrained headers and clearer amount alignment. Shared screen/print/PDF presentation only; no financial sources, payer values or permissions changed.
+- Verification: 31 focused tests pass; isolated shared-template browser confirms same-column settlement beneath student, readable desktop/mobile layout without overflow and one-page A4 output. Build checks pass. Synthetic fixture only; actual signed-in receipt not exercised, no publication.
+
+## 2026-12-21 — Student and guardian identity on Wafeq statements
+- Added caller-authorized canonical student number and verified guardian name to both statement entry paths and shared print/PDF/Excel output. Preserves leading zeros and explicit unavailable/ambiguous guardian notices.
+- Reuses existing receipt identity reader after Wafeq statement authorization; no privileged identity read, financial changes, provider writes or publication.
+- Verification: 27 focused tests passed, including both actual statement components with source identity and a caller missing student number. Isolated shared-template browser confirms canonical 0009309 and guardian in screen/print while amounts remain unchanged; screenshots inspected. Build checks pass. Real signed-in user journey not exercised; no publication.
+
+## 2026-12-21 — Project monitoring: payment applicability and false unsaved drafts
+- Verified both cited paths in current source: every history row eagerly mounted a progress query; the workspace captured all child forms except marked filters. No operational data or provider state changed.
+- Payment progress now reads only on explicit request, with scoped cache identity and one-minute freshness. Service projection returns neutral/no journey without a saved Wafeq identity or tracked invoice/payment operation: merely having a school connection does not enroll older payments. Genuine tracked missing originals, unknown results, reversals and confirmation facts remain distinct and unchanged. Caller sf_get authorization is retained; no automatic send or retry added.
+- Supplier read-only search and simulation are marked non-editor interactions. Document-scope proposals own their dirty lifecycle: edits protect the draft, failed save preserves it, success/close/unmount clear it. Workspace capture excludes independently managed drafts; genuine mapping/policy forms remain guarded.
+- Verification: 61 regression tests passed across9 files (32 directly focused tests) for source applicability, on-demand component reads, true blocked/error states, filter/draft capture and actual document proposal save/failure/close/unmount. Isolated Python/Chromium exercised current supplier search/simulation and document components plus current CollectionProgress: search/simulation navigate without a false draft, proposal save clears it, no eager progress requests, local payment neutral, tracked missing-original payment remains blocked.
+- Browser fixture uses synthetic service responses only, no app or Wafeq writes. Actual signed-in journey unavailable: external user-managed Auth cannot mint a self session. Project monitoring claim/resolve tools require the Lovable editor and cannot update the two finding records from this run. No publication.
+
+## 2026-12-21 — Platform-wide audit
+- Broad read-only review of current build, available whole-platform tests, public desktop/mobile operation, signed-out guards, unsigned callbacks, dependency advisories and external database security/performance advisors. Detailed findings and evidence boundaries: docs/platform-audit-2026-12-21.md.
+- Corrected one stale test-only DTO expectation: mobile request-code must expose challenge only, not a masked identity field. No runtime behavior, permissions, data, provider send or publication changed.
+- Public8×2 viewport checks,13 signed-out protected destinations and4 unsigned integration refusals passed. Initial screenshot-induced caret-color hydration notices did not recur in4 fresh browser contexts; not reported as a confirmed app defect.
+- External advisors report1646 security notices (1327 WARN,319 INFO) and774 performance notices (68 WARN,706 INFO). These are triage signals, not counts of exploitable defects. Deep scan cannot start outside the editor; user-managed Auth cannot issue a sandbox self session.
+- Final rerun: 2784 passed, 0 failed, 8 skipped (opt-in external acceptance) in 349 files; build OK. Skipped cases are not counted as verified.
+
+## 2026-12-21 — Audit items 4 and 5 (test backend only)
+- Item 4: one caller-bound year source (src/lib/school-years.ts: available + year_allowed) and one selection registry (useSchoolYear) for workspace, Finance, home finance, transport picker, fee setup, year picker, multi-section assignment and timetable settings; a branch switch keeps the chosen academic name and shows «غير متاح» rather than another year. Student-account dialogs open on the page's year. No academic, dues or carry-forward row changed.
+- Item 5: wf_operations_search (invoker facade → wf_checked_call → service-only _wf_operations_search) filters reference/status/school/date/type before count and paging; Excel reads every matching page under one time boundary, keeps amounts numeric and refuses partial results. Legacy wf_operations_list untouched. Applied to the test database only (migrations 20261221164203, 20261221164907).
+- Evidence: 34 focused tests in 6 files incl. real SQL over 121 operations (match outside first 50, 50/50/21 paging, branch isolation, anonymous refusal); 15 live test-backend checks on an isolated two-branch group; browser 8/8 on that group; fixture retired. No financial document, provider call, WhatsApp sign-in or permission change; not published.
+- Not verified: real owner/accountant session; browser search/export against real Wafeq operations; production promotion.
+
+## 2026-12-21 — Audit items 6 and 8 (test backend only)
+- Item 6: reviewed every Wafeq environment gate (server read approval, phase-two access, student/receipt/sync discovery, SQL _wf_read_check, _wf_p2_authorize, _wf_posting_guard, write-scope allowlist, disabled live option). All are deliberate and layered; none removed. Added src/lib/wafeq/environment.ts as the single backend+environment decision (test-demo / production-live / mixed / unknown); read approval, phase-two access and the three discovery handlers use it, and sync-status discovery now refuses outside the test deployment instead of querying Demo rows. Read-only data check: only Demo connections exist, no live row. Review and remaining owner decisions: docs/wafeq-production-readiness-2026-12-21.md. Not production-closed.
+- Item 8: moved non-Route exports out of six route files (JoinShell, COURSE_STATUS_LABEL, HOUSING_KIND, insurance and performance labels/types, byCell) into src/components/events, src/components/hr and src/lib/schedule.ts; each route now exports only Route. eslint ignores .oj-cache.
+- Evidence: focused Wafeq isolation/write-gate set 108/108 in 12 files; new environment policy 9 and schedule index 1; housing+insurance server journey 52/52; performance 38/39 (the one failure reads another run's notifications for a reused pooled test user, unrelated to the moved labels); browser 8/8 (both public join pages render, five protected pages return to sign-in, no page errors); build OK.
+- Not verified: signed-in page journeys (user-managed Auth cannot issue a sandbox session); any live Wafeq connection. No SQL, grants, connection, financial document, provider call, WhatsApp sign-in change or publication.
+
+## 2026-12-21 — Audit items 9 and 10 (test backend only)
+- Item 9: ESLint ignores only cache/tool output, generated router and schema types and three manifest-listed vendor bundles; no rule disabled or downgraded (src/test/eslint-scope.test.ts 17/17). First attempt stopped after 5+ minutes while linting minified vendor bundles. Final full run: 1701 files, 76644 errors (72029 prettier, 4334 no-explicit-any, 226 no-unused-expressions, 26 prefer-const, 8 no-control-regex, 8 no-useless-escape, 6 rules-of-hooks, 3 no-constant-binary-expression, 2 no-unsafe-finally, 1 no-empty, 1 no-unsafe-function-type), 320 warnings, 0 fatal; exit code 1. Prettier is 98.8% of rule time (~176 s of 3m22s). Fixed the four recent explicit-any errors in scripts/audit-years-readonly-e2e.ts (now 0/0; transpiled runtime AST identical to the previous commit, script not re-run). Legacy violations untouched and not individually assessed.
+- Item 10: docs/rikaz-scope-v8.md, hr-handoff.md, hr/execution-log.md, hr/p0-inventory.md, homework-package-brief.md and the audit report now state finance, HR and transport as approved scope (decisions of 4 and 24 Nov); tracking, driver app and new device integrations stay deferred. Wafeq: Demo link and tests have dated evidence; production read, financial sending, schema promotion and publication each need separate approval. No new requirement invented.
+- HR performance notifications: installed hr_pf_publish/hr_pf_resolve read and unchanged. The old assertion read a reused pooled account's whole history by title; that query now returns 1000 of 3004 rows. The earlier 38/39 failure was not reproduced literally. Assertion now uses the employee's own RLS client, school, kind and the two review event keys; script refuses any backend other than the test one. Affected suite only: 39/39, twice.
+- Six reorganized pages: browser 8/8 with awaited redirects (two public join states, five signed-out guards, no page errors); each route still exports only Route. Signed-in journeys not verified: user-managed Auth cannot issue a sandbox session.
+- Not done: legacy lint cleanup, security/performance items, any production, Wafeq or publication change. Items 4/5 and unaffected Wafeq regressions not re-run. Report: docs/platform-audit-items-9-10-2026-12-21.md.
+
+### 2026-12-22 — Sanad «اعرض ملخص الرسوم للمدرسة» fault (test only)
+- Evidence: preview worker log shows the askSanad calls at 05:54, 06:38 and 06:39 UTC answered HTTP 200 with no AI Gateway request and no sanad_audit row, i.e. the handler threw before Gemini. A thrown server-function error is returned as HTTP 200 with a serialized error (reproduced locally), which the chat showed as «تعذر الوصول إلى سند». The only non-test session active in that window is the platform admin, who has no memberships row; askSanad (since 3f795665a) required an active membership and threw «لا توجد عضوية نشطة». Gemini, the session, timeouts and sf_dashboard were not at fault.
+- Fix: src/lib/sanad-access.server.ts resolves entry through the existing is_org_owner (platform admin or org owner) plus active memberships of the selected org/branch; no grant, policy, RPC or model change. A refused scope returns a clear Arabic reply instead of throwing; a failed authority read is reported as such, never as allow/deny. The chat distinguishes an expired session (401) and a refusal (403) from a connection failure. school_finance_summary now returns the school and year names so the answer never guesses «العام الحالي». Fixed-code server logs added for authorization/RPC/model stages (no private text).
+- Tests: vitest 42/42 (7 files, incl. 5 new entry and 5 new message cases); scripts/sanad-summary-read-e2e.ts 14/14 twice on a registered synthetic two-group fixture with real Gemini (summary equals sf_dashboard, foreign org/school/year refused, other account refused by _sf_guard, four other read tools, 0 collections, 0 Wafeq operations); browser 4/4 on the local app with a real session: the exact suggestion button → real Gemini → «قراءة ملخص الرسوم» completed with school «مدرسة قراءة سند» and year 2027/2028, foreign-group request shows the refusal text, no page errors. Fixture removed.
+- Not verified: the platform admin's own signed-in screen (user-managed Auth issues no sandbox session; the hosted preview is behind Lovable sign-in), and totals on a real school — sf_dashboard excludes synthetic students by design, so the isolated fixture's totals are all 0.00; no fee was created to change that. No financial write, Wafeq send, permission change or publication.
+
+### 2026-12-22 — Sanad screenshot `sanad_log_scope` (test only)
+- Confirmed source: image-306 shows tool-level `sanad_log_scope`, not a Gemini transport failure. Dev-server logs show repeated `sanad_log` P0001. Installed private._sanad_log checked active memberships only, whereas askSanad correctly recognizes the existing is_org_owner platform/organization authority. A platform admin without memberships therefore completed the underlying read but lost its result when success auditing threw. This is a separate confirmed audit defect from the earlier entry fix; the prior platform-admin acceptance was incomplete.
+- Forward test migration adds existing is_org_owner authority to the audit check, including schoolless group search; school must still exist, auth.uid must be present, and actual school/org/actor are retained. Existing membership behavior, RLS reads, academic-year checks, RPC grants, Gemini and financial gates are unchanged. No failed audit is swallowed to return a successful read.
+- Real test-backend script: initial 23/23, including membership-free platform school/group audit, actor/org readback, foreign-account/anonymous/nonexistent-school refusal, real Gemini fee-summary matching sf_dashboard, four other reads, and zero sf_collections/wf_operations. Isolated existing summary is zero because source excludes synthetic students; this does not certify real-school financial totals. Focused tests: 25/25 in four files.
+- Migration linter reported no new findings; 1725 findings predate this change and remain outside this approved direct-fault repair. Production, real user accounts, provider documents and WhatsApp untouched; no publication.
+- Final acceptance: 24/24 after adding ordinary-member audit regression; 25/25 focused tests. Browser 4/4 on the real local app with a temporary platform-admin account having zero fixture memberships: selected school, exact summary request (2027/2028), student search, no page errors; both tools show Completed with Gemini unchanged. Screenshots /tmp/browser/sanad-audit/summary.png and search.png inspected. Temporary platform grant removed and fixtures purged/retired via TestRun (protected history retained rather than force-deleted); shared accounts released. The user’s own session and nonzero real-school totals remain unverified.
+
+### 2026-12-22 — Sanad final-stage continuation (test only, incomplete)
+- Fault check first: scripts/sanad-summary-read-e2e.ts 24/24 with real Gemini; the earlier entry and audit-scope faults stay fixed and no new blocking fault was reproduced.
+- Added src/lib/sanad-workspace-read.server.ts (read only, caller RLS client, after sanadScope): school_teachers, teacher_schedule (active published timetable of the selected year), guidance_access (edu_guidance_me) and guidance_records (edu_find with the selected year's dates, 50 per page with the real total; only id/ref/person/status/date/title reach the model). No SQL, grant, policy, role or model change; no write tool added.
+- Evidence: unit 48/48 in 7 files; real test-backend run 48/48 twice on a registered synthetic two-group fixture: populated case read equals the saved record, private note absent, native counselor gate for principal/vice/teacher/counselor/student_affairs/guardian/student/security, foreign school refused for each, deactivated counselor refused despite a forged owner label, real Gemini refused a teacher's privilege-injection request with no action or private record, 0 sf_collections and 0 wf_operations. Browser 8/8 on the local app (fee summary, search, greeting, guidance list, teacher timetable, 390px, no page errors); screenshots inspected. Fixtures removed/retired.
+- Limits: one intermediate run stopped at 40 passes because Gemini did not complete the guidance read; the cause was not captured and two reruns passed. The teacher timetable was read on an empty timetable only. Accountant and owner-with-membership were not re-exercised here. Earlier write journeys (109/109, 20/20, 49/49) were not re-run.
+- Not built: timetable editing, substitutes/duties/visits, conflict detection, guidance writes, student data edit (existing editor is a multi-table sequence, not one reusable service), reports/Excel/PDF export, transport, HR, invoices and statements through Sanad. Final stage is not complete; not production-ready; not published.
+
+### 2026-12-22 — Sanad substitutes and guidance (test only, batch closed; final stage open)
+- Six confirmed operations over unchanged native RPCs (assign_substitute, cancel_substitution, edu_save referral, edu_case_session_save, edu_case_session_record, edu_case_follow) through the existing sanad_academic_actions engine; three reads (substitute_needs, substitute_available, guidance_record). Four test-only migrations; no role, policy or source-procedure change.
+- Evidence: 55/55 real execution with real Gemini for all six operations, 9/9 boundaries, 11/11 browser, 27/27 unit; 0 collections, 0 Wafeq operations; fixture removed. Details and limits: docs/sanad-services-2026-12-22.md.
+- Confirmed fault fixed during the run: Gemini passed an appointment id to guidance_record; it is now resolved through the counselor-only agenda.
+- Not done: base timetable edits, student data edit, exports, transport/HR/finance reads, group sessions, guidance programs. Not published.
+
+### 2026-12-22 — C-Pay technical readiness (incomplete, no publication)
+- Inspected existing generic custom gateway and signed webhook; test database has 0 configured gateways, no approved C-Pay merchant identity. No named C-Pay contract found. Public search returned multiple different C-Pay services; none assumed to be the user's provider.
+- Stable documented VPS webhook host GET returns HTTPS 405 from Nginx; Lovable published webhook URL GET returns page HTML 200, not proof of an API. Existing Callback candidate returns VPS 503 and local 404. No synthetic production POST or provider request made.
+- New existing-handler synthetic tests 16/16; affected config/isolated SQL/runtime suite 61/61 in 4 files, local HTTP 4/4. SQL confirms canonical once-only collection in local PGlite, not a real C-Pay payment. Latest platform build OK.
+- Remaining: approved merchant name/email/phone, exact official provider specification, signature and Sandbox contract, Callback meaning, and separately approved isolated HTTPS deployment. No Callback semantics or provider credentials invented; no code/DB/permission/payment/Wafeq/WhatsApp or production change. Report: docs/cpay-technical-readiness-2026-12-22.md.
+
+### 2026-12-22 — C-Pay Callback/Webhook preparation (test only, not externally ready)
+- Reused the existing pg_* request and canonical _pg_confirm path; no parallel ledger or provider-specific protocol invented. createHosted now supplies a request/gateway-bound `/api/public/payments/callback` URL when the saved gateway has a return URL field.
+- New public Callback GET validates the gateway/request/state UUIDs and saved request/gateway/return-key ownership, then returns 303 to `/app/family-finance` with no-store/no-referrer and no private data. It never reads browser success fields and never calls confirmation. Callback POST returns 405; signed server notifications remain only on the existing Webhook.
+- Evidence: 76/76 in five payment test files, including 13 Callback handler checks, signed Webhook rejection/acceptance/duplicate coverage, isolated SQL amount/currency/transaction/once-only collection checks, and a mocked provider-creation check proving the exact callback body field. Local HTTP 4/4: malformed/unsaved Callback 400, Callback POST 405, Webhook without gateway 400. New-file ESLint clean; changed legacy files retain their pre-existing formatting findings. Latest build OK.
+- Not externally ready: no C-Pay official signature/payload/Callback specification, no saved test gateway ID, and no approved publication. The app.kalmalki.com paths remain proposed registration paths, not verified C-Pay endpoints. No real payment, provider request, Wafeq document/send, DB/role/sign-in or production change.
+
+### 2026-12-22 — Classera C-Pay official contract, isolated preparation only
+- Read the full official https://docs.classera.com/en/C-Pay document; added separate local cpay-test GET Callback and POST Webhook, preserving generic gateway routes. Production host/runtime/backend refused.
+- Raw-body incoming HMAC and TokenKey verification, signed outgoing refusal acknowledgment, strict fields, reference-table message types, independent keys. Hex profile stays disabled until explicitly confirmed because Signature length/examples conflict.
+- Callback locates saved OrderId only under a configured test gateway with explicit OrderId field mapping, returns no private data and never asserts payment success. Inquiry sandbox-only transport verifies response GUID/OrderId/type/signature, tested with a synthetic transport only.
+- Evidence: C-Pay 27/27; generic-route/config regression 49/49; total 76/76 in 4 files. Local HTTP 3/3; new-file ESLint clean; latest build OK.
+- NOT complete: no configured provider keys/profile/gateway, no durable MerchantId/InvoiceNo/payment binding, no successful C-Pay collection or once-only acceptance test, no automatic recovery Inquiry. Nine retry requests are financially refused, not proof of successful payment deduplication. No production, publication, provider traffic, financial writes or Wafeq sends. Details: docs/cpay-technical-readiness-2026-12-22.md.
+
+### 2026-12-22 — C-Pay durable binding and recovery (Sandbox, unpublished)
+- Test-only migrations add service-only merchant-school/product binding, immutable request-invoice/order binding and GUID/body replay records. Explicit revoke closes inherited browser grants; live read confirms anon/authenticated cannot read orders or call internal confirmation. No real bindings/notifications inserted.
+- Webhook authenticates before canonical _cpay_test_confirm; existing _pg_confirm/sf_collect unchanged. Callback resolves durable OrderId and never confirms. Authenticated Inquiry reuses pg_request_get, verifies provider response, binds the existing order and uses the same confirmer. Owner setup/readiness exposes no keys.
+- New SQL 25/25, handler→SQL 6/6, cross-merchant identical invoice number 1/1, server-handler authority 10/10, changed prior cases 4/4; total 46/46. Original sf_collect is a limited local test double, not full financial/provider acceptance. No unaffected successful suites rerun. Current local HTTP refuses missing setup with 503; latest build and affected-file ESLint clean.
+- Proposed only: https://cpay-test.kalmalki.com/api/public/payments/cpay-test/{callback,webhook}, separate test Worker/backend/credentials. No DNS, service publication, provider traffic, financial sending or production change. Remaining: hosting approval/access, Sandbox identities/keys, exact signature/GET canonicalization and documented enum conflicts. Details: docs/cpay-sandbox-deployment-2026-12-22.md.
+
+### 2026-12-22 — C-Pay management section (Sandbox, unpublished)
+- Added C-Pay to ready providers, a dedicated card (logo, status, environment, last test/payment/error) and a six-section management page (overview, connection & merchants, receiver URLs, payments, reconciliation, notifications & audit) in Arabic/English, URL-kept section (cp). Reuses pg_gateways + AES-GCM credentials + cpay_test_*; generic gateway cards hide it.
+- Test backend migrations 20261222113404/113520/114517: merchant name/email/phone columns; service-only _cpay_test_config_save, _cpay_test_merchant_save_v2, _cpay_test_event, _cpay_workspace(+_read). First reader version was callable by signed-in users (linter) and had an ordering fault caught by the SQL test; both corrected before use.
+- Connection test = documented GenerateToken (type 1→2, GUID-matched signed answer), closed until the four keys, a merchant and the owner-confirmed hex signature profile exist. Inquiry reuses the existing recovery/confirm path with stored keys. Webhook reads keys from the encrypted gateway when the receiver is bound to it.
+- Evidence: SQL+server 32/32, UI 15/15 (card, six sections, save payload, refusals, test gating, copy/probe, filters, reconciliation, logs, English), affected regression in the same run; ESLint clean on new files; build OK. Live read-only: workspace read succeeds for a platform admin and refuses a stranger; browser roles have no execute/table privilege; 0 gateways, 0 enabled schools.
+- cpay.kalmalki.com on 22 Dec 11:50 UTC: DNS resolves to 2.25.3.1; port 80 answers 404; HTTPS fails (no certificate/virtual host for this name). Both receiver URLs are therefore NOT published and not ready to send to C-Pay. Local routes: callback 400, webhook 503 (unconfigured), as designed.
+- Not done/verified: signed-in visual check on desktop and phone (user-managed sign-in cannot issue a session here); real C-Pay traffic (no Sandbox keys); creating payment links from this page (they originate from the guardian payment flow after a school is enabled, which stays closed); production environment; refunds and C-Pay merchant APIs. No DNS, deployment, payment, Wafeq send or production change.

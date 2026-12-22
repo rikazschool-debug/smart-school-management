@@ -5,7 +5,7 @@ import { TransportStudentAdd } from "@/components/family/transport-student-add";
 
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), eq: vi.fn(), ilike: vi.fn() }));
 vi.mock("@/lib/session", () => ({ useSession: () => ({ active: { orgId: "group-a", schoolId: "school-a" } }), arabicError: () => "Denied" }));
-vi.mock("@/components/student-finance/finance-shell", () => ({ useFinanceYears: () => ({ data: [{ id: "year-a", name: "2026", is_current: true }] }), defaultYearId: () => "year-a" }));
+vi.mock("@/lib/workspace-year", () => ({ useSchoolYear: () => ({ years: [{ id: "year-a", name: "2026", is_current: true }], year: {id:"year-a"}, select: vi.fn() }) }));
 vi.mock("@/components/student-finance/student-finance", () => ({ TransportDialog: () => null }));
 vi.mock("@/components/crud-page", () => ({ db: { rpc: mocks.rpc, from: () => ({ select: () => ({ eq: (...args: unknown[]) => { mocks.eq(...args); return { ilike: (...filter: unknown[]) => { mocks.ilike(...filter); return { order: () => ({ limit: async () => ({ data: [{ id: "student-a", full_name: "طالب تجريبي", national_id: "TEST" }], error: null }) }) }; } }; } }) }) } }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); });

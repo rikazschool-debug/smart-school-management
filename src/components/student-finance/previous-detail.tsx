@@ -8,7 +8,7 @@ import { LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
 import { METHOD_LABEL, TERM_LABEL, fmtDateShort, fy, money } from "./sf-i18n";
-import { ReceiptButtons, receiptHtml } from "./finance-tools";
+import { ReceiptButtons } from "./finance-tools";
 import { prevGroups, prevTotals, type PrevItem } from "@/lib/student-finance/previous";
 import { tl } from "@/i18n";
 
@@ -96,7 +96,7 @@ export function PreviousDetail({ source, target, onClose }: { source: PrevSource
                       <li key={p.collection_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         <span>{fmtDateShort(p.paid_at)}</span><span className="text-muted-foreground">{METHOD_LABEL[p.method] ?? p.method}</span>
                         <span className={"font-semibold tabular-nums " + (off ? "text-muted-foreground line-through" : "")}>{money(p.amount)}</span>{off && <span className="text-destructive">{tl("ملغى")}</span>}
-                        {p.receipt && <button type="button" className="ms-auto inline-flex items-center gap-1 font-medium text-primary hover:underline" onClick={() => setReceipt(p.receipt)}><FileText className="size-3.5" />{tl("سند قبض")} <bdi dir="ltr">{String(p.receipt["number"])}</bdi></button>}
+                        {p.receipt && <button type="button" className="ms-auto inline-flex items-center gap-1 font-medium text-primary hover:underline" onClick={() => setReceipt(p.receipt)}><FileText className="size-3.5" />{tl("سند قبض")} <bdi dir="ltr">من وافق</bdi></button>}
                       </li>); })}</ul></div>}
                 </li>; })}</ul>}
             </>}
@@ -104,7 +104,7 @@ export function PreviousDetail({ source, target, onClose }: { source: PrevSource
         </div>
         <Dialog open={!!receipt} onOpenChange={(o) => !o && setReceipt(null)}>
           <DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-3xl overflow-y-auto sm:max-w-3xl"><DialogHeader><DialogTitle>{tl("سند القبض")}</DialogTitle></DialogHeader>
-            {receipt && <><div className="rounded-xl border bg-background p-4 sm:p-6" dangerouslySetInnerHTML={{ __html: receiptHtml(receipt) }} /><div className="flex justify-end"><ReceiptButtons r={receipt} /></div></>}</DialogContent>
+            {receipt && <><p>السند الرسمي يُقرأ من وافق فقط؛ هذا السجل يحدد الطالب ولا يزوّد بيانات السند.</p><div className="flex justify-end"><ReceiptButtons r={receipt} /></div></>}</DialogContent>
         </Dialog>
       </SheetContent>
     </Sheet>

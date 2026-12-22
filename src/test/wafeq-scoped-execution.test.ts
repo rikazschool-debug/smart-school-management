@@ -26,7 +26,7 @@ beforeEach(() => {
  rpc.mockReset(); from.mockReset(); dispatchFinancial.mockReset(); recoverFinancial.mockReset(); createWafeqHttpProvider.mockClear(); wafeqSecret.mockReset();
  wafeqSecret.mockResolvedValue({ auth_method: 'oauth', access_token: 'not-logged' });
  from.mockImplementation((table: string) => ({
-  select: () => ({ eq: () => ({ eq: () => ({ single: async () => table === 'wf_operations'
+  select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { invoice_manual_required: false }, error: null }), single: async () => table === 'wf_operations'
    ? { data: { id: operationId, state: operationState, wafeq_id: operationState === 'succeeded' ? 'inv_saved' : null }, error: null }
    : { data: { revision: 1, status: 'connected', environment: 'demo', financial_posting_enabled: false, wafeq_organization_id: 'org_test' }, error: null } }) }) }),
  }));
@@ -56,7 +56,7 @@ describe('single scoped Wafeq test execution', () => {
 
  it('refreshes a never-attempted blocked student preview from the current source before resolving it', async () => {
   from.mockImplementation((table: string) => ({
-   select: () => ({ eq: () => ({ eq: () => ({ single: async () => table === 'wf_operations'
+   select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { invoice_manual_required: false }, error: null }), single: async () => table === 'wf_operations'
     ? { data: { id: operationId, state: 'blocked', wafeq_id: null, attempts: 0, source_type: 'sf_obligations', source_id: 'f301821e-0dc4-46f1-be8b-700a2d9848fd' }, error: null }
     : { data: { revision: 1, status: 'connected', environment: 'demo', financial_posting_enabled: false, wafeq_organization_id: 'org_test' }, error: null } }) }) }),
   }));
@@ -73,7 +73,7 @@ describe('single scoped Wafeq test execution', () => {
 
  it('refuses to execute when the refreshed preview is a different operation', async () => {
   from.mockImplementation((table: string) => ({
-   select: () => ({ eq: () => ({ eq: () => ({ single: async () => table === 'wf_operations'
+   select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { invoice_manual_required: false }, error: null }), single: async () => table === 'wf_operations'
     ? { data: { id: operationId, state: 'blocked', wafeq_id: null, attempts: 0, source_type: 'sf_obligations', source_id: 'f301821e-0dc4-46f1-be8b-700a2d9848fd' }, error: null }
     : { data: { revision: 1, status: 'connected', environment: 'demo', financial_posting_enabled: false, wafeq_organization_id: 'org_test' }, error: null } }) }) }),
   }));

@@ -1,0 +1,18 @@
+alter function public._sanad_log(uuid,text,uuid,text,integer) set schema private;
+alter function public._sanad_collection_prepare(uuid,jsonb) set schema private;
+alter function public._sanad_collection_execute(uuid) set schema private;
+revoke all on function private._sanad_log(uuid,text,uuid,text,integer) from public,anon;
+revoke all on function private._sanad_collection_prepare(uuid,jsonb) from public,anon;
+revoke all on function private._sanad_collection_execute(uuid) from public,anon;
+grant execute on function private._sanad_log(uuid,text,uuid,text,integer) to authenticated,service_role;
+grant execute on function private._sanad_collection_prepare(uuid,jsonb) to authenticated,service_role;
+grant execute on function private._sanad_collection_execute(uuid) to authenticated,service_role;
+create or replace function public.sanad_log(_school uuid,_tool text,_target uuid,_result text,_count integer default 0) returns void language sql security invoker set search_path=public as $$ select private._sanad_log(_school,_tool,_target,_result,_count) $$;
+create or replace function public.sanad_collection_prepare(_student uuid,_p jsonb) returns jsonb language sql security invoker set search_path=public as $$ select private._sanad_collection_prepare(_student,_p) $$;
+create or replace function public.sanad_collection_execute(_action uuid) returns jsonb language sql security invoker set search_path=public as $$ select private._sanad_collection_execute(_action) $$;
+revoke all on function public.sanad_log(uuid,text,uuid,text,integer) from public,anon;
+revoke all on function public.sanad_collection_prepare(uuid,jsonb) from public,anon;
+revoke all on function public.sanad_collection_execute(uuid) from public,anon;
+grant execute on function public.sanad_log(uuid,text,uuid,text,integer) to authenticated;
+grant execute on function public.sanad_collection_prepare(uuid,jsonb) to authenticated;
+grant execute on function public.sanad_collection_execute(uuid) to authenticated;

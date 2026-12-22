@@ -512,13 +512,13 @@ function Shell() {
         </header>
         <main data-internal-page className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 md:py-8 ${schoolAppearance ? "min-w-0 max-w-7xl lg:px-8" : "max-w-6xl"}`}>
           <PageMetaProvider value={meta}>
-            {!branchOnly && !(cleanPath === "/app/finance" && sfView === "wafeq") && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) && <WorkspaceYearSelect />}
+            {!branchOnly && cleanPath !== "/app/finance" && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) && <WorkspaceYearSelect />}
             {headers === 0 && meta.exact && curKey !== "home" && curKey !== "school_home" && meta.label && <AutoHeader />}
-            {branchOnly && (cleanPath === "/app" || cleanPath === "/app/school-home") ? <BranchHome name={active.schoolName} /> : branchOnly && !["/app/org-docs", "/app/profile", "/app/support", "/app/notifications"].includes(cleanPath) ? <ForbiddenState /> : !(cleanPath === "/app/finance" && sfView === "wafeq") && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) ? <WorkspaceYearContent><Outlet /></WorkspaceYearContent> : <Outlet />}
+            {branchOnly && (cleanPath === "/app" || cleanPath === "/app/school-home") ? <BranchHome name={active.schoolName} /> : branchOnly && !["/app/org-docs", "/app/profile", "/app/support", "/app/notifications"].includes(cleanPath) ? <ForbiddenState /> : cleanPath !== "/app/finance" && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) ? <WorkspaceYearContent><Outlet /></WorkspaceYearContent> : <Outlet />}
           </PageMetaProvider>
           <ConfirmHost />
         </main>
-        <Sanad schoolId={active.schoolId ?? null} role={active.role} roleLabel={ROLE_LABELS[active.role] ?? ""} />
+        {active.orgId && <Sanad orgId={active.orgId} schoolId={active.schoolId ?? null} role={active.role} roleLabel={ROLE_LABELS[active.role] ?? ""} />}
       </div>
     </div>
   );

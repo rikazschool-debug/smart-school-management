@@ -1,3 +1,4 @@
+import { SelectedStudentInvoices } from "@/components/student-finance/selected-invoices";
 import { useEffect, useState } from "react";
 import { useWorkspaceYear } from "@/lib/workspace-year";
 import { useServerFn } from "@tanstack/react-start";
@@ -134,6 +135,7 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
       {mode !== "all" && total > pageCount && <Button size="sm" variant="ghost" onClick={onAll}>{tt("w28.1145")}{total})</Button>}
       <Button size="sm" variant="ghost" onClick={onClear}>{tt("w28.1146")}</Button>
       <div className="ms-auto flex flex-wrap items-center gap-2">
+        {kind === "student" && <SelectedStudentInvoices schoolId={schoolId} yearId={yearId} resolveIds={resolveIds} />}
         {caps.export && <>
           <select aria-label={tt("w28.1147")} className={selectCls()} value={fmt} onChange={(e) => setFmt(e.target.value as typeof fmt)}>
             <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">{tt("w28.691")}</option>

@@ -31,7 +31,7 @@ function Sel({ label, value, onChange, opts }: { label: string; value: string; o
   return <select aria-label={label} className={selectCls("min-w-32", true)} value={value} onChange={(e) => onChange(e.target.value)}><option value="">{label}: {tx("sf.m_all")}</option>{opts.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>;
 }
 /** Shared list body: filters bar, exports from the same rows, table, «فتح الحساب» dialog on the unified student finance panel. */
-function ListPage({ title, note, kpis, filters, headers, rows, ids, names, empty, count }: { title: string; note?: string; kpis: ReactNode; filters: ReactNode; headers: string[]; rows: Cell[][]; ids: string[]; names: string[]; empty: string; count: string[] }) { const tx = useT();
+function ListPage({ yearId, title, note, kpis, filters, headers, rows, ids, names, empty, count }: { yearId: string; title: string; note?: string; kpis: ReactNode; filters: ReactNode; headers: string[]; rows: Cell[][]; ids: string[]; names: string[]; empty: string; count: string[] }) { const tx = useT();
   const [open, setOpen] = useState<number | null>(null); const rs = useRowSelect(rows.length);
   const meta = { title, filters: count, totals: true }; const out = rs.pick(rows);
   return <section className="space-y-3">
@@ -43,7 +43,7 @@ function ListPage({ title, note, kpis, filters, headers, rows, ids, names, empty
       <tbody>{rows.map((r, i) => <tr key={i} className="border-t hover:bg-muted/30"><td className="p-2">{rs.cell(i)}</td>{r.map((c, j) => <td key={j} className="p-2">{c}</td>)}<td className="p-2">{ids[i] && <Button size="sm" variant="outline" onClick={() => setOpen(i)}>{tx("sf.446")}</Button>}</td></tr>)}</tbody></table>
       {!rows.length && <p className="p-6 text-center text-sm text-muted-foreground">{empty}</p>}</div>
     <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
-      <DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl"><DialogHeader><DialogTitle>{open !== null ? names[open] : ""}</DialogTitle></DialogHeader>{open !== null && ids[open] && <StudentFinance studentId={ids[open]!} />}</DialogContent>
+      <DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl"><DialogHeader><DialogTitle>{open !== null ? names[open] : ""}</DialogTitle></DialogHeader>{open !== null && ids[open] && <StudentFinance studentId={ids[open]!} initialYear={yearId} />}</DialogContent>
     </Dialog>
   </section>;
 }
@@ -61,7 +61,7 @@ export function AppliedDiscounts({ schoolId, yearId }: { schoolId: string; yearI
   const data = rows.map((r) => [String(r["name"]), clsText(r["cls"]), fy(String(r["year"])), TERM_LABEL(Number(r["term"])), String(r["discount"]), KIND_LABEL[String(r["fee_kind"])] ?? "", money(r["amount"]), r["automatic"] ? tx("sf.180") : tx("sf.386"),
     r["active"] ? (r["edited"] ? tx("sf.387") : tx("sf.388")) : r["obligation_status"] === "void" ? tx("sf.389") : r["manual_override"] ? tx("sf.390") : tx("sf.391")]);
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
-  return <ListPage title={tx("sf.223")} note={tx("sf.392")}
+  return <ListPage yearId={yearId} title={tx("sf.223")} note={tx("sf.392")}
     kpis={<Kpis items={[[tx("sf.054"), money(sum(act)), "good"], [tx("sf.393"), money(sum(act.filter((r) => r["fee_kind"] === "tuition")))], [tx("sf.394"), money(sum(act.filter((r) => r["fee_kind"] === "transport")))], [tx("sf.129"), money(sum(act.filter((r) => r["sibling"])))],
       [tx("sf.395"), String(new Set(act.map((r) => r["student_id"])).size)], [tx("sf.396"), String(act.filter((r) => r["automatic"]).length)], [tx("sf.397"), String(act.filter((r) => !r["automatic"]).length)], [tx("sf.398"), String(rows.filter((r) => r["edited"]).length)], [tx("sf.399"), String(rows.filter((r) => !r["active"]).length), "bad"], [tx("sf.400"), String(rows.filter((r) => r["manual_override"]).length)]]} />}
     filters={<><Input className="w-72" placeholder={tx("sf.532")} value={s} onChange={(e) => setS(e.target.value)} />
@@ -90,7 +90,7 @@ export function TransportAccounts({ schoolId, yearId }: { schoolId: string; year
   const H = [tx("sf.000"), tx("sf.124"), tx("sf.243"), tx("sf.063"), tx("sf.113"), tx("sf.128"), tx("sf.241"), tx("sf.116"), tx("sf.004"), tx("sf.080"), tx("sf.084")];
   const data = rows.map((r) => { const b = (r["balance"] ?? {}) as Row; return [String(r["name"]), clsText(r["cls"]), String(r["bus"] ?? "—"), fy(String(r["year"])), TERM_LABEL(Number(r["term"])), r["active"] ? TRANSPORT_LABEL[String(r["transport_type"])] ?? "—" : tx("sf.068"), money(b["gross"]), money(b["discount"]), money(b["recorded"]), money(b["remaining"]), `${state(r)}${r["overdue"] ? " · " + tx("sf.299") : ""}${r["previous"] ? " · " + tx("sf.547") : ""}`]; });
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
-  return <><ContinuationTransport /><ListPage title={tx("sf.224")} note={tx("sf.405")}
+  return <><ContinuationTransport /><ListPage yearId={yearId} title={tx("sf.224")} note={tx("sf.405")}
     kpis={<Kpis items={[[tx("sf.406"), String(new Set(on.map((r) => r["student_id"])).size)], [tx("sf.245"), String(on.filter((r) => r["transport_type"] === "round_trip").length)], [tx("sf.246"), String(on.filter((r) => r["transport_type"] === "outbound").length)], [tx("sf.247"), String(on.filter((r) => r["transport_type"] === "return").length)],
       [tx("sf.407"), money(bal("gross"))], [tx("sf.394"), money(bal("discount"))], [tx("sf.408"), money(net)], [tx("sf.004"), money(rec), "good"], [tx("sf.080"), money(bal("remaining")), "bad"],
       [tx("sf.409"), money(rows.filter((r) => r["overdue"]).reduce((a, r) => a + num((r["balance"] as Row)["remaining"]), 0)), "bad"], [tx("sf.410"), String(new Set(rows.filter((r) => r["previous"]).map((r) => r["student_id"])).size)], [tx("sf.411"), String(rows.filter((r) => r["exempt"]).length)], [tx("sf.379"), net > 0 ? `${((rec / net) * 100).toFixed(1)}%` : "—"]]} />}

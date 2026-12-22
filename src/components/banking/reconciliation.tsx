@@ -20,7 +20,7 @@ import { collectPages, serializeFilters, TRANSACTION_COLUMNS, SORTS, TABS, DIREC
 export async function reconciliationRpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(name as never, args as never); if (error) throw error; return data as T;
 }
-const money = (value: string | number) => new Intl.NumberFormat("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value));
+const money = (value: string | number) => new Intl.NumberFormat("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value));
 const day = (value: string | null) => value ? value.replace("T", " ").slice(0, 16) : "—";
 function BankLogo({ orgId, bankId, path, name }: { orgId: string; bankId: string; path: string | null; name: string }) {
   const fn = useServerFn(bankLogoUrl);

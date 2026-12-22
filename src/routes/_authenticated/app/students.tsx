@@ -210,7 +210,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
           {viewing && <Tabs defaultValue={payMode ? "finance" : "family"} dir="rtl">
             <TabsList className="grid h-auto w-full grid-cols-3 sm:w-fit"><TabsTrigger className="gap-2 py-2.5" value="family"><Users className="size-4 shrink-0" />{t("w28.2198")}</TabsTrigger><TabsTrigger className="gap-2 py-2.5" value="finance"><Wallet className="size-4 shrink-0" />{t("w28.2199")}</TabsTrigger><TabsTrigger className="gap-2 py-2.5" value="withdraw"><LogOut className="size-4 shrink-0" />{t("w28.2200")}</TabsTrigger></TabsList>
             <TabsContent value="family"><StudentLinks studentId={viewing["id"]} schoolId={ctx.schoolId} canWrite={w} email={viewing["email"]} hasAccount={!!viewing["user_id"]} role={ctx.role} /></TabsContent>
-            <TabsContent value="finance"><StudentFinance studentId={viewing["id"]} startCollect={payMode} /></TabsContent>
+            <TabsContent value="finance"><StudentFinance studentId={viewing["id"]} initialYear={scope?.year?.id ?? ""} startCollect={payMode} /></TabsContent>
             <TabsContent value="withdraw"><WithdrawalRecord student={viewing["id"]} /></TabsContent>
           </Tabs>}
         </DialogContent>

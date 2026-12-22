@@ -2,13 +2,15 @@ import "./lib/user-pool.ts";
 // Lesson attendance (la_*): isolated lae- school with a published timetable slot today.
 // Checks: draft opens with everyone present, only the assigned teacher (or the day's substitute) can open/mark/approve,
 // approval locks plain saves, corrections need a reason and are logged, staff read the day, guardians read only their child.
-// Run: bun scripts/lesson-att-e2e.ts   (`teardown` removes only lae- users/orgs)
+// Run: bun scripts/lesson-att-e2e.ts (cleans only accounts/schools registered by this invocation)
 import { createClient } from "@supabase/supabase-js";
-import { readFileSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, unlinkSync } from "fs";
+import { spawnSync } from "node:child_process";
 import { TestRun } from "./lib/test-run";
 import { acadClient, acadRow } from "./lib/academic-fixture";
 const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\n").filter((l) => l.includes("=")).map((l) => { const i = l.indexOf("="); return [l.slice(0, i), l.slice(i + 1).replace(/^"|"$/g, "")]; }));
 const URL = env.VITE_SUPABASE_URL, PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
+if (URL !== "https://czoaudsfbinpkwqsmhrd.supabase.co" || process.env["SUPABASE_URL"] !== URL || !process.env["SUPABASE_SERVICE_ROLE_KEY"] || !PK) throw new Error("Authorized test backend only");
 const shim = (key: string) => (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); };
 const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
 const run = Date.now(), pw = "Lae-" + crypto.randomUUID();
@@ -18,47 +20,66 @@ const addDays = (d: string, n: number) => new Date(Date.parse(d + "T00:00:00Z") 
 let pass = 0, fail = 0;
 const ok = (n: string, c: boolean, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "✓" : "✗"} ${n}${extra ? " — " + extra : ""}`); };
 
+const tr = new TestRun(admin, "lesson-att");
+let testOrg: string | null = null;
 async function teardown() {
-  const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
-  const uids = (list?.users ?? []).filter((u) => u.email?.startsWith("lae-")).map((u) => u.id);
-  if (!uids.length) return;
-  const { data: os } = await admin.from("organizations").select("id").in("created_by", uids);
-  const tr = new TestRun(admin, "lesson-att"); uids.forEach((u) => tr.addUser(u));
-  for (const o of os ?? []) { const { data: ss } = await admin.from("schools").select("id").eq("org_id", o.id); (ss ?? []).forEach((x) => tr.addSchool(x.id)); }
   await tr.deleteNotifications();
-  for (const o of os ?? []) await tr.purgeOrg(o.id);
-  for (const u of uids) await admin.auth.admin.deleteUser(u);
-  console.log(`cleanup: ${uids.length} users, ${os?.length ?? 0} orgs`);
+  if (testOrg) {
+    const removed = await tr.purgeOrg(testOrg);
+    if (!removed) {
+      const org = await admin.from("organizations").select("is_active").eq("id", testOrg).single();
+      const members = await admin.from("memberships").select("id").eq("org_id", testOrg);
+      if (org.error || members.error || org.data?.is_active || members.data?.length) throw new Error("Test retirement incomplete");
+    }
+  }
+  for (const uid of tr.users) {
+    const r = await admin.auth.admin.deleteUser(uid);
+    if (r.error) throw r.error;
+  }
+  console.log(`cleanup current run: ${tr.users.size} users, ${tr.schools.size} schools`);
 }
 async function user(tag: string, name: string) {
   const email = `lae-${tag}-${run}@rikaz.test`;
-  const { error } = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: name } }); if (error) throw error;
+  const { data: created, error } = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: name } }); if (error) throw error;
+  if (!created.user) throw new Error("Missing test user");
+  tr.addUser(created.user.id);
   const c = createClient(URL, PK, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(PK) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   return { c, email, id: s.data.user!.id };
 }
 
 async function main() {
-  await teardown();
-  const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), t1 = await user("t1", "معلم الحصة"), t2 = await user("t2", "معلم آخر"), g = await user("g", "ولي أمر");
+  const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), t1 = await user("t1", "معلم الحصة"), t2 = await user("t2", "معلم آخر"), g = await user("g", "ولي أمر"), vice = await user("vice", "وكيل الاختبار");
   const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة حضور الحصص", _school_name: "مدرسة حضور الحصص" }); if (error) throw error;
-  const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
-  for (const [u, r] of [[pr, "principal"], [t1, "teacher"], [t2, "teacher"], [g, "guardian"]] as any[]) {
+  testOrg = org as string;
+  const sr = await owner.c.from("schools").select("id").eq("org_id", org).single();
+  if (sr.error) throw sr.error;
+  const S = sr.data.id; tr.addSchool(S);
+  for (const [u, r] of [[pr, "principal"], [t1, "teacher"], [t2, "teacher"], [g, "guardian"], [vice, "vice_principal"]] as any[]) {
     const a = await owner.c.rpc("invite_member", { _email: u.email, _school: S, _role: r }); if (a.error) throw a.error;
     const b = await u.c.rpc("accept_my_invitations"); if (b.error) throw b.error;
   }
   const ins = async (tb: string, v: any) => { const r = await acadClient(tb, admin, owner.c).from(tb).insert(await acadRow(owner.c, tb, { school_id: S, ...v })).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   await ins("school_day_settings", { study_days: [0, 1, 2, 3, 4, 5, 6] });
   const P = await ins("periods", { sort_order: 1, name: "الحصة الأولى", start_time: "07:30", end_time: "08:15" });
-  const year = await ins("academic_years", { name: "1448", start_date: addDays(today, -60), end_date: addDays(today, 200), is_current: true });
+  const start = addDays(today, -60), end = addDays(today, 200);
+  const ys = await owner.c.rpc("org_year_save", { _org: org, _old: null, _name: "عام حضور الاختبار", _start: start, _end: end, _current: null, _terms: [{ name: "الفصل الدراسي الأول", start_date: start, end_date: end }] });
+  if (ys.error) throw ys.error;
+  const yr = await owner.c.from("academic_years").select("id,status,is_current").eq("school_id", S).eq("name", "عام حضور الاختبار").single();
+  if (yr.error) throw yr.error;
+  const year = yr.data;
+  const ya = await owner.c.rpc("school_year_approve", { _school: S, _year: year.id });
+  if (ya.error) throw ya.error;
   const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "الأول", stage_id: stage.id });
   const subj = await ins("subjects", { name: "علوم" });
   const tch = await ins("teachers", { full_name: "معلم الحصة", user_id: t1.id });
   const tch2 = await ins("teachers", { full_name: "معلم آخر", user_id: t2.id });
+  const offered = await owner.c.rpc("school_year_grades_set", { _school: S, _year: year.id, _grades: [grade.id] });
+  if (offered.error) throw offered.error;
   const sec = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const c = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id, weekly_periods: 2 });
   const a = await ins("teacher_assignments", { course_id: c.id, teacher_id: tch.id });
-  await pr.c.rpc("decide_assignment", { _id: a.id, _approve: true });
+  const assigned = await pr.c.rpc("decide_assignment", { _id: a.id, _approve: true }); if (assigned.error) throw assigned.error;
   const studs = [] as any[];
   for (const n of ["أحمد", "خالد", "سعد"]) { const s = await ins("students", { full_name: n + " الاختبار" }); studs.push(s); await ins("enrollments", { student_id: s.id, section_id: sec.id, year_id: year.id }); }
   const gd = await ins("guardians", { full_name: "ولي أمر", user_id: g.id });
@@ -164,8 +185,57 @@ async function main() {
   ok("24 substitute now sees the lesson", (sm.data as any[] ?? []).length === 1 && (sm.data as any[])[0].substitute === true);
   const om = await t1.c.rpc("la_my_lessons", { _date: today });
   ok("25 absent teacher no longer sees it", !(om.data as any[] ?? []).some((x) => x.slot_id === slot));
+  const substituteRead = await t2.c.rpc("la_get", { _id: id });
+  ok("25b active substitute can read full sheet", !substituteRead.error && (substituteRead.data as any)?.marks?.length === 3, substituteRead.error?.message);
+  if (substituteRead.error || !substituteRead.data) throw new Error("Substitute cannot read sheet: " + substituteRead.error?.message);
+  d = substituteRead.data as any;
+  const substituteMarks = await t2.c.from("lesson_attendance_marks").select("student_id").eq("session_id", id);
+  ok("25c active substitute RLS reads assigned class marks", !substituteMarks.error && substituteMarks.data?.length === 3, substituteMarks.error?.message);
   const own = await t1.c.rpc("la_save", { _id: id, _rev: d.rev, _marks: [{ student_id: studs[2].id, status: "late" }], _reason: "تجربة" });
-  ok("26 absent teacher cannot edit", !!own.error);
+  ok("26 absent teacher cannot edit at current revision", !!own.error && /مصرح|معلم|تعديل/.test(own.error.message), own.error?.message);
+  const ss = await t2.c.rpc("la_save", { _id: id, _rev: d.rev, _marks: [{ student_id: studs[2].id, status: "late" }], _reason: "رصد البديل الاصطناعي" });
+  ok("27 active substitute corrects same official sheet", !ss.error, ss.error?.message);
+  const sd = await admin.from("attendance_days").select("student_id,status,class_session_id").eq("school_id", S).eq("date", today);
+  ok("28 substitute correction keeps three daily records without duplicates", !sd.error && sd.data?.length === 3 && sd.data.find((x) => x.student_id === studs[2].id)?.status === "late" && sd.data.every((x) => x.class_session_id === id));
+  const locked = await g.c.rpc("_att_approval_recipients", { _school: S });
+  ok("29 recipient helper is not directly callable", !!locked.error);
+  const base = await t1.c.rpc("_att_nonvice_base", { _school: S, _uid: pr.id, _section: "attendance", _action: "approve" });
+  ok("30 permission helper is not directly callable", !!base.error);
+  const ex = await t1.c.rpc("la_exception_open", { _slot: slot, _date: today, _reason: "محاولة معلم" });
+  ok("31 teacher cannot open administrative exception", !!ex.error);
+  const gr = await g.c.rpc("la_get", { _id: id });
+  ok("32 guardian cannot open full class sheet", !!gr.error);
+  const runBrowser = (sessions: Record<string, unknown>, phase: string[] = []) => {
+    const dir = "/tmp/browser/daily-attendance-continuation"; mkdirSync(dir, { recursive: true });
+    writeFileSync(dir + "/sessions.json", JSON.stringify({ key: `sb-${new globalThis.URL(URL).hostname.split(".")[0]}-auth-token`, sessions }), { mode: 0o600 });
+    copyFileSync("scripts/lesson-att-journey.py", dir + "/check.py");
+    try { const browser = spawnSync("python3", [dir + "/check.py", ...phase], { encoding: "utf8" }); console.log(browser.stdout); if (browser.status !== 0) console.error(browser.stderr); return browser.status === 0; }
+    finally { unlinkSync(dir + "/sessions.json"); }
+  };
+  if (process.argv.includes("--browser")) ok("32b browser active substitute opens assigned sheet", runBrowser({ substitute: (await t2.c.auth.getSession()).data.session }, ["--substitute"]));
+  const cancelled = await pr.c.rpc("cancel_substitution", { _id: as.data, _reason: "إنهاء البديل التجريبي" });
+  ok("33 cancel substitute", !cancelled.error, cancelled.error?.message);
+  const restored = await t1.c.rpc("la_get", { _id: id });
+  ok("34 original teacher editing restored", !restored.error && (restored.data as any)?.can_edit === true, restored.error?.message);
+  const refused = await t2.c.rpc("la_save", { _id: id, _rev: (restored.data as any)?.rev, _marks: [{ student_id: studs[2].id, status: "absent" }], _reason: "بعد انتهاء البديل" });
+  ok("35 ended substitute cannot edit current revision", !!refused.error);
+  const afterMarks = await t2.c.from("lesson_attendance_marks").select("student_id").eq("session_id", id);
+  ok("35b ended substitute RLS cannot read class marks", !afterMarks.error && afterMarks.data?.length === 0, afterMarks.error?.message);
+  const slotNow = await admin.from("timetable_slots").select("teacher_id,course_id").eq("id", slot).single();
+  ok("36 substitution never changed timetable ownership", !slotNow.error && slotNow.data?.teacher_id === tch.id && slotNow.data?.course_id === c.id);
+  // Read-only diagnostic: historic administrative daily-sheet authority is separate from attendance.approve.
+  const vp = await vice.c.rpc("perm_my_school", { _school: S });
+  const vd = await vice.c.rpc("la_get", { _id: id });
+  const vn = await admin.from("notifications").select("id,link").eq("user_id", vice.id).eq("school_id", S).like("dedupe_key", "la-report:%");
+  mkdirSync("/tmp/browser/daily-attendance-continuation", { recursive: true });
+  const diagnostic = { permission_error: vp.error?.message ?? null, attendance_approve: (vp.data as any)?.["attendance.approve"] ?? null, sheet_error: vd.error?.message ?? null, daily_can_edit: (vd.data as any)?.can_edit ?? null, report_notice_error: vn.error?.message ?? null, report_notices: vn.data?.length ?? null };
+  writeFileSync("/tmp/browser/daily-attendance-continuation/vice-diagnostic.json", JSON.stringify(diagnostic));
+  console.log("OBSERVED vice daily-sheet authority (not an acceptance check):", JSON.stringify(diagnostic));
+  if (process.argv.includes("--browser")) {
+    ok("37 browser teacher correction and principal readback", runBrowser({ teacher: (await t1.c.auth.getSession()).data.session, principal: (await pr.c.auth.getSession()).data.session }));
+    const bd = await admin.from("attendance_days").select("student_id,status,class_session_id").eq("school_id", S).eq("date", today);
+    ok("38 browser correction persisted to same official daily record", !bd.error && bd.data?.length === 3 && bd.data.find((x) => x.student_id === studs[2].id)?.status === "excused" && bd.data.every((x) => x.class_session_id === id));
+  }
 
   await teardown();
   console.log(`\nlesson-att-e2e: ${pass}/${pass + fail}`);

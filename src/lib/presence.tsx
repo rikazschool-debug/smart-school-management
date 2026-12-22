@@ -68,7 +68,7 @@ export const usePresenceConv = (convId: string | null) => usePresenceMap("conv",
 /** Caller's private chats → other party's status. */
 export const usePresenceMyConvs = (schoolId: string | null, on = true) => usePresenceMap("myconvs", "presence_my_convs", on ? { _school: schoolId } : null, "conversation_id");
 
-const nf = new Intl.NumberFormat("ar-SA");
+const nf = new Intl.NumberFormat("ar-SA-u-nu-latn");
 /** «آخر ظهور منذ ٥ دقائق» within a day, else the Riyadh date+time. */
 export function lastSeenText(iso: string | null, now = Date.now()): string {
   if (!iso) return "آخر ظهور غير متاح";
@@ -78,7 +78,7 @@ export function lastSeenText(iso: string | null, now = Date.now()): string {
   if (m < 60) return `آخر ظهور منذ ${m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : `${nf.format(m)} ${m <= 10 ? "دقائق" : "دقيقة"}`}`;
   const h = Math.round(m / 60);
   if (h < 24) return `آخر ظهور منذ ${h === 1 ? "ساعة" : h === 2 ? "ساعتين" : `${nf.format(h)} ${h <= 10 ? "ساعات" : "ساعة"}`}`;
-  return "آخر ظهور " + d.toLocaleString("ar-SA-u-ca-gregory", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" });
+  return "آخر ظهور " + d.toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" });
 }
 
 /** Green dot + «متصل», or grey dot + last seen. `compact` = dot only (title carries the text). */

@@ -4,7 +4,7 @@ const admin=vi.hoisted(()=>({from:vi.fn()}));
 vi.mock("@/integrations/supabase/client.server",()=>({supabaseAdmin:admin}));
 import { authHeaders, createHosted, encryptCredentials, paymentEnvironment, paymentPublicOrigin, productionEnvironment, provider, testEnvironment } from "@/lib/payment-gateway.server";
 import { defaultGateway } from "@/lib/payment-gateway";
-afterEach(()=>{vi.unstubAllEnvs();admin.from.mockReset();});
+afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();admin.from.mockReset();});
 describe("server production payment boundary",()=>{
  it("does not trust a production-looking URL without the server deployment marker",()=>{vi.stubEnv("SUPABASE_URL","https://api.kalmalki.com");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","");expect(productionEnvironment()).toBe(false);expect(()=>paymentEnvironment()).toThrow();});
  it("binds the marker to the existing internal backend origin",()=>{vi.stubEnv("SUPABASE_URL","http://supabase-envoy:8000");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","production");vi.stubEnv("RIKAZ_PAYMENT_DATABASE_ORIGIN","http://supabase-envoy:8000");expect(productionEnvironment()).toBe(true);expect(()=>paymentEnvironment()).not.toThrow();vi.stubEnv("SUPABASE_URL","http://another-backend:8000");expect(productionEnvironment()).toBe(false);expect(()=>paymentEnvironment()).toThrow();});
@@ -21,5 +21,16 @@ describe("server production payment boundary",()=>{
   const gateway={id:gid,org_id:org,config:{...defaultGateway,name:"Synthetic gateway",environment:"production",simulated:false,baseUrl:"https://pay.example.org"},credential_cipher:await encryptCredentials({key:"synthetic-provider-key"},org),...state};
   const claim=vi.fn();admin.from.mockImplementation(table=>{const builder={select:vi.fn(),eq:vi.fn(),single:async()=>({error:null,data:table==="pg_requests"?request:gateway}),update:claim};builder.select.mockReturnValue(builder);builder.eq.mockReturnValue(builder);claim.mockReturnValue(builder);return builder;});
   await expect(createHosted(rid,"https://app.kalmalki.com")).rejects.toThrow("تغيّر اعتماد البوابة");expect(claim).not.toHaveBeenCalled();
+ });
+ it("passes the request-bound browser callback to the provider without making a real network request",async()=>{
+  vi.stubEnv("SUPABASE_URL","https://czoaudsfbinpkwqsmhrd.supabase.co");vi.stubEnv("RIKAZ_PAYMENT_RUNTIME","");vi.stubEnv("PAYMENT_GATEWAY_CRED_KEY","SYNTHETIC_TEST_ONLY_ENCRYPTION_KEY");vi.stubEnv("PAYMENT_GATEWAY_HOSTS","pay.example.org");
+  const org="00000000-0000-4000-8000-000000000001",gid="00000000-0000-4000-8000-000000000002",rid="00000000-0000-4000-8000-000000000003";
+  const request={id:rid,gateway_id:gid,gateway_revision:1,request_key:"00000000-0000-4000-8000-000000000004",amount:10,checkout_url:null,transaction_id:null};
+  const config={...defaultGateway,name:"Synthetic gateway",simulated:false,baseUrl:"https://pay.example.org",returnUrlField:"return_url"};
+  const gateway={id:gid,org_id:org,config,credential_cipher:await encryptCredentials({key:"synthetic-provider-key"},org)};
+  admin.from.mockImplementation(table=>{const builder={select:vi.fn(),eq:vi.fn(),is:vi.fn(),update:vi.fn(),single:async()=>({error:null,data:table==="pg_requests"?request:gateway})};builder.select.mockReturnValue(builder);builder.eq.mockReturnValue(builder);builder.is.mockReturnValue(builder);builder.update.mockReturnValue(builder);return builder;});
+  const fetchMock=vi.fn(async(_input:unknown,init?:RequestInit)=>new Response(JSON.stringify({transaction_id:"synthetic-transaction",checkout_url:`https://pay.example.org/checkout/${rid}`}),{status:200,headers:{"Content-Type":"application/json"}}));vi.stubGlobal("fetch",fetchMock);
+  const result=await createHosted(rid,"https://app.kalmalki.com");expect(result.url).toBe(`https://pay.example.org/checkout/${rid}`);
+  const init=fetchMock.mock.calls[0]?.[1];const body=JSON.parse(String(init?.body)) as Record<string,unknown>;expect(body["return_url"]).toBe(`https://app.kalmalki.com/api/public/payments/callback?gateway=${gid}&request=${rid}&state=00000000-0000-4000-8000-000000000004`);expect(body["reference"]).toBe(rid);expect(body["amount"]).toBe(10);
  });
 });

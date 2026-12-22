@@ -1,0 +1,31 @@
+alter table public.students add column excel_invoice_manual boolean not null default false;
+alter table public.sf_obligations add column invoice_manual_required boolean not null default false, add column invoice_manual_requested_at timestamptz;
+create or replace function public._sf_import_invoice_mode() returns trigger language plpgsql security definer set search_path=public as $$begin if exists(select 1 from students s where s.id=new.student_id and s.excel_invoice_manual) then new.invoice_manual_required:=true; end if; return new; end$$;
+revoke all on function public._sf_import_invoice_mode() from public,anon,authenticated; grant execute on function public._sf_import_invoice_mode() to service_role;
+create trigger sf_import_invoice_mode before insert on public.sf_obligations for each row execute function public._sf_import_invoice_mode();
+create or replace function public._wf_import_invoice_guard() returns trigger language plpgsql security definer set search_path=public as $$begin
+ if new.source_type='sf_obligations' and new.state='running' and exists(select 1 from sf_obligations o where o.id::text=new.source_id and o.invoice_manual_required and o.invoice_manual_requested_at is null) then raise exception 'import_invoice_manual_required'; end if; return new; end$$;
+revoke all on function public._wf_import_invoice_guard() from public,anon,authenticated; grant execute on function public._wf_import_invoice_guard() to service_role;
+create trigger wf_import_invoice_guard before insert or update of state on public.wf_operations for each row execute function public._wf_import_invoice_guard();
+create or replace function public._wf_request_student_invoices(_actor uuid,_org uuid,_connection uuid,_school uuid,_year uuid,_ids uuid[]) returns void language plpgsql security definer set search_path=public as $$begin
+ perform _wf_connection_authorize(_actor,_org,_connection,'manage');
+ if not _wf_school_allowed(_org,_actor,_school,'view') or not exists(select 1 from schools where id=_school and org_id=_org) then raise exception 'invoice_scope_denied' using errcode='42501'; end if;
+ if cardinality(_ids) not between 1 and 100 or exists(select 1 from unnest(_ids) x where not exists(select 1 from sf_obligations o where o.id=x and o.school_id=_school and o.year_id=_year and o.status='pending')) then raise exception 'invoice_source_scope_changed'; end if;
+ update sf_obligations set invoice_manual_requested_at=coalesce(invoice_manual_requested_at,now()) where id=any(_ids);
+ perform _wf_audit(_org,_connection,_actor,'invoice.manual_requested',null,jsonb_build_object('school_id',_school,'year_id',_year,'obligation_ids',_ids),null);
+end$$;
+revoke all on function public._wf_request_student_invoices(uuid,uuid,uuid,uuid,uuid,uuid[]) from public,anon,authenticated; grant execute on function public._wf_request_student_invoices(uuid,uuid,uuid,uuid,uuid,uuid[]) to service_role;
+create table public.sf_payers(id uuid primary key default gen_random_uuid(),student_id uuid not null references public.students(id) on delete cascade,school_id uuid not null references public.schools(id) on delete cascade,name text not null check(length(btrim(name)) between 1 and 160),created_at timestamptz not null default now(),updated_at timestamptz not null default now(),unique(student_id,name));
+create index sf_payers_school_idx on public.sf_payers(school_id);
+grant select on public.sf_payers to authenticated; grant all on public.sf_payers to service_role;
+alter table public.sf_payers enable row level security;
+create policy payer_finance_read on public.sf_payers for select to authenticated using(public._sf_ok(school_id,'collect'));
+create or replace function public.sf_payers_for(_student uuid) returns jsonb language plpgsql security definer set search_path=public as $$declare s students; begin select * into s from students where id=_student; perform _sf_guard(s.school_id,'collect'); return jsonb_build_object('saved',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name) order by name) from sf_payers where student_id=_student),'[]'::jsonb),'default_name',(select g.full_name from student_guardians sg join guardians g on g.id=sg.guardian_id where sg.student_id=_student and sg.verified order by sg.created_at limit 1)); end$$;
+create or replace function public.sf_payer_save(_student uuid,_name text) returns uuid language plpgsql security definer set search_path=public as $$declare s students; v uuid; begin select * into s from students where id=_student; perform _sf_guard(s.school_id,'collect'); insert into sf_payers(student_id,school_id,name) values(_student,s.school_id,btrim(_name)) on conflict(student_id,name) do update set updated_at=now() returning id into v; return v; end$$;
+revoke all on function public.sf_payers_for(uuid),public.sf_payer_save(uuid,text) from public,anon; grant execute on function public.sf_payers_for(uuid),public.sf_payer_save(uuid,text) to authenticated,service_role;
+create or replace function public._sf_payer_snapshot() returns trigger language plpgsql security definer set search_path=public as $$declare v text; begin v:=btrim(new.payload->>'payer_name'); if v is not null and length(v) not between 1 and 160 then raise exception 'payer_name_invalid'; end if; new.payload:=new.payload||jsonb_build_object('payer_name',v); return new; end$$;
+revoke all on function public._sf_payer_snapshot() from public,anon,authenticated; grant execute on function public._sf_payer_snapshot() to service_role;
+create trigger sf_payer_snapshot before insert on public.sf_collections for each row execute function public._sf_payer_snapshot();
+create or replace function public._sf_receipt_payer_snapshot() returns trigger language plpgsql security definer set search_path=public as $$begin new.snapshot:=new.snapshot||jsonb_build_object('payer_name',(select payload->>'payer_name' from sf_collections where id=new.collection_id)); return new; end$$;
+revoke all on function public._sf_receipt_payer_snapshot() from public,anon,authenticated; grant execute on function public._sf_receipt_payer_snapshot() to service_role;
+create trigger sf_receipt_payer_snapshot before insert on public.sf_receipts for each row execute function public._sf_receipt_payer_snapshot();

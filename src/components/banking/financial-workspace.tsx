@@ -32,7 +32,7 @@ export function useFinancialCapabilities(schoolId: string) {
     catch (error) { if ((error as { code?: string }).code === "PGRST202") return null; throw error; }
   } });
 }
-const money = (v: unknown) => v == null ? "—" : Number(v).toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (v: unknown) => v == null ? "—" : Number(v).toLocaleString("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const states: Record<string, string> = { pending: "بانتظار الاعتماد", approved: "معتمد", partial: "معتمد جزئيًا", rejected: "مرفوض", review: "إعادة مراجعة", needs_info: "استكمال معلومات", suspended: "موقوف", reversed: "معكوس" };
 const settlementKinds: Record<string, string> = { posted: "مطابق ومحصل", difference: "فرق مبلغ", unmatched: "حركة دون سداد", manual_unlinked: "سداد دون حركة", unallocated: "مبلغ غير موزع", possible_duplicate: "تكرار محتمل", reversal_pending: "ارتجاع غير معالج", reversed: "معكوس ومعالج", bank_fee: "رسوم بنكية", not_student: "غير متعلق بالطلاب", outgoing: "حركة صادرة" };
 const errorMessage = (error: unknown) => (error as Error).message.includes("changed") ? "تغيرت البيانات؛ أعد تحميل المستحقات" : (error as Error).message.includes("permission") ? "لا تملك الصلاحية الحالية لهذا الإجراء" : (error as Error).message;
@@ -154,7 +154,7 @@ function OperationTrackerScope({ orgId, schoolId }: { orgId: string; schoolId?: 
       <TransactionVerification key={d["transaction"]["id"]} transactionId={d["transaction"]["id"]} schoolId={d["transaction"]["school_id"]} status={d["transaction"]["status"]} onDone={() => { void detail.refetch(); void query.refetch(); }} />
       <section><h3 className="mb-2 font-semibold">طلبات إثبات الحوالة</h3>{d["claims"]?.map((c: J) => <p key={c["id"]}>{c["claim_no"]} — {c["guardian"]} — {states[c["status"]] ?? c["status"]}</p>)}<LateProofAttachment key={d["transaction"]["id"]} transactionId={d["transaction"]["id"]} onDone={() => { void detail.refetch(); }} /></section>
       <section><h3 className="mb-2 font-semibold">السدادات وسندات القبض</h3>{d["collections"]?.map((c: J) => <div key={c["id"]} className="flex flex-wrap items-center justify-between gap-3 border-b py-2"><span>{c["student"]} — {money(c["amount"])} ر.س</span>{c["receipt"] && <ReceiptButtons r={c["receipt"]} />}</div>)}</section>
-      <section><h3 className="mb-2 font-semibold">التسلسل الزمني</h3><ol className="space-y-3 border-s-2 ps-4">{d["timeline"]?.map((e: J) => <li key={e["id"]} className="text-sm"><b>{e["action"]}</b><p className="text-xs text-muted-foreground">{new Date(e["at"]).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" })} — {e["actor"] ?? "النظام"}</p><p className="break-all text-xs text-muted-foreground" dir="ltr">{e["correlation_id"]}</p></li>)}</ol></section></div>}</DialogContent></Dialog>
+      <section><h3 className="mb-2 font-semibold">التسلسل الزمني</h3><ol className="space-y-3 border-s-2 ps-4">{d["timeline"]?.map((e: J) => <li key={e["id"]} className="text-sm"><b>{e["action"]}</b><p className="text-xs text-muted-foreground">{new Date(e["at"]).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })} — {e["actor"] ?? "النظام"}</p><p className="break-all text-xs text-muted-foreground" dir="ltr">{e["correlation_id"]}</p></li>)}</ol></section></div>}</DialogContent></Dialog>
   </section>;
 }
 

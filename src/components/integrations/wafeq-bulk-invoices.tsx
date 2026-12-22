@@ -17,7 +17,7 @@ type YearOption = { id: string; name: string; school: string };
 type BatchItem = { sourceId: string; state: string; code: string | null; reused: boolean };
 type BatchResult = { items: BatchItem[]; scanned: number; sent: number; review: number; done: boolean; nextCursor: string | null; auditRecorded: boolean };
 type Progress = { scanned: number; sent: number; review: number; done: boolean };
-const money = new Intl.NumberFormat('ar-SA', { maximumFractionDigits: 2 });
+const money = new Intl.NumberFormat('ar-SA-u-nu-latn', { maximumFractionDigits: 2 });
 
 /** Owner-confirmed DRAFT invoice backlog, one cursor-bound batch at a time; successful sources are never resent. */
 export function WafeqBulkInvoices({ orgId, connectionId }: { orgId: string; connectionId: string }) {

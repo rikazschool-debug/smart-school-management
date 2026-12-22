@@ -1,4 +1,4 @@
-import { getLang, registerDict, translate, type Dict } from "./core";
+import { latinNumberLocale, getLang, registerDict, translate, type Dict } from "./core";
 
 /** ws/24: Support, integrations, platform and permissions screens. Keys: ws24.<file>.<n>; ws24v.<Arabic> = display name of a stored Arabic value. */
 const ar24: Dict = {
@@ -1060,10 +1060,10 @@ const ar24: Dict = {
   "ws24.platformnoti.1616": "إرسال إشعارات المنصة إلى المجموعات والفروع.",
   "ws24.platformnoti.568": "ملاك المجموعات",
   "ws24.platformnoti.569": "مديرو المدارس",
-  "ws24.platformnoti.570": "الوكلاء",
+  "ws24.platformnoti.570": "وكلاء المدارس",
   "ws24.platformnoti.571": "المعلمون",
   "ws24.platformnoti.572": "المشرفون",
-  "ws24.platformnoti.573": "شؤون الطلاب",
+  "ws24.platformnoti.573": "وكلاء شؤون الطلاب",
   "ws24.platformnoti.574": "أولياء الأمور",
   "ws24.platformnoti.575": "الطلاب",
   "ws24.platformnoti.576": "كل المجموعات",
@@ -3614,7 +3614,7 @@ export function trv(value: string): string {
 }
 
 /** Date/number locale: the exact original Arabic locale string in Arabic (output unchanged), en-GB in English. */
-export const loc = (arabicLocale: string): string => (getLang() === "ar" ? arabicLocale : "en-GB");
+export const loc = (arabicLocale: string): string => (getLang() === "ar" ? latinNumberLocale(arabicLocale) : "en-GB");
 
 /** "from ← to" arrow that follows the reading direction (← in Arabic/RTL, → in English/LTR). */
 export const arw = (): string => (getLang() === "ar" ? "←" : "→");

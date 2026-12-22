@@ -15,11 +15,11 @@ import { anyPermission, workspacePages } from "@/lib/workspace-perms";
 import { arabicError, type AppContext } from "@/lib/session";
 import { displayAcademicYear } from "@/lib/academic-year";
 import { useWorkspaceYear } from "@/lib/workspace-year";
+import { COURSE_STATUS_LABEL } from "@/components/events/course-status";
 import { useT, t as tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/courses")({ head: () => ({ meta: [{ title: tr("ws25.courses.1") }, { name: "description", content: tr("ws25.courses.2") }, { property: "og:title", content: tr("ws25.courses.1") }, { property: "og:description", content: tr("ws25.courses.3") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Page });
 
-export const STATUS_LABEL: Record<string, string> = { get pending() { return tr("ws25.courses.4"); }, get approved() { return tr("ws25.courses.5"); }, get rejected() { return tr("ws25.courses.6"); }, get ended() { return tr("ws25.courses.7"); } };
 
 function courseName(r: Row) {
   return `${r["subjects"]?.name ?? ""} — ${r["sections"]?.grades?.name ?? ""} / ${r["sections"]?.name ?? ""}`;
@@ -103,7 +103,7 @@ function Courses({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tx
                   <p className="text-sm text-muted-foreground">{courseName(a["courses"] ?? {})}</p>
                   <p className="text-xs text-muted-foreground">{tx("ws25.courses.17")} {a["start_date"]}{a["end_date"] ? tx("ws25.courses.18", { p0: a["end_date"] }) : ""}</p>
                 </div>
-                <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">{STATUS_LABEL[a["status"]]}</span>
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">{COURSE_STATUS_LABEL[a["status"]]}</span>
                 {a["status"] === "pending" && approve && (
                   <>
                     <Button size="sm" onClick={() => decide(a["id"], true)}><Check className="size-4" /> {tx("ws25.courses.19")}</Button>
@@ -133,7 +133,7 @@ function Courses({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tx
           { label: tx("ws25.courses.23"), render: (r) => displayAcademicYear(r["academic_years"]?.name) },
           { label: tx("ws25.courses.27"), render: (r) => {
             const a = (r["teacher_assignments"] as Row[] | undefined)?.find((x) => x["status"] === "approved" || x["status"] === "pending");
-            return a ? `${a["teachers"]?.full_name} (${STATUS_LABEL[a["status"]]})` : tx("ws25.courses.28");
+            return a ? `${a["teachers"]?.full_name} (${COURSE_STATUS_LABEL[a["status"]]})` : tx("ws25.courses.28");
           } },
         ]}
         extraActions={(r) => {

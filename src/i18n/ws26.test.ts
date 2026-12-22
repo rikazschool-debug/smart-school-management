@@ -29,7 +29,7 @@ describe("ws26 locale helpers keep Arabic output identical", () => {
     expect(d.toLocaleString(loc(), o)).toBe(d.toLocaleString("ar-SA-u-nu-latn", o));
     expect(d.toLocaleDateString(loc(true), { ...o, weekday: "long", day: "numeric", month: "long" })).toBe(d.toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", { ...o, weekday: "long", day: "numeric", month: "long" }));
     expect(d.toLocaleDateString(loc(true), o)).toBe(d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", o));
-    expect(d.toLocaleString(locGregoryAr(), { ...o, dateStyle: "medium", timeStyle: "short" })).toBe(d.toLocaleString("ar-SA-u-ca-gregory", { ...o, dateStyle: "medium", timeStyle: "short" }));
+    expect(d.toLocaleString(locGregoryAr(), { ...o, dateStyle: "medium", timeStyle: "short" })).toBe(d.toLocaleString("ar-SA-u-ca-gregory-nu-latn", { ...o, dateStyle: "medium", timeStyle: "short" }));
   });
   it("en: uses en-GB", () => {
     setLangMemory("en");

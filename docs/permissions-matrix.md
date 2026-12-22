@@ -1,5 +1,24 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+2026-12-22 (C-Pay official protocol and refunds): No user roles or general RLS policies changed. C-Pay configuration, testing and inquiry remain owner-only through session + is_org_owner + cpayTestEnvironment on every call. Test receiver tables/functions are service_role only with explicit REVOKE from anon/authenticated; the browser receives key-presence booleans, never keys or ciphertext. One product HMAC key signs and verifies; only status 10 may collect after signed Inquiry and exact merchant/order/invoice/school/student/amount/currency/transaction matching and replay prevention. Statuses 3/4/7/13/14 never record a payment. Refund states are reconciliation-only, preserve the original receipt, and create neither accounting entries nor refund execution. No school activation, sf_collect authority change, Wafeq sending or sign-in permission change.
+
+2026-12-22 (C-Pay VPS hosting preparation): Review-only independent host configuration exposes the existing test Callback/Webhook only. No RLS/RPC grants, production config, authority or collection change. Actual server/IP and deployment approval remain outstanding.
+
+2026-12-22 (Sanad academic writing, test only): No role defaults or existing student/attendance/course/promotion/transfer permissions changed. The caller owns each academic preview; only that actor may confirm it. The original canonical procedure validates preparation (rolled back) and confirmation, including live course assignment, daily-sheet writer/substitute, reviewed/approved exam stages, and placement authority. Explicit school/year, active registered synthetic sandbox, synthetic affected roster and absence of Wafeq connections are required. The private state/dispatcher helpers are not directly executable by authenticated callers. Scoped preview display resolves names only after canonical authorization; it never widens students RLS or exposes ignored selection IDs. New student intake still needs original guardian verification; general student edits have no Sanad write tool.
+
+2026-12-21 (Sanad academic continuation, test only): The selected organization, school and explicit year bound tools on the server; role descriptions derive from live caller-readable memberships, never the request label. sanad_placements is read-only to authenticated callers (their own previews or organization-owner visibility); writes occur only through invoker facades/private guarded helpers. Preparation and confirmation require unchanged can_place_students + year_allowed/year_writable and an active registered synthetic sandbox. Confirmation calls student_place; no new default grant is introduced. The existing vice-principal placement permission remains deliberately intact. Another actor cannot execute the preview even if allowed to read it. Guidance reads only edu_guidance_stats, never private cases; student homework requires matching targets and selected year. Existing finance/WhatsApp/Wafeq authority unchanged.
+
+
+2026-12-21 (Sanad agent tools, test DB): Sanad reads only through the signed-in caller's RLS client and the existing sf_* account/channel/payer functions; no service-role read path, new role default or permission grant was added. Exact Rikaz/C-Smart student-number matches take precedence over name search. sanad_actions and sanad_audit have no direct authenticated writes and select only the caller's own rows (plus org-owner audit visibility). Public sanad_collection_prepare/sanad_collection_execute facades are SECURITY INVOKER; private helpers recheck _sf_guard(collect), synthetic student, active synthetic test sandbox and absence of Wafeq connections. A non-synthetic student receives preview only. Confirmed synthetic collection reuses sf_collect or sf_transfer_submit, retains the canonical payer_name in the immutable payload, and returns the existing internal receipt; bank transfers retain accountant review. No Wafeq document or send authority changed.
+
+2026-12-21 (receipt identity and excess credit, test DB): no role or grant changed. Guardian name/ID on receipts come only from the caller's own RLS read (verified, can_follow link); nothing is read with privileged access, and an unreadable or ambiguous guardian stays unavailable. New authenticated RPC sf_collection_credit_status requires the existing collect permission for that school and returns only ready/reason. sf_collect keeps its guards and accepts an excess only with an approved Wafeq credit policy (D10/D22); bank transfers still need accountant approval.
+
+2026-12-21 (receipt layout correction): no roles, permissions, SQL, RPCs or posting authority changed. Current remaining issued-invoice balance derives only from the already authorized complete Wafeq document read; errors or hidden branch/payment scope show unavailable, never a local fallback. Both shared receipt paths use the same projection.
+
+2026-12-20 continuation (test only): owner approved retaining existing vice-principal student placement unchanged. Daily-sheet administrative exception/correction uses the historic can_manage_school rule, independent of attendance.approve; do not infer that absence-approval denial blocks every daily-sheet action. A narrowly scoped test-only _la_read correction lets the active assigned daily-sheet taker/substitute read that same slot/date through details and mark policies; cancellation withdraws this added read path. Existing readers, writers and vice administrative authority remain unchanged.
+
+2026-12-20 (student role reconciliation, test DB): attendance approval notices go only to holders of effective attendance.approve in that school (owner included, deny wins, one notice per person). A vice principal holding another role no longer inherits attendance/gate base rights from the vice role; the other role's own rights and explicit grants remain. Placement (people_family.place) stays independent of record edit and unchanged. Display labels only: وكيل المدرسة / وكيل شؤون الطلاب / الموجّه الطلابي.
+
 2026-12-19 (Wafeq continuation): presentation-only school readiness and exact-source repair drafts reuse the existing caller-authorized catalog and mapping/channel/branch editors. Opening a target never saves, approves, assigns an account or changes a grant. Explicit missing/mismatched method/outlet IDs fail closed; restricted staff retain view-only messaging. No schema, RLS, role, server, worker, schedule or posting changes.
 
 2026-12-19 (Wafeq experience redesign): no role, grant, policy, RPC or sending authority changed. Restricted staff see «يتطلب مدير النظام» instead of setup shortcuts; every existing action keeps its own server check and confirmation. Presentation only, preview only.
@@ -1457,7 +1476,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 | --- | --- | --- |
 | Guardian payment intent | Server computes full remaining balance from the verified obligation | Browser-supplied amount/partial intent; different-amount replay |
 | ID sign-in | Generic challenge-sent result | Returning any part of the user's phone number |
-| Sanad | Active memberships determine role labels and family/staff mode | Client-selected role label |
+| Sanad | Entry = existing is_org_owner (org owner / platform admin acting as owner) or an active membership of the selected group/branch; memberships determine role labels and family/staff mode; every tool still passes its own RLS/RPC guard | Client-selected role label; a membership of another group or branch |
 | Bank transfer claim | Only documented draft/allocation fields survive server allowlisting | Extra root/allocation fields, including protected-state attempts |
 | Manual webhooks | Existing safe public HTTPS plus exact server-approved origin | Empty allowlist, lookalike hosts, unapproved destinations, automatic sending |
 | Organization activation | Platform admin or service administration only | Organization owner changing active/inactive state |
@@ -1511,3 +1530,74 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 - 20 Dec 2026 financial fixture compatibility: row-wise synthetic inserts keep the real student-number uniqueness trigger and database-only fixture guard active. The full-schema acceptance verifies all four independent assigned numbers. No user capability, runtime numbering function or database privilege changed.
 
 - 22 Dec 2026 browser boundary: Wafeq browser helpers load only exact decimal arithmetic. Existing financial callers keep the same exports and Node hashing. No financial authority, secret access, backend identity check or grant changed.
+
+## 2026-12-20 — المسددون وإصدار الفواتير
+- أسماء المسددين (sf_payers): القراءة والحفظ لمن يملك تحصيل حسابات الطلاب في مدرسة الطالب فقط.
+- «إصدار الفواتير» للطلاب المحددين: عرض حسابات الطلاب + صلاحية إدارة ربط وافق على الاتصال ونطاق المدرسة؛ الإرسال الفعلي مغلق حتى موافقة منفصلة.
+- «الفواتير» في حسابات الطلاب: عرض حسابات الطلاب للمدرسة، وكل طالب يمر بفحص قراءة مستندات وافق الخاص به.
+
+- 21 Dec 2026 collection presentation: no permission/RLS/RPC change. Payer selection/save retains existing collect authority, channel discovery/evidence still fails closed, and collection idempotent recovery/transfer review unchanged. Carried allocation preview uses existing authorized previous-year rows only.
+
+- 21 Dec 2026 Wafeq-only statements/receipts: every staff/family/selected-student entry reads through existing authenticated per-student Wafeq connection/branch/contact fences. No grant, RLS, role, sending gate or production policy changed. Multi-student selection reads separately; missing connection/scope/reads provides no local financial fallback. Internal collection/recovery permissions remain unchanged.
+
+- 21 Dec 2026 direct Wafeq receipt register: existing RLS-bound branch student/guardian identity index supplies search labels only. Every connection/document/detail read still uses authenticated per-student contact/branch/approval fences. Automatic all-student enumeration is bounded to two concurrent identities; revoked/unlinked/partial sources are explicitly incomplete, never a broader organization payment list. No membership, RLS, RPC, sending, settings or settled-record changes.
+
+- 21 Dec 2026 Jawhara receipt verification: canonical number display and same-row statement entry reuse existing identity/connection authorization. No RLS, role, scope, financial posting or source-data changes.
+
+- 21 Dec 2026 receipt-only correction: removed statement navigation, retaining per-student receipt fences and existing synthetic exclusion. Full provider comparison is owner-authorized diagnostic only; no broader list access or posting changes.
+
+- 21 Dec 2026 Nasser receipt: expanded official details retain exact contact/organization/allocation authorization and before/after read fences. Original PDF uses existing authorized download. Cache keys include user, active capacity and school; existing context resets/sign-out clearing retained. No scope, grant, sending or source writes.
+
+- 21 Dec 2026 complete receipt loading: batched link discovery intersects caller-RLS-readable students with the selected school and exact verified same-connection/organization links, then checks _wf_p2_authorize for each returned identity. Only an existing org owner passing the original connection/manage/read approval fences can preselect paying contacts through the complete Wafeq payments index; delegated users retain individual reads. No provider payload from a broader scope is returned, no contact-name/amount matching, no grants/RLS/synthetic-isolation/posting changes.
+
+- 21 Dec2026 receipt design/cache/digits: unchanged student/branch/document authorization; phase2Documents keeps live consent and before/after link, branch and allocation checks. Caches keyed by caller+capacity+student+connection (register also selected school/roster); no financial write, grant, sending-setting or settled-record changes. PDF serial recovery uses existing authorized download only; no reference/technical ID substitution or OCR. Required missing fields refuse receipt print/export.
+
+2026-12-21 (receipt settlement supplement): Wafeq document reads retain existing student/contact/branch fences. Additional frozen payer/ref/notes/allocation facts use the caller's RLS client for sf_collections/sf_receipts and require one exact same-student/org Wafeq ID plus a same-connection succeeded payment.create operation. No match, denied read, reversal or unequal amount/distribution leaves the supplement unavailable. No grants, schema, posting or financial writes changed.
+
+2026-12-21 (receipt visual refinement): Shared screen/print template only. Wafeq financial values, exact-link settlement requirements, current-balance rules, branding and existing read/print authority unchanged; no permission, data or provider changes.
+
+2026-12-21 (details-first formal receipt): Presentation-only reordering and styling in the shared receipt template; source reads, authorization, settlement proof and print gating unchanged.
+
+2026-12-21 (fee statement restoration): Client-safe projection uses only already-authorized receipt settlement and exact linked Wafeq invoice descriptions. No new reads, scope/grant changes or guessed amounts; statement remains visible even without a local settlement link.
+
+2026-12-21 (receipt table readability): Copy/style-only shared receipt template changes; exact source/allocation, authorized reads and print gates unchanged.
+
+2026-12-21 (Layla receipt cache): freshness only; existing caller/capacity/school/roster/connection keys and per-student Wafeq read fences remain unchanged. External-payment detection does not create collections or widen access.
+
+2026-12-21 (frozen receipt payer): display/search uses only existing authorized Wafeq payments plus the existing exact-linked caller-RLS settlement supplement. No guardian/collector substitution, new reads, grants, financial writes or payer-record changes.
+
+2026-12-21 (alternate receipt detail payer): Existing payment-detail response uses shared verified-settlement payer projection. Credit views, read authority, financial values and printing gates unchanged; no additional permissions or writes.
+
+2026-12-21 (actual frozen payer read boundary): sf_collections/sf_receipts are private RPC-only tables (RLS, no authenticated SELECT). Receipt supplementation now uses existing session-bound sf_get + sf_student_receipts, never admin finance reads. Keeps exact org/student/payment/collection and succeeded same-connection operation checks; no new grants, policy changes or write authority. Both authenticated document/detail handlers share this path.
+
+2026-12-21 (statement-first settlement layout): Shared receipt markup/CSS reorders and lightens existing verified content only. No source reads, permissions, financial values, provider actions or print gates changed.
+
+2026-12-21 (settlement beneath student details): Presentation-only shared receipt column/table changes. Existing authorized source reads, exact payer linkage, amounts and print gates unchanged.
+
+2026-12-21 (statement identity): Existing caller-bound student/verified-guardian identity reader reused after authorized statement read. No grants, policies, financial sources or scope changes.
+
+2026-12-21 (Project monitoring payment applicability/draft guard): Existing sf_get per-student authorization remains mandatory before service projection. No new permissions, RLS, role, schema or sending authority. Untracked local/history payments are not classified as failed Wafeq journeys; tracked failures retain their warnings. Supplier filters/simulation do not mark editor drafts; proposal editing retains protection until saved/closed.
+
+2026-12-21 (platform-wide audit): No role/RLS/RPC grants or runtime authorization changed. Public mobile request-code DTO continues to expose challenge only; the obsolete test expectation for masked identity was removed. Unsigned endpoint refusals and signed-out route guards do not certify positive authenticated role isolation; external advisor warnings require individual analysis, not blanket grant changes.
+
+2026-12-21 (audit items 4/5): No role capability changed. Year lists everywhere now require available + year_allowed (Finance previously omitted the availability filter). Wafeq operation search reuses the existing connection/school view checks through wf_checked_call; the internal reader is service-only.
+
+2026-12-21 (audit items 6/8): No role capability, RLS, grant or SQL changed. Wafeq environment checks are centralised in one helper with the same outcome (test backend + Demo only); production reads and all financial sending remain closed. Six route files only moved shared labels/helpers; page guards unchanged.
+
+2026-12-21 (audit items 9/10): Quality configuration excludes only cache/tool outputs, generated schema/router types and three manifest-identified vendor bundles; no lint rule disabled. Scope/HR references now reflect approved finance/HR/transport without adding capabilities. The HR notification test reads only the current employee's two review events in its synthetic school through the existing RLS-bound client. No runtime permission, SQL, genuine student/staff data, WhatsApp or Wafeq activation changed. Signed-out browser guards do not certify signed-in role journeys.
+
+2026-12-22 (Sanad audit-scope fault): private._sanad_log now mirrors the existing is_org_owner authority for platform admins without memberships, for a real school or schoolless search; ordinary active-membership behavior stays unchanged. No data-read permission, RLS policy, role, grant or financial execution authority changes. Anonymous callers, foreign nonowners and nonexistent schools remain refused. Test backend only.
+
+2026-12-22 (Sanad workspace reads): four read-only Sanad tools reuse existing authority only — teachers and timetable rows through the caller's RLS, guidance through edu_guidance_me/edu_find (cases counselor-only; referrals limited rows for referrers). Role labels never grant access; selected school/year enforced first. No grant, policy, role or write capability changed. Test backend only.
+
+2026-12-22 (Sanad native substitutes/guidance, test only): confirmed actions reuse the unchanged assign_substitute/cancel_substitution and edu_save/edu_case_session_save/edu_case_session_record/edu_case_follow authority. can_manage_school is rechecked for substitutes (including existing vice capability), but no base-timetable editing grant is introduced. Cases/sessions/follow-ups require the native counselor/read/manage guards; teacher referrals retain their assigned-student/limited-field restrictions. Actor, school, selected year, active synthetic sandbox, stale-state and replay checks apply at preview and execution. No new role, source-table policy or financial permission. Final acceptance is tracked in docs/sanad-services-2026-12-22.md.
+
+2026-12-22 (C-Pay readiness): inspection and synthetic tests only. No runtime, role, grant, policy, gateway configuration, payment or accounting change. Existing webhook requires configured-gateway signature and exact request ownership; canonical confirmation retains amount/currency/transaction and duplicate checks. C-Pay-specific authentication, Callback and independent test receiver deployment await the official provider contract and separate publication approval.
+
+2026-12-22 (payment browser Callback): the new public GET return validates the saved request's gateway and return-key state, then redirects to the existing authenticated family-finance page; it returns no student, school, invoice or payment data and never calls confirmation. POST is refused so server notifications stay on the signed Webhook. No role, RLS, grant, source RPC, gateway activation or accounting authority changed. External HTTPS publication and the exact C-Pay contract remain unapproved/unverified.
+
+2026-12-22 (Classera C-Pay isolated contract): separate cpay-test public routes refuse production and require test-backend identity. Callback never confirms funds; Webhook remains collection-disabled, even for authenticated notifications, until a canonical merchant/invoice/request binding is installed. No RLS, role, grant, WhatsApp login, generic gateway or accounting authority change. Official-document conflicts and unconfigured credentials are explicit blockers, not permission bypasses.
+
+2026-12-22 (C-Pay durable Sandbox binding): service-only cpay_test_* tables/RPCs link existing gateway, school, student obligation and request; browser roles have no table privileges or internal confirmation execution. Merchant setup uses existing is_org_owner plus existing active-school gateway mapping; Inquiry uses existing pg_request_get before outbound traffic. Verified payment uses unchanged _pg_confirm/sf_collect as the configuring owner and rechecks mapping/revision/amount/transaction. No existing role, RLS rule, login or financial authority widened; provider keys/signature approval remain unset and no live collection ran.
+
+2026-12-22 (C-Pay management section): «الخدمات المتصلة ← C-Pay» is visible and usable by the organization owner (and platform admin acting as owner) only. Every server entry point re-checks is_org_owner, then the test-environment guard; the service-only SQL re-checks the same owner under the caller identity. anon/authenticated have no execute on _cpay_workspace, _cpay_workspace_read, _cpay_test_config_save, _cpay_test_merchant_save_v2 or _cpay_test_event and no table privilege on cpay_test_* (verified live). No role, RLS policy, school activation rule, collection path, WhatsApp login or Wafeq authority changed; no school was enabled for payment.

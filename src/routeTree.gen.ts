@@ -132,6 +132,7 @@ import { Route as ApiPublicAuthVerifyCodeRouteImport } from './routes/api/public
 import { Route as ApiPublicAutomationWorkerRouteImport } from './routes/api/public/automation/worker'
 import { Route as ApiPublicHrAttendanceRouteImport } from './routes/api/public/hr/attendance'
 import { Route as ApiPublicMaqsamRecordingRouteImport } from './routes/api/public/maqsam/recording'
+import { Route as ApiPublicPaymentsCallbackRouteImport } from './routes/api/public/payments/callback'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicV1SplatRouteImport } from './routes/api/public/v1/$'
 import { Route as ApiPublicWafeqWebhookRouteImport } from './routes/api/public/wafeq/webhook'
@@ -148,6 +149,8 @@ import { Route as AuthenticatedAppClassroomsSectionIdRouteImport } from './route
 import { Route as AuthenticatedAppVirtualClassesRoomIdRouteImport } from './routes/_authenticated/app/virtual-classes.room.$id'
 import { Route as ApiIntegrationsAdmsV1EventsRouteImport } from './routes/api/integrations/adms/v1/events'
 import { Route as ApiPublicBankNotifyTokenRouteImport } from './routes/api/public/bank/notify.$token'
+import { Route as ApiPublicPaymentsCpayTestCallbackRouteImport } from './routes/api/public/payments/cpay-test/callback'
+import { Route as ApiPublicPaymentsCpayTestWebhookRouteImport } from './routes/api/public/payments/cpay-test/webhook'
 import { Route as ApiPublicWafeqOauthCallbackRouteImport } from './routes/api/public/wafeq/oauth/callback'
 
 const IndexRoute = IndexRouteImport.update({
@@ -846,6 +849,12 @@ const ApiPublicMaqsamRecordingRoute =
     path: '/api/public/maqsam/recording',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsCallbackRoute =
+  ApiPublicPaymentsCallbackRouteImport.update({
+    id: '/api/public/payments/callback',
+    path: '/api/public/payments/callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -935,6 +944,18 @@ const ApiPublicBankNotifyTokenRoute =
   ApiPublicBankNotifyTokenRouteImport.update({
     id: '/api/public/bank/notify/$token',
     path: '/api/public/bank/notify/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicPaymentsCpayTestCallbackRoute =
+  ApiPublicPaymentsCpayTestCallbackRouteImport.update({
+    id: '/api/public/payments/cpay-test/callback',
+    path: '/api/public/payments/cpay-test/callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicPaymentsCpayTestWebhookRoute =
+  ApiPublicPaymentsCpayTestWebhookRouteImport.update({
+    id: '/api/public/payments/cpay-test/webhook',
+    path: '/api/public/payments/cpay-test/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicWafeqOauthCallbackRoute =
@@ -1061,6 +1082,7 @@ export interface FileRoutesByFullPath {
   '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/callback': typeof ApiPublicPaymentsCallbackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
@@ -1082,6 +1104,8 @@ export interface FileRoutesByFullPath {
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/payments/cpay-test/callback': typeof ApiPublicPaymentsCpayTestCallbackRoute
+  '/api/public/payments/cpay-test/webhook': typeof ApiPublicPaymentsCpayTestWebhookRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
@@ -1201,6 +1225,7 @@ export interface FileRoutesByTo {
   '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/callback': typeof ApiPublicPaymentsCallbackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
@@ -1222,6 +1247,8 @@ export interface FileRoutesByTo {
   '/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/payments/cpay-test/callback': typeof ApiPublicPaymentsCpayTestCallbackRoute
+  '/api/public/payments/cpay-test/webhook': typeof ApiPublicPaymentsCpayTestWebhookRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/app/admin/meetings': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
@@ -1344,6 +1371,7 @@ export interface FileRoutesById {
   '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/callback': typeof ApiPublicPaymentsCallbackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
@@ -1365,6 +1393,8 @@ export interface FileRoutesById {
   '/_authenticated/app/virtual-classes/room/$id': typeof AuthenticatedAppVirtualClassesRoomIdRoute
   '/api/integrations/adms/v1/events': typeof ApiIntegrationsAdmsV1EventsRoute
   '/api/public/bank/notify/$token': typeof ApiPublicBankNotifyTokenRoute
+  '/api/public/payments/cpay-test/callback': typeof ApiPublicPaymentsCpayTestCallbackRoute
+  '/api/public/payments/cpay-test/webhook': typeof ApiPublicPaymentsCpayTestWebhookRoute
   '/api/public/wafeq/oauth/callback': typeof ApiPublicWafeqOauthCallbackRoute
   '/_authenticated/app/admin/meetings/': typeof AuthenticatedAppAdminMeetingsIndexRoute
 }
@@ -1487,6 +1517,7 @@ export interface FileRouteTypes {
     | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/callback'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wafeq/webhook'
@@ -1508,6 +1539,8 @@ export interface FileRouteTypes {
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/payments/cpay-test/callback'
+    | '/api/public/payments/cpay-test/webhook'
     | '/api/public/wafeq/oauth/callback'
     | '/app/admin/meetings/'
   fileRoutesByTo: FileRoutesByTo
@@ -1627,6 +1660,7 @@ export interface FileRouteTypes {
     | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/callback'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wafeq/webhook'
@@ -1648,6 +1682,8 @@ export interface FileRouteTypes {
     | '/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/payments/cpay-test/callback'
+    | '/api/public/payments/cpay-test/webhook'
     | '/api/public/wafeq/oauth/callback'
     | '/app/admin/meetings'
   id:
@@ -1769,6 +1805,7 @@ export interface FileRouteTypes {
     | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/callback'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wafeq/webhook'
@@ -1790,6 +1827,8 @@ export interface FileRouteTypes {
     | '/_authenticated/app/virtual-classes/room/$id'
     | '/api/integrations/adms/v1/events'
     | '/api/public/bank/notify/$token'
+    | '/api/public/payments/cpay-test/callback'
+    | '/api/public/payments/cpay-test/webhook'
     | '/api/public/wafeq/oauth/callback'
     | '/_authenticated/app/admin/meetings/'
   fileRoutesById: FileRoutesById
@@ -1819,6 +1858,7 @@ export interface RootRouteChildren {
   ApiPublicAutomationWorkerRoute: typeof ApiPublicAutomationWorkerRoute
   ApiPublicHrAttendanceRoute: typeof ApiPublicHrAttendanceRoute
   ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
+  ApiPublicPaymentsCallbackRoute: typeof ApiPublicPaymentsCallbackRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
   ApiPublicWafeqWebhookRoute: typeof ApiPublicWafeqWebhookRoute
@@ -1828,6 +1868,8 @@ export interface RootRouteChildren {
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiIntegrationsAdmsV1EventsRoute: typeof ApiIntegrationsAdmsV1EventsRoute
   ApiPublicBankNotifyTokenRoute: typeof ApiPublicBankNotifyTokenRoute
+  ApiPublicPaymentsCpayTestCallbackRoute: typeof ApiPublicPaymentsCpayTestCallbackRoute
+  ApiPublicPaymentsCpayTestWebhookRoute: typeof ApiPublicPaymentsCpayTestWebhookRoute
   ApiPublicWafeqOauthCallbackRoute: typeof ApiPublicWafeqOauthCallbackRoute
 }
 
@@ -2694,6 +2736,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMaqsamRecordingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/callback': {
+      id: '/api/public/payments/callback'
+      path: '/api/public/payments/callback'
+      fullPath: '/api/public/payments/callback'
+      preLoaderRoute: typeof ApiPublicPaymentsCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -2804,6 +2853,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/bank/notify/$token'
       fullPath: '/api/public/bank/notify/$token'
       preLoaderRoute: typeof ApiPublicBankNotifyTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/cpay-test/callback': {
+      id: '/api/public/payments/cpay-test/callback'
+      path: '/api/public/payments/cpay-test/callback'
+      fullPath: '/api/public/payments/cpay-test/callback'
+      preLoaderRoute: typeof ApiPublicPaymentsCpayTestCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/cpay-test/webhook': {
+      id: '/api/public/payments/cpay-test/webhook'
+      path: '/api/public/payments/cpay-test/webhook'
+      fullPath: '/api/public/payments/cpay-test/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsCpayTestWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/wafeq/oauth/callback': {
@@ -3080,6 +3143,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAutomationWorkerRoute: ApiPublicAutomationWorkerRoute,
   ApiPublicHrAttendanceRoute: ApiPublicHrAttendanceRoute,
   ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
+  ApiPublicPaymentsCallbackRoute: ApiPublicPaymentsCallbackRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
   ApiPublicWafeqWebhookRoute: ApiPublicWafeqWebhookRoute,
@@ -3089,6 +3153,9 @@ const rootRouteChildren: RootRouteChildren = {
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiIntegrationsAdmsV1EventsRoute: ApiIntegrationsAdmsV1EventsRoute,
   ApiPublicBankNotifyTokenRoute: ApiPublicBankNotifyTokenRoute,
+  ApiPublicPaymentsCpayTestCallbackRoute:
+    ApiPublicPaymentsCpayTestCallbackRoute,
+  ApiPublicPaymentsCpayTestWebhookRoute: ApiPublicPaymentsCpayTestWebhookRoute,
   ApiPublicWafeqOauthCallbackRoute: ApiPublicWafeqOauthCallbackRoute,
 }
 export const routeTree = rootRouteImport

@@ -8,7 +8,7 @@ import { APP_STATUS, fmtDT, type Answers, type Field } from "@/components/events
 import { PUBLIC_ERR, publicFiles, trackPublicApp, updatePublicApp } from "@/lib/events-public.functions";
 import { trackUploader } from "@/components/events/upload";
 import { PublicFiles } from "@/components/events/public-files";
-import { Shell } from "./join.$token";
+import { JoinShell } from "@/components/events/join-shell";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/join/track/$code")({
@@ -32,9 +32,9 @@ function TrackPage() { const tt = useT();
   const [err, setErr] = useState<string | null>(null);
   const [sure, setSure] = useState(false);
   useEffect(() => { if (q.data?.answers) setAns(q.data.answers); }, [q.data?.answers]);
-  if (q.isLoading) return <Shell><p className="text-muted-foreground">{tt("w28.373")}</p></Shell>;
+  if (q.isLoading) return <JoinShell><p className="text-muted-foreground">{tt("w28.373")}</p></JoinShell>;
   const t = q.data;
-  if (!t || t.error) return <Shell><p className="text-destructive">{t?.error === "rate" ? PUBLIC_ERR["rate"] : tt("w28.2310")}</p></Shell>;
+  if (!t || t.error) return <JoinShell><p className="text-destructive">{t?.error === "rate" ? PUBLIC_ERR["rate"] : tt("w28.2310")}</p></JoinShell>;
   const [label] = APP_STATUS[t.status] ?? [t.status];
 
   async function act(action: "update" | "withdraw") {
@@ -50,7 +50,7 @@ function TrackPage() { const tt = useT();
   }
 
   return (
-    <Shell>
+    <JoinShell>
       <p className="text-xs text-muted-foreground">{t.item.school}</p>
       <h1 className="mt-1 text-xl font-bold">{t.item.title}</h1>
       <div className="mt-4 rounded-xl border p-4">
@@ -70,6 +70,6 @@ function TrackPage() { const tt = useT();
       )}
       {err && <p role="alert" className="mt-3 rounded-lg bg-destructive/10 p-2 text-sm text-destructive">{err}</p>}
       {t.can_withdraw && <div className="mt-4 flex flex-wrap items-center gap-2"><Button variant={sure ? "destructive" : "outline"} disabled={busy} onClick={() => void act("withdraw")}>{sure ? tt("w28.2323") : tt("w28.2324")}</Button>{sure && <Button variant="ghost" onClick={() => setSure(false)}>{tt("w28.2325")}</Button>}</div>}
-    </Shell>
+    </JoinShell>
   );
 }

@@ -17,6 +17,7 @@ import { SF_KEY, num } from "@/lib/student-finance/labels";
 import { discountVisible, setupReadOnly } from "@/lib/student-finance/setup-lock";
 import { DISCOUNT_STATUS, KIND_LABEL, PRICE_STATUS, TRANSPORT_TYPES, money, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
+import { useSchoolYear } from "@/lib/workspace-year";
 import { ExtraFees } from "./extra-fees";
 
 type Setup = { prices: Row[]; discounts: Row[]; years: Row[]; grades: Row[]; schools: Row[] };
@@ -25,15 +26,15 @@ type Setup = { prices: Row[]; discounts: Row[]; years: Row[]; grades: Row[]; sch
 export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear = "", section = "tuition", manageHref }: { schoolId: string; schoolName?: string; readOnly?: boolean; initialYear?: string; section?: string; manageHref?: (year: string, section: string) => ReactNode }) { const tx = useT();
   const [tab, setTab] = useState(["tuition", "transport", "discounts", "extra"].includes(section) ? section : "tuition");
   const q = useQuery({ queryKey: [...SF_KEY, "setup", schoolId], queryFn: async () => { const { data, error } = await db.rpc("sf_setup", { _school: schoolId }); if (error) throw error; return data as Setup; } });
-  const years = q.data?.years ?? [];
-  const current = years.find((y) => y["is_current"]) ?? years[0];
-  const [yearId, setYearId] = useState<string>(initialYear);
-  const year = (years.some((y) => y["id"] === yearId) ? yearId : "") || (current?.["id"] as string) || "";
+  const [yearChoice, setYearChoice] = useState<string | undefined>(initialYear || undefined);
+  const scope = useSchoolYear(schoolId, yearChoice);
+  const years = (q.data?.years ?? []).filter(y => scope.years.some(allowed => allowed.id === y["id"]));
+  const year = scope.year?.id ?? "";
   const structure = useYearStructure(schoolId, year);
   const selectedYear = years.find((y) => y["id"] === year);
   const yearName = String(selectedYear?.["name"] ?? "");
   const ro = setupReadOnly(readOnly, selectedYear);
-  if (q.isLoading) return <LoadingState />;
+  if (q.isLoading || scope.loading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const d = q.data;
   if (!d) return <LoadingState />;
@@ -41,7 +42,8 @@ export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear =
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
         <div className="space-y-1"><Label htmlFor="sf-year">{tx("sf.063")}</Label>
-          <select id="sf-year" className={selectCls("min-w-48")} value={year} onChange={(e) => setYearId(e.target.value)}>
+          <select id="sf-year" className={selectCls("min-w-48")} value={year} onChange={(e) => { setYearChoice(e.target.value); scope.select(e.target.value); }}>
+            {!year && <option value="">العام المختار غير متاح</option>}
             {years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}</option>)}
           </select></div>
         {year && !ro && <CopyYear key={year} schoolId={schoolId} schoolName={schoolName} toName={yearName} years={years} to={year} />}
@@ -49,7 +51,7 @@ export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear =
         <p className="basis-full text-xs text-muted-foreground">{readOnly ? "عرض للقراءة فقط وفق المدرسة والعام المفتوحين؛ التعديل من «إدارة الأعوام الدراسية ← الرسوم والخصومات»." : tx("sf.149")}</p>
         {selectedYear?.["status"] === "closed" && <p role="status" className="basis-full text-sm font-semibold text-muted-foreground">العام مغلق — التهيئة المالية للقراءة فقط، بما فيها رسوم الدراسة والنقل والخصومات.</p>}
       </div>
-      {!years.length ? <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{tx("sf.150")}</p> : (
+      {!year ? <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{tx("sf.150")}</p> : (
         <Tabs key={`${year}-${ro}`} value={tab} onValueChange={setTab} dir="rtl">
           <TabsList><TabsTrigger value="tuition">{tx("sf.151")}</TabsTrigger><TabsTrigger value="transport">{tx("sf.152")}</TabsTrigger><TabsTrigger value="discounts">{tx("sf.153")}</TabsTrigger><TabsTrigger value="extra">تهيئة الرسوم الإضافية</TabsTrigger></TabsList>
           <TabsContent value="tuition"><TuitionPrices schoolId={schoolId} year={year} d={d} ro={ro} offered={structure.data?.grades.map((g) => g.id)} /></TabsContent>
