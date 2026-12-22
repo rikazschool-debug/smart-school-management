@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { isConnectionTestBackend } from "./connection-test-policy";
 
@@ -66,6 +66,29 @@ export function cpaySettings(): CpayTestSettings {
     hexProfileConfirmed: process.env["CPAY_TEST_SIGNATURE_PROFILE"] === "confirmed-php-hex",
   };
 }
+export async function cpayApplyVerifiedPayment(
+  info: z.infer<typeof infoSchema>,
+  guid: string,
+  hash: string,
+) {
+  const gatewayId = process.env["CPAY_TEST_GATEWAY_ID"];
+  if (!gatewayId) throw new Error("C-Pay test gateway not configured");
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const result = await supabaseAdmin.rpc("_cpay_test_confirm", {
+    _gateway: gatewayId,
+    _merchant: info.MerchantId,
+    _invoice: info.InvoiceNo,
+    _transaction: info.CPayTransactionId,
+    _status: info.PaymentStatusId,
+    _amount: info.PaidAmount,
+    _due: info.DueAmount,
+    _product: info.ProductId,
+    _guid: guid,
+    _hash: hash,
+  });
+  if (result.error) throw new Error("C-Pay payment confirmation refused");
+  return result.data as { status: string; duplicate?: boolean; collection_id?: string };
+}
 export async function cpayTestWebhook(request: Request, settings = cpaySettings()) {
   cpayTestEnvironment(request.url);
   const raw = await request.text();
@@ -86,6 +109,7 @@ export async function cpayTestWebhook(request: Request, settings = cpaySettings(
   // Only authenticated envelopes receive signed protocol acknowledgments.
   let code = 7,
     description = "Invalid payment parameters";
+  let responseBody: Record<string, unknown> = {};
   if (h.get("MessageTypeId") !== "17") {
     code = 5;
     description = "Invalid Message Type Id";
@@ -98,15 +122,31 @@ export async function cpayTestWebhook(request: Request, settings = cpaySettings(
       ) {
         description = "Unresolved PaymentStatusId";
       } else {
-        // No C-Pay InvoiceNo/MerchantId/order binding is installed yet. Do not
-        // reinterpret an OrderId as CPayTransactionId or manufacture a receipt.
-        description = "Payment binding not configured; no collection recorded";
+        const outcome = await cpayApplyVerifiedPayment(
+          parsed.PaymentInfo,
+          h.get("GUID") ?? "",
+          createHash("sha256").update(raw).digest("hex"),
+        );
+        if (outcome.status === "paid" && [5, 10].includes(parsed.PaymentInfo.PaymentStatusId)) {
+          code = 1;
+          description = "Success";
+          const p = parsed.PaymentInfo;
+          responseBody = {
+            MerchantId: p.MerchantId,
+            InvoiceNo: p.InvoiceNo,
+            DueAmount: p.DueAmount,
+            PaidAmount: p.PaidAmount,
+            PaymentStatusId: p.PaymentStatusId,
+          };
+        } else {
+          description = "Payment not confirmed";
+        }
       }
     } catch {
       /* Fixed public error, no payment/card/merchant data reflected. */
     }
   }
-  const body = "{}";
+  const body = JSON.stringify(responseBody);
   return new Response(body, {
     status: 200,
     headers: {
@@ -143,19 +183,10 @@ export async function cpayTestCallback(request: Request) {
   const id = process.env["CPAY_TEST_GATEWAY_ID"];
   if (!id) return new Response("C-Pay test gateway not configured", { status: 503 });
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { gateway } = await import("./payment-gateway.server");
-  const g = await gateway(id);
-  if (g.config.environment !== "test")
-    return new Response("Test gateway required", { status: 403 });
-  if (g.config.transactionField !== "OrderId")
-    return new Response("C-Pay order mapping not configured", { status: 503 });
-  const result = await supabaseAdmin
-    .from("pg_requests")
-    .select("id")
-    .eq("gateway_id", id)
-    .eq("transaction_id", url.searchParams.get("OrderId") ?? "")
-    .limit(2);
-  if (result.error || result.data?.length !== 1)
+  const orderId = Number(url.searchParams.get("OrderId"));
+  if (!Number.isSafeInteger(orderId)) return new Response("Invalid C-Pay return", { status: 400 });
+  const result = await supabaseAdmin.rpc("_cpay_test_order_get", { _gateway: id, _order: orderId });
+  if (result.error || !result.data)
     return new Response("Payment return unavailable", { status: 400 });
   return new Response(
     '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>عودة الدفع — ركاز</title><h1>تم استلام عودة الدفع</h1><p>لم يُعتمد السداد من رابط العودة. راجع حالة العملية في حسابك.</p><a href="/app/family-finance">العودة إلى حسابي</a></html>',
@@ -232,5 +263,37 @@ export async function cpayTestInquiry(
     envelope.headers.GUID,
     settings.incomingKey,
     orderId,
+  );
+}
+
+export async function cpayRecoverRequest(requestId: string, transport: typeof fetch = fetch) {
+  cpayTestEnvironment("http://localhost/api/public/payments/cpay-test/inquiry");
+  const settings = cpaySettings();
+  const token = process.env["CPAY_TEST_ACCESS_TOKEN"];
+  if (!token || !settings.hexProfileConfirmed)
+    throw new Error("إعداد استعلام C-Pay التجريبي غير مكتمل");
+  const { paymentRequest } = await import("./payment-gateway.server");
+  const r = await paymentRequest(requestId);
+  if (r.gateway_id !== process.env["CPAY_TEST_GATEWAY_ID"])
+    throw new Error("بوابة اختبار غير مطابقة");
+  const order = Number(r.transaction_id);
+  if (!Number.isSafeInteger(order) || order <= 0) throw new Error("رقم طلب C-Pay غير متاح");
+  const response = await cpayTestInquiry(order, token, settings, transport);
+  const p = response.PaymentInfo;
+  if (p.PaidAmount !== Number(r.amount) || p.DueAmount !== Number(r.amount) || r.currency !== "SAR")
+    throw new Error("مبالغ استعلام C-Pay لا تطابق الطلب");
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  // Only provider-signed order identity can establish this durable binding.
+  const bound = await supabaseAdmin.rpc("_cpay_test_bind", {
+    _request: r.id,
+    _merchant: p.MerchantId,
+    _invoice: p.InvoiceNo,
+    _order: order,
+  });
+  if (bound.error) throw new Error("رفض ربط طلب C-Pay بالمدرسة والفاتورة");
+  return cpayApplyVerifiedPayment(
+    p,
+    crypto.randomUUID(),
+    createHash("sha256").update(JSON.stringify(response)).digest("hex"),
   );
 }

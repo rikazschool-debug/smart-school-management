@@ -14,9 +14,10 @@ const db = vi.hoisted(() => ({
   rows: [{ id: "synthetic-request" }],
   eq: vi.fn(),
   gateway: vi.fn(),
+  rpc: vi.fn(),
 }));
 vi.mock("@/integrations/supabase/client.server", () => ({
-  supabaseAdmin: { from: () => ({ select: () => ({ eq: db.eq }) }) },
+  supabaseAdmin: { from: () => ({ select: () => ({ eq: db.eq }) }), rpc: db.rpc },
 }));
 vi.mock("@/lib/payment-gateway.server", () => ({ gateway: db.gateway }));
 const origin = "http://localhost:8080/api/public/payments/cpay-test";
@@ -72,6 +73,12 @@ beforeEach(() => {
   vi.stubEnv("RIKAZ_PAYMENT_RUNTIME", "test");
   vi.stubEnv("CPAY_TEST_GATEWAY_ID", "synthetic-gateway");
   db.rows = [{ id: "synthetic-request" }];
+  db.rpc.mockReset();
+  db.rpc.mockImplementation(async (name: string) =>
+    name === "_cpay_test_order_get"
+      ? { data: db.rows.length === 1 ? db.rows[0] : null, error: null }
+      : { data: null, error: { message: "synthetic refusal" } },
+  );
   db.eq.mockReset();
   db.eq.mockImplementation(() => ({
     eq: db.eq,
@@ -126,7 +133,7 @@ describe("Classera C-Pay isolated contract; collection remains disabled", () => 
   it("retains fee fields but does not claim a bound collection", async () => {
     const result = await cpayTestWebhook(post(), settings);
     expect(result.headers.get("ErrorCode")).toBe("7");
-    expect(result.headers.get("ErrorDesc")).toContain("no collection recorded");
+    expect(result.headers.get("ErrorDesc")).toBe("Invalid payment parameters");
     const raw = await result.text();
     expect(raw).toBe("{}");
     expect(cpayVerify(raw, result.headers.get("Signature"), settings.outgoingKey)).toBe(true);
@@ -156,8 +163,10 @@ describe("Classera C-Pay isolated contract; collection remains disabled", () => 
       new Request(callback + "&request=forged&gateway=foreign"),
     );
     expect(result.status).toBe(200);
-    expect(db.eq).toHaveBeenCalledWith("transaction_id", "123");
-    expect(db.eq).toHaveBeenCalledWith("gateway_id", "synthetic-gateway");
+    expect(db.rpc).toHaveBeenCalledWith("_cpay_test_order_get", {
+      _gateway: "synthetic-gateway",
+      _order: 123,
+    });
     expect(await result.text()).toContain("لم يُعتمد السداد");
   });
   it.each(["missing", "duplicate"])("rejects %s OrderId", async (kind) => {
@@ -219,10 +228,8 @@ describe("Classera C-Pay isolated contract; collection remains disabled", () => 
     await expect(cpayTestInquiry(123, "synthetic-access", settings, transport)).rejects.toThrow();
     expect(transport).toHaveBeenCalledTimes(1);
   });
-  it("requires explicit saved OrderId mapping, not another transaction field", async () => {
-    db.gateway.mockResolvedValue({
-      config: { environment: "test", transactionField: "transaction_id" },
-    });
+  it("requires configured test gateway before durable lookup", async () => {
+    vi.stubEnv("CPAY_TEST_GATEWAY_ID", "");
     expect((await cpayTestCallback(new Request(callback))).status).toBe(503);
     expect(db.eq).not.toHaveBeenCalled();
   });

@@ -1,0 +1,2 @@
+REVOKE ALL ON public.cpay_test_merchants,public.cpay_test_orders,public.cpay_test_notifications FROM public,anon,authenticated;
+GRANT ALL ON public.cpay_test_merchants,public.cpay_test_orders,public.cpay_test_notifications TO service_role;

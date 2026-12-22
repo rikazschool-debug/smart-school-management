@@ -9164,6 +9164,157 @@ export type Database = {
           },
         ]
       }
+      cpay_test_merchants: {
+        Row: {
+          created_at: string
+          gateway_id: string
+          merchant_id: number
+          org_id: string
+          product_id: number
+          school_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gateway_id: string
+          merchant_id: number
+          org_id: string
+          product_id: number
+          school_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          gateway_id?: string
+          merchant_id?: number
+          org_id?: string
+          product_id?: number
+          school_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cpay_test_merchants_gateway_id_fkey"
+            columns: ["gateway_id"]
+            isOneToOne: false
+            referencedRelation: "pg_gateways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cpay_test_merchants_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cpay_test_merchants_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cpay_test_notifications: {
+        Row: {
+          body_hash: string
+          created_at: string
+          gateway_id: string
+          guid: string
+          request_id: string
+          result: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body_hash: string
+          created_at?: string
+          gateway_id: string
+          guid: string
+          request_id: string
+          result: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          body_hash?: string
+          created_at?: string
+          gateway_id?: string
+          guid?: string
+          request_id?: string
+          result?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cpay_test_notifications_gateway_id_fkey"
+            columns: ["gateway_id"]
+            isOneToOne: false
+            referencedRelation: "pg_gateways"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cpay_test_notifications_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "pg_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cpay_test_orders: {
+        Row: {
+          cpay_transaction_id: number | null
+          created_at: string
+          gateway_id: string
+          gateway_revision: number
+          invoice_no: string
+          merchant_id: number
+          order_id: number
+          request_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cpay_transaction_id?: number | null
+          created_at?: string
+          gateway_id: string
+          gateway_revision: number
+          invoice_no: string
+          merchant_id: number
+          order_id: number
+          request_id: string
+          updated_at?: string
+        }
+        Update: {
+          cpay_transaction_id?: number | null
+          created_at?: string
+          gateway_id?: string
+          gateway_revision?: number
+          invoice_no?: string
+          merchant_id?: number
+          order_id?: number
+          request_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cpay_test_orders_gateway_id_merchant_id_fkey"
+            columns: ["gateway_id", "merchant_id"]
+            isOneToOne: false
+            referencedRelation: "cpay_test_merchants"
+            referencedColumns: ["gateway_id", "merchant_id"]
+          },
+          {
+            foreignKeyName: "cpay_test_orders_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "pg_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cr_campaigns: {
         Row: {
           created_at: string
@@ -37536,6 +37687,44 @@ export type Database = {
         }[]
       }
       _course_title: { Args: { _course: string }; Returns: string }
+      _cpay_test_bind: {
+        Args: {
+          _invoice: string
+          _merchant: number
+          _order: number
+          _request: string
+        }
+        Returns: undefined
+      }
+      _cpay_test_confirm: {
+        Args: {
+          _amount: number
+          _due: number
+          _gateway: string
+          _guid: string
+          _hash: string
+          _invoice: string
+          _merchant: number
+          _product: number
+          _status: number
+          _transaction: number
+        }
+        Returns: Json
+      }
+      _cpay_test_merchant_save: {
+        Args: {
+          _actor: string
+          _gateway: string
+          _merchant: number
+          _product: number
+          _school: string
+        }
+        Returns: undefined
+      }
+      _cpay_test_order_get: {
+        Args: { _gateway: string; _order: number }
+        Returns: Json
+      }
       _cr_eligible: {
         Args: { _campaign: string; _student: string }
         Returns: boolean

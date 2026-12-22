@@ -3,7 +3,8 @@
 - [x] Added a browser-only Callback bound to the saved request and gateway; it redirects without confirming payment, and POST remains assigned to the signed Webhook.
 - [x] Final synthetic suite 76/76 in 5 files; local HTTP 4/4; build OK. Evidence: docs/cpay-technical-readiness-2026-12-22.md.
 - [x] Reviewed https://docs.classera.com/en/C-Pay; added separate local cpay-test routes and read-only Inquiry with synthetic tests. Existing generic payment routes unchanged.
-- [ ] C-Pay-specific collection binding (MerchantId/InvoiceNo → existing request/student/obligation/school and CPayTransactionId separate from OrderId) is not installed; verified notifications return error 7 and never collect. No parallel ledger or guessed mapping.
+- [x] Installed service-only durable merchant-school/order bindings on the test backend, with immutable invoice/order identity, transaction uniqueness, GUID/body replay checks and canonical _pg_confirm delegation. Webhook and authenticated Inquiry use it; Callback never collects. New SQL 25/25, handler→SQL 6/6, cross-merchant invoice isolation 1/1, authority 10/10 and changed earlier cases 4/4 pass; original collector is a local test double, not real-provider acceptance.
+- [x] Prepared owner-only Sandbox configuration/readiness and proposed HTTPS receiver deployment procedure in docs/cpay-sandbox-deployment-2026-12-22.md. No secrets, real merchant, real payment or external deployment added.
 - [ ] Resolve exact documented conflicts: signature hex PHP vs String(44)/long samples; callback query canonicalization unspecified; status 3 absent from reference; example MessageTypeId 25/26 vs reference 17/18 and 7/8. Test credentials and separately approved isolated publication also required. app.kalmalki.com is production and is not a test URL.
 
 # Sanad substitutes and guidance — current approved batch
